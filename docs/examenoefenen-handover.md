@@ -1,17 +1,19 @@
 # Handover — BioScope examenoefenen en Examenverwerker
 
-Laatst bijgewerkt: 14 december 2026
+Laatst bijgewerkt: 21 december 2026
 
 ## Hoofdstatus
 
-De nieuwe examenoefenmodule en Examenverwerker 0.19.39 zijn naar `main` gemerged. De actuele onderhoudsbranch is PR #55; deze bevat vervolgreparaties en is nog niet gemerged. De GitHub Pages-deployment van de hoofdmerge is geslaagd. De publicatieworkflow heeft daarna de actuele examendatabase opnieuw opgebouwd en naar `main` geschreven.
+De examenoefenmodule blijft de op `main` gepubliceerde runtime gebruiken. De Examenverwerker-code wordt op dit moment verder ontwikkeld op een afzonderlijke branch; de nieuwste stap-16-wijziging is nog niet naar `main` gemerged en is dus nog geen reguliere productie-update.
 
-- BioScope-integratie: PR [#51](https://github.com/aadpors/biologie-in-ontwikkeling/pull/51), mergecommit `d2f141cf87c96f54c92418f6a38cc07624adb750`.
-- Examenverwerker 0.19.39: PR [#53](https://github.com/aadpors/biologie-in-ontwikkeling/pull/53), mergecommit `f51c8968e010c0b334a4b966bfb0f6dff2106b10`.
-- Actuele gepubliceerde dataset: commit `fd2ae188234e3fef6b437ce6591b1223630525de`.
-- Actuele Examenverwerker-synchronisatiebron: branch `bouw/examenverwerker-0.19-voorzichtig`, commit `832321a9e12184b28573b6a39058f01a03f0e460`.
-- Runtimebestand: `exam-data/bioscope-examenoefenen.json`.
-- Oude exports `exam-open.json` en `exam-mcq.json` zijn uit de actieve root gehaald en ongewijzigd bewaard in `archive/legacy-exam-exports/`. Ze zijn geen runtimebron.
+- Huidige code-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`, head `602b0da1e785708cbc36c542c8043da0cd7ae49a`.
+- PR [#116](https://github.com/aadpors/biologie-in-ontwikkeling/pull/116) is op 21 december 2026 samengevoegd in die branch. De wijziging herstelt uitsluitend de oorspronkelijke vraag-voor-vraaginterface van stap 16 en brengt de applicatieversie op **0.21.28**.
+- PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) staat nog open en heeft `main` als doelbranch. De wijzigingen in `bouw/examenverwerker-0.21-erratum-score`, inclusief 0.21.28, zijn daarom nog niet in `main` opgenomen.
+- De Examenverwerker-workflowrun [#50819352476](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50819352476) is volledig geslaagd. Zowel de Python-/JavaScript-/examendiagnose als de Windows-startcontrole en portable pakketbouw zijn geslaagd.
+- Portable artifact: `examenverwerker-0.21.28-portable`, artifact-ID `17446232332`, 450.032 bytes. SHA-256: `6dfcd2a9baf42ce4dcf9d26ce12f786f4820aea8118681a4d4bca31eca4528f8`. Het artifact verloopt op 20 januari 2027. Dit is een Actions-artifact, geen afzonderlijke GitHub Release.
+- De bijgewerkte stap 16 verandert geen examenbronbestanden of publicatiedataset. De bestaande gegevenssynchronisatie blijft een afzonderlijke route; verwar de codebranch `bouw/examenverwerker-0.21-erratum-score` niet met de synchronisatiebranch.
+
+De eerder gemergde BioScope-integratie en de actuele gepubliceerde examendataset blijven de basis van de live oefenmodule. De datasetcijfers hieronder zijn de laatst vastgelegde datasetcontrole; deze wijziging aan stap 16 heeft die cijfers niet aangepast.
 
 ## Dataset die nu online staat
 
@@ -422,3 +424,18 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Stap 5 in de Examenverwerker kreeg daarnaast een runtimefout: `optionReviewState is not defined`. De set wordt voortaan hersteld uit `options_reviewed` voordat de editor zijn opslag- en typewisselhandlers registreert.
 - Regressietests toegevoegd voor de herkenningsprioriteit, de specifieke stijgen/dalen-categoriecombinatie en het herstellen van docentcorrecties in stap 5.
 - Vrijgaveversie is opgehoogd naar 0.21.1. Nog geen claim op live-publicatie of bijgewerkte download zolang de volledige Windows-packagebuild en PR-vrijgave niet aantoonbaar zijn afgerond.
+
+### 21 december 2026 — Examenverwerker 0.21.28: oorspronkelijke UI van stap 16 hersteld
+
+- De oorspronkelijke interface uit de meegeleverde Examenverwerker 0.21.2 is teruggebracht voor **alleen stap 16: de integrale eindcontrole**. De controle toont weer één vraag tegelijk.
+- Het vraagnummerraster toont de status per vraag. De docent kan navigeren met Vorige/Volgende of rechtstreeks via een vraagnummmer. De voortgangsteller en de afzonderlijke acties **Voortgang opslaan** en **Eindcontrole afronden** zijn hersteld.
+- Per vraag staan context, opgave, uitwerkbijlage, volledig correctievoorschrift, CV-aanvulling, antwoordopties en antwoord/beoordelingscriteria bij elkaar. De eindcontrole-API levert daarvoor opnieuw het opgeslagen veld `answer_text`.
+- Scoreverschillen vragen om een toelichting. Een ontbrekende scorevergelijking of niet-geverifieerde score blokkeert afronden. De bestaande herstelacties zijn per vraag beschikbaar.
+- De voortgang wordt tussentijds opgeslagen; ook bij het verlaten of verbergen van de pagina wordt een openstaande opslagpoging uitgevoerd. Een al afgeronde eindcontrole blijft alleen-lezen.
+- De eindcontrole kan pas worden afgerond nadat alle vragen zijn bezocht en de scorecontrolepunten zijn opgelost.
+- **Stap 15 is niet aangepast en blijft automatisch.** Er zijn geen wijzigingen aangebracht aan andere workflowstappen, rubricering, bronexamens, examendata of de bestaande gegevenssynchronisatie.
+- De codewijziging is via PR [#116](https://github.com/aadpors/biologie-in-ontwikkeling/pull/116) op 21 december 2026 samengevoegd in `bouw/examenverwerker-0.21-erratum-score` (mergecommit `602b0da1e785708cbc36c542c8043da0cd7ae49a`). PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) naar `main` staat nog open.
+- CI-run [#50819352476](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50819352476) is volledig geslaagd: **623 Python-tests**, JavaScript-syntaxcontrole, analyse van een echt vwo-examen, stitched-boundary-learning-audit, Windows-startcontrole en schone portable pakketbouw.
+- Het portable pakket is gecontroleerd: ZIP-inhoud is geldig, versie `0.21.28` staat in het pakket en er is geen lokale database opgenomen. Artifact-ID `17446232332`, 450.032 bytes, SHA-256 `6dfcd2a9baf42ce4dcf9d26ce12f786f4820aea8118681a4d4bca31eca4528f8`. Vervaldatum artifact: 20 januari 2027.
+- Het pakket is een CI-artifact en geen GitHub Release. Totdat PR #80 is samengevoegd, is 0.21.28 niet de reguliere programmaversie die de updater vanaf `main` aanbiedt.
+
