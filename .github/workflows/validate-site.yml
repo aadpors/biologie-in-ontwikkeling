@@ -210,6 +210,7 @@ jobs:
           node --check src/limits.mjs
           node --test tests/*.test.mjs
           npx --yes wrangler@4.176.0 deploy --dry-run
+          npx --yes wrangler@4.176.0 deploy --dry-run --config wrangler.eval.jsonc
       - name: Check reproducible exam dataset builder syntax
         run: |
           node --check scripts/build-examenoefenen-data.mjs
