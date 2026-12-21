@@ -386,16 +386,19 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn("api.github.com", repair)
 
 
-    def test_manual_update_recovery_scripts_never_bootstrap_from_main(self):
+    def test_manual_update_recovery_scripts_use_main_default_and_safe_branch_override(self):
         root = Path(__file__).parents[1]
-        branch = "bouw/examenverwerker-0.21-erratum-score"
         enable = (root / "enable-auto-updates.ps1").read_text(encoding="utf-8")
         resume = (root / "resume-auto-updates.ps1").read_text(encoding="utf-8")
+        self.assertIn("else { 'main' }", enable)
+        self.assertIn('else { "main" }', resume)
         for script in (enable, resume):
-            self.assertIn(branch, script)
+            self.assertIn("EXAMENVERWERKER_UPDATE_BRANCH", script)
+            self.assertIn('DEFAULT_BRANCH = "main"', script)
             self.assertIn("auto_update.bootstrap.tmp", script)
             self.assertIn("_VERSION_PATTERN", script)
-            self.assertNotIn("raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/", script)
+            self.assertIn("($Branch -split '/') -contains '..'", script)
+            self.assertNotIn("bouw/examenverwerker-0.21-erratum-score", script)
 
     def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
         js = APP_JS.read_text(encoding="utf-8")
