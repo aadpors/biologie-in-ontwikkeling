@@ -1,4 +1,16 @@
-# Examenverwerker 0.21.30 — chunking van grote leerdatasets hersteld
+# Examenverwerker 1.0.0 — geïntegreerde release
+
+## Release 1.0.0
+
+De Examenverwerker 1.0.0 is de geïntegreerde versie van de geteste 0.21.30-codebasis in de actuele BioScope-repository. De import-, review-, publicatie- en synchronisatieworkflows zijn behouden. Ook de nieuwere BioScope-oefenmodule, examendata, publicatiebestanden en beheerfunctionaliteit blijven intact. De oefendatabouwer gebruikt waar beschikbaar expliciete contextgroep-ID's uit de Examenverwerker en behoudt voor oudere exports de bestaande overlapgroepering.
+
+De automatische updater haalt zijn updaterbestand en programmaversie op vanaf `main`. Gegevenssynchronisatie blijft volledig gescheiden en schrijft uitsluitend naar de vaste gegevensbranch `bouw/examenverwerker-0.19-voorzichtig`. Lokale examens, de SQLite-database, tokens en gebruikersbestanden worden niet als onderdeel van een code-update vervangen.
+
+De status 1.0.0 is pas definitief na het slagen van de geïntegreerde CI-, Windows-, browser-, publicatie-, synchronisatie- en herstelcontroles.
+
+## Historische release 0.21.30 — grote leerdataset veilig synchroniseren
+
+
 
 ## GitHub-synchronisatie van grote leerdatasets (0.21.30)
 
