@@ -203,6 +203,12 @@ Commits:
 - `824eb16bca9f4d76a00f350ecc8b03b1a57cb2fc` en `bee57a4cc48ad32f05d0930a13ca803068a4fd1d` — tests voor menselijke bronverantwoordelijkheid en acht kandidaatbronnen.
 - `e30f9d17012082fe7d8b5f400597f7de00735eaf` — bundel-README verduidelijkt.
 
+### CI-testcorrectie — juiste herhaling geïdentificeerd
+
+De eerste volledige CI-run na het intrekken van de AI-brongoedkeuringen vond één fout in `evaluation-review.test.mjs`: de test verlaagde de score van herhaling 2, maar controleerde via `find(caseId)` de eerste herhaling van hetzelfde benchmarkgeval. De scorer blokkeerde de lage score correct; de test keek naar de verkeerde rij.
+
+Hersteld in commit `ab5b707bafb0f470216505177ea3ee69e79525d0`: de assertion zoekt nu op zowel `caseId` als `repetition` en meldt expliciet welk sample moet falen. In de betreffende job waren de andere 48 Worker-/benchmarktests geslaagd. De nieuwe volledige CI-run op de herstelcommit moet dit opnieuw bevestigen.
+
 ## CI-status
 
 Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:
