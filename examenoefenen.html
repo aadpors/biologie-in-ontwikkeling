@@ -919,6 +919,7 @@ async function requestAiCoachAnswer(q,card,helpType){
   if(!learnerSession||learnerUserId!==requestingUserId||aiCoachSessionId!==requestingSessionId)return;
   let result;
   try{result=await response.json();}catch{result=null;}
+  if(!learnerSession||learnerUserId!==requestingUserId||aiCoachSessionId!==requestingSessionId)return;
   if(!response.ok){
    throw new Error(result?.message||"AI-hulp is tijdelijk niet beschikbaar (HTTP "+response.status+").");
   }
