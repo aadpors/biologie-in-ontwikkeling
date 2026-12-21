@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULT_LIMITS, estimateNeuronReservation, reserveAiUsage } from "../src/limits.mjs";
+import { AiUsageLimiter, DEFAULT_LIMITS, estimateNeuronReservation, reserveAiUsage } from "../src/limits.mjs";
 
 const user = "a".repeat(64);
 const session = "12345678-1234-4234-9234-123456789abc";
@@ -104,7 +104,7 @@ test("daily and session counters reset at the appropriate boundary", () => {
 });
 
 test("neuron reservation conservatively includes image and response allowance", () => {
-  const textOnly = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, imageCount: 0, imageCount: 0 });
+  const textOnly = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, imageCount: 0 });
   const withOneImage = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, imageCount: 1 });
   const withThreeImages = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, imageCount: 3 });
   assert.ok(withOneImage > textOnly);
@@ -130,4 +130,78 @@ test("a learner cannot bypass the daily cap by starting new sessions", () => {
   });
   assert.equal(denied.allowed, false);
   assert.equal(denied.reason, "daily_user_limit");
+});
+
+test("the Durable Object reserves usage atomically and schedules privacy cleanup", async () => {
+  const values = new Map();
+  let alarmAt = null;
+  const kv = {
+    get: key => values.get(key),
+    put: (key, value) => values.set(key, value),
+    delete: key => values.delete(key),
+    list: ({ prefix = "", startAfter = "", limit = 500 } = {}) => new Map(
+      [...values.entries()]
+        .filter(([key]) => key.startsWith(prefix) && key > startAfter)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .slice(0, limit)
+    )
+  };
+  const ctx = {
+    storage: {
+      kv,
+      transactionSync: callback => callback(),
+      getAlarm: async () => alarmAt,
+      setAlarm: async value => { alarmAt = value; }
+    }
+  };
+  const oldNow = Date.now;
+  Date.now = () => now;
+  try {
+    const limiter = new AiUsageLimiter(ctx, { DAILY_ESTIMATED_NEURON_BUDGET: "9000" });
+    const response = await limiter.fetch(new Request("https://limit.example/reserve", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userHash: user, sessionId: session, questionId: question, estimatedNeurons: 50 })
+    }));
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).allowed, true);
+    assert.equal(values.get("global").estimatedNeurons, 50);
+    assert.equal(values.get("user:" + user).dailyRequests, 1);
+    assert.equal(alarmAt, now + 24 * 60 * 60 * 1000);
+  } finally {
+    Date.now = oldNow;
+  }
+});
+
+test("the Durable Object removes expired user limiter records but preserves recent users", async () => {
+  const values = new Map([
+    ["user:" + "a".repeat(64), { lastRequestAt: now - 24 * 60 * 60 * 1000 - 1 }],
+    ["user:" + "b".repeat(64), { lastRequestAt: now - 60_000 }]
+  ]);
+  let alarmAt = null;
+  const kv = {
+    delete: key => values.delete(key),
+    list: ({ prefix = "", startAfter = "", limit = 500 } = {}) => new Map(
+      [...values.entries()]
+        .filter(([key]) => key.startsWith(prefix) && key > startAfter)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .slice(0, limit)
+    )
+  };
+  const limiter = new AiUsageLimiter({
+    storage: {
+      kv,
+      setAlarm: async value => { alarmAt = value; }
+    }
+  }, {});
+  const oldNow = Date.now;
+  Date.now = () => now;
+  try {
+    await limiter.alarm();
+    assert.equal(values.size, 1);
+    assert.equal(values.has("user:" + "b".repeat(64)), true);
+    assert.equal(alarmAt, now + 24 * 60 * 60 * 1000);
+  } finally {
+    Date.now = oldNow;
+  }
 });
