@@ -131,9 +131,8 @@ jobs:
 
   windows-update-package:
     name: Windows-startcontrole en portable downloadpakket
-    # De automatische updater gebruikt uitsluitend de vaste releasebranch.
-    # Run de echte Windows-upgrade dus pas op die branch, niet op een PR-branch
-    # die nog niet de publieke updatebron is.
+    # Test de echte updater tegen de branch die wordt gebouwd. De geïnstalleerde
+    # app gebruikt standaard main; de CI-override is alleen voor deze smoketest.
     if: github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score' || github.ref == 'refs/heads/release/examenverwerker-1.0.0-integration'
     needs: verify
     runs-on: windows-latest
