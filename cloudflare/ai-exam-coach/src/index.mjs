@@ -2,7 +2,6 @@ import { AiUsageLimiter, estimateNeuronReservation } from "./limits.mjs";
 
 const MODEL_FALLBACK = "@cf/google/gemma-4-26b-a4b-it";
 const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
-const EVALUATION_USER_ID = "00000000-0000-4000-8000-000000000001";
 const GITHUB_RAW_ROOT = "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling";
 const QUESTION_ID_PATTERN = /^(havo|vwo)-20[0-9]{2}-t[0-9]{1,2}-q[0-9]{1,2}$/;
 const HELP_TYPES = new Set(["hint", "approach", "explain", "formulate", "review"]);
@@ -394,7 +393,7 @@ async function handleAssist(request, env, cors) {
 
   const history = normalizeHistory(body.history);
   const learner = evaluationMode
-    ? { id: EVALUATION_USER_ID }
+    ? { id: sessionId }
     : await verifyLearner(request, env, token);
   if (!learner) return jsonResponse({ error: "learner_profile_required" }, 403, cors);
 
