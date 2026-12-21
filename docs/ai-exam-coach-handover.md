@@ -219,6 +219,20 @@ De browserregressietest bevat een goedgekeurde vraag en een pending vraag en con
 
 De scorer controleert nu naast de volledigheid van de benchmark ook of het menselijke reviewformulier ongewijzigd bij de bronresultaten hoort: model-ID, exacte scoringsrubric, vraag-ID, hulpvorm, prompt, leerlinginvoer, modelstatus, modelantwoord, verwachte gedragingen en verboden gedragingen moeten overeenkomen met het oorspronkelijke resultatenbestand. Een handmatig aangepast antwoord of beoordelingscontext kan daardoor niet als onafhankelijke beoordeling van de oorspronkelijke modeluitvoer worden gebruikt. Regressietests controleren gewijzigde modelantwoorden, prompts, verwachtingen en rubric.
 
+### Filter AI-knop tot gepubliceerde, goedgekeurde vragen
+
+De leerlinginterface leest vóór de eerste examendatabase-render `ai-exam-bundles/manifest.json`. Een vraag toont alleen de AI-knop wanneer de vraag-ID in dat manifest expliciet `available: true`, `approved: true` en `reviewStatus: "approved"` heeft. Ontbrekend of ongeldig manifest betekent fail-closed: er verschijnt geen AI-knop. De Worker blijft de autoritatieve controle uitvoeren op bundelstatus, fingerprint, hash en afbeeldingsbronnen. Dit voorkomt dat leerlingen buiten een kleine goedgekeurde pilot een knop zien die vervolgens toch door de Worker wordt geweigerd.
+
+De browserfixture maakt `havo-2021-t1-q03` goedgekeurd en `havo-2021-t1-q05` pending; de test controleert dat alleen de eerste vraag AI-bediening toont. De vraag-ID-validatie in de manifestreader gebruikt het strikte formaat `havo|vwo-YYYY-tN-qNN`; een dubbele backslash in de eerste commit is direct hersteld voordat de nieuwe volledige testuitvoering werd afgevinkt.
+
+Commit:
+- `ac7f5fce31336de0105dda466ecdb0ee60ef2dc1` — manifestfilter voor leerlinginterface, accountwissel/afmelden expliciet opschonen, reviewformulier verankeren aan modelresultaten.
+- `36698588f6e187c2a4134531383fcb804207c3b1` — herstel van de vraag-ID-regex in het manifestfilter.
+
+### Extra integriteitscontrole van het menselijke reviewformulier
+
+Het reviewscript controleert nu dat het reviewformulier exact bij de oorspronkelijke modeluitvoer hoort: dezelfde model-ID, dezelfde beoordelingsdimensies, vraag-ID, hulpvorm, testprompt, synthetische leerlinginvoer, modelstatus, modelantwoord, verwachte gedragingen en verboden gedragingen. Een wijziging in de getoonde antwoordtekst of beoordelingscontext wordt geweigerd. De tests controleren aanpassingen van modelantwoord, prompt, verwachte gedragingen en rubric.
+
 ## CI-status
 
 Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:
@@ -229,7 +243,7 @@ Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f1547
 - De afzonderlijke job `browser-practical` stopte bij de dual-programme rubricering vóór de herbouwde oefenmodulebrowserproef. De fout was: 21 rubriceringsrecords aangetroffen voor 25 volledig gepubliceerde examens. De foutmelding komt uit `tests/exam-programme-rubricering-test.mjs` en niet uit de AI-code.
 - Deze rubriceringseis wordt niet afgezwakt en de controle wordt niet overgeslagen om de AI-PR groen te krijgen. Dit vraagt een afzonderlijke brondata-/rubriceringsreparatie.
 
-De run op de oorspronkelijke implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b` had de onafhankelijke 21/25-rubriceringsfout. De daaropvolgende runs zijn door latere commits geannuleerd. Laatste volledig afgeronde CI op branch-head `bc0db7d5f9815a06e8ba7acd0de0dfa82e8d4ede`: hoofdjob `validate` geslaagd; `practice-browser`, `admin-browser`, `homepage-browser` en `learner-supabase-local` geslaagd; publicatieworkflow geslaagd, inclusief kandidaatbundelbouw en browsercontrole van de gepubliceerde vragen. `browser-practical` faalde uitsluitend op de afzonderlijke rubriceringsdekking: 21 records voor 25 gepubliceerde examens; de herbouw werd vóór datasetbuild afgebroken. `learner-account-browser` stond nog in de Playwright/Chromium-installatiestap en had de nieuwe accountwisselproef nog niet uitgevoerd. De kandidaatbundelartifact van run `50891631091` is `bioscope-ai-exam-bundle-review-candidates` (artifact ID `17477597242`), beschikbaar tot 4 januari 2027 20:28 UTC. De publicatiestap naar `main` is bij het pull-request-event overgeslagen. Controleer deze jobs opnieuw vóór PR #115 als klaar te markeren.
+De run op de oorspronkelijke implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b` had de onafhankelijke 21/25-rubriceringsfout. De daaropvolgende runs zijn door latere commits geannuleerd. Laatste volledig afgeronde CI op branch-head `bc0db7d5f9815a06e8ba7acd0de0dfa82e8d4ede`: hoofdjob `validate` geslaagd; `practice-browser`, `admin-browser`, `homepage-browser`, `learner-account-browser` en `learner-supabase-local` geslaagd. De tweeleerlingproef met een vertraagde AI-response bevestigde dat geschiedenis niet tussen leerlingprofielen wordt gedeeld. Publicatieworkflow geslaagd, inclusief kandidaatbundelbouw en browsercontrole van de gepubliceerde vragen. `browser-practical` faalde uitsluitend op de afzonderlijke rubriceringsdekking: 21 records voor 25 gepubliceerde examens; de herbouw werd vóór datasetbuild afgebroken. De kandidaatbundelartifact van run `50891631091` is `bioscope-ai-exam-bundle-review-candidates` (artifact ID `17477597242`), beschikbaar tot 4 januari 2027 20:28 UTC. De publicatiestap naar `main` is bij het pull-request-event overgeslagen. Op branch-head `36698588f6e187c2a4134531383fcb804207c3b1` faalde de hoofdjob uitsluitend op een statische learner-assertie die de nieuwe expliciete sessiereset bij accountverwijdering nog niet in haar patroon toeliet. De assertion is aangepast om ook deze opruimstap te controleren. De nieuwe volledige CI-run moet de manifestfilter en deze aanpassing nog valideren.
 
 ## Directe vervolgstappen
 

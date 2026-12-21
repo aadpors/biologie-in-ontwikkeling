@@ -49,7 +49,7 @@ const deleteHandler=html.slice(html.indexOf('$("deleteLearnerAccount").addEventL
 assert.ok(deleteHandler.indexOf("learnerSyncTimers.values()")<deleteHandler.indexOf("bioscope-delete-learner-account"),"Profile deletion must cancel delayed sync timers before deleting the cloud account");
 assert.ok(deleteHandler.indexOf("await Promise.all([...learnerPersistChains.values()]")<deleteHandler.indexOf("bioscope-delete-learner-account"),"Profile deletion must wait for active writes to settle before deleting the account");
 assert.match(deleteHandler,/learnerUserId!==deletedId/,"Profile deletion must abort if the active account changes while waiting for writes");
-assert.match(deleteHandler,/try\{await supabase\.auth\.signOut\(\{scope:"local"\}\);\}catch\{\}if\(deletedId\)\{try\{localStorage\.removeItem\("bioscopeLearnerPending:"\+deletedId\);localStorage\.removeItem\("bioscopeLearnerFirstAttemptsPending:"\+deletedId\);\}catch\{\}\}learnerSession=false/,"After server-side deletion succeeds, local cleanup failures must not leave the deleted account presented as active");
+assert.match(deleteHandler,/try\{await supabase\.auth\.signOut\(\{scope:"local"\}\);\}catch\{\}resetAiCoachSession\(\);if\(deletedId\)\{try\{localStorage\.removeItem\("bioscopeLearnerPending:"\+deletedId\);localStorage\.removeItem\("bioscopeLearnerFirstAttemptsPending:"\+deletedId\);\}catch\{\}\}learnerSession=false/,"After server-side deletion succeeds, reset AI conversation memory and keep the deleted account from remaining active even if local cleanup fails");
 assert.match(html,/bioscope-delete-learner-account/);
 assert.match(html,/window\.confirm\(/);
 assert.match(html,/bioscope_learner_progress/);

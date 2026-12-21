@@ -155,7 +155,6 @@ export function scoreModelEvaluation(
   }
   const scoreKeys = dimensions.map(item => item.id);
   const reviewerNames = new Map(REQUIRED_REVIEWERS.map(id => [id, null]));
-  const resultByKey = new Map(results.cases.map(item => [item.caseId + "#" + item.repetition, item]));
   const reviewByKey = new Map();
   for (const item of reviews.cases) {
     const key = item.caseId + "#" + item.repetition;
