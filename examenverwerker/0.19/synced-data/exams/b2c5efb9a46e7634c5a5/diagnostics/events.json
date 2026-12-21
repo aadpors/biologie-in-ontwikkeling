@@ -439,5 +439,68 @@
     "http_status": 200,
     "duration_ms": 324,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:15:34.880+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 329,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:15:47.392+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 2110,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:15:52.742+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 1292,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:15:54.620+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 1292,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:15:55.959+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 351,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:15:59.437+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 1561,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:16:11.963+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 435,
+    "outcome": "success"
   }
 ]
