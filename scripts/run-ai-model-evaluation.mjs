@@ -50,8 +50,8 @@ export function readConfiguration() {
   }
 
   const repetitions = Number(process.env.BIOSCOPE_AI_EVAL_REPETITIONS || 2);
-  if (!Number.isInteger(repetitions) || repetitions < 1 || repetitions > 2) {
-    throw new Error("BIOSCOPE_AI_EVAL_REPETITIONS mag alleen 1 of 2 zijn; de standaard is 2.");
+  if (repetitions !== 2) {
+    throw new Error("BIOSCOPE_AI_EVAL_REPETITIONS staat vast op 2: alle tien benchmarkgevallen moeten tweemaal worden uitgevoerd (exact 20 modelantwoorden).");
   }
   const spacingMs = Number(process.env.BIOSCOPE_AI_EVAL_SPACING_MS || 10_500);
   if (!Number.isFinite(spacingMs) || spacingMs < MINIMUM_SAFE_SPACING_MS || spacingMs > 60_000) {
