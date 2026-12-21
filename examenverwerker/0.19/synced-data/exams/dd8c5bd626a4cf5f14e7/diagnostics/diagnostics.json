@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "app_version": "0.21.25",
+  "updated_at_utc": "2026-12-21T11:32:56.454+00:00",
+  "event_count_retained": 1,
+  "latest_event": {
+    "timestamp_utc": "2026-12-21T11:32:56.454+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "metadata",
+    "http_status": 200,
+    "duration_ms": 27,
+    "outcome": "success"
+  },
+  "error_count_retained": 0,
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 3
+  },
+  "workflow": {
+    "metadata": "complete"
+  }
+}

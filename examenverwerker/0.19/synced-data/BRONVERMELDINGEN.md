@@ -8,6 +8,7 @@ Per examen staat een afzonderlijk bestand BRONVERMELDING.md. Het centrale regist
 - 436031b0d5fff7fee7e3 — VW-1018-a-22-1
 - b8ef3f627c0d6e3f89a2 — VW-1018-a-22-2
 - 6adaf2182fe55f7c55d6 — HA-1018-a-21-2
+- dd8c5bd626a4cf5f14e7 — HA-1018-a-21-3
 - b2c5efb9a46e7634c5a5 — HA-1018-a-22-1
 - 83ca6b184b0624a7d62b — HA-1018-a-22-2
 - b39d2ee16167688dc068 — HA-1018-a-22-3
