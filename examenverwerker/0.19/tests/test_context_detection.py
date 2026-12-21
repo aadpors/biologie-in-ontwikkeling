@@ -371,6 +371,38 @@ class ContextDetectionTests(unittest.TestCase):
         self.assertEqual(by_id["context-continuation"]["question_numbers"], [2])
         self.assertEqual(by_id["context-anchor"]["context_group_question_numbers"], [1, 2])
 
+    def test_question_fragment_is_clipped_at_source_page_boundary(self):
+        from PIL import Image, ImageDraw
+        from examenverwerker.question_fragments import normalise_stitched_selections
+
+        with tempfile.TemporaryDirectory() as tmp:
+            image_path = Path(tmp) / "stitched.png"
+            image = Image.new("RGB", (100, 200), "white")
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((10, 10, 90, 99), fill="black")
+            draw.rectangle((10, 120, 90, 180), fill="black")
+            image.save(image_path)
+            image.close()
+
+            selections = [
+                {"id": "q1", "type": "vraag", "top": 10, "bottom": 125,
+                 "question_numbers": [1], "page_number": 1,
+                 "page_top": 0, "page_bottom": 100},
+                {"id": "q2", "type": "vraag", "top": 120, "bottom": 190,
+                 "question_numbers": [2], "page_number": 2,
+                 "page_top": 100, "page_bottom": 200},
+            ]
+            result = normalise_stitched_selections(
+                selections,
+                [[0, 9], [100, 119], [181, 199]],
+                image_path,
+                image_height=200,
+                context_candidates_only=True,
+            )
+            first = next(item for item in result if item["id"] == "q1")
+            self.assertLessEqual(first["bottom"], 100)
+            self.assertEqual(first["page_number"], 1)
+
     def test_framed_region_is_always_recognised_as_context(self):
         from examenverwerker.question_fragments import _looks_like_context_region
 
