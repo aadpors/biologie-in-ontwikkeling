@@ -6,7 +6,7 @@ Laatst bijgewerkt: 21 december 2026
 
 De examenoefenmodule blijft de op `main` gepubliceerde runtime gebruiken. De Examenverwerker-code wordt op dit moment verder ontwikkeld op een afzonderlijke branch; de nieuwste stap-16-wijziging is nog niet naar `main` gemerged en is dus nog geen reguliere productie-update.
 
-- Huidige code-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`, head `602b0da1e785708cbc36c542c8043da0cd7ae49a`.
+- Huidige code-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`, head `7ff4c7ab9733d5447e5206819eb32485de1a08f8` (handovercommit; de codewijziging voor stap 16 is mergecommit `602b0da1e785708cbc36c542c8043da0cd7ae49a`).
 - PR [#116](https://github.com/aadpors/biologie-in-ontwikkeling/pull/116) is op 21 december 2026 samengevoegd in die branch. De wijziging herstelt uitsluitend de oorspronkelijke vraag-voor-vraaginterface van stap 16 en brengt de applicatieversie op **0.21.28**.
 - PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) staat nog open en heeft `main` als doelbranch. De wijzigingen in `bouw/examenverwerker-0.21-erratum-score`, inclusief 0.21.28, zijn daarom nog niet in `main` opgenomen.
 - De Examenverwerker-workflowrun [#50819352476](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50819352476) is volledig geslaagd. Zowel de Python-/JavaScript-/examendiagnose als de Windows-startcontrole en portable pakketbouw zijn geslaagd.
@@ -428,7 +428,7 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 ### 21 december 2026 — Examenverwerker 0.21.28: oorspronkelijke UI van stap 16 hersteld
 
 - De oorspronkelijke interface uit de meegeleverde Examenverwerker 0.21.2 is teruggebracht voor **alleen stap 16: de integrale eindcontrole**. De controle toont weer één vraag tegelijk.
-- Het vraagnummerraster toont de status per vraag. De docent kan navigeren met Vorige/Volgende of rechtstreeks via een vraagnummmer. De voortgangsteller en de afzonderlijke acties **Voortgang opslaan** en **Eindcontrole afronden** zijn hersteld.
+- Het vraagnummerraster toont de status per vraag. De docent kan navigeren met Vorige/Volgende of rechtstreeks via het vraagnummerraster. De voortgangsteller en de afzonderlijke acties **Voortgang opslaan** en **Eindcontrole afronden** zijn hersteld.
 - Per vraag staan context, opgave, uitwerkbijlage, volledig correctievoorschrift, CV-aanvulling, antwoordopties en antwoord/beoordelingscriteria bij elkaar. De eindcontrole-API levert daarvoor opnieuw het opgeslagen veld `answer_text`.
 - Scoreverschillen vragen om een toelichting. Een ontbrekende scorevergelijking of niet-geverifieerde score blokkeert afronden. De bestaande herstelacties zijn per vraag beschikbaar.
 - De voortgang wordt tussentijds opgeslagen; ook bij het verlaten of verbergen van de pagina wordt een openstaande opslagpoging uitgevoerd. Een al afgeronde eindcontrole blijft alleen-lezen.
