@@ -12,6 +12,7 @@ import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
 import { resolveClosedAnswerGrading } from "./exam-closed-answer-utils.mjs";
+import { groupContextFragments } from "./lib/context-groups.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -412,43 +413,7 @@ for (const exam of sourceExams) {
   });
   contextFragmentCount += fragments.filter(fragment => fragment.questionNumbers.length > 0).length;
 
-  // Nieuwere Examenverwerker-publicaties leveren expliciete groeps-ID's.
-  // Gebruik die als gezaghebbend; oudere exports houden de historische
-  // overlapgroepering zodat bestaande oefensets ongewijzigd blijven werken.
-  const components = new Map();
-  const hasExplicitContextGroups = fragments.some(fragment => fragment.contextGroupId);
-  if (hasExplicitContextGroups) {
-    fragments.forEach((fragment, index) => {
-      const key = fragment.contextGroupId || "legacy-context-" + index;
-      if (!components.has(key)) components.set(key, []);
-      components.get(key).push(fragment);
-    });
-  } else {
-    const parent = fragments.map((_, index) => index);
-    for (let left = 0; left < fragments.length; left++) {
-      for (let right = left + 1; right < fragments.length; right++) {
-        const questionSet = new Set(fragments[left].questionNumbers);
-        if (fragments[right].questionNumbers.some(number => questionSet.has(number))) {
-          join(parent, left, right);
-        }
-      }
-    }
-    fragments.forEach((fragment, index) => {
-      const key = "legacy-context-" + root(parent, index);
-      if (!components.has(key)) components.set(key, []);
-      components.get(key).push(fragment);
-    });
-  }
-  const groupedFragments = [...components.values()].map((items, originalIndex) => ({
-    originalIndex,
-    fragments: items.sort((a, b) => a.order - b.order),
-    questionNumbers: [...new Set(items.flatMap(item =>
-      item.contextGroupQuestionNumbers?.length
-        ? item.contextGroupQuestionNumbers
-        : item.questionNumbers
-    ))].sort((a, b) => a - b)
-  })).filter(group => group.questionNumbers.length > 0)
-    .sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
+  const groupedFragments = groupContextFragments(fragments);
 
   const officialContextTitles = contextTitles[examId];
   if (officialContextTitles) {
