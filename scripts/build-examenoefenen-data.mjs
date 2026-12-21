@@ -404,6 +404,7 @@ for (const exam of sourceExams) {
         selection.context_group_question_numbers || selection.question_numbers,
         excludedQuestionNumbers
       ).sort((a, b) => a - b),
+      pageAnchorQuestionNumber: selection.page_anchor_question_number ?? null,
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
       bottom: selection.bottom ?? null,
