@@ -285,7 +285,7 @@ async function loadAiCoachAvailability(){
   const manifest=await response.json();
   if(manifest?.schemaVersion!==1||!manifest.questions||typeof manifest.questions!=="object"||Array.isArray(manifest.questions))return;
   for(const [questionId,record] of Object.entries(manifest.questions)){
-   if(!/^(havo|vwo)-20\\d{2}-t[1-3]-q\\d{1,2}$/.test(questionId))continue;
+   if(!/^(havo|vwo)-20\d{2}-t[1-3]-q\d{1,2}$/.test(questionId))continue;
    if(record?.available===true&&record?.approved===true&&record?.reviewStatus==="approved")aiCoachAvailableQuestionIds.add(questionId);
   }
  }catch{
