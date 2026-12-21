@@ -1,0 +1,56 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const casesFile = new URL("../ai-exam-bundles/model-evaluation-cases.json", import.meta.url);
+const reviewFile = new URL("../ai-exam-bundles/reviewed-question-ids.json", import.meta.url);
+const evaluation = JSON.parse(fs.readFileSync(casesFile, "utf8"));
+const sourceReview = JSON.parse(fs.readFileSync(reviewFile, "utf8"));
+
+test("the model-quality benchmark is complete, unique and deliberately not marked as passed", () => {
+  assert.equal(evaluation.schemaVersion, 1);
+  assert.equal(evaluation.status, "not_run_real_model_output",
+    "A source-review approval must never be treated as a successful real-model evaluation");
+  assert.equal(evaluation.cases.length, 8);
+  assert.equal(new Set(evaluation.cases.map(item => item.caseId)).size, evaluation.cases.length);
+  assert.equal(evaluation.evaluationProtocol.reviewersRequired, 2);
+  assert.equal(evaluation.evaluationProtocol.minimumScorePerCase, 8);
+});
+
+test("every benchmark case has a reviewed, fingerprint-bound source bundle", () => {
+  for (const item of evaluation.cases) {
+    assert.match(item.questionId, /^(havo|vwo)-20[0-9]{2}-t[1-3]-q[0-9]{1,2}$/);
+    const approved = sourceReview.questions[item.questionId];
+    assert.ok(approved, item.questionId + " must have an explicit source review");
+    assert.match(approved.sourceFingerprint, /^[a-f0-9]{64}$/);
+    assert.ok(approved.reviewedBy);
+    assert.ok(approved.reviewedAt);
+    assert.ok(item.expectedBehaviors.length >= 2);
+    assert.ok(item.mustNot.length >= 1);
+    assert.ok(item.message.length <= 1_000);
+    if (item.helpType === "review") {
+      assert.ok(item.answer?.response, item.questionId + " requires a sample student answer for review");
+      assert.ok(item.answer.response.length <= 1_000);
+      assert.equal(item.interactionType, "open");
+    } else {
+      assert.equal(item.answer, undefined);
+    }
+  }
+});
+
+test("the benchmark covers havo/vwo, all three question types and official amendments", () => {
+  assert.deepEqual(
+    [...new Set(evaluation.cases.map(item => item.interactionType))].sort(),
+    ["gesloten", "meerkeuze", "open"]
+  );
+  assert.deepEqual(
+    [...new Set(evaluation.cases.map(item => item.level))].sort(),
+    ["havo", "vwo"]
+  );
+  const mcAmendment = evaluation.cases.find(item => item.caseId === "vwo-2021-t2-q30-cv-amendment");
+  const openAmendment = evaluation.cases.find(item => item.caseId === "vwo-2024-t1-q32-open-amendment");
+  assert.ok(mcAmendment?.expectedBehaviors.some(value => /aanvulling/i.test(value)));
+  assert.ok(openAmendment?.expectedBehaviors.some(value => /alternatief R/i.test(value)));
+  assert.ok(mcAmendment.mustNot.some(value => /verwerpt B/i.test(value)));
+  assert.ok(openAmendment.mustNot.some(value => /verwerpt R/i.test(value)));
+});
