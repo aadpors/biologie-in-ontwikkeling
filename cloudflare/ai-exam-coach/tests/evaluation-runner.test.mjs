@@ -219,7 +219,7 @@ test("the model benchmark requires a separately pinned Cloudflare account subdom
   const missingPin = { ...valid };
   delete missingPin.BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN;
   withEnvironment(missingPin, () => {
-    assert.throws(() => readConfiguration(), /vast Cloudflare workers.dev-accountsubdomein/i);
+    assert.throws(() => readConfiguration(), /vaste Cloudflare workers\.dev-accountsubdomein/i);
   });
 
   withEnvironment({

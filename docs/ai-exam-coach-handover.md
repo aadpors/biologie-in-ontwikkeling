@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:36 CET
+Laatst bijgewerkt: 21 december 2026, na 23:41 CET
 
 ## Doel en uitgangspunten
 
@@ -669,3 +669,10 @@ Overige resultaten van run `50915802763`:
 - Publicatierun `50915802786` heeft de dataset/sitevalidatie, bouw van kandidaat-bronbundels en Chromium-controle van gepubliceerde vragen/contextgroepen voltooid. De rubricerings-/datasetbouwstappen en publicatie naar `main` zijn bij dit PR-event overgeslagen; er is niets naar `main` gepubliceerd.
 
 De nieuwe regexcorrectie moet nog door de volledige CI worden bevestigd. De bestaande 21/25-rubriceringsblokkade blijft een afzonderlijke gate en wordt niet versoepeld. Er zijn nog steeds nul definitieve menselijke bron-goedkeuringen, geen echte modelaanroepen, geen deployment en geen productiemigratie.
+
+
+### Tweede CI-controle en laatste testassertie — 21 december 2026
+
+Validatierun `50916778559` op commit `9f36c21d5427861b14b1c12fa8bd69aeff736451` bevestigde de regexcorrectie: **57 van de 58 Cloudflare-Worker-tests slaagden**. De enige resterende fout zat niet in de hostcontrole, maar in de verwachte tekst van de test voor een ontbrekende accountpin. De code meldt correct `het vaste Cloudflare workers.dev-accountsubdomein`; de test zocht naar `vast` zonder de verbuigings-e. De testassertie is aangepast om de exacte formulering te controleren.
+
+De runnertests en Worker-tests moeten na deze uitsluitend testgerichte correctie opnieuw volledig slagen. Geen modelbenchmark is gestart, de geheime runnersleutel is niet verzonden en er was geen modelverbruik. De eerdere browser- en integratiejobs van deze run waren nog niet allemaal afgerond bij het vastleggen van deze update; resultaten worden alleen als geslaagd vermeld wanneer GitHub Actions dat bevestigt.
