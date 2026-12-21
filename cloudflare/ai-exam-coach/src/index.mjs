@@ -407,7 +407,7 @@ async function handleAssist(request, env, cors) {
     bundleCharacters: sourceDescription.length,
     studentCharacters: message.length + answer.length,
     historyCharacters: history.reduce((total, item) => total + item.content.length, 0),
-    imageCount: loaded.images.length,
+    imageCount: loaded.imageParts.length,
     maximumOutputTokens: 300
   });
 
@@ -439,13 +439,6 @@ async function handleAssist(request, env, cors) {
     }, 429, { ...cors, "Retry-After": String(Math.max(1, retryAfterSeconds)) });
   }
 
-  const modelContent = [
-    { type: "text", text: userText },
-    ...loaded.images.map(image => ({
-      type: "image_url",
-      image_url: { url: image.dataUrl }
-    }))
-  ];
   const modelMessages = [
     { role: "system", content: SYSTEM_INSTRUCTION },
     ...history,
