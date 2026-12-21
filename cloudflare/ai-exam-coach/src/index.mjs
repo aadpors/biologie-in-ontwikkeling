@@ -62,6 +62,40 @@ function readBearerToken(request) {
   return match?.[1] || null;
 }
 
+async function readRequestBodyWithinLimit(request, maximumBytes) {
+  const reader = request.body?.getReader();
+  if (!reader) return { text: "", tooLarge: false };
+
+  const chunks = [];
+  let totalBytes = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      totalBytes += value.byteLength;
+      if (totalBytes > maximumBytes) {
+        try { await reader.cancel(); } catch {}
+        return { text: "", tooLarge: true };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try { reader.releaseLock(); } catch {}
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return {
+    text: new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+    tooLarge: false
+  };
+}
+
 function hasPotentialPersonalData(value) {
   if (!value) return false;
   const checks = [
@@ -353,11 +387,9 @@ async function handleAssist(request, env, cors) {
 
   let body;
   try {
-    const rawBody = await request.text();
-    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) {
-      return jsonResponse({ error: "request_too_large" }, 413, cors);
-    }
-    body = JSON.parse(rawBody);
+    const boundedBody = await readRequestBodyWithinLimit(request, MAX_REQUEST_BYTES);
+    if (boundedBody.tooLarge) return jsonResponse({ error: "request_too_large" }, 413, cors);
+    body = JSON.parse(boundedBody.text);
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       throw new Error("request_body_must_be_an_object");
     }

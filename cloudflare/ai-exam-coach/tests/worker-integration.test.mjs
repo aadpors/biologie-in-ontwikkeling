@@ -282,6 +282,33 @@ test("an evaluation-only Worker refuses a non-isolated origin configuration", as
   assert.equal(fixture.calls.markerCalls, 0);
 });
 
+test("oversized request bodies are rejected while streaming even without Content-Length", async () => {
+  const fixture = createFixture();
+  const request = new Request("https://bioscope-ai.example/v1/assist", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+      Origin: origin
+    },
+    body: JSON.stringify({ questionId, helpType: "hint", sessionId, message: "x" }) + " ".repeat(20_000)
+  });
+  assert.equal(request.headers.get("Content-Length"), null,
+    "The test must exercise streaming enforcement rather than the declared-length shortcut.");
+
+  const response = await worker.fetch(request, fixture.env);
+  assert.equal(response.status, 413);
+  assert.equal((await response.json()).error, "request_too_large");
+  assert.equal(fixture.calls.supabaseReadCalls, 0,
+    "Oversized bodies must be rejected before learner authentication.");
+  assert.equal(fixture.calls.limiterCalls, 0,
+    "Oversized bodies must not reserve AI usage.");
+  assert.equal(fixture.calls.modelCalls, 0,
+    "Oversized bodies must not call the model.");
+  assert.equal(fixture.calls.markerCalls, 0,
+    "Oversized bodies must not record AI assistance.");
+});
+
 test("a successful question-specific AI response uses approved source images and records the marker before returning", async () => {
   const fixture = createFixture();
   const body = { questionId, helpType: "hint", sessionId, message: "Hoe begin ik aan deze vraag?" };

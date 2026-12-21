@@ -327,3 +327,16 @@ GitHub Actions-run `50897160955` (Validate website, run 4968) op `9235271d00571d
 - Op het moment van vastleggen liepen `browser-practical` en `learner-supabase-local` nog. De aparte examenrubricering blijft een aparte controle; de 21/25-dekking wordt niet afgezwakt.
 
 De nieuwe privacytekst en assertions moeten opnieuw door de CI-run op de nieuwe branch-head worden gevalideerd.
+
+### Begrenzing van inkomende request-body tijdens uitlezen — 21 december 2026
+
+Bij de beveiligingsreview bleek dat de Worker weliswaar na het inlezen op 16 kB controleerde, maar bij een verzoek zonder `Content-Length` eerst de volledige body met `request.text()` in geheugen nam. De limiet was dus inhoudelijk aanwezig, maar beschermde niet tegen onnodig grote body-inleesacties.
+
+Aangepast op de featurebranch:
+- De Worker leest request-body nu incrementeel via een stream-reader.
+- Zodra de cumulatieve body groter wordt dan 16 kB wordt de stream geannuleerd en direct HTTP 413 teruggegeven.
+- De bestaande snelle controle op een opgegeven `Content-Length` blijft behouden.
+- UTF-8 wordt na het volledig lezen strikt gedecodeerd; ongeldige JSON/UTF-8 blijft een afwijzing.
+- Een integratietest gebruikt bewust geen `Content-Length` en controleert dat een oversized request vóór authenticatie, limiter, modelaanroep en AI-marker wordt geweigerd.
+
+Deze wijziging raakt uitsluitend requestafhandeling in de Worker en de bijbehorende test; geen productieconfiguratie, database of examenbrondata.
