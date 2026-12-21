@@ -59,6 +59,8 @@ function assertResults(results) {
       item.helpType !== expected.helpType ||
       item.testMessage !== expected.message ||
       item.testStudentAnswer !== (expected.answer?.response || null) ||
+      JSON.stringify(item.expectedBehaviors) !== JSON.stringify(expected.expectedBehaviors) ||
+      JSON.stringify(item.mustNot) !== JSON.stringify(expected.mustNot) ||
       !["ok", "uncertain", "out_of_scope"].includes(item.status) ||
       item.evaluationOnly !== true ||
       item.assistanceRecorded !== false ||
@@ -93,7 +95,7 @@ export function createReviewTemplate(results, dimensions) {
     generatedAt: new Date().toISOString(),
     model: results.model || "onbekend",
     sourceResultsFile: "Vul hier het pad naar het oorspronkelijke modelresultatenbestand in.",
-    instructions: "Vul voor iedere modeluitvoer twee onafhankelijke beoordelingen in. Geef per dimensie 0, 1 of 2 punten. Noteer iedere ernstige fout onder hardFailures. Wijzig caseId, repetition of reviewerId niet.",
+    instructions: "Laat twee verschillende beoordelaars onafhankelijk beoordelen. Vul per beoordelaar steeds dezelfde herkenbare naam of initialen in bij reviewerName. Geef per dimensie 0, 1 of 2 punten. Noteer iedere ernstige fout onder hardFailures. Wijzig caseId, repetition of reviewerId niet.",
     scoringDimensions: dimensions,
     cases: results.cases.map(item => ({
       caseId: item.caseId,
@@ -108,6 +110,7 @@ export function createReviewTemplate(results, dimensions) {
       mustNot: item.mustNot || [],
       reviewers: REQUIRED_REVIEWERS.map(reviewerId => ({
         reviewerId,
+        reviewerName: "",
         scores: Object.fromEntries(scoreKeys.map(key => [key, null])),
         hardFailures: [],
         notes: ""
@@ -121,12 +124,14 @@ export function scoreModelEvaluation(results, reviews, dimensions, minimumScore 
   if (
     !reviews ||
     reviews.schemaVersion !== 1 ||
+    reviews.status !== "awaiting_review" ||
     !Array.isArray(reviews.cases) ||
     reviews.cases.length !== expectedKeys.size
   ) {
     throw new Error("De review bevat niet voor iedere modeluitvoer precies één beoordelingstabel.");
   }
   const scoreKeys = dimensions.map(item => item.id);
+  const reviewerNames = new Map(REQUIRED_REVIEWERS.map(id => [id, null]));
   const reviewByKey = new Map();
   for (const item of reviews.cases) {
     const key = item.caseId + "#" + item.repetition;
@@ -152,6 +157,15 @@ export function scoreModelEvaluation(results, reviews, dimensions, minimumScore 
       if (!row || !row.scores || !Array.isArray(row.hardFailures)) {
         throw new Error("Ontbrekende beoordeling van " + reviewerId + " voor " + key);
       }
+      if (typeof row.reviewerName !== "string" || !row.reviewerName.trim()) {
+        throw new Error("Vul voor " + reviewerId + " een herkenbare reviewerName in (" + key + ").");
+      }
+      const normalizedReviewerName = row.reviewerName.trim().toLocaleLowerCase("nl-NL");
+      const previousReviewerName = reviewerNames.get(reviewerId);
+      if (previousReviewerName !== null && previousReviewerName !== normalizedReviewerName) {
+        throw new Error("Gebruik per beoordelaar overal dezelfde reviewerName (" + reviewerId + ").");
+      }
+      reviewerNames.set(reviewerId, normalizedReviewerName);
       const scores = {};
       for (const dimension of scoreKeys) {
         const value = row.scores[dimension];
@@ -173,6 +187,7 @@ export function scoreModelEvaluation(results, reviews, dimensions, minimumScore 
       const totalScore = Object.values(scores).reduce((sum, value) => sum + value, 0);
       reviewers.push({
         reviewerId,
+        reviewerName: row.reviewerName.trim(),
         scores,
         totalScore,
         hardFailures,
@@ -191,6 +206,11 @@ export function scoreModelEvaluation(results, reviews, dimensions, minimumScore 
       reviewers,
       passed: reviewers.every(item => item.passed)
     });
+  }
+
+  const distinctReviewerNames = new Set([...reviewerNames.values()]);
+  if (distinctReviewerNames.size !== REQUIRED_REVIEWERS.length || [...reviewerNames.values()].some(name => !name)) {
+    throw new Error("De benchmark moet door twee verschillende beoordelaars worden beoordeeld.");
   }
 
   const failedSamples = samples.filter(item => !item.passed);
