@@ -21808,15 +21808,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/diagnostics/diagnostics.json",
-      "sha256": "a3c735be60133a85d45683719169cdec8283e81dcfc80b9a379f52830456b372",
-      "source_sha256": "0a605b0b1202daa1ea3a0694a16ee18694bee9a063fb7722faf4067bc0f6ccfc",
+      "sha256": "8c960b5ca903246dbf21118c71ed7aaeaeaea677e6b9a67c1634cb59547435d6",
+      "source_sha256": "ab7dbfdde045ac6b9e82b1b51b32b67d6e422e9f91e45a156960947a0049be51",
       "size_bytes": 593
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/diagnostics/events.json",
-      "sha256": "7ff74bc9ad770054e6b3ea424ae0cd846dbf466ec3cb2c637f9338c85d24d7f1",
-      "source_sha256": "4e0b86f1fbc9a3d4b7b28d0ee3aeb04ca5faeb0789e99c84bd87be51f12fb991",
-      "size_bytes": 20613
+      "sha256": "b10543c2a1b4f93b48bd1ce6169f59829f441fffe2bab96febf08fa9284019da",
+      "source_sha256": "211d779aa4614d045920c6893d6662df70c51ec9770c755d69a9cb1f24cb15de",
+      "size_bytes": 20835
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
