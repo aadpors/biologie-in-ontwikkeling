@@ -113,12 +113,20 @@ function toBase64(bytes) {
   return btoa(binary);
 }
 
-async function fetchGithubResource(relativePath, maxBytes, expectedSha256, contentTypePrefix) {
-  const url = GITHUB_RAW_ROOT + "/main/ai-exam-bundles/" + relativePath;
-  const response = await fetch(url, { cf: { cacheTtl: 3_600, cacheEverything: true } });
+async function fetchGithubResource(url, maxBytes, expectedSha256, expectedContentType) {
+  let parsed;
+  try { parsed = new URL(url); } catch { throw new Error("bundle_resource_url_invalid"); }
+  if (
+    parsed.protocol !== "https:" ||
+    parsed.hostname !== "raw.githubusercontent.com" ||
+    parsed.username || parsed.password ||
+    parsed.pathname.includes("..") ||
+    !parsed.pathname.startsWith("/aadpors/biologie-in-ontwikkeling/")
+  ) throw new Error("bundle_resource_host_invalid");
+  const response = await fetch(parsed.toString(), { cf: { cacheTtl: 3_600, cacheEverything: true } });
   if (!response.ok) throw new Error("bundle_resource_unavailable");
-  const contentType = response.headers.get("Content-Type") || "";
-  if (contentTypePrefix && !contentType.toLowerCase().startsWith(contentTypePrefix)) {
+  const contentType = (response.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+  if (expectedContentType && contentType !== expectedContentType.toLowerCase()) {
     throw new Error("bundle_resource_type_invalid");
   }
   const bytes = new Uint8Array(await response.arrayBuffer());
@@ -130,31 +138,53 @@ async function fetchGithubResource(relativePath, maxBytes, expectedSha256, conte
 }
 
 async function loadQuestionBundle(questionId) {
-  const manifestBytes = await fetchGithubResource("manifest.json", 1_000_000, null, "application/json");
+  const manifestUrl = GITHUB_RAW_ROOT + "/main/ai-exam-bundles/manifest.json";
+  const manifestBytes = await fetchGithubResource(manifestUrl, 1_000_000, null, "application/json");
   const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
   if (manifest.schemaVersion !== 1 || !manifest.questions || typeof manifest.questions !== "object") {
     throw new Error("bundle_manifest_invalid");
   }
   const entry = manifest.questions[questionId];
   if (!entry || entry.available !== true) return null;
-  if (!safePath(entry.bundlePath, "questions/") || !safePath(entry.imagePath, "assets/")) {
-    throw new Error("bundle_path_invalid");
-  }
+  if (!safePath(entry.bundlePath, "questions/")) throw new Error("bundle_path_invalid");
 
-  const bundleBytes = await fetchGithubResource(entry.bundlePath, MAX_BUNDLE_BYTES, entry.bundleSha256, "application/json");
+  const bundleUrl = GITHUB_RAW_ROOT + "/main/ai-exam-bundles/" + entry.bundlePath;
+  const bundleBytes = await fetchGithubResource(bundleUrl, MAX_BUNDLE_BYTES, entry.bundleSha256, "application/json");
   const bundle = JSON.parse(new TextDecoder().decode(bundleBytes));
-  if (bundle.schemaVersion !== 1 || bundle.questionId !== questionId || bundle.bundleVersion !== manifest.bundleVersion || bundle.complete !== true) {
-    throw new Error("bundle_version_mismatch");
+  if (
+    bundle.schemaVersion !== 1 ||
+    bundle.questionId !== questionId ||
+    bundle.bundleVersion !== manifest.bundleVersion ||
+    bundle.complete !== true ||
+    bundle.review?.status !== "approved" ||
+    !Array.isArray(bundle.images) ||
+    bundle.images.length < 2 ||
+    bundle.images.length > MAX_BUNDLE_IMAGES
+  ) throw new Error("bundle_version_mismatch");
+
+  let totalImageBytes = 0;
+  const images = [];
+  for (const image of bundle.images) {
+    if (
+      !image ||
+      typeof image.url !== "string" ||
+      !/^image\/(?:png|jpeg)$/.test(image.contentType || "") ||
+      !/^[a-f0-9]{64}$/.test(image.sha256 || "") ||
+      typeof image.kind !== "string"
+    ) throw new Error("bundle_image_metadata_invalid");
+    const bytes = await fetchGithubResource(image.url, MAX_IMAGE_BYTES, image.sha256, image.contentType);
+    totalImageBytes += bytes.byteLength;
+    if (totalImageBytes > MAX_TOTAL_IMAGE_BYTES) throw new Error("bundle_image_total_size_invalid");
+    images.push({
+      kind: image.kind,
+      alt: typeof image.alt === "string" ? image.alt.slice(0, 180) : "Examenfragment",
+      contentType: image.contentType,
+      dataUrl: "data:" + image.contentType + ";base64," + toBase64(bytes)
+    });
   }
 
-  const imageBytes = await fetchGithubResource(entry.imagePath, MAX_IMAGE_BYTES, entry.imageSha256, "image/jpeg");
-  return {
-    manifest,
-    bundle,
-    imageDataUrl: "data:image/jpeg;base64," + toBase64(imageBytes)
-  };
+  return { manifest, bundle, images };
 }
-
 function buildSourceDescription(bundle) {
   const exam = bundle.exam || {};
   const context = bundle.context || {};
@@ -177,6 +207,7 @@ function buildSourceDescription(bundle) {
     "Officieel correctievoorschrift en beoordelingsinformatie:",
     official.answerText || "Geen volledige antwoordtekst beschikbaar.",
     "Correcte meerkeuzeoptie(s): " + (Array.isArray(official.correctAnswerLetters) ? official.correctAnswerLetters.join(", ") : "Niet van toepassing of onbekend"),
+    "Vraagopties: " + (Array.isArray(question.options) ? question.options.map(option => (option.letter || "") + " " + (option.text || "")).join(" | ") : "Niet beschikbaar"),
     "Gesloten antwoordvorm: " + (official.closedAnswerForm || "Niet van toepassing"),
     "Correcte gesloten antwoorden: " + (Array.isArray(official.closedAnswerCorrectOptions) ? official.closedAnswerCorrectOptions.join(" / ") : "Niet van toepassing"),
     "Scoreverdeling gesloten antwoord: " + (Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap.join(", ") : "Niet van toepassing"),
@@ -349,7 +380,8 @@ async function handleAssist(request, env, cors) {
       session_limit: "Je hebt het maximumaantal AI-antwoorden in deze sessie bereikt.",
       question_limit: "Je hebt vandaag het maximumaantal AI-antwoorden voor deze vraag bereikt.",
       global_minute_limit: "De AI is druk. Probeer het over enkele ogenblikken opnieuw.",
-      daily_budget: "Het dagelijkse gratis AI-budget is bereikt. AI-hulp is morgen weer beschikbaar."
+      daily_budget: "Het dagelijkse gratis AI-budget is bereikt. AI-hulp is morgen weer beschikbaar.",
+      daily_user_limit: "Je hebt vandaag het maximale aantal AI-hulpvragen bereikt."
     };
     return jsonResponse({
       error: "ai_limit_reached",
@@ -359,20 +391,26 @@ async function handleAssist(request, env, cors) {
     }, 429, { ...cors, "Retry-After": String(Math.max(1, retryAfterSeconds)) });
   }
 
+  const modelContent = [
+    { type: "text", text: userText },
+    ...loaded.images.map(image => ({
+      type: "image_url",
+      image_url: { url: image.dataUrl }
+    }))
+  ];
   const modelMessages = [
     { role: "system", content: SYSTEM_INSTRUCTION },
     ...history,
-    { role: "user", content: userText }
+    { role: "user", content: modelContent }
   ];
 
   let modelResult;
   try {
     modelResult = await env.AI.run(env.MODEL_ID || MODEL_FALLBACK, {
       messages: modelMessages,
-      image: loaded.imageDataUrl,
-      max_tokens: 300,
+      max_completion_tokens: 300,
       temperature: 0.15,
-      response_format: { type: "json_object" }
+      chat_template_kwargs: { enable_thinking: false }
     });
   } catch {
     return jsonResponse({
