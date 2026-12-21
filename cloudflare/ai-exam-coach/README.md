@@ -26,7 +26,7 @@ The Worker uses a SQLite-backed Durable Object, which is the Durable Object stor
 
 The nine cases in `ai-exam-bundles/model-evaluation-cases.json` are source-reviewed, but the live model has not yet been evaluated. To collect output for two independent reviewers, use a separate evaluation Worker whose hostname contains `eval`; never enable or test the production Worker.
 
-Use a disposable BioScope learner profile that has no saved first attempts. Its access token is required because the Worker only accepts permanent learner profiles. The runner sends synthetic benchmark answers, records only the normal minimal AI-use marker in Supabase, and does not store student answers or conversation history. The model's generated responses are written to a local temporary JSON file with status `awaiting_human_review`.
+Use only the dedicated `bioscope-ai-exam-coach-eval.<account>.workers.dev` hostname; the runner rejects the production Worker, arbitrary hosts, custom paths and ports. Use a disposable BioScope learner profile that has no saved first attempts. Its access token is required because the Worker only accepts permanent learner profiles. The runner sends synthetic benchmark answers, records only the normal minimal AI-use marker in Supabase, and does not store student answers or conversation history. The model's generated responses are written to a local temporary JSON file with status `awaiting_human_review`.
 
 ### Create the separate evaluation Worker
 
