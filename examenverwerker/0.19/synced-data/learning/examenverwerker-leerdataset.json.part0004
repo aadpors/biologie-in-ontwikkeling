@@ -5808,6 +5808,9 @@
             "confirmed": true
           }
         },
+        "opgaven_fragments": {
+          "status": "pending"
+        },
         "opgaven_starts": {
           "status": "complete",
           "evidence": {
@@ -165660,5 +165663,4 @@
               "inner_text_distance": "touching",
               "outer_text_distance": "mid",
               "structural_text_side": "inner",
-              "page_frame_pattern": "upper",
-              "page_rule_pattern": "lower",
+              "pa
