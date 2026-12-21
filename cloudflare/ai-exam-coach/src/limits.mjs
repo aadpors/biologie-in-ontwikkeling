@@ -139,6 +139,29 @@ export class AiUsageLimiter {
     this.env = env;
   }
 
+  async schedulePrivacyCleanup() {
+    const alarm = await this.ctx.storage.getAlarm();
+    if (alarm === null) {
+      await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000);
+    }
+  }
+
+  async alarm() {
+    const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+    const entries = this.ctx.storage.kv.list({ prefix: "user:", limit: 500 });
+    let retained = false;
+    for (const [key, state] of entries) {
+      if (!state || Number(state.lastRequestAt || 0) < cutoff) {
+        this.ctx.storage.kv.delete(key);
+      } else {
+        retained = true;
+      }
+    }
+    if (retained) {
+      await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000);
+    }
+  }
+
   async fetch(request) {
     if (request.method !== "POST") {
       return Response.json({ error: "method_not_allowed" }, { status: 405 });
@@ -163,22 +186,29 @@ export class AiUsageLimiter {
       return Response.json({ error: "invalid_limit_request" }, { status: 400 });
     }
 
+    const configuredBudget = Number(this.env.DAILY_ESTIMATED_NEURON_BUDGET || DEFAULT_LIMITS.dailyEstimatedNeuronBudget);
     const limits = {
       ...DEFAULT_LIMITS,
-      dailyEstimatedNeuronBudget: Number(this.env.DAILY_ESTIMATED_NEURON_BUDGET || DEFAULT_LIMITS.dailyEstimatedNeuronBudget)
+      dailyEstimatedNeuronBudget: Number.isFinite(configuredBudget) && configuredBudget > 0
+        ? Math.min(DEFAULT_LIMITS.dailyEstimatedNeuronBudget, Math.floor(configuredBudget))
+        : DEFAULT_LIMITS.dailyEstimatedNeuronBudget
     };
 
-    const result = await this.ctx.storage.transaction(async transaction => {
-      const globalState = await transaction.get("global") || {};
+    // SQLite-backed Durable Objects can make this compound read/modify/write atomic
+    // with synchronous KV operations inside transactionSync.
+    const result = this.ctx.storage.transactionSync(() => {
+      const globalState = this.ctx.storage.kv.get("global") || {};
       const userKey = "user:" + body.userHash;
-      const userState = await transaction.get(userKey) || null;
+      const userState = this.ctx.storage.kv.get(userKey) || null;
       const reserved = reserveAiUsage(globalState, userState, body, Date.now(), limits);
       if (reserved.allowed) {
-        await transaction.put("global", reserved.globalState);
-        await transaction.put(userKey, reserved.userState);
+        this.ctx.storage.kv.put("global", reserved.globalState);
+        this.ctx.storage.kv.put(userKey, reserved.userState);
       }
       return reserved;
     });
+
+    await this.schedulePrivacyCleanup();
 
     return Response.json({
       allowed: result.allowed,
