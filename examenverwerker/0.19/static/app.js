@@ -1423,10 +1423,10 @@ async function renderFinalReviewStage() {
           ${result.uitwerkbijlage_document ? `<p><a class="quiet" href="${escapeHtml(result.uitwerkbijlage_document.url)}" target="_blank" rel="noopener">Open volledige uitwerkbijlage (PDF) · ${escapeHtml(result.uitwerkbijlage_document.filename)}</a></p>` : ''}
           <h4>Correctievoorschrift</h4>
           ${segmentHtml(cvSegments, `Correctievoorschrift vraag ${question.question_number}`, 'Geen CV-fragment gekoppeld.')}
-          ${(question.cv_aanvulling || []).map(fragment => `
+          ${question.cv_aanvulling?.length ? question.cv_aanvulling.map(fragment => `
             <h4>Snippets uit de CV-aanvulling · ${escapeHtml(fragment.action)}${fragment.action === 'vervangen' ? ' (vervangt het oorspronkelijke onderdeel)' : ''}</h4>
             ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="CV-aanvulling bij vraag ${question.question_number}">`).join('')}
-          `).join('')}
+          `).join('') : ''}
           ${question.options?.length ? `
             <h4>Herkende antwoordopties</h4>
             <ul class="final-answer-options">${question.options.map(option => `
