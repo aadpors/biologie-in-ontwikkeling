@@ -128,7 +128,8 @@ async function fetchGithubResource(url, maxBytes, expectedSha256, expectedConten
   const response = await fetch(parsed.toString(), { cf: { cacheTtl, cacheEverything: true } });
   if (!response.ok) throw new Error("bundle_resource_unavailable");
   const contentType = (response.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
-  if (expectedContentType && contentType !== expectedContentType.toLowerCase()) {
+  const expectedTypes = Array.isArray(expectedContentType) ? expectedContentType : [expectedContentType];
+  if (expectedContentType && !expectedTypes.map(type => String(type).toLowerCase()).includes(contentType)) {
     throw new Error("bundle_resource_type_invalid");
   }
   const bytes = new Uint8Array(await response.arrayBuffer());
@@ -153,7 +154,7 @@ function isApprovedImageUrl(value) {
 }
 
 async function loadQuestionBundle(questionId) {
-  const manifestBytes = await fetchGithubResource(GITHUB_RAW_ROOT + "/main/ai-exam-bundles/manifest.json", 1_000_000, null, "application/json", 60);
+  const manifestBytes = await fetchGithubResource(GITHUB_RAW_ROOT + "/main/ai-exam-bundles/manifest.json", 1_000_000, null, ["application/json", "text/plain", "application/octet-stream"], 60);
   const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
   if (manifest.schemaVersion !== 1 || !manifest.questions || typeof manifest.questions !== "object") {
     throw new Error("bundle_manifest_invalid");
@@ -164,7 +165,7 @@ async function loadQuestionBundle(questionId) {
     throw new Error("bundle_path_invalid");
   }
 
-  const bundleBytes = await fetchGithubResource(GITHUB_RAW_ROOT + "/main/ai-exam-bundles/" + entry.bundlePath, MAX_BUNDLE_BYTES, entry.bundleSha256, "application/json");
+  const bundleBytes = await fetchGithubResource(GITHUB_RAW_ROOT + "/main/ai-exam-bundles/" + entry.bundlePath, MAX_BUNDLE_BYTES, entry.bundleSha256, ["application/json", "text/plain", "application/octet-stream"]);
   const bundle = JSON.parse(new TextDecoder().decode(bundleBytes));
   if (bundle.schemaVersion !== 1 || bundle.questionId !== questionId || bundle.bundleVersion !== manifest.bundleVersion || bundle.complete !== true || bundle.review?.status !== "approved" || entry.reviewStatus !== "approved" || entry.sourceFingerprint !== bundle.sourceFingerprint) {
     throw new Error("bundle_version_mismatch");
