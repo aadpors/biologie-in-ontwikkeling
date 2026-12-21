@@ -22,12 +22,14 @@ export function estimateNeuronReservation({
   studentCharacters = 0,
   historyCharacters = 0,
   hasImage = true,
+  imageCount = hasImage ? 1 : 0,
+  imageTokensPerImage = 5_000,
   maximumOutputTokens = 300
 } = {}) {
   const textCharacters = promptCharacters + bundleCharacters + studentCharacters + historyCharacters;
   // Conservative approximation: four characters per text token plus a fixed vision reserve.
   // Cloudflare enforces its own account-level neuron limit as the final safety boundary.
-  const estimatedInputTokens = Math.ceil(textCharacters / 4) + (hasImage ? 3_500 : 0);
+  const estimatedInputTokens = Math.ceil(textCharacters / 3) + Math.max(0, Math.ceil(imageCount)) * imageTokensPerImage;
   const inputNeurons = estimatedInputTokens * 9_091 / 1_000_000;
   const outputNeurons = maximumOutputTokens * 27_273 / 1_000_000;
   return Math.max(1, Math.ceil(inputNeurons + outputNeurons));

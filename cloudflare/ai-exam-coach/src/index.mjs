@@ -300,7 +300,11 @@ async function handleAssist(request, env, cors) {
 
   let body;
   try {
-    body = await request.json();
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) {
+      return jsonResponse({ error: "request_too_large" }, 413, cors);
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return jsonResponse({ error: "invalid_json" }, 400, cors);
   }
@@ -314,7 +318,7 @@ async function handleAssist(request, env, cors) {
   if (!QUESTION_ID_PATTERN.test(questionId) || !HELP_TYPES.has(helpType)) {
     return jsonResponse({ error: "unsupported_exam_request" }, 400, cors);
   }
-  if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(sessionId)) {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) {
     return jsonResponse({ error: "session_required" }, 400, cors);
   }
   if (message.length > MAX_STUDENT_TEXT || (typeof body.message === "string" && body.message.length > MAX_STUDENT_TEXT)) {
@@ -366,7 +370,7 @@ async function handleAssist(request, env, cors) {
     bundleCharacters: sourceDescription.length,
     studentCharacters: message.length + answer.length,
     historyCharacters: history.reduce((total, item) => total + item.content.length, 0),
-    hasImage: true,
+    imageCount: loaded.images.length,
     maximumOutputTokens: 300
   });
 

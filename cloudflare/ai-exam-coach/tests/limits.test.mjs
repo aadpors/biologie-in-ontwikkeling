@@ -104,10 +104,12 @@ test("daily and session counters reset at the appropriate boundary", () => {
 });
 
 test("neuron reservation conservatively includes image and response allowance", () => {
-  const textOnly = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, hasImage: false });
-  const withImage = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, hasImage: true });
-  assert.ok(withImage > textOnly);
-  assert.ok(withImage > 0);
+  const textOnly = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, hasImage: false, imageCount: 0 });
+  const withOneImage = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, imageCount: 1 });
+  const withThreeImages = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, imageCount: 3 });
+  assert.ok(withOneImage > textOnly);
+  assert.ok(withThreeImages > withOneImage);
+  assert.ok(withOneImage > 0);
 });
 
 test("a learner cannot bypass the daily cap by starting new sessions", () => {

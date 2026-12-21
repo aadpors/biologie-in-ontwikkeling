@@ -818,7 +818,7 @@ function bindAiCoach(q,card){
  const disclaimer=card.querySelector("[data-ai-disclaimer]");
  const workspace=card.querySelector("[data-ai-workspace]");
  if(!openButton||!panel||!disclaimer||!workspace)return;
- const consentKey=AI_COACH_DISCLAIMER_SESSION_KEY;
+ const consentKey=AI_COACH_DISCLAIMER_SESSION_KEY+":"+learnerUserId;
  const hasConsent=()=>{try{return sessionStorage.getItem(consentKey)==="accepted";}catch{return false;}};
  const showWorkspace=()=>{disclaimer.hidden=true;workspace.hidden=false;};
  const showDisclaimer=()=>{disclaimer.hidden=false;workspace.hidden=true;};
