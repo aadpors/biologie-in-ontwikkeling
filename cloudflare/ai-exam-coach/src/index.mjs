@@ -62,6 +62,48 @@ function readBearerToken(request) {
   return match?.[1] || null;
 }
 
+async function readResponseBytesWithinLimit(response, maximumBytes, errorCode = "bundle_resource_size_invalid") {
+  const declaredLength = Number(response.headers.get("Content-Length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > maximumBytes) {
+    try { await response.body?.cancel(); } catch {}
+    throw new Error(errorCode);
+  }
+
+  const reader = response.body?.getReader();
+  if (!reader) {
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (!bytes.length || bytes.length > maximumBytes) throw new Error(errorCode);
+    return bytes;
+  }
+
+  const chunks = [];
+  let totalBytes = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      totalBytes += value.byteLength;
+      if (totalBytes > maximumBytes) {
+        try { await reader.cancel(); } catch {}
+        throw new Error(errorCode);
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try { reader.releaseLock(); } catch {}
+  }
+
+  if (!totalBytes) throw new Error(errorCode);
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
 async function readRequestBodyWithinLimit(request, maximumBytes) {
   const reader = request.body?.getReader();
   if (!reader) return { text: "", tooLarge: false };
@@ -171,8 +213,7 @@ async function fetchGithubResource(url, maxBytes, expectedSha256, expectedConten
   if (expectedContentType && !expectedTypes.map(type => String(type).toLowerCase()).includes(contentType)) {
     throw new Error("bundle_resource_type_invalid");
   }
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  if (!bytes.length || bytes.length > maxBytes) throw new Error("bundle_resource_size_invalid");
+  const bytes = await readResponseBytesWithinLimit(response, maxBytes, "bundle_resource_size_invalid");
   if (expectedSha256 && await sha256Hex(bytes) !== expectedSha256) {
     throw new Error("bundle_resource_integrity_failed");
   }
@@ -240,8 +281,8 @@ async function loadQuestionBundle(questionId) {
     if (!response.ok || !(response.headers.get("Content-Type") || "").toLowerCase().startsWith(item.contentType)) {
       throw new Error("bundle_image_unavailable");
     }
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (!bytes.length || bytes.length > MAX_IMAGE_BYTES || bytes.length !== item.sizeBytes) {
+    const bytes = await readResponseBytesWithinLimit(response, MAX_IMAGE_BYTES, "bundle_image_size_invalid");
+    if (bytes.length !== item.sizeBytes) {
       throw new Error("bundle_image_size_invalid");
     }
     totalImageBytes += bytes.length;
@@ -618,4 +659,4 @@ export default {
   }
 };
 
-export { AiUsageLimiter, HELP_TYPES, buildSourceDescription, estimateNeuronReservation, hasPotentialPersonalData, normalizeHistory, parseModelResult, safeStudentAnswer };
+export { AiUsageLimiter, HELP_TYPES, buildSourceDescription, estimateNeuronReservation, hasPotentialPersonalData, normalizeHistory, parseModelResult, readResponseBytesWithinLimit, safeStudentAnswer };
