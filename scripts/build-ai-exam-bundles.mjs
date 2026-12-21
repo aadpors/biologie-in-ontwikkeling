@@ -289,6 +289,8 @@ export async function buildAiBundles({ datasetPath, sourceRoot, outputDir, repos
     else manifest.totals.incomplete++;
 
     manifest.questions[question.id] = {
+      complete: built.complete,
+      approved: built.approved,
       available: built.approved,
       reason: built.approved ? null : built.complete ? "awaiting_content_review" : "incomplete_source_bundle",
       reviewStatus: built.bundle.review.status,
