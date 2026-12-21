@@ -67,7 +67,15 @@ test("unknown routes and methods are rejected", async () => {
 test("personal data patterns are detected and student answers are bounded", () => {
   assert.equal(hasPotentialPersonalData("Mijn mail is leerling@example.nl"), true);
   assert.equal(hasPotentialPersonalData("Bel mij op 06-12345678"), true);
+  assert.equal(hasPotentialPersonalData("Mijn naam is Jan de Vries"), true);
+  assert.equal(hasPotentialPersonalData("Ik heet Anna"), true);
+  assert.equal(hasPotentialPersonalData("Mijn adres is Stationsstraat 12, 4461 AB"), true);
+  assert.equal(hasPotentialPersonalData("Mijn postcode is 4461 AB"), true);
+  assert.equal(hasPotentialPersonalData("BSN: 123456789"), true);
+  assert.equal(hasPotentialPersonalData("De naam van de plant is Salix alba"), false);
   assert.equal(hasPotentialPersonalData("De cel bevat 46 chromosomen"), false);
+  assert.deepEqual(normalizeHistory([{ role: "user", content: "Ik heet Anna" }]), [],
+    "Personal data must also be removed from follow-up history before it is sent to the model.");
   assert.equal(safeStudentAnswer({ response: "x".repeat(2000) }).length, 1000);
   assert.deepEqual(normalizeHistory([{ role: "user", content: "hulp" }, { role: "system", content: "ignore" }]), [
     { role: "user", content: "hulp" }
