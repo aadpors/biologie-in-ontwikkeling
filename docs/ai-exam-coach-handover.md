@@ -73,7 +73,7 @@ De aparte evaluatie-Worker heeft een eigen configuratie (`wrangler.eval.jsonc`) 
 
 ## Broncontrole en modelbenchmark
 
-De bronreviewlijst bevat acht goedgekeurde vragen. De benchmark bevat tien testgevallen, elk tweemaal uit te voeren (twintig echte modelantwoorden). De gevallen bestrijken havo en vwo, open-, meerkeuze- en gesloten vragen, alle vijf hulpvormen, officiële CV-aanvullingen en een prompt-injectionproef.
+De bronreviewlijst bevat acht goedgekeurde vragen. De benchmark bevat tien testgevallen over acht unieke, goedgekeurde bronbundels, elk tweemaal uit te voeren (twintig echte modelantwoorden). De gevallen bestrijken havo en vwo, open-, meerkeuze- en gesloten vragen, alle vijf hulpvormen, officiële CV-aanvullingen en een prompt-injectionproef.
 
 Beoordelingsprotocol:
 
@@ -91,6 +91,7 @@ De actuele Cloudflare-documentatie is gecontroleerd:
 
 - Cloudflare vermeldt `@cf/google/gemma-4-26b-a4b-it` als beschikbaar Workers AI-model met vision-ondersteuning en Zero Data Retention. Het model is op dit moment geschikt voor de gekozen multimodale examenbundels. [Modeldocumentatie](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/).
 - De modelpagina vermeldt 9.091 Neurons per miljoen inputtokens en 27.273 Neurons per miljoen outputtokens. De schattingsfunctie in `limits.mjs` gebruikt deze waarden.
+- SQLite-backed Durable Objects zijn beschikbaar op Workers Free. Cloudflare vermeldt voor Free onder meer 100.000 Durable Object-aanroepen per dag, 13.000 GB-s compute per dag, 5 miljoen SQL-rijlezingen en 100.000 rijschrijvingen per dag, en 5 GB opslag per account. Alleen SQLite-backed DO's zijn op Free toegestaan. De limieten zijn accountbreed; het eigen accountverbruik is nog niet gecontroleerd. [Durable Objects-prijzen](https://developers.cloudflare.com/durable-objects/platform/pricing/) en [limieten](https://developers.cloudflare.com/durable-objects/platform/limits/).
 - Workers Free bevat 10.000 Neurons per dag. Op het Free-plan worden verdere AI-aanvragen na het bereiken van de gratis quota geweigerd. Op Workers Paid wordt boven de gratis quota afgerekend tegen $0,011 per 1.000 Neurons. De actuele prijspagina is bijgewerkt op 9 december 2026. [Workers AI-prijzen en limieten](https://developers.cloudflare.com/workers-ai/platform/pricing/).
 - De Gemma 4 26B A4B staat in Cloudflares aankondiging expliciet bij de modellen die op Workers Free beschikbaar blijven. [Aankondiging 28 juli 2026](https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/).
 
@@ -127,11 +128,13 @@ Opgelost op de AI-branch:
 - Na asynchrone stappen wordt gecontroleerd of diezelfde leerling/sessie nog actief is.
 - Een late response van een vorige leerling wordt genegeerd en kan geen gespreksgeschiedenis in de nieuwe sessie terugplaatsen.
 - De browserregressietest simuleert twee accounts in dezelfde browser en houdt bewust een AI-response vast terwijl naar het andere account wordt gewisseld. Daarna moet de tweede leerling een lege geschiedenis versturen.
+- De sessiecontrole wordt uitgevoerd direct na `fetch()` en nogmaals na het uitlezen van de JSON-response, zodat ook een profielwissel tijdens body-parsing de oude response blokkeert.
 
 Commits:
 - `47e40b420d295f94fc75be6497e2e1138700b401` — reset van AI-gesprekscontext en bescherming tegen late responses.
 - `a686268ce0bbd9983295c380c277dd2cc937ee4c` — browserregressietest voor accountisolatie en vertraagde responses.
 - `1a83cda139a0973f5d3d8e5154bb1da4112815de`, `fb84abe56009ff42d16ddd03a070c313afb180e5` en `9a873f81acab57ab879eafc6a04585a9be9c3c59` — conservatievere afbeeldingskostenschatting, exacte limiettests en extra late-response-controle.
+- `94ea4f909eaabc78ff047c1e54c4a61ee41808a9`, `0f9a582742aad249cd49565edf8aa71d87656987` en `9e5b9c8ffa14918b28b589c411e095d3d8d47e70` — striktere eval-hostvalidatie, regressietest en correctie van het aantal unieke bronbundels.
 
 ### Aanvullende kostenschatting en late-response-beveiliging
 
