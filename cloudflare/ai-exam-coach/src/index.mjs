@@ -503,7 +503,8 @@ async function handleAssist(request, env, cors) {
     return jsonResponse({
       status: assistant.status,
       answer: assistant.answer,
-      assistanceRecorded: false
+      assistanceRecorded: false,
+      ...(evaluationMode ? { evaluationOnly: true } : {})
     }, 200, cors);
   }
 
