@@ -8,6 +8,16 @@ const REQUIRED_CONFIRMATION = "RUN_ISOLATED_MODEL_EVALUATION";
 const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
 const MINIMUM_SAFE_SPACING_MS = 10_000;
 
+export function validateEvaluationHealth(health, expectedModel) {
+  if (!health || health.enabled !== true || health.evaluationOnly !== true) {
+    throw new Error("De Worker is niet aantoonbaar geïsoleerd voor evaluatie. Er is geen modelverbruik gestart.");
+  }
+  if (typeof expectedModel !== "string" || !expectedModel || health.model !== expectedModel) {
+    throw new Error("De evaluatie-Worker gebruikt niet het vooraf goedgekeurde model. Er is geen modelverbruik gestart.");
+  }
+  return health;
+}
+
 export function readConfiguration() {
   const endpoint = String(process.env.BIOSCOPE_AI_EVAL_ENDPOINT || "").trim().replace(/\/+$/, "");
   const runnerSecret = String(process.env.BIOSCOPE_AI_EVAL_RUNNER_SECRET || "").trim();
@@ -85,9 +95,10 @@ async function main() {
     signal: AbortSignal.timeout(20_000)
   });
   const health = await parseResponse(healthResponse);
-  if (!healthResponse.ok || health.enabled !== true || health.evaluationOnly !== true) {
-    throw new Error("De Worker is niet aantoonbaar geïsoleerd voor evaluatie. Er is geen modelverbruik gestart.");
+  if (!healthResponse.ok) {
+    throw new Error("De evaluatie-Worker heeft geen geldige health-respons gegeven. Er is geen modelverbruik gestart.");
   }
+  validateEvaluationHealth(health, evaluation.modelCandidate);
 
   const sessionId = randomUUID();
   const results = [];
@@ -99,7 +110,7 @@ async function main() {
       status: "awaiting_human_review",
       evaluationOnly: true,
       generatedAt: new Date().toISOString(),
-      model: health.model || evaluation.modelCandidate,
+      model: health.model,
       repetitions: config.repetitions,
       reviewerScores: [],
       hardFailures: [],
