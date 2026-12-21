@@ -700,5 +700,32 @@
     "http_status": 200,
     "duration_ms": 2006,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:19:44.247+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 1852,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:19:49.970+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 1919,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:19:57.176+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 3263,
+    "outcome": "success"
   }
 ]
