@@ -1,3 +1,13 @@
+# Examenverwerker 0.21.24 — legacy-contextgroepen bij publicatie
+
+## 0.21.24 — reconstrueer oude contextgroepsmetadata zonder heropslag
+
+- Reconstrueer bij het samenstellen van definitieve snippets ontbrekende context_group_id- en context_group_question_numbers-metadata uit de oorspronkelijke PDF-koppen, ook voor al eerder afgeronde examens.
+- Gebruik dezelfde contextkopdetectie en groepsindeling als bij het openen van stap 3.
+- Laat de reconstructie uitsluitend in het geheugen plaatsvinden. Bestaande lokale vraagkoppelingen, handmatig gekozen fragmenten en alle pixelgrenzen blijven ongewijzigd.
+- Voeg regressietests toe voor oudere contextgroepen met niet-overlappende lokale vraagreeksen en voor de volgorde waarin groepsmetadata vóór publicatie wordt opgebouwd.
+- Applicatieversie verhoogd naar 0.21.24.
+
 # Examenverwerker 0.21.23 — contextgroepbereik en grensleren
 
 ## 0.21.23 — publiceer contextgroepen met het volledige vragenbereik
