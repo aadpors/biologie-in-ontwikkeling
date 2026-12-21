@@ -89,9 +89,9 @@ $env:EXAMENVERWERKER_NO_BROWSER = '1'
 $env:EXAMENVERWERKER_DATA = $testData
 Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
 try {
-    # Simuleer een al bestaande 0.20-installatie. start.bat haalt de
-    # 0.21-updater bootstrap op, werkt programmabestanden bij en start daarna
-    # de server zonder een lokale AI-engine te installeren.
+    # Simuleer een oudere installatie. start.bat haalt de updaterbootstrap
+    # op van de branch die deze Windows-CI-run test, werkt programmabestanden
+    # bij en start daarna de server zonder een lokale AI-engine te installeren.
     $olderVersionSource = $originalVersionSource.Replace(
         '__version__ = "' + $expectedVersion + '"',
         '__version__ = "0.20.0"'
@@ -157,8 +157,135 @@ try {
         throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
     }
     $installedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
-    if ($installedUpdater -notmatch 'BRANCH = "bouw/examenverwerker-0.21-erratum-score"') {
-        throw 'De geüpdatete lokale updater verwijst niet naar de vaste 0.21-releasebranch.'
+    if ($installedUpdater -notmatch 'EXAMENVERWERKER_UPDATE_BRANCH' -or
+        $installedUpdater -notmatch 'DEFAULT_BRANCH = "main"') {
+        throw 'De geüpdatete lokale updater mist de veilige main-default of CI-branchoverride.'
+    }
+    $expectedUpdateBranch = if ([string]::IsNullOrWhiteSpace($env:EXAMENVERWERKER_UPDATE_BRANCH)) {
+        'main'
+    } else {
+        $env:EXAMENVERWERKER_UPDATE_BRANCH
+    }
+    if ($expectedUpdateBranch -notmatch '^[A-Za-z0-9._/-]{1,120}
+
+    # Controleer ook dat de analyseknop in de werkelijk geserveerde
+    # examenbibliotheek aanwezig is. Alleen een correcte pakketversie is
+    # onvoldoende wanneer een oude HTML-template wordt gebruikt.
+    $homePage = Invoke-WebRequest -Uri "$baseUrl/" -UseBasicParsing -TimeoutSec 10
+    if ($homePage.Content -notmatch 'id="runLearningAnalysis"') {
+        throw 'De analyseknop ontbreekt in de door de server geserveerde examenbibliotheek.'
+    }
+    if ($homePage.Content -notmatch 'id="learningAnalysisMessage"') {
+        throw 'Het statusveld van de analysefunctie ontbreekt in de geserveerde HTML.'
+    }
+
+    # Test de volledige analyseketen in de geïsoleerde testbibliotheek:
+    # pakket aanmaken, lokaal opslaan en het nieuwste JSON-pakket downloaden.
+    # Er is geen GitHub-configuratie en er zijn geen examens nodig voor deze rooktest.
+    try {
+        $analysis = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/learning/analyse" -TimeoutSec 30
+    }
+    catch {
+        $stdout = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '(geen stdout)' }
+        $stderr = if (Test-Path $stderrLog) { Get-Content $stderrLog -Raw } else { '(geen stderr)' }
+        throw "De analyse-API faalde: $($_.Exception.Message)`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
+    }
+    if ($analysis.status -ne 'created') {
+        throw "De analyse-API heeft geen pakket aangemaakt: $($analysis | ConvertTo-Json -Compress)"
+    }
+    $analysisDirectory = Join-Path $testData 'learning-analysis'
+    if (-not (Test-Path $analysisDirectory)) {
+        throw 'De analyse-API heeft de lokale map test-data/learning-analysis niet aangemaakt.'
+    }
+    $analysisReports = @(Get-ChildItem -LiteralPath $analysisDirectory -Filter 'analysis-*.json' -File)
+    if ($analysisReports.Count -ne 1) {
+        throw "Verwacht één analysepakket in de lege testbibliotheek, gevonden: $($analysisReports.Count)."
+    }
+    $downloadedAnalysis = Invoke-WebRequest -Uri "$baseUrl/api/learning/analysis/latest" -UseBasicParsing -TimeoutSec 10
+    if ($downloadedAnalysis.StatusCode -ne 200) {
+        throw "Download van het nieuwste analysepakket gaf HTTP $($downloadedAnalysis.StatusCode)."
+    }
+    $analysisPackage = $downloadedAnalysis.Content | ConvertFrom-Json
+    if ($analysisPackage.export_type -ne 'manual_program_improvement_analysis') {
+        throw 'Het gedownloade bestand heeft niet het verwachte analysepakketformaat.'
+    }
+    if ($analysisPackage.policy.automatic_detector_changes -ne $false) {
+        throw 'Het analysepakket meldt ten onrechte dat detectoren automatisch mogen worden aangepast.'
+    }
+
+    # De HTML-versie en FastAPI/OpenAPI-versie moeten uit dezelfde pakket-
+    # versie komen. Dit vangt het soort versieverschil op dat eerder optrad.
+    $openApi = Invoke-RestMethod -Uri "$baseUrl/openapi.json" -TimeoutSec 10
+    if ($openApi.info.version -ne $expectedVersion) {
+        throw "OpenAPI meldt versie '$($openApi.info.version)' in plaats van $expectedVersion."
+    }
+
+    # Een schone testbibliotheek hoort leeg te zijn. Dit bewijst tegelijk dat
+    # de launcher de EXAMENVERWERKER_DATA-override uit start-test.bat gebruikt.
+    # Invoke-RestMethod kan een lege JSON-array in PowerShell als $null
+    # teruggeven. Een @($null).Count levert dan misleidend 1 op. Controleer
+    # daarom de ruwe JSON-representatie van de API in plaats van de
+    # PowerShell-arraylengte.
+    $examsJson = (Invoke-WebRequest -Uri "$baseUrl/api/exams" -UseBasicParsing -TimeoutSec 10).Content.Trim()
+    if ($examsJson -ne '[]') {
+        throw "De nieuwe testbibliotheek is niet leeg. API-antwoord: $examsJson"
+    }
+    if (-not (Test-Path $testData)) {
+        throw 'De map test-data is niet aangemaakt; de geïsoleerde opslag is niet actief.'
+    }
+    $testDatabase = Join-Path $testData 'examenverwerker.sqlite3'
+    if (-not (Test-Path $testDatabase)) {
+        throw "De database is niet in de geïsoleerde testmap aangemaakt: $testDatabase"
+    }
+
+    # Simuleer het sluiten van het laatste browsertabblad via de lifecycle-API.
+    $browserClientId = [guid]::NewGuid().ToString()
+    $browserPayload = @{ client_id = $browserClientId } | ConvertTo-Json -Compress
+    $connectResult = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/runtime/browser-session/connect" -ContentType 'application/json' -Body $browserPayload -TimeoutSec 10
+    if (-not $connectResult.connected) {
+        throw 'De browser-sessie kon niet bij de server worden geregistreerd.'
+    }
+    $disconnectResult = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/runtime/browser-session/disconnect" -ContentType 'application/json' -Body $browserPayload -TimeoutSec 10
+    if (-not $disconnectResult.disconnected -or $disconnectResult.active_sessions -ne 0) {
+        throw 'De server heeft het sluiten van het laatste browsertabblad niet geregistreerd.'
+    }
+
+    $shutdownDeadline = (Get-Date).AddSeconds(35)
+    while (-not $launcher.HasExited -and (Get-Date) -lt $shutdownDeadline) {
+        Start-Sleep -Milliseconds 250
+    }
+    if (-not $launcher.HasExited) {
+        throw 'De server/console sloot niet automatisch nadat het laatste browsertabblad werd afgemeld.'
+    }
+    if ($launcher.ExitCode -ne 0) {
+        throw "De server sloot automatisch, maar de launcher eindigde met exitcode $($launcher.ExitCode)."
+    }
+
+    Write-Host "Windows-starttest geslaagd: $baseUrl, versie $expectedVersion; server en console sloten automatisch na laatste tabblad."
+}
+finally {
+    # Stop alleen het proces dat deze rooktest zelf heeft gestart, inclusief
+    # de door de batchfile gestarte Python-server. Andere processen blijven staan.
+    if ($launcher -and -not $launcher.HasExited) {
+        & taskkill.exe /PID $launcher.Id /T /F | Out-Null
+    }
+    Remove-Item Env:EXAMENVERWERKER_DATA -ErrorAction SilentlyContinue
+    Remove-Item Env:EXAMENVERWERKER_NO_BROWSER -ErrorAction SilentlyContinue
+    Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
+    # Als de update zelf niet aan de versiemodule toekwam, herstel dan alleen
+    # deze wegwerp-checkout; productie-installaties/data worden nooit geraakt.
+    $finalVersionSource = Get-Content -LiteralPath $versionFile -Raw -Encoding UTF8
+    if ($finalVersionSource -match '__version__\s*=\s*"0\.20\.0"') {
+        [System.IO.File]::WriteAllText(
+            $versionFile,
+            $originalVersionSource,
+            [System.Text.UTF8Encoding]::new($false)
+        )
+    }
+}
+ -or
+        ($expectedUpdateBranch.Split('/') -contains '..')) {
+        throw 'De Windows-smoketest heeft een ongeldige updatebranch ontvangen.'
     }
 
     # Controleer ook dat de analyseknop in de werkelijk geserveerde
