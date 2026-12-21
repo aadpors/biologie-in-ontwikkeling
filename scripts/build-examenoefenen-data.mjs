@@ -526,6 +526,7 @@ for (const exam of sourceExams) {
       ? resolveClosedAnswerItemCount({
           questionId,
           numberRange: analysis.closed_answer_number_range,
+          numberRangeDetected: analysis.closed_answer_number_range_detected === true,
           numberRangeSource: analysis.closed_answer_number_range_source,
           answerText,
           reviewedOverride: closedAnswerItemCountOverrides[examKey]?.[number] ?? null
