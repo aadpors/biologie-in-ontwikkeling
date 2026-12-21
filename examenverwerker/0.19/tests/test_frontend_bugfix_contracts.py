@@ -877,18 +877,23 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
         self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
 
-    def test_final_review_runs_automatically_and_reuses_step_fourteen_notes(self):
+    def test_final_review_is_manual_per_question_and_reuses_step_fourteen_notes(self):
         js = APP_JS.read_text(encoding="utf-8")
         main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         start = js.index("async function renderFinalReviewStage")
         end = js.index("async function renderPublicationStage", start)
         stage = js[start:end]
-        self.assertIn("/final-review/automatic-complete", stage)
-        self.assertNotIn("data-final-note", stage)
+        self.assertIn("/final-review/review", stage)
+        self.assertIn("data-final-reviewed", stage)
+        self.assertIn("data-final-review-note", stage)
+        self.assertIn("question.resolution_note || question.relation_note", stage)
+        self.assertIn("completeFinalReview", stage)
+        self.assertIn("/steps/eindcontrole/complete", stage)
+        self.assertNotIn("/final-review/automatic-complete", stage)
         self.assertNotIn("answer_text", stage)
-        self.assertIn("def complete_final_review_automatically", main)
-        self.assertIn('get("note", "")', main)
-        self.assertIn("step_key == \"eindcontrole\"", main)
+        legacy_route = main.split('def complete_final_review_automatically', 1)[1]
+        self.assertIn("raise HTTPException(\n        409", legacy_route)
+        self.assertIn("De integrale eindcontrole is handmatig", legacy_route)
 
     def test_first_page_preview_scrolls_into_view(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -991,7 +996,10 @@ class FrontendBugfixContractTests(unittest.TestCase):
         final_start = js.index("async function renderFinalReviewStage")
         final_end = js.index("async function renderPublicationStage", final_start)
         final_review = js[final_start:final_end]
-        self.assertIn("/final-review/automatic-complete", final_review)
+        self.assertIn("bindStageAutoSave(panel, save, '#finalReviewMessage', 'eindcontrole')", final_review)
+        self.assertIn("await refreshWorkflowStepStatuses();", js[:js.index("function renderStitchedOpgavenStage")])
+        self.assertIn("/final-review/review", final_review)
+        self.assertNotIn("/final-review/automatic-complete", final_review)
         self.assertIn("eindcontrole", final_review.lower())
 
     def test_workspace_surfaces_a_prerequisite_diagnostic_after_refresh(self):
