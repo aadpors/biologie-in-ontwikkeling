@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:01 CET
+Laatst bijgewerkt: 21 december 2026, na 23:05 CET
 
 ## Doel en uitgangspunten
 
@@ -493,3 +493,49 @@ Commits:
 3. Behandel de 21/25-rubriceringsdekking apart en herstel de ontbrekende rubriceringsrecords via het brondata-/Examenverwerker-traject; verlaag de norm niet.
 4. Houd alle bronbundels pending totdat de docent elke bron onafhankelijk heeft gecontroleerd.
 5. De modelbenchmark, Cloudflare-evaluatiedeployment, Supabase-productiemigratie en leerlingpilot blijven geblokkeerd tot de menselijke bronreview, volledige technische validatie, privacy-/rechtencontrole en gratis-accountcontrole zijn afgerond.
+
+
+### Integrale CI-uitkomst na begrensde bronstreams — 21 december 2026
+
+#### Branch en gevalideerde code
+
+- De featurebranch is nog steeds `feature/ai-exam-coach-20261221`; PR #115 staat open als draft tegen `main`.
+- De laatste codewijziging is commit `e9552a57784cd2af11b4e6a3cdf104dcba80b897` (begrensde bronstreamtests).
+- De actuele PR-head bij deze handoverupdate is `ee5b051fb9d9b786da67054e1722f1e1013cf6ae`; dit is de documentatiecommit boven op die code.
+- Geen wijzigingen aan `main`, examendataset op `main`, productieconfiguratie, leerlinggegevens of productie-/evaluatie-Workers.
+
+#### Volledig geslaagde hoofdvalidatie
+
+GitHub Actions-run `50909664725`, workflow **Validate website**, op PR-head `ee5b051`:
+- De volledige job `validate` is **geslaagd**.
+- Stap 7 `Test controlled AI exam-source bundles and model evaluation runner`: **geslaagd**. Dit bevat de regressietest waarbij één ontbrekend context- of vraagbeeld de bundel incompleet houdt.
+- Stap 8 `Test isolated Cloudflare AI helper and usage limits`: **geslaagd**. Dit bevat de nieuwe regressietest voor het begrensd uitlezen van externe response-streams, annuleren bij overschrijding en vroege afwijzing op basis van `Content-Length`.
+- Ook geslaagd: publicatie-/frontendvalidatie, formatieve docent-oefensets, learner profile/security/progress, datasetprojectie, gesloten en meerkeuzevragen, errata, CV-aanvullingen, fingerprintcontrole, afbeeldingsvalidatie, bibliotheekaudit en beheerinterface-JavaScript.
+- Daarnaast zijn `practice-browser`, `admin-browser` en `learner-account-browser` geslaagd.
+- Op het moment van vastleggen liepen `homepage-browser`, `learner-supabase-local` en `browser-practical` nog. Ze worden niet als geslaagd gerapporteerd totdat GitHub een eindstatus geeft.
+
+#### Publicatie- en bundelworkflow
+
+GitHub Actions-run `50909664601`, workflow **Publish reviewed exams to BioScope**, PR-event:
+- Geslaagd: synchronisatiesnapshot ophalen, bestaande CV-fragmenten renderen, AI-bronbundels bouwen, kandidaatbundels uploaden en complete website-/datasetvalidatie.
+- De aanvullende browserproef op alle gepubliceerde contexten en vragen liep op het moment van vastleggen nog.
+- Kandidaatbundelartefact: `bioscope-ai-exam-bundle-review-candidates`, artifact ID `17484664017`, circa 2,0 MB, vervalt op 4 januari 2027 om 22:04:50 UTC.
+- Omdat dit een PR-run is, publiceert deze workflow niet naar `main`.
+
+#### Niet-AI-gerelateerde rubriceringsblokkade
+
+Een eerdere volledige broncontrole op commit `dd2625f` meldde 21 rubriceringsrecords tegenover 25 volledig gepubliceerde examens (`21 !== 25`) in `browser-practical`. De norm is niet verlaagd en de broncontrole wordt niet omzeild. De nieuwe `browser-practical`-job was bij deze handoverupdate nog bezig; controleer de eindstatus en behandel eventuele 21/25-uitkomst als een afzonderlijk Examenverwerker-/brondataherstel.
+
+#### Huidige vrijgavepoort
+
+- De acht kandidaatbundels staan nog altijd zonder definitieve menselijke bron-goedkeuring: `reviewedBy: null` en `reviewedAt: null`. Alleen de BioScope-docent kan ze inhoudelijk goedkeuren.
+- Er zijn nog geen echte modelantwoorden verzameld en de benchmarkstatus blijft `not_run_real_model_output`.
+- Geen Cloudflare deployment, geen Supabase-productiemigratie en geen leerlingpilot. Productieflags blijven uit.
+- Geen Cloudflare Paid-plan, automatische billing of kostenveroorzakende deployment geactiveerd.
+
+#### Vervolg
+
+1. Lees de eindstatus van alle nog lopende jobs in run `50909664725` en publicatierun `50909664601`.
+2. Herstel een eventuele 21/25-rubriceringsachterstand uitsluitend in het aparte brondata-/Examenverwerker-traject; verlaag de controledrempel niet.
+3. Laat de docent zelf elk van de acht AI-bronbundels controleren en de expliciete reviewvelden invullen.
+4. Pas na menselijke brongoedkeuring en publicatie op `main` kan de afzonderlijke evaluatie-Worker worden klaargemaakt voor de twintig synthetische modelaanroepen. Geen leerling- of productie-Worker activeren voordat de twee reviewers alle twintig antwoorden hebben beoordeeld volgens de vaste 8/10- en hard-failure-gates.
