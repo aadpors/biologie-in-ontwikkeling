@@ -64,3 +64,48 @@ De branchzoekactie toont onder meer oude 0.17/0.18/0.19/0.20 bouwbranches, 0.21 
 ## Auditresultaat
 
 Deze auditdocumentatie is vastgelegd op branch `release/examenverwerker-1.0-audit`. De repository, `main`, live publicatie, examendata en bestaande branches zijn tijdens deze eerste auditfase niet gewijzigd of verwijderd.
+
+
+## Update 21 december 2026 — synchronisatieherstel en branchopruiming
+
+### 0.21.30 — werkelijke oorzaak van HTTP 422 opgelost
+
+- De concrete uploadfout betrof `learning/examenverwerker-leerdataset.json` (44.303.900 bytes). De 0.21.29-chunkfix gold al voor examendocumenten, analysebestanden en de SQLite-snapshot, maar deze ene export werd rechtstreeks aan de uploadlijst toegevoegd en omzeilde de chunkhelper.
+- Versie **0.21.30** stuurt de leerdataset nu via `_store_snapshot_file`. De manifestatie bevat de chunkpaden, oorspronkelijke bestandsgrootte en SHA-256; bestaande herstelcode voegt de delen byte-identiek samen.
+- Een preflightcontrole in `_commit_batch` blokkeert voortaan iedere te grote ongesplitste blob vóór een GitHub-netwerkverzoek.
+- PR [#117](https://github.com/aadpors/biologie-in-ontwikkeling/pull/117) is na geslaagde regressie-, Python-, JavaScript-, stitched-boundary- en echte-vwo-diagnosecontroles samengevoegd in de vaste 0.21-branch.
+- Mergecommit: `565520b0fd7ea6c0d10e6c15c1f4dc1b08a80fbc`. Push-build [#50841285679](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50841285679) moet ook de Windows-startcontrole en portable build afronden voordat 0.21.30 als gebruikersdownload wordt aangewezen.
+- Er is geen remote data, lokaal databasebestand, examencorrectie of review gewijzigd door de codefix.
+
+### Gecontroleerde branchinventaris
+
+De branchzoekactie vond **37 branches met een naam die op de Examenverwerker slaat**. Daarbij zijn ook de twee nieuwe 1.0-voorbereidingsbranches en de fixbranch van PR #117 meegeteld.
+
+**Blijvend beschermen:**
+- `main`: productie-/integratiebasis.
+- `bouw/examenverwerker-0.19-voorzichtig`: vaste gegevenssynchronisatiebranch. Nooit verwijderen of als code-PR naar `main` mergen.
+- `bouw/examenverwerker-0.21-erratum-score`: actieve 0.21-code-/releasebranch tot de 1.0-integratie is vrijgegeven.
+- `refactor/examenverwerker-0.19.49-option-labels`: head van open PR #61. Deze PR bevat naast Examenverwerker-code ook oefenmodule-, toets- en Supabase-wijzigingen en moet afzonderlijk worden beoordeeld.
+- `release/examenverwerker-1.0-audit` en `release/examenverwerker-1.0.0-integration`: actieve voorbereidingsbranches.
+- `examen-data`: afzonderlijke datasetbranch.
+- Alle `backup/*` herstelbranches: blijven voorlopig behouden.
+
+**Oude ontwikkelbranches die na archivering naar tag kunnen worden verwijderd:**
+`bouw/examenverwerker-0.17-afmaken`, `bouw/examenverwerker-0.18-fragmentreview`, `bouw/examenverwerker-0.18-integratie`, `bouw/examenverwerker-0.18-zelflerend`, `bouw/examenverwerker-0.20-clean-main`, `bouw/examenverwerker-0.20-gesloten-labels-only`, `bouw/examenverwerker-0.21.3-contextgroepen-fragmentreview`, `bouw/examenverwerker-0.21.5-ai-rubricering`, `bouw/examenverwerker-0.21.14-bibliotheekfilters-contextbereik`, `bouw/examenverwerker-0.21.17-diagnostiek`, `bouw/examenverwerker-0.21.18-context-links`, `bouw/examenverwerker-0.21.19-context-metadata`, `bouw/examenverwerker-fundament`, `bouw/pr-examenverwerker-0.21.2`, `feature/examenverwerker-errata`, `fix/beheer-download-examenverwerker-0.21.17`, `fix/examenverwerker-0.19.47-fragmentafbeeldingen`, `fix/examenverwerker-0.19.48-stijgen-dalen`, `fix/examenverwerker-0.19.49-vraagtypes-contextvolgorde`, `fix/examenverwerker-0.21.15-stage-inspect-noop-save`, `fix/examenverwerker-0.21.16-cv-start-prerequisite`, `fix/examenverwerker-0.21.20-gesloten-nummerbereik`, `fix/examenverwerker-0.21.21-automatic-checks-context-title`, `fix/examenverwerker-0.21.21-verwijder-antwoordreview`, `fix/examenverwerker-0.21.23-contextgroepen-vraaggrenzen`, `fix/examenverwerker-0.21.24-legacy-contextgroep-publicatie`, `fix/examenverwerker-0.21.25-final-review-response`, `fix/examenverwerker-0.21.26-fragmentgrenzen`, `fix/examenverwerker-0.21.30-learning-dataset-chunks`, `fix/examenverwerker-vaste-github-verbinding`, `release/examenverwerker-0.19.39` en `restore/examenverwerker-0.21.28-stap16-eindcontrole-ui`.
+
+These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #86, #90, #92, #94, #97, #100, #102, #105, #108, #111–#117) or abandoned historical 0.17/0.18/0.20 efforts. PRs #60, #70 and #71 are now closed with an explanatory note; the current 0.21 implementation remains the active code line. PR #61 is intentionally retained.
+
+### Opruimveiligheid
+
+- Before a branch reference is removed, create a permanent archive tag pointing at its exact current commit.
+- Verify that the branch head has not moved since the archive tag was created.
+- Delete only the explicit allowlist above; no wildcard deletion.
+- Do not touch the sync/data branches, active 0.21 release, open PR #61, current main, 1.0 preparation branches or `backup/*`.
+- Deleting a branch reference does not remove its commits from tags or merged history. The archive tags retain exact recovery points.
+- The GitHub connector used for this task exposes create/update branch operations but not the GitHub DELETE-ref operation. The one-time GitHub Actions cleanup workflow is therefore responsible for archiving and deleting the explicitly listed references; its log is the audit record. If the workflow lacks write permission or detects a moved branch, it must stop rather than force-delete.
+
+### PR-status cleanup
+
+- Closed as superseded by current 0.21 code: PR #60 (stijgen/dalen), PR #70 and PR #71 (0.20 closed categories / labels-only MC).
+- Merged into active 0.21 branch: PR #117 (large learning dataset chunking).
+- Keep open: PR #80 (integration toward main; currently diverged and not safe to merge directly), PR #61 (mixed Examenverwerker/BioScope scope), PR #64/#87/#99 (separate BioScope fixes), PR #115 (draft AI coach, separate security review).
