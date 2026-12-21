@@ -1432,10 +1432,8 @@ def _looks_like_context_region(
                 continue
             frame = fitz.Rect(rect)
             if (
-                frame.width >= page.rect.width * 0.22
-                and frame.height >= 18
-                and frame.x0 <= page.rect.width * 0.12
-                and frame.x1 >= page.rect.width * 0.88
+                frame.width >= page.rect.width * 0.15
+                and frame.height >= 12
                 and frame.y0 >= pdf_top - 3
                 and frame.y1 <= pdf_bottom + 3
             ):
