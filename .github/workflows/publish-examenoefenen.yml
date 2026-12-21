@@ -78,10 +78,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate dual-programme rubric coverage before publication
-        working-directory: website
-        run: node tests/exam-programme-rubricering-test.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
-
       - name: Detect whether published exam content has changed
         id: detect
         working-directory: website
@@ -108,14 +104,13 @@ jobs:
             # rubricering; those are intentionally excluded from the published dataset.
             CODE_CHANGED=true
           elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            # The main checkout uses fetch-depth 2, so the parent of this pushed
-            # commit is available. Classify code-only commits without relying on
-            # optional GitHub event environment variables.
-            CHANGED_PATHS="$(git diff --name-only HEAD^ HEAD)"
-            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\\.html|scripts/render-published-cv-snippets\\.py|tests/examenoefenen-browser-test\\.cjs|scripts/build-ai-exam-bundles\\.mjs|ai-exam-bundles/reviewed-question-ids\\.json|tests/ai-exam-bundles\\.test\\.mjs|\\.github/workflows/publish-examenoefenen\\.yml)$' | grep -q .; then
-              CODE_CHANGED=true
-            elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+            # The publication workflow only runs for declared relevant paths.
+            # A fingerprint change means exam/source data changed; otherwise the
+            # commit is a code/config update and the normalized dataset is reused.
+            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
               DATASET_CHANGED=true
+            else
+              CODE_CHANGED=true
             fi
           elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
             DATASET_CHANGED=true
@@ -129,6 +124,11 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
           fi
+
+      - name: Validate dual-programme rubric coverage before publishing new exam data
+        if: steps.detect.outputs.dataset_changed == 'true'
+        working-directory: website
+        run: node tests/exam-programme-rubricering-test.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
 
       - name: Build the normalized exam practice dataset
         if: steps.detect.outputs.dataset_changed == 'true'
