@@ -1,0 +1,54 @@
+name: Audit missing dual-programme rubric sources
+
+on:
+  push:
+    branches:
+      - release/examenverwerker-1.0.0-integration
+    paths:
+      - 'examenverwerker/0.19/tools/export_missing_programme_rubric_sources.py'
+      - '.github/workflows/audit-missing-programme-rubrics.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  export-source-evidence:
+    name: Export published exam source evidence for missing rubrics
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out integration branch
+        uses: actions/checkout@v4
+
+      - name: Check out current synchronized exam source data
+        uses: actions/checkout@v4
+        with:
+          ref: bouw/examenverwerker-0.19-voorzichtig
+          path: _examenverwerker-source
+          sparse-checkout: |
+            examenverwerker/0.19/synced-data
+          sparse-checkout-cone-mode: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PDF extraction dependencies
+        run: python -m pip install --disable-pip-version-check PyMuPDF Pillow
+
+      - name: Export text, page images and reviewed question metadata
+        run: |
+          python examenverwerker/0.19/tools/export_missing_programme_rubric_sources.py \
+            --dataset _examenverwerker-source/examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json \
+            --source-root _examenverwerker-source/examenverwerker/0.19/synced-data \
+            --programme-rubric scripts/exam-programme-rubricering.json \
+            --output "$RUNNER_TEMP/missing-programme-rubric-sources"
+
+      - name: Upload source evidence for manual rubric review
+        uses: actions/upload-artifact@v4
+        with:
+          name: missing-dual-programme-rubric-sources
+          path: ${{ runner.temp }}/missing-programme-rubric-sources/
+          if-no-files-found: error
+          retention-days: 7
