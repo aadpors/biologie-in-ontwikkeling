@@ -9,7 +9,7 @@ const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
 const MINIMUM_SAFE_SPACING_MS = 10_000;
 
 export function readConfiguration() {
-  const endpoint = String(process.env.BIOSCOPE_AI_EVAL_ENDPOINT || "").trim().replace(/\\/+$/, "");
+  const endpoint = String(process.env.BIOSCOPE_AI_EVAL_ENDPOINT || "").trim().replace(/\/+$/, "");
   const runnerSecret = String(process.env.BIOSCOPE_AI_EVAL_RUNNER_SECRET || "").trim();
   const confirmation = process.env.BIOSCOPE_AI_EVAL_CONFIRM || "";
 
@@ -25,7 +25,10 @@ export function readConfiguration() {
   if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.search || parsed.hash) {
     throw new Error("De evaluatie-endpoint moet een HTTPS-URL zonder inloggegevens of querystring zijn.");
   }
-  /^bioscope-ai-exam-coach-eval(?:\\.[a-z0-9-]+)+\\.workers\\.dev$/i.test(parsed.hostname) &&
+  const isDedicatedEvaluationWorker =
+    /^bioscope-ai-exam-coach-eval(?:\.[a-z0-9-]+)+\.workers\.dev$/i.test(parsed.hostname) &&
+    parsed.pathname === "/" &&
+    !parsed.port;
   if (!isDedicatedEvaluationWorker) {
     throw new Error("Gebruik uitsluitend de aparte bioscope-ai-exam-coach-eval Worker op workers.dev; test nooit tegen de leerlingproductie-endpoint.");
   }
