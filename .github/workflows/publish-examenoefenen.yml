@@ -47,7 +47,10 @@ on:
       - 'tests/examenoefenen-browser-test.cjs'
       - 'scripts/build-ai-exam-bundles.mjs'
       - 'ai-exam-bundles/reviewed-question-ids.json'
+      - 'ai-exam-bundles/model-evaluation-cases.json'
+      - 'ai-exam-bundles/README.md'
       - 'tests/ai-exam-bundles.test.mjs'
+      - 'tests/ai-model-evaluation-cases.test.mjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
