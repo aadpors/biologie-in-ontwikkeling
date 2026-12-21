@@ -2471,10 +2471,10 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
        * Contextstructuur voor de docent zichtbaar maken.
        *
        * Meerdere fysieke contextfragmenten kunnen samen één inhoudelijke
-       * context vormen. De expliciete koppeling staat in question_numbers.
-       * Fragmenten met overlappende vraagnummers worden daarom als één
-       * contextgroep gepresenteerd. De onderliggende losse fragmenten en
-       * hun coördinaten blijven afzonderlijk opgeslagen en bewerkbaar.
+       * context vormen. Nieuwe dossiers gebruiken context_group_id en het
+       * volledige context_group_question_numbers-bereik als bron van waarheid.
+       * Alleen oudere dossiers zonder groeps-ID gebruiken overlappende
+       * vraagnummers als terugval. De fragmenten blijven los bewerkbaar.
        */
       const contextSelections = selections
         .map((item, index) => ({item, index}))
