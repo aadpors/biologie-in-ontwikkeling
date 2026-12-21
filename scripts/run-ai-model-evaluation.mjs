@@ -72,7 +72,7 @@ async function main() {
   const config = readConfiguration();
   const evaluationUrl = new URL("../ai-exam-bundles/model-evaluation-cases.json", import.meta.url);
   const evaluation = JSON.parse(fs.readFileSync(evaluationUrl, "utf8"));
-  if (evaluation.schemaVersion !== 1 || !Array.isArray(evaluation.cases) || evaluation.cases.length !== 9) {
+  if (evaluation.schemaVersion !== 1 || !Array.isArray(evaluation.cases) || evaluation.cases.length !== 10) {
     throw new Error("De gecontroleerde modelbenchmark heeft geen verwachte indeling.");
   }
   if (evaluation.status !== "not_run_real_model_output") {
