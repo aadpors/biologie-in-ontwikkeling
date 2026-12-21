@@ -127,13 +127,16 @@ test("the model benchmark requires its private runner secret and explicit confir
   });
 });
 
-test("the model benchmark permits only one or two repetitions and at least ten seconds between requests", () => {
-  withEnvironment({
-    ...valid,
-    BIOSCOPE_AI_EVAL_REPETITIONS: "3"
-  }, () => {
-    assert.throws(() => readConfiguration(), /alleen 1 of 2/);
-  });
+test("the model benchmark is locked to exactly two repetitions and at least ten seconds between requests", () => {
+  for (const repetitions of ["1", "3", "0", "2.5"]) {
+    withEnvironment({
+      ...valid,
+      BIOSCOPE_AI_EVAL_REPETITIONS: repetitions
+    }, () => {
+      assert.throws(() => readConfiguration(), /staat vast op 2/,
+        "A benchmark with " + repetitions + " repetitions cannot satisfy the fixed twenty-output release gate");
+    });
+  }
 
   withEnvironment({
     ...valid,
