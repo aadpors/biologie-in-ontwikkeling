@@ -191,3 +191,71 @@ test("multiple-choice amendments remain complete and invalidate stale source app
 
   fs.rmSync(root,{recursive:true,force:true});
 });
+
+
+test("source bundles exceeding the free Worker image-byte budget remain unavailable", async () => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"bioscope-ai-image-budget-"));
+  const sourceRoot=path.join(root,"synced-data");
+  const repositoryRoot=path.join(root,"site");
+  const outputDir=path.join(repositoryRoot,"ai-exam-bundles");
+  fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","contexts"),{recursive:true});
+  fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments"),{recursive:true});
+  fs.mkdirSync(path.join(repositoryRoot,"exam-snippets"),{recursive:true});
+  const put=(base,relative,bytes)=>{
+    const full=path.join(base,relative);
+    fs.mkdirSync(path.dirname(full),{recursive:true});
+    fs.writeFileSync(full,bytes);
+  };
+  put(repositoryRoot,"exam-snippets/cv-ha26t1-open-1.jpg",Buffer.from("official CV bytes"));
+  const commit="d".repeat(40);
+  const imageUrl=relative=>"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"+commit+"/examenverwerker/0.19/synced-data/"+relative;
+  const questionId="havo-2026-t1-q01";
+  const dataset={
+    dataVersion:"fixture-image-budget-v1",
+    source:{commit,branch:"source"},
+    exams:[{
+      examId:"havo-2026-t1",level:"havo",year:2026,period:1,
+      sourceDocuments:[{type:"correctievoorschrift",filename:"cv.pdf",url:"https://example.test/cv.pdf"}]
+    }],
+    contextGroups:[{
+      id:"context-budget",examId:"havo-2026-t1",title:"Testcontext",
+      fragments:[
+        {id:"c1",order:1,questionNumbers:[1],imageUrl:imageUrl("exams/fixture/derived/contexts/context-1.png")},
+        {id:"c2",order:2,questionNumbers:[1],imageUrl:imageUrl("exams/fixture/derived/contexts/context-2.png")}
+      ]
+    }],
+    questions:[{
+      id:questionId,examId:"havo-2026-t1",contextGroupId:"context-budget",
+      level:"havo",year:2026,period:1,number:1,interactionType:"open",
+      maxPoints:1,answerText:"Het antwoord moet de relatie tussen bouw en functie beschrijven.",
+      classification:{theme:"Leven",concept:"Bouw en functie"},
+      questionImages:[{url:imageUrl("exams/fixture/derived/opgaven_fragments/question.png")}]
+    }]
+  };
+  const datasetPath=path.join(root,"dataset.json");
+  const reviewPath=path.join(root,"review.json");
+  fs.writeFileSync(datasetPath,JSON.stringify(dataset));
+  fs.writeFileSync(reviewPath,JSON.stringify({schemaVersion:1,questions:{}}));
+
+  // One individually oversized image must make the candidate incomplete.
+  put(sourceRoot,"exams/fixture/derived/contexts/context-1.png",Buffer.alloc(1_000_001,65));
+  put(sourceRoot,"exams/fixture/derived/contexts/context-2.png",Buffer.alloc(100,65));
+  put(sourceRoot,"exams/fixture/derived/opgaven_fragments/question.png",Buffer.alloc(100,65));
+  let manifest=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(manifest.questions[questionId].available,false);
+  assert.equal(manifest.questions[questionId].reason,"incomplete_source_bundle");
+
+  // Individually small files whose combined size exceeds 2 MB must also fail.
+  put(sourceRoot,"exams/fixture/derived/contexts/context-1.png",Buffer.alloc(700_000,65));
+  put(sourceRoot,"exams/fixture/derived/contexts/context-2.png",Buffer.alloc(700_000,66));
+  put(sourceRoot,"exams/fixture/derived/opgaven_fragments/question.png",Buffer.alloc(700_000,67));
+  manifest=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(manifest.questions[questionId].available,false);
+  assert.equal(manifest.questions[questionId].reason,"incomplete_source_bundle");
+
+  const bundlePath=path.join(outputDir,manifest.questions[questionId].bundlePath);
+  const bundle=JSON.parse(fs.readFileSync(bundlePath,"utf8"));
+  assert.deepEqual(bundle.images.slice(0,3).map(image=>image.sizeBytes),[700_000,700_000,700_000]);
+
+  fs.rmSync(root,{recursive:true,force:true});
+});
