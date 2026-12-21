@@ -5890,8 +5890,16 @@ def get_snippets(exam_id: str):
     # geselecteerd, zijn de tekstgebaseerde voorstellen niet nodig. Sla de
     # kostbare PDF-rendering dan volledig over.
     fragment_evidence = exam["steps"].get("opgaven_fragments", {}).get("evidence", {})
+    # Houd alle opgeslagen fragmenten als bron. Legacy-contexten zonder
+    # context_group_id krijgen hieronder in-memory dezelfde groepsmetadata
+    # als wanneer stap 3 opnieuw wordt geopend; de database en pixelgrenzen
+    # worden hiervoor niet aangepast.
+    stitched_selections = [
+        dict(item) for item in fragment_evidence.get("stitched_selections", [])
+        if isinstance(item, dict)
+    ]
     selected_contexts = [
-        item for item in fragment_evidence.get("stitched_selections", [])
+        item for item in stitched_selections
         if item.get("type") == "context"
     ]
     context_group_titles: dict[str, str] = {}
@@ -5948,6 +5956,28 @@ def get_snippets(exam_id: str):
         stitched_metadata = _load_or_build_stitched_exam(
             source, stitched_path, opgaven_doc["sha256"]
         )
+        # Reconstructeer bij publicatie ontbrekende groepsmetadata van oudere
+        # dossiers met dezelfde PDF-kopdetectie als stap 3. target_context_ids
+        # is bewust leeg: lokale, handmatige vraagkoppelingen blijven exact
+        # behouden; alleen context_group_id en het volledige groepsbereik
+        # worden opnieuw afgeleid. Dit wijzigt geen pixelgrenzen of opslagdata.
+        with fitz.open(source) as source_pdf:
+            new_context_group_ids = {
+                str(item.get("id") or "")
+                for item in selected_contexts
+                if _stitched_context_selection_starts_new_group(
+                    source_pdf, stitched_metadata.get("pages", []), item
+                )
+            }
+            annotated_selections = assign_context_group_question_numbers(
+                stitched_selections,
+                new_context_group_ids,
+                target_context_ids=set(),
+            )
+        selected_contexts = [
+            item for item in annotated_selections
+            if item.get("type") == "context"
+        ]
         # Stap 3 bepaalt de contextgroeptitel aan de hand van de eerste
         # tekstregel van het bovenste contextdeel. Leid dezelfde titels hier
         # opnieuw af uit dezelfde PDF en opgeslagen pixelgrenzen; stap 15 vraagt

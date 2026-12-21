@@ -1,8 +1,12 @@
-# Examenverwerker 0.21.23 — contextgroepbereik en grensleren
+# Examenverwerker 0.21.24 — legacy-contextgroepen bij publicatie
 
 De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, controleert vraagtypen, verwerkt correctievoorschriften en errata en voert automatische integriteits- en eindcontroles uit.
 
 **Curriculumrubricering is geen stap meer in de Examenverwerker.** De app installeert of start geen Ollama en downloadt geen lokaal AI-model. Na afronding publiceert de Examenverwerker het gecontroleerde examendossier uitsluitend naar de vaste GitHub-synchronisatiebranch. ChatGPT verzorgt daarna de inhoudelijke rubricering van alle vragen aan zowel de actuele CvTE-syllabus als het toekomstige SLO-programma en neemt de gevalideerde vragen vervolgens op in de live BioScope-oefenmodule.
+
+## Oude contextgroepen veilig publiceren (0.21.24)
+
+Ook wanneer een eerder afgerond examen nog geen expliciete contextgroepsmetadata heeft opgeslagen, reconstrueert de publicatiestap die metadata uit de oorspronkelijke PDF-koppen. De reconstructie gebruikt dezelfde indeling als stap 3, maar wijzigt niets aan opgeslagen vraagkoppelingen, fragmentuitsneden of pixelgrenzen.
 
 ## Contextgroepen en gestitchte grenscorrecties (0.21.23)
 
