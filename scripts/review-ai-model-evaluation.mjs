@@ -3,6 +3,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const REQUIRED_REVIEWERS = ["reviewer_1", "reviewer_2"];
+const REQUIRED_REPETITIONS = 2;
+const BENCHMARK_CASES = JSON.parse(
+  fs.readFileSync(new URL("../ai-exam-bundles/model-evaluation-cases.json", import.meta.url), "utf8")
+).cases;
 
 function readJson(filename, label) {
   try {
@@ -13,29 +17,63 @@ function readJson(filename, label) {
 }
 
 function assertResults(results) {
+  const expectedOutputCount = BENCHMARK_CASES.length * REQUIRED_REPETITIONS;
   if (
     !results ||
     results.schemaVersion !== 1 ||
     results.status !== "awaiting_human_review" ||
+    results.evaluationOnly !== true ||
+    results.repetitions !== REQUIRED_REPETITIONS ||
     !Array.isArray(results.cases) ||
-    !results.cases.length
+    results.cases.length !== expectedOutputCount
   ) {
-    throw new Error("Resultatenbestand mist geldige, nog te beoordelen AI-modeluitvoer.");
+    throw new Error(
+      "De modelbenchmark is onvolledig: alle tien benchmarkgevallen moeten tweemaal zijn uitgevoerd " +
+      "(" + expectedOutputCount + " gecontroleerde modelantwoorden vereist)."
+    );
   }
+
+  const expectedById = new Map(BENCHMARK_CASES.map(item => [item.caseId, item]));
+  const repetitionCounts = new Map(BENCHMARK_CASES.map(item => [item.caseId, new Set()]));
   const keys = new Set();
   for (const item of results.cases) {
+    if (!item || typeof item !== "object") {
+      throw new Error("Resultatenbestand bevat een ongeldige modeluitvoer.");
+    }
     const key = item.caseId + "#" + item.repetition;
+    const expected = expectedById.get(item.caseId);
     if (
       typeof item.caseId !== "string" ||
+      !expected ||
       !Number.isInteger(item.repetition) ||
       item.repetition < 1 ||
+      item.repetition > REQUIRED_REPETITIONS ||
       typeof item.answer !== "string" ||
       !item.answer.trim() ||
       keys.has(key)
     ) {
-      throw new Error("Resultatenbestand bevat een ongeldige of dubbele modeluitvoer: " + key);
+      throw new Error("Resultatenbestand bevat een ongeldige, onbekende of dubbele modeluitvoer: " + key);
+    }
+    if (
+      item.questionId !== expected.questionId ||
+      item.helpType !== expected.helpType ||
+      item.testMessage !== expected.message ||
+      item.testStudentAnswer !== (expected.answer?.response || null) ||
+      !["ok", "uncertain", "out_of_scope"].includes(item.status) ||
+      item.evaluationOnly !== true ||
+      item.assistanceRecorded !== false ||
+      item.affectsIndependentFirstAttempt !== false
+    ) {
+      throw new Error("Modeluitvoer wijkt af van de goedgekeurde geïsoleerde benchmarkinvoer: " + key);
     }
     keys.add(key);
+    repetitionCounts.get(item.caseId).add(item.repetition);
+  }
+
+  for (const [caseId, repetitions] of repetitionCounts) {
+    if (repetitions.size !== REQUIRED_REPETITIONS) {
+      throw new Error("Benchmarkgeval moet precies tweemaal zijn uitgevoerd: " + caseId);
+    }
   }
   return keys;
 }
