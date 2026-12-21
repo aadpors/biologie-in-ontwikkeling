@@ -260,3 +260,83 @@ test("source bundles exceeding the free Worker image-byte budget remain unavaila
 
   fs.rmSync(root,{recursive:true,force:true});
 });
+
+
+test("a missing relevant context fragment or question image keeps the bundle incomplete", async () => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"bioscope-ai-missing-fragments-"));
+  const sourceRoot=path.join(root,"synced-data");
+  const repositoryRoot=path.join(root,"site");
+  const outputDir=path.join(repositoryRoot,"ai-exam-bundles");
+  fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","contexts"),{recursive:true});
+  fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments"),{recursive:true});
+  fs.mkdirSync(path.join(repositoryRoot,"exam-snippets"),{recursive:true});
+  const put=(base,relative,content)=>{
+    const full=path.join(base,relative);
+    fs.mkdirSync(path.dirname(full),{recursive:true});
+    fs.writeFileSync(full,content);
+  };
+
+  const commit="e".repeat(40);
+  const imageUrl=relative=>"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"+commit+"/examenverwerker/0.19/synced-data/"+relative;
+  const contextOne="exams/fixture/derived/contexts/context-1.png";
+  const contextTwo="exams/fixture/derived/contexts/context-2.png";
+  const questionOne="exams/fixture/derived/opgaven_fragments/question-1.png";
+  const questionTwo="exams/fixture/derived/opgaven_fragments/question-2.png";
+  put(sourceRoot,contextOne,"context one");
+  put(sourceRoot,questionOne,"question one");
+  put(repositoryRoot,"exam-snippets/cv-ha26t1-open-1.jpg","official answer model");
+
+  const questionId="havo-2026-t1-q01";
+  const dataset={
+    dataVersion:"fixture-missing-fragments-v1",
+    source:{commit,branch:"source"},
+    exams:[{
+      examId:"havo-2026-t1",level:"havo",year:2026,period:1,
+      sourceDocuments:[
+        {type:"opgaven",label:"Opgaven",filename:"opgaven.pdf",url:"https://example.test/opgaven.pdf"},
+        {type:"correctievoorschrift",label:"Correctievoorschrift",filename:"cv.pdf",url:"https://example.test/cv.pdf"}
+      ]
+    }],
+    contextGroups:[{
+      id:"context-two-fragments",examId:"havo-2026-t1",title:"Context met twee fragmenten",
+      questionNumbers:[1],
+      fragments:[
+        {id:"c1",order:1,questionNumbers:[1],imageUrl:imageUrl(contextOne)},
+        {id:"c2",order:2,questionNumbers:[1],imageUrl:imageUrl(contextTwo)}
+      ]
+    }],
+    questions:[{
+      id:questionId,examId:"havo-2026-t1",contextGroupId:"context-two-fragments",
+      level:"havo",year:2026,period:1,number:1,interactionType:"open",
+      maxPoints:1,answerText:"Het antwoord moet de relatie beschrijven.",
+      questionImages:[
+        {url:imageUrl(questionOne)},
+        {url:imageUrl(questionTwo)}
+      ]
+    }]
+  };
+  const datasetPath=path.join(root,"dataset.json");
+  const reviewPath=path.join(root,"review.json");
+  fs.writeFileSync(datasetPath,JSON.stringify(dataset));
+  fs.writeFileSync(reviewPath,JSON.stringify({schemaVersion:1,questions:{}}));
+
+  let manifest=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(manifest.questions[questionId].complete,false,
+    "One present context image and one present question image must not conceal missing second fragments");
+
+  put(sourceRoot,contextTwo,"context two");
+  manifest=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(manifest.questions[questionId].complete,false,
+    "All context fragments being present must not conceal a missing question image");
+
+  put(sourceRoot,questionTwo,"question two");
+  manifest=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(manifest.questions[questionId].complete,true,
+    "The bundle becomes complete only after every relevant context and question image is present");
+  const bundle=JSON.parse(fs.readFileSync(path.join(outputDir,manifest.questions[questionId].bundlePath),"utf8"));
+  assert.deepEqual(bundle.images.map(image=>image.kind),[
+    "context","context","question","question","official_answer_model"
+  ]);
+
+  fs.rmSync(root,{recursive:true,force:true});
+});
