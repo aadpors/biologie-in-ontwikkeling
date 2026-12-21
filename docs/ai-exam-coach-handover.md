@@ -304,3 +304,26 @@ Op branch-head `40a4449bac20dc00e6ed61e5f2c6a7c140bf0abe` is de volledige PR-val
 Cloudflare-documentatie is opnieuw gecontroleerd op 21 december 2026. Het gekozen model `@cf/google/gemma-4-26b-a4b-it` ondersteunt afbeeldingen en vermeldt Zero Data Retention. Workers Free heeft 10.000 Neurons per dag; bij overschrijding worden verdere verzoeken op Free geweigerd. Gebruik boven die gratis grens vereist Workers Paid en kan worden gefactureerd. De interne reservering blijft maximaal 9.000 geschatte Neurons per dag. De status van het daadwerkelijke Cloudflare-account is niet via GitHub vast te stellen; vóór deployment moet expliciet worden gecontroleerd dat het account op Workers Free staat. Er is niets gedeployed en geen billing gewijzigd.
 
 De acht bronkandidaten blijven `pending`; de velden `reviewedBy` en `reviewedAt` zijn nog niet door de BioScope-docent ingevuld. Er zijn geen echte modelaanroepen gedaan. Alle productieflags blijven uitgeschakeld.
+
+### Privacywaarschuwing leerling verduidelijkt — 21 december 2026
+
+Bij controle van de daadwerkelijke aanvraagvelden is de eerste privacywaarschuwing te summier bevonden. De interface noemde alleen de vraag en eventueel het antwoord, terwijl de Worker ook bijbehorende contextafbeeldingen, waar beschikbaar het officiële correctievoorschrift en eventuele aanvulling, en bij vervolgvraag de eerdere vraaggebonden gesprekscontext naar Cloudflare stuurt.
+
+Aangepast op de featurebranch:
+- De leerlingwaarschuwing benoemt nu de examenvraag, relevante contextfragmenten/afbeeldingen, beschikbaar officieel correctievoorschrift en eventuele aanvulling.
+- De waarschuwing maakt duidelijk dat het eigen antwoord bij `Formuleren` en `Nakijken` wordt meegestuurd en dat eerdere gesprekscontext bij een vervolgvraag wordt hergebruikt.
+- De waarschuwing legt uit dat gesprekscontext alleen in het geheugen van de geopende pagina blijft en niet in het leerlingprofiel wordt opgeslagen.
+- De beperkte gebruiksregistratie per vraag wordt expliciet vermeld: alleen dat AI-hulp bij deze vraag is gebruikt, zodat de zelfstandigheid van de eerste beoordeelde poging correct wordt verwerkt.
+- De leerlingbrowserregressietest controleert expliciet dat alle genoemde privacyonderdelen vóór toestemming zichtbaar zijn.
+
+Geen wijziging aan de aanvraaginhoud, verwerking, database, externe diensten of productievlaggen. Dit is een verduidelijking van de informatie vóór toestemming en een bijbehorende test.
+
+### CI-validatie van testcorrectie — branch-head 9235271d
+
+GitHub Actions-run `50897160955` (Validate website, run 4968) op `9235271d00571d6e409932c48531be453252277f` bevestigde:
+- `validate`: geslaagd, inclusief AI-bronbundels, modelrunner/reviewscorer, Worker-/limiettests en Wrangler dry-runs.
+- `learner-account-browser`: geslaagd; de correctie voor het vooraf leegmaken van de testvraag herstelde de eerdere onjuiste testaanname.
+- `practice-browser`, `homepage-browser` en `admin-browser`: geslaagd.
+- Op het moment van vastleggen liepen `browser-practical` en `learner-supabase-local` nog. De aparte examenrubricering blijft een aparte controle; de 21/25-dekking wordt niet afgezwakt.
+
+De nieuwe privacytekst en assertions moeten opnieuw door de CI-run op de nieuwe branch-head worden gevalideerd.

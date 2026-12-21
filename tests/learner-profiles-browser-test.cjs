@@ -314,6 +314,17 @@ export function createClient() {
     await aiTrigger.click();
     assert.equal(await mcqCard.locator("[data-ai-disclaimer]").isVisible(), true,
       "The privacy warning must be shown before first AI use");
+    const privacyDisclosure = await mcqCard.locator("[data-ai-disclaimer]").innerText();
+    assert.match(privacyDisclosure, /contextfragmenten en afbeeldingen/i,
+      "The privacy warning must disclose that context text and images are sent to the AI service.");
+    assert.match(privacyDisclosure, /correctievoorschrift en een eventuele aanvulling/i,
+      "The privacy warning must disclose that official assessment material may be sent.");
+    assert.match(privacyDisclosure, /eerdere gesprekscontext/i,
+      "The privacy warning must disclose that prior question-specific messages are included in follow-up requests.");
+    assert.match(privacyDisclosure, /wordt niet in je leerlingprofiel opgeslagen/i,
+      "The privacy warning must distinguish in-memory conversation from learner-profile storage.");
+    assert.match(privacyDisclosure, /wordt wel vastgelegd dat je voor deze vraag AI-hulp hebt gebruikt/i,
+      "The privacy warning must disclose minimal AI-use tracking for first-attempt independence.");
     assert.equal(await mcqCard.locator("[data-ai-accept]").isDisabled(), true,
       "Consent must require an explicit checkbox action");
     await mcqCard.locator("[data-ai-consent]").check();
