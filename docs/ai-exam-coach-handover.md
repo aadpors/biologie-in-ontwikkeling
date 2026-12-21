@@ -94,7 +94,7 @@ De actuele Cloudflare-documentatie is gecontroleerd:
 - Workers Free bevat 10.000 Neurons per dag. Op het Free-plan worden verdere AI-aanvragen na het bereiken van de gratis quota geweigerd. Op Workers Paid wordt boven de gratis quota afgerekend tegen $0,011 per 1.000 Neurons. De actuele prijspagina is bijgewerkt op 9 december 2026. [Workers AI-prijzen en limieten](https://developers.cloudflare.com/workers-ai/platform/pricing/).
 - De Gemma 4 26B A4B staat in Cloudflares aankondiging expliciet bij de modellen die op Workers Free beschikbaar blijven. [Aankondiging 28 juli 2026](https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/).
 
-De configuratie reserveert maximaal 9.000 geschatte Neurons per dag en laat daarmee 1.000 Neurons marge. Dit is een lokale schatting en geen vervanging van de accountquota. **De no-cost-garantie vereist dat het Cloudflare-account op Workers Free blijft.** De accountstatus zelf is nog niet gecontroleerd. Nooit upgraden naar Workers Paid of betaalde billing activeren voor deze functie.
+De configuratie reserveert maximaal 9.000 geschatte Neurons per dag en laat daarmee 1.000 Neurons marge. De Worker schat teksttokens op basis van drie tekens per token en reserveert nu 8.000 invoertokens per afbeelding als veiligheidsmarge voor de variabele afbeeldingsresoluties van de vision-modellen. Dit blijft een conservatieve schatting, geen door Cloudflare gegarandeerde bovengrens. De uiteindelijke harde kostengrens is daarom het Workers Free-plan zelf: bij de gratis daglimiet worden verdere verzoeken geweigerd. **De no-cost-garantie vereist dat het Cloudflare-account op Workers Free blijft.** De accountstatus zelf is nog niet gecontroleerd. Nooit upgraden naar Workers Paid of betaalde billing activeren voor deze functie.
 
 ## Veiligheids- en kostenregels
 
@@ -131,6 +131,19 @@ Opgelost op de AI-branch:
 Commits:
 - `47e40b420d295f94fc75be6497e2e1138700b401` — reset van AI-gesprekscontext en bescherming tegen late responses.
 - `a686268ce0bbd9983295c380c277dd2cc937ee4c` — browserregressietest voor accountisolatie en vertraagde responses.
+- `1a83cda139a0973f5d3d8e5154bb1da4112815de`, `fb84abe56009ff42d16ddd03a070c313afb180e5` en `9a873f81acab57ab879eafc6a04585a9be9c3c59` — conservatievere afbeeldingskostenschatting, exacte limiettests en extra late-response-controle.
+
+### Aanvullende kostenschatting en late-response-beveiliging
+
+Na de eerste privacycorrectie zijn twee extra verdedigingslagen toegevoegd:
+
+- De modelresponse wordt nu zowel direct na `fetch()` als nogmaals na het uitlezen van de JSON-body aan de vastgelegde leerling- en sessie-ID gekoppeld. Ook een sessiewissel tijdens het verwerken van de response-body kan daardoor geen antwoord of gesprekshistorie in de nieuwe sessie plaatsen.
+- De standaardreservering voor beeldinvoer is verhoogd van 5.000 naar 8.000 tokens per afbeelding. De test controleert exact 73 geschatte Neurons voor één afbeelding en 219 voor drie afbeeldingen bij verder lege invoer. Dit is een extra marge in het lokale budgetmodel, niet een garantie over de echte modelkosten.
+
+Commits:
+- `1a83cda139a0973f5d3d8e5154bb1da4112815de` — hogere tokenreservering voor afbeeldingen.
+- `fb84abe56009ff42d16ddd03a070c313afb180e5` — exacte regressietests voor de beeldreservering.
+- `9a873f81acab57ab879eafc6a04585a9be9c3c59` — tweede sessiecontrole na uitlezen van de AI-response.
 
 ## CI-status
 
@@ -142,15 +155,11 @@ Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f1547
 - De afzonderlijke job `browser-practical` stopte bij de dual-programme rubricering vóór de herbouwde oefenmodulebrowserproef. De fout was: 21 rubriceringsrecords aangetroffen voor 25 volledig gepubliceerde examens. De foutmelding komt uit `tests/exam-programme-rubricering-test.mjs` en niet uit de AI-code.
 - Deze rubriceringseis wordt niet afgezwakt en de controle wordt niet overgeslagen om de AI-PR groen te krijgen. Dit vraagt een afzonderlijke brondata-/rubriceringsreparatie.
 
-Na de privacycorrectie zijn GitHub Actions-runs gestart voor commit `a686268ce0bbd9983295c380c277dd2cc937ee4c`:
-- `Publish reviewed exams to BioScope`: run ID `50888786999`.
-- `Validate website`: run ID `50888787023`.
-
-Laatste status bij deze handover-update: beide runs stonden nog pending. Controleer hun eindstatus voordat PR #115 wordt herzien of als klaar wordt gemarkeerd.
+De run op de oorspronkelijke implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b` had de onafhankelijke 21/25-rubriceringsfout. De daaropvolgende runs zijn door latere commits geannuleerd. De laatste volledige CI-runs moeten daarom worden beoordeeld op de uiteindelijke branch-head na de kosten- en privacycorrecties. Controleer de actuele runstatus via de PR/Actions-pagina; een oude groene AI-job geldt niet als volledige goedkeuring van de nieuwste code.
 
 ## Directe vervolgstappen
 
-1. Controleer de volledige GitHub Actions-run op commit `a686268ce0bbd9983295c380c277dd2cc937ee4c`. Controleer in het bijzonder de nieuwe browserproef voor vertraagde AI-responses en accountwisseling.
+1. Controleer de volledige GitHub Actions-run op de actuele PR-head. Controleer in het bijzonder de browserproef voor vertraagde AI-responses/accountwisseling en de exacte afbeeldingskostentests.
 2. Als die browserproef faalt, herstel uitsluitend de concrete regressie op `feature/ai-exam-coach-20261221`; wijzig geen productiecode of examenbrondata buiten de scope.
 3. Behandel de 21/25 rubriceringsblokkade afzonderlijk. Breng de vier ontbrekende records in kaart en herstel de bronrubricering; verlaag de testnorm niet.
 4. Voer een volledige review van PR #115 uit. Houd de PR draft totdat code, tests, bronpublicatie en onafhankelijke inhoudscontrole toereikend zijn.
