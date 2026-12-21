@@ -66,7 +66,11 @@ function hasPotentialPersonalData(value) {
   const checks = [
     /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i,
     /\b(?:\+31|0031|0)\s?(?:6|[1-9])(?:[\s().-]*\d){7,9}\b/,
-    /\bNL\d{2}[A-Z]{4}\d{10}\b/i
+    /\bNL\d{2}[A-Z]{4}\d{10}\b/i,
+    /\b[1-9][0-9]{3}\s?[A-Z]{2}\b/i,
+    /\b(?:mijn naam is|ik heet|my name is)\s+[A-ZÀ-ÖØ-Þ][\p{L}'-]+/iu,
+    /\b(?:mijn adres is|ik woon op|ik woon in|my address is|i live at)\s+[^.\\n,]{3,80}/i,
+    /\bBSN\b\s*(?::|is)?\s*\d{8,9}\b/i
   ];
   return checks.some(pattern => pattern.test(value));
 }
