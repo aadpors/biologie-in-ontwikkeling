@@ -308,7 +308,8 @@ async function handleAssist(request, env, cors) {
   const questionId = typeof body.questionId === "string" ? body.questionId.trim() : "";
   const helpType = typeof body.helpType === "string" ? body.helpType : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  const submittedAnswer = safeStudentAnswer(body.answer);\n  const answer = ["review", "formulate"].includes(helpType) ? submittedAnswer : "";
+  const submittedAnswer = safeStudentAnswer(body.answer);
+  const answer = ["review", "formulate"].includes(helpType) ? submittedAnswer : "";
   const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
   if (!QUESTION_ID_PATTERN.test(questionId) || !HELP_TYPES.has(helpType)) {
     return jsonResponse({ error: "unsupported_exam_request" }, 400, cors);
@@ -346,7 +347,11 @@ async function handleAssist(request, env, cors) {
     }, 409, cors);
   }
 
-  if (helpType === "review" && loaded.bundle.question?.interactionType !== "open") {\n    return jsonResponse({ error: "review_only_for_open_questions" }, 400, cors);\n  }\n\n  const sourceDescription = buildSourceDescription(loaded.bundle);
+  if (helpType === "review" && loaded.bundle.question?.interactionType !== "open") {
+    return jsonResponse({ error: "review_only_for_open_questions" }, 400, cors);
+  }
+
+  const sourceDescription = buildSourceDescription(loaded.bundle);
   const userText = [
     "Gewenste hulpvorm: " + helpType,
     "Instructie voor deze hulpvorm: " + HELP_INSTRUCTIONS[helpType],

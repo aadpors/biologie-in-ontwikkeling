@@ -56,7 +56,7 @@ function readSnippetImage(filename, kind, alt, repositoryRoot) {
 }
 
 function hasCorrectionSupplement(question, exam) {
-  return /\\baanvulling(?:\\s*\\([^)]*\\))?\\s*:/i.test(question.answerText || "") &&
+  return String(question.answerText || "").toLowerCase().includes("aanvulling:") &&
     (exam.sourceDocuments || []).some(document => document.type === "aanvulling_correctievoorschrift");
 }
 
@@ -93,7 +93,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
     : null;
   if (answerModel) images.push(answerModel);
 
-  const supplementFilename = snippetFilename?.replace(/\\.jpg$/i, "-amendment.jpg");
+  const supplementFilename = snippetFilename ? snippetFilename.slice(0, -4) + "-amendment.jpg" : null;
   const supplementImage = supplementFilename && hasCorrectionSupplement(question, exam)
     ? readSnippetImage("exam-snippets/" + supplementFilename, "official_correction_supplement", "Officiële aanvulling op het correctievoorschrift bij vraag " + question.number, repositoryRoot)
     : null;
