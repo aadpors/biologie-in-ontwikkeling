@@ -1,0 +1,11 @@
+[
+  {
+    "timestamp_utc": "2026-12-21T11:08:09.498+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "metadata",
+    "http_status": 200,
+    "duration_ms": 40,
+    "outcome": "success"
+  }
+]
