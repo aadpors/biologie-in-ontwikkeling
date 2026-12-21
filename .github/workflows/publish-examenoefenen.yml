@@ -168,6 +168,15 @@ jobs:
         working-directory: website
         run: node scripts/build-ai-exam-bundles.mjs exam-data/bioscope-examenoefenen.json ../examenverwerker-source/examenverwerker/0.19/synced-data ai-exam-bundles
 
+      - name: Upload generated AI source bundles for content review
+        if: always() && steps.detect.outputs.changed == 'true' && hashFiles('website/ai-exam-bundles/manifest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-ai-exam-bundle-review-candidates
+          path: website/ai-exam-bundles/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Validate the complete website and exam dataset
         if: steps.detect.outputs.changed == 'true'
         working-directory: website
