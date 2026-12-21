@@ -66,7 +66,7 @@ if errorlevel 1 (
 
 REM Haal vóór iedere updatecontrole de actuele updater van de main-branch.
 REM Dit is ook nodig bij bestaande installaties met een oude auto_update.py:
-REM die oude updater zou anders nog van main kunnen downloaden en downgraden.
+REM die oude updater kan nog naar een verouderde ontwikkelbranch verwijzen.
 REM Download eerst naar een tijdelijk bestand; bij netwerkfout blijft de huidige
 REM applicatie ongemoeid en wordt de oude updater niet uitgevoerd.
 if not "%EXAMENVERWERKER_SKIP_AUTO_UPDATE%"=="1" (
