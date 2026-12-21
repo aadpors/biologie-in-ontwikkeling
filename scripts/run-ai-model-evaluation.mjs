@@ -43,7 +43,7 @@ export function readConfiguration() {
   if (!isDedicatedEvaluationWorker) {
     throw new Error("Gebruik uitsluitend de aparte bioscope-ai-exam-coach-eval Worker op workers.dev; test nooit tegen de leerlingproductie-endpoint.");
   }
-  if (!/^[a-z0-9-]{3,63}$/.test(expectedWorkersDevSubdomain)) {
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(expectedWorkersDevSubdomain)) {
     throw new Error("Stel BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN in met het vaste Cloudflare workers.dev-accountsubdomein.");
   }
   const exactEvaluationHost = "bioscope-ai-exam-coach-eval." + expectedWorkersDevSubdomain + ".workers.dev";

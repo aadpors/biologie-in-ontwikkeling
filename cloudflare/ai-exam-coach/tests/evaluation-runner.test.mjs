@@ -195,6 +195,19 @@ test("production and evaluation Worker configurations are separate and secrets a
 });
 
 
+test("the model benchmark rejects malformed Cloudflare account subdomain labels", () => {
+  for (const invalidSubdomain of ["-bioscopeaccount", "bioscopeaccount-", "bi.oscope", "a".repeat(64)]) {
+    withEnvironment({
+      ...valid,
+      BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN: invalidSubdomain,
+      BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval." + invalidSubdomain + ".workers.dev"
+    }, () => {
+      assert.throws(() => readConfiguration(), /workers.dev-accountsubdomein/i,
+        "An invalid DNS label must be rejected before the runner secret is sent: " + invalidSubdomain);
+    });
+  }
+});
+
 test("the model benchmark requires a separately pinned Cloudflare account subdomain", () => {
   const missingPin = { ...valid };
   delete missingPin.BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN;

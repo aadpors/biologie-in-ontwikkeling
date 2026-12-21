@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 22:30 CET
+Laatst bijgewerkt: 21 december 2026, na 22:31 CET
 
 ## Doel en uitgangspunten
 
@@ -644,3 +644,10 @@ Bronnen:
 4. Houd alle acht AI-bronbundels pending totdat de docent ze zelfstandig heeft gecontroleerd en de reviewvelden invult.
 5. Vraag vóór de latere benchmarkuitvoering het exacte Cloudflare `workers.dev`-accountsubdomein op en gebruik dat afzonderlijk voor `BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN`.
 6. Geen deployment/modelaanroepen voordat de menselijke bronreview, volledige CI, accountpin en gratis-plan-/kostencontrole zijn bevestigd.
+
+
+### Extra validatie accountsubdomein — 21 december 2026
+
+De endpointpin controleert nu ook de DNS-labelsyntaxis van het afzonderlijke Cloudflare-accountsubdomein: alleen 1–63 kleine letters, cijfers en interne koppeltekens; een label mag niet met een koppelteken beginnen of eindigen. Regressietests dekken vooraan-/achteraan-koppeltekens, punten en een label langer dan 63 tekens. Deze laatste wijziging is gecombineerd met de handoverupdate in één branchcommit om de CI-run niet opnieuw door een latere handoverpush te annuleren.
+
+De nieuwe volledige CI wordt op de resulterende branch-head uitgevoerd. Totdat die is afgerond, blijft de endpointpin wijziging onbevestigd door CI. Geen Cloudflare deployment en geen modelaanroepen.
