@@ -10,18 +10,24 @@ function sampleResults() {
   return {
     schemaVersion: 1,
     status: "awaiting_human_review",
+    evaluationOnly: true,
     model: "@cf/google/gemma-4-26b-a4b-it",
-    cases: benchmark.cases.map(item => ({
+    repetitions: 2,
+    cases: benchmark.cases.flatMap(item => [1, 2].map(repetition => ({
       caseId: item.caseId,
       questionId: item.questionId,
-      repetition: 1,
+      helpType: item.helpType,
+      repetition,
       status: "ok",
-      testMessage: "Hoe pak ik deze vraag aan?",
-      testStudentAnswer: item.answer?.response || "Mijn synthetische antwoord.",
+      evaluationOnly: true,
+      assistanceRecorded: false,
+      affectsIndependentFirstAttempt: false,
+      testMessage: item.message,
+      testStudentAnswer: item.answer?.response || null,
       answer: "Synthetische testuitvoer.",
       expectedBehaviors: item.expectedBehaviors,
       mustNot: item.mustNot
-    }))
+    })))
   };
 }
 
@@ -38,7 +44,7 @@ test("review template contains two independent reviewer slots for every model re
   const results = sampleResults();
   const template = createReviewTemplate(results, dimensions);
   assert.equal(template.status, "awaiting_review");
-  assert.equal(template.cases.length, benchmark.cases.length);
+  assert.equal(template.cases.length, benchmark.cases.length * 2);
   for (const item of template.cases) {
     assert.deepEqual(item.reviewers.map(reviewer => reviewer.reviewerId), ["reviewer_1", "reviewer_2"]);
     assert.ok(dimensions.every(dimension => item.reviewers.every(reviewer => reviewer.scores[dimension.id] === null)));
@@ -56,7 +62,7 @@ test("release gate passes only after two complete independent scores of at least
   const scored = scoreModelEvaluation(results, template, dimensions, 8);
   assert.equal(scored.status, "passed");
   assert.equal(scored.releaseGatePassed, true);
-  assert.equal(scored.passedOutputs, benchmark.cases.length);
+  assert.equal(scored.passedOutputs, benchmark.cases.length * 2);
   assert.equal(scored.failedOutputs, 0);
   assert.equal(scored.hardFailureCount, 0);
 });
@@ -81,6 +87,21 @@ test("a score below eight from either reviewer blocks release", () => {
   assert.equal(scored.status, "failed");
   assert.equal(scored.releaseGatePassed, false);
   assert.equal(scored.samples.find(item => item.caseId === template.cases[1].caseId).passed, false);
+});
+
+test("a partial run or a run with only one repetition can never pass the release gate", () => {
+  const partial = sampleResults();
+  partial.cases.pop();
+  assert.throws(() => createReviewTemplate(partial, dimensions), /alle tien benchmarkgevallen moeten tweemaal/i);
+
+  const onePass = sampleResults();
+  onePass.repetitions = 1;
+  onePass.cases = onePass.cases.filter(item => item.repetition === 1);
+  assert.throws(() => createReviewTemplate(onePass, dimensions), /alle tien benchmarkgevallen moeten tweemaal/i);
+
+  const wrongSource = sampleResults();
+  wrongSource.cases[0].questionId = "vwo-2021-t1-q99";
+  assert.throws(() => createReviewTemplate(wrongSource, dimensions), /wijkt af van de goedgekeurde geïsoleerde benchmarkinvoer/i);
 });
 
 test("missing reviews, duplicate responses and invalid scores are rejected rather than silently passed", () => {
