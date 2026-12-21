@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
   "dataset": {
-    "exam_count": 23,
+    "exam_count": 24,
     "reviewed_exam_count": 23,
-    "holdout_candidate_count": 0,
-    "feedback_record_count": 333,
+    "holdout_candidate_count": 1,
+    "feedback_record_count": 336,
     "completed_step_exam_counts": {
       "antwoorden": 23,
       "cv_aanvulling": 23,
@@ -12,7 +12,7 @@
       "cv_starts": 23,
       "eindcontrole": 23,
       "erratum": 8,
-      "metadata": 23,
+      "metadata": 24,
       "opgaven_analyse": 23,
       "opgaven_fragments": 23,
       "opgaven_starts": 23,
@@ -28,8 +28,8 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 333,
-    "latest_reviews_analyzed": 216,
+    "records_analyzed": 336,
+    "latest_reviews_analyzed": 219,
     "stages": {
       "answer_analysis:correctievoorschrift": {
         "records": 15,
@@ -288,8 +288,8 @@
         }
       },
       "metadata": {
-        "records": 34,
-        "historical_records": 34,
+        "records": 37,
+        "historical_records": 37,
         "records_with_changes": 0,
         "changed_paths": {}
       },
@@ -400,11 +400,11 @@
         "independent_exams": 4
       },
       "metadata": {
-        "feedback_records": 34,
+        "feedback_records": 37,
         "historical_observations": 0,
-        "latest_review_records": 34,
+        "latest_review_records": 37,
         "observations": 0,
-        "independent_exams": 14
+        "independent_exams": 15
       },
       "question_analysis:opgaven": {
         "feedback_records": 61,
@@ -442,8 +442,8 @@
         "independent_exams": 4
       }
     },
-    "historical_feedback_records": 333,
-    "latest_review_records": 216,
+    "historical_feedback_records": 336,
+    "latest_review_records": 219,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
     "policy": {
@@ -83753,6 +83753,50 @@
         "independent_exam_count": 1
       },
       {
+        "case_id": "case-000cff94bd542f3c",
+        "stage": "metadata",
+        "features": {
+          "suggested_subject": "biologie",
+          "suggested_level": "havo",
+          "suggested_year": 2022,
+          "suggested_period": 3,
+          "suggested_document_type": "uitwerkbijlage"
+        },
+        "offsets": {},
+        "outcome": {
+          "subject": "biologie",
+          "level": "havo",
+          "year": 2022,
+          "period": 3,
+          "document_type": "uitwerkbijlage"
+        },
+        "changed_fields": [],
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-01f06242c240c573",
+        "stage": "metadata",
+        "features": {
+          "suggested_subject": "biologie",
+          "suggested_level": "havo",
+          "suggested_year": 2022,
+          "suggested_period": 3,
+          "suggested_document_type": "correctievoorschrift"
+        },
+        "offsets": {},
+        "outcome": {
+          "subject": "biologie",
+          "level": "havo",
+          "year": 2022,
+          "period": 3,
+          "document_type": "correctievoorschrift"
+        },
+        "changed_fields": [],
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-022088f81216d12e",
         "stage": "metadata",
         "features": {
@@ -84164,6 +84208,28 @@
           "level": "vwo",
           "year": 2023,
           "period": 1,
+          "document_type": "opgaven"
+        },
+        "changed_fields": [],
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-8a6bd4bae17a949b",
+        "stage": "metadata",
+        "features": {
+          "suggested_subject": "biologie",
+          "suggested_level": "havo",
+          "suggested_year": 2022,
+          "suggested_period": 3,
+          "suggested_document_type": "opgaven"
+        },
+        "offsets": {},
+        "outcome": {
+          "subject": "biologie",
+          "level": "havo",
+          "year": 2022,
+          "period": 3,
           "document_type": "opgaven"
         },
         "changed_fields": [],
@@ -86313,7 +86379,7 @@
         "independent_exam_count": 1
       }
     ],
-    "case_count": 2479,
+    "case_count": 2482,
     "skipped_examples": 0,
     "records_without_exam_id": 0,
     "policy": {
