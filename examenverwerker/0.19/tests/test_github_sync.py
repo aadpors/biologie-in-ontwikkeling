@@ -24,6 +24,8 @@ from PIL import Image
 from examenverwerker.github_sync import (
     DEFAULT_BRANCH,
     DEFAULT_REPOSITORY,
+    MAX_BLOB,
+    MAX_CHUNK_BYTES,
     MAX_PARALLEL_BLOBS,
     _branch_head,
     _commit_batch,
@@ -285,6 +287,40 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertEqual(imported[0], 0)
         dataset = json.loads(files[sync_root + "learning/examenverwerker-leerdataset.json"].decode("utf-8"))
         self.assertEqual(dataset["exam_count"], 0)
+
+    def test_large_learning_dataset_is_chunked_losslessly(self):
+        """De grote leerdataset gebruikt dezelfde verliesvrije chunkroute als PDF's."""
+        payload = {
+            "schema_version": "1.0",
+            "exam_count": 1,
+            "exams": [],
+            "synthetic_test_payload": "x" * 250_000,
+        }
+        expected = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+        dataset_path = (
+            "examenverwerker/0.19/synced-data/learning/"
+            "examenverwerker-leerdataset.json"
+        )
+
+        with (
+            patch("examenverwerker.github_sync.build_exam_learning_dataset", return_value=payload),
+            patch("examenverwerker.github_sync.MAX_BLOB", 100_000),
+        ):
+            files, warnings = _snapshot(self.root, self.store)
+
+        self.assertFalse(warnings)
+        self.assertNotIn(dataset_path, files)
+        manifest = json.loads(
+            files["examenverwerker/0.19/synced-data/sync-manifest.json"].decode("utf-8")
+        )
+        entry = next(item for item in manifest["chunked_files"] if item["path"] == dataset_path)
+        chunks = [files[item["path"]] for item in entry["chunks"]]
+
+        self.assertGreater(len(chunks), 1)
+        self.assertTrue(all(len(chunk) <= 100_000 for chunk in chunks))
+        self.assertEqual(b"".join(chunks), expected)
+        self.assertEqual(entry["size_bytes"], len(expected))
+        self.assertEqual(entry["sha256"], hashlib.sha256(expected).hexdigest())
 
     def test_large_stitched_png_is_chunked_losslessly(self):
         """Grote afbeeldingen worden in delen geüpload en byte-identiek hersteld."""
@@ -1178,6 +1214,76 @@ class ManifestCommitOrderingTests(unittest.TestCase):
 
 
 class GitHubSyncBatchTests(unittest.TestCase):
+    def test_default_blob_limit_keeps_base64_json_payload_conservative(self):
+        # 6 MiB brondata wordt circa 8 MiB Base64, plus een kleine JSON-envelope.
+        # Dit voorkomt dat de synchronisatie grote bestanden als één API-blob
+        # aanbiedt terwijl de batchgrootte alleen de omliggende commit begrenst.
+        expected_limit = 6 * 1024 * 1024
+        self.assertEqual(MAX_BLOB, expected_limit)
+        self.assertEqual(MAX_CHUNK_BYTES, expected_limit)
+        encoded_size = 4 * ((MAX_BLOB + 2) // 3)
+        self.assertLess(encoded_size + 1024, 9 * 1024 * 1024)
+
+    def test_default_large_file_is_split_losslessly_below_api_blob_limit(self):
+        original = b"x" * (MAX_BLOB + 1)
+        files = {}
+        source_hashes = {}
+        chunked_files = []
+
+        from examenverwerker.github_sync import _store_snapshot_file
+        _store_snapshot_file(
+            files, source_hashes, chunked_files,
+            "examenverwerker/0.19/synced-data/exams/test/large.pdf",
+            original,
+        )
+
+        self.assertEqual(len(chunked_files), 1)
+        metadata = chunked_files[0]
+        self.assertEqual(metadata["size_bytes"], len(original))
+        self.assertEqual(metadata["sha256"], hashlib.sha256(original).hexdigest())
+        chunks = [files[item["path"]] for item in metadata["chunks"]]
+        self.assertTrue(all(len(chunk) <= MAX_BLOB for chunk in chunks))
+        self.assertEqual(b"".join(chunks), original)
+
+    def test_commit_batch_rejects_oversized_unchunked_blob_before_network(self):
+        path = "examenverwerker/0.19/synced-data/learning/oversized.json"
+        with (
+            patch("examenverwerker.github_sync.MAX_BLOB", 4),
+            patch("examenverwerker.github_sync._branch_head") as branch_head,
+            patch("examenverwerker.github_sync._request") as request,
+        ):
+            with self.assertRaisesRegex(GitHubSyncError, r"oversized\.json.*5 bytes"):
+                _commit_batch(
+                    "test-token", "aadpors/biologie-in-ontwikkeling", DEFAULT_BRANCH,
+                    {path: b"12345"}, 1, 1,
+                )
+
+        branch_head.assert_not_called()
+        request.assert_not_called()
+
+    def test_blob_upload_error_identifies_file_and_size(self):
+        path = "examenverwerker/0.19/synced-data/exams/test/large.pdf"
+        data = b"binary-data"
+
+        def fake_request(_token, method, endpoint, payload=None):
+            if method == "GET" and "/git/commits/" in endpoint:
+                return {"tree": {"sha": "base-tree"}}
+            if method == "POST" and endpoint.endswith("/git/blobs"):
+                raise GitHubSyncError(
+                    "GitHub gaf HTTP 422 terug. Sorry, your input was too large to process."
+                )
+            raise AssertionError(f"Onverwachte API-aanroep: {method} {endpoint}")
+
+        with (
+            patch("examenverwerker.github_sync._branch_head", return_value="base-commit"),
+            patch("examenverwerker.github_sync._request", side_effect=fake_request),
+        ):
+            with self.assertRaisesRegex(GitHubSyncError, r"large\.pdf.*11 bytes"):
+                _commit_batch(
+                    "test-token", "aadpors/biologie-in-ontwikkeling", DEFAULT_BRANCH,
+                    {path: data}, 1, 1,
+                )
+
     def test_blob_upload_parallelism_is_bounded(self):
         self.assertGreaterEqual(MAX_PARALLEL_BLOBS, 2)
         self.assertLessEqual(MAX_PARALLEL_BLOBS, 4)
