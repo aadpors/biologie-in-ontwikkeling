@@ -293,7 +293,7 @@ export function createClient() {
     assert.equal(aiRequests[0].authorization, "Bearer mock-access:learner-1",
       "The AI endpoint must receive the current authenticated learner access token");
     assert.equal(await mcqCard.locator("[data-ai-answer]").innerText(),
-      "Kijk eerst welke gegevens bij de vraag horen.\\n\\nLet op: deze AI-hulp is gegeven vóór je eerste beoordeelde poging. De latere score blijft zichtbaar, maar telt niet mee als zelfstandig behaalde punten voor je prestatie-index.");
+      "Kijk eerst welke gegevens bij de vraag horen.\n\nLet op: deze AI-hulp is gegeven vóór je eerste beoordeelde poging. De latere score blijft zichtbaar, maar telt niet mee als zelfstandig behaalde punten voor je prestatie-index.");
 
     const attemptsBeforeAiAssistedScore = await page.evaluate(() => {
       const firstLearner = [...globalThis.__bioscopeMockProfiles.values()]
@@ -317,7 +317,7 @@ export function createClient() {
     }, { aiQuestionId });
     assert.equal(assistedScoreSnapshot.independent, false,
       "The first score after a successful AI response must be marked as assisted");
-    await page.waitForFunction(() => /1 zelfstandige en 1 met AI-hulp/i.test(document.querySelector("#learnerStatsNote")?.innerText || ""));
+    await page.waitForFunction(() => /1 zelfstandige eerste pogingen en 1 AI-geholpen eerste pogingen/i.test(document.querySelector("#learnerStatsNote")?.innerText || ""));
     const statsAfterAiAssistedScore = await page.evaluate(({ firstAttemptScore, firstAttemptMax }) => {
       const firstLearner = [...globalThis.__bioscopeMockProfiles.values()]
         .find(user => user.email === "abcd234567@learners.bioscope.invalid");
