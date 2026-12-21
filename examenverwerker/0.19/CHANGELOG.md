@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.23 — contextgroepbereik en grensleren
+
+## 0.21.23 — publiceer contextgroepen met het volledige vragenbereik
+
+- Gebruik bij de eerste contextuitsnede van een contextgroep het volledige opgeslagen groepsbereik bij het maken van de definitieve snippets.
+- Houd de vraagkoppeling van latere contextuitsneden fragment-lokaal, zodat een vervolgfragment alleen wordt getoond bij de vragen die het zelf bevat.
+- Laat de opgeslagen contextfragmentselecties en hun pixelgrenzen ongewijzigd; alleen de presentatie-/publicatiekoppeling wordt gecorrigeerd.
+- Voeg regressietests toe voor het groepsanker, vervolgfragmenten en oudere dossiers zonder expliciete groepsmetadata.
+- Voeg een privacyveilige audit toe van eerdere docentcorrecties op gestitchte vraag- en contextgrenzen. Deze rapporteert onder meer afzonderlijke boven- en ondergrensverschuivingen en visuele kenmerken per fragmenttype, zonder examennamen, vraagteksten, coördinaten of afbeeldingsdata te publiceren.
+- Applicatieversie verhoogd naar 0.21.23.
+
 # Examenverwerker 0.21.22 — bibliotheekfilters hersteld
 
 ## 0.21.22 — filters op opgeslagen examenmetadata
