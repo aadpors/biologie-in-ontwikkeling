@@ -42,6 +42,10 @@ on:
       - 'scripts/closed-answer-score-overrides.json'
       - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
+      - 'scripts/build-ai-exam-bundles.mjs'
+      - 'ai-exam-bundles/reviewed-question-ids.json'
+      - 'tests/ai-exam-bundles.test.mjs'
+      - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
