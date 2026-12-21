@@ -452145,6 +452145,9 @@
           "evidence": {
             "confirmed": true
           }
+        },
+        "opgaven_starts": {
+          "status": "pending"
         }
       },
       "reviewed_step_count": 0,
