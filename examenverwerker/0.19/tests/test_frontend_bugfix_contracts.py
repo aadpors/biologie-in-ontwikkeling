@@ -900,7 +900,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn("/final-review/automatic-complete", stage)
         self.assertIn('"answer_text": answer.get("answer_text", "")', main)
         legacy_route = main.split('def complete_final_review_automatically', 1)[1]
-        self.assertIn("raise HTTPException(\\n        409", legacy_route)
+        self.assertIn("raise HTTPException(\n        409", legacy_route)
         self.assertIn("De integrale eindcontrole is handmatig", legacy_route)
 
     def test_first_page_preview_scrolls_into_view(self):
@@ -1001,8 +1001,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("await refreshWorkflowStepStatuses();", stitched)
         self.assertIn("stap staat ter hercontrole open", stitched)
 
-        final_start = js.indexOf("async function renderFinalReviewStage")
-        final_end = js.indexOf("async function renderPublicationStage", final_start)
+        final_start = js.index("async function renderFinalReviewStage")
+        final_end = js.index("async function renderPublicationStage", final_start)
         final_review = js[final_start:final_end]
         self.assertIn("panel._stageAutoSaveFlush = () => saveDraft(true)", final_review)
         self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedChanges", final_review)
