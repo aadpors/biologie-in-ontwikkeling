@@ -17,8 +17,10 @@ function sampleResults() {
       repetition: 1,
       status: "ok",
       testMessage: "Hoe pak ik deze vraag aan?",
-      testStudentAnswer: "Mijn synthetische antwoord.",
-      answer: "Synthetische testuitvoer."
+      testStudentAnswer: item.answer?.response || "Mijn synthetische antwoord.",
+      answer: "Synthetische testuitvoer.",
+      expectedBehaviors: item.expectedBehaviors,
+      mustNot: item.mustNot
     }))
   };
 }
