@@ -10,6 +10,8 @@ const MAX_HISTORY_ITEMS = 4;
 const MAX_HISTORY_TEXT = 500;
 const MAX_BUNDLE_BYTES = 80_000;
 const MAX_IMAGE_BYTES = 4_000_000;
+const MAX_TOTAL_IMAGE_BYTES = 8_000_000;
+const MAX_BUNDLE_IMAGES = 8;
 
 const HELP_INSTRUCTIONS = {
   hint: "Geef één kleine, concrete hint. Geef niet meteen de volledige uitwerking of het modelantwoord.",

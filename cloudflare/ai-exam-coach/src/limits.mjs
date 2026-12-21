@@ -54,7 +54,7 @@ export function reserveAiUsage(globalState, userState, request, nowMs, limits = 
   };
 
   if (user.dayKey !== day) {
-    user = { ...user, dayKey: day, questionCounts: {} };
+    user = { ...user, dayKey: day, questionCounts: {}, dailyRequests: 0, sessionRequests: 0, sessionId: request.sessionId, sessionStartedAt: nowMs };
   }
 
   if (user.sessionId !== request.sessionId || nowMs - Number(user.sessionStartedAt || 0) > 12 * 60 * 60 * 1000) {

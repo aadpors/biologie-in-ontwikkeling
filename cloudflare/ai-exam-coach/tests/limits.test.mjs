@@ -109,3 +109,23 @@ test("neuron reservation conservatively includes image and response allowance", 
   assert.ok(withImage > textOnly);
   assert.ok(withImage > 0);
 });
+
+test("a learner cannot bypass the daily cap by starting new sessions", () => {
+  let globalState = null;
+  let userState = null;
+  for (let i = 0; i < DEFAULT_LIMITS.maximumPerDay; i++) {
+    const result = reserve(globalState, userState, i * 10_000, {
+      sessionId: i % 2 === 0 ? session : "22345678-1234-4234-9234-123456789abc",
+      questionId: `havo-2026-t1-q${String(i + 1).padStart(2, "0")}`
+    });
+    assert.equal(result.allowed, true);
+    globalState = result.globalState;
+    userState = result.userState;
+  }
+  const denied = reserve(globalState, userState, 310_000, {
+    sessionId: "32345678-1234-4234-9234-123456789abc",
+    questionId: "havo-2026-t1-q31"
+  });
+  assert.equal(denied.allowed, false);
+  assert.equal(denied.reason, "daily_user_limit");
+});
