@@ -364,6 +364,56 @@ class ContextDetectionTests(unittest.TestCase):
         self.assertEqual(selection["question_numbers"], [4, 5],
                          "De lokale fragmentkoppeling mag niet worden overschreven door het groepsbereik")
 
+    def test_first_context_fragment_publishes_full_group_range_and_continuations_stay_local(self):
+        from examenverwerker.context_detection import context_question_numbers_for_publication
+
+        anchor = {
+            "id": "context-anchor",
+            "type": "context",
+            "top": 100,
+            "bottom": 180,
+            "question_numbers": [1, 2],
+            "context_group_id": "group-a",
+            "context_group_question_numbers": [1, 2, 3, 4],
+        }
+        continuation = {
+            "id": "context-continuation",
+            "type": "context",
+            "top": 240,
+            "bottom": 300,
+            "question_numbers": [3, 4],
+            "context_group_id": "group-a",
+            "context_group_question_numbers": [1, 2, 3, 4],
+        }
+        contexts = [continuation, anchor]
+
+        self.assertEqual(
+            context_question_numbers_for_publication(anchor, contexts),
+            [1, 2, 3, 4],
+        )
+        self.assertEqual(
+            context_question_numbers_for_publication(continuation, contexts),
+            [3, 4],
+        )
+        # Publicatiebereiken veranderen nooit de lokaal opgeslagen fragmentkoppelingen.
+        self.assertEqual(anchor["question_numbers"], [1, 2])
+        self.assertEqual(continuation["question_numbers"], [3, 4])
+
+    def test_legacy_context_without_group_metadata_keeps_its_local_range(self):
+        from examenverwerker.context_detection import context_question_numbers_for_publication
+
+        context = {
+            "id": "legacy-context",
+            "type": "context",
+            "top": 50,
+            "bottom": 100,
+            "question_numbers": [5, 6],
+        }
+        self.assertEqual(
+            context_question_numbers_for_publication(context, [context]),
+            [5, 6],
+        )
+
     def test_invalid_context_group_metadata_is_not_saved(self):
         from examenverwerker.context_detection import preserve_context_group_metadata
 
