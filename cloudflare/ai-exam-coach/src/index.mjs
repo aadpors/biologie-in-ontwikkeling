@@ -455,7 +455,7 @@ async function handleAssist(request, env, cors) {
   try {
     modelResult = await env.AI.run(env.MODEL_ID || MODEL_FALLBACK, {
       messages: modelMessages,
-      max_completion_tokens: 300,
+      max_tokens: 300,
       temperature: 0.15,
       response_format: { type: "json_object" },
       chat_template_kwargs: { enable_thinking: false },
