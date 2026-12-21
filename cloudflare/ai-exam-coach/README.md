@@ -20,6 +20,8 @@ Paste the key only into Wrangler's secure prompt. Do not commit it. The Worker u
 
 Use the Cloudflare Workers Free plan only. Cloudflare documents a free Workers AI allocation of 10,000 Neurons per day; on Workers Free, requests fail after that allocation is exhausted. Usage above the free allocation requires Workers Paid and is billed. Do not upgrade this account or enable paid billing for this feature. The Worker also enforces a lower internal daily reservation limit, but Cloudflare's Free-plan quota is the final no-charge boundary.
 
+The Worker uses a SQLite-backed Durable Object, which is the Durable Object storage mode supported by Workers Free. Its `wrangler.jsonc` binding uses `new_sqlite_classes`; no key-value-backed Durable Object namespace is required. Workers Free has a 100,000-request daily quota and 10 ms CPU per Worker invocation. The limiter has a separate Free-plan allowance for Durable Object requests. The AI request budget is intentionally lower than the 10,000-Neuron quota.
+
 ## Real-model quality evaluation
 
 The nine cases in `ai-exam-bundles/model-evaluation-cases.json` are source-reviewed, but the live model has not yet been evaluated. To collect output for two independent reviewers, use a separate evaluation Worker whose hostname contains `eval`; never enable or test the production Worker.
