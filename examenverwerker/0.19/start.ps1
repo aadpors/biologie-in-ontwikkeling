@@ -156,28 +156,6 @@ Write-Host 'De webpagina opent zodra de server volledig gereed is.'
 Write-Host 'De server sluit automatisch wanneer het laatste browsertabblad wordt gesloten.'
 Write-Host 'Ctrl+C blijft beschikbaar als noodstop.'
 & $Python -m examenverwerker.launcher --host 127.0.0.1 --port $Port
- -or $UpdateBranch.StartsWith('/')) {
-        throw 'De updatebranch is ongeldig; de bestaande programmaversie blijft behouden.'
-    }
-    $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/' + $UpdateBranch + '/examenverwerker/0.19/examenverwerker/auto_update.py'
-    Invoke-WebRequest -Uri $UpdaterUrl -OutFile $UpdaterTemporary -TimeoutSec 20 -UseBasicParsing
-    Move-Item -LiteralPath $UpdaterTemporary -Destination $Updater -Force
-    $UpdaterReady = $true
-}
-catch {
-    Remove-Item -LiteralPath $UpdaterTemporary -Force -ErrorAction SilentlyContinue
-    Write-Host "Automatische update overgeslagen; de bestaande programmaversie blijft behouden. $($_.Exception.Message)"
-}
-if ($UpdaterReady) {
-    Write-Host 'Controleren op programmupdates…'
-    $ExistingAppPython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
-    if (Test-Path $ExistingAppPython) {
-        & $ExistingAppPython $Updater
-    }
-    else {
-        & py -3.12 $Updater
-    }
-}
 $Python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 
 # Een bestaande virtuele omgeving kan met een nieuwere, incompatibele
