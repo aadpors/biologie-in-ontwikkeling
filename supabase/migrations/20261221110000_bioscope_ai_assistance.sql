@@ -205,11 +205,11 @@ begin
       pg_catalog.count(*)::bigint as scored_questions,
       pg_catalog.count(*) filter (where attempts.independent)::bigint as independent_questions,
       pg_catalog.count(*) filter (where not attempts.independent)::bigint as assisted_questions,
-      pg_catalog.coalesce(
+      coalesce(
         pg_catalog.sum(case when attempts.independent then attempts.earned_points else 0 end),
         0
       )::numeric as earned_points,
-      pg_catalog.coalesce(pg_catalog.sum(attempts.max_points), 0)::numeric as possible_points,
+      coalesce(pg_catalog.sum(attempts.max_points), 0)::numeric as possible_points,
       pg_catalog.sum(case when attempts.independent then attempts.earned_points else 0 end)
         / nullif(pg_catalog.sum(attempts.max_points), 0) * 100.0 as score_percentage
     from public.bioscope_learner_first_attempts attempts
@@ -219,12 +219,12 @@ begin
     select
       profile.user_id,
       profile.benchmark_eligible,
-      pg_catalog.coalesce(progress_counts.questions_made, 0)::bigint as questions_made,
-      pg_catalog.coalesce(score_counts.scored_questions, 0)::bigint as scored_questions,
-      pg_catalog.coalesce(score_counts.independent_questions, 0)::bigint as independent_questions,
-      pg_catalog.coalesce(score_counts.assisted_questions, 0)::bigint as assisted_questions,
-      pg_catalog.coalesce(score_counts.earned_points, 0)::numeric as earned_points,
-      pg_catalog.coalesce(score_counts.possible_points, 0)::numeric as possible_points,
+      coalesce(progress_counts.questions_made, 0)::bigint as questions_made,
+      coalesce(score_counts.scored_questions, 0)::bigint as scored_questions,
+      coalesce(score_counts.independent_questions, 0)::bigint as independent_questions,
+      coalesce(score_counts.assisted_questions, 0)::bigint as assisted_questions,
+      coalesce(score_counts.earned_points, 0)::numeric as earned_points,
+      coalesce(score_counts.possible_points, 0)::numeric as possible_points,
       score_counts.score_percentage
     from public.bioscope_learner_profiles profile
     left join progress_counts on progress_counts.user_id = profile.user_id
