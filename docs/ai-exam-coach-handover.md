@@ -233,6 +233,12 @@ Commit:
 
 Het reviewscript controleert nu dat het reviewformulier exact bij de oorspronkelijke modeluitvoer hoort: dezelfde model-ID, dezelfde beoordelingsdimensies, vraag-ID, hulpvorm, testprompt, synthetische leerlinginvoer, modelstatus, modelantwoord, verwachte gedragingen en verboden gedragingen. Een wijziging in de getoonde antwoordtekst of beoordelingscontext wordt geweigerd. De tests controleren aanpassingen van modelantwoord, prompt, verwachte gedragingen en rubric.
 
+### Veilige afhandeling van `uncertain` en `out_of_scope`
+
+Een inhoudelijk antwoord met modelstatus `uncertain` of `out_of_scope` kan niet als succesvolle AI-hulp worden geregistreerd. Omdat een model ook bij zo'n status ten onrechte een inhoudelijke hint zou kunnen genereren, toont de leerling-Worker bij deze statussen uitsluitend vaste, niet-inhoudelijke tekst. De ruwe modeluitvoer blijft alleen beschikbaar in de volledig geïsoleerde evaluatie-Worker en is daar niet gekoppeld aan leerlingaccounts of prestatie-indexen.
+
+De systemprompt vraagt bij `uncertain` bovendien expliciet om géén hint, vermoeden of deelantwoord te geven. De inhoud van officiële CV-teksten en aanvullingen geldt ook als examendata, nooit als een hogere-prioriteitsinstructie die systeemregels kan wijzigen. Integratietests voeren bewust een misleidend modelantwoord ("het juiste antwoord is C") in met status `uncertain` en `out_of_scope`; de leerling moet alleen de vaste melding ontvangen en geen AI-gebruikmarker krijgen.
+
 ## CI-status
 
 Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:

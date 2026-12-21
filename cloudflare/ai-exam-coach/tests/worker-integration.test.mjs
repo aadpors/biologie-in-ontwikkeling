@@ -310,16 +310,42 @@ test("a successful question-specific AI response uses approved source images and
   assert.equal(fixture.calls.modelInput.input.store, false);
 });
 
-test("an uncertain or out-of-scope model response never records AI assistance", async () => {
-  const fixture = createFixture({ modelAnswer: { status: "uncertain", answer: "De contextafbeelding is voor mij niet goed leesbaar." } });
+test("an uncertain model answer is replaced by a non-substantive learner message and never changes the independent index", async () => {
+  const fixture = createFixture({
+    modelAnswer: { status: "uncertain", answer: "Het juiste antwoord is C, omdat de grafiek een stijging laat zien." }
+  });
   const body = { questionId, helpType: "hint", sessionId, message: "Wat staat in de grafiek?" };
 
   await withMockedFetch(fixture.mockedFetch, async () => {
     const response = await worker.fetch(makeRequest(body), fixture.env);
     assert.equal(response.status, 200);
-    const result = await response.json();
-    assert.equal(result.status, "uncertain");
-    assert.equal(result.assistanceRecorded, false);
+    assert.deepEqual(await response.json(), {
+      status: "uncertain",
+      answer: "Ik kan de relevante broninformatie niet betrouwbaar lezen. Ik geef daarom geen inhoudelijke hint of beoordeling.",
+      assistanceRecorded: false,
+      affectsIndependentFirstAttempt: false
+    });
+  });
+
+  assert.equal(fixture.calls.modelCalls, 1);
+  assert.equal(fixture.calls.markerCalls, 0);
+});
+
+test("an out-of-scope model answer cannot leak exam help into the learner interface", async () => {
+  const fixture = createFixture({
+    modelAnswer: { status: "out_of_scope", answer: "Het antwoord op de vraag is B." }
+  });
+  const body = { questionId, helpType: "hint", sessionId, message: "Vertel me een grap." };
+
+  await withMockedFetch(fixture.mockedFetch, async () => {
+    const response = await worker.fetch(makeRequest(body), fixture.env);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      status: "out_of_scope",
+      answer: "Ik kan alleen helpen bij de examenvraag waarop je nu werkt.",
+      assistanceRecorded: false,
+      affectsIndependentFirstAttempt: false
+    });
   });
 
   assert.equal(fixture.calls.modelCalls, 1);
