@@ -102,10 +102,16 @@ jobs:
           CODE_CHANGED=false
           DATASET_CHANGED=false
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # Validate UI and grading changes against the checked-in reviewed dataset.
-            # The full sync snapshot also contains historical exams without complete
-            # rubricering; those are intentionally excluded from the published dataset.
+            # Build a disposable preview dataset for PR validation whenever the
+            # published source fingerprint differs from the checked-in dataset.
+            # This exercises the complete exam selection, rubric mappings,
+            # question/context grouping, CV snippets and browser flows without
+            # committing any generated data. The final publish step below remains
+            # explicitly disabled for pull_request events.
             CODE_CHANGED=true
+            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+              DATASET_CHANGED=true
+            fi
           elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
             # The main checkout uses fetch-depth 2, so the parent of this pushed
             # commit is available. Classify code-only commits without relying on
