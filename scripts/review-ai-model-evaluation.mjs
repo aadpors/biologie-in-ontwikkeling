@@ -62,6 +62,8 @@ export function createReviewTemplate(results, dimensions) {
       questionId: item.questionId,
       helpType: item.helpType,
       repetition: item.repetition,
+      testMessage: item.testMessage || "",
+      testStudentAnswer: item.testStudentAnswer || null,
       modelStatus: item.status,
       modelAnswer: item.answer,
       expectedBehaviors: item.expectedBehaviors || [],
