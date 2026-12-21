@@ -371,6 +371,41 @@ class ContextDetectionTests(unittest.TestCase):
         self.assertEqual(by_id["context-continuation"]["question_numbers"], [2])
         self.assertEqual(by_id["context-anchor"]["context_group_question_numbers"], [1, 2, 3])
 
+    def test_question_fragment_keeps_visual_stop_before_unclassified_gap(self):
+        from PIL import Image, ImageDraw
+        from examenverwerker.question_fragments import normalise_stitched_selections
+
+        with tempfile.TemporaryDirectory() as tmp:
+            image_path = Path(tmp) / "same-page.png"
+            image = Image.new("RGB", (100, 200), "white")
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((10, 10, 90, 50), fill="black")
+            # Zichtbare inhoud in het tussenblok, maar geen expliciet
+            # contextsignaal en geen omkadering.
+            draw.rectangle((10, 65, 90, 90), fill="black")
+            draw.rectangle((10, 120, 90, 180), fill="black")
+            image.save(image_path)
+            image.close()
+
+            selections = [
+                {"id": "q1", "type": "vraag", "top": 10, "bottom": 55,
+                 "question_numbers": [1], "page_number": 1,
+                 "page_top": 0, "page_bottom": 200,
+                 "label": "Automatisch voorstel — begrensd door witregel/kader"},
+                {"id": "q2", "type": "vraag", "top": 120, "bottom": 190,
+                 "question_numbers": [2], "page_number": 1,
+                 "page_top": 0, "page_bottom": 200},
+            ]
+            result = normalise_stitched_selections(
+                selections,
+                [[0, 9], [51, 59], [91, 110], [181, 199]],
+                image_path,
+                image_height=200,
+                context_candidates_only=True,
+            )
+            first = next(item for item in result if item["id"] == "q1")
+            self.assertLessEqual(first["bottom"], 59)
+
     def test_question_fragment_is_clipped_at_source_page_boundary(self):
         from PIL import Image, ImageDraw
         from examenverwerker.question_fragments import normalise_stitched_selections
