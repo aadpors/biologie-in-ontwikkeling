@@ -397,13 +397,23 @@ def assign_context_group_question_numbers(
             context["context_group_id"] = group_id
             context["context_group_question_numbers"] = group_numbers.copy()
             if (
+                context_index == start_index
+                and group_numbers
+                and (
+                    target_context_ids is None
+                    or str(context.get("id") or "") in target_context_ids
+                )
+            ):
+                # Het eerste contextfragment is het anker voor de hele groep:
+                # koppel daaraan alle vragen van de volledige contextgroep.
+                context["question_numbers"] = group_numbers.copy()
+            elif (
                 target_context_ids is None
                 or str(context.get("id") or "") in target_context_ids
             ):
                 if fragment_numbers:
                     context["question_numbers"] = fragment_numbers
-                # Geen geometrisch bereik gevonden: laat de expliciet opgeslagen
-                # koppeling intact, maar koppel niet automatisch alle groepsvragen.
+                # Vervolgfragmenten houden hun eigen lokale bereik.
     return result
 
 
