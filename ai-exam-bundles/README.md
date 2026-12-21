@@ -15,3 +15,8 @@ De reviewlijst wordt door BioScope bijgehouden na inhoudelijke controle van de o
 ## Privacy
 
 De bestanden bevatten examenvraag- en correctievoorschriftinformatie. Ze bevatten geen leerlingnamen, leerlingantwoorden, profielen of gesprekshistorie.
+
+
+## Afbeeldingsbudget
+
+Een kandidaatbundel is alleen volledig als elke afbeelding maximaal 1 MB is en alle afbeeldingen samen maximaal 1 MB innemen. De Worker controleert dezelfde grenzen én vergelijkt de opgegeven bestandsgrootte met de werkelijk opgehaalde bytes. Grotere bundels worden niet beschikbaar gemaakt voor AI-hulp. Dit houdt de beeldverwerking binnen de CPU-marge van het gratis Cloudflare Workers-plan.
