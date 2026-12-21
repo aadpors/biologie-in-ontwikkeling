@@ -37,6 +37,43 @@ test("health endpoint exposes only feature status and model identity", async () 
   });
 });
 
+test("the separate evaluation Worker health check identifies its non-production mode", async () => {
+  const evaluationOrigin = "https://bioscope-ai-evaluation.invalid";
+  const env = {
+    AI_ENABLED: "true",
+    AI_EVALUATION_MODE: "true",
+    MODEL_ID: "@cf/google/gemma-4-26b-a4b-it",
+    ALLOWED_ORIGIN: evaluationOrigin
+  };
+  const response = await worker.fetch(request("/health", {
+    method: "GET",
+    originHeader: evaluationOrigin,
+    token: null
+  }), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    enabled: true,
+    evaluationOnly: true,
+    model: "@cf/google/gemma-4-26b-a4b-it",
+    service: "bioscope-ai-exam-coach"
+  });
+});
+
+test("the evaluation Worker refuses to expose a health endpoint on the student production origin", async () => {
+  const response = await worker.fetch(request("/health", {
+    method: "GET",
+    originHeader: origin,
+    token: null
+  }), {
+    AI_ENABLED: "true",
+    AI_EVALUATION_MODE: "true",
+    MODEL_ID: "@cf/google/gemma-4-26b-a4b-it",
+    ALLOWED_ORIGIN: origin
+  });
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error, "evaluation_origin_misconfigured");
+});
+
 test("the Worker rejects origins other than the BioScope GitHub Pages origin", async () => {
   const response = await worker.fetch(request("/health", { method: "GET", originHeader: "https://example.com", token: null }), disabledEnv());
   assert.equal(response.status, 403);
