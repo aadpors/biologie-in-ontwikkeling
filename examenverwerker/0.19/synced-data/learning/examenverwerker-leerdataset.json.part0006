@@ -1,4 +1,6 @@
-e_frame_pattern": "multiple",
+ar",
+              "structural_text_side": "outer",
+              "page_frame_pattern": "multiple",
               "page_rule_pattern": "multiple",
               "page_heading_pattern": "multiple",
               "page_text_density": "dense",
@@ -175693,6 +175695,4 @@ e_frame_pattern": "multiple",
             "features": {
               "form": "sequence_warning",
               "x_band": "0.2",
-              "y_zone": "body",
-              "font_band": "normal",
-          
+         
