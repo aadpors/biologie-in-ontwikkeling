@@ -1,4 +1,6 @@
-         },
+r_ink_density": "medium",
+              "outer_ink_density": "low"
+            },
             "end_layout_features": {
               "page_shape": "portrait",
               "page_zone": "middle",
@@ -164181,6 +164183,4 @@
               "rule_distance": "far",
               "heading_distance": "near",
               "inner_text_distance": "mid",
-              "outer_text_distance": "near",
-              "structural_text_side": "outer",
-              "pag
+              "outer_text_distance": "ne
