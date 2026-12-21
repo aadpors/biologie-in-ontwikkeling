@@ -5818,6 +5818,9 @@
             "confirmed": true
           }
         },
+        "opgaven_analyse": {
+          "status": "pending"
+        },
         "opgaven_fragments": {
           "status": "complete",
           "evidence": {
@@ -165076,6 +165079,4 @@
               "heading_style": "bold",
               "heading_side": "below",
               "repeated_furniture": "none",
-              "inner_ink_density": "medium",
-              "outer_ink_density": "low"
-   
+              "inne
