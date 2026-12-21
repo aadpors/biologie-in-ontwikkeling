@@ -109,3 +109,22 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - Closed as superseded by current 0.21 code: PR #60 (stijgen/dalen), PR #70 and PR #71 (0.20 closed categories / labels-only MC).
 - Merged into active 0.21 branch: PR #117 (large learning dataset chunking).
 - Keep open: PR #80 (integration toward main; currently diverged and not safe to merge directly), PR #61 (mixed Examenverwerker/BioScope scope), PR #64/#87/#99 (separate BioScope fixes), PR #115 (draft AI coach, separate security review).
+
+
+## Eindresultaat branchopschoning — 21 december 2026
+
+- De opruimworkflow [#50842370520](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50842370520) is **completed / success**.
+- Exact **32** oude Examenverwerker-branches zijn eerst als annotated Git-tags gearchiveerd en daarna verwijderd. De workflow heeft vóór verwijdering voor elke branch gecontroleerd dat de actuele branch-head nog overeenkwam met de gearchiveerde commit.
+- Er zijn **32 archieftags** geverifieerd onder `archive/examenverwerker/2026-12-21/`. De exacte branchnaam is in de tagnaam behouden (slashes vervangen door dubbele streepjes); de tag verwijst naar de oorspronkelijke commit.
+- Het machineleesbare auditrapport is als Actions-artifact opgeslagen: `examenverwerker-branch-cleanup-audit`, artifact-ID `17454708721`, SHA-256 `388b7ffff0cd020b13b721f79c832a96a8ab29f807ddf320c0de338cfe99d4ec`. Het rapport bevestigt **32 ARCHIVED** en **32 DELETED**.
+- De branches zijn teruggebracht tot precies vijf Examenverwerker-gerelateerde refs:
+  1. `bouw/examenverwerker-0.19-voorzichtig` — blijvende gegevenssynchronisatiebranch; nooit mergen naar `main`.
+  2. `bouw/examenverwerker-0.21-erratum-score` — actieve code-/releasebranch voor 0.21.30, totdat 1.0 veilig is geïntegreerd.
+  3. `refactor/examenverwerker-0.19.49-option-labels` — behouden vanwege open, gemengde PR #61.
+  4. `release/examenverwerker-1.0-audit` — auditdocumentatie en besluitregistratie.
+  5. `release/examenverwerker-1.0.0-integration` — toekomstige schone integratiebasis.
+- `main`, `examen-data`, de vijf hierboven genoemde refs, de 37 bestaande `backup/*` herstelbranches en alle niet-Examenverwerker BioScope-featurebranches zijn ongemoeid gelaten.
+- Oude PR's #60, #70 en #71 zijn expliciet als ingehaald gesloten. PR #80 blijft open en is niet rechtstreeks gemerged; hij is nog diverged ten opzichte van actuele `main`. PR #61 en de afzonderlijke BioScope-PR's #64, #87, #99 en #115 blijven buiten deze opschoning.
+- De eenmalige cleanup-workflow is na succesvolle uitvoering verwijderd uit de actieve auditbranch. Het workflowbestand en de volledige uitvoering blijven via de Git-geschiedenis en run [#50842370520](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50842370520) controleerbaar.
+
+**Wat nog niet is gebeurd:** de 1.0-code-integratie en de 1.0-release zelf. De 0.21.30-releasebranch en `main` zijn bewust niet samengevoegd of herschreven. De volgende stap blijft een gecontroleerde integratie vanaf actuele `main`, met de 0.21.30-code en alle benodigde BioScope-/beheer-/workflowkoppelingen, gevolgd door volledige CI en Windows-/sync-hersteltests.
