@@ -1,4 +1,6 @@
-e": "yes",
+road",
+              "horizontal_rule": "none",
+              "frame_edge": "yes",
               "heading_style": "none",
               "heading_side": "none",
               "repeated_furniture": "none",
@@ -165281,6 +165283,4 @@ e": "yes",
           {
             "question_number": 30,
             "top": 10234.0,
-            "bottom": 10288.0,
-            "layout_features": {
-              "vertical_zone": 
+            "bottom": 1

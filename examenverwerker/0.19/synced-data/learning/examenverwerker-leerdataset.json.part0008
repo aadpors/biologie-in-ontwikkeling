@@ -1,4 +1,6 @@
-"lower",
+0288.0,
+            "layout_features": {
+              "vertical_zone": "lower",
               "fragment_height_band": "short",
               "page_shape": "portrait",
               "top_whitespace_band": "normal",
