@@ -113,7 +113,6 @@ $bioscope_record_ai_assistance$;
 revoke all on function bioscope_private.record_bioscope_ai_assistance(text) from public, anon, authenticated;
 grant usage on schema bioscope_private to authenticated;
 grant execute on function bioscope_private.record_bioscope_ai_assistance(text) to authenticated;
-grant execute on function bioscope_private.record_bioscope_ai_assistance(text) to authenticated;
 
 -- Public PostgREST entry point is SECURITY INVOKER. The private routine validates
 -- auth.uid(), excludes anonymous/teacher/admin accounts, and can affect only that user.
