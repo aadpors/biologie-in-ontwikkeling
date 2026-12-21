@@ -11,6 +11,7 @@
 export function groupContextFragments(fragments) {
   const components = new Map();
   const explicitGroups = fragments.filter(fragment => fragment.contextGroupId);
+  const explicitGroupIds = new Set(explicitGroups.map(fragment => fragment.contextGroupId));
 
   if (explicitGroups.length) {
     for (const fragment of explicitGroups) {
@@ -23,7 +24,7 @@ export function groupContextFragments(fragments) {
       if (fragment.contextGroupId) return;
 
       const questionNumbers = new Set(fragment.questionNumbers || []);
-      const overlappingGroups = [...components.entries()].filter(([, items]) => {
+      const overlappingGroups = [...explicitGroupIds].map(key => [key, components.get(key)]).filter(([, items]) => {
         const groupQuestions = new Set(items.flatMap(item =>
           item.contextGroupQuestionNumbers?.length
             ? item.contextGroupQuestionNumbers
