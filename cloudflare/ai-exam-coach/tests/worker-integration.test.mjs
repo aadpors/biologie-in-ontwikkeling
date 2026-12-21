@@ -138,10 +138,10 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
       return Response.json(true);
     }
     if (url.pathname === "/aadpors/biologie-in-ontwikkeling/main/ai-exam-bundles/manifest.json") {
-      return new Response(JSON.stringify(manifest), { headers: { "Content-Type": "application/json" } });
+      return new Response(JSON.stringify(manifest), { headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
     if (url.pathname === "/aadpors/biologie-in-ontwikkeling/main/ai-exam-bundles/" + bundlePath) {
-      return new Response(bundleBytes, { headers: { "Content-Type": "application/json" } });
+      return new Response(bundleBytes, { headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
     if (imageBytes.has(url.toString())) {
       return new Response(imageBytes.get(url.toString()), { headers: { "Content-Type": "image/png" } });
