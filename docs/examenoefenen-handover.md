@@ -452,3 +452,14 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Portable artifact `examenverwerker-0.21.29-portable`: ID `17453288478`, SHA-256 `7a584f3e90a9e9a2cfe05711ce0e8ecbda8f60a0721dfe3526d4b9dc05f20cfc`, 450.650 bytes. PR #80 naar `main` blijft open; er is nog geen productie-uitrol van 0.21.29.
 
 
+
+
+### 21 december 2026 — Examenverwerker 0.21.30: grote leerdataset correct chunken
+
+- De nieuwe foutmelding wees op `examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json` met 44.303.900 bytes. Dit was geen probleem in de limiet van de 6 MiB-chunks zelf: dit specifieke bestand omzeilde de chunkhelper volledig.
+- Oorzaak: examenbestanden, analysebestanden en de SQLite-snapshot liepen via `_store_snapshot_file`, maar de leerdataset werd rechtstreeks in de uploaddictionary geplaatst. Daardoor probeerde `_commit_batch` de volledige dataset als één Base64-blob te versturen.
+- Correctie 0.21.30: de dataset wordt nu met `_store_snapshot_file` in delen van maximaal 6 MiB opgeslagen. Het manifest registreert alle delen, bestandsgrootte en SHA-256. De bestaande herstelroute reconstrueert het originele JSON-bestand en controleert de hash.
+- Extra vangnet: `_commit_batch` weigert elke te grote, ongesplitste blob vóór het ophalen van de branch-head of een uploadverzoek. De fout benoemt alleen pad en grootte, niet de bestandsinhoud.
+- Regressietests controleren de grote dataset, het aantal en de maximale grootte van de chunks, byte-identieke reconstructie en de preflightweigering van een ongesplitste blob.
+- Dit verandert geen lokale examens, fragmentgrenzen, reviews, metadata of SQLite-database. Ook wordt geen bestaande synchronisatiebranch of remote data herschreven.
+- Versie opgehoogd naar **0.21.30**. CI, Windows-startcontrole en portable pakket moeten nog op de actuele branch-head slagen voordat de nieuwe build als download wordt gebruikt.
