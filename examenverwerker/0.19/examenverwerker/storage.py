@@ -379,6 +379,55 @@ class Store:
                 (exam_id, step_key, "pending", serialised),
             )
 
+    def get_step_reopen_baseline(self, exam_id: str, step_key: str) -> dict[str, Any] | None:
+        """Lees de laatst goedgekeurde momentopname van een heropende stap."""
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT evidence_json FROM step_reopen_baselines "
+                "WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+        return json.loads(row["evidence_json"]) if row else None
+
+    def restore_step_if_unchanged(self, exam_id: str, step_key: str) -> bool:
+        """Herstel een per ongeluk heropende stap alleen bij exact gelijke evidence.
+
+        Een oude browser kan een afgeronde stap op 'pending' hebben gezet bij
+        het alleen bekijken of verlaten ervan. Als zowel de oorspronkelijke
+        goedgekeurde momentopname als de huidige opgeslagen evidence aanwezig
+        zijn en exact gelijk zijn, is opnieuw goedkeuren niet nodig. Iedere
+        inhoudelijke afwijking blijft pending en vereist een nieuwe review.
+        """
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            step = db.execute(
+                "SELECT status, evidence_json FROM steps "
+                "WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+            if not step or step["status"] == "complete":
+                return False
+            baseline = db.execute(
+                "SELECT evidence_json FROM step_reopen_baselines "
+                "WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+            if not baseline:
+                return False
+            if json.loads(step["evidence_json"]) != json.loads(baseline["evidence_json"]):
+                return False
+
+            db.execute(
+                "UPDATE steps SET status='complete', updated_at=CURRENT_TIMESTAMP "
+                "WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            )
+            db.execute(
+                "DELETE FROM step_reopen_baselines WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            )
+            return True
+
     def get_exam(self, exam_id: str):
         with self.connection() as db:
             exam = db.execute("SELECT * FROM exams WHERE id=?", (exam_id,)).fetchone()
@@ -394,9 +443,89 @@ class Store:
         }
 
     def list_exams(self):
+        """Geef bibliotheekrecords inclusief gestructureerde filtermetadata terug.
+
+        De zichtbare titel is bij officiële examens vaak een verkorte code
+        (bijvoorbeeld 'vw-1018-a-26-2') en is daarom geen betrouwbare bron
+        voor niveau, jaar of tijdvak. Gebruik eerst bevestigde metadata,
+        daarna een eventueel opgeslagen metadataconcept en ten slotte de
+        consistente suggesties bij de bronbestanden. Zo werken filters ook
+        voor oudere titels en nog niet bevestigde imports.
+        """
         with self.connection() as db:
-            rows = db.execute("SELECT id,title,confirmed,published,published_at,created_at FROM exams ORDER BY created_at DESC").fetchall()
-        return [dict(row) for row in rows]
+            rows = db.execute(
+                """
+                SELECT
+                    e.id, e.title, e.metadata_json, e.confirmed, e.published,
+                    e.published_at, e.created_at,
+                    draft.evidence_json AS metadata_draft_json
+                FROM exams AS e
+                LEFT JOIN steps AS draft
+                    ON draft.exam_id = e.id AND draft.step_key = 'metadata_draft'
+                ORDER BY e.created_at DESC
+                """
+            ).fetchall()
+            document_rows = db.execute(
+                "SELECT exam_id, metadata_json FROM documents ORDER BY id"
+            ).fetchall()
+
+        documents_by_exam: dict[str, list[dict[str, Any]]] = {}
+        for document in document_rows:
+            try:
+                document_metadata = json.loads(document["metadata_json"] or "{}")
+            except (TypeError, ValueError):
+                document_metadata = {}
+            if isinstance(document_metadata, dict):
+                documents_by_exam.setdefault(document["exam_id"], []).append(document_metadata)
+
+        result = []
+        filter_fields = ("subject", "level", "year", "period")
+        for row in rows:
+            try:
+                confirmed_metadata = json.loads(row["metadata_json"] or "{}")
+            except (TypeError, ValueError):
+                confirmed_metadata = {}
+            try:
+                draft_metadata = json.loads(row["metadata_draft_json"] or "{}")
+            except (TypeError, ValueError):
+                draft_metadata = {}
+
+            if not isinstance(confirmed_metadata, dict):
+                confirmed_metadata = {}
+            if not isinstance(draft_metadata, dict):
+                draft_metadata = {}
+
+            document_metadata = documents_by_exam.get(row["id"], [])
+
+            def metadata_value(field: str):
+                # Bevestigde keuzes zijn leidend; daarna volgen expliciete
+                # conceptkeuzes. Suggesties uit meerdere PDF's worden alleen
+                # gebruikt als ze onderling overeenstemmen.
+                for source in (confirmed_metadata, draft_metadata):
+                    value = source.get(field)
+                    if value not in (None, ""):
+                        return value
+
+                suggestions = [
+                    source.get(field)
+                    for source in document_metadata
+                    if source.get(field) not in (None, "")
+                ]
+                if not suggestions:
+                    return None
+                unique = {str(value).strip().casefold() for value in suggestions}
+                return suggestions[0] if len(unique) == 1 else None
+
+            metadata = {field: metadata_value(field) for field in filter_fields}
+            item = {
+                key: row[key]
+                for key in ("id", "title", "confirmed", "published", "published_at", "created_at")
+            }
+            item.update(metadata)
+            item["metadata"] = metadata
+            result.append(item)
+
+        return result
 
     def confirm_metadata(self, exam_id: str, metadata: dict) -> bool:
         """Bevestig metadata en geef terug of de goedgekeurde inhoud veranderde."""
@@ -452,21 +581,44 @@ class Store:
 
 
     def save_step_draft(self, exam_id: str, step_key: str, evidence: dict[str, Any]):
-        """Bewaar tussentijdse reviewgegevens zonder de stap goed te keuren.
+        """Bewaar reviewgegevens en trek goedkeuring alleen bij echte wijzigingen in.
 
-        Een docent kan een grote PDF-review in meerdere sessies uitvoeren.
-        Daarom bewaren we de kandidaatbeslissingen direct, maar blijft de
-        workflowstatus ``pending`` totdat de expliciete afrondactie plaatsvindt.
-        Bestaande volledige goedkeuring wordt bij een nieuwe conceptreview
-        verwijderd: gewijzigde inhoud mag nooit op oude goedkeuring steunen.
+        Het openen of opnieuw opslaan van een ongewijzigde afgeronde stap mag
+        de workflow niet terugzetten naar pending. Zodra de opgeslagen inhoud
+        wel afwijkt, wordt de vorige goedgekeurde versie als vergelijkingsbasis
+        bewaard. Bij de latere afronding kan de API daardoor nog steeds exact
+        bepalen welke vervolgstappen opnieuw gecontroleerd moeten worden.
         """
+        serialised = json.dumps(evidence, ensure_ascii=False)
         with self.connection() as db:
+            # Serialiseer de vergelijking en de statuswijziging. Zo kan een
+            # autosave die na een afrondactie arriveert geen goedkeuring wissen
+            # wanneer de inhoud identiek is.
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute(
+                "SELECT status, evidence_json FROM steps WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+
+            if row and row["status"] == "complete":
+                approved_json = row["evidence_json"]
+                approved = json.loads(approved_json)
+                if approved == evidence:
+                    return
+                # Alleen de eerste goedgekeurde momentopname is de baseline.
+                # Een al expliciet heropende stap kan deze baseline al hebben.
+                db.execute(
+                    "INSERT OR IGNORE INTO step_reopen_baselines(exam_id,step_key,evidence_json) "
+                    "VALUES (?,?,?)",
+                    (exam_id, step_key, approved_json),
+                )
+
             db.execute(
                 "INSERT INTO steps(exam_id,step_key,status,evidence_json,updated_at) "
                 "VALUES (?,?,?,?,CURRENT_TIMESTAMP) "
                 "ON CONFLICT(exam_id,step_key) DO UPDATE SET "
                 "status='pending', evidence_json=excluded.evidence_json, updated_at=CURRENT_TIMESTAMP",
-                (exam_id, step_key, "pending", json.dumps(evidence, ensure_ascii=False)),
+                (exam_id, step_key, "pending", serialised),
             )
 
     def save_step_draft_preserving_identical_complete(
@@ -505,9 +657,18 @@ class Store:
             ).fetchone()
 
             if row and row["status"] == "complete":
-                approved = json.loads(row["evidence_json"])
+                approved_json = row["evidence_json"]
+                approved = json.loads(approved_json)
                 if all(approved.get(field) == evidence.get(field) for field in identity_fields):
                     return False
+                # Ook voor reviewroutes met een expliciete identiteitssubset
+                # bewaren we de vorige goedgekeurde momentopname. Zo kan een
+                # gewijzigde herbeoordeling vervolgstappen correct invalidëren.
+                db.execute(
+                    "INSERT OR IGNORE INTO step_reopen_baselines(exam_id,step_key,evidence_json) "
+                    "VALUES (?,?,?)",
+                    (exam_id, step_key, approved_json),
+                )
 
             db.execute(
                 "INSERT INTO steps(exam_id,step_key,status,evidence_json,updated_at) "
