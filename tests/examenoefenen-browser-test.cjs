@@ -138,6 +138,65 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       new RegExp(sourceTotals.contextGroupCount + " contexten · " + sourceTotals.questionCount + " vragen"));
     assert.equal(await page.locator("#groupDots .context-dot").count(), sourceTotals.contextGroupCount,
       "Elk bolletje moet precies één examenopgave voorstellen");
+    for (const group of sourceDataset.contextGroups) {
+      for (const fragment of group.fragments || []) {
+        assert.ok(fragment.questionNumbers.every(number => group.questionNumbers.includes(number)),
+          "Een contextfragment mag alleen vragen uit de eigen contextgroep noemen: " + group.id + "/" + fragment.id);
+      }
+    }
+    const fragmentSpecificGroup = sourceDataset.contextGroups.find(group =>
+      (group.fragments || []).length > 1 &&
+      group.fragments.some(fragment => fragment.questionNumbers.length < group.questionNumbers.length));
+    assert.ok(fragmentSpecificGroup,
+      "De gepubliceerde dataset moet contextfragmenten met een eigen, smaller vraagbereik bevatten");
+
+    async function assertFilteredQuestionIds(expectedIds, label) {
+      const actualIds = await page.evaluate(() => window.BioScopeExam.getFilteredGroups().flatMap(group => group.questionIds));
+      assert.deepEqual([...actualIds].sort(), [...expectedIds].sort(), label);
+    }
+    const expectedFor = filters => sourceDataset.questions
+      .filter(question => Object.entries(filters).every(([key, value]) => {
+        if (key === "level" || key === "questionType") return question[key === "questionType" ? "interactionType" : key] === value;
+        if (key === "year" || key === "period") return String(question[key]) === String(value);
+        if (key === "theme") return value === "__unclassified__" ? question.classification?.status !== "classified" || !question.classification?.theme : question.classification?.theme === value;
+        if (key === "concept") return question.classification?.concept === value;
+        return true;
+      }))
+      .map(question => question.id);
+    await page.locator("#level").selectOption("havo");
+    await assertFilteredQuestionIds(expectedFor({level:"havo"}),"Niveaufilter moet alleen havo-vragen tonen");
+    await page.locator("#resetFilters").click();
+    await page.locator("#year").selectOption("2024");
+    await assertFilteredQuestionIds(expectedFor({year:"2024"}),"Jaarfilter moet alleen vragen uit 2024 tonen");
+    await page.locator("#resetFilters").click();
+    await page.locator("#period").selectOption("2");
+    await assertFilteredQuestionIds(expectedFor({period:"2"}),"Tijdvakfilter moet alleen tijdvak 2 tonen");
+    await page.locator("#resetFilters").click();
+    await page.locator("#questionType").selectOption("gesloten");
+    await assertFilteredQuestionIds(expectedFor({questionType:"gesloten"}),"Vraagtypefilter moet alleen gesloten vragen tonen");
+    await page.locator("#resetFilters").click();
+    const themedQuestion = sourceDataset.questions.find(question =>
+      question.classification?.status === "classified" && question.classification.theme && question.classification.concept);
+    assert.ok(themedQuestion,"De dataset moet een vraag met thema en concept bevatten");
+    await page.locator("#theme").selectOption(themedQuestion.classification.theme);
+    await assertFilteredQuestionIds(expectedFor({theme:themedQuestion.classification.theme}),"Themafilter moet vragen op thema beperken");
+    await page.locator("#concept").selectOption(themedQuestion.classification.concept);
+    await assertFilteredQuestionIds(expectedFor({theme:themedQuestion.classification.theme,concept:themedQuestion.classification.concept}),
+      "Conceptfilter moet in combinatie met thema verder beperken");
+    if (sourceDataset.questions.some(question => question.classification?.status !== "classified" || !question.classification?.theme)) {
+      await page.locator("#resetFilters").click();
+      await page.locator("#theme").selectOption("__unclassified__");
+      await assertFilteredQuestionIds(expectedFor({theme:"__unclassified__"}),
+        "Filter voor niet-ingedeelde vragen moet ook expliciete no-direct-match-vragen bevatten");
+    }
+    await page.locator("#resetFilters").click();
+    const searchTarget="vwo-2023-t1-q17";
+    await page.locator("#search").fill(searchTarget);
+    await assertFilteredQuestionIds([searchTarget],"Vraag-ID zoeken moet alleen de passende vraag tonen");
+    const searchedGroup=await page.evaluate(()=>window.BioScopeExam.getFilteredGroups()[0]);
+    assert.ok(searchedGroup.contextFragments.every(fragment=>fragment.questionNumbers.includes(17)),
+      "Bij een vraaggerichte zoekfilter blijven alleen de contextfragmenten over die bij die vraag horen");
+    await page.locator("#resetFilters").click();
 
     // The full published inventory now includes Havo 2021-I, so do not assume
     // the Havo 2023-I visual sample is the first context in year-sorted data.
@@ -430,7 +489,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#resetFilters").click();
     const unclassifiedOption = await page.locator("#theme option").evaluateAll(options =>
       options.some(option => option.value === "__unclassified__"));
-    assert.equal(unclassifiedOption, false, "Er zijn geen ongeclassificeerde vragen meer; de filteroptie mag daarom ontbreken");
+    const hasUnclassifiedOrNoDirectMatch = sourceDataset.questions.some(question =>
+      question.classification.status !== "classified" || !question.classification.theme);
+    assert.equal(unclassifiedOption, hasUnclassifiedOrNoDirectMatch,
+      "De filteroptie moet beschikbaar zijn wanneer expliciete niet-matches of ongeclassificeerde vragen bestaan");
     const classificationTotals = await page.evaluate(async () => {
       const response = await fetch("exam-data/bioscope-examenoefenen.json");
       return (await response.json()).totals;

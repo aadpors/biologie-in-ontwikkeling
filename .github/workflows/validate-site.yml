@@ -14,6 +14,8 @@ on:
       - 'assets/site-analytics.js'
       - 'publicaties.json'
       - 'examenoefenen.html'
+      - 'scripts/exam-filter-utils.mjs'
+      - 'tests/exam-filter-utils.test.mjs'
       - 'scripts/render-published-cv-snippets.py'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -101,6 +103,8 @@ jobs:
           filters: |
             exam:
               - 'examenoefenen.html'
+              - 'scripts/exam-filter-utils.mjs'
+              - 'tests/exam-filter-utils.test.mjs'
               - 'scripts/render-published-cv-snippets.py'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
@@ -199,7 +203,7 @@ jobs:
           node --check scripts/exam-closed-answer-utils.mjs
           node --check tests/exam-programme-rubricering-test.mjs
       - name: Test multi-answer parsing and historical rubric coverage
-        run: node --test tests/exam-correct-answer-utils.test.mjs tests/exam-closed-answer-utils.test.mjs tests/historical-vwo21t2-rubric.test.mjs
+        run: node --test tests/exam-correct-answer-utils.test.mjs tests/exam-closed-answer-utils.test.mjs tests/historical-vwo21t2-rubric.test.mjs tests/exam-filter-utils.test.mjs
       - name: Test canonical publication content projection
         run: node tests/exam-publish-content-test.mjs
       - name: Test closed and multiple-choice publication types

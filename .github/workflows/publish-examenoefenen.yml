@@ -8,6 +8,8 @@ on:
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'examenoefenen.html'
+      - 'scripts/exam-filter-utils.mjs'
+      - 'tests/exam-filter-utils.test.mjs'
       - 'scripts/render-published-cv-snippets.py'
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
@@ -40,6 +42,8 @@ on:
       - 'scripts/closed-answer-score-overrides.json'
       - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
+      - 'scripts/exam-filter-utils.mjs'
+      - 'tests/exam-filter-utils.test.mjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
@@ -130,7 +134,7 @@ jobs:
           fi
 
       - name: Build the normalized exam practice dataset
-        if: steps.detect.outputs.dataset_changed == 'true'
+        if: steps.detect.outputs.dataset_changed == 'true' || github.event_name == 'pull_request'
         working-directory: website
         env:
           EXAM_DATA_SOURCE_BRANCH: bouw/examenverwerker-0.19-voorzichtig

@@ -384,9 +384,30 @@ for (const exam of sourceExams) {
 
   const excludedQuestionNumbers = getExcludedQuestionNumbers(exam);
   const contextRecords = exam.steps?.snippets?.evidence?.contexts || [];
-  const contextSelections = (exam.steps?.opgaven_fragments?.evidence?.stitched_selections || [])
-    .filter(selection => selection.type === "context");
+  const stitchedSelections = exam.steps?.opgaven_fragments?.evidence?.stitched_selections || [];
+  const contextSelections = stitchedSelections.filter(selection => selection.type === "context");
+  const questionSelections = stitchedSelections.filter(selection => selection.type === "vraag");
   assert.equal(contextRecords.length, contextSelections.length, examId + ": contextrecords en contextselecties verschillen");
+  const orderedContextSelections = [...contextSelections].sort((a, b) =>
+    Number(a.top ?? 0) - Number(b.top ?? 0) || Number(a.bottom ?? 0) - Number(b.bottom ?? 0)
+  );
+  function deriveFragmentQuestionNumbers(selection) {
+    const index = orderedContextSelections.findIndex(item => item.id === selection.id);
+    const nextContextTop = index >= 0 && index + 1 < orderedContextSelections.length
+      ? Number(orderedContextSelections[index + 1].top ?? Number.POSITIVE_INFINITY)
+      : Number.POSITIVE_INFINITY;
+    const followingQuestions = questionSelections.filter(question =>
+      Number(question.top ?? 0) >= Number(selection.bottom ?? 0)
+      && Number(question.top ?? 0) < nextContextTop
+    );
+    const linkedQuestions = followingQuestions.length
+      ? followingQuestions
+      : questionSelections.filter(question => Number(question.top ?? 0) >= Number(selection.bottom ?? 0))
+        .sort((a, b) => Number(a.top ?? 0) - Number(b.top ?? 0)).slice(0, 1);
+    return [...new Set(linkedQuestions.flatMap(question =>
+      filterQuestionNumbers(question.question_numbers || [question.question_number], excludedQuestionNumbers)
+    ))].sort((a, b) => a - b);
+  }
 
   const fragments = contextRecords.map((record, index) => {
     const selection = contextSelections[index];
@@ -396,8 +417,18 @@ for (const exam of sourceExams) {
     return {
       id: record.id,
       title: String(record.title || "").trim(),
-      questionNumbers: filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
-        .sort((a, b) => a - b),
+      questionNumbers: (
+        selection.context_group_id && Array.isArray(selection.context_group_question_numbers)
+          ? filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
+          : selection.top != null && selection.bottom != null && Number.isFinite(Number(selection.top)) && Number.isFinite(Number(selection.bottom))
+            ? deriveFragmentQuestionNumbers(selection)
+            : filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
+      ).sort((a, b) => a - b),
+      contextGroupId: String(selection.context_group_id || "").trim() || null,
+      contextGroupQuestionNumbers: filterQuestionNumbers(
+        selection.context_group_question_numbers || selection.question_numbers,
+        excludedQuestionNumbers
+      ).sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
       bottom: selection.bottom ?? null,
@@ -407,25 +438,47 @@ for (const exam of sourceExams) {
   });
   contextFragmentCount += fragments.filter(fragment => fragment.questionNumbers.length > 0).length;
 
-  const parent = fragments.map((_, index) => index);
-  for (let left = 0; left < fragments.length; left++) {
-    for (let right = left + 1; right < fragments.length; right++) {
-      const questionSet = new Set(fragments[left].questionNumbers);
-      if (fragments[right].questionNumbers.some(number => questionSet.has(number))) {
-        join(parent, left, right);
+  const components = new Map();
+  const hasExplicitContextGroups = fragments.some(fragment => fragment.contextGroupId);
+  if (hasExplicitContextGroups) {
+    fragments.forEach((fragment, index) => {
+      const key = fragment.contextGroupId || "legacy-context-" + index;
+      if (!components.has(key)) components.set(key, []);
+      components.get(key).push(fragment);
+    });
+  } else {
+    // Older synchronized exams lack explicit context group IDs. Preserve their
+    // prior overlap-based grouping until they are republished by 0.21.18+.
+    const parent = fragments.map((_, index) => index);
+    for (let left = 0; left < fragments.length; left++) {
+      for (let right = left + 1; right < fragments.length; right++) {
+        const groupQuestionSet = new Set(
+          fragments[left].contextGroupQuestionNumbers?.length
+            ? fragments[left].contextGroupQuestionNumbers
+            : fragments[left].questionNumbers
+        );
+        const rightGroupNumbers = fragments[right].contextGroupQuestionNumbers?.length
+          ? fragments[right].contextGroupQuestionNumbers
+          : fragments[right].questionNumbers;
+        if (rightGroupNumbers.some(number => groupQuestionSet.has(number))) {
+          join(parent, left, right);
+        }
       }
     }
+    fragments.forEach((fragment, index) => {
+      const key = "legacy-context-" + root(parent, index);
+      if (!components.has(key)) components.set(key, []);
+      components.get(key).push(fragment);
+    });
   }
-  const components = new Map();
-  fragments.forEach((fragment, index) => {
-    const component = root(parent, index);
-    if (!components.has(component)) components.set(component, []);
-    components.get(component).push(fragment);
-  });
   const groupedFragments = [...components.values()].map((items, originalIndex) => ({
     originalIndex,
     fragments: items.sort((a, b) => a.order - b.order),
-    questionNumbers: [...new Set(items.flatMap(item => item.questionNumbers))].sort((a, b) => a - b)
+    questionNumbers: [...new Set(items.flatMap(item =>
+      item.contextGroupQuestionNumbers?.length
+        ? item.contextGroupQuestionNumbers
+        : item.questionNumbers
+    ))].sort((a, b) => a - b)
   })).filter(group => group.questionNumbers.length > 0)
     .sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
 

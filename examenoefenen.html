@@ -265,6 +265,7 @@ const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
+let filterExamGroups;
 const state = {
  allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0, snippetVersion:"",
  answers:readStore("bioScopeExamAnswersV3"),
@@ -398,25 +399,21 @@ function matchesQuestion(q,filters){
   themeMatch&&(!filters.concept||classification.concept===filters.concept);
 }
 function applyFilters(){
- const filters={level:$("level").value,year:$("year").value,period:$("period").value,
-  questionType:$("questionType").value,theme:$("theme").value,concept:$("concept").value,
-  search:$("search").value.trim().toLocaleLowerCase("nl")};
- state.filteredGroups=state.allGroups.map(group=>{
-  const groupText=[group.context.title,group.level,group.year,group.period].join(" ").toLocaleLowerCase("nl");
-  const groupSearchMatch=!filters.search||groupText.includes(filters.search);
-  const matching=group.questions.filter(q=>{
-   if(!matchesQuestion(q,filters))return false;
-   if(!filters.search||groupSearchMatch)return true;
-   const c=q.classification||{};
-   const questionText=[q.number,q.id,c.theme,c.concept,c.end,q.closedAnswerForm].join(" ").toLocaleLowerCase("nl");
-   return questionText.includes(filters.search);
-  });
-  return matching.length?{...group,questions:matching}:null;
- }).filter(Boolean);
+ const filters={
+  level: $("level").value,
+  year: $("year").value,
+  period: $("period").value,
+  questionType: $("questionType").value,
+  theme: $("theme").value,
+  concept: $("concept").value,
+  search: $("search").value.trim()
+ };
+ state.filteredGroups=filterExamGroups(state.allGroups,filters);
  state.currentIndex=0;
  const questionCount=state.filteredGroups.reduce((sum,group)=>sum+group.questions.length,0);
  $("filterCount").textContent=state.filteredGroups.length+" contexten · "+questionCount+" vragen";
- persistFilters();render();
+ persistFilters();
+ render();
 }
 function renderDots(){
  const host=$("groupDots");host.innerHTML="";
@@ -897,6 +894,7 @@ $("copyLearnerCode").addEventListener("click",async()=>{try{await navigator.clip
 function onFilterChange(){state.currentIndex=0;applyFilters();}
 async function loadDataset(){
  try{
+  ({filterExamGroups}=await import("./scripts/exam-filter-utils.mjs"));
   const response=await fetch(DATA_FILE+"?v="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("De nieuwe examendatabase kon niet worden geladen (HTTP "+response.status+").");
   const dataset=await response.json(),totals=dataset.totals||{};
@@ -928,6 +926,11 @@ async function loadDataset(){
   state.allQuestions=[...questionById.values()];
   state.allGroups=groups;
   const themes=unique(state.allQuestions.map(q=>q.classification.theme)).sort(sortNl);
+  const themeFilterUnclassifiedCount=state.allQuestions.filter(q=>{
+   const classification=q.classification||{};
+   return classification.status!=="classified"||!classification.theme;
+  }).length;
+  if(themeFilterUnclassifiedCount)themes.push("__unclassified__");
   fillSelect($("theme"),themes,"Alle thema's",undefined,{"__unclassified__":"Nog niet thematisch ingedeeld"});
   updateConceptOptions("");
   loadFilterState();
@@ -961,7 +964,7 @@ window.BioScopeExam={
  renderQuestion:(question,index)=>renderQuestion(question,index),
  bindQuestionControls:(group)=>bindQuestionControls(group),
  isQuestionAnswered:(question)=>questionAnswered(question),
- getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
+ getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,contextFragments:(group.context.fragments||[]).map(fragment=>({id:fragment.id,questionNumbers:fragment.questionNumbers||[]})),questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
 supabase.auth.onAuthStateChange((event)=>{
  if(event!=="SIGNED_OUT"||!learnerSession)return;
