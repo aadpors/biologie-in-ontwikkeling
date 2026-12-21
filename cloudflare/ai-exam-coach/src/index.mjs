@@ -115,7 +115,7 @@ function toBase64(bytes) {
   return btoa(binary);
 }
 
-async function fetchGithubResource(url, maxBytes, expectedSha256, expectedContentType) {
+async function fetchGithubResource(url, maxBytes, expectedSha256, expectedContentType, cacheTtl = 3_600) {
   let parsed;
   try { parsed = new URL(url); } catch { throw new Error("bundle_resource_url_invalid"); }
   if (
@@ -125,7 +125,7 @@ async function fetchGithubResource(url, maxBytes, expectedSha256, expectedConten
     parsed.pathname.includes("..") ||
     !parsed.pathname.startsWith("/aadpors/biologie-in-ontwikkeling/")
   ) throw new Error("bundle_resource_host_invalid");
-  const response = await fetch(parsed.toString(), { cf: { cacheTtl: 3_600, cacheEverything: true } });
+  const response = await fetch(parsed.toString(), { cf: { cacheTtl, cacheEverything: true } });
   if (!response.ok) throw new Error("bundle_resource_unavailable");
   const contentType = (response.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
   if (expectedContentType && contentType !== expectedContentType.toLowerCase()) {
@@ -153,7 +153,7 @@ function isApprovedImageUrl(value) {
 }
 
 async function loadQuestionBundle(questionId) {
-  const manifestBytes = await fetchGithubResource("manifest.json", 1_000_000, null, "application/json", 60);
+  const manifestBytes = await fetchGithubResource(GITHUB_RAW_ROOT + "/main/ai-exam-bundles/manifest.json", 1_000_000, null, "application/json", 60);
   const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
   if (manifest.schemaVersion !== 1 || !manifest.questions || typeof manifest.questions !== "object") {
     throw new Error("bundle_manifest_invalid");
@@ -164,12 +164,12 @@ async function loadQuestionBundle(questionId) {
     throw new Error("bundle_path_invalid");
   }
 
-  const bundleBytes = await fetchGithubResource(entry.bundlePath, MAX_BUNDLE_BYTES, entry.bundleSha256, "application/json");
+  const bundleBytes = await fetchGithubResource(GITHUB_RAW_ROOT + "/main/ai-exam-bundles/" + entry.bundlePath, MAX_BUNDLE_BYTES, entry.bundleSha256, "application/json");
   const bundle = JSON.parse(new TextDecoder().decode(bundleBytes));
   if (bundle.schemaVersion !== 1 || bundle.questionId !== questionId || bundle.bundleVersion !== manifest.bundleVersion || bundle.complete !== true || bundle.review?.status !== "approved" || entry.reviewStatus !== "approved" || entry.sourceFingerprint !== bundle.sourceFingerprint) {
     throw new Error("bundle_version_mismatch");
   }
-  if (!Array.isArray(bundle.images) || bundle.images.length < 2 || bundle.images.length > MAX_IMAGE_COUNT) {
+  if (!Array.isArray(bundle.images) || bundle.images.length < 2 || bundle.images.length > MAX_BUNDLE_IMAGES) {
     throw new Error("bundle_images_invalid");
   }
 
@@ -194,7 +194,7 @@ async function loadQuestionBundle(questionId) {
     const bytes = new Uint8Array(await response.arrayBuffer());
     if (!bytes.length || bytes.length > MAX_IMAGE_BYTES) throw new Error("bundle_image_size_invalid");
     totalImageBytes += bytes.length;
-    if (totalImageBytes > 12_000_000) throw new Error("bundle_image_total_size_invalid");
+    if (totalImageBytes > MAX_TOTAL_IMAGE_BYTES) throw new Error("bundle_image_total_size_invalid");
     if (item.sha256 && await sha256Hex(bytes) !== item.sha256) throw new Error("bundle_image_integrity_failed");
     imageParts.push({
       type: "image_url",
@@ -338,6 +338,13 @@ async function handleAssist(request, env, cors) {
   const helpType = typeof body.helpType === "string" ? body.helpType : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const submittedAnswer = safeStudentAnswer(body.answer);
+  const rawAnswerText = typeof body.answer === "string"
+    ? body.answer
+    : typeof body.answer?.response === "string"
+      ? body.answer.response
+      : Array.isArray(body.answer?.response)
+        ? body.answer.response.map(item => String(item ?? "")).join(" ")
+        : "";
   const answer = ["review", "formulate"].includes(helpType) ? submittedAnswer : "";
   const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
   if (!QUESTION_ID_PATTERN.test(questionId) || !HELP_TYPES.has(helpType)) {
