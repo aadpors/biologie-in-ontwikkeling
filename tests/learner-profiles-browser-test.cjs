@@ -187,6 +187,15 @@ export function createClient() {
       body: 'window.BIOSCOPE_AI_COACH_CONFIG = Object.freeze({ enabled: true, endpoint: "https://ai-test.example" });'
     }));
     const aiRequests = [];
+    let nextAiResponseHold = null;
+    function holdNextAiResponse() {
+      let markStarted, releaseResponse, markFinished;
+      const started = new Promise(resolve => { markStarted = resolve; });
+      const released = new Promise(resolve => { releaseResponse = resolve; });
+      const finished = new Promise(resolve => { markFinished = resolve; });
+      nextAiResponseHold = { markStarted, released, markFinished };
+      return { started, release: releaseResponse, finished };
+    }
     await page.route("https://ai-test.example/v1/assist", async route => {
       if (route.request().method() === "OPTIONS") {
         await route.fulfill({
@@ -209,6 +218,12 @@ export function createClient() {
         localStorage.setItem("__bioscopeMockAiAssistedQuestions",
           JSON.stringify([...globalThis.__bioscopeMockAiAssistedQuestions]));
       }, body.questionId);
+      const responseHold = nextAiResponseHold;
+      nextAiResponseHold = null;
+      if (responseHold) {
+        responseHold.markStarted();
+        await responseHold.released;
+      }
       await route.fulfill({
         status: 200,
         contentType: "application/json",
@@ -223,6 +238,7 @@ export function createClient() {
           affectsIndependentFirstAttempt: true
         })
       });
+      responseHold?.markFinished();
     });
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "networkidle" });
 
@@ -469,6 +485,74 @@ export function createClient() {
       return globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId)?.answer?.response;
     }, { questionId });
     assert.equal(cloudAnswerAfterRestore, remoteAnswer, "Stale local data must not overwrite the newer cloud answer");
+
+    // AI conversation history belongs to one learner session only. A response
+    // that arrives after account switching must not repopulate the new session.
+    const filtersBeforeAiIsolationTest = await page.evaluate(() =>
+      ["level", "year", "period", "questionType"].map(id => [id, document.getElementById(id).value])
+    );
+    await page.locator("#level").selectOption("havo");
+    await page.locator("#year").selectOption("2021");
+    await page.locator("#period").selectOption("1");
+    await page.locator("#questionType").selectOption("meerkeuze");
+    const firstLearnerAiCard = page.locator('#contextStage .question-item[data-type="meerkeuze"]').first();
+    await firstLearnerAiCard.waitFor({ state: "visible" });
+    await firstLearnerAiCard.locator("[data-ai-open]").click();
+    if (await firstLearnerAiCard.locator("[data-ai-disclaimer]").isVisible()) {
+      await firstLearnerAiCard.locator("[data-ai-consent]").check();
+      await firstLearnerAiCard.locator("[data-ai-accept]").click();
+    }
+    await firstLearnerAiCard.locator('[data-ai-help-type="hint"]').click();
+    await firstLearnerAiCard.locator("[data-ai-answer]").waitFor({ state: "visible" });
+
+    const heldAiResponse = holdNextAiResponse();
+    await firstLearnerAiCard.locator('[data-ai-help-type="hint"]').click();
+    await heldAiResponse.started;
+    assert.equal(aiRequests.at(-1).body.history.length, 2,
+      "A second request by the same learner should carry only that learner's conversation history");
+
+    await page.locator("#signOutLearner").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "hidden" });
+    await page.locator("#showLoginLearner").click();
+    await page.locator("#loginLearnerCode").fill(secondLearnerCode.toLowerCase());
+    await page.locator("#loginLearnerPin").fill("58391726");
+    await page.locator("#loginLearnerSubmit").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
+
+    heldAiResponse.release();
+    await heldAiResponse.finished;
+    await page.waitForTimeout(50);
+
+    const secondLearnerAiCard = page.locator('#contextStage .question-item[data-type="meerkeuze"]').first();
+    await secondLearnerAiCard.waitFor({ state: "visible" });
+    await secondLearnerAiCard.locator("[data-ai-open]").click();
+    assert.equal(await secondLearnerAiCard.locator("[data-ai-disclaimer]").isVisible(), true,
+      "A different learner must receive their own privacy warning");
+    await secondLearnerAiCard.locator("[data-ai-consent]").check();
+    await secondLearnerAiCard.locator("[data-ai-accept]").click();
+    await secondLearnerAiCard.locator('[data-ai-help-type="hint"]').click();
+    await secondLearnerAiCard.locator("[data-ai-answer]").waitFor({ state: "visible" });
+    assert.deepEqual(aiRequests.at(-1).body.history, [],
+      "A second learner must not receive conversation history or a late response from the previous learner");
+    assert.equal(aiRequests.at(-1).authorization, "Bearer mock-access:learner-2",
+      "The second learner's AI request must use only the second learner's session");
+
+    await page.locator("#signOutLearner").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "hidden" });
+    await page.locator("#showLoginLearner").click();
+    await page.locator("#loginLearnerCode").fill("abcd234567");
+    await page.locator("#loginLearnerPin").fill("49381726");
+    await page.locator("#loginLearnerSubmit").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
+    await page.evaluate(filters => {
+      for (const [id, value] of filters) document.getElementById(id).value = value;
+      for (const id of ["level", "year", "period", "questionType"]) {
+        document.getElementById(id).dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }, filtersBeforeAiIsolationTest);
+    await page.locator("#contextStage [data-question-id='" + questionId + "'] [data-response]").waitFor({ state: "visible" });
 
     page.on("dialog", dialog => dialog.accept());
     await page.locator("#deleteLearnerAccount").click();
