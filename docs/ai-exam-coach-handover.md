@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:08 CET
+Laatst bijgewerkt: 21 december 2026, na 22:30 CET
 
 ## Doel en uitgangspunten
 
@@ -582,3 +582,65 @@ Bij het vastleggen van deze aanvullende status liepen de parallelle browser-/pra
 - De runneraanpassing doet geen modelaanroepen; benchmarkstatus blijft `not_run_real_model_output`.
 - De acht bundels hebben nog steeds nul definitieve menselijke goedkeuringen.
 - Geen deployment, productiemigratie of kostenveroorzakende wijziging.
+
+
+### Vervolg — volledige PR-validatie en aanscherping evaluatie-endpoint — 21 december 2026
+
+#### Meest recente volledig afgeronde validatie vóór de nieuwe endpointpin
+
+GitHub Actions-run `50911111018` op commit `25a0b9d`:
+- `validate`: geslaagd, inclusief AI-bronbundels/modelrunner, Cloudflare Worker-limieten, privacy-/leerlingintegratie, bronafbeeldingen en alle andere technische validaties.
+- `homepage-browser`, `practice-browser`, `admin-browser` en `learner-account-browser`: alle geslaagd.
+- `learner-supabase-local`: geslaagd.
+- Alleen `browser-practical` faalde, bij de aparte bestaande controle `Validate dual-programme rubrics and source evidence`: **21 rubriceringsrecords tegenover 25 vereiste records**. Het log bevestigt dat de browserproef screenshots heeft opgeslagen vóór deze broncontrole faalde; artifact ID `17486366347`.
+- De publicatieworkflowrun `50911111125` slaagde volledig met de bestaande dataset: de AI-bronbundels zijn gebouwd, de complete dataset/site validatie slaagde en alle gepubliceerde examenvragen/contextgroepen zijn in Chromium doorlopen. De commit/publicatiestap naar `main` is bij het PR-event bewust overgeslagen.
+- Nieuwe kandidaatbundelartefact: `17486135574` (8 kandidaten; circa 2 MB; verloopt 4 januari 2027 22:12:05 UTC). Browserreviewartefact: `17485593419` (verloopt 28 december 2026 22:13:44 UTC).
+
+#### Nieuwe beveiligingscontrole: exacte Cloudflare-accountpin voor modelbenchmark
+
+Een nadere controle van `scripts/run-ai-model-evaluation.mjs` vond dat de runner wel de Worker-naam en het domein `workers.dev` controleerde, maar ieder Cloudflare-accountsubdomein accepteerde. Dat was geen exacte hostpinning. Bij een verkeerd geconfigureerde endpoint kon de runner daardoor zijn geheime evaluatiesleutel naar een andere Cloudflare-accounthost sturen.
+
+Aangescherpt op de featurebranch:
+- De runner vereist nu naast de endpoint de afzonderlijke variabele `BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN`.
+- Het hostadres moet exact gelijk zijn aan `bioscope-ai-exam-coach-eval.<verwacht-accountsubdomein>.workers.dev`.
+- Een ontbrekend accountsubdomein of afwijkende hostname leidt tot een fout vóór de health-request en vóór verzending van de geheime runnersleutel.
+- De bestaande eisen voor HTTPS, de aparte eval-Workernaam, geen pad/poort/querystring, expliciete runbevestiging, de `evaluationOnly: true` healthcheck en de vaste 20 modelaanroepen blijven gelden.
+- README is bijgewerkt met de extra PowerShell-instelling.
+
+Commits:
+- `0b02cbc5b9eb9127a7836e5eb974c58772c697a5` — exact accountsubdomein controleren vóór sleutelverzending.
+- `307deaa4a21391b9a1681e5691574a9eeb4402a5` — positieve en negatieve regressietests voor ontbrekende en afwijkende accountpin.
+- `797ab4599381161ce5ecfad11fdcefdc533828f5` — documentatie en voorbeeldcommando bijgewerkt.
+
+**CI voor de nieuwe accountpin:** de run op commit `307deaa` werd geannuleerd doordat direct daarna de README-commit `797ab45` naar de branch kwam. Nieuwe workflows op `797ab45` zijn aangemaakt (`Validate website` run `50914926805`; `Publish reviewed exams to BioScope` run `50914926736`) en stonden bij het bijwerken van deze handover nog in de wachtrij. De accountpin is dus nog niet als CI-geslaagd aangemerkt.
+
+#### Kostencontrole (actuele Cloudflare-documentatie)
+
+Cloudflare heeft Workers AI-pricing op 14 december 2026 bijgewerkt:
+- De gratis Workers AI-toewijzing is **10.000 Neurons per account per dag**; de limieten resetten om 00:00 UTC.
+- Op Workers Free worden verdere AI-requests na de gratis toewijzing geweigerd. Gebruik daarboven vereist Workers Paid; op Workers Paid wordt boven de gratis toewijzing $0,011 per 1.000 Neurons gerekend.
+- Gemma 4 26B A4B wordt afgerekend met 9.091 Neurons per miljoen inputtokens en 27.273 Neurons per miljoen outputtokens.
+- De interne limiet van 9.000 geschatte Neurons per dag ligt onder de gratis toewijzing, maar blijft een schatting van input-/outputtokens. De providerquota is de uiteindelijke grens.
+- De evaluatie- en productie-Worker gebruiken afzonderlijke Durable Object-opslag en delen dus niet één interne teller. De Cloudflare AI-toewijzing is wél accountbreed. Houd daarom de bestaande volgorde aan: voer hoogstens één Worker tegelijk uit, verwijder/schakel de evaluatie-Worker uit vóór de leerling-Worker ooit wordt geactiveerd en schakel geen betaald abonnement/billing in.
+
+Bronnen:
+- Cloudflare Workers AI pricing (laatst bijgewerkt 14 december 2026): https://developers.cloudflare.com/workers-ai/platform/pricing/
+- Gemma 4 26B A4B modelinformatie en invoerparameters: https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
+
+#### Actuele vrijgavepoort
+
+- PR #115 blijft open als draft; de branch is niet samengevoegd.
+- De featureflag in `assets/bioscope-ai-coach-config.js` blijft `enabled: false`; de productie-Worker blijft `AI_ENABLED: false`.
+- De acht kandidaatbundels hebben nul definitieve bron-goedkeuringen.
+- Er zijn geen echte modelaanroepen of modelkwaliteitsscores.
+- Geen Cloudflare deployment, geen Supabase-productiemigratie, geen wijziging aan `main` of leerlinggegevens.
+- De 21/25-rubriceringsfout blijft een afzonderlijke brondata-/Examenverwerker-blokkade. De toetsnorm is niet aangepast en de Examenverwerker is niet gewijzigd.
+
+#### Vervolg vanaf deze commit
+
+1. Controleer CI-runs `50914926805` en `50914926736` op de nieuwste branch-head.
+2. Bevestig dat de nieuwe endpointpin regressietests slagen.
+3. Houd de 21/25-controle als afzonderlijke blokkade zichtbaar; geen gate verlagen of overslaan.
+4. Houd alle acht AI-bronbundels pending totdat de docent ze zelfstandig heeft gecontroleerd en de reviewvelden invult.
+5. Vraag vóór de latere benchmarkuitvoering het exacte Cloudflare `workers.dev`-accountsubdomein op en gebruik dat afzonderlijk voor `BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN`.
+6. Geen deployment/modelaanroepen voordat de menselijke bronreview, volledige CI, accountpin en gratis-plan-/kostencontrole zijn bevestigd.
