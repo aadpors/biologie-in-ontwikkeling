@@ -503,6 +503,7 @@ async function handleAssist(request, env, cors) {
       status: assistant.status,
       answer: assistant.answer,
       assistanceRecorded: false,
+      affectsIndependentFirstAttempt: false,
       ...(evaluationMode ? { evaluationOnly: true } : {})
     }, 200, cors);
   }
