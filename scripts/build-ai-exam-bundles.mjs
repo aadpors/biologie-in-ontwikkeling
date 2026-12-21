@@ -7,6 +7,8 @@ const REPOSITORY = "aadpors/biologie-in-ontwikkeling";
 const SOURCE_PREFIX = "/examenverwerker/0.19/synced-data/";
 const LEVEL_PREFIX = { havo: "ha", vwo: "vw" };
 const QUESTION_KIND = { open: "open", meerkeuze: "mcq", gesloten: "closed" };
+const MAX_BUNDLE_IMAGE_BYTES = 1_000_000;
+const MAX_BUNDLE_IMAGE_TOTAL_BYTES = 2_000_000;
 
 export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -42,7 +44,7 @@ function readSourceImage(url, sourceRoot, kind, alt) {
   const extension = path.extname(filename).toLowerCase();
   const contentType = extension === ".png" ? "image/png" : extension === ".jpg" || extension === ".jpeg" ? "image/jpeg" : null;
   if (!contentType) throw new Error("Onbekend afbeeldingstype in AI-bron: " + filename);
-  return { kind, url, sha256: sha256(bytes), contentType, alt };
+  return { kind, url, sha256: sha256(bytes), contentType, sizeBytes: bytes.length, alt };
 }
 
 function readSnippetImage(filename, kind, alt, repositoryRoot) {
@@ -52,7 +54,7 @@ function readSnippetImage(filename, kind, alt, repositoryRoot) {
   if (!bytes.length) return null;
   const digest = sha256(bytes);
   const url = `https://raw.githubusercontent.com/${REPOSITORY}/main/${filename}?v=${digest}`;
-  return { kind, url, sha256: digest, contentType: "image/jpeg", alt };
+  return { kind, url, sha256: digest, contentType: "image/jpeg", sizeBytes: bytes.length, alt };
 }
 
 function hasCorrectionSupplement(question, exam) {
@@ -103,6 +105,9 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
   const questionHasQuestionImage = (question.questionImages || []).length > 0 && images.some(image => image.kind === "question");
   const questionHasAnswerModel = Boolean(answerModel);
   const imageTypesComplete = images.every(image => ["image/png", "image/jpeg"].includes(image.contentType));
+  const imageSizesComplete = images.every(image =>
+    Number.isInteger(image.sizeBytes) && image.sizeBytes > 0 && image.sizeBytes <= MAX_BUNDLE_IMAGE_BYTES
+  ) && images.reduce((total, image) => total + image.sizeBytes, 0) <= MAX_BUNDLE_IMAGE_TOTAL_BYTES;
   const maxPoints = Number(question.maxPoints);
   const multipleChoiceKeyComplete = question.interactionType !== "meerkeuze" || (
     Array.isArray(question.correctAnswerLetters) && question.correctAnswerLetters.length > 0
@@ -128,6 +133,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
     closedAnswerKeyComplete &&
     ["open", "meerkeuze", "gesloten"].includes(question.interactionType) &&
     imageTypesComplete &&
+    imageSizesComplete &&
     images.length <= 8
   );
 
