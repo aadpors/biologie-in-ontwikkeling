@@ -122,6 +122,84 @@ function validateScoreMap(map, itemCount, maxPoints, questionId) {
 }
 
 /**
+ * Resolve the number of answer items only from explicit question evidence.
+ *
+ * Priority:
+ * 1. A teacher-reviewed override from the checked source fragments.
+ * 2. A numbered range detected from PDF text or local OCR.
+ * 3. A complete, sequential answer-row series in the official correction scheme.
+ *
+ * This helper never infers correct answers or score maps.
+ */
+export function resolveClosedAnswerItemCount({
+  questionId,
+  numberRange = null,
+  numberRangeSource = null,
+  answerText = "",
+  reviewedOverride = null
+} = {}) {
+  if (reviewedOverride !== null && reviewedOverride !== undefined) {
+    if (!Number.isInteger(reviewedOverride) || reviewedOverride < 1 || reviewedOverride > 50) {
+      throw new Error(
+        (questionId || "Gesloten vraag") +
+        ": de handmatig gecontroleerde hoeveelheid antwoordonderdelen is ongeldig."
+      );
+    }
+    return reviewedOverride;
+  }
+
+  const trustedRangeSource = ["PDF-tekst", "lokale OCR"].includes(String(numberRangeSource || ""));
+  if (trustedRangeSource) {
+    const range = String(numberRange || "").trim().match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/);
+    if (range) {
+      const first = Number(range[1]);
+      const last = Number(range[2]);
+      if (first === 1 && last >= first && last <= 50) {
+        return last - first + 1;
+      }
+    }
+  }
+
+  // The official CV may itself contain a complete numbered or labelled
+  // answer series. Count it only when every row is present and unambiguous.
+  const lines = String(answerText ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const numbered = lines.map(line => {
+    const match = line.match(/^(\d{1,2})\s*(?:[.):]\s*|\s+)(.+?)\s*$/);
+    return match ? Number(match[1]) : null;
+  }).filter(Number.isInteger);
+
+  let answerRowCount = null;
+  if (numbered.length) {
+    const unique = [...new Set(numbered)].sort((a, b) => a - b);
+    const isComplete = unique.length === numbered.length &&
+      unique[0] === 1 &&
+      unique.every((value, index) => value === index + 1);
+    if (isComplete) answerRowCount = unique.length;
+  } else {
+    const labelled = lines.filter(line => {
+      const match = line.match(/^([^:]{1,50}):\s*(.+?)\s*$/);
+      return match && !/^(aanvulling|toelichting|opmerking|let op)$/i.test(match[1].trim());
+    });
+    if (labelled.length === lines.length && labelled.length > 0) {
+      answerRowCount = labelled.length;
+    }
+  }
+
+  if (Number.isInteger(answerRowCount) && answerRowCount >= 1 && answerRowCount <= 50) {
+    return answerRowCount;
+  }
+
+  const question = questionId || "onbekende gesloten vraag";
+  throw new Error(
+    question + ": aantal antwoordonderdelen is niet veilig te bepalen " +
+    "(vraagbereik=" + String(numberRange ?? "ontbreekt") +
+    ", bron=" + String(numberRangeSource ?? "ontbreekt") +
+    ", herkende CV-antwoordeindregels=" + String(answerRowCount ?? "geen volledige reeks") + "). " +
+    "Controleer de bronselectie of leg een visueel gecontroleerd aantal vast."
+  );
+}
+
+/**
  * Resolve a closed-question key from its official CV answer text, checking
  * historical binary keys against the current answer text where one exists.
  * Every score map must come from an existing CvTE key, explicit score rules
@@ -132,9 +210,16 @@ export function resolveClosedAnswerGrading({
   questionId, answerText, answerForm, itemCount, maxPoints, legacyKey = null,
   reviewedScoreOverride = null
 }) {
-  if (!questionId || !Number.isInteger(itemCount) || itemCount < 1 ||
-      !Number.isInteger(maxPoints) || maxPoints < 1) {
-    throw new Error("Gesloten vraag mist een geldig ID, onderdeelnummer of maximumscore.");
+  const invalidFields = [];
+  if (!questionId) invalidFields.push("vraag-ID");
+  if (!Number.isInteger(itemCount) || itemCount < 1) invalidFields.push("aantal antwoordonderdelen");
+  if (!Number.isInteger(maxPoints) || maxPoints < 1) invalidFields.push("maximumscore");
+  if (invalidFields.length) {
+    throw new Error(
+      (questionId || "Gesloten vraag") + ": publicatie geblokkeerd; ontbreekt/ongeldig: " +
+      invalidFields.join(", ") + " (aantal=" + String(itemCount) +
+      ", maximumscore=" + String(maxPoints) + ")."
+    );
   }
   const options = String(answerForm ?? "").split(/\s+\/\s+/).map(value => value.trim()).filter(Boolean);
   if (options.length < 2) throw new Error(questionId + ": gesloten antwoordvorm bevat onvoldoende opties.");
