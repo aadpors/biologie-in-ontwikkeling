@@ -23,7 +23,7 @@ export function estimateNeuronReservation({
   historyCharacters = 0,
   hasImage = true,
   imageCount = hasImage ? 1 : 0,
-  imageTokensPerImage = 5_000,
+  imageTokensPerImage = 8_000,
   maximumOutputTokens = 300
 } = {}) {
   const textCharacters = promptCharacters + bundleCharacters + studentCharacters + historyCharacters;
