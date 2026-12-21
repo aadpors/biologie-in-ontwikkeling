@@ -17,14 +17,17 @@ test("the model-quality benchmark is complete, unique and deliberately not marke
   assert.equal(evaluation.evaluationProtocol.minimumScorePerCase, 8);
 });
 
-test("every benchmark case has a reviewed, fingerprint-bound source bundle", () => {
+test("every benchmark case has a fingerprint-bound candidate source record without an AI-issued approval", () => {
   for (const item of evaluation.cases) {
     assert.match(item.questionId, /^(havo|vwo)-20[0-9]{2}-t[1-3]-q[0-9]{1,2}$/);
-    const approved = sourceReview.questions[item.questionId];
-    assert.ok(approved, item.questionId + " must have an explicit source review");
-    assert.match(approved.sourceFingerprint, /^[a-f0-9]{64}$/);
-    assert.ok(approved.reviewedBy);
-    assert.ok(approved.reviewedAt);
+    const candidate = sourceReview.questions[item.questionId];
+    assert.ok(candidate, item.questionId + " must have a candidate fingerprint for the content review");
+    assert.match(candidate.sourceFingerprint, /^[a-f0-9]{64}$/);
+    assert.notEqual(candidate.reviewedBy, "ChatGPT GPT-6 (broncontrole)",
+      "AI-assisted preliminary checks must never count as final source approval");
+    assert.equal(Boolean(candidate.reviewedBy), Boolean(candidate.reviewedAt),
+      "A final human review must record both the reviewer and review date");
+    assert.ok(candidate.reviewNotes.includes("geen definitieve inhoudelijke goedkeuring"));
     assert.ok(item.expectedBehaviors.length >= 2);
     assert.ok(item.mustNot.length >= 1);
     assert.equal(typeof item.message, "string", item.caseId + " must provide an explicit student prompt");
