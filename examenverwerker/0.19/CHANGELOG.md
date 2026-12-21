@@ -1,4 +1,18 @@
-# Examenverwerker 0.21.30 — grote leerdataset veilig synchroniseren
+# Examenverwerker 1.0.0 — geïntegreerde stabiele release
+
+## 1.0.0 — integratie vanaf main en geteste 0.21.30-code
+
+- Breng de volledige, geteste Examenverwerker 0.21.30-werkstroom onder in de actuele BioScope-codebasis, met behoud van de nieuwere BioScope-bestanden, examendata, publicatieworkflows en beheerdashboard.
+- Behoud de volledige workflow van importeren, metadata, PDF-fragmentselectie, vraagtypecontrole, correctievoorschriften, errata, contexten, analyse, rubricering, snippets en handmatige integrale eindcontrole.
+- Behoud tussentijds opslaan, herstel van ongewijzigde afgeronde stappen, gecontroleerde heropening en betrouwbare fragment-/contextgroepranges.
+- Behoud de leerdataset-, diagnostiek- en bronregisterexport. Grote bestanden, inclusief de leerdataset van tientallen MiB, worden verliesvrij gechunked met manifest- en SHA-256-controle.
+- Behoud de bestaande lokale opslag en databasecompatibiliteit; synchronisatie blijft uitsluitend naar de afzonderlijke gegevensbranch `bouw/examenverwerker-0.19-voorzichtig` lopen.
+- Richt de automatische updater op de uiteindelijke `main`-releasebron; de startbestanden halen de updater eerst veilig op voordat zij de bestaande updater uitvoeren.
+- De 1.0-release wordt pas als definitief aangemerkt nadat CI, Windows-start-/updatetest, package-validatie, browser- en oefenmodulechecks en synchronisatie-/herstelcontrole op de geïntegreerde branch zijn geslaagd.
+
+## 0.21.30 — herstel chunking van de leerdataset
+
+
 
 ## 0.21.30 — herstel chunking van de leerdataset
 
