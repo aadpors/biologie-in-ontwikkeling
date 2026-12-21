@@ -387,6 +387,18 @@ class AutomaticUpdateTests(unittest.TestCase):
                 (root / STATE_FILE).read_text(encoding="utf-8")
             ))
 
+    def test_start_bat_updater_bootstrap_is_cmd_safe_and_has_no_duplicate_tail(self):
+        root = Path(__file__).parents[1]
+        content = (root / "start.bat").read_text(encoding="utf-8")
+        self.assertIn("EXAMENVERWERKER_UPDATE_BRANCH", content)
+        self.assertEqual(
+            sum("Invoke-WebRequest" in line and "auto_update.py" in line for line in content.splitlines()),
+            1,
+        )
+        self.assertNotIn("-or $branch", content)
+        self.assertNotIn("$branch.StartsWith", content)
+        self.assertEqual(content.rstrip().splitlines()[-1].strip().lower(), "endlocal")
+
     def test_destination_cannot_escape_installation_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
