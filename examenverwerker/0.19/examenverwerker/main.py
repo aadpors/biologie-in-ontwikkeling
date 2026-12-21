@@ -52,7 +52,8 @@ from .cv_supplement import (
 )
 from .context_detection import (generate_context_candidates, validate_context_review,
                                  _page_starts_new_context, assign_context_group_question_numbers,
-                                 preserve_context_group_metadata)
+                                 preserve_context_group_metadata,
+                                 context_question_numbers_for_publication)
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import (
     build_visual_boundary_audit,
@@ -5974,10 +5975,11 @@ def get_snippets(exam_id: str):
                 filename = f"selected-context-{index:02d}.png"
                 crop.save(selected_output / filename, format="PNG", optimize=True)
                 crop.close()
-                numbers = sorted(set(
-                    int(n) for n in selection.get("question_numbers", [])
-                    if isinstance(n, int) and 1 <= n <= 60
-                ))
+                # Het eerste contextfragment is het anker voor de hele groep.
+                # Vervolgfragmenten houden hun eigen lokale vraagbereik.
+                numbers = context_question_numbers_for_publication(
+                    selection, selected_contexts
+                )
                 if not numbers:
                     raise HTTPException(
                         422,
