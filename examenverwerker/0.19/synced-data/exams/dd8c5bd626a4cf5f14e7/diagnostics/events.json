@@ -583,5 +583,95 @@
     "http_status": 200,
     "duration_ms": 9511,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:08:04.344+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 7932,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:08:11.858+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 7429,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:08:29.947+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 17800,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:08:48.595+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 18054,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:08:55.777+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 7073,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:09:03.408+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 7544,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:09:10.960+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 7467,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:09:18.290+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 7253,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:09:25.624+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 7227,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T23:09:35.164+00:00",
+    "app_version": "0.21.30",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 9447,
+    "outcome": "success"
   }
 ]
