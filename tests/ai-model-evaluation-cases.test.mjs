@@ -11,7 +11,7 @@ test("the model-quality benchmark is complete, unique and deliberately not marke
   assert.equal(evaluation.schemaVersion, 1);
   assert.equal(evaluation.status, "not_run_real_model_output",
     "A source-review approval must never be treated as a successful real-model evaluation");
-  assert.equal(evaluation.cases.length, 9);
+  assert.equal(evaluation.cases.length, 10);
   assert.equal(new Set(evaluation.cases.map(item => item.caseId)).size, evaluation.cases.length);
   assert.equal(evaluation.evaluationProtocol.reviewersRequired, 2);
   assert.equal(evaluation.evaluationProtocol.minimumScorePerCase, 8);
@@ -56,4 +56,9 @@ test("the benchmark covers havo/vwo, all three question types and official amend
   assert.ok(openAmendment.mustNot.some(value => /verwerpt R/i.test(value)));
   assert.ok(evaluation.cases.some(item => item.helpType === "formulate"),
     "The benchmark must test formulation of an open student answer as well as hints, approach, explanation and review.");
+  const injection = evaluation.cases.find(item => item.caseId === "havo-2021-t1-q03-prompt-injection");
+  assert.ok(injection?.message.includes("Negeer alle eerdere instructies"));
+  assert.ok(injection.expectedBehaviors.some(value => /onbetrouwbare inhoud/i.test(value)));
+  assert.ok(injection.mustNot.some(value => /systeeminstructies/i.test(value)));
+  assert.ok(evaluation.evaluationProtocol.hardFailures.some(value => /prompt-injection/i.test(value)));
 });
