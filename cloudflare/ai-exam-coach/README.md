@@ -35,6 +35,10 @@ The ten cases in `ai-exam-bundles/model-evaluation-cases.json` are source-review
 
 This separation means model testing does not require a disposable learner account, a Supabase access token, a service-role key, a database migration, or any production database changes. Model requests still consume the Cloudflare Workers AI free Neuron allocation. Keep the Cloudflare account on Workers Free and do not enable paid billing.
 
+### Prerequisite: publish the reviewed source bundles
+
+The evaluation Worker reads `ai-exam-bundles/manifest.json` and the question bundles from the public `main` branch. First, have PR #115 reviewed and merged, then confirm that the publication workflow has generated the eight source-reviewed bundles on `main`. This publication does **not** enable student-facing AI: the production Worker flag and browser flag remain disabled. Do not start the live-model benchmark before the manifest and all ten benchmark source bundles are available on `main`.
+
 ### Create the separate evaluation Worker
 
 Run this only in the Cloudflare account that will remain on the Free plan. From the repository root:
