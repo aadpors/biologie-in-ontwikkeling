@@ -223,6 +223,7 @@ test("a successful question-specific AI response uses approved source images and
   assert.ok(Array.isArray(userMessage.content));
   assert.equal(userMessage.content.filter(item => item.type === "image_url").length, 2);
   assert.ok(userMessage.content[0].text.includes("Officieel correctievoorschrift"));
+  assert.ok(userMessage.content[0].text.includes("daarna het vraagfragment; daarna, indien aanwezig, de afbeelding van het officiële correctievoorschrift; als laatste, indien aanwezig, de officiële aanvulling"));
   assert.equal(fixture.calls.modelInput.input.response_format.type, "json_object");
   assert.equal(fixture.calls.modelInput.input.max_completion_tokens, 300,
     "Gemma 4 uses the documented max_completion_tokens parameter");
