@@ -47,7 +47,7 @@ Gespreksgeschiedenis wordt alleen in het geheugen van de geopende pagina bijgeho
 - Alleen complete, goedgekeurde bundels mogen naar de Worker. De Worker controleert manifest, bundelhash, afbeeldingshashes, toegestane GitHub-host/paden en bestandsgroottes opnieuw.
 - De Examenverwerker wordt voor dit proces niet aangepast.
 
-Acht bronbundels zijn op 21 december 2026 inhoudelijk gecontroleerd: vraag, relevante context, vraagafbeelding, officieel correctievoorschrift en aanwezige aanvulling. Deze broncontrole is nadrukkelijk géén beoordeling van de modelkwaliteit.
+Er zijn acht kandidaat-bronbundels met fingerprints en voorlopige AI-observaties voorbereid. Er staan bewust nul definitieve bron-goedkeuringen geregistreerd. De BioScope-docent moet iedere bundel zelfstandig controleren en zelf `reviewedBy` en `reviewedAt` invullen. De modelbenchmark blijft geblokkeerd totdat die menselijke goedkeuringen zijn vastgelegd en de bundels zijn gepubliceerd.
 
 ### Cloudflare Worker en limieten
 
@@ -73,7 +73,7 @@ De aparte evaluatie-Worker heeft een eigen configuratie (`wrangler.eval.jsonc`) 
 
 ## Broncontrole en modelbenchmark
 
-De bronreviewlijst bevat acht goedgekeurde vragen. De benchmark bevat tien testgevallen over acht unieke, goedgekeurde bronbundels, elk tweemaal uit te voeren (twintig echte modelantwoorden). De gevallen bestrijken havo en vwo, open-, meerkeuze- en gesloten vragen, alle vijf hulpvormen, officiële CV-aanvullingen en een prompt-injectionproef.
+De bronreviewlijst bevat acht kandidaatvragen met fingerprint, maar op dit moment nul definitieve goedkeuringen. De benchmark bevat tien testgevallen over die acht unieke bronvragen, elk tweemaal uit te voeren (twintig echte modelantwoorden). De modelbenchmark mag pas starten nadat de BioScope-docent de acht bronnen definitief heeft goedgekeurd en de goedgekeurde bundels op `main` zijn gepubliceerd. De gevallen bestrijken havo en vwo, open-, meerkeuze- en gesloten vragen, alle vijf hulpvormen, officiële CV-aanvullingen en een prompt-injectionproef.
 
 Beoordelingsprotocol:
 
@@ -105,7 +105,7 @@ De configuratie reserveert maximaal 9.000 geschatte Neurons per dag en laat daar
 - Geen Cloudflare Paid-plan, betaalde billing of automatische upgrade activeren. Bij bereiken van het gratis budget moeten aanvragen worden geblokkeerd.
 - De evaluatie-Worker na de benchmark uitschakelen of verwijderen voordat de leerling-Worker eventueel wordt geactiveerd; beide delen dezelfde Workers AI-accountquota.
 - De Supabase-migratie eerst in een geïsoleerde testomgeving toepassen en controleren. Productiemigratie is een aparte, expliciete vrijgavestap.
-- Bronbundels pas beschikbaar maken nadat hun fingerprint-review is goedgekeurd.
+- Bronbundels pas beschikbaar maken nadat de BioScope-docent de fingerprint en inhoud zelfstandig heeft gecontroleerd en zelf `reviewedBy` en `reviewedAt` heeft vastgelegd.
 - Bij ontbrekende of onleesbare broninformatie moet het systeem weigeren of status `uncertain` teruggeven; nooit een antwoord gokken.
 
 ## Wijzigingen op 21 december 2026
@@ -114,7 +114,7 @@ De configuratie reserveert maximaal 9.000 geschatte Neurons per dag en laat daar
 
 PR #115 voegde de vraaggebonden UI, bronbundelbuilder, reviewregister, benchmarkgevallen, modelrunner, beoordelingsscript, Cloudflare Worker, Durable Object-limieten, Supabase-migratie en regressietests toe.
 
-Acht bronbundels zijn afzonderlijk gecontroleerd. De modelbenchmark is nog niet uitgevoerd met echte modeluitvoer.
+Acht kandidaat-bronbundels zijn voorbereid; de voorlopige AI-observaties gelden niet als definitieve controle. De definitieve bronreview en publicatie zijn bewust bij de BioScope-docent gelaten. De modelbenchmark is nog niet uitgevoerd met echte modeluitvoer.
 
 ### Privacycorrectie — gespreksgeschiedenis per leerling
 
@@ -185,6 +185,24 @@ Commits:
 - `0f9a582742aad249cd49565edf8aa71d87656987` — regressietest voor ongeldige geneste hostnamen.
 - `9e5b9c8ffa14918b28b589c411e095d3d8d47e70` — documentatiecorrectie over acht bundels en tien gevallen.
 
+### Correctie eigenaarschap definitieve AI-bronreview
+
+De projectwerkwijze bepaalt dat de BioScope-docent verantwoordelijk blijft voor de definitieve controle en publicatie van de afzonderlijke AI-bronbundels. De eerdere branchversie bevatte acht registraties waarin ChatGPT als definitieve reviewer was ingevuld. Die goedkeuringen zijn ingetrokken voordat de AI-branch is samengevoegd of naar productie is gepubliceerd.
+
+Huidige status van `ai-exam-bundles/reviewed-question-ids.json`:
+- Acht kandidaatvragen met hun bronfingerprint en voorlopige AI-observaties.
+- `reviewedBy` en `reviewedAt` staan voor alle acht records op `null`.
+- De bundelbuilder markeert deze records daardoor als `pending`, niet als `approved`; de Worker mag ze niet aan het model aanbieden.
+- De voorlopige observaties kunnen als controlehulp dienen, maar moeten door de BioScope-docent zelfstandig aan de oorspronkelijke opgave, context, het officiële correctievoorschrift en eventuele aanvulling worden getoetst.
+- Pas na eigen controle vult de BioScope-docent de definitieve reviewer en datum in. AI kan deze vrijgave niet voor de docent uitvoeren.
+
+De benchmarktest is aangepast om acht kandidaatfingerprints te vereisen, en expliciet te blokkeren dat ChatGPT als definitieve reviewer wordt gebruikt. Menselijke goedkeuring blijft een afzonderlijke stap vóór publicatie en modelbenchmark.
+
+Commits:
+- `95d86a72642b3a1426894894c2cb3c1da78717cf` — AI-goedkeuringen ingetrokken; acht voorlopige kandidaatrecords behouden.
+- `824eb16bca9f4d76a00f350ecc8b03b1a57cb2fc` en `bee57a4cc48ad32f05d0930a13ca803068a4fd1d` — tests voor menselijke bronverantwoordelijkheid en acht kandidaatbronnen.
+- `e30f9d17012082fe7d8b5f400597f7de00735eaf` — bundel-README verduidelijkt.
+
 ## CI-status
 
 Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:
@@ -199,12 +217,12 @@ De run op de oorspronkelijke implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a
 
 ## Directe vervolgstappen
 
-1. Controleer de volledige GitHub Actions-run op de actuele PR-head. Controleer in het bijzonder de browserproef voor vertraagde AI-responses/accountwisseling en de exacte afbeeldingskostentests.
+1. Controleer de volledige GitHub Actions-run op de actuele PR-head. Controleer in het bijzonder de browserproef voor vertraagde AI-responses/accountwisseling, de exacte afbeeldingskostentests en de volledige benchmarkvrijgave-tests.
 2. Als die browserproef faalt, herstel uitsluitend de concrete regressie op `feature/ai-exam-coach-20261221`; wijzig geen productiecode of examenbrondata buiten de scope.
 3. Behandel de 21/25 rubriceringsblokkade afzonderlijk. Breng de vier ontbrekende records in kaart en herstel de bronrubricering; verlaag de testnorm niet.
 4. Voer een volledige review van PR #115 uit. Houd de PR draft totdat code, tests, bronpublicatie en onafhankelijke inhoudscontrole toereikend zijn.
-5. Na een veilige merge: controleer dat de publicatieworkflow het AI-manifest en de goedgekeurde bundels op `main` heeft gepubliceerd. De leerlingfeature blijft uitgeschakeld.
-6. Pas daarna, met de gebruiker in de juiste Cloudflare-account en op het Free-plan, de aparte evaluatie-Worker deployen. Dit vereist een lokaal geauthenticeerde Wrangler-sessie en een afzonderlijke geheime runner-sleutel; die credentials zijn niet beschikbaar via de GitHub-verbinding.
+5. De BioScope-docent voert eerst zelf de definitieve controle op alle acht kandidaat-bronbundels uit en vult per goedgekeurde vraag `reviewedBy` en `reviewedAt` in. Daarna kan de publicatieworkflow het manifest en de goedgekeurde bundels op `main` publiceren. De leerlingfeature blijft uitgeschakeld.
+6. Pas nadat de acht goedgekeurde bundels op `main` aantoonbaar beschikbaar zijn, kan met de gebruiker in de juiste Cloudflare-account en op het Free-plan de aparte evaluatie-Worker worden gedeployed. Dit vereist een lokaal geauthenticeerde Wrangler-sessie en een afzonderlijke geheime runner-sleutel; die credentials zijn niet beschikbaar via de GitHub-verbinding.
 7. Voer de twintig synthetische modelaanroepen uit, beoordeel alle uitvoer onafhankelijk met twee reviewers en archiveer de reviewbestanden.
 8. Schakel/verwijder de evaluatie-Worker. Pas na een volledig geslaagde benchmark, geteste Supabase-migratie en aparte vrijgavebeslissing kan een beperkte leerlingpilot worden voorbereid.
 
