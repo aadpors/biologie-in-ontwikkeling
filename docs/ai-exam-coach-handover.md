@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:05 CET
+Laatst bijgewerkt: 21 december 2026, na 23:07 CET
 
 ## Doel en uitgangspunten
 
@@ -539,3 +539,29 @@ Een eerdere volledige broncontrole op commit `dd2625f` meldde 21 rubriceringsrec
 2. Herstel een eventuele 21/25-rubriceringsachterstand uitsluitend in het aparte brondata-/Examenverwerker-traject; verlaag de controledrempel niet.
 3. Laat de docent zelf elk van de acht AI-bronbundels controleren en de expliciete reviewvelden invullen.
 4. Pas na menselijke brongoedkeuring en publicatie op `main` kan de afzonderlijke evaluatie-Worker worden klaargemaakt voor de twintig synthetische modelaanroepen. Geen leerling- of productie-Worker activeren voordat de twee reviewers alle twintig antwoorden hebben beoordeeld volgens de vaste 8/10- en hard-failure-gates.
+
+
+### Benchmarkrunner vergrendeld op het vaste twintig-outputprotocol — 21 december 2026
+
+Bij een laatste controle van de evaluatieprocedure is een inconsistentie gevonden: de reviewscorer vereiste precies twintig modelantwoorden (tien cases × twee herhalingen), terwijl de runner via `BIOSCOPE_AI_EVAL_REPETITIONS=1` ook tien modelaanroepen kon starten. Zo'n gedeeltelijke run kon nooit door de scorer worden vrijgegeven en zou wel een deel van het gratis modelbudget gebruiken.
+
+Correctie op de featurebranch:
+- De runner accepteert uitsluitend `BIOSCOPE_AI_EVAL_REPETITIONS=2`.
+- Waarden 1, 3, 0 en niet-gehele aantallen worden vóór de netwerk-/modelaanroepen afgewezen.
+- De standaard blijft 2; de runner voert dus altijd de vaste 20 modelaanroepen uit.
+- De scorer blijft onafhankelijk controleren dat alle 10 cases ieder exact tweemaal voorkomen en dat er 2 onafhankelijke reviewers zijn.
+- De minimumscore 8/10 per reviewer per output en de hard-failureblokkade zijn niet gewijzigd.
+
+Commits:
+- `e63c37c257c5fa9a010b2b57461a00b6ef7d4e61` — repetitions op exact twee vergrendelen.
+- `b37e57171e624293a5d099a886163c256faec9c6` — regressietests voor 1, 3, 0 en 2,5 herhalingen.
+
+**Validatie:** de nieuwe runnerregressietest is toegevoegd, maar moet nog in de nieuwste GitHub Actions-run slagen. De eerder afgeronde hoofdvalidatie op `ee5b051` was volledig groen, inclusief de AI-bronbundel-/modelrunner-tests en Cloudflare Worker-/limiettests; die uitvoering bevatte deze laatste runnerwijziging nog niet.
+
+#### Actuele positie
+
+- PR #115 blijft een draft en niet samengevoegd.
+- De nieuwe benchmarkaanpassing verandert geen productiecode en start geen modelaanroepen.
+- Acht kandidaatbundels wachten nog op menselijke bronreview; er zijn nul definitieve goedkeuringen.
+- Geen evaluatie-Worker of leerling-Worker gedeployed; geen Supabase-productiemigratie uitgevoerd; AI blijft uitgeschakeld.
+- De aparte `browser-practical`-controle van de bestaande examendataset is niet aangepast en de norm van 25 examens blijft staan.
