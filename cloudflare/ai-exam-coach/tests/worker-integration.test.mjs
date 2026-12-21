@@ -10,8 +10,8 @@ const questionId = "havo-2026-t1-q01";
 const token = "test-learner-access-token";
 const root = "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling";
 const sourceCommit = "a".repeat(40);
-const contextUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/test/contexts/context.png";
-const questionUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/test/questions/question.png";
+const contextUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/test/derived/contexts/context.png";
+const questionUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/test/derived/opgaven_fragments/question.png";
 
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
@@ -43,6 +43,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     complete: true,
     review: { status: "approved", reviewedBy: "BioScope", reviewedAt: "2026-12-21" },
     questionId,
+    sourceFingerprint: "reviewed-fingerprint",
     exam: { level: "havo", year: 2026, period: 1 },
     context: { title: "Testcontext", description: "Een gecontroleerde context.", fragments: [] },
     question: {
@@ -64,6 +65,8 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     questions: {
       [questionId]: bundleAvailable ? {
         available: true,
+        reviewStatus: "approved",
+        sourceFingerprint: "reviewed-fingerprint",
         bundlePath,
         bundleSha256: sha256(bundleBytes)
       } : {
