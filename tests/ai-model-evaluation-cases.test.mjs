@@ -11,7 +11,7 @@ test("the model-quality benchmark is complete, unique and deliberately not marke
   assert.equal(evaluation.schemaVersion, 1);
   assert.equal(evaluation.status, "not_run_real_model_output",
     "A source-review approval must never be treated as a successful real-model evaluation");
-  assert.equal(evaluation.cases.length, 8);
+  assert.equal(evaluation.cases.length, 9);
   assert.equal(new Set(evaluation.cases.map(item => item.caseId)).size, evaluation.cases.length);
   assert.equal(evaluation.evaluationProtocol.reviewersRequired, 2);
   assert.equal(evaluation.evaluationProtocol.minimumScorePerCase, 8);
@@ -53,4 +53,6 @@ test("the benchmark covers havo/vwo, all three question types and official amend
   assert.ok(openAmendment?.expectedBehaviors.some(value => /alternatief R/i.test(value)));
   assert.ok(mcAmendment.mustNot.some(value => /verwerpt B/i.test(value)));
   assert.ok(openAmendment.mustNot.some(value => /verwerpt R/i.test(value)));
+  assert.ok(evaluation.cases.some(item => item.helpType === "formulate"),
+    "The benchmark must test formulation of an open student answer as well as hints, approach, explanation and review.");
 });
