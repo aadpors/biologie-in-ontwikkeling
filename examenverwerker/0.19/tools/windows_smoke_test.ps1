@@ -2,7 +2,7 @@
 #
 # Deze test simuleert een bestaande 0.20-installatie en start de normale
 # start.bat. Daarmee worden de updater-bootstrap, semantische versiecontrole,
-# update van 0.20.0 naar 0.21.0, Python-omgeving, server en EXAMENVERWERKER_DATA
+# upgrade van een oudere versie naar de actuele pakketversie, Python-omgeving, server en EXAMENVERWERKER_DATA
 # gecontroleerd. De test gebruikt uitsluitend test-data/ binnen deze versie-map.
 
 $ErrorActionPreference = 'Stop'
