@@ -308,7 +308,7 @@ async function handleAssist(request, env, cors) {
   const questionId = typeof body.questionId === "string" ? body.questionId.trim() : "";
   const helpType = typeof body.helpType === "string" ? body.helpType : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  const answer = safeStudentAnswer(body.answer);
+  const submittedAnswer = safeStudentAnswer(body.answer);\n  const answer = ["review", "formulate"].includes(helpType) ? submittedAnswer : "";
   const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
   if (!QUESTION_ID_PATTERN.test(questionId) || !HELP_TYPES.has(helpType)) {
     return jsonResponse({ error: "unsupported_exam_request" }, 400, cors);
@@ -319,7 +319,7 @@ async function handleAssist(request, env, cors) {
   if (message.length > MAX_STUDENT_TEXT || (typeof body.message === "string" && body.message.length > MAX_STUDENT_TEXT)) {
     return jsonResponse({ error: "student_text_too_long", maximumCharacters: MAX_STUDENT_TEXT }, 400, cors);
   }
-  if (hasPotentialPersonalData(message) || hasPotentialPersonalData(answer)) {
+  if (hasPotentialPersonalData(message) || hasPotentialPersonalData(submittedAnswer)) {
     return jsonResponse({
       error: "personal_data_detected",
       message: "Verwijder mogelijke persoonlijke gegevens uit je tekst voordat je AI-hulp aanvraagt."
@@ -346,7 +346,7 @@ async function handleAssist(request, env, cors) {
     }, 409, cors);
   }
 
-  const sourceDescription = buildSourceDescription(loaded.bundle);
+  if (helpType === "review" && loaded.bundle.question?.interactionType !== "open") {\n    return jsonResponse({ error: "review_only_for_open_questions" }, 400, cors);\n  }\n\n  const sourceDescription = buildSourceDescription(loaded.bundle);
   const userText = [
     "Gewenste hulpvorm: " + helpType,
     "Instructie voor deze hulpvorm: " + HELP_INSTRUCTIONS[helpType],
