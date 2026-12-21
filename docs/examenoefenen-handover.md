@@ -473,3 +473,21 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Portable artifact: `examenverwerker-0.21.30-portable`, artifact-ID `17455034367`, 451.728 bytes, SHA-256 `0da2fa80e3b9ca5e743ccbd8ecb955acd0ad7eb2e1bc48aaf7fb5a8e0d09462b`.
 - Het artifact is gedownload en lokaal gecontroleerd: ZIP-integriteit OK, 41 entries, applicatieversie `0.21.30`, geen lokale databasebestanden. Het artifact vervalt volgens GitHub op 20 januari 2027.
 - Dit is de actuele geteste portable build voor de lokale Examenverwerker. Het verandert nog niet de reguliere updaterbron op `main`; PR #80 naar `main` staat nog open en blijft gescheiden van deze data-/synchronisatiebranch.
+
+
+### 21 december 2026 — branchconsolidatie afgerond
+
+- De parallelle Examenverwerker-ontwikkelstructuur is opgeschoond via opruimworkflow [#50842370520](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50842370520), die volledig is geslaagd.
+- **32 oude branches** zijn elk eerst gearchiveerd op hun exacte commit en daarna verwijderd. De 32 bijbehorende tags staan onder `archive/examenverwerker/2026-12-21/`. Het controleerbare auditrapport bevestigt 32 archiveringen en 32 verwijderingen; artifact-ID `17454708721`.
+- De Examenverwerker-gerelateerde branchstructuur bevat nu alleen:
+  - `bouw/examenverwerker-0.19-voorzichtig` — gegevenssynchronisatie; gescheiden houden van code en `main`.
+  - `bouw/examenverwerker-0.21-erratum-score` — actieve codebranch, momenteel versie 0.21.30.
+  - `refactor/examenverwerker-0.19.49-option-labels` — behouden voor de nog open gemengde PR #61.
+  - `release/examenverwerker-1.0-audit` — audit en releasevoorbereiding.
+  - `release/examenverwerker-1.0.0-integration` — schone integratiebasis vanaf `main`.
+- `main`, `examen-data`, de bestaande 37 `backup/*` herstelbranches en BioScope-featurebranches zijn niet gewijzigd.
+- PR #60, #70 en #71 zijn gesloten als achterhaald door de actuele 0.21-code. PR #80 blijft open naar `main`; door de divergerende geschiedenis is deze niet blind gemerged. PR #61 en de afzonderlijke BioScope-PR's blijven apart te beoordelen.
+- De eenmalige cleanup-workflow is na een geslaagde uitvoering van de auditbranch verwijderd. Tags, auditrapport en Actions-run bewaren het herstel- en uitvoeringsbewijs.
+- De branchopruiming heeft geen lokale examendatabase, examendata, bron-PDF's, fragmentgrenzen, docentcorrecties of online publicaties gewijzigd.
+
+**1.0-status:** nog niet vrijgegeven. De huidige 0.21.30-build is getest en beschikbaar; de resterende hoofdtaak is de gecontroleerde integratie van de actuele code met de huidige `main`, gevolgd door volledige integratie-, Windows-, synchronisatie-/herstel- en browsercontroles. Pas daarna volgt de 1.0.0-release.
