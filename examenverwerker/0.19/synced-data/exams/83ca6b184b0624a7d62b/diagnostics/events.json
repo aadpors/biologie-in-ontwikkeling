@@ -979,5 +979,50 @@
     "http_status": 200,
     "duration_ms": 12049,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:38:00.680+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 10534,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:38:11.059+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 10259,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:38:38.430+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 27279,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:38:48.483+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 9965,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:39:00.349+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 11756,
+    "outcome": "success"
   }
 ]
