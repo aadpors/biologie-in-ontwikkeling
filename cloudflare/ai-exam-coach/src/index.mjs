@@ -1,6 +1,8 @@
 import { AiUsageLimiter, estimateNeuronReservation } from "./limits.mjs";
 
 const MODEL_FALLBACK = "@cf/google/gemma-4-26b-a4b-it";
+const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
+const EVALUATION_USER_ID = "00000000-0000-4000-8000-000000000001";
 const GITHUB_RAW_ROOT = "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling";
 const QUESTION_ID_PATTERN = /^(havo|vwo)-20[0-9]{2}-t[0-9]{1,2}-q[0-9]{1,2}$/;
 const HELP_TYPES = new Set(["hint", "approach", "explain", "formulate", "review"]);
@@ -320,19 +322,22 @@ async function handleAssist(request, env, cors) {
   if (String(env.AI_ENABLED).toLowerCase() !== "true") {
     return jsonResponse({ error: "ai_not_enabled", message: "AI-hulp is nog niet geactiveerd." }, 503, cors);
   }
-  if (String(env.AI_EVALUATION_MODE).toLowerCase() === "true") {
+  const evaluationMode = String(env.AI_EVALUATION_MODE).toLowerCase() === "true";
+  if (evaluationMode) {
     const expectedEvaluationKey = String(env.BIOSCOPE_EVAL_RUNNER_SECRET || "");
     const suppliedEvaluationKey = String(request.headers.get("X-BioScope-Evaluation-Key") || "");
+    if (env.ALLOWED_ORIGIN !== EVALUATION_ORIGIN) {
+      return jsonResponse({ error: "evaluation_origin_misconfigured" }, 503, cors);
+    }
     if (!expectedEvaluationKey || !suppliedEvaluationKey || suppliedEvaluationKey !== expectedEvaluationKey) {
       return jsonResponse({ error: "evaluation_key_required" }, 403, cors);
     }
-  }
-  if (!env.SUPABASE_SERVICE_ROLE_KEY) {
+  } else if (!env.SUPABASE_SERVICE_ROLE_KEY) {
     return jsonResponse({ error: "ai_backend_not_configured", message: "De AI-dienst is nog niet volledig geconfigureerd." }, 503, cors);
   }
 
-  const token = readBearerToken(request);
-  if (!token) return jsonResponse({ error: "authentication_required" }, 401, cors);
+  const token = evaluationMode ? null : readBearerToken(request);
+  if (!evaluationMode && !token) return jsonResponse({ error: "authentication_required" }, 401, cors);
 
   const declaredLength = Number(request.headers.get("Content-Length") || 0);
   if (declaredLength > MAX_REQUEST_BYTES) return jsonResponse({ error: "request_too_large" }, 413, cors);
@@ -388,7 +393,9 @@ async function handleAssist(request, env, cors) {
   }
 
   const history = normalizeHistory(body.history);
-  const learner = await verifyLearner(request, env, token);
+  const learner = evaluationMode
+    ? { id: EVALUATION_USER_ID }
+    : await verifyLearner(request, env, token);
   if (!learner) return jsonResponse({ error: "learner_profile_required" }, 403, cors);
 
   let loaded;
@@ -500,26 +507,35 @@ async function handleAssist(request, env, cors) {
     }, 200, cors);
   }
 
-  let beforeFirstAttempt;
-  try {
-    beforeFirstAttempt = await recordSuccessfulAssistance(env, learner, questionId);
-  } catch {
-    return jsonResponse({
-      error: "assistance_recording_failed",
-      message: "De feedback kon niet veilig worden geregistreerd. De AI-uitkomst is daarom niet vrijgegeven. Probeer het opnieuw."
-    }, 503, cors);
+  let beforeFirstAttempt = false;
+  if (!evaluationMode) {
+    try {
+      beforeFirstAttempt = await recordSuccessfulAssistance(env, learner, questionId);
+    } catch {
+      return jsonResponse({
+        error: "assistance_recording_failed",
+        message: "De feedback kon niet veilig worden geregistreerd. De AI-uitkomst is daarom niet vrijgegeven. Probeer het opnieuw."
+      }, 503, cors);
+    }
   }
 
   return jsonResponse({
     status: "ok",
     answer: assistant.answer,
-    assistanceRecorded: true,
-    affectsIndependentFirstAttempt: beforeFirstAttempt
+    assistanceRecorded: !evaluationMode,
+    affectsIndependentFirstAttempt: evaluationMode ? false : beforeFirstAttempt,
+    ...(evaluationMode ? { evaluationOnly: true } : {})
   }, 200, cors);
 }
 
 export default {
   async fetch(request, env) {
+    if (
+      String(env.AI_EVALUATION_MODE).toLowerCase() === "true" &&
+      env.ALLOWED_ORIGIN !== EVALUATION_ORIGIN
+    ) {
+      return jsonResponse({ error: "evaluation_origin_misconfigured" }, 503);
+    }
     const cors = getCorsHeaders(request, env);
     if (!cors) return jsonResponse({ error: "origin_not_allowed" }, 403);
 
@@ -530,6 +546,7 @@ export default {
     if (url.pathname === "/health" && request.method === "GET") {
       return jsonResponse({
         enabled: String(env.AI_ENABLED).toLowerCase() === "true",
+        evaluationOnly: String(env.AI_EVALUATION_MODE).toLowerCase() === "true",
         model: env.MODEL_ID || MODEL_FALLBACK,
         service: "bioscope-ai-exam-coach"
       }, 200, cors);
