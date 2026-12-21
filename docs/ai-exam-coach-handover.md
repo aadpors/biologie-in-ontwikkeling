@@ -148,6 +148,37 @@ Commits:
 - `fb84abe56009ff42d16ddd03a070c313afb180e5` — exacte regressietests voor de beeldreservering.
 - `9a873f81acab57ab879eafc6a04585a9be9c3c59` — tweede sessiecontrole na uitlezen van de AI-response.
 
+### Strikte volledigheidscontrole van de modelbenchmark
+
+Bij aanvullende review van het beoordelingsscript bleek dat een gedeeltelijke modelrun ten onrechte als geslaagd kon worden beoordeeld: de scorer vereiste beoordelingen van alle aanwezige uitvoer, maar controleerde niet dat alle tien benchmarkgevallen tweemaal waren uitgevoerd.
+
+Dit is hersteld:
+
+- De beoordelingsstap vereist exact 20 modelantwoorden: 10 vaste gevallen × 2 herhalingen.
+- Elk geval moet precies herhaling 1 en 2 bevatten; dubbele, onbekende of ontbrekende uitvoer wordt geblokkeerd.
+- De resultaten moeten expliciet `evaluationOnly: true`, `assistanceRecorded: false` en `affectsIndependentFirstAttempt: false` bevatten.
+- De scorer vergelijkt per uitvoer de vraag-ID, hulpvorm, exacte synthetische testprompt en eventuele synthetische leerlinginvoer met de vastgelegde benchmarkdefinitie.
+- Een gedeeltelijke runner-output kan geen reviewtemplate meer opleveren en kan daardoor niet de status `passed` bereiken.
+- De reviewtests gebruiken nu twintig resultaten en bevatten regressietests voor een afgebroken run, één herhaling en afwijkende broninvoer.
+
+Dit sluit niet uit dat beoordelaars zelf onzorgvuldig kunnen beoordelen; het voorkomt wel dat een onvolledige of verkeerde testset technisch als volledig geslaagd wordt gemarkeerd.
+
+Commits:
+- `d00cbfb5dcb66fe8556329894203b8ad16bae99d` — volledige benchmarkset verplicht gesteld in de scorer.
+- `a9deb5ddaafc3f96beb65eae1151db98545354b1` — regressietests voor twintig uitvoeringen en weigering van gedeeltelijke runs.
+- `330441bc7b1e1ca762c07df938e85a406e9aeab0` — tests afgestemd op exacte benchmarkprompts en invoer.
+
+### Extra afbakening evaluatie-endpoint en bundelaantal
+
+- De benchmarkrunner accepteert nu alleen de hostvorm `bioscope-ai-exam-coach-eval.<account>.workers.dev` met precies één accountsubdomein; geneste `workers.dev`-hostnamen worden geweigerd.
+- De test controleert dat een genest/afwijkend eval-adres wordt geblokkeerd.
+- De documentatie is gecorrigeerd: de tien benchmarkgevallen gebruiken acht unieke, goedgekeurde bronbundels.
+
+Commits:
+- `94ea4f909eaabc78ff047c1e54c4a61ee41808a9` — strengere hostname-validatie.
+- `0f9a582742aad249cd49565edf8aa71d87656987` — regressietest voor ongeldige geneste hostnamen.
+- `9e5b9c8ffa14918b28b589c411e095d3d8d47e70` — documentatiecorrectie over acht bundels en tien gevallen.
+
 ## CI-status
 
 Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:
