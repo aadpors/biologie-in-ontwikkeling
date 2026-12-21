@@ -311,10 +311,6 @@ export function createClient() {
     await pendingSourceCard.waitFor({ state: "visible" });
     assert.equal(await pendingSourceCard.locator("[data-ai-open]").count(), 0,
       "A question with a pending or unpublished source bundle must not show the AI helper.");
-    const incompleteSourceCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q06"]');
-    await incompleteSourceCard.waitFor({ state: "visible" });
-    assert.equal(await incompleteSourceCard.locator("[data-ai-open]").count(), 0,
-      "An incomplete bundle must not show the AI helper even if the manifest incorrectly marks it approved.");
     await aiTrigger.click();
     assert.equal(await mcqCard.locator("[data-ai-disclaimer]").isVisible(), true,
       "The privacy warning must be shown before first AI use");
@@ -340,6 +336,10 @@ export function createClient() {
     await page.locator("#questionType").selectOption("open");
     const openQuestionCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q01"]');
     await openQuestionCard.waitFor({ state: "visible" });
+    const incompleteOpenSourceCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q06"]');
+    await incompleteOpenSourceCard.waitFor({ state: "visible" });
+    assert.equal(await incompleteOpenSourceCard.locator("[data-ai-open]").count(), 0,
+      "An incomplete open-question bundle must not show the AI helper even if the manifest incorrectly marks it approved.");
     assert.equal(await openQuestionCard.locator('[data-ai-help-type="formulate"]').count(), 1);
     assert.equal(await openQuestionCard.locator('[data-ai-help-type="review"]').count(), 1);
     const requestsBeforeEmptyFormulation = aiRequests.length;
