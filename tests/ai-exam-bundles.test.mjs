@@ -161,6 +161,7 @@ test("multiple-choice amendments remain complete and invalidate stale source app
   const firstBundle=JSON.parse(fs.readFileSync(bundlePath,"utf8"));
   assert.equal(firstEntry.available,false,"A complete bundle must remain unavailable until reviewed");
   assert.equal(firstBundle.complete,true,"A multiple-choice amendment must count as complete only when rendered");
+  assert.equal(firstEntry.complete,true,"The manifest must expose source completeness separately from approval");
   assert.deepEqual(firstBundle.officialAssessment.correctAnswerLetters,["D","B"],
     "The original answer and the official accepted alternative must both remain in the answer key");
   assert.ok(firstBundle.officialAssessment.answerText.includes(supplementText));
