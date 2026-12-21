@@ -1,0 +1,258 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import worker from "../src/index.mjs";
+
+const origin = "https://aadpors.github.io";
+const userId = "16d4af9f-6b8d-4c32-9a7a-0b9eb6e2d3e4";
+const sessionId = "12345678-1234-4234-9234-123456789abc";
+const questionId = "havo-2026-t1-q01";
+const token = "test-learner-access-token";
+const root = "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling";
+const sourceCommit = "a".repeat(40);
+const contextUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/test/contexts/context.png";
+const questionUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/test/questions/question.png";
+
+const sha256 = value => createHash("sha256").update(value).digest("hex");
+
+function makeRequest(body, { originHeader = origin, contentType = "application/json" } = {}) {
+  const headers = new Headers({
+    "Authorization": "Bearer " + token,
+    "Content-Type": contentType
+  });
+  if (originHeader) headers.set("Origin", originHeader);
+  return new Request("https://bioscope-ai.example/v1/assist", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body)
+  });
+}
+
+function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar het verband tussen de gegevens en het biologische proces." }, bundleAvailable = true } = {}) {
+  const imageBytes = new Map([
+    [contextUrl, Buffer.from("validated context PNG bytes")],
+    [questionUrl, Buffer.from("validated question PNG bytes")]
+  ]);
+  const images = [
+    { kind: "context", alt: "Context bij de examenvraag", url: contextUrl, sha256: sha256(imageBytes.get(contextUrl)), contentType: "image/png" },
+    { kind: "question", alt: "De examenvraag", url: questionUrl, sha256: sha256(imageBytes.get(questionUrl)), contentType: "image/png" }
+  ];
+  const bundle = {
+    schemaVersion: 1,
+    bundleVersion: "fixture-v1",
+    complete: true,
+    review: { status: "approved", reviewedBy: "BioScope", reviewedAt: "2026-12-21" },
+    questionId,
+    exam: { level: "havo", year: 2026, period: 1 },
+    context: { title: "Testcontext", description: "Een gecontroleerde context.", fragments: [] },
+    question: {
+      number: 1,
+      interactionType: "open",
+      maxPoints: 2,
+      options: [],
+      classification: { theme: "Leven", concept: "Stofwisseling", end: "B1" }
+    },
+    officialAssessment: { answerText: "Het antwoord moet de oorzaak en het gevolg noemen." },
+    images,
+    sources: []
+  };
+  const bundleBytes = JSON.stringify(bundle);
+  const bundlePath = "questions/" + questionId + ".json";
+  const manifest = {
+    schemaVersion: 1,
+    bundleVersion: "fixture-v1",
+    questions: {
+      [questionId]: bundleAvailable ? {
+        available: true,
+        bundlePath,
+        bundleSha256: sha256(bundleBytes)
+      } : {
+        available: false,
+        reason: "awaiting_content_review"
+      }
+    }
+  };
+
+  let modelCalls = 0;
+  let markerCalls = 0;
+  let limiterCalls = 0;
+  let modelInput = null;
+  let markedQuestionId = null;
+  const ai = {
+    async run(model, input) {
+      modelCalls++;
+      modelInput = { model, input };
+      return { response: JSON.stringify(modelAnswer) };
+    }
+  };
+  const limiter = {
+    idFromName(name) {
+      assert.equal(name, "global");
+      return "global-limit-object";
+    },
+    get(id) {
+      assert.equal(id, "global-limit-object");
+      return {
+        async fetch(url, init) {
+          limiterCalls++;
+          assert.equal(url, "https://ai-limiter.internal/reserve");
+          const reservation = JSON.parse(init.body);
+          assert.equal(reservation.questionId, questionId);
+          assert.equal(reservation.sessionId, sessionId);
+          assert.match(reservation.userHash, /^[a-f0-9]{64}$/);
+          return Response.json({ allowed: true, reason: "reserved", retryAfterSeconds: 0, estimatedNeurons: 120 });
+        }
+      };
+    }
+  };
+  const env = {
+    AI_ENABLED: "true",
+    MODEL_ID: "@cf/google/gemma-4-26b-a4b-it",
+    ALLOWED_ORIGIN: origin,
+    SUPABASE_URL: "https://xhlkjruauimxrjyvqiac.supabase.co",
+    SUPABASE_PUBLISHABLE_KEY: "test-publishable-key",
+    AI: ai,
+    AI_LIMITER: limiter
+  };
+
+  const mockedFetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      assert.equal(new Headers(init.headers).get("Authorization"), "Bearer " + token);
+      return Response.json({ id: userId, is_anonymous: false, app_metadata: { bioscope_account_type: "learner" } });
+    }
+    if (url.pathname === "/rest/v1/bioscope_learner_profiles") {
+      assert.equal(url.searchParams.get("user_id"), "eq." + userId);
+      return Response.json([{ user_id: userId }]);
+    }
+    if (url.pathname === "/rest/v1/rpc/record_bioscope_ai_assistance") {
+      markerCalls++;
+      markedQuestionId = JSON.parse(init.body).p_question_id;
+      return Response.json(true);
+    }
+    if (url.pathname === "/aadpors/biologie-in-ontwikkeling/main/ai-exam-bundles/manifest.json") {
+      return new Response(JSON.stringify(manifest), { headers: { "Content-Type": "application/json" } });
+    }
+    if (url.pathname === "/aadpors/biologie-in-ontwikkeling/main/ai-exam-bundles/" + bundlePath) {
+      return new Response(bundleBytes, { headers: { "Content-Type": "application/json" } });
+    }
+    if (imageBytes.has(url.toString())) {
+      return new Response(imageBytes.get(url.toString()), { headers: { "Content-Type": "image/png" } });
+    }
+    throw new Error("Unexpected external request: " + url);
+  };
+  return {
+    env,
+    mockedFetch,
+    get calls() {
+      return { modelCalls, markerCalls, limiterCalls, modelInput, markedQuestionId };
+    }
+  };
+}
+
+async function withMockedFetch(mock, callback) {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = mock;
+  try {
+    return await callback();
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+test("a successful question-specific AI response uses approved source images and records the marker before returning", async () => {
+  const fixture = createFixture();
+  const body = { questionId, helpType: "hint", sessionId, message: "Hoe begin ik aan deze vraag?" };
+
+  await withMockedFetch(fixture.mockedFetch, async () => {
+    const response = await worker.fetch(makeRequest(body), fixture.env);
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.deepEqual(result, {
+      status: "ok",
+      answer: "Kijk eerst naar het verband tussen de gegevens en het biologische proces.",
+      assistanceRecorded: true,
+      affectsIndependentFirstAttempt: true
+    });
+  });
+
+  assert.equal(fixture.calls.modelCalls, 1);
+  assert.equal(fixture.calls.markerCalls, 1);
+  assert.equal(fixture.calls.limiterCalls, 1);
+  assert.equal(fixture.calls.markedQuestionId, questionId);
+  assert.equal(fixture.calls.modelInput.model, "@cf/google/gemma-4-26b-a4b-it");
+  const userMessage = fixture.calls.modelInput.input.messages.at(-1);
+  assert.equal(userMessage.role, "user");
+  assert.ok(Array.isArray(userMessage.content));
+  assert.equal(userMessage.content.filter(item => item.type === "image_url").length, 2);
+  assert.ok(userMessage.content[0].text.includes("Officieel correctievoorschrift"));
+  assert.equal(fixture.calls.modelInput.input.response_format.type, "json_object");
+  assert.equal(fixture.calls.modelInput.input.store, false);
+});
+
+test("an uncertain or out-of-scope model response never records AI assistance", async () => {
+  const fixture = createFixture({ modelAnswer: { status: "uncertain", answer: "De contextafbeelding is voor mij niet goed leesbaar." } });
+  const body = { questionId, helpType: "hint", sessionId, message: "Wat staat in de grafiek?" };
+
+  await withMockedFetch(fixture.mockedFetch, async () => {
+    const response = await worker.fetch(makeRequest(body), fixture.env);
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.status, "uncertain");
+    assert.equal(result.assistanceRecorded, false);
+  });
+
+  assert.equal(fixture.calls.modelCalls, 1);
+  assert.equal(fixture.calls.markerCalls, 0);
+});
+
+test("a question without an approved source bundle is rejected before inference or marking", async () => {
+  const fixture = createFixture({ bundleAvailable: false });
+  const body = { questionId, helpType: "hint", sessionId, message: "Help me met deze vraag." };
+
+  await withMockedFetch(fixture.mockedFetch, async () => {
+    const response = await worker.fetch(makeRequest(body), fixture.env);
+    assert.equal(response.status, 409);
+    assert.equal((await response.json()).error, "exam_source_not_ready");
+  });
+
+  assert.equal(fixture.calls.modelCalls, 0);
+  assert.equal(fixture.calls.markerCalls, 0);
+  assert.equal(fixture.calls.limiterCalls, 0);
+});
+
+test("personal data is rejected before the learner or model service is contacted", async () => {
+  const fixture = createFixture();
+  const body = { questionId, helpType: "review", sessionId, message: "Mijn e-mailadres is leerling@example.nl" };
+  let externalCalls = 0;
+  const blockedFetch = async () => {
+    externalCalls++;
+    throw new Error("No external request should be made for blocked personal data.");
+  };
+
+  await withMockedFetch(blockedFetch, async () => {
+    const response = await worker.fetch(makeRequest(body), fixture.env);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error, "personal_data_detected");
+  });
+
+  assert.equal(externalCalls, 0);
+  assert.equal(fixture.calls.modelCalls, 0);
+  assert.equal(fixture.calls.markerCalls, 0);
+});
+
+test("invalid non-object JSON payloads are rejected as client errors", async () => {
+  const fixture = createFixture();
+  const request = new Request("https://bioscope-ai.example/v1/assist", {
+    method: "POST",
+    headers: {
+      Origin: origin,
+      Authorization: "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: "null"
+  });
+  const response = await worker.fetch(request, fixture.env);
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error, "invalid_json");
+});

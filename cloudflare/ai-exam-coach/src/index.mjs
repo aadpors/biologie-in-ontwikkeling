@@ -300,6 +300,10 @@ async function handleAssist(request, env, cors) {
   const declaredLength = Number(request.headers.get("Content-Length") || 0);
   if (declaredLength > MAX_REQUEST_BYTES) return jsonResponse({ error: "request_too_large" }, 413, cors);
 
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) {
+    return jsonResponse({ error: "json_required" }, 415, cors);
+  }
+
   let body;
   try {
     const rawBody = await request.text();
@@ -307,6 +311,9 @@ async function handleAssist(request, env, cors) {
       return jsonResponse({ error: "request_too_large" }, 413, cors);
     }
     body = JSON.parse(rawBody);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      throw new Error("request_body_must_be_an_object");
+    }
   } catch {
     return jsonResponse({ error: "invalid_json" }, 400, cors);
   }

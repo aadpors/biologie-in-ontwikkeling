@@ -65,6 +65,21 @@ test("question bundles include all matching context fragments, question and offi
   const approvedBundle=JSON.parse(fs.readFileSync(path.join(outputDir,second.questions["havo-2026-t1-q04"].bundlePath),"utf8"));
   assert.equal(approvedBundle.review.status,"approved");
   assert.notEqual(bundle.bundleVersion,undefined);
+
+  // A published correction-scheme supplement is mandatory source material too.
+  dataset.questions[0].answerText += "\\nAanvulling: aanvullende beoordelingsregel.";
+  dataset.exams[0].sourceDocuments.push({
+    type:"aanvulling_correctievoorschrift",
+    label:"Aanvulling correctievoorschrift",
+    filename:"cv-aanvulling.pdf",
+    url:"https://example.test/cv-aanvulling.pdf"
+  });
+  fs.writeFileSync(datasetPath,JSON.stringify(dataset));
+  const third=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(third.totals.complete,0,
+    "A question with an unrendered official correction supplement must not produce a complete AI source bundle");
+  assert.equal(third.questions["havo-2026-t1-q04"].available,false);
+
   fs.rmSync(root,{recursive:true,force:true});
 });
 

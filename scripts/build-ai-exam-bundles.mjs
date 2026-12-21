@@ -115,12 +115,15 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
     question.closedAnswerScoreMap.every(value => Number.isInteger(Number(value)) && Number(value) >= 0)
   );
   const answerSourceComplete = question.interactionType === "open" ? questionHasAnswerModel : true;
+  const correctionSupplementRequired = hasCorrectionSupplement(question, exam);
+  const correctionSupplementComplete = !correctionSupplementRequired || Boolean(supplementImage);
   const complete = Boolean(
     question.answerText?.trim() &&
     Number.isInteger(maxPoints) && maxPoints > 0 &&
     questionHasContext &&
     questionHasQuestionImage &&
     answerSourceComplete &&
+    correctionSupplementComplete &&
     multipleChoiceKeyComplete &&
     closedAnswerKeyComplete &&
     ["open", "meerkeuze", "gesloten"].includes(question.interactionType) &&
