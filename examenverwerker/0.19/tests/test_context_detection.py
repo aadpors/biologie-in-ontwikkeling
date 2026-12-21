@@ -414,6 +414,42 @@ class ContextDetectionTests(unittest.TestCase):
             [5, 6],
         )
 
+    def test_legacy_group_reconstruction_can_add_metadata_without_changing_local_ranges(self):
+        from examenverwerker.context_detection import assign_context_group_question_numbers
+
+        selections = [
+            {"id": "legacy-context-anchor", "type": "context", "top": 10, "bottom": 20,
+             "question_numbers": [1]},
+            {"id": "question-1", "type": "vraag", "top": 25, "bottom": 90,
+             "question_numbers": [1]},
+            {"id": "legacy-context-continuation", "type": "context", "top": 110, "bottom": 120,
+             "question_numbers": [2]},
+            {"id": "question-2", "type": "vraag", "top": 125, "bottom": 180,
+             "question_numbers": [2]},
+        ]
+
+        enriched = assign_context_group_question_numbers(
+            selections,
+            new_context_group_ids=set(),
+            target_context_ids=set(),
+        )
+        by_id = {item["id"]: item for item in enriched}
+
+        self.assertEqual(by_id["legacy-context-anchor"]["question_numbers"], [1])
+        self.assertEqual(by_id["legacy-context-continuation"]["question_numbers"], [2])
+        self.assertEqual(
+            by_id["legacy-context-anchor"]["context_group_question_numbers"],
+            [1, 2],
+        )
+        self.assertEqual(
+            by_id["legacy-context-continuation"]["context_group_question_numbers"],
+            [1, 2],
+        )
+        self.assertEqual(
+            by_id["legacy-context-anchor"]["context_group_id"],
+            by_id["legacy-context-continuation"]["context_group_id"],
+        )
+
     def test_invalid_context_group_metadata_is_not_saved(self):
         from examenverwerker.context_detection import preserve_context_group_metadata
 
