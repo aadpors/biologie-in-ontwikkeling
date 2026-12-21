@@ -47,6 +47,54 @@ class WorkflowApplicationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()
 
+    def test_automatic_final_review_returns_count_from_saved_questions(self):
+        """Stap 16 geeft een geslaagde respons met de echte save_final_review-shape."""
+        exam_id = "a" * 24
+        exam = {"steps": {"relaties": {"evidence": {"questions": []}}}}
+        review_result = {
+            "questions": [{"question_number": 1, "resolution_note": ""}]
+        }
+        # De echte save_final_review()-respons bevat reviewed_count en
+        # questions, maar géén question_count. Dit was de KeyError uit 0.21.22.
+        saved_review = {
+            "ok": True,
+            "questions": [{
+                "question_number": 1,
+                "reviewed": True,
+                "resolution_note": "",
+            }],
+            "reviewed_count": 1,
+            "reviewed_all_questions": True,
+            "unverified_scores": [],
+            "complete": True,
+        }
+        with (
+            patch.object(main.STORE, "get_exam", return_value=exam),
+            patch.object(main, "get_final_review", return_value=review_result),
+            patch.object(main, "save_final_review", return_value=saved_review) as save_review,
+            patch.object(main, "complete_step", return_value={"changed": True}) as complete,
+        ):
+            response = self.client.post(
+                f"/api/exams/{exam_id}/final-review/automatic-complete"
+            )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["question_count"], 1)
+        self.assertTrue(response.json()["complete"])
+        self.assertTrue(response.json()["workflow_changed"])
+        save_review.assert_called_once_with(exam_id, {
+            "questions": [{
+                "question_number": 1,
+                "reviewed": True,
+                "resolution_note": "",
+            }]
+        })
+        complete.assert_called_once_with(
+            exam_id,
+            "eindcontrole",
+            {"reviewed": True, "reviewed_all_questions": True},
+        )
+
     def test_late_identical_question_start_autosave_cannot_reopen_approved_step(self):
         """Een vertraagde identieke autosave mag een afgeronde stap niet terugzetten."""
         result = self.import_sample()
