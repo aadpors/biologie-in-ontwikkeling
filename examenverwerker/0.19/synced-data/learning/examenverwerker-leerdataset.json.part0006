@@ -1,4 +1,6 @@
-ce": "none",
+: "none",
+              "frame_span": "none",
+              "rule_distance": "none",
               "heading_distance": "touching",
               "inner_text_distance": "touching",
               "outer_text_distance": "mid",
@@ -175228,6 +175230,4 @@ ce": "none",
               "page_shape": "portrait",
               "page_zone": "middle",
               "page_furniture_region": "none",
-              "white_band": "broad",
-              "horizontal_rule": "none",
-              "frame_edg
+              "white_band": "b
