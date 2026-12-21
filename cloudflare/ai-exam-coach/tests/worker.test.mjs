@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { hasPotentialPersonalData, parseModelResult, normalizeHistory, safeStudentAnswer } from "../src/index.mjs";
+import worker, { hasPotentialPersonalData, parseModelResult, normalizeHistory, readResponseBytesWithinLimit, safeStudentAnswer } from "../src/index.mjs";
 
 const origin = "https://aadpors.github.io";
 const sessionId = "12345678-1234-4234-9234-123456789abc";
@@ -154,4 +154,45 @@ test("the Worker stays unavailable when the trusted Supabase service secret is n
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+
+test("external exam source responses are streamed with a strict byte ceiling", async () => {
+  const exact = new Response(new Uint8Array([1, 2, 3, 4]));
+  assert.deepEqual(
+    [...await readResponseBytesWithinLimit(exact, 4, "source_too_large")],
+    [1, 2, 3, 4],
+    "A source response exactly at its declared byte ceiling must be accepted"
+  );
+
+  let cancelled = false;
+  let pulls = 0;
+  const oversizedStream = new ReadableStream({
+    pull(controller) {
+      pulls += 1;
+      controller.enqueue(new Uint8Array(8));
+    },
+    cancel() {
+      cancelled = true;
+    }
+  });
+  const oversizedResponse = new Response(oversizedStream);
+  await assert.rejects(
+    readResponseBytesWithinLimit(oversizedResponse, 10, "source_too_large"),
+    /source_too_large/,
+    "An oversized response without Content-Length must be rejected during stream reading"
+  );
+  assert.equal(cancelled, true, "The oversized remote response stream must be cancelled immediately");
+  assert.ok(pulls <= 3, "The reader must stop after the first chunk that crosses the byte ceiling");
+
+  let lengthHeaderCancelled = false;
+  const declaredOversizedResponse = new Response(new ReadableStream({
+    cancel() { lengthHeaderCancelled = true; }
+  }), { headers: { "Content-Length": "11" } });
+  await assert.rejects(
+    readResponseBytesWithinLimit(declaredOversizedResponse, 10, "source_too_large"),
+    /source_too_large/,
+    "An excessive declared Content-Length must be rejected before reading the response body"
+  );
+  assert.equal(lengthHeaderCancelled, true, "The response body must be cancelled when Content-Length already exceeds the ceiling");
 });
