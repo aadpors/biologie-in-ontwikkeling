@@ -10,7 +10,7 @@ Deze map bevat de door BioScope samengestelde bronbundels voor de AI-begeleider.
 4. Alleen een record in `reviewed-question-ids.json` met dezelfde fingerprint maakt een bundel beschikbaar. Verandert de inhoud, dan vervalt de goedkeuring vanzelf.
 5. Cloudflare Workers AI mag alleen bundels gebruiken die in `manifest.json` als `available: true` staan en zelf `review.status: approved` hebben.
 
-De reviewlijst wordt door BioScope bijgehouden na inhoudelijke controle van de oorspronkelijke opgave, alle toepasselijke contextfragmenten en het officiële correctievoorschrift. Niet-goedgekeurde bundels blijven wel als kandidaat beschikbaar voor review, maar mogen niet naar leerlingen worden gestuurd.
+De definitieve reviewlijst is de verantwoordelijkheid van BioScope. De AI kan kandidaatbundels en voorlopige observaties voorbereiden, maar mag nooit zelf een bronbundel definitief goedkeuren. De BioScope-docent controleert zelfstandig de oorspronkelijke opgave, alle toepasselijke contextfragmenten, het officiële correctievoorschrift en eventuele aanvulling. Pas daarna vult de docent zelf `reviewedBy` en `reviewedAt` in. Zolang een van beide ontbreekt, blijft de bundel `pending` en wordt deze niet aan de Worker of leerlingen aangeboden.
 
 ## Privacy
 
