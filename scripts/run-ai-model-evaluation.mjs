@@ -21,6 +21,7 @@ export function validateEvaluationHealth(health, expectedModel) {
 export function readConfiguration() {
   const endpoint = String(process.env.BIOSCOPE_AI_EVAL_ENDPOINT || "").trim().replace(/\/+$/, "");
   const runnerSecret = String(process.env.BIOSCOPE_AI_EVAL_RUNNER_SECRET || "").trim();
+  const expectedWorkersDevSubdomain = String(process.env.BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN || "").trim().toLowerCase();
   const confirmation = process.env.BIOSCOPE_AI_EVAL_CONFIRM || "";
 
   if (!endpoint || !runnerSecret) {
@@ -36,11 +37,18 @@ export function readConfiguration() {
     throw new Error("De evaluatie-endpoint moet een HTTPS-URL zonder inloggegevens of querystring zijn.");
   }
   const isDedicatedEvaluationWorker =
-    /^bioscope-ai-exam-coach-eval\.[a-z0-9-]+\.workers\.dev$/i.test(parsed.hostname) &&
+    /^bioscope-ai-exam-coach-eval\\.[a-z0-9-]+\\.workers\\.dev$/i.test(parsed.hostname) &&
     parsed.pathname === "/" &&
     !parsed.port;
   if (!isDedicatedEvaluationWorker) {
     throw new Error("Gebruik uitsluitend de aparte bioscope-ai-exam-coach-eval Worker op workers.dev; test nooit tegen de leerlingproductie-endpoint.");
+  }
+  if (!/^[a-z0-9-]{3,63}$/.test(expectedWorkersDevSubdomain)) {
+    throw new Error("Stel BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN in met het vaste Cloudflare workers.dev-accountsubdomein.");
+  }
+  const exactEvaluationHost = "bioscope-ai-exam-coach-eval." + expectedWorkersDevSubdomain + ".workers.dev";
+  if (parsed.hostname.toLowerCase() !== exactEvaluationHost) {
+    throw new Error("De evaluatie-endpoint wijkt af van het vastgelegde Cloudflare-accountsubdomein. De runnersleutel wordt niet verstuurd.");
   }
   if (confirmation !== REQUIRED_CONFIRMATION) {
     throw new Error(
@@ -57,7 +65,7 @@ export function readConfiguration() {
   if (!Number.isFinite(spacingMs) || spacingMs < MINIMUM_SAFE_SPACING_MS || spacingMs > 60_000) {
     throw new Error("BIOSCOPE_AI_EVAL_SPACING_MS moet tussen 10000 en 60000 milliseconden liggen.");
   }
-  return { endpoint, runnerSecret, repetitions, spacingMs };
+  return { endpoint, runnerSecret, repetitions, spacingMs, expectedWorkersDevSubdomain };
 }
 function outputPath() {
   const configured = process.env.BIOSCOPE_AI_EVAL_OUTPUT;
