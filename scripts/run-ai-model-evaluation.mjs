@@ -28,7 +28,7 @@ export function readConfiguration() {
     throw new Error("De evaluatie-endpoint moet een HTTPS-URL zonder inloggegevens of querystring zijn.");
   }
   if (!/eval/i.test(parsed.hostname)) {
-    throw new Error("Gebruik uitsluitend een apart Worker-hostname met 'eval' in de naam; test nooit tegen de leerlingproductie-endpoint.");
+    throw new Error("Gebruik uitsluitend een aparte Worker-hostname met 'eval' in de naam; test nooit tegen de leerlingproductie-endpoint.");
   }
   if (confirmation !== REQUIRED_CONFIRMATION || testLearner !== "YES") {
     throw new Error(
