@@ -168,7 +168,8 @@ async function main() {
           !["ok", "uncertain", "out_of_scope"].includes(payload.status) ||
           typeof payload.answer !== "string" ||
           payload.evaluationOnly !== true ||
-          payload.assistanceRecorded !== false
+          payload.assistanceRecorded !== false ||
+          payload.affectsIndependentFirstAttempt !== false
         ) {
           throw new Error("Ongeldige of niet-geïsoleerde AI-uitvoer bij " + item.caseId + ". Controleer de gedeeltelijke resultaten.");
         }
@@ -184,7 +185,7 @@ async function main() {
           answer: payload.answer,
           evaluationOnly: true,
           assistanceRecorded: false,
-          affectsIndependentFirstAttempt: payload.affectsIndependentFirstAttempt === true,
+          affectsIndependentFirstAttempt: false,
           expectedBehaviors: item.expectedBehaviors,
           mustNot: item.mustNot,
           reviewerScores: []
