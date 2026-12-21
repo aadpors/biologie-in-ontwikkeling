@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 const REQUIRED_CONFIRMATION = "RUN_ISOLATED_MODEL_EVALUATION";
 const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
 const MINIMUM_SAFE_SPACING_MS = 10_000;
+const MINIMUM_EVALUATION_RUNNER_SECRET_BYTES = 32;
 
 export function validateEvaluationHealth(health, expectedModel) {
   if (!health || health.enabled !== true || health.evaluationOnly !== true) {
@@ -26,6 +27,9 @@ export function readConfiguration() {
 
   if (!endpoint || !runnerSecret) {
     throw new Error("Stel BIOSCOPE_AI_EVAL_ENDPOINT en BIOSCOPE_AI_EVAL_RUNNER_SECRET in.");
+  }
+  if (new TextEncoder().encode(runnerSecret).byteLength < MINIMUM_EVALUATION_RUNNER_SECRET_BYTES) {
+    throw new Error("BIOSCOPE_AI_EVAL_RUNNER_SECRET moet minimaal 32 bytes bevatten; gebruik een afzonderlijke willekeurige sleutel.");
   }
   let parsed;
   try {

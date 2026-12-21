@@ -43,7 +43,8 @@ test("the separate evaluation Worker health check identifies its non-production 
     AI_ENABLED: "true",
     AI_EVALUATION_MODE: "true",
     MODEL_ID: "@cf/google/gemma-4-26b-a4b-it",
-    ALLOWED_ORIGIN: evaluationOrigin
+    ALLOWED_ORIGIN: evaluationOrigin,
+    BIOSCOPE_EVAL_RUNNER_SECRET: "x".repeat(32)
   };
   const response = await worker.fetch(request("/health", {
     method: "GET",
@@ -57,6 +58,33 @@ test("the separate evaluation Worker health check identifies its non-production 
     model: "@cf/google/gemma-4-26b-a4b-it",
     service: "bioscope-ai-exam-coach"
   });
+});
+
+test("the evaluation Worker rejects missing or weak runner secrets before exposing health or handling assistance", async () => {
+  const evaluationOrigin = "https://bioscope-ai-evaluation.invalid";
+  const env = {
+    AI_ENABLED: "true",
+    AI_EVALUATION_MODE: "true",
+    MODEL_ID: "@cf/google/gemma-4-26b-a4b-it",
+    ALLOWED_ORIGIN: evaluationOrigin,
+    BIOSCOPE_EVAL_RUNNER_SECRET: "x".repeat(31)
+  };
+
+  const healthResponse = await worker.fetch(request("/health", {
+    method: "GET",
+    originHeader: evaluationOrigin,
+    token: null
+  }), env);
+  assert.equal(healthResponse.status, 503);
+  assert.equal((await healthResponse.json()).error, "evaluation_key_misconfigured");
+
+  const assistResponse = await worker.fetch(request("/v1/assist", {
+    body: { questionId, helpType: "hint", sessionId, message: "" },
+    originHeader: evaluationOrigin,
+    token: null
+  }), env);
+  assert.equal(assistResponse.status, 503);
+  assert.equal((await assistResponse.json()).error, "evaluation_key_misconfigured");
 });
 
 test("the evaluation Worker refuses to expose a health endpoint on the student production origin", async () => {

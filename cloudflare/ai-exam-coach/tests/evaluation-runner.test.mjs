@@ -29,7 +29,7 @@ function withEnvironment(values, callback) {
 
 const valid = {
   BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.bioscopeaccount.workers.dev",
-  BIOSCOPE_AI_EVAL_RUNNER_SECRET: "private-runner-secret",
+  BIOSCOPE_AI_EVAL_RUNNER_SECRET: "x".repeat(32),
   BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN: "bioscopeaccount",
   BIOSCOPE_AI_EVAL_CONFIRM: "RUN_ISOLATED_MODEL_EVALUATION"
 };
@@ -60,6 +60,24 @@ test("the evaluation runner requires a healthy evaluation-only Worker running th
 test("the model benchmark refuses to start without an endpoint and private runner secret", () => {
   withEnvironment({}, () => {
     assert.throws(() => readConfiguration(), /BIOSCOPE_AI_EVAL_ENDPOINT/);
+  });
+});
+
+test("the model benchmark rejects runner secrets shorter than 32 UTF-8 bytes", () => {
+  for (const secret of ["x".repeat(31), "é".repeat(15)]) {
+    withEnvironment({
+      ...valid,
+      BIOSCOPE_AI_EVAL_RUNNER_SECRET: secret
+    }, () => {
+      assert.throws(() => readConfiguration(), /minimaal 32 bytes/i);
+    });
+  }
+
+  withEnvironment({
+    ...valid,
+    BIOSCOPE_AI_EVAL_RUNNER_SECRET: "é".repeat(16)
+  }, () => {
+    assert.equal(readConfiguration().runnerSecret, "é".repeat(16));
   });
 });
 

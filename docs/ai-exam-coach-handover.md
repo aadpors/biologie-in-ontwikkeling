@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:47 CET
+Laatst bijgewerkt: 21 december 2026, na 23:53 CET
 
 ## Doel en uitgangspunten
 
@@ -716,3 +716,15 @@ De bestaande norm van 25 blijft intact. Er is geen rubricering, examendossier, t
 - `main`, de gepubliceerde examendataset en leerlinggegevens zijn niet gewijzigd.
 
 De functionele codecorrecties zijn getest op commit `7973039`. Deze handoverupdate is documentatie-only; er kan daardoor nog een nieuwe PR-validatierun worden aangemaakt, zonder functionele codewijziging.
+
+
+### Versterking benchmark runner-secret — 21 december 2026
+
+De documentatie eiste al minimaal 32 willekeurige bytes voor de afzonderlijke evaluatiesleutel, maar de eis werd nog niet technisch afgedwongen. Dat is nu fail-closed gemaakt:
+
+- De benchmarkrunner meet de UTF-8-byte-lengte en weigert een sleutel korter dan 32 bytes, vóór de eerste netwerkrequest.
+- De evaluatie-Worker weigert een te korte of ontbrekende serversecret met `evaluation_key_misconfigured` (HTTP 503), zowel op de health-check als op de assist-endpoint. Er vindt dan geen modelaanroep plaats.
+- Regressietests controleren 31 bytes (afwijzen), 32 bytes (accepteren) en een multibyte-UTF-8-grensgeval. De Worker-tests controleren dat een zwakke sleutel zowel health als assist blokkeert.
+- De productiefeatureflag en productie-Workerconfiguratie zijn ongewijzigd uitgeschakeld. Deze wijziging configureert of verstuurt geen echte sleutel en start geen benchmark.
+
+De volledige CI op deze wijziging moet nog slagen. Geen deployment en geen modelaanroepen.

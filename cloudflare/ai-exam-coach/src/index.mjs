@@ -13,6 +13,12 @@ const MAX_BUNDLE_BYTES = 80_000;
 const MAX_IMAGE_BYTES = 1_000_000;
 const MAX_TOTAL_IMAGE_BYTES = 1_000_000;
 const MAX_BUNDLE_IMAGES = 8;
+const MINIMUM_EVALUATION_KEY_BYTES = 32;
+
+function hasMinimumEvaluationKeyBytes(value) {
+  return typeof value === "string" &&
+    new TextEncoder().encode(value).byteLength >= MINIMUM_EVALUATION_KEY_BYTES;
+}
 
 const HELP_INSTRUCTIONS = {
   hint: "Geef één kleine, concrete hint. Geef niet meteen de volledige uitwerking of het modelantwoord.",
@@ -409,7 +415,10 @@ async function handleAssist(request, env, cors) {
     if (env.ALLOWED_ORIGIN !== EVALUATION_ORIGIN) {
       return jsonResponse({ error: "evaluation_origin_misconfigured" }, 503, cors);
     }
-    if (!expectedEvaluationKey || !suppliedEvaluationKey || suppliedEvaluationKey !== expectedEvaluationKey) {
+    if (!hasMinimumEvaluationKeyBytes(expectedEvaluationKey)) {
+      return jsonResponse({ error: "evaluation_key_misconfigured" }, 503, cors);
+    }
+    if (!suppliedEvaluationKey || suppliedEvaluationKey !== expectedEvaluationKey) {
       return jsonResponse({ error: "evaluation_key_required" }, 403, cors);
     }
   } else if (!env.SUPABASE_SERVICE_ROLE_KEY) {
@@ -641,9 +650,16 @@ export default {
       return new Response(null, { status: 204, headers: cors });
     }
     if (url.pathname === "/health" && request.method === "GET") {
+      const evaluationMode = String(env.AI_EVALUATION_MODE).toLowerCase() === "true";
+      if (
+        evaluationMode &&
+        !hasMinimumEvaluationKeyBytes(String(env.BIOSCOPE_EVAL_RUNNER_SECRET || ""))
+      ) {
+        return jsonResponse({ error: "evaluation_key_misconfigured" }, 503, cors);
+      }
       return jsonResponse({
         enabled: String(env.AI_ENABLED).toLowerCase() === "true",
-        evaluationOnly: String(env.AI_EVALUATION_MODE).toLowerCase() === "true",
+        evaluationOnly: evaluationMode,
         model: env.MODEL_ID || MODEL_FALLBACK,
         service: "bioscope-ai-exam-coach"
       }, 200, cors);
