@@ -10,8 +10,8 @@ const questionId = "havo-2026-t1-q01";
 const token = "test-learner-access-token";
 const root = "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling";
 const sourceCommit = "a".repeat(40);
-const contextUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/test/derived/contexts/context.png";
-const questionUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/test/derived/opgaven_fragments/question.png";
+const contextUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/abc123/derived/contexts/context.png";
+const questionUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-data/exams/abc123/derived/opgaven_fragments/question.png";
 
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
