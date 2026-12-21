@@ -140,7 +140,7 @@ export function resolveClosedAnswerItemCount({
   reviewedOverride = null
 } = {}) {
   if (reviewedOverride !== null && reviewedOverride !== undefined) {
-    if (!Number.isInteger(reviewedOverride) || reviewedOverride < 1 || reviewedOverride > 50) {
+    if (!Number.isInteger(reviewedOverride) || reviewedOverride < 1 || reviewedOverride > 99) {
       throw new Error(
         (questionId || "Gesloten vraag") +
         ": de handmatig gecontroleerde hoeveelheid antwoordonderdelen is ongeldig."
@@ -159,7 +159,7 @@ export function resolveClosedAnswerItemCount({
     if (range) {
       const first = Number(range[1]);
       const last = Number(range[2]);
-      if (first === 1 && last >= first && last <= 50) {
+      if (first === 1 && last >= first && last <= 99) {
         return last - first + 1;
       }
     }
@@ -190,7 +190,7 @@ export function resolveClosedAnswerItemCount({
     }
   }
 
-  if (Number.isInteger(answerRowCount) && answerRowCount >= 1 && answerRowCount <= 50) {
+  if (Number.isInteger(answerRowCount) && answerRowCount >= 1 && answerRowCount <= 99) {
     return answerRowCount;
   }
 
