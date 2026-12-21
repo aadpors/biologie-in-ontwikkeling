@@ -1424,7 +1424,7 @@ async function renderFinalReviewStage() {
           <h4>Correctievoorschrift</h4>
           ${segmentHtml(cvSegments, `Correctievoorschrift vraag ${question.question_number}`, 'Geen CV-fragment gekoppeld.')}
           ${(question.cv_aanvulling || []).map(fragment => `
-            <h4>CV-aanvulling · ${escapeHtml(fragment.action)}${fragment.action === 'vervangen' ? ' (vervangt het oorspronkelijke onderdeel)' : ''}</h4>
+            <h4>Snippets uit de CV-aanvulling · ${escapeHtml(fragment.action)}${fragment.action === 'vervangen' ? ' (vervangt het oorspronkelijke onderdeel)' : ''}</h4>
             ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="CV-aanvulling bij vraag ${question.question_number}">`).join('')}
           `).join('')}
           ${question.options?.length ? `
