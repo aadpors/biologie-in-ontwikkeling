@@ -367,3 +367,10 @@ assert.match(aiAssistanceMigration,/revoke all on bioscope_private\.learner_ai_q
 assert.match(aiAssistanceMigration,/create or replace function public\.record_bioscope_ai_assistance[\s\S]*?security invoker/i,"The public AI marker RPC must invoke a private security-definer routine");
 assert.match(aiAssistanceMigration,/filter \(where attempts\.independent\)/i,"Only independently answered questions may contribute points to the performance index");
 assert.doesNotMatch(aiAssistanceMigration,/pg_catalog\.coalesce/i,"COALESCE must not be schema-qualified in PostgreSQL");
+
+assert.match(aiAssistanceMigration,/if auth\.role\(\) is distinct from 'service_role'/i,
+  "Only the trusted server-side Worker may write an AI-assistance marker");
+assert.match(aiAssistanceMigration,/revoke all on function public\.record_bioscope_ai_assistance\(uuid, text\) from public, anon, authenticated, service_role/i,
+  "Learner and anonymous clients must not call the AI-assistance marker RPC");
+assert.match(aiAssistanceMigration,/grant execute on function public\.record_bioscope_ai_assistance\(uuid, text\) to service_role/i,
+  "The AI-assistance marker RPC must be restricted to the service role");
