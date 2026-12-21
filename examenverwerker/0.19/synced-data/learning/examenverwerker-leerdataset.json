@@ -4,7 +4,7 @@
   "exam_count": 24,
   "reviewed_exam_count": 24,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 340,
+  "feedback_record_count": 341,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -352555,14 +352555,91 @@
             "detector_version": "0.18",
             "reviewed_all_pages": true
           }
+        },
+        "uitwerk_fragments": {
+          "status": "pending"
+        },
+        "uitwerk_starts": {
+          "status": "complete",
+          "evidence": {
+            "candidates": [
+              {
+                "id": "p1-q12-1",
+                "question_number": 12,
+                "page_index": 0,
+                "text": "12",
+                "pdf_bbox": [
+                  79.2,
+                  181.56,
+                  94.24,
+                  194.95
+                ],
+                "preview_bbox": [
+                  106.98,
+                  245.17,
+                  127.3,
+                  263.25
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "sequence_warning": false,
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.15,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 1,
+                    "examples": 8,
+                    "independent_exams": 4
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 1,
+                    "examples": 7,
+                    "independent_exams": 4
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 1,
+                    "examples": 8,
+                    "independent_exams": 4
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 1,
+                    "examples": 8,
+                    "independent_exams": 4
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": null,
+                "learning_examples": 0,
+                "learning_exams": 0
+              }
+            ],
+            "accepted_count": 1,
+            "rejected_count": 0,
+            "duplicate_question_numbers": [],
+            "reviewed": true,
+            "document_sha256": "46ab59182624655d1dbe14d67162bf33e526ec92fe13565ad1c1617b23422e30",
+            "detector_version": "0.18",
+            "reviewed_all_pages": true
+          }
         }
       },
-      "reviewed_step_count": 4,
+      "reviewed_step_count": 5,
       "reviewed_steps": [
         "erratum",
         "opgaven_analyse",
         "opgaven_fragments",
-        "opgaven_starts"
+        "opgaven_starts",
+        "uitwerk_starts"
       ],
       "training_eligible": true,
       "holdout_candidate": false
@@ -876751,6 +876828,37 @@
       },
       "record_key": "8d5222fd9e72c8c60998",
       "reviewed_at": "2026-12-21 07:41:29",
+      "revision": 1
+    },
+    {
+      "exam_key": "b39d2ee16167688dc068",
+      "stage": "question_starts:uitwerkbijlage",
+      "source_sha256": "46ab59182624655d1dbe14d67162bf33e526ec92fe13565ad1c1617b23422e30",
+      "automatic": {
+        "candidate_count": 1
+      },
+      "accepted": {
+        "examples": [
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 12,
+            "source": "automatic"
+          }
+        ]
+      },
+      "summary": {
+        "labelled_examples": 1,
+        "reviewed_by_user": true
+      },
+      "record_key": "0ccdc28c293c64a8e21f",
+      "reviewed_at": "2026-12-21 08:38:22",
       "revision": 1
     },
     {
