@@ -27,7 +27,7 @@ export function estimateNeuronReservation({
   maximumOutputTokens = 300
 } = {}) {
   const textCharacters = promptCharacters + bundleCharacters + studentCharacters + historyCharacters;
-  // Conservative approximation: four characters per text token plus a fixed vision reserve.
+  // Conservative approximation: four characters per text token plus a per-image vision reserve.
   // Cloudflare enforces its own account-level neuron limit as the final safety boundary.
   const estimatedInputTokens = Math.ceil(textCharacters / 3) + Math.max(0, Math.ceil(imageCount)) * imageTokensPerImage;
   const inputNeurons = estimatedInputTokens * 9_091 / 1_000_000;
@@ -71,7 +71,7 @@ export function reserveAiUsage(globalState, userState, request, nowMs, limits = 
   const questionCount = Number(user.questionCounts?.[request.questionId] || 0);
   const estimatedNeurons = Math.max(1, Math.ceil(Number(request.estimatedNeurons || 1)));
 
-  if (nowMs - Number(user.lastRequestAt || 0) < limits.minimumIntervalMs) {
+  if (user.lastRequestAt && nowMs - Number(user.lastRequestAt || 0) < limits.minimumIntervalMs) {
     return {
       allowed: false,
       reason: "minimum_interval",
