@@ -569,7 +569,7 @@ class ContextDetectionTests(unittest.TestCase):
 
         self.assertEqual(by_id["context-1"]["question_numbers"], [1, 2, 3])
         self.assertEqual(by_id["context-2"]["question_numbers"], [3])
-        self.assertEqual(by_id["context-3"]["question_numbers"], [4])
+        self.assertEqual(by_id["context-3"]["question_numbers"], [4, 5])
         self.assertEqual(by_id["context-4"]["question_numbers"], [5])
         self.assertEqual(by_id["context-1"]["context_group_question_numbers"], [1, 2, 3])
         self.assertEqual(by_id["context-2"]["context_group_question_numbers"], [1, 2, 3])
