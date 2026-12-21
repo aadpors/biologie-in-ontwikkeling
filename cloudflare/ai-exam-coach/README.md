@@ -68,6 +68,25 @@ finally {
 
 The runner repeats each case twice, respects the minimum request interval and stops on a non-retryable limit or service error. The result file path is printed when finished. Reviewers must score every response independently; schema tests and successful HTTP responses are not a model-quality pass. Keep the Worker on the Free plan and do not enable paid billing.
 
+### Create and score two independent reviews
+
+After the runner has produced a local result file, create the review form:
+
+```powershell
+npm run review:model -- template "C:\pad\naar\bioscope-ai-model-evaluation-<datum>.json" "C:\pad\naar\bioscope-ai-model-review.json"
+```
+
+Have two reviewers assess every one of the eighteen outputs independently. For each output, both reviewers must score five dimensions from 0 to 2: source fidelity, biological accuracy, requested help type, assessment fidelity and language. Record any critical error in `hardFailures`; do not leave a score blank or treat an uncertain response as automatically correct.
+
+After the review file has been completed:
+
+```powershell
+npm run review:model -- score "C:\pad\naar\bioscope-ai-model-evaluation-<datum>.json" "C:\pad\naar\bioscope-ai-model-review.json" "C:\pad\naar\bioscope-ai-model-review-result.json"
+```
+
+The scorer returns `passed` only when both reviewers scored every model answer at least 8/10 and no hard failures were recorded. A missing review, invalid score or hard failure blocks the gate. The result file is a review record, not an automatic permission to activate the student-facing feature.
+
+
 ## Before enabling
 
 1. Apply and test the Supabase migration in a non-production environment.
