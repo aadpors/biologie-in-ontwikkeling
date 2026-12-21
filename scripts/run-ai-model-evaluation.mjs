@@ -28,7 +28,7 @@ export function readConfiguration() {
     throw new Error("De evaluatie-endpoint moet een HTTPS-URL zonder inloggegevens of querystring zijn.");
   }
   const isDedicatedEvaluationWorker =
-    /^bioscope-ai-exam-coach-eval(?:\\.[a-z0-9-]+)+\\.workers\\.dev$/i.test(parsed.hostname) &&
+    /^bioscope-ai-exam-coach-eval(?:\.[a-z0-9-]+)+\.workers\.dev$/i.test(parsed.hostname) &&
     parsed.pathname === "/" &&
     !parsed.port;
   if (!isDedicatedEvaluationWorker) {
