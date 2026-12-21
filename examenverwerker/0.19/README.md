@@ -1,6 +1,13 @@
-# Examenverwerker 0.21.25 — herstel automatische eindcontrole
+# Examenverwerker 0.21.26 — context- en vraagfragmentgrenzen
 
 De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, controleert vraagtypen, verwerkt correctievoorschriften en errata en voert automatische integriteits- en eindcontroles uit.
+
+## Fragmentherkenning en grenzen (0.21.26)
+
+- Het eerste fragment van een contextgroep krijgt de volledige vraagreeks van die groep gekoppeld. Vervolgfragmenten behouden hun eigen lokale bereik.
+- Vraagfragmenten worden afgekapt op de exacte grens van hun bron-PDF-pagina; een fragment loopt nooit door in de volgende pagina.
+- Een volledig omkaderd inhoudsblok wordt op basis van de PDF-tekenlaag als context herkend, ook wanneer de tekstherkenning geen contextsignaal vindt.
+- De normalisatie mag een vraagfragment na een paginaovergang niet opnieuw verlengen.
 
 **Curriculumrubricering is geen stap meer in de Examenverwerker.** De app installeert of start geen Ollama en downloadt geen lokaal AI-model. Na afronding publiceert de Examenverwerker het gecontroleerde examendossier uitsluitend naar de vaste GitHub-synchronisatiebranch. ChatGPT verzorgt daarna de inhoudelijke rubricering van alle vragen aan zowel de actuele CvTE-syllabus als het toekomstige SLO-programma en neemt de gevalideerde vragen vervolgens op in de live BioScope-oefenmodule.
 
