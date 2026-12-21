@@ -2086,10 +2086,13 @@ def normalise_stitched_selections(
                     and isinstance(candidate.get("bottom"), (int, float))
                 )
                 if not has_candidate:
-                    # Dit is geen betrouwbaar herkend contextblok. Neem de
-                    # tussenliggende inhoud op in de voorafgaande vraag zodat
-                    # vraagtekst nooit ongemerkt uit de fragmenten verdwijnt.
-                    previous["bottom"] = gap_bottom
+                    # Behoud de vastgestelde visuele ondergrens van de vraag.
+                    # Het automatisch opschuiven tot de volgende vraagstart
+                    # maakte vraagfragmenten onnodig lang en nam soms een
+                    # context- of tussenblok mee. Niet-herkende inhoud blijft
+                    # zichtbaar op het werkblad en kan daar handmatig worden
+                    # geselecteerd; zij wordt niet stilzwijgend aan de vraag
+                    # vastgeplakt.
                     continue
 
             # Leg eerst alleen de fysieke positie van het contextblok vast.
