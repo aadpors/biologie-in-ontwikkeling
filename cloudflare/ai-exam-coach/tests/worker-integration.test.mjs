@@ -259,3 +259,40 @@ test("invalid non-object JSON payloads are rejected as client errors", async () 
   assert.equal(response.status, 400);
   assert.equal((await response.json()).error, "invalid_json");
 });
+
+
+test("personal data in an open answer is rejected before Supabase or the model is contacted", async () => {
+  const fixture = createFixture();
+  let externalCalls = 0;
+  const blockedFetch = async () => {
+    externalCalls++;
+    throw new Error("No external request should be made for blocked answer data.");
+  };
+  await withMockedFetch(blockedFetch, async () => {
+    const response = await worker.fetch(makeRequest({
+      questionId,
+      helpType: "review",
+      sessionId,
+      answer: { response: "Mijn e-mailadres is leerling@example.nl" }
+    }), fixture.env);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error, "personal_data_detected");
+  });
+  assert.equal(externalCalls, 0);
+  assert.equal(fixture.calls.modelCalls, 0);
+  assert.equal(fixture.calls.markerCalls, 0);
+});
+
+test("open answers above the configured limit are rejected before model use", async () => {
+  const fixture = createFixture();
+  const response = await withMockedFetch(fixture.mockedFetch, async () => worker.fetch(makeRequest({
+    questionId,
+    helpType: "review",
+    sessionId,
+    answer: { response: "x".repeat(1_001) }
+  }), fixture.env));
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error, "student_text_too_long");
+  assert.equal(fixture.calls.modelCalls, 0);
+  assert.equal(fixture.calls.markerCalls, 0);
+});
