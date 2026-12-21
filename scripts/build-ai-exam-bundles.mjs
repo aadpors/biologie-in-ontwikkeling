@@ -8,7 +8,7 @@ const SOURCE_PREFIX = "/examenverwerker/0.19/synced-data/";
 const LEVEL_PREFIX = { havo: "ha", vwo: "vw" };
 const QUESTION_KIND = { open: "open", meerkeuze: "mcq", gesloten: "closed" };
 const MAX_BUNDLE_IMAGE_BYTES = 1_000_000;
-const MAX_BUNDLE_IMAGE_TOTAL_BYTES = 2_000_000;
+const MAX_BUNDLE_IMAGE_TOTAL_BYTES = 1_000_000;
 
 export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
