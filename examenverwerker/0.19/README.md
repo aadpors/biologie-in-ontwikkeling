@@ -1,3 +1,9 @@
+# Examenverwerker 0.21.30 — chunking van grote leerdatasets hersteld
+
+## GitHub-synchronisatie van grote leerdatasets (0.21.30)
+
+De bevestigde leerdata-export kan groter zijn dan 40 MiB. Deze export werd in de vorige versie per ongeluk rechtstreeks als één blob aan de GitHub-upload toegevoegd; de eerdere chunkfix werd daardoor voor dit specifieke pad overgeslagen. De export loopt nu via dezelfde verliesvrije chunkopslag als grote PDF's en afbeeldingen. Het manifest bewaart bestandsgrootte en SHA-256 en de herstelroute voegt de delen samen en controleert de volledige hash. Een extra uploadcontrole weigert voortaan ieder te groot bestand dat onbedoeld ongesplitst bij de Git-blobupload terechtkomt, nog vóór een netwerkverzoek. Bestaande lokale data en oudere remote manifesten blijven behouden.
+
 # Examenverwerker 0.21.29 — robuustere GitHub-synchronisatie
 
 ## Grote bestanden veilig synchroniseren (0.21.29)

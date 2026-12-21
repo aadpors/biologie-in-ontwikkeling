@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.30 — grote leerdataset veilig synchroniseren
+
+## 0.21.30 — herstel chunking van de leerdataset
+
+- Herstel een gemiste chunkroute: `learning/examenverwerker-leerdataset.json` werd rechtstreeks aan de uploadlijst toegevoegd, terwijl de grote examenbestanden en databaseback-up al via `_store_snapshot_file` liepen.
+- Sla de leerdataset nu via dezelfde verliesvrije chunkhelper op. De manifestmetadata bevat de chunks, oorspronkelijke bestandsgrootte en SHA-256; herstel voegt de delen samen en controleert de hash.
+- Voeg een regressietest toe met een kunstmatig grote leerdataset en controleer byte-identieke reconstructie, chunklimieten en manifestmetadata.
+- Voeg een preflightbeveiliging toe aan `_commit_batch`: een ongesplitste blob groter dan de veilige grens wordt vóór elke GitHub-netwerkactie geweigerd.
+- De lokale database, reviewgegevens, examendocumenten en bestaande remote data worden niet gewijzigd door de code-update.
+- Applicatieversie verhoogd naar 0.21.30.
+
 # Examenverwerker 0.21.29 — herstel grote GitHub-synchronisatiebestanden
 
 ## 0.21.29 — voorkom HTTP 422 bij grote blobuploads
