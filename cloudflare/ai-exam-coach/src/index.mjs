@@ -394,7 +394,16 @@ async function handleAssist(request, env, cors) {
     }, 400, cors);
   }
   if (helpType === "review" && !answer) {
-    return jsonResponse({ error: "answer_required_for_review" }, 400, cors);
+    return jsonResponse({
+      error: "answer_required_for_review",
+      message: "Vul eerst je eigen antwoord in voordat je het laat nakijken."
+    }, 400, cors);
+  }
+  if (helpType === "formulate" && !answer) {
+    return jsonResponse({
+      error: "answer_required_for_formulation",
+      message: "Schrijf eerst zelf een eerste antwoord. Daarna kan de AI helpen om je formulering te verbeteren."
+    }, 400, cors);
   }
 
   const history = normalizeHistory(body.history);
@@ -416,8 +425,11 @@ async function handleAssist(request, env, cors) {
     }, 409, cors);
   }
 
-  if (helpType === "review" && loaded.bundle.question?.interactionType !== "open") {
-    return jsonResponse({ error: "review_only_for_open_questions" }, 400, cors);
+  if (["review", "formulate"].includes(helpType) && loaded.bundle.question?.interactionType !== "open") {
+    return jsonResponse({
+      error: helpType === "review" ? "review_only_for_open_questions" : "formulate_only_for_open_questions",
+      message: "Formuleren en nakijken zijn alleen beschikbaar bij open examenvragen."
+    }, 400, cors);
   }
 
   const sourceDescription = buildSourceDescription(loaded.bundle);

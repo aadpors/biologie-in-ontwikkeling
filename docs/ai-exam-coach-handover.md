@@ -243,6 +243,10 @@ De systemprompt vraagt bij `uncertain` bovendien expliciet om géén hint, vermo
 
 De browserfilter én de Worker vereisen nu afzonderlijk alle vier manifestcondities: `complete: true`, `available: true`, `approved: true` en `reviewStatus: "approved"`. Bij ontbrekende of tegenstrijdige velden wordt de bundel niet geladen en wordt geen modelaanroep gedaan. Daarmee blijft de Worker de autoritatieve poort, ook als het browsermanifest onjuist of verouderd zou zijn. De regressietests injecteren expres ongeldige manifestcombinaties (niet goedgekeurd, incomplete, of status pending) en controleren dat de Worker vóór limiter/model/marker stopt. De browserproef controleert dat ook een inconsistent als approved gemarkeerde incomplete bundel geen AI-knop toont.
 
+### Formuleren is beperkt tot eigen antwoorden op open vragen
+
+De hulpvorm `Formuleren` wordt alleen getoond bij open examenvragen en vereist een eigen eerste formulering van de leerling. Een lege inzending wordt in de browser vóór netwerkverkeer geblokkeerd en de Worker controleert dezelfde eis opnieuw. De Worker weigert bovendien `formulate` en `review` voor meerkeuze- en gesloten vragen, ook bij rechtstreeks API-gebruik. Hierdoor maakt de AI geen volledig antwoord vanaf nul; hij helpt alleen de leerling een eigen open antwoord biologisch nauwkeuriger te formuleren. Regressietests controleren lege invoer, niet-open vraagtypes en de browserflow van eigen conceptantwoord naar hulp bij formuleren.
+
 ## CI-status
 
 Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:

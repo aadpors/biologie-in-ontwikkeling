@@ -192,6 +192,7 @@ export function createClient() {
       body: JSON.stringify({
         schemaVersion: 1,
         questions: {
+          "havo-2021-t1-q01": { complete: true, available: true, approved: true, reviewStatus: "approved" },
           "havo-2021-t1-q03": { complete: true, available: true, approved: true, reviewStatus: "approved" },
           "havo-2021-t1-q05": { complete: true, available: false, approved: false, reviewStatus: "pending" },
           "havo-2021-t1-q06": { complete: false, available: true, approved: true, reviewStatus: "approved" }
@@ -302,6 +303,10 @@ export function createClient() {
       "The AI browser test must select a known havo multiple-choice exam question");
     const aiTrigger = mcqCard.locator("[data-ai-open]");
     await aiTrigger.waitFor({ state: "visible" });
+    assert.equal(await mcqCard.locator('[data-ai-help-type="formulate"]').count(), 0,
+      "Formulation must be available only for open questions.");
+    assert.equal(await mcqCard.locator('[data-ai-help-type="review"]').count(), 0,
+      "Review must be available only for open questions.");
     const pendingSourceCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q05"]');
     await pendingSourceCard.waitFor({ state: "visible" });
     assert.equal(await pendingSourceCard.locator("[data-ai-open]").count(), 0,
@@ -330,6 +335,28 @@ export function createClient() {
       "The AI endpoint must receive the current authenticated learner access token");
     assert.equal(await mcqCard.locator("[data-ai-answer]").innerText(),
       "Kijk eerst welke gegevens bij de vraag horen.\n\nLet op: deze AI-hulp is gegeven vóór je eerste beoordeelde poging. De latere score blijft zichtbaar, maar telt niet mee als zelfstandig behaalde punten voor je prestatie-index.");
+
+    // Formulation is restricted to open questions and requires the learner's own draft.
+    await page.locator("#questionType").selectOption("open");
+    const openQuestionCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q01"]');
+    await openQuestionCard.waitFor({ state: "visible" });
+    assert.equal(await openQuestionCard.locator('[data-ai-help-type="formulate"]').count(), 1);
+    assert.equal(await openQuestionCard.locator('[data-ai-help-type="review"]').count(), 1);
+    const requestsBeforeEmptyFormulation = aiRequests.length;
+    await openQuestionCard.locator('[data-ai-help-type="formulate"]').click();
+    await page.waitForFunction(() => /Schrijf eerst zelf een eerste antwoord/i.test(
+      document.querySelector('#contextStage [data-question-id="havo-2021-t1-q01"] [data-ai-status]')?.innerText || ""
+    ));
+    assert.equal(aiRequests.length, requestsBeforeEmptyFormulation,
+      "An empty formulation request must be blocked before any network request.");
+    await openQuestionCard.locator("[data-response]").fill("Ik denk dat het proces leidt tot meer energie voor de cellen.");
+    await openQuestionCard.locator('[data-ai-help-type="formulate"]').click();
+    await openQuestionCard.locator("[data-ai-answer]").waitFor({ state: "visible" });
+    assert.equal(aiRequests.at(-1).body.helpType, "formulate");
+    assert.equal(aiRequests.at(-1).body.answer.response, "Ik denk dat het proces leidt tot meer energie voor de cellen.");
+
+    await page.locator("#questionType").selectOption("meerkeuze");
+    await mcqCard.waitFor({ state: "visible" });
 
     const attemptsBeforeAiAssistedScore = await page.evaluate(() => {
       const firstLearner = [...globalThis.__bioscopeMockProfiles.values()]

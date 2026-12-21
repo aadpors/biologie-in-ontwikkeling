@@ -27,7 +27,7 @@ function makeRequest(body, { originHeader = origin, contentType = "application/j
   });
 }
 
-function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar het verband tussen de gegevens en het biologische proces." }, bundleAvailable = true, bundleEntryOverrides = {} } = {}) {
+function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar het verband tussen de gegevens en het biologische proces." }, bundleAvailable = true, bundleEntryOverrides = {}, questionType = "open" } = {}) {
   const imageBytes = new Map([
     [contextUrl, Buffer.from("validated context PNG bytes")],
     [questionUrl, Buffer.from("validated question PNG bytes")]
@@ -47,7 +47,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     context: { title: "Testcontext", description: "Een gecontroleerde context.", fragments: [] },
     question: {
       number: 1,
-      interactionType: "open",
+      interactionType: questionType,
       maxPoints: 2,
       options: [],
       classification: { theme: "Leven", concept: "Stofwisseling", end: "B1" }
@@ -314,6 +314,39 @@ test("a successful question-specific AI response uses approved source images and
     "Gemma 4 uses the documented max_completion_tokens parameter");
   assert.equal(Object.hasOwn(fixture.calls.modelInput.input, "max_tokens"), false);
   assert.equal(fixture.calls.modelInput.input.store, false);
+});
+
+test("formulation requires an existing own answer before any model or rate-limit call", async () => {
+  const fixture = createFixture();
+  await withMockedFetch(fixture.mockedFetch, async () => {
+    const response = await worker.fetch(makeRequest({
+      questionId, helpType: "formulate", sessionId, answer: null
+    }), fixture.env);
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), {
+      error: "answer_required_for_formulation",
+      message: "Schrijf eerst zelf een eerste antwoord. Daarna kan de AI helpen om je formulering te verbeteren."
+    });
+  });
+  assert.equal(fixture.calls.modelCalls, 0);
+  assert.equal(fixture.calls.markerCalls, 0);
+  assert.equal(fixture.calls.limiterCalls, 0);
+});
+
+test("formulation is refused for multiple-choice and closed questions even with supplied answer text", async () => {
+  for (const questionType of ["meerkeuze", "gesloten"]) {
+    const fixture = createFixture({ questionType });
+    await withMockedFetch(fixture.mockedFetch, async () => {
+      const response = await worker.fetch(makeRequest({
+        questionId, helpType: "formulate", sessionId, answer: { response: "Mijn eigen poging." }
+      }), fixture.env);
+      assert.equal(response.status, 400);
+      assert.equal((await response.json()).error, "formulate_only_for_open_questions");
+    });
+    assert.equal(fixture.calls.modelCalls, 0);
+    assert.equal(fixture.calls.markerCalls, 0);
+    assert.equal(fixture.calls.limiterCalls, 0);
+  }
 });
 
 test("an uncertain model answer is replaced by a non-substantive learner message and never changes the independent index", async () => {
