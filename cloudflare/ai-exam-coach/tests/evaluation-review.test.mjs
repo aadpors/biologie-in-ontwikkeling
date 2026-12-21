@@ -16,6 +16,8 @@ function sampleResults() {
       questionId: item.questionId,
       repetition: 1,
       status: "ok",
+      testMessage: "Hoe pak ik deze vraag aan?",
+      testStudentAnswer: "Mijn synthetische antwoord.",
       answer: "Synthetische testuitvoer."
     }))
   };
@@ -39,6 +41,8 @@ test("review template contains two independent reviewer slots for every model re
     assert.deepEqual(item.reviewers.map(reviewer => reviewer.reviewerId), ["reviewer_1", "reviewer_2"]);
     assert.ok(dimensions.every(dimension => item.reviewers.every(reviewer => reviewer.scores[dimension.id] === null)));
     assert.ok(item.expectedBehaviors.length >= 2);
+    assert.equal(item.testMessage, "Hoe pak ik deze vraag aan?");
+    assert.equal(item.testStudentAnswer, "Mijn synthetische antwoord.");
     assert.ok(item.mustNot.length >= 1);
   }
 });
