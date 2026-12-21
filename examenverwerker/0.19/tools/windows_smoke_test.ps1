@@ -248,7 +248,20 @@ try {
         Start-Sleep -Milliseconds 250
     }
     if (-not $launcher.HasExited) {
-        throw 'De server/console sloot niet automatisch nadat het laatste browsertabblad werd afgemeld.'
+        $finalStdout = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '(geen stdout)' }
+        $finalStderr = if (Test-Path $stderrLog) { Get-Content $stderrLog -Raw } else { '(geen stderr)' }
+        $remainingPython = @(
+            Get-CimInstance Win32_Process -Filter "Name = 'python.exe' OR Name = 'pythonw.exe'" |
+                Select-Object ProcessId, ParentProcessId, CommandLine
+        )
+        $processDetails = $remainingPython | ConvertTo-Json -Depth 3 -Compress
+        throw (
+            "De server/console sloot niet automatisch nadat het laatste browsertabblad werd afgemeld. " +
+            "Launcher PID: $($launcher.Id); afmeldresultaat: $($disconnectResult | ConvertTo-Json -Compress). " +
+            "Resterende Python-processen: $processDetails" +
+            [Environment]::NewLine + "STDOUT:" + [Environment]::NewLine + $finalStdout +
+            [Environment]::NewLine + "STDERR:" + [Environment]::NewLine + $finalStderr
+        )
     }
     if ($launcher.ExitCode -ne 0) {
         throw "De server sloot automatisch, maar de launcher eindigde met exitcode $($launcher.ExitCode)."
