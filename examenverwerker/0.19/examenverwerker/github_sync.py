@@ -806,9 +806,19 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         "die op de eerste pagina's zijn aangetroffen.\n\n"
         + "\n".join(f"- {item['exam_key']} — {item['title']}" for item in register) + "\n"
     ).encode("utf-8")
-    files[f"{SYNC_DATA_DIR}/learning/examenverwerker-leerdataset.json"] = json.dumps(
+    learning_dataset_path = f"{SYNC_DATA_DIR}/learning/examenverwerker-leerdataset.json"
+    learning_dataset_bytes = json.dumps(
         dataset, ensure_ascii=False, indent=2
     ).encode("utf-8")
+    # De bevestigde leerdataset kan tientallen MiB groot worden. Deze werd
+    # eerder rechtstreeks aan files toegevoegd en passeerde daardoor de
+    # algemene chunkhelper voor examendocumenten en databaseback-ups.
+    # Gebruik dezelfde manifest-/SHA-256-chunkroute als voor alle grote
+    # bestanden, zodat geen oversized Base64-blobverzoek naar GitHub gaat.
+    _store_snapshot_file(
+        files, source_hashes, chunked_files,
+        learning_dataset_path, learning_dataset_bytes,
+    )
     files[f"{SYNC_DATA_DIR}/learning/diagnostics.json"] = json.dumps(
         diagnostics, ensure_ascii=False, indent=2
     ).encode("utf-8")
@@ -2131,6 +2141,22 @@ def _commit_batch(
     vervolgbatches op de laatst aangemaakte commit en worden externe updates
     niet bewust overschreven.
     """
+    # Laat nooit een ongesplitst bestand als Base64-blob naar GitHub gaan.
+    # Dit vangnet voorkomt een herhaling van HTTP 422 als een toekomstige
+    # snapshotroute per ongeluk _store_snapshot_file overslaat.
+    oversized = [
+        (path, len(data))
+        for path, data in batch.items()
+        if len(data) > MAX_BLOB
+    ]
+    if oversized:
+        path, size = max(oversized, key=lambda item: item[1])
+        raise GitHubSyncError(
+            f"Intern synchronisatiefout: '{path}' ({size:,} bytes) overschrijdt "
+            f"de veilige blobgrens van {MAX_BLOB:,} bytes en is niet in delen "
+            "opgeslagen. Er is niets naar GitHub geüpload; herstel de snapshotroute."
+        )
+
     head = _branch_head(token, repository, branch)
     commit_info = _request(token, "GET", f"/repos/{repository}/git/commits/{head}")
     # Iedere blob kan onafhankelijk worden aangemaakt. Upload daarom met
