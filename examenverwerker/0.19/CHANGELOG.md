@@ -1,3 +1,15 @@
+# Examenverwerker 0.21.27 — paginagrensherstel en handmatige eindcontrole
+
+## 0.21.27 — regressies hersteld en stap 16 weer handmatig
+
+- Beperk vraagfragmenten vóór de laatste pixeltrim tot hun eigen bronpagina; gebruik bij overlappende gestitchte pagina's de vroegste veilige paginagrens.
+- Voorkom dat contextinhoud van een volgende pagina in het vraagfragment van de vorige pagina wordt meegenomen.
+- Actualiseer regressietests: niet-herkende tusseninhoud wordt niet aan een andere vraag vastgeplakt; vraagfragmenten blijven kort en pagina-lokaal.
+- Stap 15 (contexten en snippets) blijft automatisch uitvoeren.
+- Maak stap 16 (integrale eindcontrole) weer handmatig: per vraag bronnen bekijken en afvinken, eventuele scoreverschillen toelichten en expliciet afronden.
+- Blokkeer de verouderde API-route die stap 16 automatisch kon goedkeuren.
+- Applicatieversie verhoogd naar 0.21.27.
+
 # Examenverwerker 0.21.26 — context- en vraagfragmentgrenzen
 
 ## 0.21.26 — vier verbeteringen in automatische fragmentherkenning

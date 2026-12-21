@@ -1,19 +1,20 @@
-# Examenverwerker 0.21.26 — context- en vraagfragmentgrenzen
+# Examenverwerker 0.21.27 — paginagrensherstel en handmatige eindcontrole
 
 De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, controleert vraagtypen, verwerkt correctievoorschriften en errata en voert automatische integriteits- en eindcontroles uit.
 
-## Fragmentherkenning en grenzen (0.21.26)
+## Fragmentgrenzen en eindcontrole (0.21.27)
 
 - Het eerste fragment van een contextgroep krijgt de volledige vraagreeks van die groep gekoppeld. Vervolgfragmenten behouden hun eigen lokale bereik.
-- Vraagfragmenten worden afgekapt op de exacte grens van hun bron-PDF-pagina; een fragment loopt nooit door in de volgende pagina.
+- Vraagfragmenten worden op een veilige witte rij binnen hun bronpagina afgekapt. Ook overlappende gestitchte pagina's kunnen daardoor geen inhoud in het vorige vraagfragment laten lekken.
 - Een volledig omkaderd inhoudsblok wordt op basis van de PDF-tekenlaag als context herkend, ook wanneer de tekstherkenning geen contextsignaal vindt.
-- De normalisatie mag een vraagfragment na een paginaovergang niet opnieuw verlengen.
+- Niet-herkende tusseninhoud wordt niet stilzwijgend aan een vraagfragment vastgeplakt; deze blijft beschikbaar voor handmatige selectie.
+- Stap 15 (contexten en snippets) blijft automatisch. Stap 16 (integrale eindcontrole) is weer handmatig: iedere vraag moet expliciet worden gecontroleerd en de docent rondt de stap zelf af.
 
 **Curriculumrubricering is geen stap meer in de Examenverwerker.** De app installeert of start geen Ollama en downloadt geen lokaal AI-model. Na afronding publiceert de Examenverwerker het gecontroleerde examendossier uitsluitend naar de vaste GitHub-synchronisatiebranch. ChatGPT verzorgt daarna de inhoudelijke rubricering van alle vragen aan zowel de actuele CvTE-syllabus als het toekomstige SLO-programma en neemt de gevalideerde vragen vervolgens op in de live BioScope-oefenmodule.
 
-## Stap 16: automatische eindcontrole respons hersteld (0.21.25)
+## Stap 16: handmatige integrale eindcontrole (0.21.27)
 
-De automatische eindcontrole leidde de respons af uit de daadwerkelijk opgeslagen vragen. De opslagfunctie levert een vragenlijst en `reviewed_count`; de API leest niet langer een niet-bestaande `question_count`-sleutel uit. Zo eindigt een verder geslaagde afronding niet meer in een HTTP 500-fout nadat de workflow al is bijgewerkt.
+Na de automatische verwerking in stap 15 worden in stap 16 per vraag de opgave, context, uitwerkbijlage, het correctievoorschrift en de antwoordvorm naast elkaar getoond. De docent vinkt iedere vraag pas af na controle. Een scoreverschil moet worden toegelicht; ontbrekende scorevergelijkingen moeten eerst in stap 14 worden hersteld. Stap 16 wordt uitsluitend via de expliciete afrondknop voltooid en kan niet meer via de oude automatische API-route worden goedgekeurd.
 
 ## Oude contextgroepen veilig publiceren (0.21.24)
 

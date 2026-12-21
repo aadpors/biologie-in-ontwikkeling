@@ -131,9 +131,10 @@ class Step3PageTransitionContextGuardTests(unittest.TestCase):
         question_1 = next(item for item in result if item.get("question_numbers") == [1])
         context = next(item for item in result if item.get("type") == "context")
 
-        # Vraag 1 mag doorlopen met zijn zichtbare inhoud op de volgende pagina,
-        # maar moet eindigen vóór het afzonderlijke contextblok begint.
-        self.assertEqual(question_1["bottom"], 179)
+        # De zichtbare voortzetting op pagina 2 wordt niet in het fragment van
+        # pagina 1 opgenomen. De context op pagina 2 blijft een apart fragment.
+        self.assertEqual(question_1["bottom"], 156)
+        self.assertLessEqual(question_1["bottom"], question_1["page_bottom"])
         self.assertEqual(context["top"], 179)
         self.assertEqual(context["bottom"], 222)
 
@@ -143,15 +144,18 @@ class Step3PageTransitionContextGuardTests(unittest.TestCase):
 
         # Ook wanneer de context aan beide vragen is gekoppeld, hoort het
         # contextblok niet dubbel in het voorafgaande vraagfragment te staan.
-        self.assertEqual(question_1["bottom"], 179)
+        self.assertEqual(question_1["bottom"], 156)
         self.assertTrue(any(item.get("type") == "context" for item in result))
 
-    def test_page_spanning_question_without_context_evidence_stays_intact(self):
+    def test_question_fragment_stops_at_its_source_page_without_context_evidence(self):
         result = self._normalise(context_question_numbers=None)
         question_1 = next(item for item in result if item.get("question_numbers") == [1])
 
-        # Alleen een paginawissel is geen bewijs dat een vraag daar eindigt.
-        self.assertEqual(question_1["bottom"], 159)
+        # Een vraagfragment mag niet doorlopen over de bronpaginagrens.
+        # Niet-herkende inhoud op de volgende pagina blijft los beschikbaar
+        # voor handmatige beoordeling.
+        self.assertEqual(question_1["bottom"], 90)
+        self.assertLessEqual(question_1["bottom"], question_1["page_bottom"])
 
 
 if __name__ == "__main__":

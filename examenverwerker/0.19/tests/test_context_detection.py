@@ -359,6 +359,8 @@ class ContextDetectionTests(unittest.TestCase):
             {"id": "context-continuation", "type": "context", "top": 70, "bottom": 90,
              "question_numbers": [2]},
             {"id": "q2", "type": "vraag", "top": 95, "bottom": 115, "question_numbers": [2]},
+            {"id": "context-continuation-2", "type": "context", "top": 120, "bottom": 125,
+             "question_numbers": [3]},
             {"id": "q3", "type": "vraag", "top": 130, "bottom": 150, "question_numbers": [3]},
             {"id": "context-next-group", "type": "context", "top": 170, "bottom": 190,
              "question_numbers": [3]},
@@ -369,6 +371,7 @@ class ContextDetectionTests(unittest.TestCase):
         by_id = {item["id"]: item for item in result}
         self.assertEqual(by_id["context-anchor"]["question_numbers"], [1, 2, 3])
         self.assertEqual(by_id["context-continuation"]["question_numbers"], [2])
+        self.assertEqual(by_id["context-continuation-2"]["question_numbers"], [3])
         self.assertEqual(by_id["context-anchor"]["context_group_question_numbers"], [1, 2, 3])
 
     def test_question_fragment_keeps_visual_stop_before_unclassified_gap(self):

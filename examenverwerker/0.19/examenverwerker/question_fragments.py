@@ -1967,9 +1967,62 @@ def normalise_stitched_selections(
         ]
         questions.sort(key=lambda item: (item["top"], item["bottom"]))
 
+        def page_boundary_cut(y: float) -> int:
+            """Snij op de veilige witte rij aan de bronpaginagrens.
+
+            Als de paginagrens midden in een witte strook valt, gebruik dan
+            de bovenrand van die strook. Ligt de grens direct ná een strook,
+            gebruik dan de onderrand daarvan. Zo kan een overlap tussen twee
+            gestitchte pagina's nooit pixels van de volgende pagina meenemen.
+            """
+            target = max(0, int(round(y)))
+            containing = [
+                start for start, end in white_row_ranges
+                if start <= target <= end
+            ]
+            if containing:
+                return int(containing[0])
+            preceding = [
+                end for start, end in white_row_ranges
+                if end < target
+            ]
+            return int(max(preceding)) if preceding else target
+
         cleaned_questions: list[dict[str, Any]] = []
         for index, question in enumerate(questions):
-            next_top = questions[index + 1]["top"] if index + 1 < len(questions) else None
+            next_question = questions[index + 1] if index + 1 < len(questions) else None
+            next_top = next_question["top"] if next_question else None
+
+            # Een vraagfragment blijft binnen de bronpagina waarop de vraagstart
+            # staat. Neem zowel de expliciete ondergrens van die pagina als de
+            # bovengrens van een volgende pagina mee: gestitchte pagina's kunnen
+            # enkele pixels overlappen. Dit gebeurt vóór last_content_boundary,
+            # zodat tekst of kaders van de volgende pagina niet als vraaginhoud
+            # worden meegeteld.
+            page_boundaries: list[float] = []
+            current_page = int(question.get("page_number", 0) or 0)
+            own_page_bottom = question.get("page_bottom")
+            if (
+                current_page
+                and isinstance(own_page_bottom, (int, float))
+                and not isinstance(own_page_bottom, bool)
+                and float(own_page_bottom) > float(question["top"])
+            ):
+                page_boundaries.append(float(own_page_bottom))
+            if next_question and current_page:
+                next_page = int(next_question.get("page_number", 0) or 0)
+                next_page_top = next_question.get("page_top")
+                if (
+                    next_page
+                    and next_page != current_page
+                    and isinstance(next_page_top, (int, float))
+                    and not isinstance(next_page_top, bool)
+                    and float(next_page_top) > float(question["top"])
+                ):
+                    page_boundaries.append(float(next_page_top))
+            if page_boundaries:
+                page_cut = page_boundary_cut(min(page_boundaries))
+                question["bottom"] = min(int(question["bottom"]), page_cut)
 
             # Gebruik de voorgestelde ondergrens zodra deze na de
             # bovengrens en vóór de volgende vraag ligt. Ook wanneer er geen

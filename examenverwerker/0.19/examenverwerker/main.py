@@ -6805,61 +6805,18 @@ def save_final_review(exam_id: str, payload: dict):
 
 @app.post("/api/exams/{exam_id}/final-review/automatic-complete")
 def complete_final_review_automatically(exam_id: str):
-    """Rond de integrale broncontrole automatisch af met uitzonderingen uit stap 14."""
-    exam = STORE.get_exam(exam_id)
-    if not exam:
+    """Blokkeer de verouderde automatische eindcontrole-route.
+
+    Stap 16 vereist een expliciete broncontrole per vraag in de browser.
+    De route blijft tijdelijk bestaan voor oude clients, maar kan geen
+    vragen meer automatisch goedkeuren of de workflow afronden.
+    """
+    if not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
-
-    result = get_final_review(exam_id)
-    relations = exam.get("steps", {}).get("relaties", {}).get("evidence", {}).get("questions", [])
-    relations_by_number = {
-        item.get("question_number"): item
-        for item in relations if isinstance(item, dict)
-    }
-    questions = []
-    for item in result.get("questions", []):
-        number = item["question_number"]
-        relation_note = str(relations_by_number.get(number, {}).get("note", "") or "").strip()
-        prior_note = str(item.get("resolution_note", "") or "").strip()
-        questions.append({
-            "question_number": number,
-            "reviewed": True,
-            "resolution_note": relation_note or prior_note,
-        })
-
-    saved = save_final_review(exam_id, {"questions": questions})
-    if not saved.get("complete"):
-        missing = saved.get("unverified_scores", [])
-        if missing:
-            raise HTTPException(
-                422,
-                "De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen: "
-                + ", ".join(map(str, missing))
-                + ". Herstel de CV-fragmenten en voer de automatische scoreherkenning opnieuw uit."
-            )
-        raise HTTPException(422, "De automatische eindcontrole kon niet volledig worden afgerond.")
-
-    # save_final_review() returns the persisted question list and
-    # reviewed_count; it does not expose a separate question_count field.
-    # Derive the response count from the saved evidence, falling back to the
-    # validated payload for compatibility with older/custom storage adapters.
-    saved_questions = saved.get("questions")
-    question_count = (
-        len(saved_questions)
-        if isinstance(saved_questions, list)
-        else len(questions)
+    raise HTTPException(
+        409,
+        "De integrale eindcontrole is handmatig. Controleer iedere vraag in stap 16 en rond de stap af via de werkruimte."
     )
-
-    completed = complete_step(
-        exam_id, "eindcontrole",
-        {"reviewed": True, "reviewed_all_questions": True},
-    )
-    return {
-        "ok": True,
-        "complete": True,
-        "question_count": question_count,
-        "workflow_changed": bool(completed.get("changed")),
-    }
 
 
 def _rebuild_selected_context_image(exam_id: str, filename: str) -> Path | None:
