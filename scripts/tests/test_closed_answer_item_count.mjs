@@ -17,7 +17,7 @@ assert.equal(resolveClosedAnswerItemCount({
 assert.equal(resolveClosedAnswerItemCount({
   questionId: "vwo-2025-t1-q12",
   numberRange: "1-4",
-  numberRangeSource: "PDF-tekst"
+  numberRangeDetected: true
 }), 4);
 assert.equal(resolveClosedAnswerItemCount({
   questionId: "vwo-2025-t1-q13",
