@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "app_version": "0.21.22",
-  "updated_at_utc": "2026-12-21T08:57:21.069+00:00",
-  "event_count_retained": 16,
+  "updated_at_utc": "2026-12-21T08:58:21.596+00:00",
+  "event_count_retained": 27,
   "latest_event": {
-    "timestamp_utc": "2026-12-21T08:57:21.069+00:00",
+    "timestamp_utc": "2026-12-21T08:58:21.596+00:00",
     "app_version": "0.21.22",
     "method": "POST",
     "stage": "stitched-opgaven",
     "http_status": 200,
-    "duration_ms": 796,
+    "duration_ms": 860,
     "outcome": "success"
   },
   "error_count_retained": 0,
