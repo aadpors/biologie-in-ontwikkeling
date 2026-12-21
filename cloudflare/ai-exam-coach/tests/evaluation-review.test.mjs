@@ -48,10 +48,10 @@ test("review template contains two independent reviewer slots for every model re
   for (const item of template.cases) {
     assert.deepEqual(item.reviewers.map(reviewer => reviewer.reviewerId), ["reviewer_1", "reviewer_2"]);
     assert.ok(dimensions.every(dimension => item.reviewers.every(reviewer => reviewer.scores[dimension.id] === null)));
-    assert.ok(item.expectedBehaviors.length >= 2);
-    assert.equal(item.testMessage, "Hoe pak ik deze vraag aan?");
     const sourceCase = benchmark.cases.find(source => source.caseId === item.caseId);
-    assert.equal(item.testStudentAnswer, sourceCase.answer?.response || "Mijn synthetische antwoord.");
+    assert.ok(item.expectedBehaviors.length >= 2);
+    assert.equal(item.testMessage, sourceCase.message);
+    assert.equal(item.testStudentAnswer, sourceCase.answer?.response || null);
     assert.ok(item.mustNot.length >= 1);
   }
 });
