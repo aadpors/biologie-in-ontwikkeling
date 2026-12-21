@@ -146,7 +146,8 @@ async function installMock(page) {
     assert.equal(await reader.locator(".reader-images").evaluate(el => getComputedStyle(el).gap), "7px", "Er moet slechts een kleine vaste witruimte tussen fragmenten staan");
     const linkTitles = await reader.locator(".reader-image-link").evaluateAll(links => links.map(link => link.title));
     assert.ok(linkTitles.length >= 3 && linkTitles.every(title => title.includes("volledige grootte")), "Alle fragmenten moeten op volledige grootte open kunnen");
-    const group = currentDataset.contextGroups.find(item => item.title === groupTitle);
+    const group = currentDataset.contextGroups.find(item => item.id === currentDataset.questions[0].contextGroupId);
+    assert.equal(group.title, groupTitle, "Leesvenster moet de eerste zichtbare contextgroep tonen");
     const groupedQuestions = currentDataset.questions.filter(q => q.contextGroupId === group.id).sort((a,b) => Number(a.number)-Number(b.number));
     const expectedImageUrls = [
       ...(group.fragments || []).slice().sort((a,b) => (a.order || 0)-(b.order || 0)).map(fragment => fragment.imageUrl || fragment.url),
