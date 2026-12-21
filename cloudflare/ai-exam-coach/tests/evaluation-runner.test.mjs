@@ -196,14 +196,21 @@ test("production and evaluation Worker configurations are separate and secrets a
 
 
 test("the model benchmark rejects malformed Cloudflare account subdomain labels", () => {
-  for (const invalidSubdomain of ["-bioscopeaccount", "bioscopeaccount-", "bi.oscope", "a".repeat(64)]) {
+  const cases = [
+    { value: "-bioscopeaccount", error: /workers.dev-accountsubdomein/i },
+    { value: "bioscopeaccount-", error: /workers.dev-accountsubdomein/i },
+    // A dot changes the hostname shape, so the earlier exact Worker-host guard rejects it.
+    { value: "bi.oscope", error: /aparte bioscope-ai-exam-coach-eval Worker/i },
+    { value: "a".repeat(64), error: /workers.dev-accountsubdomein/i }
+  ];
+  for (const item of cases) {
     withEnvironment({
       ...valid,
-      BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN: invalidSubdomain,
-      BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval." + invalidSubdomain + ".workers.dev"
+      BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN: item.value,
+      BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval." + item.value + ".workers.dev"
     }, () => {
-      assert.throws(() => readConfiguration(), /workers.dev-accountsubdomein/i,
-        "An invalid DNS label must be rejected before the runner secret is sent: " + invalidSubdomain);
+      assert.throws(() => readConfiguration(), item.error,
+        "An invalid DNS label must be rejected before the runner secret is sent: " + item.value);
     });
   }
 });

@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 22:31 CET
+Laatst bijgewerkt: 21 december 2026, na 22:33 CET
 
 ## Doel en uitgangspunten
 
@@ -651,3 +651,6 @@ Bronnen:
 De endpointpin controleert nu ook de DNS-labelsyntaxis van het afzonderlijke Cloudflare-accountsubdomein: alleen 1–63 kleine letters, cijfers en interne koppeltekens; een label mag niet met een koppelteken beginnen of eindigen. Regressietests dekken vooraan-/achteraan-koppeltekens, punten en een label langer dan 63 tekens. Deze laatste wijziging is gecombineerd met de handoverupdate in één branchcommit om de CI-run niet opnieuw door een latere handoverpush te annuleren.
 
 De nieuwe volledige CI wordt op de resulterende branch-head uitgevoerd. Totdat die is afgerond, blijft de endpointpin wijziging onbevestigd door CI. Geen Cloudflare deployment en geen modelaanroepen.
+
+
+Aanvullende testcorrectie: een subdomein met een punt wordt al door de eerdere exacte Worker-hostvormcontrole afgewezen; de test verwacht daarvoor nu expliciet die hostvormfout. Labels met een voor-/achteraan-koppelteken of meer dan 63 tekens worden afgewezen door de afzonderlijke DNS-labelcontrole. De controle blijft fail-closed en de runnersleutel wordt bij geen van beide fouten verstuurd.
