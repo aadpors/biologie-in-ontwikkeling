@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { readConfiguration } from "../../../scripts/run-ai-model-evaluation.mjs";
+import { DEFAULT_LIMITS } from "../src/limits.mjs";
 
 const names = [
   "BIOSCOPE_AI_EVAL_ENDPOINT",
@@ -121,6 +122,20 @@ test("the valid benchmark configuration needs only the isolated endpoint and pri
   });
 });
 
+
+test("the two-pass benchmark fits exactly within session, daily and per-question limits", () => {
+  const evaluation = JSON.parse(fs.readFileSync(
+    new URL("../../../ai-exam-bundles/model-evaluation-cases.json", import.meta.url),
+    "utf8"
+  ));
+  const requestsPerQuestion = 2;
+  const totalRequests = evaluation.cases.length * requestsPerQuestion;
+  assert.equal(evaluation.cases.length, 10);
+  assert.equal(totalRequests, 20);
+  assert.equal(DEFAULT_LIMITS.maximumPerSession, totalRequests);
+  assert.ok(DEFAULT_LIMITS.maximumPerDay >= totalRequests);
+  assert.ok(DEFAULT_LIMITS.maximumPerQuestionPerDay >= requestsPerQuestion);
+});
 
 test("production and evaluation Worker configurations are separate and secrets are never checked in", () => {
   const production = JSON.parse(fs.readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
