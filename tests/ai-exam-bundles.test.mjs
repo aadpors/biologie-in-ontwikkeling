@@ -246,16 +246,16 @@ test("source bundles exceeding the free Worker image-byte budget remain unavaila
   assert.equal(manifest.questions[questionId].reason,"incomplete_source_bundle");
 
   // Individually small files whose combined size exceeds 2 MB must also fail.
-  put(sourceRoot,"exams/fixture/derived/contexts/context-1.png",Buffer.alloc(700_000,65));
-  put(sourceRoot,"exams/fixture/derived/contexts/context-2.png",Buffer.alloc(700_000,66));
-  put(sourceRoot,"exams/fixture/derived/opgaven_fragments/question.png",Buffer.alloc(700_000,67));
+  put(sourceRoot,"exams/fixture/derived/contexts/context-1.png",Buffer.alloc(400_000,65));
+  put(sourceRoot,"exams/fixture/derived/contexts/context-2.png",Buffer.alloc(400_000,66));
+  put(sourceRoot,"exams/fixture/derived/opgaven_fragments/question.png",Buffer.alloc(400_000,67));
   manifest=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
   assert.equal(manifest.questions[questionId].available,false);
   assert.equal(manifest.questions[questionId].reason,"incomplete_source_bundle");
 
   const bundlePath=path.join(outputDir,manifest.questions[questionId].bundlePath);
   const bundle=JSON.parse(fs.readFileSync(bundlePath,"utf8"));
-  assert.deepEqual(bundle.images.slice(0,3).map(image=>image.sizeBytes),[700_000,700_000,700_000]);
+  assert.deepEqual(bundle.images.slice(0,3).map(image=>image.sizeBytes),[400_000,400_000,400_000]);
 
   fs.rmSync(root,{recursive:true,force:true});
 });
