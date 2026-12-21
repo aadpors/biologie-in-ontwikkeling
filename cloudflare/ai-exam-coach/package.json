@@ -6,7 +6,9 @@
     "test": "node --test tests/*.test.mjs",
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
-    "evaluate:model": "node ../../scripts/run-ai-model-evaluation.mjs"
+    "evaluate:model": "node ../../scripts/run-ai-model-evaluation.mjs",
+    "deploy:eval": "wrangler deploy --config wrangler.eval.jsonc",
+    "dry-run:eval": "wrangler deploy --dry-run --config wrangler.eval.jsonc"
   },
   "devDependencies": {
     "wrangler": "4.176.0"
