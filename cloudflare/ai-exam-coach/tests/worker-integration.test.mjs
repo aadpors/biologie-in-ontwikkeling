@@ -15,11 +15,9 @@ const questionUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-da
 
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
-function makeRequest(body, { originHeader = origin, contentType = "application/json", evaluationKey = null } = {}) {
-  const headers = new Headers({
-    "Authorization": "Bearer " + token,
-    "Content-Type": contentType
-  });
+function makeRequest(body, { originHeader = origin, contentType = "application/json", evaluationKey = null, includeAuthorization = true } = {}) {
+  const headers = new Headers({ "Content-Type": contentType });
+  if (includeAuthorization) headers.set("Authorization", "Bearer " + token);
   if (originHeader) headers.set("Origin", originHeader);
   if (evaluationKey) headers.set("X-BioScope-Evaluation-Key", evaluationKey);
   return new Request("https://bioscope-ai.example/v1/assist", {
@@ -79,6 +77,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
 
   let modelCalls = 0;
   let markerCalls = 0;
+  let supabaseReadCalls = 0;
   let limiterCalls = 0;
   let modelInput = null;
   let markedQuestionId = null;
@@ -123,10 +122,12 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
   const mockedFetch = async (input, init = {}) => {
     const url = new URL(String(input));
     if (url.pathname === "/auth/v1/user") {
+      supabaseReadCalls++;
       assert.equal(new Headers(init.headers).get("Authorization"), "Bearer " + token);
       return Response.json({ id: userId, is_anonymous: false, app_metadata: { bioscope_account_type: "learner" } });
     }
     if (url.pathname === "/rest/v1/bioscope_learner_profiles") {
+      supabaseReadCalls++;
       assert.equal(url.searchParams.get("user_id"), "eq." + userId);
       return Response.json([{ user_id: userId }]);
     }
@@ -153,7 +154,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     env,
     mockedFetch,
     get calls() {
-      return { modelCalls, markerCalls, limiterCalls, modelInput, markedQuestionId };
+      return { modelCalls, markerCalls, supabaseReadCalls, limiterCalls, modelInput, markedQuestionId };
     }
   };
 }
@@ -168,33 +169,76 @@ async function withMockedFetch(mock, callback) {
   }
 }
 
-test("an evaluation-only Worker requires its private runner secret before any external request", async () => {
+test("an evaluation-only Worker uses a synthetic identity and never calls Supabase", async () => {
   const fixture = createFixture();
+  const evaluationOrigin = "https://bioscope-ai-evaluation.invalid";
   fixture.env.AI_EVALUATION_MODE = "true";
+  fixture.env.ALLOWED_ORIGIN = evaluationOrigin;
   fixture.env.BIOSCOPE_EVAL_RUNNER_SECRET = "separate-evaluation-runner-secret";
+  delete fixture.env.SUPABASE_URL;
+  delete fixture.env.SUPABASE_PUBLISHABLE_KEY;
+  delete fixture.env.SUPABASE_SERVICE_ROLE_KEY;
   const body = { questionId, helpType: "hint", sessionId, message: "Hoe begin ik aan deze vraag?" };
+  const requestOptions = { originHeader: evaluationOrigin, includeAuthorization: false };
 
-  const missingKey = await worker.fetch(makeRequest(body), fixture.env);
+  const missingKey = await worker.fetch(makeRequest(body, requestOptions), fixture.env);
   assert.equal(missingKey.status, 403);
   assert.equal((await missingKey.json()).error, "evaluation_key_required");
   assert.equal(fixture.calls.modelCalls, 0);
   assert.equal(fixture.calls.markerCalls, 0);
+  assert.equal(fixture.calls.supabaseReadCalls, 0);
   assert.equal(fixture.calls.limiterCalls, 0);
 
-  const wrongKey = await worker.fetch(makeRequest(body, { evaluationKey: "wrong-secret" }), fixture.env);
+  const wrongKey = await worker.fetch(makeRequest(body, {
+    ...requestOptions,
+    evaluationKey: "wrong-secret"
+  }), fixture.env);
   assert.equal(wrongKey.status, 403);
   assert.equal((await wrongKey.json()).error, "evaluation_key_required");
   assert.equal(fixture.calls.modelCalls, 0);
 
+  const productionOrigin = await worker.fetch(makeRequest(body, {
+    originHeader: origin,
+    includeAuthorization: false,
+    evaluationKey: "separate-evaluation-runner-secret"
+  }), fixture.env);
+  assert.equal(productionOrigin.status, 403);
+  assert.equal((await productionOrigin.json()).error, "origin_not_allowed");
+  assert.equal(fixture.calls.modelCalls, 0);
+
   await withMockedFetch(fixture.mockedFetch, async () => {
     const response = await worker.fetch(makeRequest(body, {
+      ...requestOptions,
       evaluationKey: "separate-evaluation-runner-secret"
     }), fixture.env);
+    const result = await response.json();
     assert.equal(response.status, 200);
-    assert.equal((await response.json()).assistanceRecorded, true);
+    assert.deepEqual(result, {
+      status: "ok",
+      answer: "Kijk eerst naar het verband tussen de gegevens en het biologische proces.",
+      assistanceRecorded: false,
+      affectsIndependentFirstAttempt: false,
+      evaluationOnly: true
+    });
   });
   assert.equal(fixture.calls.modelCalls, 1);
-  assert.equal(fixture.calls.markerCalls, 1);
+  assert.equal(fixture.calls.markerCalls, 0);
+  assert.equal(fixture.calls.supabaseReadCalls, 0);
+  assert.equal(fixture.calls.limiterCalls, 1);
+});
+
+test("an evaluation-only Worker refuses a non-isolated origin configuration", async () => {
+  const fixture = createFixture();
+  fixture.env.AI_EVALUATION_MODE = "true";
+  fixture.env.BIOSCOPE_EVAL_RUNNER_SECRET = "separate-evaluation-runner-secret";
+  const response = await worker.fetch(makeRequest({
+    questionId, helpType: "hint", sessionId, message: "Hoe begin ik aan deze vraag?"
+  }, { evaluationKey: "separate-evaluation-runner-secret" }), fixture.env);
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error, "evaluation_origin_misconfigured");
+  assert.equal(fixture.calls.modelCalls, 0);
+  assert.equal(fixture.calls.supabaseReadCalls, 0);
+  assert.equal(fixture.calls.markerCalls, 0);
 });
 
 test("a successful question-specific AI response uses approved source images and records the marker before returning", async () => {
