@@ -85,8 +85,8 @@ async function main() {
     signal: AbortSignal.timeout(20_000)
   });
   const health = await parseResponse(healthResponse);
-  if (!healthResponse.ok || health.enabled !== true) {
-    throw new Error("De Worker is niet ingeschakeld voor evaluatie. Er is geen modelverbruik gestart.");
+  if (!healthResponse.ok || health.enabled !== true || health.evaluationOnly !== true) {
+    throw new Error("De Worker is niet aantoonbaar geïsoleerd voor evaluatie. Er is geen modelverbruik gestart.");
   }
 
   const sessionId = randomUUID();
