@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, 22:58 CET
+Laatst bijgewerkt: 21 december 2026, na 23:01 CET
 
 ## Doel en uitgangspunten
 
@@ -452,3 +452,44 @@ De twintig echte modelaanroepen zijn nog niet uitgevoerd. De aparte evaluatie-Wo
 5. Pas daarna kan de geïsoleerde modelbenchmark op de aparte evaluatie-Worker worden voorbereid. Geen leerling- of productie-Worker activeren vóór alle inhoudelijke, privacy-, kosten- en kwaliteitsgates zijn gehaald.
 
 **Ongewijzigde veiligheidsgrenzen:** geen wijzigingen aan `main`, de gepubliceerde examendataset of bestaande leerlinggegevens; geen deployment; geen betaalde Cloudflare-dienst; geen echte leerlingdata in de benchmark.
+
+
+### Beveiligde begrenzing van externe brondownloads — 21 december 2026
+
+Een aanvullende Worker-codecontrole vond een geheugen-/resource-risico bij het ophalen van goedgekeurde exambronbestanden. De Worker controleerde de werkelijke bestandsgrootte pas nadat `response.arrayBuffer()` de volledige externe response al in geheugen had geladen. Bij een onverwacht groot of gemanipuleerd antwoord zou de limiet dus pas achteraf ingrijpen.
+
+Aangepast op de featurebranch:
+- Nieuwe helper `readResponseBytesWithinLimit()` leest externe bronresponses incrementeel via een stream.
+- Als een opgegeven `Content-Length` al boven de limiet ligt, wordt de response direct geannuleerd vóór het uitlezen.
+- Als `Content-Length` ontbreekt of te laag is, wordt de cumulatieve werkelijk gelezen bytegrootte gecontroleerd. De stream wordt geannuleerd zodra de limiet wordt overschreden.
+- De helper wordt toegepast op zowel JSON-manifest-/bundelbestanden als de bijbehorende context-, opgave- en CV-afbeeldingen.
+- De bestaande maximale groottes, SHA-256-controle, MIME-typecontrole, toegestane GitHub-paden, bronfingerprints en fail-closed goedkeuringscontrole blijven ongewijzigd.
+- Nieuwe unitregressietest: bestand precies op de limiet wordt geaccepteerd; te grote stream zonder `Content-Length` wordt afgebroken; een te grote gedeclareerde `Content-Length` wordt vóór body-uitlezing afgewezen.
+
+Commits:
+- `bcc7e42a35b61b18f3600376915cc46107366864` — begrensde stream-uitlezing voor externe exambronnen.
+- `e9552a57784cd2af11b4e6a3cdf104dcba80b897` — regressietests voor de bytegrens en streamannulering.
+
+#### CI-status van de twee laatste codewijzigingen
+
+- Op commit `6c164c15408d95182d2c3caa2debe4cd8be43732` heeft stap 7 (`Test controlled AI exam-source bundles and model evaluation runner`) in workflowrun `50908851342` **succesvol** afgerond. Daarmee zijn de nieuwe builderlogica en de regressietest voor ontbrekende context-/vraagafbeeldingen door deze testset gekomen.
+- In dezelfde workflowrun is stap 8 (`Test isolated Cloudflare AI helper and usage limits`) geannuleerd voordat deze klaar was. De hoofdjob en meerdere browserjobs zijn vervolgens geannuleerd toen nieuwe commits naar de branch werden gepusht. Dit is geen testpass; de Worker-testset moet opnieuw volledig worden uitgevoerd.
+- `learner-supabase-local` in run `50908851342` is wel succesvol afgerond.
+- `browser-practical` was bij de laatste controle nog bezig met de bestaande gepubliceerde examendataset; de eerdere 21/25-rubriceringsfout blijft een aparte brondata-blokkade. Een latere branchpush heeft de publicatieworkflowrun `50908964200` geannuleerd voordat de browsercontrole kon worden afgerond.
+- Voor commit `e9552a57784cd2af11b4e6a3cdf104dcba80b897` zijn nieuwe GitHub Actions-checks aangemaakt, maar deze stonden bij het bijwerken van deze handover nog in de wachtrij. De bounded-stream wijziging is daarom nog niet als CI-geslaagd aangemerkt.
+
+#### Actuele branchstatus
+
+- De codewijzigingen omvatten de bronbundelvolledigheidsfix en de begrensde downloadstreams.
+- De laatst bekende PR-head is `e9552a57784cd2af11b4e6a3cdf104dcba80b897`; PR #115 staat open als draft.
+- De documentatie-/handoverwijzigingen zijn zelf als aparte commits vastgelegd. De handover wordt bij ieder betekenisvol vervolg bijgewerkt.
+- De acht kandidaat-bronbundels blijven zonder menselijke goedkeuring (`reviewedBy: null`, `reviewedAt: null`).
+- Geen echte modelaanroepen, deployments, productiemigraties of wijzigingen aan `main`/leerlinggegevens.
+
+#### Volgende acties
+
+1. Wacht niet op een deployment: controleer eerst de nieuwe CI-checks voor head `e9552a5`; herhaal de Worker-tests en browserchecks als GitHub jobs heeft geannuleerd.
+2. Bevestig dat zowel de bronbundelvolledigheidstest als de nieuwe bounded-streamtest slagen.
+3. Behandel de 21/25-rubriceringsdekking apart en herstel de ontbrekende rubriceringsrecords via het brondata-/Examenverwerker-traject; verlaag de norm niet.
+4. Houd alle bronbundels pending totdat de docent elke bron onafhankelijk heeft gecontroleerd.
+5. De modelbenchmark, Cloudflare-evaluatiedeployment, Supabase-productiemigratie en leerlingpilot blijven geblokkeerd tot de menselijke bronreview, volledige technische validatie, privacy-/rechtencontrole en gratis-accountcontrole zijn afgerond.
