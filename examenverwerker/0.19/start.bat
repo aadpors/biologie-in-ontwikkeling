@@ -72,7 +72,7 @@ REM Download eerst naar een tijdelijk bestand; bij netwerkfout blijft de huidige
 REM applicatie ongemoeid en wordt de oude updater niet uitgevoerd.
 if not "%EXAMENVERWERKER_SKIP_AUTO_UPDATE%"=="1" (
     echo Actuele updatevoorziening ophalen...
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $branch=$env:EXAMENVERWERKER_UPDATE_BRANCH; if ([string]::IsNullOrWhiteSpace($branch)) { $branch='main' }; if ($branch -notmatch '^[A-Za-z0-9._/-]{1,120}
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $branch=$env:EXAMENVERWERKER_UPDATE_BRANCH; if ([string]::IsNullOrWhiteSpace($branch)) { $branch='main' }; if ($branch.Length -lt 1 -or $branch.Length -gt 120 -or $branch -match '[^A-Za-z0-9._/-]' -or $branch.StartsWith('/')) { throw 'Ongeldige updatebranch.' }; $u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/' + $branch + '/examenverwerker/0.19/examenverwerker/auto_update.py'; $t='examenverwerker\auto_update.bootstrap.tmp'; try { Invoke-WebRequest -Uri $u -OutFile $t -TimeoutSec 20 -UseBasicParsing; Move-Item -LiteralPath $t -Destination 'examenverwerker\auto_update.py' -Force; exit 0 } catch { Remove-Item -LiteralPath $t -Force -ErrorAction SilentlyContinue; Write-Host ('Updatevoorziening niet opgehaald: ' + $_.Exception.Message); exit 1 }"
     if not errorlevel 1 (
         echo Controleren op programmupdates...
         if exist "%PYTHON_EXE%" (

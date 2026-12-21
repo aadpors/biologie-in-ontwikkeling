@@ -22,7 +22,11 @@ $UpdaterDirectory = Join-Path $PSScriptRoot 'examenverwerker'
 New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
 $Updater = Join-Path $UpdaterDirectory 'auto_update.py'
 $Branch = if ($env:EXAMENVERWERKER_UPDATE_BRANCH) { $env:EXAMENVERWERKER_UPDATE_BRANCH } else { 'main' }
-if ($Branch -notmatch '^[A-Za-z0-9._/-]{1,120}
+if ($Branch.Length -lt 1 -or $Branch.Length -gt 120 -or
+    $Branch -match '[^A-Za-z0-9._/-]' -or
+    $Branch.StartsWith('/')) {
+    throw 'De updatebranch is ongeldig; automatische updates zijn niet aangepast.'
+}
 $BootstrapUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/' + $Branch + '/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
 $UpdaterTemporary = Join-Path $UpdaterDirectory 'auto_update.bootstrap.tmp'
 try {

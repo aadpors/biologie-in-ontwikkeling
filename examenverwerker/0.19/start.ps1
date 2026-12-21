@@ -44,7 +44,11 @@ try {
     $UpdaterDirectory = Split-Path $Updater -Parent
     New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
     $UpdateBranch = if ($env:EXAMENVERWERKER_UPDATE_BRANCH) { $env:EXAMENVERWERKER_UPDATE_BRANCH } else { 'main' }
-    if ($UpdateBranch -notmatch '^[A-Za-z0-9._/-]{1,120}
+    if ($UpdateBranch.Length -lt 1 -or $UpdateBranch.Length -gt 120 -or
+        $UpdateBranch -match '[^A-Za-z0-9._/-]' -or
+        $UpdateBranch.StartsWith('/')) {
+        throw 'De updatebranch is ongeldig; de bestaande programmaversie blijft behouden.'
+    }
     Invoke-WebRequest -Uri $UpdaterUrl -OutFile $UpdaterTemporary -TimeoutSec 20 -UseBasicParsing
     Move-Item -LiteralPath $UpdaterTemporary -Destination $Updater -Force
     $UpdaterReady = $true

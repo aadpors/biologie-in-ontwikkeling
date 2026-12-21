@@ -27,7 +27,7 @@ Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
 
 # Parse ook de handmatige rollback-/hervatscripts zonder ze uit te voeren.
 # Zo wordt syntaxfoutencontrole onderdeel van de Windows-CI.
-foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1')) {
+foreach ($scriptName in @('rollback-latest.ps1', 'enable-auto-updates.ps1', 'resume-auto-updates.ps1', 'start.ps1')) {
     $scriptPath = Join-Path $appRoot $scriptName
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
         throw "Beheerscript ontbreekt: $scriptPath"
@@ -157,8 +157,8 @@ try {
         throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
     }
     $installedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
-    if ($installedUpdater -notmatch 'BRANCH = "bouw/examenverwerker-0.21-erratum-score"') {
-        throw 'De geüpdatete lokale updater verwijst niet naar de vaste 0.21-releasebranch.'
+    if ($installedUpdater -notmatch 'BRANCH = os\.environ\.get\("EXAMENVERWERKER_UPDATE_BRANCH", "main"\)') {
+        throw 'De geüpdatete lokale updater heeft niet de veilige main-default met expliciete branchoverride.'
     }
 
     # Controleer ook dat de analyseknop in de werkelijk geserveerde
