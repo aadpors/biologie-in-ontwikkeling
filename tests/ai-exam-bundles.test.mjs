@@ -100,3 +100,94 @@ test("incomplete or missing context sources never become available", async () =>
   assert.equal(manifest.questions[question.id].reason,"incomplete_source_bundle");
   fs.rmSync(root,{recursive:true,force:true});
 });
+
+
+test("multiple-choice amendments remain complete and invalidate stale source approvals", async () => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"bioscope-ai-mcq-amendment-"));
+  const sourceRoot=path.join(root,"synced-data");
+  const repositoryRoot=path.join(root,"site");
+  const outputDir=path.join(repositoryRoot,"ai-exam-bundles");
+  fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","contexts"),{recursive:true});
+  fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments"),{recursive:true});
+  fs.mkdirSync(path.join(repositoryRoot,"exam-snippets"),{recursive:true});
+  const put=(base,relative,content)=>{
+    const full=path.join(base,relative);
+    fs.mkdirSync(path.dirname(full),{recursive:true});
+    fs.writeFileSync(full,content);
+  };
+  put(sourceRoot,"exams/fixture/derived/contexts/context.png","context bytes");
+  put(sourceRoot,"exams/fixture/derived/opgaven_fragments/question.png","question bytes");
+  put(repositoryRoot,"exam-snippets/cv-vw21t2-mcq-30.jpg","official correction scheme bytes");
+  put(repositoryRoot,"exam-snippets/cv-vw21t2-mcq-30-amendment.jpg","official correction supplement bytes");
+
+  const commit="c".repeat(40);
+  const imageUrl=relative=>"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"+commit+"/examenverwerker/0.19/synced-data/"+relative;
+  const questionId="vwo-2021-t2-q30";
+  const supplementText="Aanvulling: naast antwoord D moet ook antwoord B twee scorepunten krijgen.";
+  const dataset={
+    dataVersion:"fixture-mcq-supplement-v1",
+    source:{commit,branch:"source"},
+    exams:[{
+      examId:"vwo-2021-t2",level:"vwo",year:2021,period:2,
+      sourceDocuments:[
+        {type:"opgaven",label:"Opgaven",filename:"opgaven.pdf",url:"https://example.test/opgaven.pdf"},
+        {type:"correctievoorschrift",label:"Correctievoorschrift",filename:"cv.pdf",url:"https://example.test/cv.pdf"},
+        {type:"aanvulling_correctievoorschrift",label:"Aanvulling correctievoorschrift",filename:"cv-aanvulling.pdf",url:"https://example.test/cv-aanvulling.pdf"}
+      ]
+    }],
+    contextGroups:[{
+      id:"context-pku",examId:"vwo-2021-t2",title:"De hielprik en PKU",
+      fragments:[{id:"ctx-1",order:1,questionNumbers:[30],imageUrl:imageUrl("exams/fixture/derived/contexts/context.png")}]
+    }],
+    questions:[{
+      id:questionId,examId:"vwo-2021-t2",contextGroupId:"context-pku",
+      level:"vwo",year:2021,period:2,number:30,
+      interactionType:"meerkeuze",answerKind:"meerkeuze",
+      maxPoints:2,options:[{letter:"A"},{letter:"B"},{letter:"C"},{letter:"D"}],
+      correctAnswerLetters:["D","B"],correctAnswerLetter:"D",
+      classification:{theme:"Stofwisseling en transport",concept:"Eiwitten"},
+      answerText:"D\\n\\n"+supplementText,
+      questionImages:[{url:imageUrl("exams/fixture/derived/opgaven_fragments/question.png")}]
+    }]
+  };
+  const datasetPath=path.join(root,"dataset.json");
+  const reviewPath=path.join(root,"review.json");
+  fs.writeFileSync(datasetPath,JSON.stringify(dataset));
+  fs.writeFileSync(reviewPath,JSON.stringify({schemaVersion:1,questions:{}}));
+
+  const first=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  const firstEntry=first.questions[questionId];
+  const bundlePath=path.join(outputDir,firstEntry.bundlePath);
+  const firstBundle=JSON.parse(fs.readFileSync(bundlePath,"utf8"));
+  assert.equal(firstEntry.available,false,"A complete bundle must remain unavailable until reviewed");
+  assert.equal(firstBundle.complete,true,"A multiple-choice amendment must count as complete only when rendered");
+  assert.deepEqual(firstBundle.officialAssessment.correctAnswerLetters,["D","B"],
+    "The original answer and the official accepted alternative must both remain in the answer key");
+  assert.ok(firstBundle.officialAssessment.answerText.includes(supplementText));
+  assert.deepEqual(firstBundle.images.map(image=>image.kind),[
+    "context","question","official_answer_model","official_correction_supplement"
+  ]);
+
+  fs.writeFileSync(reviewPath,JSON.stringify({
+    schemaVersion:1,
+    questions:{
+      [questionId]:{
+        sourceFingerprint:firstEntry.sourceFingerprint,
+        reviewedBy:"ChatGPT GPT-6 (broncontrole)",
+        reviewedAt:"2026-12-21",
+        reviewNotes:"Gecontroleerde testfixture voor een meerkeuze-aanvulling."
+      }
+    }
+  }));
+  const approved=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(approved.questions[questionId].available,true);
+
+  dataset.questions[0].answerText += "\\nAanvulling: er geldt nog een tweede, gewijzigde toelichting.";
+  fs.writeFileSync(datasetPath,JSON.stringify(dataset));
+  const changed=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(changed.questions[questionId].complete,true);
+  assert.equal(changed.questions[questionId].available,false,
+    "Changing the official amendment must invalidate its earlier approval fingerprint");
+
+  fs.rmSync(root,{recursive:true,force:true});
+});
