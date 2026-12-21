@@ -289,3 +289,18 @@ De run op de oorspronkelijke implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a
 - Geen Supabase-migratie op de bestaande database toegepast.
 - Geen leerling-AI ingeschakeld.
 - Geen betaalde Cloudflare-dienst of billing geactiveerd.
+
+### Vervolgcontrole en gerichte browser-testcorrectie — 21 december 2026
+
+Op branch-head `40a4449bac20dc00e6ed61e5f2c6a7c140bf0abe` is de volledige PR-validatie opnieuw bekeken.
+
+- De hoofdjob `validate` slaagde, inclusief de AI-bronbundeltests, de modelrunner- en reviewscorertests, de Cloudflare Worker-/limiettests en de learner-profielintegratie.
+- De afzonderlijke lokale Supabase-validatie slaagde.
+- De homepage-, admin- en oefensetbrowserproeven slaagden.
+- De learner-accountbrowserproef faalde bij de test voor lege invoer voor `Formuleren`. De test gebruikte `havo-2021-t1-q01`, maar diezelfde vraag was eerder in deze test al gebruikt om een gastantwoord naar een leerlingprofiel over te zetten. Het antwoordveld was dus niet leeg; de productiecode deed terecht geen melding voor een ontbrekend eigen antwoord. Dit was een onjuiste testaanname, geen gevonden regressie in de AI-functionaliteit.
+- De browserproef is gecorrigeerd door het antwoordveld in de test expliciet leeg te maken vóór de negatieve validatiecontrole. Daarna wordt alsnog een eigen conceptantwoord ingevuld en de normale hulpaanroep gecontroleerd. De productiecode, echte examendata en database worden hiervoor niet aangepast.
+- De afzonderlijke `browser-practical`-job was bij deze controle nog bezig. De eerdere bekende bronrubriceringsblokkade (21 records voor 25 volledig gepubliceerde examens) blijft apart staan; de norm wordt niet verlaagd.
+
+Cloudflare-documentatie is opnieuw gecontroleerd op 21 december 2026. Het gekozen model `@cf/google/gemma-4-26b-a4b-it` ondersteunt afbeeldingen en vermeldt Zero Data Retention. Workers Free heeft 10.000 Neurons per dag; bij overschrijding worden verdere verzoeken op Free geweigerd. Gebruik boven die gratis grens vereist Workers Paid en kan worden gefactureerd. De interne reservering blijft maximaal 9.000 geschatte Neurons per dag. De status van het daadwerkelijke Cloudflare-account is niet via GitHub vast te stellen; vóór deployment moet expliciet worden gecontroleerd dat het account op Workers Free staat. Er is niets gedeployed en geen billing gewijzigd.
+
+De acht bronkandidaten blijven `pending`; de velden `reviewedBy` en `reviewedAt` zijn nog niet door de BioScope-docent ingevuld. Er zijn geen echte modelaanroepen gedaan. Alle productieflags blijven uitgeschakeld.

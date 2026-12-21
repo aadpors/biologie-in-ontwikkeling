@@ -346,6 +346,11 @@ export function createClient() {
     assert.equal(await openQuestionCard.locator('[data-ai-help-type="formulate"]').count(), 1);
     assert.equal(await openQuestionCard.locator('[data-ai-help-type="review"]').count(), 1);
     const requestsBeforeEmptyFormulation = aiRequests.length;
+    // q01 was also used above for the guest-to-profile answer-transfer test.
+    // Clear that pre-existing draft so this assertion really tests empty-input validation.
+    await openQuestionCard.locator("[data-response]").fill("");
+    assert.equal(await openQuestionCard.locator("[data-response]").inputValue(), "",
+      "The formulation validation test must start without an existing learner draft.");
     await openQuestionCard.locator('[data-ai-help-type="formulate"]').click();
     await page.waitForFunction(() => /Schrijf eerst zelf een eerste antwoord/i.test(
       document.querySelector('#contextStage [data-question-id="havo-2021-t1-q01"] [data-ai-status]')?.innerText || ""
