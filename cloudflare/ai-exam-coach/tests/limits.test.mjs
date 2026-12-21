@@ -110,6 +110,16 @@ test("neuron reservation conservatively includes image and response allowance", 
   assert.ok(withOneImage > textOnly);
   assert.ok(withThreeImages > withOneImage);
   assert.ok(withOneImage > 0);
+  assert.equal(
+    estimateNeuronReservation({ imageCount: 1, promptCharacters: 0, bundleCharacters: 0, studentCharacters: 0, historyCharacters: 0, maximumOutputTokens: 0 }),
+    73,
+    "The image reservation must conservatively budget 8,000 image tokens per image."
+  );
+  assert.equal(
+    estimateNeuronReservation({ imageCount: 3, promptCharacters: 0, bundleCharacters: 0, studentCharacters: 0, historyCharacters: 0, maximumOutputTokens: 0 }),
+    219,
+    "The daily Neuron estimate must scale with every source image."
+  );
 });
 
 test("a learner cannot bypass the daily cap by starting new sessions", () => {
