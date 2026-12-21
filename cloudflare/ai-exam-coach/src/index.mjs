@@ -310,6 +310,9 @@ async function handleAssist(request, env, cors) {
   if (String(env.AI_ENABLED).toLowerCase() !== "true") {
     return jsonResponse({ error: "ai_not_enabled", message: "AI-hulp is nog niet geactiveerd." }, 503, cors);
   }
+  if (!env.SUPABASE_SERVICE_ROLE_KEY) {
+    return jsonResponse({ error: "ai_backend_not_configured", message: "De AI-dienst is nog niet volledig geconfigureerd." }, 503, cors);
+  }
 
   const token = readBearerToken(request);
   if (!token) return jsonResponse({ error: "authentication_required" }, 401, cors);
