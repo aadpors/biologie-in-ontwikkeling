@@ -2,17 +2,62 @@
  * Groepeer contextfragmenten voor de oefenmodule.
  *
  * Nieuwe Examenverwerker-exports bevatten een expliciete context_group_id
- * en context_group_question_numbers. Oudere exports bevatten die metadata
- * niet; daarvoor blijft de historische groepering op overlappende vragen
- * intact.
+ * en context_group_question_numbers. Een selectie die binnen zo'n expliciete
+ * groep handmatig is aangevuld, kan zelf nog geen group-ID hebben. Die losse
+ * fragmenten worden aan precies één passende expliciete groep gekoppeld.
+ * Oudere exports zonder expliciete IDs behouden de historische groepering
+ * op overlappende vragen.
  */
 export function groupContextFragments(fragments) {
   const components = new Map();
-  const hasExplicitContextGroups = fragments.some(fragment => fragment.contextGroupId);
+  const explicitGroups = fragments.filter(fragment => fragment.contextGroupId);
 
-  if (hasExplicitContextGroups) {
+  if (explicitGroups.length) {
+    for (const fragment of explicitGroups) {
+      const key = fragment.contextGroupId;
+      if (!components.has(key)) components.set(key, []);
+      components.get(key).push(fragment);
+    }
+
     fragments.forEach((fragment, index) => {
-      const key = fragment.contextGroupId || "legacy-context-" + index;
+      if (fragment.contextGroupId) return;
+
+      const questionNumbers = new Set(fragment.questionNumbers || []);
+      const overlappingGroups = [...components.entries()].filter(([, items]) => {
+        const groupQuestions = new Set(items.flatMap(item =>
+          item.contextGroupQuestionNumbers?.length
+            ? item.contextGroupQuestionNumbers
+            : (item.questionNumbers || [])
+        ));
+        return [...questionNumbers].some(number => groupQuestions.has(number));
+      });
+
+      let targetGroup = null;
+      if (overlappingGroups.length === 1) {
+        targetGroup = overlappingGroups[0][0];
+      } else if (overlappingGroups.length > 1) {
+        const anchor = Number(fragment.pageAnchorQuestionNumber);
+        const anchorGroups = Number.isInteger(anchor)
+          ? overlappingGroups.filter(([, items]) => items.some(item =>
+              (item.contextGroupQuestionNumbers?.length
+                ? item.contextGroupQuestionNumbers
+                : (item.questionNumbers || [])
+              ).includes(anchor)
+            ))
+          : [];
+        if (anchorGroups.length === 1) {
+          targetGroup = anchorGroups[0][0];
+        } else {
+          throw new Error(
+            "Contextfragment '" + (fragment.id || index + 1) +
+            "' overlapt meerdere expliciete contextgroepen; controleer de handmatige contextkoppeling."
+          );
+        }
+      }
+
+      // Een contextfragment zonder overlap met een expliciete groep is een
+      // afzonderlijke context, niet een reden om andere groepen samen te voegen.
+      const key = targetGroup || "legacy-context-" + index;
       if (!components.has(key)) components.set(key, []);
       components.get(key).push(fragment);
     });
