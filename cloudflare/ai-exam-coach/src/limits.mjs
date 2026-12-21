@@ -148,14 +148,22 @@ export class AiUsageLimiter {
 
   async alarm() {
     const cutoff = Date.now() - 24 * 60 * 60 * 1000;
-    const entries = this.ctx.storage.kv.list({ prefix: "user:", limit: 500 });
     let retained = false;
-    for (const [key, state] of entries) {
-      if (!state || Number(state.lastRequestAt || 0) < cutoff) {
-        this.ctx.storage.kv.delete(key);
-      } else {
-        retained = true;
+    let startAfter;
+    for (;;) {
+      const options = { prefix: "user:", limit: 500 };
+      if (startAfter) options.startAfter = startAfter;
+      const entries = [...this.ctx.storage.kv.list(options)];
+      if (!entries.length) break;
+      for (const [key, state] of entries) {
+        if (!state || Number(state.lastRequestAt || 0) < cutoff) {
+          this.ctx.storage.kv.delete(key);
+        } else {
+          retained = true;
+        }
       }
+      startAfter = entries[entries.length - 1][0];
+      if (entries.length < 500) break;
     }
     if (retained) {
       await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000);
