@@ -165,6 +165,31 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .learner-stat span{display:block;margin-top:5px;color:var(--bs-muted);font-size:10px;font-weight:650;line-height:1.4}
 .learner-stats-note{grid-column:1/-1;margin:0;color:var(--bs-muted);font-size:11px;line-height:1.5}
 @media(max-width:620px){.learner-account{grid-template-columns:1fr}.learner-account-actions{justify-content:flex-start}.learner-form{grid-template-columns:1fr}.learner-stats{grid-template-columns:1fr}}
+
+/* BioScope AI exam coach — isolated styles, feature-flagged in the page config. */
+.ai-coach-entry{margin-top:14px;padding-top:12px;border-top:1px solid #e1e9e1}
+.ai-coach-trigger{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 13px;border:1px solid #cbd9cc;border-radius:9px;background:#f7faf7;color:var(--bs-forest);font:700 12px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.ai-coach-trigger:hover{background:#edf4ed}
+.ai-coach-panel{margin-top:12px;padding:14px;border:1px solid #dce6dc;border-radius:12px;background:#fbfdfb}
+.ai-coach-panel[hidden],.ai-coach-disclaimer[hidden],.ai-coach-workspace[hidden]{display:none}
+.ai-coach-heading{margin:0 0 7px;color:var(--bs-forest);font:750 15px Manrope,sans-serif}
+.ai-coach-disclaimer{padding:12px;border:1px solid #ead9a6;border-radius:9px;background:#fffaf0;color:#554b30;font-size:12px;line-height:1.55}
+.ai-coach-disclaimer p{margin:6px 0}
+.ai-coach-consent{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-weight:650}
+.ai-coach-consent input{margin-top:2px;flex:0 0 auto}
+.ai-coach-accept{margin-top:10px;padding:8px 12px;border:0;border-radius:8px;background:var(--bs-forest);color:#fff;font-weight:700;cursor:pointer}
+.ai-coach-accept:disabled{opacity:.45;cursor:not-allowed}
+.ai-coach-actions{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.ai-coach-help-type{padding:7px 10px;border:1px solid #d4dfd4;border-radius:8px;background:#fff;color:var(--bs-forest);font:650 12px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.ai-coach-help-type.is-selected{border-color:var(--bs-forest);background:#eaf2ea}
+.ai-coach-message{display:block;width:100%;min-height:64px;box-sizing:border-box;padding:9px 10px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink);font:13px/1.5 'DM Sans',Arial,sans-serif;resize:vertical}
+.ai-coach-send{margin-top:8px;padding:8px 12px;border:0;border-radius:8px;background:var(--bs-forest);color:#fff;font-weight:700;cursor:pointer}
+.ai-coach-send:disabled,.ai-coach-help-type:disabled{opacity:.5;cursor:not-allowed}
+.ai-coach-status{min-height:18px;margin:8px 0 0;color:var(--bs-muted);font-size:11px}
+.ai-coach-answer{margin-top:10px;padding:12px;border:1px solid #dce6dc;border-radius:9px;background:#fff;color:var(--bs-ink);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-coach-answer[hidden]{display:none}
+@media(max-width:640px){.ai-coach-panel{padding:11px}.ai-coach-actions{gap:6px}.ai-coach-help-type{flex:1 1 42%;}}
+
 </style>
 </head>
 <body class="exam-page">
@@ -243,10 +268,18 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
+<script src="./assets/bioscope-ai-coach-config.js"></script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 "use strict";
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const aiCoachConfig=window.BIOSCOPE_AI_COACH_CONFIG||{enabled:false,endpoint:""};
+const AI_COACH_ENABLED=aiCoachConfig.enabled===true&&typeof aiCoachConfig.endpoint==="string"&&/^https:\/\//i.test(aiCoachConfig.endpoint);
+const AI_COACH_DISCLAIMER_SESSION_KEY="bioscopeAiCoachPrivacyAcceptedV1";
+const aiCoachSessionId=crypto.randomUUID();
+const aiCoachConversations=new Map();
+const aiCoachHelpLabels={hint:"hint",approach:"aanpak",explain:"uitleg",formulate:"formuleren",review:"nakijken"};
+
 let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map(),learnerActivationToken=0,learnerAuthFlowBusy=false;
 let learnerPendingStorageFailed=false;
 let learnerStatsRequest=0;
@@ -547,6 +580,12 @@ function answerModelMarkup(q){
  const selfScore=q.scoreOverride?.award==="always"||automaticallyScored?"":'<div class="self-score"><span class="self-score-label">Mijn score</span><div class="self-score-options" role="group" aria-label="Kies je behaalde score bij vraag '+Number(q.number)+'">'+selfScoreOptions+'</div><span class="self-score-max">van '+Number(q.maxPoints||0)+' punten</span><button type="button" class="self-score-clear" data-score-clear '+(hasSelfScore?'':'hidden')+'>Wissen</button></div>';
  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+snippetImageMarkup(answerSnippetPath(q),alt,"",false,"answer-model-snippet")+amendment+scoreOverrideNote+points+selfScore+'</div>';
 }
+
+function aiCoachMarkup(q){
+ if(!AI_COACH_ENABLED||!learnerSession)return "";
+ const reviewButton=q.interactionType==="open"?'<button type="button" class="ai-coach-help-type" data-ai-help-type="review">Nakijken</button>':"";
+ return '<section class="ai-coach-entry"><button type="button" class="ai-coach-trigger" data-ai-open aria-expanded="false">Vraag AI om hulp</button><div class="ai-coach-panel" data-ai-panel hidden><h4 class="ai-coach-heading">AI-hulp bij deze examenvraag</h4><div class="ai-coach-disclaimer" data-ai-disclaimer hidden><strong>Let op: externe AI-hulp en je prestatie-index</strong><p>Je vraag en eventueel je antwoord worden naar een externe AI-dienst van Cloudflare gestuurd om feedback te genereren. Deel nooit je naam, adres, e-mailadres of andere persoonlijke gegevens.</p><p>AI kan fouten maken. Het officiële correctievoorschrift blijft leidend. Gebruik je AI-hulp vóórdat je eerste antwoord is nagekeken, dan telt de latere score niet als zelfstandig behaalde punten voor je prestatie-index. Je behaalde score blijft wel zichtbaar bij je leerresultaten.</p><label class="ai-coach-consent"><input type="checkbox" data-ai-consent> Ik heb deze waarschuwing gelezen en begrijp dat ik geen persoonlijke gegevens moet delen.</label><button type="button" class="ai-coach-accept" data-ai-accept disabled>Begrepen, doorgaan</button></div><div class="ai-coach-workspace" data-ai-workspace hidden><div class="ai-coach-actions"><button type="button" class="ai-coach-help-type" data-ai-help-type="hint">Hint</button><button type="button" class="ai-coach-help-type" data-ai-help-type="approach">Aanpak</button><button type="button" class="ai-coach-help-type" data-ai-help-type="explain">Uitleg</button><button type="button" class="ai-coach-help-type" data-ai-help-type="formulate">Formuleren</button>'+reviewButton+'</div><label class="exam-field"><span>Vervolgvraag (optioneel)</span><textarea class="ai-coach-message" data-ai-message maxlength="1000" placeholder="Stel een vervolgvraag over deze examenvraag…"></textarea></label><button type="button" class="ai-coach-send" data-ai-send disabled>Stuur vervolgvraag</button><p class="ai-coach-status" data-ai-status role="status" aria-live="polite"></p><div class="ai-coach-answer" data-ai-answer hidden></div></div></div></section>';
+}
 function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
  let answerUI="";
@@ -596,7 +635,7 @@ function renderQuestion(q,index){
  return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
   tags+scoreRule+'<figure class="question-fragment">'+images+'<figcaption class="snippet-caption"><span class="snippet-caption-info">Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</span>'+snippetZoomControlMarkup()+'</figcaption></figure>'+
-  '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
+  '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+aiCoachMarkup(q)+'</article>';
 }
 function render(){
  renderDots();updateProgress();
@@ -768,7 +807,138 @@ function bindQuestionControls(group){
    writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);
    updateSelfScoreButtons(q,card);updateProgress();
   });
+
   updateSelfScoreButtons(q,card);
+  bindAiCoach(q,card);
+ }
+}
+function bindAiCoach(q,card){
+ const openButton=card.querySelector("[data-ai-open]");
+ const panel=card.querySelector("[data-ai-panel]");
+ const disclaimer=card.querySelector("[data-ai-disclaimer]");
+ const workspace=card.querySelector("[data-ai-workspace]");
+ if(!openButton||!panel||!disclaimer||!workspace)return;
+ const consentKey=AI_COACH_DISCLAIMER_SESSION_KEY;
+ const hasConsent=()=>{try{return sessionStorage.getItem(consentKey)==="accepted";}catch{return false;}};
+ const showWorkspace=()=>{disclaimer.hidden=true;workspace.hidden=false;};
+ const showDisclaimer=()=>{disclaimer.hidden=false;workspace.hidden=true;};
+ const activateWorkspace=()=>{if(hasConsent())showWorkspace();else showDisclaimer();};
+ openButton.addEventListener("click",()=>{
+  panel.hidden=!panel.hidden;
+  openButton.setAttribute("aria-expanded",panel.hidden?"false":"true");
+  if(!panel.hidden)activateWorkspace();
+ });
+ const consent=panel.querySelector("[data-ai-consent]");
+ const accept=panel.querySelector("[data-ai-accept]");
+ if(consent&&accept){
+  consent.addEventListener("change",()=>{accept.disabled=!consent.checked;});
+  accept.addEventListener("click",()=>{
+   if(!consent.checked)return;
+   try{sessionStorage.setItem(consentKey,"accepted");}catch{}
+   showWorkspace();
+  });
+ }
+ panel.querySelectorAll("[data-ai-help-type]").forEach(button=>button.addEventListener("click",()=>{
+  const helpType=button.dataset.aiHelpType;
+  panel.dataset.activeHelpType=helpType;
+  panel.querySelectorAll("[data-ai-help-type]").forEach(item=>{
+   const selected=item===button;
+   item.classList.toggle("is-selected",selected);
+   item.setAttribute("aria-pressed",selected?"true":"false");
+  });
+  if(!hasConsent()){showDisclaimer();return;}
+  showWorkspace();
+  requestAiCoachAnswer(q,card,helpType).catch(()=>{});
+ }));
+ const send=panel.querySelector("[data-ai-send]");
+ const message=panel.querySelector("[data-ai-message]");
+ if(send){
+  send.addEventListener("click",()=>{
+   const helpType=panel.dataset.activeHelpType;
+   if(!helpType){panel.querySelector("[data-ai-status]").textContent="Kies eerst een hulpvorm.";return;}
+   if(!hasConsent()){showDisclaimer();return;}
+   requestAiCoachAnswer(q,card,helpType).catch(()=>{});
+  });
+ }
+ if(message&&send){
+  message.addEventListener("input",()=>{send.disabled=!panel.dataset.activeHelpType||!message.value.trim();});
+ }
+}
+async function requestAiCoachAnswer(q,card,helpType){
+ const panel=card.querySelector("[data-ai-panel]");
+ if(!panel||panel.dataset.busy==="true")return;
+ const status=panel.querySelector("[data-ai-status]");
+ const output=panel.querySelector("[data-ai-answer]");
+ const messageInput=panel.querySelector("[data-ai-message]");
+ const sendButton=panel.querySelector("[data-ai-send]");
+ const answerPanel=card.querySelector(".answer-panel");
+ const answerControls=answerPanel?[...answerPanel.querySelectorAll("input,textarea,button")]:[];
+ const originalDisabled=answerControls.map(control=>control.disabled);
+ const helpButtons=[...panel.querySelectorAll("[data-ai-help-type],[data-ai-send]")];
+ const originalHelpDisabled=helpButtons.map(control=>control.disabled);
+ panel.dataset.busy="true";
+ answerControls.forEach(control=>{control.disabled=true;});
+ helpButtons.forEach(control=>{control.disabled=true;});
+ status.textContent="AI-hulp wordt voorbereid…";
+ output.hidden=true;
+ try{
+  if(!learnerSession||!learnerUserId)throw new Error("Log in met je leerlingprofiel om AI-hulp te gebruiken.");
+  const answer=state.answers[q.id]||{};
+  if(helpType==="review"&&!String(answer.response||"").trim())throw new Error("Vul eerst je eigen open antwoord in voordat je het laat nakijken.");
+  if(pointsForQuestion(q)!==null){
+   const firstAttemptSaved=await queueLearnerFirstAttempt(q);
+   if(firstAttemptSaved!==true)throw new Error("Je eerste beoordeelde poging kon niet veilig worden opgeslagen. AI-hulp is daarom niet gestart.");
+  }
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  if(sessionError||!sessionData?.session?.access_token)throw new Error("Je leerlingaanmelding is niet meer actief. Log opnieuw in.");
+  const message=String(messageInput?.value||"").trim().slice(0,1000);
+  const history=aiCoachConversations.get(q.id)||[];
+  const helpLabel=aiCoachHelpLabels[helpType]||"hulp";
+  const userHistoryText=message||"Geef "+helpLabel+" bij deze examenvraag.";
+  const endpoint=aiCoachConfig.endpoint.replace(/\/+$/,"");
+  const response=await fetch(endpoint+"/v1/assist",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionData.session.access_token},
+   body:JSON.stringify({
+    questionId:q.id,
+    helpType,
+    message,
+    answer:["review","formulate"].includes(helpType)?answer:null,
+    history:history.slice(-4),
+    sessionId:aiCoachSessionId
+   })
+  });
+  let result;
+  try{result=await response.json();}catch{result=null;}
+  if(!response.ok){
+   throw new Error(result?.message||"AI-hulp is tijdelijk niet beschikbaar (HTTP "+response.status+").");
+  }
+  if(!result||typeof result.answer!=="string")throw new Error("De AI gaf geen controleerbaar antwoord.");
+  output.textContent=result.answer;
+  output.hidden=false;
+  if(result.status==="ok"&&result.assistanceRecorded===true){
+   const note=result.affectsIndependentFirstAttempt===true
+    ?"\n\nLet op: deze AI-hulp is gegeven vóór je eerste beoordeelde poging. De latere score blijft zichtbaar, maar telt niet mee als zelfstandig behaalde punten voor je prestatie-index."
+    :"\n\nJe eerste beoordeelde poging was al vastgelegd. Deze AI-hulp verandert die eerste-pogingsscore niet.";
+   output.textContent+=note;
+   const nextHistory=[...history,{role:"user",content:userHistoryText},{role:"assistant",content:result.answer}].slice(-4);
+   aiCoachConversations.set(q.id,nextHistory);
+  }else if(result.status==="out_of_scope"){
+   status.textContent="Deze assistent helpt uitsluitend bij de actieve biologie-examenvraag.";
+  }else if(result.status==="uncertain"){
+   status.textContent="De AI kan dit op basis van de beschikbare examenbron niet betrouwbaar beoordelen.";
+  }else{
+   status.textContent="";
+  }
+  if(messageInput)messageInput.value="";
+  if(sendButton)sendButton.disabled=true;
+ }catch(error){
+  status.textContent=error?.message||"AI-hulp is tijdelijk niet beschikbaar.";
+ }finally{
+  panel.dataset.busy="false";
+  answerControls.forEach((control,index)=>{control.disabled=originalDisabled[index];});
+  helpButtons.forEach((control,index)=>{control.disabled=originalHelpDisabled[index];});
+  if(messageInput&&sendButton)sendButton.disabled=!panel.dataset.activeHelpType||!messageInput.value.trim();
  }
 }
 function formatLearnerStatNumber(value){return Number(value||0).toLocaleString("nl-NL",{maximumFractionDigits:1});}
@@ -778,15 +948,17 @@ function updateLearnerStatsNote(message){
 }
 function renderLearnerStats(row){
  const made=Number(row.questions_made||0),scored=Number(row.scored_questions||0);
+ const independent=Number(row.independent_questions??Math.max(0,scored-Number(row.assisted_questions||0)));
+ const assisted=Number(row.assisted_questions||0);
  $("learnerStatQuestions").textContent=formatLearnerStatNumber(made);
  $("learnerStatPoints").textContent=formatLearnerStatNumber(row.earned_points)+" / "+formatLearnerStatNumber(row.possible_points);
  $("learnerStatPercentile").textContent=row.percentile===null||row.percentile===undefined?"—":formatLearnerStatNumber(row.percentile)+"%";
  const comparisonCount=Number(row.comparison_count||0);
  const scoreNote=scored<made
-  ?scored+" van "+made+" gemaakte vragen hebben een beoordeelde eerste poging; de puntentelling omvat alleen beoordeelde vragen."
-  :"Puntentelling op basis van "+scored+" beoordeelde eerste pogingen.";
+  ?independent+" zelfstandige en "+assisted+" met AI-hulp gemaakte beoordeelde vragen; "+(made-scored)+" vragen hebben nog geen beoordeelde eerste poging."
+  :"Puntentelling op basis van "+independent+" zelfstandige eerste pogingen"+(assisted?" en "+assisted+" AI-geholpen eerste pogingen die niet als zelfstandige punten meetellen.":".");
  const percentileNote=row.percentile===null||row.percentile===undefined
-  ?"Je percentiel verschijnt vanaf 10 beoordeelde eerste pogingen en zodra minstens 10 andere leerlingen ieder 10 eerste pogingen hebben. Vergelijkingsgroep: "+comparisonCount+" leerlingen."
+  ?"Je percentiel verschijnt vanaf 10 zelfstandige eerste pogingen en zodra minstens 10 andere leerlingen ieder 10 zelfstandige eerste pogingen hebben. Vergelijkingsgroep: "+comparisonCount+" leerlingen."
   :"Je scoort hoger dan ongeveer "+formatLearnerStatNumber(row.percentile)+"% van "+comparisonCount+" andere leerlingen.";
  updateLearnerStatsNote(scoreNote+" "+percentileNote);
 }
