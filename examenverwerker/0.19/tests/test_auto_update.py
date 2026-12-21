@@ -122,6 +122,17 @@ class AutomaticUpdateTests(unittest.TestCase):
                 # bootstrapdownload van de releasebranch mislukt.
                 self.assertIn("bestaande programmaversie blijft behouden", content.lower())
 
+        batch = (root / "start.bat").read_text(encoding="utf-8")
+        powershell = (root / "start.ps1").read_text(encoding="utf-8")
+        smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
+        self.assertIn("if ($b -notmatch '^[A-Za-z0-9._/-]{1,120}$'", batch)
+        self.assertIn("'+$b+'/examenverwerker/0.19/examenverwerker/auto_update.py'", batch)
+        self.assertIn("if ($UpdateBranch -notmatch '^[A-Za-z0-9._/-]{1,120}$'", powershell)
+        self.assertIn("/$UpdateBranch/examenverwerker/0.19/examenverwerker/auto_update.py", powershell)
+        self.assertNotIn("bouw/examenverwerker-0.21-erratum-score", batch + powershell)
+        self.assertIn("if ($expectedUpdateBranch -match '[^A-Za-z0-9._/-]' -or", smoke_test)
+        self.assertIn("($expectedUpdateBranch -split '/') -contains '..'", smoke_test)
+
     def test_browser_runtime_modules_survive_program_rollback(self):
         self.assertIn("examenverwerker/launcher.py", ROLLBACK_BOOTSTRAP_FILES)
         self.assertIn("examenverwerker/browser_sessions.py", ROLLBACK_BOOTSTRAP_FILES)
