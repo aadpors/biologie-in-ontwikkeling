@@ -1344,100 +1344,358 @@ async function renderErratumStage() {
 async function renderFinalReviewStage() {
   const panel = $('#stagePanel');
   const readOnly = state.inspectStepKey === 'eindcontrole';
+  panel.innerHTML = '<p class="muted">Integrale eindcontrole samenstellen…</p>';
+
   try {
     const result = await api(`/api/exams/${state.examId}/final-review`);
-    const images = (segments, label) => (segments || []).map(segment =>
-      `<img class="fragment-image" loading="lazy" src="${escapeHtml(segment.url)}" alt="${escapeHtml(label)}">`
-    ).join('');
-    const reviewedCount = result.questions.filter(question => question.reviewed).length;
-    const unverified = result.unverified_scores || [];
-    panel.innerHTML = `
-      <p class="eyebrow">FASE 9 · HANDMATIGE EINDCONTROLE</p>
-      <h2>${readOnly ? 'Integrale eindcontrole afgerond' : 'Controleer alle vragen'}</h2>
-      <p class="lead">Stap 15 heeft de contexten en snippets automatisch samengesteld. Controleer hier per vraag of de opgave, context, uitwerkbijlage, het correctievoorschrift en de antwoordvorm correct bij elkaar horen. Vink iedere vraag pas aan nadat je de bronnen hebt bekeken. De eindcontrole wordt niet automatisch goedgekeurd.</p>
-      <div class="notice">${reviewedCount} van ${result.question_count} vragen gecontroleerd.</div>
-      ${unverified.length ? `<div class="notice">Voor vraag/vraagvragen ${unverified.join(', ')} ontbreekt nog een maximumscorevergelijking. Herstel dit eerst in stap 14; daarna kan de eindcontrole worden afgerond.</div>` : ''}
-      <div class="final-review-list">
-        ${result.questions.map((question, index) => {
-          const note = question.resolution_note || question.relation_note || '';
-          const scoreLabel = question.points_match === true ? 'Gelijk' : question.points_match === false ? 'Afwijkend' : 'Onvolledig';
-          return `
-            <details class="analysis-card final-review-question" data-final-question data-question-number="${question.question_number}" ${index === 0 ? 'open' : ''}>
-              <summary>Vraag ${question.question_number} · ${escapeHtml(question.question_type)} · ${question.max_points ?? 'onbekend'} punten · ${question.reviewed ? 'gecontroleerd' : 'nog controleren'}</summary>
-              <label class="review-control"><input type="checkbox" data-final-reviewed ${question.reviewed ? 'checked' : ''} ${readOnly ? 'disabled' : ''}> Ik heb de gekoppelde bronnen voor deze vraag gecontroleerd</label>
-              <div class="relation-grid">
-                <span>Vraagtype: ${escapeHtml(question.question_type)}</span>
-                <span>Maximumscore opgave: ${question.max_points ?? 'onbekend'}</span>
-                <span>Maximumscore CV: ${question.cv_max_points ?? 'onbekend'}</span>
-                <span>Antwoordvorm: ${escapeHtml(question.answer_kind || 'onbekend')}</span>
-                <span>Scorevergelijking: ${scoreLabel}</span>
-              </div>
-              ${question.score_override ? `<p class="muted">Officiële scorecorrectie uit het erratum: ${question.score_override.score_points} punten.</p>` : ''}
-              ${question.points_match === false ? `<label class="field">Toelichting op het scoreverschil<textarea data-final-review-note rows="2" maxlength="2000" ${readOnly ? 'disabled' : ''}>${escapeHtml(note)}</textarea></label>` : question.relation_note ? `<p class="muted">Toelichting uit stap 14: ${escapeHtml(question.relation_note)}</p>` : ''}
-              ${(question.context || []).map(context => `<h4>Context · ${escapeHtml(context.title || 'Context')}</h4>${context.url ? `<img class="fragment-image" loading="lazy" src="${escapeHtml(context.url)}" alt="Context bij vraag ${question.question_number}">` : ''}`).join('')}
-              <h4>Opgave</h4>${images(question.opgaven, `Opgave vraag ${question.question_number}`)}
-              ${question.uitwerkbijlage?.length ? `<h4>Uitwerkbijlage</h4>${images(question.uitwerkbijlage, `Uitwerkbijlage vraag ${question.question_number}`)}` : ''}
-              <h4>Correctievoorschrift</h4>${images(question.correctievoorschrift, `Correctievoorschrift vraag ${question.question_number}`)}
-              ${question.cv_aanvulling?.length ? `<h4>Snippets uit de CV-aanvulling</h4>${question.cv_aanvulling.map(fragment => `<p class="muted">Actie: ${escapeHtml(fragment.action)}</p>${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="CV-aanvulling bij vraag ${question.question_number}">`).join('')}`).join('')}` : ''}
-              ${question.options?.length ? `<h4>Vraagopties</h4><ul class="final-answer-options">${question.options.map(option => `
-                <li class="final-answer-option">
-                  <div><strong>${escapeHtml(option.letter)}.</strong> ${escapeHtml(option.text || '')}</div>
-                  ${option.image_data ? `<img class="final-answer-option-image" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${escapeHtml(option.letter)}">` : ''}
-                </li>`).join('')}</ul>` : ''}
-            </details>`;
-        }).join('')}
-      </div>
-      ${readOnly ? '' : '<button class="primary" id="completeFinalReview">Eindcontrole handmatig afronden</button>'}
-      <p id="finalReviewMessage" class="form-error" role="status">${readOnly ? 'Deze stap is afgerond en wordt alleen-lezen weergegeven.' : 'Wijzigingen worden automatisch opgeslagen; alleen de knop onderaan rondt deze stap af.'}</p>`;
+    if (!result.questions?.length) throw new Error('Er zijn geen vraagrecords beschikbaar voor de integrale eindcontrole.');
 
-    if (readOnly) return;
+    let currentIndex = 0;
+    const visited = new Set(result.questions.filter(q => q.reviewed).map(q => q.question_number));
+    const notes = Object.fromEntries(result.questions.map(q => [
+      q.question_number, q.resolution_note || q.relation_note || ''
+    ]));
+    let saveTimer = null;
+    let saveChain = Promise.resolve();
+    let completing = false;
+    let lastSavedSnapshot = '';
 
-    const save = ({draft = true} = {}) => {
-      const questions = [...panel.querySelectorAll('[data-final-question]')].map(card => ({
-        question_number: Number(card.dataset.questionNumber),
-        reviewed: Boolean(card.querySelector('[data-final-reviewed]')?.checked),
-        resolution_note: card.querySelector('[data-final-review-note]')?.value || ''
-      }));
+    const currentQuestion = () => result.questions[currentIndex];
+    const allVisited = () => visited.size === result.questions.length;
+    const unresolvedMismatches = () => result.questions.filter(q =>
+      q.points_match === false && !String(notes[q.question_number] || '').trim()
+    );
+    const unverifiedScoreQuestions = () => result.questions.filter(q => q.points_match == null);
+    const collect = (markAllReviewed = false) => result.questions.map(q => ({
+      question_number: q.question_number,
+      reviewed: markAllReviewed || visited.has(q.question_number),
+      resolution_note: String(notes[q.question_number] || '')
+    }));
+    const snapshot = () => JSON.stringify(collect());
+    const hasUnsavedChanges = () => snapshot() !== lastSavedSnapshot;
+
+    const contextHtml = question => (question.context || []).length
+      ? question.context.map(context => `
+          <figure>
+            <figcaption>Context · pagina ${context.page_number ?? 'onbekend'} · vragen ${context.from_question}–${context.to_question}</figcaption>
+            <img class="fragment-image" loading="lazy" src="${escapeHtml(context.url)}" alt="Context bij vraag ${question.question_number}">
+          </figure>`).join('')
+      : '<p class="muted">Geen afzonderlijke context gekoppeld.</p>';
+
+    const segmentHtml = (segments, alt, emptyMessage) => (segments || []).length
+      ? segments.map(segment => `
+          <figure>
+            ${segment.page_number ? `<figcaption>Pagina ${segment.page_number}</figcaption>` : ''}
+            <img class="fragment-image" loading="lazy" src="${escapeHtml(segment.url)}" alt="${escapeHtml(alt)}">
+          </figure>`).join('')
+      : `<p class="muted">${emptyMessage}</p>`;
+
+    const questionCardHtml = question => {
+      const note = notes[question.question_number] || '';
+      const cvSegments = question.correctievoorschrift || [];
+      const repairButtons = readOnly ? '' : `
+        <details>
+          <summary>Herstelmogelijkheden voor deze vraag</summary>
+          <div class="review-actions">
+            <button class="quiet" type="button" data-repair="opgaven_fragments">Opgavefragment herstellen</button>
+            <button class="quiet" type="button" data-repair="opgaven_analyse">Vraagtype / punten / opties</button>
+            ${examHasDocumentType('uitwerkbijlage') ? '<button class="quiet" type="button" data-repair="uitwerk_fragments">Uitwerkfragment herstellen</button>' : ''}
+            <button class="quiet" type="button" data-repair="cv_fragments">CV-fragment herstellen</button>
+            <button class="quiet" type="button" data-repair="cv_aanvulling">CV-aanvulling aanpassen</button>
+            <button class="quiet" type="button" data-repair="antwoorden">Antwoord aanpassen</button>
+            <button class="quiet" type="button" data-repair="relaties">Koppeling herstellen</button>
+          </div>
+        </details>`;
+      return `
+        <article class="analysis-card final-review-card" data-final-card="${question.question_number}">
+          <div class="card-heading">
+            <h3>Vraag ${question.question_number}</h3>
+            <span class="status-pill">${question.points_match === false ? 'Scoreverschil'
+              : question.points_match == null ? 'Scorecontrole ontbreekt'
+              : cvSegments.length ? 'CV gekoppeld' : 'CV ontbreekt'}</span>
+          </div>
+          <h4>Gekoppelde context</h4>
+          ${contextHtml(question)}
+          <h4>Opgave</h4>
+          ${segmentHtml(question.opgaven, `Opgave ${question.question_number}`, 'Geen opgavefragment gevonden.')}
+          <h4>Uitwerkbijlage</h4>
+          ${segmentHtml(question.uitwerkbijlage, `Uitwerkbijlage vraag ${question.question_number}`, 'Geen bijbehorend onderdeel in de uitwerkbijlage.')}
+          ${result.uitwerkbijlage_document ? `<p><a class="quiet" href="${escapeHtml(result.uitwerkbijlage_document.url)}" target="_blank" rel="noopener">Open volledige uitwerkbijlage (PDF) · ${escapeHtml(result.uitwerkbijlage_document.filename)}</a></p>` : ''}
+          <h4>Correctievoorschrift</h4>
+          ${segmentHtml(cvSegments, `Correctievoorschrift vraag ${question.question_number}`, 'Geen CV-fragment gekoppeld.')}
+          ${(question.cv_aanvulling || []).map(fragment => `
+            <h4>CV-aanvulling · ${escapeHtml(fragment.action)}${fragment.action === 'vervangen' ? ' (vervangt het oorspronkelijke onderdeel)' : ''}</h4>
+            ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="CV-aanvulling bij vraag ${question.question_number}">`).join('')}
+          `).join('')}
+          ${question.options?.length ? `
+            <h4>Herkende antwoordopties</h4>
+            <ul class="final-answer-options">${question.options.map(option => `
+              <li class="final-answer-option">
+                <div><strong>${escapeHtml(option.letter)}.</strong> ${escapeHtml(option.text || '')}</div>
+                ${option.image_data ? `<img class="final-answer-option-image" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${escapeHtml(option.letter)}">` : ''}
+              </li>`).join('')}</ul>` : ''}
+          <div class="relation-grid">
+            <span>Vraagtype: ${escapeHtml(question.question_type || 'onbekend')}</span>
+            <span>Maximumscore opgave: ${question.max_points ?? 'onbekend'}</span>
+            <span>Maximumscore CV: ${question.cv_max_points ?? 'onbekend'}${question.points_reason ? ' · ' + escapeHtml(question.points_reason) : ''}</span>
+            <span>Antwoordvorm: ${escapeHtml(question.answer_kind || 'onbekend')}</span>
+          </div>
+          ${question.score_override ? `<p class="notice">Officiële scorecorrectie: altijd ${question.score_override.score_points} scorepunten toekennen, ongeacht het antwoord.</p>` : ''}
+          <details>
+            <summary>Antwoord / beoordelingscriteria</summary>
+            <pre>${escapeHtml(question.answer_text || 'Geen antwoordtekst opgeslagen.')}</pre>
+          </details>
+          ${question.points_match === false ? `
+            <section class="analysis-card">
+              <p class="form-error">De maximumscores komen niet overeen. Leg kort vast waarom dit verschil klopt of hoe het is hersteld.</p>
+              <label>Toelichting scoreverschil
+                <textarea rows="3" data-final-note="${question.question_number}" ${readOnly ? 'disabled' : ''}>${escapeHtml(note)}</textarea>
+              </label>
+            </section>
+          ` : question.points_match == null ? `
+            <section class="analysis-card">
+              <p class="form-error">De maximumscorevergelijking ontbreekt. Heropen de antwoordstap om de scores opnieuw te laten berekenen en controleer daarna de bronfragmenten.</p>
+              ${readOnly ? '' : '<button class="quiet" type="button" data-repair="antwoorden">Antwoorden en puntenscores opnieuw controleren</button>'}
+            </section>` : ''}
+          ${repairButtons}
+        </article>`;
+    };
+
+    const overviewHtml = () => result.questions.map((question, index) => {
+      const number = question.question_number;
+      const isVisited = visited.has(number);
+      const hasIssue = question.points_match !== true;
+      const label = hasIssue ? `${number} · !` : isVisited ? `${number} · ✓` : String(number);
+      const issueTitle = question.points_match === false ? 'Scoreverschil toelichten'
+        : question.points_match == null ? 'Puntenscore opnieuw controleren'
+        : isVisited ? 'Bekeken' : 'Nog niet bekeken';
+      return `<button class="quiet small" type="button" data-final-jump="${index}" aria-label="Ga naar vraag ${number}" title="${issueTitle}">${label}</button>`;
+    }).join('');
+
+    const save = (options = {}) => {
+      const payload = {...options, questions: collect(Boolean(options.mark_all_reviewed))};
+      delete payload.mark_all_reviewed;
       return api(`/api/exams/${state.examId}/final-review/review`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({questions, ...(draft ? {draft: true} : {})})
+        body: JSON.stringify(payload)
       });
     };
-    bindStageAutoSave(panel, save, '#finalReviewMessage', 'eindcontrole');
 
-    $('#completeFinalReview').addEventListener('click', async () => {
-      const button = $('#completeFinalReview');
-      button.disabled = true;
-      try {
-        await panel._stageAutoSaveFlush?.();
-        const saved = await save({draft: false});
-        if (!saved.complete) {
-          const unreviewed = (saved.questions || [])
-            .filter(question => !question.reviewed)
-            .map(question => question.question_number);
-          if (unreviewed.length) {
-            throw new Error(`Controleer eerst vraag/vraagvragen ${unreviewed.join(', ')}.`);
-          }
-          if (saved.unverified_scores?.length) {
-            throw new Error(`De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen ${saved.unverified_scores.join(', ')}. Herstel dit in stap 14.`);
-          }
-          throw new Error('De eindcontrole is nog niet volledig. Controleer de vragen en scoretoelichtingen.');
-        }
-        await api(`/api/exams/${state.examId}/steps/eindcontrole/complete`, {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({reviewed: true})
+    const saveDraft = (force = false) => {
+      clearTimeout(saveTimer);
+      if (readOnly || (!force && !hasUnsavedChanges())) return saveChain;
+      saveChain = saveChain.catch(() => {}).then(async () => {
+        if (!force && !hasUnsavedChanges()) return null;
+        const submittedSnapshot = snapshot();
+        const saved = await save({draft: true});
+        lastSavedSnapshot = submittedSnapshot;
+        return saved;
+      });
+      return saveChain;
+    };
+
+    const scheduleSave = () => {
+      clearTimeout(saveTimer);
+      const status = $('#finalReviewSaveStatus');
+      if (status) status.textContent = 'Wijziging wordt opgeslagen…';
+      saveTimer = setTimeout(() => {
+        saveDraft().then(() => {
+          const currentStatus = $('#finalReviewSaveStatus');
+          if (currentStatus) currentStatus.textContent = 'Opgeslagen';
+        }).catch(error => {
+          const currentStatus = $('#finalReviewSaveStatus');
+          if (currentStatus) currentStatus.textContent = error.message;
         });
-        await openWorkspace(state.examId);
-      } catch (error) {
-        $('#finalReviewMessage').textContent = error.message;
-      } finally {
-        button.disabled = false;
+      }, 450);
+    };
+
+    const refreshControls = () => {
+      const previousButtons = [$('#previousFinalQuestion'), $('#previousFinalQuestionBottom')].filter(Boolean);
+      const nextButtons = [$('#nextFinalQuestion'), $('#nextFinalQuestionBottom')].filter(Boolean);
+      const complete = $('#completeFinalReview');
+      const progress = $('#finalReviewProgress');
+      previousButtons.forEach(button => button.disabled = currentIndex === 0);
+      nextButtons.forEach(button => button.disabled = currentIndex === result.questions.length - 1);
+      if (progress) progress.textContent = `Vraag ${currentIndex + 1} van ${result.questions.length} · ${result.questions.length - visited.size} nog te bekijken`;
+      if (complete) {
+        complete.disabled = readOnly || !allVisited() || unresolvedMismatches().length > 0
+          || unverifiedScoreQuestions().length > 0 || completing;
+        complete.textContent = completing ? 'Eindcontrole afronden…' : 'Eindcontrole afronden';
       }
-    });
+      panel.querySelectorAll('[data-final-jump]').forEach(button => {
+        const index = Number(button.dataset.finalJump);
+        button.classList.toggle('active', index === currentIndex);
+        const question = result.questions[index];
+        button.classList.toggle('candidate-suspect',
+          question.points_match !== true
+          && (question.points_match == null || !String(notes[question.question_number] || '').trim()));
+      });
+    };
+
+    const navigateTo = nextIndex => {
+      if (nextIndex < 0 || nextIndex >= result.questions.length || nextIndex === currentIndex) return;
+      currentIndex = nextIndex;
+      renderQuestion();
+      if (!readOnly) scheduleSave();
+    };
+
+    const renderQuestion = () => {
+      const question = currentQuestion();
+      visited.add(question.question_number);
+      panel.innerHTML = `
+        <p class="eyebrow">STAP 16 · INTEGRALE EINDCONTROLE</p>
+        <h2>Vraag voor vraag controleren</h2>
+        <p class="lead">Bekijk per vraag de context, opgave, eventuele uitwerkbijlage, correctievoorschrift en antwoord. Met Vorige en Volgende doorloop je het examen. Een afwijkende score vraagt om een toelichting; een ontbrekende scorevergelijking moet eerst in stap 13 worden hersteld.</p>
+        <div class="notice" id="finalReviewProgress"></div>
+        <div class="final-review-overview" style="display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.75rem 0 1rem">${overviewHtml()}</div>
+        <div class="review-actions" style="justify-content:space-between">
+          <button class="quiet" id="previousFinalQuestion" type="button">← Vorige vraag</button>
+          <button class="quiet" id="nextFinalQuestion" type="button">Volgende vraag →</button>
+        </div>
+        ${questionCardHtml(question)}
+        <div class="review-actions" style="justify-content:space-between">
+          <button class="quiet" id="previousFinalQuestionBottom" type="button">← Vorige vraag</button>
+          <button class="quiet" id="nextFinalQuestionBottom" type="button">Volgende vraag →</button>
+        </div>
+        ${readOnly ? '' : `
+          <div class="review-actions">
+            <button class="primary" id="saveFinalReview" type="button">Voortgang opslaan</button>
+            <button class="primary" id="completeFinalReview" type="button">Eindcontrole afronden</button>
+          </div>`}
+        <p id="finalReviewSaveStatus" class="muted" role="status">${readOnly ? 'Deze afgeronde stap wordt alleen-lezen weergegeven.' : ''}</p>
+        <p id="finalReviewMessage" class="form-error" role="status"></p>`;
+
+      const noteField = panel.querySelector('[data-final-note]');
+      if (noteField && !readOnly) noteField.addEventListener('input', () => {
+        notes[question.question_number] = noteField.value;
+        refreshControls();
+        scheduleSave();
+      });
+      ['previousFinalQuestion', 'previousFinalQuestionBottom'].forEach(id =>
+        panel.querySelector('#' + id)?.addEventListener('click', () => navigateTo(currentIndex - 1))
+      );
+      ['nextFinalQuestion', 'nextFinalQuestionBottom'].forEach(id =>
+        panel.querySelector('#' + id)?.addEventListener('click', () => navigateTo(currentIndex + 1))
+      );
+      panel.querySelectorAll('[data-final-jump]').forEach(button =>
+        button.addEventListener('click', () => navigateTo(Number(button.dataset.finalJump)))
+      );
+
+      if (!readOnly) {
+        $('#saveFinalReview').addEventListener('click', async event => {
+          const button = event.currentTarget;
+          const original = button.textContent;
+          button.disabled = true;
+          button.textContent = 'Opslaan…';
+          try {
+            await saveDraft(true);
+            $('#finalReviewSaveStatus').textContent = 'Voortgang opgeslagen.';
+          } catch (error) {
+            $('#finalReviewMessage').textContent = error.message;
+          } finally {
+            if (button.isConnected) button.textContent = original;
+            refreshControls();
+          }
+        });
+        $('#completeFinalReview').addEventListener('click', async () => {
+          if (completing || !allVisited() || unresolvedMismatches().length
+              || unverifiedScoreQuestions().length) return;
+          completing = true;
+          refreshControls();
+          try {
+            clearTimeout(saveTimer);
+            await saveChain;
+            const saved = await save({draft: false, mark_all_reviewed: true});
+            if (!saved.complete) {
+              const unanswered = (saved.questions || []).filter(item => !item.reviewed).map(item => item.question_number);
+              if (unanswered.length) throw new Error('Controleer eerst vraag/vraagvragen: ' + unanswered.join(', ') + '.');
+              if (saved.unverified_scores?.length) throw new Error('De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen: '
+                + saved.unverified_scores.join(', ') + '. Herstel dit in stap 13.');
+              throw new Error('De integrale eindcontrole is nog niet volledig opgeslagen.');
+            }
+            await api(`/api/exams/${state.examId}/steps/eindcontrole/complete`, {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({reviewed: true, reviewed_all_questions: true})
+            });
+            await openWorkspace(state.examId);
+          } catch (error) {
+            completing = false;
+            const message = $('#finalReviewMessage');
+            if (message) message.textContent = error.message;
+            refreshControls();
+          }
+        });
+        panel.querySelectorAll('[data-repair]').forEach(button => button.addEventListener('click', async () => {
+          const original = button.textContent;
+          button.disabled = true;
+          button.textContent = 'Stap heropenen…';
+          try {
+            await saveDraft(true);
+            await api(`/api/exams/${state.examId}/steps/${button.dataset.repair}/reopen`, {method: 'POST'});
+            await openWorkspace(state.examId);
+          } catch (error) {
+            button.disabled = false;
+            button.textContent = original;
+            const message = $('#finalReviewMessage');
+            if (message) message.textContent = error.message;
+          }
+        }));
+      }
+      refreshControls();
+    };
+
+    const saveWhenHidden = () => {
+      if (document.visibilityState === 'hidden') saveDraft().catch(() => {});
+    };
+    const saveOnPageHide = () => saveDraft().catch(() => {});
+    if (!readOnly) {
+      lastSavedSnapshot = snapshot();
+      document.addEventListener('visibilitychange', saveWhenHidden);
+      window.addEventListener('pagehide', saveOnPageHide);
+      panel._stageAutoSaveIsDirty = hasUnsavedChanges;
+      panel._stageAutoSaveFlush = () => saveDraft(true);
+    } else {
+      panel._stageAutoSaveIsDirty = () => false;
+      panel._stageAutoSaveFlush = null;
+    }
+    panel._stageAutoSaveCleanup = () => {
+      clearTimeout(saveTimer);
+      document.removeEventListener('visibilitychange', saveWhenHidden);
+      window.removeEventListener('pagehide', saveOnPageHide);
+      panel._stageAutoSaveIsDirty = null;
+      panel._stageAutoSaveFlush = null;
+      panel._stageAutoSaveCleanup = null;
+    };
+    renderQuestion();
   } catch (error) {
     panel.innerHTML = `<h2>Integrale eindcontrole</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
+    if (/oudere versie van de lange afbeelding/i.test(error.message)) {
+      const recoveryMatch = error.message.match(/heropen stap\s*(\d+)/i);
+      const recoveryStep = recoveryMatch ? Number(recoveryMatch[1]) : null;
+      const recoveryMap = {
+        3: {key: 'opgaven_fragments', label: 'stap 3 · opgavenfragmenten'},
+        7: {key: 'uitwerk_fragments', label: 'stap 7 · fragmenten uitwerkbijlage'},
+        9: {key: 'cv_fragments', label: 'stap 9 · CV-fragmenten'},
+        11: {key: 'supplement_fragments', label: 'stap 11 · fragmenten CV-aanvulling'}
+      };
+      const target = recoveryStep == null ? null : recoveryMap[recoveryStep];
+      if (!target) {
+        const label = recoveryStep == null ? 'onbekend' : String(recoveryStep);
+        panel.insertAdjacentHTML('beforeend', `<p class="form-error">De herstelroute voor stap ${escapeHtml(label)} is niet gekoppeld. Open de bijbehorende fragmentcontrole handmatig.</p>`);
+        return;
+      }
+      panel.insertAdjacentHTML('beforeend', `<button class="primary" id="reopenStaleFragments" type="button">Terug naar ${escapeHtml(target.label)} · opnieuw controleren</button>`);
+      $('#reopenStaleFragments')?.addEventListener('click', async () => {
+        try {
+          await api(`/api/exams/${state.examId}/steps/${target.key}/reopen`, {method: 'POST'});
+          await openWorkspace(state.examId);
+        } catch (reopenError) {
+          panel.insertAdjacentHTML('beforeend', `<p class="form-error">${escapeHtml(reopenError.message)}</p>`);
+        }
+      });
+    }
   }
 }
 

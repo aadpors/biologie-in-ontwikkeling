@@ -1,3 +1,16 @@
+# Examenverwerker 0.21.28 — herstelde vraag-voor-vraag eindcontrole
+
+## 0.21.28 — oorspronkelijke UI van stap 16 teruggebracht
+
+- Herstel de eindcontrole als vraag-voor-vraagreview, in plaats van alle vragen tegelijk onder elkaar te tonen.
+- Herstel het vraagnummerraster, de voortgangsteller en de navigatie met Vorige en Volgende.
+- Herstel de afzonderlijke knoppen voor voortgang opslaan en eindcontrole afronden.
+- Toon per vraag opnieuw context, opgave, uitwerkbijlage, volledig correctievoorschrift, antwoordopties, antwoord/beoordelingscriteria en herstelmogelijkheden.
+- Neem een reeds vastgelegde toelichting uit stap 14 over als uitgangspunt voor een scoreverschil; de docent hoeft die niet opnieuw over te typen.
+- Voeg het opgeslagen antwoord-/beoordelingscriteriumveld weer toe aan de eindcontrole-API.
+- Beperk alle wijzigingen tot stap 16 en de daarvoor benodigde eindcontroledata en tests.
+- Applicatieversie verhoogd naar 0.21.28.
+
 # Examenverwerker 0.21.27 — paginagrensherstel en handmatige eindcontrole
 
 ## 0.21.27 — regressies hersteld en stap 16 weer handmatig
