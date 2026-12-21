@@ -7,6 +7,7 @@ import { DEFAULT_LIMITS } from "../src/limits.mjs";
 const names = [
   "BIOSCOPE_AI_EVAL_ENDPOINT",
   "BIOSCOPE_AI_EVAL_RUNNER_SECRET",
+  "BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN",
   "BIOSCOPE_AI_EVAL_CONFIRM",
   "BIOSCOPE_AI_EVAL_REPETITIONS",
   "BIOSCOPE_AI_EVAL_SPACING_MS"
@@ -27,8 +28,9 @@ function withEnvironment(values, callback) {
 }
 
 const valid = {
-  BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.account.workers.dev",
+  BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.bioscopeaccount.workers.dev",
   BIOSCOPE_AI_EVAL_RUNNER_SECRET: "private-runner-secret",
+  BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN: "bioscopeaccount",
   BIOSCOPE_AI_EVAL_CONFIRM: "RUN_ISOLATED_MODEL_EVALUATION"
 };
 
@@ -82,7 +84,7 @@ test("the model benchmark rejects arbitrary hosts that merely contain the word e
 test("the model benchmark accepts only one Cloudflare account subdomain, not a nested workers.dev hostname", () => {
   withEnvironment({
     ...valid,
-    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.account.attacker.workers.dev"
+    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.bioscopeaccount.attacker.workers.dev"
   }, () => {
     assert.throws(() => readConfiguration(), /aparte bioscope-ai-exam-coach-eval Worker/);
   });
@@ -91,13 +93,13 @@ test("the model benchmark accepts only one Cloudflare account subdomain, not a n
 test("the model benchmark rejects paths and ports on the evaluation Worker endpoint", () => {
   withEnvironment({
     ...valid,
-    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.account.workers.dev/test"
+    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.bioscopeaccount.workers.dev/test"
   }, () => {
     assert.throws(() => readConfiguration(), /aparte bioscope-ai-exam-coach-eval Worker/);
   });
   withEnvironment({
     ...valid,
-    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.account.workers.dev:8443"
+    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.bioscopeaccount.workers.dev:8443"
   }, () => {
     assert.throws(() => readConfiguration(), /aparte bioscope-ai-exam-coach-eval Worker/);
   });
@@ -150,6 +152,7 @@ test("the valid benchmark configuration needs only the isolated endpoint and pri
   withEnvironment(valid, () => {
     const config = readConfiguration();
     assert.equal(config.endpoint, valid.BIOSCOPE_AI_EVAL_ENDPOINT);
+    assert.equal(config.expectedWorkersDevSubdomain, "bioscopeaccount");
     assert.equal(config.runnerSecret, valid.BIOSCOPE_AI_EVAL_RUNNER_SECRET);
     assert.equal(Object.hasOwn(config, "accessToken"), false);
     assert.equal(config.repetitions, 2);
@@ -189,4 +192,20 @@ test("production and evaluation Worker configurations are separate and secrets a
   assert.equal(evaluation.vars.SUPABASE_PUBLISHABLE_KEY, undefined);
   assert.equal(evaluation.vars.SUPABASE_SERVICE_ROLE_KEY, undefined);
   assert.equal(evaluation.vars.BIOSCOPE_EVAL_RUNNER_SECRET, undefined);
+});
+
+
+test("the model benchmark requires a separately pinned Cloudflare account subdomain", () => {
+  const missingPin = { ...valid };
+  delete missingPin.BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN;
+  withEnvironment(missingPin, () => {
+    assert.throws(() => readConfiguration(), /vast Cloudflare workers.dev-accountsubdomein/i);
+  });
+
+  withEnvironment({
+    ...valid,
+    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.otheraccount.workers.dev"
+  }, () => {
+    assert.throws(() => readConfiguration(), /af van het vastgelegde Cloudflare-accountsubdomein/i);
+  });
 });
