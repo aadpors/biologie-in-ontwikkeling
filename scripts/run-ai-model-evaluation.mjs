@@ -5,17 +5,18 @@ import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 
 const REQUIRED_CONFIRMATION = "RUN_WITH_DISPOSABLE_TEST_LEARNER";
-const SITE_ORIGIN = "https://aadpors.github.io";
+const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
 const MINIMUM_SAFE_SPACING_MS = 10_000;
 
 function readConfiguration() {
   const endpoint = String(process.env.BIOSCOPE_AI_EVAL_ENDPOINT || "").trim().replace(/\/+$/, "");
   const accessToken = String(process.env.BIOSCOPE_AI_EVAL_ACCESS_TOKEN || "").trim();
+  const runnerSecret = String(process.env.BIOSCOPE_AI_EVAL_RUNNER_SECRET || "").trim();
   const confirmation = process.env.BIOSCOPE_AI_EVAL_CONFIRM || "";
   const testLearner = process.env.BIOSCOPE_AI_EVAL_TEST_LEARNER || "";
 
-  if (!endpoint || !accessToken) {
-    throw new Error("Stel BIOSCOPE_AI_EVAL_ENDPOINT en BIOSCOPE_AI_EVAL_ACCESS_TOKEN in.");
+  if (!endpoint || !accessToken || !runnerSecret) {
+    throw new Error("Stel BIOSCOPE_AI_EVAL_ENDPOINT, BIOSCOPE_AI_EVAL_ACCESS_TOKEN en BIOSCOPE_AI_EVAL_RUNNER_SECRET in.");
   }
   let parsed;
   try {
@@ -44,7 +45,7 @@ function readConfiguration() {
   if (!Number.isFinite(spacingMs) || spacingMs < MINIMUM_SAFE_SPACING_MS || spacingMs > 60_000) {
     throw new Error("BIOSCOPE_AI_EVAL_SPACING_MS moet tussen 10000 en 60000 milliseconden liggen.");
   }
-  return { endpoint, accessToken, repetitions, spacingMs };
+  return { endpoint, accessToken, runnerSecret, repetitions, spacingMs };
 }
 
 function outputPath() {
@@ -79,7 +80,7 @@ async function main() {
 
   const healthResponse = await fetch(config.endpoint + "/health", {
     method: "GET",
-    headers: { Origin: SITE_ORIGIN },
+    headers: { Origin: EVALUATION_ORIGIN },
     signal: AbortSignal.timeout(20_000)
   });
   const health = await parseResponse(healthResponse);
@@ -134,8 +135,9 @@ async function main() {
           response = await fetch(config.endpoint + "/v1/assist", {
             method: "POST",
             headers: {
-              Origin: SITE_ORIGIN,
+              Origin: EVALUATION_ORIGIN,
               Authorization: "Bearer " + config.accessToken,
+              "X-BioScope-Evaluation-Key": config.runnerSecret,
               "Content-Type": "application/json"
             },
             body: JSON.stringify(body),
