@@ -9,8 +9,8 @@ const MAX_STUDENT_TEXT = 1_000;
 const MAX_HISTORY_ITEMS = 4;
 const MAX_HISTORY_TEXT = 500;
 const MAX_BUNDLE_BYTES = 80_000;
-const MAX_IMAGE_BYTES = 3_000_000;
-const MAX_TOTAL_IMAGE_BYTES = 8_000_000;
+const MAX_IMAGE_BYTES = 1_000_000;
+const MAX_TOTAL_IMAGE_BYTES = 2_000_000;
 const MAX_BUNDLE_IMAGES = 8;
 
 const HELP_INSTRUCTIONS = {
@@ -188,6 +188,9 @@ async function loadQuestionBundle(questionId) {
       !["image/png", "image/jpeg"].includes(item.contentType) ||
       typeof item.alt !== "string" ||
       item.alt.length > 180 ||
+      !Number.isInteger(item.sizeBytes) ||
+      item.sizeBytes <= 0 ||
+      item.sizeBytes > MAX_IMAGE_BYTES ||
       !/^[a-f0-9]{64}$/i.test(item.sha256 || "")
     ) {
       throw new Error("bundle_image_reference_invalid");
@@ -197,7 +200,9 @@ async function loadQuestionBundle(questionId) {
       throw new Error("bundle_image_unavailable");
     }
     const bytes = new Uint8Array(await response.arrayBuffer());
-    if (!bytes.length || bytes.length > MAX_IMAGE_BYTES) throw new Error("bundle_image_size_invalid");
+    if (!bytes.length || bytes.length > MAX_IMAGE_BYTES || bytes.length !== item.sizeBytes) {
+      throw new Error("bundle_image_size_invalid");
+    }
     totalImageBytes += bytes.length;
     if (totalImageBytes > MAX_TOTAL_IMAGE_BYTES) throw new Error("bundle_image_total_size_invalid");
     if (item.sha256 && await sha256Hex(bytes) !== item.sha256) throw new Error("bundle_image_integrity_failed");
