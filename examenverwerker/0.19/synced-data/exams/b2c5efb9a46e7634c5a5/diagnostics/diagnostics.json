@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "app_version": "0.21.25",
-  "updated_at_utc": "2026-12-21T11:23:11.502+00:00",
-  "event_count_retained": 110,
+  "updated_at_utc": "2026-12-21T11:24:22.621+00:00",
+  "event_count_retained": 118,
   "latest_event": {
-    "timestamp_utc": "2026-12-21T11:23:11.502+00:00",
+    "timestamp_utc": "2026-12-21T11:24:22.621+00:00",
     "app_version": "0.21.25",
     "method": "POST",
-    "stage": "question-analysis",
+    "stage": "skip-optional-workbook",
     "http_status": 200,
-    "duration_ms": 8164,
+    "duration_ms": 22,
     "outcome": "success"
   },
   "error_count_retained": 0,
@@ -21,8 +21,10 @@
   "workflow": {
     "erratum": "complete",
     "metadata": "complete",
-    "opgaven_analyse": "pending",
+    "opgaven_analyse": "complete",
     "opgaven_fragments": "complete",
-    "opgaven_starts": "complete"
+    "opgaven_starts": "complete",
+    "uitwerk_fragments": "complete",
+    "uitwerk_starts": "complete"
   }
 }
