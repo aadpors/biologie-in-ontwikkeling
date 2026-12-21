@@ -91,7 +91,7 @@ class AutomaticUpdateTests(unittest.TestCase):
 
     def test_start_scripts_refresh_updater_before_running_it(self):
         root = Path(__file__).resolve().parents[1]
-        release_branch = "bouw/examenverwerker-0.21-erratum-score"
+        release_branch = "main"
         for filename in ("start.bat", "start.ps1"):
             with self.subTest(filename=filename):
                 content = (root / filename).read_text(encoding="utf-8")
