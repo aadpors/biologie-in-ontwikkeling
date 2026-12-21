@@ -367,9 +367,9 @@ class ContextDetectionTests(unittest.TestCase):
             selections, new_context_group_ids={"context-next-group"}
         )
         by_id = {item["id"]: item for item in result}
-        self.assertEqual(by_id["context-anchor"]["question_numbers"], [1, 2])
+        self.assertEqual(by_id["context-anchor"]["question_numbers"], [1, 2, 3])
         self.assertEqual(by_id["context-continuation"]["question_numbers"], [2])
-        self.assertEqual(by_id["context-anchor"]["context_group_question_numbers"], [1, 2])
+        self.assertEqual(by_id["context-anchor"]["context_group_question_numbers"], [1, 2, 3])
 
     def test_question_fragment_is_clipped_at_source_page_boundary(self):
         from PIL import Image, ImageDraw
