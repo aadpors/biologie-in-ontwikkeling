@@ -114,6 +114,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     ALLOWED_ORIGIN: origin,
     SUPABASE_URL: "https://xhlkjruauimxrjyvqiac.supabase.co",
     SUPABASE_PUBLISHABLE_KEY: "test-publishable-key",
+    SUPABASE_SERVICE_ROLE_KEY: "test-service-role-secret",
     AI: ai,
     AI_LIMITER: limiter
   };
@@ -130,7 +131,10 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     }
     if (url.pathname === "/rest/v1/rpc/record_bioscope_ai_assistance") {
       markerCalls++;
-      markedQuestionId = JSON.parse(init.body).p_question_id;
+      assert.equal(new Headers(init.headers).get("Authorization"), "Bearer test-service-role-secret");
+      const markerBody = JSON.parse(init.body);
+      assert.equal(markerBody.p_user_id, userId);
+      markedQuestionId = markerBody.p_question_id;
       return Response.json(true);
     }
     if (url.pathname === "/aadpors/biologie-in-ontwikkeling/main/ai-exam-bundles/manifest.json") {
