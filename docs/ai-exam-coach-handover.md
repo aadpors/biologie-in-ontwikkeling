@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026
+Laatst bijgewerkt: 21 december 2026, 22:58 CET
 
 ## Doel en uitgangspunten
 
@@ -398,3 +398,57 @@ Ter illustratie, exclusief de extra teksttokens van systeeminstructie, correctie
 De werkelijke aantallen liggen lager zodra de tekstinvoer meetelt of de modelschatting hoger uitvalt. Dit is een gedeeld accountbudget voor alle leerlingen samen, geen quotum per klas of leerling. Zodra de reservering op is, weigert de Worker verdere hulp tot de volgende UTC-dag. De huidige limiet van 30 verzoeken per leerling per dag voorkomt niet dat enkele actieve leerlingen een groot deel van het gedeelde budget opgebruiken.
 
 **Conclusie voor de schaalvraag:** de huidige gratis inrichting kan niet beloven dat honderden leerlingen dagelijks meerdere AI-antwoorden kunnen krijgen. Zij kan alleen binnen een harde, gedeelde gratis limiet werken. Vóór een leerlingpilot moet een eerlijk verdeelbeleid worden vastgesteld (bijvoorbeeld lagere daglimieten of een gereserveerd budget per leerling/klas) en moet de feitelijke Neuronconsumptie van een kleine, synthetische benchmark worden vergeleken met de schatting. Verhoog de limiet niet en schakel geen Cloudflare Paid in om tekorten op te lossen zonder een afzonderlijke beslissing van de gebruiker. De evaluatie-worker en leerling-worker delen dezelfde accountbrede gratis Workers AI-toewijzing; voer de evaluatie dus uit als gecontroleerde test en schakel/verwijder de evaluatie-worker daarna.
+
+
+### Laatste vervolgwerk — AI-bronbundels en CI — 21 december 2026, 22:58 CET
+
+Actuele branch-head na de gerichte volledigheidsfix:
+- Commit: `6c164c15408d95182d2c3caa2debe4cd8be43732`.
+- PR #115 staat nog open als draft; basisbranch blijft `main`.
+- Productieflags blijven uitgeschakeld. Er is niets gedeployed en geen Supabase-migratie uitgevoerd.
+
+#### Inhoudelijke volledigheidsfix bronbundels
+
+Bij een aanvullende codecontrole is een onvolledigheid gevonden in `scripts/build-ai-exam-bundles.mjs`: de builder controleerde eerder alleen of ten minste één contextafbeelding en één vraagafbeelding aanwezig waren. Bij een vraag met meerdere relevante context- of vraagfragmenten kon een ontbrekend tweede fragment daardoor onterecht als een complete bronbundel worden behandeld.
+
+Aangepast op de featurebranch:
+- De builder telt nu het aantal verwachte relevante contextfragmenten en vergelijkt dit met het aantal daadwerkelijk ingelezen contextafbeeldingen.
+- Hetzelfde gebeurt voor alle opgegeven vraagafbeeldingen.
+- Een bundel blijft incompleet zolang ook maar één relevant context- of vraagbeeld ontbreekt.
+- De bestaande eisen voor officieel correctievoorschrift, verplichte aanvulling, afbeeldingsformaten, afbeeldingsbudget en fingerprint blijven ongewijzigd.
+- Een nieuwe regressietest controleert achtereenvolgens: ontbrekend tweede contextbeeld = incompleet; alle contextbeelden maar ontbrekend tweede vraagbeeld = incompleet; alle beelden aanwezig = compleet.
+
+Commits:
+- `3f342d1c298b8405991bd241223b1b49c1d87e01` — alle relevante context- en vraagbeelden verplicht stellen.
+- `6c164c15408d95182d2c3caa2debe4cd8be43732` — regressietest voor ontbrekende tweede context-/vraagafbeeldingen.
+
+**Validatie van deze nieuwe fix:** GitHub Actions-checks zijn gestart op commit `6c164c1` (workflowrun `50908851342`). Bij het bijwerken van deze handover stonden de hoofdvalidatie en meerdere browserjobs nog in de wachtrij. De nieuwe test wordt dus pas als geslaagd beschouwd nadat de bijbehorende CI-run volledig is afgerond.
+
+#### Meest recente afgeronde CI op de vorige head
+
+Op commit `dd2625f22e65543f52c6098789f65bcdc1f4870f` is workflowrun `50900160038` afgerond:
+- Geslaagd: `validate` (inclusief AI-bronbundeltests, modelrunner/reviewscorer, Worker-limieten en Wrangler dry-runs).
+- Geslaagd: `learner-account-browser`, `learner-supabase-local`, `practice-browser`, `homepage-browser` en `admin-browser`.
+- Mislukt: uitsluitend de aparte `browser-practical`-job bij de bestaande bronrubriceringstest. Het log meldt `21 !== 25`: 21 rubriceringsrecords tegenover 25 volledig gepubliceerde examens. De daaropvolgende herbouwstappen zijn daarom overgeslagen.
+- De toetsnorm van 25 records is niet verlaagd en de broncontrole is niet omzeild. Dit probleem hoort bij het afzonderlijke Examenverwerker-/brondata-traject en is geen AI-testfout.
+
+De bijbehorende publicatieworkflowrun `50900160201` is technisch geslaagd, maar heeft bij de PR-trigger bewust niet naar `main` gepubliceerd:
+- Kandidaatbundelartefact: `bioscope-ai-exam-bundle-review-candidates`, artifact ID `17480243208`, vervalt 4 januari 2027 om 21:13:44 UTC.
+- Browserreviewartefact: `bioscope-exam-publication-browser-review`, artifact ID `17480472145`, vervalt 28 december 2026 om 21:15:16 UTC.
+- [Publicatieworkflowrun 50900160201](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50900160201).
+
+#### Bronreview en vrijgave blijven geblokkeerd
+
+De actuele reviewlijst bevat acht kandidaatvragen. Voor alle acht zijn `reviewedBy` en `reviewedAt` nog `null`; er zijn dus nul definitieve bron-goedkeuringen. De docent blijft verantwoordelijk voor de zelfstandige controle van de originele opgave, alle relevante contextbeelden, het officiële correctievoorschrift en eventuele aanvulling.
+
+De twintig echte modelaanroepen zijn nog niet uitgevoerd. De aparte evaluatie-Worker is niet gedeployed. De productie-Worker is niet gedeployed. De leerlingfeature blijft uit.
+
+#### Vervolg vanaf deze commit
+
+1. Controleer de volledige CI-run `50908851342` op head `6c164c1`; bevestig expliciet dat de nieuwe incomplete-bundelregressietest slaagt.
+2. Behandel de 21/25-rubriceringsdekking apart; wijzig de toetsnorm niet om PR #115 groen te maken.
+3. Laat de BioScope-docent de acht bronbundels zelfstandig beoordelen en pas daarna zelf de menselijke reviewvelden invullen.
+4. Publiceer uitsluitend de expliciet goedgekeurde bundels via de bestaande publicatieworkflow.
+5. Pas daarna kan de geïsoleerde modelbenchmark op de aparte evaluatie-Worker worden voorbereid. Geen leerling- of productie-Worker activeren vóór alle inhoudelijke, privacy-, kosten- en kwaliteitsgates zijn gehaald.
+
+**Ongewijzigde veiligheidsgrenzen:** geen wijzigingen aan `main`, de gepubliceerde examendataset of bestaande leerlinggegevens; geen deployment; geen betaalde Cloudflare-dienst; geen echte leerlingdata in de benchmark.
