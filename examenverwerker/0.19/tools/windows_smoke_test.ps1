@@ -161,12 +161,15 @@ try {
         $installedUpdater -notmatch 'DEFAULT_BRANCH = "main"') {
         throw 'De geüpdatete lokale updater mist de veilige main-default of CI-branchoverride.'
     }
-    $expectedUpdateBranch = if ([string]::IsNullOrWhiteSpace($env:EXAMENVERWERKER_UPDATE_BRANCH)) {
-        'main'
-    } else {
-        $env:EXAMENVERWERKER_UPDATE_BRANCH
+    $expectedUpdateBranch = $env:EXAMENVERWERKER_UPDATE_BRANCH
+    if ([string]::IsNullOrWhiteSpace($expectedUpdateBranch)) {
+        $expectedUpdateBranch = 'main'
     }
-    if ($expectedUpdateBranch -notmatch '^[A-Za-z0-9._/-]{1,120}
+    if ($expectedUpdateBranch -match '[^A-Za-z0-9._/-]' -or
+        $expectedUpdateBranch.StartsWith('/') -or
+        (($expectedUpdateBranch -split '/') -contains '..')) {
+        throw 'De Windows-smoketest heeft een ongeldige updatebranch ontvangen.'
+    }
 
     # Controleer ook dat de analyseknop in de werkelijk geserveerde
     # examenbibliotheek aanwezig is. Alleen een correcte pakketversie is
