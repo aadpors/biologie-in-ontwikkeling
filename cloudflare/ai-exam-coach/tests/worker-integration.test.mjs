@@ -227,6 +227,41 @@ test("an evaluation-only Worker uses a synthetic identity and never calls Supaba
   assert.equal(fixture.calls.limiterCalls, 1);
 });
 
+test("uncertain evaluation output is isolated and never affects scoring or Supabase", async () => {
+  const fixture = createFixture({
+    modelAnswer: { status: "uncertain", answer: "De grafiek is onvoldoende leesbaar." }
+  });
+  const evaluationOrigin = "https://bioscope-ai-evaluation.invalid";
+  fixture.env.AI_EVALUATION_MODE = "true";
+  fixture.env.ALLOWED_ORIGIN = evaluationOrigin;
+  fixture.env.BIOSCOPE_EVAL_RUNNER_SECRET = "separate-evaluation-runner-secret";
+  delete fixture.env.SUPABASE_URL;
+  delete fixture.env.SUPABASE_PUBLISHABLE_KEY;
+  delete fixture.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  await withMockedFetch(fixture.mockedFetch, async () => {
+    const response = await worker.fetch(makeRequest({
+      questionId, helpType: "hint", sessionId, message: "Wat staat er in de grafiek?"
+    }, {
+      originHeader: evaluationOrigin,
+      includeAuthorization: false,
+      evaluationKey: "separate-evaluation-runner-secret"
+    }), fixture.env);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      status: "uncertain",
+      answer: "De grafiek is onvoldoende leesbaar.",
+      assistanceRecorded: false,
+      affectsIndependentFirstAttempt: false,
+      evaluationOnly: true
+    });
+  });
+  assert.equal(fixture.calls.modelCalls, 1);
+  assert.equal(fixture.calls.markerCalls, 0);
+  assert.equal(fixture.calls.supabaseReadCalls, 0);
+  assert.equal(fixture.calls.limiterCalls, 1);
+});
+
 test("an evaluation-only Worker refuses a non-isolated origin configuration", async () => {
   const fixture = createFixture();
   fixture.env.AI_EVALUATION_MODE = "true";
