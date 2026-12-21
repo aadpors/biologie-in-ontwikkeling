@@ -1,15 +1,15 @@
 # Examenverwerker 1.0 — branch- en releaseaudit
 
 Bijgewerkt: 21 december 2026  
-Status: audit gestart; nog geen release of opschoning uitgevoerd.
+Status: 0.21.30 getest en branchopschoning afgerond; 1.0.0-integratie op aparte branch in uitvoering. `main` en live publicatie zijn nog niet gewijzigd.
 
 ## Huidige feitelijke stand
 
 - Repository default branch: `main`.
 - De Examenverwerker in `main` rapporteert versie **0.21.9**.
-- Actuele ontwikkel-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`; de handover meldt versie **0.21.29** en de geslaagde CI-/Windows-portablebuild op codecommit `9b1040b7cc4f1a56217fbbb3d42455f54788bf17`.
-- PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) naar `main` is open, niet gemerged en momenteel niet mergeable. De branchvergelijking meldt 53 commits vooruit en 32 achter op `main`. Dit is dus geen simpele fast-forward of veilige directe merge; er moet eerst een gecontroleerde integratie op actuele `main` plaatsvinden.
-- De actuele 0.21.29-releasebranch bevat onder meer het herstel van de originele vraag-voor-vraag-UI van stap 16 (PR #116 samengevoegd op de branch) en de GitHub blob/chunk-uploadfix.
+- Actuele ontwikkel-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`; de applicatieversie is **0.21.30**. CI, 628 Python-tests, stitched-boundary-audit, JavaScript-controle, echte-vwo-diagnose en Windows-portablebuild zijn geslaagd op mergecommit `565520b0fd7ea6c0d10e6c15c1f4dc1b08a80fbc`.
+- PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) naar `main` blijft open, niet gemerged en niet mergeable. De actuele vergelijking meldde 56 commits vooruit en 32 achter op `main`. Die PR wordt daarom niet blind gemerged; de relevante wijzigingen worden gericht overgezet op de schone integratiebranch.
+- De actuele 0.21.30-releasebranch bevat het herstel van de originele vraag-voor-vraag-UI van stap 16 (PR #116) en de correctie voor chunking van de grote leerdataset (PR #117).
 - De versie-map heet nog `examenverwerker/0.19`, terwijl de applicatie 0.21.x is. Dit is een legacy-layout en hoeft niet als onderdeel van 1.0 gehaast te worden hernoemd; eerst stabiele werking en één betrouwbare versiebron.
 
 ## Branches en PR's: voorlopig beschermen
@@ -25,7 +25,7 @@ Status: audit gestart; nog geen release of opschoning uitgevoerd.
 - PR #80: niet direct mergen. Eerst de inhoud gecontroleerd overzetten/integreren op een verse branch vanaf actuele `main`, conflicten oplossen en alle checks opnieuw uitvoeren.
 
 ### Oude/parallelle Examenverwerkerbranches
-De branchzoekactie toont onder meer oude 0.17/0.18/0.19/0.20 bouwbranches, 0.21 feature-/fixbranches, `restore/examenverwerker-0.21.28-stap16-eindcontrole-ui`, `release/examenverwerker-0.19.39` en meerdere `backup/before-...` branches. Een deel is waarschijnlijk superseded, maar verwijderen gebeurt pas nadat per branch is gecontroleerd:
+De oorspronkelijke branchinventaris bevatte 37 Examenverwerker-gerelateerde branches. Daarvan zijn 32 oude ontwikkelbranches na exacte archivering en verificatie verwijderd. De vijf resterende branches zijn de datasyncbranch, actieve 0.21-codebranch, open PR #61 en twee 1.0-voorbereidingsbranches. De 37 bestaande `backup/*`-branches zijn behouden.
 1. of de commits in de huidige 0.21.29 of actuele `main` zitten;
 2. of de branch nog open PR's of unieke functionaliteit heeft;
 3. of een blijvende tag of archive-ref als herstelpunt is aangemaakt;
@@ -34,36 +34,35 @@ De branchzoekactie toont onder meer oude 0.17/0.18/0.19/0.20 bouwbranches, 0.21 
 ## Open PR's: niet automatisch sluiten of mergen
 
 - **#80** — Examenverwerker 0.21.11 / huidige releasebranch; open, 53 commits, 33 bestanden, 0.21.29 handover vermeldt actuele code. Eerst integratie-audit.
-- **#70, #71, #61, #60** — oudere Examenverwerker 0.20/0.19.48/0.19.49 trajecten. Waarschijnlijk historisch/superseded, maar eerst commit-/diff-overlap en unieke fixes vergelijken met de huidige release. Daarna kunnen deze PR's met duidelijke reden worden gesloten.
+- **#60, #70, #71** — als achterhaald gesloten met toelichting; hun branches zijn gearchiveerd en verwijderd. **#61** blijft open omdat die PR ook toets-, oefenmodule- en Supabase-wijzigingen bevat en niet uitsluitend Examenverwerker-code betreft.
 - **#99, #87** — BioScope-oefenmodulefiltering/contextkoppeling en antwoordmodel-snippetweergave. Niet als Examenverwerker-branches behandelen; inhoudelijke scope en tests apart bewaken.
 - **#64** — beheerderswachtwoordherstel. Apart houden; geen automatische merge in de 1.0-release.
 - **#115** — AI-examencoach, draft, aparte feature en veiligheids-/integratietests nog open. Niet in 1.0 opnemen zonder aparte expliciete scope- en security-review.
 
-## Voorgestelde gecontroleerde route naar 1.0.0
+## Gecontroleerde route naar 1.0.0 — actuele voortgang
 
-1. Branch- en PR-inventaris afronden met commit-/diff-vergelijking, inclusief alle paginering. Geen branches verwijderen.
-2. Huidige 0.21.29-code, teststatus, Windows-artifact en relevante handover als bevroren releasecandidate vastleggen; SHA en artifact verifiëren.
-3. Een schone integratiebranch vanaf actuele `main` maken. Alleen de bedoelde Examenverwerker-code en vereiste builder-/beheer-/workflowwijzigingen gecontroleerd overzetten. Geen willekeurige BioScope-featurebranches meenemen.
-4. Integreren van stap-16-herstel, 6 MiB blob/chunk-syncfix, eerdere vraagtype-/context-/CV-/fragmentfixes en de versie-/downloadkoppelingen. Oude data-layout blijft compatibel.
-5. Versiebron ophogen naar **1.0.0** en README, changelog, beheerpagina/downloadlink, workflow, handover en artifactnaam synchroniseren. Versienummer blijft uit één gezaghebbende bron komen.
-6. Volledige tests op actuele integratiebranch: Python-suite, JavaScript, echte examenregressies, stitched boundaries, website-/datasetvalidatie, browserproeven, Windows schone start, update, sync/herstel, portable pakket en ZIP-/SHA-controle.
-7. Geen echte data-branch of lokale database gebruiken als CI-testfixture; testdata isoleren. Synchronisatie herstellen op een gecontroleerde kopie en verifiëren dat oudere manifests/blobs compatibel blijven.
-8. PR naar `main` met volledige release-informatie; pas na geslaagde CI en review mergen.
-9. GitHub Release **Examenverwerker 1.0.0** maken met gecontroleerd portable ZIP, checksum, release notes en rollback-instructies.
-10. Pas daarna oude branches en PR's opruimen: unieke commitinhoud bewaren via tags of archive refs; sync/data branches, `main`, releasecandidate en relevante herstelpunten beschermen.
+1. De branch- en PR-inventaris is afgerond. 32 oude ontwikkelbranches zijn geannoteerd gearchiveerd en daarna verwijderd; 32 tags bewaren de exacte branchheads. De cleanup-run is succesvol en er is een machineleesbaar auditrapport opgeslagen.
+2. De geteste 0.21.30-releasecandidate is vastgelegd. Op mergecommit `565520b0fd7ea6c0d10e6c15c1f4dc1b08a80fbc` slaagden 628 Python-tests, JavaScript-controles, stitched-boundary-audit, echte-vwo-diagnose, Windows-start-/updatetest en portable pakketvalidatie.
+3. De schone branch `release/examenverwerker-1.0.0-integration` is vanaf `main` gestart. De code, tests, documentatie en diagnostiek van 0.21.30 zijn daar selectief overgezet; `main`, examendata en de syncbranch zijn niet samengevoegd of gewijzigd.
+4. Drie overlappende paden zijn afzonderlijk verzoend in plaats van blind overschreven: de beheerpagina behoudt de nieuwere BioScope-inhoud en richt de download op `main`/1.0.0; de oefendatabouwer behoudt de nieuwere main- en dual-programma-logica en gebruikt daarnaast expliciete contextgroep-ID's met legacy fallback; de admin-browserregressietest volgt de 1.0.0-download.
+5. De automatische updater en de bootstrap-URL's in `start.bat` en `start.ps1` zijn op `main` gericht. De gegevenssynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig`.
+6. De applicatieversie, README en changelog staan op 1.0.0 op de integratiebranch. Een 1.0.0-label op deze branch is nog geen publieke release.
+7. De volledige integratie-CI moet nog slagen: Python-regressies, JavaScript/contextgroepregressies, site-/datasetvalidatie, browserproeven, Windows-start/update, portable ZIP en synchronisatie-/herstelcontrole.
+8. Daarna volgt één PR van de integratiebranch naar `main`. Pas na groene checks en review wordt die gemerged; de daaropvolgende main-build moet de 1.0.0-portable artifact en checksum bevestigen.
+9. Pas na die main-build wordt de GitHub Release **Examenverwerker 1.0.0** gepubliceerd met portable ZIP, checksum, release notes en rollback-instructies.
 
 ## Veiligheidsgrenzen
 
-- Geen branch verwijderen of force-push uitvoeren tijdens de audit.
+- De eenmalige, expliciete opschoningsactie van 32 oude branches is afgerond na archivering en SHA-verificatie. Geen verdere branchverwijdering of force-push; de sync-, data-, backup-, actieve 0.21- en 1.0-branches blijven beschermd.
 - Geen data-/syncbranch mergen naar `main`.
 - Geen productiecode, live oefenmodule, examendataset, lokale SQLite-database of handmatige examencorrecties wijzigen zonder aparte expliciete scope.
-- Geen 1.0 label gebruiken vóór actuele-main-integratie en volledige CI-/Windows-/synccontrole.
+- De codeversie 1.0.0 staat alleen op de integratiebranch. Er wordt nog geen publieke 1.0-release of downloadbron actief gemaakt vóór volledige CI-/Windows-/synccontrole.
 - Een geslaagde oude CI-run geldt niet automatisch als bewijs voor de nieuwe geïntegreerde 1.0-code.
 - Bij conflicten eerst analyseren en gericht oplossen; nooit de actuele `main`-functionaliteit blind overschrijven met de oude releasebranch.
 
 ## Auditresultaat
 
-Deze auditdocumentatie is vastgelegd op branch `release/examenverwerker-1.0-audit`. De repository, `main`, live publicatie, examendata en bestaande branches zijn tijdens deze eerste auditfase niet gewijzigd of verwijderd.
+Deze auditdocumentatie wordt meegenomen naar `release/examenverwerker-1.0.0-integration`. `main`, live publicatie, examendata en de vaste datasynchronisatiebranch zijn niet gewijzigd. De afzonderlijke branchopschoning betrof uitsluitend 32 gearchiveerde oude ontwikkelbranches; alle 37 backupbranches zijn behouden.
 
 
 ## Update 21 december 2026 — synchronisatieherstel en branchopruiming
@@ -74,7 +73,7 @@ Deze auditdocumentatie is vastgelegd op branch `release/examenverwerker-1.0-audi
 - Versie **0.21.30** stuurt de leerdataset nu via `_store_snapshot_file`. De manifestatie bevat de chunkpaden, oorspronkelijke bestandsgrootte en SHA-256; bestaande herstelcode voegt de delen byte-identiek samen.
 - Een preflightcontrole in `_commit_batch` blokkeert voortaan iedere te grote ongesplitste blob vóór een GitHub-netwerkverzoek.
 - PR [#117](https://github.com/aadpors/biologie-in-ontwikkeling/pull/117) is na geslaagde regressie-, Python-, JavaScript-, stitched-boundary- en echte-vwo-diagnosecontroles samengevoegd in de vaste 0.21-branch.
-- Mergecommit: `565520b0fd7ea6c0d10e6c15c1f4dc1b08a80fbc`. Push-build [#50841285679](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50841285679) moet ook de Windows-startcontrole en portable build afronden voordat 0.21.30 als gebruikersdownload wordt aangewezen.
+- Mergecommit: `565520b0fd7ea6c0d10e6c15c1f4dc1b08a80fbc`. Push-build [#50841285679](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50841285679) is volledig geslaagd, inclusief Windows-startcontrole en portable build. Artifact `examenverwerker-0.21.30-portable`: ID `17455034367`, 451.728 bytes, SHA-256 `0da2fa80e3b9ca5e743ccbd8ecb955acd0ad7eb2e1bc48aaf7fb5a8e0d09462b`.
 - Er is geen remote data, lokaal databasebestand, examencorrectie of review gewijzigd door de codefix.
 
 ### Gecontroleerde branchinventaris
@@ -90,7 +89,7 @@ De branchzoekactie vond **37 branches met een naam die op de Examenverwerker sla
 - `examen-data`: afzonderlijke datasetbranch.
 - Alle `backup/*` herstelbranches: blijven voorlopig behouden.
 
-**Oude ontwikkelbranches die na archivering naar tag kunnen worden verwijderd:**
+**Oude ontwikkelbranches die op 21 december 2026 zijn gearchiveerd en verwijderd:**
 `bouw/examenverwerker-0.17-afmaken`, `bouw/examenverwerker-0.18-fragmentreview`, `bouw/examenverwerker-0.18-integratie`, `bouw/examenverwerker-0.18-zelflerend`, `bouw/examenverwerker-0.20-clean-main`, `bouw/examenverwerker-0.20-gesloten-labels-only`, `bouw/examenverwerker-0.21.3-contextgroepen-fragmentreview`, `bouw/examenverwerker-0.21.5-ai-rubricering`, `bouw/examenverwerker-0.21.14-bibliotheekfilters-contextbereik`, `bouw/examenverwerker-0.21.17-diagnostiek`, `bouw/examenverwerker-0.21.18-context-links`, `bouw/examenverwerker-0.21.19-context-metadata`, `bouw/examenverwerker-fundament`, `bouw/pr-examenverwerker-0.21.2`, `feature/examenverwerker-errata`, `fix/beheer-download-examenverwerker-0.21.17`, `fix/examenverwerker-0.19.47-fragmentafbeeldingen`, `fix/examenverwerker-0.19.48-stijgen-dalen`, `fix/examenverwerker-0.19.49-vraagtypes-contextvolgorde`, `fix/examenverwerker-0.21.15-stage-inspect-noop-save`, `fix/examenverwerker-0.21.16-cv-start-prerequisite`, `fix/examenverwerker-0.21.20-gesloten-nummerbereik`, `fix/examenverwerker-0.21.21-automatic-checks-context-title`, `fix/examenverwerker-0.21.21-verwijder-antwoordreview`, `fix/examenverwerker-0.21.23-contextgroepen-vraaggrenzen`, `fix/examenverwerker-0.21.24-legacy-contextgroep-publicatie`, `fix/examenverwerker-0.21.25-final-review-response`, `fix/examenverwerker-0.21.26-fragmentgrenzen`, `fix/examenverwerker-0.21.30-learning-dataset-chunks`, `fix/examenverwerker-vaste-github-verbinding`, `release/examenverwerker-0.19.39` en `restore/examenverwerker-0.21.28-stap16-eindcontrole-ui`.
 
 These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #86, #90, #92, #94, #97, #100, #102, #105, #108, #111–#117) or abandoned historical 0.17/0.18/0.20 efforts. PRs #60, #70 and #71 are now closed with an explanatory note; the current 0.21 implementation remains the active code line. PR #61 is intentionally retained.
@@ -102,7 +101,7 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - Delete only the explicit allowlist above; no wildcard deletion.
 - Do not touch the sync/data branches, active 0.21 release, open PR #61, current main, 1.0 preparation branches or `backup/*`.
 - Deleting a branch reference does not remove its commits from tags or merged history. The archive tags retain exact recovery points.
-- The GitHub connector used for this task exposes create/update branch operations but not the GitHub DELETE-ref operation. The one-time GitHub Actions cleanup workflow is therefore responsible for archiving and deleting the explicitly listed references; its log is the audit record. If the workflow lacks write permission or detects a moved branch, it must stop rather than force-delete.
+- De eenmalige GitHub Actions cleanup-workflow is na succesvolle uitvoering verwijderd. Run [#50842370520](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50842370520) en audit-artifact `17454708721` bewaren het volledige uitvoeringsbewijs; 32 tags bewaren de exacte branchheads.
 
 ### PR-status cleanup
 
@@ -127,4 +126,4 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - Oude PR's #60, #70 en #71 zijn expliciet als ingehaald gesloten. PR #80 blijft open en is niet rechtstreeks gemerged; hij is nog diverged ten opzichte van actuele `main`. PR #61 en de afzonderlijke BioScope-PR's #64, #87, #99 en #115 blijven buiten deze opschoning.
 - De eenmalige cleanup-workflow is na succesvolle uitvoering verwijderd uit de actieve auditbranch. Het workflowbestand en de volledige uitvoering blijven via de Git-geschiedenis en run [#50842370520](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50842370520) controleerbaar.
 
-**Wat nog niet is gebeurd:** de 1.0-code-integratie en de 1.0-release zelf. De 0.21.30-releasebranch en `main` zijn bewust niet samengevoegd of herschreven. De volgende stap blijft een gecontroleerde integratie vanaf actuele `main`, met de 0.21.30-code en alle benodigde BioScope-/beheer-/workflowkoppelingen, gevolgd door volledige CI en Windows-/sync-hersteltests.
+**Wat nog niet is gebeurd:** de geïntegreerde branch is nog niet door de volledige 1.0-CI, Windows-/browser-/sitevalidatie en sync-/hersteltests gekomen; er is nog geen PR naar `main` gemerged en geen publieke 1.0.0-release gepubliceerd. De actieve 0.21.30-branch en `main` blijven ongewijzigd.
