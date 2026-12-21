@@ -152,9 +152,12 @@ try {
     }
     $expectedDefaultBranchLine = 'DEFAULT_BRANCH = "main"'
     if ($stagedUpdater.IndexOf($expectedDefaultBranchLine, [System.StringComparison]::Ordinal) -lt 0 -or
+        $stagedUpdater -notmatch 'def _configured_branch' -or
         $stagedUpdater -notmatch 'EXAMENVERWERKER_UPDATE_BRANCH' -or
-        $stagedUpdater -notmatch '"static", "templates", "tools"') {
-        throw 'De opgehaalde updater heeft niet de veilige main-default, CI-branchoverride en template-ondersteuning. Er zijn geen programmabestanden gewijzigd.'
+        $stagedUpdater -notmatch '"static"' -or
+        $stagedUpdater -notmatch '"templates"' -or
+        $stagedUpdater -notmatch '"tools"') {
+        throw 'De opgehaalde updater mist de veilige main-default, gevalideerde CI-branchoverride of vereiste programmamappen. Er zijn geen programmabestanden gewijzigd.'
     }
 
     # Bewaar alle bestaande doelbestanden buiten de installatie. De map met
