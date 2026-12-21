@@ -491,3 +491,45 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - De branchopruiming heeft geen lokale examendatabase, examendata, bron-PDF's, fragmentgrenzen, docentcorrecties of online publicaties gewijzigd.
 
 **1.0-status:** nog niet vrijgegeven. De huidige 0.21.30-build is getest en beschikbaar; de resterende hoofdtaak is de gecontroleerde integratie van de actuele code met de huidige `main`, gevolgd door volledige integratie-, Windows-, synchronisatie-/herstel- en browsercontroles. Pas daarna volgt de 1.0.0-release.
+
+
+### 21 december 2026 — integratie naar Examenverwerker 1.0.0
+
+De integratie loopt op `release/examenverwerker-1.0.0-integration`, gestart vanaf `main`. `main`, de live oefenmodule, examendata en de vaste synchronisatiebranch zijn nog niet gewijzigd.
+
+**Overgenomen uit de geteste 0.21.30-codebasis**
+- De volledige Examenverwerker-backend en browserinterface, inclusief de vraag-voor-vraag eindcontrole in stap 16.
+- Alle 0.21.30-regressietests, diagnostiek, stitched-boundary-learning-audit en de correctie voor chunking van de grote leerdataset.
+- README, changelog, update- en hersteltests en de volledige 0.21.30-release-informatie.
+- De vaste synchronisatiebranch blijft `bouw/examenverwerker-0.19-voorzichtig`; die is niet als code naar de integratiebranch samengevoegd.
+
+**Bewuste drieweg-integratie van bestanden die ook op main zijn gewijzigd**
+1. `beheer/index.html`: de nieuwere BioScope-beheerpagina blijft behouden; alleen de releasebron wordt `main` en de artifactversie `1.0.0`.
+2. `scripts/build-examenoefenen-data.mjs`: de nieuwere main-versie met dual-programma-rubricering en officiële contexttitels blijft behouden. Daarin is de contextgroep-ID-/vraagbereiklogica uit 0.21.30 toegevoegd. Oudere exports zonder groeps-ID blijven de historische overlapgroepering gebruiken.
+3. `tests/admin-browser-test.cjs`: de actuele admin-browserregressies blijven behouden en controleren nu de main-build met artifact `examenverwerker-1.0.0-portable`.
+
+**Automatische updater**
+- `examenverwerker/0.19/examenverwerker/auto_update.py` richt de updatecontrole op `main`.
+- De bootstrapdownload in `start.bat` en `start.ps1` haalt de updater eerst op uit `main`; een mislukte bootstrap laat de bestaande programmaversie ongemoeid.
+- De updaterregressietest controleert expliciet dat beide startbestanden de updater van `main` ophalen.
+- Gegevenssynchronisatie en programmaupdates blijven gescheiden.
+
+**Nieuwe regressietest contextgroepen**
+- `scripts/lib/context-groups.mjs` bevat de testbare groeperingslogica.
+- `examenverwerker/0.19/tests/test_context_groups.mjs` controleert zowel expliciete contextgroep-ID's als de legacy-overlapgroepering en lege invoer.
+- De 1.0-CI voert de nieuwe test uit en controleert de syntaxis van de oefendatabouwer en helper.
+
+**Versie en download**
+- De integratiebranch gebruikt `examenverwerker.__version__ = 1.0.0`.
+- README en changelog documenteren 1.0.0; de historische 0.21.30-sectie blijft behouden.
+- De beheerpagina wijst na vrijgave naar de geslaagde artifactbuild van `main`; de integratiebranch is nog geen publieke updatebron.
+
+**Nog te valideren vóór PR naar main**
+- Volledige Python-suite (inclusief updater-, sync-, opslag-, context- en stap-16-regressies).
+- JavaScript-syntax en de nieuwe contextgroepregressietest.
+- Validatie van de nieuwste main-oefendatabase en website-/publicatieworkflows.
+- Admin-browser-test, Windows-start-/updatetest en schone portable packagebuild 1.0.0.
+- Synchronisatie-/herstelcontrole op een geïsoleerde testkopie; geen live gegevensbranch of docentdatabase als schrijfdoel.
+- ZIP-integriteit, inhoudsinventaris en SHA-256 van het 1.0.0-artifact.
+
+Er is nog geen 1.0.0-PR naar `main` gemerged en er is nog geen publieke GitHub Release aangemaakt.
