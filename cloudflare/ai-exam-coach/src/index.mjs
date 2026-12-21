@@ -356,7 +356,7 @@ async function handleAssist(request, env, cors) {
   if (message.length > MAX_STUDENT_TEXT || rawAnswerText.length > MAX_STUDENT_TEXT || (typeof body.message === "string" && body.message.length > MAX_STUDENT_TEXT)) {
     return jsonResponse({ error: "student_text_too_long", maximumCharacters: MAX_STUDENT_TEXT }, 400, cors);
   }
-  if (hasPotentialPersonalData(message) || hasPotentialPersonalData(submittedAnswer)) {
+  if (hasPotentialPersonalData(message) || hasPotentialPersonalData(rawAnswerText)) {
     return jsonResponse({
       error: "personal_data_detected",
       message: "Verwijder mogelijke persoonlijke gegevens uit je tekst voordat je AI-hulp aanvraagt."
