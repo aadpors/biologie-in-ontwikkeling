@@ -2498,15 +2498,16 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
           legacyEntries.push(entry);
           return;
         }
-        if (!contextGroups.has(groupId)) {
-          contextGroups.set(groupId, {
+        const groupKey = "explicit-" + groupId;
+        if (!contextGroups.has(groupKey)) {
+          contextGroups.set(groupKey, {
             id: groupId,
             parts: [],
             questionNumbers: new Set(),
             hasExplicitQuestionRange: false
           });
         }
-        const group = contextGroups.get(groupId);
+        const group = contextGroups.get(groupKey);
         group.parts.push(entry);
         const explicitRange = entry.item.context_group_question_numbers;
         if (Array.isArray(explicitRange) && explicitRange.length) {
