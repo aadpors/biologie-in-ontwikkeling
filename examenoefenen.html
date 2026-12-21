@@ -869,6 +869,18 @@ function bindAiCoach(q,card){
   });
   if(!hasConsent()){showDisclaimer();return;}
   showWorkspace();
+  const savedAnswer=state.answers[q.id]||{};
+  const answerField=card.querySelector("[data-response]");
+  const ownResponse=String(answerField?.value??savedAnswer.response??"").trim();
+  const status=panel.querySelector("[data-ai-status]");
+  if(helpType==="formulate"&&!ownResponse){
+   status.textContent="Schrijf eerst zelf een eerste antwoord. Daarna kan de AI helpen om je formulering te verbeteren.";
+   return;
+  }
+  if(helpType==="review"&&!ownResponse){
+   status.textContent="Vul eerst je eigen open antwoord in voordat je het laat nakijken.";
+   return;
+  }
   requestAiCoachAnswer(q,card,helpType).catch(()=>{});
  }));
  const send=panel.querySelector("[data-ai-send]");
