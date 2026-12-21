@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { readConfiguration } from "../../../scripts/run-ai-model-evaluation.mjs";
 
 const names = [
@@ -98,4 +99,22 @@ test("the valid benchmark configuration carries only an eval endpoint and privat
     assert.equal(config.repetitions, 2);
     assert.equal(config.spacingMs, 10_500);
   });
+});
+
+
+test("production and evaluation Worker configurations are separate and secrets are never checked in", () => {
+  const production = JSON.parse(fs.readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
+  const evaluation = JSON.parse(fs.readFileSync(new URL("../wrangler.eval.jsonc", import.meta.url), "utf8"));
+
+  assert.equal(production.name, "bioscope-ai-exam-coach");
+  assert.equal(production.vars.AI_ENABLED, "false");
+  assert.equal(production.vars.AI_EVALUATION_MODE, undefined);
+
+  assert.equal(evaluation.name, "bioscope-ai-exam-coach-eval");
+  assert.equal(evaluation.vars.AI_ENABLED, "true");
+  assert.equal(evaluation.vars.AI_EVALUATION_MODE, "true");
+  assert.equal(evaluation.vars.ALLOWED_ORIGIN, "https://bioscope-ai-evaluation.invalid");
+  assert.notEqual(evaluation.name, production.name);
+  assert.equal(evaluation.vars.SUPABASE_SERVICE_ROLE_KEY, undefined);
+  assert.equal(evaluation.vars.BIOSCOPE_EVAL_RUNNER_SECRET, undefined);
 });
