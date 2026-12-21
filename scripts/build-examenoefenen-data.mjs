@@ -312,17 +312,30 @@ const closedAnswerItemCountOverrides = {
   "f0a2f11e42b6c02f96bc": { "20": 3, "23": 3, "35": 3 }
 };
 const examOrder = { havo: 0, vwo: 1 };
-const sourceExams = [...learning.exams]
-  .filter(exam =>
-    exam.steps?.publicatie?.status === "complete" &&
-    exam.steps?.publicatie?.evidence?.published === true
-  )
+// The complete learning snapshot can contain legacy exam dossiers whose
+// local publication flag predates the current BioScope selection. Only exams
+// explicitly present in the independently reviewed dual-programme rubric are
+// eligible for the public exercise dataset. This prevents a local "published"
+// flag from silently adding an older, not-yet-reviewed exam to BioScope.
+const programmeRubricExamKeys = new Set(
+  programmeRubric.exams.map(item => String(item.exam_key || "").trim()).filter(Boolean)
+);
+assert.equal(programmeRubricExamKeys.size, programmeRubric.exams.length,
+  "De programmarubricering bevat dubbele of lege examendossiers");
+const publishedSourceExams = learning.exams.filter(exam =>
+  exam.steps?.publicatie?.status === "complete" &&
+  exam.steps?.publicatie?.evidence?.published === true
+);
+const sourceExams = publishedSourceExams
+  .filter(exam => programmeRubricExamKeys.has(String(exam.exam_key || "")))
   .sort((a, b) =>
     examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
     a.metadata.year - b.metadata.year ||
     a.metadata.period - b.metadata.period
   );
-assert.ok(sourceExams.length > 0, "Er zijn geen volledig gepubliceerde examens in de leerdataset");
+assert.equal(sourceExams.length, programmeRubricExamKeys.size,
+  "Ieder in de programmarubricering geselecteerd examen moet volledig gepubliceerd in de leerdataset staan");
+assert.ok(sourceExams.length > 0, "Er zijn geen volledig gepubliceerde, inhoudelijk goedgekeurde examens geselecteerd");
 assert.ok(Number.isInteger(manifest.file_count) && manifest.file_count > 0, "Het bronmanifest heeft geen geldige bestandsinventaris");
 assert.equal(manifest.files.length, manifest.file_count, "Het bronmanifest bevat niet het opgegeven aantal bestanden");
 assert.equal(new Set(manifest.files.map(file => file.path)).size, manifest.files.length,

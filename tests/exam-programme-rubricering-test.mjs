@@ -94,18 +94,22 @@ for (const listedExam of rubric.exams) {
     listedExam.exam_key + ": de set gerubriceerde vragen komt niet overeen met het bronexamen");
 }
 
-// Published exam dossiers whose local rubric step is still pending or absent must
-// have a complete independent dual-programme rubric before the practice module is built.
+// The curated exam list is the explicit public-release allowlist. The local
+// sync snapshot also contains legacy dossiers marked published but not selected
+// for BioScope; those remain in the archive and are not silently added to the
+// exercise module. Every selected exam must nevertheless be fully published
+// and have complete question-level mappings to both programme frameworks.
 const listedExams = new Map(rubric.exams.map(exam => [exam.exam_key, exam]));
-const allPublishedExams = learning.exams.filter(exam =>
+assert.equal(listedExams.size, rubric.exams.length,
+  "De programmarubricering bevat dubbele examendossiers");
+const selectedPublishedExams = learning.exams.filter(exam =>
+  listedExams.has(exam.exam_key) &&
   exam.steps?.publicatie?.status === "complete" &&
   exam.steps?.publicatie?.evidence?.published === true
 );
-assert.equal(listedExams.size, allPublishedExams.length,
-  "Ieder volledig gepubliceerd examen moet één record in de programmarubricering hebben");
-for (const exam of allPublishedExams) {
-  const record = listedExams.get(exam.exam_key);
-  assert.ok(record, exam.exam_key + ": volledig gepubliceerd examen mist een rubriceringsrecord");
+assert.equal(listedExams.size, selectedPublishedExams.length,
+  "Ieder expliciet geselecteerd BioScope-examen moet volledig gepubliceerd in de bron staan");
+for (const exam of selectedPublishedExams) {
   const sourceNumbers = (exam.steps?.antwoorden?.evidence?.questions || [])
     .map(question => Number(question.question_number)).sort((a, b) => a - b);
   const mappedNumbers = rubric.questions
@@ -114,9 +118,18 @@ for (const exam of allPublishedExams) {
   assert.deepEqual(mappedNumbers, sourceNumbers,
     exam.exam_key + ": niet alle bronvragen zijn gedekt door beide curricula");
 }
-const unresolvedRubricExams = learning.exams.filter(exam =>
+// An exam whose local rubricering step is complete may not be omitted from
+// the public allowlist: it must first receive its independent programme mapping.
+const locallyRubricedPublishedExams = learning.exams.filter(exam =>
   exam.steps?.publicatie?.status === "complete" &&
   exam.steps?.publicatie?.evidence?.published === true &&
+  exam.steps?.rubricering?.status === "complete"
+);
+for (const exam of locallyRubricedPublishedExams) {
+  assert.ok(listedExams.has(exam.exam_key),
+    exam.exam_key + ": volledig lokaal gerubriceerd examen ontbreekt in de BioScope-selectie");
+}
+const unresolvedRubricExams = selectedPublishedExams.filter(exam =>
   exam.steps?.rubricering?.status !== "complete"
 );
 for (const exam of unresolvedRubricExams) {

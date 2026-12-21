@@ -215,3 +215,12 @@ De rubricering voor vwo 2023 tijdvak 2 is uitgebreid tot en met vraag 30. De tot
 ## Volledige rubricering 2023–2026
 
 Alle 691 vragen in de genormaliseerde examendatabase zijn nu thematisch ingedeeld: 519 vragen uit 2024–2026 en 172 vragen uit 2023. De 2023-vragen zijn gerubriceerd met de afzonderlijke historische CvTE-syllabi havo 2023 versie 2 en vwo 2023 versie 2. Datasetversie `2026-12-12-v26`; geen niet-gerubriceerde vragen meer.
+
+
+## Expliciete selectie voor BioScope-publicatie
+
+De volledige Examenverwerker-synchronisatie bevat ook historische of nog niet voor BioScope geselecteerde dossiers. Een lokaal publicatievinkje alleen is daarom niet voldoende om een examen aan de publieke oefenmodule toe te voegen.
+
+De lijst `scripts/exam-programme-rubricering.json` is de expliciete publicatie-allowlist. Alleen de daarin opgenomen examens worden gebouwd. Voor ieder geselecteerd examen controleert de workflow dat het bronexamen volledig gepubliceerd is en dat alle vragen onafhankelijk zijn gekoppeld aan zowel het actuele CvTE-programma als het toekomstige SLO-programma. Een examen buiten de allowlist blijft beschikbaar in de Examenverwerker-bron en wordt niet stilzwijgend in BioScope gepubliceerd.
+
+Op 21 december 2026 bevat de bronsnapshot 25 lokaal als gepubliceerd gemarkeerde dossiers. De gecontroleerde BioScope-selectie bevat 21 examens: 16 examens uit 2023–2026 en vijf behouden historische examens uit 2021–2022. Vier overige examens uit 2022 zijn niet opgenomen in de publicatie-allowlist; zij blijven in de bronbibliotheek staan totdat hun inhoudelijke dubbelrubricering is afgerond en ze bewust voor BioScope worden geselecteerd. Deze vier dossiers worden niet automatisch bij een volgende datasetbouw toegevoegd.
