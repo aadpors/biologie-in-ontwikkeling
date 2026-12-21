@@ -4,7 +4,7 @@
   "exam_count": 26,
   "reviewed_exam_count": 26,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 358,
+  "feedback_record_count": 359,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -332203,6 +332203,478 @@
         }
       ],
       "steps": {
+        "antwoorden": {
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Op oliepalmplantages worden veel bestrijdingsmiddelen gebruikt.\n  De verwerking tot palmolie veroorzaakt veel CO2-uitstoot.\n  De bossen die worden gekapt zijn juist nodig om CO2 op te slaan.\n  Het produceren van olie in Nederland vermindert het gebruik van\nenergie voor transport.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "open",
+                "answer_text": "In het antwoord moet zijn beschreven dat deze genen (die zouttolerantie\nbij N. oleoabundans veroorzaken) in het genoom/DNA van S. obliquus\nworden gebracht / dat deze genen met behulp van genetische modificatie\nin S. obliquus worden gebracht.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (voor de kniepeesreflex) geen verbinding\nmet de hersenen nodig is / dat alleen een deel van (de zenuwcellen uit) het\nruggenmerg is betrokken / dat de reflexboog nog intact is.\nOpmerking\nAan een antwoord als “Een reflex hoeft niet bewust aangestuurd te\nworden”, het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "open",
+                "answer_text": "stamcellen",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "open",
+                "answer_text": "bastvaten/zeefvaten",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "open",
+                "answer_text": "a = 3, b = 9, c = 15\nsimilariteit = 3 / (3 + 9 + 15) = 0,11 of 3 / 27 = 0,11\n•   voor a, b en c juist                                                1\n•   voor het juist toepassen van de formule van similariteit met een\nantwoord in twee decimalen dat past bij de genoteerde waarden voor\na, b en c                                                        1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat als de zonnedauw de bestuivers ‘eet’ er\neen kleinere kans is op bestuiving/bevruchting/voorplanting.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Inheemse planten worden weggeconcurreerd.\n   Bestuivers van inheemse planten worden weggevangen.\n  De Portugese zonnedauw kan een ziekte bij zich dragen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Als je aan een wattenschijfje ruikt, ruik je alleen de okselgeur (en niet\nde geur van andere lichaamsdelen).\n   Als er aan de oksel geroken wordt kan het uiterlijk van de proefpersoon\nhet oordeel over de geur beïnvloeden.\n  De okselgeur van aantrekkelijk gevonden proefpersonen wordt\nwaarschijnlijk positiever beoordeeld.\nOpmerking\nUit het antwoord moet blijken dat er bij het gebruik van wattenschijfjes\nandere variabelen geen rol spelen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   door het antibioticum bacteriën (van de ontvanger) worden gedood       1\n•   (waardoor) er minder concurrentie is voor de bacteriën die\ngetransplanteerd worden                                           1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "open",
+                "answer_text": "voorbeeld van een juist antwoord:\nJe maakt twee groepen kleding (van mensen) met Corynebacterium. Je\nbepaalt hoeveel bacteriën hierin aanwezig zijn. De ene groep was je met\nwasmiddel, de andere groep zonder wasmiddel bij hetzelfde\nwasprogramma. Daarna bepaal je weer hoeveel bacteriën aanwezig zijn.\n•   voor een verdeling in twee groepen kledingstukken/lapjes met de\nbacterie (van het geslacht Corynebacterium)                          1\n•   voor de twee behandelingen: wassen met en wassen zonder\nwasmiddel met de overige omstandigheden gelijk                      1\n•   voor een bepaling/meting van aanwezigheid/activiteit van bacteriën\n(voor en) na het wassen                                           1",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "open",
+                "answer_text": "4  molecuulniveau\n1   celniveau\n2  orgaanniveau\n3  organismeniveau\n•   voor de juiste volgorde van de nummers                              1\n•   voor het juiste organisatieniveau bij elk nummer                       1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (na inspuiting van insuline) bij VRD-ratten de glucoseconcentratie\nminder snel afneemt / (ongeveer) gelijk blijft                          1\n•    (hieruit blijkt dat) (de cellen van) de ratten niet/nauwelijks gevoelig zijn\nvoor insuline / hun cellen geen/nauwelijks glucose opnemen (wat een\nkenmerk is van diabetes type 2)                                     1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. onjuist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Je kruist een (homozygoot) rood mannetje met een grijs vrouwtje. Als\néén transgen voor rood voldoende is, zullen alle nakomelingen rood\nzijn.\n  Een kruising tussen een rode GloFish® en een gewone vis. Als de\nhypothese juist is dan is de F1 rood.\nUit het antwoord moet blijken dat\n•   een rode vis met een grijze vis gekruist moet worden                   1\n•   (als de hypothese juist is,) alle nakomelingen rood zijn                  1\nOpmerkingen\n   Als de kandidaat antwoordt dat een rode vis met een gele vis moet\nworden gekruist, het eerste scorepunt toekennen.\n   Als de kandidaat uitgaat van een kruising tussen een rode vis en een\ngele vis, het tweede scorepunt toekennen voor het antwoord alle\nnakomelingen zijn rood / alle nakomelingen zijn oranje.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord bij natuurlijke selectie:\n  De GloFish® valt meer op voor predatoren.\n   Hij kan moeilijker prooien vangen.\n  Het maken van het fluorescerend eiwit kost extra energie.\nvoorbeelden van een juist antwoord bij seksuele selectie:\n  Een ‘gewone’ zebravis zal niet willen paren met GloFish®.\n  Een gewone zebravis zal voorkeur hebben voor een gewone zebravis.\n•   voor een juist voorbeeld van natuurlijke selectie                       1\n•   voor een juist voorbeeld van seksuele selectie                         1\nOpmerking\nAls de kandidaat als voorbeeld van natuurlijke selectie geeft dat gloeien\nenergie kost, het eerste scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "open",
+                "answer_text": "2 ─ 4 ─ 3 ─ 1 ─ 6",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Trilharen; deze verwijderen slijm met bacteriën.\n  Het dekweefsel vormt een aaneengesloten laag. Daar kunnen\nbacteriën moeilijk doorheen dringen.\n  De cellen produceren slijm dat de bacteriën vangt.\n   Slijm bevat lysozymen die bacteriën doden.\n•   voor een juiste eigenschap                                         1\n•   voor een daarbij passende toelichting                                1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "open",
+                "answer_text": "(letter) R",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "open",
+                "answer_text": "•   (bacteriën: vak) 3                                                 1\n•   (gieren: vak) 2                                                   1\n\nAanvulling: Opmerking\nAan het antwoord bacteriën: (vak) reducenten; gieren: (vak) consumenten, in totaal 1\nscorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 40,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Bij een gier met een kop met veren blijft bloed tussen de veren kleven,\nwaardoor de kans op een infectie groter is.\n  Met veren zou een gier veel tijd moeten besteden aan poetsen. In die\ntijd kan hij geen voedsel zoeken.\n  Door de afwezigheid van veren kan een gier zijn kop gemakkelijker\nbewegen in het dode dier, waardoor hij meer voedsel kan\nbemachtigen.\n•   voor het aangeven van een juist voordeel van een kale kop / juist\nnadeel van een met veren bedekte kop                               1\n•   voor een hierbij passend gevolg voor de overlevingskans                1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 41,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   de warmte (van de romp) met het bloed wordt getransporteerd naar de\n(huid van de) kop                                                 1\n•   (door afwezigheid van veren) daar de warmteafgifte groot is / daar\nweinig isolatie is                                                  1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 42,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   gieren veel schadelijke/ziekteverwekkende bacteriën binnenkrijgen       1\n•   de lage pH bacteriën doodt                                         1\nof\n•   (gieren botten eten en) bot/kalk oplost in maagzuur                    1\n•   (waardoor) voedingstoffen verteerd/opgenomen kunnen worden /\ngieren meer energie/bouwstoffen hebben                             1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 43,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. niet\n3. niet\n4. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 44,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Er eten meer individuen van het kadaver, waardoor de bacteriën bij\nmeer individuen terechtkomen.\n  Omdat er meer dieren bij het kadaver zijn, is de kans op onderlinge\nbesmetting groter.\n  De hyena’s, jakhalzen en wilde honden verblijven langer bij het karkas\nbij afwezigheid van gieren, waardoor de kans op contact met\nziekteverwekkende bacteriën groter is.\n  Het dode dier blijft langer liggen, waardoor het aantal bacteriën zal\ntoenemen.\n•   voor een uit afbeelding 3 afgeleide relevante verandering               1\n•   voor een daarbij passende verklaring voor de toename van de\nverspreiding van infectieziekten                                     1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 44,
+            "reviewed_all_questions": true,
+            "cv_sha256": "d49c8e07c87d690420c19ea625c984bdb106406440104f51e934b963b25ae88c",
+            "reviewed": true
+          }
+        },
+        "cv_aanvulling": {
+          "status": "complete",
+          "evidence": {
+            "document_sha256": "d70d73ea9188138c42f85692752389dfd91935bf33fe6363f451200bd639ec76",
+            "fragments": [
+              {
+                "selection_id": "auto-vraag-39-1",
+                "question_numbers": [
+                  39
+                ],
+                "action": "toevoegen",
+                "score_overrides": [],
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 1,
+            "fragment_count": 1,
+            "reviewed_all_fragments": true,
+            "reviewed": true
+          }
+        },
         "cv_fragments": {
           "status": "complete",
           "evidence": {
@@ -359619,8 +360091,10 @@
           }
         }
       },
-      "reviewed_step_count": 10,
+      "reviewed_step_count": 12,
       "reviewed_steps": [
+        "antwoorden",
+        "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
         "erratum",
@@ -896817,6 +897291,42 @@
       },
       "record_key": "7518a119901f5b67025f",
       "reviewed_at": "2026-12-01 10:59:59",
+      "revision": 1
+    },
+    {
+      "exam_key": "b2c5efb9a46e7634c5a5",
+      "stage": "cv_supplement",
+      "source_sha256": "d70d73ea9188138c42f85692752389dfd91935bf33fe6363f451200bd639ec76",
+      "automatic": {
+        "fragments": [
+          {
+            "question_count": 1
+          }
+        ]
+      },
+      "accepted": {
+        "fragments": [
+          {
+            "question_count": 1,
+            "action": "toevoegen",
+            "reviewed": true
+          }
+        ]
+      },
+      "summary": {
+        "reviewed_fragment_count": 1,
+        "fragment_count": 1,
+        "action_counts": {
+          "handmatig": 0,
+          "negeren": 0,
+          "score_override": 0,
+          "toevoegen": 1,
+          "vervangen": 0
+        },
+        "reviewed_by_user": true
+      },
+      "record_key": "3032027bfa608ca5c3db",
+      "reviewed_at": "2026-12-21 11:26:25",
       "revision": 1
     },
     {
