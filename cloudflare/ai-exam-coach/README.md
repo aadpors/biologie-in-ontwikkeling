@@ -31,7 +31,7 @@ The ten cases in `ai-exam-bundles/model-evaluation-cases.json` are source-review
 - It accepts no learner JWT and does not call Supabase Auth, read learner profiles, record AI-use markers, or write progress.
 - It derives a synthetic rate-limit identity from the random session ID for each benchmark run. This is not a real account or student.
 - The allowed origin is the non-real `https://bioscope-ai-evaluation.invalid`; the Worker refuses evaluation mode if this origin is changed.
-- The runner refuses production, arbitrary hosts, custom paths and ports. It also checks the Worker's `evaluationOnly: true` health response and every model response before saving results.
+- The runner refuses production, arbitrary hosts, custom paths and ports. It also requires a separately supplied `BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN` and compares the endpoint hostname against that exact account subdomain before it sends the runner secret. A generic `workers.dev` hostname is never sufficient. It checks the Worker's `evaluationOnly: true` health response and every model response before saving results.
 
 This separation means model testing does not require a disposable learner account, a Supabase access token, a service-role key, a database migration, or any production database changes. Model requests still consume the Cloudflare Workers AI free Neuron allocation. Keep the Cloudflare account on Workers Free and do not enable paid billing.
 
@@ -59,6 +59,7 @@ From `cloudflare/ai-exam-coach`:
 
 ```powershell
 $env:BIOSCOPE_AI_EVAL_ENDPOINT = "https://bioscope-ai-exam-coach-eval.<account>.workers.dev"
+$env:BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN = "<exact account subdomain>"
 $env:BIOSCOPE_AI_EVAL_CONFIRM = "RUN_ISOLATED_MODEL_EVALUATION"
 $secureRunnerKey = Read-Host "Private evaluatiesleutel" -AsSecureString
 $runnerPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureRunnerKey)
