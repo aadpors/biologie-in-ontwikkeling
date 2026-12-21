@@ -236,10 +236,16 @@ def inspect_current_fragment_groups(connection: sqlite3.Connection) -> dict[str,
     anchor_local_sizes: list[float] = []
     group_full_sizes: list[float] = []
     group_anchor_shortfalls = 0
+    groups_with_nonoverlap = 0
+    nonoverlapping_adjacent_pairs = 0
+    adjacent_pairs_total = 0
     total_groups = 0
+    explicit_context_fragments = 0
+    legacy_context_fragments = 0
     context_fragments = 0
     question_fragments = 0
     groups_with_explicit_metadata = 0
+    multi_fragment_groups = 0
     for row in rows:
         evidence = safe_json(row[0])
         selections = evidence.get("stitched_selections", [])
@@ -253,7 +259,10 @@ def inspect_current_fragment_groups(connection: sqlite3.Connection) -> dict[str,
         for item in contexts:
             group_id = str(item.get("context_group_id") or "").strip()
             if group_id:
+                explicit_context_fragments += 1
                 grouped[group_id].append(item)
+            else:
+                legacy_context_fragments += 1
         for members in grouped.values():
             members.sort(key=lambda item: (
                 float(item.get("top", 0)), float(item.get("bottom", 0)), str(item.get("id") or "")
@@ -264,6 +273,8 @@ def inspect_current_fragment_groups(connection: sqlite3.Connection) -> dict[str,
             local_valid = sorted({n for n in local if isinstance(n, int) and not isinstance(n, bool)})
             full_valid = sorted({n for n in group_numbers if isinstance(n, int) and not isinstance(n, bool)})
             total_groups += 1
+            if len(members) > 1:
+                multi_fragment_groups += 1
             group_sizes.append(float(len(members)))
             anchor_local_sizes.append(float(len(local_valid)))
             if full_valid:
@@ -271,11 +282,35 @@ def inspect_current_fragment_groups(connection: sqlite3.Connection) -> dict[str,
                 group_full_sizes.append(float(len(full_valid)))
                 if set(full_valid) - set(local_valid):
                     group_anchor_shortfalls += 1
+
+            has_nonoverlap = False
+            for previous, following in zip(members, members[1:]):
+                adjacent_pairs_total += 1
+                previous_numbers = {
+                    n for n in previous.get("question_numbers", [])
+                    if isinstance(n, int) and not isinstance(n, bool)
+                }
+                following_numbers = {
+                    n for n in following.get("question_numbers", [])
+                    if isinstance(n, int) and not isinstance(n, bool)
+                }
+                if previous_numbers and following_numbers and not (previous_numbers & following_numbers):
+                    nonoverlapping_adjacent_pairs += 1
+                    has_nonoverlap = True
+            if has_nonoverlap:
+                groups_with_nonoverlap += 1
+
     return {
         "exam_steps_with_fragment_evidence": len(rows),
         "saved_question_fragments": question_fragments,
         "saved_context_fragments": context_fragments,
+        "explicit_context_fragments": explicit_context_fragments,
+        "legacy_context_fragments_without_group_id": legacy_context_fragments,
         "explicit_context_groups": total_groups,
+        "multi_fragment_context_groups": multi_fragment_groups,
+        "groups_with_non_overlapping_adjacent_fragment_question_ranges": groups_with_nonoverlap,
+        "non_overlapping_adjacent_fragment_pairs": nonoverlapping_adjacent_pairs,
+        "adjacent_fragment_pairs_checked": adjacent_pairs_total,
         "groups_with_full_range_metadata": groups_with_explicit_metadata,
         "groups_where_anchor_local_range_is_shorter_than_full_group": group_anchor_shortfalls,
         "context_fragments_per_group": distribution(group_sizes),
