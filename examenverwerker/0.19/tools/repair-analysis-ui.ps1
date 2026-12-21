@@ -10,7 +10,7 @@
 
 $ErrorActionPreference = 'Stop'
 
-$branch = if ($env:EXAMENVERWERKER_REPAIR_BRANCH) { $env:EXAMENVERWERKER_REPAIR_BRANCH } else { 'bouw/examenverwerker-0.21-erratum-score' }
+$branch = if ($env:EXAMENVERWERKER_REPAIR_BRANCH) { $env:EXAMENVERWERKER_REPAIR_BRANCH } else { 'main' }
 if ($branch -notmatch '^[A-Za-z0-9._/-]{1,120}$' -or $branch.StartsWith('/')) {
     throw 'De herstelbranch is ongeldig; er zijn geen bestanden gewijzigd.'
 }

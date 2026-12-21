@@ -91,11 +91,11 @@ class AutomaticUpdateTests(unittest.TestCase):
 
     def test_start_scripts_refresh_updater_before_running_it(self):
         root = Path(__file__).resolve().parents[1]
-        release_branch = "bouw/examenverwerker-0.21-erratum-score"
         for filename in ("start.bat", "start.ps1"):
             with self.subTest(filename=filename):
                 content = (root / filename).read_text(encoding="utf-8")
-                self.assertIn(release_branch, content)
+                self.assertIn("EXAMENVERWERKER_UPDATE_BRANCH", content)
+                self.assertIn("'main'", content)
                 self.assertIn("auto_update.bootstrap.tmp", content)
                 self.assertIn("auto_update.py", content)
                 # Een oude updater wordt niet meer uitgevoerd wanneer de

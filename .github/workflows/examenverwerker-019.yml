@@ -1,4 +1,4 @@
-# CI en portable releasebuild voor Examenverwerker 0.21. De bronmap 0.19 blijft voor Windows-upgradecompatibiliteit.
+# CI en portable releasebuild voor Examenverwerker 1.0. De bronmap 0.19 blijft voor Windows-upgradecompatibiliteit.
 #
 # De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
 # de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
@@ -8,29 +8,29 @@
 # de Python-backend als de browsercode. De Windows-job start bovendien de
 # echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
 # portable Windows-startprocedure wordt gecontroleerd.
-name: Examenverwerker 0.21
+name: Examenverwerker 1.0
 
 on:
   pull_request:
     branches:
       - main
+      - bouw/examenverwerker-0.21-erratum-score
     paths:
       - 'examenverwerker/0.19/**'
       - '!examenverwerker/0.19/synced-data/**'
       - '!examenverwerker/0.19/data/**'
       - '.github/workflows/examenverwerker-019.yml'
   push:
-    # Iedere commit op de 0.21-releasebranch krijgt een build. De beheerpagina
-    # accepteert uitsluitend een geslaagde push-run voor exact de branch-head;
-    # een path-filter zou bij een wijziging aan tests/publicatiescripts anders
-    # geen actueel portable artifact opleveren.
+    # Main, de actieve 0.21-release en de 1.0-kandidaat krijgen elk hun eigen build.
+    # De beheerpagina biedt alleen een portable artifact van de exacte branch-head aan.
     branches:
       - main
       - bouw/examenverwerker-0.21-erratum-score
+      - release/examenverwerker-1.0.0-main-candidate
   workflow_dispatch:
 
 concurrency:
-  group: examenverwerker-021-${{ github.event.pull_request.number || github.ref }}
+  group: examenverwerker-1-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -78,6 +78,24 @@ jobs:
       - name: Run Python test suite
         run: python -m unittest discover -s tests -v
 
+      # Analyseer de bestaande, door de docent goedgekeurde grenzen op
+      # onafhankelijke examens. Het rapport bevat uitsluitend aggregaten.
+      - name: Audit reviewed stitched-fragment decisions
+        run: |
+          python -m py_compile tools/audit_stitched_learning.py
+          python tools/audit_stitched_learning.py \
+            --database synced-data/database-snapshot.sqlite3.gz \
+            --output "$RUNNER_TEMP/stitched-learning-audit.json"
+
+      - name: Upload privacy-safe stitched-fragment audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stitched-boundary-learning-audit
+          path: ${{ runner.temp }}/stitched-learning-audit.json
+          if-no-files-found: warn
+          retention-days: 7
+
       # Controleer ook de JavaScript-bestanden die door de webinterface worden gebruikt.
       - name: Check JavaScript syntax
         run: |
@@ -108,7 +126,10 @@ jobs:
     # De automatische updater gebruikt uitsluitend de vaste releasebranch.
     # Run de echte Windows-upgrade dus pas op die branch, niet op een PR-branch
     # die nog niet de publieke updatebron is.
-    if: github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score'
+    if: >-
+      github.ref == 'refs/heads/release/examenverwerker-1.0.0-main-candidate' ||
+      github.ref == 'refs/heads/main' ||
+      github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score'
     needs: verify
     runs-on: windows-latest
     timeout-minutes: 35
@@ -133,6 +154,7 @@ jobs:
         shell: pwsh
         env:
           EXAMENVERWERKER_REPAIR_BRANCH: ${{ github.head_ref || github.ref_name }}
+          EXAMENVERWERKER_UPDATE_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: ./tools/windows_smoke_test.ps1
 
       # Verwijder uitsluitend tijdelijke CI-bestanden voordat de normale update

@@ -32,7 +32,9 @@ from typing import Any
 
 OWNER = "aadpors"
 REPOSITORY = "biologie-in-ontwikkeling"
-BRANCH = "bouw/examenverwerker-0.21-erratum-score"
+BRANCH = os.environ.get("EXAMENVERWERKER_UPDATE_BRANCH", "main").strip() or "main"
+if not re.fullmatch(r"[A-Za-z0-9._/-]{1,120}", BRANCH) or BRANCH.startswith("/"):
+    BRANCH = "main"
 REMOTE_PREFIX = "examenverwerker/0.19/"
 STATE_FILE = ".auto-update-state.json"
 STAGING_DIR = ".auto-update-staging"
