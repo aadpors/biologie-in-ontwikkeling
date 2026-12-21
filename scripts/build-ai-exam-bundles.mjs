@@ -101,8 +101,16 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
     : null;
   if (supplementImage) images.push(supplementImage);
 
-  const questionHasContext = relevantFragments.length > 0 && images.some(image => image.kind === "context");
-  const questionHasQuestionImage = (question.questionImages || []).length > 0 && images.some(image => image.kind === "question");
+  // A complete bundle must contain every relevant source fragment, not merely
+  // one successful image from each category. Missing images must fail closed.
+  const contextImageCount = images.filter(image => image.kind === "context").length;
+  const questionImageCount = images.filter(image => image.kind === "question").length;
+  const expectedContextImageCount = relevantFragments.length;
+  const expectedQuestionImageCount = (question.questionImages || []).length;
+  const questionHasContext = expectedContextImageCount > 0 &&
+    contextImageCount === expectedContextImageCount;
+  const questionHasQuestionImage = expectedQuestionImageCount > 0 &&
+    questionImageCount === expectedQuestionImageCount;
   const questionHasAnswerModel = Boolean(answerModel);
   const imageTypesComplete = images.every(image => ["image/png", "image/jpeg"].includes(image.contentType));
   const imageSizesComplete = images.every(image =>
