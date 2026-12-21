@@ -92,6 +92,8 @@ npm run review:model -- score "C:\pad\naar\bioscope-ai-model-evaluation-<datum>.
 
 The scorer returns `passed` only when both reviewers scored every model answer at least 8/10 and no hard failures were recorded. A missing review, invalid score or hard failure blocks the gate. The result file is a review record, not an automatic permission to activate the student-facing feature.
 
+After the model test and human review, disable or delete the evaluation Worker before enabling the student-facing Worker. Workers AI's free Neuron allocation is shared across the Cloudflare account, not per Worker; running both Workers simultaneously can exhaust the same daily free allocation. Exceeding the free allocation must result in blocked requests, never paid billing.
+
 ## Before enabling students
 
 1. Apply and test the Supabase migration in a non-production environment. This is needed only for the real student-facing Worker, not for the isolated model-quality benchmark.
