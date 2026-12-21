@@ -139,8 +139,21 @@ async function fetchGithubResource(url, maxBytes, expectedSha256, expectedConten
   return bytes;
 }
 
+function isApprovedImageUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.hostname !== "raw.githubusercontent.com" || url.username || url.password) return false;
+    const sourceImage = /^\/aadpors\/biologie-in-ontwikkeling\/[0-9a-f]{40}\/examenverwerker\/0\.19\/synced-data\/exams\/[a-f0-9]+\/derived\/(?:contexts|opgaven_fragments)\/[a-z0-9._-]+\.png$/i.test(url.pathname);
+    const answerImage = /^\/aadpors\/biologie-in-ontwikkeling\/main\/exam-snippets\/cv-(?:ha|vw)\d{2}t[1-3]-(?:open|mcq|closed)-\d+(?:-amendment)?\.jpg$/i.test(url.pathname)
+      && /^[a-f0-9]{64}$/i.test(url.searchParams.get("v") || "");
+    return sourceImage || answerImage;
+  } catch {
+    return false;
+  }
+}
+
 async function loadQuestionBundle(questionId) {
-  const manifestBytes = await fetchGithubResource("manifest.json", 1_000_000, null, "application/json");
+  const manifestBytes = await fetchGithubResource("manifest.json", 1_000_000, null, "application/json", 60);
   const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
   if (manifest.schemaVersion !== 1 || !manifest.questions || typeof manifest.questions !== "object") {
     throw new Error("bundle_manifest_invalid");
@@ -153,7 +166,7 @@ async function loadQuestionBundle(questionId) {
 
   const bundleBytes = await fetchGithubResource(entry.bundlePath, MAX_BUNDLE_BYTES, entry.bundleSha256, "application/json");
   const bundle = JSON.parse(new TextDecoder().decode(bundleBytes));
-  if (bundle.schemaVersion !== 1 || bundle.questionId !== questionId || bundle.bundleVersion !== manifest.bundleVersion || bundle.complete !== true) {
+  if (bundle.schemaVersion !== 1 || bundle.questionId !== questionId || bundle.bundleVersion !== manifest.bundleVersion || bundle.complete !== true || bundle.review?.status !== "approved" || entry.reviewStatus !== "approved" || entry.sourceFingerprint !== bundle.sourceFingerprint) {
     throw new Error("bundle_version_mismatch");
   }
   if (!Array.isArray(bundle.images) || bundle.images.length < 2 || bundle.images.length > MAX_IMAGE_COUNT) {
@@ -166,14 +179,16 @@ async function loadQuestionBundle(questionId) {
     if (
       !item ||
       typeof item.url !== "string" ||
-      !/^https:\/\/raw\.githubusercontent\.com\/aadpors\/biologie-in-ontwikkeling\/[0-9a-f]{40}\/examenverwerker\/0\.19\/synced-data\/exams\/[a-f0-9]+\/derived\/(?:contexts|opgaven_fragments)\/[a-z0-9._-]+\.png$/i.test(item.url) ||
-      typeof item.label !== "string" ||
-      item.label.length > 160
+      !isApprovedImageUrl(item.url) ||
+      !["image/png", "image/jpeg"].includes(item.contentType) ||
+      typeof item.alt !== "string" ||
+      item.alt.length > 180 ||
+      !/^[a-f0-9]{64}$/i.test(item.sha256 || "")
     ) {
       throw new Error("bundle_image_reference_invalid");
     }
     const response = await fetch(item.url, { cf: { cacheTtl: 86_400, cacheEverything: true } });
-    if (!response.ok || !(response.headers.get("Content-Type") || "").toLowerCase().startsWith("image/png")) {
+    if (!response.ok || !(response.headers.get("Content-Type") || "").toLowerCase().startsWith(item.contentType)) {
       throw new Error("bundle_image_unavailable");
     }
     const bytes = new Uint8Array(await response.arrayBuffer());
@@ -183,7 +198,7 @@ async function loadQuestionBundle(questionId) {
     if (item.sha256 && await sha256Hex(bytes) !== item.sha256) throw new Error("bundle_image_integrity_failed");
     imageParts.push({
       type: "image_url",
-      image_url: { url: "data:image/png;base64," + toBase64(bytes), detail: "high" }
+      image_url: { url: "data:" + item.contentType + ";base64," + toBase64(bytes), detail: "high" }
     });
   }
   return { manifest, bundle, imageParts };
