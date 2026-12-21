@@ -1,6 +1,7 @@
 export const DEFAULT_LIMITS = Object.freeze({
   minimumIntervalMs: 10_000,
   maximumPerSession: 20,
+  maximumPerDay: 30,
   maximumPerQuestionPerDay: 5,
   maximumGlobalPerMinute: 240,
   dailyEstimatedNeuronBudget: 9_000
@@ -48,6 +49,7 @@ export function reserveAiUsage(globalState, userState, request, nowMs, limits = 
     sessionId: request.sessionId,
     sessionStartedAt: nowMs,
     sessionRequests: 0,
+    dailyRequests: 0,
     questionCounts: {}
   };
 
@@ -75,6 +77,10 @@ export function reserveAiUsage(globalState, userState, request, nowMs, limits = 
       globalState: global,
       userState: user
     };
+  }
+
+  if (Number(user.dailyRequests || 0) >= limits.maximumPerDay) {
+    return { allowed: false, reason: "daily_user_limit", retryAfterSeconds: secondsUntilNextUtcDay(nowMs), globalState: global, userState: user };
   }
 
   if (Number(user.sessionRequests || 0) >= limits.maximumPerSession) {
@@ -111,6 +117,7 @@ export function reserveAiUsage(globalState, userState, request, nowMs, limits = 
     ...user,
     lastRequestAt: nowMs,
     sessionRequests: Number(user.sessionRequests || 0) + 1,
+    dailyRequests: Number(user.dailyRequests || 0) + 1,
     questionCounts: { ...(user.questionCounts || {}), [request.questionId]: questionCount + 1 }
   };
 
