@@ -1,13 +1,9 @@
-# CI en portable releasebuild voor Examenverwerker 1.0. De bronmap 0.19 blijft voor Windows-upgradecompatibiliteit.
-#
-# De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
-# de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
-# inclusief regressies in de branch-gebonden gegevenssynchronisatie vroeg ontdekt.
-# De tests controleren ook dat lokale paden uit JSON-caches worden verwijderd.
-# gevonden voordat een wijziging eventueel voor een latere integratie in beeld komt.
-# de Python-backend als de browsercode. De Windows-job start bovendien de
-# echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
-# portable Windows-startprocedure wordt gecontroleerd.
+# CI en portable releasebuild voor Examenverwerker 1.0.
+# De code blijft voorlopig in de compatibele map examenverwerker/0.19; de
+# gebruikersdatabase en gesynchroniseerde examens worden nooit als codepakket gebouwd.
+# Pull requests naar main en de actieve release-/integratiebranches draaien de
+# Python-, JavaScript- en echte examendiagnoses. Pushes naar main en releasebranches
+# voeren daarnaast de Windows-start-/updatetest en de schone portable packagebuild uit.
 name: Examenverwerker 1.0
 
 on:
@@ -24,10 +20,9 @@ on:
       - 'scripts/build-examenoefenen-data.mjs'
       - 'tests/admin-browser-test.cjs'
   push:
-    # Iedere commit op de 0.21-releasebranch krijgt een build. De beheerpagina
-    # accepteert uitsluitend een geslaagde push-run voor exact de branch-head;
-    # een path-filter zou bij een wijziging aan tests/publicatiescripts anders
-    # geen actueel portable artifact opleveren.
+    # Iedere commit op een ondersteunde releasebranch krijgt een build. De
+    # beheerpagina accepteert uitsluitend een geslaagde push-run voor exact de
+    # branch-head; een path-filter zou anders geen actueel portable artifact opleveren.
     branches:
       - main
       - bouw/examenverwerker-0.21-erratum-score
@@ -164,6 +159,7 @@ jobs:
             'start.ps1',
             'tools/windows_smoke_test.ps1',
             'tools/repair-analysis-ui.ps1',
+            'enable-auto-updates.ps1',
             'rollback-latest.ps1',
             'resume-auto-updates.ps1'
           )
