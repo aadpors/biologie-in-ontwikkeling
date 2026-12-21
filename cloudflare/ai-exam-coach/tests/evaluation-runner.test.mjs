@@ -56,6 +56,15 @@ test("the model benchmark rejects arbitrary hosts that merely contain the word e
   });
 });
 
+test("the model benchmark accepts only one Cloudflare account subdomain, not a nested workers.dev hostname", () => {
+  withEnvironment({
+    ...valid,
+    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.account.attacker.workers.dev"
+  }, () => {
+    assert.throws(() => readConfiguration(), /aparte bioscope-ai-exam-coach-eval Worker/);
+  });
+});
+
 test("the model benchmark rejects paths and ports on the evaluation Worker endpoint", () => {
   withEnvironment({
     ...valid,
