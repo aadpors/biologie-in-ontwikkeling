@@ -7,5 +7,14 @@
     "http_status": 200,
     "duration_ms": 27,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:34:04.992+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "document-question-starts",
+    "http_status": 200,
+    "duration_ms": 27,
+    "outcome": "success"
   }
 ]

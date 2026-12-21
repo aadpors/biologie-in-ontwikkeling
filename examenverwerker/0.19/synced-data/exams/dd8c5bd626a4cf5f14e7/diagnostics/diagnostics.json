@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "app_version": "0.21.25",
-  "updated_at_utc": "2026-12-21T11:32:56.454+00:00",
-  "event_count_retained": 1,
+  "updated_at_utc": "2026-12-21T11:34:04.992+00:00",
+  "event_count_retained": 2,
   "latest_event": {
-    "timestamp_utc": "2026-12-21T11:32:56.454+00:00",
+    "timestamp_utc": "2026-12-21T11:34:04.992+00:00",
     "app_version": "0.21.25",
     "method": "POST",
-    "stage": "metadata",
+    "stage": "document-question-starts",
     "http_status": 200,
     "duration_ms": 27,
     "outcome": "success"
@@ -19,6 +19,7 @@
     "period": 3
   },
   "workflow": {
-    "metadata": "complete"
+    "metadata": "complete",
+    "opgaven_starts": "pending"
   }
 }
