@@ -26,7 +26,24 @@ The eight cases in `ai-exam-bundles/model-evaluation-cases.json` are source-revi
 
 Use a disposable BioScope learner profile that has no saved first attempts. Its access token is required because the Worker only accepts permanent learner profiles. The runner sends synthetic benchmark answers, records only the normal minimal AI-use marker in Supabase, and does not store student answers or conversation history. The model's generated responses are written to a local temporary JSON file with status `awaiting_human_review`.
 
-From PowerShell, after deploying a separate evaluation Worker with `AI_ENABLED=true` and configuring its `SUPABASE_SERVICE_ROLE_KEY` secret:
+### Create the separate evaluation Worker
+
+Run this only in the Cloudflare account that will remain on the Free plan. From the repository root:
+
+```powershell
+cd cloudflare/ai-exam-coach
+npm install
+npm run dry-run:eval
+npm run deploy:eval
+npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY --config wrangler.eval.jsonc
+npx wrangler secret put BIOSCOPE_EVAL_RUNNER_SECRET --config wrangler.eval.jsonc
+```
+
+Paste both secrets only into Wrangler's secure prompt. Generate a separate random runner secret (at least 32 random bytes); never reuse the Supabase key. The evaluation config deliberately allows only the non-real origin `https://bioscope-ai-evaluation.invalid`; the benchmark runner sends that origin and the private `X-BioScope-Evaluation-Key` header. Normal pages on `aadpors.github.io` cannot pass the CORS check or the private runner-key check. The production config remains disabled.
+
+### Run the benchmark from PowerShell
+
+Use a disposable BioScope learner profile that has no saved first attempts. Do not use a student account. From `cloudflare/ai-exam-coach`:
 
 ```powershell
 $env:BIOSCOPE_AI_EVAL_ENDPOINT = "https://bioscope-ai-exam-coach-eval.<account>.workers.dev"
@@ -34,13 +51,18 @@ $env:BIOSCOPE_AI_EVAL_TEST_LEARNER = "YES"
 $env:BIOSCOPE_AI_EVAL_CONFIRM = "RUN_WITH_DISPOSABLE_TEST_LEARNER"
 $secureToken = Read-Host "Access token van het tijdelijke BioScope-testaccount" -AsSecureString
 $tokenPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureToken)
+$secureRunnerKey = Read-Host "Private evaluatiesleutel" -AsSecureString
+$runnerPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureRunnerKey)
 try {
   $env:BIOSCOPE_AI_EVAL_ACCESS_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($tokenPtr)
+  $env:BIOSCOPE_AI_EVAL_RUNNER_SECRET = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($runnerPtr)
   npm run evaluate:model
 }
 finally {
   [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($tokenPtr)
+  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($runnerPtr)
   Remove-Item Env:BIOSCOPE_AI_EVAL_ACCESS_TOKEN -ErrorAction SilentlyContinue
+  Remove-Item Env:BIOSCOPE_AI_EVAL_RUNNER_SECRET -ErrorAction SilentlyContinue
 }
 ```
 
