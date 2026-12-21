@@ -229,6 +229,15 @@
       "period": 3,
       "question_count": 46,
       "review_status": "ai_reviewed"
+    },
+    {
+      "exam_key": "436031b0d5fff7fee7e3",
+      "exam_id": "vwo-2022-t1",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_count": 39,
+      "review_status": "ai_reviewed"
     }
   ],
   "questions": [
@@ -42675,6 +42684,1690 @@
         "question_analysis": {
           "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
           "question_number": 46,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q01",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 1,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "Een vochtafdrijvend middel verhoogt het waterverlies via de urine, maar verlaagt niet de hoeveelheid lichaamsvet of organische stoffen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Een vochtafdrijvend middel verhoogt het waterverlies via de urine, maar verlaagt niet de hoeveelheid lichaamsvet of organische stoffen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-01-5ea9d3213e7b.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q02",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 2,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "ADH reguleert de waterterugresorptie in de nieren; remming van ADH-afgifte verhoogt de urineproductie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "ADH reguleert de waterterugresorptie in de nieren; remming van ADH-afgifte verhoogt de urineproductie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-02-a0cdedd09ff3.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q03",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 3,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "Minder terugresorptie van ureum verlaagt de osmotische waarde van het niermerg en houdt meer water in de urine."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Minder terugresorptie van ureum verlaagt de osmotische waarde van het niermerg en houdt meer water in de urine."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-03-eee0bbc0096f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q04",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 4,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "De beschadigde nieren produceren minder erytropoëtine, waardoor het rode beenmerg minder rode bloedcellen aanmaakt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De beschadigde nieren produceren minder erytropoëtine, waardoor het rode beenmerg minder rode bloedcellen aanmaakt."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-04-fcaf3f9eb903.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q05",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 5,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M1",
+        "endterm_label": "M1 · Eiwitsynthese",
+        "concept_code": "M1.1 DNA",
+        "rationale": "Aristolochiazuur vormt een adduct aan guanine in DNA; de vraag toetst herkenning van een chemische verandering in erfelijk materiaal."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET14",
+        "endterm_label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "Aristolochiazuur vormt een adduct aan guanine in DNA; de vraag toetst herkenning van een chemische verandering in erfelijk materiaal."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-05-c739e177b10e.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q06",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 6,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.1 Genregulatie",
+        "rationale": "Een defect tumorsuppressorgen TP53 verstoort controle van de celcyclus en apoptose, waardoor beschadigde cellen blijven delen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET14",
+        "endterm_label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "Een defect tumorsuppressorgen TP53 verstoort controle van de celcyclus en apoptose, waardoor beschadigde cellen blijven delen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-06-f0d2c064e3c2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q07",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 7,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M1",
+        "endterm_label": "M1 · Eiwitsynthese",
+        "concept_code": "M1.2 Eiwitsynthese",
+        "rationale": "Introns worden uit het RNA verwijderd; mutaties op splice-plaatsen kunnen de splicing en daarmee de uiteindelijke eiwitexpressie verstoren."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Introns worden uit het RNA verwijderd; mutaties op splice-plaatsen kunnen de splicing en daarmee de uiteindelijke eiwitexpressie verstoren."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-07-aeb7bafb4693.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q08",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 8,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De kandidaat beoordeelt welke uitspraken uit de verdeling en ligging van mutaties in exons, introns en splice-plaatsen kunnen worden afgeleid."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De kandidaat beoordeelt welke uitspraken uit de verdeling en ligging van mutaties in exons, introns en splice-plaatsen kunnen worden afgeleid."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-08-ba912718f691.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q09",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 9,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "Een DNA-adduct toont blootstelling aan een mutagene stof, terwijl een vastgestelde mutatie beter aangeeft of erfelijke informatie daadwerkelijk is veranderd."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET3",
+        "endterm_label": "ET3 · De leerling toont inzicht in de totstandkoming en betrouwbaarheid van wetenschappelijke kennis. (A · Aard van de natuurwetenschappen en technologie)",
+        "subdomain_code": "A",
+        "subdomain": "Aard van de natuurwetenschappen en technologie",
+        "rationale": "Een DNA-adduct toont blootstelling aan een mutagene stof, terwijl een vastgestelde mutatie beter aangeeft of erfelijke informatie daadwerkelijk is veranderd."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-09-998b78e1cedf.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q10",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 10,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "Slappe bladschedes passen bij een getijdenzone doordat de plant bij droogvallen minder snel uitdroogt en bij golfslag minder snel knakt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "Slappe bladschedes passen bij een getijdenzone doordat de plant bij droogvallen minder snel uitdroogt en bij golfslag minder snel knakt."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-10-e0d9334217f9.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q11",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 11,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "Eutrofiëring veroorzaakt algenbloei, waardoor minder licht het zeegras bereikt en de fotosynthese en groei afnemen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "Eutrofiëring veroorzaakt algenbloei, waardoor minder licht het zeegras bereikt en de fotosynthese en groei afnemen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-11-7ceb07edca06.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q12",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 12,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.4 Genetische variatie",
+        "rationale": "Voortplanting via wortelstokken levert weinig genetische variatie op, waardoor een ziekte of ongunstige verandering een groot deel van de populatie kan treffen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "Voortplanting via wortelstokken levert weinig genetische variatie op, waardoor een ziekte of ongunstige verandering een groot deel van de populatie kan treffen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-12-c93bd32dd610.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q13",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 13,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "Bij zuurstofloze dissimilatie is oxidatieve fosforylering afwezig, terwijl glycolyse en regeneratie van NAD+ doorgaan en ATP wordt gevormd."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Bij zuurstofloze dissimilatie is oxidatieve fosforylering afwezig, terwijl glycolyse en regeneratie van NAD+ doorgaan en ATP wordt gevormd."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-13-43fb6e23603b.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-07.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q14",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 14,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De zeven combinaties maken de afzonderlijke effecten en interacties van zeewier, golfslag en wadpieren zichtbaar; het achtste proefvlak is de controle."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET33",
+        "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+        "subdomain_code": "E1",
+        "subdomain": "Werkwijzen",
+        "rationale": "De zeven combinaties maken de afzonderlijke effecten en interacties van zeewier, golfslag en wadpieren zichtbaar; het achtste proefvlak is de controle."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-14-75f2f94814a9.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-08.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q15",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 15,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De larven eten plantenresten en zijn consumenten van de eerste orde; volwassen vrouwtjes gebruiken nectar en bloed en kunnen verschillende trofische niveaus innemen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De larven eten plantenresten en zijn consumenten van de eerste orde; volwassen vrouwtjes gebruiken nectar en bloed en kunnen verschillende trofische niveaus innemen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-15-056d3e732ca2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q16",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 16,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "De daglengte verandert volgens een vast jaarlijks patroon en vormt daardoor een voorspelbaarder seizoenssignaal dan temperatuur."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De daglengte verandert volgens een vast jaarlijks patroon en vormt daardoor een voorspelbaarder seizoenssignaal dan temperatuur."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-16-0677ad04390e.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q17",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 17,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De kandidaat interpreteert de grafieken met kritische fotoperiode en vergelijkt populaties uit verschillende breedtegraden en meetjaren."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De kandidaat interpreteert de grafieken met kritische fotoperiode en vergelijkt populaties uit verschillende breedtegraden en meetjaren."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-17-a636cad73d11.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q18",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 18,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.4 Genetische variatie",
+        "rationale": "De verspreiding vanuit een klein aantal geïmporteerde muggen leidt tot een founder effect en een beperkte genetische variatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De verspreiding vanuit een klein aantal geïmporteerde muggen leidt tot een founder effect en een beperkte genetische variatie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-18-25bf62da344f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q19",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 19,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De relaties tussen de mug, haar gastheer en parasieten worden geclassificeerd als parasitisme of commensalisme."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De relaties tussen de mug, haar gastheer en parasieten worden geclassificeerd als parasitisme of commensalisme."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-19-b4a56cf06572.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q20",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 20,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A9",
+        "endterm_label": "A9 · Waarderen en oordelen",
+        "concept_code": "Waarderen en oordelen",
+        "rationale": "De kandidaat benoemt gezondheidskundige aspecten zoals dosering, bijwerkingen, contra-indicaties en effecten op het ongeboren kind bij medicijngebruik."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET28",
+        "endterm_label": "ET28 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met gezondheid. (D1 · Vraagstukken)",
+        "subdomain_code": "D1",
+        "subdomain": "Vraagstukken",
+        "rationale": "De kandidaat benoemt gezondheidskundige aspecten zoals dosering, bijwerkingen, contra-indicaties en effecten op het ongeboren kind bij medicijngebruik."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-20-65e8ec44331d.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q21",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 21,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O9",
+        "endterm_label": "O9 · Reproductie van het organisme",
+        "concept_code": "O9.1 Voortplanting",
+        "rationale": "De uitspraken gaan over menstruatie, decidualisatie en de hormonale en evolutionaire regulatie van voortplanting."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET12",
+        "endterm_label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De uitspraken gaan over menstruatie, decidualisatie en de hormonale en evolutionaire regulatie van voortplanting."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-21-aff4101df6ba.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q22",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 22,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "Het wegvallen van HCG/LH laat het gele lichaam verdwijnen, waardoor progesteronproductie stopt en het baarmoederslijmvlies wordt afgestoten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Het wegvallen van HCG/LH laat het gele lichaam verdwijnen, waardoor progesteronproductie stopt en het baarmoederslijmvlies wordt afgestoten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-22-379857a136c6.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q23",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 23,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O9",
+        "endterm_label": "O9 · Reproductie van het organisme",
+        "concept_code": "O9.1 Voortplanting",
+        "rationale": "De vraag vergelijkt hormonale veranderingen tijdens innesteling en zwangerschap en hun effect op bloedtoevoer en glucosebeschikbaarheid voor de foetus."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET12",
+        "endterm_label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag vergelijkt hormonale veranderingen tijdens innesteling en zwangerschap en hun effect op bloedtoevoer en glucosebeschikbaarheid voor de foetus."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-23-d3cb1d47ffaf.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q24",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 24,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O9",
+        "endterm_label": "O9 · Reproductie van het organisme",
+        "concept_code": "O9.1 Voortplanting",
+        "rationale": "Een miskraam kan de reproductieve investering van de moeder beschermen wanneer het embryo ernstige chromosomale afwijkingen heeft."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET12",
+        "endterm_label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "Een miskraam kan de reproductieve investering van de moeder beschermen wanneer het embryo ernstige chromosomale afwijkingen heeft."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-24-92942dac0cfd.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q25",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 25,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.2 Celcommunicatie",
+        "rationale": "cAMP geeft een intracellulair signaal door vanaf een geactiveerde receptor en zet zo een celrespons of differentiatie in gang."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET21",
+        "endterm_label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "cAMP geeft een intracellulair signaal door vanaf een geactiveerde receptor en zet zo een celrespons of differentiatie in gang."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-25-08180d554223.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q26",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 26,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "Progesteron beïnvloedt via signaalroutes en cAMP de differentiatie van baarmoederslijmvliescellen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Progesteron beïnvloedt via signaalroutes en cAMP de differentiatie van baarmoederslijmvliescellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-26-f57218828d03.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-17.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q27",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 27,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "Tijdens het zogen wordt de afgifte van GnRH en LH geremd, waardoor de menstruatiecyclus tijdelijk stilvalt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Tijdens het zogen wordt de afgifte van GnRH en LH geremd, waardoor de menstruatiecyclus tijdelijk stilvalt."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-27-64ae84b79f30.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-17.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q28",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 28,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.2 Celcommunicatie",
+        "rationale": "Progesteron en de bijbehorende signalering beïnvloeden de cAMP-route en daarmee de communicatie tussen cellen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Progesteron en de bijbehorende signalering beïnvloeden de cAMP-route en daarmee de communicatie tussen cellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-28-df7edab681a9.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q29",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 29,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.2 Celcommunicatie",
+        "rationale": "De NMDA-receptor is een postsynaptisch ionkanaal; blokkering voorkomt depolarisatie van het postsynaptische neuron."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De NMDA-receptor is een postsynaptisch ionkanaal; blokkering voorkomt depolarisatie van het postsynaptische neuron."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-29-d06a3ed11eed.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q30",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 30,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "Het opgenomen lachgas wordt via de longen, het hart en de slagaders naar de hersenen vervoerd."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Het opgenomen lachgas wordt via de longen, het hart en de slagaders naar de hersenen vervoerd."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-30-8808e717d90e.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q31",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 31,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "Een verhoogde pCO2 verschuift de zuurstofdissociatiecurve naar rechts en verlaagt de zuurstofbinding door hemoglobine bij gelijke pO2."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Een verhoogde pCO2 verschuift de zuurstofdissociatiecurve naar rechts en verlaagt de zuurstofbinding door hemoglobine bij gelijke pO2."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-31-a72ed94b7878.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q32",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 32,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "Het ademcentrum ligt in de hersenstam; chemoreceptoren in de aorta en halsslagaders leveren informatie over de bloedgassamenstelling."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Het ademcentrum ligt in de hersenstam; chemoreceptoren in de aorta en halsslagaders leveren informatie over de bloedgassamenstelling."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-32-a64f68c5fa61.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q33",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 33,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "Myelineschedes komen voor rond axonen in zowel het centrale als het perifere zenuwstelsel."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Myelineschedes komen voor rond axonen in zowel het centrale als het perifere zenuwstelsel."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-33-3d0431e24a59.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-19.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q34",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 34,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "Beschadigde myelineschedes verstoren de saltatoire impulsgeleiding, waardoor impulsen langzamer bij de meetplaats aankomen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Beschadigde myelineschedes verstoren de saltatoire impulsgeleiding, waardoor impulsen langzamer bij de meetplaats aankomen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-34-56415ed9f403.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-19.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q35",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 35,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "Bij auto-immuunreactie binden antistoffen aan antigenen op Schwann-cellen, waarna macrofagen de cellen aanvallen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
+        "subdomain_code": "B7",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Bij auto-immuunreactie binden antistoffen aan antigenen op Schwann-cellen, waarna macrofagen de cellen aanvallen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-35-3910fcc46a89.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-19.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-20.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q36",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 36,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.1 Genexpressie",
+        "rationale": "Het GFP-gen is een reportergen: fluorescentie maakt zichtbaar welke embryo's het gemodificeerde construct tot expressie brengen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Het GFP-gen is een reportergen: fluorescentie maakt zichtbaar welke embryo's het gemodificeerde construct tot expressie brengen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-36-2c0993600b72.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-19.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-20.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q37",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 37,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M1",
+        "endterm_label": "M1 · Eiwitsynthese",
+        "concept_code": "M1.1 DNA",
+        "rationale": "Gel-elektroforese onderscheidt DNA-fragmenten op lengte en wordt gebruikt om het genotype van het DSX-gen vast te stellen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET14",
+        "endterm_label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "Gel-elektroforese onderscheidt DNA-fragmenten op lengte en wordt gebruikt om het genotype van het DSX-gen vast te stellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-37-9dc50e22f13f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-19.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q38",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 38,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De gene drive wordt ingebouwd op één homoloog chromosoom en kan daarna naar het andere chromosoom worden gekopieerd, wat overerving beïnvloedt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De gene drive wordt ingebouwd op één homoloog chromosoom en kan daarna naar het andere chromosoom worden gekopieerd, wat overerving beïnvloedt."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-38-c79807d2818f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-19.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw22t1-q39",
+      "exam_key": "436031b0d5fff7fee7e3",
+      "level": "vwo",
+      "year": 2022,
+      "period": 1,
+      "question_number": 39,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.4 Genetische variatie",
+        "rationale": "De gene drive verspreidt een construct dat onvruchtbaarheid veroorzaakt, waardoor de voortplanting en populatiegrootte van de muggen afnemen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De gene drive verspreidt een construct dat onvruchtbaarheid veroorzaakt, waardoor de voortplanting en populatiegrootte van de muggen afnemen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-39-fa6beab37705.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-19.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
       },
