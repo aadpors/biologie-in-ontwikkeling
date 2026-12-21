@@ -1,7 +1,16 @@
 {
   "exam_key": "83ca6b184b0624a7d62b",
   "title": "HA-1018-a-22-2",
-  "metadata": {},
+  "metadata": {
+    "subject": "biologie",
+    "level": "havo",
+    "year": 2022,
+    "period": 2,
+    "document_types": {
+      "HA-1018-a-22-2-c.pdf": "correctievoorschrift",
+      "HA-1018-a-22-2-o.pdf": "opgaven"
+    }
+  },
   "sources": [
     {
       "filename": "HA-1018-a-22-2-c.pdf",

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "app_version": "0.21.22",
+  "updated_at_utc": "2026-12-21T08:54:54.212+00:00",
+  "event_count_retained": 5,
+  "latest_event": {
+    "timestamp_utc": "2026-12-21T08:54:54.212+00:00",
+    "app_version": "0.21.22",
+    "method": "POST",
+    "stage": "document-question-starts",
+    "http_status": 200,
+    "duration_ms": 24,
+    "outcome": "success"
+  },
+  "error_count_retained": 0,
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "workflow": {
+    "metadata": "complete",
+    "opgaven_starts": "pending"
+  }
+}
