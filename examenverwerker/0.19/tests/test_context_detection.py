@@ -329,7 +329,8 @@ class ContextDetectionTests(unittest.TestCase):
 
         self.assertEqual(by_id["context-before-q1"]["question_numbers"], [1, 2])
         self.assertEqual(by_id["context-after-q2"]["question_numbers"], [3, 4, 5])
-        self.assertEqual(by_id["context-after-q5"]["question_numbers"], [6, 7])
+        # Het eerste fragment is het anker en krijgt alle groepsvragen.
+        self.assertEqual(by_id["context-after-q5"]["question_numbers"], [6, 7, 12])
         self.assertEqual(
             by_id["context-after-q5-continuation"]["question_numbers"],
             [12],
@@ -347,6 +348,48 @@ class ContextDetectionTests(unittest.TestCase):
             by_id["context-after-q5"]["context_group_id"],
             by_id["context-after-q5-continuation"]["context_group_id"],
         )
+
+    def test_first_context_fragment_itself_gets_full_group_question_range(self):
+        from examenverwerker.context_detection import assign_context_group_question_numbers
+
+        selections = [
+            {"id": "context-anchor", "type": "context", "top": 10, "bottom": 30,
+             "question_numbers": [1]},
+            {"id": "q1", "type": "vraag", "top": 35, "bottom": 55, "question_numbers": [1]},
+            {"id": "context-continuation", "type": "context", "top": 70, "bottom": 90,
+             "question_numbers": [2]},
+            {"id": "q2", "type": "vraag", "top": 95, "bottom": 115, "question_numbers": [2]},
+            {"id": "q3", "type": "vraag", "top": 130, "bottom": 150, "question_numbers": [3]},
+            {"id": "context-next-group", "type": "context", "top": 170, "bottom": 190,
+             "question_numbers": [3]},
+        ]
+        result = assign_context_group_question_numbers(
+            selections, new_context_group_ids={"context-next-group"}
+        )
+        by_id = {item["id"]: item for item in result}
+        self.assertEqual(by_id["context-anchor"]["question_numbers"], [1, 2])
+        self.assertEqual(by_id["context-continuation"]["question_numbers"], [2])
+        self.assertEqual(by_id["context-anchor"]["context_group_question_numbers"], [1, 2])
+
+    def test_framed_region_is_always_recognised_as_context(self):
+        from examenverwerker.question_fragments import _looks_like_context_region
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "framed-context.pdf"
+            doc = fitz.open()
+            page = doc.new_page(width=600, height=800)
+            page.draw_rect(fitz.Rect(30, 100, 570, 300), color=(0, 0, 0), width=1.2)
+            doc.save(path)
+            doc.close()
+            with fitz.open(path) as pdf:
+                metadata = [{
+                    "page_number": 1, "top": 0, "bottom": 800,
+                    "crop_pixels": [0, 0, 600, 800],
+                    "render_width": 600, "stitched_width": 600,
+                }]
+                self.assertTrue(_looks_like_context_region(
+                    pdf, metadata, 95, 305, render_scale=1.0
+                ))
 
     def test_context_group_metadata_is_preserved_separately_from_fragment_range(self):
         from examenverwerker.context_detection import preserve_context_group_metadata
@@ -492,7 +535,7 @@ class ContextDetectionTests(unittest.TestCase):
         )
         by_id = {item["id"]: item for item in result}
 
-        self.assertEqual(by_id["context-1"]["question_numbers"], [1, 2])
+        self.assertEqual(by_id["context-1"]["question_numbers"], [1, 2, 3])
         self.assertEqual(by_id["context-2"]["question_numbers"], [3])
         self.assertEqual(by_id["context-3"]["question_numbers"], [4])
         self.assertEqual(by_id["context-4"]["question_numbers"], [5])
