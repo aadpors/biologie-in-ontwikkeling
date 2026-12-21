@@ -7,7 +7,7 @@ Laatst bijgewerkt: 21 december 2026
 De examenoefenmodule blijft de op `main` gepubliceerde runtime gebruiken. De Examenverwerker-code wordt op dit moment verder ontwikkeld op een afzonderlijke branch; de nieuwste stap-16-wijziging is nog niet naar `main` gemerged en is dus nog geen reguliere productie-update.
 
 - Huidige code-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`. De stap-16-code is vastgelegd in mergecommit `602b0da1e785708cbc36c542c8043da0cd7ae49a`; de branch bevat daarnaast de actuele handoverdocumentatie.
-- PR [#116](https://github.com/aadpors/biologie-in-ontwikkeling/pull/116) is op 21 december 2026 samengevoegd in die branch. De wijziging herstelt uitsluitend de oorspronkelijke vraag-voor-vraaginterface van stap 16 en brengt de applicatieversie op **0.21.28**.
+- PR [#116](https://github.com/aadpors/biologie-in-ontwikkeling/pull/116) is op 21 december 2026 samengevoegd in die branch. De wijziging herstelt uitsluitend de oorspronkelijke vraag-voor-vraaginterface van stap 16 en bracht de applicatieversie op **0.21.28**. De daaropvolgende synchronisatiereparatie verhoogt de branchversie naar **0.21.29**.
 - PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) staat nog open en heeft `main` als doelbranch. De wijzigingen in `bouw/examenverwerker-0.21-erratum-score`, inclusief 0.21.28, zijn daarom nog niet in `main` opgenomen.
 - De Examenverwerker-workflowrun [#50819352476](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50819352476) is volledig geslaagd. Zowel de Python-/JavaScript-/examendiagnose als de Windows-startcontrole en portable pakketbouw zijn geslaagd.
 - Portable artifact: `examenverwerker-0.21.28-portable`, artifact-ID `17446232332`, 450.032 bytes. SHA-256: `6dfcd2a9baf42ce4dcf9d26ce12f786f4820aea8118681a4d4bca31eca4528f8`. Het artifact verloopt op 20 januari 2027. Dit is een Actions-artifact, geen afzonderlijke GitHub Release.
@@ -438,4 +438,16 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - CI-run [#50819352476](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50819352476) is volledig geslaagd: **623 Python-tests**, JavaScript-syntaxcontrole, analyse van een echt vwo-examen, stitched-boundary-learning-audit, Windows-startcontrole en schone portable pakketbouw.
 - Het portable pakket is gecontroleerd: ZIP-inhoud is geldig, versie `0.21.28` staat in het pakket en er is geen lokale database opgenomen. Artifact-ID `17446232332`, 450.032 bytes, SHA-256 `6dfcd2a9baf42ce4dcf9d26ce12f786f4820aea8118681a4d4bca31eca4528f8`. Vervaldatum artifact: 20 januari 2027.
 - Het pakket is een CI-artifact en geen GitHub Release. Totdat PR #80 is samengevoegd, is 0.21.28 niet de reguliere programmaversie die de updater vanaf `main` aanbiedt.
+
+### 21 december 2026 — Examenverwerker 0.21.29: grote GitHub-blobuploads verkleind
+
+- Gebruikersfout: automatische synchronisatie faalde bij `POST /git/blobs` met HTTP 422 en de GitHub-melding `Sorry, your input was too large to process`.
+- Oorzaak in de huidige code: bestanden werden pas boven 45 MiB opgesplitst; delen konden 40 MiB groot zijn. De synchronisatie verstuurt blobinhoud als Base64 in een JSON-verzoek, waardoor de werkelijke API-payload ongeveer een derde groter is dan het bronbestand.
+- Oplossing: de maximale onbewerkte blob- en chunkgrootte is teruggebracht naar 6 MiB. Grotere PDF's, afbeeldingen en database-snapshots worden nu in kleinere delen opgeslagen. De delen worden via het bestaande manifest en de bestaande SHA-256-controles byte-identiek gereconstrueerd.
+- Bestaande remote snapshots blijven compatibel: de herstelroute gebruikt de chunkmetadata in het manifest wanneer die aanwezig is en kan oudere, rechtstreeks opgeslagen blobs blijven lezen. Lokale bronbestanden en de lokale SQLite-database worden niet gewijzigd door de chunking.
+- Foutdiagnostiek verbeterd: bij een mislukte blobupload wordt het concrete remote bestandspad en de onbewerkte grootte in de foutmelding opgenomen; inhoud en token worden niet gelogd.
+- Versie verhoogd naar **0.21.29**. Regressietests toegevoegd voor de 6 MiB-grens, verliesvrije chunking en foutmelding met bestandsnaam/grootte.
+- Deze wijziging betreft alleen de synchronisatielaag en tests/documentatie. Geen wijziging aan rubricering, exameninhoud, stap 15 of stap 16.
+- CI moet op de nieuwe branch-head nog volledig slagen voordat een portable pakket als gereed wordt beschouwd. PR #80 naar `main` blijft open; er is nog geen productie-uitrol van 0.21.29.
+
 

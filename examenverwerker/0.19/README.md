@@ -1,4 +1,10 @@
-# Examenverwerker 0.21.28 — herstelde vraag-voor-vraag eindcontrole
+# Examenverwerker 0.21.29 — robuustere GitHub-synchronisatie
+
+## Grote bestanden veilig synchroniseren (0.21.29)
+
+De GitHub-synchronisatie splitst bestanden groter dan 6 MiB verliesvrij op in delen van maximaal 6 MiB. Dat voorkomt dat de Base64-gecodeerde inhoud van één blobverzoek te groot wordt voor de Git Database API. Het manifest bewaart de oorspronkelijke bestandsgrootte en SHA-256-hash; bij herstel worden de delen samengevoegd en opnieuw gecontroleerd. De lokale PDF's, afbeeldingen en database worden niet aangepast. Bij een mislukte upload vermeldt de fout nu ook het betreffende bestand en de grootte, zonder inhoud of tokens te loggen.
+
+## Stap 16: oorspronkelijke eindcontrole-interface teruggebracht (0.21.28)
 
 ## Stap 16: oorspronkelijke eindcontrole-interface teruggebracht (0.21.28)
 

@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.29 — herstel grote GitHub-synchronisatiebestanden
+
+## 0.21.29 — voorkom HTTP 422 bij grote blobuploads
+
+- Verlaag de maximale onbewerkte GitHub-blobgrootte van 45 MiB naar 6 MiB.
+- Splits grotere bronbestanden, PDF's, afbeeldingen en databaseback-ups verliesvrij op in delen van maximaal 6 MiB. Base64-vergroting blijft daarmee ruim onder de praktische payloadgrens van de Git Database API.
+- De bestaande manifeststructuur, SHA-256-controles en reconstructie bij herstel blijven behouden; bestaande remote bestanden blijven leesbaar.
+- Benoem bij een mislukte blobupload voortaan het bestandspad en de onbewerkte bestandsgrootte, zonder de bestandsinhoud te loggen.
+- Voeg regressietests toe voor standaard chunking, byte-identieke reconstructie en bestandsspecifieke foutdiagnostiek.
+- Applicatieversie verhoogd naar 0.21.29.
+
 # Examenverwerker 0.21.28 — herstelde vraag-voor-vraag eindcontrole
 
 ## 0.21.28 — oorspronkelijke UI van stap 16 teruggebracht
