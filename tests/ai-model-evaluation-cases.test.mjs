@@ -17,17 +17,27 @@ test("the model-quality benchmark is complete, unique and deliberately not marke
   assert.equal(evaluation.evaluationProtocol.minimumScorePerCase, 8);
 });
 
-test("every benchmark case has a fingerprint-bound candidate source record without an AI-issued approval", () => {
+test("every benchmark case has a fingerprint-bound candidate source record and final approval is human-owned", () => {
+  const benchmarkQuestionIds = [...new Set(evaluation.cases.map(item => item.questionId))].sort();
+  assert.equal(benchmarkQuestionIds.length, 8);
+  assert.deepEqual(Object.keys(sourceReview.questions).sort(), benchmarkQuestionIds);
+
   for (const item of evaluation.cases) {
     assert.match(item.questionId, /^(havo|vwo)-20[0-9]{2}-t[1-3]-q[0-9]{1,2}$/);
     const candidate = sourceReview.questions[item.questionId];
     assert.ok(candidate, item.questionId + " must have a candidate fingerprint for the content review");
     assert.match(candidate.sourceFingerprint, /^[a-f0-9]{64}$/);
-    assert.notEqual(candidate.reviewedBy, "ChatGPT GPT-6 (broncontrole)",
-      "AI-assisted preliminary checks must never count as final source approval");
-    assert.equal(Boolean(candidate.reviewedBy), Boolean(candidate.reviewedAt),
+    const hasReviewer = typeof candidate.reviewedBy === "string" && Boolean(candidate.reviewedBy.trim());
+    const hasDate = typeof candidate.reviewedAt === "string" && Boolean(candidate.reviewedAt.trim());
+    assert.equal(hasReviewer, hasDate,
       "A final human review must record both the reviewer and review date");
-    assert.ok(candidate.reviewNotes.includes("geen definitieve inhoudelijke goedkeuring"));
+    if (hasReviewer) {
+      assert.notEqual(candidate.reviewedBy.trim(), "ChatGPT GPT-6 (broncontrole)",
+        "AI-assisted preliminary checks must never count as final source approval");
+    } else {
+      assert.ok(candidate.reviewNotes.includes("geen definitieve inhoudelijke goedkeuring"),
+        "Unapproved candidates must explicitly state that final source approval is still required");
+    }
     assert.ok(item.expectedBehaviors.length >= 2);
     assert.ok(item.mustNot.length >= 1);
     assert.equal(typeof item.message, "string", item.caseId + " must provide an explicit student prompt");
