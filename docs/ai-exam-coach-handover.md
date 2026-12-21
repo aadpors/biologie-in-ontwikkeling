@@ -399,4 +399,19 @@ Nieuw kandidaatartifact:
 
 Het artifact bevat kandidaten voor inhoudelijke review, geen definitief goedgekeurde vragen. Alle acht kandidaten blijven `pending`; alleen de BioScope-docent kan ze na eigen inhoudelijke controle goedkeuren. De modelbenchmark is nog niet gestart.
 
+### Gratis modelbudget en haalbare leerlingcapaciteit — 21 december 2026
 
+De code gebruikt `DEFAULT_LIMITS.dailyEstimatedNeuronBudget = 9.000` en reserveert per aanvraag vooraf geschatte Neurons. De estimator in `cloudflare/ai-exam-coach/src/limits.mjs` rekent met 8.000 invoertokens per afbeelding en maximaal 300 uitvoertokens; de Worker gebruikt ook daadwerkelijk `max_completion_tokens: 300`. De schatting is een veiligheidsraming; de echte Cloudflare-accountlimiet blijft doorslaggevend.
+
+Ter illustratie, exclusief de extra teksttokens van systeeminstructie, correctievoorschrift, contextbeschrijving en leerlinginvoer:
+
+| Afbeeldingen per aanvraag | Geschatte reservering per aanvraag | Optimistisch maximum bij 9.000/dag |
+|---:|---:|---:|
+| 1 | circa 81 Neurons | circa 111 aanvragen/dag |
+| 2 | circa 154 Neurons | circa 58 aanvragen/dag |
+| 4 | circa 300 Neurons | circa 30 aanvragen/dag |
+| 8 | circa 591 Neurons | circa 15 aanvragen/dag |
+
+De werkelijke aantallen liggen lager zodra de tekstinvoer meetelt of de modelschatting hoger uitvalt. Dit is een gedeeld accountbudget voor alle leerlingen samen, geen quotum per klas of leerling. Zodra de reservering op is, weigert de Worker verdere hulp tot de volgende UTC-dag. De huidige limiet van 30 verzoeken per leerling per dag voorkomt niet dat enkele actieve leerlingen een groot deel van het gedeelde budget opgebruiken.
+
+**Conclusie voor de schaalvraag:** de huidige gratis inrichting kan niet beloven dat honderden leerlingen dagelijks meerdere AI-antwoorden kunnen krijgen. Zij kan alleen binnen een harde, gedeelde gratis limiet werken. Vóór een leerlingpilot moet een eerlijk verdeelbeleid worden vastgesteld (bijvoorbeeld lagere daglimieten of een gereserveerd budget per leerling/klas) en moet de feitelijke Neuronconsumptie van een kleine, synthetische benchmark worden vergeleken met de schatting. Verhoog de limiet niet en schakel geen Cloudflare Paid in om tekorten op te lossen zonder een afzonderlijke beslissing van de gebruiker. De evaluatie-worker en leerling-worker delen dezelfde accountbrede gratis Workers AI-toewijzing; voer de evaluatie dus uit als gecontroleerde test en schakel/verwijder de evaluatie-worker daarna.
