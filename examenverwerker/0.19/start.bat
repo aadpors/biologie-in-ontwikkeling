@@ -64,7 +64,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Haal vóór iedere updatecontrole de actuele updater van de 0.21-releasebranch.
+REM Haal vóór iedere updatecontrole de actuele updater van main op. De CI-smoketest gebruikt alleen een tijdelijke branchoverride.
 REM Dit is ook nodig bij bestaande installaties met een oude auto_update.py:
 REM die oude updater zou anders nog van main kunnen downloaden en downgraden.
 REM Download eerst naar een tijdelijk bestand; bij netwerkfout blijft de huidige
