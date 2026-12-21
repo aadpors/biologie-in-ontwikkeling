@@ -276,8 +276,12 @@ const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publi
 const aiCoachConfig=window.BIOSCOPE_AI_COACH_CONFIG||{enabled:false,endpoint:""};
 const AI_COACH_ENABLED=aiCoachConfig.enabled===true&&typeof aiCoachConfig.endpoint==="string"&&/^https:\/\//i.test(aiCoachConfig.endpoint);
 const AI_COACH_DISCLAIMER_SESSION_KEY="bioscopeAiCoachPrivacyAcceptedV1";
-const aiCoachSessionId=crypto.randomUUID();
+let aiCoachSessionId=crypto.randomUUID();
 const aiCoachConversations=new Map();
+function resetAiCoachSession(){
+ aiCoachConversations.clear();
+ aiCoachSessionId=crypto.randomUUID();
+}
 const aiCoachHelpLabels={hint:"hint",approach:"aanpak",explain:"uitleg",formulate:"formuleren",review:"nakijken"};
 
 let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map(),learnerActivationToken=0,learnerAuthFlowBusy=false;
@@ -865,6 +869,8 @@ function bindAiCoach(q,card){
  }
 }
 async function requestAiCoachAnswer(q,card,helpType){
+ const requestingUserId=learnerUserId;
+ const requestingSessionId=aiCoachSessionId;
  const panel=card.querySelector("[data-ai-panel]");
  if(!panel||panel.dataset.busy==="true")return;
  const status=panel.querySelector("[data-ai-status]");
@@ -882,14 +888,16 @@ async function requestAiCoachAnswer(q,card,helpType){
  status.textContent="AI-hulp wordt voorbereid…";
  output.hidden=true;
  try{
-  if(!learnerSession||!learnerUserId)throw new Error("Log in met je leerlingprofiel om AI-hulp te gebruiken.");
+  if(!learnerSession||!requestingUserId)throw new Error("Log in met je leerlingprofiel om AI-hulp te gebruiken.");
   const answer=state.answers[q.id]||{};
   if(helpType==="review"&&!String(answer.response||"").trim())throw new Error("Vul eerst je eigen open antwoord in voordat je het laat nakijken.");
   if(pointsForQuestion(q)!==null){
    const firstAttemptSaved=await queueLearnerFirstAttempt(q);
    if(firstAttemptSaved!==true)throw new Error("Je eerste beoordeelde poging kon niet veilig worden opgeslagen. AI-hulp is daarom niet gestart.");
   }
+  if(!learnerSession||learnerUserId!==requestingUserId||aiCoachSessionId!==requestingSessionId)return;
   const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  if(!learnerSession||learnerUserId!==requestingUserId||aiCoachSessionId!==requestingSessionId)return;
   if(sessionError||!sessionData?.session?.access_token)throw new Error("Je leerlingaanmelding is niet meer actief. Log opnieuw in.");
   const message=String(messageInput?.value||"").trim().slice(0,1000);
   const history=aiCoachConversations.get(q.id)||[];
@@ -908,6 +916,7 @@ async function requestAiCoachAnswer(q,card,helpType){
     sessionId:aiCoachSessionId
    })
   });
+  if(!learnerSession||learnerUserId!==requestingUserId||aiCoachSessionId!==requestingSessionId)return;
   let result;
   try{result=await response.json();}catch{result=null;}
   if(!response.ok){
@@ -933,7 +942,7 @@ async function requestAiCoachAnswer(q,card,helpType){
   if(messageInput)messageInput.value="";
   if(sendButton)sendButton.disabled=true;
  }catch(error){
-  status.textContent=error?.message||"AI-hulp is tijdelijk niet beschikbaar.";
+  if(learnerSession&&learnerUserId===requestingUserId&&aiCoachSessionId===requestingSessionId)status.textContent=error?.message||"AI-hulp is tijdelijk niet beschikbaar.";
  }finally{
   panel.dataset.busy="false";
   answerControls.forEach((control,index)=>{control.disabled=originalDisabled[index];});
@@ -1053,7 +1062,7 @@ async function restoreLearnerProgressForUser(restoringUserId){if(!learnerSession
 window.addEventListener("online",async()=>{if(!learnerSession||!learnerUserId)return;const userId=learnerUserId;try{await restoreLearnerProgress(true);if(learnerSession&&learnerUserId===userId)await syncPendingLearnerFirstAttempts(userId);}catch{learnerStatus("Je voortgang kon na herstel van de verbinding niet volledig worden gesynchroniseerd. Probeer opnieuw.",true);}});
 function saveGuestPracticeState(){try{localStorage.setItem("bioscopeLearnerGuestBackupV1",JSON.stringify({answers:state.answers,scores:state.scores,revealed:state.revealed}));}catch{}}
 function restoreGuestPracticeState(){try{const saved=JSON.parse(localStorage.getItem("bioscopeLearnerGuestBackupV1")||"null");if(!saved)return;state.answers=saved.answers||{};state.scores=saved.scores||{};state.revealed=saved.revealed||{};writeStore("bioScopeExamAnswersV3",state.answers);writeStore("bioScopeExamScoresV3",state.scores);writeStore("bioScopeExamRevealedV3",state.revealed);}catch{}}
-async function activateLearnerSession(preserveGuest=false){const activationToken=++learnerActivationToken;const {data:{user},error}=await supabase.auth.getUser();if(activationToken!==learnerActivationToken)return false;if(error||!user||user.is_anonymous){learnerSession=false;learnerUserId=null;updateLearnerAccountUI();return false;}const {data:profile,error:profileError}=await supabase.from("bioscope_learner_profiles").select("user_id").eq("user_id",user.id).maybeSingle();if(activationToken!==learnerActivationToken)return false;if(profileError||!profile){learnerSession=false;learnerUserId=null;updateLearnerAccountUI();return false;}if(preserveGuest)saveGuestPracticeState();learnerSession=true;learnerUserId=user.id;clearLocalPracticeState();updateLearnerAccountUI();await restoreLearnerProgress();if(activationToken!==learnerActivationToken||!learnerSession||learnerUserId!==user.id)return false;await syncPendingLearnerFirstAttempts(user.id);return activationToken===learnerActivationToken&&learnerSession&&learnerUserId===user.id;}
+async function activateLearnerSession(preserveGuest=false){const activationToken=++learnerActivationToken;const {data:{user},error}=await supabase.auth.getUser();if(activationToken!==learnerActivationToken)return false;if(error||!user||user.is_anonymous){resetAiCoachSession();learnerSession=false;learnerUserId=null;updateLearnerAccountUI();return false;}const {data:profile,error:profileError}=await supabase.from("bioscope_learner_profiles").select("user_id").eq("user_id",user.id).maybeSingle();if(activationToken!==learnerActivationToken)return false;if(profileError||!profile){resetAiCoachSession();learnerSession=false;learnerUserId=null;updateLearnerAccountUI();return false;}if(learnerUserId&&learnerUserId!==user.id)resetAiCoachSession();if(preserveGuest)saveGuestPracticeState();learnerSession=true;learnerUserId=user.id;clearLocalPracticeState();updateLearnerAccountUI();await restoreLearnerProgress();if(activationToken!==learnerActivationToken||!learnerSession||learnerUserId!==user.id)return false;await syncPendingLearnerFirstAttempts(user.id);return activationToken===learnerActivationToken&&learnerSession&&learnerUserId===user.id;}
 async function initializeLearnerAccount(){const {data:{session}}=await supabase.auth.getSession();if(session){const active=await activateLearnerSession();if(!active)learnerStatus("Er is een andere BioScope-aanmelding actief. De leerlingvoortgang blijft gescheiden van docentaccounts.");}}
 async function mergeGuestPracticeIntoLearner(){const mergeUserId=learnerUserId;let saved;try{saved=JSON.parse(localStorage.getItem("bioscopeLearnerGuestBackupV1")||"null");}catch{return false;}if(!saved)return true;const ids=new Set([...Object.keys(saved.answers||{}),...Object.keys(saved.scores||{}),...Object.keys(saved.revealed||{})]);let syncFailed=false;for(const id of ids){if(!learnerSession||learnerUserId!==mergeUserId)return false;if(Object.prototype.hasOwnProperty.call(saved.answers||{},id))state.answers[id]=saved.answers[id];if(Object.prototype.hasOwnProperty.call(saved.scores||{},id))state.scores[id]=saved.scores[id];if(Object.prototype.hasOwnProperty.call(saved.revealed||{},id))state.revealed[id]=saved.revealed[id];const synced=await persistLearnerQuestion(id);if(!learnerSession||learnerUserId!==mergeUserId)return false;if(synced!==true)syncFailed=true;const question=state.allQuestions.find(item=>item.id===id);if(question&&pointsForQuestion(question)!==null){const attemptSynced=await queueLearnerFirstAttempt(question);if(!learnerSession||learnerUserId!==mergeUserId)return false;if(attemptSynced!==true)syncFailed=true;}}if(!learnerPendingStorageFailed){try{localStorage.removeItem("bioscopeLearnerGuestBackupV1");}catch{}}writeStore("bioScopeExamAnswersV3",state.answers);writeStore("bioScopeExamScoresV3",state.scores);writeStore("bioScopeExamRevealedV3",state.revealed);render();await loadLearnerStats();return !syncFailed;}async function signInLearner(code,pin,preserveGuest=false){if(learnerAuthFlowBusy)throw new Error("Er loopt al een aanmeldpoging. Wacht even en probeer opnieuw.");learnerAuthFlowBusy=true;try{const {data,error}=await supabase.functions.invoke("bioscope-learner-login",{body:{code,pin}});if(error){const status=Number(error.context?.status||0);if(status===429)throw new Error("Te veel aanmeldpogingen vanaf deze verbinding voor deze leerlingcode. Probeer over 15 minuten opnieuw.");if(status>=500)throw new Error("Inloggen is tijdelijk niet beschikbaar. Probeer het later opnieuw.");throw new Error("Leerlingcode of pincode is niet juist.");}if(!data?.access_token||!data?.refresh_token)throw new Error("Leerlingcode of pincode is niet juist.");const {error:sessionError}=await supabase.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(sessionError)throw new Error("Leerlingcode of pincode is niet juist.");const activationBefore=learnerActivationToken;if(!await activateLearnerSession(preserveGuest)){if(learnerActivationToken===activationBefore+1)await supabase.auth.signOut({scope:"local"});throw new Error("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd.");}if(preserveGuest){const signedInUserId=learnerUserId;const merged=await mergeGuestPracticeIntoLearner();if(!learnerSession||learnerUserId!==signedInUserId)return;if(!merged)learnerStatus("Je gastvoortgang is overgenomen en lokaal bewaard, maar een deel kon nog niet online worden gesynchroniseerd. Probeer later opnieuw.",true);}}finally{learnerAuthFlowBusy=false;}}
 $("showCreateLearner").addEventListener("click",()=>setLearnerForm("create"));
@@ -1140,6 +1149,7 @@ supabase.auth.onAuthStateChange((event)=>{
  ++learnerActivationToken;
  for(const timer of learnerSyncTimers.values())clearTimeout(timer);
  learnerSyncTimers.clear();
+ resetAiCoachSession();
  learnerSession=false;
  learnerUserId=null;
  clearLocalPracticeState();
