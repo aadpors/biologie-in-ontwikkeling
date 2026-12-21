@@ -4,9 +4,11 @@ import { pathToFileURL } from "node:url";
 
 const REQUIRED_REVIEWERS = ["reviewer_1", "reviewer_2"];
 const REQUIRED_REPETITIONS = 2;
-const BENCHMARK_CASES = JSON.parse(
+const BENCHMARK_DEFINITION = JSON.parse(
   fs.readFileSync(new URL("../ai-exam-bundles/model-evaluation-cases.json", import.meta.url), "utf8")
-).cases;
+);
+const BENCHMARK_CASES = BENCHMARK_DEFINITION.cases;
+const BENCHMARK_MODEL = BENCHMARK_DEFINITION.modelCandidate;
 
 function readJson(filename, label) {
   try {
@@ -22,7 +24,7 @@ function assertResults(results) {
     !results ||
     results.schemaVersion !== 1 ||
     results.status !== "awaiting_human_review" ||
-    results.model !== BENCHMARK_CASES.modelCandidate ||
+    results.model !== BENCHMARK_MODEL ||
     results.evaluationOnly !== true ||
     results.repetitions !== REQUIRED_REPETITIONS ||
     !Array.isArray(results.cases) ||
