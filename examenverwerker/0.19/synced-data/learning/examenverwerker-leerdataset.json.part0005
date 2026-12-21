@@ -1,3 +1,5 @@
+ge_frame_pattern": "upper",
+              "page_rule_pattern": "lower",
               "page_heading_pattern": "multiple",
               "page_text_density": "dense",
               "page_whitespace_rhythm": "regular"
@@ -165096,6 +165098,4 @@
               "outer_ink_density": "low",
               "inner_ink_density_wide": "medium",
               "outer_ink_density_wide": "medium",
-              "frame_position": "none",
-              "frame_span": "none",
-              "rule_distan
+              "frame_position"
