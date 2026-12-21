@@ -173,8 +173,8 @@ test("a successful question-specific AI response uses approved source images and
 
   await withMockedFetch(fixture.mockedFetch, async () => {
     const response = await worker.fetch(makeRequest(body), fixture.env);
-    assert.equal(response.status, 200);
-    const result = await response.json();
+    const result = await response.clone().json();
+    assert.equal(response.status, 200, JSON.stringify(result));
     assert.deepEqual(result, {
       status: "ok",
       answer: "Kijk eerst naar het verband tussen de gegevens en het biologische proces.",
