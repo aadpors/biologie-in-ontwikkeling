@@ -93,7 +93,7 @@ export function createClient() {
       const minePercentage = possible ? earned / possible * 100 : null;
       const below = minePercentage === null ? 0 : peers.filter(value => value < minePercentage).length;
       const equal = minePercentage === null ? 0 : peers.filter(value => value === minePercentage).length;
-      const percentile = mine.length >= 10 && peers.length >= 10 ? Math.round((below + equal * 0.5) / peers.length * 1000) / 10 : null;
+      const percentile = independentMine.length >= 10 && peers.length >= 10 ? Math.round((below + equal * 0.5) / peers.length * 1000) / 10 : null;
       return result([{ questions_made: questionsMade, scored_questions: mine.length,
         independent_questions: independentMine.length, assisted_questions: assistedCount,
         earned_points: earned, possible_points: possible, score_percentage: minePercentage,
