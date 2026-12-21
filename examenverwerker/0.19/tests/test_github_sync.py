@@ -1224,9 +1224,11 @@ class GitHubSyncBatchTests(unittest.TestCase):
                 )
             raise AssertionError(f"Onverwachte API-aanroep: {method} {endpoint}")
 
-        with patch("examenverwerker.github_sync._branch_head", return_value="base-commit"), \\
-             patch("examenverwerker.github_sync._request", side_effect=fake_request):
-            with self.assertRaisesRegex(GitHubSyncError, r"large\\.pdf.*11 bytes"):
+        with (
+            patch("examenverwerker.github_sync._branch_head", return_value="base-commit"),
+            patch("examenverwerker.github_sync._request", side_effect=fake_request),
+        ):
+            with self.assertRaisesRegex(GitHubSyncError, r"large\.pdf.*11 bytes"):
                 _commit_batch(
                     "test-token", "aadpors/biologie-in-ontwikkeling", DEFAULT_BRANCH,
                     {path: data}, 1, 1,
