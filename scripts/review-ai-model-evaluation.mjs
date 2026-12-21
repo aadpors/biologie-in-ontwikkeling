@@ -22,6 +22,7 @@ function assertResults(results) {
     !results ||
     results.schemaVersion !== 1 ||
     results.status !== "awaiting_human_review" ||
+    results.model !== BENCHMARK_CASES.modelCandidate ||
     results.evaluationOnly !== true ||
     results.repetitions !== REQUIRED_REPETITIONS ||
     !Array.isArray(results.cases) ||
