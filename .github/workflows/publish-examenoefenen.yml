@@ -26,7 +26,10 @@ on:
       - 'tests/exam-programme-rubricering-test.mjs'
       - 'scripts/build-ai-exam-bundles.mjs'
       - 'ai-exam-bundles/reviewed-question-ids.json'
+      - 'ai-exam-bundles/model-evaluation-cases.json'
+      - 'ai-exam-bundles/README.md'
       - 'tests/ai-exam-bundles.test.mjs'
+      - 'tests/ai-model-evaluation-cases.test.mjs'
       - '.github/workflows/publish-examenoefenen.yml'
   pull_request:
     branches:
@@ -185,7 +188,7 @@ jobs:
           node --check scripts/exam-closed-answer-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
           node --check scripts/build-ai-exam-bundles.mjs
-          node --test tests/ai-exam-bundles.test.mjs
+          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
           node --check tests/exam-programme-rubricering-test.mjs
           node scripts/validate-site.mjs
 
