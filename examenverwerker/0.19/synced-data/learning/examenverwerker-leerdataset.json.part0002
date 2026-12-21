@@ -37196,6 +37196,226 @@
             "reviewed_all_pages": true
           }
         },
+        "eindcontrole": {
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 40,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 41,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 42,
+                "reviewed": true,
+                "resolution_note": ""
+              }
+            ],
+            "reviewed_count": 42,
+            "reviewed_all_questions": true,
+            "reviewed": true
+          }
+        },
         "erratum": {
           "status": "complete",
           "evidence": {
@@ -51801,6 +52021,13 @@
             "reviewed_all_pages": true
           }
         },
+        "publicatie": {
+          "status": "complete",
+          "evidence": {
+            "published": true,
+            "version": 1
+          }
+        },
         "relaties": {
           "status": "complete",
           "evidence": {
@@ -52846,16 +53073,18 @@
           }
         }
       },
-      "reviewed_step_count": 14,
+      "reviewed_step_count": 16,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
+        "eindcontrole",
         "erratum",
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "publicatie",
         "relaties",
         "snippets",
         "supplement_fragments",
@@ -151672,7 +151901,234 @@
           }
         },
         "eindcontrole": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 40,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 41,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 42,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 43,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 44,
+                "reviewed": true,
+                "resolution_note": ""
+              }
+            ],
+            "reviewed_count": 44,
+            "reviewed_all_questions": true,
+            "reviewed": true
+          }
         },
         "erratum": {
           "status": "complete",
@@ -165608,373 +166064,4 @@
                 "learning_score_adjustment": -0.059,
                 "learning_evidence": [
                   {
-                    "feature": "form",
-                    "value": "sequence_warning",
-                    "acceptance_rate": 0.037,
-                    "examples": 515,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.2",
-                    "acceptance_rate": 0,
-                    "examples": 451,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "y_zone",
-                    "value": "body",
-                    "acceptance_rate": 0.633,
-                    "examples": 1320,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "normal",
-                    "acceptance_rate": 0.66,
-                    "examples": 1480,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "yes",
-                    "acceptance_rate": 0.192,
-                    "examples": 637,
-                    "independent_exams": 23
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": true,
-                "learning_review_hint": "Vergelijkbare kandidaten werden vaak afgewezen",
-                "learning_examples": 451,
-                "learning_exams": 23
-              },
-              {
-                "id": "p9-q3-24",
-                "question_number": 3,
-                "page_index": 8,
-                "text": "3 Lacto-N-tetraose bestaat uit een keten van aminozuren.",
-                "pdf_bbox": [
-                  104.88,
-                  462.0,
-                  440.47,
-                  475.39
-                ],
-                "preview_bbox": [
-                  141.67,
-                  623.86,
-                  594.97,
-                  641.95
-                ],
-                "font_size": 12,
-                "accepted": false,
-                "source": "automatic",
-                "sequence_warning": true,
-                "sequence_reason": "Nummer past niet in de oplopende hoofdvraagreeks; mogelijk een stelling, subvraag of ander genummerd onderdeel.",
-                "duplicate_number": true,
-                "learning_score_adjustment": -0.059,
-                "learning_evidence": [
-                  {
-                    "feature": "form",
-                    "value": "sequence_warning",
-                    "acceptance_rate": 0.037,
-                    "examples": 515,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.2",
-                    "acceptance_rate": 0,
-                    "examples": 451,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "y_zone",
-                    "value": "body",
-                    "acceptance_rate": 0.633,
-                    "examples": 1320,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "normal",
-                    "acceptance_rate": 0.66,
-                    "examples": 1480,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "yes",
-                    "acceptance_rate": 0.192,
-                    "examples": 637,
-                    "independent_exams": 23
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": true,
-                "learning_review_hint": "Vergelijkbare kandidaten werden vaak afgewezen",
-                "learning_examples": 451,
-                "learning_exams": 23
-              },
-              {
-                "id": "p9-q16-25",
-                "question_number": 16,
-                "page_index": 8,
-                "text": "16",
-                "pdf_bbox": [
-                  79.2,
-                  477.0,
-                  94.24,
-                  490.39
-                ],
-                "preview_bbox": [
-                  106.98,
-                  644.12,
-                  127.3,
-                  662.2
-                ],
-                "font_size": 10.02,
-                "accepted": true,
-                "source": "automatic",
-                "sequence_warning": false,
-                "duplicate_number": false,
-                "learning_score_adjustment": 0.105,
-                "learning_evidence": [
-                  {
-                    "feature": "form",
-                    "value": "standalone_number",
-                    "acceptance_rate": 0.999,
-                    "examples": 959,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.15",
-                    "acceptance_rate": 0.958,
-                    "examples": 1005,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "y_zone",
-                    "value": "body",
-                    "acceptance_rate": 0.633,
-                    "examples": 1320,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "normal",
-                    "acceptance_rate": 0.66,
-                    "examples": 1480,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "no",
-                    "acceptance_rate": 1,
-                    "examples": 855,
-                    "independent_exams": 23
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": false,
-                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
-                "learning_examples": 855,
-                "learning_exams": 23
-              },
-              {
-                "id": "p9-q17-26",
-                "question_number": 17,
-                "page_index": 8,
-                "text": "17",
-                "pdf_bbox": [
-                  79.2,
-                  597.0,
-                  94.24,
-                  610.39
-                ],
-                "preview_bbox": [
-                  106.98,
-                  806.16,
-                  127.3,
-                  824.24
-                ],
-                "font_size": 10.02,
-                "accepted": true,
-                "source": "automatic",
-                "sequence_warning": false,
-                "duplicate_number": false,
-                "learning_score_adjustment": 0.105,
-                "learning_evidence": [
-                  {
-                    "feature": "form",
-                    "value": "standalone_number",
-                    "acceptance_rate": 0.999,
-                    "examples": 959,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.15",
-                    "acceptance_rate": 0.958,
-                    "examples": 1005,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "y_zone",
-                    "value": "body",
-                    "acceptance_rate": 0.633,
-                    "examples": 1320,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "normal",
-                    "acceptance_rate": 0.66,
-                    "examples": 1480,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "no",
-                    "acceptance_rate": 1,
-                    "examples": 855,
-                    "independent_exams": 23
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": false,
-                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
-                "learning_examples": 855,
-                "learning_exams": 23
-              },
-              {
-                "id": "p10-q18-27",
-                "question_number": 18,
-                "page_index": 9,
-                "text": "18",
-                "pdf_bbox": [
-                  79.2,
-                  622.2,
-                  94.24,
-                  635.59
-                ],
-                "preview_bbox": [
-                  106.98,
-                  840.19,
-                  127.3,
-                  858.27
-                ],
-                "font_size": 10.02,
-                "accepted": true,
-                "source": "automatic",
-                "sequence_warning": false,
-                "duplicate_number": false,
-                "learning_score_adjustment": 0.105,
-                "learning_evidence": [
-                  {
-                    "feature": "form",
-                    "value": "standalone_number",
-                    "acceptance_rate": 0.999,
-                    "examples": 959,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.15",
-                    "acceptance_rate": 0.958,
-                    "examples": 1005,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "y_zone",
-                    "value": "body",
-                    "acceptance_rate": 0.633,
-                    "examples": 1320,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "normal",
-                    "acceptance_rate": 0.66,
-                    "examples": 1480,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "no",
-                    "acceptance_rate": 1,
-                    "examples": 855,
-                    "independent_exams": 23
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": false,
-                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
-                "learning_examples": 855,
-                "learning_exams": 23
-              },
-              {
-                "id": "p11-q19-28",
-                "question_number": 19,
-                "page_index": 10,
-                "text": "19",
-                "pdf_bbox": [
-                  79.2,
-                  135.0,
-                  94.24,
-                  148.39
-                ],
-                "preview_bbox": [
-                  106.98,
-                  182.3,
-                  127.3,
-                  200.38
-                ],
-                "font_size": 10.02,
-                "accepted": true,
-                "source": "automatic",
-                "sequence_warning": false,
-                "duplicate_number": false,
-                "learning_score_adjustment": 0.105,
-                "learning_evidence": [
-                  {
-                    "feature": "form",
-                    "value": "standalone_number",
-                    "acceptance_rate": 0.999,
-                    "examples": 959,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.15",
-                    "acceptance_rate": 0.958,
-                    "examples": 1005,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "y_zone",
-                    "value": "body",
-                    "acceptance_rate": 0.633,
-                    "examples": 1320,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "normal",
-                    "acceptance_rate": 0.66,
-                    "examples": 1480,
-                    "independent_exams": 23
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "no",
-                    "acceptance_rate": 1,
-                    "examples": 855,
-                    "independent_exams": 23
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": false,
-                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
-                "learning_exa
+                    "
