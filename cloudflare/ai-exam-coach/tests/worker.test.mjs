@@ -83,3 +83,29 @@ test("model output is accepted only when it is valid structured JSON", () => {
   assert.equal(parseModelResult({ response: '{"status":"ok","answer":""}' }), null);
   assert.equal(parseModelResult({ response: '{"status":"approved","answer":"x"}' }), null);
 });
+
+
+test("the Worker stays unavailable when the trusted Supabase service secret is not configured", async () => {
+  let externalCalls = 0;
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => {
+    externalCalls++;
+    throw new Error("No service should be called without the private marker credential.");
+  };
+  try {
+    const env = {
+      ...disabledEnv(),
+      AI_ENABLED: "true",
+      SUPABASE_URL: "https://xhlkjruauimxrjyvqiac.supabase.co",
+      SUPABASE_PUBLISHABLE_KEY: "test-publishable-key"
+    };
+    const response = await worker.fetch(request("/v1/assist", {
+      body: { questionId, helpType: "hint", sessionId, message: "Hoe begin ik?" }
+    }), env);
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).error, "ai_backend_not_configured");
+    assert.equal(externalCalls, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
