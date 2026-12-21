@@ -264,7 +264,7 @@ De tweede learner-browserrun op `8761f2449bb24cb5712df73711bb95f538164d31` faald
 - PR: [#115 — Voeg gecontroleerde AI-examencoach toe aan BioScope](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115).
 - Branch: `feature/ai-exam-coach-20261221`.
 - Laatst volledig gevalideerde product-/testcode-head: `27772c1904f5da37491440c9b0a5c5fb794039d6`.
-- Huidige PR-branch-head: `a90ac14f8a2e0fd5889640d5a9bdf0ff36e5ad97`; dit is een documentatie-/handoverupdate zonder wijzigingen aan productcode of tests. De CI-resultaten hieronder blijven dus van toepassing op de geteste code-head `27772c1`.
+- Na de gevalideerde product-/testcode-head `27772c1904f5da37491440c9b0a5c5fb794039d6` zijn uitsluitend documentatie-/handoverupdates toegevoegd; productcode en tests zijn niet gewijzigd. De actuele commit-hash staat altijd bovenaan PR #115.
 - PR staat open als **draft**. Niet mergen zolang de bronreview en vrijgavegates niet zijn afgerond.
 - `main`, examendata en bestaande leerlinggegevens zijn niet aangepast. De volgende handoverupdate verandert alleen documentatie.
 
