@@ -1,3 +1,26 @@
+# Examenverwerker 0.21.27 — paginagrensherstel en handmatige eindcontrole
+
+## 0.21.27 — regressies hersteld en stap 16 weer handmatig
+
+- Beperk vraagfragmenten vóór de laatste pixeltrim tot hun eigen bronpagina; gebruik bij overlappende gestitchte pagina's de vroegste veilige paginagrens.
+- Voorkom dat contextinhoud van een volgende pagina in het vraagfragment van de vorige pagina wordt meegenomen.
+- Actualiseer regressietests: niet-herkende tusseninhoud wordt niet aan een andere vraag vastgeplakt; vraagfragmenten blijven kort en pagina-lokaal.
+- Stap 15 (contexten en snippets) blijft automatisch uitvoeren.
+- Maak stap 16 (integrale eindcontrole) weer handmatig: per vraag bronnen bekijken en afvinken, eventuele scoreverschillen toelichten en expliciet afronden.
+- Blokkeer de verouderde API-route die stap 16 automatisch kon goedkeuren.
+- Applicatieversie verhoogd naar 0.21.27.
+
+# Examenverwerker 0.21.26 — context- en vraagfragmentgrenzen
+
+## 0.21.26 — vier verbeteringen in automatische fragmentherkenning
+
+- Het eerste contextfragment krijgt voortaan rechtstreeks het volledige vraagbereik van de contextgroep; vervolgfragmenten behouden hun lokale koppeling.
+- Een vraagfragment stopt bij de exacte bronpaginagrens. Inhoud op een volgende PDF-pagina wordt nooit in dezelfde uitsnede opgenomen.
+- Volledig omkaderde inhoudsblokken worden op basis van PDF-vectorranden als context geclassificeerd, onafhankelijk van OCR-trefwoorden.
+- Voorkom dat de normalisatiestap vraagfragmenten na een paginaovergang alsnog verlengt.
+- Voeg regressietests toe voor het contextanker, omkaderde contexten en paginagrensbewaking.
+- Applicatieversie verhoogd naar 0.21.26.
+
 # Examenverwerker 0.21.25 — herstel automatische eindcontrole
 
 ## 0.21.25 — stap 16 geeft na opslag een geldige respons terug

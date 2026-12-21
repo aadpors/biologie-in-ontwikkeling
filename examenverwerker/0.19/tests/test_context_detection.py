@@ -329,7 +329,8 @@ class ContextDetectionTests(unittest.TestCase):
 
         self.assertEqual(by_id["context-before-q1"]["question_numbers"], [1, 2])
         self.assertEqual(by_id["context-after-q2"]["question_numbers"], [3, 4, 5])
-        self.assertEqual(by_id["context-after-q5"]["question_numbers"], [6, 7])
+        # Het eerste fragment is het anker en krijgt alle groepsvragen.
+        self.assertEqual(by_id["context-after-q5"]["question_numbers"], [6, 7, 12])
         self.assertEqual(
             by_id["context-after-q5-continuation"]["question_numbers"],
             [12],
@@ -347,6 +348,118 @@ class ContextDetectionTests(unittest.TestCase):
             by_id["context-after-q5"]["context_group_id"],
             by_id["context-after-q5-continuation"]["context_group_id"],
         )
+
+    def test_first_context_fragment_itself_gets_full_group_question_range(self):
+        from examenverwerker.context_detection import assign_context_group_question_numbers
+
+        selections = [
+            {"id": "context-anchor", "type": "context", "top": 10, "bottom": 30,
+             "question_numbers": [1]},
+            {"id": "q1", "type": "vraag", "top": 35, "bottom": 55, "question_numbers": [1]},
+            {"id": "context-continuation", "type": "context", "top": 70, "bottom": 90,
+             "question_numbers": [2]},
+            {"id": "q2", "type": "vraag", "top": 95, "bottom": 115, "question_numbers": [2]},
+            {"id": "context-continuation-2", "type": "context", "top": 120, "bottom": 125,
+             "question_numbers": [3]},
+            {"id": "q3", "type": "vraag", "top": 130, "bottom": 150, "question_numbers": [3]},
+            {"id": "context-next-group", "type": "context", "top": 170, "bottom": 190,
+             "question_numbers": [3]},
+        ]
+        result = assign_context_group_question_numbers(
+            selections, new_context_group_ids={"context-next-group"}
+        )
+        by_id = {item["id"]: item for item in result}
+        self.assertEqual(by_id["context-anchor"]["question_numbers"], [1, 2, 3])
+        self.assertEqual(by_id["context-continuation"]["question_numbers"], [2])
+        self.assertEqual(by_id["context-continuation-2"]["question_numbers"], [3])
+        self.assertEqual(by_id["context-anchor"]["context_group_question_numbers"], [1, 2, 3])
+
+    def test_question_fragment_keeps_visual_stop_before_unclassified_gap(self):
+        from PIL import Image, ImageDraw
+        from examenverwerker.question_fragments import normalise_stitched_selections
+
+        with tempfile.TemporaryDirectory() as tmp:
+            image_path = Path(tmp) / "same-page.png"
+            image = Image.new("RGB", (100, 200), "white")
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((10, 10, 90, 50), fill="black")
+            # Zichtbare inhoud in het tussenblok, maar geen expliciet
+            # contextsignaal en geen omkadering.
+            draw.rectangle((10, 65, 90, 90), fill="black")
+            draw.rectangle((10, 120, 90, 180), fill="black")
+            image.save(image_path)
+            image.close()
+
+            selections = [
+                {"id": "q1", "type": "vraag", "top": 10, "bottom": 55,
+                 "question_numbers": [1], "page_number": 1,
+                 "page_top": 0, "page_bottom": 200,
+                 "label": "Automatisch voorstel — begrensd door witregel/kader"},
+                {"id": "q2", "type": "vraag", "top": 120, "bottom": 190,
+                 "question_numbers": [2], "page_number": 1,
+                 "page_top": 0, "page_bottom": 200},
+            ]
+            result = normalise_stitched_selections(
+                selections,
+                [[0, 9], [51, 59], [91, 110], [181, 199]],
+                image_path,
+                image_height=200,
+                context_candidates_only=True,
+            )
+            first = next(item for item in result if item["id"] == "q1")
+            self.assertLessEqual(first["bottom"], 59)
+
+    def test_question_fragment_is_clipped_at_source_page_boundary(self):
+        from PIL import Image, ImageDraw
+        from examenverwerker.question_fragments import normalise_stitched_selections
+
+        with tempfile.TemporaryDirectory() as tmp:
+            image_path = Path(tmp) / "stitched.png"
+            image = Image.new("RGB", (100, 200), "white")
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((10, 10, 90, 99), fill="black")
+            draw.rectangle((10, 120, 90, 180), fill="black")
+            image.save(image_path)
+            image.close()
+
+            selections = [
+                {"id": "q1", "type": "vraag", "top": 10, "bottom": 125,
+                 "question_numbers": [1], "page_number": 1,
+                 "page_top": 0, "page_bottom": 100},
+                {"id": "q2", "type": "vraag", "top": 120, "bottom": 190,
+                 "question_numbers": [2], "page_number": 2,
+                 "page_top": 100, "page_bottom": 200},
+            ]
+            result = normalise_stitched_selections(
+                selections,
+                [[0, 9], [100, 119], [181, 199]],
+                image_path,
+                image_height=200,
+                context_candidates_only=True,
+            )
+            first = next(item for item in result if item["id"] == "q1")
+            self.assertLessEqual(first["bottom"], 100)
+            self.assertEqual(first["page_number"], 1)
+
+    def test_framed_region_is_always_recognised_as_context(self):
+        from examenverwerker.question_fragments import _looks_like_context_region
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "framed-context.pdf"
+            doc = fitz.open()
+            page = doc.new_page(width=600, height=800)
+            page.draw_rect(fitz.Rect(30, 100, 570, 300), color=(0, 0, 0), width=1.2)
+            doc.save(path)
+            doc.close()
+            with fitz.open(path) as pdf:
+                metadata = [{
+                    "page_number": 1, "top": 0, "bottom": 800,
+                    "crop_pixels": [0, 0, 600, 800],
+                    "render_width": 600, "stitched_width": 600,
+                }]
+                self.assertTrue(_looks_like_context_region(
+                    pdf, metadata, 95, 305, render_scale=1.0
+                ))
 
     def test_context_group_metadata_is_preserved_separately_from_fragment_range(self):
         from examenverwerker.context_detection import preserve_context_group_metadata
@@ -492,9 +605,9 @@ class ContextDetectionTests(unittest.TestCase):
         )
         by_id = {item["id"]: item for item in result}
 
-        self.assertEqual(by_id["context-1"]["question_numbers"], [1, 2])
+        self.assertEqual(by_id["context-1"]["question_numbers"], [1, 2, 3])
         self.assertEqual(by_id["context-2"]["question_numbers"], [3])
-        self.assertEqual(by_id["context-3"]["question_numbers"], [4])
+        self.assertEqual(by_id["context-3"]["question_numbers"], [4, 5])
         self.assertEqual(by_id["context-4"]["question_numbers"], [5])
         self.assertEqual(by_id["context-1"]["context_group_question_numbers"], [1, 2, 3])
         self.assertEqual(by_id["context-2"]["context_group_question_numbers"], [1, 2, 3])

@@ -1347,9 +1347,11 @@ class QuestionDetectionTests(unittest.TestCase):
 
         self.assertFalse(any(item["type"] == "context" for item in normalised))
         questions = [item for item in normalised if item["type"] == "vraag"]
-        # De zichtbare pixels blijven behouden, maar worden niet als context
-        # aan de vraagstart op de volgende pagina gekoppeld.
-        self.assertEqual(questions[0]["bottom"], questions[1]["top"])
+        # De zichtbare tussenstrook wordt niet als context gekoppeld en ook
+        # niet aan een vraag vastgeplakt: beide vraagfragmenten blijven kort.
+        self.assertEqual(questions[0]["bottom"], 25)
+        self.assertEqual(questions[1]["top"], 81)
+        self.assertLess(questions[0]["bottom"], questions[1]["top"])
 
     def test_selected_stitched_text_is_read_from_the_matching_source_page(self):
         # Pagina 1 is de omslag en wordt niet in het stitchwerkvlak opgenomen.

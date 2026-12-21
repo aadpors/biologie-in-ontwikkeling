@@ -1343,29 +1343,37 @@ async function renderErratumStage() {
 
 async function renderFinalReviewStage() {
   const panel = $('#stagePanel');
-  if (state.inspectStepKey === 'eindcontrole') {
-    const evidence = state.exam.steps.eindcontrole?.evidence || {};
-    try {
-      const result = await api(`/api/exams/${state.examId}/final-review`);
-      const images = (segments, label) => (segments || []).map(segment =>
-        `<img class="fragment-image" loading="lazy" src="${escapeHtml(segment.url)}" alt="${escapeHtml(label)}">`
-      ).join('');
-      panel.innerHTML = `
-        <p class="eyebrow">AUTOMATISCHE EINDCONTROLE</p>
-        <h2>Integrale eindcontrole afgerond</h2>
-        <p class="lead">De applicatie heeft de bronnen, koppelingen en maximumscores automatisch gecontroleerd. De toelichtingen op eventuele scoreverschillen zijn overgenomen uit stap 14. Hieronder kun je de gekoppelde bronnen alleen-lezen bekijken.</p>
-        <div class="notice">${evidence.reviewed_count || evidence.questions?.length || 0} vragen automatisch gecontroleerd.</div>
-        <div class="final-review-list">
-          ${result.questions.map(question => `
-            <details class="analysis-card">
-              <summary>Vraag ${question.question_number} · ${escapeHtml(question.question_type)} · ${question.max_points ?? 'onbekend'} punten</summary>
+  const readOnly = state.inspectStepKey === 'eindcontrole';
+  try {
+    const result = await api(`/api/exams/${state.examId}/final-review`);
+    const images = (segments, label) => (segments || []).map(segment =>
+      `<img class="fragment-image" loading="lazy" src="${escapeHtml(segment.url)}" alt="${escapeHtml(label)}">`
+    ).join('');
+    const reviewedCount = result.questions.filter(question => question.reviewed).length;
+    const unverified = result.unverified_scores || [];
+    panel.innerHTML = `
+      <p class="eyebrow">FASE 9 · HANDMATIGE EINDCONTROLE</p>
+      <h2>${readOnly ? 'Integrale eindcontrole afgerond' : 'Controleer alle vragen'}</h2>
+      <p class="lead">Stap 15 heeft de contexten en snippets automatisch samengesteld. Controleer hier per vraag of de opgave, context, uitwerkbijlage, het correctievoorschrift en de antwoordvorm correct bij elkaar horen. Vink iedere vraag pas aan nadat je de bronnen hebt bekeken. De eindcontrole wordt niet automatisch goedgekeurd.</p>
+      <div class="notice">${reviewedCount} van ${result.question_count} vragen gecontroleerd.</div>
+      ${unverified.length ? `<div class="notice">Voor vraag/vraagvragen ${unverified.join(', ')} ontbreekt nog een maximumscorevergelijking. Herstel dit eerst in stap 14; daarna kan de eindcontrole worden afgerond.</div>` : ''}
+      <div class="final-review-list">
+        ${result.questions.map((question, index) => {
+          const note = question.resolution_note || question.relation_note || '';
+          const scoreLabel = question.points_match === true ? 'Gelijk' : question.points_match === false ? 'Afwijkend' : 'Onvolledig';
+          return `
+            <details class="analysis-card final-review-question" data-final-question data-question-number="${question.question_number}" ${index === 0 ? 'open' : ''}>
+              <summary>Vraag ${question.question_number} · ${escapeHtml(question.question_type)} · ${question.max_points ?? 'onbekend'} punten · ${question.reviewed ? 'gecontroleerd' : 'nog controleren'}</summary>
+              <label class="review-control"><input type="checkbox" data-final-reviewed ${question.reviewed ? 'checked' : ''} ${readOnly ? 'disabled' : ''}> Ik heb de gekoppelde bronnen voor deze vraag gecontroleerd</label>
               <div class="relation-grid">
                 <span>Vraagtype: ${escapeHtml(question.question_type)}</span>
                 <span>Maximumscore opgave: ${question.max_points ?? 'onbekend'}</span>
                 <span>Maximumscore CV: ${question.cv_max_points ?? 'onbekend'}</span>
                 <span>Antwoordvorm: ${escapeHtml(question.answer_kind || 'onbekend')}</span>
-                <span>Scorevergelijking: ${question.points_match === true ? 'gelijk' : question.points_match === false ? 'afwijkend' : 'onvolledig'}</span>
+                <span>Scorevergelijking: ${scoreLabel}</span>
               </div>
+              ${question.score_override ? `<p class="muted">Officiële scorecorrectie uit het erratum: ${question.score_override.score_points} punten.</p>` : ''}
+              ${question.points_match === false ? `<label class="field">Toelichting op het scoreverschil<textarea data-final-review-note rows="2" maxlength="2000" ${readOnly ? 'disabled' : ''}>${escapeHtml(note)}</textarea></label>` : question.relation_note ? `<p class="muted">Toelichting uit stap 14: ${escapeHtml(question.relation_note)}</p>` : ''}
               ${(question.context || []).map(context => `<h4>Context · ${escapeHtml(context.title || 'Context')}</h4>${context.url ? `<img class="fragment-image" loading="lazy" src="${escapeHtml(context.url)}" alt="Context bij vraag ${question.question_number}">` : ''}`).join('')}
               <h4>Opgave</h4>${images(question.opgaven, `Opgave vraag ${question.question_number}`)}
               ${question.uitwerkbijlage?.length ? `<h4>Uitwerkbijlage</h4>${images(question.uitwerkbijlage, `Uitwerkbijlage vraag ${question.question_number}`)}` : ''}
@@ -1376,30 +1384,60 @@ async function renderFinalReviewStage() {
                   <div><strong>${escapeHtml(option.letter)}.</strong> ${escapeHtml(option.text || '')}</div>
                   ${option.image_data ? `<img class="final-answer-option-image" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${escapeHtml(option.letter)}">` : ''}
                 </li>`).join('')}</ul>` : ''}
-            </details>`).join('')}
-        </div>`;
-    } catch (error) {
-      panel.innerHTML = `<h2>Integrale eindcontrole afgerond</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
-    }
-    return;
-  }
+            </details>`;
+        }).join('')}
+      </div>
+      ${readOnly ? '' : '<button class="primary" id="completeFinalReview">Eindcontrole handmatig afronden</button>'}
+      <p id="finalReviewMessage" class="form-error" role="status">${readOnly ? 'Deze stap is afgerond en wordt alleen-lezen weergegeven.' : 'Wijzigingen worden automatisch opgeslagen; alleen de knop onderaan rondt deze stap af.'}</p>`;
 
-  panel.innerHTML = '<p class="muted">Integrale bron- en scorecontrole automatisch uitvoeren…</p>';
-  try {
-    const result = await api(`/api/exams/${state.examId}/final-review/automatic-complete`, {
-      method: 'POST'
+    if (readOnly) return;
+
+    const save = ({draft = true} = {}) => {
+      const questions = [...panel.querySelectorAll('[data-final-question]')].map(card => ({
+        question_number: Number(card.dataset.questionNumber),
+        reviewed: Boolean(card.querySelector('[data-final-reviewed]')?.checked),
+        resolution_note: card.querySelector('[data-final-review-note]')?.value || ''
+      }));
+      return api(`/api/exams/${state.examId}/final-review/review`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({questions, ...(draft ? {draft: true} : {})})
+      });
+    };
+    bindStageAutoSave(panel, save, '#finalReviewMessage', 'eindcontrole');
+
+    $('#completeFinalReview').addEventListener('click', async () => {
+      const button = $('#completeFinalReview');
+      button.disabled = true;
+      try {
+        await panel._stageAutoSaveFlush?.();
+        const saved = await save({draft: false});
+        if (!saved.complete) {
+          const unreviewed = (saved.questions || [])
+            .filter(question => !question.reviewed)
+            .map(question => question.question_number);
+          if (unreviewed.length) {
+            throw new Error(`Controleer eerst vraag/vraagvragen ${unreviewed.join(', ')}.`);
+          }
+          if (saved.unverified_scores?.length) {
+            throw new Error(`De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen ${saved.unverified_scores.join(', ')}. Herstel dit in stap 14.`);
+          }
+          throw new Error('De eindcontrole is nog niet volledig. Controleer de vragen en scoretoelichtingen.');
+        }
+        await api(`/api/exams/${state.examId}/steps/eindcontrole/complete`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({reviewed: true})
+        });
+        await openWorkspace(state.examId);
+      } catch (error) {
+        $('#finalReviewMessage').textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
     });
-    if (!result.complete) {
-      throw new Error('De integrale eindcontrole kon niet volledig worden afgerond.');
-    }
-    await openWorkspace(state.examId);
   } catch (error) {
-    if (error.detail?.step_key) {
-      state.workflowNotice = error.message;
-      await openWorkspace(state.examId);
-      return;
-    }
-    renderAutomaticStageRecoveryError(panel, 'Integrale automatische eindcontrole', error);
+    panel.innerHTML = `<h2>Integrale eindcontrole</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
   }
 }
 

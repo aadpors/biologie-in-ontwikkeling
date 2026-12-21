@@ -47,7 +47,7 @@ WORKFLOW: tuple[WorkflowStep, ...] = (
     # Curriculumrubricering is verplaatst naar de externe BioScope-verwerkingsstap
     # ná publicatie. De legacy-evidence blijft leesbaar in bestaande dossiers.
     WorkflowStep("snippets", "Contexten en snippets automatisch verwerken", "Genereer de definitieve context- en vraagfragmenten op basis van de gecontroleerde koppelingen.", ("relaties",)),
-    WorkflowStep("eindcontrole", "Integrale automatische eindcontrole", "Controleer automatisch of alle bronnen, koppelingen en scores volledig zijn; scoreverschillen worden in de aanvullende controles afgehandeld.", ("snippets", "erratum")),
+    WorkflowStep("eindcontrole", "Integrale eindcontrole (handmatig)", "Controleer per vraag de gekoppelde bronnen en antwoordvorm en rond de stap handmatig af; scoreverschillen worden in de aanvullende controles afgehandeld.", ("snippets", "erratum")),
     WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Publiceer het volledig verwerkte examen; curriculumrubricering volgt buiten de lokale workflow.", ("eindcontrole",)),
 )
 
