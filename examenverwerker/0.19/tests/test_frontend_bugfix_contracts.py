@@ -796,6 +796,25 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("legacyEntries.length", grouping)
         self.assertNotIn("left < contextSelections.length", grouping)
 
+    def test_snippet_publication_reconstructs_legacy_context_groups_without_mutating_local_links(self):
+        main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = main.index("def get_snippets(")
+        end = main.index("def _record_snippet_learning_feedback", start)
+        snippets = main[start:end]
+
+        # Old completed exams may not have saved context_group_id metadata.
+        # Reconstruct it in memory with the same PDF heading detection as step 3.
+        self.assertIn("stitched_selections = [", snippets)
+        self.assertIn("_stitched_context_selection_starts_new_group(", snippets)
+        self.assertIn("assign_context_group_question_numbers(", snippets)
+        self.assertIn("target_context_ids=set()", snippets)
+        # Reconstruct the group before the anchor's complete range is used
+        # for the published context image.
+        self.assertLess(
+            snippets.index("assign_context_group_question_numbers("),
+            snippets.index("context_question_numbers_for_publication("),
+        )
+
     def test_context_group_titles_prefer_explicit_group_metadata(self):
         main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         start = main.index("def _context_group_titles_for_selections")
