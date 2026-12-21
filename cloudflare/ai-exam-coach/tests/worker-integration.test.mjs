@@ -15,12 +15,13 @@ const questionUrl = root + "/" + sourceCommit + "/examenverwerker/0.19/synced-da
 
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
-function makeRequest(body, { originHeader = origin, contentType = "application/json" } = {}) {
+function makeRequest(body, { originHeader = origin, contentType = "application/json", evaluationKey = null } = {}) {
   const headers = new Headers({
     "Authorization": "Bearer " + token,
     "Content-Type": contentType
   });
   if (originHeader) headers.set("Origin", originHeader);
+  if (evaluationKey) headers.set("X-BioScope-Evaluation-Key", evaluationKey);
   return new Request("https://bioscope-ai.example/v1/assist", {
     method: "POST",
     headers,
@@ -166,6 +167,35 @@ async function withMockedFetch(mock, callback) {
     globalThis.fetch = originalFetch;
   }
 }
+
+test("an evaluation-only Worker requires its private runner secret before any external request", async () => {
+  const fixture = createFixture();
+  fixture.env.AI_EVALUATION_MODE = "true";
+  fixture.env.BIOSCOPE_EVAL_RUNNER_SECRET = "separate-evaluation-runner-secret";
+  const body = { questionId, helpType: "hint", sessionId, message: "Hoe begin ik aan deze vraag?" };
+
+  const missingKey = await worker.fetch(makeRequest(body), fixture.env);
+  assert.equal(missingKey.status, 403);
+  assert.equal((await missingKey.json()).error, "evaluation_key_required");
+  assert.equal(fixture.calls.modelCalls, 0);
+  assert.equal(fixture.calls.markerCalls, 0);
+  assert.equal(fixture.calls.limiterCalls, 0);
+
+  const wrongKey = await worker.fetch(makeRequest(body, { evaluationKey: "wrong-secret" }), fixture.env);
+  assert.equal(wrongKey.status, 403);
+  assert.equal((await wrongKey.json()).error, "evaluation_key_required");
+  assert.equal(fixture.calls.modelCalls, 0);
+
+  await withMockedFetch(fixture.mockedFetch, async () => {
+    const response = await worker.fetch(makeRequest(body, {
+      evaluationKey: "separate-evaluation-runner-secret"
+    }), fixture.env);
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).assistanceRecorded, true);
+  });
+  assert.equal(fixture.calls.modelCalls, 1);
+  assert.equal(fixture.calls.markerCalls, 1);
+});
 
 test("a successful question-specific AI response uses approved source images and records the marker before returning", async () => {
   const fixture = createFixture();
