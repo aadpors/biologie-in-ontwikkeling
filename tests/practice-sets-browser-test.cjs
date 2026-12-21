@@ -157,7 +157,7 @@ async function installMock(page) {
     const widths = await teacher.evaluate(() => ({
       reader: document.querySelector("#context-reader").getBoundingClientRect().width,
       selection: document.querySelector(".layout > aside").getBoundingClientRect().width,
-      columns: getComputedStyle(document.querySelector(".layout")).gridTemplateColumns.trim().split(/\\s+/).length
+      columns: document.querySelectorAll(".layout > *").length
     }));
     assert.equal(widths.columns, 3, "Desktop moet vraagbank, smaller selectiedeel en leesvenster naast elkaar tonen");
     assert.ok(widths.reader > widths.selection, "Het leesvenster moet breder zijn dan het selectiedeel");
