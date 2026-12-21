@@ -46,7 +46,31 @@ test("the model benchmark refuses the production Worker hostname", () => {
     ...valid,
     BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach.account.workers.dev"
   }, () => {
-    assert.throws(() => readConfiguration(), /aparte Worker-hostname met 'eval'/);
+    assert.throws(() => readConfiguration(), /aparte bioscope-ai-exam-coach-eval Worker/);
+  });
+});
+
+test("the model benchmark rejects arbitrary hosts that merely contain the word eval", () => {
+  withEnvironment({
+    ...valid,
+    BIOSCOPE_AI_EVAL_ENDPOINT: "https://evil-eval.example.com"
+  }, () => {
+    assert.throws(() => readConfiguration(), /aparte bioscope-ai-exam-coach-eval Worker/);
+  });
+});
+
+test("the model benchmark rejects paths and ports on the evaluation Worker endpoint", () => {
+  withEnvironment({
+    ...valid,
+    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.account.workers.dev/test"
+  }, () => {
+    assert.throws(() => readConfiguration(), /aparte bioscope-ai-exam-coach-eval Worker/);
+  });
+  withEnvironment({
+    ...valid,
+    BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.account.workers.dev:8443"
+  }, () => {
+    assert.throws(() => readConfiguration(), /aparte bioscope-ai-exam-coach-eval Worker/);
   });
 });
 
