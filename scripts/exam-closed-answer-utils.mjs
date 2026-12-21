@@ -134,6 +134,7 @@ function validateScoreMap(map, itemCount, maxPoints, questionId) {
 export function resolveClosedAnswerItemCount({
   questionId,
   numberRange = null,
+  numberRangeDetected = false,
   numberRangeSource = null,
   answerText = "",
   reviewedOverride = null
@@ -148,7 +149,11 @@ export function resolveClosedAnswerItemCount({
     return reviewedOverride;
   }
 
-  const trustedRangeSource = ["PDF-tekst", "lokale OCR"].includes(String(numberRangeSource || ""));
+  // Newer question-analysis reviews preserve the explicit detected flag and
+  // range, but older stored evidence may not preserve the detector-source label.
+  // The validated boolean therefore acts as the durable provenance marker.
+  const trustedRangeSource = numberRangeDetected === true ||
+    ["PDF-tekst", "lokale OCR"].includes(String(numberRangeSource || ""));
   if (trustedRangeSource) {
     const range = String(numberRange || "").trim().match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/);
     if (range) {
@@ -193,7 +198,8 @@ export function resolveClosedAnswerItemCount({
   throw new Error(
     question + ": aantal antwoordonderdelen is niet veilig te bepalen " +
     "(vraagbereik=" + String(numberRange ?? "ontbreekt") +
-    ", bron=" + String(numberRangeSource ?? "ontbreekt") +
+    ", bereik-herkend=" + String(numberRangeDetected === true) +
+    ", bron=" + String(numberRangeSource ?? "niet opgeslagen") +
     ", herkende CV-antwoordeindregels=" + String(answerRowCount ?? "geen volledige reeks") + "). " +
     "Controleer de bronselectie of leg een visueel gecontroleerd aantal vast."
   );
