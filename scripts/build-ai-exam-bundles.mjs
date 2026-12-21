@@ -1,0 +1,300 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { pathToFileURL } from "node:url";
+
+const REPOSITORY = "aadpors/biologie-in-ontwikkeling";
+const SOURCE_PREFIX = "/examenverwerker/0.19/synced-data/";
+const LEVEL_PREFIX = { havo: "ha", vwo: "vw" };
+const QUESTION_KIND = { open: "open", meerkeuze: "mcq", gesloten: "closed" };
+
+export function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+export function answerSnippetFilename(question) {
+  const level = LEVEL_PREFIX[question.level];
+  const kind = QUESTION_KIND[question.interactionType];
+  if (!level || !kind) return null;
+  const year = String(question.year).slice(-2);
+  return `cv-${level}${year}t${question.period}-${kind}-${Number(question.number)}.jpg`;
+}
+
+function sourcePathFromUrl(url, sourceRoot) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:" || parsed.hostname !== "raw.githubusercontent.com") {
+    throw new Error("Bronafbeelding verwijst niet naar de vastgelegde GitHub-bron: " + url);
+  }
+  const index = parsed.pathname.indexOf(SOURCE_PREFIX);
+  if (index < 0) throw new Error("Bronafbeelding verwijst niet naar de vastgelegde Examenverwerker-snapshot: " + url);
+  const relative = decodeURIComponent(parsed.pathname.slice(index + SOURCE_PREFIX.length));
+  const result = path.resolve(sourceRoot, relative);
+  const root = path.resolve(sourceRoot) + path.sep;
+  if (!result.startsWith(root)) throw new Error("Bronafbeelding valt buiten de synchronisatiesnapshot.");
+  return result;
+}
+
+function readSourceImage(url, sourceRoot, kind, alt) {
+  const filename = sourcePathFromUrl(url, sourceRoot);
+  if (!fs.existsSync(filename)) return null;
+  const bytes = fs.readFileSync(filename);
+  if (!bytes.length) return null;
+  const extension = path.extname(filename).toLowerCase();
+  const contentType = extension === ".png" ? "image/png" : extension === ".jpg" || extension === ".jpeg" ? "image/jpeg" : null;
+  if (!contentType) throw new Error("Onbekend afbeeldingstype in AI-bron: " + filename);
+  return { kind, url, sha256: sha256(bytes), contentType, alt };
+}
+
+function readSnippetImage(filename, kind, alt, repositoryRoot) {
+  const fullPath = path.resolve(repositoryRoot, filename);
+  if (!fullPath.startsWith(path.resolve(repositoryRoot) + path.sep) || !fs.existsSync(fullPath)) return null;
+  const bytes = fs.readFileSync(fullPath);
+  if (!bytes.length) return null;
+  const digest = sha256(bytes);
+  const url = `https://raw.githubusercontent.com/${REPOSITORY}/main/${filename}?v=${digest}`;
+  return { kind, url, sha256: digest, contentType: "image/jpeg", alt };
+}
+
+function hasCorrectionSupplement(question, exam) {
+  return /\\baanvulling(?:\\s*\\([^)]*\\))?\\s*:/i.test(question.answerText || "") &&
+    (exam.sourceDocuments || []).some(document => document.type === "aanvulling_correctievoorschrift");
+}
+
+export function createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord = null) {
+  if (!question || !context || !exam) throw new Error("Een AI-bronbundel mist een vraag, contextgroep of examen.");
+  const relevantFragments = (context.fragments || [])
+    .filter(fragment => (fragment.questionNumbers || []).map(Number).includes(Number(question.number)))
+    .sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
+
+  const images = [];
+  for (const fragment of relevantFragments) {
+    const image = readSourceImage(
+      fragment.imageUrl,
+      sourceRoot,
+      "context",
+      "Contextfragment " + (fragment.order || "") + " bij " + context.title
+    );
+    if (image) images.push(image);
+  }
+
+  for (const questionImage of question.questionImages || []) {
+    const image = readSourceImage(
+      questionImage.url,
+      sourceRoot,
+      "question",
+      "Examenopgave " + question.number
+    );
+    if (image) images.push(image);
+  }
+
+  const snippetFilename = answerSnippetFilename(question);
+  const answerModel = snippetFilename
+    ? readSnippetImage("exam-snippets/" + snippetFilename, "official_answer_model", "Officieel correctievoorschrift bij vraag " + question.number, repositoryRoot)
+    : null;
+  if (answerModel) images.push(answerModel);
+
+  const supplementFilename = snippetFilename?.replace(/\\.jpg$/i, "-amendment.jpg");
+  const supplementImage = supplementFilename && hasCorrectionSupplement(question, exam)
+    ? readSnippetImage("exam-snippets/" + supplementFilename, "official_correction_supplement", "Officiële aanvulling op het correctievoorschrift bij vraag " + question.number, repositoryRoot)
+    : null;
+  if (supplementImage) images.push(supplementImage);
+
+  const questionHasContext = relevantFragments.length > 0 && images.some(image => image.kind === "context");
+  const questionHasQuestionImage = (question.questionImages || []).length > 0 && images.some(image => image.kind === "question");
+  const questionHasAnswerModel = Boolean(answerModel);
+  const imageTypesComplete = images.every(image => ["image/png", "image/jpeg"].includes(image.contentType));
+  const complete = Boolean(
+    question.answerText?.trim() &&
+    questionHasContext &&
+    questionHasQuestionImage &&
+    questionHasAnswerModel &&
+    imageTypesComplete &&
+    images.length <= 8
+  );
+
+  const sourceFingerprintPayload = {
+    schemaVersion: 1,
+    examDataVersion: dataset.dataVersion,
+    sourceCommit: dataset.source?.commit || "",
+    question: {
+      id: question.id,
+      examId: question.examId,
+      number: question.number,
+      interactionType: question.interactionType,
+      maxPoints: question.maxPoints,
+      options: question.options || [],
+      classification: question.classification || null,
+      answerText: question.answerText,
+      correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
+      closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
+      closedAnswerScoreMap: question.closedAnswerScoreMap || null,
+      scoreOverride: question.scoreOverride || null
+    },
+    context: {
+      id: context.id,
+      title: context.title,
+      description: context.description || "",
+      questionNumbers: context.questionNumbers || [],
+      fragments: relevantFragments.map(fragment => ({ id: fragment.id, order: fragment.order, imageUrl: fragment.imageUrl }))
+    },
+    images: images.map(({ kind, url, sha256: digest, contentType }) => ({ kind, url, sha256: digest, contentType }))
+  };
+  const sourceFingerprint = sha256(JSON.stringify(sourceFingerprintPayload));
+  const approved = Boolean(
+    complete &&
+    reviewRecord &&
+    reviewRecord.sourceFingerprint === sourceFingerprint &&
+    reviewRecord.reviewedBy &&
+    reviewRecord.reviewedAt
+  );
+
+  const bundle = {
+    schemaVersion: 1,
+    bundleVersion: dataset.dataVersion,
+    questionId: question.id,
+    complete,
+    review: {
+      status: approved ? "approved" : "pending",
+      reviewedBy: approved ? reviewRecord.reviewedBy : null,
+      reviewedAt: approved ? reviewRecord.reviewedAt : null,
+      reviewNotes: approved ? (reviewRecord.reviewNotes || "") : "Wacht op inhoudelijke controle door BioScope."
+    },
+    sourceFingerprint,
+    exam: {
+      id: exam.id,
+      level: exam.level,
+      year: exam.year,
+      period: exam.period
+    },
+    context: {
+      id: context.id,
+      title: context.title,
+      description: context.description || "",
+      questionNumbers: context.questionNumbers || [],
+      fragments: relevantFragments.map(fragment => ({
+        id: fragment.id,
+        title: fragment.title || "",
+        order: fragment.order,
+        pageNumber: fragment.pageNumber ?? null
+      }))
+    },
+    question: {
+      id: question.id,
+      number: question.number,
+      interactionType: question.interactionType,
+      answerKind: question.answerKind,
+      maxPoints: question.maxPoints,
+      options: question.options || [],
+      classification: question.classification || null
+    },
+    officialAssessment: {
+      answerText: question.answerText,
+      maxPoints: question.maxPoints,
+      cvMaxPoints: question.cvMaxPoints ?? null,
+      correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
+      closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
+      closedAnswerScoreMap: question.closedAnswerScoreMap || null,
+      scoreOverride: question.scoreOverride || null
+    },
+    images,
+    sources: (exam.sourceDocuments || []).map(document => ({
+      type: document.type,
+      label: document.label,
+      filename: document.filename,
+      url: document.url
+    })),
+    provenance: {
+      repository: REPOSITORY,
+      datasetVersion: dataset.dataVersion,
+      sourceCommit: dataset.source?.commit || "",
+      sourceBranch: dataset.source?.branch || "",
+      questionId: question.id,
+      contextGroupId: context.id
+    }
+  };
+
+  return { bundle, sourceFingerprint, complete, approved };
+}
+
+export async function buildAiBundles({ datasetPath, sourceRoot, outputDir, repositoryRoot, reviewPath }) {
+  const dataset = JSON.parse(fs.readFileSync(datasetPath, "utf8"));
+  const review = JSON.parse(fs.readFileSync(reviewPath, "utf8"));
+  if (review.schemaVersion !== 1 || !review.questions || typeof review.questions !== "object") {
+    throw new Error("AI-bundelreview heeft een onbekende schema-indeling.");
+  }
+  const contexts = new Map((dataset.contextGroups || []).map(group => [group.id, group]));
+  const exams = new Map((dataset.exams || []).map(exam => [exam.examId || exam.id, exam]));
+  fs.mkdirSync(path.join(outputDir, "questions"), { recursive: true });
+
+  const manifest = {
+    schemaVersion: 1,
+    bundleVersion: dataset.dataVersion,
+    repository: REPOSITORY,
+    generatedFrom: {
+      sourceCommit: dataset.source?.commit || "",
+      dataVersion: dataset.dataVersion,
+      questionCount: (dataset.questions || []).length
+    },
+    totals: { questionCount: (dataset.questions || []).length, complete: 0, approved: 0, pending: 0, incomplete: 0 },
+    questions: {}
+  };
+
+  for (const question of dataset.questions || []) {
+    const context = contexts.get(question.contextGroupId);
+    const exam = exams.get(question.examId);
+    if (!context || !exam) {
+      manifest.questions[question.id] = { available: false, reason: "missing_context_or_exam" };
+      manifest.totals.incomplete++;
+      continue;
+    }
+
+    const reviewRecord = review.questions[question.id] || null;
+    const built = createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord);
+    const bundleText = JSON.stringify(built.bundle, null, 2) + "\n";
+    const bundleSha256 = sha256(bundleText);
+    const bundleFilename = question.id + "-" + bundleSha256.slice(0, 16) + ".json";
+    const relativeBundlePath = "questions/" + bundleFilename;
+    fs.writeFileSync(path.join(outputDir, relativeBundlePath), bundleText);
+
+    if (built.complete) manifest.totals.complete++;
+    if (built.approved) manifest.totals.approved++;
+    else if (built.complete) manifest.totals.pending++;
+    else manifest.totals.incomplete++;
+
+    manifest.questions[question.id] = {
+      available: built.approved,
+      reason: built.approved ? null : built.complete ? "awaiting_content_review" : "incomplete_source_bundle",
+      reviewStatus: built.bundle.review.status,
+      sourceFingerprint: built.sourceFingerprint,
+      bundlePath: relativeBundlePath,
+      bundleSha256
+    };
+  }
+
+  fs.mkdirSync(outputDir, { recursive: true });
+  fs.writeFileSync(path.join(outputDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+  return manifest;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const [datasetPath, sourceRoot, outputDir = "ai-exam-bundles", reviewPath = "ai-exam-bundles/reviewed-question-ids.json"] = process.argv.slice(2);
+  if (!datasetPath || !sourceRoot) {
+    console.error("Gebruik: node scripts/build-ai-exam-bundles.mjs <dataset.json> <synced-data-root> [output-dir] [review-file]");
+    process.exit(2);
+  }
+  try {
+    const manifest = await buildAiBundles({
+      datasetPath,
+      sourceRoot,
+      outputDir,
+      repositoryRoot: process.cwd(),
+      reviewPath
+    });
+    console.log("AI-bronbundels gebouwd:", JSON.stringify(manifest.totals));
+  } catch (error) {
+    console.error("AI-bronbundels bouwen mislukt:", error.message);
+    process.exit(1);
+  }
+}
