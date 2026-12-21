@@ -29,8 +29,8 @@ test("every benchmark case has a reviewed, fingerprint-bound source bundle", () 
     assert.ok(item.mustNot.length >= 1);
     assert.equal(typeof item.message, "string", item.caseId + " must provide an explicit student prompt");
     assert.ok(item.message.length <= 1_000);
-    if (item.helpType === "review") {
-      assert.ok(item.answer?.response, item.questionId + " requires a sample student answer for review");
+    if (["review", "formulate"].includes(item.helpType)) {
+      assert.ok(item.answer?.response, item.questionId + " requires a sample student answer for " + item.helpType);
       assert.ok(item.answer.response.length <= 1_000);
       assert.equal(item.interactionType, "open");
     } else {
