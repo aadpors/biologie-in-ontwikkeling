@@ -1,4 +1,4 @@
-# CI en portable releasebuild voor Examenverwerker 0.21. De bronmap 0.19 blijft voor Windows-upgradecompatibiliteit.
+# CI en portable releasebuild voor Examenverwerker 1.0. De bronmap 0.19 blijft voor Windows-upgradecompatibiliteit.
 #
 # De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
 # de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
@@ -8,18 +8,21 @@
 # de Python-backend als de browsercode. De Windows-job start bovendien de
 # echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
 # portable Windows-startprocedure wordt gecontroleerd.
-name: Examenverwerker 0.21
+name: Examenverwerker 1.0
 
 on:
   pull_request:
     branches:
       - main
       - bouw/examenverwerker-0.21-erratum-score
+      - release/examenverwerker-1.0.0-integration
     paths:
       - 'examenverwerker/0.19/**'
       - '!examenverwerker/0.19/synced-data/**'
       - '!examenverwerker/0.19/data/**'
       - '.github/workflows/examenverwerker-019.yml'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'tests/admin-browser-test.cjs'
   push:
     # Iedere commit op de 0.21-releasebranch krijgt een build. De beheerpagina
     # accepteert uitsluitend een geslaagde push-run voor exact de branch-head;
@@ -28,10 +31,11 @@ on:
     branches:
       - main
       - bouw/examenverwerker-0.21-erratum-score
+      - release/examenverwerker-1.0.0-integration
   workflow_dispatch:
 
 concurrency:
-  group: examenverwerker-021-${{ github.event.pull_request.number || github.ref }}
+  group: examenverwerker-100-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -102,6 +106,7 @@ jobs:
         run: |
           node --check static/app.js
           node --check static/import-bundles.js
+          node --check ../../scripts/build-examenoefenen-data.mjs
           node tests/test_import_bundle_key.js
 
       # Test vraagstartdetectie en fragmentgrenzen op een echt vwo-examen uit
@@ -127,7 +132,7 @@ jobs:
     # De automatische updater gebruikt uitsluitend de vaste releasebranch.
     # Run de echte Windows-upgrade dus pas op die branch, niet op een PR-branch
     # die nog niet de publieke updatebron is.
-    if: github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score'
+    if: github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score' || github.ref == 'refs/heads/release/examenverwerker-1.0.0-integration'
     needs: verify
     runs-on: windows-latest
     timeout-minutes: 35
