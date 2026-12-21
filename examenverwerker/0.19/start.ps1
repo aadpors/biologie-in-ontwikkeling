@@ -32,7 +32,7 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Python 3.12 is na installatie niet beschikbaar via de launcher. Voer "py install 3.12" handmatig uit en start opnieuw.'
 }
 
-# Haal vóór iedere updatecontrole de actuele updater op van de 0.21-releasebranch.
+# Haal vóór iedere updatecontrole de actuele updater op van de main-branch.
 # Ook bestaande installaties moeten eerst de nieuwe bootstrap krijgen; een oude
 # auto_update.py kan nog naar main wijzen en de programmaversie terugzetten.
 # Download naar een tijdelijk bestand en vervang pas na een geslaagde download.
@@ -42,7 +42,7 @@ $UpdaterReady = $false
 try {
     $UpdaterDirectory = Split-Path $Updater -Parent
     New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
-    $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/examenverwerker/auto_update.py'
+    $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py'
     Invoke-WebRequest -Uri $UpdaterUrl -OutFile $UpdaterTemporary -TimeoutSec 20 -UseBasicParsing
     Move-Item -LiteralPath $UpdaterTemporary -Destination $Updater -Force
     $UpdaterReady = $true
