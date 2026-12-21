@@ -1402,5 +1402,50 @@
     "http_status": 200,
     "duration_ms": 47429,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:47:26.007+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "final-review",
+    "http_status": 200,
+    "duration_ms": 411,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:47:27.039+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "final-review",
+    "http_status": 200,
+    "duration_ms": 172,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:47:46.788+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "final-review",
+    "http_status": 200,
+    "duration_ms": 19,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:47:48.784+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "final-review",
+    "http_status": 200,
+    "duration_ms": 19,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T13:47:53.269+00:00",
+    "app_version": "0.21.27",
+    "method": "POST",
+    "stage": "final-review",
+    "http_status": 200,
+    "duration_ms": 21,
+    "outcome": "success"
   }
 ]
