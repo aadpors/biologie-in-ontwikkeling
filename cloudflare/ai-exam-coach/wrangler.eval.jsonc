@@ -27,8 +27,6 @@
     "AI_ENABLED": "true",
     "MODEL_ID": "@cf/google/gemma-4-26b-a4b-it",
     "ALLOWED_ORIGIN": "https://bioscope-ai-evaluation.invalid",
-    "SUPABASE_URL": "https://xhlkjruauimxrjyvqiac.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",
     "DAILY_ESTIMATED_NEURON_BUDGET": "9000",
     "AI_EVALUATION_MODE": "true"
   },
