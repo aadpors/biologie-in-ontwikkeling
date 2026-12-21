@@ -31,6 +31,7 @@ test("health endpoint exposes only feature status and model identity", async () 
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
     enabled: false,
+    evaluationOnly: false,
     model: "@cf/google/gemma-4-26b-a4b-it",
     service: "bioscope-ai-exam-coach"
   });
