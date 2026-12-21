@@ -6,7 +6,7 @@ De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biolo
 
 ## Contextgroepen en gestitchte grenscorrecties (0.21.23)
 
-Bij het samenstellen van de definitieve contextsnippets krijgt de eerste contextuitsnede van een groep het volledige vraagbereik van die contextgroep. Vervolgfragmenten behouden hun eigen lokale bereik. De opgeslagen selecties en de pixelgrenzen op de lange examenafbeelding worden niet gewijzigd.
+Bij het samenstellen van de definitieve contextsnippets krijgt de eerste contextuitsnede van een groep het volledige vraagbereik van die contextgroep. Vervolgfragmenten behouden hun eigen lokale bereik. In de stap-3-inspector worden contextdelen op hun expliciete groeps-ID samengevoegd; alleen oudere dossiers zonder groeps-ID gebruiken nog de overlap van vraagnummers. De opgeslagen selecties en de pixelgrenzen op de lange examenafbeelding worden niet gewijzigd.
 
 De CI voert tevens een privacyveilige audit uit op eerder opgeslagen, door de docent goedgekeurde grenscorrecties. Vraag- en contextgrenzen worden los van elkaar bekeken; boven- en onderranden krijgen eigen analyses. Voor vraagfragmenten wordt met name de verschuiving van de ondergrens gemeten. De audit houdt onderscheid tussen een automatische vergelijking en uitsluitend handmatig vastgelegde referenties.
 
