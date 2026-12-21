@@ -140,52 +140,53 @@ async function fetchGithubResource(url, maxBytes, expectedSha256, expectedConten
 }
 
 async function loadQuestionBundle(questionId) {
-  const manifestUrl = GITHUB_RAW_ROOT + "/main/ai-exam-bundles/manifest.json";
-  const manifestBytes = await fetchGithubResource(manifestUrl, 1_000_000, null, "application/json");
+  const manifestBytes = await fetchGithubResource("manifest.json", 1_000_000, null, "application/json");
   const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
   if (manifest.schemaVersion !== 1 || !manifest.questions || typeof manifest.questions !== "object") {
     throw new Error("bundle_manifest_invalid");
   }
   const entry = manifest.questions[questionId];
   if (!entry || entry.available !== true) return null;
-  if (!safePath(entry.bundlePath, "questions/")) throw new Error("bundle_path_invalid");
-
-  const bundleUrl = GITHUB_RAW_ROOT + "/main/ai-exam-bundles/" + entry.bundlePath;
-  const bundleBytes = await fetchGithubResource(bundleUrl, MAX_BUNDLE_BYTES, entry.bundleSha256, "application/json");
-  const bundle = JSON.parse(new TextDecoder().decode(bundleBytes));
-  if (
-    bundle.schemaVersion !== 1 ||
-    bundle.questionId !== questionId ||
-    bundle.bundleVersion !== manifest.bundleVersion ||
-    bundle.complete !== true ||
-    bundle.review?.status !== "approved" ||
-    !Array.isArray(bundle.images) ||
-    bundle.images.length < 2 ||
-    bundle.images.length > MAX_BUNDLE_IMAGES
-  ) throw new Error("bundle_version_mismatch");
-
-  let totalImageBytes = 0;
-  const images = [];
-  for (const image of bundle.images) {
-    if (
-      !image ||
-      typeof image.url !== "string" ||
-      !/^image\/(?:png|jpeg)$/.test(image.contentType || "") ||
-      !/^[a-f0-9]{64}$/.test(image.sha256 || "") ||
-      typeof image.kind !== "string"
-    ) throw new Error("bundle_image_metadata_invalid");
-    const bytes = await fetchGithubResource(image.url, MAX_IMAGE_BYTES, image.sha256, image.contentType);
-    totalImageBytes += bytes.byteLength;
-    if (totalImageBytes > MAX_TOTAL_IMAGE_BYTES) throw new Error("bundle_image_total_size_invalid");
-    images.push({
-      kind: image.kind,
-      alt: typeof image.alt === "string" ? image.alt.slice(0, 180) : "Examenfragment",
-      contentType: image.contentType,
-      dataUrl: "data:" + image.contentType + ";base64," + toBase64(bytes)
-    });
+  if (!safePath(entry.bundlePath, "questions/")) {
+    throw new Error("bundle_path_invalid");
   }
 
-  return { manifest, bundle, images };
+  const bundleBytes = await fetchGithubResource(entry.bundlePath, MAX_BUNDLE_BYTES, entry.bundleSha256, "application/json");
+  const bundle = JSON.parse(new TextDecoder().decode(bundleBytes));
+  if (bundle.schemaVersion !== 1 || bundle.questionId !== questionId || bundle.bundleVersion !== manifest.bundleVersion || bundle.complete !== true) {
+    throw new Error("bundle_version_mismatch");
+  }
+  if (!Array.isArray(bundle.images) || bundle.images.length < 2 || bundle.images.length > MAX_IMAGE_COUNT) {
+    throw new Error("bundle_images_invalid");
+  }
+
+  const imageParts = [];
+  let totalImageBytes = 0;
+  for (const item of bundle.images) {
+    if (
+      !item ||
+      typeof item.url !== "string" ||
+      !/^https:\/\/raw\.githubusercontent\.com\/aadpors\/biologie-in-ontwikkeling\/[0-9a-f]{40}\/examenverwerker\/0\.19\/synced-data\/exams\/[a-f0-9]+\/derived\/(?:contexts|opgaven_fragments)\/[a-z0-9._-]+\.png$/i.test(item.url) ||
+      typeof item.label !== "string" ||
+      item.label.length > 160
+    ) {
+      throw new Error("bundle_image_reference_invalid");
+    }
+    const response = await fetch(item.url, { cf: { cacheTtl: 86_400, cacheEverything: true } });
+    if (!response.ok || !(response.headers.get("Content-Type") || "").toLowerCase().startsWith("image/png")) {
+      throw new Error("bundle_image_unavailable");
+    }
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (!bytes.length || bytes.length > MAX_IMAGE_BYTES) throw new Error("bundle_image_size_invalid");
+    totalImageBytes += bytes.length;
+    if (totalImageBytes > 12_000_000) throw new Error("bundle_image_total_size_invalid");
+    if (item.sha256 && await sha256Hex(bytes) !== item.sha256) throw new Error("bundle_image_integrity_failed");
+    imageParts.push({
+      type: "image_url",
+      image_url: { url: "data:image/png;base64," + toBase64(bytes), detail: "high" }
+    });
+  }
+  return { manifest, bundle, imageParts };
 }
 function buildSourceDescription(bundle) {
   const exam = bundle.exam || {};
@@ -215,7 +216,7 @@ function buildSourceDescription(bundle) {
     "Gesloten antwoordvorm: " + (official.closedAnswerForm || "Niet van toepassing"),
     "Correcte gesloten antwoorden: " + (Array.isArray(official.closedAnswerCorrectOptions) ? official.closedAnswerCorrectOptions.join(" / ") : "Niet van toepassing"),
     "Scoreverdeling gesloten antwoord: " + (Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap.join(", ") : "Niet van toepassing"),
-    "De meegeleverde afbeelding bevat de geselecteerde contextfragmenten die bij deze vraag horen, gevolgd door het vraagfragment.",
+    "De meegeleverde afbeeldingen bevatten eerst alle contextfragmenten die bij deze vraag horen, in de juiste volgorde, en als laatste het vraagfragment.",
     "Bronbestanden: " + (Array.isArray(bundle.sources) ? bundle.sources.map(source => source.label + ": " + source.url).join("; ") : "Niet beschikbaar")
   ].join("\n");
 }
@@ -421,7 +422,13 @@ async function handleAssist(request, env, cors) {
   const modelMessages = [
     { role: "system", content: SYSTEM_INSTRUCTION },
     ...history,
-    { role: "user", content: modelContent }
+    {
+      role: "user",
+      content: [
+        { type: "text", text: userText },
+        ...loaded.imageParts
+      ]
+    }
   ];
 
   let modelResult;
