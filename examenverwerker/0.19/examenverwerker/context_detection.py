@@ -428,6 +428,60 @@ def preserve_context_group_metadata(selection: dict[str, Any]) -> dict[str, Any]
     }
 
 
+
+def context_question_numbers_for_publication(
+    selection: dict[str, Any],
+    contexts: list[dict[str, Any]],
+) -> list[int]:
+    """Gebruik voor het eerste fragment de volledige vraagreeks van de contextgroep.
+
+    De opgeslagen question_numbers blijven bewust fragment-lokaal: daarmee
+    kan een vervolgfragment alleen worden getoond bij de vragen die het zelf
+    bevat. De eerste uitsnede is het anker en moet de volledige contextgroep
+    ontsluiten. Daarom gebruikt alleen dat eerste fragment de expliciete
+    context_group_question_numbers bij het samenstellen van de snippets.
+    Oudere dossiers zonder groepsmetadata behouden hun lokale bereik.
+    """
+    def valid_numbers(value: Any) -> list[int]:
+        if not isinstance(value, list):
+            return []
+        numbers = {
+            number for number in value
+            if isinstance(number, int) and not isinstance(number, bool)
+            and 1 <= number <= 60
+        }
+        return sorted(numbers)
+
+    local_numbers = valid_numbers(selection.get("question_numbers"))
+    group_id = str(selection.get("context_group_id") or "").strip()
+    selection_id = str(selection.get("id") or "")
+    if not group_id or not selection_id:
+        return local_numbers
+
+    siblings = [
+        item for item in contexts
+        if isinstance(item, dict)
+        and item.get("type") == "context"
+        and str(item.get("context_group_id") or "").strip() == group_id
+    ]
+    if not siblings:
+        return local_numbers
+
+    anchor = min(
+        siblings,
+        key=lambda item: (
+            float(item.get("top", 0)),
+            float(item.get("bottom", 0)),
+            str(item.get("id") or ""),
+        ),
+    )
+    if str(anchor.get("id") or "") != selection_id:
+        return local_numbers
+
+    group_numbers = valid_numbers(anchor.get("context_group_question_numbers"))
+    return group_numbers or local_numbers
+
+
 def validate_context_review(payload: dict[str, Any], expected_ids: set[str], question_numbers: set[int]) -> dict[str, Any]:
     """Controleer unieke, sluitende contextbereiken en expliciete review."""
     contexts = payload.get("contexts")

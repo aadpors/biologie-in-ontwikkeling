@@ -777,6 +777,25 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("top/bottom blijven", main)
 
 
+    def test_stitched_context_inspector_uses_explicit_group_id_and_full_question_range(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        render_start = js.index("const render = () => {", js.index("async function renderStitchedOpgavenStage"))
+        start = js.index("const contextGroups = new Map();", render_start)
+        end = js.index("const orderedContextGroups", start)
+        grouping = js[start:end]
+
+        # New fragments can belong to one context while their local question
+        # ranges do not overlap. The explicit group ID must therefore win.
+        self.assertIn("entry.item.context_group_id", grouping)
+        self.assertIn("context_group_question_numbers", grouping)
+        self.assertIn("hasExplicitQuestionRange", grouping)
+        self.assertIn("addQuestionNumbers(group.questionNumbers, explicitRange)", grouping)
+        # Legacy records without group metadata retain the overlap fallback.
+        self.assertIn("legacyEntries", grouping)
+        self.assertIn("questionSetsOverlap", grouping)
+        self.assertIn("legacyEntries.length", grouping)
+        self.assertNotIn("left < contextSelections.length", grouping)
+
     def test_context_group_titles_prefer_explicit_group_metadata(self):
         main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         start = main.index("def _context_group_titles_for_selections")

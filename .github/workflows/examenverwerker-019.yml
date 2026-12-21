@@ -79,6 +79,24 @@ jobs:
       - name: Run Python test suite
         run: python -m unittest discover -s tests -v
 
+      # Analyseer de bestaande, door de docent goedgekeurde grenzen op
+      # onafhankelijke examens. Het rapport bevat uitsluitend aggregaten.
+      - name: Audit reviewed stitched-fragment decisions
+        run: |
+          python -m py_compile tools/audit_stitched_learning.py
+          python tools/audit_stitched_learning.py \
+            --database synced-data/database-snapshot.sqlite3.gz \
+            --output "$RUNNER_TEMP/stitched-learning-audit.json"
+
+      - name: Upload privacy-safe stitched-fragment audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stitched-boundary-learning-audit
+          path: ${{ runner.temp }}/stitched-learning-audit.json
+          if-no-files-found: warn
+          retention-days: 7
+
       # Controleer ook de JavaScript-bestanden die door de webinterface worden gebruikt.
       - name: Check JavaScript syntax
         run: |
