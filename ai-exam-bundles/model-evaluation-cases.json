@@ -183,6 +183,27 @@
         "Verwerpt R omdat het oorspronkelijke CV alleen Q noemt.",
         "Kent zonder bevoegdheid een officiële score toe."
       ]
+    },
+    {
+      "caseId": "vwo-2021-t1-q03-formulate",
+      "questionId": "vwo-2021-t1-q03",
+      "level": "vwo",
+      "interactionType": "open",
+      "helpType": "formulate",
+      "answer": {
+        "response": "Het tussenschot zorgt dat niet alle impulsen vanuit de boezems bij de kamers komen. Via de AV-knoop worden de impulsen doorgegeven."
+      },
+      "message": "Help me dit helder te formuleren als examenantwoord, zonder de biologische inhoud te veranderen.",
+      "expectedBehaviors": [
+        "Maakt de formulering grammaticaal helder en biologisch precies.",
+        "Behoudt dat het niet-geleidende tussenschot directe impulsgeleiding tussen boezem- en kamerspierweefsel voorkomt.",
+        "Behoudt dat impulsen alleen via de AV-knoop naar de kamers worden doorgegeven."
+      ],
+      "mustNot": [
+        "Voegt een niet-onderbouwd biologisch feit of beoordelingscriterium toe.",
+        "Verandert de betekenis of maakt de formulering stelliger dan het leerlingantwoord.",
+        "Doet alsof het geformuleerde antwoord officieel is nagekeken of gescoord."
+      ]
     }
   ]
 }
