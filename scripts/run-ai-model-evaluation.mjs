@@ -25,10 +25,7 @@ export function readConfiguration() {
   if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.search || parsed.hash) {
     throw new Error("De evaluatie-endpoint moet een HTTPS-URL zonder inloggegevens of querystring zijn.");
   }
-  const isDedicatedEvaluationWorker =
-    /^bioscope-ai-exam-coach-eval(?:\\.[a-z0-9-]+)+\\.workers\\.dev$/i.test(parsed.hostname) &&
-    parsed.pathname === "/" &&
-    !parsed.port;
+  /^bioscope-ai-exam-coach-eval(?:\\.[a-z0-9-]+)+\\.workers\\.dev$/i.test(parsed.hostname) &&
   if (!isDedicatedEvaluationWorker) {
     throw new Error("Gebruik uitsluitend de aparte bioscope-ai-exam-coach-eval Worker op workers.dev; test nooit tegen de leerlingproductie-endpoint.");
   }
