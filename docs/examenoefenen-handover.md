@@ -463,3 +463,13 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Regressietests controleren de grote dataset, het aantal en de maximale grootte van de chunks, byte-identieke reconstructie en de preflightweigering van een ongesplitste blob.
 - Dit verandert geen lokale examens, fragmentgrenzen, reviews, metadata of SQLite-database. Ook wordt geen bestaande synchronisatiebranch of remote data herschreven.
 - Versie opgehoogd naar **0.21.30**. CI, Windows-startcontrole en portable pakket moeten nog op de actuele branch-head slagen voordat de nieuwe build als download wordt gebruikt.
+
+
+### 21 december 2026 — aanvulling: Examenverwerker 0.21.30 volledig vrijgegeven als portable build
+
+- Push-run [#50841285679](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50841285679) op mergecommit `565520b0fd7ea6c0d10e6c15c1f4dc1b08a80fbc` is volledig geslaagd.
+- De Python-suite rapporteerde **628 tests, OK**. De stitched-boundary-learning-audit, JavaScript-syntaxcontrole en diagnose op een echt vwo-examen zijn geslaagd.
+- De echte Windows-start-/updatetest is geslaagd. De schone portable packagebuild en pakketinhoudscontrole zijn ook geslaagd.
+- Portable artifact: `examenverwerker-0.21.30-portable`, artifact-ID `17455034367`, 451.728 bytes, SHA-256 `0da2fa80e3b9ca5e743ccbd8ecb955acd0ad7eb2e1bc48aaf7fb5a8e0d09462b`.
+- Het artifact is gedownload en lokaal gecontroleerd: ZIP-integriteit OK, 41 entries, applicatieversie `0.21.30`, geen lokale databasebestanden. Het artifact vervalt volgens GitHub op 20 januari 2027.
+- Dit is de actuele geteste portable build voor de lokale Examenverwerker. Het verandert nog niet de reguliere updaterbron op `main`; PR #80 naar `main` staat nog open en blijft gescheiden van deze data-/synchronisatiebranch.
