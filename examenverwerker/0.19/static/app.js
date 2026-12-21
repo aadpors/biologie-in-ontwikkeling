@@ -2479,7 +2479,45 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       const contextSelections = selections
         .map((item, index) => ({item, index}))
         .filter(entry => entry.item.type === "context");
-      const parent = contextSelections.map((_, index) => index);
+      const contextGroups = new Map();
+      const legacyEntries = [];
+      const addQuestionNumbers = (target, values) => {
+        if (!Array.isArray(values)) return;
+        values.forEach(number => {
+          const value = Number(number);
+          if (Number.isInteger(value) && value >= 1 && value <= 60) target.add(value);
+        });
+      };
+
+      // Nieuwe dossiers hebben een expliciete groeps-ID uit de PDF-/contextanalyse.
+      // Die ID is leidend: opeenvolgende contextdelen hoeven geen vraagnummers
+      // te overlappen om één doorlopende context te vormen.
+      contextSelections.forEach(entry => {
+        const groupId = String(entry.item.context_group_id || "").trim();
+        if (!groupId) {
+          legacyEntries.push(entry);
+          return;
+        }
+        if (!contextGroups.has(groupId)) {
+          contextGroups.set(groupId, {
+            id: groupId,
+            parts: [],
+            questionNumbers: new Set(),
+            hasExplicitQuestionRange: false
+          });
+        }
+        const group = contextGroups.get(groupId);
+        group.parts.push(entry);
+        const explicitRange = entry.item.context_group_question_numbers;
+        if (Array.isArray(explicitRange) && explicitRange.length) {
+          addQuestionNumbers(group.questionNumbers, explicitRange);
+          group.hasExplicitQuestionRange = true;
+        }
+      });
+
+      // Oudere dossiers hebben nog geen groeps-ID. Alleen voor die fragmenten
+      // blijft de vroegere overlapmethode als compatibele terugval beschikbaar.
+      const parent = legacyEntries.map((_, index) => index);
       const findRoot = index => {
         while (parent[index] !== index) {
           parent[index] = parent[parent[index]];
@@ -2492,32 +2530,43 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         if (a !== b) parent[b] = a;
       };
       const questionSetsOverlap = (left, right) => {
-        // Een gedeeld vraagnummer is het expliciete bewijs dat twee fysieke
-        // contextdelen bij dezelfde inhoudelijke context kunnen horen.
-        // Lege vraagsets worden bewust niet gekoppeld: zonder nummer is er
-        // geen betrouwbare relatie waarmee een groep kan worden afgeleid.
         const leftNumbers = new Set(
           (left.question_numbers || []).map(Number).filter(Number.isInteger)
         );
         return (right.question_numbers || []).some(number => leftNumbers.has(Number(number)));
       };
-      for (let left = 0; left < contextSelections.length; left++) {
-        for (let right = left + 1; right < contextSelections.length; right++) {
-          // Union-find maakt de relatie transitief. Als A overlapt met B en
-          // B overlapt met C, worden A, B en C één contextgroep, ook wanneer
-          // A en C zelf geen vraagnummers delen.
-          if (questionSetsOverlap(contextSelections[left].item, contextSelections[right].item)) {
+      for (let left = 0; left < legacyEntries.length; left++) {
+        for (let right = left + 1; right < legacyEntries.length; right++) {
+          if (questionSetsOverlap(legacyEntries[left].item, legacyEntries[right].item)) {
             joinGroups(left, right);
           }
         }
       }
-      const contextGroups = new Map();
-      contextSelections.forEach((entry, index) => {
+      const legacyGroups = new Map();
+      legacyEntries.forEach((entry, index) => {
         const root = findRoot(index);
-        if (!contextGroups.has(root)) contextGroups.set(root, {parts: [], questionNumbers: new Set()});
-        const group = contextGroups.get(root);
+        if (!legacyGroups.has(root)) {
+          legacyGroups.set(root, {
+            id: "",
+            parts: [],
+            questionNumbers: new Set(),
+            hasExplicitQuestionRange: false
+          });
+        }
+        const group = legacyGroups.get(root);
         group.parts.push(entry);
-        (entry.item.question_numbers || []).forEach(number => group.questionNumbers.add(Number(number)));
+        addQuestionNumbers(group.questionNumbers, entry.item.question_numbers);
+      });
+      legacyGroups.forEach((group, key) => contextGroups.set("legacy-" + key, group));
+
+      // Wanneer een expliciete groepsrange beschikbaar is, is die leidend.
+      // Anders wordt de vereniging van de lokale fragmentkoppelingen gebruikt.
+      contextGroups.forEach(group => {
+        if (!group.hasExplicitQuestionRange) {
+          group.parts.forEach(entry => addQuestionNumbers(
+            group.questionNumbers, entry.item.question_numbers
+          ));
+        }
       });
       // Sorteer de fysieke contextdelen altijd op hun positie in de
       // doorlopende examenstrook. De bovenste context bepaalt de titel,
