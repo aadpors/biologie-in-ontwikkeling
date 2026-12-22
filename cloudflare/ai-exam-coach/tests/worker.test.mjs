@@ -104,6 +104,23 @@ test("source description explains closed-answer score maps by number of correct 
   assert.doesNotMatch(description,/Scoreverdeling gesloten antwoord: 0, 0, 1, 2/);
 });
 
+test("source description derives closed-answer item count from accepted options when absent", () => {
+  const description = buildSourceDescription({
+    questionId:"havo-2021-t1-q04",
+    exam:{level:"havo",year:2021,period:1},
+    context:{title:"Testcontext"},
+    question:{number:4,interactionType:"gesloten",maxPoints:2,options:[]},
+    officialAssessment:{
+      closedAnswerCorrectOptions:["juist","onjuist","juist"],
+      closedAnswerScoreMap:[0,0,1,2]
+    },
+    images:[],
+    sources:[]
+  });
+  assert.match(description,/0 van 3 correct → 0 punten/);
+  assert.match(description,/3 van 3 correct → 2 punten/);
+});
+
 test("source description identifies standalone questions and gives the actual source image order", () => {
   const description=buildSourceDescription({
     questionId:"havo-2022-t3-q08",
