@@ -23,7 +23,9 @@ on:
       - 'scripts/exam-rubricering.json'
       - 'scripts/exam-programme-rubricering.json'
       - 'scripts/exam-publish-fingerprint.mjs'
+      - 'scripts/reassemble-examenverwerker-source.mjs'
       - 'tests/exam-programme-rubricering-test.mjs'
+      - 'tests/examenverwerker-chunks.test.mjs'
       - 'scripts/build-ai-exam-bundles.mjs'
       - 'ai-exam-bundles/reviewed-question-ids.json'
       - 'ai-exam-bundles/model-evaluation-cases.json'
@@ -39,7 +41,9 @@ on:
       - 'scripts/build-examenoefenen-data.mjs'
       - 'scripts/exam-programme-rubricering.json'
       - 'scripts/exam-publish-fingerprint.mjs'
+      - 'scripts/reassemble-examenverwerker-source.mjs'
       - 'tests/exam-programme-rubricering-test.mjs'
+      - 'tests/examenverwerker-chunks.test.mjs'
       - 'scripts/exam-closed-answer-utils.mjs'
       - 'scripts/legacy-binary-answer-keys.json'
       - 'scripts/closed-answer-score-overrides.json'
@@ -87,6 +91,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Restore and verify split Examenverwerker source snapshots
+        working-directory: website
+        run: |
+          node scripts/reassemble-examenverwerker-source.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
+          node --test tests/examenverwerker-chunks.test.mjs
 
       - name: Detect whether published exam content has changed
         id: detect
