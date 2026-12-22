@@ -56,12 +56,14 @@ const assert = require("node:assert/strict");
 
     await page.locator('input[autocomplete="name"]').fill("Browser-test (geen menselijke goedkeuring)");
     await page.locator('input[type="date"]').fill("2026-12-22");
-    await page.locator("textarea").fill("CI-regressietest: alle opgave-, context-, CV- en rubriceringsbronnen vergeleken.");
     await page.locator(".check input[type=checkbox]").first().check();
     await page.locator(".check input[type=checkbox]").nth(1).check();
     await page.locator(".check input[type=checkbox]").nth(2).check();
     await page.locator(".check input[type=checkbox]").nth(3).check();
     await page.locator(".check input[type=checkbox]").nth(4).check();
+    assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
+      "Alle vijf checks zijn onvoldoende wanneer een inhoudelijke reviewnotitie ontbreekt.");
+    await page.locator("textarea").fill("CI-regressietest: alle opgave-, context-, CV- en rubriceringsbronnen vergeleken.");
     assert.equal(await page.locator(".decision-row .approve").isEnabled(), true,
       "De lokale goedkeuringsactie wordt pas beschikbaar na alle checks en hashcontrole.");
     await page.locator(".decision-row .approve").click();
@@ -83,6 +85,20 @@ const assert = require("node:assert/strict");
       "Een correctieverzoek blokkeert goedkeuring op dezelfde bronfingerprint.");
     assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
       "De inhoudelijke reviewchecks blijven vergrendeld totdat de bron opnieuw is opgebouwd.");
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() =>
+      document.querySelector("#loadState")?.textContent === "Acht bronbundels gecontroleerd"
+    );
+    await page.locator("#candidateList .candidate").nth(1).click();
+    await page.waitForFunction(() => {
+      const results = [...document.querySelectorAll("#main .image-check")];
+      return results.length > 0 && results.every(node => node.classList.contains("ok"));
+    }, null, { timeout: 60000 });
+    assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
+      "Een correctieverzoek blijft na herladen geblokkeerd op dezelfde fingerprint.");
+    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
+      "Ook na herladen blijft de correctiechecklist vergrendeld.");
 
     const downloadPromise = page.waitForEvent("download");
     await page.locator("#export").click();
