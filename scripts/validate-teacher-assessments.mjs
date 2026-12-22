@@ -34,6 +34,8 @@ assert.ok(studentPage.includes('signInAnonymously()') && studentPage.includes('s
 assert.ok(studentPage.includes('id="student-code"') && studentPage.includes('id="open-student-set"'),'Leerling moet in de leerlingomgeving een oefencode kunnen invoeren');
 assert.ok(!page.includes('id="student-code"')&&!page.includes('id="student-view"'),'De docentomgeving mag geen leerlingcode-invoer of leerling-oefenomgeving tonen');
 assert.ok(page.includes('location.replace("./gedeelde-oefenset.html?oefenen="'),'Oude gedeelde links moeten naar de leerlingomgeving doorsturen');
+assert.ok(page.includes('teacherMode=new URLSearchParams(location.search).get("docent")==="1"') && page.includes('if(!teacherMode&&!isTeacher){location.replace("./gedeelde-oefenset.html");return;}'),'Een onbevoegde of niet-ingelogde bezoeker op het oude toetsen.html-adres moet naar de leerlingomgeving worden geleid');
+assert.ok(fs.readFileSync('bibliotheek.html','utf8').includes('href="./toetsen.html?docent=1"'),'De interne docentnavigatie moet expliciet de docentomgeving openen');
 assert.ok(fs.readFileSync('examenoefenen.html','utf8').includes('href="./gedeelde-oefenset.html"'),'De leerlingingang moet naar de aparte gedeelde-oefensetpagina verwijzen');
 assert.ok(updates.includes("status in ('draft','published')") && updates.includes('returning status into v_status'),'De update-RPC moet concepten en gedeelde sets kunnen bijwerken en hun status behouden');
 assert.ok(!/access_code\s*=|published_at\s*=/.test(updates),'Bijwerken mag deelcode en publicatiedatum niet wijzigen');
