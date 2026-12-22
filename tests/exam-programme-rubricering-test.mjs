@@ -44,7 +44,9 @@ for (const item of rubric.questions) {
   if (item.current.status === "no_direct_match") {
     assert.ok(String(item.current.reason || "").trim().length >= 20, key + ": CvTE no_direct_match zonder motivering");
   } else {
-    const currentMappings = Array.isArray(item.current.mappings) ? item.current.mappings : [item.current];
+    const currentMappings = Array.isArray(item.current.mappings)
+      ? item.current.mappings
+      : [item.current, ...(Array.isArray(item.current.additional_mappings) ? item.current.additional_mappings : [])];
     assert.ok(currentMappings.length > 0, key + ": CvTE-mappinglijst is leeg");
     assert.equal(currentMappings[0].endterm_code, item.current.endterm_code, key + ": primaire CvTE-eindterm wijkt af van de eerste mapping");
     assert.equal(currentMappings[0].concept_code, item.current.concept_code, key + ": primair CvTE-concept wijkt af van de eerste mapping");
@@ -61,7 +63,9 @@ for (const item of rubric.questions) {
   assert.equal(item.from2029?.framework_id, frameworks.from2029.id, key + ": verkeerde SLO-bron");
   assert.ok(String(item.from2029.rationale || "").trim().length >= 20, key + ": SLO-motivering ontbreekt");
   if (item.from2029.status === "mapped") {
-    const futureMappings = Array.isArray(item.from2029.mappings) ? item.from2029.mappings : [item.from2029];
+    const futureMappings = Array.isArray(item.from2029.mappings)
+      ? item.from2029.mappings
+      : [item.from2029, ...(Array.isArray(item.from2029.additional_mappings) ? item.from2029.additional_mappings : [])];
     assert.ok(futureMappings.length > 0, key + ": SLO-mappinglijst is leeg");
     assert.equal(futureMappings[0].endterm_id, item.from2029.endterm_id, key + ": primaire SLO-eindterm wijkt af van de eerste mapping");
     for (const [index, mapping] of futureMappings.entries()) {
@@ -89,6 +93,25 @@ for (const item of rubric.questions) {
   assert.equal(Number(evidence.question_analysis?.question_number), Number(item.question_number), key + ": vraaganalyse verwijst naar verkeerd vraagnummer");
 }
 
+
+const reviewedMultiMappingRecords = [
+  { id: "vwo-2021-t1-q03", current: 2, from2029: 2 },
+  { id: "vwo-2021-t1-q20", current: 2, from2029: 1 }
+];
+for (const expected of reviewedMultiMappingRecords) {
+  const item = rubric.questions.find(question =>
+    question.exam_key + "-" + question.question_number === expected.id
+  );
+  assert.ok(item, expected.id + ": aanvullende rubricering ontbreekt");
+  const currentMappings = Array.isArray(item.current.mappings)
+    ? item.current.mappings
+    : [item.current, ...(item.current.additional_mappings || [])];
+  const futureMappings = Array.isArray(item.from2029.mappings)
+    ? item.from2029.mappings
+    : [item.from2029, ...(item.from2029.additional_mappings || [])];
+  assert.equal(currentMappings.length, expected.current, expected.id + ": CvTE-aanvullende koppeling ontbreekt");
+  assert.equal(futureMappings.length, expected.from2029, expected.id + ": SLO-aanvullende koppeling ontbreekt");
+}
 
 for (const listedExam of rubric.exams) {
   const exam = examsByKey.get(listedExam.exam_key);
