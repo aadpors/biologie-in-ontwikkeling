@@ -44,20 +44,35 @@ for (const item of rubric.questions) {
   if (item.current.status === "no_direct_match") {
     assert.ok(String(item.current.reason || "").trim().length >= 20, key + ": CvTE no_direct_match zonder motivering");
   } else {
-    const currentTerm = frameworks.current.endterms.find(term => term.code === item.current.endterm_code);
-    assert.ok(currentTerm, key + ": onbekende CvTE-eindterm");
-    assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
-    assert.ok(currentTerm.concepts?.includes(item.current.concept_code), key + ": ongeldig CvTE-subconcept");
+    const currentMappings = Array.isArray(item.current.mappings) ? item.current.mappings : [item.current];
+    assert.ok(currentMappings.length > 0, key + ": CvTE-mappinglijst is leeg");
+    assert.equal(currentMappings[0].endterm_code, item.current.endterm_code, key + ": primaire CvTE-eindterm wijkt af van de eerste mapping");
+    assert.equal(currentMappings[0].concept_code, item.current.concept_code, key + ": primair CvTE-concept wijkt af van de eerste mapping");
+    for (const [index, mapping] of currentMappings.entries()) {
+      const currentTerm = frameworks.current.endterms.find(term => term.code === mapping.endterm_code);
+      assert.ok(currentTerm, key + ": onbekende CvTE-eindterm in mapping " + (index + 1));
+      if (mapping.endterm_label) assert.equal(mapping.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
+      assert.ok(currentTerm.concepts?.includes(mapping.concept_code), key + ": ongeldig CvTE-subconcept in mapping " + (index + 1));
+      assert.ok(String(mapping.rationale || (index === 0 ? item.current.rationale : "")).trim().length >= 20,
+        key + ": inhoudelijke motivering ontbreekt voor CvTE-mapping " + (index + 1));
+    }
   }
 
   assert.equal(item.from2029?.framework_id, frameworks.from2029.id, key + ": verkeerde SLO-bron");
   assert.ok(String(item.from2029.rationale || "").trim().length >= 20, key + ": SLO-motivering ontbreekt");
   if (item.from2029.status === "mapped") {
-    const term = frameworks.from2029.endterms.find(candidate => candidate.id === item.from2029.endterm_id);
-    assert.ok(term, key + ": onbekende SLO-eindterm");
-    assert.equal(item.from2029.endterm_label, term.label, key + ": afwijkend SLO-label");
-    assert.equal(item.from2029.subdomain_code, term.subdomain_code, key + ": afwijkende SLO-subdomeincode");
-    assert.equal(item.from2029.subdomain, term.subdomain, key + ": afwijkend SLO-subdomein");
+    const futureMappings = Array.isArray(item.from2029.mappings) ? item.from2029.mappings : [item.from2029];
+    assert.ok(futureMappings.length > 0, key + ": SLO-mappinglijst is leeg");
+    assert.equal(futureMappings[0].endterm_id, item.from2029.endterm_id, key + ": primaire SLO-eindterm wijkt af van de eerste mapping");
+    for (const [index, mapping] of futureMappings.entries()) {
+      const term = frameworks.from2029.endterms.find(candidate => candidate.id === mapping.endterm_id);
+      assert.ok(term, key + ": onbekende SLO-eindterm in mapping " + (index + 1));
+      if (mapping.endterm_label) assert.equal(mapping.endterm_label, term.label, key + ": afwijkend SLO-label");
+      if (mapping.subdomain_code) assert.equal(mapping.subdomain_code, term.subdomain_code, key + ": afwijkende SLO-subdomeincode");
+      if (mapping.subdomain) assert.equal(mapping.subdomain, term.subdomain, key + ": afwijkend SLO-subdomein");
+      assert.ok(String(mapping.rationale || (index === 0 ? item.from2029.rationale : "")).trim().length >= 20,
+        key + ": inhoudelijke motivering ontbreekt voor SLO-mapping " + (index + 1));
+    }
   } else {
     assert.equal(item.from2029.status, "no_direct_match", key + ": ongeldige SLO-status");
     assert.ok(String(item.from2029.reason || "").trim().length >= 20, key + ": no_direct_match zonder motivering");
