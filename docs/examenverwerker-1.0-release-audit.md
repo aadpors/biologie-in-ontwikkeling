@@ -140,3 +140,11 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - Na de merge zijn de normale `main`-workflows gestart. De publicatieworkflow bouwt bij gewijzigde publicatiefingerprint ook AI-examenbronbundelreviewkandidaten en kan `ai-exam-bundles/` samen met dataset en snippets naar `main` publiceren. De bundelbestanden en reviewlijsten zijn in deze Examenverwerker-PR niet handmatig aangepast. Main-run `51139236845` is nog in uitvoering; controleer de uiteindelijke file changes/artifacts voordat wordt geconcludeerd dat de AI-bronbundelinhoud ongewijzigd is.
 - De vaste gegevenssynchronisatiebranch `bouw/examenverwerker-0.19-voorzichtig` is niet gewijzigd door de 1.0-merge.
 - Er is nog geen afzonderlijke GitHub Release/tag aangemaakt. Het portable ZIP is voorlopig beschikbaar als Actions-artifact via run [#51114428656](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51114428656). De definitieve main-build moet worden gecontroleerd voordat de beheerpagina als definitief downloadpunt wordt beschouwd.
+
+
+### Naverificatie main-publicatie — 22 december 2026
+
+- De main-publicatieworkflow [#51139236845](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51139236845) is volledig geslaagd: datasetbouw, rubriceringscontrole, correctiemodellen, AI-bundelreviewkandidaten, websitevalidatie en browserproef over alle gepubliceerde examenvragen/contextgroepen.
+- De workflow heeft commit `972fda0368bf11a38e56146e49d15c31c680e2ad` gemaakt met uitsluitend `exam-data/bioscope-examenoefenen.json`. Er zijn geen bestanden uit `ai-exam-bundles/`, de review-ID-lijst of model-evaluatiecases gewijzigd. AI-bundelreviewkandidaten zijn als tijdelijk Actions-artifact aangemaakt; niet als bronbundelbestanden naar main gepubliceerd.
+- De publicatiecommit is gebaseerd op main inclusief de aparte toetsomgeving-commit `6a5ae1d4152a91d863170478a3eb4d0b1ab543f6`; die toetswijziging bleef intact.
+- De beheerpagina vergelijkt `run.head_sha` met de actuele main-head. Daarom wordt na deze documentatiecommit een nieuwe Examenverwerker 1.0-run op de exacte actuele main-head gestart, zodat het definitieve portable artifact ook door de beheerpagina kan worden gevonden.
