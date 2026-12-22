@@ -497,7 +497,7 @@
     if (a.closedAnswerForm) addText(wrap, "p", "Gesloten antwoordvorm: " + a.closedAnswerForm);
     if (a.closedAnswerCorrectOptions) addText(wrap, "p", "Correcte opties gesloten vraag: " + a.closedAnswerCorrectOptions.join(", "));
     if (Array.isArray(a.closedAnswerScoreMap)) {
-      const itemCount = Number(a.closedAnswerItemCount);
+      const itemCount = Number(a.closedAnswerItemCount ?? (Array.isArray(a.closedAnswerCorrectOptions) ? a.closedAnswerCorrectOptions.length : NaN));
       const scoreText = Number.isInteger(itemCount) && itemCount >= 1 && a.closedAnswerScoreMap.length === itemCount + 1
         ? a.closedAnswerScoreMap.map(function (points, correct) {
             return correct + " goed: " + points + (Number(points) === 1 ? " punt" : " punten");
