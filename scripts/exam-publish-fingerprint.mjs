@@ -17,7 +17,8 @@ export function calculatePublishedExamFingerprint(
   rubricText = "",
   contextTitlesText = "",
   programmeRubricText = "",
-  programmeTaxonomyText = ""
+  programmeTaxonomyText = "",
+  sourceDocumentOverridesText = ""
 ) {
   const sourceExams = [...(learning.exams || [])]
     .filter(exam =>
@@ -47,7 +48,8 @@ export function calculatePublishedExamFingerprint(
       rubricSha: gitBlobSha(rubricText),
       programmeRubricSha: gitBlobSha(programmeRubricText),
       programmeTaxonomySha: gitBlobSha(programmeTaxonomyText),
-      contextTitlesSha: gitBlobSha(contextTitlesText)
+      contextTitlesSha: gitBlobSha(contextTitlesText),
+      sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText)
     }))
     .digest("hex");
   const programmeRubric = programmeRubricText ? JSON.parse(programmeRubricText) : {};
@@ -59,7 +61,7 @@ export function calculatePublishedExamFingerprint(
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const sourceRoot = path.resolve(process.argv[2] || "");
   if (!process.argv[2]) {
-    console.error("Gebruik: node scripts/exam-publish-fingerprint.mjs <pad-naar-synced-data> [rubricbestand] [contexttitelbestand] [programmarubric] [curriculumtaxonomie]");
+    console.error("Gebruik: node scripts/exam-publish-fingerprint.mjs <pad-naar-synced-data> [rubricbestand] [contexttitelbestand] [programmarubric] [curriculumtaxonomie] [bron-PDF-overrides]");
     process.exit(2);
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(sourceRoot, "sync-manifest.json"), "utf8"));
@@ -68,12 +70,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const contextTitlesPath = path.resolve(process.argv[4] || "scripts/exam-context-titles.json");
   const programmeRubricPath = path.resolve(process.argv[5] || "scripts/exam-programme-rubricering.json");
   const programmeTaxonomyPath = path.resolve(process.argv[6] || "examenverwerker/0.19/rubricering-taxonomy.json");
+  const sourceDocumentOverridesPath = path.resolve(process.argv[7] || "scripts/exam-source-document-overrides.json");
   const rubricText = fs.readFileSync(rubricPath, "utf8");
   const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
   const programmeRubricText = fs.readFileSync(programmeRubricPath, "utf8");
   const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
+  const sourceDocumentOverridesText = fs.readFileSync(sourceDocumentOverridesPath, "utf8");
   const result = calculatePublishedExamFingerprint(
-    manifest, learning, rubricText, contextTitlesText, programmeRubricText, programmeTaxonomyText
+    manifest, learning, rubricText, contextTitlesText, programmeRubricText, programmeTaxonomyText, sourceDocumentOverridesText
   );
   process.stdout.write(JSON.stringify({
     publishedFingerprint: result.publishedFingerprint,
