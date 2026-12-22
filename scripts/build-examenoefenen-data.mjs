@@ -9,6 +9,7 @@ import {
   resolveQuestionMaxPoints
 } from "./exam-score-override-utils.mjs";
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
+import { PUBLICATION_LOGIC_REVISION } from "./exam-publication-revision.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
 import { resolveClosedAnswerGrading, resolveClosedAnswerItemCount } from "./exam-closed-answer-utils.mjs";
@@ -324,7 +325,10 @@ const closedAnswerItemCountOverrides = {
   "04315bb45dd3ca224cf1": { "4": 3, "9": 3, "11": 3, "22": 3, "42": 3 },
   "45ac916f16f8fb8a7e46": { "2": 4, "5": 4, "24": 3, "27": 3 },
   "4c161da4556ff0632f6d": { "2": 3, "11": 3, "13": 3, "15": 3, "19": 3, "24": 3, "27": 3, "33": 4, "36": 3, "40": 3 },
-  "f0a2f11e42b6c02f96bc": { "20": 3, "23": 3, "35": 3 }
+  "f0a2f11e42b6c02f96bc": { "20": 3, "23": 3, "35": 3 },
+  // HAVO 2022 tijdvak 1 vraag 27: three named answer entries, confirmed
+  // against the official CV snippet (page 8) used by the reviewed score map.
+  "b2c5efb9a46e7634c5a5": { "27": 3 }
 };
 const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams]
@@ -354,7 +358,16 @@ const publishedFiles = manifest.files
   .sort((a, b) => a.path.localeCompare(b.path));
 const publishedExamContent = sourceExams.map(publishedExamContentFor);
 const publishedFingerprint = createHash("sha256")
-  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeRubricSha: gitBlobSha(programmeRubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), contextTitlesSha: gitBlobSha(contextTitlesText), sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText) }))
+  .update(JSON.stringify({
+    exams: publishedExamContent,
+    files: publishedFiles,
+    rubricSha: gitBlobSha(rubricText),
+    programmeRubricSha: gitBlobSha(programmeRubricText),
+    programmeTaxonomySha: gitBlobSha(programmeTaxonomyText),
+    contextTitlesSha: gitBlobSha(contextTitlesText),
+    sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText),
+    publicationLogicRevision: PUBLICATION_LOGIC_REVISION
+  }))
   .digest("hex");
 
 const exams = [];
@@ -537,7 +550,10 @@ for (const exam of sourceExams) {
     const closedAnswerItemCount = interactionType === "gesloten"
       ? resolveClosedAnswerItemCount({
           questionId: closedQuestionId,
-          answerRange: analysis.closed_answer_number_range,
+          numberRange: analysis.closed_answer_number_range,
+          numberRangeDetected: analysis.closed_answer_number_range_detected === true,
+          numberRangeSource: analysis.closed_answer_number_range_source,
+          answerText,
           reviewedOverride: closedAnswerItemCountOverrides[examKey]?.[number] ?? null
         })
       : null;
@@ -838,6 +854,7 @@ const bundle = {
     manifestPath: "examenverwerker/0.19/synced-data/sync-manifest.json",
     manifestSha: gitBlobSha(manifestText),
     manifestFileCount: manifest.file_count,
+    publicationLogicRevision: PUBLICATION_LOGIC_REVISION,
     publishedFingerprint,
     publishedExamKeys,
     learningDatasetPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",

@@ -1421,6 +1421,24 @@ def _looks_like_context_region(
         if pdf_bottom <= pdf_top:
             continue
         clip = fitz.Rect(0, pdf_top, page.rect.width, pdf_bottom)
+
+        # Omkaderde inhoudsblokken zijn altijd contexten. Herken de volledige
+        # rechthoek op de PDF-tekenlaag; tekstherkenning is hiervoor niet nodig.
+        # Omdat we alleen de kandidaatstrook onderzoeken, worden kaders binnen
+        # een vraagfragment niet als afzonderlijke context geclassificeerd.
+        for drawing in page.get_drawings():
+            rect = drawing.get("rect")
+            if not rect:
+                continue
+            frame = fitz.Rect(rect)
+            if (
+                frame.width >= page.rect.width * 0.15
+                and frame.height >= 12
+                and frame.y0 >= pdf_top - 3
+                and frame.y1 <= pdf_bottom + 3
+            ):
+                return True
+
         text = page.get_text("text", clip=clip).strip()
         words = re.findall(r"\w+", text, flags=re.UNICODE)
         lines = [line.strip() for line in text.splitlines() if line.strip()]
@@ -1949,9 +1967,62 @@ def normalise_stitched_selections(
         ]
         questions.sort(key=lambda item: (item["top"], item["bottom"]))
 
+        def page_boundary_cut(y: float) -> int:
+            """Snij op de veilige witte rij aan de bronpaginagrens.
+
+            Als de paginagrens midden in een witte strook valt, gebruik dan
+            de bovenrand van die strook. Ligt de grens direct ná een strook,
+            gebruik dan de onderrand daarvan. Zo kan een overlap tussen twee
+            gestitchte pagina's nooit pixels van de volgende pagina meenemen.
+            """
+            target = max(0, int(round(y)))
+            containing = [
+                start for start, end in white_row_ranges
+                if start <= target <= end
+            ]
+            if containing:
+                return int(containing[0])
+            preceding = [
+                end for start, end in white_row_ranges
+                if end < target
+            ]
+            return int(max(preceding)) if preceding else target
+
         cleaned_questions: list[dict[str, Any]] = []
         for index, question in enumerate(questions):
-            next_top = questions[index + 1]["top"] if index + 1 < len(questions) else None
+            next_question = questions[index + 1] if index + 1 < len(questions) else None
+            next_top = next_question["top"] if next_question else None
+
+            # Een vraagfragment blijft binnen de bronpagina waarop de vraagstart
+            # staat. Neem zowel de expliciete ondergrens van die pagina als de
+            # bovengrens van een volgende pagina mee: gestitchte pagina's kunnen
+            # enkele pixels overlappen. Dit gebeurt vóór last_content_boundary,
+            # zodat tekst of kaders van de volgende pagina niet als vraaginhoud
+            # worden meegeteld.
+            page_boundaries: list[float] = []
+            current_page = int(question.get("page_number", 0) or 0)
+            own_page_bottom = question.get("page_bottom")
+            if (
+                current_page
+                and isinstance(own_page_bottom, (int, float))
+                and not isinstance(own_page_bottom, bool)
+                and float(own_page_bottom) > float(question["top"])
+            ):
+                page_boundaries.append(float(own_page_bottom))
+            if next_question and current_page:
+                next_page = int(next_question.get("page_number", 0) or 0)
+                next_page_top = next_question.get("page_top")
+                if (
+                    next_page
+                    and next_page != current_page
+                    and isinstance(next_page_top, (int, float))
+                    and not isinstance(next_page_top, bool)
+                    and float(next_page_top) > float(question["top"])
+                ):
+                    page_boundaries.append(float(next_page_top))
+            if page_boundaries:
+                page_cut = page_boundary_cut(min(page_boundaries))
+                question["bottom"] = min(int(question["bottom"]), page_cut)
 
             # Gebruik de voorgestelde ondergrens zodra deze na de
             # bovengrens en vóór de volgende vraag ligt. Ook wanneer er geen
@@ -2044,56 +2115,16 @@ def normalise_stitched_selections(
                     previous["bottom"] = gap_bottom
                 continue
             if previous_page != following_page:
-                following_number = int(following["question_numbers"][0])
-                # Een contextblok bovenaan de volgende PDF-pagina kan al binnen
-                # de automatische uitsnede van de vorige vraag vallen. Vergelijk
-                # daarom niet alleen de resterende ruimte ná die uitsnede: toets
-                # het kandidaat-contextblok ook tegen de volledige reeds
-                # opgeschoonde uitsnede van de voorafgaande vraag.
-                following_context_candidates = [
-                    candidate
-                    for candidate in proposed_contexts
-                    if isinstance(candidate, dict)
-                    and int(candidate.get("page_number", 0) or 0) == following_page
-                    and following_number in (candidate.get("question_numbers") or [])
-                    and isinstance(candidate.get("top"), (int, float))
-                    and isinstance(candidate.get("bottom"), (int, float))
-                    and float(candidate["bottom"]) > float(candidate["top"])
-                ] if context_candidates_only else []
-                overlapping_context_candidates = [
-                    candidate
-                    for candidate in following_context_candidates
-                    if min(
-                        float(previous["bottom"]), float(candidate["bottom"])
-                    ) - max(
-                        float(previous["top"]), float(candidate["top"])
-                    ) >= 12
-                ]
-                if overlapping_context_candidates:
-                    # Behoud eventuele voortzetting van de vraag op de volgende
-                    # pagina vóór het contextblok, maar stop op de laatste
-                    # volledige witte rij vóór dat blok. Zo komt context nooit
-                    # dubbel in de vraaguitsnede terecht.
-                    first_context_top = min(
-                        float(candidate["top"])
-                        for candidate in overlapping_context_candidates
+                # Een vraagfragment is altijd pagina-lokaal. Ook wanneer de
+                # vraag inhoudelijk op de volgende PDF-pagina doorgaat, wordt
+                # de uitsnede hier afgekapt op de exacte paginagrens. Een
+                # vervolg op de volgende pagina wordt nooit in deze crop
+                # opgenomen.
+                page_bottom = previous.get("page_bottom")
+                if isinstance(page_bottom, (int, float)) and not isinstance(page_bottom, bool):
+                    previous["bottom"] = min(
+                        int(previous["bottom"]), int(round(float(page_bottom)))
                     )
-                    safe_bottom = snap_before(first_context_top)
-                    if safe_bottom > int(previous["top"]):
-                        previous["bottom"] = min(
-                            int(previous["bottom"]), safe_bottom
-                        )
-                    continue
-                if following_context_candidates:
-                    # Het aparte contextblok begint al ná de huidige vraaggrens.
-                    # Laat het fragment daar eindigen; voeg de context niet alsnog
-                    # aan de voorafgaande vraag toe.
-                    continue
-                if gap_has_content:
-                    # Zonder afzonderlijk contextbewijs blijft een mogelijke
-                    # doorlopende vraag intact. De paginagrens alleen is dus
-                    # nooit voldoende om een vraagfragment af te kappen.
-                    previous["bottom"] = gap_bottom
                 continue
             if gap_bottom - gap_top < 12 or not gap_has_content:
                 continue
@@ -2108,10 +2139,13 @@ def normalise_stitched_selections(
                     and isinstance(candidate.get("bottom"), (int, float))
                 )
                 if not has_candidate:
-                    # Dit is geen betrouwbaar herkend contextblok. Neem de
-                    # tussenliggende inhoud op in de voorafgaande vraag zodat
-                    # vraagtekst nooit ongemerkt uit de fragmenten verdwijnt.
-                    previous["bottom"] = gap_bottom
+                    # Behoud de vastgestelde visuele ondergrens van de vraag.
+                    # Het automatisch opschuiven tot de volgende vraagstart
+                    # maakte vraagfragmenten onnodig lang en nam soms een
+                    # context- of tussenblok mee. Niet-herkende inhoud blijft
+                    # zichtbaar op het werkblad en kan daar handmatig worden
+                    # geselecteerd; zij wordt niet stilzwijgend aan de vraag
+                    # vastgeplakt.
                     continue
 
             # Leg eerst alleen de fysieke positie van het contextblok vast.

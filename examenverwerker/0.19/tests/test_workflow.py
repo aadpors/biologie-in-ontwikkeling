@@ -15,7 +15,8 @@ from fastapi.testclient import TestClient
 
 from examenverwerker import main
 from examenverwerker.storage import Store
-from examenverwerker.domain import invalidate_dependents
+from examenverwerker.domain import (WORKFLOW, invalidate_dependents, changed_question_start_numbers,
+                                       changed_question_start_details)
 
 
 class WorkflowApplicationTests(unittest.TestCase):
@@ -45,6 +46,41 @@ class WorkflowApplicationTests(unittest.TestCase):
         ])
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()
+
+    def test_automatic_final_review_endpoint_is_disabled(self):
+        """Stap 16 mag niet zonder expliciete vraagcontrole worden afgerond."""
+        exam_id = "a" * 24
+        with (
+            patch.object(main.STORE, "get_exam", return_value={"id": exam_id}),
+            patch.object(main, "get_final_review") as get_review,
+            patch.object(main, "save_final_review") as save_review,
+            patch.object(main, "complete_step") as complete,
+        ):
+            response = self.client.post(
+                f"/api/exams/{exam_id}/final-review/automatic-complete"
+            )
+
+        self.assertEqual(response.status_code, 409, response.text)
+        self.assertIn("handmatig", response.json()["detail"].lower())
+        get_review.assert_not_called()
+        save_review.assert_not_called()
+        complete.assert_not_called()
+
+    def test_step_15_remains_automatic_and_step_16_is_manual(self):
+        self.assertEqual(WORKFLOW[14].key, "snippets")
+        self.assertIn("automatisch", WORKFLOW[14].title.lower())
+        self.assertEqual(WORKFLOW[15].key, "eindcontrole")
+        self.assertIn("handmatig", WORKFLOW[15].title.lower())
+
+    def test_final_review_browser_stage_uses_manual_review_endpoint(self):
+        """De actieve stap 16 mag de oude automatische afrondroute niet aanroepen."""
+        app_js = Path(main.__file__).resolve().parent.parent / "static" / "app.js"
+        source = app_js.read_text(encoding="utf-8")
+        stage = source.split("async function renderFinalReviewStage()", 1)[1]
+        stage = stage.split("async function renderPublicationStage()", 1)[0]
+        self.assertIn("/final-review/review", stage)
+        self.assertIn("completeFinalReview", stage)
+        self.assertNotIn("final-review/automatic-complete", stage)
 
     def test_late_identical_question_start_autosave_cannot_reopen_approved_step(self):
         """Een vertraagde identieke autosave mag een afgeronde stap niet terugzetten."""
@@ -1153,6 +1189,75 @@ class WorkflowApplicationTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 200, response.text)
         self.assertTrue(response.content.startswith(b"\x89PNG\r\n\x1a\n"))
+
+
+    def test_changed_question_start_numbers_lists_only_edited_candidates(self):
+        approved = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"accepted":True},
+                {"id":"p2-q2","question_number":2,"accepted":True},
+                {"id":"p3-q3","question_number":3,"accepted":True},
+            ]
+        }
+        changed = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"accepted":True},
+                {"id":"p2-q2","question_number":7,"accepted":True},
+                {"id":"p4-q4","question_number":4,"accepted":True},
+            ]
+        }
+        self.assertEqual(changed_question_start_numbers(approved, changed), [2, 3, 4, 7])
+
+    def test_changed_question_start_numbers_returns_empty_for_identical_evidence(self):
+        review = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"accepted":True},
+                {"id":"p2-q2","question_number":2,"accepted":False},
+            ]
+        }
+        self.assertEqual(changed_question_start_numbers(review, review), [])
+
+
+    def test_changed_question_start_details_reports_question_page_and_change(self):
+        approved = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"page_index":0,"pdf_bbox":[10,10,20,20],"accepted":True},
+                {"id":"p3-q2","question_number":2,"page_index":2,"pdf_bbox":[10,10,20,20],"accepted":True},
+            ]
+        }
+        changed = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"page_index":0,"pdf_bbox":[10,10,20,20],"accepted":True},
+                {"id":"p3-q2","question_number":2,"page_index":3,"pdf_bbox":[10,40,20,50],"accepted":True},
+            ]
+        }
+        self.assertEqual(
+            changed_question_start_details(approved, changed),
+            [{
+                "question_number":2,
+                "page_numbers":[3,4],
+                "change":"positie gewijzigd",
+            }],
+        )
+
+    def test_changed_question_start_details_identifies_additions_and_removals(self):
+        approved = {
+            "candidates":[
+                {"id":"p1-q1","question_number":1,"page_index":0},
+                {"id":"p2-q2","question_number":2,"page_index":1},
+            ]
+        }
+        changed = {
+            "candidates":[
+                {"id":"p1-q1","question_number":1,"page_index":0},
+                {"id":"p3-q3","question_number":3,"page_index":2},
+            ]
+        }
+        details = changed_question_start_details(approved, changed)
+        self.assertEqual(
+            [(item["question_number"], item["change"], item["page_numbers"]) for item in details],
+            [(2,"verwijderd",[2]),(3,"toegevoegd",[3])],
+        )
 
 
 if __name__ == "__main__":

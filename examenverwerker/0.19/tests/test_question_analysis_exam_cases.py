@@ -19,7 +19,9 @@ from examenverwerker.question_analysis import (
     detect_closed_answer_options,
     detect_options,
     detect_question_type,
+    detect_closed_answer_number_range,
     detect_visual_answer_options,
+    validate_question_analysis,
 )
 
 
@@ -108,6 +110,96 @@ E"""
         self.assertEqual(detect_closed_answer_options(text), [])
         self.assertEqual(detect_question_type(text, [])[0], "gesloten")
 
+
+    def test_closed_answer_number_range_detects_explicit_exam_number_span(self):
+        text = (
+            "Geef bij de nummers 1 t/m 4 aan of de uitspraak juist of onjuist is."
+        )
+        self.assertEqual(detect_closed_answer_number_range(text), "1-4")
+
+    def test_closed_answer_number_range_detects_consecutive_numbered_parts(self):
+        text = """Geef voor elk onderdeel het juiste antwoord.
+1. stijgen
+2. dalen
+3. gelijk blijven"""
+        self.assertEqual(detect_closed_answer_number_range(text), "1-3")
+
+    def test_closed_answer_number_range_detects_single_explicit_part(self):
+        self.assertEqual(
+            detect_closed_answer_number_range("Noteer achter onderdeel 3: stijgen of dalen."),
+            "3-3",
+        )
+
+    def test_closed_answer_number_range_ignores_question_and_figure_numbers(self):
+        text = (
+            "1p 12 Beschrijf de verschillen. Bekijk figuur 1 tot en met 4 "
+            "en vergelijk deze met de resultaten uit 2021."
+        )
+        self.assertIsNone(detect_closed_answer_number_range(text))
+
+    def test_closed_question_analysis_always_returns_a_number_range(self):
+        explicit = analyse_questions({
+            "questions": [{
+                "question_number": 12,
+                "extracted_text": (
+                    "Geef bij de nummers 1 tot en met 4 aan of de uitspraak juist of onjuist is."
+                ),
+                "segments": [],
+            }]
+        })["questions"][0]
+        self.assertEqual(explicit["question_type"], "gesloten")
+        self.assertEqual(explicit["closed_answer_number_range"], "1-4")
+        self.assertTrue(explicit["closed_answer_number_range_detected"])
+        self.assertEqual(explicit["closed_answer_number_range_source"], "PDF-tekst")
+
+        single = analyse_questions({
+            "questions": [{
+                "question_number": 13,
+                "extracted_text": "Geef aan of de bewering juist of onjuist is.",
+                "segments": [],
+            }]
+        })["questions"][0]
+        self.assertEqual(single["question_type"], "gesloten")
+        self.assertEqual(single["closed_answer_number_range"], "1-1")
+        self.assertFalse(single["closed_answer_number_range_detected"])
+        self.assertEqual(single["closed_answer_number_range_source"], "standaard 1-1")
+
+
+    def test_closed_number_range_uses_local_ocr_when_pdf_text_has_no_numbering(self):
+        ocr_text = (
+            "Geef bij de nummers 1 tot en met 3 aan of de uitspraak juist of onjuist is."
+        )
+        with patch("examenverwerker.question_analysis._ocr_image_text", return_value=ocr_text) as ocr:
+            result = analyse_questions({
+                "questions": [{
+                    "question_number": 14,
+                    "extracted_text": "Geef aan of de uitspraak juist of onjuist is.",
+                    "image_paths": ["vraag-14.png"],
+                    "segments": [],
+                }]
+            })["questions"][0]
+        self.assertEqual(result["closed_answer_number_range"], "1-3")
+        self.assertTrue(result["closed_answer_number_range_detected"])
+        self.assertEqual(result["closed_answer_number_range_source"], "lokale OCR")
+        ocr.assert_called_once_with(["vraag-14.png"])
+
+    def test_closed_question_range_is_mandatory_in_saved_review(self):
+        question = {
+            "question_number": 1,
+            "question_type": "gesloten",
+            "closed_answer_options": ["juist", "onjuist"],
+            "reviewed": False,
+        }
+        with self.assertRaisesRegex(ValueError, "verplichte automatisch herkende nummerbereik"):
+            validate_question_analysis({"questions": [question]}, {1})
+
+        question["closed_answer_number_range"] = "1-1"
+        result = validate_question_analysis({"questions": [question]}, {1})
+        self.assertEqual(result["questions"][0]["closed_answer_number_range"], "1-1")
+
+        question["closed_answer_number_range"] = "4-2"
+        with self.assertRaisesRegex(ValueError, "Ongeldig nummerbereik"):
+            validate_question_analysis({"questions": [question]}, {1})
 
 if __name__ == "__main__":
     unittest.main()

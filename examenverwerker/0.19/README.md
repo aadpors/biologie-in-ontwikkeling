@@ -1,8 +1,88 @@
-# Examenverwerker 0.21.9 — examenverwerking en GitHub-publicatie
+# Examenverwerker 1.0.0 — geïntegreerde release
 
-De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, beoordeelt vraagtypen en antwoorden, verwerkt correctievoorschriften en errata en voert een integrale eindcontrole uit.
+## Release 1.0.0
+
+De Examenverwerker 1.0.0 is de geïntegreerde versie van de geteste 0.21.30-codebasis in de actuele BioScope-repository. De import-, review-, publicatie- en synchronisatieworkflows zijn behouden. Ook de nieuwere BioScope-oefenmodule, examendata, publicatiebestanden en beheerfunctionaliteit blijven intact. De oefendatabouwer gebruikt waar beschikbaar expliciete contextgroep-ID's uit de Examenverwerker en behoudt voor oudere exports de bestaande overlapgroepering.
+
+De automatische updater haalt zijn updaterbestand en programmaversie op vanaf `main`. Gegevenssynchronisatie blijft volledig gescheiden en schrijft uitsluitend naar de vaste gegevensbranch `bouw/examenverwerker-0.19-voorzichtig`. Lokale examens, de SQLite-database, tokens en gebruikersbestanden worden niet als onderdeel van een code-update vervangen.
+
+De status 1.0.0 is pas definitief na het slagen van de geïntegreerde CI-, Windows-, browser-, publicatie-, synchronisatie- en herstelcontroles.
+
+## Historische release 0.21.30 — grote leerdataset veilig synchroniseren
+
+
+
+## GitHub-synchronisatie van grote leerdatasets (0.21.30)
+
+De bevestigde leerdata-export kan groter zijn dan 40 MiB. Deze export werd in de vorige versie per ongeluk rechtstreeks als één blob aan de GitHub-upload toegevoegd; de eerdere chunkfix werd daardoor voor dit specifieke pad overgeslagen. De export loopt nu via dezelfde verliesvrije chunkopslag als grote PDF's en afbeeldingen. Het manifest bewaart bestandsgrootte en SHA-256 en de herstelroute voegt de delen samen en controleert de volledige hash. Een extra uploadcontrole weigert voortaan ieder te groot bestand dat onbedoeld ongesplitst bij de Git-blobupload terechtkomt, nog vóór een netwerkverzoek. Bestaande lokale data en oudere remote manifesten blijven behouden.
+
+# Examenverwerker 0.21.29 — robuustere GitHub-synchronisatie
+
+## Grote bestanden veilig synchroniseren (0.21.29)
+
+De GitHub-synchronisatie splitst bestanden groter dan 6 MiB verliesvrij op in delen van maximaal 6 MiB. Dat voorkomt dat de Base64-gecodeerde inhoud van één blobverzoek te groot wordt voor de Git Database API. Het manifest bewaart de oorspronkelijke bestandsgrootte en SHA-256-hash; bij herstel worden de delen samengevoegd en opnieuw gecontroleerd. De lokale PDF's, afbeeldingen en database worden niet aangepast. Bij een mislukte upload vermeldt de fout nu ook het betreffende bestand en de grootte, zonder inhoud of tokens te loggen.
+
+## Stap 16: oorspronkelijke eindcontrole-interface teruggebracht (0.21.28)
+
+## Stap 16: oorspronkelijke eindcontrole-interface teruggebracht (0.21.28)
+
+De eindcontrole toont weer één vraag tegelijk, zoals in de oudere interface. Boven de vraag staat het overzicht met alle vraagnummers en hun status. Met Vorige, Volgende of het vraagnummeroverzicht navigeert de docent door het examen. De voortgang kan tussentijds worden opgeslagen. Per vraag blijven context, opgave, uitwerkbijlage, correctievoorschrift, antwoordopties, antwoord/beoordelingscriteria en eventuele herstelmogelijkheden bij elkaar staan. Een scoreverschil vraagt om een toelichting. Afronden kan pas nadat alle vragen zijn bezocht en de scorecontrolepunten zijn opgelost.
+
+De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, controleert vraagtypen, verwerkt correctievoorschriften en errata en voert automatische integriteits- en eindcontroles uit.
+
+## Fragmentgrenzen en eindcontrole (0.21.27)
+
+- Het eerste fragment van een contextgroep krijgt de volledige vraagreeks van die groep gekoppeld. Vervolgfragmenten behouden hun eigen lokale bereik.
+- Vraagfragmenten worden op een veilige witte rij binnen hun bronpagina afgekapt. Ook overlappende gestitchte pagina's kunnen daardoor geen inhoud in het vorige vraagfragment laten lekken.
+- Een volledig omkaderd inhoudsblok wordt op basis van de PDF-tekenlaag als context herkend, ook wanneer de tekstherkenning geen contextsignaal vindt.
+- Niet-herkende tusseninhoud wordt niet stilzwijgend aan een vraagfragment vastgeplakt; deze blijft beschikbaar voor handmatige selectie.
+- Stap 15 (contexten en snippets) blijft automatisch. Stap 16 (integrale eindcontrole) is weer handmatig: iedere vraag moet expliciet worden gecontroleerd en de docent rondt de stap zelf af.
 
 **Curriculumrubricering is geen stap meer in de Examenverwerker.** De app installeert of start geen Ollama en downloadt geen lokaal AI-model. Na afronding publiceert de Examenverwerker het gecontroleerde examendossier uitsluitend naar de vaste GitHub-synchronisatiebranch. ChatGPT verzorgt daarna de inhoudelijke rubricering van alle vragen aan zowel de actuele CvTE-syllabus als het toekomstige SLO-programma en neemt de gevalideerde vragen vervolgens op in de live BioScope-oefenmodule.
+
+## Stap 16: handmatige integrale eindcontrole (0.21.27)
+
+Na de automatische verwerking in stap 15 worden in stap 16 per vraag de opgave, context, uitwerkbijlage, het correctievoorschrift en de antwoordvorm naast elkaar getoond. De docent vinkt iedere vraag pas af na controle. Een scoreverschil moet worden toegelicht; ontbrekende scorevergelijkingen moeten eerst in stap 14 worden hersteld. Stap 16 wordt uitsluitend via de expliciete afrondknop voltooid en kan niet meer via de oude automatische API-route worden goedgekeurd.
+
+## Oude contextgroepen veilig publiceren (0.21.24)
+
+Ook wanneer een eerder afgerond examen nog geen expliciete contextgroepsmetadata heeft opgeslagen, reconstrueert de publicatiestap die metadata uit de oorspronkelijke PDF-koppen. De reconstructie gebruikt dezelfde indeling als stap 3, maar wijzigt niets aan opgeslagen vraagkoppelingen, fragmentuitsneden of pixelgrenzen.
+
+## Contextgroepen en gestitchte grenscorrecties (0.21.23)
+
+Bij het samenstellen van de definitieve contextsnippets krijgt de eerste contextuitsnede van een groep het volledige vraagbereik van die contextgroep. Vervolgfragmenten behouden hun eigen lokale bereik. In de stap-3-inspector worden contextdelen op hun expliciete groeps-ID samengevoegd; alleen oudere dossiers zonder groeps-ID gebruiken nog de overlap van vraagnummers. De opgeslagen selecties en de pixelgrenzen op de lange examenafbeelding worden niet gewijzigd.
+
+De CI voert tevens een privacyveilige audit uit op eerder opgeslagen, door de docent goedgekeurde grenscorrecties. Vraag- en contextgrenzen worden los van elkaar bekeken; boven- en onderranden krijgen eigen analyses. Voor vraagfragmenten wordt met name de verschuiving van de ondergrens gemeten. De audit houdt onderscheid tussen een automatische vergelijking en uitsluitend handmatig vastgelegde referenties.
+
+## Bibliotheekfilters (0.21.22)
+
+De examenbibliotheek filtert op de opgeslagen metadata voor niveau, jaar en tijdvak; de verkorte officiële examencode is daarvoor niet langer de primaire bron. Bevestigde metadata gaat voor, gevolgd door expliciet opgeslagen conceptmetadata. Bij een nog niet bevestigde import worden documentmetadata-suggesties gebruikt wanneer die voor de PDF's overeenstemmen. Compacte oudere titels zoals `vw-1018-a-26-2` en `ha-1025-a-25-1` worden daarnaast herkend als terugval. Zo blijven ook zoeken en de filters voor publicatiestatus bruikbaar voor oudere dossiers.
+
+## Automatische antwoordkoppeling en vervolgcontroles (0.21.21)
+
+De antwoordvorm wordt rechtstreeks overgenomen uit het gecontroleerde vraagtype in stap 5. Er is geen aparte stap meer waarin OCR-antwoorden moeten worden gelezen of goedgekeurd. De CV-maximumscore blijft wel automatisch uit het goedgekeurde fragment uitleesbaar; lokale OCR wordt alleen op dat fragment ingezet als de PDF-tekstlaag geen score oplevert. De vergelijking met de maximumscore uit de opgave blijft zichtbaar in stap 14. Alleen een daadwerkelijke afwijking vraagt daar om een toelichting.
+
+De context-/snippetverwerking en integrale eindcontrole verlopen daarna automatisch. Een eventuele scoretoelichting uit stap 14 wordt hergebruikt; je hoeft die niet opnieuw in te vullen. De definitieve contextgroepen gebruiken de expliciete contextgroep-ID uit stap 3, zodat overlappende vraagnummers twee aparte contextgroepen niet meer onbedoeld samenvoegen.
+
+Contextkoppen worden ook herkend wanneer ze niet vet of groter zijn opgemaakt, maar als korte, afzonderlijke regel boven de contexttekst staan. Algemene paginakoppen worden niet als nieuwe contexttitel gebruikt. De knop **Eerste pagina bekijken** scrollt na het openen automatisch naar de preview.
+
+## Nummerbereik bij gesloten vragen (0.21.20)
+
+Expliciete opsommingen van antwoordonderdelen worden nu ook herkend wanneer ze op één regel staan, bijvoorbeeld “Schrijf de nummers 1, 2 en 3 onder elkaar”. Alleen expliciet benoemde, aaneengesloten nummerreeksen worden automatisch als bereik ingevuld. Andere getallen in de vraagtekst worden niet als antwoordnummers geïnterpreteerd. De bestaande automatische en handmatige controle blijft beschikbaar.
+
+## Contextgroepmetadata opslaan (0.21.19)
+
+Bij het opslaan van contextfragmenten worden zowel de lokale fragment-vraagkoppeling als het gezamenlijke contextgroepbereik bewaard. De API valideert en behoudt de expliciete contextgroep-ID en het groepsbereik, zodat die informatie niet verloren gaat bij opslaan, heropenen of synchroniseren.
+
+## Contextfragmenten en vraagkoppeling (0.21.18)
+
+Binnen één contextgroep kunnen meerdere afzonderlijke contextfragmenten staan. Elk fragment krijgt voortaan zijn eigen vraagbereik: de vragen die direct na het fragment beginnen tot het volgende contextfragment. De contextgroep bewaart daarnaast het gezamenlijke bereik zodat de vragen in de groep blijven. Hierdoor wordt een contextfragment niet meer automatisch aan alle vragen van de groep gekoppeld.
+
+## Diagnostiek per examen (0.21.17)
+
+Bij iedere muterende API-actie in een examenwerkruimte legt de app automatisch een diagnostisch event vast. Ook mislukte opslagpogingen worden geregistreerd, waaronder HTTP-conflicten die een review blokkeren. Per examen staan de bestanden in `diagnostics/events.json` (maximaal 500 recente events) en `diagnostics/diagnostics.json` (compacte samenvatting met de workflowstatus op het moment van de laatste gebeurtenis). De bestaande GitHub-synchronisatie neemt deze JSON-bestanden mee in dezelfde examensnapshot.
+
+De log bevat alleen tijd, appversie, workflowroute, HTTP-status en duur. PDF-tekst, antwoorden, request-body's, tokens en absolute lokale paden worden niet opgenomen. De logfunctie is niet kritisch voor de workflow: als logging of synchronisatie faalt, blijft de lokale examenbewerking behouden.
 
 ## Herstel contextafbeeldingen en synchronisatie
 

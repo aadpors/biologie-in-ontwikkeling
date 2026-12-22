@@ -21,23 +21,30 @@ if ($LASTEXITCODE -ne 0) {
 $UpdaterDirectory = Join-Path $PSScriptRoot 'examenverwerker'
 New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
 $Updater = Join-Path $UpdaterDirectory 'auto_update.py'
-$Branch = 'bouw/examenverwerker-0.21-erratum-score'
+$Branch = if ($env:EXAMENVERWERKER_UPDATE_BRANCH) { $env:EXAMENVERWERKER_UPDATE_BRANCH } else { 'main' }
+if ([string]::IsNullOrWhiteSpace($Branch) -or $Branch.Length -gt 120 -or
+    $Branch.StartsWith('/') -or
+    (($Branch -split '/') -contains '..') -or
+    [regex]::IsMatch($Branch, '[^A-Za-z0-9._/-]')) {
+    throw 'Ongeldige updaterbranch; automatische updates zijn niet gewijzigd.'
+}
 $BootstrapUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/' + $Branch + '/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
 $UpdaterTemporary = Join-Path $UpdaterDirectory 'auto_update.bootstrap.tmp'
 try {
     Invoke-WebRequest -Uri $BootstrapUrl -OutFile $UpdaterTemporary -TimeoutSec 35 -UseBasicParsing
     $UpdaterContent = Get-Content -LiteralPath $UpdaterTemporary -Raw -Encoding UTF8
-    $ExpectedBranch = 'BRANCH = "' + $Branch + '"'
-    if ($UpdaterContent.IndexOf($ExpectedBranch, [System.StringComparison]::Ordinal) -lt 0 -or
+    $ExpectedDefaultBranch = 'DEFAULT_BRANCH = "main"'
+    if ($UpdaterContent.IndexOf($ExpectedDefaultBranch, [System.StringComparison]::Ordinal) -lt 0 -or
+        $UpdaterContent -notmatch 'EXAMENVERWERKER_UPDATE_BRANCH' -or
         $UpdaterContent -notmatch '_VERSION_PATTERN\s*=\s*re\.compile' -or
         $UpdaterContent -notmatch '"static", "templates", "tools"') {
-        throw 'De opgehaalde updater hoort niet bij de verwachte 0.21-release of mist versie-/templatecontroles.'
+        throw 'De opgehaalde updater mist de veilige main-default, branchoverride of versie-/templatecontroles.'
     }
     Move-Item -LiteralPath $UpdaterTemporary -Destination $Updater -Force
 }
 catch {
     Remove-Item -LiteralPath $UpdaterTemporary -Force -ErrorAction SilentlyContinue
-    throw "De veilige 0.21-updatevoorziening kon niet worden geïnstalleerd: $($_.Exception.Message)"
+    throw "De veilige automatische updatevoorziening kon niet worden geïnstalleerd: $($_.Exception.Message)"
 }
 
 Write-Host 'Automatische programmaupdates activeren...'
@@ -52,11 +59,12 @@ if ($LASTEXITCODE -ne 0) {
     throw 'De automatische updater kon niet worden gestart.'
 }
 
-# Controleer dat de startprocedure daadwerkelijk is bijgewerkt. De updater
-# laat de bestaande installatie bewust ongemoeid wanneer GitHub niet bereikbaar is.
+# Controleer dat de startprocedure daadwerkelijk de veilige standaardbranch
+# en de expliciete CI-branchoverride gebruikt.
 $StartScript = Join-Path $PSScriptRoot 'start.bat'
-if (-not (Select-String -Path $StartScript -Pattern ([regex]::Escape($Branch)) -Quiet) -or
+if (-not (Select-String -Path $StartScript -Pattern 'EXAMENVERWERKER_UPDATE_BRANCH' -Quiet) -or
+    -not (Select-String -Path $StartScript -Pattern 'main' -Quiet) -or
     -not (Select-String -Path $StartScript -Pattern 'auto_update\.bootstrap\.tmp' -Quiet)) {
-    throw 'De updater kon start.bat niet aan de gecontroleerde 0.21-releasebranch koppelen. Controleer de internetverbinding en voer dit script later opnieuw uit.'
+    throw 'De updater kon start.bat niet aan de veilige main-default en branchoverride koppelen. Controleer de internetverbinding en voer dit script later opnieuw uit.'
 }
 Write-Host 'Activering voltooid. Start de Examenverwerker voortaan zoals gebruikelijk met start.bat.'

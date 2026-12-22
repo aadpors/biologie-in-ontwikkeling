@@ -422,3 +422,26 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Stap 5 in de Examenverwerker kreeg daarnaast een runtimefout: `optionReviewState is not defined`. De set wordt voortaan hersteld uit `options_reviewed` voordat de editor zijn opslag- en typewisselhandlers registreert.
 - Regressietests toegevoegd voor de herkenningsprioriteit, de specifieke stijgen/dalen-categoriecombinatie en het herstellen van docentcorrecties in stap 5.
 - Vrijgaveversie is opgehoogd naar 0.21.1. Nog geen claim op live-publicatie of bijgewerkte download zolang de volledige Windows-packagebuild en PR-vrijgave niet aantoonbaar zijn afgerond.
+
+
+### 22 december 2026 — selectieve integratie Examenverwerker 1.0.0 in actuele mainline
+
+- De oude integratie-PR #118 en aanvullende correctie-PR #120 zijn niet rechtstreeks samengevoegd. De kandidaatbranch was gebaseerd op een oudere main-head en liep bij vergelijking met de actuele mainline uiteen. De kandidaat bevatte bovendien een verouderde rubriceringsset (1.060 vraagregels tegenover 1.189 in main) en minder beoordeelde gesloten-vraag-scorecorrecties (43 tegenover 70). Deze bestanden zijn daarom niet overgenomen.
+- Nieuwe integratiebranch: `release/examenverwerker-1.0.0-mainline`, na controle opnieuw gebaseerd op de nieuwste main `8a11e5e8d54f8f2e1735186e65cd8cbddc3fe81d`. De Examenverwerker-applicatiecode en de gevalideerde Windows-updater-/herstelcorrecties zijn selectief overgenomen uit de 1.0.0-kandidaat. De huidige BioScope-datasetbouwer, rubricering, scorecorrecties, AI-bronbundels, beheerfunctionaliteit en publicatieworkflow zijn als basis behouden.
+- De datasetbouwer gebruikt nu voor gesloten vragen de expliciete detectieherkomst van het nummerbereik (PDF-tekst/lokale OCR), daarna de complete officiële CV-antwoordreeks. Het standaardbereik 1-1 geldt niet als bewijs. Een docentoverride blijft leidend; ontbrekende onderbouwing blokkeert publicatie in plaats van aantallen of scores te raden.
+- De bestaande handmatig gecontroleerde afbeeldingkeuzes blijven behouden, waaronder VWO 2022 tijdvak 1 vragen 33/34 en VWO 2026 tijdvak 1 vragen 3/5. De oudere, dubbele uitsneden blijven uitsluitend als historische bronbestanden staan; de publicatiebouwer kiest de expliciete definitieve afbeelding.
+- De nieuwe branch is nog geen vrijgave. Volledige Linux-/Windows-CI, datasetpreview en browserchecks moeten op deze integratie draaien. Geen wijziging aan main/live, geen samenvoeging, geen wijziging aan de afzonderlijke synchronisatiebranch.
+
+
+- Aanvullende controle op 22 december: de actuele fingerprinthelper miste de in oudere handover beschreven `publication_logic_revision`. Daardoor kon een codewijziging aan de datasetbouwer onzichtbaar blijven voor de wijzigingsdetector. Dit is nu op één gedeelde constante aangesloten in zowel de detector als de builder; de gegenereerde dataset bewaart de revisie ook in `source.publicationLogicRevision`. Een regressietest controleert dat een revisieverhoging een nieuwe fingerprint geeft.
+
+- De branch is tijdens de integratie opnieuw op de nieuwste main-basis gezet; de integratie bevat geen achterlopende main-commits. De publicatielogica-revisie is gedeeld tussen fingerprintcontrole en datasetbouwer, zodat de volledige herbouw en AI-bronbundelpreview op de PR daadwerkelijk worden afgedwongen.
+
+
+- Op de volledige website-validator bleek één achterwaartse-compatibiliteitsregressie: oudere BioScope-tests en opgeslagen records geven `answerRange` door zonder de 1.0-detectorvlag. De resolver accepteert nu dit expliciete legacy-bereik uitsluitend bij een valide `1-N` met N groter dan 1; de automatische standaard `1-1` blijft géén bewijs. Voor HAVO 2022 tijdvak 1 vraag 27 is het aantal van drie bovendien expliciet vastgelegd, gecontroleerd tegen het officiële CvTE-correctievoorschrift (pagina 8) dat ook de bestaande scoremap onderbouwt. Regressietests toegevoegd.
+
+
+- Correctie op de eerste legacycompatibiliteitspatch: de regressietests gebruiken het oudere veld `answerRange`. De compatibiliteitsparser behoudt dit veld nu exact, met expliciete validatie, en negeert nog steeds het onbewezen standaardbereik 1-1. Een CI-regressie bevestigt dat deze parser oude reviews accepteert zonder de nieuwe detectievlag te verzwakken. Publicatierevisie opgehoogd naar `2026-12-22.closed-answer-item-count-evidence-v3`.
+
+
+- Op de CI-regressietest bleek dat de expliciete docentoverride de machine-detectie moet overstemmen. De resolver volgt nu de vastgelegde prioriteit: handmatig gecontroleerde hoeveelheid eerst; anders een herkend PDF-/OCR-bereik; anders volledige officiële CV-antwoordeindregels. Een afwijkend ouder, expliciet gecontroleerd `answerRange` blijft wel een fout. Het onbewezen standaardbereik `1-1` blijft uitgesloten. Publicatierevisie opgehoogd naar `2026-12-22.closed-answer-item-count-evidence-v4`.

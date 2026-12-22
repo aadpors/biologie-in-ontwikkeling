@@ -64,14 +64,13 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Haal vóór iedere updatecontrole de actuele updater van de 0.21-releasebranch.
-REM Dit is ook nodig bij bestaande installaties met een oude auto_update.py:
-REM die oude updater zou anders nog van main kunnen downloaden en downgraden.
-REM Download eerst naar een tijdelijk bestand; bij netwerkfout blijft de huidige
-REM applicatie ongemoeid en wordt de oude updater niet uitgevoerd.
+REM Haal vóór iedere updatecontrole de actuele updater van main op. De CI-smoketest gebruikt alleen een tijdelijke branchoverride.
+REM Dit ververst ook de bootstrap van bestaande installaties met een oudere updater.
+REM Bij een netwerkfout blijft de bestaande programmaversie behouden; een oude
+REM updater wordt dan niet uitgevoerd.
 if not "%EXAMENVERWERKER_SKIP_AUTO_UPDATE%"=="1" (
     echo Actuele updatevoorziening ophalen...
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/examenverwerker/auto_update.py'; $t='examenverwerker\auto_update.bootstrap.tmp'; try { Invoke-WebRequest -Uri $u -OutFile $t -TimeoutSec 20 -UseBasicParsing; Move-Item -LiteralPath $t -Destination 'examenverwerker\auto_update.py' -Force; exit 0 } catch { Remove-Item -LiteralPath $t -Force -ErrorAction SilentlyContinue; Write-Host ('Updatevoorziening niet opgehaald: ' + $_.Exception.Message); exit 1 }"
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $b=$env:EXAMENVERWERKER_UPDATE_BRANCH; if ([string]::IsNullOrWhiteSpace($b)) {$b='main'}; if ($b -notmatch '^[A-Za-z0-9._/-]{1,120}$' -or $b.StartsWith('/') -or (($b -split '/') -contains '..')) {throw 'Ongeldige updatebranch; automatische updatebootstrap geweigerd.'}; $u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/'+$b+'/examenverwerker/0.19/examenverwerker/auto_update.py'; $t='examenverwerker\auto_update.bootstrap.tmp'; try { Invoke-WebRequest -Uri $u -OutFile $t -TimeoutSec 20 -UseBasicParsing; Move-Item -LiteralPath $t -Destination 'examenverwerker\auto_update.py' -Force; exit 0 } catch { Remove-Item -LiteralPath $t -Force -ErrorAction SilentlyContinue; Write-Host ('Updatevoorziening niet opgehaald: ' + $_.Exception.Message); exit 1 }"
     if not errorlevel 1 (
         echo Controleren op programmupdates...
         if exist "%PYTHON_EXE%" (

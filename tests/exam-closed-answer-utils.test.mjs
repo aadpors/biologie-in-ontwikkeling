@@ -177,3 +177,27 @@ test("fails closed when the key, option mapping, or score rules are ambiguous", 
     maxPoints: 2
   }), /dekt niet ieder mogelijk aantal/);
 });
+
+
+test("does not treat an undetected default 1-1 range as evidence", () => {
+  assert.throws(() => resolveClosedAnswerItemCount({
+    questionId: "default-range",
+    numberRange: "1-1",
+    numberRangeDetected: false,
+    numberRangeSource: "standaard 1-1"
+  }), /geen expliciet vraagbereik of gecontroleerde override/);
+});
+
+test("uses a detected PDF/OCR range only when the detector records provenance", () => {
+  assert.equal(resolveClosedAnswerItemCount({
+    questionId: "detected-range",
+    numberRange: "1–4",
+    numberRangeDetected: true
+  }), 4);
+  assert.throws(() => resolveClosedAnswerItemCount({
+    questionId: "undetected-range",
+    numberRange: "1-4",
+    numberRangeDetected: false,
+    numberRangeSource: "niet opgeslagen"
+  }), /geen expliciet vraagbereik of gecontroleerde override/);
+});

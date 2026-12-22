@@ -41,8 +41,8 @@ const fs = require("node:fs");
       if (url.includes("/actions/workflows/")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
           workflow_runs: [
-            { id: 99, status: "completed", conclusion: "success", event: "push", head_branch: "bouw/examenverwerker-0.21-erratum-score", head_sha: "stale-release-sha", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/99" },
-            { id: 101, status: "completed", conclusion: "success", event: "push", head_branch: "bouw/examenverwerker-0.21-erratum-score", head_sha: "current-release-sha", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/101" }
+            { id: 99, status: "completed", conclusion: "success", event: "push", head_branch: "main", head_sha: "stale-release-sha", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/99" },
+            { id: 101, status: "completed", conclusion: "success", event: "push", head_branch: "main", head_sha: "current-release-sha", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/101" }
           ]
         }) });
       }
@@ -53,7 +53,7 @@ const fs = require("node:fs");
       }
       if (url.includes("/actions/runs/101/artifacts")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-          artifacts: [{ id: 202, name: "examenverwerker-0.21.17-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
+          artifacts: [{ id: 202, name: "examenverwerker-1.0.0-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
         }) });
       }
       return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
@@ -66,8 +66,8 @@ const fs = require("node:fs");
   try {
     const admin = await openRole("admin");
     await admin.page.locator("#admin-view").waitFor({ state: "visible" });
-    await admin.page.getByText("Examenverwerker 0.21.17").waitFor();
-    assert.equal(await admin.page.locator("#package-version").innerText(), "Examenverwerker 0.21.17");
+    await admin.page.getByText("Examenverwerker 1.0.0").waitFor();
+    assert.equal(await admin.page.locator("#package-version").innerText(), "Examenverwerker 1.0.0");
     await admin.page.getByText("BioScope in cijfers").waitFor();
     const currentDataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
     await admin.page.waitForFunction(
