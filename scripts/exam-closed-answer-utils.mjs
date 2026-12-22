@@ -57,7 +57,7 @@ export function resolveClosedAnswerItemCount({
   // evidence because older records may contain that as an automatic default.
   let legacyRangeCount = null;
   if (answerRange !== undefined && answerRange !== null && String(answerRange).trim()) {
-    const legacyRange = String(answerRange).trim().match(/^1\\s*[-–—]\\s*(\\d{1,2})$/u);
+    const legacyRange = String(answerRange).trim().match(/^1\s*[-–—]\s*(\d{1,2})$/u);
     if (!legacyRange) {
       throw new Error(question + ": ongeldig gecontroleerd bereik van gesloten vraagonderdelen (" + answerRange + ").");
     }
@@ -74,7 +74,7 @@ export function resolveClosedAnswerItemCount({
     ["PDF-tekst", "lokale OCR"].includes(String(numberRangeSource || ""));
   let detectedRangeCount = null;
   if (trustedRangeSource) {
-    const detectedRange = String(numberRange ?? "").trim().match(/^(\\d{1,2})\\s*[-–—]\\s*(\\d{1,2})$/u);
+    const detectedRange = String(numberRange ?? "").trim().match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/u);
     if (!detectedRange) {
       throw new Error(question + ": herkend nummerbereik is ongeldig (" + String(numberRange ?? "ontbreekt") + ").");
     }
@@ -100,9 +100,9 @@ export function resolveClosedAnswerItemCount({
 
   // A complete, sequential answer series in the official CV can independently
   // establish the number of items when older question-analysis evidence is absent.
-  const lines = String(answerText ?? "").split(/\\r?\\n/).map(line => line.trim()).filter(Boolean);
+  const lines = String(answerText ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const numbered = lines.map(line => {
-    const match = line.match(/^(\\d{1,2})\\s*(?:[.):]\\s*|\\s+)(.+?)\\s*$/);
+    const match = line.match(/^(\d{1,2})\s*(?:[.):]\s*|\s+)(.+?)\s*$/);
     return match ? Number(match[1]) : null;
   }).filter(Number.isInteger);
 
@@ -115,7 +115,7 @@ export function resolveClosedAnswerItemCount({
     if (isComplete) answerRowCount = unique.length;
   } else {
     const labelled = lines.filter(line => {
-      const match = line.match(/^([^:]{1,50}):\\s*(.+?)\\s*$/);
+      const match = line.match(/^([^:]{1,50}):\s*(.+?)\s*$/);
       return match && !/^(aanvulling|toelichting|opmerking|let op)$/i.test(match[1].trim());
     });
     if (labelled.length === lines.length && labelled.length > 0) {

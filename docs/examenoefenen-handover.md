@@ -439,3 +439,6 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 
 
 - Op de volledige website-validator bleek één achterwaartse-compatibiliteitsregressie: oudere BioScope-tests en opgeslagen records geven `answerRange` door zonder de 1.0-detectorvlag. De resolver accepteert nu dit expliciete legacy-bereik uitsluitend bij een valide `1-N` met N groter dan 1; de automatische standaard `1-1` blijft géén bewijs. Voor HAVO 2022 tijdvak 1 vraag 27 is het aantal van drie bovendien expliciet vastgelegd, gecontroleerd tegen het officiële CvTE-correctievoorschrift (pagina 8) dat ook de bestaande scoremap onderbouwt. Regressietests toegevoegd.
+
+
+- Correctie op de eerste legacycompatibiliteitspatch: de regressietests gebruiken het oudere veld `answerRange`. De compatibiliteitsparser behoudt dit veld nu exact, met expliciete validatie, en negeert nog steeds het onbewezen standaardbereik 1-1. Een CI-regressie bevestigt dat deze parser oude reviews accepteert zonder de nieuwe detectievlag te verzwakken. Publicatierevisie opgehoogd naar `2026-12-22.closed-answer-item-count-evidence-v3`.
