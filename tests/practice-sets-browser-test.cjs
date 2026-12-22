@@ -129,6 +129,7 @@ async function installMock(page) {
     await teacher.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
     await teacher.locator("#teacher-view").waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#tab-my-sets").getAttribute("aria-selected"), "true", "Mijn oefensets moet het standaardtabblad zijn");
+    assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset maken", "De tweede tab moet standaard Oefenset maken heten");
     assert.equal(await teacher.locator("#my-sets-panel").isVisible(), true, "Mijn oefensets moet direct zichtbaar zijn na docentlogin");
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), false, "Nieuwe oefenset moet bij binnenkomst verborgen zijn");
     await teacher.locator("#my-sets .my-sets-empty").waitFor({ state: "visible" });
@@ -358,15 +359,18 @@ async function installMock(page) {
     await teacher.locator("#new-set-panel").waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "Concept bewerken moet automatisch het tabblad Nieuwe oefenset openen");
     assert.equal(await teacher.locator("#tab-new-set").getAttribute("aria-selected"), "true", "Na Concept bewerken moet Nieuwe oefenset actief zijn");
+    assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset bewerken", "Bij het bewerken van een opgeslagen concept moet de tweede tab Oefenset bewerken heten");
     await teacher.locator("#set-title").fill("Oefenset bijgewerkt");
     await teacher.locator("#save-draft").click();
     await teacher.locator("#my-sets-status").getByText("Concept opgeslagen.").waitFor();
+    assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset maken", "Na het opslaan van de bewerkte set moet de tweede tab weer Oefenset maken heten");
     const updateCall = await teacher.evaluate(() => window.__practiceUpdateArgs);
     assert.equal(updateCall.p_title, "Oefenset bijgewerkt", "Concepttitel moet via de update-RPC worden opgeslagen");
     assert.equal(updateCall.p_items.length, 1, "De bijgewerkte vraagselectie moet via de update-RPC worden opgeslagen");
     assert.match(await teacher.locator("#my-sets").innerText(), /Oefenset bijgewerkt/, "Bijgewerkt concept moet opnieuw in Mijn oefensets verschijnen");
     await teacher.setViewportSize({ width: 1440, height: 1000 });
     await teacher.locator("#tab-new-set").click();
+    assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset maken", "Bij het samenstellen van een nieuwe set moet de tweede tab Oefenset maken heten");
     await openFilter(typeFilter);
     await typeFilter.locator(".multi-filter-all input").check();
     await teacher.locator("#question-groups .qrow input").first().check();

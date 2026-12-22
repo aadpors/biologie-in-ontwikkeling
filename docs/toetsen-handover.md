@@ -231,3 +231,11 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De lijst toont naam, status (bij gedeelde sets ook de deelcode), aantal vragen en actie naast elkaar op desktop. Op smallere schermen stapelt de metadata op een tweede regel; op mobiel blijven naam/bewerkknop en status/aantal naast elkaar staan.
 - Een lege lijst bevat een knop om direct naar Nieuwe oefenset te gaan.
 - Browserregressietests controleren de standaardtab, tabwissel, automatisch terugkeren na opslaan, conceptbewerking, rij-indeling op desktop en mobiele weergave.
+
+
+## Dynamische naam tweede oefensettab — 22 december 2026
+
+- De tweede tab heet standaard **Oefenset maken**.
+- Zodra een opgeslagen concept wordt geopend met **Concept bewerken**, verandert de tabnaam in **Oefenset bewerken**.
+- Na opslaan of delen wordt de bewerkstatus gewist en heet de tab opnieuw **Oefenset maken**.
+- Browserregressietest en statische validatie controleren de drie toestanden.
