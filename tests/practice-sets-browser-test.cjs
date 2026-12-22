@@ -331,9 +331,9 @@ async function installMock(page) {
     assert.equal(await savedRow.locator(".practice-set-actions button").innerText(), "Concept bewerken", "De lijst moet de conceptbewerking aanbieden");
     const savedRowLayout = await savedRow.evaluate(el => {
       const selectors = [".practice-set-title", ".practice-set-status", ".practice-set-count", ".practice-set-actions"];
-      return selectors.map(selector => { const r = el.querySelector(selector).getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; });
+      return selectors.map(selector => { const r = el.querySelector(selector).getBoundingClientRect(); return {x:r.x,centerY:r.y+r.height/2,width:r.width,height:r.height}; });
     });
-    assert.ok(savedRowLayout.every(box => Math.abs(box.y - savedRowLayout[0].y) < 8), "Naam, status, aantal vragen en bewerkknop moeten op desktop naast elkaar staan");
+    assert.ok(savedRowLayout.every(box => Math.abs(box.centerY - savedRowLayout[0].centerY) < 3), "Naam, status, aantal vragen en bewerkknop moeten op desktop naast elkaar staan");
     await teacher.setViewportSize({ width: 390, height: 844 });
     await teacher.locator("#tab-my-sets").click();
     const mobileSetRow = teacher.locator("#my-sets .practice-set-row").first();
@@ -345,8 +345,8 @@ async function installMock(page) {
       const count=el.querySelector(".practice-set-count").getBoundingClientRect();
       return { title, actions, state, count };
     });
-    assert.equal(mobileRowLayout.title.y, mobileRowLayout.actions.y, "Mobiele lijst moet de bewerkknop naast de naam houden");
-    assert.equal(mobileRowLayout.state.y, mobileRowLayout.count.y, "Mobiele lijst moet status en aantal vragen naast elkaar houden");
+    assert.ok(Math.abs((mobileRowLayout.title.y+mobileRowLayout.title.height/2)-(mobileRowLayout.actions.y+mobileRowLayout.actions.height/2))<3, "Mobiele lijst moet de bewerkknop naast de naam houden");
+    assert.ok(Math.abs((mobileRowLayout.state.y+mobileRowLayout.state.height/2)-(mobileRowLayout.count.y+mobileRowLayout.count.height/2))<3, "Mobiele lijst moet status en aantal vragen naast elkaar houden");
     await teacher.setViewportSize({ width: 1440, height: 1000 });
     const storedFeedback = await teacher.evaluate(() => window.__practiceCreateArgs.p_items[0].feedback);
     assert.deepEqual(storedFeedback, { correctAnswerLetter: null, answerText: "" }, "Ongecontroleerde meerkeuze-antwoorden mogen niet als feedback worden gedeeld");
