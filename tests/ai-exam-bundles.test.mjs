@@ -151,6 +151,8 @@ test("the reviewed self-contained havo 2022 t3 question is complete without a se
   const bundle=JSON.parse(fs.readFileSync(path.join(outputDir,entry.bundlePath),"utf8"));
   assert.equal(bundle.context.standalone,true);
   assert.match(bundle.context.standaloneEvidence,/volledige stemtekst/i);
+  assert.equal(bundle.officialAssessment.closedAnswerItemCount,3);
+  assert.deepEqual(bundle.officialAssessment.closedAnswerScoreMap,[0,0,1,2]);
   assert.equal(bundle.officialAssessment.closedAnswerItemCount,3,
     "The source bundle must carry the count that defines closed-answer score-map positions");
   assert.deepEqual(bundle.officialAssessment.closedAnswerScoreMap,[0,0,1,2]);
