@@ -1,3 +1,14 @@
+# Examenverwerker 1.0.1 — migratie gegevenssynchronisatie
+
+## 1.0.1 — versie-onafhankelijke gegevensbranch
+
+- Hernoem de vaste Examenverwerker-gegevensbestemming naar `data/examenverwerker-sync`; de nieuwe branch is byte- en commitidentiek gestart vanaf de bestaande gegevensbranch.
+- Migreer bestaande lokale configuratie en het bijbehorende synchronisatiecheckpoint automatisch en behoud alle inhoudshashes, databasegegevens, bronbestanden en Windows Credential Manager-tokens.
+- Blokkeer synchronisatie naar `main` en behoud controle op de exacte toegestane gegevensbranch.
+- Werk alle actieve app-, frontend-, workflow-, publicatie-, datasetvalidatie- en documentatieverwijzingen bij.
+- Werk de beheerpagina bij zodat zij de actuele geslaagde portable build op de exacte `main`-head aanbiedt.
+- Geen examendata, lokale databases of AI-bronbundels inhoudelijk gewijzigd door deze codepatch.
+
 # Examenverwerker 1.0.0 — geïntegreerde stabiele release
 
 ## 1.0.0 — integratie vanaf main en geteste 0.21.30-code
