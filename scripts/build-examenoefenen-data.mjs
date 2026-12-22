@@ -641,6 +641,10 @@ for (const exam of sourceExams) {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
         assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
+        assert.ok(
+          !currentAssignment.additional_mappings || Array.isArray(currentAssignment.additional_mappings),
+          examId + ": aanvullende CvTE-koppelingen moeten een lijst zijn"
+        );
         const currentAdditionalMappings = (currentAssignment.additional_mappings || []).map((mapping, index) => {
           assert.ok(mapping && typeof mapping === "object", examId + ": ongeldige aanvullende CvTE-koppeling " + (index + 1));
           const term = currentFramework.endterms.find(entry => entry.code === mapping.endterm_code);
@@ -683,11 +687,9 @@ for (const exam of sourceExams) {
           source: currentFramework.source,
           reviewed: true
         };
-        assert.ok(
-          !currentAssignment.additional_mappings || Array.isArray(currentAssignment.additional_mappings),
-          examId + ": aanvullende CvTE-koppelingen moeten een lijst zijn"
-        );
       } else if (currentStatus === "no_direct_match") {
+        assert.deepEqual(currentAssignment.additional_mappings || [], [],
+          examId + ": no_direct_match mag geen aanvullende CvTE-koppelingen bevatten");
         const reason = String(currentAssignment.reason || "").trim();
         assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": CvTE no_direct_match mist een motivering");
         currentResult = {
