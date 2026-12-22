@@ -236,7 +236,6 @@
       reviewDate: localDate(),
       notes: "",
       decision: "pending",
-      correctionRequired: false,
       checks: Object.fromEntries(checks.map(function (item) { return [item.id, false]; }))
     };
   }
@@ -254,6 +253,8 @@
         const expectedFingerprint = state.manifest?.questions?.[id]?.sourceFingerprint || "";
         if (saved && typeof saved === "object" && saved.sourceFingerprint === expectedFingerprint) {
           value = Object.assign(value, saved);
+          if (value.decision === "changes_required") value.decision = "control_required";
+          delete value.correctionRequired;
           value.checks = Object.assign(blankDecision(id).checks, saved.checks || {});
         }
       } catch {
@@ -277,7 +278,7 @@
   function renderProgress() {
     const completed = state.candidates.filter(function (candidate) {
       const d = getDecision(candidate.id);
-      return candidate.alreadyApproved || d.decision === "approved" || d.decision === "changes_required";
+      return candidate.alreadyApproved || d.decision === "approved" || d.decision === "control_required";
     }).length;
     byId("progressBar").style.width = (completed / EXPECTED_REVIEW_COUNT * 100) + "%";
     byId("progressText").textContent = completed + " van " + EXPECTED_REVIEW_COUNT + " beoordeeld (lokaal opgeslagen)";
@@ -303,7 +304,7 @@
       status.className = "candidate-state";
       status.textContent = candidate.alreadyApproved ? "Op main: goedgekeurd" :
         decision.decision === "approved" ? "Lokaal: goedgekeurd" :
-        decision.decision === "changes_required" ? "Lokaal: correctie nodig" : "Nog niet beoordeeld";
+        decision.decision === "control_required" ? "Lokaal: controle nodig" : "Nog niet beoordeeld";
       button.append(title, sub, status);
       button.addEventListener("click", function () { selectCandidate(candidate.id); });
       list.append(button);
@@ -503,7 +504,6 @@
       const input = document.createElement("input");
       input.type = "checkbox";
       input.checked = Boolean(decision.checks[item.id]);
-      input.disabled = Boolean(decision.correctionRequired);
       input.addEventListener("change", function () {
         decision.checks[item.id] = input.checked;
         decision.decision = "pending";
@@ -516,8 +516,8 @@
       checklist.append(row);
     });
     wrap.append(checklist);
-    if (decision.correctionRequired) {
-      addText(wrap, "div", "Correctie vereist: deze kandidaat kan niet opnieuw worden goedgekeurd zolang de bronfingerprint gelijk blijft. Laat de bron herstellen en opnieuw publiceren.", "message warn");
+    if (decision.decision === "control_required") {
+      addText(wrap, "div", "Controlepunt vastgelegd. Dit betekent niet automatisch dat de bron fout is. Je kunt de controle aanpassen en later alsnog goedkeuren wanneer alle controles zijn bevestigd.", "message warn");
     }
 
     const fields = document.createElement("div");
@@ -551,7 +551,7 @@
     const notes = document.createElement("textarea");
     notes.maxLength = 3000;
     notes.value = decision.notes || "";
-    notes.placeholder = "Leg een ontbrekend fragment, afwijkende antwoordkey, foutieve rubricering of andere bevinding concreet vast.";
+    notes.placeholder = "Noteer wat nader gecontroleerd moet worden, waarom, en of de opmerking ook breder voor andere examenvragen of de bronverwerking geldt.";
     notes.addEventListener("input", function () { decision.notes = notes.value; saveDecision(id); updateApprovalGate(); });
     noteLabel.append(notes);
     wrap.append(noteLabel);
@@ -573,26 +573,25 @@
     const reject = document.createElement("button");
     reject.type = "button";
     reject.className = "reject";
-    reject.textContent = "Correctie nodig";
+    reject.textContent = "Controle nodig";
     reject.addEventListener("click", function () {
       if (!decision.reviewer.trim() || !decision.reviewDate || !decision.notes.trim()) {
         showMessage("Vul je naam, reviewdatum en een concrete correctienotitie in.", "bad");
         return;
       }
-      decision.decision = "changes_required";
-      decision.correctionRequired = true;
+      decision.decision = "control_required";
       saveDecision(id);
       renderCurrent();
-      showMessage("Correctie geregistreerd in de lokale review. De bronbundel blijft pending.", "warn");
+      showMessage("Controlepunt geregistreerd. Dit is geen vastgestelde fout; de bronbundel blijft pending.", "warn");
     });
     if (decision.decision === "approved") approve.classList.add("selected");
-    if (decision.decision === "changes_required") reject.classList.add("selected");
+    if (decision.decision === "control_required") reject.classList.add("selected");
     actions.append(approve, reject);
     wrap.append(actions);
 
     const note = document.createElement("p");
     note.className = "footer-note";
-    note.textContent = "Een goedkeuring wordt alleen in het exportbestand opgenomen als alle vijf controles zijn aangevinkt, de naam en datum zijn ingevuld en alle bronafbeeldingen SHA-256-geverifieerd zijn. Correcties blijven pending; de bron moet eerst worden hersteld en opnieuw opgebouwd.";
+    note.textContent = "Een controlepunt blijft pending en wordt nooit automatisch goedgekeurd. Je kunt het later aanpassen en alsnog goedkeuren, maar alleen als alle vijf controles zijn bevestigd en alle bronafbeeldingen SHA-256-geverifieerd zijn.";
     wrap.append(note);
     return wrap;
   }
@@ -603,7 +602,6 @@
     if (!decision.reviewer.trim()) return "Vul eerst je naam of initialen als menselijke reviewer in.";
     if (!decision.reviewDate) return "Vul de datum van je eigen broncontrole in.";
     if (!decision.notes.trim()) return "Leg kort vast wat je aan de vraag, context, antwoordmodel en rubricering hebt gecontroleerd.";
-    if (decision.correctionRequired === true) return "Er staat een correctieverzoek open. De bron moet eerst worden hersteld en met een nieuwe fingerprint worden gepubliceerd.";
     if (checks.some(function (item) { return !decision.checks[item.id]; })) return "Niet alle vijf inhoudelijke controles zijn bevestigd.";
     if ((bundle.images || []).some(function (asset) { return state.imageStatus.get(asset.url) !== true; })) return "Niet alle bronafbeeldingen zijn opgehaald en op SHA-256 gecontroleerd.";
     if (entry.sourceFingerprint !== bundle.sourceFingerprint) return "De bronfingerprint van het manifest en de bundel verschilt.";
