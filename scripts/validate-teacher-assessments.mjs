@@ -43,7 +43,7 @@ assert.ok(end>start,'Module-script ontbreekt');
 new Function(page.slice(start,end).replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";',''));
 console.log('BioScope oefensets: syntaxis, rollen, RLS, deelcode en feedback gecontroleerd; geen inlever- of cijferlogica.');
 
-assert.ok(page.includes('document.querySelectorAll(".multi-filter-dropdown[open]")') && s.includes('if(!details.contains(event.target))details.open=false'),'Dropdownfilters moeten sluiten bij klikken buiten de dropdown');
+assert.ok(page.includes('document.querySelectorAll(".multi-filter-dropdown[open]")') && page.includes('if(!details.contains(event.target))details.open=false'),'Dropdownfilters moeten sluiten bij klikken buiten de dropdown');
 assert.ok(page.includes('id="set-meta"') || page.includes('class="panel set-meta"'),'Naam en instructie moeten in een apart bovenste kader staan');
 assert.ok(page.includes('for="set-title"') && page.includes('for="set-instructions"') && page.indexOf('class="panel set-meta"')<page.indexOf('id="filter-level"'),'Naam en leerdoel moeten boven het filterkader staan');
 assert.ok(page.includes('id="clear-selection"') && page.indexOf('id="clear-selection"')<page.indexOf('id="set-builder-heading"'),'Wis selectie moet bij de teller van geselecteerde vragen staan');
