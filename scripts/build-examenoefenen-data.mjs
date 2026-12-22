@@ -761,6 +761,8 @@ for (const exam of sourceExams) {
           reviewed: true
         };
       } else if (futureAssignment.status === "no_direct_match") {
+        assert.deepEqual(futureAssignment.additional_mappings || [], [],
+          examId + ": no_direct_match mag geen aanvullende SLO-koppelingen bevatten");
         const reason = String(futureAssignment.reason || "").trim();
         assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": SLO no_direct_match mist een motivering");
         futureResult = {
