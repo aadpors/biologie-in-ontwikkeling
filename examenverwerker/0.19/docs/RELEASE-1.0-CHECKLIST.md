@@ -2,6 +2,13 @@
 
 Deze checklist voorkomt dat een geslaagde code-test wordt verward met een bewezen veilige gegevensmigratie. Examenverwerker 0.19.39 is als portable releasecandidate naar `main` gemerged en heeft een geslaagde Windows-start- en pakketcontrole. Dat is nadrukkelijk nog geen 1.0-vrijgave: de openstaande praktijktests voor gegevensherstel en synchronisatie blijven vereist.
 
+## Patchrelease 1.0.1 — gegevenssynchronisatie
+
+- De vaste synchronisatiebranch is `data/examenverwerker-sync`.
+- Oude lokale configuraties en remote checkpoints migreren met behoud van hashes, database en Windows Credential Manager-token.
+- De app-updater blijft uitsluitend programmabestanden vanaf `main` ophalen; synchronisatie naar `main` blijft geblokkeerd.
+- De beheerpagina biedt alleen een geslaagde `examenverwerker-1.0.1-portable`-build van de actuele `main`-commit aan.
+
 ## Gebouwd en in code getest
 
 - [x] Consistente SQLite-momentopname via de SQLite-back-up-API; het actieve databasebestand wordt nooit rechtstreeks geüpload.
