@@ -50,6 +50,33 @@ test("source description preserves direct and chunked PDF provenance without und
   assert.doesNotMatch(description,/undefined|null/);
 });
 
+test("source description presents external study references without reproducing their contents", () => {
+  const description=buildSourceDescription({
+    questionId:"vwo-2021-t2-q30",
+    exam:{level:"vwo",year:2021,period:2},
+    context:{title:"Voeding en PKU"},
+    question:{
+      number:30,
+      interactionType:"meerkeuze",
+      maxPoints:2,
+      options:[],
+      studyReferences:[{
+        kind:"external_reference",
+        title:"BiNaS (7e editie)",
+        locator:"Tabel 67H1",
+        usage:"Raadpleeg een eigen toegestaan exemplaar; de tabelinhoud is niet opgenomen."
+      }]
+    },
+    officialAssessment:{answerText:"Antwoord",correctAnswerLetters:["B"]},
+    images:[],
+    sources:[]
+  });
+  assert.match(description,/BiNaS \(7e editie\)/);
+  assert.match(description,/Tabel 67H1/);
+  assert.match(description,/eigen toegestaan exemplaar/);
+  assert.match(description,/inhoud niet meegeleverd/i);
+});
+
 test("source description identifies standalone questions and gives the actual source image order", () => {
   const description=buildSourceDescription({
     questionId:"havo-2022-t3-q08",
