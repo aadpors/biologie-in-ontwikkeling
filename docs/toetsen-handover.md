@@ -132,3 +132,17 @@ Werkbranch: `fix/context-reader-functional-layout-20261222`, gebaseerd op `featu
 - De browserproef controleert onder meer de volgorde en volledigheid van alle context- en vraagafbeeldingen, het ontbreken van tekst tussen afbeeldingen, de tussenruimte en de verhouding tussen de breedte van het leesvenster en de setbediening.
 
 **Status:** implementatie en tests staan op de genoemde werkbranch. De regressietests moeten nog door CI worden uitgevoerd; deze wijziging is nog niet samengevoegd naar de AI-werkbranch of `main` en is niet afzonderlijk gepubliceerd.
+
+## Integratie contextleesvenster afgerond — 22 december 2026
+
+Dit statusblok actualiseert de eerdere implementatie-/teststatus hierboven.
+
+- Implementatie en regressietests zijn via PR #121 samengevoegd in `feature/ai-exam-coach-20261221`.
+- Mergecommit: `1e126cfde60fe741b19131beb0b4506cf66c788d`.
+- De volledige GitHub Actions-run 51022147556 is geslaagd: websitevalidatie, oefensetbrowser, homepagebrowser, beheerbrowser en leerlingaccountbrowser.
+- De oefensetbrowserproef heeft de nieuwe leesvensterweergave en bestaande docent-/leerlingflow in Chromium doorlopen.
+- De algemene validator is bijgewerkt van de oude `.context-reader`-klasse naar de nieuwe `.reader-pane`-structuur. De volgende regressiechecks zijn toegevoegd: kolombreedte, afbeeldingvolgorde, tekstloze afbeeldingsstapel, 7 px tussenruimte en responsive gedrag op tablet/mobiel.
+- De CI-validatie liep via tijdelijke spiegel-PR #122 naar `main`, omdat de bestaande workflow de AI-werkbranch niet als pull-requestdoel bevat. De zes relevante bronbestanden en de examendataset waren SHA-identiek aan PR #121. Spiegel-PR #122 is daarna gesloten zonder merge.
+- De AI-werkbranch is niet naar `main` gemerged en er is niets naar productie gepubliceerd. Er zijn geen Supabase-wijzigingen gedaan.
+
+**Huidige status:** contextleesvenster geïmplementeerd, browsermatig getest en geïntegreerd in de AI-werkbranch. De aanpassing is nog niet live op de BioScope-productiewebsite.
