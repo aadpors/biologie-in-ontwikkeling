@@ -421,7 +421,10 @@ function fillSelect(select,values,firstLabel,selectedValue,labels){
 function updateConceptOptions(preferred){
  const theme=$("theme").value;
  const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"? !["classified","no_direct_match"].includes(q.classification.status):q.classification.theme===theme));
- const concepts=unique(subset.map(q=>q.classification.concept)).sort(sortNl);
+ const concepts=unique(subset.flatMap(q=>[
+  q.classification.concept,
+  ...(q.classification.programmes?.current?.mappings||[]).map(mapping=>mapping.concept_code)
+ ])).sort(sortNl);
  const select=$("concept");
  if(!concepts.length){
   select.innerHTML='<option value="">Geen conceptindeling beschikbaar</option>';
@@ -450,7 +453,8 @@ function matchesQuestion(q,filters){
   (!filters.year||String(q.year)===filters.year)&&
   (!filters.period||String(q.period)===filters.period)&&
   (!filters.questionType||q.interactionType===filters.questionType)&&
-  themeMatch&&(!filters.concept||classification.concept===filters.concept);
+  themeMatch&&(!filters.concept||classification.concept===filters.concept||
+   (classification.programmes?.current?.mappings||[]).some(mapping=>mapping.concept_code===filters.concept));
 }
 function applyFilters(){
  const filters={level:$("level").value,year:$("year").value,period:$("period").value,
@@ -463,7 +467,11 @@ function applyFilters(){
    if(!matchesQuestion(q,filters))return false;
    if(!filters.search||groupSearchMatch)return true;
    const c=q.classification||{};
-   const questionText=[q.number,q.id,c.theme,c.concept,c.end,q.closedAnswerForm].join(" ").toLocaleLowerCase("nl");
+   const programmeTerms=[
+    ...(c.programmes?.current?.mappings||[]).map(mapping=>[mapping.endterm_code,mapping.endterm,mapping.concept_code].join(" ")),
+    ...(c.programmes?.from2029?.mappings||[]).map(mapping=>[mapping.endterm_id,mapping.endterm_label,mapping.subdomain].join(" "))
+   ];
+   const questionText=[q.number,q.id,c.theme,c.concept,c.end,q.closedAnswerForm,...programmeTerms].join(" ").toLocaleLowerCase("nl");
    return questionText.includes(filters.search);
   });
   return matching.length?{...group,questions:matching}:null;
@@ -722,8 +730,14 @@ function renderQuestion(q,index){
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
+ const currentMappingTags=(c.programmes?.current?.mappings||[]).map((mapping,index)=>
+  '<span class="question-tag end" title="'+esc(mapping.rationale||"")+'">CvTE '+esc(mapping.endterm_code)+' · '+esc(mapping.concept_code)+(index>0?" (extra)":"")+'</span>'
+ ).join("");
+ const futureMappingTags=(c.programmes?.from2029?.mappings||[]).map((mapping,index)=>
+  '<span class="question-tag" title="'+esc(mapping.rationale||"")+'">SLO '+esc(mapping.endterm_id)+(index>0?" (extra)":"")+'</span>'
+ ).join("");
  const classificationTags=["classified","no_direct_match"].includes(c.status)
-  ?(c.theme?'<span class="question-tag">'+esc(c.theme)+'</span>':"")+(c.concept?'<span class="question-tag concept">'+esc(c.concept)+'</span>':"")+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")+(c.status==="no_direct_match"?'<span class="question-tag">Geen directe CvTE-koppeling</span>':"")
+  ?(c.theme?'<span class="question-tag">'+esc(c.theme)+'</span>':"")+(c.concept?'<span class="question-tag concept">'+esc(c.concept)+'</span>':"")+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")+currentMappingTags+futureMappingTags+(c.status==="no_direct_match"?'<span class="question-tag">Geen directe CvTE-koppeling</span>':"")
   :"";
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
   const scoreRule=q.scoreOverride?.award==="always"
