@@ -418,10 +418,36 @@ function fillSelect(select,values,firstLabel,selectedValue,labels){
  });
  if(values.includes(current))select.value=current;
 }
+function classificationMappings(classification){
+ const c=classification||{};
+ if(Array.isArray(c.mappings)&&c.mappings.length)return c.mappings.filter(mapping=>mapping&&typeof mapping==="object");
+ const themes=Array.isArray(c.themes)&&c.themes.length?c.themes:[c.theme].filter(Boolean);
+ const concepts=Array.isArray(c.concepts)&&c.concepts.length?c.concepts:[c.concept].filter(Boolean);
+ const ends=Array.isArray(c.ends)&&c.ends.length?c.ends:[c.end].filter(Boolean);
+ const count=Math.max(themes.length,concepts.length,ends.length,1);
+ return Array.from({length:count},(_,index)=>({
+  theme:themes[index]||themes[0]||null,
+  concept_code:concepts[index]||concepts[0]||null,
+  endterm:ends[index]||ends[0]||null
+ })).filter(mapping=>mapping.theme||mapping.concept_code||mapping.endterm);
+}
+function classificationValues(classification,key){
+ const mappings=classificationMappings(classification);
+ const values=mappings.map(mapping=>mapping[key]).filter(Boolean);
+ if(values.length)return unique(values);
+ const legacyKey=key==="concept_code"?"concept":key==="endterm"?"end":"theme";
+ return classification&&classification[legacyKey]?[classification[legacyKey]]:[];
+}
 function updateConceptOptions(preferred){
  const theme=$("theme").value;
- const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"? !["classified","no_direct_match"].includes(q.classification.status):q.classification.theme===theme));
- const concepts=unique(subset.map(q=>q.classification.concept)).sort(sortNl);
+ const subset=state.allQuestions.filter(q=>{
+  const c=q.classification||{};
+  return !theme||(theme==="__unclassified__"? !["classified","no_direct_match"].includes(c.status):classificationValues(c,"theme").includes(theme));
+ });
+ const concepts=unique(subset.flatMap(q=>{
+  const c=q.classification||{};
+  return classificationMappings(c).filter(mapping=>!theme||theme==="__unclassified__"||mapping.theme===theme).map(mapping=>mapping.concept_code).filter(Boolean);
+ })).sort(sortNl);
  const select=$("concept");
  if(!concepts.length){
   select.innerHTML='<option value="">Geen conceptindeling beschikbaar</option>';
@@ -445,12 +471,14 @@ function loadFilterState(){
 }
 function matchesQuestion(q,filters){
  const classification=q.classification||{};
- const themeMatch=!filters.theme||(filters.theme==="__unclassified__"? !["classified","no_direct_match"].includes(classification.status):classification.theme===filters.theme);
+ const mappings=classificationMappings(classification);
+ const themeMatch=!filters.theme||(filters.theme==="__unclassified__"? !["classified","no_direct_match"].includes(classification.status):mappings.some(mapping=>mapping.theme===filters.theme));
+ const conceptMatch=!filters.concept||mappings.some(mapping=>mapping.concept_code===filters.concept&&(!filters.theme||filters.theme==="__unclassified__"||mapping.theme===filters.theme));
  return (!filters.level||q.level===filters.level)&&
   (!filters.year||String(q.year)===filters.year)&&
   (!filters.period||String(q.period)===filters.period)&&
   (!filters.questionType||q.interactionType===filters.questionType)&&
-  themeMatch&&(!filters.concept||classification.concept===filters.concept);
+  themeMatch&&conceptMatch;
 }
 function applyFilters(){
  const filters={level:$("level").value,year:$("year").value,period:$("period").value,
@@ -463,7 +491,7 @@ function applyFilters(){
    if(!matchesQuestion(q,filters))return false;
    if(!filters.search||groupSearchMatch)return true;
    const c=q.classification||{};
-   const questionText=[q.number,q.id,c.theme,c.concept,c.end,q.closedAnswerForm].join(" ").toLocaleLowerCase("nl");
+   const questionText=[q.number,q.id,...classificationValues(c,"theme"),...classificationValues(c,"concept_code"),...classificationValues(c,"endterm"),q.closedAnswerForm].join(" ").toLocaleLowerCase("nl");
    return questionText.includes(filters.search);
   });
   return matching.length?{...group,questions:matching}:null;
@@ -722,8 +750,12 @@ function renderQuestion(q,index){
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
+ const mappings=classificationMappings(c);
  const classificationTags=["classified","no_direct_match"].includes(c.status)
-  ?(c.theme?'<span class="question-tag">'+esc(c.theme)+'</span>':"")+(c.concept?'<span class="question-tag concept">'+esc(c.concept)+'</span>':"")+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")+(c.status==="no_direct_match"?'<span class="question-tag">Geen directe CvTE-koppeling</span>':"")
+  ?unique(mappings.map(mapping=>mapping.theme).filter(Boolean)).map(value=>'<span class="question-tag">'+esc(value)+'</span>').join("")+
+   unique(mappings.map(mapping=>mapping.concept_code).filter(Boolean)).map(value=>'<span class="question-tag concept">'+esc(value)+'</span>').join("")+
+   unique(mappings.map(mapping=>mapping.endterm).filter(Boolean)).map(value=>'<span class="question-tag end">'+esc(value)+'</span>').join("")+
+   (c.status==="no_direct_match"?'<span class="question-tag">Geen directe CvTE-koppeling</span>':"")
   :"";
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
   const scoreRule=q.scoreOverride?.award==="always"
@@ -1218,7 +1250,7 @@ async function loadDataset(){
   if(assigned.length!==dataset.questions.length||new Set(assigned).size!==dataset.questions.length)throw new Error("Niet iedere vraag is precies één keer aan een contextgroep gekoppeld.");
   state.allQuestions=[...questionById.values()];
   state.allGroups=groups;
-  const themes=unique(state.allQuestions.map(q=>q.classification.theme)).sort(sortNl);
+  const themes=unique(state.allQuestions.flatMap(q=>classificationValues(q.classification,"theme"))).sort(sortNl);
   fillSelect($("theme"),themes,"Alle thema's",undefined,{"__unclassified__":"Nog niet thematisch ingedeeld"});
   updateConceptOptions("");
   loadFilterState();
