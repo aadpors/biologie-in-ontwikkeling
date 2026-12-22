@@ -86,7 +86,7 @@ function makeFixture() {
     questionId: approvedId,
     sourceFingerprint: approvedFingerprint,
     decision: "approved",
-    reviewer: "Docent biolog ie",
+    reviewer: "Docent biologie",
     reviewedAt: "2026-12-22",
     checks: Object.fromEntries(CHECKS.map(key => [key, true])),
     notes: "Opgave, context, correctievoorschrift en beide rubriceringen vergeleken."
@@ -143,7 +143,7 @@ test("applies only the explicit human approval and leaves a correction request p
   const fixture = makeFixture();
   const result = applyApprovalExport(fixture);
   assert.deepEqual(result.approvedQuestionIds, [fixture.approvedId]);
-  assert.equal(result.reviewRegister.questions[fixture.approvedId].reviewedBy, "Docent biolog ie");
+  assert.equal(result.reviewRegister.questions[fixture.approvedId].reviewedBy, "Docent biologie");
   assert.equal(result.reviewRegister.questions[fixture.approvedId].reviewedAt, "2026-12-22");
   assert.equal(result.reviewRegister.questions[fixture.approvedId].reviewNotes,
     fixture.exportPayload.decisions[0].notes);
