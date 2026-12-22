@@ -37,7 +37,7 @@ const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefen
 const sourceTotals = sourceDataset.totals || {};
 const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
 assert.ok(['1.0', '2.0'].includes(sourceDataset.schemaVersion), 'Onbekende schema-versie van de oefendatabase');
-assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen');
+assert.equal(sourceDataset.source.branch, 'data/examenverwerker-sync', 'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen');
 assert.match(sourceDataset.source.commit || '', /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
 assert.ok(Number.isInteger(sourceDataset.source.manifestFileCount) && sourceDataset.source.manifestFileCount > 0,
   'Het bronmanifest moet een positieve, gecontroleerde bestandsinventaris bevatten');
