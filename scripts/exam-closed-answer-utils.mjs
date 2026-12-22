@@ -36,40 +36,73 @@ export function resolveClosedAnswerItemCount({
   numberRange = null,
   numberRangeDetected = false,
   numberRangeSource = null,
+  answerRange = undefined,
   answerText = "",
   reviewedOverride = null
 } = {}) {
+  const question = questionId || "onbekende gesloten vraag";
+
+  let overrideCount = null;
   if (reviewedOverride !== null && reviewedOverride !== undefined) {
     if (!Number.isInteger(reviewedOverride) || reviewedOverride < 1 || reviewedOverride > 99) {
       throw new Error(
-        (questionId || "Gesloten vraag") +
-        ": de handmatig gecontroleerde hoeveelheid antwoordonderdelen is ongeldig."
+        question + ": de handmatig gecontroleerde hoeveelheid antwoordonderdelen is ongeldig."
       );
     }
-    return reviewedOverride;
+    overrideCount = reviewedOverride;
   }
 
-  // Newer question-analysis reviews preserve the explicit detected flag and
-  // range, but older stored evidence may not preserve the detector-source label.
-  // The validated boolean therefore acts as the durable provenance marker.
+  // Backward compatibility: older mainline callers passed answerRange for a
+  // reviewed explicit range. Keep accepting it, but never interpret 1-1 as
+  // evidence because older records may contain that as an automatic default.
+  let legacyRangeCount = null;
+  if (answerRange !== undefined && answerRange !== null && String(answerRange).trim()) {
+    const legacyRange = String(answerRange).trim().match(/^1\\s*[-–—]\\s*(\\d{1,2})$/u);
+    if (!legacyRange) {
+      throw new Error(question + ": ongeldig gecontroleerd bereik van gesloten vraagonderdelen (" + answerRange + ").");
+    }
+    const last = Number(legacyRange[1]);
+    if (!Number.isInteger(last) || last < 1 || last > 99) {
+      throw new Error(question + ": ongeldig eindnummer in het bereik van gesloten vraagonderdelen.");
+    }
+    if (last > 1) legacyRangeCount = last;
+  }
+
+  // New 1.0 records store a detector provenance flag; older records may only
+  // retain the source label. The default "standaard 1-1" is never trusted.
   const trustedRangeSource = numberRangeDetected === true ||
     ["PDF-tekst", "lokale OCR"].includes(String(numberRangeSource || ""));
+  let detectedRangeCount = null;
   if (trustedRangeSource) {
-    const range = String(numberRange || "").trim().match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/);
-    if (range) {
-      const first = Number(range[1]);
-      const last = Number(range[2]);
-      if (first === 1 && last >= first && last <= 99) {
-        return last - first + 1;
-      }
+    const detectedRange = String(numberRange ?? "").trim().match(/^(\\d{1,2})\\s*[-–—]\\s*(\\d{1,2})$/u);
+    if (!detectedRange) {
+      throw new Error(question + ": herkend nummerbereik is ongeldig (" + String(numberRange ?? "ontbreekt") + ").");
     }
+    const first = Number(detectedRange[1]);
+    const last = Number(detectedRange[2]);
+    if (first !== 1 || last < first || last > 99) {
+      throw new Error(question + ": herkend nummerbereik moet vanaf 1 lopen (" + numberRange + ").");
+    }
+    detectedRangeCount = last - first + 1;
   }
 
-  // The official CV may itself contain a complete numbered or labelled
-  // answer series. Count it only when every row is present and unambiguous.
-  const lines = String(answerText ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  if (legacyRangeCount !== null && detectedRangeCount !== null &&
+      legacyRangeCount !== detectedRangeCount) {
+    throw new Error(question + ": het oudere gecontroleerde bereik wijkt af van het expliciet herkende nummerbereik.");
+  }
+  const rangeCount = detectedRangeCount ?? legacyRangeCount;
+
+  if (overrideCount !== null && rangeCount !== null && overrideCount !== rangeCount) {
+    throw new Error(question + ": het gecontroleerde vraagbereik wijkt af van de bestaande onderdeeloverride.");
+  }
+  const explicitCount = overrideCount ?? rangeCount;
+  if (explicitCount !== null) return explicitCount;
+
+  // A complete, sequential answer series in the official CV can independently
+  // establish the number of items when older question-analysis evidence is absent.
+  const lines = String(answerText ?? "").split(/\\r?\\n/).map(line => line.trim()).filter(Boolean);
   const numbered = lines.map(line => {
-    const match = line.match(/^(\d{1,2})\s*(?:[.):]\s*|\s+)(.+?)\s*$/);
+    const match = line.match(/^(\\d{1,2})\\s*(?:[.):]\\s*|\\s+)(.+?)\\s*$/);
     return match ? Number(match[1]) : null;
   }).filter(Number.isInteger);
 
@@ -82,7 +115,7 @@ export function resolveClosedAnswerItemCount({
     if (isComplete) answerRowCount = unique.length;
   } else {
     const labelled = lines.filter(line => {
-      const match = line.match(/^([^:]{1,50}):\s*(.+?)\s*$/);
+      const match = line.match(/^([^:]{1,50}):\\s*(.+?)\\s*$/);
       return match && !/^(aanvulling|toelichting|opmerking|let op)$/i.test(match[1].trim());
     });
     if (labelled.length === lines.length && labelled.length > 0) {
@@ -94,17 +127,14 @@ export function resolveClosedAnswerItemCount({
     return answerRowCount;
   }
 
-  const question = questionId || "onbekende gesloten vraag";
   throw new Error(
-    question + ": aantal antwoordonderdelen is niet veilig te bepalen " +
-    "(vraagbereik=" + String(numberRange ?? "ontbreekt") +
+    question + ": geen expliciet vraagbereik of gecontroleerde override voor het aantal gesloten onderdelen " +
+    "(vraagbereik=" + String(numberRange ?? answerRange ?? "ontbreekt") +
     ", bereik-herkend=" + String(numberRangeDetected === true) +
     ", bron=" + String(numberRangeSource ?? "niet opgeslagen") +
-    ", herkende CV-antwoordeindregels=" + String(answerRowCount ?? "geen volledige reeks") + "). " +
-    "Controleer de bronselectie of leg een visueel gecontroleerd aantal vast."
+    ", herkende CV-antwoordeindregels=" + String(answerRowCount ?? "geen volledige reeks") + ")."
   );
 }
-
 
 function parseAnswerRows(answerText, itemCount) {
   const lines = String(answerText ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
