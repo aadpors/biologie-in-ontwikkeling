@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'supabase/migrations/20261215183155_teacher_practice_sets.sql'
+      - 'supabase/migrations/20261222190000_allow_published_practice_set_updates.sql'
       - 'tests/practice-sets-postgres-test.sql'
       - '.github/workflows/practice-sets-postgres.yml'
   workflow_dispatch:

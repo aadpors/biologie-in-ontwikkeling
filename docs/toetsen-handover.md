@@ -239,3 +239,13 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Zodra een opgeslagen concept wordt geopend met **Concept bewerken**, verandert de tabnaam in **Oefenset bewerken**.
 - Na opslaan of delen wordt de bewerkstatus gewist en heet de tab opnieuw **Oefenset maken**.
 - Browserregressietest en statische validatie controleren de drie toestanden.
+
+
+## Gedeelde oefensets openen en bestaande sets bewerken — 22 december 2026
+
+- De bestaande leerlinglink op `examenoefenen.html` blijft `toetsen.html`. Die route leidt bezoekers zonder actieve docentrol automatisch door naar `gedeelde-oefenset.html`. Zonder deelcode toont die pagina uitsluitend de code-invoer. Er staat geen docentlogin of docentbouwer op de leerlingroute.
+- Een gepubliceerde oefenset kan nu vanuit **Mijn oefensets** worden geopend met **Oefenset bewerken**. Concepten behouden de actie **Concept bewerken**.
+- Bij wijzigingen aan een gepubliceerde set wordt de bestaande set bijgewerkt; de status blijft **Gedeeld** en de 20-tekens deelcode blijft gelijk. De bestaande leerlinglink blijft dus werken met de actuele inhoud.
+- Het oude adres `toetsen.html` zonder code leidt bezoekers zonder actieve docentrol naar de code-invoer van de leerlingomgeving. Oude links met `toetsen.html?oefenen=...` worden doorgestuurd met behoud van de code. De interne docentnavigatie gebruikt expliciet `toetsen.html?docent=1`; een bestaande aangemelde docent kan ook een oude bladwijzer zonder parameter blijven gebruiken.
+- De databaseaanpassing staat als aanvullende migratie `20261222190000_allow_published_practice_set_updates.sql`. Deze vervangt uitsluitend de update-RPC; de controle op docentrol en eigenaarschap blijft gelden. Rechtstreekse schrijftoegang op tabellen wordt niet verleend.
+- Browser-, PostgreSQL- en Supabase-integratietests controleren de leerlingroute, het bewerken van een gedeelde set, het behoud van de deelcode en het ophalen van de bijgewerkte set.

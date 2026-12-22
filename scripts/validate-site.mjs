@@ -5,6 +5,7 @@ const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
+const sharedPracticePage = fs.readFileSync('gedeelde-oefenset.html', 'utf8');
 const adminPage = fs.readFileSync('beheer/index.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
 const examQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-mcq.json', 'utf8'));
@@ -535,7 +536,7 @@ assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.i
 assert.ok(!/<iframe\b/i.test(bioscopeHome + html), 'Startpagina en docentbibliotheek mogen niet met iframes worden ingebed');
 assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpagina mag geen iframe-hoogtekoppeling bevatten');
 assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
-const examQuestionsTab = '<a class="tab tab-link" href="./toetsen.html" data-tip="Stel oefensets samen met vragen uit de centrale examens en deel ze met leerlingen.">Examenvragen samenstellen</a>';
+const examQuestionsTab = '<a class="tab tab-link" href="./toetsen.html?docent=1" data-tip="Stel oefensets samen met vragen uit de centrale examens en deel ze met leerlingen.">Examenvragen samenstellen</a>';
 const teacherTabsStart = html.indexOf('<nav class="tabs" aria-label="Onderdelen van de docentomgeving">');
 const teacherTabsEnd = html.indexOf('</nav>', teacherTabsStart);
 const examQuestionsTabPosition = html.indexOf(examQuestionsTab, teacherTabsStart);
@@ -545,7 +546,7 @@ assert.ok(!html.includes('<h2>Oefensets samenstellen</h2>'), 'De losse oefenset-
 const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
 assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist bibliotheekondersteuning');
 
-const inlineScripts = [html, examPage, assessmentPage, adminPage]
+const inlineScripts = [html, examPage, assessmentPage, sharedPracticePage, adminPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
   .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', ''))
   .filter(source => source.trim());
@@ -557,7 +558,8 @@ for (const [index, source] of inlineScripts.entries()) {
 }
 
 assert.ok(assessmentPage.includes('create_teacher_practice_set') && assessmentPage.includes('publish_teacher_practice_set'), 'Docent moet formatieve oefensets via beveiligde RPCs kunnen opslaan en delen');
-assert.ok(assessmentPage.includes('get_public_teacher_practice_set') && assessmentPage.includes('Bekijk feedback'), 'Leerlingen moeten gedeelde oefensets kunnen ophalen en feedback kunnen bekijken');
+assert.ok(sharedPracticePage.includes('get_public_teacher_practice_set') && sharedPracticePage.includes('Bekijk feedback'), 'Leerlingen moeten gedeelde oefensets in de aparte leerlingomgeving kunnen ophalen en feedback kunnen bekijken');
+assert.ok(!assessmentPage.includes('get_public_teacher_practice_set') && !assessmentPage.includes('Bekijk feedback'), 'De docentbouwer mag geen gedeelde leerlingomgeving bevatten');
 assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Oefensetomgeving mag geen openbare docentregistratie toestaan');
 assert.ok(assessmentPage.includes('app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
 assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('user?.app_metadata?.role==="admin"'), 'Beheeromgeving moet de server-beheerde adminrol controleren');
@@ -570,8 +572,8 @@ const usageMigration = fs.readFileSync('supabase/migrations/20261215205158_site_
 assert.ok(usageMigration.includes('enable row level security') && usageMigration.includes('Permanent BioScope admins can read usage events'), 'Gebruiksregistratie moet RLS en admin-only inzage afdwingen');
 assert.ok(usageMigration.includes('grant usage on sequence public.site_usage_events_id_seq to anon, authenticated'), 'Anonieme en aangemelde bezoekers moeten alleen de identity-sequence kunnen gebruiken voor toegestane events');
 assert.ok(!/user_id|session_id|ip_address|device_id/i.test(usageMigration), 'Gebruiksregistratie mag geen bezoekersidentificatoren opslaan');
-assert.ok(assessmentPage.includes('Er wordt niets ingeleverd of becijferd'), 'Leerlingervaring moet duidelijk maken dat het formatief oefenen is');
-assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback/i.test(assessmentPage), 'Oefensetomgeving mag geen summatieve inzendings- of beoordelingslogica bevatten');
+assert.ok(sharedPracticePage.includes('Er wordt niets ingeleverd of becijferd'), 'Leerlingervaring moet duidelijk maken dat het formatief oefenen is');
+assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback/i.test(sharedPracticePage), 'Gedeelde leerlingomgeving mag geen summatieve inzendings- of beoordelingslogica bevatten');
 const practiceMigration = fs.readFileSync('supabase/migrations/20261215183155_teacher_practice_sets.sql', 'utf8');
 assert.ok(practiceMigration.includes("in ('admin','teacher')"), 'Migratie moet server-beheerde docent- en beheerdersrollen afdwingen');
 for (const table of ['teacher_practice_sets', 'teacher_practice_set_items']) {

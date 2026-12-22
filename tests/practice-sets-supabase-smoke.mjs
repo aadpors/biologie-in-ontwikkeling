@@ -121,18 +121,35 @@ const unauthenticatedRpc = await request("/rest/v1/rpc/get_public_teacher_practi
 assert(!unauthenticatedRpc.response.ok,
   "Share-code RPC unexpectedly allowed a request without an Auth session.");
 
-const postPublishEdit = await request("/rest/v1/rpc/update_teacher_practice_set", {
+const updatedPublished = await expectOk("/rest/v1/rpc/update_teacher_practice_set", {
   token: login.access_token,
   method: "POST",
   body: {
     p_practice_set_id: createdSet.id,
-    p_title: "Ongewenste wijziging",
-    p_instructions: "",
-    p_settings: {},
-    p_items: [{ question_id: "changed", question: {}, feedback: {} }]
+    p_title: "Supabase integratietest bijgewerkt",
+    p_instructions: "Nieuwe instructie",
+    p_settings: { shuffle: true },
+    p_items: [{ question_id: "smoke-q2", question: { number: 2 }, feedback: { answerText: "Nieuw antwoordmodel" } }]
   }
-});
-assert(!postPublishEdit.response.ok,
-  "Published practice set was unexpectedly editable.");
+}, "Update published practice set");
+assert(updatedPublished.status === "published",
+  "Update RPC must preserve the published status.");
 
-console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published share-code access, direct-table RLS, private-schema exposure and published-set immutability.");
+const updatedAnonymous = await expectOk("/auth/v1/signup", {
+  method: "POST",
+  body: { data: {} }
+}, "Anonymous Auth sign-in after update");
+assert(updatedAnonymous.access_token && updatedAnonymous.user?.is_anonymous === true,
+  "Auth did not create an anonymous user session after update.");
+
+const updatedStudentSet = await expectOk("/rest/v1/rpc/get_public_teacher_practice_set", {
+  token: updatedAnonymous.access_token,
+  method: "POST",
+  body: { p_access_code: published.access_code }
+}, "Student reads updated share-code RPC");
+assert(updatedStudentSet.title === "Supabase integratietest bijgewerkt" && updatedStudentSet.instructions === "Nieuwe instructie" && updatedStudentSet.items?.length === 1,
+  "The existing student share code did not return the updated published set.");
+assert(updatedStudentSet.items[0].question_id === "smoke-q2",
+  "Updated published question snapshot was not returned to the student.");
+
+console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published-set editing with stable share code, direct-table RLS and private-schema exposure.");
