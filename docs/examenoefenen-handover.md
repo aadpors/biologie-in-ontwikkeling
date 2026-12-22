@@ -9,7 +9,7 @@ De nieuwe examenoefenmodule en Examenverwerker 0.19.39 zijn naar `main` gemerged
 - BioScope-integratie: PR [#51](https://github.com/aadpors/biologie-in-ontwikkeling/pull/51), mergecommit `d2f141cf87c96f54c92418f6a38cc07624adb750`.
 - Examenverwerker 0.19.39: PR [#53](https://github.com/aadpors/biologie-in-ontwikkeling/pull/53), mergecommit `f51c8968e010c0b334a4b966bfb0f6dff2106b10`.
 - Actuele gepubliceerde dataset: commit `fd2ae188234e3fef6b437ce6591b1223630525de`.
-- Actuele Examenverwerker-synchronisatiebron: branch `bouw/examenverwerker-0.19-voorzichtig`, commit `832321a9e12184b28573b6a39058f01a03f0e460`.
+- Actuele Examenverwerker-synchronisatiebron: branch `data/examenverwerker-sync`, commit `af572c753057da60c3102a87dc7cceb444f14e02`.
 - Runtimebestand: `exam-data/bioscope-examenoefenen.json`.
 - Oude exports `exam-open.json` en `exam-mcq.json` zijn uit de actieve root gehaald en ongewijzigd bewaard in `archive/legacy-exam-exports/`. Ze zijn geen runtimebron.
 
@@ -47,7 +47,7 @@ De taxonomie bevat havo en vwo 2027. Voor een syllabusjaar zonder expliciete, ge
 Dit onderscheid is essentieel en moet zo blijven:
 
 - **Programmaupdates:** de Windows-starter en updater halen programmabestanden van `main`. Daarvoor is geen Git-installatie of GitHub-token nodig.
-- **Examen- en leerdatasynchronisatie:** de lokale app synchroniseert uitsluitend met `bouw/examenverwerker-0.19-voorzichtig`. Synchronisatie naar `main` is geblokkeerd.
+- **Examen- en leerdatasynchronisatie:** de lokale app synchroniseert uitsluitend met `data/examenverwerker-sync`. Synchronisatie naar `main` is geblokkeerd.
 - **Online publicatie:** GitHub Actions leest de synchronisatiebranch, bouwt en valideert de genormaliseerde examendataset en schrijft uitsluitend die dataset naar `main`.
 
 De syncbranch is dus een blijvende gegevensbron en mag niet als gewone ontwikkel-PR naar `main` worden gemerged. De app gebruikt een lokale SQLite-database als primaire opslag. Een tweede installatie haalt eerst de remote momentopname en bestanden op; upload blijft geblokkeerd totdat het herstel is gecontroleerd.
@@ -68,7 +68,7 @@ Eerste test op Windows:
 2. Laat de bestaande installatie en gegevensmap staan.
 3. Pak het pakket uit in een afzonderlijke, vaste map.
 4. Start `start.bat`; laat zo nodig Python 3.12 installeren.
-5. Stel in de app de GitHub-verbinding in met repository `aadpors/biologie-in-ontwikkeling`, branch `bouw/examenverwerker-0.19-voorzichtig` en een fine-grained token met Contents Read and write.
+5. Stel in de app de GitHub-verbinding in met repository `aadpors/biologie-in-ontwikkeling`, branch `data/examenverwerker-sync` en een fine-grained token met Contents Read and write.
 6. Kies **Verbinding testen en opslaan**. Wacht tot de remote database en bestanden zijn hersteld.
 7. Controleer examen- en documentaantallen voordat de nieuwe installatie de hoofdinstallatie wordt.
 
@@ -453,7 +453,7 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - De functionele basis is 0.21.30; de kernmodules voor analyse, fragmenten, contexten, correctievoorschriften, opslag en synchronisatie zijn byte-identiek aan de 0.21.30-releasebranch. Alleen versie-/release-informatie, Windows-start-/updaterbootstrap, tests en noodzakelijke integratiecompatibiliteit verschillen.
 - Alle PR-validaties zijn geslaagd: Examenverwerker Python/JS/VWO-diagnose, Windows-start- en portable build, websitevalidator, homepage, beheer, leerlingaccounts, examenoefenmodule, AI-reviewbrowser en full practice browser.
 - Portable artifact op de geteste geïntegreerde commit: `examenverwerker-1.0.0-portable`, ID `17569374085`, 453.406 bytes, SHA-256 `e25a76b76e16a153253e766ddea88aeb06b9fb10762a0389b826e5a668794b1b`. De main-build wordt apart gecontroleerd.
-- De code-updater staat op standaardbranch `main`. De examendata blijft naar de afzonderlijke branch `bouw/examenverwerker-0.19-voorzichtig` synchroniseren; die branch is niet gewijzigd door de merge.
+- De code-updater staat op standaardbranch `main`. De examendata blijft naar de afzonderlijke branch `data/examenverwerker-sync` synchroniseren; die branch is niet gewijzigd door de merge.
 - Afbakening AI-bronbundels: de inhoudelijke bronbundels/reviewlijsten worden door de gebruiker in een aparte chat beheerd en zijn in deze release niet handmatig aangepast. De bestaande workflow `.github/workflows/publish-examenoefenen.yml` bouwt bij een gewijzigde publicatiefingerprint ook AI-bundelreviewkandidaten en kan `ai-exam-bundles/` samen met dataset en snippets naar `main` publiceren. Main-workflowrun `51139236845` is gestart na de merge; controleer de uiteindelijke file changes/artifacts voordat een conclusie over bundelwijzigingen wordt getrokken.
 - Nog te controleren: voltooiing van de main-workflows, het definitieve main-portable artifact en de downloadresolutie op de beheerpagina. Er is nog geen afzonderlijke GitHub Release/tag gepubliceerd.
 
