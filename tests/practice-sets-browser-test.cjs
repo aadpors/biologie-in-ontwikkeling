@@ -129,7 +129,7 @@ async function installMock(page) {
     assert.ok(mobile.width <= mobile.viewport, "Mobiele layout heeft horizontale overflow");
     await student.screenshot({ path: "artifacts/practice-set-student-mobile.png", fullPage: true });
     await student.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
-    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./toetsen.html", "Leerlingomgeving moet naar de aparte invoer van gedeelde oefencodes verwijzen");
+    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./gedeelde-oefenset.html", "Leerlingomgeving moet rechtstreeks naar de aparte invoer van gedeelde oefencodes verwijzen");
 
     // Teacher composes, saves and publishes a set using the current exam dataset.
     const teacherContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
@@ -137,6 +137,14 @@ async function installMock(page) {
     const teacher = await teacherContext.newPage();
     teacher.on("pageerror", e => errors.push("teacher: " + e.message));
     await installMock(teacher);
+    // A teacher session must not divert a learner clicking the shared-set entry to the teacher builder.
+    await teacher.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
+    const sharedSetEntry = teacher.locator(".practice-set-entry");
+    assert.equal(await sharedSetEntry.getAttribute("href"), "./gedeelde-oefenset.html", "De leerlinglink mag niet via de docentbouwer lopen");
+    await sharedSetEntry.click();
+    await teacher.locator("#code-entry").waitFor({ state: "visible" });
+    assert.match(teacher.url(), /gedeelde-oefenset\\.html$/, "Ook met een actieve docentlogin moet de leerling op de gedeelde-oefensetpagina uitkomen");
+    assert.equal(await teacher.locator("#teacher-view, #teacher-email, #send-link").count(), 0, "Een leerlinglink mag nooit de docentomgeving tonen");
     await teacher.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
     await teacher.locator("#teacher-view").waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#tab-my-sets").getAttribute("aria-selected"), "true", "Mijn oefensets moet het standaardtabblad zijn");
