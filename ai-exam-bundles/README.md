@@ -35,3 +35,17 @@ De acht kandidaten voor de eerste modelbenchmark kunnen worden gecontroleerd met
 - De export is geen deployment en geen automatische vrijgave. De projectbeheerder verwerkt uitsluitend de door de docent zelf afgetekende approval-patch in `reviewed-question-ids.json`; daarna bouwt en publiceert de normale workflow de actuele bundels opnieuw.
 
 De reviewpagina kan worden gebruikt zonder account, token of API-sleutel. Er worden geen leerlinggegevens of leerlingantwoorden verwerkt. De acht bundels bevatten uitsluitend openbaar examenmateriaal en bijbehorende curriculumrubricering.
+
+
+### Veilige lokale verwerking van een reviewexport
+
+Na een echte menselijke bronreview:
+1. Download de JSON-export vanuit de reviewpagina. De export bevat een approval-patch uitsluitend voor expliciet goedgekeurde kandidaten.
+2. Plaats de export buiten de repository of geef het volledige bestandspad op.
+3. Voer vanuit de repository-root uit:
+
+   `node scripts/apply-ai-source-review.mjs <review-export.json>`
+
+Het importscript controleert datasetversie, broncommit, vraag-ID's, huidige pending-status, source fingerprint, bundel-SHA-256, bundelinhoud, reviewer, datum, alle vijf checklistwaarden en de aansluiting tussen reviewbeslissing en approval-patch. Bij een afwijking wordt niets geschreven. Correctieverzoeken worden niet als goedkeuring verwerkt.
+
+Bij succes wordt uitsluitend `ai-exam-bundles/reviewed-question-ids.json` atomair lokaal bijgewerkt. Het script voert geen commit, push, modelaanroep, Worker-deployment of Supabase-wijziging uit. Controleer daarna de diff en maak een afzonderlijke PR voor de menselijke reviewrecords. De normale publicatieworkflow bouwt vervolgens de fingerprint-gebonden bundels opnieuw; pas als manifest en bundel beide `approved` tonen, kan de evaluatie-Worker de bron gebruiken.
