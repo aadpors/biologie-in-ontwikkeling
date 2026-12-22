@@ -641,6 +641,30 @@ for (const exam of sourceExams) {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
         assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
+        const currentAdditionalMappings = (currentAssignment.additional_mappings || []).map((mapping, index) => {
+          assert.ok(mapping && typeof mapping === "object", examId + ": ongeldige aanvullende CvTE-koppeling " + (index + 1));
+          const term = currentFramework.endterms.find(entry => entry.code === mapping.endterm_code);
+          assert.ok(term, examId + ": vraag " + number + " heeft een onbekende aanvullende CvTE-eindterm");
+          assert.equal(term.concepts?.includes(mapping.concept_code), true,
+            examId + ": aanvullende CvTE-koppeling gebruikt een ongeldig subconcept");
+          assert.ok(String(mapping.rationale || "").trim().length >= 20,
+            examId + ": aanvullende CvTE-koppeling mist een inhoudelijke motivering");
+          assert.notEqual(mapping.endterm_code + "|" + mapping.concept_code,
+            currentTerm.code + "|" + currentAssignment.concept_code,
+            examId + ": primaire CvTE-koppeling staat dubbel als aanvullende koppeling");
+          return {
+            endterm_code: term.code,
+            endterm: term.label,
+            concept_code: mapping.concept_code,
+            rationale: mapping.rationale,
+            additional: true
+          };
+        });
+        assert.equal(
+          new Set(currentAdditionalMappings.map(mapping => mapping.endterm_code + "|" + mapping.concept_code)).size,
+          currentAdditionalMappings.length,
+          examId + ": dubbele aanvullende CvTE-koppeling"
+        );
         currentResult = {
           status: "mapped",
           framework_id: currentFramework.id,
@@ -649,9 +673,20 @@ for (const exam of sourceExams) {
           endterm: currentTerm.label,
           concept_code: currentAssignment.concept_code,
           rationale: currentAssignment.rationale,
+          mappings: [{
+            endterm_code: currentTerm.code,
+            endterm: currentTerm.label,
+            concept_code: currentAssignment.concept_code,
+            rationale: currentAssignment.rationale,
+            primary: true
+          }, ...currentAdditionalMappings],
           source: currentFramework.source,
           reviewed: true
         };
+        assert.ok(
+          !currentAssignment.additional_mappings || Array.isArray(currentAssignment.additional_mappings),
+          examId + ": aanvullende CvTE-koppelingen moeten een lijst zijn"
+        );
       } else if (currentStatus === "no_direct_match") {
         const reason = String(currentAssignment.reason || "").trim();
         assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": CvTE no_direct_match mist een motivering");
@@ -677,12 +712,46 @@ for (const exam of sourceExams) {
         assert.equal(futureAssignment.endterm_label, term.label);
         assert.equal(futureAssignment.subdomain_code, term.subdomain_code);
         assert.equal(futureAssignment.subdomain, term.subdomain);
+        assert.ok(
+          !futureAssignment.additional_mappings || Array.isArray(futureAssignment.additional_mappings),
+          examId + ": aanvullende SLO-koppelingen moeten een lijst zijn"
+        );
+        const futureAdditionalMappings = (futureAssignment.additional_mappings || []).map((mapping, index) => {
+          assert.ok(mapping && typeof mapping === "object", examId + ": ongeldige aanvullende SLO-koppeling " + (index + 1));
+          const additionalTerm = futureFramework.endterms.find(entry => entry.id === mapping.endterm_id);
+          assert.ok(additionalTerm, examId + ": vraag " + number + " heeft een onbekende aanvullende SLO-eindterm");
+          assert.ok(String(mapping.rationale || "").trim().length >= 20,
+            examId + ": aanvullende SLO-koppeling mist een inhoudelijke motivering");
+          assert.notEqual(mapping.endterm_id, term.id,
+            examId + ": primaire SLO-koppeling staat dubbel als aanvullende koppeling");
+          return {
+            endterm_id: additionalTerm.id,
+            endterm_label: additionalTerm.label,
+            subdomain_code: additionalTerm.subdomain_code,
+            subdomain: additionalTerm.subdomain,
+            rationale: mapping.rationale,
+            additional: true
+          };
+        });
+        assert.equal(
+          new Set(futureAdditionalMappings.map(mapping => mapping.endterm_id)).size,
+          futureAdditionalMappings.length,
+          examId + ": dubbele aanvullende SLO-koppeling"
+        );
         futureResult = {
           status: "mapped",
           endterm_id: term.id,
           endterm_label: term.label,
           subdomain_code: term.subdomain_code,
           subdomain: term.subdomain,
+          mappings: [{
+            endterm_id: term.id,
+            endterm_label: term.label,
+            subdomain_code: term.subdomain_code,
+            subdomain: term.subdomain,
+            rationale: futureAssignment.rationale,
+            primary: true
+          }, ...futureAdditionalMappings],
           framework_id: futureFramework.id,
           framework_label: futureFramework.label,
           source: futureFramework.source,
