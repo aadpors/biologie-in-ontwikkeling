@@ -55,10 +55,12 @@ function validateDecision(decision, questionId, expectedFingerprint) {
   }
   if (!isPlainObject(decision.checks) ||
       Object.keys(decision.checks).length !== REQUIRED_CHECKS.length ||
+      REQUIRED_CHECKS.some(key => typeof decision.checks[key] !== "boolean")) {
+    fail(questionId + ": de vijf inhoudelijke reviewchecks ontbreken of hebben een ongeldige waarde.");
+  }
+  if (decision.decision === "approved" &&
       REQUIRED_CHECKS.some(key => decision.checks[key] !== true)) {
-    if (decision.decision === "approved") {
-      fail(questionId + ": een goedkeuring vereist alle vijf inhoudelijke reviewchecks.");
-    }
+    fail(questionId + ": een goedkeuring vereist alle vijf inhoudelijke reviewchecks.");
   }
 }
 
