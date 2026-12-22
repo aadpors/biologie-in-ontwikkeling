@@ -44,20 +44,39 @@ for (const item of rubric.questions) {
   if (item.current.status === "no_direct_match") {
     assert.ok(String(item.current.reason || "").trim().length >= 20, key + ": CvTE no_direct_match zonder motivering");
   } else {
-    const currentTerm = frameworks.current.endterms.find(term => term.code === item.current.endterm_code);
-    assert.ok(currentTerm, key + ": onbekende CvTE-eindterm");
-    assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
-    assert.ok(currentTerm.concepts?.includes(item.current.concept_code), key + ": ongeldig CvTE-subconcept");
+    const currentMappings = Array.isArray(item.current.mappings)
+      ? item.current.mappings
+      : [item.current, ...(Array.isArray(item.current.additional_mappings) ? item.current.additional_mappings : [])];
+    assert.ok(currentMappings.length > 0, key + ": CvTE-mappinglijst is leeg");
+    assert.equal(currentMappings[0].endterm_code, item.current.endterm_code, key + ": primaire CvTE-eindterm wijkt af van de eerste mapping");
+    assert.equal(currentMappings[0].concept_code, item.current.concept_code, key + ": primair CvTE-concept wijkt af van de eerste mapping");
+    for (const [index, mapping] of currentMappings.entries()) {
+      const currentTerm = frameworks.current.endterms.find(term => term.code === mapping.endterm_code);
+      assert.ok(currentTerm, key + ": onbekende CvTE-eindterm in mapping " + (index + 1));
+      if (mapping.endterm_label) assert.equal(mapping.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
+      assert.ok(currentTerm.concepts?.includes(mapping.concept_code), key + ": ongeldig CvTE-subconcept in mapping " + (index + 1));
+      assert.ok(String(mapping.rationale || (index === 0 ? item.current.rationale : "")).trim().length >= 20,
+        key + ": inhoudelijke motivering ontbreekt voor CvTE-mapping " + (index + 1));
+    }
   }
 
   assert.equal(item.from2029?.framework_id, frameworks.from2029.id, key + ": verkeerde SLO-bron");
   assert.ok(String(item.from2029.rationale || "").trim().length >= 20, key + ": SLO-motivering ontbreekt");
   if (item.from2029.status === "mapped") {
-    const term = frameworks.from2029.endterms.find(candidate => candidate.id === item.from2029.endterm_id);
-    assert.ok(term, key + ": onbekende SLO-eindterm");
-    assert.equal(item.from2029.endterm_label, term.label, key + ": afwijkend SLO-label");
-    assert.equal(item.from2029.subdomain_code, term.subdomain_code, key + ": afwijkende SLO-subdomeincode");
-    assert.equal(item.from2029.subdomain, term.subdomain, key + ": afwijkend SLO-subdomein");
+    const futureMappings = Array.isArray(item.from2029.mappings)
+      ? item.from2029.mappings
+      : [item.from2029, ...(Array.isArray(item.from2029.additional_mappings) ? item.from2029.additional_mappings : [])];
+    assert.ok(futureMappings.length > 0, key + ": SLO-mappinglijst is leeg");
+    assert.equal(futureMappings[0].endterm_id, item.from2029.endterm_id, key + ": primaire SLO-eindterm wijkt af van de eerste mapping");
+    for (const [index, mapping] of futureMappings.entries()) {
+      const term = frameworks.from2029.endterms.find(candidate => candidate.id === mapping.endterm_id);
+      assert.ok(term, key + ": onbekende SLO-eindterm in mapping " + (index + 1));
+      if (mapping.endterm_label) assert.equal(mapping.endterm_label, term.label, key + ": afwijkend SLO-label");
+      if (mapping.subdomain_code) assert.equal(mapping.subdomain_code, term.subdomain_code, key + ": afwijkende SLO-subdomeincode");
+      if (mapping.subdomain) assert.equal(mapping.subdomain, term.subdomain, key + ": afwijkend SLO-subdomein");
+      assert.ok(String(mapping.rationale || (index === 0 ? item.from2029.rationale : "")).trim().length >= 20,
+        key + ": inhoudelijke motivering ontbreekt voor SLO-mapping " + (index + 1));
+    }
   } else {
     assert.equal(item.from2029.status, "no_direct_match", key + ": ongeldige SLO-status");
     assert.ok(String(item.from2029.reason || "").trim().length >= 20, key + ": no_direct_match zonder motivering");
@@ -74,6 +93,81 @@ for (const item of rubric.questions) {
   assert.equal(Number(evidence.question_analysis?.question_number), Number(item.question_number), key + ": vraaganalyse verwijst naar verkeerd vraagnummer");
 }
 
+
+const externalReferenceQuestions = [
+  { level: "havo", year: 2021, period: 1, number: 3 },
+  { level: "vwo", year: 2021, period: 1, number: 1 },
+  { level: "vwo", year: 2021, period: 2, number: 30 }
+];
+for (const expected of externalReferenceQuestions) {
+  const item = rubric.questions.find(question =>
+    question.level === expected.level &&
+    Number(question.year) === expected.year &&
+    Number(question.period) === expected.period &&
+    Number(question.question_number) === expected.number
+  );
+  assert.ok(item, "Externe naslagverwijzing mist bij " + JSON.stringify(expected));
+  assert.equal(item.study_references?.length, 1, "Externe naslagverwijzing moet expliciet zijn geregistreerd");
+  for (const reference of item.study_references) {
+    assert.equal(reference.kind, "external_reference");
+    assert.ok(String(reference.title || "").trim());
+    assert.ok(reference.locator == null || typeof reference.locator === "string");
+    assert.ok(String(reference.usage || "").trim().length >= 20);
+    assert.deepEqual(Object.keys(reference).sort(), ["kind", "locator", "title", "usage"],
+      "Een externe verwijzing bevat uitsluitend beperkte metadata, geen gekopieerde naslaginhoud");
+  }
+}
+
+const reviewedMultiMappingRecords = [
+  { label: "vwo-2021-t1-q03", level: "vwo", year: 2021, period: 1, number: 3, current: 2, from2029: 2 },
+  { label: "vwo-2021-t1-q20", level: "vwo", year: 2021, period: 1, number: 20, current: 2, from2029: 1 }
+];
+for (const expected of reviewedMultiMappingRecords) {
+  const item = rubric.questions.find(question =>
+    question.level === expected.level &&
+    Number(question.year) === expected.year &&
+    Number(question.period) === expected.period &&
+    Number(question.question_number) === expected.number
+  );
+  assert.ok(item, expected.label + ": aanvullende rubricering ontbreekt");
+  const currentMappings = Array.isArray(item.current.mappings)
+    ? item.current.mappings
+    : [item.current, ...(item.current.additional_mappings || [])];
+  const futureMappings = Array.isArray(item.from2029.mappings)
+    ? item.from2029.mappings
+    : [item.from2029, ...(item.from2029.additional_mappings || [])];
+  assert.equal(currentMappings.length, expected.current, expected.label + ": CvTE-aanvullende koppeling ontbreekt");
+  assert.equal(futureMappings.length, expected.from2029, expected.label + ": SLO-aanvullende koppeling ontbreekt");
+}
+
+// Curriculum rationales explain the mapping; they must never reproduce
+// answers, scoring criteria or supplement text from the official CV.
+const answerModelLeakPatterns = [
+  /het correctievoorschrift vraagt om/i,
+  /voorbeelden van een juist antwoord/i,
+  /uit het antwoord moet blijken/i,
+  /aanvulling\s*:/i,
+  /scorepunten?\b/i
+];
+for (const item of rubric.questions) {
+  const questionId = item.id || [
+    item.level, item.year, "t" + item.period, "q" + item.question_number
+  ].join("-");
+  for (const program of ["current", "from2029"]) {
+    const assignment = item[program];
+    if (!assignment) continue;
+    const mappings = Array.isArray(assignment.mappings)
+      ? assignment.mappings
+      : [assignment, ...(assignment.additional_mappings || [])];
+    for (const mapping of mappings) {
+      const rationale = String(mapping?.rationale || "");
+      assert.ok(
+        !answerModelLeakPatterns.some(pattern => pattern.test(rationale)),
+        questionId + " (" + program + "): curriculum rationale bevat tekst uit het officiële correctievoorschrift"
+      );
+    }
+  }
+}
 
 for (const listedExam of rubric.exams) {
   const exam = examsByKey.get(listedExam.exam_key);

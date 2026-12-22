@@ -12,6 +12,7 @@ import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { PUBLICATION_LOGIC_REVISION } from "./exam-publication-revision.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
+import { normalizeOfficialAnswerText } from "./exam-answer-text-utils.mjs";
 import { resolveClosedAnswerGrading, resolveClosedAnswerItemCount } from "./exam-closed-answer-utils.mjs";
 import { resolveExamSourceDocuments } from "./exam-source-document-utils.mjs";
 import { resolveContextGroupQuestionNumbers } from "./exam-context-group-utils.mjs";
@@ -25,7 +26,7 @@ if (!sourceRootArg || !sourceCommit) {
 const sourceRoot = path.resolve(sourceRootArg);
 const outputPath = path.resolve(outputArg || "exam-data/bioscope-examenoefenen.json");
 const repository = process.env.EXAM_DATA_REPOSITORY || "aadpors/biologie-in-ontwikkeling";
-const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "data/examenverwerker-sync";
+const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "bouw/examenverwerker-0.19-voorzichtig";
 const rubricPath = path.resolve("scripts/exam-rubricering.json");
 const programmeRubricPath = path.resolve("scripts/exam-programme-rubricering.json");
 const contextTitlesPath = path.resolve("scripts/exam-context-titles.json");
@@ -532,7 +533,7 @@ for (const exam of sourceExams) {
       return match && Number(match[1]) === number ? Number(match[2]) : null;
     }).filter(Number.isInteger).sort((a, b) => a - b);
 
-    const answerText = String(answer.answer_text ?? "");
+    const answerText = normalizeOfficialAnswerText(answer.answer_text ?? "");
     const correctAnswerLetters = resolveCorrectAnswerLetters(answerText, answer.answer_kind);
     const answerLetter = correctAnswerLetters[0] || null;
     const scoreOverride = getUnconditionalScoreOverride(answer.score_override ?? answer.erratum_score_override);
@@ -625,7 +626,25 @@ for (const exam of sourceExams) {
       metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
 
     let programmeClassification = null;
+    let studyReferences = [];
     if (programmeRubricItem) {
+      const rawStudyReferences = programmeRubricItem.study_references ?? [];
+      assert.ok(Array.isArray(rawStudyReferences), examId + ": externe naslagverwijzingen moeten een lijst zijn");
+      studyReferences = rawStudyReferences.map((reference, index) => {
+        assert.equal(reference?.kind, "external_reference", examId + ": onbekend type naslagverwijzing " + (index + 1));
+        const title = String(reference.title || "").trim();
+        const usage = String(reference.usage || "").trim();
+        const locator = reference.locator == null ? null : String(reference.locator).trim();
+        assert.ok(title.length >= 2 && title.length <= 160, examId + ": titel externe naslagbron ontbreekt of is te lang");
+        assert.ok(usage.length >= 20 && usage.length <= 500, examId + ": gebruiksinstructie externe naslagbron ontbreekt of is te lang");
+        assert.ok(locator === null || (locator.length >= 1 && locator.length <= 100), examId + ": locator externe naslagbron is ongeldig");
+        return {
+          kind: "external_reference",
+          title,
+          locator,
+          usage: normalizeOfficialAnswerText(usage)
+        };
+      });
       assert.equal(programmeRubricItem.exam_key, examKey, examId + ": programmarubricering verwijst naar een verkeerd examendossier");
       assert.equal(programmeRubricItem.level, metadata.level, examId + ": programmarubricering heeft een verkeerd examenniveau");
       assert.equal(Number(programmeRubricItem.year), Number(metadata.year), examId + ": programmarubricering heeft een verkeerd examenjaar");
@@ -640,7 +659,30 @@ for (const exam of sourceExams) {
       if (currentStatus === "mapped") {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
-        assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
+        const currentMappingInputs = Array.isArray(currentAssignment.mappings)
+          ? currentAssignment.mappings
+          : [currentAssignment, ...(Array.isArray(currentAssignment.additional_mappings) ? currentAssignment.additional_mappings : [])];
+        assert.ok(currentMappingInputs.length > 0, examId + ": CvTE-mappinglijst is leeg");
+        assert.equal(currentMappingInputs[0].endterm_code, currentAssignment.endterm_code,
+          examId + ": eerste CvTE-mapping moet de bestaande primaire eindterm behouden");
+        assert.equal(currentMappingInputs[0].concept_code, currentAssignment.concept_code,
+          examId + ": eerste CvTE-mapping moet het bestaande primaire concept behouden");
+        const currentMappings = currentMappingInputs.map((mapping, index) => {
+          const mappingTerm = currentFramework.endterms.find(term => term.code === mapping.endterm_code);
+          assert.ok(mappingTerm, examId + ": onbekende CvTE-eindterm in mapping " + (index + 1));
+          if (mapping.endterm_label) assert.equal(mapping.endterm_label, mappingTerm.label);
+          assert.ok(mappingTerm.concepts?.includes(mapping.concept_code),
+            examId + ": ongeldig CvTE-subconcept in mapping " + (index + 1));
+          const rationale = String(mapping.rationale || (index === 0 ? currentAssignment.rationale : "")).trim();
+          assert.ok(rationale.length >= 20, examId + ": CvTE-mapping " + (index + 1) + " mist een eigen inhoudelijke motivering");
+          return {
+            endterm_code: mappingTerm.code,
+            endterm: mappingTerm.label,
+            concept_code: mapping.concept_code,
+            theme: mappingTerm.suggestedTheme || null,
+            rationale: normalizeOfficialAnswerText(rationale)
+          };
+        });
         currentResult = {
           status: "mapped",
           framework_id: currentFramework.id,
@@ -648,7 +690,8 @@ for (const exam of sourceExams) {
           endterm_code: currentTerm.code,
           endterm: currentTerm.label,
           concept_code: currentAssignment.concept_code,
-          rationale: currentAssignment.rationale,
+          rationale: normalizeOfficialAnswerText(currentAssignment.rationale),
+          mappings: currentMappings,
           source: currentFramework.source,
           reviewed: true
         };
@@ -677,16 +720,39 @@ for (const exam of sourceExams) {
         assert.equal(futureAssignment.endterm_label, term.label);
         assert.equal(futureAssignment.subdomain_code, term.subdomain_code);
         assert.equal(futureAssignment.subdomain, term.subdomain);
+        const futureMappingInputs = Array.isArray(futureAssignment.mappings)
+          ? futureAssignment.mappings
+          : [futureAssignment, ...(Array.isArray(futureAssignment.additional_mappings) ? futureAssignment.additional_mappings : [])];
+        assert.ok(futureMappingInputs.length > 0, examId + ": SLO-mappinglijst is leeg");
+        assert.equal(futureMappingInputs[0].endterm_id, futureAssignment.endterm_id,
+          examId + ": eerste SLO-mapping moet de bestaande primaire eindterm behouden");
+        const futureMappings = futureMappingInputs.map((mapping, index) => {
+          const mappingTerm = futureFramework.endterms.find(entry => entry.id === mapping.endterm_id);
+          assert.ok(mappingTerm, examId + ": onbekende SLO-eindterm in mapping " + (index + 1));
+          if (mapping.endterm_label) assert.equal(mapping.endterm_label, mappingTerm.label);
+          if (mapping.subdomain_code) assert.equal(mapping.subdomain_code, mappingTerm.subdomain_code);
+          if (mapping.subdomain) assert.equal(mapping.subdomain, mappingTerm.subdomain);
+          const rationale = String(mapping.rationale || (index === 0 ? futureAssignment.rationale : "")).trim();
+          assert.ok(rationale.length >= 20, examId + ": SLO-mapping " + (index + 1) + " mist een eigen inhoudelijke motivering");
+          return {
+            endterm_id: mappingTerm.id,
+            endterm_label: mappingTerm.label,
+            subdomain_code: mappingTerm.subdomain_code,
+            subdomain: mappingTerm.subdomain,
+            rationale: normalizeOfficialAnswerText(rationale)
+          };
+        });
         futureResult = {
           status: "mapped",
           endterm_id: term.id,
           endterm_label: term.label,
           subdomain_code: term.subdomain_code,
           subdomain: term.subdomain,
+          mappings: futureMappings,
           framework_id: futureFramework.id,
           framework_label: futureFramework.label,
           source: futureFramework.source,
-          rationale: futureAssignment.rationale,
+          rationale: normalizeOfficialAnswerText(futureAssignment.rationale),
           reviewed: true
         };
       } else if (futureAssignment.status === "no_direct_match") {
@@ -725,6 +791,14 @@ for (const exam of sourceExams) {
     const questionId = examId + "-q" + pad(number);
     const contextGroupId = groupIdByQuestion.get(number);
     assert.ok(contextGroupId, examId + ": vraag " + number + " heeft geen contextgroep");
+
+    const currentMappings = programmeClassification?.current?.mappings || [];
+    const classificationThemes = [...new Set(currentMappings.map(mapping => mapping.theme).filter(Boolean))];
+    const classificationConcepts = [...new Set(currentMappings.map(mapping => mapping.concept_code).filter(Boolean))];
+    const classificationEnds = [...new Set(currentMappings.map(mapping => mapping.endterm).filter(Boolean))];
+    if (!classificationThemes.length && rubricItem?.theme) classificationThemes.push(rubricItem.theme);
+    if (!classificationConcepts.length && rubricItem?.concept) classificationConcepts.push(rubricItem.concept);
+    if (!classificationEnds.length && rubricItem?.end) classificationEnds.push(rubricItem.end);
 
     const question = {
       id: questionId,
@@ -767,13 +841,21 @@ for (const exam of sourceExams) {
         theme: rubricItem.theme || null,
         concept: rubricItem.concept || null,
         end: rubricItem.end || null,
+        themes: classificationThemes,
+        concepts: classificationConcepts,
+        ends: classificationEnds,
+        mappings: currentMappings,
         source: classificationSource,
-        ...(programmeClassification ? { programmes: programmeClassification } : {})
+        ...(programmeClassification ? { programmes: programmeClassification } : {}),
+        ...(studyReferences.length ? { studyReferences } : {})
       } : {
         status: "not_classified",
         theme: null,
         concept: null,
         end: null,
+        themes: [],
+        concepts: [],
+        ends: [],
         source: null
       },
       classificationConflict: analysis.question_type !== answer.answer_kind,

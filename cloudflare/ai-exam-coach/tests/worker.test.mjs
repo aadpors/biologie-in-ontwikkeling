@@ -50,6 +50,59 @@ test("source description preserves direct and chunked PDF provenance without und
   assert.doesNotMatch(description,/undefined|null/);
 });
 
+test("source description preserves multiple curriculum mappings and explains score-map positions", () => {
+  const description = buildSourceDescription({
+    questionId: "vwo-2021-t1-q01",
+    exam: { level: "vwo", year: 2021, period: 1 },
+    context: { title: "Testcontext" },
+    question: {
+      number: 1,
+      interactionType: "gesloten",
+      maxPoints: 2,
+      options: [],
+      classification: {
+        theme: "Transport",
+        concept: "Bloedsomloop",
+        end: "O1",
+        studyReferences: [{
+          kind: "external_reference",
+          title: "BiNaS (7e editie)",
+          locator: "Tabel 67H1",
+          usage: "Raadpleeg alleen de eigen rechtmatig beschikbare editie; BioScope neemt geen BiNaS-inhoud over."
+        }],
+        programmes: {
+        current: {
+          status: "mapped",
+          mappings: [
+            { endterm: "O1 · Stofwisseling van het organisme", concept_code: "Transport", rationale: "Een bloedstolsel verstoort het transport in het organisme." },
+            { endterm: "O2 · Zelfregulatie van het organisme", concept_code: "Regulatie", rationale: "De vraag raakt ook de regulatie van de hartfunctie." }
+          ]
+        },
+        from2029: {
+          status: "mapped",
+          mappings: [
+            { endterm_label: "ET11 · Transport", subdomain: "Cellen en meercellige organismen", rationale: "De vraag toetst transport en de gevolgen van een verstopping." }
+          ]
+        }
+        }
+      }
+    },
+    officialAssessment: {
+      answerText: "1. wel\\n2. niet\\n3. wel",
+      closedAnswerCorrectOptions: ["wel", "niet", "wel"],
+      closedAnswerScoreMap: [0, 0, 1, 2]
+    },
+    images: [],
+    sources: []
+  });
+  assert.match(description, /1\. O1 · Stofwisseling van het organisme — Transport/);
+  assert.match(description, /2\. O2 · Zelfregulatie van het organisme — Regulatie/);
+  assert.match(description, /ET11 · Transport/);
+  assert.match(description, /BiNaS \(7e editie\) — Tabel 67H1/);
+  assert.match(description, /BioScope neemt geen BiNaS-inhoud over/);
+  assert.match(description, /0 correct: 0 punten; 1 correct: 0 punten; 2 correct: 1 punt; 3 correct: 2 punten/);
+});
+
 test("source description identifies standalone questions and gives the actual source image order", () => {
   const description=buildSourceDescription({
     questionId:"havo-2022-t3-q08",

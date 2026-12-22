@@ -150,6 +150,9 @@ test("the reviewed self-contained havo 2022 t3 question is complete without a se
   const bundle=JSON.parse(fs.readFileSync(path.join(outputDir,entry.bundlePath),"utf8"));
   assert.equal(bundle.context.standalone,true);
   assert.match(bundle.context.standaloneEvidence,/volledige stemtekst/i);
+  assert.equal(bundle.officialAssessment.closedAnswerItemCount,3,
+    "The source bundle must infer the count from the three closed-answer components");
+  assert.deepEqual(bundle.officialAssessment.closedAnswerScoreMap,[0,0,1,2]);
   assert.deepEqual(bundle.images.map(image=>image.kind),["question","official_answer_model"]);
   // A second standalone question must not inherit the one reviewed exception.
   const secondQuestionImage=path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments","question-09.png");

@@ -155,11 +155,18 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
   const multipleChoiceKeyComplete = question.interactionType !== "meerkeuze" || (
     Array.isArray(question.correctAnswerLetters) && question.correctAnswerLetters.length > 0
   ) || Boolean(question.correctAnswerLetter);
+  const closedAnswerItemCount = question.closedAnswerItemCount == null
+    ? (Array.isArray(question.closedAnswerCorrectOptions) ? question.closedAnswerCorrectOptions.length : null)
+    : Number(question.closedAnswerItemCount);
   const closedAnswerKeyComplete = question.interactionType !== "gesloten" || (
     Array.isArray(question.closedAnswerCorrectOptions) &&
     question.closedAnswerCorrectOptions.length > 0 &&
     Array.isArray(question.closedAnswerScoreMap) &&
     question.closedAnswerScoreMap.length === question.closedAnswerCorrectOptions.length + 1 &&
+    (closedAnswerItemCount == null ||
+      (Number.isInteger(closedAnswerItemCount) &&
+       closedAnswerItemCount === question.closedAnswerCorrectOptions.length &&
+       question.closedAnswerScoreMap.length === closedAnswerItemCount + 1)) &&
     question.closedAnswerScoreMap.every(value => Number.isInteger(Number(value)) && Number(value) >= 0)
   );
   const answerSourceComplete = question.interactionType === "open" ? questionHasAnswerModel : true;
@@ -195,6 +202,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       answerText: question.answerText,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerItemCount,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
       scoreOverride: question.scoreOverride || null
@@ -267,6 +275,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       cvMaxPoints: question.cvMaxPoints ?? null,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerItemCount,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
       scoreOverride: question.scoreOverride || null
