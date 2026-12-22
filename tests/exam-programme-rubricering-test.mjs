@@ -140,6 +140,35 @@ for (const expected of reviewedMultiMappingRecords) {
   assert.equal(futureMappings.length, expected.from2029, expected.label + ": SLO-aanvullende koppeling ontbreekt");
 }
 
+// Curriculum rationales explain the mapping; they must never reproduce
+// answers, scoring criteria or supplement text from the official CV.
+const answerModelLeakPatterns = [
+  /het correctievoorschrift vraagt om/i,
+  /voorbeelden van een juist antwoord/i,
+  /uit het antwoord moet blijken/i,
+  /aanvulling\s*:/i,
+  /scorepunten?\b/i
+];
+for (const item of rubric.questions) {
+  const questionId = item.id || [
+    item.level, item.year, "t" + item.period, "q" + item.question_number
+  ].join("-");
+  for (const program of ["current", "from2029"]) {
+    const assignment = item[program];
+    if (!assignment) continue;
+    const mappings = Array.isArray(assignment.mappings)
+      ? assignment.mappings
+      : [assignment, ...(assignment.additional_mappings || [])];
+    for (const mapping of mappings) {
+      const rationale = String(mapping?.rationale || "");
+      assert.ok(
+        !answerModelLeakPatterns.some(pattern => pattern.test(rationale)),
+        questionId + " (" + program + "): curriculum rationale bevat tekst uit het officiële correctievoorschrift"
+      );
+    }
+  }
+}
+
 for (const listedExam of rubric.exams) {
   const exam = examsByKey.get(listedExam.exam_key);
   assert.ok(exam, listedExam.exam_key + ": opgenomen bronexamen ontbreekt");
