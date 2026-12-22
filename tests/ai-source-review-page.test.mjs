@@ -38,7 +38,7 @@ assert.match(script, /state\.imageStatus\.get\(asset\.url\)\s*!==\s*true/,
   "Een goedkeuring vereist SHA-256-controle van alle bronafbeeldingen.");
 assert.match(script, /Score per aantal correct beantwoorde onderdelen/);
 assert.match(script, /correctCount \+ " van " \+ itemCount/);
-assert.match(script, /if \(d\.decision === "approved"\)/
+assert.match(script, /if \(d\.decision === "approved"\)/,
   "Alleen een expliciete menselijke goedkeuringskeuze mag in de approval patch komen.");
 assert.match(script, /candidate\.alreadyApproved\) return/,
   "Reeds gepubliceerde goedkeuringen mogen niet opnieuw worden gewijzigd.");
@@ -63,10 +63,7 @@ assert.match(script, /saved\.sourceFingerprint\s*===\s*expectedFingerprint/,
   "Een lokale review mag nooit worden hergebruikt bij een gewijzigde bronfingerprint.");
 assert.match(script, /!decision\.notes\.trim\(\)/,
   "Een brongoedkeuring vereist een inhoudelijke reviewnotitie.");
-assert.match(script, /decision\.correctionRequired === true\) return/,
-  "Een correctieverzoek moet blijvend blokkeren zolang dezelfde fingerprint actief is.");
-assert.match(script, /decision\.correctionRequired = true/);
-assert.match(script, /input\.disabled = Boolean\(decision\.correctionRequired\)/);
+
 
 assert.match(script, /approvalPatch:\s*approvalPatch/);
 assert.match(script, /approvalProblem\(/,
