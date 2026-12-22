@@ -1,5 +1,51 @@
 # Handover — BioScope AI-examencoach
 
+## Actuele aanvulling — brede docentcontrole bronbundels (22 december 2026)
+
+**Deze aanvulling is leidend boven oudere statusbeschrijvingen verderop in dit document.**
+
+### Betekenis reviewstatus
+
+- De docent gebruikt **Controle nodig** voor een aandachtspunt dat nader bekeken moet worden. Het is geen definitief correctieverzoek.
+- De reviewpagina toont voortaan “Controle nodig”. Deze status blijft `pending`, maar vergrendelt de checklist niet. Na aanvullende controle kan dezelfde bronfingerprint alsnog expliciet worden goedgekeurd wanneer alle vijf checks aantoonbaar kloppen.
+- Oud lokaal opgeslagen reviewrecords met `correctionRequired: true` worden bij het laden gemigreerd naar de niet-blokkerende betekenis.
+- De interne exportsleutel `changes_required` is tijdelijk behouden voor compatibiliteit; gebruikers zien die Engelse/definitieve betekenis niet.
+- De eerdere export van 22 december is bewust niet geïmporteerd. De nieuwe tekstnormalisatie wijzigt bronfingerprints; na publicatie moeten de acht kandidaatbundels opnieuw gecontroleerd worden. Geen enkele bron is door de AI of beheerder namens de docent goedgekeurd.
+
+### Brede structurele bevindingen en wijzigingen in PR #142
+
+Pull request [#142 — Verwerk brede feedback op AI-bronreview en examenbundels](https://github.com/aadpors/biologie-in-ontwikkeling/pull/142), branch `fix/ai-review-control-and-bundle-text`, is in uitvoering en nog niet samengevoegd. De hoofdsite is hierdoor nog niet aangepast.
+
+1. **PDF-tekens/OCR:** in de 1.189 gepubliceerde examenvragen kwamen 878 exemplaren van het private-use-teken U+F02D voor, gebruikt als opsommingsteken. Ook enkele andere PDF-fonttekens kwamen voor. De AI-bundelbuilder normaliseert bekende tekens naar gewone Unicode-symbolen, waaronder U+F02D naar •. Normalisatie geldt uitsluitend voor de AI-bundeltekst; originele Examenverwerker-data en bron-PDF's blijven ongewijzigd. De normalisatieversie wordt in de source fingerprint opgenomen, zodat oude menselijke goedkeuringen niet stilzwijgend geldig blijven.
+
+2. **Gesloten scorekaarten:** de reviewpagina legt de scoremap nu per aantal juist beantwoorde onderdelen uit. Een scoremap `[0, 0, 1, 2]` bij drie onderdelen betekent: 0 van 3 → 0 punten; 1 van 3 → 0; 2 van 3 → 1; 3 van 3 → 2. Het zijn vier scoresituaties, geen vier antwoordonderdelen.
+
+3. **Meervoudige curriculumkoppelingen:** de publicatiecode ondersteunt voortaan een primaire én aanvullende, afzonderlijk gemotiveerde koppelingen naar het huidige CvTE-programma en het toekomstige SLO-programma. Iedere extra koppeling wordt op geldige eindterm/concept, motivering en duplicaten gecontroleerd. De primaire velden blijven voor compatibiliteit bestaan; de extra koppelingen worden doorzoekbaar en in de review zichtbaar. Er zijn nog geen algemene extra koppelingen automatisch toegevoegd: de bron moet ze per vraag inhoudelijk rechtvaardigen.
+
+4. **BiNaS:** twee metadata-verwijzingen zijn voorbereid: havo 2021-I vraag 3 (algemene verwijzing naar BiNaS 7e editie) en vwo 2021-II vraag 30 (BiNaS 7e editie, tabel 67H1). Alleen titel, optionele tabelverwijzing en gebruiksinstructie worden opgenomen. Er wordt geen BiNaS-tekst, tabel, afbeelding of PDF gekopieerd of publiek beschikbaar gemaakt. De AI krijgt expliciet de instructie om de niet-aangeleverde inhoud niet te reconstrueren of te citeren en zo nodig naar een eigen/rechtmatig beschikbaar exemplaar te verwijzen.
+
+5. **Aanvullingen op correctievoorschriften:** de brede inventarisatie vindt vijf vragen met een aanvulling in de gepubliceerde examens:
+   - havo 2022 tijdvak 1 vraag 39;
+   - havo 2026 tijdvak 1 vraag 16;
+   - vwo 2021 tijdvak 2 vraag 30;
+   - vwo 2022 tijdvak 2 vraag 22;
+   - vwo 2024 tijdvak 1 vraag 32.
+   
+   De oude renderer plaatste een groot deel van de eerste pagina van de officiële aanvulling. De nieuwe renderer zoekt in de PDF zelf de expliciete verwijzing naar het juiste vraagnummer, neemt de relevante opmerking en toelichting mee, snijdt administratieve brieftekst af en weigert terug te vallen op een volledige pagina als de vraagverwijzing niet betrouwbaar kan worden gevonden. De herkenning ondersteunt ook afwijkende formuleringen zoals “Op pagina 9 van het correctievoorschrift, bij vraag 22”. Er zijn afzonderlijke PDF-croptests toegevoegd.
+
+6. **Curriculuminhoud:** voor vwo 2021-I vraag 1 is de motivering expliciet gemaakt rond de route van linkerboezem via linkerkamer en aorta naar de hersenen. Voor vwo 2021-I vraag 3 is de huidige koppeling aangescherpt naar O1.6 Transport en de toekomstige koppeling naar ET11, passend bij het geleidingssysteem van het hart en de bloedsomloop.
+
+### Huidige vrijgavestatus
+
+- PR #142 staat open; eerst moeten alle betrokken GitHub Actions-workflows voor de laatste commit slagen. Geen merge op basis van alleen een groene deelworkflow.
+- Na merge moet de normale examenpublicatieworkflow de examendataset opnieuw bouwen en publiceren; daarna worden alle AI-bronbundels opnieuw opgebouwd met de normalisatie en bijgewerkte curriculummetadata.
+- De fingerprints van de acht bronreviewkandidaten veranderen. Ze blijven `pending` totdat de docent de nieuwe bundels opnieuw heeft bekeken en zelf een verse reviewexport aanlevert.
+- De modelbenchmark mag niet starten voordat alle acht nieuwe bronbundels expliciet door de docent zijn goedgekeurd en op `main` zijn gepubliceerd.
+- De leerling-AI blijft uitgeschakeld. De productie-Worker blijft uitgeschakeld/niet gedeployed; de evaluatie-Worker blijft niet gedeployed; de Supabase-productiemigratie is niet toegepast. PR #142 verandert deze vrijgavevoorwaarden niet.
+
+---
+
+
 Laatst bijgewerkt: 22 december 2026
 
 ## Doel en uitgangspunten
