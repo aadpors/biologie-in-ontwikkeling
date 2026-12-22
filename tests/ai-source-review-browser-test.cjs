@@ -29,6 +29,17 @@ const assert = require("node:assert/strict");
     assert.equal(candidates.length, 8);
     assert.ok(candidates.some(value => value.includes("havo-2021-t1-q01")));
 
+    const candidateButtons = page.locator("#candidateList .candidate");
+    for (let index = 0; index < 8; index++) {
+      await candidateButtons.nth(index).click();
+      await page.waitForFunction(() => {
+        const results = [...document.querySelectorAll("#main .image-check")];
+        return results.length > 0 && results.every(node => node.classList.contains("ok"));
+      }, null, { timeout: 60000 });
+      assert.ok(await page.locator("#main figure").count() >= 3,
+        "Iedere kandidaat moet context-, vraag- en officieel CV-beeld tonen.");
+    }
+
     const first = page.locator("#candidateList .candidate").nth(0);
     await first.click();
     await page.waitForFunction(() => {
