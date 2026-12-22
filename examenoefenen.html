@@ -730,10 +730,10 @@ function renderQuestion(q,index){
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
- const currentMappingTags=(c.programmes?.current?.mappings||[]).map((mapping,index)=>
+ const currentMappingTags=(c.programmes?.current?.mappings||[]).slice(1).map((mapping,index)=>
   '<span class="question-tag end" title="'+esc(mapping.rationale||"")+'">CvTE '+esc(mapping.endterm_code)+' · '+esc(mapping.concept_code)+(index>0?" (extra)":"")+'</span>'
  ).join("");
- const futureMappingTags=(c.programmes?.from2029?.mappings||[]).map((mapping,index)=>
+ const futureMappingTags=(c.programmes?.from2029?.mappings||[]).slice(1).map((mapping,index)=>
   '<span class="question-tag" title="'+esc(mapping.rationale||"")+'">SLO '+esc(mapping.endterm_id)+(index>0?" (extra)":"")+'</span>'
  ).join("");
  const classificationTags=["classified","no_direct_match"].includes(c.status)
