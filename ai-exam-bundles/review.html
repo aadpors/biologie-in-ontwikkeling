@@ -480,7 +480,15 @@
     if (a.correctAnswerLetters && a.correctAnswerLetters.length) addText(wrap, "p", "Officiële antwoordletter(s): " + a.correctAnswerLetters.join(", "));
     if (a.closedAnswerForm) addText(wrap, "p", "Gesloten antwoordvorm: " + a.closedAnswerForm);
     if (a.closedAnswerCorrectOptions) addText(wrap, "p", "Correcte opties gesloten vraag: " + a.closedAnswerCorrectOptions.join(", "));
-    if (a.closedAnswerScoreMap) addText(wrap, "p", "Officiële scorekaart: " + a.closedAnswerScoreMap.join(" / "));
+    if (Array.isArray(a.closedAnswerScoreMap)) {
+      const itemCount = Number(a.closedAnswerItemCount);
+      const scoreText = Number.isInteger(itemCount) && itemCount >= 1 && a.closedAnswerScoreMap.length === itemCount + 1
+        ? a.closedAnswerScoreMap.map(function (points, correct) {
+            return correct + " goed: " + points + (Number(points) === 1 ? " punt" : " punten");
+          }).join(" · ")
+        : a.closedAnswerScoreMap.join(" / ");
+      addText(wrap, "p", "Scoreverdeling (aantal goede onderdelen → punten): " + scoreText);
+    }
     return wrap;
   }
 
