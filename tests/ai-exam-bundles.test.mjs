@@ -51,7 +51,7 @@ test("question bundles include all matching context fragments, question and offi
       {id:"c2",order:2,questionNumbers:[4],imageUrl:url("exams/fixture/derived/contexts/context-2.png")},
       {id:"c3",order:3,questionNumbers:[1],imageUrl:url("exams/fixture/derived/contexts/context-other.png")}
     ]}],
-    questions:[{id:"havo-2026-t1-q04",examId:"havo-2026-t1",contextGroupId:"fixture-context",level:"havo",year:2026,period:1,number:4,interactionType:"open",answerKind:"open",maxPoints:1,options:[],classification:{theme:"Mens en milieu",rationale:"Pijlen \uF0E0 en tekens \uF044."},answerText:"Uit het antwoord moet blijken dat het bloed de slagaderwand uitrekt.\n\uF02D Een voorbeeld met \uF0B4 en \uF02B.",questionImages:[{url:url("exams/fixture/derived/opgaven_fragments/question-4.png")}]}]
+    questions:[{id:"havo-2026-t1-q04",examId:"havo-2026-t1",contextGroupId:"fixture-context",level:"havo",year:2026,period:1,number:4,interactionType:"open",answerKind:"open",maxPoints:1,options:[],classification:{theme:"Mens en milieu",rationale:"Pijlen \uF0E0 en tekens \uF044."},studyReferences:[{kind:"external_reference",title:"BiNaS (7e editie)",locator:"Tabel 67H1",usage:"Raadpleeg een eigen toegestaan exemplaar; de tabelinhoud is niet opgenomen."}],answerText:"Uit het antwoord moet blijken dat het bloed de slagaderwand uitrekt.\n\uF02D Een voorbeeld met \uF0B4 en \uF02B.",questionImages:[{url:url("exams/fixture/derived/opgaven_fragments/question-4.png")}]}]
   };
   const datasetPath=path.join(root,"dataset.json");
   const reviewPath=path.join(root,"review.json");
@@ -69,6 +69,8 @@ test("question bundles include all matching context fragments, question and offi
   assert.deepEqual(bundle.context.fragments.map(fragment=>fragment.id),["c1","c2"]);
   assert.equal(bundle.officialAssessment.answerText,normalizeExamText(dataset.questions[0].answerText));
   assert.equal(bundle.question.classification.rationale,normalizeExamText(dataset.questions[0].classification.rationale));
+  assert.deepEqual(bundle.question.studyReferences,dataset.questions[0].studyReferences,
+    "Non-content study references must be carried into the reviewed source bundle.");
   assert.doesNotMatch(JSON.stringify(bundle), /[\uE000-\uF8FF]/,
     "De samengestelde AI-bundel mag geen private-use-fontglyphs meer bevatten.");
   assert.equal(bundle.sources[0].url,null,"A chunked PDF must not expose a missing direct URL");
