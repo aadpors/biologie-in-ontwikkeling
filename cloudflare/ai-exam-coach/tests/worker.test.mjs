@@ -64,6 +64,12 @@ test("source description preserves multiple curriculum mappings and explains sco
         theme: "Transport",
         concept: "Bloedsomloop",
         end: "O1",
+        studyReferences: [{
+          kind: "external_reference",
+          title: "BiNaS (7e editie)",
+          locator: "Tabel 67H1",
+          usage: "Raadpleeg alleen de eigen rechtmatig beschikbare editie; BioScope neemt geen BiNaS-inhoud over."
+        }],
         programmes: {
         current: {
           status: "mapped",
@@ -92,6 +98,8 @@ test("source description preserves multiple curriculum mappings and explains sco
   assert.match(description, /1\. O1 · Stofwisseling van het organisme — Transport/);
   assert.match(description, /2\. O2 · Zelfregulatie van het organisme — Regulatie/);
   assert.match(description, /ET11 · Transport/);
+  assert.match(description, /BiNaS \(7e editie\) — Tabel 67H1/);
+  assert.match(description, /BioScope neemt geen BiNaS-inhoud over/);
   assert.match(description, /0 correct: 0 punten; 1 correct: 0 punten; 2 correct: 1 punt; 3 correct: 2 punten/);
 });
 
