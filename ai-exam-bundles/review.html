@@ -442,9 +442,27 @@
         addText(dl, "dt", pair[0]);
         addText(dl, "dd", pair[1]);
       });
+      if (Array.isArray(record.mappings) && record.mappings.length > 1) {
+        addText(dl, "dt", "Aanvullende koppelingen");
+        record.mappings.slice(1).forEach(function (mapping) {
+          addText(dl, "dd", [mapping.endterm_code || mapping.endterm_id, mapping.concept_code || mapping.subdomain, mapping.rationale].filter(Boolean).join(" — "));
+        });
+      }
       box.append(dl);
       grid.append(box);
     });
+    const references = Array.isArray(bundle.question.studyReferences) ? bundle.question.studyReferences : [];
+    if (references.length) {
+      const box = document.createElement("div");
+      box.className = "rubric";
+      addText(box, "h3", "Externe naslagverwijzingen");
+      references.forEach(function (reference) {
+        addText(box, "strong", [reference.title, reference.locator].filter(Boolean).join(" — "));
+        addText(box, "p", reference.usage || "");
+        addText(box, "p", "Alleen de verwijzing is opgenomen; de broninhoud zelf wordt niet gepubliceerd.", "small muted");
+      });
+      grid.append(box);
+    }
     return grid;
   }
 
