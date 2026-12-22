@@ -8,7 +8,8 @@
     "manifestPath": "examenverwerker/0.19/synced-data/sync-manifest.json",
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
-    "publishedFingerprint": "85fd27b492a1163be9ad968ccd8737092a7b99973224dedce6ce11ea6605880e",
+    "publicationLogicRevision": "2026-12-22.closed-answer-item-count-evidence-v4",
+    "publishedFingerprint": "d1a1cd6785c66f0677a95b57473e6496ef18c19051fd36ed0e5bdcd516ed455d",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
