@@ -13,6 +13,8 @@ const readStored = (key, fallback) => {
 const profiles = new Map(readStored("__bioscopeMockProfiles", []));
 const progress = new Map(readStored("__bioscopeMockProgress", []).map(([id, rows]) => [id, new Map(rows)]));
 const firstAttempts = new Map(readStored("__bioscopeMockFirstAttempts", []).map(([id, rows]) => [id, new Map(rows)]));
+const aiAssistedQuestions = new Set(readStored("__bioscopeMockAiAssistedQuestions", []));
+globalThis.__bioscopeMockAiAssistedQuestions = aiAssistedQuestions;
 globalThis.__bioscopeMockOffline = localStorage.getItem("__bioscopeMockOffline") === "true";
 globalThis.__bioscopeMockProgress = progress;
 globalThis.__bioscopeMockFirstAttempts = firstAttempts;
@@ -23,6 +25,7 @@ const persistMockState = () => {
   localStorage.setItem("__bioscopeMockProfiles", JSON.stringify([...profiles.entries()]));
   localStorage.setItem("__bioscopeMockProgress", JSON.stringify([...progress.entries()].map(([id, rows]) => [id, [...rows.entries()]])));
   localStorage.setItem("__bioscopeMockFirstAttempts", JSON.stringify([...firstAttempts.entries()].map(([id, rows]) => [id, [...rows.entries()]])));
+  localStorage.setItem("__bioscopeMockAiAssistedQuestions", JSON.stringify([...aiAssistedQuestions]));
   if (currentUser) localStorage.setItem("__bioscopeMockCurrentUserId", currentUser.id);
   else localStorage.removeItem("__bioscopeMockCurrentUserId");
 };
@@ -41,7 +44,11 @@ export function createClient() {
         authChangeCallback = callback;
         return { data: { subscription: { unsubscribe() {} } } };
       },
-      getSession: async () => result({ session: currentUser ? { user: currentUser } : null }),
+      getSession: async () => result({ session: currentUser ? {
+        user: currentUser,
+        access_token: "mock-access:" + currentUser.id,
+        refresh_token: "mock-refresh:" + currentUser.id
+      } : null }),
       getUser: async () => result({ user: currentUser }),
       setSession: async ({ access_token, refresh_token }) => {
         const userId = String(access_token || "").replace(/^mock-access:/, "");
@@ -65,8 +72,10 @@ export function createClient() {
     rpc: async (name) => {
       if (name !== "get_bioscope_learner_stats" || !currentUser) return { data: null, error: { message: "Invalid RPC" } };
       const mine = [...(firstAttempts.get(currentUser.id) || new Map()).values()];
-      const earned = mine.reduce((sum, row) => sum + Number(row.earned_points), 0);
-      const possible = mine.reduce((sum, row) => sum + Number(row.max_points), 0);
+      const independentMine = mine.filter(row => row.independent !== false);
+      const assistedCount = mine.length - independentMine.length;
+      const earned = independentMine.reduce((sum, row) => sum + Number(row.earned_points), 0);
+      const possible = independentMine.reduce((sum, row) => sum + Number(row.max_points), 0);
       const myProgress = [...(progress.get(currentUser.id) || new Map()).values()];
       const questionsMade = myProgress.filter(row => {
         const answer = row.answer || {};
@@ -76,17 +85,17 @@ export function createClient() {
         return false;
       }).length;
       const peers = [...firstAttempts.entries()]
-        .filter(([id, rows]) => id !== currentUser.id && profiles.has(id) && rows.size >= 10)
-        .map(([, rows]) => {
-          const values = [...rows.values()];
-          return values.reduce((sum, row) => sum + Number(row.earned_points), 0) /
-            values.reduce((sum, row) => sum + Number(row.max_points), 0) * 100;
-        });
+        .filter(([id, rows]) => id !== currentUser.id && profiles.has(id))
+        .map(([, rows]) => [...rows.values()].filter(row => row.independent !== false))
+        .filter(rows => rows.length >= 10)
+        .map(values => values.reduce((sum, row) => sum + Number(row.earned_points), 0) /
+          values.reduce((sum, row) => sum + Number(row.max_points), 0) * 100);
       const minePercentage = possible ? earned / possible * 100 : null;
       const below = minePercentage === null ? 0 : peers.filter(value => value < minePercentage).length;
       const equal = minePercentage === null ? 0 : peers.filter(value => value === minePercentage).length;
-      const percentile = mine.length >= 10 && peers.length >= 10 ? Math.round((below + equal * 0.5) / peers.length * 1000) / 10 : null;
+      const percentile = independentMine.length >= 10 && peers.length >= 10 ? Math.round((below + equal * 0.5) / peers.length * 1000) / 10 : null;
       return result([{ questions_made: questionsMade, scored_questions: mine.length,
+        independent_questions: independentMine.length, assisted_questions: assistedCount,
         earned_points: earned, possible_points: possible, score_percentage: minePercentage,
         percentile, comparison_count: peers.length }]);
     },
@@ -132,7 +141,8 @@ export function createClient() {
           if (globalThis.__bioscopeMockOffline) return Promise.resolve({ data: null, error: { message: "Network unavailable" } });
           const rows = firstAttempts.get(row.user_id) || new Map();
           if (rows.has(row.question_id)) return Promise.resolve({ data: null, error: { code: "23505", message: "Duplicate first attempt" } });
-          rows.set(row.question_id, row);
+          const savedRow = { ...row, independent: !aiAssistedQuestions.has(row.question_id) };
+          rows.set(row.question_id, savedRow);
           firstAttempts.set(row.user_id, rows);
           persistMockState();
           return Promise.resolve(result(null));
@@ -171,6 +181,78 @@ export function createClient() {
       status: 200, contentType: "application/javascript",
       headers: { "Access-Control-Allow-Origin": "*" }, body: mockModule
     }));
+    await page.route("http://127.0.0.1:8000/assets/bioscope-ai-coach-config.js", route => route.fulfill({
+      status: 200,
+      contentType: "application/javascript",
+      body: 'window.BIOSCOPE_AI_COACH_CONFIG = Object.freeze({ enabled: true, endpoint: "https://ai-test.example" });'
+    }));
+    await page.route("http://127.0.0.1:8000/ai-exam-bundles/manifest.json", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        schemaVersion: 1,
+        questions: {
+          "havo-2021-t1-q01": { complete: true, available: true, approved: true, reviewStatus: "approved" },
+          "havo-2021-t1-q03": { complete: true, available: true, approved: true, reviewStatus: "approved" },
+          "havo-2021-t1-q05": { complete: true, available: false, approved: false, reviewStatus: "pending" },
+          "havo-2021-t1-q06": { complete: false, available: true, approved: true, reviewStatus: "approved" }
+        }
+      })
+    }));
+    const aiRequests = [];
+    let nextAiResponseHold = null;
+    function holdNextAiResponse() {
+      let markStarted, releaseResponse, markFinished;
+      const started = new Promise(resolve => { markStarted = resolve; });
+      const released = new Promise(resolve => { releaseResponse = resolve; });
+      const finished = new Promise(resolve => { markFinished = resolve; });
+      nextAiResponseHold = { markStarted, released, markFinished };
+      return { started, release: releaseResponse, finished };
+    }
+    await page.route("https://ai-test.example/v1/assist", async route => {
+      if (route.request().method() === "OPTIONS") {
+        await route.fulfill({
+          status: 204,
+          headers: {
+            "Access-Control-Allow-Origin": "http://127.0.0.1:8000",
+            "Access-Control-Allow-Methods": "POST, OPTIONS",
+            "Access-Control-Allow-Headers": "authorization, content-type"
+          }
+        });
+        return;
+      }
+      const body = route.request().postDataJSON();
+      aiRequests.push({
+        body,
+        authorization: route.request().headers().authorization || ""
+      });
+      await page.evaluate(questionId => {
+        globalThis.__bioscopeMockAiAssistedQuestions.add(questionId);
+        localStorage.setItem("__bioscopeMockAiAssistedQuestions",
+          JSON.stringify([...globalThis.__bioscopeMockAiAssistedQuestions]));
+      }, body.questionId);
+      const responseHold = nextAiResponseHold;
+      nextAiResponseHold = null;
+      if (responseHold) {
+        responseHold.markStarted();
+        await responseHold.released;
+      }
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: {
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8000",
+          "Cache-Control": "no-store"
+        },
+        body: JSON.stringify({
+          status: "ok",
+          answer: "Kijk eerst welke gegevens bij de vraag horen.",
+          assistanceRecorded: true,
+          affectsIndependentFirstAttempt: true
+        })
+      });
+      responseHold?.markFinished();
+    });
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "networkidle" });
 
     await page.locator("#questionType").selectOption("open");
@@ -205,6 +287,145 @@ export function createClient() {
     assert.equal(Number(firstAttemptSnapshot.earned_points), Number(chosenFirstScore), "A scored guest answer must become the learner's immutable first attempt when a profile is created");
     assert.ok((await page.locator("#learnerStatPoints").innerText()).includes(" / "), "The learner dashboard must show awarded and possible points");
     assert.equal(await page.locator("#learnerStatPercentile").innerText(), "—", "A percentile must remain hidden before the minimum comparison cohort exists");
+
+    // Exercise the AI helper only in this browser test. The production flag remains disabled.
+    const previousFilters = await page.evaluate(() =>
+      ["level", "year", "period", "questionType"].map(id => [id, document.getElementById(id).value])
+    );
+    await page.locator("#level").selectOption("havo");
+    await page.locator("#year").selectOption("2021");
+    await page.locator("#period").selectOption("1");
+    await page.locator("#questionType").selectOption("meerkeuze");
+    const mcqCard = page.locator('#contextStage .question-item[data-type="meerkeuze"]').first();
+    await mcqCard.waitFor({ state: "visible" });
+    const aiQuestionId = await mcqCard.getAttribute("data-question-id");
+    assert.ok(aiQuestionId && /^havo-2021-t1-q[0-9]+$/.test(aiQuestionId),
+      "The AI browser test must select a known havo multiple-choice exam question");
+    const aiTrigger = mcqCard.locator("[data-ai-open]");
+    await aiTrigger.waitFor({ state: "visible" });
+    assert.equal(await mcqCard.locator('[data-ai-help-type="formulate"]').count(), 0,
+      "Formulation must be available only for open questions.");
+    assert.equal(await mcqCard.locator('[data-ai-help-type="review"]').count(), 0,
+      "Review must be available only for open questions.");
+    const pendingSourceCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q05"]');
+    await pendingSourceCard.waitFor({ state: "visible" });
+    assert.equal(await pendingSourceCard.locator("[data-ai-open]").count(), 0,
+      "A question with a pending or unpublished source bundle must not show the AI helper.");
+    await aiTrigger.click();
+    assert.equal(await mcqCard.locator("[data-ai-disclaimer]").isVisible(), true,
+      "The privacy warning must be shown before first AI use");
+    const privacyDisclosure = await mcqCard.locator("[data-ai-disclaimer]").innerText();
+    assert.match(privacyDisclosure, /contextfragmenten en afbeeldingen/i,
+      "The privacy warning must disclose that context text and images are sent to the AI service.");
+    assert.match(privacyDisclosure, /correctievoorschrift en een eventuele aanvulling/i,
+      "The privacy warning must disclose that official assessment material may be sent.");
+    assert.match(privacyDisclosure, /eerdere gesprekscontext/i,
+      "The privacy warning must disclose that prior question-specific messages are included in follow-up requests.");
+    assert.match(privacyDisclosure, /wordt niet in je leerlingprofiel opgeslagen/i,
+      "The privacy warning must distinguish in-memory conversation from learner-profile storage.");
+    assert.match(privacyDisclosure, /wordt wel vastgelegd dat je voor deze vraag AI-hulp hebt gebruikt/i,
+      "The privacy warning must disclose minimal AI-use tracking for first-attempt independence.");
+    assert.equal(await mcqCard.locator("[data-ai-accept]").isDisabled(), true,
+      "Consent must require an explicit checkbox action");
+    await mcqCard.locator("[data-ai-consent]").check();
+    await mcqCard.locator("[data-ai-accept]").click();
+    assert.equal(await mcqCard.locator("[data-ai-workspace]").isVisible(), true,
+      "Accepting the privacy warning must unlock the question-specific AI controls");
+    await mcqCard.locator('[data-ai-help-type="hint"]').click();
+    await mcqCard.locator("[data-ai-answer]").waitFor({ state: "visible" });
+    assert.equal(aiRequests.length, 1, "Selecting a help type must send exactly one request");
+    assert.equal(aiRequests[0].body.questionId, aiQuestionId);
+    assert.equal(aiRequests[0].body.helpType, "hint");
+    assert.equal(aiRequests[0].body.answer, null,
+      "Hints must not send a stored or model answer to the AI service");
+    assert.equal(aiRequests[0].authorization, "Bearer mock-access:learner-1",
+      "The AI endpoint must receive the current authenticated learner access token");
+    assert.equal(await mcqCard.locator("[data-ai-answer]").innerText(),
+      "Kijk eerst welke gegevens bij de vraag horen.\n\nLet op: deze AI-hulp is gegeven vóór je eerste beoordeelde poging. De latere score blijft zichtbaar, maar telt niet mee als zelfstandig behaalde punten voor je prestatie-index.");
+
+    // Formulation is restricted to open questions and requires the learner's own draft.
+    await page.locator("#questionType").selectOption("open");
+    const openQuestionCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q01"]');
+    await openQuestionCard.waitFor({ state: "visible" });
+    const incompleteOpenSourceCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q06"]');
+    await incompleteOpenSourceCard.waitFor({ state: "visible" });
+    assert.equal(await incompleteOpenSourceCard.locator("[data-ai-open]").count(), 0,
+      "An incomplete open-question bundle must not show the AI helper even if the manifest incorrectly marks it approved.");
+    await openQuestionCard.locator("[data-ai-open]").click();
+    assert.equal(await openQuestionCard.locator("[data-ai-workspace]").isVisible(), true,
+      "Opening the AI helper for an approved open question must reveal its controls.");
+    assert.equal(await openQuestionCard.locator('[data-ai-help-type="formulate"]').count(), 1);
+    assert.equal(await openQuestionCard.locator('[data-ai-help-type="review"]').count(), 1);
+    const requestsBeforeEmptyFormulation = aiRequests.length;
+    // q01 was also used above for the guest-to-profile answer-transfer test.
+    // Clear that pre-existing draft so this assertion really tests empty-input validation.
+    await openQuestionCard.locator("[data-response]").fill("");
+    assert.equal(await openQuestionCard.locator("[data-response]").inputValue(), "",
+      "The formulation validation test must start without an existing learner draft.");
+    await openQuestionCard.locator('[data-ai-help-type="formulate"]').click();
+    await page.waitForFunction(() => /Schrijf eerst zelf een eerste antwoord/i.test(
+      document.querySelector('#contextStage [data-question-id="havo-2021-t1-q01"] [data-ai-status]')?.innerText || ""
+    ));
+    assert.equal(aiRequests.length, requestsBeforeEmptyFormulation,
+      "An empty formulation request must be blocked before any network request.");
+    await openQuestionCard.locator("[data-response]").fill("Ik denk dat het proces leidt tot meer energie voor de cellen.");
+    await openQuestionCard.locator('[data-ai-help-type="formulate"]').click();
+    await openQuestionCard.locator("[data-ai-answer]").waitFor({ state: "visible" });
+    assert.equal(aiRequests.at(-1).body.helpType, "formulate");
+    assert.equal(aiRequests.at(-1).body.answer.response, "Ik denk dat het proces leidt tot meer energie voor de cellen.");
+
+    await page.locator("#questionType").selectOption("meerkeuze");
+    await mcqCard.waitFor({ state: "visible" });
+
+    const attemptsBeforeAiAssistedScore = await page.evaluate(() => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()]
+        .find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id)?.size || 0;
+    });
+    assert.equal(attemptsBeforeAiAssistedScore, 1,
+      "AI help before checking must not create an early first-attempt score");
+    await mcqCard.locator("[data-choice-radio]").first().check();
+    await mcqCard.locator("[data-check-answer]").click();
+    await page.waitForFunction(({ aiQuestionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()]
+        .find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      const row = globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id)?.get(aiQuestionId);
+      return row?.independent === false;
+    }, { aiQuestionId });
+    const assistedScoreSnapshot = await page.evaluate(({ aiQuestionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()]
+        .find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id).get(aiQuestionId);
+    }, { aiQuestionId });
+    assert.equal(assistedScoreSnapshot.independent, false,
+      "The first score after a successful AI response must be marked as assisted");
+    await page.waitForFunction(() => /1 zelfstandige eerste pogingen en 1 AI-geholpen eerste pogingen/i.test(document.querySelector("#learnerStatsNote")?.innerText || ""));
+    const statsAfterAiAssistedScore = await page.evaluate(({ firstAttemptScore, firstAttemptMax }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()]
+        .find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      const attempts = [...globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id).values()];
+      const independent = attempts.filter(row => row.independent !== false);
+      return {
+        independentQuestions: independent.length,
+        assistedQuestions: attempts.length - independent.length,
+        earned: independent.reduce((sum, row) => sum + Number(row.earned_points), 0),
+        possible: independent.reduce((sum, row) => sum + Number(row.max_points), 0)
+      };
+    }, { firstAttemptScore: Number(firstAttemptSnapshot.earned_points), firstAttemptMax: Number(firstAttemptSnapshot.max_points) });
+    assert.deepEqual(statsAfterAiAssistedScore, {
+      independentQuestions: 1,
+      assistedQuestions: 1,
+      earned: Number(firstAttemptSnapshot.earned_points),
+      possible: Number(firstAttemptSnapshot.max_points)
+    }, "An AI-assisted first score must stay visible as assisted but must not change the independent points ratio");
+
+    await page.evaluate(filters => {
+      for (const [id, value] of filters) document.getElementById(id).value = value;
+      for (const id of ["level", "year", "period", "questionType"]) {
+        document.getElementById(id).dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }, previousFilters);
+    await answerInput.waitFor({ state: "visible" });
 
     const answerText = "Antwoord opgeslagen in het leerlingprofiel.";
     await answerInput.fill(answerText);
@@ -330,6 +551,74 @@ export function createClient() {
       return globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId)?.answer?.response;
     }, { questionId });
     assert.equal(cloudAnswerAfterRestore, remoteAnswer, "Stale local data must not overwrite the newer cloud answer");
+
+    // AI conversation history belongs to one learner session only. A response
+    // that arrives after account switching must not repopulate the new session.
+    const filtersBeforeAiIsolationTest = await page.evaluate(() =>
+      ["level", "year", "period", "questionType"].map(id => [id, document.getElementById(id).value])
+    );
+    await page.locator("#level").selectOption("havo");
+    await page.locator("#year").selectOption("2021");
+    await page.locator("#period").selectOption("1");
+    await page.locator("#questionType").selectOption("meerkeuze");
+    const firstLearnerAiCard = page.locator('#contextStage .question-item[data-type="meerkeuze"]').first();
+    await firstLearnerAiCard.waitFor({ state: "visible" });
+    await firstLearnerAiCard.locator("[data-ai-open]").click();
+    if (await firstLearnerAiCard.locator("[data-ai-disclaimer]").isVisible()) {
+      await firstLearnerAiCard.locator("[data-ai-consent]").check();
+      await firstLearnerAiCard.locator("[data-ai-accept]").click();
+    }
+    await firstLearnerAiCard.locator('[data-ai-help-type="hint"]').click();
+    await firstLearnerAiCard.locator("[data-ai-answer]").waitFor({ state: "visible" });
+
+    const heldAiResponse = holdNextAiResponse();
+    await firstLearnerAiCard.locator('[data-ai-help-type="hint"]').click();
+    await heldAiResponse.started;
+    assert.equal(aiRequests.at(-1).body.history.length, 2,
+      "A second request by the same learner should carry only that learner's conversation history");
+
+    await page.locator("#signOutLearner").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "hidden" });
+    await page.locator("#showLoginLearner").click();
+    await page.locator("#loginLearnerCode").fill(secondLearnerCode.toLowerCase());
+    await page.locator("#loginLearnerPin").fill("58391726");
+    await page.locator("#loginLearnerSubmit").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
+
+    heldAiResponse.release();
+    await heldAiResponse.finished;
+    await page.waitForTimeout(50);
+
+    const secondLearnerAiCard = page.locator('#contextStage .question-item[data-type="meerkeuze"]').first();
+    await secondLearnerAiCard.waitFor({ state: "visible" });
+    await secondLearnerAiCard.locator("[data-ai-open]").click();
+    assert.equal(await secondLearnerAiCard.locator("[data-ai-disclaimer]").isVisible(), true,
+      "A different learner must receive their own privacy warning");
+    await secondLearnerAiCard.locator("[data-ai-consent]").check();
+    await secondLearnerAiCard.locator("[data-ai-accept]").click();
+    await secondLearnerAiCard.locator('[data-ai-help-type="hint"]').click();
+    await secondLearnerAiCard.locator("[data-ai-answer]").waitFor({ state: "visible" });
+    assert.deepEqual(aiRequests.at(-1).body.history, [],
+      "A second learner must not receive conversation history or a late response from the previous learner");
+    assert.equal(aiRequests.at(-1).authorization, "Bearer mock-access:learner-2",
+      "The second learner's AI request must use only the second learner's session");
+
+    await page.locator("#signOutLearner").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "hidden" });
+    await page.locator("#showLoginLearner").click();
+    await page.locator("#loginLearnerCode").fill("abcd234567");
+    await page.locator("#loginLearnerPin").fill("49381726");
+    await page.locator("#loginLearnerSubmit").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
+    await page.evaluate(filters => {
+      for (const [id, value] of filters) document.getElementById(id).value = value;
+      for (const id of ["level", "year", "period", "questionType"]) {
+        document.getElementById(id).dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }, filtersBeforeAiIsolationTest);
+    await page.locator("#contextStage [data-question-id='" + questionId + "'] [data-response]").waitFor({ state: "visible" });
 
     page.on("dialog", dialog => dialog.accept());
     await page.locator("#deleteLearnerAccount").click();

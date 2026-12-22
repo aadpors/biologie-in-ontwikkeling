@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {resolveClosedAnswerGrading} from "../scripts/exam-closed-answer-utils.mjs";
+import {resolveClosedAnswerGrading, resolveClosedAnswerItemCount} from "../scripts/exam-closed-answer-utils.mjs";
 
 const dataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
 const legacyKeys = JSON.parse(fs.readFileSync("scripts/legacy-binary-answer-keys.json", "utf8")).keys;
@@ -13,10 +13,48 @@ function legacyKeyFor(question) {
   return legacyKeys[level + year + "t" + question.period + "-open-" + Number(question.number)] || null;
 }
 
+
+test("resolves closed-answer item counts from reviewed source ranges before legacy overrides", () => {
+  assert.equal(resolveClosedAnswerItemCount({
+    questionId: "havo-2022-t1-q27",
+    answerRange: "1-3"
+  }), 3);
+  assert.equal(resolveClosedAnswerItemCount({
+    questionId: "vwo-2022-t2-q01",
+    answerRange: "1–4"
+  }), 4);
+  assert.equal(resolveClosedAnswerItemCount({
+    questionId: "havo-2021-t1-q04",
+    answerRange: null,
+    reviewedOverride: 3
+  }), 3);
+  assert.equal(resolveClosedAnswerItemCount({
+    questionId: "vwo-2023-t1-q18",
+    answerRange: "1-4",
+    reviewedOverride: 4
+  }), 4);
+});
+
+test("rejects malformed or contradictory closed-answer item counts", () => {
+  assert.throws(() => resolveClosedAnswerItemCount({
+    questionId: "bad-range",
+    answerRange: "0-3"
+  }), /ongeldig gecontroleerd bereik/);
+  assert.throws(() => resolveClosedAnswerItemCount({
+    questionId: "range-override-mismatch",
+    answerRange: "1-4",
+    reviewedOverride: 3
+  }), /wijkt af van de bestaande onderdeeloverride/);
+  assert.throws(() => resolveClosedAnswerItemCount({
+    questionId: "missing-range",
+    answerRange: null
+  }), /geen expliciet vraagbereik of gecontroleerde override/);
+});
+
 test("every published closed question has a complete, unambiguous answer key and score map", () => {
   const closed = dataset.questions.filter(question => question.interactionType === "gesloten");
-  // Bijgewerkt voor de actuele publicatieset van 21 examens (122 gesloten vragen).
-  assert.equal(closed.length, 122);
+  // 122 is the reviewed baseline for the earlier 21-exam dataset. Newly published historical exams may increase this count.
+  assert.ok(closed.length >= 122, "De gepubliceerde dataset bevat minder gesloten vragen dan de gecontroleerde basisset.");
   for (const question of closed) {
     const grading = resolveClosedAnswerGrading({
       questionId: question.id,

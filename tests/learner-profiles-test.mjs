@@ -8,6 +8,7 @@ const firstAttemptMigration=fs.readFileSync("supabase/migrations/20261220192201_
 const privateStatsMigration=fs.readFileSync("supabase/migrations/20261220192959_private_learner_stats_rpc.sql","utf8");
 const benchmarkMigration=fs.readFileSync("supabase/migrations/20261220193515_learner_benchmark_eligibility.sql","utf8");
 const questionCountMigration=fs.readFileSync("supabase/migrations/20261220200309_learner_question_count_from_progress.sql","utf8");
+const aiAssistanceMigration=fs.readFileSync("supabase/migrations/20261221110000_bioscope_ai_assistance.sql","utf8");
 const rateLimitRlsCheck=fs.readFileSync("tests/learner-rate-limit-rls-check.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
@@ -48,7 +49,7 @@ const deleteHandler=html.slice(html.indexOf('$("deleteLearnerAccount").addEventL
 assert.ok(deleteHandler.indexOf("learnerSyncTimers.values()")<deleteHandler.indexOf("bioscope-delete-learner-account"),"Profile deletion must cancel delayed sync timers before deleting the cloud account");
 assert.ok(deleteHandler.indexOf("await Promise.all([...learnerPersistChains.values()]")<deleteHandler.indexOf("bioscope-delete-learner-account"),"Profile deletion must wait for active writes to settle before deleting the account");
 assert.match(deleteHandler,/learnerUserId!==deletedId/,"Profile deletion must abort if the active account changes while waiting for writes");
-assert.match(deleteHandler,/try\{await supabase\.auth\.signOut\(\{scope:"local"\}\);\}catch\{\}if\(deletedId\)\{try\{localStorage\.removeItem\("bioscopeLearnerPending:"\+deletedId\);localStorage\.removeItem\("bioscopeLearnerFirstAttemptsPending:"\+deletedId\);\}catch\{\}\}learnerSession=false/,"After server-side deletion succeeds, local cleanup failures must not leave the deleted account presented as active");
+assert.match(deleteHandler,/try\{await supabase\.auth\.signOut\(\{scope:"local"\}\);\}catch\{\}resetAiCoachSession\(\);if\(deletedId\)\{try\{localStorage\.removeItem\("bioscopeLearnerPending:"\+deletedId\);localStorage\.removeItem\("bioscopeLearnerFirstAttemptsPending:"\+deletedId\);\}catch\{\}\}learnerSession=false/,"After server-side deletion succeeds, reset AI conversation memory and keep the deleted account from remaining active even if local cleanup fails");
 assert.match(html,/bioscope-delete-learner-account/);
 assert.match(html,/window\.confirm\(/);
 assert.match(html,/bioscope_learner_progress/);
@@ -358,3 +359,22 @@ for (const required of ["relrowsecurity","pg_catalog.pg_policies","has_table_pri
   assert.ok(rateLimitRlsCheck.includes(required), "The local RLS verification SQL must check " + required);
 }
 console.log("Learner private rate-limit tables: restrictive RLS and trusted backend access assertions are present.");
+
+assert.match(aiAssistanceMigration,/add column if not exists independent boolean not null default true/i,"AI assistance must preserve an immutable independence marker on first attempts");
+assert.match(aiAssistanceMigration,/pg_advisory_xact_lock[\s\S]*?hashtextextended/i,"AI use and the first attempt must be serialized for one learner/question");
+assert.match(aiAssistanceMigration,/create table if not exists bioscope_private\.learner_ai_question_usage/i,"AI use metadata must be stored in a private table");
+assert.match(aiAssistanceMigration,/revoke all on bioscope_private\.learner_ai_question_usage from public, anon, authenticated, service_role/i,"AI usage metadata must not be directly readable through client roles");
+assert.match(aiAssistanceMigration,/create or replace function public\.record_bioscope_ai_assistance[\s\S]*?security invoker/i,"The public AI marker RPC must invoke a private security-definer routine");
+assert.match(aiAssistanceMigration,/filter \(where attempts\.independent\)/i,"Only independently answered questions may contribute points to the performance index");
+assert.doesNotMatch(aiAssistanceMigration,/pg_catalog\.coalesce/i,"COALESCE must not be schema-qualified in PostgreSQL");
+
+assert.match(aiAssistanceMigration,/if auth\.role\(\) is distinct from 'service_role'/i,
+  "Only the trusted server-side Worker may write an AI-assistance marker");
+assert.match(aiAssistanceMigration,/revoke all on function public\.record_bioscope_ai_assistance\(uuid, text\) from public, anon, authenticated, service_role/i,
+  "Learner and anonymous clients must not call the AI-assistance marker RPC");
+assert.match(aiAssistanceMigration,/if auth\.role\(\) is distinct from 'service_role'/i,
+  "Only the trusted server-side Worker may write an AI-assistance marker");
+assert.match(aiAssistanceMigration,/revoke all on function public\.record_bioscope_ai_assistance\(uuid, text\) from public, anon, authenticated, service_role/i,
+  "Learner and anonymous clients must not call the AI-assistance marker RPC");
+assert.match(aiAssistanceMigration,/grant execute on function public\.record_bioscope_ai_assistance\(uuid, text\) to service_role/i,
+  "The AI-assistance marker RPC must be restricted to the service role");

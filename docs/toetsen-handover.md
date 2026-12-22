@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 15 december 2026 — docentnavigatie en validatie bijgewerkt
+Laatst bijgewerkt: 22 december 2026 — contextleesvenster functioneel heringericht
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -119,3 +119,30 @@ Na de migratie rapporteert de Advisor waarschuwingen voor (1) RLS-policies op `a
 - De losse informatiekaart onder de tabs en de afzonderlijke link in de bovenste hoofdnavigatie zijn verwijderd.
 - Regressiecontrole toegevoegd aan `scripts/validate-site.mjs`; PR-CI `49626102042` volledig geslaagd.
 - GitHub Pages-build/deployment `49626573535` en main-branch websitevalidatie `49626577373` zijn geslaagd. Geen Supabase- of databasewijzigingen.
+
+## Contextleesvenster functioneel heringericht — 22 december 2026
+
+Werkbranch: `fix/context-reader-functional-layout-20261222`, gebaseerd op `feature/ai-exam-coach-20261221`.
+
+- De docentbouwer gebruikt op brede schermen drie kolommen: vraagbank, smallere setbediening en een afzonderlijk contextleesvenster. De leeskolom heeft bewust meer breedte dan de selectie-/setbedieningskolom.
+- Op middelgrote schermen verhuist het leesvenster naar een eigen rij over de volledige breedte. Op mobiel worden de onderdelen onder elkaar gezet.
+- Na `Lees context` toont het leesvenster alleen de bronafbeeldingen: eerst de contextfragmenten op fragmentvolgorde, daarna de vraagafbeeldingen op vraagnummervolgorde. Er staan geen beschrijvingen of labels tussen de afbeeldingen.
+- De afbeeldingen staan met 7 px tussenruimte direct onder elkaar. Een afbeelding blijft aanklikbaar om deze op volledige grootte in een nieuw tabblad te openen.
+- De wijziging beperkt zich tot de weergave in `toetsen.html` en de bijbehorende browser-/statische regressietests. Selectie, filters, concept opslaan/bewerken, publiceren, leerlingweergave, examendata en Supabase-schema's zijn niet aangepast.
+- De browserproef controleert onder meer de volgorde en volledigheid van alle context- en vraagafbeeldingen, het ontbreken van tekst tussen afbeeldingen, de tussenruimte en de verhouding tussen de breedte van het leesvenster en de setbediening.
+
+**Status:** implementatie en tests staan op de genoemde werkbranch. De regressietests moeten nog door CI worden uitgevoerd; deze wijziging is nog niet samengevoegd naar de AI-werkbranch of `main` en is niet afzonderlijk gepubliceerd.
+
+## Integratie contextleesvenster afgerond — 22 december 2026
+
+Dit statusblok actualiseert de eerdere implementatie-/teststatus hierboven.
+
+- Implementatie en regressietests zijn via PR #121 samengevoegd in `feature/ai-exam-coach-20261221`.
+- Mergecommit: `1e126cfde60fe741b19131beb0b4506cf66c788d`.
+- De volledige GitHub Actions-run 51022147556 is geslaagd: websitevalidatie, oefensetbrowser, homepagebrowser, beheerbrowser en leerlingaccountbrowser.
+- De oefensetbrowserproef heeft de nieuwe leesvensterweergave en bestaande docent-/leerlingflow in Chromium doorlopen.
+- De algemene validator is bijgewerkt van de oude `.context-reader`-klasse naar de nieuwe `.reader-pane`-structuur. De volgende regressiechecks zijn toegevoegd: kolombreedte, afbeeldingvolgorde, tekstloze afbeeldingsstapel, 7 px tussenruimte en responsive gedrag op tablet/mobiel.
+- De CI-validatie liep via tijdelijke spiegel-PR #122 naar `main`, omdat de bestaande workflow de AI-werkbranch niet als pull-requestdoel bevat. De zes relevante bronbestanden en de examendataset waren SHA-identiek aan PR #121. Spiegel-PR #122 is daarna gesloten zonder merge.
+- De AI-werkbranch is niet naar `main` gemerged en er is niets naar productie gepubliceerd. Er zijn geen Supabase-wijzigingen gedaan.
+
+**Huidige status:** contextleesvenster geïmplementeerd, browsermatig getest en geïntegreerd in de AI-werkbranch. De aanpassing is nog niet live op de BioScope-productiewebsite.

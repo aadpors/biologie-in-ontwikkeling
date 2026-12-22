@@ -154,6 +154,63 @@ try {
   assert.equal(firstDeviceAfterUpdate[0].answer.response, "answer-from-second-device",
     "The first device session must immediately read the answer saved by the second device");
 
+
+  // AI used before the first score excludes that question from the independent index.
+  const aiQuestionId = "havo-2026-t1-q01";
+  await assertDenied(await api("/rest/v1/rpc/record_bioscope_ai_assistance", {
+    method: "POST",
+    token: learnerA.accessToken,
+    body: { p_user_id: learnerA.id, p_question_id: aiQuestionId }
+  }), "A learner must not be able to forge an AI-assistance marker directly");
+
+  const aiMarkerBefore = checkOk(await api("/rest/v1/rpc/record_bioscope_ai_assistance", {
+    method: "POST",
+    key: serviceRoleKey,
+    token: serviceRoleKey,
+    body: { p_user_id: learnerA.id, p_question_id: aiQuestionId }
+  }), "Trusted backend records successful AI help before the first scored attempt");
+  assert.equal(aiMarkerBefore, true, "AI help before a first score must be marked as assisted");
+  checkOk(await api("/rest/v1/bioscope_learner_first_attempts", {
+    method: "POST",
+    token: learnerA.accessToken,
+    body: { user_id: learnerA.id, question_id: aiQuestionId, earned_points: 2, max_points: 3, attempted_at: new Date().toISOString() },
+    prefer: "return=representation"
+  }), "Save the first scored attempt after AI help");
+  const assistedAttempts = checkOk(await api("/rest/v1/bioscope_learner_first_attempts?select=question_id,independent&user_id=eq." + learnerA.id, {
+    token: learnerA.accessToken
+  }), "Read AI-assisted first attempt");
+  assert.deepEqual(assistedAttempts, [{ question_id: aiQuestionId, independent: false }]);
+  const assistedStats = checkOk(await api("/rest/v1/rpc/get_bioscope_learner_stats", {
+    method: "POST",
+    token: learnerA.accessToken,
+    body: {}
+  }), "Read index after AI-assisted first attempt");
+  assert.equal(assistedStats[0].independent_questions, 0);
+  assert.equal(assistedStats[0].assisted_questions, 1);
+  assert.equal(Number(assistedStats[0].earned_points), 0);
+  assert.equal(Number(assistedStats[0].possible_points), 0,
+    "AI-assisted questions must not affect either side of the independent points ratio");
+
+  // If the first attempt was stored first, later AI use cannot reclassify it.
+  const independentQuestionId = "havo-2026-t1-q02";
+  checkOk(await api("/rest/v1/bioscope_learner_first_attempts", {
+    method: "POST",
+    token: learnerB.accessToken,
+    body: { user_id: learnerB.id, question_id: independentQuestionId, earned_points: 1, max_points: 2, attempted_at: new Date().toISOString() },
+    prefer: "return=representation"
+  }), "Save an independent first scored attempt before AI help");
+  const aiMarkerAfter = checkOk(await api("/rest/v1/rpc/record_bioscope_ai_assistance", {
+    method: "POST",
+    key: serviceRoleKey,
+    token: serviceRoleKey,
+    body: { p_user_id: learnerB.id, p_question_id: independentQuestionId }
+  }), "Trusted backend records AI help after a first scored attempt");
+  assert.equal(aiMarkerAfter, false, "Later AI help must not alter an already stored first attempt");
+  const independentAttempts = checkOk(await api("/rest/v1/bioscope_learner_first_attempts?select=question_id,independent&user_id=eq." + learnerB.id, {
+    token: learnerB.accessToken
+  }), "Read the independently scored first attempt");
+  assert.deepEqual(independentAttempts, [{ question_id: independentQuestionId, independent: true }]);
+
   const otherRows = await progressRows(learnerB.id, learnerB.accessToken);
   assert.deepEqual(otherRows, [], "A learner must not read another learner's progress");
 

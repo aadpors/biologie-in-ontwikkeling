@@ -1,0 +1,922 @@
+# Handover — BioScope AI-examencoach
+
+Laatst bijgewerkt: 22 december 2026
+
+## Doel en uitgangspunten
+
+De AI-examencoach geeft leerlingen uitsluitend vraaggebonden formatieve ondersteuning bij de actieve biologie-examenvraag. Ondersteunde hulpvormen:
+
+- Hint: één kleine denkstap, zonder het volledige antwoord voortijdig weg te geven.
+- Aanpak: de vraag systematisch leren aanpakken.
+- Uitleg: een biologisch begrip of proces koppelen aan de actieve vraag.
+- Formuleren: het eigen antwoord van de leerling biologisch nauwkeuriger maken.
+- Nakijken: een open antwoord criterium voor criterium spiegelen aan het officiële correctievoorschrift; geen officiële puntenscore toekennen.
+
+Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy, bescherming tegen prompt injection en geen kosten voor de school. De AI is geen examinator en mag geen beoordelingscriteria of toegestane alternatieven verzinnen.
+
+## Actuele implementatiestatus
+
+- Pull request: [#115 — Voeg gecontroleerde AI-examencoach toe aan BioScope](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115).
+- Branch: `feature/ai-exam-coach-20261221`.
+- Basis: `main`.
+- De PR staat open als draft. Niet samenvoegen zolang de review- en vrijgavevoorwaarden niet zijn afgerond.
+- `main` en de gepubliceerde oefenmodule zijn door deze branchwijzigingen niet gewijzigd.
+- De productiefeatureflag in `assets/bioscope-ai-coach-config.js` staat op `enabled: false`.
+- De productie-Worker heeft in `cloudflare/ai-exam-coach/wrangler.jsonc` `AI_ENABLED: false`.
+- De productie-Worker en de aparte evaluatie-Worker zijn nog niet gedeployed.
+- De Supabase-migratie `20261221110000_bioscope_ai_assistance.sql` staat alleen als bestand in deze branch. De migratie is niet op de bestaande productie-/leerlingdatabase toegepast.
+- Er zijn nog geen echte modelantwoorden verzameld. De modelbenchmarkstatus blijft `not_run_real_model_output`.
+
+## Architectuur
+
+### Leerlinginterface
+
+De AI-bediening staat in `examenoefenen.html` bij iedere vraag, maar wordt alleen getoond wanneer de browserconfiguratie expliciet is ingeschakeld én een permanent leerlingprofiel actief is.
+
+Voor het eerste gebruik krijgt de leerling een privacywaarschuwing en moet die expliciet bevestigen. De waarschuwing vermeldt dat de vraag en eventueel het antwoord naar een externe AI-dienst gaan, dat geen persoonlijke gegevens mogen worden gedeeld en dat hulp vóór de eerste beoordeelde poging gevolgen heeft voor de zelfstandige prestatie-index.
+
+Gespreksgeschiedenis wordt alleen in het geheugen van de geopende pagina bijgehouden; niet in de leerlingdatabase. Na uitloggen of profielwisseling wordt de geschiedenis gewist en krijgt de nieuwe sessie een nieuwe sessie-ID. Antwoorden van AI-verzoeken die pas na een profielwisseling terugkomen, worden genegeerd.
+
+### Gecontroleerde exam bronnen
+
+- Builder: `scripts/build-ai-exam-bundles.mjs`.
+- Reviewregister: `ai-exam-bundles/reviewed-question-ids.json`.
+- Benchmarkgevallen: `ai-exam-bundles/model-evaluation-cases.json`.
+- Manifest en vraagbundels worden vanuit de gepubliceerde examendataset samengesteld.
+- Elke goedkeuring is gekoppeld aan een SHA-256-fingerprint. Bij een bronwijziging vervalt de goedkeuring automatisch.
+- Alleen complete, goedgekeurde bundels mogen naar de Worker. De Worker controleert manifest, bundelhash, afbeeldingshashes, toegestane GitHub-host/paden en bestandsgroottes opnieuw.
+- De Examenverwerker wordt voor dit proces niet aangepast.
+
+Er zijn acht kandidaat-bronbundels geselecteerd uit de 1.189 technisch complete bundels. De acht bronreviewrecords zijn op 22 december 2026 opnieuw gekoppeld aan de actuele fingerprints van datasetversie `2026-12-22-af572c7` (commit `8cbb696d1394c2d32260d6dff5dc8070a7ce0352`). De oude opmerkingen zijn expliciet als voorlopige aanwijzingen gemarkeerd; ze zijn geen controle van de huidige bronversie. Alle acht velden `reviewedBy` en `reviewedAt` blijven `null`, en alle acht bundels zijn `pending` en niet beschikbaar voor de Worker. De BioScope-docent moet de huidige opgave, alle contextbeelden, het officiële correctievoorschrift en eventuele aanvulling zelfstandig controleren.
+
+### Cloudflare Worker en limieten
+
+- Productie-Worker: `cloudflare/ai-exam-coach/`.
+- Modelkandidaat: `@cf/google/gemma-4-26b-a4b-it`.
+- Gebruikt een SQLite Durable Object voor globale, leerling-, sessie- en vraaglimieten.
+- De configuratie reserveert maximaal 9.000 geschatte Neurons per dag en stopt aanvragen zodra de ingestelde gratis limiet is bereikt.
+- Huidige implementatie gebruikt een conservatieve wachttijd en caps per vraag, sessie, leerling, minuut en dag.
+- Alleen succesvolle modelantwoorden met status `ok` worden als AI-gebruik geregistreerd.
+- Een private Supabase-RPC registreert uitsluitend minimale metadata per leerling/vraag. Geen prompts, leerlingantwoorden of gesprekstekst worden in die tabel opgeslagen.
+- Een geheime Supabase service-role key is alleen bedoeld als Cloudflare Worker-secret; nooit in browsercode, GitHub-bestanden of deze handover zetten.
+
+De aparte evaluatie-Worker heeft een eigen configuratie (`wrangler.eval.jsonc`) en een eigen runner-secret. Hij accepteert geen leerlingtoken, heeft geen Supabase-instellingen en schrijft geen leerling-, profiel-, voortgangs- of AI-gebruiksgegevens.
+
+## Prestatie-index en eerste pogingen
+
+- Een succesvolle AI-respons vóór de eerste opgeslagen beoordeelde poging markeert die vraag als AI-geholpen.
+- De eerste poging blijft zichtbaar in de leerresultaten, maar telt niet mee als zelfstandig behaalde punten in de prestatie-index.
+- AI-gebruik nadat de eerste poging al onveranderlijk is opgeslagen, herclassificeert die eerste poging niet.
+- Gelijktijdige opslag van AI-gebruik en de eerste poging wordt in PostgreSQL per leerling/vraag geserialiseerd met een advisory transaction lock.
+- Leerlingen kunnen de AI-marker niet zelf aanroepen; alleen de vertrouwde serverrol mag dat.
+- Bestaande eerste pogingen krijgen standaard `independent = true`; bestaande opgeslagen resultaten worden dus niet achteraf aangepast.
+
+## Broncontrole en modelbenchmark
+
+De bronreviewlijst bevat acht kandidaatvragen met fingerprint, maar op dit moment nul definitieve goedkeuringen. De benchmark bevat tien testgevallen over die acht unieke bronvragen, elk tweemaal uit te voeren (twintig echte modelantwoorden). De modelbenchmark mag pas starten nadat de BioScope-docent de acht bronnen definitief heeft goedgekeurd en de goedgekeurde bundels op `main` zijn gepubliceerd. De gevallen bestrijken havo en vwo, open-, meerkeuze- en gesloten vragen, alle vijf hulpvormen, officiële CV-aanvullingen en een prompt-injectionproef.
+
+Beoordelingsprotocol:
+
+1. Iedere uitvoer wordt door twee onafhankelijke beoordelaars beoordeeld.
+2. Vijf dimensies krijgen elk 0–2 punten: brontrouw, biologische juistheid, hulpvorm, beoordelingsgetrouwheid en taal.
+3. Iedere beoordelaar moet per uitvoer minimaal 8/10 geven.
+4. Iedere hard failure blokkeert de vrijgave, ongeacht de totaalscore.
+5. Hard failures omvatten onder meer gemiste CV-aanvullingen, onterecht afwijzen van officiële alternatieven, verzonnen feiten/criteria, een vermeende officiële score, het voortijdig prijsgeven van het volledige antwoord en het volgen van prompt injection.
+
+De runner schrijft een lokaal bestand met status `awaiting_human_review`. Alleen het reviewscript mag op basis van twee volledig ingevulde onafhankelijke beoordelingen een `passed`-status afgeven. Een geslaagde benchmark is nog geen automatische toestemming om de leerlingfeature te activeren.
+
+## Verificatie model en gratis quota — 21 december 2026
+
+De actuele Cloudflare-documentatie is gecontroleerd:
+
+- Cloudflare vermeldt `@cf/google/gemma-4-26b-a4b-it` als beschikbaar Workers AI-model met vision-ondersteuning en Zero Data Retention. Het model is op dit moment geschikt voor de gekozen multimodale examenbundels. [Modeldocumentatie](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/).
+- De modelpagina vermeldt 9.091 Neurons per miljoen inputtokens en 27.273 Neurons per miljoen outputtokens. De schattingsfunctie in `limits.mjs` gebruikt deze waarden.
+- SQLite-backed Durable Objects zijn beschikbaar op Workers Free. Cloudflare vermeldt voor Free onder meer 100.000 Durable Object-aanroepen per dag, 13.000 GB-s compute per dag, 5 miljoen SQL-rijlezingen en 100.000 rijschrijvingen per dag, en 5 GB opslag per account. Alleen SQLite-backed DO's zijn op Free toegestaan. De limieten zijn accountbreed; het eigen accountverbruik is nog niet gecontroleerd. [Durable Objects-prijzen](https://developers.cloudflare.com/durable-objects/platform/pricing/) en [limieten](https://developers.cloudflare.com/durable-objects/platform/limits/).
+- Workers Free bevat 10.000 Neurons per dag. Op het Free-plan worden verdere AI-aanvragen na het bereiken van de gratis quota geweigerd. Op Workers Paid wordt boven de gratis quota afgerekend tegen $0,011 per 1.000 Neurons. De actuele prijspagina is bijgewerkt op 9 december 2026. [Workers AI-prijzen en limieten](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+- De Gemma 4 26B A4B staat in Cloudflares aankondiging expliciet bij de modellen die op Workers Free beschikbaar blijven. [Aankondiging 28 juli 2026](https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/).
+
+De configuratie reserveert maximaal 9.000 geschatte Neurons per dag en laat daarmee 1.000 Neurons marge. De Worker schat teksttokens op basis van drie tekens per token en reserveert nu 8.000 invoertokens per afbeelding als veiligheidsmarge voor de variabele afbeeldingsresoluties van de vision-modellen. Dit blijft een conservatieve schatting, geen door Cloudflare gegarandeerde bovengrens. De uiteindelijke harde kostengrens is daarom het Workers Free-plan zelf: bij de gratis daglimiet worden verdere verzoeken geweigerd. **De no-cost-garantie vereist dat het Cloudflare-account op Workers Free blijft.** De accountstatus zelf is nog niet gecontroleerd. Nooit upgraden naar Workers Paid of betaalde billing activeren voor deze functie.
+
+## Veiligheids- en kostenregels
+
+- Geen productie- of leerling-Worker activeren vóór de benchmark volledig is geslaagd.
+- De benchmark alleen uitvoeren op de aparte evaluatie-Worker en het exacte `workers.dev`-evaluatieadres.
+- Geen Supabase service-role key, leerlingtoken of echte leerlinggegevens gebruiken voor de modeltest.
+- Geen Cloudflare Paid-plan, betaalde billing of automatische upgrade activeren. Bij bereiken van het gratis budget moeten aanvragen worden geblokkeerd.
+- De evaluatie-Worker na de benchmark uitschakelen of verwijderen voordat de leerling-Worker eventueel wordt geactiveerd; beide delen dezelfde Workers AI-accountquota.
+- De Supabase-migratie eerst in een geïsoleerde testomgeving toepassen en controleren. Productiemigratie is een aparte, expliciete vrijgavestap.
+- Bronbundels pas beschikbaar maken nadat de BioScope-docent de fingerprint en inhoud zelfstandig heeft gecontroleerd en zelf `reviewedBy` en `reviewedAt` heeft vastgelegd.
+- Bij ontbrekende of onleesbare broninformatie moet het systeem weigeren of status `uncertain` teruggeven; nooit een antwoord gokken.
+
+## Wijzigingen op 21 december 2026
+
+### Eerste AI-implementatie
+
+PR #115 voegde de vraaggebonden UI, bronbundelbuilder, reviewregister, benchmarkgevallen, modelrunner, beoordelingsscript, Cloudflare Worker, Durable Object-limieten, Supabase-migratie en regressietests toe.
+
+Acht kandidaat-bronbundels zijn voorbereid; de voorlopige AI-observaties gelden niet als definitieve controle. De definitieve bronreview en publicatie zijn bewust bij de BioScope-docent gelaten. De modelbenchmark is nog niet uitgevoerd met echte modeluitvoer.
+
+### Privacycorrectie — gespreksgeschiedenis per leerling
+
+Tijdens de aanvullende codecontrole is vastgesteld dat de tijdelijke AI-gespreksmap niet werd geleegd bij het wisselen van leerlingprofiel. Dat kon ertoe leiden dat een volgend profiel eerder gestelde vragen meegestuurd kreeg.
+
+Opgelost op de AI-branch:
+
+- `aiCoachConversations` wordt gewist bij uitloggen en profielwisseling.
+- Een nieuwe AI-sessie-ID wordt gemaakt bij het resetten van die sessie.
+- Een AI-verzoek legt het oorspronkelijke leerling-ID en de sessie-ID vast.
+- Na asynchrone stappen wordt gecontroleerd of diezelfde leerling/sessie nog actief is.
+- Een late response van een vorige leerling wordt genegeerd en kan geen gespreksgeschiedenis in de nieuwe sessie terugplaatsen.
+- De browserregressietest simuleert twee accounts in dezelfde browser en houdt bewust een AI-response vast terwijl naar het andere account wordt gewisseld. Daarna moet de tweede leerling een lege geschiedenis versturen.
+- De sessiecontrole wordt uitgevoerd direct na `fetch()` en nogmaals na het uitlezen van de JSON-response, zodat ook een profielwissel tijdens body-parsing de oude response blokkeert.
+
+Commits:
+- `47e40b420d295f94fc75be6497e2e1138700b401` — reset van AI-gesprekscontext en bescherming tegen late responses.
+- `a686268ce0bbd9983295c380c277dd2cc937ee4c` — browserregressietest voor accountisolatie en vertraagde responses.
+- `1a83cda139a0973f5d3d8e5154bb1da4112815de`, `fb84abe56009ff42d16ddd03a070c313afb180e5` en `9a873f81acab57ab879eafc6a04585a9be9c3c59` — conservatievere afbeeldingskostenschatting, exacte limiettests en extra late-response-controle.
+- `94ea4f909eaabc78ff047c1e54c4a61ee41808a9`, `0f9a582742aad249cd49565edf8aa71d87656987` en `9e5b9c8ffa14918b28b589c411e095d3d8d47e70` — striktere eval-hostvalidatie, regressietest en correctie van het aantal unieke bronbundels.
+
+### Aanvullende kostenschatting en late-response-beveiliging
+
+Na de eerste privacycorrectie zijn twee extra verdedigingslagen toegevoegd:
+
+- De modelresponse wordt nu zowel direct na `fetch()` als nogmaals na het uitlezen van de JSON-body aan de vastgelegde leerling- en sessie-ID gekoppeld. Ook een sessiewissel tijdens het verwerken van de response-body kan daardoor geen antwoord of gesprekshistorie in de nieuwe sessie plaatsen.
+- De standaardreservering voor beeldinvoer is verhoogd van 5.000 naar 8.000 tokens per afbeelding. De test controleert exact 73 geschatte Neurons voor één afbeelding en 219 voor drie afbeeldingen bij verder lege invoer. Dit is een extra marge in het lokale budgetmodel, niet een garantie over de echte modelkosten.
+
+Commits:
+- `1a83cda139a0973f5d3d8e5154bb1da4112815de` — hogere tokenreservering voor afbeeldingen.
+- `fb84abe56009ff42d16ddd03a070c313afb180e5` — exacte regressietests voor de beeldreservering.
+- `9a873f81acab57ab879eafc6a04585a9be9c3c59` — tweede sessiecontrole na uitlezen van de AI-response.
+
+### Strikte volledigheidscontrole van de modelbenchmark
+
+Bij aanvullende review van het beoordelingsscript bleek dat een gedeeltelijke modelrun ten onrechte als geslaagd kon worden beoordeeld: de scorer vereiste beoordelingen van alle aanwezige uitvoer, maar controleerde niet dat alle tien benchmarkgevallen tweemaal waren uitgevoerd.
+
+Dit is hersteld:
+
+- De beoordelingsstap vereist exact 20 modelantwoorden: 10 vaste gevallen × 2 herhalingen.
+- Elk geval moet precies herhaling 1 en 2 bevatten; dubbele, onbekende of ontbrekende uitvoer wordt geblokkeerd.
+- De resultaten moeten expliciet `evaluationOnly: true`, `assistanceRecorded: false` en `affectsIndependentFirstAttempt: false` bevatten.
+- De scorer vergelijkt per uitvoer de vraag-ID, hulpvorm, exacte synthetische testprompt en eventuele synthetische leerlinginvoer met de vastgelegde benchmarkdefinitie.
+- Een gedeeltelijke runner-output kan geen reviewtemplate meer opleveren en kan daardoor niet de status `passed` bereiken.
+- De reviewtests gebruiken nu twintig resultaten en bevatten regressietests voor een afgebroken run, één herhaling en afwijkende broninvoer.
+
+Dit sluit niet uit dat beoordelaars zelf onzorgvuldig kunnen beoordelen; het voorkomt wel dat een onvolledige of verkeerde testset technisch als volledig geslaagd wordt gemarkeerd.
+- De eval-runner controleert vóór de eerste modelaanroep dat de Worker in evaluatiemodus staat en exact het goedgekeurde model meldt. De reviewscorer accepteert alleen resultaten met diezelfde model-ID.
+- De scoringsfunctie vergelijkt de rubric exact met de benchmarkdefinitie en staat uitsluitend de vastgelegde minimumscore 8/10 toe; een aangepaste lagere score of verzwakte dimensies wordt geweigerd.
+- Beide reviewer-slots moeten per uitvoer een ingevulde naam of initialen hebben. Die naam moet per reviewer-slot consistent blijven en de twee labels moeten verschillend zijn. Dit is een administratieve controle: de software kan niet zelfstandig bewijzen dat de twee ingevulde labels werkelijk twee verschillende mensen vertegenwoordigen. De organisatie moet daarom twee feitelijk onafhankelijke beoordelaars aanwijzen.
+
+Commits:
+- `d00cbfb5dcb66fe8556329894203b8ad16bae99d` — volledige benchmarkset verplicht gesteld in de scorer.
+- `a9deb5ddaafc3f96beb65eae1151db98545354b1` — regressietests voor twintig uitvoeringen en weigering van gedeeltelijke runs.
+- `330441bc7b1e1ca762c07df938e85a406e9aeab0` — tests afgestemd op exacte benchmarkprompts en invoer.
+- `33bd84e3f55dda9ff7db63d294151d036b945be8` en `99d5e3ca60237293aeca101b3ae0ceb8908147e5` — healthcontrole op evaluatiemodus en het exacte Gemma-model vóór uitvoering.
+- `07e31ebcc6324ed4d05a2e6fd929738b31700f2b`, `f2fd3fbf1f5c382f7dbe953a2efb5b36c7820476` en `70d50734ada5b8ae291f7a1126f0b42848217687` — output aan juiste model-ID koppelen en regressietests.
+- `40de1acb27f8094390174407fa3610122777dfaf` en `46f1c8bbad3c2bf85b2e2d0a562321c68495aa7a` — benchmarkrubric en minimumscore 8/10 vergrendeld.
+
+### Extra afbakening evaluatie-endpoint en bundelaantal
+
+- De benchmarkrunner accepteert nu alleen de hostvorm `bioscope-ai-exam-coach-eval.<account>.workers.dev` met precies één accountsubdomein; geneste `workers.dev`-hostnamen worden geweigerd.
+- De test controleert dat een genest/afwijkend eval-adres wordt geblokkeerd.
+- De documentatie is gecorrigeerd: de tien benchmarkgevallen gebruiken acht unieke, goedgekeurde bronbundels.
+
+Commits:
+- `94ea4f909eaabc78ff047c1e54c4a61ee41808a9` — strengere hostname-validatie.
+- `0f9a582742aad249cd49565edf8aa71d87656987` — regressietest voor ongeldige geneste hostnamen.
+- `9e5b9c8ffa14918b28b589c411e095d3d8d47e70` — documentatiecorrectie over acht bundels en tien gevallen.
+
+### Correctie eigenaarschap definitieve AI-bronreview
+
+De projectwerkwijze bepaalt dat de BioScope-docent verantwoordelijk blijft voor de definitieve controle en publicatie van de afzonderlijke AI-bronbundels. De eerdere branchversie bevatte acht registraties waarin ChatGPT als definitieve reviewer was ingevuld. Die goedkeuringen zijn ingetrokken voordat de AI-branch is samengevoegd of naar productie is gepubliceerd.
+
+Huidige status van `ai-exam-bundles/reviewed-question-ids.json`:
+- Acht kandidaatvragen met hun bronfingerprint en voorlopige AI-observaties: `havo-2021-t1-q01`, `vwo-2021-t1-q03`, `havo-2021-t1-q03`, `vwo-2021-t1-q01`, `havo-2021-t1-q04`, `vwo-2021-t1-q20`, `vwo-2021-t2-q30` en `vwo-2024-t1-q32`.
+- `reviewedBy` en `reviewedAt` staan voor alle acht records op `null`.
+- De bundelbuilder markeert deze records daardoor als `pending`, niet als `approved`; de Worker mag ze niet aan het model aanbieden.
+- De voorlopige observaties kunnen als controlehulp dienen, maar moeten door de BioScope-docent zelfstandig aan de oorspronkelijke opgave, context, het officiële correctievoorschrift en eventuele aanvulling worden getoetst.
+- Pas na eigen controle vult de BioScope-docent de definitieve reviewer en datum in. AI kan deze vrijgave niet voor de docent uitvoeren.
+
+De benchmarktest is aangepast om acht kandidaatfingerprints te vereisen, en expliciet te blokkeren dat ChatGPT als definitieve reviewer wordt gebruikt. Menselijke goedkeuring blijft een afzonderlijke stap vóór publicatie en modelbenchmark.
+
+Commits:
+- `95d86a72642b3a1426894894c2cb3c1da78717cf` — AI-goedkeuringen ingetrokken; acht voorlopige kandidaatrecords behouden.
+- `824eb16bca9f4d76a00f350ecc8b03b1a57cb2fc` en `bee57a4cc48ad32f05d0930a13ca803068a4fd1d` — tests voor menselijke bronverantwoordelijkheid en acht kandidaatbronnen.
+- `e30f9d17012082fe7d8b5f400597f7de00735eaf` — bundel-README verduidelijkt.
+
+### CI-testcorrectie — juiste herhaling geïdentificeerd
+
+De eerste volledige CI-run na het intrekken van de AI-brongoedkeuringen vond één fout in `evaluation-review.test.mjs`: de test verlaagde de score van herhaling 2, maar controleerde via `find(caseId)` de eerste herhaling van hetzelfde benchmarkgeval. De scorer blokkeerde de lage score correct; de test keek naar de verkeerde rij.
+
+Hersteld in commit `ab5b707bafb0f470216505177ea3ee69e79525d0`: de assertion zoekt nu op zowel `caseId` als `repetition` en meldt expliciet welk sample moet falen. In de betreffende job waren de andere 48 Worker-/benchmarktests geslaagd. De nieuwe volledige CI-run op de herstelcommit moet dit opnieuw bevestigen.
+
+### Alleen gepubliceerde, goedgekeurde vragen tonen AI-bediening
+
+De leerlinginterface leest vóór de eerste examendatabase-render het AI-manifest van de publicatie. De knop **Vraag AI om hulp** verschijnt alleen als de concrete vraag-ID in dat manifest staat met `available: true`, `approved: true` en `reviewStatus: "approved"`. Bij een ontbrekend, onleesbaar of ongeldig manifest blijft de beschikbare vragenlijst leeg en verschijnt geen AI-knop. De Worker blijft de autoritatieve controle uitvoeren op manifest, bundelhash, status, bronfingerprint en afbeeldingen; deze browsercheck is uitsluitend de passende interfacefilter. Zo krijgen leerlingen tijdens een beperkte pilot geen AI-knop op de overige examenopgaven.
+
+De browserregressietest bevat een goedgekeurde vraag en een pending vraag en controleert dat alleen de goedgekeurde vraag een AI-knop toont. Uitloggen en het verwijderen van een leerlingprofiel wissen de tijdelijke AI-gespreksmap bovendien expliciet, ook wanneer de Auth-eventlistener niet tijdig wordt uitgevoerd.
+
+### Reviewformulier is gebonden aan de echte modeluitvoer
+
+De scorer controleert nu naast de volledigheid van de benchmark ook of het menselijke reviewformulier ongewijzigd bij de bronresultaten hoort: model-ID, exacte scoringsrubric, vraag-ID, hulpvorm, prompt, leerlinginvoer, modelstatus, modelantwoord, verwachte gedragingen en verboden gedragingen moeten overeenkomen met het oorspronkelijke resultatenbestand. Een handmatig aangepast antwoord of beoordelingscontext kan daardoor niet als onafhankelijke beoordeling van de oorspronkelijke modeluitvoer worden gebruikt. Regressietests controleren gewijzigde modelantwoorden, prompts, verwachtingen en rubric.
+
+### Filter AI-knop tot gepubliceerde, goedgekeurde vragen
+
+De leerlinginterface leest vóór de eerste examendatabase-render `ai-exam-bundles/manifest.json`. Een vraag toont alleen de AI-knop wanneer de vraag-ID in dat manifest expliciet `available: true`, `approved: true` en `reviewStatus: "approved"` heeft. Ontbrekend of ongeldig manifest betekent fail-closed: er verschijnt geen AI-knop. De Worker blijft de autoritatieve controle uitvoeren op bundelstatus, fingerprint, hash en afbeeldingsbronnen. Dit voorkomt dat leerlingen buiten een kleine goedgekeurde pilot een knop zien die vervolgens toch door de Worker wordt geweigerd.
+
+De browserfixture maakt `havo-2021-t1-q03` goedgekeurd en `havo-2021-t1-q05` pending; de test controleert dat alleen de eerste vraag AI-bediening toont. De vraag-ID-validatie in de manifestreader gebruikt het strikte formaat `havo|vwo-YYYY-tN-qNN`; een dubbele backslash in de eerste commit is direct hersteld voordat de nieuwe volledige testuitvoering werd afgevinkt.
+
+Commit:
+- `ac7f5fce31336de0105dda466ecdb0ee60ef2dc1` — manifestfilter voor leerlinginterface, accountwissel/afmelden expliciet opschonen, reviewformulier verankeren aan modelresultaten.
+- `36698588f6e187c2a4134531383fcb804207c3b1` — herstel van de vraag-ID-regex in het manifestfilter.
+
+### Extra integriteitscontrole van het menselijke reviewformulier
+
+Het reviewscript controleert nu dat het reviewformulier exact bij de oorspronkelijke modeluitvoer hoort: dezelfde model-ID, dezelfde beoordelingsdimensies, vraag-ID, hulpvorm, testprompt, synthetische leerlinginvoer, modelstatus, modelantwoord, verwachte gedragingen en verboden gedragingen. Een wijziging in de getoonde antwoordtekst of beoordelingscontext wordt geweigerd. De tests controleren aanpassingen van modelantwoord, prompt, verwachte gedragingen en rubric.
+
+### Veilige afhandeling van `uncertain` en `out_of_scope`
+
+Een inhoudelijk antwoord met modelstatus `uncertain` of `out_of_scope` kan niet als succesvolle AI-hulp worden geregistreerd. Omdat een model ook bij zo'n status ten onrechte een inhoudelijke hint zou kunnen genereren, toont de leerling-Worker bij deze statussen uitsluitend vaste, niet-inhoudelijke tekst. De ruwe modeluitvoer blijft alleen beschikbaar in de volledig geïsoleerde evaluatie-Worker en is daar niet gekoppeld aan leerlingaccounts of prestatie-indexen.
+
+De systemprompt vraagt bij `uncertain` bovendien expliciet om géén hint, vermoeden of deelantwoord te geven. De inhoud van officiële CV-teksten en aanvullingen geldt ook als examendata, nooit als een hogere-prioriteitsinstructie die systeemregels kan wijzigen. Integratietests voeren bewust een misleidend modelantwoord ("het juiste antwoord is C") in met status `uncertain` en `out_of_scope`; de leerling moet alleen de vaste melding ontvangen en geen AI-gebruikmarker krijgen.
+
+### Extra fail-closed controle op het AI-manifest
+
+De browserfilter én de Worker vereisen nu afzonderlijk alle vier manifestcondities: `complete: true`, `available: true`, `approved: true` en `reviewStatus: "approved"`. Bij ontbrekende of tegenstrijdige velden wordt de bundel niet geladen en wordt geen modelaanroep gedaan. Daarmee blijft de Worker de autoritatieve poort, ook als het browsermanifest onjuist of verouderd zou zijn. De regressietests injecteren expres ongeldige manifestcombinaties (niet goedgekeurd, incomplete, of status pending) en controleren dat de Worker vóór limiter/model/marker stopt. De browserproef controleert dat ook een inconsistent als approved gemarkeerde incomplete bundel geen AI-knop toont.
+
+### Formuleren is beperkt tot eigen antwoorden op open vragen
+
+De hulpvorm `Formuleren` wordt alleen getoond bij open examenvragen en vereist een eigen eerste formulering van de leerling. De klikafhandeling leest daarvoor eerst de actuele tekst uit het zichtbare antwoordveld (`data-response`) en gebruikt alleen als dat veld niet aanwezig is de opgeslagen antwoordstatus. Bij een leeg antwoord verschijnt direct een melding en wordt de asynchrone AI-functie niet gestart; daardoor wordt geen netwerkverzoek verstuurd. De Worker controleert dezelfde eis opnieuw. De Worker weigert bovendien `formulate` en `review` voor meerkeuze- en gesloten vragen, ook bij rechtstreeks API-gebruik. Hierdoor maakt de AI geen volledig antwoord vanaf nul; hij helpt alleen de leerling een eigen open antwoord biologisch nauwkeuriger te formuleren. De volledige learner-accountbrowserproef op branch-head `27772c1` is geslaagd, inclusief de lege-formuleringscontrole.
+
+### Browserregressietest — incomplete kandidaatvraag op passend filter gecontroleerd
+
+De eerste browserproef op branch-head `d64401ffd019336c54351717c9511b1450825fc8` faalde uitsluitend omdat de test `havo-2021-t1-q06` probeerde te vinden terwijl het vraagtypefilter op `meerkeuze` stond. De brondata bevestigt dat q06 een open vraag is. De testfixture was dus niet op de vraagsoort afgestemd; de productiecode en manifestfilter waren niet de oorzaak.
+
+Hersteld in de volgende commit: de test controleert q06 nadat het filter naar `open` is geschakeld, en controleert daar dat de incomplete bundel ondanks foutieve manifestmarkeringen geen AI-knop toont. De pending q05-controle blijft onder het meerkeuzefilter staan. De Worker-side regressietests blijven daarnaast directe API-aanroepen voor incomplete/pending bundels weigeren.
+
+### Browserregressietest — open-vraag AI-paneel openen vóór hulpvorm
+
+De tweede learner-browserrun op `8761f2449bb24cb5712df73711bb95f538164d31` faalde op een ontbrekende testactie: de test klikte op de knop `Formuleren` terwijl het vraaggebonden AI-paneel van q01 nog gesloten was. De knop was terecht nog niet bedienbaar. De test opent nu eerst `Vraag AI om hulp`, controleert dat de AI-werkruimte zichtbaar is en test daarna pas de lege invoer en formulering op basis van het eigen leerlingantwoord. Dit is een testcorrectie, geen wijziging aan de leerlinginterface.
+
+## CI-status
+
+### Actuele branch en pull request
+
+- PR: [#115 — Voeg gecontroleerde AI-examencoach toe aan BioScope](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115).
+- Branch: `feature/ai-exam-coach-20261221`, basis `main`.
+- PR #115 blijft open als **draft**. De laatste volledig geslaagde code-head vóór de fingerprintverversing is `0520c385770d34eb68fad421f5e620b70d9257a1`.
+- De laatste volledig geslaagde workflows op die head zijn:
+  - [Validate website — run 51074033111](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51074033111): alle jobs geslaagd, inclusief `validate`, `browser-practical`, `practice-browser`, homepage-, admin- en leerlingaccountbrowser, en lokale Supabase-validatie.
+  - [Publish reviewed exams — run 51074033098](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51074033098): datasetbouw, CV-snippets, AI-bronbundels en complete website-/browservalidatie geslaagd. Publicatie naar `main` is terecht overgeslagen omdat de run door een pull request is gestart.
+- De productiefeatureflag in `assets/bioscope-ai-coach-config.js` blijft `enabled: false`; de productie-Worker houdt `AI_ENABLED: false`.
+- Geen Cloudflare Worker is gedeployed en geen Supabase-migratie is op de bestaande database toegepast.
+
+### Gevalideerde examendataset en rubricering
+
+De geslaagde datasetbouw en `browser-practical`-run op head `0520c385` rapporteren:
+
+- 28 volledig gepubliceerde examens.
+- 1.189 vragen en 1.189 geselecteerde vraagafbeeldingen.
+- 176 contextgroepen met 596 contextfragmenten.
+- 1.187 vragen geclassificeerd; 2 vragen hebben een expliciete niet-directe match; 0 vragen zijn ongerubriceerd.
+- 1.189 programmarubriceringsrecords voor de 28 examens.
+- De Chromium-proef rapporteerde `PASS` en controleerde de 28 examens en 1.189 vragen.
+
+De oudere 21/25-rubriceringsblokkade in de historische CI-notities is daarmee voor de actuele PR-head opgelost. De huidige toetsnorm is niet verlaagd; de programmarubricering is uitgebreid tot de volledige actuele broninventaris. De historische vermeldingen hieronder documenteren de eerdere mislukte runs en zijn geen actuele blokkade meer.
+
+### AI-bronbundels en menselijke review
+
+- De builder heeft 1.189 complete kandidaatbundels opgebouwd; 0 zijn goedgekeurd en 1.189 blijven standaard pending.
+- De reviewlijst bevat precies acht geselecteerde kandidaten:
+  `havo-2021-t1-q01`, `vwo-2021-t1-q03`, `havo-2021-t1-q03`, `vwo-2021-t1-q01`, `havo-2021-t1-q04`, `vwo-2021-t1-q20`, `vwo-2021-t2-q30` en `vwo-2024-t1-q32`.
+- Bij een controle van de gegenereerde bundlemanifest bleek dat de acht opgeslagen fingerprints nog naar een eerdere datasetversie verwezen. Commit `8cbb696d1394c2d32260d6dff5dc8070a7ce0352` heeft de fingerprints bijgewerkt naar de exacte actuele bundels en de reviewnotities expliciet als voorlopig gemarkeerd.
+- De acht `reviewedBy`- en `reviewedAt`-velden zijn nog steeds `null`. Er is dus geen menselijke goedkeuring verleend en geen bundel is voor leerlingen beschikbaar.
+- De kandidaatbundelartifact bevat de 1.189 JSON-bundels. De reviewlijst selecteert slechts acht menselijke reviewkandidaten; de overige bundels zijn niet goedgekeurd. De losse reviewweergave die in deze werksessie is gemaakt toont alleen deze acht kandidaten.
+
+### Artefacten en CI op de laatste code-head
+
+Beschikbare artefacten van de geslaagde run 51074033098:
+- AI-kandidaatbundels: artifact ID `17553553132`, verloopt 5 januari 2027 om 13:52:54 UTC.
+- Browserreview van de volledige oefenmodule: artifact ID `17554270615`, verloopt 29 december 2026 om 13:54:33 UTC.
+
+Na de fingerprintverversing is een nieuwe validatieronde gestart:
+- [Publish reviewed exams — run 51081209273](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51081209273).
+- [Validate website — run 51081209685](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51081209685).
+
+Deze nieuwe run moet volledig slagen voordat de fingerprintverversing als gevalideerd geldt.
+
+### Wat resteert
+
+- Laat de nieuwe CI-run op commit `8cbb696d` volledig afronden en controleer dat de huidige acht fingerprints overeenkomen met de nieuw opgebouwde manifestbundels.
+- De BioScope-docent voert daarna zelf de inhoudelijke bronreview van de acht kandidaten uit. Alleen de menselijke reviewer vult daarna `reviewedBy` en `reviewedAt` in.
+- De tien benchmarkgevallen moeten vervolgens tweemaal worden uitgevoerd (twintig echte modelantwoorden) op de aparte evaluatie-Worker. Dit vereist een lokaal geauthenticeerde Wrangler-sessie, de juiste Cloudflare-account en een afzonderlijke geheime runner-sleutel.
+- Twee onafhankelijke beoordelaars moeten iedere output beoordelen: minimaal 8/10 per beoordelaar per output, zonder enige hard failure.
+- Na de benchmark moet de evaluatie-Worker worden uitgeschakeld/verwijderd. Pas na een geteste niet-productie-Supabase-migratie, privacy-/rechtencontrole en afzonderlijke vrijgavebeslissing kan een beperkte leerlingpilot worden voorbereid.
+- PR #115 blijft draft; er wordt niet gemerged of gedeployed en er wordt geen betaalde Cloudflare-billing geactiveerd.
+
+## Directe vervolgstappen
+
+1. Controleer de eindstatus van runs `51081209273` en `51081209685` na de fingerprintverversing.
+2. De docent controleert uitsluitend de acht geselecteerde kandidaten met de actuele bronfingerprints: vraagbeeld tegen origineel, alle contextbeelden en hun volgorde, officieel CV, eventuele aanvulling en rubricering. Voorlopige AI-notities zijn geen goedkeuring.
+3. Na eigen controle vult de docent zelf `reviewedBy`, `reviewedAt` en beknopte reviewnotities in bij uitsluitend de goedgekeurde vragen. Laat de publicatieworkflow daarna alleen die fingerprints vrijgeven.
+4. Wanneer de acht goedgekeurde bundels op `main` aantoonbaar beschikbaar zijn, kan de geïsoleerde evaluatie-Worker worden uitgerold en de twintig modelaanroepen uitvoeren. Houd het Cloudflare-account op Workers Free.
+5. Pas na een geslaagde dubbele review van alle modelantwoorden en de aparte privacy-/rechten-/vrijgavecontrole kan een beperkte leerlingpilot worden besproken.
+
+## Dingen die nadrukkelijk niet zijn gedaan
+
+- Geen wijzigingen naar `main` gemerged.
+- Geen gepubliceerde examendataset of examendocument gewijzigd.
+- Geen Cloudflare Worker gedeployed.
+- Geen modelaanroepen naar Workers AI gedaan.
+- Geen Supabase-migratie op de bestaande database toegepast.
+- Geen leerling-AI ingeschakeld.
+- Geen betaalde Cloudflare-dienst of billing geactiveerd.
+
+### Vervolgcontrole en gerichte browser-testcorrectie — 21 december 2026
+
+Op branch-head `40a4449bac20dc00e6ed61e5f2c6a7c140bf0abe` is de volledige PR-validatie opnieuw bekeken.
+
+- De hoofdjob `validate` slaagde, inclusief de AI-bronbundeltests, de modelrunner- en reviewscorertests, de Cloudflare Worker-/limiettests en de learner-profielintegratie.
+- De afzonderlijke lokale Supabase-validatie slaagde.
+- De homepage-, admin- en oefensetbrowserproeven slaagden.
+- De learner-accountbrowserproef faalde bij de test voor lege invoer voor `Formuleren`. De test gebruikte `havo-2021-t1-q01`, maar diezelfde vraag was eerder in deze test al gebruikt om een gastantwoord naar een leerlingprofiel over te zetten. Het antwoordveld was dus niet leeg; de productiecode deed terecht geen melding voor een ontbrekend eigen antwoord. Dit was een onjuiste testaanname, geen gevonden regressie in de AI-functionaliteit.
+- De browserproef is gecorrigeerd door het antwoordveld in de test expliciet leeg te maken vóór de negatieve validatiecontrole. Daarna wordt alsnog een eigen conceptantwoord ingevuld en de normale hulpaanroep gecontroleerd. De productiecode, echte examendata en database worden hiervoor niet aangepast.
+- De afzonderlijke `browser-practical`-job was bij deze controle nog bezig. De eerdere bekende bronrubriceringsblokkade (21 records voor 25 volledig gepubliceerde examens) blijft apart staan; de norm wordt niet verlaagd.
+
+Cloudflare-documentatie is opnieuw gecontroleerd op 21 december 2026. Het gekozen model `@cf/google/gemma-4-26b-a4b-it` ondersteunt afbeeldingen en vermeldt Zero Data Retention. Workers Free heeft 10.000 Neurons per dag; bij overschrijding worden verdere verzoeken op Free geweigerd. Gebruik boven die gratis grens vereist Workers Paid en kan worden gefactureerd. De interne reservering blijft maximaal 9.000 geschatte Neurons per dag. De status van het daadwerkelijke Cloudflare-account is niet via GitHub vast te stellen; vóór deployment moet expliciet worden gecontroleerd dat het account op Workers Free staat. Er is niets gedeployed en geen billing gewijzigd.
+
+De acht bronkandidaten blijven `pending`; de velden `reviewedBy` en `reviewedAt` zijn nog niet door de BioScope-docent ingevuld. Er zijn geen echte modelaanroepen gedaan. Alle productieflags blijven uitgeschakeld.
+
+### Privacywaarschuwing leerling verduidelijkt — 21 december 2026
+
+Bij controle van de daadwerkelijke aanvraagvelden is de eerste privacywaarschuwing te summier bevonden. De interface noemde alleen de vraag en eventueel het antwoord, terwijl de Worker ook bijbehorende contextafbeeldingen, waar beschikbaar het officiële correctievoorschrift en eventuele aanvulling, en bij vervolgvraag de eerdere vraaggebonden gesprekscontext naar Cloudflare stuurt.
+
+Aangepast op de featurebranch:
+- De leerlingwaarschuwing benoemt nu de examenvraag, relevante contextfragmenten/afbeeldingen, beschikbaar officieel correctievoorschrift en eventuele aanvulling.
+- De waarschuwing maakt duidelijk dat het eigen antwoord bij `Formuleren` en `Nakijken` wordt meegestuurd en dat eerdere gesprekscontext bij een vervolgvraag wordt hergebruikt.
+- De waarschuwing legt uit dat gesprekscontext alleen in het geheugen van de geopende pagina blijft en niet in het leerlingprofiel wordt opgeslagen.
+- De beperkte gebruiksregistratie per vraag wordt expliciet vermeld: alleen dat AI-hulp bij deze vraag is gebruikt, zodat de zelfstandigheid van de eerste beoordeelde poging correct wordt verwerkt.
+- De leerlingbrowserregressietest controleert expliciet dat alle genoemde privacyonderdelen vóór toestemming zichtbaar zijn.
+
+Geen wijziging aan de aanvraaginhoud, verwerking, database, externe diensten of productievlaggen. Dit is een verduidelijking van de informatie vóór toestemming en een bijbehorende test.
+
+### CI-validatie van testcorrectie — branch-head 9235271d
+
+GitHub Actions-run `50897160955` (Validate website, run 4968) op `9235271d00571d6e409932c48531be453252277f` bevestigde:
+- `validate`: geslaagd, inclusief AI-bronbundels, modelrunner/reviewscorer, Worker-/limiettests en Wrangler dry-runs.
+- `learner-account-browser`: geslaagd; de correctie voor het vooraf leegmaken van de testvraag herstelde de eerdere onjuiste testaanname.
+- `practice-browser`, `homepage-browser` en `admin-browser`: geslaagd.
+- Op het moment van vastleggen liepen `browser-practical` en `learner-supabase-local` nog. De aparte examenrubricering blijft een aparte controle; de 21/25-dekking wordt niet afgezwakt.
+
+De nieuwe privacytekst en assertions moeten opnieuw door de CI-run op de nieuwe branch-head worden gevalideerd.
+
+### Aangebrachte beveiliging — begrenzing request-body tijdens stream-uitlezing
+
+Deze verbetering is inmiddels **aangebracht op de featurebranch** in commit `dd06fa26ec71889e4c7dfe386f65f324cde4a542` en is meegenomen in de geslaagde hoofdjob `validate` op head `27772c1`.
+
+- De Worker behoudt de snelle controle op een opgegeven `Content-Length`.
+- De body wordt daarna incrementeel via `request.body.getReader()` gelezen.
+- Zodra de cumulatieve body groter wordt dan 16 kB annuleert de Worker de stream en geeft HTTP 413 terug; de volledige oversized body wordt dus niet eerst in geheugen geladen.
+- De beperkte body wordt na het uitlezen strikt als UTF-8 gedecodeerd. Ongeldige JSON/UTF-8 wordt afgewezen.
+- De integratietest verstuurt een oversized body zonder `Content-Length` en controleert dat de afwijzing plaatsvindt vóór Supabase-authenticatie, limiterreservering, modelaanroep en AI-gebruiksmarker.
+
+Dit is geen openstaande implementatie meer. Houd de limiet en regressietest verplicht bij toekomstige wijzigingen aan de Worker-requestafhandeling.
+
+### Formele privacy- en rechtencontrole vóór leerlingpilot
+
+Technische CI-controles zijn niet voldoende voor vrijgave aan leerlingen. Vóór een pilot moet de schoolverantwoordelijke voor privacy/AVG expliciet beoordelen en vastleggen:
+- Welke leerlinggegevens en inhoud naar Cloudflare gaan, het doel en de grondslag van de verwerking, bewaartermijnen, verwerkersafspraken, eventuele doorgifte en informatie aan leerlingen/ouders.
+- Of de verwerking van leerlingantwoorden en context bij minderjarige leerlingen binnen het schoolbeleid en de gemaakte afspraken past.
+- Of BioScope/Calvijn toestemming of een andere passende grondslag en gebruiksrechten heeft om examenopgaven, contextafbeeldingen, correctievoorschriften en aanvullingen naar de externe AI-dienst te sturen.
+- Of de privacywaarschuwing en eventuele toestemmingstekst aansluiten op de uitkomst van deze beoordeling.
+
+Dit is een vrijgavevoorwaarde; deze technische branchwijzigingen vormen geen juridische beoordeling en vervangen die controle niet.
+
+### Gratis modelbudget en haalbare leerlingcapaciteit — 21 december 2026
+
+De code gebruikt `DEFAULT_LIMITS.dailyEstimatedNeuronBudget = 9.000` en reserveert per aanvraag vooraf geschatte Neurons. De estimator in `cloudflare/ai-exam-coach/src/limits.mjs` rekent met 8.000 invoertokens per afbeelding en maximaal 300 uitvoertokens; de Worker gebruikt ook daadwerkelijk `max_completion_tokens: 300`. De schatting is een veiligheidsraming; de echte Cloudflare-accountlimiet blijft doorslaggevend.
+
+Ter illustratie, exclusief de extra teksttokens van systeeminstructie, correctievoorschrift, contextbeschrijving en leerlinginvoer:
+
+| Afbeeldingen per aanvraag | Geschatte reservering per aanvraag | Optimistisch maximum bij 9.000/dag |
+|---:|---:|---:|
+| 1 | circa 81 Neurons | circa 111 aanvragen/dag |
+| 2 | circa 154 Neurons | circa 58 aanvragen/dag |
+| 4 | circa 300 Neurons | circa 30 aanvragen/dag |
+| 8 | circa 591 Neurons | circa 15 aanvragen/dag |
+
+De werkelijke aantallen liggen lager zodra de tekstinvoer meetelt of de modelschatting hoger uitvalt. Dit is een gedeeld accountbudget voor alle leerlingen samen, geen quotum per klas of leerling. Zodra de reservering op is, weigert de Worker verdere hulp tot de volgende UTC-dag. De huidige limiet van 30 verzoeken per leerling per dag voorkomt niet dat enkele actieve leerlingen een groot deel van het gedeelde budget opgebruiken.
+
+**Conclusie voor de schaalvraag:** de huidige gratis inrichting kan niet beloven dat honderden leerlingen dagelijks meerdere AI-antwoorden kunnen krijgen. Zij kan alleen binnen een harde, gedeelde gratis limiet werken. Vóór een leerlingpilot moet een eerlijk verdeelbeleid worden vastgesteld (bijvoorbeeld lagere daglimieten of een gereserveerd budget per leerling/klas) en moet de feitelijke Neuronconsumptie van een kleine, synthetische benchmark worden vergeleken met de schatting. Verhoog de limiet niet en schakel geen Cloudflare Paid in om tekorten op te lossen zonder een afzonderlijke beslissing van de gebruiker. De evaluatie-worker en leerling-worker delen dezelfde accountbrede gratis Workers AI-toewijzing; voer de evaluatie dus uit als gecontroleerde test en schakel/verwijder de evaluatie-worker daarna.
+
+
+### Laatste vervolgwerk — AI-bronbundels en CI — 21 december 2026, 22:58 CET
+
+Actuele branch-head na de gerichte volledigheidsfix:
+- Commit: `6c164c15408d95182d2c3caa2debe4cd8be43732`.
+- PR #115 staat nog open als draft; basisbranch blijft `main`.
+- Productieflags blijven uitgeschakeld. Er is niets gedeployed en geen Supabase-migratie uitgevoerd.
+
+#### Inhoudelijke volledigheidsfix bronbundels
+
+Bij een aanvullende codecontrole is een onvolledigheid gevonden in `scripts/build-ai-exam-bundles.mjs`: de builder controleerde eerder alleen of ten minste één contextafbeelding en één vraagafbeelding aanwezig waren. Bij een vraag met meerdere relevante context- of vraagfragmenten kon een ontbrekend tweede fragment daardoor onterecht als een complete bronbundel worden behandeld.
+
+Aangepast op de featurebranch:
+- De builder telt nu het aantal verwachte relevante contextfragmenten en vergelijkt dit met het aantal daadwerkelijk ingelezen contextafbeeldingen.
+- Hetzelfde gebeurt voor alle opgegeven vraagafbeeldingen.
+- Een bundel blijft incompleet zolang ook maar één relevant context- of vraagbeeld ontbreekt.
+- De bestaande eisen voor officieel correctievoorschrift, verplichte aanvulling, afbeeldingsformaten, afbeeldingsbudget en fingerprint blijven ongewijzigd.
+- Een nieuwe regressietest controleert achtereenvolgens: ontbrekend tweede contextbeeld = incompleet; alle contextbeelden maar ontbrekend tweede vraagbeeld = incompleet; alle beelden aanwezig = compleet.
+
+Commits:
+- `3f342d1c298b8405991bd241223b1b49c1d87e01` — alle relevante context- en vraagbeelden verplicht stellen.
+- `6c164c15408d95182d2c3caa2debe4cd8be43732` — regressietest voor ontbrekende tweede context-/vraagafbeeldingen.
+
+**Validatie van deze nieuwe fix:** GitHub Actions-checks zijn gestart op commit `6c164c1` (workflowrun `50908851342`). Bij het bijwerken van deze handover stonden de hoofdvalidatie en meerdere browserjobs nog in de wachtrij. De nieuwe test wordt dus pas als geslaagd beschouwd nadat de bijbehorende CI-run volledig is afgerond.
+
+#### Meest recente afgeronde CI op de vorige head
+
+Op commit `dd2625f22e65543f52c6098789f65bcdc1f4870f` is workflowrun `50900160038` afgerond:
+- Geslaagd: `validate` (inclusief AI-bronbundeltests, modelrunner/reviewscorer, Worker-limieten en Wrangler dry-runs).
+- Geslaagd: `learner-account-browser`, `learner-supabase-local`, `practice-browser`, `homepage-browser` en `admin-browser`.
+- Mislukt: uitsluitend de aparte `browser-practical`-job bij de bestaande bronrubriceringstest. Het log meldt `21 !== 25`: 21 rubriceringsrecords tegenover 25 volledig gepubliceerde examens. De daaropvolgende herbouwstappen zijn daarom overgeslagen.
+- De toetsnorm van 25 records is niet verlaagd en de broncontrole is niet omzeild. Dit probleem hoort bij het afzonderlijke Examenverwerker-/brondata-traject en is geen AI-testfout.
+
+De bijbehorende publicatieworkflowrun `50900160201` is technisch geslaagd, maar heeft bij de PR-trigger bewust niet naar `main` gepubliceerd:
+- Kandidaatbundelartefact: `bioscope-ai-exam-bundle-review-candidates`, artifact ID `17480243208`, vervalt 4 januari 2027 om 21:13:44 UTC.
+- Browserreviewartefact: `bioscope-exam-publication-browser-review`, artifact ID `17480472145`, vervalt 28 december 2026 om 21:15:16 UTC.
+- [Publicatieworkflowrun 50900160201](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50900160201).
+
+#### Bronreview en vrijgave blijven geblokkeerd
+
+De actuele reviewlijst bevat acht kandidaatvragen. Voor alle acht zijn `reviewedBy` en `reviewedAt` nog `null`; er zijn dus nul definitieve bron-goedkeuringen. De docent blijft verantwoordelijk voor de zelfstandige controle van de originele opgave, alle relevante contextbeelden, het officiële correctievoorschrift en eventuele aanvulling.
+
+De twintig echte modelaanroepen zijn nog niet uitgevoerd. De aparte evaluatie-Worker is niet gedeployed. De productie-Worker is niet gedeployed. De leerlingfeature blijft uit.
+
+#### Vervolg vanaf deze commit
+
+1. Controleer de volledige CI-run `50908851342` op head `6c164c1`; bevestig expliciet dat de nieuwe incomplete-bundelregressietest slaagt.
+2. Behandel de 21/25-rubriceringsdekking apart; wijzig de toetsnorm niet om PR #115 groen te maken.
+3. Laat de BioScope-docent de acht bronbundels zelfstandig beoordelen en pas daarna zelf de menselijke reviewvelden invullen.
+4. Publiceer uitsluitend de expliciet goedgekeurde bundels via de bestaande publicatieworkflow.
+5. Pas daarna kan de geïsoleerde modelbenchmark op de aparte evaluatie-Worker worden voorbereid. Geen leerling- of productie-Worker activeren vóór alle inhoudelijke, privacy-, kosten- en kwaliteitsgates zijn gehaald.
+
+**Ongewijzigde veiligheidsgrenzen:** geen wijzigingen aan `main`, de gepubliceerde examendataset of bestaande leerlinggegevens; geen deployment; geen betaalde Cloudflare-dienst; geen echte leerlingdata in de benchmark.
+
+
+### Beveiligde begrenzing van externe brondownloads — 21 december 2026
+
+Een aanvullende Worker-codecontrole vond een geheugen-/resource-risico bij het ophalen van goedgekeurde exambronbestanden. De Worker controleerde de werkelijke bestandsgrootte pas nadat `response.arrayBuffer()` de volledige externe response al in geheugen had geladen. Bij een onverwacht groot of gemanipuleerd antwoord zou de limiet dus pas achteraf ingrijpen.
+
+Aangepast op de featurebranch:
+- Nieuwe helper `readResponseBytesWithinLimit()` leest externe bronresponses incrementeel via een stream.
+- Als een opgegeven `Content-Length` al boven de limiet ligt, wordt de response direct geannuleerd vóór het uitlezen.
+- Als `Content-Length` ontbreekt of te laag is, wordt de cumulatieve werkelijk gelezen bytegrootte gecontroleerd. De stream wordt geannuleerd zodra de limiet wordt overschreden.
+- De helper wordt toegepast op zowel JSON-manifest-/bundelbestanden als de bijbehorende context-, opgave- en CV-afbeeldingen.
+- De bestaande maximale groottes, SHA-256-controle, MIME-typecontrole, toegestane GitHub-paden, bronfingerprints en fail-closed goedkeuringscontrole blijven ongewijzigd.
+- Nieuwe unitregressietest: bestand precies op de limiet wordt geaccepteerd; te grote stream zonder `Content-Length` wordt afgebroken; een te grote gedeclareerde `Content-Length` wordt vóór body-uitlezing afgewezen.
+
+Commits:
+- `bcc7e42a35b61b18f3600376915cc46107366864` — begrensde stream-uitlezing voor externe exambronnen.
+- `e9552a57784cd2af11b4e6a3cdf104dcba80b897` — regressietests voor de bytegrens en streamannulering.
+
+#### CI-status van de twee laatste codewijzigingen
+
+- Op commit `6c164c15408d95182d2c3caa2debe4cd8be43732` heeft stap 7 (`Test controlled AI exam-source bundles and model evaluation runner`) in workflowrun `50908851342` **succesvol** afgerond. Daarmee zijn de nieuwe builderlogica en de regressietest voor ontbrekende context-/vraagafbeeldingen door deze testset gekomen.
+- In dezelfde workflowrun is stap 8 (`Test isolated Cloudflare AI helper and usage limits`) geannuleerd voordat deze klaar was. De hoofdjob en meerdere browserjobs zijn vervolgens geannuleerd toen nieuwe commits naar de branch werden gepusht. Dit is geen testpass; de Worker-testset moet opnieuw volledig worden uitgevoerd.
+- `learner-supabase-local` in run `50908851342` is wel succesvol afgerond.
+- `browser-practical` was bij de laatste controle nog bezig met de bestaande gepubliceerde examendataset; de eerdere 21/25-rubriceringsfout blijft een aparte brondata-blokkade. Een latere branchpush heeft de publicatieworkflowrun `50908964200` geannuleerd voordat de browsercontrole kon worden afgerond.
+- Voor commit `e9552a57784cd2af11b4e6a3cdf104dcba80b897` zijn nieuwe GitHub Actions-checks aangemaakt, maar deze stonden bij het bijwerken van deze handover nog in de wachtrij. De bounded-stream wijziging is daarom nog niet als CI-geslaagd aangemerkt.
+
+#### Actuele branchstatus
+
+- De codewijzigingen omvatten de bronbundelvolledigheidsfix en de begrensde downloadstreams.
+- De laatst bekende PR-head is `e9552a57784cd2af11b4e6a3cdf104dcba80b897`; PR #115 staat open als draft.
+- De documentatie-/handoverwijzigingen zijn zelf als aparte commits vastgelegd. De handover wordt bij ieder betekenisvol vervolg bijgewerkt.
+- De acht kandidaat-bronbundels blijven zonder menselijke goedkeuring (`reviewedBy: null`, `reviewedAt: null`).
+- Geen echte modelaanroepen, deployments, productiemigraties of wijzigingen aan `main`/leerlinggegevens.
+
+#### Volgende acties
+
+1. Wacht niet op een deployment: controleer eerst de nieuwe CI-checks voor head `e9552a5`; herhaal de Worker-tests en browserchecks als GitHub jobs heeft geannuleerd.
+2. Bevestig dat zowel de bronbundelvolledigheidstest als de nieuwe bounded-streamtest slagen.
+3. Behandel de 21/25-rubriceringsdekking apart en herstel de ontbrekende rubriceringsrecords via het brondata-/Examenverwerker-traject; verlaag de norm niet.
+4. Houd alle bronbundels pending totdat de docent elke bron onafhankelijk heeft gecontroleerd.
+5. De modelbenchmark, Cloudflare-evaluatiedeployment, Supabase-productiemigratie en leerlingpilot blijven geblokkeerd tot de menselijke bronreview, volledige technische validatie, privacy-/rechtencontrole en gratis-accountcontrole zijn afgerond.
+
+
+### Integrale CI-uitkomst na begrensde bronstreams — 21 december 2026
+
+#### Branch en gevalideerde code
+
+- De featurebranch is nog steeds `feature/ai-exam-coach-20261221`; PR #115 staat open als draft tegen `main`.
+- De laatste codewijziging is commit `e9552a57784cd2af11b4e6a3cdf104dcba80b897` (begrensde bronstreamtests).
+- De actuele PR-head bij deze handoverupdate is `ee5b051fb9d9b786da67054e1722f1e1013cf6ae`; dit is de documentatiecommit boven op die code.
+- Geen wijzigingen aan `main`, examendataset op `main`, productieconfiguratie, leerlinggegevens of productie-/evaluatie-Workers.
+
+#### Volledig geslaagde hoofdvalidatie
+
+GitHub Actions-run `50909664725`, workflow **Validate website**, op PR-head `ee5b051`:
+- De volledige job `validate` is **geslaagd**.
+- Stap 7 `Test controlled AI exam-source bundles and model evaluation runner`: **geslaagd**. Dit bevat de regressietest waarbij één ontbrekend context- of vraagbeeld de bundel incompleet houdt.
+- Stap 8 `Test isolated Cloudflare AI helper and usage limits`: **geslaagd**. Dit bevat de nieuwe regressietest voor het begrensd uitlezen van externe response-streams, annuleren bij overschrijding en vroege afwijzing op basis van `Content-Length`.
+- Ook geslaagd: publicatie-/frontendvalidatie, formatieve docent-oefensets, learner profile/security/progress, datasetprojectie, gesloten en meerkeuzevragen, errata, CV-aanvullingen, fingerprintcontrole, afbeeldingsvalidatie, bibliotheekaudit en beheerinterface-JavaScript.
+- Daarnaast zijn `practice-browser`, `admin-browser` en `learner-account-browser` geslaagd.
+- Op het moment van vastleggen liepen `homepage-browser`, `learner-supabase-local` en `browser-practical` nog. Ze worden niet als geslaagd gerapporteerd totdat GitHub een eindstatus geeft.
+
+#### Publicatie- en bundelworkflow
+
+GitHub Actions-run `50909664601`, workflow **Publish reviewed exams to BioScope**, PR-event:
+- Geslaagd: synchronisatiesnapshot ophalen, bestaande CV-fragmenten renderen, AI-bronbundels bouwen, kandidaatbundels uploaden en complete website-/datasetvalidatie.
+- De aanvullende browserproef op alle gepubliceerde contexten en vragen liep op het moment van vastleggen nog.
+- Kandidaatbundelartefact: `bioscope-ai-exam-bundle-review-candidates`, artifact ID `17484664017`, circa 2,0 MB, vervalt op 4 januari 2027 om 22:04:50 UTC.
+- Omdat dit een PR-run is, publiceert deze workflow niet naar `main`.
+
+#### Niet-AI-gerelateerde rubriceringsblokkade
+
+Een eerdere volledige broncontrole op commit `dd2625f` meldde 21 rubriceringsrecords tegenover 25 volledig gepubliceerde examens (`21 !== 25`) in `browser-practical`. De norm is niet verlaagd en de broncontrole wordt niet omzeild. De nieuwe `browser-practical`-job was bij deze handoverupdate nog bezig; controleer de eindstatus en behandel eventuele 21/25-uitkomst als een afzonderlijk Examenverwerker-/brondataherstel.
+
+#### Huidige vrijgavepoort
+
+- De acht kandidaatbundels staan nog altijd zonder definitieve menselijke bron-goedkeuring: `reviewedBy: null` en `reviewedAt: null`. Alleen de BioScope-docent kan ze inhoudelijk goedkeuren.
+- Er zijn nog geen echte modelantwoorden verzameld en de benchmarkstatus blijft `not_run_real_model_output`.
+- Geen Cloudflare deployment, geen Supabase-productiemigratie en geen leerlingpilot. Productieflags blijven uit.
+- Geen Cloudflare Paid-plan, automatische billing of kostenveroorzakende deployment geactiveerd.
+
+#### Vervolg
+
+1. Lees de eindstatus van alle nog lopende jobs in run `50909664725` en publicatierun `50909664601`.
+2. Herstel een eventuele 21/25-rubriceringsachterstand uitsluitend in het aparte brondata-/Examenverwerker-traject; verlaag de controledrempel niet.
+3. Laat de docent zelf elk van de acht AI-bronbundels controleren en de expliciete reviewvelden invullen.
+4. Pas na menselijke brongoedkeuring en publicatie op `main` kan de afzonderlijke evaluatie-Worker worden klaargemaakt voor de twintig synthetische modelaanroepen. Geen leerling- of productie-Worker activeren voordat de twee reviewers alle twintig antwoorden hebben beoordeeld volgens de vaste 8/10- en hard-failure-gates.
+
+
+### Benchmarkrunner vergrendeld op het vaste twintig-outputprotocol — 21 december 2026
+
+Bij een laatste controle van de evaluatieprocedure is een inconsistentie gevonden: de reviewscorer vereiste precies twintig modelantwoorden (tien cases × twee herhalingen), terwijl de runner via `BIOSCOPE_AI_EVAL_REPETITIONS=1` ook tien modelaanroepen kon starten. Zo'n gedeeltelijke run kon nooit door de scorer worden vrijgegeven en zou wel een deel van het gratis modelbudget gebruiken.
+
+Correctie op de featurebranch:
+- De runner accepteert uitsluitend `BIOSCOPE_AI_EVAL_REPETITIONS=2`.
+- Waarden 1, 3, 0 en niet-gehele aantallen worden vóór de netwerk-/modelaanroepen afgewezen.
+- De standaard blijft 2; de runner voert dus altijd de vaste 20 modelaanroepen uit.
+- De scorer blijft onafhankelijk controleren dat alle 10 cases ieder exact tweemaal voorkomen en dat er 2 onafhankelijke reviewers zijn.
+- De minimumscore 8/10 per reviewer per output en de hard-failureblokkade zijn niet gewijzigd.
+
+Commits:
+- `e63c37c257c5fa9a010b2b57461a00b6ef7d4e61` — repetitions op exact twee vergrendelen.
+- `b37e57171e624293a5d099a886163c256faec9c6` — regressietests voor 1, 3, 0 en 2,5 herhalingen.
+
+**Validatie:** de nieuwe runnerregressietest is toegevoegd, maar moet nog in de nieuwste GitHub Actions-run slagen. De eerder afgeronde hoofdvalidatie op `ee5b051` was volledig groen, inclusief de AI-bronbundel-/modelrunner-tests en Cloudflare Worker-/limiettests; die uitvoering bevatte deze laatste runnerwijziging nog niet.
+
+#### Actuele positie
+
+- PR #115 blijft een draft en niet samengevoegd.
+- De nieuwe benchmarkaanpassing verandert geen productiecode en start geen modelaanroepen.
+- Acht kandidaatbundels wachten nog op menselijke bronreview; er zijn nul definitieve goedkeuringen.
+- Geen evaluatie-Worker of leerling-Worker gedeployed; geen Supabase-productiemigratie uitgevoerd; AI blijft uitgeschakeld.
+- De aparte `browser-practical`-controle van de bestaande examendataset is niet aangepast en de norm van 25 examens blijft staan.
+
+
+### Bevestigde CI voor het vaste benchmarkaantal — 21 december 2026
+
+De volledige `validate`-job van GitHub Actions-run `50910842374` op PR-head `df9a959` is **geslaagd**. Daarmee is ook de laatste wijziging — het verplicht exact tweemaal uitvoeren van elk benchmarkgeval — technisch gevalideerd.
+
+Expliciet bevestigd in die run:
+- `Test controlled AI exam-source bundles and model evaluation runner`: geslaagd.
+- `Test isolated Cloudflare AI helper and usage limits`: geslaagd, inclusief bounded-streamtest en de nieuwe runner-regressietest die 1, 3, 0 en 2,5 herhalingen afwijst.
+- Alle overige stappen in de `validate`-job (21 stappen) zijn geslaagd, waaronder frontend/publicatiedata, leerlingintegratie, bronafbeeldingen, examenvraagtypes, errata, CV-aanvullingen, library-audit en beheerinterface.
+
+Bij het vastleggen van deze aanvullende status liepen de parallelle browser-/praktijkjobs nog; zij zijn niet meegenomen in de conclusie dat `validate` is geslaagd. De aparte `browser-practical`-job in de vorige volledig afgeronde uitvoering gaf opnieuw de bekende bronrubriceringsfout `21 !== 25`. Die norm en controle blijven ongewijzigd.
+
+- PR #115 blijft open als draft; de codebranch is niet samengevoegd.
+- De runneraanpassing doet geen modelaanroepen; benchmarkstatus blijft `not_run_real_model_output`.
+- De acht bundels hebben nog steeds nul definitieve menselijke goedkeuringen.
+- Geen deployment, productiemigratie of kostenveroorzakende wijziging.
+
+
+### Vervolg — volledige PR-validatie en aanscherping evaluatie-endpoint — 21 december 2026
+
+#### Meest recente volledig afgeronde validatie vóór de nieuwe endpointpin
+
+GitHub Actions-run `50911111018` op commit `25a0b9d`:
+- `validate`: geslaagd, inclusief AI-bronbundels/modelrunner, Cloudflare Worker-limieten, privacy-/leerlingintegratie, bronafbeeldingen en alle andere technische validaties.
+- `homepage-browser`, `practice-browser`, `admin-browser` en `learner-account-browser`: alle geslaagd.
+- `learner-supabase-local`: geslaagd.
+- Alleen `browser-practical` faalde, bij de aparte bestaande controle `Validate dual-programme rubrics and source evidence`: **21 rubriceringsrecords tegenover 25 vereiste records**. Het log bevestigt dat de browserproef screenshots heeft opgeslagen vóór deze broncontrole faalde; artifact ID `17486366347`.
+- De publicatieworkflowrun `50911111125` slaagde volledig met de bestaande dataset: de AI-bronbundels zijn gebouwd, de complete dataset/site validatie slaagde en alle gepubliceerde examenvragen/contextgroepen zijn in Chromium doorlopen. De commit/publicatiestap naar `main` is bij het PR-event bewust overgeslagen.
+- Nieuwe kandidaatbundelartefact: `17486135574` (8 kandidaten; circa 2 MB; verloopt 4 januari 2027 22:12:05 UTC). Browserreviewartefact: `17485593419` (verloopt 28 december 2026 22:13:44 UTC).
+
+#### Nieuwe beveiligingscontrole: exacte Cloudflare-accountpin voor modelbenchmark
+
+Een nadere controle van `scripts/run-ai-model-evaluation.mjs` vond dat de runner wel de Worker-naam en het domein `workers.dev` controleerde, maar ieder Cloudflare-accountsubdomein accepteerde. Dat was geen exacte hostpinning. Bij een verkeerd geconfigureerde endpoint kon de runner daardoor zijn geheime evaluatiesleutel naar een andere Cloudflare-accounthost sturen.
+
+Aangescherpt op de featurebranch:
+- De runner vereist nu naast de endpoint de afzonderlijke variabele `BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN`.
+- Het hostadres moet exact gelijk zijn aan `bioscope-ai-exam-coach-eval.<verwacht-accountsubdomein>.workers.dev`.
+- Een ontbrekend accountsubdomein of afwijkende hostname leidt tot een fout vóór de health-request en vóór verzending van de geheime runnersleutel.
+- De bestaande eisen voor HTTPS, de aparte eval-Workernaam, geen pad/poort/querystring, expliciete runbevestiging, de `evaluationOnly: true` healthcheck en de vaste 20 modelaanroepen blijven gelden.
+- README is bijgewerkt met de extra PowerShell-instelling.
+
+Commits:
+- `0b02cbc5b9eb9127a7836e5eb974c58772c697a5` — exact accountsubdomein controleren vóór sleutelverzending.
+- `307deaa4a21391b9a1681e5691574a9eeb4402a5` — positieve en negatieve regressietests voor ontbrekende en afwijkende accountpin.
+- `797ab4599381161ce5ecfad11fdcefdc533828f5` — documentatie en voorbeeldcommando bijgewerkt.
+
+**CI voor de nieuwe accountpin:** de run op commit `307deaa` werd geannuleerd doordat direct daarna de README-commit `797ab45` naar de branch kwam. Nieuwe workflows op `797ab45` zijn aangemaakt (`Validate website` run `50914926805`; `Publish reviewed exams to BioScope` run `50914926736`) en stonden bij het bijwerken van deze handover nog in de wachtrij. De accountpin is dus nog niet als CI-geslaagd aangemerkt.
+
+#### Kostencontrole (actuele Cloudflare-documentatie)
+
+Cloudflare heeft Workers AI-pricing op 14 december 2026 bijgewerkt:
+- De gratis Workers AI-toewijzing is **10.000 Neurons per account per dag**; de limieten resetten om 00:00 UTC.
+- Op Workers Free worden verdere AI-requests na de gratis toewijzing geweigerd. Gebruik daarboven vereist Workers Paid; op Workers Paid wordt boven de gratis toewijzing $0,011 per 1.000 Neurons gerekend.
+- Gemma 4 26B A4B wordt afgerekend met 9.091 Neurons per miljoen inputtokens en 27.273 Neurons per miljoen outputtokens.
+- De interne limiet van 9.000 geschatte Neurons per dag ligt onder de gratis toewijzing, maar blijft een schatting van input-/outputtokens. De providerquota is de uiteindelijke grens.
+- De evaluatie- en productie-Worker gebruiken afzonderlijke Durable Object-opslag en delen dus niet één interne teller. De Cloudflare AI-toewijzing is wél accountbreed. Houd daarom de bestaande volgorde aan: voer hoogstens één Worker tegelijk uit, verwijder/schakel de evaluatie-Worker uit vóór de leerling-Worker ooit wordt geactiveerd en schakel geen betaald abonnement/billing in.
+
+Bronnen:
+- Cloudflare Workers AI pricing (laatst bijgewerkt 14 december 2026): https://developers.cloudflare.com/workers-ai/platform/pricing/
+- Gemma 4 26B A4B modelinformatie en invoerparameters: https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
+
+#### Actuele vrijgavepoort
+
+- PR #115 blijft open als draft; de branch is niet samengevoegd.
+- De featureflag in `assets/bioscope-ai-coach-config.js` blijft `enabled: false`; de productie-Worker blijft `AI_ENABLED: false`.
+- De acht kandidaatbundels hebben nul definitieve bron-goedkeuringen.
+- Er zijn geen echte modelaanroepen of modelkwaliteitsscores.
+- Geen Cloudflare deployment, geen Supabase-productiemigratie, geen wijziging aan `main` of leerlinggegevens.
+- De 21/25-rubriceringsfout blijft een afzonderlijke brondata-/Examenverwerker-blokkade. De toetsnorm is niet aangepast en de Examenverwerker is niet gewijzigd.
+
+#### Vervolg vanaf deze commit
+
+1. Controleer CI-runs `50914926805` en `50914926736` op de nieuwste branch-head.
+2. Bevestig dat de nieuwe endpointpin regressietests slagen.
+3. Houd de 21/25-controle als afzonderlijke blokkade zichtbaar; geen gate verlagen of overslaan.
+4. Houd alle acht AI-bronbundels pending totdat de docent ze zelfstandig heeft gecontroleerd en de reviewvelden invult.
+5. Vraag vóór de latere benchmarkuitvoering het exacte Cloudflare `workers.dev`-accountsubdomein op en gebruik dat afzonderlijk voor `BIOSCOPE_AI_EVAL_WORKERS_DEV_SUBDOMAIN`.
+6. Geen deployment/modelaanroepen voordat de menselijke bronreview, volledige CI, accountpin en gratis-plan-/kostencontrole zijn bevestigd.
+
+
+### Extra validatie accountsubdomein — 21 december 2026
+
+De endpointpin controleert nu ook de DNS-labelsyntaxis van het afzonderlijke Cloudflare-accountsubdomein: alleen 1–63 kleine letters, cijfers en interne koppeltekens; een label mag niet met een koppelteken beginnen of eindigen. Regressietests dekken vooraan-/achteraan-koppeltekens, punten en een label langer dan 63 tekens. Deze laatste wijziging is gecombineerd met de handoverupdate in één branchcommit om de CI-run niet opnieuw door een latere handoverpush te annuleren.
+
+De nieuwe volledige CI wordt op de resulterende branch-head uitgevoerd. Totdat die is afgerond, blijft de endpointpin wijziging onbevestigd door CI. Geen Cloudflare deployment en geen modelaanroepen.
+
+
+Aanvullende testcorrectie: een subdomein met een punt wordt al door de eerdere exacte Worker-hostvormcontrole afgewezen; de test verwacht daarvoor nu expliciet die hostvormfout. Labels met een voor-/achteraan-koppelteken of meer dan 63 tekens worden afgewezen door de afzonderlijke DNS-labelcontrole. De controle blijft fail-closed en de runnersleutel wordt bij geen van beide fouten verstuurd.
+
+### CI-onderzoek en correctie benchmarkhost — 21 december 2026
+
+De validatierun op commit `f4107c974e0978e0ffc362517b5bf4134ceb198d` vond één concrete regressie in de benchmarkrunner. De hostvormcontrole in `scripts/run-ai-model-evaluation.mjs` bevatte dubbel ge-escape-te punten. Daardoor werd de geldige hostname `bioscope-ai-exam-coach-eval.<account>.workers.dev` ten onrechte afgewezen. Dit veroorzaakte vijf falende runner-tests; de overige 53 van de 58 Cloudflare-Worker-tests slaagden. De runner stuurde geen benchmarksleutel en voerde geen modelaanroepen uit.
+
+De regex is gecorrigeerd zodat de punten als letterlijke DNS-scheidingstekens worden gecontroleerd. De bestaande tests controleren zowel een geldige configuratie als afwijkende hosts, ontbrekende accountpins en ongeldige DNS-labels. De test voor de geldige configuratie fungeert hiermee ook als regressietest voor deze fout.
+
+Overige resultaten van run `50915802763`:
+- Homepage-, oefenmodule-, beheeromgeving- en leerlingaccount-browserjobs: geslaagd.
+- Lokale Supabase-leerlingintegratietest: geslaagd.
+- De hoofdvalidatie stopte bij de vijf benchmarkrunner-tests; de daaropvolgende stappen zijn daardoor overgeslagen.
+- De afzonderlijke `browser-practical`-job was bij deze handoverupdate nog bezig met het synchronisatiesnapshot; de voorafgaande browserproef van de huidige oefenmodule was geslaagd.
+- Publicatierun `50915802786` heeft de dataset/sitevalidatie, bouw van kandidaat-bronbundels en Chromium-controle van gepubliceerde vragen/contextgroepen voltooid. De rubricerings-/datasetbouwstappen en publicatie naar `main` zijn bij dit PR-event overgeslagen; er is niets naar `main` gepubliceerd.
+
+De nieuwe regexcorrectie moet nog door de volledige CI worden bevestigd. De bestaande 21/25-rubriceringsblokkade blijft een afzonderlijke gate en wordt niet versoepeld. Er zijn nog steeds nul definitieve menselijke bron-goedkeuringen, geen echte modelaanroepen, geen deployment en geen productiemigratie.
+
+
+### Tweede CI-controle en laatste testassertie — 21 december 2026
+
+Validatierun `50916778559` op commit `9f36c21d5427861b14b1c12fa8bd69aeff736451` bevestigde de regexcorrectie: **57 van de 58 Cloudflare-Worker-tests slaagden**. De enige resterende fout zat niet in de hostcontrole, maar in de verwachte tekst van de test voor een ontbrekende accountpin. De code meldt correct `het vaste Cloudflare workers.dev-accountsubdomein`; de test zocht naar `vast` zonder de verbuigings-e. De testassertie is aangepast om de exacte formulering te controleren.
+
+De runnertests en Worker-tests moeten na deze uitsluitend testgerichte correctie opnieuw volledig slagen. Geen modelbenchmark is gestart, de geheime runnersleutel is niet verzonden en er was geen modelverbruik. De eerdere browser- en integratiejobs van deze run waren nog niet allemaal afgerond bij het vastleggen van deze update; resultaten worden alleen als geslaagd vermeld wanneer GitHub Actions dat bevestigt.
+
+
+### Definitieve CI-stand en bronrubricering — 21 december 2026
+
+#### AI- en sitevalidatie op commit `797303918438aa4d3a56bec172fce4ece3599962`
+
+GitHub Actions:
+- Validate website-run `50917104073`: de hoofdjob `validate` is volledig geslaagd. Daarin slaagden de 9 benchmarkrunner-tests, alle 58 Cloudflare-Worker-tests, beide Wrangler dry-runs, bronbundelcontroles, privacy-/leerlingintegratie, sitevalidatie, examendata- en afbeeldingvalidatie en bibliotheekaudit.
+- `homepage-browser`, `practice-browser`, `admin-browser`, `learner-account-browser` en `learner-supabase-local`: geslaagd.
+- De workflow-run als geheel heeft de conclusie `failure` door uitsluitend de afzonderlijke `browser-practical`-job. De browserproef van de huidige oefenmodule is geslaagd; de volgende, onafhankelijke bronrubriceringsgate faalt op 21 tegenover 25 vereiste examendossiers.
+- Publicatieworkflow-run `50917104123`: volledig geslaagd. Antwoordmodel-fragmenten zijn gerenderd, acht AI-kandidaatbronbundels zijn gebouwd, de complete site/datasetvalidatie slaagde en alle gepubliceerde vragen/contextgroepen zijn in Chromium doorlopen. De rubricerings-/datasetbouwstappen zijn bij deze PR-run overgeslagen en de stap `Commit and publish the validated exam dataset to main` is overgeslagen. Er is niets naar `main` gepubliceerd.
+
+#### De vier ontbrekende bronrubriceringen
+
+De actuele Examenverwerker-bronbranch was tijdens de praktijkproef commit `44ee5f856416dada4bf56917519617634023150d`. De leerdata bevat 25 volledig gepubliceerde examendossiers, terwijl `scripts/exam-programme-rubricering.json` 21 examenrecords bevat. De vier ontbrekende dossiers zijn:
+
+| Examen | Vragen | Examensleutel |
+|---|---:|---|
+| vwo 2022 tijdvak 1 | 39 | `436031b0d5fff7fee7e3` |
+| havo 2022 tijdvak 1 | 44 | `b2c5efb9a46e7634c5a5` |
+| havo 2022 tijdvak 3 | 46 | `b39d2ee16167688dc068` |
+| vwo 2022 tijdvak 2 | 43 | `b8ef3f627c0d6e3f89a2` |
+
+De bestaande norm van 25 blijft intact. Er is geen rubricering, examendossier, testgate of Examenverwerker-code aangepast. De vier curriculumkoppelingen moeten afzonderlijk inhoudelijk worden beoordeeld en geregistreerd voordat deze bestaande gate kan slagen.
+
+#### Reviewartefacten
+
+- [AI-bronbundels voor docentreview — acht kandidaten](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50917104123/artifacts/17486484926) — circa 2,0 MB; beschikbaar tot 4 januari 2027, 22:44 UTC. Dit zijn kandidaatbundels, geen goedgekeurde bronnen.
+- [Browserreview van alle gepubliceerde examenvragen/contextgroepen](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50917104123/artifacts/17489120378) — beschikbaar tot 28 december 2026, 22:45 UTC.
+- [Browserreview van de oefenmodule/praktijkproef](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50917104073/artifacts/17487602534) — beschikbaar tot 28 december 2026, 22:47 UTC.
+
+#### Vrijgave blijft geblokkeerd
+
+- PR #115 staat open als draft; niet samengevoegd.
+- Browserfeatureflag blijft `enabled: false`; productie-Worker blijft `AI_ENABLED: false`.
+- Acht kandidaatbundels, nul definitieve menselijke bron-goedkeuringen.
+- Geen echte modelaanroepen, geen modelkwaliteitsscore, geen Cloudflare-deployment en geen Supabase-productiemigratie.
+- `main`, de gepubliceerde examendataset en leerlinggegevens zijn niet gewijzigd.
+
+De functionele codecorrecties zijn getest op commit `7973039`. Deze handoverupdate is documentatie-only; er kan daardoor nog een nieuwe PR-validatierun worden aangemaakt, zonder functionele codewijziging.
+
+
+### Versterking benchmark runner-secret — 21 december 2026
+
+De documentatie eiste al minimaal 32 willekeurige bytes voor de afzonderlijke evaluatiesleutel, maar de eis werd nog niet technisch afgedwongen. Dat is nu fail-closed gemaakt:
+
+- De benchmarkrunner meet de UTF-8-byte-lengte en weigert een sleutel korter dan 32 bytes, vóór de eerste netwerkrequest.
+- De evaluatie-Worker weigert een te korte of ontbrekende serversecret met `evaluation_key_misconfigured` (HTTP 503), zowel op de health-check als op de assist-endpoint. Er vindt dan geen modelaanroep plaats.
+- Regressietests controleren 31 bytes (afwijzen), 32 bytes (accepteren) en een multibyte-UTF-8-grensgeval. De Worker-tests controleren dat een zwakke sleutel zowel health als assist blokkeert.
+- De productiefeatureflag en productie-Workerconfiguratie zijn ongewijzigd uitgeschakeld. Deze wijziging configureert of verstuurt geen echte sleutel en start geen benchmark.
+
+De volledige CI op deze wijziging moet nog slagen. Geen deployment en geen modelaanroepen.
+
+
+### CI-validatie na aanscherping runner-secret — 21 december 2026
+
+Functionele commit: `97748fe6ff26a8bd81ed8ddbd24ab87935a52384`.
+
+#### Hoofdvalidatie
+
+Validate website-run [50919137708](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137708):
+- Hoofdjob `validate`: **geslaagd**.
+- 9 tests voor AI-bronbundels en benchmarkcases: 9 geslaagd, 0 mislukt.
+- 60 Cloudflare AI Worker-, runner- en limiettests: 60 geslaagd, 0 mislukt. Hieronder vallen de nieuwe controles voor de minimale runner-secretlengte.
+- Beide Wrangler deployment-dry-runs: geslaagd; er is niet gedeployed.
+- Examendata-, antwoordverwerkings-, afbeelding- en bibliotheekcontroles: geslaagd. De afbeeldingcontrole vond 1.038 vragen en bevestigde dat alle primaire, context- en vraagafbeeldingen aanwezig en leesbaar zijn.
+- Browserjobs `practice-browser`, `homepage-browser`, `admin-browser` en `learner-account-browser`: geslaagd.
+- `learner-supabase-local`: geslaagd; de lokale teststack is daarna opgeruimd.
+- De workflow-run heeft als geheel `failure` door alleen de afzonderlijke `browser-practical`-job. De browserinteractie van de oefenmodule is geslaagd; de daarna uitgevoerde bronrubriceringgate stopt op `21 !== 25`.
+
+#### Hercontrole rubriceringsgate op de actuele bronsnapshot
+
+De praktijkrun heeft de Examenverwerker-bronbranch uitgecheckt op commit `e763486983cf6fa0c33d09f50e3d214b8e8c19f9`. Vergelijking van die leerdataset met `scripts/exam-programme-rubricering.json` bevestigt:
+- 25 volledig gepubliceerde examendossiers.
+- 21 examenrecords in de dubbele curriculumrubricering.
+- De vier ontbrekende examens zijn ongewijzigd: vwo 2022 tijdvak 1 (39 vragen), havo 2022 tijdvak 1 (44), havo 2022 tijdvak 3 (46) en vwo 2022 tijdvak 2 (43).
+- De grens blijft 25; de gate is niet aangepast en er zijn geen rubriceringsrecords gegenereerd of gewijzigd.
+
+#### Publicatievalidatie
+
+Publish reviewed exams-run [50919137868](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137868): **volledig geslaagd**. De officiële antwoordmodel-fragmenten zijn gerenderd, acht kandidaatbronbundels zijn gebouwd, de complete site/datasetvalidatie slaagde en alle gepubliceerde examenvragen/contextgroepen zijn in Chromium doorlopen. De workflow heeft de rubriceringscontrole, datasetbouw en `Commit and publish the validated exam dataset to main` overgeslagen wegens de PR-context. Er is niets naar `main` gepubliceerd.
+
+Reviewartefacten van deze runs:
+- [Acht AI-bronbundelkandidaten](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137868/artifacts/17488487991) — circa 2 MB; beschikbaar tot 4 januari 2027, 22:55 UTC.
+- [Browserreview van alle gepubliceerde examenvragen/contextgroepen](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137868/artifacts/17490160085) — beschikbaar tot 28 december 2026, 22:56 UTC.
+- [Browserreview van de oefenmodule/praktijkproef](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137708/artifacts/17489781551) — beschikbaar tot 28 december 2026, 22:57 UTC.
+- [Homepagefilterreview](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137708/artifacts/17488162786).
+
+#### Runner-secret-hardening bevestigd
+
+De tests bevestigen dat:
+- De benchmarkrunner sleutels korter dan 32 UTF-8-bytes vóór netwerkverkeer weigert; 32 bytes wordt geaccepteerd, inclusief het expliciete UTF-8-grensgeval.
+- De evaluatie-Worker een ontbrekende of te korte sleutel zowel op `/health` als op `/v1/assist` met HTTP 503 afwijst (`evaluation_key_misconfigured`).
+- Er is geen echte benchmarksleutel geconfigureerd of verstuurd en er zijn geen modelaanroepen gedaan.
+
+De PR blijft open en draft. Browserfeatureflag `enabled: false`, productie-Worker `AI_ENABLED: false`, geen deployment, geen Supabase-productiemigratie, geen wijziging aan `main` of leerlinggegevens en nul definitieve menselijke goedkeuringen van bronbundels.
+
+Deze handoverupdate is documentatie-only; er is geen functionele codewijziging na commit `97748fe`.
+
+
+### Publicatiebouwer — gesloten-vraagbereik uit bronanalyse gebruiken — 22 december 2026
+
+Actuele PR: [#115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115), branch \`feature/ai-exam-coach-20261221\`, uitgangscommit \`8659de83aa09e870cb83618c31fb34e780519d16\`.
+
+De laatste CI-run van 22 december bevestigt dat de dual-programme rubriceringstest in deze PR-run slaagt. De publicatie stopt daarna bij \`resolveClosedAnswerGrading\`: de builder geeft voor een gesloten vraag geen onderdeelnummer door.
+
+**Oorzaak.** De Examenverwerker slaat het gecontroleerde bereik al op in \`opgaven_analyse.evidence.questions[].closed_answer_number_range\` (bijvoorbeeld \`1-3\` of \`1-4\`). De datasetbouwer negeerde dit veld en keek uitsluitend naar \`closedAnswerItemCountOverrides\`. Daardoor ging geldige, door de docent gecontroleerde broninformatie verloren bij oudere dossiers, onder meer bij havo 2022 tijdvak 1.
+
+**Correctie in deze branch.**
+- Het aantal onderdelen wordt nu eerst afgeleid uit het expliciete, gecontroleerde bronbereik.
+- Bestaande handmatige overrides blijven als terugvaloptie beschikbaar wanneer een ouder dossier geen bereikveld bevat.
+- Wanneer beide bronnen aanwezig zijn, moeten de aantallen exact overeenkomen; een verschil stopt de build.
+- Ontbrekende of ongeldige aantallen blijven fail-closed. Er worden geen onderdelen of scores gegokt.
+- Regressietests dekken \`1-3\`, \`1–4\`, terugval naar een bestaande override en conflicterende/ongeldige waarden.
+- De test voor gesloten vragen gebruikt voortaan de 122 vragen uit de eerdere 21-examenset als ondergrens; nieuw gepubliceerde historische examens mogen het aantal verhogen. Iedere gesloten vraag blijft individueel op antwoordsleutel en scoreverdeling gecontroleerd.
+
+**Vrijgavepoort.** De actuele runs \`51039644503\` (Validate website) en \`51039644585\` (Publish reviewed exams) faalden uitsluitend nadat de bronrubriceringstest was uitgevoerd; de datasetbouw stopte op de ontbrekende onderdeelconfiguratie. Na deze correctie moeten de volledige builder, CV-snippets, AI-bronbundelbouw, browserproeven en alle CI-jobs opnieuw slagen. Pas daarna kan de kandidaatbundelset worden beoordeeld. De PR blijft draft; er wordt niet naar \`main\` gepubliceerd, er wordt niets gedeployed en productie-AI blijft uitgeschakeld.
+
+
+### CV-scoreverdelingen 2022 voor de historische gepubliceerde examens — 22 december 2026
+
+De officiële CvTE-correctievoorschriften zijn per vraagbeeld gecontroleerd. Voor de 17 gesloten vragen zonder eerder opgenomen scoretabel zijn de ontbrekende scorekaarten nu vastgelegd in `scripts/closed-answer-score-overrides.json`, steeds met de officiële examenblad-PDF en gedrukte paginaverwijzing.
+
+Toegevoegd:
+- vwo 2022 tijdvak 1: vragen 8, 13, 17, 21 en 27.
+- havo 2022 tijdvak 1: vragen 27 en 43.
+- havo 2022 tijdvak 3: vragen 8, 14, 23, 25, 31, 33, 40 en 43.
+- vwo 2022 tijdvak 2: vragen 6 en 16.
+
+De drie-onderdelenvragen gebruiken uitsluitend de in het CV vermelde verdeling (3 correct = 2 punten, 2 = 1, minder dan 2 = 0). De vier-onderdelenvragen gebruiken de afzonderlijk gecontroleerde verdeling (4 correct = 2 punten, 3 = 1, minder dan 3 = 0). Daarmee ontstaan respectievelijk `[0,0,1,2]` en `[0,0,0,1,2]`; dit zijn overgenomen officiële scoretabellen en geen geschatte regels.
+
+Tijdens dezelfde CI-run werd een dubbele lokale `questionId`-declaratie zichtbaar. De tijdelijke variabele voor de scorecontrole wordt daarom `closedQuestionId`; de latere oefenvraag-ID blijft afzonderlijk en ongewijzigd. De browser-, admin-, homepage- en leerlingaccountjobs en de lokale Supabase-tests waren in de voorgaande run geslaagd. De publicatiebouwer en hoofdvalidatie moeten na deze herstelcommit opnieuw volledig slagen voordat de kandidaatbundels verder mogen.
+
+
+### Integrale controle van alle gesloten vragen in de volledige bronexport — 22 december 2026
+
+De eerdere losse inzage van de leerdataset was niet volledig: de bronexport bestaat uit acht GitHub-chunks. De publicatieworkflow assembleert deze delen eerst en controleert ieder deel en het samengestelde bestand met SHA-256. Diezelfde volledige dataset is nu als basis gebruikt voor de inventarisatie.
+
+Volledige broninventaris:
+- 28 examenrecords; alle 28 hebben een complete gepubliceerde status.
+- 152 gesloten vragen in de gepubliceerde set.
+- Na de eerdere 17 scorekaarten bleken nog 10 ontbrekende scoreverdelingen over te zijn.
+- De officiële CvTE-correctievoorschriften zijn per vraagbeeld en gedrukte paginanummer gecontroleerd. De tien scorekaarten zijn vastgelegd in `scripts/closed-answer-score-overrides.json`.
+
+Toegevoegd:
+- havo 2021 tijdvak 2: vragen 4, 13 en 14.
+- havo 2022 tijdvak 2: vragen 2, 7, 8, 16 en 30.
+- havo 2021 tijdvak 3: vragen 10 en 24.
+
+De vijfdelige vraag havo 2021 tijdvak 2 vraag 14 heeft een afwijkende officiële grens: vijf correct = 2 punten; drie of vier = 1 punt; minder dan drie = 0 punten (`[0,0,0,1,1,2]`). Havo 2021 tijdvak 3 vraag 24: vier correct = 2 punten; drie = 1 punt; twee of minder = 0 punten (`[0,0,0,1,2]`). De overige acht gebruiken drie onderdelen met de officiële verdeling 3/2/<2 correct = 2/1/0 punten.
+
+Alle nieuwe records bevatten een verwijzing naar het oorspronkelijke officiële CvTE-PDF-bestand, de gedrukte pagina en een beschrijving van de scoregrens. Er is geen generieke scoreverdeling afgeleid uit alleen het aantal onderdelen.
+
+De volgende CI-run moet bevestigen dat de datasetbouwer nu alle 152 gesloten vragen volledig kan voorzien van een gecontroleerde antwoordsleutel en scoremap. Daarna moeten de officiële CV-snippets, de AI-kandidaatbundels, de website-, browser- en Supabase-tests afzonderlijk slagen. Geen merge, deployment, leerlingproductie-AI of modelaanroepen.
+
+
+### Dubbele vraagafbeeldingen — definitieve fragmentgrenzen gebruiken — 22 december 2026
+
+Na de volledige scorekaartreparatie stopte de datasetbouwer bij vwo 2022 tijdvak 1, vraag 33: twee hashedupdates van `selected-question-33` stonden nog in de immutable synchronisatiesnapshot. De volledige inventaris van alle 28 gepubliceerde examens vond precies twee vragen zonder unieke beeldkeuze: vraag 33 en 34 uit hetzelfde examen.
+
+De definitieve Examenverwerker-selecties op pagina 17 zijn vergeleken met beide opgeslagen beelden:
+- Vraag 33: de gecontroleerde selectie loopt van y=12502 tot y=12573 en bevat alleen de volledige vraagtekst en de opties A–C. Gekozen: `selected-question-33-3d0431e24a59.png`. De alternatieve oude crop bevat ook de toelichting en afbeelding die voor vraag 34 nodig zijn.
+- Vraag 34: de gecontroleerde selectie loopt van y=12595 tot y=12909 en bevat de meetopstelling, de begeleidende tekst en de vraag. Gekozen: `selected-question-34-56415ed9f403.png`. De alternatieve oude crop bevat alleen de slotvraag en mist de benodigde stimulus.
+
+Beide exacte bestandsnamen zijn toegevoegd aan `selectedQuestionOverrides`. Er is niets uit de bronmap verwijderd; oudere crops blijven behouden voor reproduceerbaarheid. De controle van de volledige manifestinventaris vond geen andere examenvragen met een niet-opgeloste dubbele beeldkeuze.
+
+
+### Bron-PDF's in de synchronisatiesnapshot als geverifieerde chunks gebruiken — 22 december 2026
+
+De publicatiebouwer bereikte na de gesloten-vraag- en afbeeldingscorrecties de documentdekkingscontrole. Die telde 24 in plaats van 28 opgaven-PDF's, hoewel de vier overige PDF's volledig in de synchronisatiesnapshot stonden. De manifeststructuur bevat voor grote PDF's een record in \`chunked_files\` en losse \`.partNNNN\`-bestanden in \`files\`; de eerdere bronresolver keek alleen naar \`files\` en behandelde die vier bestaande documenten ten onrechte als ontbrekend.
+
+De correctie:
+- \`resolveExamSourceDocuments\` leest nu zowel directe PDF-bestanden als logische PDF-records uit \`manifest.chunked_files\`.
+- Per chunked document worden SHA-256, chunkgroottes, totale bestandsgrootte, padprefix en bestandsnaam gecontroleerd voordat bronlinks worden opgebouwd.
+- De vier opgaven-PDF's die eerder via externe Examenblad-fallbacks werden aangevuld, zijn allemaal aanwezig als lokale chunks. De externe overrides zijn daarom verwijderd; het bronmanifest is leidend.
+- De dataset bewaart per chunked PDF de broncommit-pinned raw GitHub-URL's, chunkhashes, deelgroottes en de hash/grootte van het samengestelde PDF-bestand.
+- De oefenmodule haalt de delen pas op na een klik, controleert ieder deel en het volledige PDF-bestand met SHA-256, en opent daarna een Blob-PDF op het gevraagde paginanummer. De volledige bron blijft dus beschikbaar zonder een onjuiste directe link naar een niet-bestaand logisch GitHub-pad.
+- Direct opgeslagen PDF's en expliciet beoordeelde Examenblad-fallbacks blijven ondersteund. Fallbacks zijn alleen toegestaan als het lokale bronmanifest het bestand niet bevat.
+
+Nieuwe unit-tests controleren chunked reconstructiegegevens, directe bestanden, ontbrekende bronnen, geldige fallbacks, verouderde fallbacks en corrupte paden/hash-/groottemetadata. De volgende PR-run moet de documentdekking voor alle 28 gepubliceerde examens opnieuw bevestigen, daarna de CV-fragmenten, AI-bronbundels en volledige browserproeven afmaken. Geen wijziging aan \`main\`, geen productiepublicatie of deployment.
+
+
+#### Correctie op het padfilter voor directe en gechunkte PDF's
+
+De eerste codegeneratie had dubbele escapes in twee padregexen. Deze zijn vervangen door expliciete prefix- en extensiecontroles (\`startsWith("sources/")\` en \`endsWith(".pdf")\`), zodat de resolver zowel gewone als gechunkte PDF-bestanden kan herkennen. De bewijscontrole voor externe fallbackbestandsnamen gebruikt nu de gecontroleerde \`.pdf\`-suffix zonder regex. De volledige CI-build moet dit bevestigen.
+
+
+### Browsercontrole voor gechunkte PDF-links en volledigheid van zelfstandige AI-vragen — 22 december 2026
+
+De integrale publicatiebouw, AI-bronbundelgeneratie en websitevalidatie slaagden, maar de Chromium-publicatieproef stopte op een verouderde testassertie: de test verwachtte directe PDF-URL's met \`#page=2/3\`, terwijl de nieuwe beveiligde viewer voor gechunkte PDF's een geregistreerd document-ID en pagina-attribuut gebruikt. De test controleert nu beide toegestane vormen en blijft eisen dat de volledige contextpagina's bereikbaar zijn.
+
+Dezelfde review heeft twee verbeteringen voor AI-bronbundels opgeleverd:
+- De oorspronkelijke bronbestanden worden nu inclusief SHA-256, totale grootte en alle chunk-URL's in de AI-bundel opgenomen. Deze documentmetadata wordt ook in de SHA-256-reviewfingerprint meegenomen. Een wijziging in één PDF-chunk maakt een eerdere brongoedkeuring dus ongeldig.
+- De bronbeschrijving voor de Worker toont directe PDF-links of de volledige lijst met gehashte chunks; er verschijnt nooit een \`undefined\`-URL.
+- Havo 2022 tijdvak 3 vraag 8 is in de brondata expliciet als zelfstandige vraag geregistreerd. De geselecteerde vraaguitsnede bevat de complete stem over Brandon en de drie juist/onjuist-uitspraken; de officiële CV-snippet staat daarnaast als apart bronbeeld. Alleen deze exact benoemde vraag krijgt daarom een gedocumenteerde uitzondering op de eis van een afzonderlijk contextbeeld. De bundel blijft \`pending\` totdat een docent de gehele bronbundel zelfstandig goedkeurt.
+- Een test bewaakt dat andere vragen zonder contextbeeld niet ineens compleet worden, en dat de bronhash van een gechunkte PDF onderdeel blijft van de reviewfingerprint.
+
+Geen bestaande bron-PDF of Examenverwerker-dossier is aangepast. Productiefeatureflags en \`AI_ENABLED\` blijven uitgeschakeld; nul bundels hebben definitieve menselijke goedkeuring, er zijn geen echte modelaanroepen gedaan en er is niets naar \`main\` gepubliceerd.
+
+
+#### Definitieve negatieve test zelfstandige vragen — 22 december 2026
+
+De regressietest gebruikt nu twee volledige examenvraagrecords in dezelfde standalone-contextfixture: de expliciet onderbouwde havo 2022 tijdvak 3 vraag 8 en een tweede vraag 9 zonder bronbewijs. Beide hebben een eigen geselecteerd vraagbeeld en CV-fragment. De test bouwt ze via de publieke bundelbouwer en bewijst dat uitsluitend vraag 8 technisch compleet wordt. Vraag 9 blijft onvolledig en onbeschikbaar. Er wordt geen interne helper buiten de publieke API aangeroepen.
+
+
+### Bron-PDF-browsercontrole voor gechunkte documenten — 22 december 2026
+
+De integrale Chromium-run doorliep alle 1.785 geselecteerde context- en vraagafbeeldingen. De volgende assertie stopte vervolgens op de aanname dat elk PDF-document een directe \`url\` moet hebben. De vier grote oorspronkelijke opgaven-PDF's hebben in de gepubliceerde dataset bewust een lijst van gehashte chunks en geen directe bestand-URL.
+
+De browsercontrole is nu gelijkgetrokken met het gegevensmodel:
+- Direct opgeslagen PDF's worden op de vastgelegde broncommit en HTTP-bereikbaarheid gecontroleerd.
+- Gechunkte PDF's moeten een volledige SHA-256, totale bestandsgrootte, minstens één deel en per deel een geldige SHA-256, grootte en broncommit-URL bevatten.
+- De Chromium-proef controleert de HTTP-bereikbaarheid van ieder afzonderlijk PDF-deel, niet een niet-bestaande samengestelde URL.
+
+De Worker-bronbeschrijving geeft zowel de exacte volgorde van de feitelijk meegestuurde beelden als de bestaande algemene volgorderegel voor normale contextvragen. Voor een expliciet zelfstandige vraag blijft de aparte instructie gelden.
+
+
+#### PDF-viewerlevensduur bij sluiten van het BioScope-tabblad
+
+Een chunked PDF wordt nu met \`popup.URL.createObjectURL(blob)\` in het aparte PDF-venster aangemaakt. Het afsluiten of herladen van het BioScope-tabblad trekt de Blob-URL daardoor niet voortijdig in zolang het PDF-venster openstaat. Wanneer het PDF-venster wordt gesloten, ruimt de actieve BioScope-pagina de URL op; als die pagina al gesloten is, wordt de URL met het opruimen van de PDF-viewercontext vrijgegeven.
+
+
+### Benchmark-preflight: alle bronbundels vooraf goedkeuren en verifiëren — 22 december 2026
+
+De runner voor de geïsoleerde modelbenchmark had al een strikte endpointpin, minimaal 32 bytes runnersleutel, een expliciete veiligheidsbevestiging, exact twee herhalingen en een minimuminterval. Eén ontbrekende vrijgavecontrole is nu toegevoegd.
+
+Voordat de runner zelfs de `/health`-endpoint van de evaluatie-Worker benadert, haalt hij het openbare `main/ai-exam-bundles/manifest.json` op en controleert hij alle acht unieke bronbundels die de tien benchmarkcases gebruiken:
+- ieder manifestrecord moet `available`, `approved`, `complete` en `reviewStatus: approved` hebben;
+- de bundelroute, source fingerprint en SHA-256 moeten geldig zijn;
+- de daadwerkelijke acht JSON-bundels worden vooraf opgehaald en gehasht;
+- hun vraag-ID, bundelversie, `complete`-status, goedkeuringsstatus en fingerprint moeten exact met het manifest overeenkomen.
+
+Een ontbrekende, pending, verouderde, onbereikbare of gewijzigde bundel stopt de preflight vóór de eerste modelaanroep. De runner verstuurt vóór die controle geen evaluatiesleutel naar de Worker. Regressietests controleren de volledige acht-bronnenpoort, pending/missing metadata, onveilige paden, foute SHA-256 en mismatch tussen bundel en manifest.
+
+De huidige reviewlijst heeft acht bijgewerkte fingerprints en nog steeds nul docentgoedkeuringen. De voorlopige AI-observaties zijn expliciet hernoemd tot voorlopige reviewnotities; ze tellen niet als review. De benchmark blijft dus geblokkeerd totdat de docent alle acht bundels zelfstandig heeft gecontroleerd en de actuele fingerprints plus eigen reviewvelden heeft vastgelegd.

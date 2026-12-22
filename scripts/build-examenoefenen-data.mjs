@@ -11,7 +11,9 @@ import {
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
-import { resolveClosedAnswerGrading } from "./exam-closed-answer-utils.mjs";
+import { resolveClosedAnswerGrading, resolveClosedAnswerItemCount } from "./exam-closed-answer-utils.mjs";
+import { resolveExamSourceDocuments } from "./exam-source-document-utils.mjs";
+import { resolveContextGroupQuestionNumbers } from "./exam-context-group-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -26,6 +28,7 @@ const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "bouw/examenverwerke
 const rubricPath = path.resolve("scripts/exam-rubricering.json");
 const programmeRubricPath = path.resolve("scripts/exam-programme-rubricering.json");
 const contextTitlesPath = path.resolve("scripts/exam-context-titles.json");
+const sourceDocumentOverridesPath = path.resolve("scripts/exam-source-document-overrides.json");
 const manifestPath = path.join(sourceRoot, "sync-manifest.json");
 const learningPath = path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json");
 
@@ -34,6 +37,7 @@ const learningText = fs.readFileSync(learningPath, "utf8");
 const rubricText = fs.readFileSync(rubricPath, "utf8");
 const programmeRubricText = fs.readFileSync(programmeRubricPath, "utf8");
 const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
+const sourceDocumentOverridesText = fs.readFileSync(sourceDocumentOverridesPath, "utf8");
 const manifest = JSON.parse(manifestText);
 const learning = JSON.parse(learningText);
 const rubric = JSON.parse(rubricText);
@@ -50,6 +54,10 @@ const programmeTaxonomyPath = path.resolve("examenverwerker/0.19/rubricering-tax
 const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
 const programmeTaxonomies = JSON.parse(programmeTaxonomyText);
 const contextTitles = JSON.parse(contextTitlesText);
+const sourceDocumentOverridesConfig = JSON.parse(sourceDocumentOverridesText);
+assert.equal(sourceDocumentOverridesConfig.schemaVersion, 1, "De bron-PDF-override heeft een onbekende schemaversie");
+assert.ok(Array.isArray(sourceDocumentOverridesConfig.documents), "De bron-PDF-override bevat geen documentenlijst");
+const sourceDocumentOverrides = sourceDocumentOverridesConfig.documents;
 const legacyBinaryKeys = JSON.parse(fs.readFileSync(path.resolve("scripts/legacy-binary-answer-keys.json"), "utf8")).keys;
 const closedAnswerScoreOverrides = JSON.parse(fs.readFileSync(path.resolve("scripts/closed-answer-score-overrides.json"), "utf8")).questions;
 
@@ -89,7 +97,14 @@ const selectedQuestionOverrides = {
     "3": "selected-question-03-0b5bcb7ac78a.png",
     "5": "selected-question-05-d563e8440883.png"
   },
-  // Visueel gecontroleerde complete selectie; de standaardselectie bevat alleen de instructieregel.
+  // The final reviewed boundaries on page 17 split question 33 from the
+  // stimulus and diagram needed by question 34. Older hashed crops remain
+  // in the immutable source snapshot, so choose the exact reviewed crops.
+  "436031b0d5fff7fee7e3": {
+    "33": "selected-question-33-3d0431e24a59.png",
+    "34": "selected-question-34-56415ed9f403.png"
+  },
+  // Visually gecontroleerde complete selectie; de standaardselectie bevat alleen de instructieregel.
   "dec33635fcfd2ac1562f": {
     "32": "selected-question-32-f9ffffbe536a.png"
   }
@@ -339,7 +354,7 @@ const publishedFiles = manifest.files
   .sort((a, b) => a.path.localeCompare(b.path));
 const publishedExamContent = sourceExams.map(publishedExamContentFor);
 const publishedFingerprint = createHash("sha256")
-  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeRubricSha: gitBlobSha(programmeRubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
+  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeRubricSha: gitBlobSha(programmeRubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), contextTitlesSha: gitBlobSha(contextTitlesText), sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText) }))
   .digest("hex");
 
 const exams = [];
@@ -347,6 +362,7 @@ const contextGroups = [];
 const questions = [];
 let contextFragmentCount = 0;
 let questionTypeMismatchCount = 0;
+const usedSourceDocumentOverrideIds = new Set();
 
 for (const exam of sourceExams) {
   const examKey = exam.exam_key;
@@ -358,29 +374,16 @@ for (const exam of sourceExams) {
     .map(file => file.path.slice(prefix.length));
   const fileSet = new Set(files);
 
-  const sourceDocuments = files.filter(file => /^sources\/.*\.pdf$/i.test(file)).map(file => {
-    const filename = path.basename(file);
-    const exactType = metadata.document_types?.[filename];
-    const caseInsensitiveType = Object.entries(metadata.document_types || {})
-      .find(([name]) => name.toLowerCase() === filename.toLowerCase())?.[1];
-    const type = exactType || caseInsensitiveType || "overig";
-    const labels = {
-      opgaven: "Opgavenboekje (PDF)",
-      correctievoorschrift: "Correctievoorschrift (PDF)",
-      aanvulling_correctievoorschrift: "Aanvulling correctievoorschrift (PDF)",
-      uitwerkbijlage: "Volledige uitwerkbijlage (PDF)",
-      erratum: "Erratum (PDF)"
-    };
-    return {
-      type,
-      label: labels[type] || "Examenmateriaal (PDF)",
-      filename,
-      url: rawBase + examKey + "/" + file
-    };
-  }).sort((a, b) => {
-    const order = { opgaven: 0, correctievoorschrift: 1, aanvulling_correctievoorschrift: 2, uitwerkbijlage: 3 };
-    return (order[a.type] ?? 9) - (order[b.type] ?? 9);
+  const resolvedSourceDocuments = resolveExamSourceDocuments({
+    examKey,
+    files,
+    chunkedFiles: manifest.chunked_files || [],
+    documentTypes: metadata.document_types || {},
+    rawBase,
+    overrides: sourceDocumentOverrides
   });
+  const sourceDocuments = resolvedSourceDocuments.documents;
+  for (const id of resolvedSourceDocuments.usedOverrideIds) usedSourceDocumentOverrideIds.add(id);
 
   const excludedQuestionNumbers = getExcludedQuestionNumbers(exam);
   const contextRecords = exam.steps?.snippets?.evidence?.contexts || [];
@@ -396,7 +399,7 @@ for (const exam of sourceExams) {
     return {
       id: record.id,
       title: String(record.title || "").trim(),
-      questionNumbers: filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
+      questionNumbers: filterQuestionNumbers(resolveContextGroupQuestionNumbers(selection), excludedQuestionNumbers)
         .sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
@@ -530,15 +533,20 @@ for (const exam of sourceExams) {
       closedAnswerForm,
       override: interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)]
     });
+    const closedQuestionId = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
     const closedAnswerItemCount = interactionType === "gesloten"
-      ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null)
+      ? resolveClosedAnswerItemCount({
+          questionId: closedQuestionId,
+          answerRange: analysis.closed_answer_number_range,
+          reviewedOverride: closedAnswerItemCountOverrides[examKey]?.[number] ?? null
+        })
       : null;
     const maxPoints = resolveQuestionMaxPoints(analysis, answer, scoreOverride);
     const legacyBinaryKeyId = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-open-" + Number(number);
     const closedAnswerGrading = interactionType === "gesloten"
       ? resolveClosedAnswerGrading({
-          questionId: metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number),
+          questionId: closedQuestionId,
           answerText,
           answerForm: closedAnswerForm,
           itemCount: closedAnswerItemCount,
@@ -814,6 +822,11 @@ const documentCounts = {};
 for (const exam of exams) for (const document of exam.sourceDocuments) documentCounts[document.type] = (documentCounts[document.type] || 0) + 1;
 assert.equal(documentCounts.opgaven, exams.length, "Niet ieder gepubliceerd examen heeft een origineel opgavenbestand");
 assert.equal(documentCounts.correctievoorschrift, exams.length, "Niet ieder gepubliceerd examen heeft een correctievoorschrift");
+const configuredSourceDocumentOverrideIds = sourceDocumentOverrides.map(item => String(item.examKey) + "/" + String(item.filename));
+assert.equal(new Set(configuredSourceDocumentOverrideIds).size, configuredSourceDocumentOverrideIds.length,
+  "De externe bron-PDF-override bevat dubbele examendocumenten");
+assert.deepEqual([...usedSourceDocumentOverrideIds].sort(), configuredSourceDocumentOverrideIds.slice().sort(),
+  "Iedere externe bron-PDF-override moet bij precies één ontbrekend brondocument passen");
 
 const bundle = {
   schemaVersion: "1.0",
@@ -835,6 +848,8 @@ const bundle = {
     programmeRubricSha: gitBlobSha(programmeRubricText),
     contextTitlesPath: "scripts/exam-context-titles.json",
     contextTitlesSha: gitBlobSha(contextTitlesText),
+    sourceDocumentOverridesPath: "scripts/exam-source-document-overrides.json",
+    sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText),
     rubricStepPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json"
   },
   totals: {

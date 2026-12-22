@@ -15,6 +15,14 @@ on:
       - 'publicaties.json'
       - 'examenoefenen.html'
       - 'scripts/render-published-cv-snippets.py'
+      - 'scripts/build-ai-exam-bundles.mjs'
+      - 'scripts/reassemble-examenverwerker-source.mjs'
+      - 'tests/examenverwerker-chunks.test.mjs'
+      - 'scripts/run-ai-model-evaluation.mjs'
+      - 'ai-exam-bundles/**'
+      - 'cloudflare/ai-exam-coach/**'
+      - 'tests/ai-exam-bundles.test.mjs'
+      - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
       - 'exam-mcq.json'
@@ -22,6 +30,12 @@ on:
       - 'exam-contexts.json'
       - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-context-group-utils.mjs'
+      - 'tests/exam-context-group-utils.test.mjs'
+      - 'scripts/exam-source-document-utils.mjs'
+      - 'scripts/exam-source-document-overrides.json'
+      - 'tests/exam-source-document-utils.test.mjs'
+      - 'tests/exam-publish-fingerprint.test.mjs'
       - 'scripts/exam-correct-answer-utils.mjs'
       - 'scripts/exam-closed-answer-utils.mjs'
       - 'scripts/legacy-binary-answer-keys.json'
@@ -102,12 +116,24 @@ jobs:
             exam:
               - 'examenoefenen.html'
               - 'scripts/render-published-cv-snippets.py'
+              - 'scripts/build-ai-exam-bundles.mjs'
+              - 'scripts/reassemble-examenverwerker-source.mjs'
+              - 'tests/examenverwerker-chunks.test.mjs'
+              - 'ai-exam-bundles/**'
+              - 'tests/ai-exam-bundles.test.mjs'
+              - 'cloudflare/ai-exam-coach/**'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
               - 'exam-open.json'
               - 'exam-contexts.json'
               - 'exam-data/bioscope-examenoefenen.json'
               - 'scripts/build-examenoefenen-data.mjs'
+              - 'scripts/exam-context-group-utils.mjs'
+              - 'tests/exam-context-group-utils.test.mjs'
+              - 'scripts/exam-source-document-utils.mjs'
+              - 'scripts/exam-source-document-overrides.json'
+              - 'tests/exam-source-document-utils.test.mjs'
+              - 'tests/exam-publish-fingerprint.test.mjs'
               - 'scripts/exam-correct-answer-utils.mjs'
               - 'scripts/exam-closed-answer-utils.mjs'
               - 'scripts/legacy-binary-answer-keys.json'
@@ -188,6 +214,20 @@ jobs:
         run: node scripts/validate-teacher-assessments.mjs
       - name: Validate learner profile security and progress integration
         run: node tests/learner-profiles-test.mjs
+      - name: Test controlled AI exam-source bundles and model evaluation runner
+        run: |
+          node --check scripts/build-ai-exam-bundles.mjs
+          node --check scripts/run-ai-model-evaluation.mjs
+          node --check scripts/review-ai-model-evaluation.mjs
+          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
+      - name: Test isolated Cloudflare AI helper and usage limits
+        working-directory: cloudflare/ai-exam-coach
+        run: |
+          node --check src/index.mjs
+          node --check src/limits.mjs
+          node --test tests/*.test.mjs
+          npx --yes wrangler@4.176.0 deploy --dry-run
+          npx --yes wrangler@4.176.0 deploy --dry-run --config wrangler.eval.jsonc
       - name: Check reproducible exam dataset builder syntax
         run: |
           node --check scripts/build-examenoefenen-data.mjs
@@ -197,7 +237,15 @@ jobs:
           node --check scripts/exam-publish-content.mjs
           node --check scripts/exam-correct-answer-utils.mjs
           node --check scripts/exam-closed-answer-utils.mjs
+          node --check scripts/exam-source-document-utils.mjs
+          node --check scripts/exam-publish-fingerprint.mjs
           node --check tests/exam-programme-rubricering-test.mjs
+          node --check tests/exam-source-document-utils.test.mjs
+          node --check tests/exam-publish-fingerprint.test.mjs
+          node --check scripts/reassemble-examenverwerker-source.mjs
+          node --check scripts/exam-context-group-utils.mjs
+          node --check tests/exam-context-group-utils.test.mjs
+          node --test tests/examenverwerker-chunks.test.mjs tests/exam-context-group-utils.test.mjs tests/exam-source-document-utils.test.mjs tests/exam-publish-fingerprint.test.mjs
       - name: Test multi-answer parsing and historical rubric coverage
         run: node --test tests/exam-correct-answer-utils.test.mjs tests/exam-closed-answer-utils.test.mjs tests/historical-vwo21t2-rubric.test.mjs
       - name: Test canonical publication content projection
@@ -332,6 +380,8 @@ jobs:
         with:
           ref: bouw/examenverwerker-0.19-voorzichtig
           path: examenverwerker-source
+      - name: Restore and verify split Examenverwerker source snapshots
+        run: node scripts/reassemble-examenverwerker-source.mjs examenverwerker-source/examenverwerker/0.19/synced-data
       - name: Validate dual-programme rubrics and source evidence
         run: node tests/exam-programme-rubricering-test.mjs examenverwerker-source/examenverwerker/0.19/synced-data
       - name: Build exam practice data from currently published local exams

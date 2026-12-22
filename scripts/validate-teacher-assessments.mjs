@@ -12,6 +12,9 @@ assert.ok(page.includes('Er wordt niets ingeleverd of becijferd'),'Leerling moet
 assert.ok(page.includes('Bekijk feedback')&&page.includes('answerText'),'Leerling moet feedback en antwoordmodel kunnen bekijken');
 assert.ok(page.includes('correctAnswerLetter'),'Meerkeuze-feedback moet het juiste antwoord kunnen tonen');
 assert.ok(page.includes('filter-end') && page.includes('c.end===end'),'Docent moet ook op eindterm kunnen filteren');
+assert.ok(page.includes('grid-template-columns:minmax(0,1.22fr) minmax(230px,.72fr) minmax(0,1.25fr)'),'Desktop moet een apart, breder contextleesvenster naast de smallere setbediening tonen');
+assert.ok(page.includes('className="reader-images"') && page.includes('gap:7px'),'Context- en vraagfragmenten moeten compact als afbeeldingen worden gestapeld');
+assert.ok(!page.includes('reader-fragment') && !page.includes('reader-label'),'Het contextleesvenster mag geen overbodige tekstblokken rond fragmenten tonen');
 assert.ok(page.includes('q.optionsReviewed===false?null:'),'Niet-gecontroleerde meerkeuze-antwoorden mogen niet als correctiemodel worden getoond');
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
 assert.ok(page.includes('signInAnonymously()'),'Leerling moet een anonieme sessie starten voor de deelcode-RPC');

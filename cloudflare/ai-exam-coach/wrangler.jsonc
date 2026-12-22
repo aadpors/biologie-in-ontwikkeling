@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bioscope-ai-exam-coach",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AI_LIMITER",
+        "class_name": "AiUsageLimiter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["AiUsageLimiter"]
+    }
+  ],
+  "vars": {
+    "AI_ENABLED": "false",
+    "MODEL_ID": "@cf/google/gemma-4-26b-a4b-it",
+    "ALLOWED_ORIGIN": "https://aadpors.github.io",
+    "SUPABASE_URL": "https://xhlkjruauimxrjyvqiac.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",
+    "DAILY_ESTIMATED_NEURON_BUDGET": "9000"
+  },
+  "observability": {
+    "enabled": false
+  }
+}

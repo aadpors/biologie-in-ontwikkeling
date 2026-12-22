@@ -161,8 +161,21 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "De eerste contextgroep moet de vier gekoppelde vragen bevatten");
     const fullPageLinks = firstGroup.locator(".context-source-links a");
     assert.equal(await fullPageLinks.count(), 2, "De oorspronkelijke volledige contextpagina’s moeten rechtstreeks vanuit de contextgroep bereikbaar zijn");
-    const fullPageHrefs = await fullPageLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
-    assert.ok(fullPageHrefs.some(href => href.endsWith("#page=2")) && fullPageHrefs.some(href => href.endsWith("#page=3")));
+    const fullPageReferences = await fullPageLinks.evaluateAll(links => links.map(link => ({
+      href: link.getAttribute("href"),
+      sourceDocumentId: link.getAttribute("data-bioscope-source-document-id"),
+      sourcePage: link.getAttribute("data-bioscope-source-page")
+    })));
+    const fullPageNumbers = fullPageReferences.map(reference => {
+      const hrefPage = String(reference.href || "").match(/#page=(\d+)$/);
+      return Number(reference.sourcePage || hrefPage?.[1] || 0);
+    });
+    assert.ok(fullPageNumbers.includes(2) && fullPageNumbers.includes(3),
+      "Beide volledige examenpagina's moeten bereikbaar zijn via directe of gechunkte PDF-bronlinks");
+    assert.ok(fullPageReferences.every(reference =>
+      (reference.sourceDocumentId && reference.sourcePage) ||
+      (typeof reference.href === "string" && reference.href.startsWith("https://")
+    )), "Elke PDF-paginaverwijzing moet een directe URL of een geregistreerde chunk-PDF-bron bevatten");
     const groupWithoutPageNumber = await page.evaluate(() => window.BioScopeExam.getFilteredGroups().findIndex(group => group.sourcePages.length === 0));
     assert.ok(groupWithoutPageNumber >= 0, "De brondata bevat ook contextgroepen zonder exact paginanummer");
     await page.locator("#groupDots .context-dot").nth(groupWithoutPageNumber).click();
@@ -392,15 +405,40 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Voor ieder gepubliceerd examen moet het originele opgavenboekje beschikbaar zijn");
     assert.equal(documentTypes.correctievoorschrift, sourceTotals.examCount,
       "Voor ieder gepubliceerd examen moet het correctievoorschrift beschikbaar zijn");
-    assert.ok(allDocuments.every(doc => doc.url.includes("/" + sourceDataset.source.commit + "/")),
-      "Alle PDF's moeten uit de vastgelegde broncommit komen");
-    const documentChecks = await Promise.all(allDocuments.map(async doc => {
-      const response = await page.request.head(doc.url);
-      return { filename: doc.filename, type: doc.type, status: response.status() };
+    const sourceCommitPath = "/" + sourceDataset.source.commit + "/";
+    assert.ok(allDocuments.every(doc => {
+      if (typeof doc.url === "string" && doc.url) return doc.url.includes(sourceCommitPath);
+      return Boolean(
+        doc.sha256 &&
+        Number.isInteger(Number(doc.sizeBytes)) &&
+        Number(doc.sizeBytes) > 0 &&
+        Array.isArray(doc.chunks) &&
+        doc.chunks.length > 0 &&
+        doc.chunks.every(chunk =>
+          typeof chunk.url === "string" &&
+          chunk.url.includes(sourceCommitPath) &&
+          /^[a-f0-9]{64}$/i.test(chunk.sha256 || "") &&
+          Number.isInteger(Number(chunk.sizeBytes)) &&
+          Number(chunk.sizeBytes) > 0
+        )
+      );
+    }), "Alle PDF's moeten als directe bron of als volledig gehashte chunks aan de vastgelegde broncommit zijn gekoppeld");
+    const documentReferences = allDocuments.flatMap(doc =>
+      typeof doc.url === "string" && doc.url
+        ? [{ filename: doc.filename, type: doc.type, url: doc.url, part: null }]
+        : (doc.chunks || []).map((chunk, index) => ({
+            filename: doc.filename, type: doc.type, url: chunk.url, part: index + 1
+          }))
+    );
+    assert.ok(documentReferences.length >= allDocuments.length,
+      "Elk origineel PDF-document moet ten minste één bereikbare bronverwijzing hebben");
+    const documentChecks = await Promise.all(documentReferences.map(async reference => {
+      const response = await page.request.head(reference.url);
+      return { filename: reference.filename, type: reference.type, part: reference.part, status: response.status() };
     }));
     const inaccessibleDocuments = documentChecks.filter(doc => doc.status !== 200);
-    assert.deepEqual(inaccessibleDocuments, [], "Alle originele PDF-koppelingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleDocuments));
-    progress("Alle " + allDocuments.length + " bron-PDF-koppelingen gecontroleerd.");
+    assert.deepEqual(inaccessibleDocuments, [], "Alle originele PDF-bestanden en bronchunks moeten bereikbaar zijn: " + JSON.stringify(inaccessibleDocuments));
+    progress("Alle " + documentReferences.length + " directe PDF- en chunkbronverwijzingen gecontroleerd.");
 
     // The theme filter is applied to questions within context groups.
     const availableThemes = await page.locator("#theme option").evaluateAll(options => options.map(option => option.value));

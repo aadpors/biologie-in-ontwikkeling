@@ -12,6 +12,12 @@ on:
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-context-group-utils.mjs'
+      - 'tests/exam-context-group-utils.test.mjs'
+      - 'scripts/exam-source-document-utils.mjs'
+      - 'scripts/exam-source-document-overrides.json'
+      - 'tests/exam-source-document-utils.test.mjs'
+      - 'tests/exam-publish-fingerprint.test.mjs'
       - 'scripts/exam-interaction-type-utils.mjs'
       - 'scripts/exam-publish-content.mjs'
       - 'scripts/exam-erratum-utils.mjs'
@@ -23,23 +29,44 @@ on:
       - 'scripts/exam-rubricering.json'
       - 'scripts/exam-programme-rubricering.json'
       - 'scripts/exam-publish-fingerprint.mjs'
+      - 'scripts/reassemble-examenverwerker-source.mjs'
       - 'tests/exam-programme-rubricering-test.mjs'
+      - 'tests/examenverwerker-chunks.test.mjs'
+      - 'scripts/build-ai-exam-bundles.mjs'
+      - 'ai-exam-bundles/reviewed-question-ids.json'
+      - 'ai-exam-bundles/model-evaluation-cases.json'
+      - 'ai-exam-bundles/README.md'
+      - 'tests/ai-exam-bundles.test.mjs'
+      - 'tests/ai-model-evaluation-cases.test.mjs'
       - '.github/workflows/publish-examenoefenen.yml'
   pull_request:
     branches:
       - main
     paths:
-      - 'examenoefenen.html'
       - 'scripts/render-published-cv-snippets.py'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-context-group-utils.mjs'
+      - 'tests/exam-context-group-utils.test.mjs'
+      - 'scripts/exam-source-document-utils.mjs'
+      - 'scripts/exam-source-document-overrides.json'
+      - 'tests/exam-source-document-utils.test.mjs'
+      - 'tests/exam-publish-fingerprint.test.mjs'
       - 'scripts/exam-programme-rubricering.json'
       - 'scripts/exam-publish-fingerprint.mjs'
+      - 'scripts/reassemble-examenverwerker-source.mjs'
       - 'tests/exam-programme-rubricering-test.mjs'
+      - 'tests/examenverwerker-chunks.test.mjs'
       - 'scripts/exam-closed-answer-utils.mjs'
       - 'scripts/legacy-binary-answer-keys.json'
       - 'scripts/closed-answer-score-overrides.json'
       - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
+      - 'scripts/build-ai-exam-bundles.mjs'
+      - 'ai-exam-bundles/reviewed-question-ids.json'
+      - 'ai-exam-bundles/model-evaluation-cases.json'
+      - 'ai-exam-bundles/README.md'
+      - 'tests/ai-exam-bundles.test.mjs'
+      - 'tests/ai-model-evaluation-cases.test.mjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
@@ -77,9 +104,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate dual-programme rubric coverage before publication
+      - name: Restore and verify split Examenverwerker source snapshots
         working-directory: website
-        run: node tests/exam-programme-rubricering-test.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
+        run: |
+          node scripts/reassemble-examenverwerker-source.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
+          node --test tests/examenverwerker-chunks.test.mjs
 
       - name: Detect whether published exam content has changed
         id: detect
@@ -93,7 +122,8 @@ jobs:
             scripts/exam-rubricering.json \
             scripts/exam-context-titles.json \
             scripts/exam-programme-rubricering.json \
-            examenverwerker/0.19/rubricering-taxonomy.json > "$RUNNER_TEMP/current-published-fingerprint.json"
+            examenverwerker/0.19/rubricering-taxonomy.json \
+            scripts/exam-source-document-overrides.json > "$RUNNER_TEMP/current-published-fingerprint.json"
           CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
           STORED=""
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
@@ -102,19 +132,21 @@ jobs:
           CODE_CHANGED=false
           DATASET_CHANGED=false
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # Validate UI and grading changes against the checked-in reviewed dataset.
-            # The full sync snapshot also contains historical exams without complete
-            # rubricering; those are intentionally excluded from the published dataset.
+            # Rebuild against the authoritative current source snapshot as well as
+            # validating code changes. This keeps PR checks aligned with every
+            # fully published exam and the rubric coverage in the branch.
             CODE_CHANGED=true
-          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            # The main checkout uses fetch-depth 2, so the parent of this pushed
-            # commit is available. Classify code-only commits without relying on
-            # optional GitHub event environment variables.
-            CHANGED_PATHS="$(git diff --name-only HEAD^ HEAD)"
-            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py|tests/examenoefenen-browser-test\.cjs|\.github/workflows/publish-examenoefenen\.yml)$' | grep -q .; then
-              CODE_CHANGED=true
-            elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
               DATASET_CHANGED=true
+            fi
+          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            # The publication workflow only runs for declared relevant paths.
+            # A fingerprint change means exam/source data changed; otherwise the
+            # commit is a code/config update and the normalized dataset is reused.
+            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+              DATASET_CHANGED=true
+            else
+              CODE_CHANGED=true
             fi
           elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
             DATASET_CHANGED=true
@@ -128,6 +160,11 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
           fi
+
+      - name: Validate dual-programme rubric coverage before publishing new exam data
+        if: steps.detect.outputs.dataset_changed == 'true'
+        working-directory: website
+        run: node tests/exam-programme-rubricering-test.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
 
       - name: Build the normalized exam practice dataset
         if: steps.detect.outputs.dataset_changed == 'true'
@@ -158,13 +195,34 @@ jobs:
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
             exam-data/bioscope-examenoefenen.json
 
+      - name: Build independently reviewed AI exam-source bundles
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: node scripts/build-ai-exam-bundles.mjs exam-data/bioscope-examenoefenen.json ../examenverwerker-source/examenverwerker/0.19/synced-data ai-exam-bundles
+
+      - name: Upload generated AI source bundles for content review
+        if: always() && steps.detect.outputs.changed == 'true' && hashFiles('website/ai-exam-bundles/manifest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-ai-exam-bundle-review-candidates
+          path: website/ai-exam-bundles/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Validate the complete website and exam dataset
         if: steps.detect.outputs.changed == 'true'
         working-directory: website
         run: |
           node --check scripts/build-examenoefenen-data.mjs
+          node --check scripts/exam-context-group-utils.mjs
+          node --check tests/exam-context-group-utils.test.mjs
+          node --test tests/exam-context-group-utils.test.mjs
           node --check scripts/exam-closed-answer-utils.mjs
+          node --check scripts/exam-source-document-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
+          node --check scripts/build-ai-exam-bundles.mjs
+          node --test tests/exam-source-document-utils.test.mjs tests/exam-publish-fingerprint.test.mjs
+          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
           node --check tests/exam-programme-rubricering-test.mjs
           node scripts/validate-site.mjs
 
@@ -212,7 +270,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add exam-data/bioscope-examenoefenen.json exam-snippets/
+          git add exam-data/bioscope-examenoefenen.json exam-snippets/ ai-exam-bundles/
           if git diff --cached --quiet; then
             echo "Dataset is al actueel; geen commit nodig."
             exit 0
