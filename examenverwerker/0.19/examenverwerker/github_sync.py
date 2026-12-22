@@ -47,10 +47,11 @@ SERVICE_NAME = "Examenverwerker GitHub Sync"
 CONFIG = ".github-sync-config.json"
 STATE = ".github-sync-state.json"
 STATUS = ".github-sync-status.json"
-# De standaardbestemming is de door de gebruiker aangewezen ontwikkelbranch.
-# Een ontbrekende branch wordt nooit stilzwijgend vervangen door main.
+# De standaardbestemming is de versie-onafhankelijke gegevensbranch.
+# Bestaande installaties migreren hun lokale configuratie veilig vanuit de oude naam.
 DEFAULT_REPOSITORY = "aadpors/biologie-in-ontwikkeling"
-DEFAULT_BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
+DEFAULT_BRANCH = "data/examenverwerker-sync"
+LEGACY_SYNC_BRANCHES = {"bouw/examenverwerker-0.19-voorzichtig"}
 # Alle door de runtime gemaakte bestanden blijven buiten de Bioscope-site-root.
 SYNC_DATA_DIR = "examenverwerker/0.19/synced-data"
 # De Git Database API ontvangt create-blob-inhoud als Base64 in JSON.
@@ -189,6 +190,22 @@ def _config(root: Path) -> dict[str, Any]:
         value = {}
     value.setdefault("repository", DEFAULT_REPOSITORY)
     value.setdefault("branch", DEFAULT_BRANCH)
+
+    # Migreer alleen de bekende oude branchnaam binnen de vaste BioScope-repository.
+    # Verplaats ook het checkpointlabel, maar behoud alle hashes en voortgang.
+    repository = str(value.get("repository") or DEFAULT_REPOSITORY)
+    configured_branch = str(value.get("branch") or DEFAULT_BRANCH)
+    if repository.lower() == DEFAULT_REPOSITORY.lower() and configured_branch in LEGACY_SYNC_BRANCHES:
+        state = _read(root / STATE, {})
+        if (
+            isinstance(state, dict)
+            and str(state.get("repository") or "").lower() == repository.lower()
+            and state.get("branch") == configured_branch
+        ):
+            state["branch"] = DEFAULT_BRANCH
+            _write(root / STATE, state)
+        value["branch"] = DEFAULT_BRANCH
+        _write(root / CONFIG, value)
     return value
 
 
@@ -322,6 +339,8 @@ def save_configuration(root: Path, repository: str = DEFAULT_REPOSITORY, token: 
     """Test de verbinding en sla het geheim uitsluitend in de OS-kluis op."""
     repository = _repo_name(repository)
     branch = str(branch or DEFAULT_BRANCH).strip()
+    if repository.lower() == DEFAULT_REPOSITORY.lower() and branch in LEGACY_SYNC_BRANCHES:
+        branch = DEFAULT_BRANCH
     if not re.fullmatch(r"[A-Za-z0-9._/-]{1,120}", branch) or branch.startswith("/"):
         raise GitHubSyncError("De branchnaam is ongeldig.")
     # Deze ontwikkel- en beoordelingsronde is bewust aan één branch gebonden.
