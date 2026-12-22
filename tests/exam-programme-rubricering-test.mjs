@@ -94,6 +94,30 @@ for (const item of rubric.questions) {
 }
 
 
+const externalReferenceQuestions = [
+  { level: "havo", year: 2021, period: 1, number: 3 },
+  { level: "vwo", year: 2021, period: 1, number: 1 },
+  { level: "vwo", year: 2021, period: 2, number: 30 }
+];
+for (const expected of externalReferenceQuestions) {
+  const item = rubric.questions.find(question =>
+    question.level === expected.level &&
+    Number(question.year) === expected.year &&
+    Number(question.period) === expected.period &&
+    Number(question.question_number) === expected.number
+  );
+  assert.ok(item, "Externe naslagverwijzing mist bij " + JSON.stringify(expected));
+  assert.equal(item.study_references?.length, 1, "Externe naslagverwijzing moet expliciet zijn geregistreerd");
+  for (const reference of item.study_references) {
+    assert.equal(reference.kind, "external_reference");
+    assert.ok(String(reference.title || "").trim());
+    assert.ok(reference.locator == null || typeof reference.locator === "string");
+    assert.ok(String(reference.usage || "").trim().length >= 20);
+    assert.deepEqual(Object.keys(reference).sort(), ["kind", "locator", "title", "usage"],
+      "Een externe verwijzing bevat uitsluitend beperkte metadata, geen gekopieerde naslaginhoud");
+  }
+}
+
 const reviewedMultiMappingRecords = [
   { label: "vwo-2021-t1-q03", level: "vwo", year: 2021, period: 1, number: 3, current: 2, from2029: 2 },
   { label: "vwo-2021-t1-q20", level: "vwo", year: 2021, period: 1, number: 20, current: 2, from2029: 1 }
