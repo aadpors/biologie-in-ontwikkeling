@@ -45,7 +45,7 @@
 - Laatste volledige validatie op releasecommit `6bc800221cff674dca3c0238b70364538399edc3`: 536 Python-tests geslaagd, JavaScript-controle geslaagd, diagnose van een echt vwo-examen geslaagd en Windows-startcontrole geslaagd (bestaande 0.20-installatie automatisch bijgewerkt via `start.bat`).
 - Volledige geslaagde workflowrun 4110: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50368513583. Portable artifact: `examenverwerker-0.21.5-portable`, ID `17259041478` (417.270 bytes, geldig tot 17 januari 2027). De ZIP is gecontroleerd: 40 bestanden, applicatieversie 0.21.5, native Ollama-route met 16k-context en batchgrootte 2 aanwezig; geen databases, examens, testdata, synchronisatiebestanden of tokens.
 - De CI test de AI-koppelingen met reproduceerbare gesimuleerde modelantwoorden. De echte Qwen3-inference en inhoudelijke kwaliteit op de bestaande examenbibliotheek moeten na de eenmalige lokale installatie nog op Windows worden beproefd.
-- De online publicatiebranch `main` is niet gewijzigd. Examendata blijven via de aparte synchronisatiebranch `bouw/examenverwerker-0.19-voorzichtig` lopen.
+- De online publicatiebranch `main` is niet gewijzigd. Examendata blijven via de aparte synchronisatiebranch `data/examenverwerker-sync` lopen.
 
 ---
 
@@ -208,7 +208,7 @@ Deze release bouwt voort op 0.21.1. In stap 4 worden gesloten antwoordwaarden nu
 - Applicatieversie: `0.21.3` in `examenverwerker/__init__.py`.
 - Bronmap blijft `examenverwerker/0.19/` om de portable installatiestructuur en bestaande gegevensmap compatibel te houden.
 - Werkbranch: `bouw/examenverwerker-0.21-erratum-score`.
-- Examen-/leerdatasynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig`.
+- Examen-/leerdatasynchronisatie blijft uitsluitend op `data/examenverwerker-sync`.
 - PR #73 (0.21.2) en PR #76 (dubbele curriculumrubricering) zijn op 17 december 2026 samengevoegd naar `main`. PR #76 mergecommit: `2ccc3c4e48b615c062f9b46dc8d7403baf3c3fa9`.
 - `main` en de beheerpagina zijn bijgewerkt naar 0.21.3. De vaste releasebranch moet nog worden bijgewerkt en de Windows-portable build moet voor die branch-head slagen.
 
