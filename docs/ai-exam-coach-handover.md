@@ -920,3 +920,36 @@ Voordat de runner zelfs de `/health`-endpoint van de evaluatie-Worker benadert, 
 Een ontbrekende, pending, verouderde, onbereikbare of gewijzigde bundel stopt de preflight vóór de eerste modelaanroep. De runner verstuurt vóór die controle geen evaluatiesleutel naar de Worker. Regressietests controleren de volledige acht-bronnenpoort, pending/missing metadata, onveilige paden, foute SHA-256 en mismatch tussen bundel en manifest.
 
 De huidige reviewlijst heeft acht bijgewerkte fingerprints en nog steeds nul docentgoedkeuringen. De voorlopige AI-observaties zijn expliciet hernoemd tot voorlopige reviewnotities; ze tellen niet als review. De benchmark blijft dus geblokkeerd totdat de docent alle acht bundels zelfstandig heeft gecontroleerd en de actuele fingerprints plus eigen reviewvelden heeft vastgelegd.
+
+
+## Publicatie- en vrijgavestatus — 22 december 2026 (leidend)
+
+Dit statusblok vervangt de eerdere vermeldingen dat PR #115 nog draft/open is en dat `main` nog de oude 21-examendataset bevat.
+
+### Wat is gepubliceerd
+
+- PR [#115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) is op 22 december 2026 samengevoegd naar `main`. Mergecommit: `6e084c650657afaa09e2a0ecdf2cc9c258ebb395`.
+- De daaropvolgende gevalideerde examendataset is gepubliceerd in commit `176a70d1d372127107a9c058ab7791c67f0f2575`.
+- Datasetversie: `2026-12-22-af572c7`, opgebouwd uit Examenverwerker-broncommit `af572c753057da60c3102a87dc7cceb444f14e02`.
+- De dataset omvat 28 examens en 1.189 vragen, 596 contextfragmenten en 176 contextgroepen. Alle vragen hebben een geselecteerde vraagafbeelding en een expliciete rubriceringsbeslissing; twee zijn expliciet als `no_direct_match` beoordeeld.
+- `ai-exam-bundles/manifest.json` bevat 1.189 vragenbundels: `complete=1189`, `incomplete=0`, `approved=0`, `pending=1189`. Er staan 1.189 afzonderlijke JSON-bestanden in `ai-exam-bundles/questions/`.
+- De bundels zijn opgebouwd met bijbehorende contextfragmenten, vraagafbeeldingen, officiële correctievoorschriften en waar van toepassing officiële aanvullingen. Een bundel blijft ongeldig voor modelgebruik zodra een vereiste bron, afbeelding, antwoordmodel of fingerprint ontbreekt of niet overeenkomt.
+- De officiële antwoordmodelweergave bevat 1.308 gegenereerde afbeeldingssnippets, waaronder vijf aanvullende CV-snippets.
+
+### Validatie en deployment
+
+- Publicatie-/datasetworkflow: [run 51092129646](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51092129646) — geslaagd.
+- De run controleerde de bron-snapshot, de dekking van beide examenprogramma's, de dataset, CV-snippets en AI-bundels, alle sitevalidaties en de volledige Chromium-browserproef.
+- Browserproef: `PASS`, 28 examens, 1.189 vragen, 176 contextgroepen en geen browser-/pagin fouten. De proef bevat regressiecontroles voor meerkeuze, gesloten antwoordmatrices, officiële aanvullingen, antwoordmodellen, bron-PDF's, beeldweergave, opslag en responsieve layout.
+- GitHub Pages-build en deployment: [run 51093421591](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51093421591) — poging 2 geslaagd. Poging 1 faalde uitsluitend door een tijdelijke GitHub API-503 tijdens Jekyll-metadata-opvraging; de retry bouwde en deployde succesvol.
+- Live oefenmodule: [examenoefenen.html](https://aadpors.github.io/biologie-in-ontwikkeling/examenoefenen.html).
+
+### Wat nog bewust niet is vrijgegeven
+
+- Alle 1.189 AI-bronbundels hebben status `pending`; er is geen definitieve docentgoedkeuring geregistreerd. De acht representatieve bronreviewkandidaten zijn nog niet afgetekend. Voor alle acht zijn `reviewedBy` en `reviewedAt` nog `null`.
+- De tien benchmarkgevallen moeten pas na die bronreview op de evaluatie-Worker worden uitgevoerd: twintig echte modelantwoorden, ieder door twee onafhankelijke beoordelaars beoordeeld. De benchmarkstatus blijft `not_run_real_model_output`.
+- Browserconfiguratie: `assets/bioscope-ai-coach-config.js` houdt `enabled: false` en een leeg endpoint.
+- De productie-Worker is niet gedeployed; `AI_ENABLED` blijft uit. De AI-Supabase-migratie `20261221110000_bioscope_ai_assistance.sql` is niet op productie toegepast.
+- Er mag geen AI-goedkeuring worden ingevuld namens de BioScope-docent. De fingerprint-gebonden reviewvelden worden pas na diens zelfstandige controle vastgelegd. De leerling-AI blijft uit totdat ook de benchmark volledig is geslaagd en de afzonderlijke vrijgavebeslissing is genomen.
+
+**Huidige status:** de examenbronbundels voor alle 1.189 vragen zijn compleet en gepubliceerd op `main`; de oefenmodule is live. De AI-examencoach is technisch geïntegreerd maar bewust niet geactiveerd. De resterende werkzaamheden zijn de definitieve menselijke bronreview van de acht representatieve kandidaatvragen, de echte modelbenchmark met twee onafhankelijke beoordelaars en daarna de expliciete vrijgave.
