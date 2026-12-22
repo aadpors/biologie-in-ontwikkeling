@@ -274,7 +274,7 @@
   function renderProgress() {
     const completed = state.candidates.filter(function (candidate) {
       const d = getDecision(candidate.id);
-      return d.decision === "approved" || d.decision === "changes_required";
+      return candidate.alreadyApproved || d.decision === "approved" || d.decision === "changes_required";
     }).length;
     byId("progressBar").style.width = (completed / EXPECTED_REVIEW_COUNT * 100) + "%";
     byId("progressText").textContent = completed + " van " + EXPECTED_REVIEW_COUNT + " beoordeeld (lokaal opgeslagen)";
@@ -560,8 +560,8 @@
       if (problem) { showMessage(problem, "bad"); return; }
       decision.decision = "approved";
       saveDecision(id);
-      showMessage("Lokaal als goedgekeurd vastgelegd. Er is nog niets naar GitHub geschreven.", "ok");
       renderCurrent();
+      showMessage("Lokaal als goedgekeurd vastgelegd. Er is nog niets naar GitHub geschreven.", "ok");
     });
     const reject = document.createElement("button");
     reject.type = "button";
@@ -574,8 +574,8 @@
       }
       decision.decision = "changes_required";
       saveDecision(id);
-      showMessage("Correctie geregistreerd in de lokale review. De bronbundel blijft pending.", "warn");
       renderCurrent();
+      showMessage("Correctie geregistreerd in de lokale review. De bronbundel blijft pending.", "warn");
     });
     if (decision.decision === "approved") approve.classList.add("selected");
     if (decision.decision === "changes_required") reject.classList.add("selected");
