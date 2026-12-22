@@ -69,7 +69,7 @@ test("question bundles include all matching context fragments, question and offi
   assert.deepEqual(bundle.context.fragments.map(fragment=>fragment.id),["c1","c2"]);
   assert.equal(bundle.officialAssessment.answerText,normalizeExamText(dataset.questions[0].answerText));
   assert.equal(bundle.question.classification.rationale,normalizeExamText(dataset.questions[0].classification.rationale));
-  assert.doesNotMatch(JSON.stringify(bundle), /[\\uE000-\\uF8FF]/,
+  assert.doesNotMatch(JSON.stringify(bundle), /[\uE000-\uF8FF]/,
     "De samengestelde AI-bundel mag geen private-use-fontglyphs meer bevatten.");
   assert.equal(bundle.sources[0].url,null,"A chunked PDF must not expose a missing direct URL");
   assert.equal(bundle.sources[0].sha256,"a".repeat(64));
