@@ -114,6 +114,10 @@ async function installMock(page) {
     await student.getByText("Zelfstandig oefenen").waitFor();
     assert.match(student.url(), /oefenen=ABCDEF1234567890ABCD/);
     assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Handmatige code-invoer moet een anonieme leerlingtoegang starten");
+    await student.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
+    await student.locator("#code-entry").waitFor({ state: "visible" });
+    assert.match(student.url(), /gedeelde-oefenset\.html$/, "Het oude adres zonder code moet direct naar de leerlingomgeving verwijzen");
+    assert.equal(await student.locator("#teacher-view, #teacher-email, #send-link").count(), 0, "Een leerling zonder code mag via toetsen.html geen docentomgeving zien");
     await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
     await student.locator("#student-view").waitFor({ state: "visible" });
     assert.match(student.url(), /gedeelde-oefenset\.html\?oefenen=ABCDEF1234567890ABCD$/, "Bestaande leerlinglinks moeten naar de aparte leerlingpagina doorsturen");
@@ -133,7 +137,7 @@ async function installMock(page) {
     const teacher = await teacherContext.newPage();
     teacher.on("pageerror", e => errors.push("teacher: " + e.message));
     await installMock(teacher);
-    await teacher.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
+    await teacher.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
     await teacher.locator("#teacher-view").waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#tab-my-sets").getAttribute("aria-selected"), "true", "Mijn oefensets moet het standaardtabblad zijn");
     assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset maken", "De tweede tab moet standaard Oefenset maken heten");
