@@ -46,7 +46,7 @@ console.log('BioScope oefensets: syntaxis, rollen, RLS, deelcode en feedback gec
 assert.ok(page.includes('document.querySelectorAll(".multi-filter-dropdown[open]")') && page.includes('if(!details.contains(event.target))details.open=false'),'Dropdownfilters moeten sluiten bij klikken buiten de dropdown');
 assert.ok(page.includes('id="set-meta"') || page.includes('class="panel set-meta"'),'Naam en instructie moeten in een apart bovenste kader staan');
 assert.ok(page.includes('for="set-title"') && page.includes('for="set-instructions"') && page.indexOf('class="panel set-meta"')<page.indexOf('id="filter-level"'),'Naam en leerdoel moeten boven het filterkader staan');
-assert.ok(page.includes('id="clear-selection"') && page.indexOf('id="clear-selection"')<page.indexOf('id="set-builder-heading"'),'Wis selectie moet bij de teller van geselecteerde vragen staan');
+assert.ok(/<div class="set-builder-heading" id="set-builder-heading">[\s\S]*?<button id="clear-selection"/.test(page),'Wis selectie moet onder de teller van geselecteerde vragen staan');
 assert.ok(page.includes('id="select-visible"') && page.includes('id="deselect-visible"') && page.includes('class="question-selection-actions"'),'Vraagbank moet Selecteer alles en Deselecteer alles naast elkaar tonen');
 assert.ok(page.includes('flex-direction:column') && page.includes('class="set-builder-actions"'),'Concept opslaan en Oefenset delen moeten onder elkaar staan');
 assert.ok(page.includes('id="shuffle" type="checkbox"> Vraagvolgorde willekeurig'),'Willekeurige vraagvolgorde moet standaard uit staan');
