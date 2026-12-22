@@ -30,6 +30,8 @@ on:
       - 'exam-contexts.json'
       - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-context-group-utils.mjs'
+      - 'tests/exam-context-group-utils.test.mjs'
       - 'scripts/exam-source-document-utils.mjs'
       - 'scripts/exam-source-document-overrides.json'
       - 'tests/exam-source-document-utils.test.mjs'
@@ -126,6 +128,8 @@ jobs:
               - 'exam-contexts.json'
               - 'exam-data/bioscope-examenoefenen.json'
               - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-context-group-utils.mjs'
+      - 'tests/exam-context-group-utils.test.mjs'
               - 'scripts/exam-source-document-utils.mjs'
               - 'scripts/exam-source-document-overrides.json'
               - 'tests/exam-source-document-utils.test.mjs'
@@ -239,7 +243,9 @@ jobs:
           node --check tests/exam-source-document-utils.test.mjs
           node --check tests/exam-publish-fingerprint.test.mjs
           node --check scripts/reassemble-examenverwerker-source.mjs
-          node --test tests/examenverwerker-chunks.test.mjs tests/exam-source-document-utils.test.mjs tests/exam-publish-fingerprint.test.mjs
+          node --check scripts/exam-context-group-utils.mjs
+          node --check tests/exam-context-group-utils.test.mjs
+          node --test tests/examenverwerker-chunks.test.mjs tests/exam-context-group-utils.test.mjs tests/exam-source-document-utils.test.mjs tests/exam-publish-fingerprint.test.mjs
       - name: Test multi-answer parsing and historical rubric coverage
         run: node --test tests/exam-correct-answer-utils.test.mjs tests/exam-closed-answer-utils.test.mjs tests/historical-vwo21t2-rubric.test.mjs
       - name: Test canonical publication content projection
