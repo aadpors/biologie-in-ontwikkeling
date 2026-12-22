@@ -63,6 +63,27 @@ class AmendmentCropTests(unittest.TestCase):
                 self.assertIn("vraag 32", page.get_textbox(q32))
                 self.assertNotIn("vraag 30", page.get_textbox(q32))
 
+    def test_accepts_reference_to_the_correction_scheme_in_the_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "amendment.pdf"
+            document = fitz.open()
+            page = document.new_page(width=595, height=842)
+            page.insert_text((72, 150), "Op pagina 9 van het correctievoorschrift, bij vraag 22 moet naast")
+            page.insert_text((72, 170), "antwoord A ook voor antwoord B een scorepunt worden toegekend.")
+            page.insert_text((72, 215), "Toelichting:")
+            page.insert_text((72, 238), "Alternatief B is daarom ook een mogelijk goed antwoord.")
+            page.insert_text((72, 620), "NB: dit bericht is alleen bestemd voor correctoren.")
+            document.save(pdf)
+            document.close()
+            with fitz.open(pdf) as source:
+                rect = renderer.amendment_region(source[0], 22)
+                self.assertIsNotNone(rect)
+                excerpt = source[0].get_textbox(rect)
+                self.assertIn("vraag 22", excerpt)
+                self.assertIn("Toelichting", excerpt)
+                self.assertIn("mogelijk goed antwoord", excerpt)
+                self.assertNotIn("NB:", excerpt)
+
     def test_unknown_question_has_no_full_page_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "amendment.pdf"
