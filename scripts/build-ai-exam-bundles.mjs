@@ -10,6 +10,13 @@ const QUESTION_KIND = { open: "open", meerkeuze: "mcq", gesloten: "closed" };
 const MAX_BUNDLE_IMAGE_BYTES = 1_000_000;
 const MAX_BUNDLE_IMAGE_TOTAL_BYTES = 1_000_000;
 
+// This one reviewed standalone item has its complete stem (including the local
+// biological context) inside the selected question crop. It has no separate
+// context fragment by design; every other standalone item still fails closed.
+const REVIEWED_SELF_CONTAINED_QUESTION_EVIDENCE = {
+  "havo-2022-t3-q08": "Broncontrole 22 december 2026: de definitieve vraaguitsnede bevat de volledige stemtekst over Brandon en zijn getrainde hart, gevolgd door alle drie de juist/onjuist-uitspraken. De officiële CV-afbeelding is als afzonderlijk bronbeeld aanwezig. Er is voor deze vraag geen afzonderlijk contextfragment geselecteerd."
+};
+
 export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
@@ -62,6 +69,27 @@ function hasCorrectionSupplement(question, exam) {
     (exam.sourceDocuments || []).some(document => document.type === "aanvulling_correctievoorschrift");
 }
 
+
+function sourceDocumentDescriptor(document) {
+  const chunks = Array.isArray(document.chunks) ? document.chunks.map(chunk => ({
+    url: typeof chunk.url === "string" ? chunk.url : null,
+    sha256: chunk.sha256 || null,
+    sizeBytes: Number.isInteger(Number(chunk.sizeBytes)) ? Number(chunk.sizeBytes) : null
+  })) : [];
+  return {
+    type: document.type || "overig",
+    label: document.label || "Examenmateriaal (PDF)",
+    filename: document.filename || null,
+    url: typeof document.url === "string" ? document.url : null,
+    external: document.external === true,
+    publisher: document.publisher || null,
+    reviewed: document.reviewed === true,
+    sha256: document.sha256 || null,
+    sizeBytes: Number.isInteger(Number(document.sizeBytes)) ? Number(document.sizeBytes) : null,
+    chunks
+  };
+}
+
 export function createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord = null) {
   if (!question || !context || !exam) throw new Error("Een AI-bronbundel mist een vraag, contextgroep of examen.");
   const relevantFragments = (context.fragments || [])
@@ -107,10 +135,17 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
   const questionImageCount = images.filter(image => image.kind === "question").length;
   const expectedContextImageCount = relevantFragments.length;
   const expectedQuestionImageCount = (question.questionImages || []).length;
-  const questionHasContext = expectedContextImageCount > 0 &&
-    contextImageCount === expectedContextImageCount;
+  const standaloneContextEvidence = context.standalone === true &&
+    expectedContextImageCount === 0 &&
+    expectedQuestionImageCount === 1 &&
+    question.answerText?.trim()
+      ? REVIEWED_SELF_CONTAINED_QUESTION_EVIDENCE[question.id] || null
+      : null;
   const questionHasQuestionImage = expectedQuestionImageCount > 0 &&
     questionImageCount === expectedQuestionImageCount;
+  const questionHasContext = expectedContextImageCount > 0
+    ? contextImageCount === expectedContextImageCount
+    : Boolean(standaloneContextEvidence && questionHasQuestionImage);
   const questionHasAnswerModel = Boolean(answerModel);
   const imageTypesComplete = images.every(image => ["image/png", "image/jpeg"].includes(image.contentType));
   const imageSizesComplete = images.every(image =>
@@ -168,9 +203,12 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       id: context.id,
       title: context.title,
       description: context.description || "",
+      standalone: context.standalone === true,
+      standaloneEvidence: standaloneContextEvidence,
       questionNumbers: context.questionNumbers || [],
       fragments: relevantFragments.map(fragment => ({ id: fragment.id, order: fragment.order, imageUrl: fragment.imageUrl }))
     },
+    sourceDocuments: (exam.sourceDocuments || []).map(document => sourceDocumentDescriptor(document)),
     images: images.map(({ kind, url, sha256: digest, contentType }) => ({ kind, url, sha256: digest, contentType }))
   };
   const sourceFingerprint = sha256(JSON.stringify(sourceFingerprintPayload));
@@ -204,6 +242,8 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       id: context.id,
       title: context.title,
       description: context.description || "",
+      standalone: context.standalone === true,
+      standaloneEvidence: standaloneContextEvidence,
       questionNumbers: context.questionNumbers || [],
       fragments: relevantFragments.map(fragment => ({
         id: fragment.id,
@@ -232,12 +272,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       scoreOverride: question.scoreOverride || null
     },
     images,
-    sources: (exam.sourceDocuments || []).map(document => ({
-      type: document.type,
-      label: document.label,
-      filename: document.filename,
-      url: document.url
-    })),
+    sources: (exam.sourceDocuments || []).map(document => sourceDocumentDescriptor(document)),
     provenance: {
       repository: REPOSITORY,
       datasetVersion: dataset.dataVersion,

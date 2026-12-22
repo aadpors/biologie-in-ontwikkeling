@@ -301,6 +301,20 @@ async function loadQuestionBundle(questionId) {
   }
   return { manifest, bundle, imageParts };
 }
+function describeSourceDocument(source) {
+  const name = [source.label || "Bronbestand", source.filename].filter(Boolean).join(" (").replace(/ \($/, "") +
+    (source.filename ? ")" : "");
+  if (typeof source.url === "string" && source.url) return name + ": " + source.url;
+  if (Array.isArray(source.chunks) && source.chunks.length) {
+    const parts = source.chunks.map((chunk, index) =>
+      "deel " + (index + 1) + ": " + (chunk.url || "URL ontbreekt") +
+      (chunk.sha256 ? " [SHA-256 " + chunk.sha256 + "]" : "")
+    ).join("; ");
+    return name + ": " + source.chunks.length + " gecontroleerde bronchunks; volledige PDF SHA-256 " +
+      (source.sha256 || "ontbreekt") + "; " + parts;
+  }
+  return name + ": geen downloadverwijzing in de bronbundel";
+}
 function buildSourceDescription(bundle) {
   const exam = bundle.exam || {};
   const context = bundle.context || {};
@@ -315,6 +329,10 @@ function buildSourceDescription(bundle) {
     "Vraagnummer: " + question.number,
     "Contexttitel: " + (context.title || "Niet beschikbaar"),
     "Contextbeschrijving: " + (context.description || "Geen aanvullende beschrijving"),
+    ...(context.standalone === true ? [
+      "Zelfstandige examenvraag: " + (context.standaloneEvidence || "De bronregistratie markeert deze vraag als zelfstandig."),
+      "Er is geen afzonderlijk contextfragment; gebruik de volledige stemtekst in het vraagbeeld en verzin geen ontbrekende context."
+    ] : []),
     "Vraagtype: " + (question.interactionType || "onbekend"),
     "Bronbeeldvolgorde: " + (Array.isArray(bundle.images) ? bundle.images.map((image, index) => (index + 1) + ". " + (image.alt || image.kind)).join("; ") : "Niet beschikbaar"),
     "De beelden bevatten achtereenvolgens context, de examenvraag en waar beschikbaar het officiële correctievoorschrift en een eventuele aanvulling. Lees vraag, tabellen, grafieken, schema's, bijschriften en beoordelingsmodel zorgvuldig.",
@@ -330,7 +348,9 @@ function buildSourceDescription(bundle) {
     "Correcte gesloten antwoorden: " + (Array.isArray(official.closedAnswerCorrectOptions) ? official.closedAnswerCorrectOptions.join(" / ") : "Niet van toepassing"),
     "Scoreverdeling gesloten antwoord: " + (Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap.join(", ") : "Niet van toepassing"),
     "Beeldvolgorde: eerst alle relevante contextfragmenten in de oorspronkelijke volgorde; daarna het vraagfragment; daarna, indien aanwezig, de afbeelding van het officiële correctievoorschrift; als laatste, indien aanwezig, de officiële aanvulling op het correctievoorschrift.",
-    "Bronbestanden: " + (Array.isArray(bundle.sources) ? bundle.sources.map(source => source.label + ": " + source.url).join("; ") : "Niet beschikbaar")
+    "Bronbestanden (traceerbaar): " + (Array.isArray(bundle.sources) && bundle.sources.length
+      ? bundle.sources.map(source => describeSourceDocument(source)).join("; ")
+      : "Niet beschikbaar")
   ].join("\n");
 }
 

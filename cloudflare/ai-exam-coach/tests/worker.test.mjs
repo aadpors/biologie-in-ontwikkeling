@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { hasPotentialPersonalData, parseModelResult, normalizeHistory, readResponseBytesWithinLimit, safeStudentAnswer } from "../src/index.mjs";
+import worker, { buildSourceDescription, hasPotentialPersonalData, parseModelResult, normalizeHistory, readResponseBytesWithinLimit, safeStudentAnswer } from "../src/index.mjs";
 
 const origin = "https://aadpors.github.io";
 const sessionId = "12345678-1234-4234-9234-123456789abc";
@@ -25,6 +25,30 @@ function disabledEnv() {
     ALLOWED_ORIGIN: origin
   };
 }
+
+test("source description preserves direct and chunked PDF provenance without undefined links", () => {
+  const description=buildSourceDescription({
+    questionId:"havo-2026-t1-q04",
+    exam:{level:"havo",year:2026,period:1},
+    context:{title:"Testcontext"},
+    question:{number:4,interactionType:"open",maxPoints:1,options:[]},
+    officialAssessment:{answerText:"Antwoord",correctAnswerLetters:[]},
+    images:[],
+    sources:[
+      {type:"opgaven",label:"Opgavenboekje",filename:"paper.pdf",sha256:"a".repeat(64),chunks:[
+        {url:"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/commit/paper.pdf.part0001",sha256:"b".repeat(64)},
+        {url:"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/commit/paper.pdf.part0002",sha256:"c".repeat(64)}
+      ]},
+      {type:"correctievoorschrift",label:"Correctievoorschrift",filename:"cv.pdf",url:"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/commit/cv.pdf"}
+    ]
+  });
+  assert.match(description,/paper\.pdf/);
+  assert.match(description,/paper\.pdf\.part0001/);
+  assert.match(description,/paper\.pdf\.part0002/);
+  assert.match(description,/SHA-256/);
+  assert.match(description,/cv\.pdf/);
+  assert.doesNotMatch(description,/undefined|null/);
+});
 
 test("health endpoint exposes only feature status and model identity", async () => {
   const response = await worker.fetch(request("/health", { method: "GET", token: null }), disabledEnv());

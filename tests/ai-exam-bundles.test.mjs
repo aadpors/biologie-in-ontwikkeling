@@ -30,7 +30,13 @@ test("question bundles include all matching context fragments, question and offi
   const dataset={
     dataVersion:"fixture-v1",
     source:{commit,branch:"source"},
-    exams:[{examId:"havo-2026-t1",level:"havo",year:2026,period:1,sourceDocuments:[{type:"opgaven",label:"Opgaven",filename:"paper.pdf",url:"https://example.test/paper.pdf"},{type:"correctievoorschrift",label:"Correctievoorschrift",filename:"cv.pdf",url:"https://example.test/cv.pdf"}]}],
+    exams:[{examId:"havo-2026-t1",level:"havo",year:2026,period:1,sourceDocuments:[
+      {type:"opgaven",label:"Opgaven",filename:"paper.pdf",sha256:"a".repeat(64),sizeBytes:12,chunks:[
+        {url:"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/fixture/examenverwerker/0.19/synced-data/exams/fixture/sources/paper.pdf.part0001",sha256:"b".repeat(64),sizeBytes:7},
+        {url:"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/fixture/examenverwerker/0.19/synced-data/exams/fixture/sources/paper.pdf.part0002",sha256:"c".repeat(64),sizeBytes:5}
+      ]},
+      {type:"correctievoorschrift",label:"Correctievoorschrift",filename:"cv.pdf",url:"https://example.test/cv.pdf"}
+    ]}],
     contextGroups:[{id:"fixture-context",examId:"havo-2026-t1",title:"Testcontext",description:"",questionNumbers:[1,2,3,4],fragments:[
       {id:"c1",order:1,questionNumbers:[1,2,3,4],imageUrl:url("exams/fixture/derived/contexts/context-1.png")},
       {id:"c2",order:2,questionNumbers:[4],imageUrl:url("exams/fixture/derived/contexts/context-2.png")},
@@ -53,6 +59,10 @@ test("question bundles include all matching context fragments, question and offi
   assert.deepEqual(bundle.images.map(image=>image.kind),["context","context","question","official_answer_model"]);
   assert.deepEqual(bundle.context.fragments.map(fragment=>fragment.id),["c1","c2"]);
   assert.equal(bundle.officialAssessment.answerText,dataset.questions[0].answerText);
+  assert.equal(bundle.sources[0].url,null,"A chunked PDF must not expose a missing direct URL");
+  assert.equal(bundle.sources[0].sha256,"a".repeat(64));
+  assert.equal(bundle.sources[0].chunks.length,2);
+  assert.equal(bundle.sources[0].chunks[0].sizeBytes,7);
   assert.equal(bundle.complete,true);
 
   fs.writeFileSync(reviewPath,JSON.stringify({
@@ -65,6 +75,17 @@ test("question bundles include all matching context fragments, question and offi
   const approvedBundle=JSON.parse(fs.readFileSync(path.join(outputDir,second.questions["havo-2026-t1-q04"].bundlePath),"utf8"));
   assert.equal(approvedBundle.review.status,"approved");
   assert.notEqual(bundle.bundleVersion,undefined);
+
+  // A change to a chunked official source invalidates the previous content review.
+  const approvedFingerprint=second.questions["havo-2026-t1-q04"].sourceFingerprint;
+  dataset.exams[0].sourceDocuments[0].chunks[0].sha256="d".repeat(64);
+  fs.writeFileSync(datasetPath,JSON.stringify(dataset));
+  const changedSource=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(changedSource.questions["havo-2026-t1-q04"].complete,true);
+  assert.equal(changedSource.questions["havo-2026-t1-q04"].approved,false);
+  assert.equal(changedSource.questions["havo-2026-t1-q04"].available,false);
+  assert.notEqual(changedSource.questions["havo-2026-t1-q04"].sourceFingerprint,approvedFingerprint,
+    "Changing a source-PDF chunk must invalidate the prior bundle approval");
 
   // A published correction-scheme supplement is mandatory source material too.
   dataset.questions[0].answerText += "\\nAanvulling: aanvullende beoordelingsregel.";
@@ -80,6 +101,56 @@ test("question bundles include all matching context fragments, question and offi
     "A question with an unrendered official correction supplement must not produce a complete AI source bundle");
   assert.equal(third.questions["havo-2026-t1-q04"].available,false);
 
+  fs.rmSync(root,{recursive:true,force:true});
+});
+
+
+test("the reviewed self-contained havo 2022 t3 question is complete without a separate context crop", async () => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"bioscope-ai-standalone-"));
+  const sourceRoot=path.join(root,"synced-data");
+  const repositoryRoot=path.join(root,"site");
+  const outputDir=path.join(repositoryRoot,"ai-exam-bundles");
+  fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments"),{recursive:true});
+  fs.mkdirSync(path.join(repositoryRoot,"exam-snippets"),{recursive:true});
+  const questionImage=path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments","question-08.png");
+  fs.writeFileSync(questionImage,"complete question stem including Brandon context and all three statements");
+  fs.writeFileSync(path.join(repositoryRoot,"exam-snippets","cv-ha22t3-closed-8.jpg"),"official CV snippet");
+  const commit="a".repeat(40);
+  const dataset={
+    dataVersion:"standalone-fixture",
+    source:{commit,branch:"source"},
+    exams:[{
+      examId:"havo-2022-t3",level:"havo",year:2022,period:3,
+      sourceDocuments:[{type:"opgaven",label:"Opgavenboekje",filename:"paper.pdf",url:"https://example.test/paper.pdf"}]
+    }],
+    contextGroups:[{
+      id:"exam-standalone-08",examId:"havo-2022-t3",level:"havo",year:2022,period:3,
+      title:"Losse vraag 8",description:"",questionNumbers:[8],questionIds:[],sourcePages:[],fragments:[],standalone:true
+    }],
+    questions:[{
+      id:"havo-2022-t3-q08",examId:"havo-2022-t3",contextGroupId:"exam-standalone-08",
+      level:"havo",year:2022,period:3,number:8,interactionType:"gesloten",answerKind:"gesloten",
+      maxPoints:2,cvMaxPoints:2,options:[],classification:{theme:"Regeling en homeostase"},
+      answerText:"1. juist\n2. onjuist\n3. juist",
+      closedAnswerForm:"juist / onjuist",
+      closedAnswerCorrectOptions:["juist","onjuist","juist"],
+      closedAnswerScoreMap:[0,0,1,2],
+      questionImages:[{url:"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"+commit+"/examenverwerker/0.19/synced-data/exams/fixture/derived/opgaven_fragments/question-08.png"}]
+    }]
+  };
+  const datasetPath=path.join(root,"dataset.json");
+  const reviewPath=path.join(root,"review.json");
+  fs.writeFileSync(datasetPath,JSON.stringify(dataset));
+  fs.writeFileSync(reviewPath,JSON.stringify({schemaVersion:1,questions:{}}));
+  const manifest=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  const entry=manifest.questions["havo-2022-t3-q08"];
+  assert.equal(entry.complete,true);
+  assert.equal(entry.approved,false);
+  assert.equal(entry.available,false);
+  const bundle=JSON.parse(fs.readFileSync(path.join(outputDir,entry.bundlePath),"utf8"));
+  assert.equal(bundle.context.standalone,true);
+  assert.match(bundle.context.standaloneEvidence,/volledige stemtekst/i);
+  assert.deepEqual(bundle.images.map(image=>image.kind),["question","official_answer_model"]);
   fs.rmSync(root,{recursive:true,force:true});
 });
 

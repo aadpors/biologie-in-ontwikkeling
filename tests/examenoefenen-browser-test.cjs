@@ -161,8 +161,21 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "De eerste contextgroep moet de vier gekoppelde vragen bevatten");
     const fullPageLinks = firstGroup.locator(".context-source-links a");
     assert.equal(await fullPageLinks.count(), 2, "De oorspronkelijke volledige contextpagina’s moeten rechtstreeks vanuit de contextgroep bereikbaar zijn");
-    const fullPageHrefs = await fullPageLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
-    assert.ok(fullPageHrefs.some(href => href.endsWith("#page=2")) && fullPageHrefs.some(href => href.endsWith("#page=3")));
+    const fullPageReferences = await fullPageLinks.evaluateAll(links => links.map(link => ({
+      href: link.getAttribute("href"),
+      sourceDocumentId: link.getAttribute("data-bioscope-source-document-id"),
+      sourcePage: link.getAttribute("data-bioscope-source-page")
+    })));
+    const fullPageNumbers = fullPageReferences.map(reference => {
+      const hrefPage = String(reference.href || "").match(/#page=(\\d+)$/);
+      return Number(reference.sourcePage || hrefPage?.[1] || 0);
+    });
+    assert.ok(fullPageNumbers.includes(2) && fullPageNumbers.includes(3),
+      "Beide volledige examenpagina's moeten bereikbaar zijn via directe of gechunkte PDF-bronlinks");
+    assert.ok(fullPageReferences.every(reference =>
+      (reference.sourceDocumentId && reference.sourcePage) ||
+      (typeof reference.href === "string" && reference.href.startsWith("https://")
+    )), "Elke PDF-paginaverwijzing moet een directe URL of een geregistreerde chunk-PDF-bron bevatten");
     const groupWithoutPageNumber = await page.evaluate(() => window.BioScopeExam.getFilteredGroups().findIndex(group => group.sourcePages.length === 0));
     assert.ok(groupWithoutPageNumber >= 0, "De brondata bevat ook contextgroepen zonder exact paginanummer");
     await page.locator("#groupDots .context-dot").nth(groupWithoutPageNumber).click();

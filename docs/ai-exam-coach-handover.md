@@ -861,3 +861,16 @@ Nieuwe unit-tests controleren chunked reconstructiegegevens, directe bestanden, 
 #### Correctie op het padfilter voor directe en gechunkte PDF's
 
 De eerste codegeneratie had dubbele escapes in twee padregexen. Deze zijn vervangen door expliciete prefix- en extensiecontroles (\`startsWith("sources/")\` en \`endsWith(".pdf")\`), zodat de resolver zowel gewone als gechunkte PDF-bestanden kan herkennen. De bewijscontrole voor externe fallbackbestandsnamen gebruikt nu de gecontroleerde \`.pdf\`-suffix zonder regex. De volledige CI-build moet dit bevestigen.
+
+
+### Browsercontrole voor gechunkte PDF-links en volledigheid van zelfstandige AI-vragen — 22 december 2026
+
+De integrale publicatiebouw, AI-bronbundelgeneratie en websitevalidatie slaagden, maar de Chromium-publicatieproef stopte op een verouderde testassertie: de test verwachtte directe PDF-URL's met \`#page=2/3\`, terwijl de nieuwe beveiligde viewer voor gechunkte PDF's een geregistreerd document-ID en pagina-attribuut gebruikt. De test controleert nu beide toegestane vormen en blijft eisen dat de volledige contextpagina's bereikbaar zijn.
+
+Dezelfde review heeft twee verbeteringen voor AI-bronbundels opgeleverd:
+- De oorspronkelijke bronbestanden worden nu inclusief SHA-256, totale grootte en alle chunk-URL's in de AI-bundel opgenomen. Deze documentmetadata wordt ook in de SHA-256-reviewfingerprint meegenomen. Een wijziging in één PDF-chunk maakt een eerdere brongoedkeuring dus ongeldig.
+- De bronbeschrijving voor de Worker toont directe PDF-links of de volledige lijst met gehashte chunks; er verschijnt nooit een \`undefined\`-URL.
+- Havo 2022 tijdvak 3 vraag 8 is in de brondata expliciet als zelfstandige vraag geregistreerd. De geselecteerde vraaguitsnede bevat de complete stem over Brandon en de drie juist/onjuist-uitspraken; de officiële CV-snippet staat daarnaast als apart bronbeeld. Alleen deze exact benoemde vraag krijgt daarom een gedocumenteerde uitzondering op de eis van een afzonderlijk contextbeeld. De bundel blijft \`pending\` totdat een docent de gehele bronbundel zelfstandig goedkeurt.
+- Een test bewaakt dat andere vragen zonder contextbeeld niet ineens compleet worden, en dat de bronhash van een gechunkte PDF onderdeel blijft van de reviewfingerprint.
+
+Geen bestaande bron-PDF of Examenverwerker-dossier is aangepast. Productiefeatureflags en \`AI_ENABLED\` blijven uitgeschakeld; nul bundels hebben definitieve menselijke goedkeuring, er zijn geen echte modelaanroepen gedaan en er is niets naar \`main\` gepubliceerd.
