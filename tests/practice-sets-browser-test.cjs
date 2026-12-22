@@ -265,7 +265,7 @@ async function installMock(page) {
       };
     });
     assert.equal(widths.columns, 2, "Onder de Oefenset-balk moeten alleen vraagbank en contextleesvenster naast elkaar staan");
-    assert.equal(widths.builderColumns, 4, "De Oefenset-balk moet de bediening horizontaal over de paginabreedte verdelen");
+    assert.equal(widths.builderColumns, 3, "De Oefenset-balk moet teller, shuffle en verticale actieknoppen in drie kolommen verdelen");
     assert.ok(Math.abs(widths.builder - widths.layout) < 1, "De Oefenset-balk moet even breed zijn als de volledige inhoudsrij");
     assert.ok(widths.builderBottom < widths.layoutTop, "De Oefenset-balk moet boven de vraagbank en het leesvenster staan");
     assert.ok(widths.reader > widths.questionBank * 1.4, "Het leesvenster moet de vrijgekomen middelste kolomruimte benutten");
