@@ -55,6 +55,7 @@ def test_single_page_without_question_reference_is_cropped_to_text_bounds(output
     document = create_pdf(source)
     document[0].insert_text((85, 250), "Aanvulling: Opmerking bij het correctievoorschrift", fontsize=12)
     document[0].insert_text((85, 275), "Voor deze vraag wordt een alternatief antwoord geaccepteerd.", fontsize=12)
+    document[0].insert_text((85, 650), "Namens het College voor Toetsen en Examens,", fontsize=12)
     document.save(source)
     document.close()
 
