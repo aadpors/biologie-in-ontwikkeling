@@ -58,6 +58,8 @@ assert.match(script, /decision\.correctionRequired = true/);
 assert.match(script, /input\.disabled = Boolean\(decision\.correctionRequired\)/);
 
 assert.match(script, /approvalPatch:\s*approvalPatch/);
+assert.match(script, /approvalProblem\(/,
+  "De export moet iedere lokale goedkeuring opnieuw valideren voordat hij wordt opgenomen.");
 assert.match(script, /human_source_review_export_not_a_deployment/);
 
 assert.equal((script.match(/function showMessage/g) || []).length, 1,
