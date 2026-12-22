@@ -28260,7 +28260,14 @@
         "endterm_code": "M1",
         "endterm_label": "M1 · Eiwitsynthese",
         "concept_code": "M1.2 Eiwitsynthese",
-        "rationale": "De vraag onderscheidt transcriptie en translatie die nodig zijn voor de vorming van onderdelen van het CRISPR-Cas-afweersysteem."
+        "rationale": "De vraag onderscheidt transcriptie en translatie die nodig zijn voor de vorming van onderdelen van het CRISPR-Cas-afweersysteem.",
+        "additional_mappings": [
+          {
+            "endterm_code": "O3",
+            "concept_code": "O3.1 Afweer",
+            "rationale": "De opgave noemt expliciet de CRISPR-Cas-immuunreactie van een bacterie. Naast de primaire toetsing van transcriptie en translatie binnen de eiwitsynthese wordt die moleculaire kennis toegepast binnen een afweermechanisme waarmee een organisme zich tegen andere organismen en virussen verdedigt. De specifieke afweercellen van de mens worden hier niet getoetst."
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
