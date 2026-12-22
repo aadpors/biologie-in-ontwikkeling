@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 22 december 2026 — leesvenster, examenpublicatie en deployment bijgewerkt
+Laatst bijgewerkt: 22 december 2026 — Oefenset-balk en contextleesvenster opnieuw ingedeeld
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -120,28 +120,27 @@ Na de migratie rapporteert de Advisor waarschuwingen voor (1) RLS-policies op `a
 - Regressiecontrole toegevoegd aan `scripts/validate-site.mjs`; PR-CI `49626102042` volledig geslaagd.
 - GitHub Pages-build/deployment `49626573535` en main-branch websitevalidatie `49626577373` zijn geslaagd. Geen Supabase- of databasewijzigingen.
 
-## Contextleesvenster — actuele implementatie en live-status (22 december 2026)
+## Docentbouwer — Oefenset-balk en uitgebreid contextleesvenster (22 december 2026)
 
-### Gewenste weergave
-- Op brede schermen staan de vraagbank, de smallere setbediening en het afzonderlijke contextleesvenster in drie kolommen. Het leesvenster is bewust breder dan de setbediening.
-- Na het kiezen van **Lees context** toont het leesvenster de contextfragmenten in bronvolgorde, gevolgd door de vraagafbeeldingen in vraagnummervolgorde.
-- De afbeeldingsstapel bevat geen beschrijvingen of labels tussen de afbeeldingen. De tussenruimte is 7 px.
-- Elk fragment kan op volledige grootte in een nieuw tabblad worden geopend.
-- Op middelgrote schermen verhuist het leesvenster naar een eigen rij over de volledige breedte. Op mobiel stapelen de onderdelen verticaal.
+### Nieuwe indeling
+- De bediening onder **Oefenset** staat als horizontale balk over de volledige beschikbare paginabreedte, boven de vraagbank en het contextleesvenster.
+- In deze balk staan de geselecteerde-vragenteller, instructie/leerdoel, instelling voor willekeurige vraagvolgorde en de acties **Concept opslaan** en **Oefenset delen**.
+- De vraagbank en het contextleesvenster staan daaronder in twee kolommen.
+- De eerder door de middelste Oefenset-kolom ingenomen ruimte is toegevoegd aan het contextleesvenster. Op brede schermen gebruikt de vraagbank 1,22 fractie en het contextleesvenster 1,97 fractie van de beschikbare kolomruimte.
+- De bestaande leesvensterweergave blijft behouden: eerst contextfragmenten in bronvolgorde, daarna vraagafbeeldingen in vraagnummervolgorde; zonder beschrijvende tekst tussen de afbeeldingen en met 7 px tussenruimte. Fragmenten blijven aanklikbaar voor weergave op volledige grootte.
 
-### Implementatie en regressiecontrole
-- De oorspronkelijke implementatie is ontwikkeld op `fix/context-reader-functional-layout-20261222` en via PR [#121](https://github.com/aadpors/biologie-in-ontwikkeling/pull/121) samengevoegd in `feature/ai-exam-coach-20261221`.
-- De wijziging is opgenomen in de actuele BioScope-release op `main`. De gecontroleerde `toetsen.html` bevat de drie kolommen, de beeldgerichte fragmentstapel en de responsive weergave.
-- Regressiechecks staan in `scripts/validate-site.mjs`, `scripts/validate-teacher-assessments.mjs` en `tests/practice-sets-browser-test.cjs`. Ze controleren onder meer de verhouding tussen kolombreedtes, volledigheid en volgorde van de afbeeldingen, het ontbreken van tussentekst, de 7 px tussenruimte en tablet-/mobielgedrag.
-- De volledige websitevalidatie en de Chromium-proef van de oefensetbouwer zijn geslaagd. De oefensetbrowser heeft de leesvensterweergave en de bestaande docent-/leerlingflow doorlopen.
-- De integrale GitHub Pages-build en deployment [run 51093421591](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51093421591) is bij poging 2 geslaagd. De docentbouwer met het leesvenster is daarmee onderdeel van de gepubliceerde BioScope-site.
+### Responsive gedrag
+- Op brede schermen staan de Oefenset-bediening horizontaal en de vraagbank/het leesvenster naast elkaar.
+- Op middelgrote schermen blijft de Oefenset-balk paginabreed; de vraagbank en het contextleesvenster blijven twee kolommen met extra ruimte voor het leesvenster.
+- Op smalle schermen worden de Oefenset-bediening en de onderdelen van de oefenbouwer onder elkaar geplaatst, zonder horizontale overflow.
 
-### Afbakening
-- De aanpassing betreft de docentweergave en bijbehorende regressietests. Selectie, filters, concept opslaan/bewerken en publiceren zijn functioneel ongemoeid gelaten.
-- Voor de leesvensterwijziging zijn geen Supabase-schema's, tabellen of productie-instellingen gewijzigd.
-- De AI-werkbranch is niet als geheel naar `main` samengevoegd; niet-gerelateerde AI-ontwikkelwijzigingen zijn buiten deze integratie gehouden.
+### Functionele afbakening en regressiecontrole
+- Alleen de indeling en vormgeving van de docentbouwer zijn aangepast. Selecteren, filteren, concept opslaan/heropenen/bewerken en publiceren behouden dezelfde IDs, eventhandlers en opslagroutes.
+- Geen wijziging aan leerlingweergave, examendata, Supabase-schema's of productie-instellingen.
+- De browserproef controleert dat de Oefenset-balk boven de volledige inhoudsrij staat, dat de vraagbank en het leesvenster de twee kolommen vormen, dat het leesvenster duidelijk breder is dan de vraagbank en dat tablet-/mobielweergave geen horizontale overflow veroorzaakt.
+- De statische docentvalidatie controleert de nieuwe afzonderlijke Oefenset-balk, de horizontale bediening en de verbrede leesvensterkolom.
 
-**Huidige status:** leesvenster geïmplementeerd, regressiegetest en opgenomen in de live BioScope-release. De oudere statusblokken hieronder zijn door deze actuele beschrijving vervangen.
+**Status:** implementatie en regressietests staan op `feature/practice-set-toolbar-wide-reader-expanded-20261222`. Nog niet samengevoegd of gepubliceerd.
 
 ## Integrale examenpublicatie en live-status — 22 december 2026
 
