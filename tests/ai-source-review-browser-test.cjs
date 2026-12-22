@@ -76,14 +76,10 @@ const assert = require("node:assert/strict");
     for await (const chunk of stream) chunks.push(chunk);
     const exported = JSON.parse(Buffer.concat(chunks).toString("utf8"));
     assert.equal(exported.purpose, "human_source_review_export_not_a_deployment");
-    assert.equal(exported.bundleVersion, await page.locator(".hash").first().evaluate(node => {
-      const match = node.textContent.match(/Source fingerprint/);
-      return document.querySelector("#loadDetail").textContent.includes("fingerprints") ? exportedVersionFromTitle() : null;
-      function exportedVersionFromTitle() {
-        const name = document.querySelector("title").textContent;
-        return name.includes("AI-bronreview") ? exported.bundleVersion : null;
-      }
-    }).catch(() => exported.bundleVersion));
+    const publishedManifestResponse = await page.request.get("http://127.0.0.1:8000/ai-exam-bundles/manifest.json");
+    assert.equal(publishedManifestResponse.status(), 200);
+    const publishedManifest = await publishedManifestResponse.json();
+    assert.equal(exported.bundleVersion, publishedManifest.bundleVersion);
     const patchIds = Object.keys(exported.approvalPatch.questions);
     assert.deepEqual(patchIds, ["havo-2021-t1-q01"],
       "Alleen de expliciet goedgekeurde kandidaat mag in de approval patch komen.");
