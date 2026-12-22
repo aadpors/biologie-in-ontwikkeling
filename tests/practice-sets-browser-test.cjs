@@ -143,7 +143,7 @@ async function installMock(page) {
     assert.equal(await sharedSetEntry.getAttribute("href"), "./gedeelde-oefenset.html", "De leerlinglink mag niet via de docentbouwer lopen");
     await sharedSetEntry.click();
     await teacher.locator("#code-entry").waitFor({ state: "visible" });
-    assert.match(teacher.url(), /gedeelde-oefenset\\.html$/, "Ook met een actieve docentlogin moet de leerling op de gedeelde-oefensetpagina uitkomen");
+    assert.match(teacher.url(), /gedeelde-oefenset\.html$/, "Ook met een actieve docentlogin moet de leerling op de gedeelde-oefensetpagina uitkomen");
     assert.equal(await teacher.locator("#teacher-view, #teacher-email, #send-link").count(), 0, "Een leerlinglink mag nooit de docentomgeving tonen");
     await teacher.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
     await teacher.locator("#teacher-view").waitFor({ state: "visible" });
