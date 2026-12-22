@@ -125,9 +125,12 @@ jobs:
             examenverwerker/0.19/rubricering-taxonomy.json \
             scripts/exam-source-document-overrides.json > "$RUNNER_TEMP/current-published-fingerprint.json"
           CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
+          CURRENT_SOURCE_BRANCH="data/examenverwerker-sync"
           STORED=""
+          STORED_SOURCE_BRANCH=""
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
             STORED="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.publishedFingerprint || '')")"
+            STORED_SOURCE_BRANCH="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.branch || '')")"
           fi
           CODE_CHANGED=false
           DATASET_CHANGED=false
@@ -136,19 +139,19 @@ jobs:
             # validating code changes. This keeps PR checks aligned with every
             # fully published exam and the rubric coverage in the branch.
             CODE_CHANGED=true
-            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ] || [ "$STORED_SOURCE_BRANCH" != "$CURRENT_SOURCE_BRANCH" ]; then
               DATASET_CHANGED=true
             fi
           elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
             # The publication workflow only runs for declared relevant paths.
             # A fingerprint change means exam/source data changed; otherwise the
             # commit is a code/config update and the normalized dataset is reused.
-            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ] || [ "$STORED_SOURCE_BRANCH" != "$CURRENT_SOURCE_BRANCH" ]; then
               DATASET_CHANGED=true
             else
               CODE_CHANGED=true
             fi
-          elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+          elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ] || [ "$STORED_SOURCE_BRANCH" != "$CURRENT_SOURCE_BRANCH" ]; then
             DATASET_CHANGED=true
           fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
