@@ -891,3 +891,8 @@ De browsercontrole is nu gelijkgetrokken met het gegevensmodel:
 - De Chromium-proef controleert de HTTP-bereikbaarheid van ieder afzonderlijk PDF-deel, niet een niet-bestaande samengestelde URL.
 
 De Worker-bronbeschrijving geeft zowel de exacte volgorde van de feitelijk meegestuurde beelden als de bestaande algemene volgorderegel voor normale contextvragen. Voor een expliciet zelfstandige vraag blijft de aparte instructie gelden.
+
+
+#### PDF-viewerlevensduur bij sluiten van het BioScope-tabblad
+
+Een chunked PDF wordt nu met \`popup.URL.createObjectURL(blob)\` in het aparte PDF-venster aangemaakt. Het afsluiten of herladen van het BioScope-tabblad trekt de Blob-URL daardoor niet voortijdig in zolang het PDF-venster openstaat. Wanneer het PDF-venster wordt gesloten, ruimt de actieve BioScope-pagina de URL op; als die pagina al gesloten is, wordt de URL met het opruimen van de PDF-viewercontext vrijgegeven.

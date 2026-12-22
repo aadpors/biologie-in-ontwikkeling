@@ -326,11 +326,6 @@ const state = {
  revealed:readStore("bioScopeExamRevealedV3")
 };
 const sourceDocumentRegistry = new Map();
-const sourceDocumentObjectUrls = new Set();
-window.addEventListener("beforeunload",()=>{
- for(const objectUrl of sourceDocumentObjectUrls)URL.revokeObjectURL(objectUrl);
- sourceDocumentObjectUrls.clear();
-});
 function readStore(key){
  try{const value=JSON.parse(localStorage.getItem(key)||"{}");return value&&typeof value==="object"?value:{};}
  catch{return {};}
@@ -534,13 +529,13 @@ async function openChunkedSourcePdf(doc,page,popup){
   const fullBytes=await blob.arrayBuffer();
   const fullDigest=Array.from(new Uint8Array(await window.crypto.subtle.digest("SHA-256",fullBytes)),value=>value.toString(16).padStart(2,"0")).join("");
   if(fullDigest!==doc.sha256)throw new Error("De SHA-256-controle van het volledige PDF-bestand is mislukt.");
-  const objectUrl=URL.createObjectURL(blob);
-  sourceDocumentObjectUrls.add(objectUrl);
+  // Create the Blob URL in the popup's own browsing context. Closing or
+  // navigating the BioScope tab must not revoke a PDF that is still open.
+  const objectUrl=popup.URL.createObjectURL(blob);
   popup.location.replace(objectUrl+(page?"#page="+page:""));
   const cleanupTimer=window.setInterval(()=>{
    if(popup.closed){
     window.clearInterval(cleanupTimer);
-    sourceDocumentObjectUrls.delete(objectUrl);
     URL.revokeObjectURL(objectUrl);
    }
   },15000);
