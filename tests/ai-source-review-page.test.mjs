@@ -46,6 +46,12 @@ assert.match(script, /decision\.decision = "changes_required"/);
 assert.match(script, /!decision\.notes\.trim\(\)/,
   "Een correctieverzoek vereist een concrete menselijke notitie.");
 assert.match(script, /localStorage\.setItem/);
+assert.match(script, /sourceFingerprint:\s*state\.manifest\?\.questions\?\.\[id\]\?\.sourceFingerprint/,
+  "Lokale beslissingen moeten aan de exacte bronfingerprint worden gekoppeld.");
+assert.match(script, /saved\.sourceFingerprint\s*===\s*expectedFingerprint/,
+  "Een lokale review mag nooit worden hergebruikt bij een gewijzigde bronfingerprint.");
+assert.match(script, /decision\.decision === "changes_required"\) return/,
+  "Een correctieverzoek blokkeert hergoedkeuring totdat de bronfingerprint verandert.");
 assert.match(script, /approvalPatch:\s*approvalPatch/);
 assert.match(script, /human_source_review_export_not_a_deployment/);
 
