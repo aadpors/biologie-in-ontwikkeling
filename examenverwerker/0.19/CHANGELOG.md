@@ -6,7 +6,8 @@
 - Behoud de volledige workflow van importeren, metadata, PDF-fragmentselectie, vraagtypecontrole, correctievoorschriften, errata, contexten, analyse, rubricering, snippets en handmatige integrale eindcontrole.
 - Behoud tussentijds opslaan, herstel van ongewijzigde afgeronde stappen, gecontroleerde heropening en betrouwbare fragment-/contextgroepranges.
 - Behoud de leerdataset-, diagnostiek- en bronregisterexport. Grote bestanden, inclusief de leerdataset van tientallen MiB, worden verliesvrij gechunked met manifest- en SHA-256-controle.
-- Behoud de bestaande lokale opslag en databasecompatibiliteit; synchronisatie blijft uitsluitend naar de afzonderlijke gegevensbranch `bouw/examenverwerker-0.19-voorzichtig` lopen.
+- Behoud de bestaande lokale opslag en databasecompatibiliteit; synchronisatie loopt uitsluitend via de afzonderlijke gegevensbranch `data/examenverwerker-sync`.
+- Migreer bestaande lokale synchronisatieconfiguraties veilig van de oude branchnaam naar `data/examenverwerker-sync`, met behoud van checkpoint-hashes, tokens en lokale databases.
 - Richt de automatische updater op de uiteindelijke `main`-releasebron; de startbestanden halen de updater eerst veilig op voordat zij de bestaande updater uitvoeren.
 - De 1.0-release wordt pas als definitief aangemerkt nadat CI, Windows-start-/updatetest, package-validatie, browser- en oefenmodulechecks en synchronisatie-/herstelcontrole op de geïntegreerde branch zijn geslaagd.
 
