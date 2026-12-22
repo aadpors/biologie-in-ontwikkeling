@@ -387,7 +387,7 @@ jobs:
       - name: Check out the current Examenverwerker synchronization snapshot
         uses: actions/checkout@v4
         with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
+          ref: data/examenverwerker-sync
           path: examenverwerker-source
       - name: Restore and verify split Examenverwerker source snapshots
         run: node scripts/reassemble-examenverwerker-source.mjs examenverwerker-source/examenverwerker/0.19/synced-data
@@ -501,7 +501,7 @@ jobs:
       - name: Check out current Examenverwerker data
         uses: actions/checkout@v4
         with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
+          ref: data/examenverwerker-sync
           path: examenverwerker-source
       - name: Build current exam practice data
         run: |
