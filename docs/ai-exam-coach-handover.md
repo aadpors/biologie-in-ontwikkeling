@@ -774,3 +774,19 @@ De tests bevestigen dat:
 De PR blijft open en draft. Browserfeatureflag `enabled: false`, productie-Worker `AI_ENABLED: false`, geen deployment, geen Supabase-productiemigratie, geen wijziging aan `main` of leerlinggegevens en nul definitieve menselijke goedkeuringen van bronbundels.
 
 Deze handoverupdate is documentatie-only; er is geen functionele codewijziging na commit `97748fe`.
+
+## Dual-programme rubricering 2022 aangevuld — 22 december 2026
+
+De eerdere 21/25-dekking is inhoudelijk aangevuld in `scripts/exam-programme-rubricering.json`, zonder de testnorm te wijzigen en zonder de Examenverwerker-bronbranch aan te passen.
+
+Vier volledig gepubliceerde, eerder ontbrekende examendossiers zijn op vraagniveau gekoppeld aan zowel het actuele CvTE-programma als het SLO-conceptprogramma:
+- VWO 2022 tijdvak 1: 39 vragen.
+- HAVO 2022 tijdvak 1: 44 vragen.
+- HAVO 2022 tijdvak 3: 46 vragen.
+- VWO 2022 tijdvak 2: 43 vragen.
+
+Totaal toegevoegd: **4 examendossiers en 172 vraagrubriceringen**. De centrale tabel telt daarmee 25 examendossiers en 1.060 vraagrubriceringen. Per vraag zijn de CvTE-eindterm/conceptcode en SLO-eindterm/subdomein vastgelegd, met inhoudelijke motivering, verwijzing naar het gecontroleerde antwoordmodel en de beoordeelde vraaganalyse, de geselecteerde vraagafbeelding en de bijbehorende contextafbeeldingen uit het syncmanifest.
+
+**Reviewstatus is expliciet `ai_reviewed`, niet `teacher_reviewed`.** De bronvragen, antwoorden, analyses en context-/vraagafbeeldingen zijn beschikbaar en als gecontroleerd vastgelegd in de Examenverwerker-leerdataset; deze rubriceringskoppelingen zijn een afzonderlijke AI-inhoudelijke beoordeling. De Examenverwerker-stappen, reviewstatussen en bronbestanden zijn niet gewijzigd. De 25/25-testnorm en de dubbele curriculumcontrole blijven intact.
+
+De formele bevestiging volgt via de ongewijzigde `tests/exam-programme-rubricering-test.mjs` en de volledige `browser-practical`-workflow tegen de huidige syncsnapshot. Pas na geslaagde CI wordt de 21/25-blokkade als technisch opgelost beschouwd. De docentinhoudelijke eindcontrole van deze 172 AI-rubriceringen blijft zichtbaar als afzonderlijke reviewstap.
