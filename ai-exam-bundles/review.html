@@ -298,7 +298,8 @@
       sub.textContent = candidate.exam.level.toUpperCase() + " " + candidate.exam.year + " · tijdvak " + candidate.exam.period;
       const status = document.createElement("span");
       status.className = "candidate-state";
-      status.textContent = decision.decision === "approved" ? "Lokaal: goedgekeurd" :
+      status.textContent = candidate.alreadyApproved ? "Op main: goedgekeurd" :
+        decision.decision === "approved" ? "Lokaal: goedgekeurd" :
         decision.decision === "changes_required" ? "Lokaal: correctie nodig" : "Nog niet beoordeeld";
       button.append(title, sub, status);
       button.addEventListener("click", function () { selectCandidate(candidate.id); });
@@ -344,6 +345,7 @@
     state.objectUrls = [];
     const grid = document.createElement("div");
     grid.className = "image-grid";
+    let contextIndex = 0;
     bundle.images.forEach(function (asset, index) {
       const figure = document.createElement("figure");
       const link = document.createElement("a");
@@ -362,7 +364,15 @@
       const caption = document.createElement("figcaption");
       const label = document.createElement("span");
       label.className = "image-kind";
-      label.textContent = kindLabels[asset.kind] || asset.kind || "Bronbeeld";
+      let labelText = kindLabels[asset.kind] || asset.kind || "Bronbeeld";
+      if (asset.kind === "context") {
+        const fragment = (bundle.context.fragments || [])[contextIndex] || {};
+        contextIndex++;
+        labelText += " " + contextIndex + (fragment.pageNumber ? " · bronpagina " + fragment.pageNumber : "");
+      } else if (asset.kind === "question") {
+        labelText += " · vraag " + bundle.question.number;
+      }
+      label.textContent = labelText;
       const result = document.createElement("span");
       result.className = "image-check";
       result.textContent = "SHA-256 controleren…";
@@ -474,6 +484,14 @@
     const id = bundle.questionId;
     const decision = getDecision(id);
     const wrap = document.createElement("div");
+    if (entry.approved === true && entry.available === true && bundle.review.status === "approved") {
+      const record = state.review.questions[id];
+      addText(wrap, "div", "Deze bronbundel is al op main goedgekeurd.", "message ok");
+      addText(wrap, "p", "Reviewer: " + record.reviewedBy + " · datum: " + record.reviewedAt, "small muted");
+      addText(wrap, "p", "Opgeslagen reviewnotitie: " + (record.reviewNotes || "Geen notitie."), "small");
+      addText(wrap, "p", "Deze bestaande goedkeuring wordt door deze pagina niet gewijzigd.", "footer-note");
+      return wrap;
+    }
     const checklist = document.createElement("div");
     checklist.className = "checklist";
     checks.forEach(function (item) {
@@ -572,6 +590,8 @@
   }
 
   function approvalProblem(bundle, entry, decision) {
+    if (entry.approved === true || entry.available === true) return "Deze bronbundel is al op main vrijgegeven; een bestaande goedkeuring wordt niet gewijzigd.";
+    if (entry.reviewStatus !== "pending" || bundle.review.status !== "pending") return "De kandidaat staat niet meer op pending.";
     if (!decision.reviewer.trim()) return "Vul eerst je naam of initialen als menselijke reviewer in.";
     if (!decision.reviewDate) return "Vul de datum van je eigen broncontrole in.";
     if (checks.some(function (item) { return !decision.checks[item.id]; })) return "Niet alle vijf inhoudelijke controles zijn bevestigd.";
@@ -601,7 +621,6 @@
     const id = state.currentId;
     const bundle = state.bundles.get(id);
     const entry = state.manifest.questions[id];
-    const record = state.review.questions[id];
     const main = byId("main");
     main.replaceChildren();
 
@@ -617,8 +636,8 @@
     addText(badges, "span", bundle.question.interactionType, "pill");
     addText(badges, "span", "Max. " + bundle.question.maxPoints + " punt(en)", "pill");
     const status = document.createElement("span");
-    status.className = "status warn";
-    status.textContent = "Serverstatus: pending";
+    status.className = "status " + (entry.approved === true ? "ok" : "warn");
+    status.textContent = entry.approved === true ? "Serverstatus: al goedgekeurd" : "Serverstatus: pending";
     badges.append(status);
     top.append(left, badges);
     header.append(top);
@@ -657,13 +676,6 @@
     renderNavigation();
   }
 
-  function showMessage(message, type) {
-    const box = byId("reviewMessage");
-    if (!box) return;
-    box.textContent = message;
-    box.className = "message " + (type || "");
-  }
-
   function selectCandidate(id) {
     state.currentId = id;
     renderCurrent();
@@ -673,6 +685,7 @@
     const decisions = [];
     const approvalPatch = { schemaVersion: 1, questions: {} };
     state.candidates.forEach(function (candidate) {
+      if (candidate.alreadyApproved) return;
       const d = getDecision(candidate.id);
       if (d.decision === "pending") return;
       const reviewRecord = {
@@ -741,9 +754,14 @@
       for (const id of ids) {
         const entry = state.manifest.questions[id];
         const record = state.review.questions[id];
-        if (!entry || entry.complete !== true || !entry.bundlePath ||
-            entry.approved !== false || entry.available !== false || entry.reviewStatus !== "pending") {
-          throw new Error(id + ": kandidaat ontbreekt, is onvolledig of staat niet meer op pending.");
+        if (!entry || entry.complete !== true || !entry.bundlePath) {
+          throw new Error(id + ": kandidaat ontbreekt of is onvolledig.");
+        }
+        const isApproved = entry.approved === true && entry.available === true && entry.reviewStatus === "approved";
+        const isPending = entry.approved === false && entry.available === false && entry.reviewStatus === "pending";
+        if (!isApproved && !isPending) throw new Error(id + ": de bundel heeft een ongeldige of onvolledige vrijgavestatus.");
+        if (isApproved && (!record.reviewedBy || !record.reviewedAt)) {
+          throw new Error(id + ": het goedgekeurde manifest mist de menselijke reviewer of reviewdatum.");
         }
         if (!/^[a-f0-9]{64}$/i.test(entry.bundleSha256 || "") ||
             !/^[a-f0-9]{64}$/i.test(entry.sourceFingerprint || "") ||
@@ -758,9 +776,10 @@
         }
         const bundle = bundleResult.value;
         if (bundle.questionId !== id || bundle.bundleVersion !== state.manifest.bundleVersion ||
-            bundle.complete !== true || bundle.review.status !== "pending" ||
+            bundle.complete !== true ||
+            bundle.review.status !== (isApproved ? "approved" : "pending") ||
             bundle.sourceFingerprint !== entry.sourceFingerprint) {
-          throw new Error(id + ": de bundelinhoud komt niet overeen met de reviewfingerprint.");
+          throw new Error(id + ": de bundelinhoud komt niet overeen met de reviewfingerprint of vrijgavestatus.");
         }
         if (!Array.isArray(bundle.images) || !bundle.images.length ||
             bundle.images.some(function (asset) { return !safeRawUrl(asset.url) || !/^[a-f0-9]{64}$/i.test(asset.sha256 || ""); })) {
@@ -775,7 +794,8 @@
           id: id,
           exam: bundle.exam,
           sourceFingerprint: bundle.sourceFingerprint,
-          bundleSha256: entry.bundleSha256
+          bundleSha256: entry.bundleSha256,
+          alreadyApproved: isApproved
         });
       }
       byId("loadState").textContent = "Acht bronbundels gecontroleerd";
