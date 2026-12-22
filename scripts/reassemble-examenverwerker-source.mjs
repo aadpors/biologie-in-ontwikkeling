@@ -7,6 +7,25 @@ function sha256(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
 }
 
+const SYNC_DATA_PREFIX = "examenverwerker/0.19/synced-data/";
+
+function pathInsideSyncedData(repositoryPath, label) {
+  if (typeof repositoryPath !== "string" || !repositoryPath.trim()) {
+    throw new Error(`${label}: leeg of ongeldig bestandspad`);
+  }
+  // Manifestpaden zijn repository-root-relatief, terwijl deze helper de
+  // checkout van synced-data als bronmap ontvangt. Verwijder uitsluitend
+  // de bekende, vaste prefix; een ander pad onder examenverwerker/ wordt
+  // niet stilzwijgend naar een alternatieve locatie omgeleid.
+  if (repositoryPath.startsWith(SYNC_DATA_PREFIX)) {
+    return repositoryPath.slice(SYNC_DATA_PREFIX.length);
+  }
+  if (repositoryPath.startsWith("examenverwerker/")) {
+    throw new Error(`${label}: manifestpad verwijst buiten de verwachte synced-data-map`);
+  }
+  return repositoryPath;
+}
+
 function safePath(root, relativePath, label) {
   if (typeof relativePath !== "string" || !relativePath.trim()) {
     throw new Error(`${label}: leeg of ongeldig bestandspad`);
@@ -75,7 +94,8 @@ export function reassembleChunkedFiles(sourceRoot) {
         throw new Error(`${logical.path}: chunkmetadata wijkt af tussen manifestsecties: ${chunk.path}`);
       }
 
-      const chunkPath = safePath(root, chunk.path, logical.path);
+      const chunkRelativePath = pathInsideSyncedData(chunk.path, logical.path);
+      const chunkPath = safePath(root, chunkRelativePath, logical.path);
       if (!fs.existsSync(chunkPath) || !fs.statSync(chunkPath).isFile()) {
         throw new Error(`${logical.path}: bronchunk ontbreekt: ${chunk.path}`);
       }
@@ -100,7 +120,8 @@ export function reassembleChunkedFiles(sourceRoot) {
       throw new Error(`${logical.path}: SHA-256-controle van het samengevoegde bestand mislukt`);
     }
 
-    const target = safePath(root, logical.path, "Doelbestand");
+    const targetRelativePath = pathInsideSyncedData(logical.path, "Doelbestand");
+    const target = safePath(root, targetRelativePath, "Doelbestand");
     fs.mkdirSync(path.dirname(target), { recursive: true });
     const temporary = `${target}.reassemble-${process.pid}.tmp`;
     try {
