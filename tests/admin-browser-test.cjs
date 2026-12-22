@@ -74,7 +74,7 @@ const fs = require("node:fs");
       expected => document.querySelector("#exam-count").textContent === String(expected),
       currentDataset.totals.examCount
     );
-    assert.equal(await admin.page.locator("#question-count").innerText(), String(currentDataset.totals.questionCount));
+    assert.equal((await admin.page.locator("#question-count").innerText()).replaceAll(".", ""), String(currentDataset.totals.questionCount));
     assert.equal(await admin.page.locator("#views-30").innerText(), "2");
     assert.equal(await admin.page.locator("#interaction-count").innerText(), "1");
     assert.equal(await admin.page.locator("#daily-chart .bar-col").count(), 30);
