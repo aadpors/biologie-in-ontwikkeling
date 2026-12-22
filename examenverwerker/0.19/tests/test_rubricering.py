@@ -450,7 +450,7 @@ class RubriceringTests(unittest.TestCase):
             response = self.client.post("/api/sync/config", json={
                 "repository": "aadpors/biologie-in-ontwikkeling",
                 "token": "test-token",
-                "branch": "bouw/examenverwerker-0.19-voorzichtig",
+                "branch": "data/examenverwerker-sync",
             })
         self.assertEqual(response.status_code, 200, response.text)
         store_factory.assert_called_once_with(self.root)
