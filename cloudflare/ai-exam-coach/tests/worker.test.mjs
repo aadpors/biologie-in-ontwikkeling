@@ -77,6 +77,33 @@ test("source description presents external study references without reproducing 
   assert.match(description,/inhoud niet meegeleverd/i);
 });
 
+test("source description explains closed-answer score maps by number of correct parts", () => {
+  const description = buildSourceDescription({
+    questionId:"havo-2021-t1-q04",
+    exam:{level:"havo",year:2021,period:1},
+    context:{title:"Testcontext"},
+    question:{
+      number:4,
+      interactionType:"gesloten",
+      maxPoints:2,
+      options:[]
+    },
+    officialAssessment:{
+      answerText:"1. juist\\n2. onjuist\\n3. juist",
+      closedAnswerItemCount:3,
+      closedAnswerCorrectOptions:["juist","onjuist","juist"],
+      closedAnswerScoreMap:[0,0,1,2]
+    },
+    images:[],
+    sources:[]
+  });
+  assert.match(description,/0 van 3 correct → 0 punten/);
+  assert.match(description,/1 van 3 correct → 0 punten/);
+  assert.match(description,/2 van 3 correct → 1 punt/);
+  assert.match(description,/3 van 3 correct → 2 punten/);
+  assert.doesNotMatch(description,/Scoreverdeling gesloten antwoord: 0, 0, 1, 2/);
+});
+
 test("source description identifies standalone questions and gives the actual source image order", () => {
   const description=buildSourceDescription({
     questionId:"havo-2022-t3-q08",
