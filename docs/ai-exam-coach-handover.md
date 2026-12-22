@@ -856,3 +856,8 @@ De correctie:
 - Direct opgeslagen PDF's en expliciet beoordeelde Examenblad-fallbacks blijven ondersteund. Fallbacks zijn alleen toegestaan als het lokale bronmanifest het bestand niet bevat.
 
 Nieuwe unit-tests controleren chunked reconstructiegegevens, directe bestanden, ontbrekende bronnen, geldige fallbacks, verouderde fallbacks en corrupte paden/hash-/groottemetadata. De volgende PR-run moet de documentdekking voor alle 28 gepubliceerde examens opnieuw bevestigen, daarna de CV-fragmenten, AI-bronbundels en volledige browserproeven afmaken. Geen wijziging aan \`main\`, geen productiepublicatie of deployment.
+
+
+#### Correctie op het padfilter voor directe en gechunkte PDF's
+
+De eerste codegeneratie had dubbele escapes in twee padregexen. Deze zijn vervangen door expliciete prefix- en extensiecontroles (\`startsWith("sources/")\` en \`endsWith(".pdf")\`), zodat de resolver zowel gewone als gechunkte PDF-bestanden kan herkennen. De bewijscontrole voor externe fallbackbestandsnamen gebruikt nu de gecontroleerde \`.pdf\`-suffix zonder regex. De volledige CI-build moet dit bevestigen.

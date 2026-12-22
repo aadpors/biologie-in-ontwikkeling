@@ -56,7 +56,7 @@ export function resolveExamSourceDocuments({
   const localNames = new Set();
 
   const directPdfs = files
-    .filter(file => /^sources\\/.*\\.pdf$/i.test(file))
+    .filter(file => typeof file === "string" && file.startsWith("sources/") && file.toLowerCase().endsWith(".pdf"))
     .sort((a, b) => a.localeCompare(b, "en"));
   for (const file of directPdfs) {
     const filename = file.split("/").pop();
@@ -77,7 +77,7 @@ export function resolveExamSourceDocuments({
   const chunkedPdfs = chunkedFiles
     .filter(item => item && typeof item.path === "string" &&
       item.path.startsWith(sourcePrefix + "sources/") &&
-      /^sources\\/.*\\.pdf$/i.test(item.path.slice(sourcePrefix.length)))
+      item.path.slice(sourcePrefix.length).startsWith("sources/") && item.path.toLowerCase().endsWith(".pdf"))
     .sort((a, b) => a.path.localeCompare(b.path, "en"));
 
   for (const logical of chunkedPdfs) {
@@ -146,7 +146,7 @@ export function resolveExamSourceDocuments({
       where + ": controlebewijs ontbreekt");
     const url = checkedOfficialUrl(override.url, where);
     if (override.officialPageUrl) checkedOfficialUrl(override.officialPageUrl, where + " (officiële verwijspagina)", false);
-    assert.ok(override.evidence.toLowerCase().includes(override.filename.replace(/\\.pdf$/i, "").toLowerCase()),
+    assert.ok(override.evidence.toLowerCase().includes(override.filename.slice(0, -4).toLowerCase()),
       where + ": bewijs moet de bestandsnaam noemen");
 
     const key = override.filename.toLowerCase();
