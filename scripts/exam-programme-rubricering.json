@@ -407,7 +407,15 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "study_references": [
+        {
+          "kind": "external_reference",
+          "title": "BiNaS (7e editie)",
+          "locator": null,
+          "usage": "De vraag bevat een bronverwijzing naar BiNaS. Wijs de leerling zo nodig op het gebruik van een eigen of rechtmatig beschikbaar exemplaar. BioScope bevat of reproduceert geen BiNaS-inhoud."
+        }
+      ]
     },
     {
       "id": "ha21t1-q04",
@@ -27419,7 +27427,7 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag koppelt een stolsel in de linkerboezem aan een herseninfarct en richt zich op transport van bloed en de gevolgen van een verstopping."
+        "rationale": "De leerling moet de bouw en route van de bloedsomloop toepassen: vanuit de linkerboezem via de linkerkamer en aorta naar de hersenen. Het stolsel belemmert het transport van bloed naar hersenweefsel."
       },
       "from2029": {
         "status": "mapped",
@@ -27503,17 +27511,17 @@
         "framework_id": "vwo-current-ce-2027",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De vraag verklaart de werking van het geleidingssysteem van het hart en de rol van de AV-knoop bij het behouden van de pompfunctie."
+        "concept_code": "O1.6 Transport",
+        "rationale": "De vraag toetst de bouw en werking van het geleidingssysteem van het hart, in het bijzonder de AV-knoop en de timing van de kamersamentrekking. Dit is een functioneel onderdeel van de bloedsomloop."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET8",
-        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
-        "subdomain_code": "B3",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
         "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag verklaart de werking van het geleidingssysteem van het hart en de rol van de AV-knoop bij het behouden van de pompfunctie."
+        "rationale": "De vraag toetst de werking van de AV-knoop binnen de functionele bouw van het hart en de bloedsomloop. De koppeling is gericht op transport via het bloedvatenstelsel."
       },
       "reviewed": true,
       "review_status": "ai_reviewed",
@@ -30386,7 +30394,15 @@
           "question_number": 30,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
-      }
+      },
+      "study_references": [
+        {
+          "kind": "external_reference",
+          "title": "BiNaS (7e editie)",
+          "locator": "Tabel 67H1",
+          "usage": "Wijs de leerling op BiNaS 7e editie, tabel 67H1, als naslagbron wanneer dit bij de oefening of toets is toegestaan. BioScope bevat of reproduceert geen BiNaS-inhoud."
+        }
+      ]
     },
     {
       "id": "vwo-2021-t2-q31",
