@@ -84,8 +84,8 @@ test("source description preserves multiple curriculum mappings and explains sco
     images: [],
     sources: []
   });
-  assert.match(description, /1\\. O1 · Stofwisseling van het organisme — Transport/);
-  assert.match(description, /2\\. O2 · Zelfregulatie van het organisme — Regulatie/);
+  assert.match(description, /1\. O1 · Stofwisseling van het organisme — Transport/);
+  assert.match(description, /2\. O2 · Zelfregulatie van het organisme — Regulatie/);
   assert.match(description, /ET11 · Transport/);
   assert.match(description, /0 correct: 0 punten; 1 correct: 0 punten; 2 correct: 1 punt; 3 correct: 2 punten/);
 });
