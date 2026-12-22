@@ -547,7 +547,7 @@
     const noteLabel = document.createElement("label");
     noteLabel.className = "field";
     noteLabel.style.marginTop = "12px";
-    noteLabel.textContent = "Reviewnotitie (verplicht bij correctie; optioneel bij goedkeuring)";
+    noteLabel.textContent = "Korte inhoudelijke reviewnotitie (verplicht)";
     const notes = document.createElement("textarea");
     notes.maxLength = 3000;
     notes.value = decision.notes || "";
@@ -602,6 +602,7 @@
     if (entry.reviewStatus !== "pending" || bundle.review.status !== "pending") return "De kandidaat staat niet meer op pending.";
     if (!decision.reviewer.trim()) return "Vul eerst je naam of initialen als menselijke reviewer in.";
     if (!decision.reviewDate) return "Vul de datum van je eigen broncontrole in.";
+    if (!decision.notes.trim()) return "Leg kort vast wat je aan de vraag, context, antwoordmodel en rubricering hebt gecontroleerd.";
     if (decision.correctionRequired === true) return "Er staat een correctieverzoek open. De bron moet eerst worden hersteld en met een nieuwe fingerprint worden gepubliceerd.";
     if (checks.some(function (item) { return !decision.checks[item.id]; })) return "Niet alle vijf inhoudelijke controles zijn bevestigd.";
     if ((bundle.images || []).some(function (asset) { return state.imageStatus.get(asset.url) !== true; })) return "Niet alle bronafbeeldingen zijn opgehaald en op SHA-256 gecontroleerd.";
