@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2025-t1-q41",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "85547e94892e67fa2ce913fdcbb2048820990e5c6c87c60d429d397f57d3d280",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "a48e776ab50b1fb414a3-context-05",
+    "title": "Gevaarlijke sporen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p15-q35",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 15
+      },
+      {
+        "id": "auto-context-before-p18-q41",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 18,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t1-q41",
+    "number": 41,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "",
+        "option_type": "afbeelding"
+      },
+      {
+        "letter": "B",
+        "text": "",
+        "option_type": "afbeelding"
+      },
+      {
+        "letter": "C",
+        "text": "",
+        "option_type": "afbeelding"
+      },
+      {
+        "letter": "D",
+        "text": "",
+        "option_type": "afbeelding"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.2 Kringloop",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "P1",
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.2 Kringloop",
+          "rationale": "De vraag classificeert Aspergillus fumigatus als reducent die organische stoffen afbreekt tot anorganische stoffen.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET5",
+          "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B1",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst de rol van reducenten in stofkringlopen.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-15.png",
+      "sha256": "cca70f306370a6c582ce9fc484adc52eee5d5063f6da9abd725f74b6fdcd7438",
+      "contentType": "image/png",
+      "sizeBytes": 103351,
+      "alt": "Contextfragment 15 bij Gevaarlijke sporen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-18.png",
+      "sha256": "8bdc5e21360911acfc8a0bdfb0fb2477d2e8a643bb34897d8a4af447cdd91a5f",
+      "contentType": "image/png",
+      "sizeBytes": 23875,
+      "alt": "Contextfragment 18 bij Gevaarlijke sporen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-41-89b4262801de.png",
+      "sha256": "7f591fc2e13451ec46f558ccbdbf1979f6796b31ae739a14f89dc21f37a11337",
+      "contentType": "image/png",
+      "sizeBytes": 43891,
+      "alt": "Examenopgave 41"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t1-mcq-41.jpg?v=293479c1cf42cc7ea6d97d47b98a9480b8bb686b054f02b02b6d805a589eec7e",
+      "sha256": "293479c1cf42cc7ea6d97d47b98a9480b8bb686b054f02b02b6d805a589eec7e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2633,
+      "alt": "Officieel correctievoorschrift bij vraag 41"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "ha-1018-a-25-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t1-q41",
+    "contextGroupId": "a48e776ab50b1fb414a3-context-05"
+  }
+}

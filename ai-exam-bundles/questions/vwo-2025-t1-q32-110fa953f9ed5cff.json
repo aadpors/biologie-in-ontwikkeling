@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2025-t1-q32",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "9d0e3fdc0260de68925427c196eb1bb41b95eca9812bbb27d627766efb3a180d",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "9ef3ccfcdb1a06722ecb-context-04",
+    "title": "Onderzoek naar pijnbeleving",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p13-q24",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 11,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-before-p16-q31",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 14,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t1-q32",
+    "number": 32,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "dominant                dominant",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "dominant                   recessief",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "recessief                 dominant",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "recessief                   recessief",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M7",
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "rationale": "De vraag vergelijkt dominantie van functieverlies- en functiewinstmutaties bij overerving.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET13",
+          "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B6",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag vergelijkt dominantie van functieverlies- en functiewinstmutaties bij overerving.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-11.png",
+      "sha256": "4f8c923787e7ca8075e186e8dcda6c9c9c067f8d35f2bd0bedd2e8d1baea8dc6",
+      "contentType": "image/png",
+      "sizeBytes": 95367,
+      "alt": "Contextfragment 11 bij Onderzoek naar pijnbeleving"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-14.png",
+      "sha256": "3999c1bc94208a4e93ca0595d39d7a8f9ff26b50b8a7c17b1fa8d471ab6bbfa5",
+      "contentType": "image/png",
+      "sizeBytes": 60837,
+      "alt": "Contextfragment 14 bij Onderzoek naar pijnbeleving"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/opgaven_fragments/selected-question-32-d9633b13b9ca.png",
+      "sha256": "316392ba6b64ed7e66c767069df5fe6d01d09994d67e23ea084c82a131861887",
+      "contentType": "image/png",
+      "sizeBytes": 50092,
+      "alt": "Examenopgave 32"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t1-mcq-32.jpg?v=0ed7bf4981f7279e3850ea9b842628ca37296cfa21f670bfa148d623f6799fcf",
+      "sha256": "0ed7bf4981f7279e3850ea9b842628ca37296cfa21f670bfa148d623f6799fcf",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2705,
+      "alt": "Officieel correctievoorschrift bij vraag 32"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2025-t1-q32",
+    "contextGroupId": "9ef3ccfcdb1a06722ecb-context-04"
+  }
+}

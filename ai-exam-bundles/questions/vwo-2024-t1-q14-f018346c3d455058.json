@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2024-t1-q14",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d0fe5db6fdc43fc82a28afbc1c7dd7b8ac99d77ad297ff43ebdc84fb52e3790f",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "aabc9d111d7b4b5ba4fc-context-02",
+    "title": "Spitsbergenrendieren en hun veranderende dieet",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q10",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 6,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p8-q14",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 7,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t1-q14",
+    "number": 14,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "P1",
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "rationale": "De vraag toetst P1.3 Dynamiek en evenwicht binnen het thema ecologie en ecosystemen. Het correctievoorschrift vraagt om: 1. onjuist 2. juist 3. onjuist.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET6",
+          "endterm_label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B2 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B2",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst P1.3 Dynamiek en evenwicht binnen het thema ecologie en ecosystemen. Het correctievoorschrift vraagt om: 1. onjuist 2. juist 3. onjuist.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. juist\n3. onjuist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "juist",
+      "onjuist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/contexts/selected-context-06.png",
+      "sha256": "783e2870432af212da3f9953f01fbdedc94fe6005ad49da8b2e484e17fc05b83",
+      "contentType": "image/png",
+      "sizeBytes": 168234,
+      "alt": "Contextfragment 6 bij Spitsbergenrendieren en hun veranderende dieet"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/contexts/selected-context-07.png",
+      "sha256": "5566a0b4cd7ea46fd5c09bc9e16e8c02b5413feec3a759e19cf70c44a3e5adc8",
+      "contentType": "image/png",
+      "sizeBytes": 41579,
+      "alt": "Contextfragment 7 bij Spitsbergenrendieren en hun veranderende dieet"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/opgaven_fragments/selected-question-14-76841d28a54e.png",
+      "sha256": "b729b430ffa77f3a101182530ad5da4c8abaae2d1684762d8f1f59fdf5f31a2f",
+      "contentType": "image/png",
+      "sizeBytes": 107309,
+      "alt": "Examenopgave 14"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t1-closed-14.jpg?v=147c3856960a25264841381aca328321edb53046d6802721ec59694f6aeb1c91",
+      "sha256": "147c3856960a25264841381aca328321edb53046d6802721ec59694f6aeb1c91",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26537,
+      "alt": "Officieel correctievoorschrift bij vraag 14"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c-a.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c-a.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t1-q14",
+    "contextGroupId": "aabc9d111d7b4b5ba4fc-context-02"
+  }
+}

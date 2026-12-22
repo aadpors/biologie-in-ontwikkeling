@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2026-t1-q41",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b6015f4ad81589fb37056348c410d1796dc740a6d5850c6fbc0313693d3ff3f9",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "564b6b3a936efeb7cc0b-context-05",
+    "title": "Zetmeelmatten voor zeegras",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-36-37",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 24,
+        "pageNumber": 16
+      },
+      {
+        "id": "auto-context-between-39-40",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 26,
+        "pageNumber": 18
+      },
+      {
+        "id": "fragment-1796017379998-61",
+        "title": "Handmatig geselecteerde context",
+        "order": 27,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-between-40-41",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 28,
+        "pageNumber": 19
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t1-q41",
+    "number": 41,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "A5",
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "rationale": "De vraag interpreteert de resultaten van een veldexperiment met zetmeelmatten en beoordeelt welke hypothesen worden ondersteund.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET38",
+          "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+          "subdomain_code": "E2",
+          "subdomain": "Werkwijzen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst het analyseren van onderzoeksgegevens en het trekken van conclusies.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "1. juist\n2. onjuist\n3. onjuist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "juist",
+      "onjuist",
+      "onjuist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-24.png",
+      "sha256": "b310e9948ba531b06c4da2611de05d466884a5211c3e193d42fe104a1952297c",
+      "contentType": "image/png",
+      "sizeBytes": 166984,
+      "alt": "Contextfragment 24 bij Zetmeelmatten voor zeegras"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-26.png",
+      "sha256": "addb7f2105da836b21a88a529b369885068c42ab489988b05a019018b3bb5316",
+      "contentType": "image/png",
+      "sizeBytes": 141232,
+      "alt": "Contextfragment 26 bij Zetmeelmatten voor zeegras"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-27.png",
+      "sha256": "99272393078ed40f7daf1a86af3bc5a82acddd506e9b250f5f6814a5156b9535",
+      "contentType": "image/png",
+      "sizeBytes": 75333,
+      "alt": "Contextfragment 27 bij Zetmeelmatten voor zeegras"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-28.png",
+      "sha256": "553fa3386dfe03ec5df5cdb1f6124937c586318163cbcae820fd4f1372e0b152",
+      "contentType": "image/png",
+      "sizeBytes": 72995,
+      "alt": "Contextfragment 28 bij Zetmeelmatten voor zeegras"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/opgaven_fragments/selected-question-41.png",
+      "sha256": "37fdeb4ac57f2053e57666d54e701276d53e4e8f930c313ee7aa05f7835d2e2b",
+      "contentType": "image/png",
+      "sizeBytes": 36753,
+      "alt": "Examenopgave 41"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t1-closed-41.jpg?v=30eeed1cf50a2dd771c327c3abec40db7510c46d7e1ef242cbe5acc6b3d292da",
+      "sha256": "30eeed1cf50a2dd771c327c3abec40db7510c46d7e1ef242cbe5acc6b3d292da",
+      "contentType": "image/jpeg",
+      "sizeBytes": 188916,
+      "alt": "Officieel correctievoorschrift bij vraag 41"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t1-q41",
+    "contextGroupId": "564b6b3a936efeb7cc0b-context-05"
+  }
+}

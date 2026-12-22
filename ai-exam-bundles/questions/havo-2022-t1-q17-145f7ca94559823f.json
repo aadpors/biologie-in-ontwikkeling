@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t1-q17",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "71a7f9cf814ef127f89b5e331c8005ad19947dbe1372f9cd0b29f325b3bb5593",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-03",
+    "title": "Aantrekkingskracht van Portugese zonnedauw",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q14",
+        "title": "Aantrekkingskracht van Portugese zonnedauw",
+        "order": 7,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q17",
+    "number": 17,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P3.2 Duurzame ontwikkeling",
+      "end": "P3 · Interactie in ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "P3",
+          "endterm": "P3 · Interactie in ecosystemen",
+          "concept_code": "P3.2 Duurzame ontwikkeling",
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de gevolgen van soorten en menselijke activiteiten voor biodiversiteit en natuur. De vraag vraagt om voorbeelden van een juist antwoord:   Inheemse planten worden weggeconcurreerd.   Bestuivers van inheemse; dat sluit aan bij P3.2 Duurzame ontwikkeling.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET30",
+          "endterm_label": "ET30 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met natuur. (D1 · Vraagstukken)",
+          "subdomain_code": "D1",
+          "subdomain": "Vraagstukken",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst de gevolgen van soorten en menselijke activiteiten voor biodiversiteit en natuur. Dat sluit aan bij de SLO-eindterm De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met natuur., die deze biologische relatie of werkwijze expliciet omvat.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  Inheemse planten worden weggeconcurreerd.\n   Bestuivers van inheemse planten worden weggevangen.\n  De Portugese zonnedauw kan een ziekte bij zich dragen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-07.png",
+      "sha256": "17dd7be43e0448dfe03b5796efb86e51f0fa271511a8d6e4acafc346f6e9ad86",
+      "contentType": "image/png",
+      "sizeBytes": 117354,
+      "alt": "Contextfragment 7 bij Aantrekkingskracht van Portugese zonnedauw"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-17-d2377c8a6e24.png",
+      "sha256": "372ad2b36d31d93ba98f77f02bb460ab97665d64234f619092c0384a031beda2",
+      "contentType": "image/png",
+      "sizeBytes": 26000,
+      "alt": "Examenopgave 17"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-open-17.jpg?v=ef657f29fe2b71ed3818f01202d5fd2494037ca0eb9519e758b3e73501530a18",
+      "sha256": "ef657f29fe2b71ed3818f01202d5fd2494037ca0eb9519e758b3e73501530a18",
+      "contentType": "image/jpeg",
+      "sizeBytes": 36170,
+      "alt": "Officieel correctievoorschrift bij vraag 17"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q17",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-03"
+  }
+}

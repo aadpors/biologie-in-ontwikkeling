@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t2-q44",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "84a9c12bc9424ee486d47f9c4a7dc13c7fade242e243b8e8f77047021ead7587",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-09",
+    "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p21-q40",
+        "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+        "order": 24,
+        "pageNumber": 21
+      },
+      {
+        "id": "auto-context-before-p22-q42",
+        "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+        "order": 25,
+        "pageNumber": 22
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q44",
+    "number": 44,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "A5",
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "rationale": "De leerling benoemt de onafhankelijke en afhankelijke variabele in een vergelijkend veldonderzoek. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET33",
+          "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+          "subdomain_code": "E1",
+          "subdomain": "Werkwijzen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De leerling benoemt de onafhankelijke en afhankelijke variabele in een vergelijkend veldonderzoek. Dit sluit aan bij ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen) binnen het SLO-conceptprogramma.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "•   (onafhankelijke variabele:) (wel of geen) lieslaarzen / (wel of geen)\nblote benen                                                      1\n•   (afhankelijke variabele:) het aantal (gevangen) bloedzuigers             1\nOpmerking\nAls de kandidaat onafhankelijke en afhankelijke variabele verwisselt in een\nverder correct antwoord, in totaal 1 scorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-24.png",
+      "sha256": "9449c3c8984d98b0e75e90d20019e20da8d6e1da8b9c40e260209c104dbde489",
+      "contentType": "image/png",
+      "sizeBytes": 145127,
+      "alt": "Contextfragment 24 bij Op zoek naar de grootste bloedzuiger van Nederland"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-25.png",
+      "sha256": "754495417f248cb84592d73beb153de904757f84dfd7a3b5f4074029b18f4b0a",
+      "contentType": "image/png",
+      "sizeBytes": 40327,
+      "alt": "Contextfragment 25 bij Op zoek naar de grootste bloedzuiger van Nederland"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-44-36acebc1421c.png",
+      "sha256": "2ed5161be7c50da7b31ae8fa9c97556974ac3f1a9263a6b7bdb454ce357ca716",
+      "contentType": "image/png",
+      "sizeBytes": 181998,
+      "alt": "Examenopgave 44"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-open-44.jpg?v=ac327d15c80a7f6b04932ddbf9661ad81ee6b08109990c3d697a34e788822722",
+      "sha256": "ac327d15c80a7f6b04932ddbf9661ad81ee6b08109990c3d697a34e788822722",
+      "contentType": "image/jpeg",
+      "sizeBytes": 239008,
+      "alt": "Officieel correctievoorschrift bij vraag 44"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q44",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-09"
+  }
+}

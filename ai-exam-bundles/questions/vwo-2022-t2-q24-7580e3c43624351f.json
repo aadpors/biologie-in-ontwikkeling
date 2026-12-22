@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2022-t2-q24",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "fff944764d5764635cffa510756bb6b7ebf282c893b03f9881a6667e295ca932",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "b8ef3f627c0d6e3f89a2-context-04",
+    "title": "Warkruid verbindt planten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p12-q20",
+        "title": "Warkruid verbindt planten",
+        "order": 7,
+        "pageNumber": 12
+      },
+      {
+        "id": "auto-context-before-p13-q21",
+        "title": "Warkruid verbindt planten",
+        "order": 8,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-before-p14-q24",
+        "title": "Warkruid verbindt planten",
+        "order": 9,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t2-q24",
+    "number": 24,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "A5",
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeelden van een juist antwoord:   Het tweede controle-experiment is een proef waarbij er geen warkrui; dat sluit aan bij Onderzoeken.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET33",
+          "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+          "subdomain_code": "E1",
+          "subdomain": "Werkwijzen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. Dat sluit aan bij de SLO-eindterm De leerling stelt een plan van aanpak op., die deze biologische relatie of werkwijze expliciet omvat.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  Het tweede controle-experiment is een proef waarbij er geen\nwarkruidverbinding is tussen de tabaksplant en de zandraket met de\nrups. Daarmee kan worden uitgesloten dat signaalstoffen via een\nandere route bij de tabaksplant komen.\n  De tabaksplant wordt in een luchtdicht afgesloten ruimte geplaatst en\nstaat alleen via het warkruid in verbinding met plant 1. Zo kan worden\nuitgesloten dat signaalstoffen door de lucht de tabaksplant bereiken.\n•   voor een juiste beschrijving van het tweede controle-experiment          1\n•   voor een juiste omschrijving van wat hierbij wordt uitgesloten            1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-07.png",
+      "sha256": "f769fc5748a7544cfcbe3bd29664c45a706d873781ab5167675a59d20b85a811",
+      "contentType": "image/png",
+      "sizeBytes": 122830,
+      "alt": "Contextfragment 7 bij Warkruid verbindt planten"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-08.png",
+      "sha256": "11898c4697f00b9bb10ea2ae23a3abee173e16533d6085b2eb19ea5e7869d467",
+      "contentType": "image/png",
+      "sizeBytes": 29148,
+      "alt": "Contextfragment 8 bij Warkruid verbindt planten"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-09.png",
+      "sha256": "a8bb4d6698c22dfbbdb558ab51ba42d1afc035754d7640cd41688b9fa84b9264",
+      "contentType": "image/png",
+      "sizeBytes": 132286,
+      "alt": "Contextfragment 9 bij Warkruid verbindt planten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-24-e0bfd4185135.png",
+      "sha256": "63bc80b1efa1dc760e326177da02d9ce739a804929eddbf75d54b6b842bb90f8",
+      "contentType": "image/png",
+      "sizeBytes": 29569,
+      "alt": "Examenopgave 24"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t2-open-24.jpg?v=a47522a936eabe5b53dab2eba7bf435d184f9c747deecf5c37164cfa58f9da84",
+      "sha256": "a47522a936eabe5b53dab2eba7bf435d184f9c747deecf5c37164cfa58f9da84",
+      "contentType": "image/jpeg",
+      "sizeBytes": 101693,
+      "alt": "Officieel correctievoorschrift bij vraag 24"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t2-q24",
+    "contextGroupId": "b8ef3f627c0d6e3f89a2-context-04"
+  }
+}

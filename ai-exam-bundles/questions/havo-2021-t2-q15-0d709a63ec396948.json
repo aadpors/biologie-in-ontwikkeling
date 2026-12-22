@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2021-t2-q15",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ab0cbfa9047bfd7c63c99f02072ea6aedd82de7963f6bd9f0ae13b3bcf3a9735",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "6adaf2182fe55f7c55d6-context-03",
+    "title": "De Mont Blanc: adembenemend",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p9-q14",
+        "title": "De Mont Blanc: adembenemend",
+        "order": 7,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t2-q15",
+    "number": 15,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.2 Hormonale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O2",
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.2 Hormonale regulatie",
+          "rationale": "De leerling verklaart hoe ADH de terugresorptie van water in de nieren regelt. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET19",
+          "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+          "subdomain_code": "B8",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De leerling verklaart hoe ADH de terugresorptie van water in de nieren regelt. Dit sluit aan bij ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen) binnen het SLO-conceptprogramma.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-07.png",
+      "sha256": "f6bd245d83a86cffc9295f8b0d8b4cfbfb14a3f368e52fa32f99d70ffcbb0a64",
+      "contentType": "image/png",
+      "sizeBytes": 107225,
+      "alt": "Contextfragment 7 bij De Mont Blanc: adembenemend"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/opgaven_fragments/selected-question-15-af8af6161161.png",
+      "sha256": "105033dc13c478bdf77ee0c27a938ce0a5f526812b72396e3b4153b4234e7236",
+      "contentType": "image/png",
+      "sizeBytes": 40782,
+      "alt": "Examenopgave 15"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t2-mcq-15.jpg?v=ad242e49e82312ea159fe733bc6cfaa85c38fa7252b00a04d65c7a7c02d57a6f",
+      "sha256": "ad242e49e82312ea159fe733bc6cfaa85c38fa7252b00a04d65c7a7c02d57a6f",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2550,
+      "alt": "Officieel correctievoorschrift bij vraag 15"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-21-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t2-q15",
+    "contextGroupId": "6adaf2182fe55f7c55d6-context-03"
+  }
+}

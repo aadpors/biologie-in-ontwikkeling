@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t1-q33",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "237900b8f1a72fc6ce01cfe608377967d266f488c715866dc78b731d40b1bc5f",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-07",
+    "title": "Vaccinatie tegen mazelen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p19-q31",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 15,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-between-p19-31-32",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 16,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-before-p20-q34",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 17,
+        "pageNumber": 20
+      },
+      {
+        "id": "auto-context-between-p20-34-35",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 18,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q33",
+    "number": 33,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.3 Ademhaling",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.3 Ademhaling",
+          "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt welke ademhalingsspieren bijdragen aan het krachtig uitstoten van lucht tijdens een nies; dit betreft de werking van het ademhalingsstelsel.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET8",
+          "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+          "subdomain_code": "B2",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst De vraag onderzoekt welke ademhalingsspieren bijdragen aan het krachtig uitstoten van lucht tijdens een nies; dit betreft de werking van het ademhalingsstelsel. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme..",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-15.png",
+      "sha256": "9046d9c555550aba5158921fea34884eab8ffd398fb23b198bd9cd93a370d1a6",
+      "contentType": "image/png",
+      "sizeBytes": 31631,
+      "alt": "Contextfragment 15 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-16.png",
+      "sha256": "9d2546fd651d38162a5dc0f4cb79433639635fea3d11a43579e710c22c7f2a70",
+      "contentType": "image/png",
+      "sizeBytes": 52673,
+      "alt": "Contextfragment 16 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-17.png",
+      "sha256": "e6982f42163fd8ad4066bb63983b7d6799e7cfa39138124587dfa2154add0686",
+      "contentType": "image/png",
+      "sizeBytes": 24772,
+      "alt": "Contextfragment 17 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-18.png",
+      "sha256": "2a6f7f8fdf63034062c985106bd3a4b76fe9ba84ac818bba82fde3176506ee78",
+      "contentType": "image/png",
+      "sizeBytes": 34973,
+      "alt": "Contextfragment 18 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-33-e1f87041da1b.png",
+      "sha256": "34d1b192556dc14b310099b182e46066158d078e9808f77ba9d35323a1e8b03e",
+      "contentType": "image/png",
+      "sizeBytes": 33107,
+      "alt": "Examenopgave 33"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-mcq-33.jpg?v=51c193a56e2dad2e9629a899dc5760622622fcd24ff346045eadb5a79a989ee0",
+      "sha256": "51c193a56e2dad2e9629a899dc5760622622fcd24ff346045eadb5a79a989ee0",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2694,
+      "alt": "Officieel correctievoorschrift bij vraag 33"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q33",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-07"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2022-t1-q24",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "f8000f5df158ac82da4291d8477caf76adffa7b6ed90b51593e5d0482b7fb422",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "436031b0d5fff7fee7e3-context-04",
+    "title": "Evolutie van de menstruatie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797789780559-60",
+        "title": "Evolutie van de menstruatie",
+        "order": 13,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-between-p13-23-24",
+        "title": "Evolutie van de menstruatie",
+        "order": 16,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t1-q24",
+    "number": 24,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen transport van bloed, zuurstof, voedingsstoffen of andere stoffen in het organisme. De vraag vraagt om Uit het antwoord moet blijken dat   (door verandering 1) er meer bloed richting placenta stroomt / er mee; dat sluit aan bij O1.6 Transport.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET11",
+          "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+          "subdomain_code": "B4",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst transport van bloed, zuurstof, voedingsstoffen of andere stoffen in het organisme. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (door verandering 1) er meer bloed richting placenta stroomt / er meer\nvoedingstoffen/zuurstof beschikbaar komen/komt voor de foetus          1\n•   (door verandering 2) het bloedsuikergehalte in het bloed van de\nmoeder verhoogd is / er meer glucose beschikbaar is voor de foetus      1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+      "sha256": "dc8103dd86b7527ccfb8e7500b09da53a7a10b89a7ab5b8c3f972801a805a189",
+      "contentType": "image/png",
+      "sizeBytes": 92221,
+      "alt": "Contextfragment 13 bij Evolutie van de menstruatie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-16.png",
+      "sha256": "3be129c7ea1d7b920b6c23dcfffb9b981b5297761a0a52d674012aa49c5e4e20",
+      "contentType": "image/png",
+      "sizeBytes": 35905,
+      "alt": "Contextfragment 16 bij Evolutie van de menstruatie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-24-92942dac0cfd.png",
+      "sha256": "97d768a154ea4e8fc82b96c8a6a263c1d6524401ee642a96d0fbe69b65a3e21f",
+      "contentType": "image/png",
+      "sizeBytes": 33071,
+      "alt": "Examenopgave 24"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t1-open-24.jpg?v=0e586b122a6528f85f125d5e915d7a5e7d7cdd54f5d5142231ca95aeeeeb2c58",
+      "sha256": "0e586b122a6528f85f125d5e915d7a5e7d7cdd54f5d5142231ca95aeeeeb2c58",
+      "contentType": "image/jpeg",
+      "sizeBytes": 51980,
+      "alt": "Officieel correctievoorschrift bij vraag 24"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t1-q24",
+    "contextGroupId": "436031b0d5fff7fee7e3-context-04"
+  }
+}

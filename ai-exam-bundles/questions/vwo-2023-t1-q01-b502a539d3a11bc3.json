@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2023-t1-q01",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "28a8f62de123195f74010f7198a55c7d9e8dc5209c384a8cb883c7d8325b7177",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "17d02f9047462a871354-context-01",
+    "title": "Maarten van der Weijden zwemt de Elfstedentocht",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "fragment-1796328352050-66",
+        "title": "Handmatig geselecteerde context",
+        "order": 2,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t1-q01",
+    "number": 1,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.1 Orgaan",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.1 Orgaan",
+          "rationale": "De kandidaat benoemt veranderingen op orgaanniveau door duurtraining, zoals aanpassingen van hart en longen.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET26",
+          "endterm_label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen)",
+          "subdomain_code": "C",
+          "subdomain": "Denkwijzen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst veranderingen in de werking en capaciteit van organen als fysiologische aanpassing.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  Het hart is sterker geworden.\n  toename van de doorbloeding van de longen\n  een grotere vitale capaciteit\n   groter longvolume\n  Het aantal longblaasjes is toegenomen.\n  Het diffusie-oppervlak van de longen neemt toe.\n  De ademhalingsspieren worden sterker.\n  toename van het hartminuutvolume\nOpmerkingen\n  Aan het antwoord ‘De longen worden groter’, het scorepunt toekennen.\n  Aan het antwoord ‘Het hart wordt groter’, het scorepunt toekennen.\n  Aan het antwoord ‘grotere spiermassa’, het scorepunt niet toekennen.\n  Aan het antwoord ‘De ademhalingsfrequentie neemt toe’, het scorepunt\nniet toekennen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png",
+      "sha256": "7e49c88a9f8c4d53c40f7a5f4fcc4ac82f4a4a8ac7234d9fcd52649da5dc5fd6",
+      "contentType": "image/png",
+      "sizeBytes": 129036,
+      "alt": "Contextfragment 1 bij Maarten van der Weijden zwemt de Elfstedentocht"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-02.png",
+      "sha256": "f328c329f15d27729ff51120878ad00f9121f70a888be6960b96c80aa27da573",
+      "contentType": "image/png",
+      "sizeBytes": 34620,
+      "alt": "Contextfragment 2 bij Maarten van der Weijden zwemt de Elfstedentocht"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-01-d8d660a84351.png",
+      "sha256": "a9c080329201e804dc4bcf21052ddb831515af2d37f3b4921dc457fe05a681a6",
+      "contentType": "image/png",
+      "sizeBytes": 4131,
+      "alt": "Examenopgave 1"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t1-open-1.jpg?v=484f0bc57058f825e70b398f2226096ea291a4709ac15aa8ed8b3047e794edf0",
+      "sha256": "484f0bc57058f825e70b398f2226096ea291a4709ac15aa8ed8b3047e794edf0",
+      "contentType": "image/jpeg",
+      "sizeBytes": 107960,
+      "alt": "Officieel correctievoorschrift bij vraag 1"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-23-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/vw-1018-a-23-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/VW-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t1-q01",
+    "contextGroupId": "17d02f9047462a871354-context-01"
+  }
+}

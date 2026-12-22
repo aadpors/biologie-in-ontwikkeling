@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2022-t3-q27",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "c4bde2f3a0c5671858bc514edfd2d02c4f85eb9ca79d3b2ebd8131c2fa03adb8",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "4c161da4556ff0632f6d-context-04",
+    "title": "Domesticatiesyndroom",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p15-q24",
+        "title": "Domesticatiesyndroom",
+        "order": 15,
+        "pageNumber": 14
+      },
+      {
+        "id": "auto-context-before-p16-q27",
+        "title": "Domesticatiesyndroom",
+        "order": 17,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t3-q27",
+    "number": 27,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M3.2 Celdifferentiatie",
+      "end": "M3 · Zelforganisatie van cellen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M3",
+          "endterm": "M3 · Zelforganisatie van cellen",
+          "concept_code": "M3.2 Celdifferentiatie",
+          "rationale": "De leerling beoordeelt uitspraken over het ontstaan, de deling en de differentiatiepotentie van multipotente neurale-lijst-stamcellen.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET9",
+          "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst celdifferentiatie en de relatie tussen genexpressie en celtype.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. onjuist\n3. juist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "onjuist",
+      "juist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-15.png",
+      "sha256": "b9212b6949a4142e0f878449e96a900c5dcf06ab221cacc58cf6a2eb4ef90980",
+      "contentType": "image/png",
+      "sizeBytes": 135790,
+      "alt": "Contextfragment 15 bij Domesticatiesyndroom"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-17.png",
+      "sha256": "12b71fcd9f3cb75e39d18c693676f7378573c559ffa171f6e25a6331447fcd51",
+      "contentType": "image/png",
+      "sizeBytes": 107421,
+      "alt": "Contextfragment 17 bij Domesticatiesyndroom"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/opgaven_fragments/selected-question-27-c6e2ce353aa6.png",
+      "sha256": "618886eb189f14172f1d50af10a9ba91a44e33d2d705f7a3cb50f96b7c90e162",
+      "contentType": "image/png",
+      "sizeBytes": 43080,
+      "alt": "Examenopgave 27"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t3-closed-27.jpg?v=cce2b5c93d39c025ea774e9029dc5f5159747071b3cf1ce21daeed2f1b2c6fe1",
+      "sha256": "cce2b5c93d39c025ea774e9029dc5f5159747071b3cf1ce21daeed2f1b2c6fe1",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26519,
+      "alt": "Officieel correctievoorschrift bij vraag 27"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t3-q27",
+    "contextGroupId": "4c161da4556ff0632f6d-context-04"
+  }
+}

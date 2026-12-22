@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2023-t1-q45",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "6bf8d260bdc43deb15519e94330e3f237f9a65fa15885a6ab0d7eb1d8d1f7592",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "02bc2c7b77e88f1a4a02-context-07",
+    "title": "Nierstenen in de bocht",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      45,
+      46,
+      47,
+      48
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p22-q45",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 21,
+        "pageNumber": 22
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t1-q45",
+    "number": 45,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.5 Uitscheiding",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.5 Uitscheiding",
+          "rationale": "De vraag reconstrueert de route van een calciumion door nierfilter, nierbuisje, urineverzamelbuis, urineleider, blaas en urinebuis.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET10",
+          "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst filtratie en uitscheiding van stoffen via het uitscheidingsstelsel.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "2 ─ 3 ─ 6 ─ 5 ─ 1 ─ 4",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/contexts/selected-context-21.png",
+      "sha256": "d4e618d2ddbc1a1aeb1b46325e77d34f8df545806ad47e9ad91f771368bff827",
+      "contentType": "image/png",
+      "sizeBytes": 145554,
+      "alt": "Contextfragment 21 bij Nierstenen in de bocht"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-45-4c0f724f5cf0.png",
+      "sha256": "7427221b8d806f7dad3297b2c11d8af895c9045affd8ab1550e6c6e5f4b2d6d4",
+      "contentType": "image/png",
+      "sizeBytes": 36591,
+      "alt": "Examenopgave 45"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t1-open-45.jpg?v=d4e448a9cdaad39bb4fb0f40994d0aa0efbf9c637dafbf2991a498b3747e0112",
+      "sha256": "d4e448a9cdaad39bb4fb0f40994d0aa0efbf9c637dafbf2991a498b3747e0112",
+      "contentType": "image/jpeg",
+      "sizeBytes": 7008,
+      "alt": "Officieel correctievoorschrift bij vraag 45"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-1-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "7bb5183064388954e4a6378a40e1927099f361467d30878f8a444fae876e171e",
+      "sizeBytes": 6993862,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0001",
+          "sha256": "15619ad8b9598735a95f137f92ccdbefceb977b6889bc7f90355f0171dd09315",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0002",
+          "sha256": "6b557cce71516277a7d0543723fb527b97d6f10a2bac6d3bab0e9ef33b7860be",
+          "sizeBytes": 702406
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/HA-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t1-q45",
+    "contextGroupId": "02bc2c7b77e88f1a4a02-context-07"
+  }
+}

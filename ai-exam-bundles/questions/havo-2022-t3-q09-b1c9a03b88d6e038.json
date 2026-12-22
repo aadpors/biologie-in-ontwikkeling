@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t3-q09",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "57aa7fae240b3b637a7d2f4c19edf6bc9f55cadfecdf38f9ae0c210dd6d049d6",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "b39d2ee16167688dc068-context-02",
+    "title": "Mangrove in Arnhem",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q9",
+        "title": "Mangrove in Arnhem",
+        "order": 3,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p8-q12",
+        "title": "Mangrove in Arnhem",
+        "order": 4,
+        "pageNumber": 8
+      },
+      {
+        "id": "auto-context-between-p9-14-15",
+        "title": "Mangrove in Arnhem",
+        "order": 5,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t3-q09",
+    "number": 9,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag gaat over selectief ionentransport vanuit de bodem naar de vaatbundels in mangrovewortels en de osmotische relatie met zeewater.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET11",
+          "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst De vraag gaat over selectief ionentransport vanuit de bodem naar de vaatbundels in mangrovewortels en de osmotische relatie met zeewater. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme..",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png",
+      "sha256": "b8984f27b2b49eb9b368cec10e93eb68c239de5226bbc6564f32923c910fe949",
+      "contentType": "image/png",
+      "sizeBytes": 218074,
+      "alt": "Contextfragment 3 bij Mangrove in Arnhem"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-04.png",
+      "sha256": "8ea2f119b59bf6f016ecd82aa9bd583fa110e5cfdf2be8d35aea9ca127be5296",
+      "contentType": "image/png",
+      "sizeBytes": 100691,
+      "alt": "Contextfragment 4 bij Mangrove in Arnhem"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-05.png",
+      "sha256": "6b770d3bfbc8f27d6dd7ab842e8647f3271733aeb49e56e6ca44421150bdf934",
+      "contentType": "image/png",
+      "sizeBytes": 145544,
+      "alt": "Contextfragment 5 bij Mangrove in Arnhem"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-09-e18185cf6a76.png",
+      "sha256": "1b5bb96f300ed43fd87b70ce448184892530da392b1579d583ec74963b5c8f4d",
+      "contentType": "image/png",
+      "sizeBytes": 48834,
+      "alt": "Examenopgave 9"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t3-mcq-9.jpg?v=548eafe64e01017846ebd3629e2849e7a92154332f269869aedb3d3f12cf592b",
+      "sha256": "548eafe64e01017846ebd3629e2849e7a92154332f269869aedb3d3f12cf592b",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2484,
+      "alt": "Officieel correctievoorschrift bij vraag 9"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-3-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "898233abb9c6f2f24433fc59842ded79b7a43e44550006148610452725bf4503",
+      "sizeBytes": 6800340,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0001",
+          "sha256": "0dec836414a19df4d35851c1472c97f5bc20433fcad59d777a480af650315c39",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0002",
+          "sha256": "5f441c0436f6deda86daa017a76c4527c0d73c1fa82062a144dbf04b7142bdbd",
+          "sizeBytes": 508884
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-22-3-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t3-q09",
+    "contextGroupId": "b39d2ee16167688dc068-context-02"
+  }
+}

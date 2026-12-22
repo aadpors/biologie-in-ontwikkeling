@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2022-t3-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ed9e1d77c7aca27404473e7e456584a001dda7eca5baebd0de4e3d08609189f1",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "4c161da4556ff0632f6d-context-05",
+    "title": "Planten maken nieuw poliovaccin",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797694424498-60",
+        "title": "Planten maken nieuw poliovaccin",
+        "order": 20,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-before-p22-q38",
+        "title": "Planten maken nieuw poliovaccin",
+        "order": 21,
+        "pageNumber": 22
+      },
+      {
+        "id": "auto-context-before-p23-q39",
+        "title": "Planten maken nieuw poliovaccin",
+        "order": 22,
+        "pageNumber": 23
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t3-q39",
+    "number": 39,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Voortplanting en ontwikkeling",
+      "concept": "O9.1 Voortplanting",
+      "end": "O9 · Reproductie van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O9",
+          "endterm": "O9 · Reproductie van het organisme",
+          "concept_code": "O9.1 Voortplanting",
+          "rationale": "De vraag identificeert het virale kapsel-eiwit als product dat nodig is om virusachtige deeltjes te vormen en een immuunrespons op te wekken.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET12",
+          "endterm_label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst de structuur van virussen en de productie van virusachtige deeltjes.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-20.png",
+      "sha256": "e20f636246467633a4d380a7fc30850e795eb1abf6dd2f21ed386f18a6c7d238",
+      "contentType": "image/png",
+      "sizeBytes": 144600,
+      "alt": "Contextfragment 20 bij Planten maken nieuw poliovaccin"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-21.png",
+      "sha256": "31fd851e4315b96ce15f82001884a5de265ffe8415eca86e8f701e96993f9ae6",
+      "contentType": "image/png",
+      "sizeBytes": 122324,
+      "alt": "Contextfragment 21 bij Planten maken nieuw poliovaccin"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-22.png",
+      "sha256": "4f44503e188d88a8fbf29db640c205bf7ece307ee182f9d2e4eafdd8e8a5e512",
+      "contentType": "image/png",
+      "sizeBytes": 118018,
+      "alt": "Contextfragment 22 bij Planten maken nieuw poliovaccin"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/opgaven_fragments/selected-question-39-472afca831f1.png",
+      "sha256": "d85bafef1902da17f69994c33da5e61a70b84d2cab2b6a095707098f28d93647",
+      "contentType": "image/png",
+      "sizeBytes": 26625,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t3-mcq-39.jpg?v=c0b106e1337a13e353d87f564837930bc94b09539644c225172f3a394167a28c",
+      "sha256": "c0b106e1337a13e353d87f564837930bc94b09539644c225172f3a394167a28c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2620,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t3-q39",
+    "contextGroupId": "4c161da4556ff0632f6d-context-05"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2022-t3-q14",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "bb62e96024afe6bafe37a5b9f304ac479617396b82d6b32a8b715c4ba77db21b",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "4c161da4556ff0632f6d-context-03",
+    "title": "Fosfietbemesting in strijd tegen onkruid",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p10-q14",
+        "title": "Fosfietbemesting in strijd tegen onkruid",
+        "order": 9,
+        "pageNumber": 10
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t3-q14",
+    "number": 14,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "P1",
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "rationale": "De vraag verbindt eigenschappen van pioniersoorten aan hun vestiging op kale of verstoorde akkers; dit betreft ecologische successie.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET6",
+          "endterm_label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B2 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B2",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst hoe ecosystemen veranderen en nieuwe soorten zich vestigen.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juiste eigenschap met gevolg:\n  Ze produceren een grote hoeveelheid zaden; hierdoor hebben ze een\ngrote kans om op (nog niet begroeide) akkers te belanden.\n   Pioniersoorten groeien snel, zodat ze boven het gewas uitgroeien.\n   Pionierplanten ontwikkelen zich snel; hierdoor kunnen ze zich\nverspreiden vóór de oogst van het gewas.\n  Ze hebben brede tolerantiegrenzen; zo kunnen ze overleven bij sterk\nwisselende abiotische factoren (op onbegroeide akkers).\n   Pioniersoorten produceren zaden die lang kiemkrachtig zijn; daardoor\nzijn zaden die zijn ondergeploegd nog kiemkrachtig als ze na lange tijd\nbovengeploegd worden.\n   Pionierplanten kunnen grote temperatuurschommelingen weerstaan;\ndaardoor kunnen ze overleven bij grote temperatuurverschillen (op\nonbegroeide akkers).\nOpmerking\nAan een antwoord als “Pioniersoorten vestigen zich als eerste op de kale\nbodem, dus door het ploegen ontstaat veel geschikt leefgebied”, het\nscorepunt toekennen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-09.png",
+      "sha256": "3c0b99406b7611b9af4aca3d7166a96d338b8751db7ba84aee4981c2ec29bf50",
+      "contentType": "image/png",
+      "sizeBytes": 27100,
+      "alt": "Contextfragment 9 bij Fosfietbemesting in strijd tegen onkruid"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/opgaven_fragments/selected-question-14-10f81954ef0e.png",
+      "sha256": "f768236bf16c79e8003645082df8b087b76b578a51669178df3d345ed52a5ee8",
+      "contentType": "image/png",
+      "sizeBytes": 26476,
+      "alt": "Examenopgave 14"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t3-open-14.jpg?v=068ffb45b02afb29e6010373c7d461b2440bd6da4efc1d15a6b3725d71a5d731",
+      "sha256": "068ffb45b02afb29e6010373c7d461b2440bd6da4efc1d15a6b3725d71a5d731",
+      "contentType": "image/jpeg",
+      "sizeBytes": 160893,
+      "alt": "Officieel correctievoorschrift bij vraag 14"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t3-q14",
+    "contextGroupId": "4c161da4556ff0632f6d-context-03"
+  }
+}

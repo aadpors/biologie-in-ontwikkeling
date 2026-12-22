@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2023-t1-q30",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "aae5d17cf3a4fd2bc5caa7918b95a7406dd2ffcaeac216b4f670fdee359169cf",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "17d02f9047462a871354-context-05",
+    "title": "Vergiftigen pijlgifkikkers zichzelf niet",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p17-q29",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 20,
+        "pageNumber": 17
+      },
+      {
+        "id": "fragment-1796303467633-62",
+        "title": "Handmatig geselecteerde context",
+        "order": 21,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t1-q30",
+    "number": 30,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M4.2 Celcommunicatie",
+      "end": "M4 · Moleculaire en cellulaire interactie",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M4",
+          "endterm": "M4 · Moleculaire en cellulaire interactie",
+          "concept_code": "M4.2 Celcommunicatie",
+          "rationale": "De kandidaat verklaart waarom epibatidine de natriumkanalen langdurig openhoudt door sterke of langdurige receptorbinding en beperkte afbraak of afvoer.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET18",
+          "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+          "subdomain_code": "B9",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst receptorwerking en signaaloverdracht in neuronen.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n   Epibatidine bindt sterker aan de receptor.\n   Epibatidine blijft langer aan de receptor gebonden.\n  Er is geen enzym dat epibatidine afbreekt.\n  Er is geen transportenzym dat epibatidine afvoert.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-20.png",
+      "sha256": "8f45965ef1122c81d9114c5adeb794551cbcbd13b09b0fa7f8c741aeb7f5f336",
+      "contentType": "image/png",
+      "sizeBytes": 72050,
+      "alt": "Contextfragment 20 bij Vergiftigen pijlgifkikkers zichzelf niet"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-21.png",
+      "sha256": "d42daa1bd614c80d12342e379cacf027cb2bb084d00bd6e9effa9f9a8b0f8029",
+      "contentType": "image/png",
+      "sizeBytes": 14188,
+      "alt": "Contextfragment 21 bij Vergiftigen pijlgifkikkers zichzelf niet"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-30-28f296db0206.png",
+      "sha256": "aa63f641ded9d73025c22aa5066f0052b5d349fa33af1171a4b0c91668f99fef",
+      "contentType": "image/png",
+      "sizeBytes": 10323,
+      "alt": "Examenopgave 30"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t1-open-30.jpg?v=fb365b1cb0ca2ea7743be8e6c0e738cebe79506c2d46dac58458ab78f17c9f6a",
+      "sha256": "fb365b1cb0ca2ea7743be8e6c0e738cebe79506c2d46dac58458ab78f17c9f6a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 40700,
+      "alt": "Officieel correctievoorschrift bij vraag 30"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-23-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/vw-1018-a-23-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/VW-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t1-q30",
+    "contextGroupId": "17d02f9047462a871354-context-05"
+  }
+}

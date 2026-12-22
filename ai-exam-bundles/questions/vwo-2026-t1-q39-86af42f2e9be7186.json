@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2026-t1-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ec32f164ac0ef3f169e5e74069147ce88325ccd94ccfc09942122fddfa5eb853",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "564b6b3a936efeb7cc0b-context-05",
+    "title": "Zetmeelmatten voor zeegras",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-36-37",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 24,
+        "pageNumber": 16
+      },
+      {
+        "id": "auto-context-between-38-39",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 25,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t1-q39",
+    "number": 39,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "P1",
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "rationale": "De vraag analyseert fasen in een kantelproces van zeegrasvelden en de overgang naar een blijvend veranderd ecosysteem.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET6",
+          "endterm_label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B2 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B2",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst hoe ecosystemen veranderen en stabiliteit of omslagpunten bereiken.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. onjuist\n3. onjuist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "onjuist",
+      "onjuist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-24.png",
+      "sha256": "b310e9948ba531b06c4da2611de05d466884a5211c3e193d42fe104a1952297c",
+      "contentType": "image/png",
+      "sizeBytes": 166984,
+      "alt": "Contextfragment 24 bij Zetmeelmatten voor zeegras"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-25.png",
+      "sha256": "589eda8b58bb799f95f99a07639e40e0c1496d408727768fb548ccf950d2a9af",
+      "contentType": "image/png",
+      "sizeBytes": 212937,
+      "alt": "Contextfragment 25 bij Zetmeelmatten voor zeegras"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/opgaven_fragments/selected-question-39.png",
+      "sha256": "35850b34291cadfe245f144c94e395d6d6693f90d1ad2a9bba648039ad966bc8",
+      "contentType": "image/png",
+      "sizeBytes": 30306,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t1-closed-39.jpg?v=c2b77458bf1e1054a2ea41d9822053f0290d29cdd4b0efb0ad71367867c40b51",
+      "sha256": "c2b77458bf1e1054a2ea41d9822053f0290d29cdd4b0efb0ad71367867c40b51",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26962,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t1-q39",
+    "contextGroupId": "564b6b3a936efeb7cc0b-context-05"
+  }
+}

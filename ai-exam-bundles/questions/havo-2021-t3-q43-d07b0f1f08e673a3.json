@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2021-t3-q43",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "83717002df7822bb02ab0315555e70e692459e2cbaa736f43185c35daa544e70",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "dd8c5bd626a4cf5f14e7-context-09",
+    "title": "Zon en hitte",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q39",
+        "title": "Zon en hitte",
+        "order": 16,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t3-q43",
+    "number": 43,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.2 Hormonale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O2",
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.2 Hormonale regulatie",
+          "rationale": "De leerling interpreteert een regelschema van ADH en osmoregulatie en verklaart het effect van alcohol. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET19",
+          "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+          "subdomain_code": "B8",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De leerling interpreteert een regelschema van ADH en osmoregulatie en verklaart het effect van alcohol. Dit sluit aan bij ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen) binnen het SLO-conceptprogramma.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "1  + (stimulerend)\n2  − (verlagend)\n3  − (remmend)\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-16.png",
+      "sha256": "08e774521938bd51b35d97282d4c1dfcc96d8c8942799c992490f5d76afc62bb",
+      "contentType": "image/png",
+      "sizeBytes": 18065,
+      "alt": "Contextfragment 16 bij Zon en hitte"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-43-9ad645c3da22.png",
+      "sha256": "788e036d8321c3e9bd78a88bef4e8d2de4e077fd7b231316e1bb8ef329b06566",
+      "contentType": "image/png",
+      "sizeBytes": 103247,
+      "alt": "Examenopgave 43"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t3-open-43.jpg?v=6ece2e7e9b78efebc717ba73ca868527292ed16cdaf9ac19805839880f69410a",
+      "sha256": "6ece2e7e9b78efebc717ba73ca868527292ed16cdaf9ac19805839880f69410a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 60277,
+      "alt": "Officieel correctievoorschrift bij vraag 43"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t3-q43",
+    "contextGroupId": "dd8c5bd626a4cf5f14e7-context-09"
+  }
+}

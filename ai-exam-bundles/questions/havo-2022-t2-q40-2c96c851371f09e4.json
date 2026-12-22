@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t2-q40",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ae9c4a95d100ca8125a3d054ba9fa114bece29a2a64bf4226932c8dc57492595",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-09",
+    "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p21-q40",
+        "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+        "order": 24,
+        "pageNumber": 21
+      },
+      {
+        "id": "auto-context-before-p22-q42",
+        "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+        "order": 25,
+        "pageNumber": 22
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q40",
+    "number": 40,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "P1",
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "rationale": "De leerling onderscheidt biotische en abiotische factoren die de verspreiding van bloedzuigers beïnvloeden. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.3 Dynamiek en evenwicht.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET6",
+          "endterm_label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B1 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B1",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De leerling onderscheidt biotische en abiotische factoren die de verspreiding van bloedzuigers beïnvloeden. Dit sluit aan bij ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "1   abiotisch\n2   abiotisch\n3   biotisch\n4   abiotisch\nindien vier nummers correct                                           2\nindien drie nummers correct                                           1\nindien minder dan drie nummers correct                                 0",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "abiotisch / biotisch",
+    "closedAnswerCorrectOptions": [
+      "abiotisch",
+      "abiotisch",
+      "biotisch",
+      "abiotisch"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-24.png",
+      "sha256": "9449c3c8984d98b0e75e90d20019e20da8d6e1da8b9c40e260209c104dbde489",
+      "contentType": "image/png",
+      "sizeBytes": 145127,
+      "alt": "Contextfragment 24 bij Op zoek naar de grootste bloedzuiger van Nederland"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-25.png",
+      "sha256": "754495417f248cb84592d73beb153de904757f84dfd7a3b5f4074029b18f4b0a",
+      "contentType": "image/png",
+      "sizeBytes": 40327,
+      "alt": "Contextfragment 25 bij Op zoek naar de grootste bloedzuiger van Nederland"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-40-559cde3e1129.png",
+      "sha256": "240a3ddc78302d8e9397e0bb4b89741608344397f01b002f4c3ae2a48940f9f6",
+      "contentType": "image/png",
+      "sizeBytes": 27764,
+      "alt": "Examenopgave 40"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-closed-40.jpg?v=5589841d9e04d2a68ad5a4bd6b2b5bb5c81a3f76d40033a439f980317243b456",
+      "sha256": "5589841d9e04d2a68ad5a4bd6b2b5bb5c81a3f76d40033a439f980317243b456",
+      "contentType": "image/jpeg",
+      "sizeBytes": 29506,
+      "alt": "Officieel correctievoorschrift bij vraag 40"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q40",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-09"
+  }
+}

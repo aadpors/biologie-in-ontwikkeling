@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2026-t1-q16",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ea5d60261db68912e0fa6d33e13a51f602defad300daff203c4579c60de75875",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "564b6b3a936efeb7cc0b-context-02",
+    "title": "Synthetische biologie: ombouwen van E. coli",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-11-12",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 7,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-between-15-16",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 9,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t1-q16",
+    "number": 16,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.4 Genetische variatie",
+      "end": "M8 · Selectie",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M8",
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.4 Genetische variatie",
+          "rationale": "De leerling verklaart evolutie naar autotrofie uit aanwezige genetische variatie en selectiedruk door afnemende xylose.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET15",
+          "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B6",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst evolutionaire verandering door variatie en natuurlijke selectie.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   er genetische variatie is in de mate waarin E. coli-bacteriën (al)\nautotroof zijn. / er mutaties ontstaan die sommige E. coli-bacteriën\nmeer autotroof maken.                                            1\n•   de lage concentratie xylose / de afnemende hoeveelheid xylose de\nselectiedruk vormt (die de meer autotrofe bacteriën een\nselectievoordeel geeft).                                            1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-07.png",
+      "sha256": "86919324492bd13aa761b7f200305dee76d43e4ac21470c4f46df5eb85fae8d8",
+      "contentType": "image/png",
+      "sizeBytes": 51770,
+      "alt": "Contextfragment 7 bij Synthetische biologie: ombouwen van E. coli"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-09.png",
+      "sha256": "81e215661885a0f49170c60518ea3c5207232ed6de32f4413a4f9d679ce7ca69",
+      "contentType": "image/png",
+      "sizeBytes": 121309,
+      "alt": "Contextfragment 9 bij Synthetische biologie: ombouwen van E. coli"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/opgaven_fragments/selected-question-16.png",
+      "sha256": "5f2a211815932fd138cd172f97844cc83a935362e43ab1927954a55081545d2a",
+      "contentType": "image/png",
+      "sizeBytes": 29872,
+      "alt": "Examenopgave 16"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t1-open-16.jpg?v=c81b82ed8b63aa71ad5f31a8ddd07ac81c7bcc61b610c62e157399681387818d",
+      "sha256": "c81b82ed8b63aa71ad5f31a8ddd07ac81c7bcc61b610c62e157399681387818d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 59044,
+      "alt": "Officieel correctievoorschrift bij vraag 16"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t1-q16",
+    "contextGroupId": "564b6b3a936efeb7cc0b-context-02"
+  }
+}

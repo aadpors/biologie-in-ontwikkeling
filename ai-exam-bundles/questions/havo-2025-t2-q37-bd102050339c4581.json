@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2025-t2-q37",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "9ef9e5fc98f1e3cfa28884981e68a2c7f8f28340123982fb208caf103b8197a8",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "6c725b2b6305bb4deb8d-context-07",
+    "title": "Kameleon bekent kleur",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q34",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 19,
+        "pageNumber": 16
+      },
+      {
+        "id": "fragment-1796461361170-65",
+        "title": "Handmatig geselecteerde context",
+        "order": 20,
+        "pageNumber": 16
+      },
+      {
+        "id": "fragment-1796461372707-66",
+        "title": "Handmatig geselecteerde context",
+        "order": 21,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t2-q37",
+    "number": 37,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "A5",
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "rationale": "De vraag toetst Onderzoeken binnen het thema biologische vaardigheden. Het correctievoorschrift vraagt om: voorbeelden van een juist antwoord:  Voor de processen in de cel zijn enzymen nodig die beter functioneren bij een hogere temperatuur.  Als de kameleon warmer wordt, ku.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET31",
+          "endterm_label": "ET31 · De leerling past concepten toe in contexten. (D2 · Contexten)",
+          "subdomain_code": "D2",
+          "subdomain": "Contexten",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst Onderzoeken binnen het thema biologische vaardigheden. Het correctievoorschrift vraagt om: voorbeelden van een juist antwoord:  Voor de processen in de cel zijn enzymen nodig die beter functioneren bij een hogere temperatuur.  Als de kameleon warmer wordt, ku.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  Voor de processen in de cel zijn enzymen nodig die beter functioneren\nbij een hogere temperatuur.\n   Als de kameleon warmer wordt, kunnen zijn enzymen in de cel beter\nwerken.\n  De optimumtemperatuur van enzymen ligt hoger dan de\nlichaamstemperatuur in de ochtend.\n  De reacties verlopen sneller bij hogere temperaturen.\nUit het antwoord moet blijken dat (bij een hogere temperatuur) enzymen\nsneller/beter werken. / reacties sneller verlopen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-19.png",
+      "sha256": "dc9d52ea5851f1acd5e7abfa678973799c463e37f1cdde315b57a70e27c58bee",
+      "contentType": "image/png",
+      "sizeBytes": 57589,
+      "alt": "Contextfragment 19 bij Kameleon bekent kleur"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-20.png",
+      "sha256": "7ecb03f5926b786b7fedf4891b7fbcb7b7b75d47f96c7f2524bc0ee224c4ba72",
+      "contentType": "image/png",
+      "sizeBytes": 35468,
+      "alt": "Contextfragment 20 bij Kameleon bekent kleur"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-21.png",
+      "sha256": "fee5f0160339afd5e3d700f4f9e5592480dff68d5bdd5a8a5708fe3a59cb1d0e",
+      "contentType": "image/png",
+      "sizeBytes": 42305,
+      "alt": "Contextfragment 21 bij Kameleon bekent kleur"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-37-f5bd1ed4c49a.png",
+      "sha256": "b23f1ad9699034a6b099c1746478bd8e26ee7c21d56d362dd63e92fa2b910803",
+      "contentType": "image/png",
+      "sizeBytes": 7948,
+      "alt": "Examenopgave 37"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t2-open-37.jpg?v=eadc7b034c0e68ef76b4d744d09707fc5c720f952712029000ab3165185fc356",
+      "sha256": "eadc7b034c0e68ef76b4d744d09707fc5c720f952712029000ab3165185fc356",
+      "contentType": "image/jpeg",
+      "sizeBytes": 79405,
+      "alt": "Officieel correctievoorschrift bij vraag 37"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t2-q37",
+    "contextGroupId": "6c725b2b6305bb4deb8d-context-07"
+  }
+}

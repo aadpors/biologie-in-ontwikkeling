@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2023-t2-q28",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "5467d680c0deccc20a58f96ff52e6627d5fa48a9430c4710423e8470bc28c6c7",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7f26bfa4f9c0d327c232-context-04",
+    "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p13-q25",
+        "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+        "order": 13,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t2-q28",
+    "number": 28,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "geen van beide",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "alleen 1",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "alleen 2",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "zowel 1 als 2",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "rationale": "De kandidaat beoordeelt het tijdelijke effect van bloedtransfusie op het tekort aan rode bloedcellen en het aandeel sikkelcellen.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET11",
+          "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+          "subdomain_code": "B4",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst de transportfunctie van bloed en de gevolgen van een bloedziekte.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/derived/contexts/selected-context-13.png",
+      "sha256": "45033721084ebdb53fb4ac2bdf7dddebaec1c28e5335cdb0e83a13446744e379",
+      "contentType": "image/png",
+      "sizeBytes": 156544,
+      "alt": "Contextfragment 13 bij Nieuwe behandelmethodes voor sikkelcelanemie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/derived/opgaven_fragments/selected-question-28-115d54d5e7a2.png",
+      "sha256": "72c500f3c467b8bb5296684e57d74d88515e6181aecc66aae1a801b26a758e86",
+      "contentType": "image/png",
+      "sizeBytes": 39827,
+      "alt": "Examenopgave 28"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t2-mcq-28.jpg?v=b2778572dcf361beda0a6e4ef9b8d7fef37a56a44f3159f81afc50319b489dd2",
+      "sha256": "b2778572dcf361beda0a6e4ef9b8d7fef37a56a44f3159f81afc50319b489dd2",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2756,
+      "alt": "Officieel correctievoorschrift bij vraag 28"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/sources/VW-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/sources/VW-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t2-q28",
+    "contextGroupId": "7f26bfa4f9c0d327c232-context-04"
+  }
+}

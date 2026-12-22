@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2026-t2-q20",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "720ff0cb30a4d23c98b83caf0f77c9553ccf12b10b030deb3e57f16421859bda",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "6ff10e6da5b33b42cac2-context-03",
+    "title": "Oma's aan de top",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q17",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 6,
+        "pageNumber": 8
+      },
+      {
+        "id": "auto-context-before-p9-q19",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 7,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t2-q20",
+    "number": 20,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Systeemdenken",
+      "end": "A14 · Systeemdenken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "A14",
+          "endterm": "A14 · Systeemdenken",
+          "concept_code": "Systeemdenken",
+          "rationale": "De leerling verklaart hoe de positie en kennis van oudere orka's het foerageergedrag en daarmee de overlevingskans van de populatie beïnvloeden.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET17",
+          "endterm_label": "ET17 · De leerling toont inzicht in de relatie tussen gedrag en het in stand houden van een organisme. (B7 · Reageren op veranderingen)",
+          "subdomain_code": "B7",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst de relatie tussen gedrag en het in stand houden van een organisme/populatie.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•  meer oma’s vooraan zwemmen als er weinig voedsel is,                1\n•   (waardoor) de populatie meer voedsel kan vinden (en de\noverlevingskans toeneemt).                                        1\nOpmerking\nAan een antwoord als “Bij een grote hoeveelheid zalm zwemmen de oma’s\nachteraan, waardoor de jonge vrouwtjes en jongen meer eten hebben”, in\ntotaal 1 scorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-06.png",
+      "sha256": "6b35e0f92207bb286dc44577178f7da9ca67ae5eea2faba411d818c3ef4248de",
+      "contentType": "image/png",
+      "sizeBytes": 127736,
+      "alt": "Contextfragment 6 bij Oma's aan de top"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-07.png",
+      "sha256": "cadfaa0763de0e877e565003da76eadac0115bf0b2d4e9ffe06d01cd4fdf6f55",
+      "contentType": "image/png",
+      "sizeBytes": 22331,
+      "alt": "Contextfragment 7 bij Oma's aan de top"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-20-fad4837c3a39.png",
+      "sha256": "52ce834d8f21e3c12f7068d68374e5e607f264b26b01aceea2781279ec0d3808",
+      "contentType": "image/png",
+      "sizeBytes": 100092,
+      "alt": "Examenopgave 20"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t2-open-20.jpg?v=cb68827b4e4df9289c5966bc7fd44290dde48807bcb8458a77fde8af0efbd04a",
+      "sha256": "cb68827b4e4df9289c5966bc7fd44290dde48807bcb8458a77fde8af0efbd04a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 62983,
+      "alt": "Officieel correctievoorschrift bij vraag 20"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "effedf44e2681a919d2f5fef703a7c20148075de9bb0c014d60881a5aa0388e9",
+      "sizeBytes": 6818994,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0001",
+          "sha256": "431b50a97dd50656451867532df9e36b6e82c6f95a2e2001cd0fde2daf3e665f",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0002",
+          "sha256": "c7bd536d79da272b178586740a46ab3ae27a5da23538684a74ff8fd8036c6e47",
+          "sizeBytes": 527538
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t2-q20",
+    "contextGroupId": "6ff10e6da5b33b42cac2-context-03"
+  }
+}

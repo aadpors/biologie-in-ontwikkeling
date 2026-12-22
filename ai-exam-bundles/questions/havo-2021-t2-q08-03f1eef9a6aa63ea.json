@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2021-t2-q08",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "cf9653e430643e1b417aea93d3dda3765265a6e0eeb9277b49ed5fcd8be395ff",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "6adaf2182fe55f7c55d6-context-02",
+    "title": "Zilte landbouw",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p5-q7",
+        "title": "Zilte landbouw",
+        "order": 4,
+        "pageNumber": 5
+      },
+      {
+        "id": "auto-context-before-p6-q10",
+        "title": "Zilte landbouw",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p7-q11",
+        "title": "Zilte landbouw",
+        "order": 6,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t2-q08",
+    "number": 8,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Vorm-functie denken",
+      "end": "A11 · Vorm-functie denken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "A11",
+          "endterm": "A11 · Vorm-functie denken",
+          "concept_code": "Vorm-functie denken",
+          "rationale": "De leerling verklaart hoe bladkenmerken de verdamping beperken en verbindt structuur aan functie. Dit valt binnen A11 · Vorm-functie denken; het bijbehorende concept is Vorm-functie denken.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET25",
+          "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+          "subdomain_code": "C",
+          "subdomain": "Denkwijzen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De leerling verklaart hoe bladkenmerken de verdamping beperken en verbindt structuur aan functie. Dit sluit aan bij ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen) binnen het SLO-conceptprogramma.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "1   kleiner\n2   groter\n3   kleiner\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0\nOpmerking\nAls de kandidaat bij kenmerk 1 ‘minder’ en/of bij kenmerk 2 ‘dikker’ noteert,\ndit niet fout rekenen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "groter / kleiner",
+    "closedAnswerCorrectOptions": [
+      "kleiner",
+      "groter",
+      "kleiner"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-04.png",
+      "sha256": "9cd72d2d4967540c48f15352aaa8f6402e98963ab200e4a6c1a1cac10ed56a23",
+      "contentType": "image/png",
+      "sizeBytes": 46658,
+      "alt": "Contextfragment 4 bij Zilte landbouw"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-05.png",
+      "sha256": "f299a10e3b2d37132c5e05245f6283e86512c5133e08cfe44bbd455f1b445421",
+      "contentType": "image/png",
+      "sizeBytes": 57852,
+      "alt": "Contextfragment 5 bij Zilte landbouw"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-06.png",
+      "sha256": "4d8bac68b9113a48a29a48ce65c0a067482052920780d1180e4672baa92814a1",
+      "contentType": "image/png",
+      "sizeBytes": 122841,
+      "alt": "Contextfragment 6 bij Zilte landbouw"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/opgaven_fragments/selected-question-08-81c9b7ec4514.png",
+      "sha256": "ee78ff8ecae7383f85eebdee73da4413a22ca3bd444be700d9e70faf074af08d",
+      "contentType": "image/png",
+      "sizeBytes": 39439,
+      "alt": "Examenopgave 8"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t2-closed-8.jpg?v=31e94223dd032f30952a077013ae1e7e5759cc7575d5f3dfa016b8917df88ead",
+      "sha256": "31e94223dd032f30952a077013ae1e7e5759cc7575d5f3dfa016b8917df88ead",
+      "contentType": "image/jpeg",
+      "sizeBytes": 45301,
+      "alt": "Officieel correctievoorschrift bij vraag 8"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-21-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t2-q08",
+    "contextGroupId": "6adaf2182fe55f7c55d6-context-02"
+  }
+}
