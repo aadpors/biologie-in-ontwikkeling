@@ -30,6 +30,7 @@ INSERT INTO auth.users(id) VALUES
 
 \echo 'Applying migration to disposable PostgreSQL'
 \i supabase/migrations/20261215183155_teacher_practice_sets.sql
+\i supabase/migrations/20261222190000_allow_published_practice_set_updates.sql
 
 \echo 'Teacher creates and publishes a practice set'
 SET ROLE authenticated;
@@ -97,24 +98,26 @@ SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
 SELECT set_config('bioscope_test.access_code', :'access_code', false);
 DO $sharecode$ BEGIN IF char_length(current_setting('bioscope_test.access_code')) <> 20 THEN RAISE EXCEPTION 'Share code must contain 20 characters'; END IF; END $sharecode$;
 
-\echo 'Published practice sets can no longer be edited'
+\echo 'Published practice sets remain shared and can be safely updated by their owner'
+SELECT public.update_teacher_practice_set(
+ (:'set_id')::uuid,
+ 'Gedeelde oefenset bijgewerkt',
+ 'Bijgewerkte leerlinginstructie',
+ '{"shuffle":false}'::jsonb,
+ '[{"question_id":"q-after-publish","question":{"number":3},"feedback":{"answerText":"Nieuw antwoordmodel"}}]'::jsonb
+);
 DO $published$
-DECLARE v_id uuid; v_title text;
+DECLARE v_title text; v_status text; v_code text; v_count integer; v_id uuid;
 BEGIN
-  SELECT id,title INTO v_id,v_title FROM public.teacher_practice_sets
+  SELECT id,title,status,access_code INTO v_id,v_title,v_status,v_code
+  FROM public.teacher_practice_sets
   WHERE owner_id=auth.uid() AND access_code=current_setting('bioscope_test.access_code');
-  BEGIN
-    PERFORM public.update_teacher_practice_set(
-      v_id,'Wijziging na publicatie','Dit mag niet','{}'::jsonb,
-      '[{"question_id":"q-after-publish","question":{},"feedback":{}}]'::jsonb
-    );
-    RAISE EXCEPTION 'Published practice set was unexpectedly editable';
-  EXCEPTION WHEN raise_exception THEN
-    IF SQLERRM='Published practice set was unexpectedly editable' THEN RAISE; END IF;
-  END;
-  SELECT title INTO v_title FROM public.teacher_practice_sets WHERE id=v_id;
-  IF v_title <> 'Test oefenset bijgewerkt' THEN
-    RAISE EXCEPTION 'Published practice set changed after attempted edit';
+  IF v_title <> 'Gedeelde oefenset bijgewerkt' OR v_status <> 'published' OR v_code <> current_setting('bioscope_test.access_code') THEN
+    RAISE EXCEPTION 'Published update changed the wrong fields or rotated the share code';
+  END IF;
+  SELECT count(*) INTO v_count FROM public.teacher_practice_set_items WHERE practice_set_id=v_id;
+  IF v_count <> 1 OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='q-after-publish') THEN
+    RAISE EXCEPTION 'Published update did not replace the selected questions';
   END IF;
 END $published$;
 RESET ROLE;
@@ -127,10 +130,10 @@ DO $$
 DECLARE v jsonb;
 BEGIN
   v := public.get_public_teacher_practice_set(current_setting('bioscope_test.access_code'));
-  IF v->>'title' <> 'Test oefenset bijgewerkt' THEN RAISE EXCEPTION 'Updated published set not returned to student'; END IF;
-  IF v->>'instructions' <> 'Instructie bijgewerkt' THEN RAISE EXCEPTION 'Updated instructions missing'; END IF;
+  IF v->>'title' <> 'Gedeelde oefenset bijgewerkt' THEN RAISE EXCEPTION 'Updated published set not returned to student'; END IF;
+  IF v->>'instructions' <> 'Bijgewerkte leerlinginstructie' THEN RAISE EXCEPTION 'Updated instructions missing'; END IF;
   IF jsonb_array_length(v->'items') <> 1 THEN RAISE EXCEPTION 'Question snapshot missing'; END IF;
-  IF v->'items'->0->>'question_id' <> 'q-2' THEN RAISE EXCEPTION 'Atomic draft update did not replace the old question'; END IF;
+  IF v->'items'->0->>'question_id' <> 'q-after-publish' THEN RAISE EXCEPTION 'Published update did not replace the old question'; END IF;
   IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
     RAISE EXCEPTION 'Student can read teacher table directly';
   END IF;
