@@ -10,6 +10,7 @@ De nieuwe examenoefenmodule en Examenverwerker 0.19.39 zijn naar `main` gemerged
 - Examenverwerker 0.19.39: PR [#53](https://github.com/aadpors/biologie-in-ontwikkeling/pull/53), mergecommit `f51c8968e010c0b334a4b966bfb0f6dff2106b10`.
 - Actuele gepubliceerde dataset: commit `fd2ae188234e3fef6b437ce6591b1223630525de`.
 - Actuele Examenverwerker-synchronisatiebron: branch `data/examenverwerker-sync`, commit `af572c753057da60c3102a87dc7cceb444f14e02`.
+- Actuele applicatiepatch op main: Examenverwerker **1.0.1**; bestaande installaties migreren de oude syncconfiguratie bij het laden zonder de lokale database of sleutelkluis te vervangen.
 - Runtimebestand: `exam-data/bioscope-examenoefenen.json`.
 - Oude exports `exam-open.json` en `exam-mcq.json` zijn uit de actieve root gehaald en ongewijzigd bewaard in `archive/legacy-exam-exports/`. Ze zijn geen runtimebron.
 
