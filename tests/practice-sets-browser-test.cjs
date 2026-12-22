@@ -26,10 +26,11 @@ export function createClient() {
       if (name === "update_teacher_practice_set") {
         window.__practiceUpdateArgs = args;
         const set = savedSets.find(x => x.id === args.p_practice_set_id);
-        if (!set || set.status !== "draft") return { data: null, error: { message: "Draft not found" } };
+        if (!set || !["draft", "published"].includes(set.status)) return { data: null, error: { message: "Set not found" } };
+        const status = set.status;
         Object.assign(set, { title: args.p_title, instructions: args.p_instructions, settings: args.p_settings });
         savedItems.set(set.id, args.p_items);
-        return { data: { id: set.id, status: "draft", question_count: args.p_items.length }, error: null };
+        return { data: { id: set.id, status, question_count: args.p_items.length }, error: null };
       }
       if (name === "publish_teacher_practice_set") {
         const set = savedSets.find(x => x.id === args.p_practice_set_id);
@@ -84,8 +85,9 @@ async function installMock(page) {
     const student = await studentContext.newPage();
     student.on("pageerror", e => errors.push("student: " + e.message));
     await installMock(student);
-    await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
+    await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
     await student.locator("#student-view").waitFor({ state: "visible" });
+    assert.equal(await student.locator("#teacher-view, #teacher-email, #send-link").count(), 0, "De gedeelde oefenset mag geen docentomgeving of docentlogin bevatten");
     await student.getByText("Zelfstandig oefenen").waitFor();
     assert.match(await student.locator("#student-content").innerText(), /niets ingeleverd of becijferd/i);
     assert.equal(await student.locator("#participant").count(), 0, "Leerling mag geen naam hoeven in te vullen");
@@ -101,7 +103,9 @@ async function installMock(page) {
     await student.locator(".student-question").nth(1).getByRole("button", { name: "Bekijk feedback" }).click();
     assert.match(await student.locator(".student-question").nth(1).locator(".feedback").innerText(), /celmembraan begrenst de cel/);
     assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Leerlingroute moet een anonieme Supabase-sessie starten");
-    await student.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
+    await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html", { waitUntil: "networkidle" });
+    assert.equal(await student.locator("#code-entry").isVisible(), true, "Zonder code moet de leerling op de code-invoerpagina blijven");
+    assert.equal(await student.locator("#teacher-view, #teacher-email, #send-link").count(), 0, "Code-invoer mag geen docentlogin tonen");
     await student.locator("#student-code").fill("ABC");
     await student.locator("#open-student-set").click();
     assert.match(await student.locator("#student-code-status").innerText(), /20 tekens/);
@@ -110,6 +114,9 @@ async function installMock(page) {
     await student.getByText("Zelfstandig oefenen").waitFor();
     assert.match(student.url(), /oefenen=ABCDEF1234567890ABCD/);
     assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Handmatige code-invoer moet een anonieme leerlingtoegang starten");
+    await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
+    await student.locator("#student-view").waitFor({ state: "visible" });
+    assert.match(student.url(), /gedeelde-oefenset\.html\?oefenen=ABCDEF1234567890ABCD$/, "Bestaande leerlinglinks moeten naar de aparte leerlingpagina doorsturen");
     const desktop = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(desktop.width <= desktop.viewport, "Desktop-layout heeft horizontale overflow");
     await student.screenshot({ path: "artifacts/practice-set-student-desktop.png", fullPage: true });
@@ -118,7 +125,7 @@ async function installMock(page) {
     assert.ok(mobile.width <= mobile.viewport, "Mobiele layout heeft horizontale overflow");
     await student.screenshot({ path: "artifacts/practice-set-student-mobile.png", fullPage: true });
     await student.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
-    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./toetsen.html", "Leerlingomgeving moet naar de invoer van gedeelde oefencodes verwijzen");
+    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./gedeelde-oefenset.html", "Leerlingomgeving moet naar de aparte invoer van gedeelde oefencodes verwijzen");
 
     // Teacher composes, saves and publishes a set using the current exam dataset.
     const teacherContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
@@ -379,6 +386,21 @@ async function installMock(page) {
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
     assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
     assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
+    assert.match(await teacher.locator("#share-result a").getAttribute("href"), /^\.\/gedeelde-oefenset\.html\?oefenen=/, "Publiceren moet de leerlinglink naar de aparte leerlingomgeving laten wijzen");
+    await teacher.locator("#tab-my-sets").click();
+    const publishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Oefenset voor leerlingen" }).first();
+    assert.equal(await publishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "De gedeelde set moet zichtbaar blijven met zijn deelcode");
+    await publishedRow.getByRole("button", { name: "Oefenset bewerken" }).click();
+    assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset bewerken", "Een gepubliceerde set moet als bestaande set in de bewerkmodus openen");
+    assert.equal(await teacher.locator("#save-draft").innerText(), "Wijzigingen opslaan", "Gepubliceerde sets krijgen een expliciete wijzigingsknop");
+    assert.equal(await teacher.locator("#publish-set").isVisible(), false, "Een al gedeelde set mag niet opnieuw worden gepubliceerd");
+    await teacher.locator("#set-title").fill("Gedeelde oefenset aangepast");
+    await teacher.locator("#save-draft").click();
+    await teacher.locator("#my-sets-status").getByText("Oefenset bijgewerkt. De bestaande leerlinglink blijft geldig.").waitFor();
+    const editedPublishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Gedeelde oefenset aangepast" }).first();
+    assert.equal(await editedPublishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "Bijwerken moet status en bestaande deelcode behouden");
+    assert.match(await editedPublishedRow.locator(".practice-set-actions a").getAttribute("href"), /^\.\/gedeelde-oefenset\.html\?oefenen=ABCDEF1234567890ABCD$/, "De bestaande leerlinglink moet na bewerken identiek blijven");
+    assert.equal((await teacher.evaluate(() => window.__practiceUpdateArgs)).p_title, "Gedeelde oefenset aangepast", "Een gedeelde set moet via de beveiligde update-RPC worden bijgewerkt");
     await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
 
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
