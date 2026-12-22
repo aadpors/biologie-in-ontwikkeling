@@ -38,6 +38,7 @@ const SYSTEM_INSTRUCTION = [
   "Als de broninformatie onvoldoende is of een afbeelding niet goed leesbaar is, geef status uncertain. Geef dan uitsluitend aan wat niet betrouwbaar kan worden vastgesteld en geef geen hint, biologisch vermoeden, deelantwoord of inhoudelijke beoordeling.",
   "Geef geen officiële score. Bij nakijken leg je per officieel criterium uit welk deel van het leerlingantwoord dit criterium wel, gedeeltelijk of niet ondersteunt.",
   "Maak duidelijk onderscheid tussen een inhoudelijke fout en een antwoord dat alleen anders is geformuleerd. Accepteer biologisch correcte alternatieven als de bron die toestaat of als de betekenis aantoonbaar gelijk is.",
+  "Aanvullende externe naslagverwijzingen zijn alleen wegwijzers; de inhoud van die bronnen is niet aan jou verstrekt. Verwijs de leerling zo nodig naar een eigen of rechtmatig beschikbaar exemplaar, maar reconstrueer, citeer of reproduceer geen beschermde inhoud.",
   "Geef hints stapsgewijs en prijs het volledige antwoord niet voortijdig prijs.",
   "Gebruik zorgvuldig Nederlands, spreek de leerling aan met je/jij en houd je antwoord compact.",
   "Geef uitsluitend één JSON-object terug met de velden status (ok, out_of_scope of uncertain) en answer (een korte Nederlandse tekst). Geen Markdown-codeblok en geen extra tekst buiten JSON."
@@ -321,6 +322,7 @@ function buildSourceDescription(bundle) {
   const question = bundle.question || {};
   const classification = question.classification || {};
   const official = bundle.officialAssessment || {};
+  const studyReferences = Array.isArray(question.studyReferences) ? question.studyReferences : [];
 
   return [
     "VASTGELEGDE EXAMENBRON",
@@ -342,6 +344,15 @@ function buildSourceDescription(bundle) {
     "Thema: " + (classification.theme || "Niet ingedeeld"),
     "Concept: " + (classification.concept || "Niet ingedeeld"),
     "Examenonderdeel/eindterm: " + (classification.end || "Niet beschikbaar"),
+    "Aanvullende externe naslagverwijzingen (wegwijzers; inhoud niet meegeleverd): " + (
+      studyReferences.length
+        ? studyReferences.map(reference => [
+            reference.title,
+            reference.locator,
+            reference.usage
+          ].filter(Boolean).join(" — ")).join("; ")
+        : "Geen"
+    ),
     "Officieel correctievoorschrift en beoordelingsinformatie:",
     official.answerText || "Geen volledige antwoordtekst beschikbaar.",
     "Correcte meerkeuzeoptie(s): " + (Array.isArray(official.correctAnswerLetters) ? official.correctAnswerLetters.join(", ") : "Niet van toepassing of onbekend"),
