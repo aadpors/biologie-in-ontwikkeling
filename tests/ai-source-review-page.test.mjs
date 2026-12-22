@@ -44,7 +44,9 @@ assert.match(script, /if \(d\.decision === "pending"\) return/,
   "Onbesliste kandidaten mogen niet als goedgekeurd worden geëxporteerd.");
 assert.match(script, /decision\.decision = "control_required"/);
 assert.match(script, /Lokaal: controle nodig/);
-assert.doesNotMatch(script, /correctionRequired/,
+assert.match(script, /delete value\.correctionRequired/,
+  "Oude lokaal opgeslagen lockvlaggen moeten bij het laden worden opgeruimd.");
+assert.doesNotMatch(script, /decision\.correctionRequired|correctionRequired\s*=\s*true/,
   "Een aandachtspunt mag de checklist niet permanent vergrendelen.");
 assert.match(script, /!decision\.notes\.trim\(\)/,
   "Een controlepunt vereist een concrete menselijke notitie.");
