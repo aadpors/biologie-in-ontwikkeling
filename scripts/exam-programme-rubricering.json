@@ -40126,19 +40126,19 @@
       "question_number": 30,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om 4   1   3; dat sluit aan bij O2.3 Neurale regulatie."
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De vraag volgt het traject van een ingeademd N2O-molecuul vanaf de longen via de bloedsomloop naar de hersenen. De volgorde van longader, aorta en halsslagader toetst transport van stoffen in het organisme."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET18",
-        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
-        "subdomain_code": "B9",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling reconstrueert het transport van een gas via de bloedsomloop naar doelweefsel; dit sluit rechtstreeks aan op transport en opslag van stoffen in het organisme."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-30-8808e717d90e.png",
@@ -40168,19 +40168,19 @@
       "question_number": 31,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om C; dat sluit aan bij O2.3 Neurale regulatie."
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De vraag toetst hoe een hogere pCO2 de zuurstofbindingscurve van hemoglobine verschuift en daarmee de hoeveelheid zuurstof beïnvloedt die in de longhaarvaten aan hemoglobine wordt gebonden. Dit betreft zuurstoftransport door het bloed."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET18",
-        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
-        "subdomain_code": "B9",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling redeneert over de binding van zuurstof aan hemoglobine en het transport ervan door het bloed; dit sluit rechtstreeks aan op transport en opslag van stoffen."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-31-a72ed94b7878.png",
