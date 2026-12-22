@@ -3,7 +3,7 @@
   "description": "Per-vraagkoppelingen naar het actuele CvTE-examenprogramma 2027 en het SLO-conceptexamenprogramma versie 2. Dit bestand staat los van de onveranderde, door de docent gepubliceerde bronbestanden.",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
-    "branch": "data/examenverwerker-sync",
+    "branch": "bouw/examenverwerker-0.19-voorzichtig",
     "learning_dataset": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     "taxonomy": "examenverwerker/0.19/rubricering-taxonomy.json",
     "review_date": "2026-12-22"
@@ -407,7 +407,15 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "study_references": [
+        {
+          "kind": "external_reference",
+          "title": "BiNaS (7e editie)",
+          "locator": null,
+          "usage": "De vraag bevat een bronverwijzing naar BiNaS. Wijs de leerling zo nodig op het gebruik van een eigen of rechtmatig beschikbaar exemplaar. BioScope bevat of reproduceert geen BiNaS-inhoud."
+        }
+      ]
     },
     {
       "id": "ha21t1-q04",
@@ -27419,7 +27427,7 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag koppelt een stolsel in de linkerboezem aan een herseninfarct en richt zich op transport van bloed en de gevolgen van een verstopping."
+        "rationale": "De leerling moet de bouw en route van de bloedsomloop toepassen: vanuit de linkerboezem via de linkerkamer en aorta naar de hersenen. Het stolsel belemmert het transport van bloed naar hersenweefsel."
       },
       "from2029": {
         "status": "mapped",
@@ -27447,7 +27455,15 @@
           "question_number": 1,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
-      }
+      },
+      "study_references": [
+        {
+          "kind": "external_reference",
+          "title": "BiNaS (7e editie)",
+          "locator": null,
+          "usage": "Wijs de leerling zo nodig op een eigen of rechtmatig beschikbaar exemplaar van BiNaS als naslagbron bij de bloedsomloop. BioScope bevat of reproduceert geen BiNaS-inhoud."
+        }
+      ]
     },
     {
       "id": "vwo-2021-t1-q02",
@@ -27503,17 +27519,30 @@
         "framework_id": "vwo-current-ce-2027",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De vraag verklaart de werking van het geleidingssysteem van het hart en de rol van de AV-knoop bij het behouden van de pompfunctie."
+        "concept_code": "O1.6 Transport",
+        "rationale": "De vraag toetst de bouw en werking van het geleidingssysteem van het hart, in het bijzonder de AV-knoop en de timing van de kamersamentrekking. Dit is een functioneel onderdeel van de bloedsomloop.",
+        "additional_mappings": [
+          {
+            "endterm_code": "O1",
+            "concept_code": "O1.1 Orgaan",
+            "rationale": "De vraag betrekt de bouw van het hart: het niet-geleidende tussenschot en de gespecialiseerde AV-knoop bepalen langs welke route prikkels de kamers bereiken. De orgaanstructuur verklaart zo de werking van de hartspier."
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET8",
-        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
-        "subdomain_code": "B3",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
         "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag verklaart de werking van het geleidingssysteem van het hart en de rol van de AV-knoop bij het behouden van de pompfunctie."
+        "rationale": "De vraag toetst de werking van de AV-knoop binnen de functionele bouw van het hart en de bloedsomloop. De koppeling is gericht op transport via het bloedvatenstelsel.",
+        "additional_mappings": [
+          {
+            "endterm_id": "ET25",
+            "rationale": "De kandidaat verklaart de functie vanuit de structuur: het niet-geleidende tussenschot voorkomt rechtstreekse prikkeloverdracht, terwijl de AV-knoop impulsen vertraagd doorgeeft. De relatie tussen structuur en functie is hier expliciet onderwerp van de redenering."
+          }
+        ]
       },
       "reviewed": true,
       "review_status": "ai_reviewed",
@@ -28239,7 +28268,14 @@
         "endterm_code": "M1",
         "endterm_label": "M1 · Eiwitsynthese",
         "concept_code": "M1.2 Eiwitsynthese",
-        "rationale": "De vraag onderscheidt transcriptie en translatie die nodig zijn voor de vorming van onderdelen van het CRISPR-Cas-afweersysteem."
+        "rationale": "De vraag onderscheidt transcriptie en translatie die nodig zijn voor de vorming van onderdelen van het CRISPR-Cas-afweersysteem.",
+        "additional_mappings": [
+          {
+            "endterm_code": "O3",
+            "concept_code": "O3.1 Afweer",
+            "rationale": "De opgave noemt expliciet de CRISPR-Cas-immuunreactie van een bacterie. Naast de primaire toetsing van transcriptie en translatie binnen de eiwitsynthese wordt die moleculaire kennis toegepast binnen een afweermechanisme waarmee een organisme zich tegen andere organismen en virussen verdedigt. De specifieke afweercellen van de mens worden hier niet getoetst."
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -30386,7 +30422,15 @@
           "question_number": 30,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
-      }
+      },
+      "study_references": [
+        {
+          "kind": "external_reference",
+          "title": "BiNaS (7e editie)",
+          "locator": "Tabel 67H1",
+          "usage": "Wijs de leerling op BiNaS 7e editie, tabel 67H1, als naslagbron wanneer dit bij de oefening of toets is toegestaan. BioScope bevat of reproduceert geen BiNaS-inhoud."
+        }
+      ]
     },
     {
       "id": "vwo-2021-t2-q31",

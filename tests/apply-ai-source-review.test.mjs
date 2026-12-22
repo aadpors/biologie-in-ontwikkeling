@@ -94,7 +94,7 @@ function makeFixture() {
   const correctionDecision = {
     questionId: correctionId,
     sourceFingerprint: correctionFingerprint,
-    decision: "changes_required",
+    decision: "control_required",
     reviewer: "Docent biologie",
     reviewedAt: "2026-12-22",
     checks: Object.fromEntries(CHECKS.map(key => [key, false])),
@@ -139,7 +139,7 @@ function makeFixture() {
   };
 }
 
-test("applies only the explicit human approval and leaves a correction request pending", () => {
+test("applies only explicit approvals and keeps control-needed observations pending", () => {
   const fixture = makeFixture();
   const result = applyApprovalExport(fixture);
   assert.deepEqual(result.approvedQuestionIds, [fixture.approvedId]);
@@ -151,6 +151,15 @@ test("applies only the explicit human approval and leaves a correction request p
   assert.equal(result.reviewRegister.questions[fixture.correctionId].reviewedAt, null);
   assert.equal(fixture.reviewRegister.questions[fixture.approvedId].reviewedBy, null,
     "The source register passed to the function must remain unchanged.");
+});
+
+
+test("accepts legacy changes_required exports as pending control-needed observations", () => {
+  const fixture = makeFixture();
+  fixture.exportPayload.decisions[1].decision = "changes_required";
+  const result = applyApprovalExport(fixture);
+  assert.deepEqual(result.approvedQuestionIds, [fixture.approvedId]);
+  assert.equal(result.reviewRegister.questions[fixture.correctionId].reviewedBy, null);
 });
 
 test("rejects a review export from another dataset version", () => {
@@ -189,7 +198,7 @@ test("rejects an approval patch that differs from the signed-off decision fields
   assert.throws(() => applyApprovalExport(fixture), /approval-patch wijkt af/);
 });
 
-test("does not apply an export containing only correction requests", () => {
+test("does not apply an export containing only control-needed observations", () => {
   const fixture = makeFixture();
   fixture.exportPayload.decisions = [fixture.exportPayload.decisions[1]];
   fixture.exportPayload.approvalPatch.questions = {};

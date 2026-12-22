@@ -42,9 +42,17 @@ assert.match(script, /candidate\.alreadyApproved\) return/,
   "Reeds gepubliceerde goedkeuringen mogen niet opnieuw worden gewijzigd.");
 assert.match(script, /if \(d\.decision === "pending"\) return/,
   "Onbesliste kandidaten mogen niet als goedgekeurd worden geëxporteerd.");
-assert.match(script, /decision\.decision = "changes_required"/);
+assert.match(script, /decision\.decision = "control_required"/);
+assert.match(script, /reject\.textContent = "Controle nodig"/);
+assert.match(script, /controleopmerking/);
+assert.doesNotMatch(html, /Correctie nodig/);
+assert.match(script, /Lokaal: controle nodig/);
+assert.match(script, /delete value\.correctionRequired/,
+  "Oude lokaal opgeslagen lockvlaggen moeten bij het laden worden opgeruimd.");
+assert.doesNotMatch(script, /decision\.correctionRequired|correctionRequired\s*=\s*true/,
+  "Een aandachtspunt mag de checklist niet permanent vergrendelen.");
 assert.match(script, /!decision\.notes\.trim\(\)/,
-  "Een correctieverzoek vereist een concrete menselijke notitie.");
+  "Een controlepunt vereist een concrete menselijke notitie.");
 assert.match(script, /localStorage\.setItem/);
 assert.match(script, /sourceFingerprint:\s*state\.manifest\?\.questions\?\.\[id\]\?\.sourceFingerprint/,
   "Lokale beslissingen moeten aan de exacte bronfingerprint worden gekoppeld.");
@@ -52,10 +60,8 @@ assert.match(script, /saved\.sourceFingerprint\s*===\s*expectedFingerprint/,
   "Een lokale review mag nooit worden hergebruikt bij een gewijzigde bronfingerprint.");
 assert.match(script, /!decision\.notes\.trim\(\)/,
   "Een brongoedkeuring vereist een inhoudelijke reviewnotitie.");
-assert.match(script, /decision\.correctionRequired === true\) return/,
-  "Een correctieverzoek moet blijvend blokkeren zolang dezelfde fingerprint actief is.");
-assert.match(script, /decision\.correctionRequired = true/);
-assert.match(script, /input\.disabled = Boolean\(decision\.correctionRequired\)/);
+assert.match(script, /decision\.decision === "control_required"/,
+  "Een controlepunt moet als controlepunt zichtbaar blijven en herzienbaar zijn.");
 
 assert.match(script, /approvalPatch:\s*approvalPatch/);
 assert.match(script, /approvalProblem\(/,

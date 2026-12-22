@@ -30,6 +30,8 @@ def page_lines(page):
                     "text": text,
                     "x0": min(span["bbox"][0] for span in spans),
                     "y0": min(span["bbox"][1] for span in spans),
+                    "x1": max(span["bbox"][2] for span in spans),
+                    "y1": max(span["bbox"][3] for span in spans),
                     "size": max(span.get("size", 0) for span in spans),
                 })
     return sorted(lines, key=lambda item: (round(item["y0"], 1), item["x0"]))
@@ -104,17 +106,112 @@ def render_trimmed_region(page, rect, output, scale=2.0):
     return pixmap
 
 
-def render_amendment(pdf_path, output):
+def amendment_heading_number(line_text):
+    """Return a question number only for a heading-like amendment reference."""
+    text = re.sub(r"^aanvulling(?:\s+op\s+het\s+correctievoorschrift)?\s*:\s*", "", line_text.strip(), flags=re.I)
+    match = re.match(
+        r"^(?:op\s+pagina\s+\d+(?:\s+van\s+het\s+correctievoorschrift)?\s*,?\s*)?"
+        r"(?:bij\s+)?vraag\s+(\d{1,2})\b",
+        text,
+        re.I
+    )
+    return int(match.group(1)) if match else None
+
+
+def render_amendment(pdf_path, question_number, output):
+    """Render only the relevant amendment text, tightly cropped around its ink.
+
+    A numbered amendment heading identifies the question-specific block. When a
+    one-page supplement omits a question number (as some official supplements
+    do), the one page is still cropped to its text bounds. Multi-page documents
+    without a verifiable question heading fail closed instead of publishing an
+    unrelated full page.
+    """
     with fitz.open(pdf_path) as document:
         if not len(document):
             raise RuntimeError(f"Correction-scheme amendment is empty: {pdf_path}")
-        page = document[0]
-        rect = fitz.Rect(0, 75, page.rect.width, page.rect.height - 72)
+
+        selected = None
+        for page_index, page in enumerate(document):
+            lines = page_lines(page)
+            heading_indices = [
+                index for index, line in enumerate(lines)
+                if amendment_heading_number(line["text"]) is not None
+            ]
+            targets = [
+                index for index in heading_indices
+                if amendment_heading_number(lines[index]["text"]) == int(question_number)
+            ]
+            if not targets:
+                continue
+
+            start_index = targets[0]
+            start_y = max(0, lines[start_index]["y0"] - 8)
+            next_heading_y = min(
+                (
+                    lines[index]["y0"]
+                    for index in heading_indices
+                    if lines[index]["y0"] > lines[start_index]["y0"] + 3
+                    and amendment_heading_number(lines[index]["text"]) != int(question_number)
+                ),
+                default=page.rect.height - 12
+            )
+            end_y = min(page.rect.height - 4, next_heading_y - 5)
+            segment = [
+                line for line in lines
+                if line["y0"] >= start_y and line["y0"] < end_y
+            ]
+            # Stop before the administrative closing text of official notices.
+            footer_index = next((
+                index for index, line in enumerate(segment)
+                if re.match(
+                    r"^(?:NB\b|Ik verzoek u\b|Namens het College\b|drs\.)",
+                    re.sub(r"\s+", " ", line["text"]).strip(),
+                    re.I
+                )
+            ), None)
+            if footer_index is not None:
+                segment = segment[:footer_index]
+            if segment:
+                selected = (page_index, page, segment, start_y, end_y)
+                break
+
+        if selected is None:
+            if len(document) != 1:
+                raise RuntimeError(
+                    f"Could not isolate question {question_number} in multi-page amendment {pdf_path}; "
+                    "refusing to publish an unrelated page."
+                )
+            page = document[0]
+            lines = page_lines(page)
+            if not lines:
+                raise RuntimeError(f"Correction-scheme amendment contains no readable text: {pdf_path}")
+            selected = (
+                0,
+                page,
+                lines,
+                min(line["y0"] for line in lines) - 8,
+                max(line["y1"] for line in lines) + 8
+            )
+
+        page_index, page, segment, top, bottom = selected
+        x0 = max(0, min(line["x0"] for line in segment) - 12)
+        x1 = min(page.rect.width, max(line["x1"] for line in segment) + 12)
+        top = max(0, top)
+        bottom = min(page.rect.height, max(top + 24, bottom))
+        if x1 <= x0 or bottom <= top:
+            raise RuntimeError(
+                f"Invalid question-specific amendment crop for question {question_number}: {pdf_path}"
+            )
+
         target = OUT / output
-        pixmap = render_trimmed_region(page, rect, target)
-        if not target.is_file() or target.stat().st_size < 1000:
+        pixmap = render_trimmed_region(page, fitz.Rect(x0, top, x1, bottom), target)
+        if not target.is_file() or target.stat().st_size < 200:
             raise RuntimeError(f"Generated correction-scheme amendment is empty: {target}")
-        print(f"Rendered amendment {output} from {pdf_path.name}, page 1")
+        print(
+            f"Rendered amendment {output} from {pdf_path.name}, "
+            f"page {page_index + 1}, question {question_number}, tight text crop"
+        )
 
 
 def render_question(pdf_path, number, output):
@@ -275,7 +372,7 @@ def main():
         render_question(pdf_path, int(question["number"]), output)
         if amendment_pdf:
             amendment_output = output.removesuffix(".jpg") + "-amendment.jpg"
-            render_amendment(amendment_pdf, amendment_output)
+            render_amendment(amendment_pdf, int(question["number"]), amendment_output)
 
     missing = [output for output in outputs if not (OUT / output).is_file()]
     if missing:

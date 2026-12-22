@@ -44,6 +44,31 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(datasetResponse.status(), 200);
     sourceDataset = await datasetResponse.json();
     sourceTotals = sourceDataset.totals;
+    // Add a temporary, synthetic second curriculum mapping to a real question.
+    // This exercises the full learner UI without changing the published dataset.
+    const multiMappingQuestion = sourceDataset.questions.find(question =>
+      question.classification?.status === "classified" &&
+      question.classification.theme && question.classification.concept && question.classification.end);
+    assert.ok(multiMappingQuestion, "Er moet een inhoudelijk gerubriceerde vraag zijn voor de meervoudige-mappingproef.");
+    const primaryClassification = multiMappingQuestion.classification;
+    const extraTheme = "BioScope testthema extra";
+    const extraConcept = "BioScope testconcept extra";
+    const extraEndterm = "BioScope testeindterm extra";
+    primaryClassification.mappings = [
+      { theme: primaryClassification.theme, concept_code: primaryClassification.concept, endterm: primaryClassification.end },
+      { theme: extraTheme, concept_code: extraConcept, endterm: extraEndterm }
+    ];
+    primaryClassification.themes = [primaryClassification.theme, extraTheme];
+    primaryClassification.concepts = [primaryClassification.concept, extraConcept];
+    primaryClassification.ends = [primaryClassification.end, extraEndterm];
+    const multiMappingQuestionId = multiMappingQuestion.id;
+    await page.route("**/exam-data/bioscope-examenoefenen.json*", async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(sourceDataset)
+      });
+    });
     const vwo2021t2q30 = sourceDataset.questions.find(question =>
       question.examId === "vwo-2021-t2" && question.number === 30);
     assert.ok(vwo2021t2q30, "VWO 2021 TV2 vraag 30 moet in de live oefendataset staan");
@@ -60,6 +85,22 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Alle gesloten vraagmatrices in VWO 2021 TV2 moeten het juiste aantal onderdelen tonen");
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     await waitForDataset();
+
+    await page.locator("#theme").selectOption(extraTheme);
+    let multipleMappingSnapshot = await page.evaluate(() => window.BioScopeExam.snapshot());
+    assert.equal(multipleMappingSnapshot.filteredQuestions, 1,
+      "De extra thematische koppeling moet de vraag zelfstandig vindbaar maken.");
+    let multipleMappingCard = page.locator('.question-item[data-question-id="' + multiMappingQuestionId + '"]');
+    assert.equal(await multipleMappingCard.count(), 1);
+    assert.ok((await multipleMappingCard.getAttribute("data-theme")).split(" | ").includes(extraTheme));
+    assert.ok((await multipleMappingCard.getAttribute("data-concept")).split(" | ").includes(extraConcept));
+    assert.equal(await multipleMappingCard.locator(".question-tag").filter({ hasText: extraTheme }).count(), 1);
+    assert.equal(await multipleMappingCard.locator(".question-tag").filter({ hasText: extraConcept }).count(), 1);
+    await page.locator("#concept").selectOption(extraConcept);
+    multipleMappingSnapshot = await page.evaluate(() => window.BioScopeExam.snapshot());
+    assert.equal(multipleMappingSnapshot.filteredQuestions, 1,
+      "De extra conceptkoppeling moet binnen het geselecteerde thema filterbaar zijn.");
+    await page.locator("#resetFilters").click();
 
     // Exacte regressietest van het gemelde voorbeeld: C is fout, E is juist.
     const vwo2023t2q4 = sourceDataset.questions.find(question => question.id === "vwo-2023-t2-q04");
@@ -449,9 +490,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(filtered.filteredGroups > 0 && filtered.filteredGroups < sourceTotals.contextGroupCount);
     assert.ok(filtered.filteredQuestions > 0 && filtered.filteredQuestions < sourceTotals.questionCount);
     let groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
-    assert.ok(groups.every(group => group.themes.every(theme => theme === "Ecologie en ecosystemen")));
+    assert.ok(groups.every(group => group.themes.includes("Ecologie en ecosystemen")));
     assert.equal(await page.locator(".question-item").evaluateAll(items =>
-      items.every(item => item.dataset.theme === "Ecologie en ecosystemen")), true);
+      items.every(item => item.dataset.theme.split(" | ").includes("Ecologie en ecosystemen"))), true);
 
     const conceptValues = await page.locator("#concept option").evaluateAll(options =>
       options.map(option => option.value).filter(Boolean));
@@ -460,9 +501,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
     groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
     assert.ok(filtered.filteredGroups > 0 && filtered.filteredQuestions > 0);
-    assert.ok(groups.every(group => group.concepts.every(concept => concept === conceptValues[0])));
+    assert.ok(groups.every(group => group.concepts.includes(conceptValues[0])));
     assert.equal(await page.locator(".question-item").evaluateAll((items, selectedConcept) =>
-      items.every(item => item.dataset.concept === selectedConcept), conceptValues[0]), true);
+      items.every(item => item.dataset.concept.split(" | ").includes(selectedConcept)), conceptValues[0]), true);
 
     // All questions, including the 2023 exams, now have a reviewed rubric classification.
     await page.locator("#resetFilters").click();

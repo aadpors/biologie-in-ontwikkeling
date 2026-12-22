@@ -80,12 +80,12 @@ const assert = require("node:assert/strict");
     await page.locator('input[type="date"]').fill("2026-12-22");
     await page.locator("textarea").fill("CI-regressietest: voorbeeldcorrectie, niet bedoeld als inhoudelijke review.");
     await page.locator(".decision-row .reject").click();
-    assert.match(await page.locator("#reviewMessage").innerText(), /Correctie geregistreerd/);
-    assert.match(await page.locator("#candidateList .candidate").nth(1).innerText(), /Lokaal: correctie nodig/);
+    assert.match(await page.locator("#reviewMessage").innerText(), /Controlepunt geregistreerd/);
+    assert.match(await page.locator("#candidateList .candidate").nth(1).innerText(), /Lokaal: controle nodig/);
     assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
-      "Een correctieverzoek blokkeert goedkeuring op dezelfde bronfingerprint.");
-    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
-      "De inhoudelijke reviewchecks blijven vergrendeld totdat de bron opnieuw is opgebouwd.");
+      "Een controlepunt is niet goedgekeurd; zonder bevestigde checklist blijft goedkeuring uitgeschakeld.");
+    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), false,
+      "Een controlepunt mag de checklist niet permanent vergrendelen.");
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() =>
@@ -101,9 +101,9 @@ const assert = require("node:assert/strict");
       return results.length > 0 && results.every(node => node.classList.contains("ok"));
     }, null, { timeout: 60000 });
     assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
-      "Een correctieverzoek blijft na herladen geblokkeerd op dezelfde fingerprint.");
-    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
-      "Ook na herladen blijft de correctiechecklist vergrendeld.");
+      "Na herladen blijft het controlepunt pending totdat de reviewer de checklist opnieuw bevestigt.");
+    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), false,
+      "Ook na herladen blijft de controlechecklist bewerkbaar.");
 
     const downloadPromise = page.waitForEvent("download");
     await page.locator("#export").click();
@@ -123,7 +123,7 @@ const assert = require("node:assert/strict");
     assert.equal(exported.approvalPatch.questions["havo-2021-t1-q01"].reviewedBy,
       "Browser-test (geen menselijke goedkeuring)");
     assert.equal(exported.decisions.length, 2);
-    assert.equal(exported.decisions.find(item => item.questionId === "havo-2021-t1-q03").decision, "changes_required");
+    assert.equal(exported.decisions.find(item => item.questionId === "havo-2021-t1-q03").decision, "control_required");
     assert.equal(nonReadRequests.length, 0,
       "De reviewpagina mag geen goedkeuringsbeslissing naar een server versturen: " + nonReadRequests.join(" | "));
     assert.deepEqual(pageErrors, [], "De reviewpagina mag geen JavaScript-fouten opleveren: " + pageErrors.join(" | "));
@@ -133,7 +133,7 @@ const assert = require("node:assert/strict");
       candidateCount: candidates.length,
       verifiedImagesOnFirstCandidate: firstImageCount,
       approvedPatchCount: patchIds.length,
-      correctionCount: 1,
+      controlNeededCount: 1,
       nonReadRequests,
       pageErrors
     }, null, 2));

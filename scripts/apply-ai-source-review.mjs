@@ -40,7 +40,7 @@ function validateReviewDate(value, questionId) {
 function validateDecision(decision, questionId, expectedFingerprint) {
   if (!isPlainObject(decision)) fail(questionId + ": reviewbeslissing ontbreekt.");
   if (decision.questionId !== questionId) fail(questionId + ": vraag-ID van de reviewbeslissing wijkt af.");
-  if (!["approved", "changes_required"].includes(decision.decision)) {
+  if (!["approved", "control_required", "changes_required"].includes(decision.decision)) {
     fail(questionId + ": onbekende reviewbeslissing.");
   }
   if (decision.sourceFingerprint !== expectedFingerprint || !SHA256_PATTERN.test(decision.sourceFingerprint || "")) {
