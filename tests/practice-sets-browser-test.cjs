@@ -143,7 +143,7 @@ async function installMock(page) {
     const enlargedImages = reader.locator(".reader-images > .reader-image-link > img");
     assert.ok(await enlargedImages.count() >= 3, "Context- en vraagfragmenten moeten in het leesvenster zichtbaar zijn");
     assert.equal(await reader.locator(".reader-images").innerText(), "", "De fragmentafbeeldingen moeten zonder tekst ertussen onder elkaar staan");
-    assert.equal(await reader.locator(".reader-images").evaluate(el => getComputedStyle(el).gap), "10px", "Er moet iets ruimere, vaste witruimte tussen fragmenten staan");
+    assert.equal(await reader.locator(".reader-images").evaluate(el => getComputedStyle(el).gap), "12px", "Er moet iets ruimere, vaste witruimte tussen fragmenten staan");
     const linkTitles = await reader.locator(".reader-image-link").evaluateAll(links => links.map(link => link.title));
     assert.ok(linkTitles.length >= 3 && linkTitles.every(title => title.includes("volledige grootte")), "Alle fragmenten moeten op volledige grootte open kunnen");
     const group = currentDataset.contextGroups.find(item => item.id === currentDataset.questions[0].contextGroupId);
