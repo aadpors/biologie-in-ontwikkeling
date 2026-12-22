@@ -140,7 +140,14 @@ Na de migratie rapporteert de Advisor waarschuwingen voor (1) RLS-policies op `a
 - De browserproef controleert dat de Oefenset-balk boven de volledige inhoudsrij staat, dat de vraagbank en het leesvenster de twee kolommen vormen, dat het leesvenster duidelijk breder is dan de vraagbank en dat tablet-/mobielweergave geen horizontale overflow veroorzaakt.
 - De statische docentvalidatie controleert de nieuwe afzonderlijke Oefenset-balk, de horizontale bediening en de verbrede leesvensterkolom.
 
-**Status:** implementatie en regressietests staan op `feature/practice-set-toolbar-wide-reader-expanded-20261222`. Nog niet samengevoegd of gepubliceerd.
+### Integratie en publicatie
+- PR [#130](https://github.com/aadpors/biologie-in-ontwikkeling/pull/130) is op 22 december 2026 succesvol samengevoegd naar `main`.
+- Mergecommit: `97381fe1f99a1b8362bee4d709fa040e94aadbea`.
+- De volledige PR-validatie is geslaagd in Actions-run [51097686257](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51097686257): statische sitevalidatie, oefensetbrowser, beheerbrowser, homepagebrowser en leerlingaccountbrowser.
+- De pushvalidatie op de gemergede `main`-commit is geslaagd in Actions-run [51098040211](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51098040211), inclusief dezelfde website- en browsercontroles.
+- GitHub Pages-build en deployment zijn geslaagd in run [51098034768](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51098034768). De nieuwe Oefenset-balk en het uitgebreidere contextleesvenster zijn daarmee live gepubliceerd.
+
+**Huidige status:** afgerond, samengevoegd naar `main`, regressiegetest en live gepubliceerd.
 
 ## Integrale examenpublicatie en live-status — 22 december 2026
 
