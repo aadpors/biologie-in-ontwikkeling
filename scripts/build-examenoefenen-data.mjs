@@ -826,6 +826,7 @@ for (const exam of sourceExams) {
         themes: classificationThemes,
         concepts: classificationConcepts,
         ends: classificationEnds,
+        mappings: currentMappings,
         source: classificationSource,
         ...(programmeClassification ? { programmes: programmeClassification } : {})
       } : {
