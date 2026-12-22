@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-22",
+  "documents": [
+    {
+      "examKey": "02bc2c7b77e88f1a4a02",
+      "filename": "ha-1018-a-23-1-o.pdf",
+      "type": "opgaven",
+      "url": "https://www.examenblad.nl/system/files/exam-document/2024-07/ha-1018-a-23-1-o.pdf",
+      "officialPageUrl": "https://www.examenblad.nl/2023/havo/vakken/exacte-vakken/biologie-havo",
+      "publisher": "Examenblad.nl",
+      "reviewed": true,
+      "evidence": "Officiële Examenblad-pagina Biologie havo 2023, CSE 1e tijdvak; de link Opgaven PDF verwijst naar dit originele examenbestand. Examenkop bevestigt HA-1018-a-23-1-o, havo 2023, biologie, tijdvak 1."
+    },
+    {
+      "examKey": "b39d2ee16167688dc068",
+      "filename": "HA-1018-a-22-3-o.pdf",
+      "type": "opgaven",
+      "url": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-o.pdf",
+      "officialPageUrl": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-o.pdf",
+      "publisher": "Examenblad.nl",
+      "reviewed": true,
+      "evidence": "Officieel Examenblad-PDF; de documentkop bevestigt Examen HAVO 2022, biologie, tijdvak 3 en bestandskenmerk HA-1018-a-22-3-o."
+    },
+    {
+      "examKey": "6ff10e6da5b33b42cac2",
+      "filename": "ha-1018-a-26-2-o.pdf",
+      "type": "opgaven",
+      "url": "https://www.examenblad.nl/system/files/exam-document/2026-06/ha-1018-a-26-2-o.pdf",
+      "officialPageUrl": "https://www.examenblad.nl/2026/havo/vakken/exacte-vakken/biologie-havo",
+      "publisher": "Examenblad.nl",
+      "reviewed": true,
+      "evidence": "Officiële Examenblad-pagina Biologie havo 2026, CSE 2e tijdvak; de link Opgaven PDF verwijst naar dit originele examenbestand. Examenkop bevestigt HA-1018-a-26-2-o, havo 2026, biologie, tijdvak 2."
+    },
+    {
+      "examKey": "dec33635fcfd2ac1562f",
+      "filename": "vw-1018-a-26-2-o.pdf",
+      "type": "opgaven",
+      "url": "https://www.examenblad.nl/system/files/exam-document/2026-06/vw-1018-a-26-2-o.pdf",
+      "officialPageUrl": "https://www.examenblad.nl/2026/vwo/vakken/exacte-vakken/biologie-vwo",
+      "publisher": "Examenblad.nl",
+      "reviewed": true,
+      "evidence": "Officiële Examenblad-pagina Biologie vwo 2026, CSE 2e tijdvak; de link Opgaven PDF verwijst naar dit originele examenbestand. Examenkop bevestigt VW-1018-a-26-2-o, vwo 2026, biologie, tijdvak 2."
+    }
+  ]
+}
