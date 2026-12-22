@@ -442,3 +442,6 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 
 
 - Correctie op de eerste legacycompatibiliteitspatch: de regressietests gebruiken het oudere veld `answerRange`. De compatibiliteitsparser behoudt dit veld nu exact, met expliciete validatie, en negeert nog steeds het onbewezen standaardbereik 1-1. Een CI-regressie bevestigt dat deze parser oude reviews accepteert zonder de nieuwe detectievlag te verzwakken. Publicatierevisie opgehoogd naar `2026-12-22.closed-answer-item-count-evidence-v3`.
+
+
+- Op de CI-regressietest bleek dat de expliciete docentoverride de machine-detectie moet overstemmen. De resolver volgt nu de vastgelegde prioriteit: handmatig gecontroleerde hoeveelheid eerst; anders een herkend PDF-/OCR-bereik; anders volledige officiële CV-antwoordeindregels. Een afwijkend ouder, expliciet gecontroleerd `answerRange` blijft wel een fout. Het onbewezen standaardbereik `1-1` blijft uitgesloten. Publicatierevisie opgehoogd naar `2026-12-22.closed-answer-item-count-evidence-v4`.

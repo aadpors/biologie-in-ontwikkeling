@@ -68,6 +68,16 @@ export function resolveClosedAnswerItemCount({
     if (last > 1) legacyRangeCount = last;
   }
 
+  // A teacher-reviewed count has highest priority over machine-derived ranges.
+  // An older explicitly reviewed answerRange remains contradictory evidence
+  // and must agree; the newer detector range is deliberately superseded.
+  if (overrideCount !== null) {
+    if (legacyRangeCount !== null && overrideCount !== legacyRangeCount) {
+      throw new Error(question + ": het gecontroleerde vraagbereik wijkt af van de bestaande onderdeeloverride.");
+    }
+    return overrideCount;
+  }
+
   // New 1.0 records store a detector provenance flag; older records may only
   // retain the source label. The default "standaard 1-1" is never trusted.
   const trustedRangeSource = numberRangeDetected === true ||
@@ -76,12 +86,12 @@ export function resolveClosedAnswerItemCount({
   if (trustedRangeSource) {
     const detectedRange = String(numberRange ?? "").trim().match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/u);
     if (!detectedRange) {
-      throw new Error(question + ": herkend nummerbereik is ongeldig (" + String(numberRange ?? "ontbreekt") + ").");
+      throw new Error(question + ": herkend nummerbereik is ongeldig (vraagbereik=" + String(numberRange ?? "ontbreekt") + ").");
     }
     const first = Number(detectedRange[1]);
     const last = Number(detectedRange[2]);
     if (first !== 1 || last < first || last > 99) {
-      throw new Error(question + ": herkend nummerbereik moet vanaf 1 lopen (" + numberRange + ").");
+      throw new Error(question + ": herkend nummerbereik moet vanaf 1 lopen (vraagbereik=" + numberRange + ").");
     }
     detectedRangeCount = last - first + 1;
   }
@@ -91,12 +101,7 @@ export function resolveClosedAnswerItemCount({
     throw new Error(question + ": het oudere gecontroleerde bereik wijkt af van het expliciet herkende nummerbereik.");
   }
   const rangeCount = detectedRangeCount ?? legacyRangeCount;
-
-  if (overrideCount !== null && rangeCount !== null && overrideCount !== rangeCount) {
-    throw new Error(question + ": het gecontroleerde vraagbereik wijkt af van de bestaande onderdeeloverride.");
-  }
-  const explicitCount = overrideCount ?? rangeCount;
-  if (explicitCount !== null) return explicitCount;
+  if (rangeCount !== null) return rangeCount;
 
   // A complete, sequential answer series in the official CV can independently
   // establish the number of items when older question-analysis evidence is absent.
