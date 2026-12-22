@@ -1141,3 +1141,11 @@ De vijf concrete rubriceringsrecords zijn overgenomen op de integratietak, met b
 - De brede codewijzigingen en de vijf rubriceringsrecords worden via een aparte integratie-PR aangeboden vanaf de actuele `main`. De gegenereerde AI-bundels en fingerprints worden pas opnieuw vastgesteld door de normale publicatievalidatie; oude fingerprints of approval-records worden niet hergebruikt.
 - Na succesvolle CI moeten de bronbundels opnieuw worden gegenereerd. Daarna is een verse menselijke bronreview nodig voor alle bundels die door de normalisatie of rubriceringswijzigingen een nieuwe fingerprint hebben gekregen. Alleen expliciet goedgekeurde bundels mogen uiteindelijk naar de evaluatie- of leerlingomgeving.
 
+
+
+### Integratie en vervolgstappen
+
+- De gecombineerde implementatie staat in pull request [#151](https://github.com/aadpors/biologie-in-ontwikkeling/pull/151), branch `fix/ai-source-review-integrated-20261222`, gebaseerd op `main`-commit `ceb0dd6526f960314e31ae37b8a5de9c7b34f73e`.
+- Bij het integreren is de recent aangepaste leerlingingang behouden: de link naar een gedeelde oefenset wijst rechtstreeks naar `gedeelde-oefenset.html`, niet naar de docentomgeving.
+- De oudere werk-PR's #140 en #142 zijn voorlopers van deze integratie en mogen niet afzonderlijk worden samengevoegd. PR #151 bevat de gekozen generieke code en de vijf concrete rubriceringsrecords op één actuele basis.
+- Openstaand: CI volledig groen krijgen; daarna de AI-bronbundels opnieuw genereren; fingerprints opnieuw vergelijken; de acht reviewbeslissingen op de nieuwe bundels opnieuw beoordelen; pas na expliciete menselijke goedkeuring kan een bundel naar de evaluatie- of leerlingomgeving.
