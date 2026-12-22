@@ -6,11 +6,11 @@ import path from "node:path";
 import { buildAiBundles, answerSnippetFilename, normalizeExamText } from "../scripts/build-ai-exam-bundles.mjs";
 
 test("normalizes private-use PDF font glyphs in AI source text", () => {
-  const extracted = "voorbeeld:\\n\\uF02D  eerste punt\\n\\uF02D tweede punt\\n22mm\\uF020 = 220 µm\\n2 \\uF0B4 3 \\uF0E0 6; \\uF044c; \\uF02B";
+  const extracted = "voorbeeld:\n\uF02D  eerste punt\n\uF02D tweede punt\n22mm\uF020 = 220 µm\n2 \uF0B4 3 \uF0E0 6; \uF044c; \uF02B";
   const normalized = normalizeExamText(extracted);
   assert.equal(normalized,
-    "voorbeeld:\\n• eerste punt\\n• tweede punt\\n22mm  = 220 µm\\n2 × 3 → 6; Δc; +");
-  assert.doesNotMatch(normalized, /[\\uE000-\\uF8FF]/,
+    "voorbeeld:\n• eerste punt\n• tweede punt\n22mm  = 220 µm\n2 × 3 → 6; Δc; +");
+  assert.doesNotMatch(normalized, /[\uE000-\uF8FF]/,
     "AI-brontekst mag geen onopgeloste private-use-glyphs bevatten.");
 });
 
@@ -51,7 +51,7 @@ test("question bundles include all matching context fragments, question and offi
       {id:"c2",order:2,questionNumbers:[4],imageUrl:url("exams/fixture/derived/contexts/context-2.png")},
       {id:"c3",order:3,questionNumbers:[1],imageUrl:url("exams/fixture/derived/contexts/context-other.png")}
     ]}],
-    questions:[{id:"havo-2026-t1-q04",examId:"havo-2026-t1",contextGroupId:"fixture-context",level:"havo",year:2026,period:1,number:4,interactionType:"open",answerKind:"open",maxPoints:1,options:[],classification:{theme:"Mens en milieu"},answerText:"Uit het antwoord moet blijken dat het bloed de slagaderwand uitrekt.",questionImages:[{url:url("exams/fixture/derived/opgaven_fragments/question-4.png")}]}]
+    questions:[{id:"havo-2026-t1-q04",examId:"havo-2026-t1",contextGroupId:"fixture-context",level:"havo",year:2026,period:1,number:4,interactionType:"open",answerKind:"open",maxPoints:1,options:[],classification:{theme:"Mens en milieu",rationale:"Pijlen \uF0E0 en tekens \uF044."},answerText:"Uit het antwoord moet blijken dat het bloed de slagaderwand uitrekt.\n\uF02D Een voorbeeld met \uF0B4 en \uF02B.",questionImages:[{url:url("exams/fixture/derived/opgaven_fragments/question-4.png")}]}]
   };
   const datasetPath=path.join(root,"dataset.json");
   const reviewPath=path.join(root,"review.json");
@@ -67,7 +67,10 @@ test("question bundles include all matching context fragments, question and offi
   const bundle=JSON.parse(fs.readFileSync(bundlePath,"utf8"));
   assert.deepEqual(bundle.images.map(image=>image.kind),["context","context","question","official_answer_model"]);
   assert.deepEqual(bundle.context.fragments.map(fragment=>fragment.id),["c1","c2"]);
-  assert.equal(bundle.officialAssessment.answerText,dataset.questions[0].answerText);
+  assert.equal(bundle.officialAssessment.answerText,normalizeExamText(dataset.questions[0].answerText));
+  assert.equal(bundle.question.classification.rationale,normalizeExamText(dataset.questions[0].classification.rationale));
+  assert.doesNotMatch(JSON.stringify(bundle), /[\\uE000-\\uF8FF]/,
+    "De samengestelde AI-bundel mag geen private-use-fontglyphs meer bevatten.");
   assert.equal(bundle.sources[0].url,null,"A chunked PDF must not expose a missing direct URL");
   assert.equal(bundle.sources[0].sha256,"a".repeat(64));
   assert.equal(bundle.sources[0].chunks.length,2);
