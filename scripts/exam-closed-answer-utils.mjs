@@ -25,6 +25,51 @@ function answerMatchesOption(answerText, optionText) {
   });
 }
 
+
+/**
+ * Resolve the number of items in a closed answer from the reviewed question
+ * analysis. Historical overrides remain a fallback for older records that do
+ * not contain an explicit range. If both sources exist, they must agree.
+ */
+export function resolveClosedAnswerItemCount({
+  questionId, answerRange, reviewedOverride = null
+}) {
+  if (!questionId) {
+    throw new Error("Gesloten vraag mist een geldig ID voor het onderdeelbereik.");
+  }
+
+  let rangeCount = null;
+  if (answerRange !== null && answerRange !== undefined && String(answerRange).trim()) {
+    const match = String(answerRange).trim().match(/^1\s*[-–—]\s*(\d{1,2})$/u);
+    if (!match) {
+      throw new Error(questionId + ": ongeldig gecontroleerd bereik van gesloten vraagonderdelen (" + answerRange + ").");
+    }
+    const last = Number(match[1]);
+    if (!Number.isInteger(last) || last < 1) {
+      throw new Error(questionId + ": ongeldig eindnummer in het bereik van gesloten vraagonderdelen.");
+    }
+    rangeCount = last;
+  }
+
+  let overrideCount = null;
+  if (reviewedOverride !== null && reviewedOverride !== undefined) {
+    overrideCount = Number(reviewedOverride);
+    if (!Number.isInteger(overrideCount) || overrideCount < 1) {
+      throw new Error(questionId + ": ongeldige handmatig gecontroleerde override voor het aantal gesloten onderdelen.");
+    }
+  }
+
+  if (rangeCount !== null && overrideCount !== null && rangeCount !== overrideCount) {
+    throw new Error(questionId + ": het gecontroleerde vraagbereik wijkt af van de bestaande onderdeeloverride.");
+  }
+
+  const resolved = rangeCount ?? overrideCount;
+  if (resolved === null) {
+    throw new Error(questionId + ": geen expliciet vraagbereik of gecontroleerde override voor het aantal gesloten onderdelen.");
+  }
+  return resolved;
+}
+
 function parseAnswerRows(answerText, itemCount) {
   const lines = String(answerText ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const numbered = [];

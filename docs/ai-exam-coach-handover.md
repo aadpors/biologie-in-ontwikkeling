@@ -774,3 +774,22 @@ De tests bevestigen dat:
 De PR blijft open en draft. Browserfeatureflag `enabled: false`, productie-Worker `AI_ENABLED: false`, geen deployment, geen Supabase-productiemigratie, geen wijziging aan `main` of leerlinggegevens en nul definitieve menselijke goedkeuringen van bronbundels.
 
 Deze handoverupdate is documentatie-only; er is geen functionele codewijziging na commit `97748fe`.
+
+
+### Publicatiebouwer — gesloten-vraagbereik uit bronanalyse gebruiken — 22 december 2026
+
+Actuele PR: [#115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115), branch \`feature/ai-exam-coach-20261221\`, uitgangscommit \`8659de83aa09e870cb83618c31fb34e780519d16\`.
+
+De laatste CI-run van 22 december bevestigt dat de dual-programme rubriceringstest in deze PR-run slaagt. De publicatie stopt daarna bij \`resolveClosedAnswerGrading\`: de builder geeft voor een gesloten vraag geen onderdeelnummer door.
+
+**Oorzaak.** De Examenverwerker slaat het gecontroleerde bereik al op in \`opgaven_analyse.evidence.questions[].closed_answer_number_range\` (bijvoorbeeld \`1-3\` of \`1-4\`). De datasetbouwer negeerde dit veld en keek uitsluitend naar \`closedAnswerItemCountOverrides\`. Daardoor ging geldige, door de docent gecontroleerde broninformatie verloren bij oudere dossiers, onder meer bij havo 2022 tijdvak 1.
+
+**Correctie in deze branch.**
+- Het aantal onderdelen wordt nu eerst afgeleid uit het expliciete, gecontroleerde bronbereik.
+- Bestaande handmatige overrides blijven als terugvaloptie beschikbaar wanneer een ouder dossier geen bereikveld bevat.
+- Wanneer beide bronnen aanwezig zijn, moeten de aantallen exact overeenkomen; een verschil stopt de build.
+- Ontbrekende of ongeldige aantallen blijven fail-closed. Er worden geen onderdelen of scores gegokt.
+- Regressietests dekken \`1-3\`, \`1–4\`, terugval naar een bestaande override en conflicterende/ongeldige waarden.
+- De test voor gesloten vragen gebruikt voortaan de 122 vragen uit de eerdere 21-examenset als ondergrens; nieuw gepubliceerde historische examens mogen het aantal verhogen. Iedere gesloten vraag blijft individueel op antwoordsleutel en scoreverdeling gecontroleerd.
+
+**Vrijgavepoort.** De actuele runs \`51039644503\` (Validate website) en \`51039644585\` (Publish reviewed exams) faalden uitsluitend nadat de bronrubriceringstest was uitgevoerd; de datasetbouw stopte op de ontbrekende onderdeelconfiguratie. Na deze correctie moeten de volledige builder, CV-snippets, AI-bronbundelbouw, browserproeven en alle CI-jobs opnieuw slagen. Pas daarna kan de kandidaatbundelset worden beoordeeld. De PR blijft draft; er wordt niet naar \`main\` gepubliceerd, er wordt niets gedeployed en productie-AI blijft uitgeschakeld.

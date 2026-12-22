@@ -11,7 +11,7 @@ import {
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
-import { resolveClosedAnswerGrading } from "./exam-closed-answer-utils.mjs";
+import { resolveClosedAnswerGrading, resolveClosedAnswerItemCount } from "./exam-closed-answer-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -530,15 +530,20 @@ for (const exam of sourceExams) {
       closedAnswerForm,
       override: interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)]
     });
+    const questionId = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
     const closedAnswerItemCount = interactionType === "gesloten"
-      ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null)
+      ? resolveClosedAnswerItemCount({
+          questionId,
+          answerRange: analysis.closed_answer_number_range,
+          reviewedOverride: closedAnswerItemCountOverrides[examKey]?.[number] ?? null
+        })
       : null;
     const maxPoints = resolveQuestionMaxPoints(analysis, answer, scoreOverride);
     const legacyBinaryKeyId = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-open-" + Number(number);
     const closedAnswerGrading = interactionType === "gesloten"
       ? resolveClosedAnswerGrading({
-          questionId: metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number),
+          questionId,
           answerText,
           answerForm: closedAnswerForm,
           itemCount: closedAnswerItemCount,
