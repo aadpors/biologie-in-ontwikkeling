@@ -24,7 +24,7 @@ The Worker uses a SQLite-backed Durable Object, which is the Durable Object stor
 
 ## Isolated real-model quality evaluation
 
-The ten cases in `ai-exam-bundles/model-evaluation-cases.json` are source-reviewed, but the live model has not yet been evaluated. The evaluation Worker is deliberately isolated from Supabase:
+The ten benchmark cases reference eight distinct candidate question bundles. In the current review list, all eight still have `reviewedBy: null` and `reviewedAt: null`; their preliminary AI observations are not source approvals. The live model has not yet been evaluated. The evaluation Worker is deliberately isolated from Supabase:
 
 - It uses a separate Worker name and the exact hostname `bioscope-ai-exam-coach-eval.<account>.workers.dev`.
 - Its only authentication is the private `BIOSCOPE_EVAL_RUNNER_SECRET` header.
@@ -35,9 +35,9 @@ The ten cases in `ai-exam-bundles/model-evaluation-cases.json` are source-review
 
 This separation means model testing does not require a disposable learner account, a Supabase access token, a service-role key, a database migration, or any production database changes. Model requests still consume the Cloudflare Workers AI free Neuron allocation. Keep the Cloudflare account on Workers Free and do not enable paid billing.
 
-### Prerequisite: publish the reviewed source bundles
+### Prerequisite: approve and publish the benchmark source bundles
 
-The evaluation Worker reads `ai-exam-bundles/manifest.json` and the question bundles from the public `main` branch. First, have PR #115 reviewed and merged, then confirm that the publication workflow has generated the eight source-reviewed bundles on `main`. This publication does **not** enable student-facing AI: the production Worker flag and browser flag remain disabled. Do not start the live-model benchmark before the manifest and all eight distinct approved source bundles used by the ten benchmark cases are available on `main`.
+The evaluation Worker reads `ai-exam-bundles/manifest.json` and the question bundles from the public `main` branch. PR #115 must first be reviewed and merged. The BioScope teacher must then independently inspect all eight distinct source bundles used by the ten benchmark cases and add the current source fingerprints, `reviewedBy` and `reviewedAt` to `reviewed-question-ids.json`. Preliminary AI observations are not approvals. The publication workflow must then show all eight as `available: true`, `approved: true`, `complete: true` and `reviewStatus: approved` on `main`. The benchmark runner independently validates the manifest and downloads and hashes all eight bundle files before it contacts the evaluation Worker; a missing, pending or stale bundle stops the run before any model request. This publication does **not** enable student-facing AI: the production Worker flag and browser flag remain disabled.
 
 ### Create the separate evaluation Worker
 
@@ -73,7 +73,7 @@ finally {
 }
 ```
 
-The runner repeats each case twice: ten cases, twenty model calls, with at least 10.5 seconds between requests. It uses synthetic prompts and sample answers only. It stops on a non-retryable limit or service error and saves partial results locally. The result file has status `awaiting_human_review`; it does not contain learner IDs, access tokens, conversation history or database records.
+Before contacting the evaluation Worker, the runner verifies every unique benchmark bundle against the public `main` manifest, downloads each bundle and validates its SHA-256 and approval metadata. Only then does it repeat each case twice: ten cases, twenty model calls, with at least 10.5 seconds between requests. It uses synthetic prompts and sample answers only. It stops on a non-retryable limit or service error and saves partial results locally. The result file has status `awaiting_human_review`; it does not contain learner IDs, access tokens, conversation history or database records.
 
 ### Create and score two independent reviews
 

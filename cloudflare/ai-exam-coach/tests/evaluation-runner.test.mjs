@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { readConfiguration, validateEvaluationHealth } from "../../../scripts/run-ai-model-evaluation.mjs";
+import { createHash } from "node:crypto";
+import { readConfiguration, validateEvaluationHealth, validatePublishedSourceBundles, validatePublishedSourceBundleBytes } from "../../../scripts/run-ai-model-evaluation.mjs";
 import { DEFAULT_LIMITS } from "../src/limits.mjs";
 
 const names = [
@@ -26,6 +27,95 @@ function withEnvironment(values, callback) {
     }
   }
 }
+
+
+const evaluationCases = JSON.parse(fs.readFileSync(
+  new URL("../../../ai-exam-bundles/model-evaluation-cases.json", import.meta.url),
+  "utf8"
+));
+
+function approvedSourceManifest(evaluation = evaluationCases) {
+  const questionIds = [...new Set(evaluation.cases.map(item => item.questionId))];
+  return {
+    schemaVersion: 1,
+    bundleVersion: "fixture-reviewed-v1",
+    questions: Object.fromEntries(questionIds.map(questionId => [questionId, {
+      available: true,
+      approved: true,
+      complete: true,
+      reviewStatus: "approved",
+      sourceFingerprint: "a".repeat(64),
+      bundlePath: "questions/" + questionId + "-0123456789abcdef.json",
+      bundleSha256: "b".repeat(64)
+    }]))
+  };
+}
+
+test("the model benchmark validates all eight unique source bundles before contacting the evaluation Worker", () => {
+  const result = validatePublishedSourceBundles(approvedSourceManifest(), evaluationCases);
+  assert.equal(result.bundleVersion, "fixture-reviewed-v1");
+  assert.equal(result.questionIds.length, 8);
+});
+
+test("the model benchmark blocks pending or incomplete source bundles before any model calls", () => {
+  const manifest = approvedSourceManifest();
+  manifest.questions["havo-2021-t1-q01"].available = false;
+  manifest.questions["havo-2021-t1-q01"].approved = false;
+  manifest.questions["havo-2021-t1-q01"].reviewStatus = "pending";
+  assert.throws(
+    () => validatePublishedSourceBundles(manifest, evaluationCases),
+    /1 van de 8 unieke bronbundels.*havo-2021-t1-q01.*geen modelaanroepen/i
+  );
+});
+
+test("the model benchmark rejects missing and unsafe bundle metadata", () => {
+  const missing = approvedSourceManifest();
+  delete missing.questions["vwo-2021-t1-q03"];
+  assert.throws(() => validatePublishedSourceBundles(missing, evaluationCases), /vwo-2021-t1-q03/);
+
+  const unsafePath = approvedSourceManifest();
+  unsafePath.questions["havo-2021-t1-q01"].bundlePath = "questions/../private.json";
+  assert.throws(() => validatePublishedSourceBundles(unsafePath, evaluationCases), /havo-2021-t1-q01/);
+
+  const badHash = approvedSourceManifest();
+  badHash.questions["havo-2021-t1-q01"].bundleSha256 = "not-a-sha";
+  assert.throws(() => validatePublishedSourceBundles(badHash, evaluationCases), /havo-2021-t1-q01/);
+
+  assert.throws(() => validatePublishedSourceBundles({schemaVersion:1,questions:{}}, evaluationCases), /manifesten of benchmarkcases/);
+});
+
+test("the model benchmark validates the exact bundle bytes and source fingerprint", () => {
+  const questionId = "havo-2021-t1-q01";
+  const manifest = approvedSourceManifest();
+  const entry = manifest.questions[questionId];
+  const bundle = {
+    schemaVersion: 1,
+    questionId,
+    bundleVersion: manifest.bundleVersion,
+    complete: true,
+    review: {status:"approved"},
+    sourceFingerprint: entry.sourceFingerprint
+  };
+  const bytes = Buffer.from(JSON.stringify(bundle), "utf8");
+  entry.bundleSha256 = createHash("sha256").update(bytes).digest("hex");
+
+  assert.deepEqual(
+    validatePublishedSourceBundleBytes(bytes, entry, questionId, manifest.bundleVersion),
+    bundle
+  );
+  assert.throws(
+    () => validatePublishedSourceBundleBytes(Buffer.from("{}"), entry, questionId, manifest.bundleVersion),
+    /SHA-256.*geen modelaanroepen/i
+  );
+
+  const mismatched = {...bundle, sourceFingerprint:"f".repeat(64)};
+  const mismatchedBytes = Buffer.from(JSON.stringify(mismatched), "utf8");
+  entry.bundleSha256 = createHash("sha256").update(mismatchedBytes).digest("hex");
+  assert.throws(
+    () => validatePublishedSourceBundleBytes(mismatchedBytes, entry, questionId, manifest.bundleVersion),
+    /goedgekeurde manifest.*geen modelaanroepen/i
+  );
+});
 
 const valid = {
   BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.bioscopeaccount.workers.dev",

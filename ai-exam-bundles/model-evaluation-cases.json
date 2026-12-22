@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "not_run_real_model_output",
   "modelCandidate": "@cf/google/gemma-4-26b-a4b-it",
-  "purpose": "Handmatige kwaliteitsbenchmark voor de eerste gecontroleerde AI-examenvragen. Deze cases testen brontrouw, didactische hulp en officiële correctievoorschriften; zij bevatten nog geen modeluitvoer.",
+  "purpose": "Gecontroleerde modelkwaliteitsbenchmark voor acht unieke kandidaat-examenvragen. De bronselecties en voorlopige AI-observaties zijn voorbereid, maar geen van de acht bronbundels is in de huidige reviewlijst definitief door BioScope goedgekeurd. Alle acht actuele bronfingerprints moeten eerst onafhankelijk worden gecontroleerd en goedgekeurd. Daarna testen de tien cases brontrouw, didactische hulp en officiële correctievoorschriften; zij bevatten nog geen modeluitvoer.",
   "evaluationProtocol": {
     "runEachCaseTwice": true,
     "reviewersRequired": 2,

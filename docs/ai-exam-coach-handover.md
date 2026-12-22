@@ -905,3 +905,18 @@ De Worker-bronbeschrijving geeft zowel de exacte volgorde van de feitelijk meege
 #### PDF-viewerlevensduur bij sluiten van het BioScope-tabblad
 
 Een chunked PDF wordt nu met \`popup.URL.createObjectURL(blob)\` in het aparte PDF-venster aangemaakt. Het afsluiten of herladen van het BioScope-tabblad trekt de Blob-URL daardoor niet voortijdig in zolang het PDF-venster openstaat. Wanneer het PDF-venster wordt gesloten, ruimt de actieve BioScope-pagina de URL op; als die pagina al gesloten is, wordt de URL met het opruimen van de PDF-viewercontext vrijgegeven.
+
+
+### Benchmark-preflight: alle bronbundels vooraf goedkeuren en verifiëren — 22 december 2026
+
+De runner voor de geïsoleerde modelbenchmark had al een strikte endpointpin, minimaal 32 bytes runnersleutel, een expliciete veiligheidsbevestiging, exact twee herhalingen en een minimuminterval. Eén ontbrekende vrijgavecontrole is nu toegevoegd.
+
+Voordat de runner zelfs de `/health`-endpoint van de evaluatie-Worker benadert, haalt hij het openbare `main/ai-exam-bundles/manifest.json` op en controleert hij alle acht unieke bronbundels die de tien benchmarkcases gebruiken:
+- ieder manifestrecord moet `available`, `approved`, `complete` en `reviewStatus: approved` hebben;
+- de bundelroute, source fingerprint en SHA-256 moeten geldig zijn;
+- de daadwerkelijke acht JSON-bundels worden vooraf opgehaald en gehasht;
+- hun vraag-ID, bundelversie, `complete`-status, goedkeuringsstatus en fingerprint moeten exact met het manifest overeenkomen.
+
+Een ontbrekende, pending, verouderde, onbereikbare of gewijzigde bundel stopt de preflight vóór de eerste modelaanroep. De runner verstuurt vóór die controle geen evaluatiesleutel naar de Worker. Regressietests controleren de volledige acht-bronnenpoort, pending/missing metadata, onveilige paden, foute SHA-256 en mismatch tussen bundel en manifest.
+
+De huidige reviewlijst heeft acht bijgewerkte fingerprints en nog steeds nul docentgoedkeuringen. De voorlopige AI-observaties zijn expliciet hernoemd tot voorlopige reviewnotities; ze tellen niet als review. De benchmark blijft dus geblokkeerd totdat de docent alle acht bundels zelfstandig heeft gecontroleerd en de actuele fingerprints plus eigen reviewvelden heeft vastgelegd.

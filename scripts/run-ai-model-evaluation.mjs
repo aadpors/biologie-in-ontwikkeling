@@ -1,13 +1,161 @@
 import fs from "node:fs";
 import path from "node:path";
 import { tmpdir } from "node:os";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 
 const REQUIRED_CONFIRMATION = "RUN_ISOLATED_MODEL_EVALUATION";
 const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
 const MINIMUM_SAFE_SPACING_MS = 10_000;
 const MINIMUM_EVALUATION_RUNNER_SECRET_BYTES = 32;
+
+const SOURCE_BUNDLE_MANIFEST_URL =
+  "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/ai-exam-bundles/manifest.json";
+const MAX_SOURCE_BUNDLE_BYTES = 1_000_000;
+
+/**
+ * Validate the entire source set before contacting the evaluation Worker.
+ * This is deliberately separate from model execution: a pending, stale or
+ * missing benchmark bundle blocks the run before the first model request.
+ */
+export function validatePublishedSourceBundles(manifest, evaluation) {
+  if (
+    !manifest ||
+    manifest.schemaVersion !== 1 ||
+    typeof manifest.bundleVersion !== "string" ||
+    !manifest.bundleVersion ||
+    !manifest.questions ||
+    typeof manifest.questions !== "object" ||
+    Array.isArray(manifest.questions) ||
+    !evaluation ||
+    !Array.isArray(evaluation.cases) ||
+    evaluation.cases.length !== 10
+  ) {
+    throw new Error("De gepubliceerde AI-bronmanifesten of benchmarkcases hebben geen geldige indeling. Er is geen modelverbruik gestart.");
+  }
+
+  const questionIds = [...new Set(evaluation.cases.map(item => item?.questionId).filter(Boolean))];
+  if (!questionIds.length || evaluation.cases.some(item => typeof item?.questionId !== "string" || !item.questionId.trim())) {
+    throw new Error("De benchmark verwijst niet uitsluitend naar geldige examenvraag-IDs. Er is geen modelverbruik gestart.");
+  }
+
+  const notApproved = [];
+  for (const questionId of questionIds) {
+    const entry = manifest.questions[questionId];
+    const bundlePath = entry?.bundlePath;
+    const validBundlePath =
+      typeof bundlePath === "string" &&
+      /^questions\/[a-z0-9][a-z0-9._-]*\.json$/i.test(bundlePath);
+    const validFingerprint = /^[a-f0-9]{64}$/i.test(entry?.sourceFingerprint || "");
+    const validBundleHash = /^[a-f0-9]{64}$/i.test(entry?.bundleSha256 || "");
+    if (
+      !entry ||
+      entry.available !== true ||
+      entry.approved !== true ||
+      entry.complete !== true ||
+      entry.reviewStatus !== "approved" ||
+      !validBundlePath ||
+      !validFingerprint ||
+      !validBundleHash
+    ) {
+      notApproved.push(questionId);
+    }
+  }
+
+  if (notApproved.length) {
+    throw new Error(
+      "De modelbenchmark is geblokkeerd: " + notApproved.length + " van de " + questionIds.length +
+      " unieke bronbundels zijn nog niet volledig en handmatig goedgekeurd op main (" +
+      notApproved.join(", ") + "). Er zijn geen modelaanroepen gestart."
+    );
+  }
+
+  return { bundleVersion: manifest.bundleVersion, questionIds };
+}
+
+export function validatePublishedSourceBundleBytes(bytes, entry, questionId, bundleVersion) {
+  const content = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
+  if (!content.length || content.length > MAX_SOURCE_BUNDLE_BYTES) {
+    throw new Error(questionId + ": de goedgekeurde bronbundel is leeg of te groot. Er zijn geen modelaanroepen gestart.");
+  }
+  const digest = createHash("sha256").update(content).digest("hex");
+  if (digest !== String(entry?.bundleSha256 || "").toLowerCase()) {
+    throw new Error(questionId + ": de SHA-256 van de gepubliceerde bronbundel wijkt af. Er zijn geen modelaanroepen gestart.");
+  }
+
+  let bundle;
+  try {
+    bundle = JSON.parse(content.toString("utf8"));
+  } catch {
+    throw new Error(questionId + ": de gepubliceerde bronbundel bevat geen geldige JSON. Er zijn geen modelaanroepen gestart.");
+  }
+  if (
+    bundle.schemaVersion !== 1 ||
+    bundle.questionId !== questionId ||
+    bundle.bundleVersion !== bundleVersion ||
+    bundle.complete !== true ||
+    bundle.review?.status !== "approved" ||
+    bundle.sourceFingerprint !== entry.sourceFingerprint
+  ) {
+    throw new Error(questionId + ": de gepubliceerde bronbundel wijkt af van het goedgekeurde manifest. Er zijn geen modelaanroepen gestart.");
+  }
+  return bundle;
+}
+
+async function loadPublishedSourceBundleManifest() {
+  let response;
+  try {
+    response = await fetch(SOURCE_BUNDLE_MANIFEST_URL, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(20_000)
+    });
+  } catch {
+    throw new Error("Het gepubliceerde AI-bronmanifest kon niet veilig worden opgehaald. Er zijn geen modelaanroepen gestart.");
+  }
+  if (!response.ok) {
+    throw new Error(
+      "Het gepubliceerde AI-bronmanifest is niet beschikbaar (HTTP " + response.status +
+      "). Er zijn geen modelaanroepen gestart."
+    );
+  }
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (!bytes.length || bytes.length > MAX_SOURCE_BUNDLE_BYTES) {
+    throw new Error("Het gepubliceerde AI-bronmanifest is leeg of overschrijdt de veilige leesgrens. Er zijn geen modelaanroepen gestart.");
+  }
+  try {
+    return JSON.parse(bytes.toString("utf8"));
+  } catch {
+    throw new Error("Het gepubliceerde AI-bronmanifest bevat geen geldige JSON. Er zijn geen modelaanroepen gestart.");
+  }
+}
+
+async function verifyPublishedSourceBundles(evaluation) {
+  const manifest = await loadPublishedSourceBundleManifest();
+  const readiness = validatePublishedSourceBundles(manifest, evaluation);
+  // Fetch and hash all eight bundles now, rather than discovering a broken or
+  // stale later case halfway through a paid-capable model run.
+  for (const questionId of readiness.questionIds) {
+    const entry = manifest.questions[questionId];
+    const url = "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/ai-exam-bundles/" +
+      entry.bundlePath;
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(20_000)
+      });
+    } catch {
+      throw new Error(questionId + ": de goedgekeurde bronbundel kon niet worden opgehaald. Er zijn geen modelaanroepen gestart.");
+    }
+    if (!response.ok) {
+      throw new Error(questionId + ": de goedgekeurde bronbundel is niet beschikbaar (HTTP " +
+        response.status + "). Er zijn geen modelaanroepen gestart.");
+    }
+    const bytes = Buffer.from(await response.arrayBuffer());
+    validatePublishedSourceBundleBytes(bytes, entry, questionId, readiness.bundleVersion);
+  }
+  return readiness;
+}
 
 export function validateEvaluationHealth(health, expectedModel) {
   if (!health || health.enabled !== true || health.evaluationOnly !== true) {
@@ -100,6 +248,14 @@ async function main() {
   if (evaluation.status !== "not_run_real_model_output") {
     throw new Error("De benchmarkstatus is gewijzigd; controleer de reviewprocedure voordat deze wordt uitgevoerd.");
   }
+
+  // Verify the whole benchmark source set, including each bundle's bytes and
+  // SHA-256, before contacting the evaluation Worker or sending any secret.
+  const sourceReadiness = await verifyPublishedSourceBundles(evaluation);
+  console.log(
+    "Broncontrole geslaagd: " + sourceReadiness.questionIds.length +
+    " unieke handmatig goedgekeurde vraagbundels in dataset " + sourceReadiness.bundleVersion + "."
+  );
 
   const healthResponse = await fetch(config.endpoint + "/health", {
     method: "GET",
