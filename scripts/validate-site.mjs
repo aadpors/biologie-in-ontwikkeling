@@ -530,7 +530,7 @@ assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.i
 assert.ok(!/<iframe\b/i.test(bioscopeHome + html), 'Startpagina en docentbibliotheek mogen niet met iframes worden ingebed');
 assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpagina mag geen iframe-hoogtekoppeling bevatten');
 assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
-const examQuestionsTab = '<a class="tab tab-link" href="./toetsen.html" data-tip="Stel oefensets samen met vragen uit de centrale examens en deel ze met leerlingen.">Examenvragen samenstellen</a>';
+const examQuestionsTab = '<a class="tab tab-link" href="./toetsen.html?docent=1" data-tip="Stel oefensets samen met vragen uit de centrale examens en deel ze met leerlingen.">Examenvragen samenstellen</a>';
 const teacherTabsStart = html.indexOf('<nav class="tabs" aria-label="Onderdelen van de docentomgeving">');
 const teacherTabsEnd = html.indexOf('</nav>', teacherTabsStart);
 const examQuestionsTabPosition = html.indexOf(examQuestionsTab, teacherTabsStart);
