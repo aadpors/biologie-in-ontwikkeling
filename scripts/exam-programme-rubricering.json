@@ -256,6 +256,15 @@
       "period": 2,
       "question_count": 42,
       "review_status": "ai_reviewed"
+    },
+    {
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "exam_id": "havo-2021-t3",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_count": 43,
+      "review_status": "ai_reviewed"
     }
   ],
   "questions": [
@@ -48009,6 +48018,1833 @@
         "question_analysis": {
           "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
           "question_number": 42,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q01",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 1,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De vraag plaatst de vis in een voedselketen en laat het trofische niveau bepalen vanuit zijn voedselbron. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag plaatst de vis in een voedselketen en laat het trofische niveau bepalen vanuit zijn voedselbron. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-01-76f65e370e67.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q02",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 2,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A1",
+        "endterm_label": "A1 · Informatievaardigheden",
+        "concept_code": "Informatievaardigheden",
+        "rationale": "De leerling interpreteert tolerantiecurven en vergelijkt overlevingskansen van populaties bij verschillende watertemperaturen. Dit valt binnen A1 · Informatievaardigheden; het bijbehorende concept is Informatievaardigheden."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De leerling interpreteert tolerantiecurven en vergelijkt overlevingskansen van populaties bij verschillende watertemperaturen. Dit sluit aan bij ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-02-815c320524d1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q03",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 3,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.4 Soortvorming",
+        "rationale": "De leerling past het biologische soortbegrip toe en herkent reproductieve isolatie als criterium voor soortvorming. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.4 Soortvorming."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET7",
+        "endterm_label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De leerling past het biologische soortbegrip toe en herkent reproductieve isolatie als criterium voor soortvorming. Dit sluit aan bij ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-03-a80384af3be1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q04",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 4,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "De leerling verbindt variatie, isolatie en natuurlijke selectie aan evolutionaire verandering en soortvorming. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De leerling verbindt variatie, isolatie en natuurlijke selectie aan evolutionaire verandering en soortvorming. Dit sluit aan bij ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-04-276980efda82.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q05",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 5,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De leerling herkent een immuunreactie op pollen als een reactie van het afweersysteem. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De leerling herkent een immuunreactie op pollen als een reactie van het afweersysteem. Dit sluit aan bij ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-05-7d10c3fadf62.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q06",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 6,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De vraag koppelt een allergeen uit voedsel aan de specifieke afweerreactie van het lichaam. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag koppelt een allergeen uit voedsel aan de specifieke afweerreactie van het lichaam. Dit sluit aan bij ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-06-f20a44df68b7.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q07",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 7,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "De leerling verklaart hoe kruising en selectie worden gebruikt om een gewenste erfelijke eigenschap in een plantenras te verkrijgen. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De leerling verklaart hoe kruising en selectie worden gebruikt om een gewenste erfelijke eigenschap in een plantenras te verkrijgen. Dit sluit aan bij ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-07-8770a613ef18.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q08",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 8,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De leerling verklaart de verwantschap tussen primaire en secundaire allergenen en de kruisreactie van het afweersysteem. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De leerling verklaart de verwantschap tussen primaire en secundaire allergenen en de kruisreactie van het afweersysteem. Dit sluit aan bij ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-08-2189eb02c495.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q09",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 9,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De leerling verbindt zuurstoftoevoer aan aerobe dissimilatie en ATP-productie in wortelcellen. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling verbindt zuurstoftoevoer aan aerobe dissimilatie en ATP-productie in wortelcellen. Dit sluit aan bij ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-09-225a64eb77e3.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q10",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 10,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.2 Transport",
+        "rationale": "De vraag onderscheidt actief en passief transport van stoffen door celmembranen. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.2 Transport."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag onderscheidt actief en passief transport van stoffen door celmembranen. Dit sluit aan bij ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-10-b4f59acb6ec2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q11",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 11,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "De leerling verklaart hoe reducenten organische stoffen uit mest en compost omzetten in mineralen die planten opnemen. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De leerling verklaart hoe reducenten organische stoffen uit mest en compost omzetten in mineralen die planten opnemen. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-11-97662f8b6a4f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q12",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 12,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De vraag toetst de wederzijdse voordelen van de symbiose tussen klaver en stikstofbindende bacteriën. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst de wederzijdse voordelen van de symbiose tussen klaver en stikstofbindende bacteriën. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-12-348ecd54619e.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q13",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 13,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "De leerling verklaart hoe stikstof uit een ecosysteem verdwijnt wanneer druiven worden geoogst. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De leerling verklaart hoe stikstof uit een ecosysteem verdwijnt wanneer druiven worden geoogst. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-13-8132ce3b7c8e.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q14",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 14,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De leerling verbindt beschadiging van druiven aan infectie en voedselbeschikbaarheid voor schimmels. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De leerling verbindt beschadiging van druiven aan infectie en voedselbeschikbaarheid voor schimmels. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-14-364bb3b101e8.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q15",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 15,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De leerling koppelt alcoholische gisting en CO2-vorming aan dissimilatie door gistcellen. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling koppelt alcoholische gisting en CO2-vorming aan dissimilatie door gistcellen. Dit sluit aan bij ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-15-983fb58d996d.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q16",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 16,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A16",
+        "endterm_label": "A16 · Kennisontwikkeling en -toepassing",
+        "concept_code": "Kennisontwikkeling en -toepassing",
+        "rationale": "De vraag vraagt om relevante abiotische omstandigheden voor een voedselproductieproces te herkennen. Dit valt binnen A16 · Kennisontwikkeling en -toepassing; het bijbehorende concept is Kennisontwikkeling en -toepassing."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET29",
+        "endterm_label": "ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken)",
+        "subdomain_code": "D1",
+        "subdomain": "Vraagstukken",
+        "rationale": "De vraag vraagt om relevante abiotische omstandigheden voor een voedselproductieproces te herkennen. Dit sluit aan bij ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-16-f15666e1ddb2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q17",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 17,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "De leerling verklaart hoe een verandering in voorurine leidt tot een verandering in urineproductie en waterresorptie. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.5 Uitscheiding."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling verklaart hoe een verandering in voorurine leidt tot een verandering in urineproductie en waterresorptie. Dit sluit aan bij ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-17-e31b9869a51f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-07.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q18",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 18,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "De vraag laat onderdelen van een nefron en de route van stoffen tijdens urinevorming herkennen. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.5 Uitscheiding."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag laat onderdelen van een nefron en de route van stoffen tijdens urinevorming herkennen. Dit sluit aan bij ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-18-d7b2a8c21b19.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-08.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q19",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 19,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De leerling verklaart hoe T-lymfocyten bij een auto-immuunreactie insulineproducerende cellen aantasten. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De leerling verklaart hoe T-lymfocyten bij een auto-immuunreactie insulineproducerende cellen aantasten. Dit sluit aan bij ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-19-2289f0ea9960.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q20",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 20,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "De leerling benoemt een eigenschap van stamcellen die differentiatie tot gespecialiseerde cellen mogelijk maakt. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.2 Celdifferentiatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling benoemt een eigenschap van stamcellen die differentiatie tot gespecialiseerde cellen mogelijk maakt. Dit sluit aan bij ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-20-07bbb0ba7679.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q21",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 21,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "De leerling verklaart hoe de lever op insuline reageert en de bloedglucoseconcentratie helpt reguleren. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De leerling verklaart hoe de lever op insuline reageert en de bloedglucoseconcentratie helpt reguleren. Dit sluit aan bij ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-21-3990219ae9ae.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q22",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 22,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "De vraag toetst hoe insulinebehoefte samenhangt met bloedglucose na een maaltijd. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst hoe insulinebehoefte samenhangt met bloedglucose na een maaltijd. Dit sluit aan bij ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-22-26c2e9e378e2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q23",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 23,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De leerling herkent de wederzijds voordelige relatie tussen koraalpoliepen en zoöxanthellen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De leerling herkent de wederzijds voordelige relatie tussen koraalpoliepen en zoöxanthellen. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-23-cda150ef795a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q24",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 24,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De vraag toetst de uitwisseling van stoffen tussen koraalpoliepen en hun symbiotische algen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst de uitwisseling van stoffen tussen koraalpoliepen en hun symbiotische algen. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-24-c00db223a5ae.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q25",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 25,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "De leerling verbindt processen in een koraalrif aan de opname en afgifte van koolstofdioxide. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De leerling verbindt processen in een koraalrif aan de opname en afgifte van koolstofdioxide. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-25-4961d1bdbcc8.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q26",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 26,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag verklaart hoe variatie in symbiotische algen het voortbestaan van koralen bij temperatuurverandering kan ondersteunen. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.3 Dynamiek en evenwicht."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET6",
+        "endterm_label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag verklaart hoe variatie in symbiotische algen het voortbestaan van koralen bij temperatuurverandering kan ondersteunen. Dit sluit aan bij ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-26-64cc1225015b.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q27",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 27,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De leerling volgt de bloedstroom door kransslagaders en bypasses en koppelt dat aan de functie van bloedvaten. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling volgt de bloedstroom door kransslagaders en bypasses en koppelt dat aan de functie van bloedvaten. Dit sluit aan bij ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-27-40a216020bd6.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q28",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 28,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De leerling verklaart waarom lichaamseigen weefsel minder snel een afweer- of afstotingsreactie oproept. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De leerling verklaart waarom lichaamseigen weefsel minder snel een afweer- of afstotingsreactie oproept. Dit sluit aan bij ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-28-2f3c0d16f2f1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q29",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 29,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De vraag vergelijkt de eigenschappen en functie van slagaders en aders in de bloedsomloop. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag vergelijkt de eigenschappen en functie van slagaders en aders in de bloedsomloop. Dit sluit aan bij ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-29-03cf212086a7.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q30",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 30,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De leerling koppelt de ligging en bouw van het hart aan de bereikbaarheid bij een operatie. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De leerling koppelt de ligging en bouw van het hart aan de bereikbaarheid bij een operatie. Dit sluit aan bij ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-30-6da380231e8c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q31",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 31,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "De leerling herkent de zenuwcellen en hersengebieden die betrokken zijn bij de eerste symptomen van Alzheimer. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De leerling herkent de zenuwcellen en hersengebieden die betrokken zijn bij de eerste symptomen van Alzheimer. Dit sluit aan bij ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-31-0e0e950f44b0.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q32",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 32,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De leerling interpreteert de overerving van een allel dat samenhangt met de ziekte van Alzheimer. Dit valt binnen M7 · Erfelijke eigenschap; het bijbehorende concept is M7.1 Erfelijke eigenschap."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De leerling interpreteert de overerving van een allel dat samenhangt met de ziekte van Alzheimer. Dit sluit aan bij ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-32-72b01c36aaa4.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q33",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 33,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.2 Mutatie",
+        "rationale": "De vraag koppelt een DNA-puntmutatie aan een verandering in het mRNA. Dit valt binnen M8 · Selectie; het bijbehorende concept is M8.2 Mutatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag koppelt een DNA-puntmutatie aan een verandering in het mRNA. Dit sluit aan bij ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-33-578e15bff9d1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q34",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 34,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De leerling beoordeelt onderzoeksgegevens over geneeswerking, bloeddruk en cholesterol om een stopbesluit te verklaren. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De leerling beoordeelt onderzoeksgegevens over geneeswerking, bloeddruk en cholesterol om een stopbesluit te verklaren. Dit sluit aan bij ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-34-61808a7a0c09.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q35",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 35,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "De leerling herkent cellulase als enzym dat cellulose afbreekt tijdens de vertering. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling herkent cellulase als enzym dat cellulose afbreekt tijdens de vertering. Dit sluit aan bij ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-35-997f419d3393.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q36",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 36,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "De leerling gebruikt celkenmerken om bacteriën te onderscheiden van dierlijke en plantaardige cellen. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.2 Celdifferentiatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De leerling gebruikt celkenmerken om bacteriën te onderscheiden van dierlijke en plantaardige cellen. Dit sluit aan bij ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-36-50e10bb76cae.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q37",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 37,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "De vraag verbindt methaanverbranding aan de koolstofkringloop en het broeikaseffect. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag verbindt methaanverbranding aan de koolstofkringloop en het broeikaseffect. Dit sluit aan bij ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-37-e02601207db7.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q38",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 38,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.2 Duurzame ontwikkeling",
+        "rationale": "De leerling koppelt een hogere voerefficiëntie aan minder landgebruik en een lagere milieubelasting. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.2 Duurzame ontwikkeling."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET29",
+        "endterm_label": "ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken)",
+        "subdomain_code": "D1",
+        "subdomain": "Vraagstukken",
+        "rationale": "De leerling koppelt een hogere voerefficiëntie aan minder landgebruik en een lagere milieubelasting. Dit sluit aan bij ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-38-e30fc6bff278.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q39",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 39,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De vraag verklaart hoe UV-straling het oog en de zintuigcellen kan beschadigen. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag verklaart hoe UV-straling het oog en de zintuigcellen kan beschadigen. Dit sluit aan bij ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-39-aba40eaa381f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q40",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 40,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De leerling onderscheidt genotype en fenotype en verklaart waarom eenzelfde genotype niet altijd dezelfde zichtbare eigenschap oplevert. Dit valt binnen M7 · Erfelijke eigenschap; het bijbehorende concept is M7.1 Erfelijke eigenschap."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De leerling onderscheidt genotype en fenotype en verklaart waarom eenzelfde genotype niet altijd dezelfde zichtbare eigenschap oplevert. Dit sluit aan bij ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-40-4b914744e7af.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 40,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 40,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q41",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 41,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De leerling gebruikt een UV-index en een rekentabel om een veilige blootstellingsduur te berekenen. Dit valt binnen A8 · Natuurwetenschappelijk instrumentarium; het bijbehorende concept is Natuurwetenschappelijk instrumentarium."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET40",
+        "endterm_label": "ET40 · De leerling past wiskunde toe. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De leerling gebruikt een UV-index en een rekentabel om een veilige blootstellingsduur te berekenen. Dit sluit aan bij ET40 · De leerling past wiskunde toe. (E2 · Werkwijzen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-41-0591e130978c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 41,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 41,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q42",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 42,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag toetst hoe het lichaam bij warmte de temperatuur reguleert door veranderingen in huiddoorbloeding en zweten. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.1 Homeostase."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET26",
+        "endterm_label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst hoe het lichaam bij warmte de temperatuur reguleert door veranderingen in huiddoorbloeding en zweten. Dit sluit aan bij ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-42-53bb646e78bd.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 42,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 42,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t3-q43",
+      "exam_key": "dd8c5bd626a4cf5f14e7",
+      "level": "havo",
+      "year": 2021,
+      "period": 3,
+      "question_number": 43,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "De leerling interpreteert een regelschema van ADH en osmoregulatie en verklaart het effect van alcohol. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De leerling interpreteert een regelschema van ADH en osmoregulatie en verklaart het effect van alcohol. Dit sluit aan bij ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen) binnen het SLO-conceptprogramma."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-43-9ad645c3da22.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 43,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 43,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
       },
