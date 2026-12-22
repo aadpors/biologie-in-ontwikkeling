@@ -128,6 +128,14 @@ async function installMock(page) {
     await installMock(teacher);
     await teacher.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
     await teacher.locator("#teacher-view").waitFor({ state: "visible" });
+    assert.equal(await teacher.locator("#tab-my-sets").getAttribute("aria-selected"), "true", "Mijn oefensets moet het standaardtabblad zijn");
+    assert.equal(await teacher.locator("#my-sets-panel").isVisible(), true, "Mijn oefensets moet direct zichtbaar zijn na docentlogin");
+    assert.equal(await teacher.locator("#new-set-panel").isVisible(), false, "Nieuwe oefenset moet bij binnenkomst verborgen zijn");
+    await teacher.locator("#my-sets .my-sets-empty").waitFor({ state: "visible" });
+    assert.match(await teacher.locator("#my-sets").innerText(), /Je hebt nog geen oefensets opgeslagen/);
+    await teacher.locator("#my-sets .my-sets-empty button").click();
+    assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "De lege lijst moet direct naar Nieuwe oefenset kunnen navigeren");
+    assert.equal(await teacher.locator("#tab-new-set").getAttribute("aria-selected"), "true", "Nieuw tabblad moet als geselecteerd worden gemarkeerd");
     const openFilter = async filter => {
       if (!(await filter.locator("details").evaluate(details => details.open))) await filter.locator("summary").click();
     };
@@ -297,6 +305,9 @@ async function installMock(page) {
     assert.equal(mobileTeacher.builderColumns, 1, "Op mobiel moet de Oefenset-bediening onder elkaar staan");
     assert.equal(mobileTeacher.layoutColumns, 1, "Op mobiel moeten vraagbank en contextleesvenster onder elkaar staan");
     assert.ok(mobileTeacher.document <= mobileTeacher.viewport, "Mobiele docentlayout mag geen horizontale overflow hebben");
+    await teacher.locator("#tab-my-sets").click();
+    assert.equal(await teacher.locator("#my-sets-panel").isVisible(), true, "Mijn oefensets moet ook op mobiel toegankelijk zijn");
+    await teacher.locator("#tab-new-set").click();
     await teacher.locator("#filter-theme summary").click();
     const mobileFilterMenu = await teacher.locator("#filter-theme .multi-filter-menu").boundingBox();
     assert.ok(mobileFilterMenu && mobileFilterMenu.x >= 0 && mobileFilterMenu.x + mobileFilterMenu.width <= mobileTeacher.viewport, "Mobiele filterdropdown moet binnen het scherm blijven");
@@ -310,18 +321,52 @@ async function installMock(page) {
     await teacher.locator("#set-title").fill("Oefenen: testconcept");
     await teacher.locator("#set-instructions").fill("Oefen en bekijk na iedere vraag de feedback.");
     await teacher.locator("#save-draft").click();
-    await teacher.getByText("Concept opgeslagen.").waitFor();
+    await teacher.locator("#my-sets-status").getByText("Concept opgeslagen.").waitFor();
+    assert.equal(await teacher.locator("#my-sets-panel").isVisible(), true, "Na concept opslaan moet Mijn oefensets worden getoond");
+    assert.equal(await teacher.locator("#tab-my-sets").getAttribute("aria-selected"), "true", "Opslaan moet terugkeren naar Mijn oefensets");
+    const savedRow = teacher.locator("#my-sets .practice-set-row").first();
+    assert.equal(await savedRow.locator(".practice-set-title").innerText(), "Oefenen: testconcept", "De opgeslagen oefenset moet direct in Mijn oefensets verschijnen");
+    assert.equal(await savedRow.locator(".practice-set-status").innerText(), "Concept", "De lijst moet de status van de oefenset tonen");
+    assert.equal(await savedRow.locator(".practice-set-count").innerText(), "1 vragen", "De lijst moet het aantal vragen tonen");
+    assert.equal(await savedRow.locator(".practice-set-actions button").innerText(), "Concept bewerken", "De lijst moet de conceptbewerking aanbieden");
+    const savedRowLayout = await savedRow.evaluate(el => {
+      const selectors = [".practice-set-title", ".practice-set-status", ".practice-set-count", ".practice-set-actions"];
+      return {
+        columns: getComputedStyle(el).gridTemplateColumns.split(" ").length,
+        boxes: selectors.map(selector => { const r = el.querySelector(selector).getBoundingClientRect(); return {left:r.left,right:r.right}; })
+      };
+    });
+    assert.equal(savedRowLayout.columns, 4, "De desktoplijst moet vier kolommen naast elkaar gebruiken");
+    assert.ok(savedRowLayout.boxes.every((box,index,boxes) => index===0 || box.left > boxes[index-1].left), "Naam, status, aantal vragen en bewerkknop moeten in die volgorde naast elkaar staan");
+    await teacher.setViewportSize({ width: 390, height: 844 });
+    await teacher.locator("#tab-my-sets").click();
+    const mobileSetRow = teacher.locator("#my-sets .practice-set-row").first();
+    assert.equal(await mobileSetRow.isVisible(), true, "De opgeslagen oefenset moet ook op mobiel zichtbaar zijn");
+    const mobileRowLayout = await mobileSetRow.evaluate(el => {
+      const title=el.querySelector(".practice-set-title").getBoundingClientRect();
+      const actions=el.querySelector(".practice-set-actions").getBoundingClientRect();
+      const state=el.querySelector(".practice-set-status").getBoundingClientRect();
+      const count=el.querySelector(".practice-set-count").getBoundingClientRect();
+      return { title, actions, state, count };
+    });
+    assert.ok(mobileRowLayout.title.x < mobileRowLayout.actions.x, "Mobiele lijst moet de bewerkknop naast de naam houden");
+    assert.ok(mobileRowLayout.state.x < mobileRowLayout.count.x, "Mobiele lijst moet status en aantal vragen naast elkaar houden");
+    await teacher.setViewportSize({ width: 1440, height: 1000 });
     const storedFeedback = await teacher.evaluate(() => window.__practiceCreateArgs.p_items[0].feedback);
     assert.deepEqual(storedFeedback, { correctAnswerLetter: null, answerText: "" }, "Ongecontroleerde meerkeuze-antwoorden mogen niet als feedback worden gedeeld");
     await teacher.locator("#my-sets").getByRole("button", { name: "Concept bewerken" }).click();
+    await teacher.locator("#new-set-panel").waitFor({ state: "visible" });
+    assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "Concept bewerken moet automatisch het tabblad Nieuwe oefenset openen");
+    assert.equal(await teacher.locator("#tab-new-set").getAttribute("aria-selected"), "true", "Na Concept bewerken moet Nieuwe oefenset actief zijn");
     await teacher.locator("#set-title").fill("Oefenset bijgewerkt");
     await teacher.locator("#save-draft").click();
-    await teacher.getByText("Concept opgeslagen.").waitFor();
+    await teacher.locator("#my-sets-status").getByText("Concept opgeslagen.").waitFor();
     const updateCall = await teacher.evaluate(() => window.__practiceUpdateArgs);
     assert.equal(updateCall.p_title, "Oefenset bijgewerkt", "Concepttitel moet via de update-RPC worden opgeslagen");
     assert.equal(updateCall.p_items.length, 1, "De bijgewerkte vraagselectie moet via de update-RPC worden opgeslagen");
     assert.match(await teacher.locator("#my-sets").innerText(), /Oefenset bijgewerkt/, "Bijgewerkt concept moet opnieuw in Mijn oefensets verschijnen");
     await teacher.setViewportSize({ width: 1440, height: 1000 });
+    await teacher.locator("#tab-new-set").click();
     await openFilter(typeFilter);
     await typeFilter.locator(".multi-filter-all input").check();
     await teacher.locator("#question-groups .qrow input").first().check();

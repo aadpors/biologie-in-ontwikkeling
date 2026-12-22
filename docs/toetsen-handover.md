@@ -222,3 +222,12 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 
 - Het tussenkopje **Oefenset** onder de scheidingslijn in het gecombineerde bovenste kader is verwijderd. De geselecteerde-vragenteller, **Wis selectie**, shuffle-instelling en actieknoppen blijven ongewijzigd.
 - Browserregressietest en statische validatie controleren dat het dubbele tussenkopje niet terugkomt.
+
+
+## Tabbladen voor docent-oefensets — 22 december 2026
+
+- De docentpagina opent standaard op **Mijn oefensets**. Via twee tabbladen kan worden gewisseld naar **Nieuwe oefenset**.
+- Na het opslaan van een concept keert de interface terug naar Mijn oefensets; het opgeslagen concept wordt direct in de lijst getoond. De knop **Concept bewerken** opent automatisch het tabblad Nieuwe oefenset en laadt de selectie.
+- De lijst toont naam, status (bij gedeelde sets ook de deelcode), aantal vragen en actie naast elkaar op desktop. Op smallere schermen stapelt de metadata op een tweede regel; op mobiel blijven naam/bewerkknop en status/aantal naast elkaar staan.
+- Een lege lijst bevat een knop om direct naar Nieuwe oefenset te gaan.
+- Browserregressietests controleren de standaardtab, tabwissel, automatisch terugkeren na opslaan, conceptbewerking, rij-indeling op desktop en mobiele weergave.
