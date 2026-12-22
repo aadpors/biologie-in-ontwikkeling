@@ -17,7 +17,7 @@ Status: 0.21.30 getest en branchopschoning afgerond; 1.0.0-integratie op aparte 
 ### Blijvende functionele branches
 - `main`: productie-/integratiebasis en programmaupdatebron.
 - `examen-data`: examendata-/bronbranch; niet verwijderen of naar `main` mergen.
-- `bouw/examenverwerker-0.19-voorzichtig`: in de handover vastgelegde Examenverwerker-data-syncbranch. Deze blijft gescheiden van programmatuur en moet expliciet worden gecontroleerd voordat branchbeheer wordt aangepast.
+- `data/examenverwerker-sync`: in de handover vastgelegde Examenverwerker-data-syncbranch. Deze blijft gescheiden van programmatuur en moet expliciet worden gecontroleerd voordat branchbeheer wordt aangepast.
 - Eventuele andere data-/publicatiebranches worden pas na inhoudelijke identificatie geclassificeerd.
 
 ### Huidige Examenverwerker-releasebranch
@@ -45,7 +45,7 @@ De oorspronkelijke branchinventaris bevatte 37 Examenverwerker-gerelateerde bran
 2. De geteste 0.21.30-releasecandidate is vastgelegd. Op mergecommit `565520b0fd7ea6c0d10e6c15c1f4dc1b08a80fbc` slaagden 628 Python-tests, JavaScript-controles, stitched-boundary-audit, echte-vwo-diagnose, Windows-start-/updatetest en portable pakketvalidatie.
 3. De schone branch `release/examenverwerker-1.0.0-integration` is vanaf `main` gestart. De code, tests, documentatie en diagnostiek van 0.21.30 zijn daar selectief overgezet; `main`, examendata en de syncbranch zijn niet samengevoegd of gewijzigd.
 4. Drie overlappende paden zijn afzonderlijk verzoend in plaats van blind overschreven: de beheerpagina behoudt de nieuwere BioScope-inhoud en richt de download op `main`/1.0.0; de oefendatabouwer behoudt de nieuwere main- en dual-programma-logica en gebruikt daarnaast expliciete contextgroep-ID's met legacy fallback; de admin-browserregressietest volgt de 1.0.0-download.
-5. De automatische updater en de bootstrap-URL's in `start.bat` en `start.ps1` zijn op `main` gericht. De gegevenssynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig`.
+5. De automatische updater en de bootstrap-URL's in `start.bat` en `start.ps1` zijn op `main` gericht. De gegevenssynchronisatie blijft uitsluitend op `data/examenverwerker-sync`.
 6. De applicatieversie, README en changelog staan op 1.0.0 op de integratiebranch. Een 1.0.0-label op deze branch is nog geen publieke release.
 7. De volledige integratie-CI moet nog slagen: Python-regressies, JavaScript/contextgroepregressies, site-/datasetvalidatie, browserproeven, Windows-start/update, portable ZIP en synchronisatie-/herstelcontrole.
 8. Daarna volgt één PR van de integratiebranch naar `main`. Pas na groene checks en review wordt die gemerged; de daaropvolgende main-build moet de 1.0.0-portable artifact en checksum bevestigen.
@@ -82,7 +82,7 @@ De branchzoekactie vond **37 branches met een naam die op de Examenverwerker sla
 
 **Blijvend beschermen:**
 - `main`: productie-/integratiebasis.
-- `bouw/examenverwerker-0.19-voorzichtig`: vaste gegevenssynchronisatiebranch. Nooit verwijderen of als code-PR naar `main` mergen.
+- `data/examenverwerker-sync`: vaste gegevenssynchronisatiebranch. Nooit verwijderen of als code-PR naar `main` mergen.
 - `bouw/examenverwerker-0.21-erratum-score`: actieve 0.21-code-/releasebranch tot de 1.0-integratie is vrijgegeven.
 - `refactor/examenverwerker-0.19.49-option-labels`: head van open PR #61. Deze PR bevat naast Examenverwerker-code ook oefenmodule-, toets- en Supabase-wijzigingen en moet afzonderlijk worden beoordeeld.
 - `release/examenverwerker-1.0-audit` en `release/examenverwerker-1.0.0-integration`: actieve voorbereidingsbranches.
@@ -117,7 +117,7 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - Er zijn **32 archieftags** geverifieerd onder `archive/examenverwerker/2026-12-21/`. De exacte branchnaam is in de tagnaam behouden (slashes vervangen door dubbele streepjes); de tag verwijst naar de oorspronkelijke commit.
 - Het machineleesbare auditrapport is als Actions-artifact opgeslagen: `examenverwerker-branch-cleanup-audit`, artifact-ID `17454708721`, SHA-256 `388b7ffff0cd020b13b721f79c832a96a8ab29f807ddf320c0de338cfe99d4ec`. Het rapport bevestigt **32 ARCHIVED** en **32 DELETED**.
 - De branches zijn teruggebracht tot precies vijf Examenverwerker-gerelateerde refs:
-  1. `bouw/examenverwerker-0.19-voorzichtig` — blijvende gegevenssynchronisatiebranch; nooit mergen naar `main`.
+  1. `data/examenverwerker-sync` — blijvende gegevenssynchronisatiebranch; nooit mergen naar `main`.
   2. `bouw/examenverwerker-0.21-erratum-score` — actieve code-/releasebranch voor 0.21.30, totdat 1.0 veilig is geïntegreerd.
   3. `refactor/examenverwerker-0.19.49-option-labels` — behouden vanwege open, gemengde PR #61.
   4. `release/examenverwerker-1.0-audit` — auditdocumentatie en besluitregistratie.
@@ -134,11 +134,11 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - PR [#137](https://github.com/aadpors/biologie-in-ontwikkeling/pull/137) is op 22 december 2026 met squash-merge samengevoegd naar `main`.
 - Mergecommit: `f5f5d67967806fb01542b00ed018c0c12f53ffb2`. De applicatie rapporteert op `main` nu `__version__ = "1.0.0"`.
 - De Examenverwerker-kernmodules zijn functioneel overgenomen uit de gevalideerde 0.21.30-codebasis. PDF-analyse, fragmentselectie, vraagtypeherkenning, correctievoorschriften, contexten, lokale opslag en gegevenssynchronisatie zijn inhoudelijk gelijk; versie-, bootstrap-/updater- en test-/integratiebestanden zijn aangepast.
-- De code-updater gebruikt standaard `main`; examendata blijft gescheiden en synchroniseert uitsluitend naar `bouw/examenverwerker-0.19-voorzichtig`.
+- De code-updater gebruikt standaard `main`; examendata blijft gescheiden en synchroniseert uitsluitend naar `data/examenverwerker-sync`.
 - Op dezelfde PR-head zijn alle Examenverwerker-, Windows-, website-, homepage-, beheer-, leerlingaccount-, examenoefenmodule- en AI-reviewbrowsercontroles geslaagd. De publicatiepreview bouwde alle 28 gepubliceerde examens opnieuw en doorliep de volledige vraag-/contextbrowserproef. De PR-publicatiestap zelf is terecht niet naar `main` geschreven.
 - De push-build op de geïntegreerde branch is geslaagd: Windows-smoketest, schone portable packagecontrole en artifact-upload. Artifact `examenverwerker-1.0.0-portable`, ID `17569374085`, 453.406 bytes, SHA-256 `e25a76b76e16a153253e766ddea88aeb06b9fb10762a0389b826e5a668794b1b`.
 - Na de merge zijn de normale `main`-workflows gestart. De publicatieworkflow bouwt bij gewijzigde publicatiefingerprint ook AI-examenbronbundelreviewkandidaten en kan `ai-exam-bundles/` samen met dataset en snippets naar `main` publiceren. De bundelbestanden en reviewlijsten zijn in deze Examenverwerker-PR niet handmatig aangepast. Main-run `51139236845` is nog in uitvoering; controleer de uiteindelijke file changes/artifacts voordat wordt geconcludeerd dat de AI-bronbundelinhoud ongewijzigd is.
-- De vaste gegevenssynchronisatiebranch `bouw/examenverwerker-0.19-voorzichtig` is niet gewijzigd door de 1.0-merge.
+- De vaste gegevenssynchronisatiebranch `data/examenverwerker-sync` is niet gewijzigd door de 1.0-merge.
 - Er is nog geen afzonderlijke GitHub Release/tag aangemaakt. Het portable ZIP is voorlopig beschikbaar als Actions-artifact via run [#51114428656](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51114428656). De definitieve main-build moet worden gecontroleerd voordat de beheerpagina als definitief downloadpunt wordt beschouwd.
 
 
@@ -157,3 +157,13 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - Main-artifact `examenverwerker-1.0.0-portable`, ID `17583330931`, 453.406 bytes, SHA-256 `0cfb94e10163a6c0225a0f5e6d0ddcd326a407427de52d37126333070242f3af`. Het artifact verloopt op 21 januari 2027.
 - Op dat moment wees `main` exact naar de geteste commit. Deze documentatie-update veroorzaakt nog een laatste package-run op de nieuwe docs-only head, zodat de beheerpagina's strikte head-SHA-controle ook na het bijwerken van deze audit blijft voldoen.
 - De main-publicatieworkflow heeft uitsluitend `exam-data/bioscope-examenoefenen.json` gewijzigd; geen bestand in `ai-exam-bundles/`, geen review-ID-lijst en geen model-evaluatiecase is door deze Examenverwerker-release gewijzigd.
+
+## Update 22 december 2026 — naamwijziging gegevenssynchronisatie
+
+- De vaste gegevensbranch heet voortaan `data/examenverwerker-sync`; de naam is niet langer gekoppeld aan applicatieversie 0.19.
+- De nieuwe branch is aangemaakt vanaf exact dezelfde commit als de oude gegevensbranch: `af572c753057da60c3102a87dc7cceb444f14e02`. De GitHub-vergelijking bevestigde `identical`, 0 commits verschil en geen bestandsverschillen.
+- Alle actieve codeverwijzingen zijn aangepast: Examenverwerker-synchronisatie, lokale configuratiemigratie, regressietests, Examenverwerker-CI, de automatische publicatieworkflow en de standaardbron van de dataset-builder.
+- Oude lokale configuraties worden bij het laden omgezet naar de nieuwe branch. Het bestaande synchronisatiecheckpoint wordt mee omgezet; hashes, tokens in Windows Credential Manager en lokale SQLite-gegevens blijven behouden. Een configuratie die naar `main` wijst, wordt nadrukkelijk niet automatisch geaccepteerd.
+- De bestaande archiefbranch `archief/examenverwerker-sync-2026-12-21` blijft onaangeroerd. PR #144, die de gegevens naar `main` wilde verplaatsen, is op 22 december gesloten zonder merge; de migratiebranch is behouden als referentie.
+- De oude branchref blijft tijdelijk bestaan als terugvalpunt. De huidige GitHub-koppeling biedt geen branch-rename-/delete-actie; na succesvolle controle van de nieuwe synchronisatie kan de oude branchref handmatig worden verwijderd. De archiefbranch blijft daarbij behouden.
+- De inhoud van `ai-exam-bundles/` en de gepubliceerde examendataset is niet door deze hernoeming aangepast.
