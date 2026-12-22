@@ -53,3 +53,9 @@ assert.ok(/<div class="set-builder-heading" id="set-builder-heading">[\s\S]*?<bu
 assert.ok(page.includes('id="select-visible"') && page.includes('id="deselect-visible"') && page.includes('class="question-selection-actions"'),'Vraagbank moet Selecteer alles en Deselecteer alles naast elkaar tonen');
 assert.ok(page.includes('flex-direction:column') && page.includes('class="set-builder-actions"'),'Concept opslaan en Oefenset delen moeten onder elkaar staan');
 assert.ok(page.includes('id="shuffle" type="checkbox"> Vraagvolgorde willekeurig'),'Willekeurige vraagvolgorde moet standaard uit staan');
+assert.ok(page.includes('id="tab-my-sets"') && page.includes('id="tab-new-set"') && page.indexOf('id="tab-my-sets"')<page.indexOf('id="tab-new-set"'),'Docentomgeving moet tabbladen Mijn oefensets en Nieuwe oefenset bevatten');
+assert.ok(page.includes('id="my-sets-panel" class="teacher-tab-panel"') && page.includes('id="new-set-panel" class="teacher-tab-panel hidden"'),'Mijn oefensets moet standaard zichtbaar zijn en Nieuwe oefenset standaard verborgen');
+assert.ok(page.includes('aria-selected="true" aria-controls="my-sets-panel"'),'Mijn oefensets moet bij binnenkomst als actief tabblad zijn gemarkeerd');
+assert.ok(page.includes('row.className="result-card practice-set-row"') && page.includes('title.className="practice-set-title"') && page.includes('state.className="practice-set-status"') && page.includes('count.className="practice-set-count"') && page.includes('actions.className="practice-set-actions"'),'Bestaande oefensets moeten naam, status, aantal vragen en actie als afzonderlijke naast-elkaar-velden tonen');
+assert.ok(page.includes('function showTeacherTab(tab)') && page.includes('showTeacherTab("mine")') && page.includes('showTeacherTab("new")'),'Tabwissel moet worden gebruikt bij opslaan en conceptbewerking');
+
