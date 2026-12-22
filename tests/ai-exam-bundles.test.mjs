@@ -3,7 +3,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { buildAiBundles, answerSnippetFilename } from "../scripts/build-ai-exam-bundles.mjs";
+import { buildAiBundles, answerSnippetFilename, normalizeExamText } from "../scripts/build-ai-exam-bundles.mjs";
+
+test("normalizes private-use PDF font glyphs in AI source text", () => {
+  const extracted = "voorbeeld:\\n\\uF02D  eerste punt\\n\\uF02D tweede punt\\n22mm\\uF020 = 220 µm\\n2 \\uF0B4 3 \\uF0E0 6; \\uF044c; \\uF02B";
+  const normalized = normalizeExamText(extracted);
+  assert.equal(normalized,
+    "voorbeeld:\\n• eerste punt\\n• tweede punt\\n22mm  = 220 µm\\n2 × 3 → 6; Δc; +");
+  assert.doesNotMatch(normalized, /[\\uE000-\\uF8FF]/,
+    "AI-brontekst mag geen onopgeloste private-use-glyphs bevatten.");
+});
 
 test("answer model naming follows the published exercise module", () => {
   assert.equal(answerSnippetFilename({level:"havo",year:2026,period:1,interactionType:"open",number:4}),"cv-ha26t1-open-4.jpg");
