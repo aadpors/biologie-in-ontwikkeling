@@ -146,3 +146,28 @@ Dit statusblok actualiseert de eerdere implementatie-/teststatus hierboven.
 - De AI-werkbranch is niet naar `main` gemerged en er is niets naar productie gepubliceerd. Er zijn geen Supabase-wijzigingen gedaan.
 
 **Huidige status:** contextleesvenster geïmplementeerd, browsermatig getest en geïntegreerd in de AI-werkbranch. De aanpassing is nog niet live op de BioScope-productiewebsite.
+
+
+## Integrale examenpublicatie en live-status — 22 december 2026
+
+Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextleesvensterwijziging nog niet live zou zijn.
+
+- De integrale Examenverwerker-publicatie is succesvol afgerond. Datasetversie: `2026-12-22-af572c7`; broncommit: `af572c753057da60c3102a87dc7cceb444f14e02`.
+- De oefenmodule bevat nu **28 examens**: 14 havo en 14 vwo, examenjaren 2021–2026.
+- Totaal: **1.189 vragen, 596 contextfragmenten, 176 contextgroepen en 1.189 geselecteerde vraagafbeeldingen**.
+- Alle 1.189 vragen hebben een rubriceringsbeslissing voor het huidige en toekomstige examenprogramma. 1.187 hebben een directe thema-/eindterm-match; twee vragen zijn inhoudelijk gecontroleerd en expliciet als `no_direct_match` vastgelegd. Er zijn geen ongeclassificeerde vragen en geen examens met ontbrekende rubricering.
+- De dataset houdt 19 verschillen tussen de oorspronkelijke vraagtypeanalyse en het antwoordtype uit het correctievoorschrift als auditvlag bij. De leerlingweergave wordt via de vastgelegde vraagtype-resolver bepaald; de volledige browserproef is geslaagd.
+- Er zijn 1.308 officiële antwoordmodelafbeeldingen gegenereerd, waaronder vijf aanvullende CV-fragmenten.
+- De volledige oefenmodule is met Chromium getest: 28 examens en 1.189 vragen, 176 contextgroepen, bron-PDF's, context- en vraagafbeeldingen, antwoordmodellen, aanvullingen, filters, scoreopslag, leerlinglogin-simulatie en mobiele layout. De test eindigde met `PASS` en nul browserfouten.
+- De docentbouwer met het contextleesvenster is opgenomen in de integrale release. Het leesvenster staat op brede schermen ruimer dan de setbediening en toont context- en vraagafbeeldingen direct onder elkaar met 7 px tussenruimte, zonder tussenliggende beschrijvende tekst.
+- De publicatiecommit is `176a70d1d372127107a9c058ab7791c67f0f2575`. De publicatieworkflow `51092129646` is geslaagd. De GitHub Pages-build en deployment `51093421591` zijn bij poging 2 geslaagd; poging 1 strandde door een tijdelijke GitHub API-503, niet door een inhoudelijke fout.
+- De oefenmodule is bereikbaar via [BioScope examenoefenen](https://aadpors.github.io/biologie-in-ontwikkeling/examenoefenen.html).
+
+### AI-bronbundels: gebouwd, nog niet vrijgegeven
+
+- Voor alle **1.189 vragen** is een afzonderlijk AI-bronpakket gebouwd en in `ai-exam-bundles/questions/` gepubliceerd.
+- Manifest: 1.189 compleet, 0 incompleet. De bronbundels bevatten de bijbehorende contextfragmenten, vraagafbeelding, officieel antwoordmodel en waar nodig de officiële CV-aanvulling.
+- Alle 1.189 pakketten staan op `pending`; 0 zijn definitief door een docent goedgekeurd. De leerling-AI blijft daarom uitgeschakeld. De bronreview van de acht representatieve kandidaatvragen en de echte modelbenchmark (tien gevallen, tweemaal uitvoeren en door twee onafhankelijke beoordelaars beoordelen) zijn afzonderlijke vrijgavestappen.
+- De AI-configuratie staat op `enabled: false` en heeft geen endpoint. De productie-Worker is niet gedeployed en de AI-Supabase-migratie is niet op productie toegepast.
+
+**Huidige status:** de examenverwerking, rubricering, publicatie van de oefenmodule, officiële antwoordmodelafbeeldingen en technische AI-bronbundelbouw zijn afgerond en live gepubliceerd. Alleen de menselijke inhoudelijke AI-bronreview en de daaropvolgende echte modelbenchmark blokkeren de activering van AI-hulp voor leerlingen.
