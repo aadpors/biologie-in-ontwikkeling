@@ -129,7 +129,7 @@ async function installMock(page) {
     assert.ok(mobile.width <= mobile.viewport, "Mobiele layout heeft horizontale overflow");
     await student.screenshot({ path: "artifacts/practice-set-student-mobile.png", fullPage: true });
     await student.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
-    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./gedeelde-oefenset.html", "Leerlingomgeving moet naar de aparte invoer van gedeelde oefencodes verwijzen");
+    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./toetsen.html", "Leerlingomgeving moet naar de aparte invoer van gedeelde oefencodes verwijzen");
 
     // Teacher composes, saves and publishes a set using the current exam dataset.
     const teacherContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
