@@ -119,10 +119,13 @@ jobs:
           CODE_CHANGED=false
           DATASET_CHANGED=false
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # Validate UI and grading changes against the checked-in reviewed dataset.
-            # The full sync snapshot also contains historical exams without complete
-            # rubricering; those are intentionally excluded from the published dataset.
+            # Rebuild against the authoritative current source snapshot as well as
+            # validating code changes. This keeps PR checks aligned with every
+            # fully published exam and the rubric coverage in the branch.
             CODE_CHANGED=true
+            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+              DATASET_CHANGED=true
+            fi
           elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
             # The publication workflow only runs for declared relevant paths.
             # A fingerprint change means exam/source data changed; otherwise the
