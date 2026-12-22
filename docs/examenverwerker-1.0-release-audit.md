@@ -167,3 +167,12 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - De bestaande archiefbranch `archief/examenverwerker-sync-2026-12-21` blijft onaangeroerd. PR #144, die de gegevens naar `main` wilde verplaatsen, is op 22 december gesloten zonder merge; de migratiebranch is behouden als referentie.
 - De oude branchref blijft tijdelijk bestaan als terugvalpunt. De huidige GitHub-koppeling biedt geen branch-rename-/delete-actie; na succesvolle controle van de nieuwe synchronisatie kan de oude branchref handmatig worden verwijderd. De archiefbranch blijft daarbij behouden.
 - De inhoud van `ai-exam-bundles/` en de gepubliceerde examendataset is niet door deze hernoeming aangepast.
+
+## Patchrelease 1.0.1 — synchronisatiebranch en beheer-download
+
+- De applicatieversie is verhoogd van 1.0.0 naar 1.0.1 zodat de automatische updater een herkenbare patchversie kan aanbieden aan bestaande installaties.
+- De beheerpagina controleert nu de branchhead en workflowruns op `main` en zoekt naar artifact `examenverwerker-1.0.1-portable`. De eerdere API-verwijzingen naar de 0.21-ontwikkelbranch zijn verwijderd.
+- De admin-browserregressietest verwacht de nieuwe 1.0.1-build en controleert nog steeds dat uitsluitend een geslaagde build op de exacte actuele `main`-head wordt aangeboden.
+- De nieuwe release brengt de actieve code en workflows voor de gegevenssynchronisatie onder op `data/examenverwerker-sync`; oude lokale configuraties migreren naar die branch met behoud van checkpoint- en databasehashes.
+- De inhoud van `exam-data/bioscope-examenoefenen.json` wordt door de publicatieworkflow opnieuw opgebouwd wanneer de provenance-branch verandert. De gepubliceerde examenvragen blijven inhoudelijk gelijk.
+- Er is geen wijziging aangebracht aan `ai-exam-bundles/`; kandidaatbundels uit PR-validatie zijn tijdelijke workflow-artifacts en geen bronbundelwijziging.
