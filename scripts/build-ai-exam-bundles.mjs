@@ -225,6 +225,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       options: question.options || [],
       classification: normalizedClassification,
       answerText: normalizedAnswerText,
+      studyReferences: question.studyReferences || [],
       textNormalizationRevision: TEXT_NORMALIZATION_REVISION,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
@@ -292,7 +293,8 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       answerKind: question.answerKind,
       maxPoints: question.maxPoints,
       options: question.options || [],
-      classification: normalizedClassification
+      classification: normalizedClassification,
+      studyReferences: question.studyReferences || []
     },
     officialAssessment: {
       answerText: normalizedAnswerText,
