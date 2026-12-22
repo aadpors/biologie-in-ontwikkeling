@@ -14,7 +14,7 @@ Laatst bijgewerkt: 15 december 2026
 Er is precies één examenverwerkingsroute: de Windows-Examenverwerker.
 
 1. Examens worden uitsluitend in de Examenverwerker geïmporteerd, geanalyseerd, handmatig gecorrigeerd, gerubriceerd, gecontroleerd en gepubliceerd.
-2. De Examenverwerker synchroniseert naar de vaste branch bouw/examenverwerker-0.19-voorzichtig.
+2. De Examenverwerker synchroniseert naar de vaste branch data/examenverwerker-sync.
 3. De bestaande publicatieworkflow valideert de gegevens en bouwt exam-data/bioscope-examenoefenen.json.
 4. De oefenmodule leest uitsluitend de gepubliceerde, gevalideerde dataset.
 5. De beheerpagina biedt alleen het actuele portable downloadpakket en een dashboard met sitecijfers.
@@ -40,7 +40,7 @@ De Examenverwerker-functie Analyseer en synchroniseer automatisch blijft bestaan
 - De examenbibliotheek vermeldt expliciet dat alle examenimport, analyse, correctie en synchronisatie uitsluitend via de Examenverwerker lopen.
 - De README en changelog leggen dezelfde taakverdeling vast.
 - Geen wijziging aan analysemethoden, fragmentselecties, antwoorden, handmatige correcties, leerdata, lokale opslag of GitHub-synchronisatie.
-- De vaste synchronisatiebranch bouw/examenverwerker-0.19-voorzichtig is niet gewijzigd.
+- De vaste synchronisatiebranch data/examenverwerker-sync is niet gewijzigd.
 
 ### Privacyvriendelijke gebruiksmeting
 
@@ -136,4 +136,4 @@ Niet samenvoegen of publiceren voordat de controles zijn afgerond.
 - De analyticsmigratie is toegepast. Rollback uitsluitend door een afzonderlijke, gecontroleerde vervolg-/down-migratie: verwijder niet handmatig de eventtabel zolang de beheerpagina of dashboards nog in gebruik zijn.
 - De bestaande exam-invoerdata en -beveiliging zijn niet verwijderd of gewijzigd.
 - Examenverwerker 0.19.48 bevat alleen interface-/documentatiewijzigingen boven op 0.19.47. Bij een onverwacht probleem kan de bestaande rollbackvoorziening van de Examenverwerker worden gebruikt.
-- Synchroniseer nooit naar main vanuit de branch bouw/examenverwerker-0.19-voorzichtig.
+- Synchroniseer nooit naar main vanuit de branch data/examenverwerker-sync.
