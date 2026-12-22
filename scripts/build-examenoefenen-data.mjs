@@ -13,6 +13,7 @@ import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.m
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
 import { resolveClosedAnswerGrading, resolveClosedAnswerItemCount } from "./exam-closed-answer-utils.mjs";
 import { resolveExamSourceDocuments } from "./exam-source-document-utils.mjs";
+import { resolveContextGroupQuestionNumbers } from "./exam-context-group-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -398,7 +399,7 @@ for (const exam of sourceExams) {
     return {
       id: record.id,
       title: String(record.title || "").trim(),
-      questionNumbers: filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
+      questionNumbers: filterQuestionNumbers(resolveContextGroupQuestionNumbers(selection), excludedQuestionNumbers)
         .sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
