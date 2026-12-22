@@ -40732,17 +40732,17 @@
         "framework_id": "havo-current-ce-2024",
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
-        "concept_code": "M2.1 Homeostase",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen osmose en de uitwisseling van water en opgeloste stoffen tussen cellen en hun omgeving. De vraag vraagt om C; dat sluit aan bij M2.1 Homeostase."
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag stelt vast dat de alg zonder licht glucose gebruikt; dat toetst het onderscheid tussen autotrofe en heterotrofe stofwisseling en de benutting van organische stoffen."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET10",
-        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
-        "subdomain_code": "B3",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
         "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst osmose en de uitwisseling van water en opgeloste stoffen tussen cellen en hun omgeving. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag stelt vast dat de alg zonder licht glucose gebruikt; dat toetst het onderscheid tussen autotrofe en heterotrofe stofwisseling en de benutting van organische stoffen. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-05-0457a633eacf.png",
@@ -40774,19 +40774,19 @@
       "question_number": 6,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "M2",
-        "endterm_label": "M2 · Stofwisseling van de cel",
-        "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. De vraag vraagt om D; dat sluit aan bij M2.3 Assimilatie en dissimilatie."
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De leerling bepaalt uit populatiedichtheid, biomassa en nutriëntenconcentraties welke stof de populatiegroei begrenst; dit is het interpreteren van onderzoeksgegevens."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET8",
-        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
-        "subdomain_code": "B2",
-        "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst De leerling bepaalt uit populatiedichtheid, biomassa en nutriëntenconcentraties welke stof de populatiegroei begrenst; dit is het interpreteren van onderzoeksgegevens. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling verwerkt en analyseert data.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-06-2969660d8839.png",
@@ -41032,17 +41032,17 @@
         "framework_id": "havo-current-ce-2024",
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
-        "concept_code": "M3.2 Celdifferentiatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stamcellen, celdifferentiatie en de vorming van gespecialiseerde cellen. De vraag vraagt om D; dat sluit aan bij M3.2 Celdifferentiatie."
+        "concept_code": "M3.1 Genexpressie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt genexpressie van verschillen in genoom, genotype en karyotype bij zenuwcellen en ongedifferentieerde cellen."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET14",
-        "endterm_label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
-        "subdomain_code": "B5",
-        "subdomain": "Erfelijkheid en voortbestaan van leven",
-        "rationale": "De vraag toetst stamcellen, celdifferentiatie en de vorming van gespecialiseerde cellen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag onderscheidt genexpressie van verschillen in genoom, genotype en karyotype bij zenuwcellen en ongedifferentieerde cellen. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-12-d161ee96ab7c.png",
@@ -41453,19 +41453,19 @@
       "question_number": 22,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen hormonale regeling en de invloed daarvan op de werking van organen. De vraag vraagt om A; dat sluit aan bij O2.2 Hormonale regulatie."
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart de verhoogde urineproductie doordat glucose in de voorurine de terugresorptie van water beïnvloedt; dit betreft nierfunctie en uitscheiding."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET19",
-        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst hormonale regeling en de invloed daarvan op de werking van organen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag verklaart de verhoogde urineproductie doordat glucose in de voorurine de terugresorptie van water beïnvloedt; dit betreft nierfunctie en uitscheiding. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-22-f135771de13b.png",
@@ -41580,19 +41580,19 @@
       "question_number": 25,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen hormonale regeling en de invloed daarvan op de werking van organen. De vraag vraagt om C; dat sluit aan bij O2.2 Hormonale regulatie."
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.1 Genexpressie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag koppelt verschillen in genexpressie aan de concentratie van de geproduceerde organische stoffen; daarbij wordt de eiwitproductie als uiting van genexpressie onderzocht."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET19",
-        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst hormonale regeling en de invloed daarvan op de werking van organen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag koppelt verschillen in genexpressie aan de concentratie van de geproduceerde organische stoffen; daarbij wordt de eiwitproductie als uiting van genexpressie onderzocht. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-25-6cf1009b591e.png",
@@ -41623,19 +41623,19 @@
       "question_number": 26,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen hormonale regeling en de invloed daarvan op de werking van organen. De vraag vraagt om B; dat sluit aan bij O2.2 Hormonale regulatie."
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt een epigenetische verandering die via de vader samenhangt met een veranderd kenmerk bij nakomelingen; dit betreft erfelijke overdracht en eigenschapsvorming."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET19",
-        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst hormonale regeling en de invloed daarvan op de werking van organen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst De vraag onderzoekt een epigenetische verandering die via de vader samenhangt met een veranderd kenmerk bij nakomelingen; dit betreft erfelijke overdracht en eigenschapsvorming. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-26-696fa38aff30.png",
@@ -41666,19 +41666,19 @@
       "question_number": 27,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "M7",
-        "endterm_label": "M7 · Erfelijke eigenschap",
-        "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de overerving en tot uiting komen van erfelijke eigenschappen. De vraag vraagt om 1. onjuist 2. onjuist 3. juist; dat sluit aan bij M7.1 Erfelijke eigenschap."
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beoordeelt of verschillen in weefseldikte de zichtbaarheid van fluorescerend eiwit kunnen verklaren; de relatie tussen weefselbouw en waarneembare functie staat centraal."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET13",
-        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
-        "subdomain_code": "B5",
-        "subdomain": "Erfelijkheid en voortbestaan van leven",
-        "rationale": "De vraag toetst de overerving en tot uiting komen van erfelijke eigenschappen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag beoordeelt of verschillen in weefseldikte de zichtbaarheid van fluorescerend eiwit kunnen verklaren; de relatie tussen weefselbouw en waarneembare functie staat centraal. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met de relaties tussen structuur, eigenschap en functie.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-27-924764adb5b6.png",
@@ -41835,19 +41835,19 @@
       "question_number": 31,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.3 Ademhaling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ademhaling, gaswisseling of de energievoorziening van cellen en organismen. De vraag vraagt om A; dat sluit aan bij O1.3 Ademhaling."
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt actieve en passieve immunisatie bij vaccinatie; dit toetst de verworven afweer en de manier waarop immuniteit ontstaat."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET8",
-        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
-        "subdomain_code": "B2",
-        "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst ademhaling, gaswisseling of de energievoorziening van cellen en organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst De vraag onderscheidt actieve en passieve immunisatie bij vaccinatie; dit toetst de verworven afweer en de manier waarop immuniteit ontstaat. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-31-5fdabe083267.png",
@@ -41877,19 +41877,19 @@
       "question_number": 32,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.3 Ademhaling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ademhaling, gaswisseling of de energievoorziening van cellen en organismen. De vraag vraagt om B; dat sluit aan bij O1.3 Ademhaling."
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag vraagt via welk deel van het zenuwstelsel de niesreflex verloopt; dit betreft neurale reflexregulatie."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET8",
-        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
-        "subdomain_code": "B2",
-        "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst ademhaling, gaswisseling of de energievoorziening van cellen en organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst De vraag vraagt via welk deel van het zenuwstelsel de niesreflex verloopt; dit betreft neurale reflexregulatie. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-32-ac2513b6c359.png",
@@ -41923,7 +41923,7 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.3 Ademhaling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ademhaling, gaswisseling of de energievoorziening van cellen en organismen. De vraag vraagt om B; dat sluit aan bij O1.3 Ademhaling."
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt welke ademhalingsspieren bijdragen aan het krachtig uitstoten van lucht tijdens een nies; dit betreft de werking van het ademhalingsstelsel."
       },
       "from2029": {
         "status": "mapped",
@@ -41932,7 +41932,7 @@
         "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
         "subdomain_code": "B2",
         "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst ademhaling, gaswisseling of de energievoorziening van cellen en organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag onderzoekt welke ademhalingsspieren bijdragen aan het krachtig uitstoten van lucht tijdens een nies; dit betreft de werking van het ademhalingsstelsel. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-33-e1f87041da1b.png",
@@ -41963,10 +41963,10 @@
       "question_number": 34,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.3 Ademhaling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ademhaling, gaswisseling of de energievoorziening van cellen en organismen. De vraag vraagt om A; dat sluit aan bij O1.3 Ademhaling."
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent een membraanreceptor als eiwit; dit toetst de chemische aard van een biologisch functioneel molecuul."
       },
       "from2029": {
         "status": "mapped",
@@ -41975,7 +41975,7 @@
         "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
         "subdomain_code": "B2",
         "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst ademhaling, gaswisseling of de energievoorziening van cellen en organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag herkent een membraanreceptor als eiwit; dit toetst de chemische aard van een biologisch functioneel molecuul. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-34-a40c527f84d3.png",
@@ -42008,17 +42008,17 @@
         "framework_id": "havo-current-ce-2024",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.3 Ademhaling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ademhaling, gaswisseling of de energievoorziening van cellen en organismen. De vraag vraagt om 2 ─ 4 ─ 3 ─ 1 ─ 6; dat sluit aan bij O1.3 Ademhaling."
+        "concept_code": "O1.6 Transport",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag reconstrueert de route van een geïnfecteerde lymfocyt vanuit de sleutelbeenader naar de milt; de bloedsomloop en het transport van cellen staan centraal."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET8",
-        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
-        "subdomain_code": "B2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
         "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst ademhaling, gaswisseling of de energievoorziening van cellen en organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag reconstrueert de route van een geïnfecteerde lymfocyt vanuit de sleutelbeenader naar de milt; de bloedsomloop en het transport van cellen staan centraal. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-35-7a7606cdaa22.png",
@@ -42052,7 +42052,7 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om voorbeelden van een juist antwoord:   Trilharen; deze verwijderen slijm met bacteriën.   Het dekweefsel v; dat sluit aan bij O3.1 Afweer."
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beschrijft hoe het dekweefsel van de luchtwegen ziekteverwekkers tegenhoudt of afvoert; dit is een aangeboren beschermingsmechanisme."
       },
       "from2029": {
         "status": "mapped",
@@ -42061,7 +42061,7 @@
         "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
         "subdomain_code": "B6",
         "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag beschrijft hoe het dekweefsel van de luchtwegen ziekteverwekkers tegenhoudt of afvoert; dit is een aangeboren beschermingsmechanisme. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-36-bc2ddd9c157d.png",
@@ -42135,19 +42135,19 @@
       "question_number": 38,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.3 Ademhaling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ademhaling, gaswisseling of de energievoorziening van cellen en organismen. De vraag vraagt om B; dat sluit aan bij O1.3 Ademhaling."
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert B- en T-geheugencellen en plaatst ze bij de verworven, specifieke afweer."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET8",
-        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
-        "subdomain_code": "B2",
-        "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst ademhaling, gaswisseling of de energievoorziening van cellen en organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst De vraag identificeert B- en T-geheugencellen en plaatst ze bij de verworven, specifieke afweer. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-38-afc5e4932657.png",
@@ -42178,19 +42178,19 @@
       "question_number": 39,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om   (bacteriën: vak) 3 1   (gieren: vak) 2 1 Aanvulling: Opmerking Aan het antwoord bacteriën: (vak) reduce; dat sluit aan bij P3.1 Voedselrelatie."
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt producenten, consumenten en reducenten in een stoffenkringloop; de rol van aaseters en bacteriën in de kringloop staat centraal."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET5",
-        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
-        "subdomain_code": "B1",
-        "subdomain": "Biodiversiteit en verbondenheid van leven",
-        "rationale": "De vraag toetst ecologische interacties en voedselrelaties tussen organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET24",
+        "endterm_label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag onderscheidt producenten, consumenten en reducenten in een stoffenkringloop; de rol van aaseters en bacteriën in de kringloop staat centraal. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met behoud, kringlopen en transport.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-39-3bae6badad93.png",
@@ -42346,19 +42346,19 @@
       "question_number": 43,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om 1. wel 2. niet 3. niet 4. wel; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beoordeelt welke routes van een persistent gif in het lichaam kunnen bijdragen aan ophoping; dit betreft verwerking, uitscheiding en opslag van stoffen."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
-        "subdomain_code": "B6",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag beoordeelt welke routes van een persistent gif in het lichaam kunnen bijdragen aan ophoping; dit betreft verwerking, uitscheiding en opslag van stoffen. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-43-b83144f8a41b.png",
@@ -42600,17 +42600,17 @@
         "framework_id": "havo-current-ce-2024",
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om sinusknoop / (natuurlijke) pacemaker(cellen) Opmerking Aan het antwoord ‘cellen van het autonome zenuwste; dat sluit aan bij O2.3 Neurale regulatie."
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert de pacemakercellen die het hartritme bepalen; dit betreft de regulatie en het stabiel functioneren van het organisme."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET18",
-        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET21",
+        "endterm_label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag identificeert de pacemakercellen die het hartritme bepalen; dit betreft de regulatie en het stabiel functioneren van het organisme. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met oorzaak-gevolgrelaties.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-05-cba190519a40.png",
@@ -42686,17 +42686,17 @@
         "framework_id": "havo-current-ce-2024",
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om B; dat sluit aan bij O2.3 Neurale regulatie."
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent boezemfibrilleren aan het ECG; dit betreft de regulatie van de hartactiviteit."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET18",
-        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET21",
+        "endterm_label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag herkent boezemfibrilleren aan het ECG; dit betreft de regulatie van de hartactiviteit. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met oorzaak-gevolgrelaties.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-07-58b23586865d.png",
@@ -42769,19 +42769,19 @@
       "question_number": 9,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.1 Homeostase",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het handhaven van een stabiel inwendig milieu en de oorzaken van regulatieveranderingen. De vraag vraagt om A; dat sluit aan bij O2.1 Homeostase."
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag gaat over selectief ionentransport vanuit de bodem naar de vaatbundels in mangrovewortels en de osmotische relatie met zeewater."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET21",
-        "endterm_label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)",
-        "subdomain_code": "C",
-        "subdomain": "Denkwijzen",
-        "rationale": "De vraag toetst het handhaven van een stabiel inwendig milieu en de oorzaken van regulatieveranderingen. Dat sluit aan bij de SLO-eindterm De leerling redeneert met oorzaak-gevolgrelaties., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag gaat over selectief ionentransport vanuit de bodem naar de vaatbundels in mangrovewortels en de osmotische relatie met zeewater. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-09-e18185cf6a76.png",
@@ -42812,19 +42812,19 @@
       "question_number": 10,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.1 Homeostase",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het handhaven van een stabiel inwendig milieu en de oorzaken van regulatieveranderingen. De vraag vraagt om D; dat sluit aan bij O2.1 Homeostase."
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.3 Ademhaling",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert zuurstof als gas dat ondergrondse plantendelen nodig hebben voor de aerobe dissimilatie."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET21",
-        "endterm_label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)",
-        "subdomain_code": "C",
-        "subdomain": "Denkwijzen",
-        "rationale": "De vraag toetst het handhaven van een stabiel inwendig milieu en de oorzaken van regulatieveranderingen. Dat sluit aan bij de SLO-eindterm De leerling redeneert met oorzaak-gevolgrelaties., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag identificeert zuurstof als gas dat ondergrondse plantendelen nodig hebben voor de aerobe dissimilatie. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-10-9a569c8f2caf.png",
@@ -42982,19 +42982,19 @@
       "question_number": 14,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om 1. wel 2. niet 3. niet 4. niet; dat sluit aan bij P3.1 Voedselrelatie."
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt welke bacteriegroepen de nitraatconcentratie in water verlagen; dit betreft de omzetting van stikstofverbindingen in de stikstofkringloop."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET5",
-        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
-        "subdomain_code": "B1",
-        "subdomain": "Biodiversiteit en verbondenheid van leven",
-        "rationale": "De vraag toetst ecologische interacties en voedselrelaties tussen organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET24",
+        "endterm_label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag onderzoekt welke bacteriegroepen de nitraatconcentratie in water verlagen; dit betreft de omzetting van stikstofverbindingen in de stikstofkringloop. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met behoud, kringlopen en transport.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-14-af34e0d05693.png",
@@ -43111,19 +43111,19 @@
       "question_number": 17,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om accommoderen / accommodatie; dat sluit aan bij O2.3 Neurale regulatie."
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag benoemt accommodatie: de verandering van de ooglens om beelden scherp op het netvlies te projecteren."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET18",
-        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag benoemt accommodatie: de verandering van de ooglens om beelden scherp op het netvlies te projecteren. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met de relaties tussen structuur, eigenschap en functie.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-17-ec5e194a7f60.png",
@@ -43153,19 +43153,19 @@
       "question_number": 18,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om D; dat sluit aan bij O2.3 Neurale regulatie."
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verbindt de vorm en werking van ooglens en oogas met het scherpstellen bij bijziendheid."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET18",
-        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag verbindt de vorm en werking van ooglens en oogas met het scherpstellen bij bijziendheid. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met de relaties tussen structuur, eigenschap en functie.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-18-b52eb6cef9d8.png",
@@ -43195,19 +43195,19 @@
       "question_number": 19,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om B; dat sluit aan bij O2.3 Neurale regulatie."
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verbindt ontspanning van iris- en straalvormige spieren met de verandering van pupilgrootte en lensvorm."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET18",
-        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag verbindt ontspanning van iris- en straalvormige spieren met de verandering van pupilgrootte en lensvorm. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met de relaties tussen structuur, eigenschap en functie.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-19-46317faf2023.png",
@@ -43280,19 +43280,19 @@
       "question_number": 21,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om C; dat sluit aan bij O2.3 Neurale regulatie."
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert de juiste controlegroep in een onderzoek naar de werking van atropine; dit betreft experimenteel onderzoek."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET18",
-        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
-        "subdomain_code": "B8",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET33",
+        "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+        "subdomain_code": "E1",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst De vraag identificeert de juiste controlegroep in een onderzoek naar de werking van atropine; dit betreft experimenteel onderzoek. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling stelt een plan van aanpak op.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-21-8a692da8894a.png",
@@ -43365,19 +43365,19 @@
       "question_number": 23,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om 1. wel 2. wel 3. wel; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt welke kenmerken een stamcel heeft, waaronder het vermogen tot differentiatie."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
-        "subdomain_code": "B6",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET14",
+        "endterm_label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst De vraag onderzoekt welke kenmerken een stamcel heeft, waaronder het vermogen tot differentiatie. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-23-41ac5abd118a.png",
@@ -43450,19 +43450,19 @@
       "question_number": 25,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om 1. juist 2. onjuist 3. juist; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt allelen van HLA-genen, dominantie en gekoppelde overerving; dit betreft de overdracht van erfelijke eigenschappen."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
-        "subdomain_code": "B6",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst De vraag onderzoekt allelen van HLA-genen, dominantie en gekoppelde overerving; dit betreft de overdracht van erfelijke eigenschappen. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-25-54c21daa5b99.png",
@@ -43494,19 +43494,19 @@
       "question_number": 26,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om C; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag bepaalt hoeveel allelen overeen moeten komen bij een HLA-match; dit betreft genetische variatie en overerving."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
-        "subdomain_code": "B6",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst De vraag bepaalt hoeveel allelen overeen moeten komen bij een HLA-match; dit betreft genetische variatie en overerving. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-26-ee4310d14584.png",
@@ -43538,19 +43538,19 @@
       "question_number": 27,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "M7",
-        "endterm_label": "M7 · Erfelijke eigenschap",
-        "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de overerving en tot uiting komen van erfelijke eigenschappen. De vraag vraagt om 1 Q 2 P 3 S 4 R indien vier nummers correct 2 indien drie of twee nummers correct 1 indien minder dan twe; dat sluit aan bij M7.1 Erfelijke eigenschap."
+        "endterm_code": "A14",
+        "endterm_label": "A14 · Systeemdenken",
+        "concept_code": "Systeemdenken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag ordent de gevolgen van verminderde rodebloedcelproductie over verschillende organisatieniveaus en verbindt die tot een causale keten."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET13",
-        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
-        "subdomain_code": "B5",
-        "subdomain": "Erfelijkheid en voortbestaan van leven",
-        "rationale": "De vraag toetst de overerving en tot uiting komen van erfelijke eigenschappen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET23",
+        "endterm_label": "ET23 · De leerling redeneert met systemen. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag ordent de gevolgen van verminderde rodebloedcelproductie over verschillende organisatieniveaus en verbindt die tot een causale keten. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met systemen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-27-c19769935dfa.png",
@@ -43582,19 +43582,19 @@
       "question_number": 28,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om B; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent G-CSF als groeifactor met een werking die overeenkomt met die van hormonen."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
-        "subdomain_code": "B6",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
         "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag herkent G-CSF als groeifactor met een werking die overeenkomt met die van hormonen. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-28-cd606d42dd37.png",
@@ -43668,19 +43668,19 @@
       "question_number": 30,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "P1",
-        "endterm_label": "P1 · Regulatie van ecosystemen",
-        "concept_code": "P1.1 Energiestroom",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen energiestromen tussen producenten, consumenten en reducenten in ecosystemen. De vraag vraagt om C; dat sluit aan bij P1.1 Energiestroom."
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt betrouwbaarheid en validiteit bij de steekproefmethode en meetopzet van het onderzoek naar regenwormen."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET5",
-        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
-        "subdomain_code": "B1",
-        "subdomain": "Biodiversiteit en verbondenheid van leven",
-        "rationale": "De vraag toetst energiestromen tussen producenten, consumenten en reducenten in ecosystemen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET33",
+        "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+        "subdomain_code": "E1",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst De vraag onderscheidt betrouwbaarheid en validiteit bij de steekproefmethode en meetopzet van het onderzoek naar regenwormen. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling stelt een plan van aanpak op.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-30-90215c03b263.png",
@@ -43799,19 +43799,19 @@
       "question_number": 33,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "P1",
-        "endterm_label": "P1 · Regulatie van ecosystemen",
-        "concept_code": "P1.2 Kringloop",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen kringlopen en transport van stoffen in ecosystemen. De vraag vraagt om 1. wel 2. wel 3. geen 4. wel; dat sluit aan bij P1.2 Kringloop."
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent welke organische stoffen fosfor bevatten, waaronder ATP, DNA en fosfolipiden; dit betreft de chemische samenstelling van biologische moleculen."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET24",
-        "endterm_label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · Denkwijzen)",
-        "subdomain_code": "C",
-        "subdomain": "Denkwijzen",
-        "rationale": "De vraag toetst kringlopen en transport van stoffen in ecosystemen. Dat sluit aan bij de SLO-eindterm De leerling redeneert met behoud, kringlopen en transport., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag herkent welke organische stoffen fosfor bevatten, waaronder ATP, DNA en fosfolipiden; dit betreft de chemische samenstelling van biologische moleculen. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-33-d0ad17bc93bb.png",
@@ -44096,19 +44096,19 @@
       "question_number": 40,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om 1. wel 2. niet 3. niet; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart symptomen bij koorts vanuit een verhoogde normwaarde voor de lichaamstemperatuur; dit betreft temperatuurregulatie."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
-        "subdomain_code": "B6",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET21",
+        "endterm_label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag verklaart symptomen bij koorts vanuit een verhoogde normwaarde voor de lichaamstemperatuur; dit betreft temperatuurregulatie. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met oorzaak-gevolgrelaties.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-40-a8ecd28ee271.png",
@@ -44223,19 +44223,19 @@
       "question_number": 43,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.6 Transport",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen transport van water, mineralen of assimilaten in planten. De vraag vraagt om 1. wel 2. wel 3. niet; dat sluit aan bij O1.6 Transport."
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag leidt uit de aanwezigheid van celkern en celwand en de afwezigheid van bladgroenkorrels af van welk organisme cellen afkomstig kunnen zijn."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET11",
-        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
-        "subdomain_code": "B3",
-        "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst transport van water, mineralen of assimilaten in planten. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst De vraag leidt uit de aanwezigheid van celkern en celwand en de afwezigheid van bladgroenkorrels af van welk organisme cellen afkomstig kunnen zijn. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert met de relaties tussen structuur, eigenschap en functie.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-43-42d7778b4499.png",
@@ -44265,19 +44265,19 @@
       "question_number": 44,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om F; dat sluit aan bij P3.1 Voedselrelatie."
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag bepaalt de heterotrofe levenswijze van een schimmel en het gebruik van organische stoffen voor dissimilatie en voortgezette assimilatie."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET5",
-        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
-        "subdomain_code": "B1",
-        "subdomain": "Biodiversiteit en verbondenheid van leven",
-        "rationale": "De vraag toetst ecologische interacties en voedselrelaties tussen organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag bepaalt de heterotrofe levenswijze van een schimmel en het gebruik van organische stoffen voor dissimilatie en voortgezette assimilatie. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-44-18b43409e1f2.png",
@@ -44307,19 +44307,19 @@
       "question_number": 45,
       "current": {
         "framework_id": "havo-current-ce-2024",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om D; dat sluit aan bij P3.1 Voedselrelatie."
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verbindt ziekte en selectiedruk met het ontstaan van een populatie essen die resistent is tegen de schimmel."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-havo-concept-v2-2029",
-        "endterm_id": "ET5",
-        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
-        "subdomain_code": "B1",
-        "subdomain": "Biodiversiteit en verbondenheid van leven",
-        "rationale": "De vraag toetst ecologische interacties en voedselrelaties tussen organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst De vraag verbindt ziekte en selectiedruk met het ontstaan van een populatie essen die resistent is tegen de schimmel. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in evolutionaire processen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-45-36e8361f8483.png",
@@ -44562,19 +44562,19 @@
       "question_number": 5,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "O9",
-        "endterm_label": "O9 · Reproductie van het organisme",
-        "concept_code": "O9.1 Voortplanting",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen voortplanting, zwangerschap en de ontwikkeling van organismen. De vraag vraagt om C; dat sluit aan bij O9.1 Voortplanting."
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt een genetische chromosoomafwijking (Turner) van een door omgeving veroorzaakte groeiachterstand en toetst wat de NIPT kan detecteren."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET12",
-        "endterm_label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)",
-        "subdomain_code": "B5",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
         "subdomain": "Erfelijkheid en voortbestaan van leven",
-        "rationale": "De vraag toetst voortplanting, zwangerschap en de ontwikkeling van organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in reproductie van virussen en organismen., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag onderscheidt een genetische chromosoomafwijking (Turner) van een door omgeving veroorzaakte groeiachterstand en toetst wat de NIPT kan detecteren. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-05-250bcf4a9550.png",
@@ -44732,19 +44732,19 @@
       "question_number": 9,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om A; dat sluit aan bij P3.1 Voedselrelatie."
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart hoe blokkering van GABAA-receptoren de drempelpotentiaal en activiteit van een postsynaptisch neuron beïnvloedt."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET5",
-        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
-        "subdomain_code": "B1",
-        "subdomain": "Biodiversiteit en verbondenheid van leven",
-        "rationale": "De vraag toetst ecologische interacties en voedselrelaties tussen organismen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst De vraag verklaart hoe blokkering van GABAA-receptoren de drempelpotentiaal en activiteit van een postsynaptisch neuron beïnvloedt. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-09-279cc9883e53.png",
@@ -44817,19 +44817,19 @@
       "question_number": 11,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.5 Uitscheiding",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen nierfunctie, uitscheiding en regulering van water en opgeloste stoffen. De vraag vraagt om voorbeelden van een juist antwoord:   Bij een langdurige dagelijkse opname vindt ophoping van fipronil pl; dat sluit aan bij O1.5 Uitscheiding."
+        "endterm_code": "A9",
+        "endterm_label": "A9 · Waarderen en oordelen",
+        "concept_code": "Waarderen en oordelen",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag vergelijkt een norm voor kortdurende blootstelling met een dagelijkse norm en vraagt waarom bescherming tegen langdurige gezondheidsrisico's strenger is."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET10",
-        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
-        "subdomain_code": "B4",
-        "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst nierfunctie, uitscheiding en regulering van water en opgeloste stoffen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET28",
+        "endterm_label": "ET28 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met gezondheid. (D1 · Vraagstukken)",
+        "subdomain_code": "D1",
+        "subdomain": "Vraagstukken",
+        "rationale": "De vraag toetst De vraag vergelijkt een norm voor kortdurende blootstelling met een dagelijkse norm en vraagt waarom bescherming tegen langdurige gezondheidsrisico's strenger is. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met gezondheid.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-11-894f874c97ac.png",
@@ -45028,19 +45028,19 @@
       "question_number": 16,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "M1",
-        "endterm_label": "M1 · Eiwitsynthese",
-        "concept_code": "M1.1 DNA",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen DNA als drager van erfelijke informatie en de interpretatie van DNA-gegevens. De vraag vraagt om 1. onjuist 2. juist 3. juist; dat sluit aan bij M1.1 DNA."
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.4 Soortvorming",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag interpreteert een fylogenetische stamboom en uitspraken over verwantschap en evolutionaire afstamming."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET13",
-        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
-        "subdomain_code": "B6",
-        "subdomain": "Erfelijkheid en voortbestaan van leven",
-        "rationale": "De vraag toetst DNA als drager van erfelijke informatie en de interpretatie van DNA-gegevens. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET7",
+        "endterm_label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B2 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B2",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst De vraag interpreteert een fylogenetische stamboom en uitspraken over verwantschap en evolutionaire afstamming. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-16-db2f2b5464d7.png",
@@ -45158,17 +45158,17 @@
         "framework_id": "vwo-current-ce-2027",
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
-        "concept_code": "P4.3 Selectie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen selectiedruk, verschillen in overleving en veranderingen in populaties. De vraag vraagt om Uit het antwoord moet blijken dat   er (bij bruinvissen die bij de monding van de Yangtze leefden, toeval; dat sluit aan bij P4.3 Selectie."
+        "concept_code": "P4.4 Soortvorming",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart hoe geografische en ecologische isolatie tussen zee- en rivierpopulaties tot soortvorming kan leiden."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET15",
-        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
-        "subdomain_code": "B6",
-        "subdomain": "Erfelijkheid en voortbestaan van leven",
-        "rationale": "De vraag toetst selectiedruk, verschillen in overleving en veranderingen in populaties. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in evolutionaire processen., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET7",
+        "endterm_label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B2 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B2",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst De vraag verklaart hoe geografische en ecologische isolatie tussen zee- en rivierpopulaties tot soortvorming kan leiden. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-19-753fc64f7b73.png",
@@ -45199,19 +45199,19 @@
       "question_number": 20,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "P4",
-        "endterm_label": "P4 · Soortvorming",
-        "concept_code": "P4.4 Soortvorming",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen verwantschap, gemeenschappelijke afstamming en evolutionaire ontwikkeling van soorten. De vraag vraagt om 1 en 3 indien alleen de twee juiste nummers 2 indien alleen één juist nummer 1 indien alleen de twee juis; dat sluit aan bij P4.4 Soortvorming."
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.2 Fotosynthese",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent dat een parasitaire plant zonder bladgroen de lichtreactie en Calvin-cyclus niet of nauwelijks uitvoert."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET7",
-        "endterm_label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B2 · Biodiversiteit en verbondenheid van leven)",
-        "subdomain_code": "B2",
-        "subdomain": "Biodiversiteit en verbondenheid van leven",
-        "rationale": "De vraag toetst verwantschap, gemeenschappelijke afstamming en evolutionaire ontwikkeling van soorten. Dat sluit aan bij de SLO-eindterm De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag herkent dat een parasitaire plant zonder bladgroen de lichtreactie en Calvin-cyclus niet of nauwelijks uitvoert. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-20-f8a0a926f44b.png",
@@ -45628,19 +45628,19 @@
       "question_number": 30,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om C; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag reconstrueert de bloedvatenroute van sporozoïeten na een muggenbeet naar de lever; dit betreft transport via de bloedsomloop."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
-        "subdomain_code": "B7",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag reconstrueert de bloedvatenroute van sporozoïeten na een muggenbeet naar de lever; dit betreft transport via de bloedsomloop. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-30-0c429406f3c4.png",
@@ -45756,19 +45756,19 @@
       "question_number": 33,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om B; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "O9",
+        "endterm_label": "O9 · Reproductie van het organisme",
+        "concept_code": "O9.1 Voortplanting",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag koppelt de koortsvrije periode aan de vermenigvuldiging van Plasmodium in rode bloedcellen; dit betreft de reproductieve levenscyclus van de parasiet."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
-        "subdomain_code": "B7",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET12",
+        "endterm_label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst De vraag koppelt de koortsvrije periode aan de vermenigvuldiging van Plasmodium in rode bloedcellen; dit betreft de reproductieve levenscyclus van de parasiet. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in reproductie van virussen en organismen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-33-13bc774752ce.png",
@@ -45801,7 +45801,7 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.5 Uitscheiding",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen nierfunctie, uitscheiding en regulering van water en opgeloste stoffen. De vraag vraagt om Uit het antwoord moet blijken dat   bilirubine / (afbraakproducten van) hemoglobine terechtkomt in de hui; dat sluit aan bij O1.5 Uitscheiding."
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart geelzucht door afbraak van rode bloedcellen en de verwerking en uitscheiding van bilirubine."
       },
       "from2029": {
         "status": "mapped",
@@ -45810,7 +45810,7 @@
         "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
         "subdomain_code": "B4",
         "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst nierfunctie, uitscheiding en regulering van water en opgeloste stoffen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag verklaart geelzucht door afbraak van rode bloedcellen en de verwerking en uitscheiding van bilirubine. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-34-fc3deae0652c.png",
@@ -45840,19 +45840,19 @@
       "question_number": 35,
       "current": {
         "framework_id": "vwo-current-ce-2027",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om B; dat sluit aan bij O3.1 Afweer."
+        "endterm_code": "M1",
+        "endterm_label": "M1 · Eiwitsynthese",
+        "concept_code": "M1.2 Eiwitsynthese",
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart het verschil tussen mannelijke en vrouwelijke DSX-eiwitten door alternatieve splicing van pre-mRNA."
       },
       "from2029": {
         "status": "mapped",
         "framework_id": "slo-vwo-concept-v2",
-        "endterm_id": "ET16",
-        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
-        "subdomain_code": "B7",
-        "subdomain": "Reageren op veranderingen",
-        "rationale": "De vraag toetst de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens., die deze biologische relatie of werkwijze expliciet omvat."
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst De vraag verklaart het verschil tussen mannelijke en vrouwelijke DSX-eiwitten door alternatieve splicing van pre-mRNA. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-35-c06bd68bf21c.png",
@@ -46018,7 +46018,7 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Reproductie van het organisme",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de overerving en tot uiting komen van erfelijke eigenschappen. De vraag vraagt om Uit het antwoord moet blijken dat diagram 2 bij deze situatie (waarbij muggen met dit gene-drive-construc; dat sluit aan bij M7.1 Erfelijke eigenschap."
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag voorspelt de verspreiding van een gene-drive-construct in een muggenpopulatie op basis van kopiëren naar het homologe chromosoom en overerving."
       },
       "from2029": {
         "status": "mapped",
@@ -46027,7 +46027,7 @@
         "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
         "subdomain_code": "B6",
         "subdomain": "Erfelijkheid en voortbestaan van leven",
-        "rationale": "De vraag toetst de overerving en tot uiting komen van erfelijke eigenschappen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag voorspelt de verspreiding van een gene-drive-construct in een muggenpopulatie op basis van kopiëren naar het homologe chromosoom en overerving. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-39-71b74ed6ca8e.png",
@@ -46063,7 +46063,7 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.1 Energiestroom",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen energiestromen tussen producenten, consumenten en reducenten in ecosystemen. De vraag vraagt om voorbeelden van een juist antwoord:   Een groot gedeelte van de primaire productie wordt opgenomen door c; dat sluit aan bij P1.1 Energiestroom."
+        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart waarom de hoge primaire productie in Limfjorden niet leidt tot een hoge netto CO2-vastlegging; productie en verbruik binnen het ecosysteem staan centraal."
       },
       "from2029": {
         "status": "mapped",
@@ -46072,7 +46072,7 @@
         "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
         "subdomain_code": "B1",
         "subdomain": "Biodiversiteit en verbondenheid van leven",
-        "rationale": "De vraag toetst energiestromen tussen producenten, consumenten en reducenten in ecosystemen. Dat sluit aan bij de SLO-eindterm De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen., die deze biologische relatie of werkwijze expliciet omvat."
+        "rationale": "De vraag toetst De vraag verklaart waarom de hoge primaire productie in Limfjorden niet leidt tot een hoge netto CO2-vastlegging; productie en verbruik binnen het ecosysteem staan centraal. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen.."
       },
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-40-471c5236759d.png",
