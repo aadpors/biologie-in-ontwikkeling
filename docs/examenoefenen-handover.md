@@ -464,3 +464,12 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - De workflow heeft commit `972fda0368bf11a38e56146e49d15c31c680e2ad` gemaakt met uitsluitend `exam-data/bioscope-examenoefenen.json`. Er zijn geen bestanden uit `ai-exam-bundles/`, de review-ID-lijst of model-evaluatiecases gewijzigd. AI-bundelreviewkandidaten zijn als tijdelijk Actions-artifact aangemaakt; niet als bronbundelbestanden naar main gepubliceerd.
 - De publicatiecommit is gebaseerd op main inclusief de aparte toetsomgeving-commit `6a5ae1d4152a91d863170478a3eb4d0b1ab543f6`; die toetswijziging bleef intact.
 - De beheerpagina vergelijkt `run.head_sha` met de actuele main-head. Daarom wordt na deze documentatiecommit een nieuwe Examenverwerker 1.0-run op de exacte actuele main-head gestart, zodat het definitieve portable artifact ook door de beheerpagina kan worden gevonden.
+
+
+### Definitieve main-packagecontrole — 22 december 2026
+
+- Examenverwerker-workflow [#51140608580](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51140608580) op main-commit `461f4c48a2eb41600f393b30b25e0cf313a309a2`: **completed / success**.
+- Python-regressies, fragmentaudit, JavaScript-check, echte VWO-diagnose, Windows-bootstrap-/startsmoketest en portable packagevalidatie zijn allemaal geslaagd.
+- Main-artifact `examenverwerker-1.0.0-portable`, ID `17583330931`, 453.406 bytes, SHA-256 `0cfb94e10163a6c0225a0f5e6d0ddcd326a407427de52d37126333070242f3af`. Het artifact verloopt op 21 januari 2027.
+- Op dat moment wees `main` exact naar de geteste commit. Deze documentatie-update veroorzaakt nog een laatste package-run op de nieuwe docs-only head, zodat de beheerpagina's strikte head-SHA-controle ook na het bijwerken van deze audit blijft voldoen.
+- De main-publicatieworkflow heeft uitsluitend `exam-data/bioscope-examenoefenen.json` gewijzigd; geen bestand in `ai-exam-bundles/`, geen review-ID-lijst en geen model-evaluatiecase is door deze Examenverwerker-release gewijzigd.
