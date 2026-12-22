@@ -46,7 +46,11 @@ class AmendmentCropTests(unittest.TestCase):
                 self.assertIn("Toelichting", excerpt)
                 self.assertIn("Fenylalanine", excerpt)
                 self.assertNotIn("Ik verzoek", excerpt)
-                self.assertLess(rect.height, 400)
+                output = Path(tmp) / "q30-amendment.png"
+                pixmap = renderer.render_trimmed_region(document[0], rect, output)
+                self.assertTrue(output.is_file())
+                self.assertLess(pixmap.height, 600,
+                    "The rendered crop should trim empty space before the administrative footer.")
 
     def test_selects_the_correct_notice_when_multiple_questions_share_a_page(self):
         with tempfile.TemporaryDirectory() as tmp:
