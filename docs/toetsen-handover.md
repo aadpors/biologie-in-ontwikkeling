@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 22 december 2026 — contextleesvenster functioneel heringericht
+Laatst bijgewerkt: 22 december 2026 — mainline-integratie en publicatiestatus leesvenster gecontroleerd
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -131,18 +131,33 @@ Werkbranch: `fix/context-reader-functional-layout-20261222`, gebaseerd op `featu
 - De wijziging beperkt zich tot de weergave in `toetsen.html` en de bijbehorende browser-/statische regressietests. Selectie, filters, concept opslaan/bewerken, publiceren, leerlingweergave, examendata en Supabase-schema's zijn niet aangepast.
 - De browserproef controleert onder meer de volgorde en volledigheid van alle context- en vraagafbeeldingen, het ontbreken van tekst tussen afbeeldingen, de tussenruimte en de verhouding tussen de breedte van het leesvenster en de setbediening.
 
-**Status:** implementatie en tests staan op de genoemde werkbranch. De regressietests moeten nog door CI worden uitgevoerd; deze wijziging is nog niet samengevoegd naar de AI-werkbranch of `main` en is niet afzonderlijk gepubliceerd.
+**Status bij eerste vastlegging:** implementatie en tests stonden op de genoemde werkbranch. De onderstaande statusupdate bevat de actuele integratie- en publicatiestatus.
 
-## Integratie contextleesvenster afgerond — 22 december 2026
+## Contextleesvenster — actuele integratie- en publicatiestatus (22 december 2026)
 
-Dit statusblok actualiseert de eerdere implementatie-/teststatus hierboven.
+### Functionele wijziging
+- Op brede schermen staan vraagbank, setbediening en contextleesvenster in drie kolommen.
+- De setbediening is bewust smaller dan het leesvenster.
+- Contextfragmenten verschijnen eerst, in bronvolgorde; daarna volgen de bijbehorende vraagafbeeldingen in vraagnummervolgorde.
+- Tussen de afbeeldingen staat geen beschrijvende tekst; de tussenruimte is 7 px.
+- Elk fragment kan nog steeds op volledige grootte in een nieuw tabblad worden geopend.
+- Op middelgrote schermen verhuist het leesvenster naar een eigen rij; op mobiele schermen stapelen de onderdelen verticaal.
 
-- Implementatie en regressietests zijn via PR #121 samengevoegd in `feature/ai-exam-coach-20261221`.
-- Mergecommit: `1e126cfde60fe741b19131beb0b4506cf66c788d`.
-- De volledige GitHub Actions-run 51022147556 is geslaagd: websitevalidatie, oefensetbrowser, homepagebrowser, beheerbrowser en leerlingaccountbrowser.
-- De oefensetbrowserproef heeft de nieuwe leesvensterweergave en bestaande docent-/leerlingflow in Chromium doorlopen.
-- De algemene validator is bijgewerkt van de oude `.context-reader`-klasse naar de nieuwe `.reader-pane`-structuur. De volgende regressiechecks zijn toegevoegd: kolombreedte, afbeeldingvolgorde, tekstloze afbeeldingsstapel, 7 px tussenruimte en responsive gedrag op tablet/mobiel.
-- De CI-validatie liep via tijdelijke spiegel-PR #122 naar `main`, omdat de bestaande workflow de AI-werkbranch niet als pull-requestdoel bevat. De zes relevante bronbestanden en de examendataset waren SHA-identiek aan PR #121. Spiegel-PR #122 is daarna gesloten zonder merge.
-- De AI-werkbranch is niet naar `main` gemerged en er is niets naar productie gepubliceerd. Er zijn geen Supabase-wijzigingen gedaan.
+### Integratie en validatie
+- De implementatie is eerst via PR #121 samengevoegd in `feature/ai-exam-coach-20261221` (mergecommit `1e126cfde60fe741b19131beb0b4506cf66c788d`).
+- Bij controle op 22 december 2026 bevat `main` de beoogde leesvensterimplementatie in `toetsen.html` en de bijbehorende controles in:
+  - `scripts/validate-site.mjs`
+  - `scripts/validate-teacher-assessments.mjs`
+  - `tests/practice-sets-browser-test.cjs`
+- De actuele `main`-head na de geslaagde datasetpublicatie is `176a70d1d372127107a9c058ab7791c67f0f2575`. De gerichte websitevalidatie op deze commit is geslaagd in Actions-run [51092129636](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51092129636), inclusief Chromium-proeven voor oefensets, homepage, beheer en leerlingaccounts.
+- De push-workflow voor datasetpublicatie, Actions-run [51092129646](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51092129646), is volledig geslaagd. De workflow heeft de dataset opnieuw opgebouwd, rubricering en bronbundels gevalideerd, de complete website- en Chromium-proeven uitgevoerd en de gevalideerde dataset naar `main` gepubliceerd.
+- De `main`-head is daarna bijgewerkt naar commit `176a70d1d372127107a9c058ab7791c67f0f2575`. De leesvensterbestanden zijn ongewijzigd aanwezig op deze actuele hoofdversie.
+- De feitelijke GitHub Pages-deployment van deze laatste `main`-head is bij deze controle niet onafhankelijk bevestigd. Daarom wordt hier niet beweerd dat de aanpassing al zichtbaar is op de live website.
 
-**Huidige status:** contextleesvenster geïmplementeerd, browsermatig getest en geïntegreerd in de AI-werkbranch. De aanpassing is nog niet live op de BioScope-productiewebsite.
+### Reikwijdte en veiligheid
+- De leesvensterwijziging raakt de docentweergave en de bijbehorende regressietests.
+- Selectie, filters, concept opslaan/bewerken en publiceren zijn functioneel ongemoeid gelaten.
+- Er is voor deze leesvensterwijziging geen Supabase-schema- of databasewijziging uitgevoerd.
+- De volledige AI-werkbranch is niet als geheel naar `main` samengevoegd; daarmee zijn de overige, niet-gerelateerde wijzigingen buiten deze gerichte wijziging gehouden.
+
+**Huidige status:** de leesvenster-code en regressiechecks staan op `main`. De websitevalidatie én de afzonderlijke examendatasetpublicatie zijn geslaagd. De zichtbaarheid van de nieuwste `main`-head op de live GitHub Pages-site is nog niet onafhankelijk bevestigd.
