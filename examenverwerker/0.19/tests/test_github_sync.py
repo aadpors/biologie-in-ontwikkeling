@@ -1160,7 +1160,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
 
             def fake_request(token, method, endpoint, payload=None):
                 calls.append((method, endpoint, payload))
-                if method == "GET" and endpoint.endswith("/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+                if method == "GET" and endpoint.endswith("/git/ref/heads/data%2Fexamenverwerker-sync"):
                     return {"object": {"sha": "base-commit"}}
                 if method == "GET" and endpoint.endswith("/git/commits/base-commit"):
                     return {"tree": {"sha": "base-tree"}}
@@ -1381,7 +1381,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
             successful_blob_paths = []
 
             def fake_request(_token, method, endpoint, payload=None):
-                if method == "GET" and endpoint.endswith("/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+                if method == "GET" and endpoint.endswith("/git/ref/heads/data%2Fexamenverwerker-sync"):
                     return {"object": {"sha": branch_head["sha"]}}
                 if method == "GET" and "/git/commits/" in endpoint:
                     return {"tree": {"sha": "tree-" + branch_head["sha"]}}
