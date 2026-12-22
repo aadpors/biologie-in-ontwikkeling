@@ -22,6 +22,10 @@ on:
       - 'ai-exam-bundles/**'
       - 'cloudflare/ai-exam-coach/**'
       - 'tests/ai-exam-bundles.test.mjs'
+      - 'tests/ai-source-review-page.test.mjs'
+      - 'tests/ai-source-review-browser-test.cjs'
+      - 'scripts/apply-ai-source-review.mjs'
+      - 'tests/apply-ai-source-review.test.mjs'
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -121,6 +125,10 @@ jobs:
               - 'tests/examenverwerker-chunks.test.mjs'
               - 'ai-exam-bundles/**'
               - 'tests/ai-exam-bundles.test.mjs'
+              - 'tests/ai-source-review-page.test.mjs'
+              - 'tests/ai-source-review-browser-test.cjs'
+              - 'scripts/apply-ai-source-review.mjs'
+              - 'tests/apply-ai-source-review.test.mjs'
               - 'cloudflare/ai-exam-coach/**'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
@@ -219,7 +227,8 @@ jobs:
           node --check scripts/build-ai-exam-bundles.mjs
           node --check scripts/run-ai-model-evaluation.mjs
           node --check scripts/review-ai-model-evaluation.mjs
-          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
+          node --check scripts/apply-ai-source-review.mjs
+          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs tests/ai-source-review-page.test.mjs tests/apply-ai-source-review.test.mjs
       - name: Test isolated Cloudflare AI helper and usage limits
         working-directory: cloudflare/ai-exam-coach
         run: |
@@ -450,6 +459,38 @@ jobs:
           retention-days: 7
 
 
+
+  ai-source-review-browser:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact review workbench under test
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the read-only source review page
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/ai-source-review.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/ai-exam-bundles/review.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/ai-source-review.log
+          exit 1
+      - name: Verify all source bundles, local human review and export in Chromium
+        run: node tests/ai-source-review-browser-test.cjs
 
   preview-package:
     if: github.event_name == 'push' && contains(fromJSON('["bouw/examenoefenen-v13-brondata-clean","ontwikkeling/bioscope-v11-geintegreerd","release/examenverwerker-0.19.39"]'), github.ref_name)
