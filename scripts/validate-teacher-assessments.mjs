@@ -15,7 +15,7 @@ assert.ok(page.includes('filter-end') && page.includes('c.end===end'),'Docent mo
 assert.ok(page.includes('class="panel set-builder"') && page.includes('class="layout"'),'Oefenset-bediening moet als afzonderlijke balk boven de vraagbank en het contextleesvenster staan');
 assert.ok(page.includes('grid-template-columns:minmax(0,1.22fr) minmax(0,1.97fr)'),'Desktop moet de vrijgekomen middelste kolomruimte aan het contextleesvenster toewijzen');
 assert.ok(page.includes('.set-builder-actions{display:flex') && page.includes('.set-builder{display:grid;'),'Oefenset-bediening moet horizontaal worden opgebouwd');
-assert.ok(page.includes('className="reader-images"') && page.includes('gap:10px'),'Context- en vraagfragmenten moeten compact als afbeeldingen met iets ruimere tussenruimte worden gestapeld');
+assert.ok(page.includes('className="reader-images"') && page.includes('gap:12px'),'Context- en vraagfragmenten moeten compact als afbeeldingen met iets ruimere tussenruimte worden gestapeld');
 assert.ok(page.includes('questionNumbers||[]') && page.includes('emittedFragments') && page.includes('leadingFragments'),'Het contextleesvenster moet de contextfragmenten per vraag verweven zoals in de oefenmodule');
 assert.ok(!page.includes('reader-fragment') && !page.includes('reader-label'),'Het contextleesvenster mag geen overbodige tekstblokken rond fragmenten tonen');
 assert.ok(page.includes('"Deselecteer context"') && page.includes('items.every(q=>selected.has(q.id))') && page.includes('selected.delete(q.id)'),'Een volledig geselecteerde context moet met dezelfde knop in één keer kunnen worden gedeselecteerd');
