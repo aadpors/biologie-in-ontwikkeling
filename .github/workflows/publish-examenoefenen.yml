@@ -12,6 +12,8 @@ on:
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-context-group-utils.mjs'
+      - 'tests/exam-context-group-utils.test.mjs'
       - 'scripts/exam-source-document-utils.mjs'
       - 'scripts/exam-source-document-overrides.json'
       - 'tests/exam-source-document-utils.test.mjs'
@@ -43,6 +45,8 @@ on:
     paths:
       - 'scripts/render-published-cv-snippets.py'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-context-group-utils.mjs'
+      - 'tests/exam-context-group-utils.test.mjs'
       - 'scripts/exam-source-document-utils.mjs'
       - 'scripts/exam-source-document-overrides.json'
       - 'tests/exam-source-document-utils.test.mjs'
@@ -210,6 +214,9 @@ jobs:
         working-directory: website
         run: |
           node --check scripts/build-examenoefenen-data.mjs
+          node --check scripts/exam-context-group-utils.mjs
+          node --check tests/exam-context-group-utils.test.mjs
+          node --test tests/exam-context-group-utils.test.mjs
           node --check scripts/exam-closed-answer-utils.mjs
           node --check scripts/exam-source-document-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
