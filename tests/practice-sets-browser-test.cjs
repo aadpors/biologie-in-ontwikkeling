@@ -128,6 +128,9 @@ async function installMock(page) {
     await installMock(teacher);
     await teacher.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
     await teacher.locator("#teacher-view").waitFor({ state: "visible" });
+    const openFilter = async filter => {
+      if (!(await filter.locator("details").evaluate(details => details.open))) await filter.locator("summary").click();
+    };
     const currentDataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
     const expectedSourceCount = currentDataset.totals.questionCount + " vragen";
     await teacher.locator("#source-count").filter({ hasText: expectedSourceCount }).waitFor({ state: "visible" });
@@ -137,6 +140,7 @@ async function installMock(page) {
     assert.deepEqual(yearOptions, expectedYears, "Jaartalfilter moet alle examenjaren uit de actuele dataset bevatten");
     const yearMaster = yearFilter.locator(".multi-filter-all input");
     assert.equal(await yearMaster.isChecked(), true, "Alle examenjaren moeten standaard geselecteerd zijn");
+    await openFilter(yearFilter);
     await yearMaster.uncheck();
     assert.equal(await teacher.locator("#visible-count").innerText(), "0 vragen zichtbaar", "Deselecteer alles moet de filterselectie leegmaken");
     for (const year of expectedYears) {
@@ -159,6 +163,7 @@ async function installMock(page) {
     assert.ok(themeValues.length > 1, "De thematest vereist meerdere beschikbare thema's");
     const selectedThemes = themeValues.slice(0, 2);
     const themeMaster = themeFilter.locator(".multi-filter-all input");
+    await openFilter(themeFilter);
     await themeMaster.uncheck();
     await themeInputs.nth(0).check();
     await themeInputs.nth(1).check();
@@ -272,8 +277,10 @@ async function installMock(page) {
     assert.ok(mobileFilterMenu && mobileFilterMenu.x >= 0 && mobileFilterMenu.x + mobileFilterMenu.width <= mobileTeacher.viewport, "Mobiele filterdropdown moet binnen het scherm blijven");
     await teacher.locator("#filter-theme summary").click();
     await teacher.setViewportSize({ width: 1440, height: 1000 });
-    await teacher.locator("#filter-type .multi-filter-all input").uncheck();
-    await teacher.locator('#filter-type .multi-filter-option input[value="meerkeuze"]').check();
+    const typeFilter = teacher.locator("#filter-type");
+    await openFilter(typeFilter);
+    await typeFilter.locator(".multi-filter-all input").uncheck();
+    await typeFilter.locator('.multi-filter-option input[value="meerkeuze"]').check();
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenen: testconcept");
     await teacher.locator("#set-instructions").fill("Oefen en bekijk na iedere vraag de feedback.");
@@ -290,7 +297,8 @@ async function installMock(page) {
     assert.equal(updateCall.p_items.length, 1, "De bijgewerkte vraagselectie moet via de update-RPC worden opgeslagen");
     assert.match(await teacher.locator("#my-sets").innerText(), /Oefenset bijgewerkt/, "Bijgewerkt concept moet opnieuw in Mijn oefensets verschijnen");
     await teacher.setViewportSize({ width: 1440, height: 1000 });
-    await teacher.locator("#filter-type .multi-filter-all input").check();
+    await openFilter(typeFilter);
+    await typeFilter.locator(".multi-filter-all input").check();
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
     await teacher.locator("#publish-set").evaluate(button => button.click());
