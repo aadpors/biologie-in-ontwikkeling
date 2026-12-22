@@ -167,7 +167,7 @@ def render_amendment(pdf_path, question_number, output):
             )
         page_index, page, rect = selected
         target = OUT / output
-        render_trimmed_region(page, rect, target, padding_points=2.0)
+        render_trimmed_region(page, rect, target)
         if not target.is_file() or target.stat().st_size < 200:
             raise RuntimeError(f"Generated question-specific amendment is empty: {target}")
         print(
