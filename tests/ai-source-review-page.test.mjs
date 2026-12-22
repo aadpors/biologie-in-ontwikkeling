@@ -43,6 +43,9 @@ assert.match(script, /candidate\.alreadyApproved\) return/,
 assert.match(script, /if \(d\.decision === "pending"\) return/,
   "Onbesliste kandidaten mogen niet als goedgekeurd worden geëxporteerd.");
 assert.match(script, /decision\.decision = "control_required"/);
+assert.match(script, /reject\.textContent = "Controle nodig"/);
+assert.match(script, /controleopmerking/);
+assert.doesNotMatch(html, /Correctie nodig/);
 assert.match(script, /Lokaal: controle nodig/);
 assert.match(script, /delete value\.correctionRequired/,
   "Oude lokaal opgeslagen lockvlaggen moeten bij het laden worden opgeruimd.");
