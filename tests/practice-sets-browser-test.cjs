@@ -143,18 +143,31 @@ async function installMock(page) {
     const enlargedImages = reader.locator(".reader-images > .reader-image-link > img");
     assert.ok(await enlargedImages.count() >= 3, "Context- en vraagfragmenten moeten in het leesvenster zichtbaar zijn");
     assert.equal(await reader.locator(".reader-images").innerText(), "", "De fragmentafbeeldingen moeten zonder tekst ertussen onder elkaar staan");
-    assert.equal(await reader.locator(".reader-images").evaluate(el => getComputedStyle(el).gap), "7px", "Er moet slechts een kleine vaste witruimte tussen fragmenten staan");
+    assert.equal(await reader.locator(".reader-images").evaluate(el => getComputedStyle(el).gap), "10px", "Er moet iets ruimere, vaste witruimte tussen fragmenten staan");
     const linkTitles = await reader.locator(".reader-image-link").evaluateAll(links => links.map(link => link.title));
     assert.ok(linkTitles.length >= 3 && linkTitles.every(title => title.includes("volledige grootte")), "Alle fragmenten moeten op volledige grootte open kunnen");
     const group = currentDataset.contextGroups.find(item => item.id === currentDataset.questions[0].contextGroupId);
     assert.equal(group.title, groupTitle, "Leesvenster moet de eerste zichtbare contextgroep tonen");
     const groupedQuestions = currentDataset.questions.filter(q => q.contextGroupId === group.id).sort((a,b) => Number(a.number)-Number(b.number));
-    const expectedImageUrls = [
-      ...(group.fragments || []).slice().sort((a,b) => (a.order || 0)-(b.order || 0)).map(fragment => fragment.imageUrl || fragment.url),
-      ...groupedQuestions.flatMap(q => (q.questionImages || []).map(image => image.url || image.imageUrl))
-    ].filter(Boolean);
+    const contextFragments = group.fragments || [];
+    const emittedFragments = new Set();
+    const questionSequenceUrls = [];
+    for (const question of groupedQuestions) {
+      for (const [fragmentIndex, fragment] of contextFragments.entries()) {
+        if (emittedFragments.has(fragmentIndex)) continue;
+        if ((fragment.questionNumbers || []).map(Number).includes(Number(question.number))) {
+          emittedFragments.add(fragmentIndex);
+          questionSequenceUrls.push(fragment.imageUrl || fragment.url);
+        }
+      }
+      questionSequenceUrls.push(...(question.questionImages || []).map(image => image.url || image.imageUrl));
+    }
+    const leadingContextUrls = contextFragments
+      .filter((_, index) => !emittedFragments.has(index))
+      .map(fragment => fragment.imageUrl || fragment.url);
+    const expectedImageUrls = [...leadingContextUrls, ...questionSequenceUrls].filter(Boolean);
     const shownImageUrls = await enlargedImages.evaluateAll(images => images.map(image => image.getAttribute("src")));
-    assert.deepEqual(shownImageUrls, expectedImageUrls, "Context- en vraagafbeeldingen moeten in bronvolgorde direct na elkaar staan");
+    assert.deepEqual(shownImageUrls, expectedImageUrls, "Fragmenten moeten dezelfde context-vraagvolgorde volgen als de oefenmodule");
     const widths = await teacher.evaluate(() => {
       const builder = document.querySelector(".set-builder");
       const layout = document.querySelector(".layout");

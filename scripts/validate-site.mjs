@@ -270,8 +270,9 @@ assert.ok(assessmentPage.includes('id="context-reader"') && assessmentPage.inclu
   'De oefensetbouwer moet een apart contextleesvenster bevatten');
 assert.ok(assessmentPage.includes('function renderContextReader(groupId)') && assessmentPage.includes('read.textContent="Lees context"'),
   'Iedere contextgroep moet het contextleesvenster kunnen openen');
-assert.ok(assessmentPage.includes('.slice().sort((a,b)=>(a.order||0)-(b.order||0))'),
-  'Contextfragmenten moeten op bronvolgorde worden weergegeven');
+assert.ok(assessmentPage.includes('const fragments=g.fragments||[]') && assessmentPage.includes('(f.questionNumbers||[])') &&
+  assessmentPage.includes('emittedFragments') && assessmentPage.includes('leadingFragments'),
+  'Contextfragmenten moeten volgens dezelfde vraaggebonden volgorde als in de oefenmodule worden weergegeven');
 assert.ok(assessmentPage.includes('.sort((a,b)=>Number(a.number)-Number(b.number))') && assessmentPage.includes('q.questionImages||[]'),
   'Vraagfragmenten moeten met gekoppelde vragen in nummer-volgorde worden weergegeven');
 assert.ok(assessmentPage.includes('link.target="_blank"') && assessmentPage.includes('rel="noopener noreferrer"'),

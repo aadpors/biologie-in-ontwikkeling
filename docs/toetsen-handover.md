@@ -127,7 +127,7 @@ Na de migratie rapporteert de Advisor waarschuwingen voor (1) RLS-policies op `a
 - In deze balk staan de geselecteerde-vragenteller, instructie/leerdoel, instelling voor willekeurige vraagvolgorde en de acties **Concept opslaan** en **Oefenset delen**.
 - De vraagbank en het contextleesvenster staan daaronder in twee kolommen.
 - De eerder door de middelste Oefenset-kolom ingenomen ruimte is toegevoegd aan het contextleesvenster. Op brede schermen gebruikt de vraagbank 1,22 fractie en het contextleesvenster 1,97 fractie van de beschikbare kolomruimte.
-- De bestaande leesvensterweergave blijft behouden: eerst contextfragmenten in bronvolgorde, daarna vraagafbeeldingen in vraagnummervolgorde; zonder beschrijvende tekst tussen de afbeeldingen en met 7 px tussenruimte. Fragmenten blijven aanklikbaar voor weergave op volledige grootte.
+- De leesvensterweergave volgt dezelfde volgorde als de leerling-oefenmodule: contextfragmenten die niet aan een zichtbare vraag gekoppeld zijn komen eerst; daarna volgen per vraag (oplopend vraagnummmer) de bijbehorende contextfragmenten en vervolgens de vraagafbeelding(en). Elk contextfragment wordt precies één keer getoond. Er staat geen beschrijvende tekst tussen de afbeeldingen; de tussenruimte is 10 px. Fragmenten blijven aanklikbaar voor weergave op volledige grootte.
 
 ### Responsive gedrag
 - Op brede schermen staan de Oefenset-bediening horizontaal en de vraagbank/het leesvenster naast elkaar.
@@ -160,7 +160,7 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De dataset houdt 19 verschillen tussen de oorspronkelijke vraagtypeanalyse en het antwoordtype uit het correctievoorschrift als auditvlag bij. De leerlingweergave wordt via de vastgelegde vraagtype-resolver bepaald; de volledige browserproef is geslaagd.
 - Er zijn 1.308 officiële antwoordmodelafbeeldingen gegenereerd, waaronder vijf aanvullende CV-fragmenten.
 - De volledige oefenmodule is met Chromium getest: 28 examens en 1.189 vragen, 176 contextgroepen, bron-PDF's, context- en vraagafbeeldingen, antwoordmodellen, aanvullingen, filters, scoreopslag, leerlinglogin-simulatie en mobiele layout. De test eindigde met `PASS` en nul browserfouten.
-- De docentbouwer met het contextleesvenster is opgenomen in de integrale release. Het leesvenster staat op brede schermen ruimer dan de setbediening en toont context- en vraagafbeeldingen direct onder elkaar met 7 px tussenruimte, zonder tussenliggende beschrijvende tekst.
+- De docentbouwer met het contextleesvenster is opgenomen in de integrale release. Het leesvenster staat op brede schermen ruimer dan de setbediening en toont context- en vraagafbeeldingen zonder tussenliggende beschrijvende tekst met 10 px tussenruimte. De volgorde is dezelfde als in de oefenmodule: niet-vraaggebonden contextfragmenten eerst, daarna per vraag de bijbehorende contextfragmenten en vraagafbeelding(en).
 - De publicatiecommit is `176a70d1d372127107a9c058ab7791c67f0f2575`. De publicatieworkflow `51092129646` is geslaagd. De GitHub Pages-build en deployment `51093421591` zijn bij poging 2 geslaagd; poging 1 strandde door een tijdelijke GitHub API-503, niet door een inhoudelijke fout.
 - De oefenmodule is bereikbaar via [BioScope examenoefenen](https://aadpors.github.io/biologie-in-ontwikkeling/examenoefenen.html).
 
