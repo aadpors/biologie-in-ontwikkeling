@@ -5,7 +5,6 @@ import tempfile
 from pathlib import Path
 
 import fitz
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "render-published-cv-snippets.py"
@@ -18,25 +17,27 @@ def create_pdf(path, page_count=1):
     document = fitz.open()
     for _ in range(page_count):
         document.new_page(width=600, height=800)
-    document.save(path)
-    document.close()
-
+    return document
 
 def image_size(path):
-    with Image.open(path) as image:
-        return image.size
+    document = fitz.open(path)
+    try:
+        rect = document[0].rect
+        return (rect.width, rect.height)
+    finally:
+        document.close()
 
 
 def test_numbered_amendment_isolated_from_next_question(output_dir):
     source = output_dir / "multiple-amendments.pdf"
-    create_pdf(source)
-    with fitz.open(source) as document:
-        page = document[0]
-        page.insert_text((60, 145), "Op pagina 10, bij vraag 30, correctie", fontsize=12)
-        page.insert_text((60, 172), "Voor vraag 30 wordt antwoord B ook goed gerekend.", fontsize=12)
-        page.insert_text((60, 430), "Op pagina 12, bij vraag 31, correctie", fontsize=12)
-        page.insert_text((60, 457), "Voor vraag 31 wordt antwoord C ook goed gerekend.", fontsize=12)
-        document.save(source, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
+    document = create_pdf(source)
+    page = document[0]
+    page.insert_text((60, 145), "Op pagina 10, bij vraag 30, correctie", fontsize=12)
+    page.insert_text((60, 172), "Voor vraag 30 wordt antwoord B ook goed gerekend.", fontsize=12)
+    page.insert_text((60, 430), "Op pagina 12, bij vraag 31, correctie", fontsize=12)
+    page.insert_text((60, 457), "Voor vraag 31 wordt antwoord C ook goed gerekend.", fontsize=12)
+    document.save(source)
+    document.close()
 
     MODULE.OUT = output_dir / "rendered"
     MODULE.OUT.mkdir(parents=True, exist_ok=True)
@@ -49,11 +50,11 @@ def test_numbered_amendment_isolated_from_next_question(output_dir):
 
 def test_single_page_without_question_reference_is_cropped_to_text_bounds(output_dir):
     source = output_dir / "one-page-unlabelled-amendment.pdf"
-    create_pdf(source)
-    with fitz.open(source) as document:
-        document[0].insert_text((85, 250), "Aanvulling: Opmerking bij het correctievoorschrift", fontsize=12)
-        document[0].insert_text((85, 275), "Voor deze vraag wordt een alternatief antwoord geaccepteerd.", fontsize=12)
-        document.save(source, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
+    document = create_pdf(source)
+    document[0].insert_text((85, 250), "Aanvulling: Opmerking bij het correctievoorschrift", fontsize=12)
+    document[0].insert_text((85, 275), "Voor deze vraag wordt een alternatief antwoord geaccepteerd.", fontsize=12)
+    document.save(source)
+    document.close()
 
     MODULE.OUT = output_dir / "rendered"
     MODULE.OUT.mkdir(parents=True, exist_ok=True)
@@ -66,11 +67,11 @@ def test_single_page_without_question_reference_is_cropped_to_text_bounds(output
 
 def test_multi_page_document_without_question_anchor_fails_closed(output_dir):
     source = output_dir / "ambiguous-multi-page-amendment.pdf"
-    create_pdf(source, page_count=2)
-    with fitz.open(source) as document:
-        for index, page in enumerate(document):
-            page.insert_text((60, 150), f"Algemene aanvulling {index + 1}", fontsize=12)
-        document.save(source, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
+    document = create_pdf(source, page_count=2)
+    for index, page in enumerate(document):
+        page.insert_text((60, 150), f"Algemene aanvulling {index + 1}", fontsize=12)
+    document.save(source)
+    document.close()
 
     MODULE.OUT = output_dir / "rendered"
     MODULE.OUT.mkdir(parents=True, exist_ok=True)
