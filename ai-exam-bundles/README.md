@@ -30,7 +30,7 @@ De acht kandidaten voor de eerste modelbenchmark kunnen worden gecontroleerd met
 - De oorspronkelijke opgaven-PDF, het correctievoorschrift en een eventuele aanvulling zijn als afzonderlijke PDF-bronnen te openen. De huidige en toekomstige rubricering worden naast de bronbeelden getoond.
 - Een kandidaat kan alleen lokaal als goedgekeurd worden gemarkeerd wanneer de reviewer alle vijf inhoudelijke controles bevestigt, een eigen naam/initialen, datum en korte auditnotitie invult en alle bronbeelden hash-gecontroleerd zijn. De export controleert deze voorwaarden opnieuw voordat de approval-patch wordt samengesteld.
 - De pagina bewaart de invoer uitsluitend in de lokale browseropslag. De export bevat reviewbeslissingen en een beperkte approval-patch voor expliciet goedgekeurde kandidaten. Er wordt niets naar GitHub of een andere server geschreven.
-- Kandidaten die al op `main` zijn goedgekeurd blijven zichtbaar als alleen-lezen en kunnen niet opnieuw worden gewijzigd. Een kandidaat met `correctie nodig` blijft pending en levert geen approval-record op.
+- Kandidaten die al op `main` zijn goedgekeurd blijven zichtbaar als alleen-lezen en kunnen niet opnieuw worden gewijzigd. Een kandidaat met `controle nodig` blijft pending en levert geen approval-record op. Het is een aandachtspunt, geen permanente blokkade: na verdere controle kan dezelfde bronfingerprint alsnog expliciet worden goedgekeurd.
 - De export is geen deployment en geen automatische vrijgave. De projectbeheerder verwerkt uitsluitend de door de docent zelf afgetekende approval-patch in `reviewed-question-ids.json`; daarna bouwt en publiceert de normale workflow de actuele bundels opnieuw.
 
 De reviewpagina kan worden gebruikt zonder account, token of API-sleutel. Er worden geen leerlinggegevens of leerlingantwoorden verwerkt. De acht bundels bevatten uitsluitend openbaar examenmateriaal en bijbehorende curriculumrubricering.
@@ -45,6 +45,6 @@ Na een echte menselijke bronreview:
 
    `node scripts/apply-ai-source-review.mjs <review-export.json>`
 
-Het importscript controleert datasetversie, broncommit, vraag-ID's, huidige pending-status, source fingerprint, bundel-SHA-256, bundelinhoud, reviewer, datum, alle vijf checklistwaarden en de aansluiting tussen reviewbeslissing en approval-patch. Bij een afwijking wordt niets geschreven. Correctieverzoeken worden niet als goedkeuring verwerkt.
+Het importscript controleert datasetversie, broncommit, vraag-ID's, huidige pending-status, source fingerprint, bundel-SHA-256, bundelinhoud, reviewer, datum, alle vijf checklistwaarden en de aansluiting tussen reviewbeslissing en approval-patch. Bij een afwijking wordt niets geschreven. Een status `controle nodig` wordt niet als goedkeuring verwerkt; na aanvullende controle kan de reviewer de status bewust wijzigen in goedgekeurd.
 
 Bij succes wordt uitsluitend `ai-exam-bundles/reviewed-question-ids.json` atomair lokaal bijgewerkt. Het script voert geen commit, push, modelaanroep, Worker-deployment of Supabase-wijziging uit. Controleer daarna de diff en maak een afzonderlijke PR voor de menselijke reviewrecords. De normale publicatieworkflow bouwt vervolgens de fingerprint-gebonden bundels opnieuw; pas als manifest en bundel beide `approved` tonen, kan de evaluatie-Worker de bron gebruiken.
