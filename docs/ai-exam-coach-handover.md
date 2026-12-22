@@ -953,3 +953,33 @@ Dit statusblok vervangt de eerdere vermeldingen dat PR #115 nog draft/open is en
 - Er mag geen AI-goedkeuring worden ingevuld namens de BioScope-docent. De fingerprint-gebonden reviewvelden worden pas na diens zelfstandige controle vastgelegd. De leerling-AI blijft uit totdat ook de benchmark volledig is geslaagd en de afzonderlijke vrijgavebeslissing is genomen.
 
 **Huidige status:** de examenbronbundels voor alle 1.189 vragen zijn compleet en gepubliceerd op `main`; de oefenmodule is live. De AI-examencoach is technisch geïntegreerd maar bewust niet geactiveerd. De resterende werkzaamheden zijn de definitieve menselijke bronreview van de acht representatieve kandidaatvragen, de echte modelbenchmark met twee onafhankelijke beoordelaars en daarna de expliciete vrijgave.
+
+## Menselijke AI-bronreview werkbank — 22 december 2026
+
+Werkbranch: `feature/ai-source-review-workbench-20261222`. PR: [#132 — Voeg veilige reviewomgeving voor AI-examenbronnen toe](https://github.com/aadpors/biologie-in-ontwikkeling/pull/132).
+
+### Doel en werking
+De acht representatieve bronbundels uit de tien benchmarkgevallen kunnen voortaan in één aparte reviewpagina worden gecontroleerd: `ai-exam-bundles/review.html`.
+
+- De pagina vergelijkt de acht review-ID's met de unieke vraag-ID's uit de tien vaste benchmarkgevallen.
+- Voor iedere kandidaat controleert ze de manifeststatus, bronfingerprint, bundel-SHA-256, bundelversie en de SHA-256 van alle context-, vraag-, officiële CV- en aanvullingsbeelden.
+- Alleen `raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling`-bronnen worden geaccepteerd. Opgaven-PDF, correctievoorschrift en eventuele aanvulling zijn rechtstreeks open te klikken.
+- De bronbeelden worden in bundelvolgorde getoond; de contextbeelden krijgen fragmentvolgorde en bronpaginanummer. De officiële beoordeling en beide curriculumkoppelingen staan ernaast.
+- De reviewer legt lokaal naam/initialen, datum, vijf inhoudelijke checks en een notitie vast. Een lokale goedkeuringskeuze vereist alle vijf checks en hashverificatie van alle afbeeldingen.
+- Lokale reviewgegevens worden per datasetversie én exacte source fingerprint opgeslagen. Een wijziging van de bronfingerprint maakt eerdere lokale beslissingen ongeldig.
+- Een kandidaat waarvoor `correctie nodig` is vastgelegd, kan op dezelfde fingerprint niet alsnog worden goedgekeurd. De bron moet eerst worden hersteld, opnieuw gebouwd en met een nieuwe fingerprint worden gepubliceerd.
+- Een kandidaat die op `main` al goedgekeurd is, wordt alleen-lezen getoond. Zo kan de review van de overige kandidaten in meerdere rondes doorgaan.
+- Export bevat een overzicht van beslissingen plus een approval-patch uitsluitend voor expliciet goedgekeurde kandidaten. Dit bestand is geen deployment en de pagina schrijft niets naar GitHub, Supabase of Cloudflare.
+
+### Tests toegevoegd
+- `tests/ai-source-review-page.test.mjs`: syntaxis-, integriteits-, fingerprint-, lokale opslag-, export- en privacycontroles.
+- `tests/ai-source-review-browser-test.cjs`: Chromium-proef die acht kandidaten laadt, de beeldhashes controleert, één lokale goedkeuring en één correctieverzoek simuleert, de export controleert en assert dat geen niet-leesverzoeken worden verstuurd.
+- De tests zijn toegevoegd aan `.github/workflows/validate-site.yml`. De Chromium-proef wordt uitgevoerd in de bestaande `browser-practical`-job.
+
+### Vrijgavegrenzen blijven ongewijzigd
+- De pagina vult geen `reviewedBy` of `reviewedAt` in het repositoryregister in. Een lokale export wordt alleen door de menselijke reviewer aan de projectbeheerder verstrekt.
+- Er zijn in deze werkbranch geen menselijke bronbundels goedgekeurd en geen benchmarkmodelaanroepen gedaan.
+- De productiefeatureflag blijft `enabled: false`; de productie-Worker blijft uit; de evaluatie-Worker is niet gedeployed; er is geen Supabase-productiemigratie uitgevoerd.
+- De echte benchmark blijft geblokkeerd totdat de acht bronbundels door de BioScope-docent zelfstandig zijn gecontroleerd, de geldige goedkeuringen op `main` staan en alle twintig modeluitvoeren door twee onafhankelijke beoordelaars zijn beoordeeld.
+
+**Actuele status op deze branch:** implementatie, statische test en browserregressietest zijn toegevoegd. PR #132 is geopend tegen `main`; de volledige CI-validatie loopt. Geen merge of deployment door deze wijziging voordat de PR-controles zijn geslaagd.
