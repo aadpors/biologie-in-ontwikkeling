@@ -23,6 +23,7 @@ on:
       - 'cloudflare/ai-exam-coach/**'
       - 'tests/ai-exam-bundles.test.mjs'
       - 'tests/ai-source-review-page.test.mjs'
+      - 'tests/ai-source-review-browser-test.cjs'
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -123,6 +124,7 @@ jobs:
               - 'ai-exam-bundles/**'
               - 'tests/ai-exam-bundles.test.mjs'
               - 'tests/ai-source-review-page.test.mjs'
+              - 'tests/ai-source-review-browser-test.cjs'
               - 'cloudflare/ai-exam-coach/**'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
@@ -440,6 +442,9 @@ jobs:
           done
           cat /tmp/exam-site.log
           exit 1
+      - name: Test the read-only AI source review workbench in Chromium
+        if: github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true'
+        run: node tests/ai-source-review-browser-test.cjs
       - name: Exercise the rebuilt exam practice module in Chromium
         run: node tests/examenoefenen-browser-test.cjs
       - name: Upload exam practice screenshots for visual review
