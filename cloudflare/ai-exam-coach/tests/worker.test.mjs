@@ -55,17 +55,16 @@ test("source description preserves multiple curriculum mappings and explains sco
     questionId: "vwo-2021-t1-q01",
     exam: { level: "vwo", year: 2021, period: 1 },
     context: { title: "Testcontext" },
-    question: { number: 1, interactionType: "gesloten", maxPoints: 2, options: [] },
-    officialAssessment: {
-      answerText: "1. wel\\n2. niet\\n3. wel",
-      closedAnswerItemCount: 3,
-      closedAnswerScoreMap: [0, 0, 1, 2]
-    },
-    classification: {
-      theme: "Transport",
-      concept: "Bloedsomloop",
-      end: "O1",
-      programmes: {
+    question: {
+      number: 1,
+      interactionType: "gesloten",
+      maxPoints: 2,
+      options: [],
+      classification: {
+        theme: "Transport",
+        concept: "Bloedsomloop",
+        end: "O1",
+        programmes: {
         current: {
           status: "mapped",
           mappings: [
@@ -79,7 +78,13 @@ test("source description preserves multiple curriculum mappings and explains sco
             { endterm_label: "ET11 · Transport", subdomain: "Cellen en meercellige organismen", rationale: "De vraag toetst transport en de gevolgen van een verstopping." }
           ]
         }
+        }
       }
+    },
+    officialAssessment: {
+      answerText: "1. wel\\n2. niet\\n3. wel",
+      closedAnswerItemCount: 3,
+      closedAnswerScoreMap: [0, 0, 1, 2]
     },
     images: [],
     sources: []
