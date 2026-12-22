@@ -641,7 +641,29 @@ for (const exam of sourceExams) {
       if (currentStatus === "mapped") {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
-        assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
+        const currentMappingInputs = Array.isArray(currentAssignment.mappings)
+          ? currentAssignment.mappings
+          : [currentAssignment];
+        assert.ok(currentMappingInputs.length > 0, examId + ": CvTE-mappinglijst is leeg");
+        assert.equal(currentMappingInputs[0].endterm_code, currentAssignment.endterm_code,
+          examId + ": eerste CvTE-mapping moet de bestaande primaire eindterm behouden");
+        assert.equal(currentMappingInputs[0].concept_code, currentAssignment.concept_code,
+          examId + ": eerste CvTE-mapping moet het bestaande primaire concept behouden");
+        const currentMappings = currentMappingInputs.map((mapping, index) => {
+          const mappingTerm = currentFramework.endterms.find(term => term.code === mapping.endterm_code);
+          assert.ok(mappingTerm, examId + ": onbekende CvTE-eindterm in mapping " + (index + 1));
+          if (mapping.endterm_label) assert.equal(mapping.endterm_label, mappingTerm.label);
+          assert.ok(mappingTerm.concepts?.includes(mapping.concept_code),
+            examId + ": ongeldig CvTE-subconcept in mapping " + (index + 1));
+          const rationale = String(mapping.rationale || (index === 0 ? currentAssignment.rationale : "")).trim();
+          assert.ok(rationale.length >= 20, examId + ": CvTE-mapping " + (index + 1) + " mist een eigen inhoudelijke motivering");
+          return {
+            endterm_code: mappingTerm.code,
+            endterm: mappingTerm.label,
+            concept_code: mapping.concept_code,
+            rationale: normalizeOfficialAnswerText(rationale)
+          };
+        });
         currentResult = {
           status: "mapped",
           framework_id: currentFramework.id,
@@ -650,6 +672,7 @@ for (const exam of sourceExams) {
           endterm: currentTerm.label,
           concept_code: currentAssignment.concept_code,
           rationale: normalizeOfficialAnswerText(currentAssignment.rationale),
+          mappings: currentMappings,
           source: currentFramework.source,
           reviewed: true
         };
@@ -678,12 +701,35 @@ for (const exam of sourceExams) {
         assert.equal(futureAssignment.endterm_label, term.label);
         assert.equal(futureAssignment.subdomain_code, term.subdomain_code);
         assert.equal(futureAssignment.subdomain, term.subdomain);
+        const futureMappingInputs = Array.isArray(futureAssignment.mappings)
+          ? futureAssignment.mappings
+          : [futureAssignment];
+        assert.ok(futureMappingInputs.length > 0, examId + ": SLO-mappinglijst is leeg");
+        assert.equal(futureMappingInputs[0].endterm_id, futureAssignment.endterm_id,
+          examId + ": eerste SLO-mapping moet de bestaande primaire eindterm behouden");
+        const futureMappings = futureMappingInputs.map((mapping, index) => {
+          const mappingTerm = futureFramework.endterms.find(entry => entry.id === mapping.endterm_id);
+          assert.ok(mappingTerm, examId + ": onbekende SLO-eindterm in mapping " + (index + 1));
+          if (mapping.endterm_label) assert.equal(mapping.endterm_label, mappingTerm.label);
+          if (mapping.subdomain_code) assert.equal(mapping.subdomain_code, mappingTerm.subdomain_code);
+          if (mapping.subdomain) assert.equal(mapping.subdomain, mappingTerm.subdomain);
+          const rationale = String(mapping.rationale || (index === 0 ? futureAssignment.rationale : "")).trim();
+          assert.ok(rationale.length >= 20, examId + ": SLO-mapping " + (index + 1) + " mist een eigen inhoudelijke motivering");
+          return {
+            endterm_id: mappingTerm.id,
+            endterm_label: mappingTerm.label,
+            subdomain_code: mappingTerm.subdomain_code,
+            subdomain: mappingTerm.subdomain,
+            rationale: normalizeOfficialAnswerText(rationale)
+          };
+        });
         futureResult = {
           status: "mapped",
           endterm_id: term.id,
           endterm_label: term.label,
           subdomain_code: term.subdomain_code,
           subdomain: term.subdomain,
+          mappings: futureMappings,
           framework_id: futureFramework.id,
           framework_label: futureFramework.label,
           source: futureFramework.source,
