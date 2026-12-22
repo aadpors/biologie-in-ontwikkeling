@@ -3,6 +3,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { createHash } from "node:crypto";
+import { PUBLICATION_LOGIC_REVISION } from "./exam-publication-revision.mjs";
 
 const examOrder = { havo: 0, vwo: 1 };
 
@@ -18,7 +19,8 @@ export function calculatePublishedExamFingerprint(
   contextTitlesText = "",
   programmeRubricText = "",
   programmeTaxonomyText = "",
-  sourceDocumentOverridesText = ""
+  sourceDocumentOverridesText = "",
+  publicationLogicRevision = PUBLICATION_LOGIC_REVISION
 ) {
   const sourceExams = [...(learning.exams || [])]
     .filter(exam =>
@@ -49,13 +51,14 @@ export function calculatePublishedExamFingerprint(
       programmeRubricSha: gitBlobSha(programmeRubricText),
       programmeTaxonomySha: gitBlobSha(programmeTaxonomyText),
       contextTitlesSha: gitBlobSha(contextTitlesText),
-      sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText)
+      sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText),
+      publicationLogicRevision
     }))
     .digest("hex");
   const programmeRubric = programmeRubricText ? JSON.parse(programmeRubricText) : {};
   const programmeRubricQuestionCount = Array.isArray(programmeRubric.questions) ? programmeRubric.questions.length : 0;
   const programmeRubricExamCount = Array.isArray(programmeRubric.exams) ? programmeRubric.exams.length : 0;
-  return { sourceExams, publishedExamKeys, publishedFingerprint, programmeRubricQuestionCount, programmeRubricExamCount };
+  return { sourceExams, publishedExamKeys, publishedFingerprint, programmeRubricQuestionCount, programmeRubricExamCount, publicationLogicRevision };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
@@ -84,6 +87,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     publishedExamKeys: result.publishedExamKeys,
     publishedExamCount: result.sourceExams.length,
     programmeRubricQuestionCount: result.programmeRubricQuestionCount,
-    programmeRubricExamCount: result.programmeRubricExamCount
+    programmeRubricExamCount: result.programmeRubricExamCount,
+    publicationLogicRevision: result.publicationLogicRevision
   }) + "\n");
 }

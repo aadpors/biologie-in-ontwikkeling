@@ -9,6 +9,7 @@ import {
   resolveQuestionMaxPoints
 } from "./exam-score-override-utils.mjs";
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
+import { PUBLICATION_LOGIC_REVISION } from "./exam-publication-revision.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
 import { resolveClosedAnswerGrading, resolveClosedAnswerItemCount } from "./exam-closed-answer-utils.mjs";
@@ -354,7 +355,16 @@ const publishedFiles = manifest.files
   .sort((a, b) => a.path.localeCompare(b.path));
 const publishedExamContent = sourceExams.map(publishedExamContentFor);
 const publishedFingerprint = createHash("sha256")
-  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeRubricSha: gitBlobSha(programmeRubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), contextTitlesSha: gitBlobSha(contextTitlesText), sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText) }))
+  .update(JSON.stringify({
+    exams: publishedExamContent,
+    files: publishedFiles,
+    rubricSha: gitBlobSha(rubricText),
+    programmeRubricSha: gitBlobSha(programmeRubricText),
+    programmeTaxonomySha: gitBlobSha(programmeTaxonomyText),
+    contextTitlesSha: gitBlobSha(contextTitlesText),
+    sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText),
+    publicationLogicRevision: PUBLICATION_LOGIC_REVISION
+  }))
   .digest("hex");
 
 const exams = [];
@@ -841,6 +851,7 @@ const bundle = {
     manifestPath: "examenverwerker/0.19/synced-data/sync-manifest.json",
     manifestSha: gitBlobSha(manifestText),
     manifestFileCount: manifest.file_count,
+    publicationLogicRevision: PUBLICATION_LOGIC_REVISION,
     publishedFingerprint,
     publishedExamKeys,
     learningDatasetPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
