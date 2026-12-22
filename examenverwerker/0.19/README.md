@@ -1,12 +1,16 @@
-# Examenverwerker 1.0.0 — geïntegreerde release
+# Examenverwerker 1.0.1 — patchrelease
 
-## Release 1.0.0
+## Release 1.0.1
+
+De patchrelease migreert bestaande installaties veilig van de oude Examenverwerker-gegevensbranch naar `data/examenverwerker-sync`. De synchronisatiecontrole, database, lokale examenbestanden, herstelcheckpoints en tokens blijven behouden. De applicatie-updater blijft programmabestanden uitsluitend vanaf `main` ophalen.
+
+## Release 1.0.0 — geïntegreerde release
 
 De Examenverwerker 1.0.0 is de geïntegreerde versie van de geteste 0.21.30-codebasis in de actuele BioScope-repository. De import-, review-, publicatie- en synchronisatieworkflows zijn behouden. Ook de nieuwere BioScope-oefenmodule, examendata, publicatiebestanden en beheerfunctionaliteit blijven intact. De oefendatabouwer gebruikt waar beschikbaar expliciete contextgroep-ID's uit de Examenverwerker en behoudt voor oudere exports de bestaande overlapgroepering.
 
-De automatische updater haalt zijn updaterbestand en programmaversie op vanaf `main`. Gegevenssynchronisatie blijft volledig gescheiden en schrijft uitsluitend naar de vaste gegevensbranch `bouw/examenverwerker-0.19-voorzichtig`. Lokale examens, de SQLite-database, tokens en gebruikersbestanden worden niet als onderdeel van een code-update vervangen.
+De automatische updater haalt zijn updaterbestand en programmaversie op vanaf `main`. Gegevenssynchronisatie blijft volledig gescheiden en schrijft uitsluitend naar de vaste gegevensbranch `data/examenverwerker-sync`. Lokale examens, de SQLite-database, tokens en gebruikersbestanden worden niet als onderdeel van een code-update vervangen.
 
-De status 1.0.0 is pas definitief na het slagen van de geïntegreerde CI-, Windows-, browser-, publicatie-, synchronisatie- en herstelcontroles.
+De patchrelease 1.0.1 bevat uitsluitend deze migratie- en release-integratieaanpassingen; de bestaande PDF-verwerking, examenworkflow en lokale gegevensopslag blijven behouden.
 
 ## Historische release 0.21.30 — grote leerdataset veilig synchroniseren
 
@@ -94,7 +98,7 @@ De Examenverwerker blijft de bron voor de oorspronkelijke examenbestanden, vraag
 
 1. **Verwerken in Examenverwerker.** Importeer de opgaven en bijbehorende documenten. Doorloop de bestaande controles voor metadata, vraagstarts, vraagfragmenten, contexten, vraagtypen, antwoorden, correctievoorschriften, errata en relaties.
 2. **Integrale eindcontrole.** Controleer of alle vragen en contextgroepen volledig en correct zijn verwerkt. De eindcontrole blijft verplicht.
-3. **Publiceren naar GitHub.** De publicatieactie in Examenverwerker synchroniseert het gecontroleerde dossier naar `bouw/examenverwerker-0.19-voorzichtig`. Dit is de bronpublicatie; er wordt vanuit de lokale app nog niets aan de live oefenmodule toegevoegd.
+3. **Publiceren naar GitHub.** De publicatieactie in Examenverwerker synchroniseert het gecontroleerde dossier naar `data/examenverwerker-sync`. Dit is de bronpublicatie; er wordt vanuit de lokale app nog niets aan de live oefenmodule toegevoegd.
 4. **Curriculumrubricering door ChatGPT.** De dagelijkse taak leest uitsluitend dossiers die in Examenverwerker expliciet zijn gepubliceerd. Per vraag worden de inhoud, context, opties en CV-criteria beoordeeld aan de actuele CvTE-syllabus biologie 2027 versie 2 en het SLO-conceptexamenprogramma biologie versie 2 (31 maart 2026).
 5. **Opname in de live oefenmodule.** Na inhoudelijke en taxonomische validatie wordt de examendataset opgebouwd. De bestaande GitHub-publicatieworkflow valideert de dataset, contextgroepen, afbeeldingen en browserinteractie en publiceert een geslaagde versie naar `main` en de live BioScope-oefenmodule.
 
@@ -195,7 +199,7 @@ Versie 0.19.20 herstelt Windows-padnormalisatie in de SQLite-export: bestaande d
 
 - **0.19.18:** de handmatige analyseactie maakt ook visuele overlays van alle aanwezige lange examenafbeeldingen. Opgeslagen fragmentgrenzen worden per pagina gemarkeerd, verouderde coördinaten vallen op en overlays worden samen met de drie nieuwste analysepakketten gesynchroniseerd. De analyse wijzigt geen docentbeslissingen of detectoren.
 
-- **Synchronisatie:** uitsluitend naar `bouw/examenverwerker-0.19-voorzichtig`; de branch wordt vooraf gecontroleerd en er is geen fallback naar `main`. Alle imports en workflowgegevens worden in een portable databaseback-up opgenomen; bronbestanden, fragmenten, leerdata en analysepakketten staan onder `examenverwerker/0.19/synced-data/`. Het manifest wordt pas gepubliceerd nadat alle gegevensbestanden zijn bevestigd.
+- **Synchronisatie:** uitsluitend naar `data/examenverwerker-sync`; de branch wordt vooraf gecontroleerd en er is geen fallback naar `main`. Alle imports en workflowgegevens worden in een portable databaseback-up opgenomen; bronbestanden, fragmenten, leerdata en analysepakketten staan onder `examenverwerker/0.19/synced-data/`. Het manifest wordt pas gepubliceerd nadat alle gegevensbestanden zijn bevestigd.
 
 - **0.19.17:** portable SQLite-back-up en herstel tussen computers; synchronisatie van onafgeronde imports; automatische retries en conflictbeveiliging; gehashte chunks voor grote bestanden; handmatige workflowanalyse; vijf rollbacksets met PowerShell-bediening.
 - **0.19.16:** herkenning van `-c-a` en genummerde aanvullingen zoals `-c-a1_0`; bevestigde documenttypen leidend in de leerdata-export; ontbrekende maximumscorevergelijkingen blokkeren de eindcontrole.
@@ -224,9 +228,9 @@ De examenverwerker blijft lokaal draaien en gebruikt de lokale SQLite-database a
 
 ### Eenmalig instellen
 
-1. Gebruik een repository waartoe de app schrijfrechten heeft. In deze installatie is de toegestane branch vast ingesteld op `bouw/examenverwerker-0.19-voorzichtig`; synchronisatie naar `main` is geblokkeerd. Een publieke repository maakt de gesynchroniseerde examenbestanden en databaseback-up voor iedereen zichtbaar.
+1. Gebruik een repository waartoe de app schrijfrechten heeft. In deze installatie is de toegestane branch vast ingesteld op `data/examenverwerker-sync`; synchronisatie naar `main` is geblokkeerd. Een publieke repository maakt de gesynchroniseerde examenbestanden en databaseback-up voor iedereen zichtbaar.
 2. Maak een fine-grained Personal Access Token aan met toegang tot uitsluitend deze repository en de Contents-rechten Read and write.
-3. Open de examenbibliotheek. De app gebruikt automatisch repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig`.
+3. Open de examenbibliotheek. De app gebruikt automatisch repository `aadpors/biologie-in-ontwikkeling` en branch `data/examenverwerker-sync`.
 4. Als Windows Credential Manager al een token voor deze repository bevat, gebruikt de app dat automatisch. Zo niet, voer een fine-grained token in met Contents Read and write en kies Verbinding testen en opslaan. Het token wordt daarna veilig in Windows Credential Manager bewaard.
 5. Als de repository privé is, moet deze ook toegankelijk zijn gemaakt voor de GitHub-koppeling in ChatGPT. Het lokale token geeft alleen de lokale examenverwerker toegang; het geeft ChatGPT niet automatisch leesrechten.
 
@@ -330,7 +334,7 @@ De portable programmabestanden worden na een geslaagde Python-/JavaScript-contro
 
 **Bestaande installatie bijwerken:** sluit de Examenverwerker volledig af, pak de programmabestanden uit in de bestaande programmamap en overschrijf de programmabestanden. Verwijder of overschrijf de map `data` niet. Start daarna met `start.bat`.
 
-Programmaupdates worden in 0.21.1 opgehaald van `bouw/examenverwerker-0.21-erratum-score`; examendata en leermateriaal worden uitsluitend gesynchroniseerd via `bouw/examenverwerker-0.19-voorzichtig`. Dit zijn bewust twee gescheiden kanalen.
+Programmaupdates worden in 0.21.1 opgehaald van `bouw/examenverwerker-0.21-erratum-score`; examendata en leermateriaal worden uitsluitend gesynchroniseerd via `data/examenverwerker-sync`. Dit zijn bewust twee gescheiden kanalen.
 
 ## Lokale start en versies herkennen
 
@@ -373,7 +377,7 @@ De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbe
 
 ## Automatische programmaupdates
 
-De Windows-startbestanden halen vóór iedere updatecontrole eerst de actuele updater op van `bouw/examenverwerker-0.21-erratum-score`, ook wanneer er lokaal al een oudere updater aanwezig is. Bij een netwerkfout wordt de oude updater niet uitgevoerd en blijft de geïnstalleerde applicatie behouden. De updater vergelijkt de semantische programmaversie en weigert een downgrade (bijvoorbeeld lokaal 0.21.1 tegenover remote 0.19.49). Daarna worden alleen gewijzigde programmabestanden opgehaald en met Git-blobhashes gecontroleerd voordat ze als één transactie worden geïnstalleerd. De afzonderlijke gegevenssynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig` gericht.
+De Windows-startbestanden halen vóór iedere updatecontrole eerst de actuele updater op van `bouw/examenverwerker-0.21-erratum-score`, ook wanneer er lokaal al een oudere updater aanwezig is. Bij een netwerkfout wordt de oude updater niet uitgevoerd en blijft de geïnstalleerde applicatie behouden. De updater vergelijkt de semantische programmaversie en weigert een downgrade (bijvoorbeeld lokaal 0.21.1 tegenover remote 0.19.49). Daarna worden alleen gewijzigde programmabestanden opgehaald en met Git-blobhashes gecontroleerd voordat ze als één transactie worden geïnstalleerd. De afzonderlijke gegevenssynchronisatie blijft uitsluitend op `data/examenverwerker-sync` gericht.
 
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
 

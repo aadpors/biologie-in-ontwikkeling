@@ -25,7 +25,7 @@ if (!sourceRootArg || !sourceCommit) {
 const sourceRoot = path.resolve(sourceRootArg);
 const outputPath = path.resolve(outputArg || "exam-data/bioscope-examenoefenen.json");
 const repository = process.env.EXAM_DATA_REPOSITORY || "aadpors/biologie-in-ontwikkeling";
-const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "bouw/examenverwerker-0.19-voorzichtig";
+const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "data/examenverwerker-sync";
 const rubricPath = path.resolve("scripts/exam-rubricering.json");
 const programmeRubricPath = path.resolve("scripts/exam-programme-rubricering.json");
 const contextTitlesPath = path.resolve("scripts/exam-context-titles.json");

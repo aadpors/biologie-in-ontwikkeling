@@ -39,8 +39,14 @@ const sourceTotals = sourceDataset.totals || {};
 const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
 const programmeTaxonomy = JSON.parse(fs.readFileSync('examenverwerker/0.19/rubricering-taxonomy.json', 'utf8'));
 assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
-assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen');
-assert.match(sourceDataset.source.commit || '', /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
+const sourceBranch = String(sourceDataset.source.branch || '');
+const sourceCommit = String(sourceDataset.source.commit || '');
+assert.ok(
+  sourceBranch === 'data/examenverwerker-sync' ||
+  (sourceBranch === 'bouw/examenverwerker-0.19-voorzichtig' && sourceCommit === 'af572c753057da60c3102a87dc7cceb444f14e02'),
+  'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen; alleen de bestaande, exact vastgepinde migratiesnapshot mag nog de oude branchnaam bevatten'
+);
+assert.match(sourceCommit, /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
 const hasDualProgrammeRubricSnapshot = Boolean(sourceDataset.source.programmeRubricPath);
 if (hasDualProgrammeRubricSnapshot) {
   assert.equal(sourceDataset.source.programmeRubricPath, 'scripts/exam-programme-rubricering.json',

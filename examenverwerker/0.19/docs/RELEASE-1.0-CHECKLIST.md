@@ -2,6 +2,13 @@
 
 Deze checklist voorkomt dat een geslaagde code-test wordt verward met een bewezen veilige gegevensmigratie. Examenverwerker 0.19.39 is als portable releasecandidate naar `main` gemerged en heeft een geslaagde Windows-start- en pakketcontrole. Dat is nadrukkelijk nog geen 1.0-vrijgave: de openstaande praktijktests voor gegevensherstel en synchronisatie blijven vereist.
 
+## Patchrelease 1.0.1 — gegevenssynchronisatie
+
+- De vaste synchronisatiebranch is `data/examenverwerker-sync`.
+- Oude lokale configuraties en remote checkpoints migreren met behoud van hashes, database en Windows Credential Manager-token.
+- De app-updater blijft uitsluitend programmabestanden vanaf `main` ophalen; synchronisatie naar `main` blijft geblokkeerd.
+- De beheerpagina biedt alleen een geslaagde `examenverwerker-1.0.1-portable`-build van de actuele `main`-commit aan.
+
 ## Gebouwd en in code getest
 
 - [x] Consistente SQLite-momentopname via de SQLite-back-up-API; het actieve databasebestand wordt nooit rechtstreeks geüpload.
@@ -33,11 +40,11 @@ Deze checklist voorkomt dat een geslaagde code-test wordt verward met een beweze
 - [ ] De inhoud van een handmatig analysepakket doorlopen en de voorgestelde verbeterpunten beoordelen.
 - [ ] Een volledige inventaris van eventuele resterende oude Claude-/fragmentgenerators afronden. Alleen aantoonbaar ongebruikte code verwijderen; examenbestanden en actuele fragmenten behouden.
 - [ ] Schone tweede Windows-installatie daadwerkelijk starten vanuit het downloadpakket, volledige remote herstel controleren en een wijziging in beide richtingen synchroniseren.
-- [x] Release notes, eerste-installatie-instructies en scheiding tussen updatebranch (`main`) en synchronisatiebranch (`bouw/examenverwerker-0.19-voorzichtig`) bijgewerkt voor 0.19.39.
+- [x] Release notes, eerste-installatie-instructies en scheiding tussen updatebranch (`main`) en synchronisatiebranch (`data/examenverwerker-sync`) bijgewerkt voor 0.19.39.
 - [ ] Definitieve 1.0-release notes, tag en vrijgave pas maken nadat de resterende gegevens- en conflictproeven zijn geslaagd.
 
 ## Vrijgavebeleid
 
-- Ontwikkeling blijft op `bouw/examenverwerker-0.19-voorzichtig`.
+- Ontwikkeling blijft op `data/examenverwerker-sync`.
 - Geen merge naar `main` en geen definitieve `v1.0.0)-tag voordat alle verplichte praktijktests groen zijn.
 - De gebruiker beoordeelt de releasecandidate voordat de merge wordt uitgevoerd.

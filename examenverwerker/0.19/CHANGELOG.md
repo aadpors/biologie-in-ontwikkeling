@@ -1,3 +1,14 @@
+# Examenverwerker 1.0.1 — migratie gegevenssynchronisatie
+
+## 1.0.1 — versie-onafhankelijke gegevensbranch
+
+- Hernoem de vaste Examenverwerker-gegevensbestemming naar `data/examenverwerker-sync`; de nieuwe branch is byte- en commitidentiek gestart vanaf de bestaande gegevensbranch.
+- Migreer bestaande lokale configuratie en het bijbehorende synchronisatiecheckpoint automatisch en behoud alle inhoudshashes, databasegegevens, bronbestanden en Windows Credential Manager-tokens.
+- Blokkeer synchronisatie naar `main` en behoud controle op de exacte toegestane gegevensbranch.
+- Werk alle actieve app-, frontend-, workflow-, publicatie-, datasetvalidatie- en documentatieverwijzingen bij.
+- Werk de beheerpagina bij zodat zij de actuele geslaagde portable build op de exacte `main`-head aanbiedt.
+- Geen examendata, lokale databases of AI-bronbundels inhoudelijk gewijzigd door deze codepatch.
+
 # Examenverwerker 1.0.0 — geïntegreerde stabiele release
 
 ## 1.0.0 — integratie vanaf main en geteste 0.21.30-code
@@ -6,7 +17,8 @@
 - Behoud de volledige workflow van importeren, metadata, PDF-fragmentselectie, vraagtypecontrole, correctievoorschriften, errata, contexten, analyse, rubricering, snippets en handmatige integrale eindcontrole.
 - Behoud tussentijds opslaan, herstel van ongewijzigde afgeronde stappen, gecontroleerde heropening en betrouwbare fragment-/contextgroepranges.
 - Behoud de leerdataset-, diagnostiek- en bronregisterexport. Grote bestanden, inclusief de leerdataset van tientallen MiB, worden verliesvrij gechunked met manifest- en SHA-256-controle.
-- Behoud de bestaande lokale opslag en databasecompatibiliteit; synchronisatie blijft uitsluitend naar de afzonderlijke gegevensbranch `bouw/examenverwerker-0.19-voorzichtig` lopen.
+- Behoud de bestaande lokale opslag en databasecompatibiliteit; synchronisatie loopt uitsluitend via de afzonderlijke gegevensbranch `data/examenverwerker-sync`.
+- Migreer bestaande lokale synchronisatieconfiguraties veilig van de oude branchnaam naar `data/examenverwerker-sync`, met behoud van checkpoint-hashes, tokens en lokale databases.
 - Richt de automatische updater op de uiteindelijke `main`-releasebron; de startbestanden halen de updater eerst veilig op voordat zij de bestaande updater uitvoeren.
 - De 1.0-release wordt pas als definitief aangemerkt nadat CI, Windows-start-/updatetest, package-validatie, browser- en oefenmodulechecks en synchronisatie-/herstelcontrole op de geïntegreerde branch zijn geslaagd.
 

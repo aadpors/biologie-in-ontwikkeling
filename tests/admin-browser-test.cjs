@@ -26,6 +26,7 @@ const fs = require("node:fs");
     const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
     await context.addInitScript(value => localStorage.setItem("mockRole", value), role);
     const page = await context.newPage();
+    const githubUrls = [];
     page.on("pageerror", error => errors.push(role + ": " + error.message));
     await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
       status: 200, contentType: "application/javascript",
@@ -33,6 +34,7 @@ const fs = require("node:fs");
     }));
     await page.route("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/**", async route => {
       const url = route.request().url();
+      githubUrls.push(url);
       if (url.includes("/branches/")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
           commit: { sha: "current-release-sha" }
@@ -53,21 +55,21 @@ const fs = require("node:fs");
       }
       if (url.includes("/actions/runs/101/artifacts")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-          artifacts: [{ id: 202, name: "examenverwerker-1.0.0-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
+          artifacts: [{ id: 202, name: "examenverwerker-1.0.1-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
         }) });
       }
       return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
     });
     const target = recovery ? "http://127.0.0.1:8000/beheer/#access_token=mock&type=recovery" : "http://127.0.0.1:8000/beheer/";
     await page.goto(target, { waitUntil: "networkidle" });
-    return { context, page };
+    return { context, page, githubUrls };
   }
 
   try {
     const admin = await openRole("admin");
     await admin.page.locator("#admin-view").waitFor({ state: "visible" });
-    await admin.page.getByText("Examenverwerker 1.0.0").waitFor();
-    assert.equal(await admin.page.locator("#package-version").innerText(), "Examenverwerker 1.0.0");
+    await admin.page.getByText("Examenverwerker 1.0.1").waitFor();
+    assert.equal(await admin.page.locator("#package-version").innerText(), "Examenverwerker 1.0.1");
     await admin.page.getByText("BioScope in cijfers").waitFor();
     const currentDataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
     await admin.page.waitForFunction(
@@ -83,6 +85,10 @@ const fs = require("node:fs");
     assert.equal(await admin.page.getByText(/ChatGPT-verwerkingspakket/i).count(), 0, "Het dubbele ChatGPT-verwerkingspakket mag niet aanwezig zijn");
     assert.match(await admin.page.locator("#admin-view").innerText(), /enige verwerkingsroute/);
     assert.equal(await admin.page.locator("#package-link").getAttribute("href"), "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip", "Downloadknop moet rechtstreeks naar het ZIP-artifact verwijzen");
+    assert.ok(admin.githubUrls.some(url => url.endsWith("/branches/main")),
+      "Beheerpagina moet de actuele main-branchhead controleren, niet de oude 0.21-branch.");
+    assert.ok(admin.githubUrls.some(url => url.includes("/actions/workflows/examenverwerker-019.yml/runs") && url.includes("branch=main")),
+      "Beheerpagina moet uitsluitend workflowruns van main beoordelen.");
     await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
 
     // Password reset must return to this page and expose a working password-update form.

@@ -13,7 +13,7 @@ Er zijn twee synchronisatiesnapshots aangetroffen:
 | Branch | Manifest | Volledig geregistreerde examens | Beoordeling |
 |---|---:|---:|---|
 | \`examen-data\` | 2.095 bestanden | 7 | Onvoldoende voor havo/vwo 2023–2026 |
-| \`bouw/examenverwerker-0.19-voorzichtig\` | 4.772 bestanden | 16 | Gebruikt voor deze herbouw |
+| \`data/examenverwerker-sync\` | 4.772 bestanden | 16 | Gebruikt voor deze herbouw |
 
 De branch \`examen-data\` bevat inderdaad 2.095 bestanden, maar het manifest en bronregister tonen slechts zeven examens. Deze snapshot is dus geen volledige bron voor de gevraagde periode. De actieve Examenverwerker-werkbranch bevat de zestien volledig verwerkte examens en daarnaast twaalf aanvullende bron-/holdoutmappen. Alleen de zestien volledig verwerkte examens zijn in de oefenmodule opgenomen.
 
@@ -58,7 +58,7 @@ In 19 gevallen verschillen het geregistreerde vraagtype uit de vraaganalyse en h
 De builder verwacht een lokale checkout/worktree van de bronbranch en de exacte broncommit. Vanuit de Bioscope-repository:
 
 \`\`\`bash
-git fetch origin bouw/examenverwerker-0.19-voorzichtig
+git fetch origin data/examenverwerker-sync
 git worktree add ../examenverwerker-bron 5d97a346394848f0079e6dd48cc83abf8022c629
 node scripts/build-examenoefenen-data.mjs ../examenverwerker-bron/examenverwerker/0.19/synced-data 5d97a346394848f0079e6dd48cc83abf8022c629
 \`\`\`
