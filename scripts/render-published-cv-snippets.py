@@ -104,17 +104,76 @@ def render_trimmed_region(page, rect, output, scale=2.0):
     return pixmap
 
 
-def render_amendment(pdf_path, output):
+def amendment_region(page, question_number):
+    """Locate only the source-PDF notice for one question.
+
+    Official amendment PDFs often contain a full-page letter. Returning that
+    page as if it were the question's amendment duplicates irrelevant
+    administrative text in every AI bundle. Fail closed if the target question
+    cannot be identified; never fall back to publishing the whole page.
+    """
+    lines = page_lines(page)
+    marker_index = next(
+        (
+            index for index, line in enumerate(lines)
+            if re.search(rf"\bbij\s+vraag\s+{int(question_number)}\b", line["text"], re.I)
+        ),
+        None
+    )
+    if marker_index is None:
+        return None
+
+    marker = lines[marker_index]
+    start = max(35, marker["y0"] - 24)
+    later_lines = lines[marker_index + 1:]
+
+    # A new question marker or the administrative letter footer ends this
+    # question-specific excerpt. "Toelichting" and the explanation preceding
+    # that footer are deliberately retained.
+    end_candidates = []
+    for line in later_lines:
+        text = re.sub(r"\s+", " ", line["text"]).strip()
+        if re.search(r"\bbij\s+vraag\s+\d+\b", text, re.I):
+            end_candidates.append(line["y0"] - 8)
+            break
+        if re.match(r"^(?:NB\b|Ik verzoek u\b|Namens het College\b|drs\.)", text, re.I):
+            end_candidates.append(line["y0"] - 8)
+            break
+
+    if end_candidates:
+        end = end_candidates[0]
+    elif later_lines:
+        end = max(line["y0"] for line in later_lines) + 22
+    else:
+        end = marker["y0"] + 45
+    end = min(page.rect.height - 25, max(start + 35, end))
+    return fitz.Rect(0, start, page.rect.width, end)
+
+
+def render_amendment(pdf_path, question_number, output):
     with fitz.open(pdf_path) as document:
         if not len(document):
             raise RuntimeError(f"Correction-scheme amendment is empty: {pdf_path}")
-        page = document[0]
-        rect = fitz.Rect(0, 75, page.rect.width, page.rect.height - 72)
+        selected = None
+        for page_index, page in enumerate(document):
+            rect = amendment_region(page, question_number)
+            if rect is not None:
+                selected = (page_index, page, rect)
+                break
+        if selected is None:
+            raise RuntimeError(
+                f"Could not locate an explicit amendment for question {question_number} "
+                f"in {pdf_path}; refusing to publish the complete PDF page."
+            )
+        page_index, page, rect = selected
         target = OUT / output
-        pixmap = render_trimmed_region(page, rect, target)
-        if not target.is_file() or target.stat().st_size < 1000:
-            raise RuntimeError(f"Generated correction-scheme amendment is empty: {target}")
-        print(f"Rendered amendment {output} from {pdf_path.name}, page 1")
+        render_trimmed_region(page, rect, target, padding_points=2.0)
+        if not target.is_file() or target.stat().st_size < 200:
+            raise RuntimeError(f"Generated question-specific amendment is empty: {target}")
+        print(
+            f"Rendered amendment {output} from {pdf_path.name}, "
+            f"page {page_index + 1}, question {question_number}"
+        )
 
 
 def render_question(pdf_path, number, output):
@@ -275,7 +334,7 @@ def main():
         render_question(pdf_path, int(question["number"]), output)
         if amendment_pdf:
             amendment_output = output.removesuffix(".jpg") + "-amendment.jpg"
-            render_amendment(amendment_pdf, amendment_output)
+            render_amendment(amendment_pdf, int(question["number"]), amendment_output)
 
     missing = [output for output in outputs if not (OUT / output).is_file()]
     if missing:
