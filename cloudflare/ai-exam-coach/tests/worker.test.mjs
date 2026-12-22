@@ -69,7 +69,7 @@ test("source description identifies standalone questions and gives the actual so
   });
   assert.match(description,/expliciet als zelfstandig gemarkeerde vraag/i);
   assert.match(description,/geen afzonderlijke contextafbeelding/i);
-  assert.match(description,/1\\. question — Examenopgave 8; 2\\. official_answer_model — Officieel correctievoorschrift bij vraag 8/);
+  assert.match(description,/1\. question — Examenopgave 8; 2\. official_answer_model — Officieel correctievoorschrift bij vraag 8/);
   assert.doesNotMatch(description,/De beelden bevatten achtereenvolgens context/);
 });
 
