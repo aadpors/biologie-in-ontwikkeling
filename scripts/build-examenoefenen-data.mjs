@@ -645,7 +645,6 @@ for (const exam of sourceExams) {
           usage: normalizeOfficialAnswerText(usage)
         };
       });
-    }
       assert.equal(programmeRubricItem.exam_key, examKey, examId + ": programmarubricering verwijst naar een verkeerd examendossier");
       assert.equal(programmeRubricItem.level, metadata.level, examId + ": programmarubricering heeft een verkeerd examenniveau");
       assert.equal(Number(programmeRubricItem.year), Number(metadata.year), examId + ": programmarubricering heeft een verkeerd examenjaar");
