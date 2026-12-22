@@ -177,6 +177,12 @@ test("rejects an incomplete human checklist", () => {
   assert.throws(() => applyApprovalExport(fixture), /alle vijf inhoudelijke reviewchecks/);
 });
 
+test("rejects malformed checklist values even on a correction request", () => {
+  const fixture = makeFixture();
+  fixture.exportPayload.decisions[1].checks.answerModelMatchesOfficialCv = "true";
+  assert.throws(() => applyApprovalExport(fixture), /reviewchecks ontbreken of hebben een ongeldige waarde/);
+});
+
 test("rejects an approval patch that differs from the signed-off decision fields", () => {
   const fixture = makeFixture();
   fixture.exportPayload.approvalPatch.questions[fixture.approvedId].reviewedBy = "Andere reviewer";
