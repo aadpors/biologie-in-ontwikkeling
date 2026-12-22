@@ -600,7 +600,7 @@
     reject.textContent = "Controle nodig";
     reject.addEventListener("click", function () {
       if (!decision.reviewer.trim() || !decision.reviewDate || !decision.notes.trim()) {
-        showMessage("Vul je naam, reviewdatum en een concrete correctienotitie in.", "bad");
+        showMessage("Vul je naam, reviewdatum en een concrete controleopmerking in.", "bad");
         return;
       }
       decision.decision = "control_required";
