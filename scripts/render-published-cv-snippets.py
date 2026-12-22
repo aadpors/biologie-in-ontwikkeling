@@ -116,7 +116,7 @@ def amendment_region(page, question_number):
     marker_index = next(
         (
             index for index, line in enumerate(lines)
-            if re.search(rf"\bbij\s+vraag\s+{int(question_number)}\b", line["text"], re.I)
+            if re.search(rf"^\s*Op\s+pagina\s+\d+,\s*bij\s+vraag\s+{int(question_number)}\b", line["text"], re.I)
         ),
         None
     )
@@ -133,7 +133,7 @@ def amendment_region(page, question_number):
     end_candidates = []
     for line in later_lines:
         text = re.sub(r"\s+", " ", line["text"]).strip()
-        if re.search(r"\bbij\s+vraag\s+\d+\b", text, re.I):
+        if re.search(r"^\s*Op\s+pagina\s+\d+,\s*bij\s+vraag\s+\d+\b", text, re.I):
             end_candidates.append(line["y0"] - 8)
             break
         if re.match(r"^(?:NB\b|Ik verzoek u\b|Namens het College\b|drs\.)", text, re.I):
