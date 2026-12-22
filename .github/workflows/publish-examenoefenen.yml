@@ -12,6 +12,10 @@ on:
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-source-document-utils.mjs'
+      - 'scripts/exam-source-document-overrides.json'
+      - 'tests/exam-source-document-utils.test.mjs'
+      - 'tests/exam-publish-fingerprint.test.mjs'
       - 'scripts/exam-interaction-type-utils.mjs'
       - 'scripts/exam-publish-content.mjs'
       - 'scripts/exam-erratum-utils.mjs'
@@ -39,6 +43,10 @@ on:
     paths:
       - 'scripts/render-published-cv-snippets.py'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-source-document-utils.mjs'
+      - 'scripts/exam-source-document-overrides.json'
+      - 'tests/exam-source-document-utils.test.mjs'
+      - 'tests/exam-publish-fingerprint.test.mjs'
       - 'scripts/exam-programme-rubricering.json'
       - 'scripts/exam-publish-fingerprint.mjs'
       - 'scripts/reassemble-examenverwerker-source.mjs'
@@ -110,7 +118,8 @@ jobs:
             scripts/exam-rubricering.json \
             scripts/exam-context-titles.json \
             scripts/exam-programme-rubricering.json \
-            examenverwerker/0.19/rubricering-taxonomy.json > "$RUNNER_TEMP/current-published-fingerprint.json"
+            examenverwerker/0.19/rubricering-taxonomy.json \
+            scripts/exam-source-document-overrides.json > "$RUNNER_TEMP/current-published-fingerprint.json"
           CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
           STORED=""
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
@@ -202,8 +211,10 @@ jobs:
         run: |
           node --check scripts/build-examenoefenen-data.mjs
           node --check scripts/exam-closed-answer-utils.mjs
+          node --check scripts/exam-source-document-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
           node --check scripts/build-ai-exam-bundles.mjs
+          node --test tests/exam-source-document-utils.test.mjs tests/exam-publish-fingerprint.test.mjs
           node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
           node --check tests/exam-programme-rubricering-test.mjs
           node scripts/validate-site.mjs
