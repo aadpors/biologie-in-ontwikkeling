@@ -449,9 +449,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(filtered.filteredGroups > 0 && filtered.filteredGroups < sourceTotals.contextGroupCount);
     assert.ok(filtered.filteredQuestions > 0 && filtered.filteredQuestions < sourceTotals.questionCount);
     let groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
-    assert.ok(groups.every(group => group.themes.every(theme => theme === "Ecologie en ecosystemen")));
+    assert.ok(groups.every(group => group.themes.includes("Ecologie en ecosystemen")));
     assert.equal(await page.locator(".question-item").evaluateAll(items =>
-      items.every(item => item.dataset.theme === "Ecologie en ecosystemen")), true);
+      items.every(item => item.dataset.theme.split(" | ").includes("Ecologie en ecosystemen"))), true);
 
     const conceptValues = await page.locator("#concept option").evaluateAll(options =>
       options.map(option => option.value).filter(Boolean));
@@ -460,9 +460,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
     groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
     assert.ok(filtered.filteredGroups > 0 && filtered.filteredQuestions > 0);
-    assert.ok(groups.every(group => group.concepts.every(concept => concept === conceptValues[0])));
+    assert.ok(groups.every(group => group.concepts.includes(conceptValues[0])));
     assert.equal(await page.locator(".question-item").evaluateAll((items, selectedConcept) =>
-      items.every(item => item.dataset.concept === selectedConcept), conceptValues[0]), true);
+      items.every(item => item.dataset.concept.split(" | ").includes(selectedConcept)), conceptValues[0]), true);
 
     // All questions, including the 2023 exams, now have a reviewed rubric classification.
     await page.locator("#resetFilters").click();
