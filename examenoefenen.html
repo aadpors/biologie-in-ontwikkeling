@@ -325,6 +325,7 @@ const state = {
  scores:readStore("bioScopeExamScoresV3"),
  revealed:readStore("bioScopeExamRevealedV3")
 };
+const sourceDocumentRegistry = new Map();
 function readStore(key){
  try{const value=JSON.parse(localStorage.getItem(key)||"{}");return value&&typeof value==="object"?value:{};}
  catch{return {};}
@@ -484,15 +485,86 @@ function renderDots(){
  });
  updateDotStates();
 }
+function sourceDocumentAnchor(doc,page,label){
+ const pageNumber=Number(page);
+ const validPage=Number.isInteger(pageNumber)&&pageNumber>0?pageNumber:null;
+ if(Array.isArray(doc.chunks)&&doc.chunks.length){
+  const id=String(doc.id||"");
+  if(!id)return "";
+  sourceDocumentRegistry.set(id,doc);
+  return '<a href="#" data-bioscope-source-document-id="'+esc(id)+'" data-bioscope-source-page="'+(validPage||"")+'">'+esc(label)+'</a>';
+ }
+ if(!doc.url)return "";
+ const url=doc.url+(validPage?"#page="+validPage:"");
+ return '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
+}
+async function openChunkedSourcePdf(doc,page,popup){
+ try{
+  if(!window.crypto?.subtle)throw new Error("De browser ondersteunt geen controle van PDF-integriteit.");
+  if(!Array.isArray(doc.chunks)||!doc.chunks.length)throw new Error("De PDF bevat geen bronchunks.");
+  if(!/^[a-f0-9]{64}$/i.test(doc.sha256||""))throw new Error("De volledige PDF heeft geen geldige SHA-256-hash.");
+  const declaredSize=Number(doc.sizeBytes);
+  if(!Number.isInteger(declaredSize)||declaredSize<=0||declaredSize>25*1024*1024)throw new Error("De opgegeven PDF-grootte valt buiten de veilige downloadgrens.");
+  const parts=[];
+  let totalSize=0;
+  for(let index=0;index<doc.chunks.length;index++){
+   const chunk=doc.chunks[index];
+   const parsedUrl=new URL(chunk.url);
+   if(parsedUrl.protocol!=="https:"||parsedUrl.hostname!=="raw.githubusercontent.com")throw new Error("Een PDF-chunk verwijst niet naar de vastgelegde GitHub-bron.");
+   if(!/^[a-f0-9]{64}$/i.test(chunk.sha256||""))throw new Error("Een PDF-chunk heeft geen geldige SHA-256-hash.");
+   const expectedSize=Number(chunk.sizeBytes);
+   if(!Number.isInteger(expectedSize)||expectedSize<=0)throw new Error("Een PDF-chunk heeft een ongeldige bestandsgrootte.");
+   const response=await fetch(chunk.url,{cache:"force-cache",credentials:"omit"});
+   if(!response.ok)throw new Error("PDF-deel "+(index+1)+" kon niet worden opgehaald (HTTP "+response.status+").");
+   const bytes=await response.arrayBuffer();
+   if(bytes.byteLength!==expectedSize)throw new Error("De bestandsgrootte van PDF-deel "+(index+1)+" komt niet overeen met de synchronisatiemanifest.");
+   const chunkDigest=Array.from(new Uint8Array(await window.crypto.subtle.digest("SHA-256",bytes)),value=>value.toString(16).padStart(2,"0")).join("");
+   if(chunkDigest!==chunk.sha256)throw new Error("De SHA-256-controle van PDF-deel "+(index+1)+" is mislukt.");
+   totalSize+=bytes.byteLength;
+   if(totalSize>declaredSize||totalSize>25*1024*1024)throw new Error("De samengestelde PDF overschrijdt de opgegeven bestandsgrootte.");
+   parts.push(bytes);
+  }
+  if(totalSize!==declaredSize)throw new Error("De samengestelde PDF heeft niet de opgegeven bestandsgrootte.");
+  const blob=new Blob(parts,{type:"application/pdf"});
+  const fullBytes=await blob.arrayBuffer();
+  const fullDigest=Array.from(new Uint8Array(await window.crypto.subtle.digest("SHA-256",fullBytes)),value=>value.toString(16).padStart(2,"0")).join("");
+  if(fullDigest!==doc.sha256)throw new Error("De SHA-256-controle van het volledige PDF-bestand is mislukt.");
+  const objectUrl=URL.createObjectURL(blob);
+  popup.location.replace(objectUrl+(page?"#page="+page:""));
+  window.setTimeout(()=>URL.revokeObjectURL(objectUrl),5*60*1000);
+ }catch(error){
+  console.error("Origineel examen-PDF kon niet worden opgebouwd:",error);
+  try{
+   popup.document.title="PDF niet beschikbaar";
+   popup.document.body.textContent="Het originele examen-PDF kon niet veilig worden opgebouwd. "+(error.message||"Controleer je internetverbinding en probeer het opnieuw.");
+  }catch{}
+ }
+}
+document.addEventListener("click",event=>{
+ const anchor=event.target?.closest?.("[data-bioscope-source-document-id]");
+ if(!anchor)return;
+ const id=anchor.getAttribute("data-bioscope-source-document-id");
+ const doc=sourceDocumentRegistry.get(id);
+ if(!doc||!Array.isArray(doc.chunks))return;
+ event.preventDefault();
+ const popup=window.open("about:blank","_blank");
+ if(!popup){
+  window.alert("Sta pop-ups voor BioScope toe om het originele examen-PDF te openen.");
+  return;
+ }
+ popup.document.title="Origineel examen-PDF";
+ popup.document.body.textContent="Het originele examen-PDF wordt opgehaald en op integriteit gecontroleerd…";
+ const page=Number(anchor.getAttribute("data-bioscope-source-page"))||null;
+ void openChunkedSourcePdf(doc,page,popup);
+});
 function sourceLinks(q){
  const docs=q.sourceDocuments||[],links=[];
- const examDoc=docs.find(doc=>doc.type==="opgaven");
  docs.forEach(doc=>{
-  let url=doc.url,label=doc.label;
-  if(doc.type==="opgaven"&&q.sourcePages?.length)url+="#page="+q.sourcePages[0];
-  links.push('<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+(doc.type==="opgaven"&&q.sourcePages?.length?" · pagina "+q.sourcePages[0]:"")+' ↗</a>');
+  const page=doc.type==="opgaven"&&q.sourcePages?.length?q.sourcePages[0]:null;
+  const label=doc.label+(page?" · pagina "+page:"")+" ↗";
+  links.push(sourceDocumentAnchor(doc,page,label));
  });
- return links.join('<span aria-hidden="true">·</span>');
+ return links.filter(Boolean).join('<span aria-hidden="true">·</span>');
 }
 function isOpenQuestion(q){return q.interactionType==="open";}
 function hasWorksheet(q){
@@ -690,7 +762,7 @@ function render(){
   sequence.unshift(...leadingFragments);
   const contentSequence=sequence.join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
- const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):'<a href="'+esc(opgavenDocument.url)+'" target="_blank" rel="noopener">Volledig opgavenboekje (PDF) ↗</a>'):"";
+ const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>sourceDocumentAnchor(opgavenDocument,page,"Volledige examenpagina "+page+" ↗")).join('<span aria-hidden="true">·</span>'):sourceDocumentAnchor(opgavenDocument,null,"Volledig opgavenboekje (PDF) ↗")):"";
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
  const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
  const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);

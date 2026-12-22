@@ -841,3 +841,18 @@ De definitieve Examenverwerker-selecties op pagina 17 zijn vergeleken met beide 
 - Vraag 34: de gecontroleerde selectie loopt van y=12595 tot y=12909 en bevat de meetopstelling, de begeleidende tekst en de vraag. Gekozen: `selected-question-34-56415ed9f403.png`. De alternatieve oude crop bevat alleen de slotvraag en mist de benodigde stimulus.
 
 Beide exacte bestandsnamen zijn toegevoegd aan `selectedQuestionOverrides`. Er is niets uit de bronmap verwijderd; oudere crops blijven behouden voor reproduceerbaarheid. De controle van de volledige manifestinventaris vond geen andere examenvragen met een niet-opgeloste dubbele beeldkeuze.
+
+
+### Bron-PDF's in de synchronisatiesnapshot als geverifieerde chunks gebruiken — 22 december 2026
+
+De publicatiebouwer bereikte na de gesloten-vraag- en afbeeldingscorrecties de documentdekkingscontrole. Die telde 24 in plaats van 28 opgaven-PDF's, hoewel de vier overige PDF's volledig in de synchronisatiesnapshot stonden. De manifeststructuur bevat voor grote PDF's een record in \`chunked_files\` en losse \`.partNNNN\`-bestanden in \`files\`; de eerdere bronresolver keek alleen naar \`files\` en behandelde die vier bestaande documenten ten onrechte als ontbrekend.
+
+De correctie:
+- \`resolveExamSourceDocuments\` leest nu zowel directe PDF-bestanden als logische PDF-records uit \`manifest.chunked_files\`.
+- Per chunked document worden SHA-256, chunkgroottes, totale bestandsgrootte, padprefix en bestandsnaam gecontroleerd voordat bronlinks worden opgebouwd.
+- De vier opgaven-PDF's die eerder via externe Examenblad-fallbacks werden aangevuld, zijn allemaal aanwezig als lokale chunks. De externe overrides zijn daarom verwijderd; het bronmanifest is leidend.
+- De dataset bewaart per chunked PDF de broncommit-pinned raw GitHub-URL's, chunkhashes, deelgroottes en de hash/grootte van het samengestelde PDF-bestand.
+- De oefenmodule haalt de delen pas op na een klik, controleert ieder deel en het volledige PDF-bestand met SHA-256, en opent daarna een Blob-PDF op het gevraagde paginanummer. De volledige bron blijft dus beschikbaar zonder een onjuiste directe link naar een niet-bestaand logisch GitHub-pad.
+- Direct opgeslagen PDF's en expliciet beoordeelde Examenblad-fallbacks blijven ondersteund. Fallbacks zijn alleen toegestaan als het lokale bronmanifest het bestand niet bevat.
+
+Nieuwe unit-tests controleren chunked reconstructiegegevens, directe bestanden, ontbrekende bronnen, geldige fallbacks, verouderde fallbacks en corrupte paden/hash-/groottemetadata. De volgende PR-run moet de documentdekking voor alle 28 gepubliceerde examens opnieuw bevestigen, daarna de CV-fragmenten, AI-bronbundels en volledige browserproeven afmaken. Geen wijziging aan \`main\`, geen productiepublicatie of deployment.

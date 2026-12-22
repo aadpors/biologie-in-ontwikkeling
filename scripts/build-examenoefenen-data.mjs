@@ -376,6 +376,7 @@ for (const exam of sourceExams) {
   const resolvedSourceDocuments = resolveExamSourceDocuments({
     examKey,
     files,
+    chunkedFiles: manifest.chunked_files || [],
     documentTypes: metadata.document_types || {},
     rawBase,
     overrides: sourceDocumentOverrides

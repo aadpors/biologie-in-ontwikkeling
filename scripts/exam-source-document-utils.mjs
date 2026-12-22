@@ -7,6 +7,7 @@ const LABELS = {
   uitwerkbijlage: "Volledige uitwerkbijlage (PDF)",
   erratum: "Erratum (PDF)"
 };
+const SYNCED_EXAM_PREFIX = "examenverwerker/0.19/synced-data/exams/";
 
 function documentTypeFor(filename, documentTypes) {
   return documentTypes[filename] ||
@@ -29,38 +30,107 @@ function checkedOfficialUrl(value, where, requirePdf = true) {
   return parsed.href;
 }
 
+function sourceDocumentId(examKey, filename) {
+  return examKey + "/" + filename.toLowerCase();
+}
+
 /**
  * Compose published source-document links from the immutable synchronized
- * source files and narrowly-scoped, reviewed Examenblad fallbacks.
- *
- * External overrides are used only when the exact original Opgaven-PDF is
- * absent from the source manifest. They never replace a file that is present.
+ * source files, verified split-PDF chunks, and narrowly-scoped reviewed
+ * Examenblad fallbacks. A chunked PDF stays pinned to its source commit:
+ * the browser assembles it and verifies each chunk plus the complete PDF.
  */
-export function resolveExamSourceDocuments({ examKey, files, documentTypes, rawBase, overrides = [] }) {
+export function resolveExamSourceDocuments({
+  examKey, files, chunkedFiles = [], documentTypes, rawBase, overrides = []
+}) {
   assert.ok(typeof examKey === "string" && examKey.trim(), "examKey ontbreekt");
   assert.ok(Array.isArray(files), examKey + ": files moet een array zijn");
+  assert.ok(Array.isArray(chunkedFiles), examKey + ": chunkedFiles moet een array zijn");
   assert.ok(documentTypes && typeof documentTypes === "object" && !Array.isArray(documentTypes),
     examKey + ": documentTypes moet een object zijn");
   assert.ok(Array.isArray(overrides), examKey + ": overrides moet een array zijn");
+  assert.ok(typeof rawBase === "string" && rawBase.startsWith("https://raw.githubusercontent.com/"),
+    examKey + ": rawBase moet naar de vastgelegde GitHub-bron verwijzen");
 
-  const sourcePdfs = files
-    .filter(file => /^sources\/.*\.pdf$/i.test(file))
-    .map(file => {
-      const filename = file.split("/").pop();
-      const type = documentTypeFor(filename, documentTypes);
+  const documentsByFilename = new Map();
+  const localNames = new Set();
+
+  const directPdfs = files
+    .filter(file => /^sources\\/.*\\.pdf$/i.test(file))
+    .sort((a, b) => a.localeCompare(b, "en"));
+  for (const file of directPdfs) {
+    const filename = file.split("/").pop();
+    const type = documentTypeFor(filename, documentTypes);
+    const key = filename.toLowerCase();
+    assert.ok(!documentsByFilename.has(key), examKey + ": dubbel bronbestand " + filename);
+    documentsByFilename.set(key, {
+      id: sourceDocumentId(examKey, filename),
+      type,
+      label: LABELS[type] || "Examenmateriaal (PDF)",
+      filename,
+      url: rawBase + examKey + "/" + file
+    });
+    localNames.add(key);
+  }
+
+  const sourcePrefix = SYNCED_EXAM_PREFIX + examKey + "/";
+  const chunkedPdfs = chunkedFiles
+    .filter(item => item && typeof item.path === "string" &&
+      item.path.startsWith(sourcePrefix + "sources/") &&
+      /^sources\\/.*\\.pdf$/i.test(item.path.slice(sourcePrefix.length)))
+    .sort((a, b) => a.path.localeCompare(b.path, "en"));
+
+  for (const logical of chunkedPdfs) {
+    const relativePath = logical.path.slice(sourcePrefix.length);
+    const filename = relativePath.split("/").pop();
+    const key = filename.toLowerCase();
+    const where = examKey + "/" + filename;
+    assert.ok(!documentsByFilename.has(key), where + ": PDF staat zowel als direct bestand als chunked bestand in het manifest");
+    assert.ok(/^[a-f0-9]{64}$/i.test(logical.sha256 || ""), where + ": ongeldige SHA-256 van het volledige PDF-bestand");
+    if (logical.source_sha256) {
+      assert.equal(logical.source_sha256, logical.sha256, where + ": bronhash wijkt af van de samengestelde PDF-hash");
+    }
+    assert.ok(Number.isInteger(Number(logical.size_bytes)) && Number(logical.size_bytes) > 0,
+      where + ": ongeldige totale PDF-bestandsgrootte");
+    assert.ok(Array.isArray(logical.chunks) && logical.chunks.length > 0,
+      where + ": chunked PDF bevat geen bronchunks");
+
+    let combinedSize = 0;
+    const chunks = logical.chunks.map((chunk, index) => {
+      const expectedRelativePrefix = relativePath + ".part";
+      assert.ok(chunk && typeof chunk.path === "string" &&
+        chunk.path.startsWith(sourcePrefix) &&
+        chunk.path.slice(sourcePrefix.length).startsWith(expectedRelativePrefix),
+      where + ": chunk " + (index + 1) + " verwijst niet naar het juiste PDF-bestand");
+      assert.ok(/^[a-f0-9]{64}$/i.test(chunk.sha256 || ""),
+        where + ": ongeldige SHA-256 voor chunk " + (index + 1));
+      const sizeBytes = Number(chunk.size_bytes);
+      assert.ok(Number.isInteger(sizeBytes) && sizeBytes > 0,
+        where + ": ongeldige bestandsgrootte voor chunk " + (index + 1));
+      combinedSize += sizeBytes;
       return {
-        type,
-        label: LABELS[type] || "Examenmateriaal (PDF)",
-        filename,
-        url: rawBase + examKey + "/" + file
+        url: rawBase + examKey + "/" + chunk.path.slice(sourcePrefix.length),
+        sha256: chunk.sha256,
+        sizeBytes
       };
     });
+    assert.equal(combinedSize, Number(logical.size_bytes), where + ": chunksom komt niet overeen met de volledige PDF-grootte");
 
-  const localNames = new Set(sourcePdfs.map(document => document.filename.toLowerCase()));
+    const type = documentTypeFor(filename, documentTypes);
+    documentsByFilename.set(key, {
+      id: sourceDocumentId(examKey, filename),
+      type,
+      label: LABELS[type] || "Examenmateriaal (PDF)",
+      filename,
+      sha256: logical.sha256,
+      sizeBytes: Number(logical.size_bytes),
+      chunks
+    });
+    localNames.add(key);
+  }
+
   const examOverrides = overrides.filter(item => item.examKey === examKey);
-  const documentsByFilename = new Map(sourcePdfs.map(document => [document.filename.toLowerCase(), document]));
   const usedOverrideIds = [];
-
   for (const override of examOverrides) {
     const where = examKey + "/" + String(override.filename || "(filename ontbreekt)");
     assert.ok(typeof override.filename === "string" && override.filename.toLowerCase().endsWith(".pdf"),
@@ -69,19 +139,20 @@ export function resolveExamSourceDocuments({ examKey, files, documentTypes, rawB
     assert.equal(documentTypeFor(override.filename, documentTypes), "opgaven",
       where + ": override-type wijkt af van de Examenverwerker-documentmetadata");
     assert.ok(!localNames.has(override.filename.toLowerCase()),
-      where + ": override is overbodig omdat de originele PDF al in de bronmanifest staat");
+      where + ": override is overbodig omdat de originele PDF al in het bronmanifest staat");
     assert.equal(override.publisher, "Examenblad.nl", where + ": uitgever moet Examenblad.nl zijn");
     assert.equal(override.reviewed, true, where + ": externe bronlink is niet handmatig gecontroleerd");
     assert.ok(typeof override.evidence === "string" && override.evidence.trim().length >= 40,
       where + ": controlebewijs ontbreekt");
     const url = checkedOfficialUrl(override.url, where);
     if (override.officialPageUrl) checkedOfficialUrl(override.officialPageUrl, where + " (officiële verwijspagina)", false);
-    assert.ok(override.evidence.toLowerCase().includes(override.filename.replace(/\.pdf$/i, "").toLowerCase()),
+    assert.ok(override.evidence.toLowerCase().includes(override.filename.replace(/\\.pdf$/i, "").toLowerCase()),
       where + ": bewijs moet de bestandsnaam noemen");
 
     const key = override.filename.toLowerCase();
     assert.ok(!documentsByFilename.has(key), where + ": dubbele bronvermelding");
-    const document = {
+    documentsByFilename.set(key, {
+      id: sourceDocumentId(examKey, override.filename),
       type: "opgaven",
       label: LABELS.opgaven,
       filename: override.filename,
@@ -91,8 +162,7 @@ export function resolveExamSourceDocuments({ examKey, files, documentTypes, rawB
       reviewed: true,
       evidence: override.evidence,
       officialPageUrl: override.officialPageUrl || url
-    };
-    documentsByFilename.set(key, document);
+    });
     usedOverrideIds.push(examKey + "/" + override.filename);
   }
 
