@@ -76,7 +76,7 @@ export function resolveExamSourceDocuments({ examKey, files, documentTypes, rawB
       where + ": controlebewijs ontbreekt");
     const url = checkedOfficialUrl(override.url, where);
     if (override.officialPageUrl) checkedOfficialUrl(override.officialPageUrl, where + " (officiële verwijspagina)", false);
-    assert.ok(override.evidence.includes(override.filename.replace(/-/g, "-")),
+    assert.ok(override.evidence.toLowerCase().includes(override.filename.toLowerCase()),
       where + ": bewijs moet de bestandsnaam noemen");
 
     const key = override.filename.toLowerCase();
