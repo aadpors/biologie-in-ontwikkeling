@@ -73,5 +73,5 @@ assert.ok(page.includes('aria-selected="true" aria-controls="my-sets-panel"'),'M
 assert.ok(page.includes('row.className="result-card practice-set-row"') && page.includes('title.className="practice-set-title"') && page.includes('state.className="practice-set-status"') && page.includes('count.className="practice-set-count"') && page.includes('actions.className="practice-set-actions"'),'Bestaande oefensets moeten naam, status, aantal vragen en actie als afzonderlijke naast-elkaar-velden tonen');
 assert.ok(page.includes('function showTeacherTab(tab)') && page.includes('showTeacherTab("mine")') && page.includes('showTeacherTab("new")'),'Tabwissel moet worden gebruikt bij opslaan en conceptbewerking');
 assert.ok(page.includes('function updateEditorTabLabel()') && page.includes('editingId?"Oefenset bewerken":"Oefenset maken"') && page.includes('updateEditorTabLabel();const mine=tab==="mine"'),'Tweede tab moet Oefenset maken of Oefenset bewerken heten afhankelijk van de bewerkstatus');
-assert.ok(page.includes('editingId=null;updateEditorTabLabel();'),'Na opslaan of delen moet de tabnaam terugschakelen naar Oefenset maken');
+assert.ok(page.includes('editingId=null;editingPublished=false;updateEditorTabLabel();'),'Na opslaan of delen moet de tabnaam terugschakelen naar Oefenset maken');
 
