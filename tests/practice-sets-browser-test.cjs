@@ -168,6 +168,22 @@ async function installMock(page) {
     const expectedImageUrls = [...leadingContextUrls, ...questionSequenceUrls].filter(Boolean);
     const shownImageUrls = await enlargedImages.evaluateAll(images => images.map(image => image.getAttribute("src")));
     assert.deepEqual(shownImageUrls, expectedImageUrls, "Fragmenten moeten dezelfde context-vraagvolgorde volgen als de oefenmodule");
+    const contextQuestionChecks = firstGroup.locator(".qrow input[type=checkbox]");
+    const contextQuestionCount = await contextQuestionChecks.count();
+    assert.ok(contextQuestionCount > 1, "De contextselectietest heeft meerdere vragen nodig");
+    const contextToggle = firstGroup.getByRole("button", { name: "Selecteer context" });
+    await contextQuestionChecks.first().check();
+    assert.equal(await contextToggle.innerText(), "Selecteer context", "Een gedeeltelijke selectie mag niet als volledig geselecteerde context worden weergegeven");
+    await contextToggle.click();
+    assert.equal(await firstGroup.getByRole("button", { name: "Deselecteer context" }).count(), 1, "Na selectie van alle contextvragen moet de knop kunnen deselecteren");
+    assert.equal(await contextQuestionChecks.evaluateAll(inputs => inputs.filter(input => input.checked).length), contextQuestionCount, "Selecteer context moet alle vragen aanvinken");
+    await firstGroup.getByRole("button", { name: "Deselecteer context" }).click();
+    assert.equal(await contextQuestionChecks.evaluateAll(inputs => inputs.filter(input => input.checked).length), 0, "Deselecteer context moet alle vragen in één keer uitvinken");
+    for (let index = 0; index < contextQuestionCount; index++) await contextQuestionChecks.nth(index).check();
+    assert.equal(await firstGroup.getByRole("button", { name: "Deselecteer context" }).count(), 1, "De knoptekst moet ook bij handmatige selectie van alle losse vragen omschakelen");
+    await firstGroup.getByRole("button", { name: "Deselecteer context" }).click();
+    assert.equal(await contextQuestionChecks.evaluateAll(inputs => inputs.filter(input => input.checked).length), 0, "Ook handmatig volledig geselecteerde context moet met één klik kunnen worden gewist");
+    assert.equal(await teacher.locator("#selected-count").innerText(), "0", "De geselecteerde-vragenteller moet na deselecteren teruglopen naar nul");
     const widths = await teacher.evaluate(() => {
       const builder = document.querySelector(".set-builder");
       const layout = document.querySelector(".layout");
