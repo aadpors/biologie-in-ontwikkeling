@@ -21,12 +21,20 @@ function writeJson(file, value) {
   fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n");
 }
 
+const SYNC_DATA_PREFIX = "examenverwerker/0.19/synced-data/";
+
+function checkoutRelativePath(repositoryPath) {
+  return repositoryPath.startsWith(SYNC_DATA_PREFIX)
+    ? repositoryPath.slice(SYNC_DATA_PREFIX.length)
+    : repositoryPath;
+}
+
 function writeManifest(root, logicalPath, buffers) {
   const chunks = [];
   const files = [];
   buffers.forEach((buffer, index) => {
     const relative = `${logicalPath}.part${String(index + 1).padStart(4, "0")}`;
-    const file = path.join(root, relative);
+    const file = path.join(root, checkoutRelativePath(relative));
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, buffer);
     const record = { path: relative, size_bytes: buffer.length, sha256: sha256(buffer) };
@@ -50,16 +58,17 @@ function writeManifest(root, logicalPath, buffers) {
 
 test("reassembles ordered chunks and replaces a stale logical copy only after hash checks", t => {
   const root = fixture(t);
-  const logical = "learning/examenverwerker-leerdataset.json";
+  const logical = SYNC_DATA_PREFIX + "learning/examenverwerker-leerdataset.json";
   const buffers = [Buffer.from('{"exams":[', "utf8"), Buffer.from('{"id":1}],"ok":true}\n', "utf8")];
   const expected = writeManifest(root, logical, buffers);
-  fs.mkdirSync(path.dirname(path.join(root, logical)), { recursive: true });
-  fs.writeFileSync(path.join(root, logical), "stale copy");
+  const target = path.join(root, "learning/examenverwerker-leerdataset.json");
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, "stale copy");
 
   const result = reassembleChunkedFiles(root);
   assert.equal(result.reassembled_count, 1);
-  assert.deepEqual(fs.readFileSync(path.join(root, logical)), expected);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, logical), "utf8")).ok, true);
+  assert.deepEqual(fs.readFileSync(target), expected);
+  assert.equal(JSON.parse(fs.readFileSync(target, "utf8")).ok, true);
 });
 
 test("refuses a tampered chunk and leaves the prior logical file untouched", t => {
