@@ -137,16 +137,44 @@ async function installMock(page) {
     const groupTitle = await firstGroup.locator(".grouphead b").innerText();
     await firstGroup.getByRole("button", { name: "Lees context" }).click();
     const reader = teacher.locator("#context-reader");
-    await reader.getByRole("heading", { name: "Contextleesvenster · " + groupTitle }).waitFor();
-    const readerLabels = await reader.locator(".reader-label").allInnerTexts();
-    assert.match(readerLabels[0], /^Context · /, "Contextgroep moet bovenaan het leesvenster staan");
-    assert.ok(readerLabels[1] && !/^Vraag /.test(readerLabels[1]), "Contextfragmenten moeten vóór de vragen worden getoond");
-    assert.ok(readerLabels.some(label => /^Vraag 1$/.test(label)), "Leesvenster moet de eerste vraag in de context tonen");
-    assert.ok(readerLabels.some(label => /^Vraag 4$/.test(label)), "Leesvenster moet alle vragen uit de contextgroep tonen");
-    const enlargedImages = reader.locator(".reader-fragment a[target=\"_blank\"][rel=\"noopener noreferrer\"] img");
+    await reader.getByRole("heading", { name: "Contextleesvenster" }).waitFor();
+    await reader.locator(".reader-context-name").getByText(groupTitle, { exact: true }).waitFor();
+    assert.equal(await reader.locator(".reader-label, .reader-fragment").count(), 0, "Het leesvenster mag geen tekstblokken rond de fragmentafbeeldingen tonen");
+    const enlargedImages = reader.locator(".reader-images > .reader-image-link > img");
     assert.ok(await enlargedImages.count() >= 3, "Context- en vraagfragmenten moeten in het leesvenster zichtbaar zijn");
-    const linkTitles = await reader.locator(".reader-fragment a").evaluateAll(links => links.map(link => link.title));
-    assert.ok(linkTitles.length >= 3 && linkTitles.every(title => title.includes("volledige grootte")), "Alle fragmentlinks moeten een duidelijke vergrotingslink hebben");
+    assert.equal(await reader.locator(".reader-images").innerText(), "", "De fragmentafbeeldingen moeten zonder tekst ertussen onder elkaar staan");
+    assert.equal(await reader.locator(".reader-images").evaluate(el => getComputedStyle(el).gap), "7px", "Er moet slechts een kleine vaste witruimte tussen fragmenten staan");
+    const linkTitles = await reader.locator(".reader-image-link").evaluateAll(links => links.map(link => link.title));
+    assert.ok(linkTitles.length >= 3 && linkTitles.every(title => title.includes("volledige grootte")), "Alle fragmenten moeten op volledige grootte open kunnen");
+    const group = currentDataset.contextGroups.find(item => item.id === currentDataset.questions[0].contextGroupId);
+    assert.equal(group.title, groupTitle, "Leesvenster moet de eerste zichtbare contextgroep tonen");
+    const groupedQuestions = currentDataset.questions.filter(q => q.contextGroupId === group.id).sort((a,b) => Number(a.number)-Number(b.number));
+    const expectedImageUrls = [
+      ...(group.fragments || []).slice().sort((a,b) => (a.order || 0)-(b.order || 0)).map(fragment => fragment.imageUrl || fragment.url),
+      ...groupedQuestions.flatMap(q => (q.questionImages || []).map(image => image.url || image.imageUrl))
+    ].filter(Boolean);
+    const shownImageUrls = await enlargedImages.evaluateAll(images => images.map(image => image.getAttribute("src")));
+    assert.deepEqual(shownImageUrls, expectedImageUrls, "Context- en vraagafbeeldingen moeten in bronvolgorde direct na elkaar staan");
+    const widths = await teacher.evaluate(() => ({
+      reader: document.querySelector("#context-reader").getBoundingClientRect().width,
+      selection: document.querySelector(".layout > aside").getBoundingClientRect().width,
+      columns: document.querySelectorAll(".layout > *").length
+    }));
+    assert.equal(widths.columns, 3, "Desktop moet vraagbank, smaller selectiedeel en leesvenster naast elkaar tonen");
+    assert.ok(widths.reader > widths.selection, "Het leesvenster moet breder zijn dan het selectiedeel");
+    await teacher.setViewportSize({ width: 1024, height: 1000 });
+    const tablet = await teacher.evaluate(() => ({
+      reader: document.querySelector("#context-reader").getBoundingClientRect().width,
+      selection: document.querySelector(".layout > aside").getBoundingClientRect().width,
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    assert.ok(tablet.reader > tablet.selection, "Op middelgrote schermen moet het leesvenster de volledige rij benutten");
+    assert.ok(tablet.document <= tablet.viewport, "Middelgrote docentlayout mag geen horizontale overflow hebben");
+    await teacher.setViewportSize({ width: 390, height: 844 });
+    const mobileTeacher = await teacher.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+    assert.ok(mobileTeacher.document <= mobileTeacher.viewport, "Mobiele docentlayout mag geen horizontale overflow hebben");
+    await teacher.setViewportSize({ width: 1440, height: 1000 });
     await teacher.locator("#filter-type").selectOption("meerkeuze");
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenen: testconcept");

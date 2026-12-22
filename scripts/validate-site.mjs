@@ -266,8 +266,8 @@ assert.equal(sourceTotals.questionTypeMismatchCount,
   'De brondata-audit van vraagtypeverschillen wijkt af');
 
 // BioScope docentomgeving: contextgroep-leesvenster voor de oefensetbouwer.
-assert.ok(assessmentPage.includes('id="context-reader"') && assessmentPage.includes('class="context-reader"'),
-  'De oefensetbouwer moet een compact contextleesvenster bevatten');
+assert.ok(assessmentPage.includes('id="context-reader"') && assessmentPage.includes('class="panel reader-pane"'),
+  'De oefensetbouwer moet een apart contextleesvenster bevatten');
 assert.ok(assessmentPage.includes('function renderContextReader(groupId)') && assessmentPage.includes('read.textContent="Lees context"'),
   'Iedere contextgroep moet het contextleesvenster kunnen openen');
 assert.ok(assessmentPage.includes('.slice().sort((a,b)=>(a.order||0)-(b.order||0))'),
