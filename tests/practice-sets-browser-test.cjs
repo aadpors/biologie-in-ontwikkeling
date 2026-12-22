@@ -155,24 +155,48 @@ async function installMock(page) {
     ].filter(Boolean);
     const shownImageUrls = await enlargedImages.evaluateAll(images => images.map(image => image.getAttribute("src")));
     assert.deepEqual(shownImageUrls, expectedImageUrls, "Context- en vraagafbeeldingen moeten in bronvolgorde direct na elkaar staan");
-    const widths = await teacher.evaluate(() => ({
-      reader: document.querySelector("#context-reader").getBoundingClientRect().width,
-      selection: document.querySelector(".layout > aside").getBoundingClientRect().width,
-      columns: document.querySelectorAll(".layout > *").length
-    }));
-    assert.equal(widths.columns, 3, "Desktop moet vraagbank, smaller selectiedeel en leesvenster naast elkaar tonen");
-    assert.ok(widths.reader > widths.selection, "Het leesvenster moet breder zijn dan het selectiedeel");
+    const widths = await teacher.evaluate(() => {
+      const builder = document.querySelector(".set-builder");
+      const layout = document.querySelector(".layout");
+      const questionBank = document.querySelector(".layout > section:first-child");
+      const reader = document.querySelector("#context-reader");
+      return {
+        reader: reader.getBoundingClientRect().width,
+        questionBank: questionBank.getBoundingClientRect().width,
+        layout: layout.getBoundingClientRect().width,
+        builder: builder.getBoundingClientRect().width,
+        builderBottom: builder.getBoundingClientRect().bottom,
+        layoutTop: layout.getBoundingClientRect().top,
+        columns: document.querySelectorAll(".layout > *").length,
+        builderColumns: getComputedStyle(builder).gridTemplateColumns.split(" ").length
+      };
+    });
+    assert.equal(widths.columns, 2, "Onder de Oefenset-balk moeten alleen vraagbank en contextleesvenster naast elkaar staan");
+    assert.equal(widths.builderColumns, 4, "De Oefenset-balk moet de bediening horizontaal over de paginabreedte verdelen");
+    assert.ok(Math.abs(widths.builder - widths.layout) < 1, "De Oefenset-balk moet even breed zijn als de volledige inhoudsrij");
+    assert.ok(widths.builderBottom < widths.layoutTop, "De Oefenset-balk moet boven de vraagbank en het leesvenster staan");
+    assert.ok(widths.reader > widths.questionBank * 1.4, "Het leesvenster moet de vrijgekomen middelste kolomruimte benutten");
     await teacher.setViewportSize({ width: 1024, height: 1000 });
     const tablet = await teacher.evaluate(() => ({
       reader: document.querySelector("#context-reader").getBoundingClientRect().width,
-      selection: document.querySelector(".layout > aside").getBoundingClientRect().width,
+      questionBank: document.querySelector(".layout > section:first-child").getBoundingClientRect().width,
+      builder: document.querySelector(".set-builder").getBoundingClientRect().width,
+      layout: document.querySelector(".layout").getBoundingClientRect().width,
       viewport: innerWidth,
       document: document.documentElement.scrollWidth
     }));
-    assert.ok(tablet.reader > tablet.selection, "Op middelgrote schermen moet het leesvenster de volledige rij benutten");
+    assert.ok(tablet.reader > tablet.questionBank, "Op middelgrote schermen moet het leesvenster breder blijven dan de vraagbank");
+    assert.ok(Math.abs(tablet.builder - tablet.layout) < 1, "Ook op middelgrote schermen moet Oefenset de volledige inhoudsbreedte gebruiken");
     assert.ok(tablet.document <= tablet.viewport, "Middelgrote docentlayout mag geen horizontale overflow hebben");
     await teacher.setViewportSize({ width: 390, height: 844 });
-    const mobileTeacher = await teacher.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+    const mobileTeacher = await teacher.evaluate(() => ({
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth,
+      builderColumns: getComputedStyle(document.querySelector(".set-builder")).gridTemplateColumns.split(" ").length,
+      layoutColumns: getComputedStyle(document.querySelector(".layout")).gridTemplateColumns.split(" ").length
+    }));
+    assert.equal(mobileTeacher.builderColumns, 1, "Op mobiel moet de Oefenset-bediening onder elkaar staan");
+    assert.equal(mobileTeacher.layoutColumns, 1, "Op mobiel moeten vraagbank en contextleesvenster onder elkaar staan");
     assert.ok(mobileTeacher.document <= mobileTeacher.viewport, "Mobiele docentlayout mag geen horizontale overflow hebben");
     await teacher.setViewportSize({ width: 1440, height: 1000 });
     await teacher.locator("#filter-type").selectOption("meerkeuze");
