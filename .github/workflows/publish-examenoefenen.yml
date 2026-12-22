@@ -9,6 +9,7 @@ on:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'examenoefenen.html'
       - 'scripts/render-published-cv-snippets.py'
+      - 'tests/test_render_published_cv_snippets.py'
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
       - 'scripts/build-examenoefenen-data.mjs'
@@ -186,6 +187,11 @@ jobs:
       - name: Install the official PDF snippet renderer
         if: steps.detect.outputs.changed == 'true'
         run: pip install PyMuPDF
+
+      - name: Test question-specific correction-scheme amendment crops
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: python tests/test_render_published_cv_snippets.py
 
       - name: Render answer-model snippets for eligible open questions
         if: steps.detect.outputs.changed == 'true'
