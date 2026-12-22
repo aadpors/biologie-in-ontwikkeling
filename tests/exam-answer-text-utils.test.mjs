@@ -3,15 +3,26 @@ import assert from "node:assert/strict";
 import { normalizeOfficialAnswerText } from "../scripts/exam-answer-text-utils.mjs";
 
 test("converts the identified private-use list and mathematical glyphs", () => {
-  const source = "Opsomming: \\uF02D punt\\n2 \\uF0E0 60 = 120 \\uF0B4 uitkomst\\np \\uF02B 2pq; \\uF044c / \\uF044x\\n• rond bolletje";
+  const glyph = code => String.fromCodePoint(code);
+  const source = [
+    "Opsomming: " + glyph(0xF02D) + " punt",
+    "2 " + glyph(0xF0E0) + " 60 = 120 " + glyph(0xF0B4) + " uitkomst",
+    "p " + glyph(0xF02B) + " 2pq; " + glyph(0xF044) + "c / " + glyph(0xF044) + "x",
+    "• rond bolletje"
+  ].join("\n");
   assert.equal(
     normalizeOfficialAnswerText(source),
-    "Opsomming: – punt\\n2 × 60 = 120 → uitkomst\\np + 2pq; Δc / Δx\\n• rond bolletje"
+    [
+      "Opsomming: – punt",
+      "2 × 60 = 120 → uitkomst",
+      "p + 2pq; Δc / Δx",
+      "• rond bolletje"
+    ].join("\n")
   );
 });
 
 test("preserves unrelated private-use characters until their meaning is verified", () => {
-  const source = "A\uF020B\uF044C";
+  const source = "A" + String.fromCodePoint(0xF020) + "B";
   assert.equal(normalizeOfficialAnswerText(source), source);
 });
 
