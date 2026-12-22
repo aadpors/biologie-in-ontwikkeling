@@ -195,6 +195,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       answerText: question.answerText,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerItemCount: question.closedAnswerItemCount ?? null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
       scoreOverride: question.scoreOverride || null
@@ -267,6 +268,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       cvMaxPoints: question.cvMaxPoints ?? null,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerItemCount: question.closedAnswerItemCount ?? null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
       scoreOverride: question.scoreOverride || null
