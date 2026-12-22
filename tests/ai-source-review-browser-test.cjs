@@ -27,7 +27,7 @@ const assert = require("node:assert/strict");
 
     const candidates = await page.locator("#candidateList .candidate-title").allTextContents();
     assert.equal(candidates.length, 8);
-    assert.ok(candidates.some(value => value.includes("havo-2021-t1") && value.includes("vraag 1")),
+    assert.ok(candidates.some(value => value.includes("havo-2021-t1") && value.includes("vraag 01")),
       "De eerste havo-kandidaat moet als niveau/jaar/tijdvak en vraagnummer zichtbaar zijn.");
 
     const candidateButtons = page.locator("#candidateList .candidate");
