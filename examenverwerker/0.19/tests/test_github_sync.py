@@ -1042,7 +1042,7 @@ class FragmentRecoveryMappingTests(unittest.TestCase):
 
 
 class GitHubSyncValidationTests(unittest.TestCase):
-    def test_sync_defaults_are_the_fixed_repository_and_development_branch(self):
+    def test_sync_defaults_are_the_fixed_repository_and_data_branch(self):
         self.assertEqual(DEFAULT_REPOSITORY, "aadpors/biologie-in-ontwikkeling")
         self.assertEqual(DEFAULT_BRANCH, "data/examenverwerker-sync")
 
@@ -1123,7 +1123,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
         request.assert_called_once_with(
             "test-token",
             "GET",
-            "/repos/aadpors/examen-data/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig",
+            "/repos/aadpors/examen-data/git/ref/heads/data%2Fexamenverwerker-sync",
         )
 
     def test_repository_name_requires_owner_and_repository(self):
