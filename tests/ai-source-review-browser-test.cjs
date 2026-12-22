@@ -78,7 +78,7 @@ const assert = require("node:assert/strict");
     }, null, { timeout: 60000 });
     await page.locator('input[autocomplete="name"]').fill("Browser-test (geen menselijke goedkeuring)");
     await page.locator('input[type="date"]').fill("2026-12-22");
-    await page.locator("textarea").fill("CI-regressietest: voorbeeldcorrectie, niet bedoeld als inhoudelijke review.");
+    await page.locator("textarea").fill("CI-regressietest: controlepunt, niet bedoeld als inhoudelijke review.");
     await page.locator(".decision-row .reject").click();
     assert.match(await page.locator("#reviewMessage").innerText(), /Controlepunt opgeslagen/);
     assert.match(await page.locator("#candidateList .candidate").nth(1).innerText(), /Lokaal: controle nodig/);
