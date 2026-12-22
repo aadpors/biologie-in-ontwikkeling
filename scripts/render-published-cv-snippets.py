@@ -187,7 +187,7 @@ def render_amendment(pdf_path, question_number, output):
             footer_index = next((
                 index for index, line in enumerate(lines)
                 if re.match(
-                    r"^(?:NB\b|Ik verzoek u\b|Namens het College\b|drs\\.)",
+                    r"^(?:NB\b|Ik verzoek u\b|Namens het College\b|drs\.)",
                     re.sub(r"\s+", " ", line["text"]).strip(),
                     re.I
                 )
