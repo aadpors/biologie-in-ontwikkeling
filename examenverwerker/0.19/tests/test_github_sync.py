@@ -1044,7 +1044,7 @@ class FragmentRecoveryMappingTests(unittest.TestCase):
 class GitHubSyncValidationTests(unittest.TestCase):
     def test_sync_defaults_are_the_fixed_repository_and_development_branch(self):
         self.assertEqual(DEFAULT_REPOSITORY, "aadpors/biologie-in-ontwikkeling")
-        self.assertEqual(DEFAULT_BRANCH, "bouw/examenverwerker-0.19-voorzichtig")
+        self.assertEqual(DEFAULT_BRANCH, "data/examenverwerker-sync")
 
     def test_empty_configuration_uses_the_fixed_repository_and_branch(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -1052,6 +1052,37 @@ class GitHubSyncValidationTests(unittest.TestCase):
         self.assertEqual(result["repository"], DEFAULT_REPOSITORY)
         self.assertEqual(result["branch"], DEFAULT_BRANCH)
         self.assertFalse(result["configured"])
+
+    def test_legacy_sync_branch_configuration_migrates_without_losing_checkpoint(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            legacy_branch = "bouw/examenverwerker-0.19-voorzichtig"
+            (root / ".github-sync-config.json").write_text(json.dumps({
+                "repository": DEFAULT_REPOSITORY,
+                "branch": legacy_branch,
+                "repository_visibility": "public",
+            }), encoding="utf-8")
+            original_state = {
+                "repository": DEFAULT_REPOSITORY,
+                "branch": legacy_branch,
+                "last_commit": "a" * 40,
+                "database_sha256": "b" * 64,
+                "files": {"examenverwerker/0.19/synced-data/sync-manifest.json": "c" * 64},
+                "source_files": {"exam.pdf": "d" * 64},
+            }
+            (root / STATE).write_text(json.dumps(original_state), encoding="utf-8")
+
+            result = get_status(root)
+            migrated_config = json.loads((root / ".github-sync-config.json").read_text(encoding="utf-8"))
+            migrated_state = json.loads((root / STATE).read_text(encoding="utf-8"))
+
+            self.assertEqual(result["branch"], DEFAULT_BRANCH)
+            self.assertEqual(migrated_config["branch"], DEFAULT_BRANCH)
+            self.assertEqual(migrated_state["branch"], DEFAULT_BRANCH)
+            self.assertEqual(migrated_state["last_commit"], original_state["last_commit"])
+            self.assertEqual(migrated_state["database_sha256"], original_state["database_sha256"])
+            self.assertEqual(migrated_state["files"], original_state["files"])
+            self.assertEqual(migrated_state["source_files"], original_state["source_files"])
 
     def test_old_main_configuration_is_not_reported_as_sync_ready(self):
         with tempfile.TemporaryDirectory() as temporary:
