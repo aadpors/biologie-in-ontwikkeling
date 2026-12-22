@@ -692,6 +692,22 @@
   }
 
   function exportReview() {
+    const invalidApproval = state.candidates.find(function (candidate) {
+      if (candidate.alreadyApproved) return false;
+      const decision = getDecision(candidate.id);
+      if (decision.decision !== "approved") return false;
+      return Boolean(approvalProblem(
+        state.bundles.get(candidate.id),
+        state.manifest.questions[candidate.id],
+        decision
+      ));
+    });
+    if (invalidApproval) {
+      state.currentId = invalidApproval.id;
+      renderCurrent();
+      showMessage("Deze lokale goedkeuring kan nog niet worden geëxporteerd. Controleer alle bronnen, checklist, naam, datum en reviewnotitie opnieuw.", "bad");
+      return;
+    }
     const decisions = [];
     const approvalPatch = { schemaVersion: 1, questions: {} };
     state.candidates.forEach(function (candidate) {
