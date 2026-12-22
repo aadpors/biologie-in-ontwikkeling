@@ -243,7 +243,7 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 
 ## Gedeelde oefensets openen en bestaande sets bewerken — 22 december 2026
 
-- De leerlingingang op `examenoefenen.html` verwijst naar de aparte pagina `gedeelde-oefenset.html`. Zonder deelcode toont die pagina uitsluitend de code-invoer. Er staat geen docentlogin of docentbouwer op de leerlingroute.
+- De bestaande leerlinglink op `examenoefenen.html` blijft `toetsen.html`. Die route leidt bezoekers zonder actieve docentrol automatisch door naar `gedeelde-oefenset.html`. Zonder deelcode toont die pagina uitsluitend de code-invoer. Er staat geen docentlogin of docentbouwer op de leerlingroute.
 - Een gepubliceerde oefenset kan nu vanuit **Mijn oefensets** worden geopend met **Oefenset bewerken**. Concepten behouden de actie **Concept bewerken**.
 - Bij wijzigingen aan een gepubliceerde set wordt de bestaande set bijgewerkt; de status blijft **Gedeeld** en de 20-tekens deelcode blijft gelijk. De bestaande leerlinglink blijft dus werken met de actuele inhoud.
 - Het oude adres `toetsen.html` zonder code leidt bezoekers zonder actieve docentrol naar de code-invoer van de leerlingomgeving. Oude links met `toetsen.html?oefenen=...` worden doorgestuurd met behoud van de code. De interne docentnavigatie gebruikt expliciet `toetsen.html?docent=1`; een bestaande aangemelde docent kan ook een oude bladwijzer zonder parameter blijven gebruiken.
