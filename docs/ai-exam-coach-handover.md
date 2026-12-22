@@ -2,6 +2,25 @@
 
 Laatst bijgewerkt: 22 december 2026
 
+## Brede bronreview en structurele verbeteringen — 22 december 2026 (leidend)
+
+De docentreview-export van 22 december 2026 bevat acht beoordelingen: één expliciete goedkeuring (havo-2021-t1-q01) en zeven aandachtspunten. De oude exportwaarde changes_required betekent hier **controle nodig**, niet dat de genoemde vraag aantoonbaar fout is. Geen van de zeven punten wordt als vastgestelde fout behandeld en er worden geen aanvullende curriculumkoppelingen zonder inhoudelijke onderbouwing toegevoegd.
+
+De opmerkingen zijn op platformniveau vertaald naar de volgende wijzigingen in branch fix/ai-review-control-and-source-quality-20261222:
+
+- **Reviewstatus:** de reviewpagina gebruikt control_required en het label **Controle nodig**. Dit blijft pending, is herzienbaar en vergrendelt de checklist niet. Bestaande lokale beslissingen met changes_required worden bij het laden gemigreerd. De importer blijft oude exports accepteren, maar verwerkt geen controlepunt als goedkeuring.
+- **PDF-lettertekens:** de terugkerende private-use code U+F02D is in de onderzochte correctievoorschriften 878 keer aangetroffen en correspondeert met het streepje in opsommingen. De publicatiepipeline normaliseert uitsluitend deze code naar een zichtbaar gedachtestreepje. Andere private-use codes blijven ongewijzigd totdat hun betekenis is vastgesteld.
+- **Scorekaarten:** de reviewbundel neemt voortaan ook het aantal gesloten antwoordonderdelen op. Een scorekaart zoals 0 / 0 / 1 / 2 bij drie onderdelen wordt expliciet weergegeven als 0 goed → 0 punten, 1 goed → 0 punten, 2 goed → 1 punt en 3 goed → 2 punten. Het zijn vier mogelijke aantallen goede onderdelen, geen vier deelvragen.
+- **Curriculumkoppelingen:** de builder, bundels, AI-bronbeschrijving en reviewweergave ondersteunen meerdere afzonderlijk gemotiveerde koppelingen per examenprogramma. De bestaande primaire koppeling blijft het compatibiliteitsanker. Ook thema-, concept- en eindtermwaarden uit alle huidige koppelingen worden in de gepubliceerde gegevens opgenomen. De leerlingfilters en vraaglabels moeten al die koppelingen gebruiken. Dit is ondersteuning voor een bredere inhoudelijke herbeoordeling; extra koppelingen worden niet automatisch bedacht of toegekend.
+- **BiNaS en andere gelicentieerde naslagwerken:** geen BiNaS-PDF, tabel of afbeelding opnemen in de openbare dataset of AI-bronbundels. De AI mag alleen een editie of tabel noemen wanneer die expliciet in de vraag/context staat, mag niet suggereren dat een niet-aangeleverde tabel is geraadpleegd en mag geen gegevens verzinnen. De leerling kan naar de eigen gelicentieerde/schoolversie worden verwezen en kan relevante waarden zelf beschrijven. Als noodzakelijke brongegevens ontbreken, moet de coach uncertain teruggeven.
+- **Aanvullingen op correctievoorschriften:** de renderer probeert de aanvulling per vraag te isoleren, inclusief de vraagverwijzing in de PDF. Een ongenummerde aanvulling op één pagina wordt strak rond de aanwezige tekst uitgesneden. Een meerpagina-document zonder betrouwbare vraagankering faalt gesloten in plaats van een volledige, mogelijk onjuiste pagina te publiceren.
+
+Voor de zeven controlepunten geldt een brede interpretatie: vergelijkbare OCR-glyphs, rubriceringskeuzes, BiNaS-verwijzingen en aanvullingfragmenten moeten ook bij andere examens worden onderzocht. De huidige wijzigingen verbeteren de generieke verwerking; ze zijn geen verklaring dat alle 1.189 vragen al inhoudelijk opnieuw zijn beoordeeld.
+
+**Belangrijk voor de reviewexport:** de dataset-/publicatiefingerprint verandert door de verbeteringen in de publicatiepipeline. De aangeleverde export is daarom niet op het reviewregister toegepast. Ook de expliciete goedkeuring van havo-2021-t1-q01 hoort bij de oude bronfingerprint en moet na herbouw opnieuw worden gecontroleerd. De export blijft wel de bron voor de bovengenoemde platformbrede aandachtspunten.
+
+Alle wijzigingen staan voorlopig op de genoemde branch en zijn nog niet op main of de live reviewpagina actief. Productie-AI, evaluatie-Worker, Supabase-migratie en echte modelaanroepen blijven uitgeschakeld. Pas na geslaagde regressietests en een gecontroleerde merge wordt de bronreviewpagina vernieuwd; daarna volgt een nieuwe menselijke broncontrole met de nieuwe fingerprints.
+
 ## Doel en uitgangspunten
 
 De AI-examencoach geeft leerlingen uitsluitend vraaggebonden formatieve ondersteuning bij de actieve biologie-examenvraag. Ondersteunde hulpvormen:
@@ -967,7 +986,7 @@ De acht representatieve bronbundels uit de tien benchmarkgevallen kunnen voortaa
 - De bronbeelden worden in bundelvolgorde getoond; de contextbeelden krijgen fragmentvolgorde en bronpaginanummer. De officiële beoordeling en beide curriculumkoppelingen staan ernaast.
 - De reviewer legt lokaal naam/initialen, datum, vijf inhoudelijke checks en een notitie vast. Een lokale goedkeuringskeuze vereist alle vijf checks en hashverificatie van alle afbeeldingen.
 - Lokale reviewgegevens worden per datasetversie én exacte source fingerprint opgeslagen. Een wijziging van de bronfingerprint maakt eerdere lokale beslissingen ongeldig.
-- Een kandidaat waarvoor `correctie nodig` is vastgelegd, kan op dezelfde fingerprint niet alsnog worden goedgekeurd. De bron moet eerst worden hersteld, opnieuw gebouwd en met een nieuwe fingerprint worden gepubliceerd.
+- Een kandidaat met `controle nodig` blijft pending en is herzienbaar. Dit is geen vastgestelde fout en vergt niet automatisch bronwijziging.
 - Een kandidaat die op `main` al goedgekeurd is, wordt alleen-lezen getoond. Zo kan de review van de overige kandidaten in meerdere rondes doorgaan.
 - Export bevat een overzicht van beslissingen plus een approval-patch uitsluitend voor expliciet goedgekeurde kandidaten. Dit bestand is geen deployment en de pagina schrijft niets naar GitHub, Supabase of Cloudflare.
 
@@ -1056,7 +1075,7 @@ Dit statusblok vervangt de eerdere vermeldingen dat de reviewwerkbank nog op een
 - De pagina bevat precies de acht unieke vraagbundels waarop de tien benchmarkgevallen zijn gebaseerd. Ze toont de contextbeelden, vraagafbeelding, officiële beoordeling en huidige/toekomstige examenprogrammakoppeling.
 - Voor alle acht kandidaten zijn de oorspronkelijke opgaven-PDF, het correctievoorschrift en eventuele aanvulling rechtstreeks als bronbestand gekoppeld. De acht kandidaatdossiers gebruiken directe PDF-URL's; de gechunkte-PDF-uitzondering is hier niet van toepassing.
 - De pagina controleert de bundelhash, bronfingerprint, status, toegestane bronhost en SHA-256 van alle context-, vraag-, correctievoorschrift- en aanvullingsbeelden. Een kandidaat kan niet worden goedgekeurd als één bronbeeld niet geverifieerd is.
-- De reviewer vult lokaal naam/initialen, datum, vijf inhoudelijke checks en een auditnotitie in. Een correctieverzoek blijft op dezelfde fingerprint geblokkeerd en kan niet met vinkjes alsnog worden goedgekeurd.
+- De reviewer vult lokaal naam/initialen, datum, vijf inhoudelijke checks en een auditnotitie in. Een controlepunt blijft pending en is herzienbaar; het betekent niet dat al een fout is vastgesteld. Alleen een expliciete goedkeuring na vijf bevestigde controles kan worden geëxporteerd.
 - Lokale reviewgegevens blijven in de browseropslag. De export maakt alleen een reviewbestand; de pagina verstuurt geen POST- of andere schrijfverzoeken naar GitHub, Supabase of Cloudflare. Er is geen account, token of API-sleutel nodig.
 - De Chromium-reviewproef is geslaagd in PR-validatierun [51106639903](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51106639903): acht kandidaten geladen, alle bronbeelden geverifieerd, lokale goedkeuring/correctieverzoek en export getest, nul niet-leesverzoeken en nul browserfouten.
 - GitHub Pages-build en deployment na de merge zijn geslaagd in [run 51108422557](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51108422557).
@@ -1065,7 +1084,7 @@ Dit statusblok vervangt de eerdere vermeldingen dat de reviewwerkbank nog op een
 
 1. Open de [AI-bronreviewpagina](https://aadpors.github.io/biologie-in-ontwikkeling/ai-exam-bundles/review.html) in de browser waarin de review wordt uitgevoerd. Lokale keuzes blijven bij gebruik van dezelfde browser en hetzelfde domein bewaard.
 2. Open iedere kandidaat en vergelijk de volledige oorspronkelijke opgave, alle relevante contextbeelden in volgorde, het officiële correctievoorschrift, eventuele aanvulling en beide curriculumkoppelingen.
-3. Vink de vijf controles alleen aan als ze inhoudelijk zijn uitgevoerd. Vul naam/initialen, datum en een concrete notitie in. Kies daarna `Bronbundel goedkeuren` of `Correctie nodig`.
+3. Vink de vijf controles alleen aan als ze inhoudelijk zijn uitgevoerd. Vul naam/initialen, datum en een concrete notitie in. Kies daarna `Bronbundel goedkeuren` of `Controle nodig`. Een controlepunt blijft open en kan later opnieuw worden beoordeeld.
 4. Exporteer het reviewbestand. Onbesliste kandidaten worden niet als goedgekeurd geëxporteerd; correctieverzoeken leveren geen approval-record op.
 5. Lever het gedownloade JSON-bestand aan de projectbeheerder aan. Het bestand kan hier in de projectchat worden toegevoegd. Het importscript valideert de export opnieuw voordat uitsluitend expliciete menselijke goedkeuringen lokaal in het reviewregister worden verwerkt.
 6. De beheerder controleert de diff en maakt een afzonderlijke PR voor de reviewrecords. Pas na merge bouwt en publiceert de normale workflow de fingerprint-gebonden AI-bronbundels opnieuw.
