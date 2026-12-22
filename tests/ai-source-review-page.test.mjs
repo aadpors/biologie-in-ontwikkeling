@@ -50,6 +50,8 @@ assert.match(script, /sourceFingerprint:\s*state\.manifest\?\.questions\?\.\[id\
   "Lokale beslissingen moeten aan de exacte bronfingerprint worden gekoppeld.");
 assert.match(script, /saved\.sourceFingerprint\s*===\s*expectedFingerprint/,
   "Een lokale review mag nooit worden hergebruikt bij een gewijzigde bronfingerprint.");
+assert.match(script, /!decision\.notes\.trim\(\)/,
+  "Een brongoedkeuring vereist een inhoudelijke reviewnotitie.");
 assert.match(script, /decision\.correctionRequired === true\) return/,
   "Een correctieverzoek moet blijvend blokkeren zolang dezelfde fingerprint actief is.");
 assert.match(script, /decision\.correctionRequired = true/);
