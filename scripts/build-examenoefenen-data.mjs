@@ -797,6 +797,16 @@ for (const exam of sourceExams) {
     const contextGroupId = groupIdByQuestion.get(number);
     assert.ok(contextGroupId, examId + ": vraag " + number + " heeft geen contextgroep");
 
+    const studyReferences = programmeRubricItem?.study_references || [];
+    assert.ok(Array.isArray(studyReferences), examId + ": naslagverwijzingen moeten een lijst zijn");
+    for (const reference of studyReferences) {
+      assert.equal(reference?.kind, "external_reference", examId + ": onbekend type naslagverwijzing");
+      assert.ok(String(reference.title || "").trim(), examId + ": naslagverwijzing mist een titel");
+      assert.ok(String(reference.usage || "").trim().length >= 20, examId + ": naslagverwijzing mist gebruiksinstructie");
+      assert.ok(!["text", "content", "excerpt", "body", "fullText"].some(key => key in reference),
+        examId + ": externe naslagverwijzing mag geen auteursrechtelijk beschermde inhoud bevatten");
+    }
+
     const question = {
       id: questionId,
       examKey,
@@ -814,6 +824,7 @@ for (const exam of sourceExams) {
       options,
       optionsReviewed: Boolean(analysis.options_reviewed),
       answerText,
+      studyReferences,
       cvMaxPoints: resolveEffectiveCvMaxPoints(answer, scoreOverride),
       opgavenMaxPoints: answer.opgaven_max_points ?? null,
       pointsMatch: answer.points_match ?? null,
