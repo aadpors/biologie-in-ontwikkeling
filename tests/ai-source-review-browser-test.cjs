@@ -83,7 +83,7 @@ const assert = require("node:assert/strict");
     assert.match(await page.locator("#reviewMessage").innerText(), /Controlepunt geregistreerd/);
     assert.match(await page.locator("#candidateList .candidate").nth(1).innerText(), /Lokaal: controle nodig/);
     assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
-      "Een correctieverzoek blokkeert goedkeuring op dezelfde bronfingerprint.");
+      "Een controlepunt is niet goedgekeurd; zonder bevestigde checklist blijft goedkeuring uitgeschakeld.");
     assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), false,
       "Een controlepunt mag de checklist niet permanent vergrendelen.");
 
@@ -101,7 +101,7 @@ const assert = require("node:assert/strict");
       return results.length > 0 && results.every(node => node.classList.contains("ok"));
     }, null, { timeout: 60000 });
     assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
-      "Een correctieverzoek blijft na herladen geblokkeerd op dezelfde fingerprint.");
+      "Na herladen blijft het controlepunt pending totdat de reviewer de checklist opnieuw bevestigt.");
     assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), false,
       "Ook na herladen blijft de controlechecklist bewerkbaar.");
 
