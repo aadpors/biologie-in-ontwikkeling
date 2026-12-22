@@ -156,7 +156,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
     Array.isArray(question.correctAnswerLetters) && question.correctAnswerLetters.length > 0
   ) || Boolean(question.correctAnswerLetter);
   const closedAnswerItemCount = question.closedAnswerItemCount == null
-    ? null
+    ? (Array.isArray(question.closedAnswerCorrectOptions) ? question.closedAnswerCorrectOptions.length : null)
     : Number(question.closedAnswerItemCount);
   const closedAnswerKeyComplete = question.interactionType !== "gesloten" || (
     Array.isArray(question.closedAnswerCorrectOptions) &&
@@ -202,7 +202,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       answerText: question.answerText,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
-      closedAnswerItemCount: question.closedAnswerItemCount ?? null,
+      closedAnswerItemCount,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
       scoreOverride: question.scoreOverride || null
