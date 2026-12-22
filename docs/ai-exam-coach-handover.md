@@ -1149,3 +1149,14 @@ De vijf concrete rubriceringsrecords zijn overgenomen op de integratietak, met b
 - Bij het integreren is de recent aangepaste leerlingingang behouden: de link naar een gedeelde oefenset wijst rechtstreeks naar `gedeelde-oefenset.html`, niet naar de docentomgeving.
 - De oudere werk-PR's #140 en #142 zijn voorlopers van deze integratie en mogen niet afzonderlijk worden samengevoegd. PR #151 bevat de gekozen generieke code en de vijf concrete rubriceringsrecords op één actuele basis.
 - Openstaand: CI volledig groen krijgen; daarna de AI-bronbundels opnieuw genereren; fingerprints opnieuw vergelijken; de acht reviewbeslissingen op de nieuwe bundels opnieuw beoordelen; pas na expliciete menselijke goedkeuring kan een bundel naar de evaluatie- of leerlingomgeving.
+
+
+## Aanvullende integratiecontrole – 22 december 2026
+
+De integratiecontrole heeft nog twee gegevensdoorgiftepunten blootgelegd en opgelost:
+
+- **Aanvullende curriculumkoppelingen.** De rubriceringsbron gebruikt voor deze records `additional_mappings`. De datasetbouwer accepteert nu zowel de bestaande expliciete `mappings`-lijst als het primaire record plus de aanvullende mappings. De primaire koppeling blijft op positie 1. De rubriceringstest controleert expliciet de twee extra huidige/toekomstige koppelingen voor vwo 2021-I vraag 3 en de extra huidige koppeling voor vraag 20.
+- **Externe naslagverwijzingen.** `study_references` worden gevalideerd als beperkte metadata (`kind`, `title`, optionele `locator`, `usage`), opgenomen als `classification.studyReferences` in de oefendataset en daarna in de AI-bronbeschrijving opgenomen. De Worker krijgt dus de verwijzing en de gebruiksinstructie, niet de inhoud van BiNaS. Regressietests controleren deze doorgifte en de beperkte veldenset.
+- **Docent-/leerlingenscheiding.** De eerste PR-validatie vond een verouderde versie van `toetsen.html` uit de voorlopertak: die bevatte nog leerlingfunctionaliteit in de docentbouwer. De actuele `toetsen.html` van `main` is teruggezet in de integratietak. De directe leerlinglink in `examenoefenen.html` blijft naar `gedeelde-oefenset.html` wijzen.
+- **Voorlopige CI-uitkomst.** De Examenverwerker 1.0-diagnose op de eerdere PR-commit slaagde. De publicatievalidatie faalde toen op de verouderde `toetsen.html`; daarom is die versie vervangen en zijn extra mapping-/bronmetadata-tests toegevoegd. De nieuwste commit moet opnieuw door de volledige CI voordat de PR als groen kan worden beschouwd.
+- **PR-beheer.** PR's #140 en #142 zijn gesloten als voorlopers; PR #151 is de enige integratie-PR. De AI blijft uitgeschakeld en er is geen Worker-deployment of vrijgave uitgevoerd.
