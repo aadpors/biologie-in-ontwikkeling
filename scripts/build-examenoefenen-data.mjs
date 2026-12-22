@@ -643,7 +643,7 @@ for (const exam of sourceExams) {
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
         const currentMappingInputs = Array.isArray(currentAssignment.mappings)
           ? currentAssignment.mappings
-          : [currentAssignment];
+          : [currentAssignment, ...(Array.isArray(currentAssignment.additional_mappings) ? currentAssignment.additional_mappings : [])];
         assert.ok(currentMappingInputs.length > 0, examId + ": CvTE-mappinglijst is leeg");
         assert.equal(currentMappingInputs[0].endterm_code, currentAssignment.endterm_code,
           examId + ": eerste CvTE-mapping moet de bestaande primaire eindterm behouden");
@@ -704,7 +704,7 @@ for (const exam of sourceExams) {
         assert.equal(futureAssignment.subdomain, term.subdomain);
         const futureMappingInputs = Array.isArray(futureAssignment.mappings)
           ? futureAssignment.mappings
-          : [futureAssignment];
+          : [futureAssignment, ...(Array.isArray(futureAssignment.additional_mappings) ? futureAssignment.additional_mappings : [])];
         assert.ok(futureMappingInputs.length > 0, examId + ": SLO-mappinglijst is leeg");
         assert.equal(futureMappingInputs[0].endterm_id, futureAssignment.endterm_id,
           examId + ": eerste SLO-mapping moet de bestaande primaire eindterm behouden");
