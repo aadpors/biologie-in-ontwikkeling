@@ -67,6 +67,10 @@ const assert = require("node:assert/strict");
     await page.locator(".decision-row .reject").click();
     assert.match(await page.locator("#reviewMessage").innerText(), /Correctie geregistreerd/);
     assert.match(await page.locator("#candidateList .candidate").nth(1).innerText(), /Lokaal: correctie nodig/);
+    assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
+      "Een correctieverzoek blokkeert goedkeuring op dezelfde bronfingerprint.");
+    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
+      "De inhoudelijke reviewchecks blijven vergrendeld totdat de bron opnieuw is opgebouwd.");
 
     const downloadPromise = page.waitForEvent("download");
     await page.locator("#export").click();
