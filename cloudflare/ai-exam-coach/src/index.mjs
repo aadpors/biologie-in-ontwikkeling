@@ -334,8 +334,10 @@ function buildSourceDescription(bundle) {
       "Er is geen afzonderlijk contextfragment; gebruik de volledige stemtekst in het vraagbeeld en verzin geen ontbrekende context."
     ] : []),
     "Vraagtype: " + (question.interactionType || "onbekend"),
-    "Bronbeeldvolgorde: " + (Array.isArray(bundle.images) ? bundle.images.map((image, index) => (index + 1) + ". " + (image.alt || image.kind)).join("; ") : "Niet beschikbaar"),
-    "De beelden bevatten achtereenvolgens context, de examenvraag en waar beschikbaar het officiële correctievoorschrift en een eventuele aanvulling. Lees vraag, tabellen, grafieken, schema's, bijschriften en beoordelingsmodel zorgvuldig.",
+    "Bronbeeldvolgorde: " + (Array.isArray(bundle.images) ? bundle.images.map((image, index) => (index + 1) + ". " + image.kind + " — " + (image.alt || "")).join("; ") : "Niet beschikbaar"),
+    context.standalone === true
+      ? "Dit is een expliciet als zelfstandig gemarkeerde vraag: er is geen afzonderlijke contextafbeelding. De volledige voorinformatie staat in de stemtekst van de vraag; verzin geen ontbrekende context."
+      : "Gebruik alle aangeleverde contextfragmenten samen met de examenvraag, het officiële correctievoorschrift en een eventuele aanvulling. Lees vraag, tabellen, grafieken, schema's en bijschriften zorgvuldig.",
     "Maximumscore: " + (question.maxPoints ?? "onbekend"),
     "Thema: " + (classification.theme || "Niet ingedeeld"),
     "Concept: " + (classification.concept || "Niet ingedeeld"),
@@ -347,7 +349,7 @@ function buildSourceDescription(bundle) {
     "Gesloten antwoordvorm: " + (official.closedAnswerForm || "Niet van toepassing"),
     "Correcte gesloten antwoorden: " + (Array.isArray(official.closedAnswerCorrectOptions) ? official.closedAnswerCorrectOptions.join(" / ") : "Niet van toepassing"),
     "Scoreverdeling gesloten antwoord: " + (Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap.join(", ") : "Niet van toepassing"),
-    "Beeldvolgorde: eerst alle relevante contextfragmenten in de oorspronkelijke volgorde; daarna het vraagfragment; daarna, indien aanwezig, de afbeelding van het officiële correctievoorschrift; als laatste, indien aanwezig, de officiële aanvulling op het correctievoorschrift.",
+    "Exacte beeldvolgorde: " + (Array.isArray(bundle.images) ? bundle.images.map((image, index) => (index + 1) + ". " + image.kind + " — " + (image.alt || "")).join("; ") : "Niet beschikbaar"),
     "Bronbestanden (traceerbaar): " + (Array.isArray(bundle.sources) && bundle.sources.length
       ? bundle.sources.map(source => describeSourceDocument(source)).join("; ")
       : "Niet beschikbaar")
