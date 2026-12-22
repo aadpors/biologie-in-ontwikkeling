@@ -275,7 +275,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       cvMaxPoints: question.cvMaxPoints ?? null,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
-      closedAnswerItemCount: question.closedAnswerItemCount ?? null,
+      closedAnswerItemCount,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
       scoreOverride: question.scoreOverride || null
