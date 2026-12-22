@@ -1,3 +1,246 @@
+# Examenverwerker 1.0.0 — geïntegreerde stabiele release
+
+## 1.0.0 — integratie vanaf main en geteste 0.21.30-code
+
+- Breng de volledige, geteste Examenverwerker 0.21.30-werkstroom onder in de actuele BioScope-codebasis, met behoud van de nieuwere BioScope-bestanden, examendata, publicatieworkflows en beheerdashboard.
+- Behoud de volledige workflow van importeren, metadata, PDF-fragmentselectie, vraagtypecontrole, correctievoorschriften, errata, contexten, analyse, rubricering, snippets en handmatige integrale eindcontrole.
+- Behoud tussentijds opslaan, herstel van ongewijzigde afgeronde stappen, gecontroleerde heropening en betrouwbare fragment-/contextgroepranges.
+- Behoud de leerdataset-, diagnostiek- en bronregisterexport. Grote bestanden, inclusief de leerdataset van tientallen MiB, worden verliesvrij gechunked met manifest- en SHA-256-controle.
+- Behoud de bestaande lokale opslag en databasecompatibiliteit; synchronisatie blijft uitsluitend naar de afzonderlijke gegevensbranch `bouw/examenverwerker-0.19-voorzichtig` lopen.
+- Richt de automatische updater op de uiteindelijke `main`-releasebron; de startbestanden halen de updater eerst veilig op voordat zij de bestaande updater uitvoeren.
+- De 1.0-release wordt pas als definitief aangemerkt nadat CI, Windows-start-/updatetest, package-validatie, browser- en oefenmodulechecks en synchronisatie-/herstelcontrole op de geïntegreerde branch zijn geslaagd.
+
+## 0.21.30 — herstel chunking van de leerdataset
+
+
+
+## 0.21.30 — herstel chunking van de leerdataset
+
+- Herstel een gemiste chunkroute: `learning/examenverwerker-leerdataset.json` werd rechtstreeks aan de uploadlijst toegevoegd, terwijl de grote examenbestanden en databaseback-up al via `_store_snapshot_file` liepen.
+- Sla de leerdataset nu via dezelfde verliesvrije chunkhelper op. De manifestmetadata bevat de chunks, oorspronkelijke bestandsgrootte en SHA-256; herstel voegt de delen samen en controleert de hash.
+- Voeg een regressietest toe met een kunstmatig grote leerdataset en controleer byte-identieke reconstructie, chunklimieten en manifestmetadata.
+- Voeg een preflightbeveiliging toe aan `_commit_batch`: een ongesplitste blob groter dan de veilige grens wordt vóór elke GitHub-netwerkactie geweigerd.
+- De lokale database, reviewgegevens, examendocumenten en bestaande remote data worden niet gewijzigd door de code-update.
+- Applicatieversie verhoogd naar 0.21.30.
+
+# Examenverwerker 0.21.29 — herstel grote GitHub-synchronisatiebestanden
+
+## 0.21.29 — voorkom HTTP 422 bij grote blobuploads
+
+- Verlaag de maximale onbewerkte GitHub-blobgrootte van 45 MiB naar 6 MiB.
+- Splits grotere bronbestanden, PDF's, afbeeldingen en databaseback-ups verliesvrij op in delen van maximaal 6 MiB. Base64-vergroting blijft daarmee ruim onder de praktische payloadgrens van de Git Database API.
+- De bestaande manifeststructuur, SHA-256-controles en reconstructie bij herstel blijven behouden; bestaande remote bestanden blijven leesbaar.
+- Benoem bij een mislukte blobupload voortaan het bestandspad en de onbewerkte bestandsgrootte, zonder de bestandsinhoud te loggen.
+- Voeg regressietests toe voor standaard chunking, byte-identieke reconstructie en bestandsspecifieke foutdiagnostiek.
+- Applicatieversie verhoogd naar 0.21.29.
+
+# Examenverwerker 0.21.28 — herstelde vraag-voor-vraag eindcontrole
+
+## 0.21.28 — oorspronkelijke UI van stap 16 teruggebracht
+
+- Herstel de eindcontrole als vraag-voor-vraagreview, in plaats van alle vragen tegelijk onder elkaar te tonen.
+- Herstel het vraagnummerraster, de voortgangsteller en de navigatie met Vorige en Volgende.
+- Herstel de afzonderlijke knoppen voor voortgang opslaan en eindcontrole afronden.
+- Toon per vraag opnieuw context, opgave, uitwerkbijlage, volledig correctievoorschrift, antwoordopties, antwoord/beoordelingscriteria en herstelmogelijkheden.
+- Neem een reeds vastgelegde toelichting uit stap 14 over als uitgangspunt voor een scoreverschil; de docent hoeft die niet opnieuw over te typen.
+- Voeg het opgeslagen antwoord-/beoordelingscriteriumveld weer toe aan de eindcontrole-API.
+- Beperk alle wijzigingen tot stap 16 en de daarvoor benodigde eindcontroledata en tests.
+- Applicatieversie verhoogd naar 0.21.28.
+
+# Examenverwerker 0.21.27 — paginagrensherstel en handmatige eindcontrole
+
+## 0.21.27 — regressies hersteld en stap 16 weer handmatig
+
+- Beperk vraagfragmenten vóór de laatste pixeltrim tot hun eigen bronpagina; gebruik bij overlappende gestitchte pagina's de vroegste veilige paginagrens.
+- Voorkom dat contextinhoud van een volgende pagina in het vraagfragment van de vorige pagina wordt meegenomen.
+- Actualiseer regressietests: niet-herkende tusseninhoud wordt niet aan een andere vraag vastgeplakt; vraagfragmenten blijven kort en pagina-lokaal.
+- Stap 15 (contexten en snippets) blijft automatisch uitvoeren.
+- Maak stap 16 (integrale eindcontrole) weer handmatig: per vraag bronnen bekijken en afvinken, eventuele scoreverschillen toelichten en expliciet afronden.
+- Blokkeer de verouderde API-route die stap 16 automatisch kon goedkeuren.
+- Applicatieversie verhoogd naar 0.21.27.
+
+# Examenverwerker 0.21.26 — context- en vraagfragmentgrenzen
+
+## 0.21.26 — vier verbeteringen in automatische fragmentherkenning
+
+- Het eerste contextfragment krijgt voortaan rechtstreeks het volledige vraagbereik van de contextgroep; vervolgfragmenten behouden hun lokale koppeling.
+- Een vraagfragment stopt bij de exacte bronpaginagrens. Inhoud op een volgende PDF-pagina wordt nooit in dezelfde uitsnede opgenomen.
+- Volledig omkaderde inhoudsblokken worden op basis van PDF-vectorranden als context geclassificeerd, onafhankelijk van OCR-trefwoorden.
+- Voorkom dat de normalisatiestap vraagfragmenten na een paginaovergang alsnog verlengt.
+- Voeg regressietests toe voor het contextanker, omkaderde contexten en paginagrensbewaking.
+- Applicatieversie verhoogd naar 0.21.26.
+
+# Examenverwerker 0.21.25 — herstel automatische eindcontrole
+
+## 0.21.25 — stap 16 geeft na opslag een geldige respons terug
+
+- Herstel de API-respons van de integrale automatische eindcontrole: leid het aantal gecontroleerde vragen af uit de opgeslagen vragenlijst in plaats van een niet-bestaande `question_count`-sleutel te lezen.
+- Voorkom zo een HTTP 500-fout nadat de eindcontrole en workflowstatus al zijn opgeslagen.
+- Voeg een API-regressietest toe met exact de responsstructuur van `save_final_review()`, zonder kunstmatig `question_count`-veld.
+- Applicatieversie verhoogd naar 0.21.25.
+
+# Examenverwerker 0.21.24 — legacy-contextgroepen bij publicatie
+
+## 0.21.24 — reconstrueer oude contextgroepsmetadata zonder heropslag
+
+- Reconstrueer bij het samenstellen van definitieve snippets ontbrekende context_group_id- en context_group_question_numbers-metadata uit de oorspronkelijke PDF-koppen, ook voor al eerder afgeronde examens.
+- Gebruik dezelfde contextkopdetectie en groepsindeling als bij het openen van stap 3.
+- Laat de reconstructie uitsluitend in het geheugen plaatsvinden. Bestaande lokale vraagkoppelingen, handmatig gekozen fragmenten en alle pixelgrenzen blijven ongewijzigd.
+- Voeg regressietests toe voor oudere contextgroepen met niet-overlappende lokale vraagreeksen en voor de volgorde waarin groepsmetadata vóór publicatie wordt opgebouwd.
+- Applicatieversie verhoogd naar 0.21.24.
+
+# Examenverwerker 0.21.23 — contextgroepbereik en grensleren
+
+## 0.21.23 — publiceer contextgroepen met het volledige vragenbereik
+
+- Gebruik bij de eerste contextuitsnede van een contextgroep het volledige opgeslagen groepsbereik bij het maken van de definitieve snippets.
+- Groepeer contextdelen in de stap-3-inspector op de expliciete context_group_id en toon het volledige context_group_question_numbers-bereik. De oude overlapmethode blijft alleen beschikbaar voor dossiers zonder groeps-ID.
+- Houd de vraagkoppeling van latere contextuitsneden fragment-lokaal, zodat een vervolgfragment alleen wordt getoond bij de vragen die het zelf bevat.
+- Laat de opgeslagen contextfragmentselecties en hun pixelgrenzen ongewijzigd; alleen de presentatie-/publicatiekoppeling wordt gecorrigeerd.
+- Voeg regressietests toe voor het groepsanker, vervolgfragmenten en oudere dossiers zonder expliciete groepsmetadata.
+- Voeg een privacyveilige audit toe van eerdere docentcorrecties op gestitchte vraag- en contextgrenzen. Deze rapporteert onder meer afzonderlijke boven- en ondergrensverschuivingen en visuele kenmerken per fragmenttype, zonder examennamen, vraagteksten, coördinaten of afbeeldingsdata te publiceren.
+- Applicatieversie verhoogd naar 0.21.23.
+
+# Examenverwerker 0.21.22 — bibliotheekfilters hersteld
+
+## 0.21.22 — filters op opgeslagen examenmetadata
+
+- Geef de bibliotheek-API de gestructureerde vak-, niveau-, jaar- en tijdvakmetadata mee, in plaats van alleen de verkorte examenaam.
+- Gebruik bevestigde metadata als bron van waarheid, daarna een metadataconcept en anders alleen overeenstemmende documentmetadata-suggesties.
+- Laat de bibliotheekfilters ook werken met compacte officiële examencodes zoals `vw-1018-a-26-2` en `ha-1025-a-25-1`, als terugval voor oudere dossiers.
+- Laat zoeken ook matchen op examencode, niveau, jaar, tijdvak en publicatiestatus.
+- Koppel selectiefilters aan het `change`-event, zodat de selectie direct opnieuw wordt toegepast.
+- Voeg regressietests toe voor bevestigde metadata, niet-bevestigde imports en de browserfiltering.
+- Applicatieversie verhoogd naar 0.21.22.
+
+# Examenverwerker 0.21.21 — automatische controles en betrouwbaardere contextkoppen
+
+## 0.21.21 — antwoordvorm en vervolgcontroles zonder dubbel handwerk
+
+- Neem de antwoordvorm rechtstreeks over uit het vraagtype dat in stap 5 is gecontroleerd. De CV-herkenning kan dit antwoordtype niet meer overschrijven.
+- Lees CV-maximumscores op de achtergrond uit de PDF-tekstlaag en gebruik alleen voor ontbrekende scores lokale OCR op het exacte, goedgekeurde CV-fragment. De OCR-antwoordtekst wordt niet langer als handmatige review getoond.
+- Maak stap 13 (antwoordkoppeling) automatisch. De inhoudelijke controle op ontbrekende of afwijkende maximumscores blijft in stap 14; alleen daar is bij een verschil nog een toelichting nodig.
+- Voer stap 15 (contexten en snippets) en de integrale eindcontrole automatisch uit. De eindcontrole hergebruikt de toelichting uit stap 14 en vraagt die niet opnieuw.
+- Herken contextgroeptitels ook wanneer de kop niet vet of groter is, maar als korte, zelfstandige regel vóór de contexttekst staat. Standaard paginakoppen zoals “Biologie vwo 2026” worden uitgefilterd.
+- Gebruik opgeslagen context_group_id's als bron van waarheid voor contexttitels; alleen oudere dossiers zonder groeps-ID gebruiken de overlapmethode.
+- Laat de knop “Eerste pagina bekijken” automatisch naar de getoonde PDF-preview scrollen.
+- Voeg regressietests toe voor de normale contextkop, paginakoppen, antwoordvormovername en de automatische vervolgschermen.
+- Applicatieversie verhoogd naar 0.21.21.
+
+# Examenverwerker 0.21.20 — betere nummerbereikherkenning bij gesloten vragen
+
+## 0.21.20 — expliciete opsommingen van antwoordonderdelen herkennen
+
+- Herken expliciete nummerlijsten zoals “Schrijf de nummers 1, 2 en 3 onder elkaar” als nummerbereik 1-3, ook wanneer de nummers op één PDF-tekstregel staan.
+- Accepteer alleen aaneengesloten reeksen die direct volgen op een expliciete aanduiding van antwoordonderdelen. Losse figuur-, tabel- en jaartalvermeldingen worden niet als antwoordbereik gebruikt.
+- Behoud de bestaande herkenning van expliciete bereiken en afzonderlijk genummerde regels. Bij onvoldoende bewijs blijft de bestaande standaardwaarde 1-1 staan.
+- Voeg regressietests toe voor de hulpfunctie, de volledige automatische vraaganalyse en de route die wordt gebruikt na handmatige keuze voor het vraagtype “gesloten”.
+- Applicatieversie verhoogd naar 0.21.20.
+
+# Examenverwerker 0.21.19 — contextgroepmetadata bewaren
+
+## 0.21.19 — contextfragment- en contextgroepbereik blijven gescheiden bij opslaan
+
+- Bewaar bij het opslaan van contextfragmenten expliciet context_group_id en context_group_question_numbers naast het lokale question_numbers-bereik.
+- Valideer de groepsmetadata voordat deze in de examen-evidence worden opgenomen; ongeldige of ontbrekende metadata worden niet opgeslagen.
+- Voorkom dat de reviewopslag de nieuwe metadata wegfiltert. Daardoor kan de publicatiebuilder ook na een heropenen en opnieuw opslaan van een examen de afzonderlijke contextfragmenten correct groeperen.
+- Voeg tests toe voor het behouden van het groepsbereik, het intact laten van de lokale fragmentkoppeling en het weigeren van ongeldige metadata.
+- Applicatieversie verhoogd naar 0.21.19.
+
+# Examenverwerker 0.21.18 — afzonderlijke context-vraagkoppeling
+
+## 0.21.18 — contextfragmenten krijgen hun eigen vraagbereik
+
+- Contextfragmenten binnen één contextgroep krijgen niet langer allemaal automatisch hetzelfde volledige vraagbereik.
+- Elk fragment wordt gekoppeld aan de vragen die geometrisch direct na dat fragment beginnen en vóór het volgende contextfragment liggen.
+- Contextfragmenten bewaren daarnaast een expliciete context_group_id en het volledige context_group_question_numbers-bereik. De publicatie kan zo de contextgroep als geheel behouden, maar elk afzonderlijk contextfragment alleen tonen bij de bijbehorende vragen.
+- De datasetbuilder gebruikt deze expliciete contextgroepmetadata voor het groeperen en behoudt de fragment-specifieke vraagkoppeling; oudere dossiers zonder metadata blijven via de bestaande overlapmethode compatibel totdat ze opnieuw zijn gepubliceerd.
+- Voeg regressietests toe voor meerdere contextfragmenten in één contextgroep, afzonderlijke vraagbereiken en behoud van het volledige groepsbereik.
+- Applicatieversie verhoogd naar 0.21.18.
+
+# Examenverwerker 0.21.17 — diagnostiek per examen
+
+## 0.21.17 — automatische logging van review- en API-uitkomsten
+
+- Leg bij muterende API-verzoeken per examen een privacybewust diagnostisch event vast, inclusief UTC-tijd, applicatieversie, workflowroute, HTTP-status en duur.
+- Registreer ook mislukte reviewopslag (zoals 409-conflicten), zodat het log precies laat zien welke stap en API-route fout liep.
+- Bewaar maximaal de 500 meest recente events per examen en schrijf logbestanden atomisch.
+- Maak daarnaast een compacte `diagnostics.json` met de laatste gebeurtenis, aantallen geslaagde/mislukte verzoeken en workflowstappen/statussen op dat moment.
+- Geen PDF-tekst, antwoorden, request-body's, tokens, privé-notities of absolute lokale paden worden in de diagnostiek opgenomen.
+- Logbestanden staan in de examenmap en worden meegenomen in de bestaande incrementele GitHub-synchronisatie. Een logfout blokkeert of draait de lokale examenbewerking niet terug.
+- Voeg tests toe voor statusregistratie, privacyfiltering, begrenzing van het log en ongeldige examen-ID's.
+- Applicatieversie verhoogd naar 0.21.17.
+
+# Examenverwerker 0.21.16 — herstel en diagnose van vraagstart-voorgangers
+
+## 0.21.16 — CV-vraagstarts expliciet controleren en ongewijzigde goedkeuring herstellen
+
+- Maak bij het laden van vraagfragmenten de vereiste vraagstartstap expliciet. De antwoordenreview vermeldt nu bijvoorbeeld 'Vraagstarts correctievoorschrift' in plaats van alleen 'Rond eerst de controle van de vraagstarts af'.
+- Herstel een per ongeluk heropende vraagstartstap automatisch wanneer de huidige opgeslagen evidence exact gelijk is aan de laatst goedgekeurde momentopname. Alleen deze aantoonbaar ongewijzigde situatie wordt automatisch hersteld; downstream-goedkeuringen blijven intact.
+- Als de selectie wel is gewijzigd, blijft de stap open. De foutmelding noemt de stap, de status en waar mogelijk de toegevoegde, verwijderde, gewijzigde of vernummerde vraagstarts.
+- Bij een dergelijke 409 ververst de werkruimte de serverstatus en toont de diagnose boven de actuele workflowstap; een verouderd groen vinkje blijft zo niet misleidend staan.
+- Voeg regressietests toe voor veilige automatische herstelactie, het niet-herstellen van gewijzigde selecties, vraagnummers in de diagnose en de werkruimteverversing.
+- Vermeld bij gewijzigde vraagstarts ook het wijzigingstype en de oude/nieuwe paginanummers waar die betrouwbaar kunnen worden vastgesteld.
+- Geef bij het opslaan van vraagstarts expliciet terug of de stap nog concept/pending is of ongewijzigd goedgekeurd/complete bleef; een conceptopslag wordt niet als goedkeuring gepresenteerd.
+- Vernieuw de workflowstatus na echte autosave-wijzigingen in de vraagstarts, vraagfragmenten, vraaganalyse, antwoorden, CV-aanvulling, relaties, snippets en integrale eindcontrole. Een stap die door een wijziging opnieuw controle nodig heeft, verliest direct het groene vinkje.
+- Applicatieversie verhoogd naar 0.21.16.
+
+# Examenverwerker 0.21.15 — afgeronde stappen veilig bekijken en opslaan bij echte wijzigingen
+
+## 0.21.15 — inspecteren zonder heropenen of onnodig opslaan
+
+- Maak het mogelijk een afgeronde workflowstap rechtstreeks te bekijken zonder de stap vooraf op 'pending' te zetten. Een duidelijke terugkeeractie brengt de gebruiker terug naar de eerstvolgende workflowstap.
+- Bij ongewijzigd terugkeren blijft de bestaande goedkeuring volledig intact; er wordt geen heropenactie of conceptopslag uitgevoerd.
+- Maak autosave in de algemene reviewformulieren, metadata, vraagstarts, gestitchte fragmentselecties en integrale eindcontrole wijzigingsgevoelig. Pagehide en tabbladwissels slaan alleen daadwerkelijk gewijzigde invoer op.
+- Ruim de eigen autosave-listeners van de gestitchte fragmentreview op bij het verlaten van de stap, zodat oude schermlisteners geen latere opslagacties kunnen uitvoeren.
+- Bescherm de opslaglaag aanvullend: een identieke conceptopslag behoudt de status 'complete'. Bij een echte inhoudelijke wijziging wordt de oorspronkelijke goedgekeurde momentopname bewaard, zodat afhankelijke vervolgstappen na opnieuw afronden nog steeds correct opnieuw gecontroleerd worden.
+- Voeg regressietests toe voor ongewijzigd bekijken, echte wijzigingen, downstream-invalidatie en no-op autosave in de verschillende reviewschermen.
+- Applicatieversie verhoogd naar 0.21.15.
+
+# Examenverwerker 0.21.14 — bibliotheekfilters en context-vraagbereiken
+
+## 0.21.14 — filters combineren en contexten vanaf het juiste vervolgnummer koppelen
+
+- Voeg gecombineerde bibliotheekfilters toe voor zoekterm/examencode, havo/vwo, examenjaar, tijdvak en publicatiestatus.
+- Laat de bibliotheekteller het aantal zichtbare examens én het totaal tonen; filters werken direct samen en zijn lokaal in de interface.
+- Leg een regressietest vast voor een nieuwe context die na vraag 2 begint: die context koppelt vanaf vraag 3 aan de daaropvolgende vragen, niet terug aan vraag 1 en 2.
+- Applicatieversie verhoogd naar 0.21.14.
+
+# Examenverwerker 0.21.13 — automatische verplichte nummerbereiken voor gesloten vragen
+
+## 0.21.13 — nummerbereiken automatisch herkennen
+
+- Herken expliciete nummerreeksen in de vraagtekst, zoals "nummers 1 t/m 4", en opeenvolgende genummerde onderdelen.
+- Gebruik lokale OCR als de PDF-tekstlaag geen nummering oplevert.
+- Elke gesloten vraag krijgt altijd een bereik. Als geen meerdelige nummering aantoonbaar is, wordt automatisch 1-1 ingevuld.
+- Maak het nummerbereik in stap 4 verplicht; een lege of ongeldige waarde kan de review niet afronden.
+- Behoud een eerder handmatig gecorrigeerd bereik bij het heropenen van een examen.
+- Voeg regressietests toe voor expliciete reeksen, losse onderdelen, opsommingen, vraag-/figuurnummers, OCR-terugval en verplichte validatie.
+- Applicatieversie verhoogd naar 0.21.13.
+
+# Examenverwerker 0.21.12 — juiste vraagreeksen per contextgroep
+
+## 0.21.12 — contextgroepen herkennen op vetgedrukte koppen
+
+- Herken een nieuwe contextgroep niet alleen aan een groter lettertype, maar ook aan een zelfstandige vetgedrukte kop in dezelfde puntgrootte als de lopende tekst.
+- Gebruik de typografie van de eerste tekstregel ten opzichte van de overige regels in het contextfragment. Gewone doorlopende tekst op een volgende pagina blijft onderdeel van dezelfde contextgroep.
+- Voorkom dat contextfragmenten zonder herkende tussentitels allemaal dezelfde globale vraagreeks (vraag 1 tot en met de laatste vraag) erven.
+- Voeg regressietests toe voor automatische contextdetectie én voor de daadwerkelijke koppeling van contextfragmenten op de samengevoegde examenafbeelding.
+- Applicatieversie verhoogd naar 0.21.12.
+
+
+
+# Examenverwerker 0.21.10 — contextgroeptitels hergebruiken uit stap 3
+
+## 0.21.10 — vaste contextgroeptitels in definitieve snippets
+
+- Gebruik in fase 8 dezelfde contextgroeptitel als in stap 3: de eerste tekstregel van het bovenste contextdeel binnen de groep.
+- Geef vervolgfragmenten met overlappende vraagnummers dezelfde contextgroeptitel.
+- Verwijder het losse titelveld, de titelvalidatie en technische voorsteltekst uit stap 15. De contexttitel kan daar niet opnieuw worden ingevoerd of overschreven.
+- Houd de controle van de vraagbereiken en de visuele controle van de definitieve snippets behouden.
+- Voeg regressietests toe voor groepstitelhergebruik, de server-side bron van waarheid en de vereenvoudigde snippetinterface.
+- Applicatieversie verhoogd naar 0.21.10.
+
 # Examenverwerker 0.21.9 — herstel contextafbeeldingen en synchronisatie
 
 ## 0.21.9 — contextafbeeldingen en synchronisatieherstel

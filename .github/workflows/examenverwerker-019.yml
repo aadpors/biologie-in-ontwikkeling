@@ -1,36 +1,36 @@
-# CI en portable releasebuild voor Examenverwerker 0.21. De bronmap 0.19 blijft voor Windows-upgradecompatibiliteit.
-#
-# De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
-# de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
-# inclusief regressies in de branch-gebonden gegevenssynchronisatie vroeg ontdekt.
-# De tests controleren ook dat lokale paden uit JSON-caches worden verwijderd.
-# gevonden voordat een wijziging eventueel voor een latere integratie in beeld komt.
-# de Python-backend als de browsercode. De Windows-job start bovendien de
-# echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
-# portable Windows-startprocedure wordt gecontroleerd.
-name: Examenverwerker 0.21
+# CI en portable releasebuild voor Examenverwerker 1.0.
+# De code blijft voorlopig in de compatibele map examenverwerker/0.19; de
+# gebruikersdatabase en gesynchroniseerde examens worden nooit als codepakket gebouwd.
+# Pull requests naar main en de actieve release-/integratiebranches draaien de
+# Python-, JavaScript- en echte examendiagnoses. Pushes naar main en releasebranches
+# voeren daarnaast de Windows-start-/updatetest en de schone portable packagebuild uit.
+name: Examenverwerker 1.0
 
 on:
   pull_request:
     branches:
       - main
+      - bouw/examenverwerker-0.21-erratum-score
+      - release/examenverwerker-1.0.0-mainline
     paths:
       - 'examenverwerker/0.19/**'
       - '!examenverwerker/0.19/synced-data/**'
       - '!examenverwerker/0.19/data/**'
       - '.github/workflows/examenverwerker-019.yml'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'tests/admin-browser-test.cjs'
   push:
-    # Iedere commit op de 0.21-releasebranch krijgt een build. De beheerpagina
-    # accepteert uitsluitend een geslaagde push-run voor exact de branch-head;
-    # een path-filter zou bij een wijziging aan tests/publicatiescripts anders
-    # geen actueel portable artifact opleveren.
+    # Iedere commit op een ondersteunde releasebranch krijgt een build. De
+    # beheerpagina accepteert uitsluitend een geslaagde push-run voor exact de
+    # branch-head; een path-filter zou anders geen actueel portable artifact opleveren.
     branches:
       - main
       - bouw/examenverwerker-0.21-erratum-score
+      - release/examenverwerker-1.0.0-mainline
   workflow_dispatch:
 
 concurrency:
-  group: examenverwerker-021-${{ github.event.pull_request.number || github.ref }}
+  group: examenverwerker-100-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -78,12 +78,34 @@ jobs:
       - name: Run Python test suite
         run: python -m unittest discover -s tests -v
 
+      # Analyseer de bestaande, door de docent goedgekeurde grenzen op
+      # onafhankelijke examens. Het rapport bevat uitsluitend aggregaten.
+      - name: Audit reviewed stitched-fragment decisions
+        run: |
+          python -m py_compile tools/audit_stitched_learning.py
+          python tools/audit_stitched_learning.py \
+            --database synced-data/database-snapshot.sqlite3.gz \
+            --output "$RUNNER_TEMP/stitched-learning-audit.json"
+
+      - name: Upload privacy-safe stitched-fragment audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stitched-boundary-learning-audit
+          path: ${{ runner.temp }}/stitched-learning-audit.json
+          if-no-files-found: warn
+          retention-days: 7
+
       # Controleer ook de JavaScript-bestanden die door de webinterface worden gebruikt.
       - name: Check JavaScript syntax
         run: |
           node --check static/app.js
           node --check static/import-bundles.js
+          node --check ../../scripts/build-examenoefenen-data.mjs
+          node --check ../../scripts/lib/context-groups.mjs
           node tests/test_import_bundle_key.js
+          node tests/test_context_groups.mjs
+          node tests/test_closed_answer_item_count.mjs
 
       # Test vraagstartdetectie en fragmentgrenzen op een echt vwo-examen uit
       # de repository. De bron-PDF's blijven onaangeraakt; de uitvoer gaat naar
@@ -105,10 +127,9 @@ jobs:
 
   windows-update-package:
     name: Windows-startcontrole en portable downloadpakket
-    # De automatische updater gebruikt uitsluitend de vaste releasebranch.
-    # Run de echte Windows-upgrade dus pas op die branch, niet op een PR-branch
-    # die nog niet de publieke updatebron is.
-    if: github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score'
+    # Test de echte updater tegen de branch die wordt gebouwd. De geïnstalleerde
+    # app gebruikt standaard main; de CI-override is alleen voor deze smoketest.
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score' || github.ref == 'refs/heads/release/examenverwerker-1.0.0-mainline'
     needs: verify
     runs-on: windows-latest
     timeout-minutes: 35
@@ -127,12 +148,55 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Parse alle PowerShell-bestanden vóór uitvoering. Ook de PowerShell-opdracht
+      # die vanuit start.bat wordt aangeroepen wordt apart geparseerd; zo wordt een
+      # onvolledige bootstrapregel al gemeld vóór de volledige smoketest start.
+      - name: Validate Windows bootstrap syntax
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = @(
+            'start.ps1',
+            'tools/windows_smoke_test.ps1',
+            'tools/repair-analysis-ui.ps1',
+            'enable-auto-updates.ps1',
+            'rollback-latest.ps1',
+            'resume-auto-updates.ps1'
+          )
+          foreach ($relative in $scripts) {
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path (Get-Location) $relative), [ref]$tokens, [ref]$parseErrors
+            ) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              throw "PowerShell-syntaxfout in $relative - $($parseErrors[0].Message)"
+            }
+            Write-Host "PowerShell-syntax OK: $relative"
+          }
+          $batchLine = Get-Content -LiteralPath 'start.bat' |
+            Where-Object { $_ -match '^\s*powershell -NoProfile -ExecutionPolicy Bypass -Command ' } |
+            Select-Object -First 1
+          if (-not $batchLine) { throw 'De updaterbootstrap-opdracht ontbreekt in start.bat.' }
+          $match = [regex]::Match($batchLine, '-Command\s+"(?<script>.*)"\s*$')
+          if (-not $match.Success) { throw 'De PowerShell-opdracht in start.bat heeft geen volledige quote-afbakening.' }
+          $tokens = $null
+          $parseErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseInput(
+            $match.Groups['script'].Value, [ref]$tokens, [ref]$parseErrors
+          ) | Out-Null
+          if ($parseErrors.Count -gt 0) {
+            throw "PowerShell-syntaxfout in de start.bat-updaterbootstrap - $($parseErrors[0].Message)"
+          }
+          Write-Host 'PowerShell-syntax OK: start.bat updaterbootstrap'
+
       # Voer de Windows-startcontrole uit met een geïsoleerde tijdelijke bibliotheek.
       # De testdata worden na afloop niet in het normale updatepakket opgenomen.
       - name: Run Windows startup smoke test
         shell: pwsh
         env:
           EXAMENVERWERKER_REPAIR_BRANCH: ${{ github.head_ref || github.ref_name }}
+          EXAMENVERWERKER_UPDATE_BRANCH: ${{ github.ref_name }}
         run: ./tools/windows_smoke_test.ps1
 
       # Verwijder uitsluitend tijdelijke CI-bestanden voordat de normale update

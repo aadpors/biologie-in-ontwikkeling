@@ -53,13 +53,12 @@ DEFAULT_REPOSITORY = "aadpors/biologie-in-ontwikkeling"
 DEFAULT_BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
 # Alle door de runtime gemaakte bestanden blijven buiten de Bioscope-site-root.
 SYNC_DATA_DIR = "examenverwerker/0.19/synced-data"
-# GitHub accepteert de blob-inhoud als Base64 in een JSON-verzoek.
-# De bestandsgrootte blijft daarom begrensd; batches beperken daarnaast de
-# omvang van iedere Git-tree/commit en maken hervatten na fouten mogelijk.
-MAX_BLOB = 45 * 1024 * 1024
-# Houd ieder deel onder de GitHub-bloblimiet; de originele bestanden blijven
-# byte-identiek herstelbaar, ook wanneer een PDF of database groter is.
-MAX_CHUNK_BYTES = 40 * 1024 * 1024
+# De Git Database API ontvangt create-blob-inhoud als Base64 in JSON.
+# Base64 vergroot de payload met circa een derde. Houd daarom ieder afzonderlijk
+# blobverzoek ruim onder de praktische API-payloadgrens; de bron wordt zo nodig
+# verliesvrij in delen opgeslagen en bij herstel met SHA-256 gecontroleerd.
+MAX_BLOB = 6 * 1024 * 1024
+MAX_CHUNK_BYTES = 6 * 1024 * 1024
 MAX_BATCH_FILES = 10
 # GitHub-blobverzoeken zijn onafhankelijk; begrensde paralleliteit versnelt uploads.
 MAX_PARALLEL_BLOBS = 4
@@ -553,7 +552,7 @@ def _store_snapshot_file(
     data: bytes,
     source_sha256: str | None = None,
 ) -> None:
-    """Voeg een bestand toe of splits het verliesvrij op in GitHub-veilige delen."""
+    """Voeg een bestand toe of splits het verliesvrij op in API-veilige delen."""
     original_hash = source_sha256 or _sha(data)
     if len(data) <= MAX_BLOB:
         files[remote_path] = data
@@ -807,9 +806,19 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         "die op de eerste pagina's zijn aangetroffen.\n\n"
         + "\n".join(f"- {item['exam_key']} — {item['title']}" for item in register) + "\n"
     ).encode("utf-8")
-    files[f"{SYNC_DATA_DIR}/learning/examenverwerker-leerdataset.json"] = json.dumps(
+    learning_dataset_path = f"{SYNC_DATA_DIR}/learning/examenverwerker-leerdataset.json"
+    learning_dataset_bytes = json.dumps(
         dataset, ensure_ascii=False, indent=2
     ).encode("utf-8")
+    # De bevestigde leerdataset kan tientallen MiB groot worden. Deze werd
+    # eerder rechtstreeks aan files toegevoegd en passeerde daardoor de
+    # algemene chunkhelper voor examendocumenten en databaseback-ups.
+    # Gebruik dezelfde manifest-/SHA-256-chunkroute als voor alle grote
+    # bestanden, zodat geen oversized Base64-blobverzoek naar GitHub gaat.
+    _store_snapshot_file(
+        files, source_hashes, chunked_files,
+        learning_dataset_path, learning_dataset_bytes,
+    )
     files[f"{SYNC_DATA_DIR}/learning/diagnostics.json"] = json.dumps(
         diagnostics, ensure_ascii=False, indent=2
     ).encode("utf-8")
@@ -2132,6 +2141,22 @@ def _commit_batch(
     vervolgbatches op de laatst aangemaakte commit en worden externe updates
     niet bewust overschreven.
     """
+    # Laat nooit een ongesplitst bestand als Base64-blob naar GitHub gaan.
+    # Dit vangnet voorkomt een herhaling van HTTP 422 als een toekomstige
+    # snapshotroute per ongeluk _store_snapshot_file overslaat.
+    oversized = [
+        (path, len(data))
+        for path, data in batch.items()
+        if len(data) > MAX_BLOB
+    ]
+    if oversized:
+        path, size = max(oversized, key=lambda item: item[1])
+        raise GitHubSyncError(
+            f"Intern synchronisatiefout: '{path}' ({size:,} bytes) overschrijdt "
+            f"de veilige blobgrens van {MAX_BLOB:,} bytes en is niet in delen "
+            "opgeslagen. Er is niets naar GitHub geüpload; herstel de snapshotroute."
+        )
+
     head = _branch_head(token, repository, branch)
     commit_info = _request(token, "GET", f"/repos/{repository}/git/commits/{head}")
     # Iedere blob kan onafhankelijk worden aangemaakt. Upload daarom met
@@ -2140,10 +2165,18 @@ def _commit_batch(
     # de batch niet gecommit en kan de volgende synchronisatie veilig hervatten.
     def upload_blob(item: tuple[str, bytes]) -> tuple[str, str]:
         path, data = item
-        blob = _request(token, "POST", f"/repos/{repository}/git/blobs", {
-            "content": base64.b64encode(data).decode("ascii"),
-            "encoding": "base64",
-        })
+        try:
+            blob = _request(token, "POST", f"/repos/{repository}/git/blobs", {
+                "content": base64.b64encode(data).decode("ascii"),
+                "encoding": "base64",
+            })
+        except GitHubSyncError as exc:
+            # Noem het concrete bestand en de onbewerkte grootte. Daardoor is
+            # een toekomstige API-payloadgrens direct te herleiden zonder
+            # requestinhoud, examenmateriaal of tokens in de log te zetten.
+            raise GitHubSyncError(
+                f"Upload van '{path}' ({len(data):,} bytes) is mislukt: {exc}"
+            ) from exc
         return path, str(blob["sha"])
 
     entries = []

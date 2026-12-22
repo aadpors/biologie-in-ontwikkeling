@@ -422,3 +422,12 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Stap 5 in de Examenverwerker kreeg daarnaast een runtimefout: `optionReviewState is not defined`. De set wordt voortaan hersteld uit `options_reviewed` voordat de editor zijn opslag- en typewisselhandlers registreert.
 - Regressietests toegevoegd voor de herkenningsprioriteit, de specifieke stijgen/dalen-categoriecombinatie en het herstellen van docentcorrecties in stap 5.
 - Vrijgaveversie is opgehoogd naar 0.21.1. Nog geen claim op live-publicatie of bijgewerkte download zolang de volledige Windows-packagebuild en PR-vrijgave niet aantoonbaar zijn afgerond.
+
+
+### 22 december 2026 — selectieve integratie Examenverwerker 1.0.0 in actuele mainline
+
+- De oude integratie-PR #118 en aanvullende correctie-PR #120 zijn niet rechtstreeks samengevoegd. De kandidaatbranch was gebaseerd op een oudere main-head en liep bij vergelijking met de actuele mainline uiteen. De kandidaat bevatte bovendien een verouderde rubriceringsset (1.060 vraagregels tegenover 1.189 in main) en minder beoordeelde gesloten-vraag-scorecorrecties (43 tegenover 70). Deze bestanden zijn daarom niet overgenomen.
+- Nieuwe integratiebranch: `release/examenverwerker-1.0.0-mainline`, gestart vanaf main `5ecf58e2f5ff52ac78dd2b26779e13e6dc717380`. De Examenverwerker-applicatiecode en de gevalideerde Windows-updater-/herstelcorrecties zijn selectief overgenomen uit de 1.0.0-kandidaat. De huidige BioScope-datasetbouwer, rubricering, scorecorrecties, AI-bronbundels, beheerfunctionaliteit en publicatieworkflow zijn als basis behouden.
+- De datasetbouwer gebruikt nu voor gesloten vragen de expliciete detectieherkomst van het nummerbereik (PDF-tekst/lokale OCR), daarna de complete officiële CV-antwoordreeks. Het standaardbereik 1-1 geldt niet als bewijs. Een docentoverride blijft leidend; ontbrekende onderbouwing blokkeert publicatie in plaats van aantallen of scores te raden.
+- De bestaande handmatig gecontroleerde afbeeldingkeuzes blijven behouden, waaronder VWO 2022 tijdvak 1 vragen 33/34 en VWO 2026 tijdvak 1 vragen 3/5. De oudere, dubbele uitsneden blijven uitsluitend als historische bronbestanden staan; de publicatiebouwer kiest de expliciete definitieve afbeelding.
+- De nieuwe branch is nog geen vrijgave. Volledige Linux-/Windows-CI, datasetpreview en browserchecks moeten op deze integratie draaien. Geen wijziging aan main/live, geen samenvoeging, geen wijziging aan de afzonderlijke synchronisatiebranch.

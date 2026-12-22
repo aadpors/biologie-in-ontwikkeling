@@ -18,9 +18,26 @@ class FrontendBugfixContractTests(unittest.TestCase):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn("panel.addEventListener('input', schedule);", js)
         self.assertIn("panel.addEventListener('change', schedule);", js)
-        self.assertIn("panel._stageAutoSaveFlush = saveNow;", js)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveNow(true);", js)
+        self.assertIn("panel._stageAutoSaveIsDirty = isDirty;", js)
         self.assertIn("panel.removeEventListener('input', schedule);", js)
         self.assertIn("panel.removeEventListener('change', schedule);", js)
+
+    def test_library_filters_use_structured_metadata_and_support_compact_exam_codes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        storage = (ROOT / "examenverwerker" / "storage.py").read_text(encoding="utf-8")
+        self.assertIn("function getLibraryExamFilterFields(exam)", js)
+        self.assertIn("metadata.level", js)
+        self.assertIn("metadata.year", js)
+        self.assertIn("metadata.period", js)
+        self.assertIn("const compactCode = title.match(", js)
+        self.assertIn("(havo|vwo|ha|vw)", js)
+        self.assertIn("examFilters.filter(item =>", js)
+        self.assertIn("item.searchableText.includes(search)", js)
+        self.assertIn("control.onchange = render;", js)
+        self.assertIn("draft.evidence_json AS metadata_draft_json", storage)
+        self.assertIn("documents_by_exam", storage)
+        self.assertIn('item["metadata"] = metadata', storage)
 
     def test_step3_continue_flushes_pending_selection_before_completion(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -33,10 +50,15 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertLess(completion.index("await persistSelections(true);"),
                         completion.index("await api(`/api/exams/"))
 
-    def test_stale_fragment_recovery_parses_step_number_and_maps_step6(self):
+    def test_automatic_stage_recovery_parses_step_number_and_maps_source_steps(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn(r"error.message.match(/heropen stap\s*(\d+)/i)", js)
+        self.assertIn("3: {key: 'opgaven_fragments'", js)
         self.assertIn("6: {key: 'uitwerk_fragments', label: 'stap 6 · fragmenten uitwerkbijlage'}", js)
+        self.assertIn("8: {key: 'cv_fragments'", js)
+        self.assertIn("10: {key: 'supplement_fragments'", js)
+        self.assertIn("if (!target) return;", js)
+        self.assertNotIn("recoveryMap[recoveryStep] || recoveryMap[3]", js)
 
     def test_open_workspace_auto_skips_missing_supplement_before_answers(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -94,27 +116,29 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("Herkenning niet gelukt:", block)
         self.assertIn("Voeg de alternatieven zo nodig handmatig toe.", block)
 
-    def test_answer_review_restore_tolerates_older_saved_records_without_supplement_field(self):
+    def test_answer_review_restore_preserves_legacy_text_but_not_stale_type_or_scores(self):
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
-        # Oude reviews kunnen het supplementveld missen; herstel moet .get() gebruiken.
-        # De backend voegt opgeslagen reviews per veld samen. Een ontbrekend
-        # veld in een oud record mag de actuele herkenning niet overschrijven.
+        # Historische antwoordtekst blijft intern beschikbaar, maar oude
+        # vraagtypen en maximumscores mogen de actuele bronherkenning niet overschrijven.
         self.assertIn('saved_question = saved[question["question_number"]]', backend)
+        self.assertIn('for key in ("answer_text", "reviewed"):', backend)
         self.assertIn('saved_value = saved_question.get(key)', backend)
-        self.assertIn('if saved_value is not None or current_value is None:', backend)
+        self.assertNotIn('for key in ("answer_kind", "answer_text", "cv_max_points"', backend)
 
-    def test_answer_review_sends_server_detected_scores_to_persistent_evidence(self):
-        # Stap 12 toont de herkende scores, maar de antwoordvelden zelf zijn
-        # niet bewerkbaar. De browser moet ze meesturen; de backend vult ze
-        # bovendien server-side aan zodat een oudere client ze niet verliest.
+    def test_automatic_answer_evidence_keeps_server_detected_scores(self):
+        # De browser stuurt geen antwoordtekst of verborgen scorevelden meer.
+        # De backend bewaart de actuele CV- en opgavenscore uit de serveranalyse.
         js = APP_JS.read_text(encoding="utf-8")
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
-        self.assertIn("cv_max_points:detected.cv_max_points", js)
-        self.assertIn("opgaven_max_points:detected.opgaven_max_points", js)
-        self.assertIn('detected_by_number = {', backend)
-        self.assertIn('"cv_max_points": (', backend)
-        self.assertIn('"opgaven_max_points": (', backend)
-        self.assertIn('else detected_by_number.get(item.get("question_number"), {}).get("cv_max_points")', backend)
+        start = backend.index('def complete_answers_automatically')
+        end = backend.index('@app.get("/api/rubricering/taxonomy")', start)
+        route = backend[start:end]
+        self.assertIn("/answers/automatic-complete", js)
+        self.assertNotIn("cv_max_points:detected.cv_max_points", js)
+        self.assertIn('"cv_max_points": item.get("cv_max_points")', route)
+        self.assertIn('"opgaven_max_points": item.get("opgaven_max_points")', route)
+        self.assertIn('STORE.save_step_draft_preserving_identical_complete(', route)
+        self.assertIn('complete_step(', route)
 
     def test_multi_exam_import_keeps_only_unprocessed_bundles_after_failure(self):
         # Elke afgeronde of bewust overgeslagen bundel verdwijnt meteen uit
@@ -178,7 +202,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         domain = (ROOT / "examenverwerker" / "domain.py").read_text(encoding="utf-8")
         self.assertIn("next?.key === 'erratum' && !examHasDocumentType('erratum')", js)
-        self.assertIn("else if (next?.key === 'erratum') renderErratumStage();", js)
+        self.assertIn("else if (activeStep?.key === 'erratum') renderErratumStage();", js)
         self.assertIn("/api/exams/${state.examId}/erratum-analysis", js)
         self.assertIn("excluded_question_numbers:excluded", js)
         self.assertIn('WorkflowStep("erratum"', domain)
@@ -336,11 +360,13 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertFalse(_is_managed_program_file("data/examenverwerker.sqlite3"))
 
 
-    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_021_release(self):
+    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_main_release(self):
         repair = (ROOT / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
         self.assertIn("EXAMENVERWERKER_REPAIR_BRANCH", repair)
-        self.assertIn("else { 'bouw/examenverwerker-0.21-erratum-score' }", repair)
-        self.assertIn("$expectedBranchLine = 'BRANCH = \"bouw/examenverwerker-0.21-erratum-score\"'", repair)
+        self.assertIn("else { 'main' }", repair)
+        self.assertIn("$expectedDefaultBranchLine = 'DEFAULT_BRANCH = \"main\"'", repair)
+        updater = (ROOT / "examenverwerker" / "auto_update.py").read_text(encoding="utf-8")
+        self.assertIn("EXAMENVERWERKER_UPDATE_BRANCH", updater)
         self.assertIn(r"templates\index.html", repair)
         self.assertIn(r"examenverwerker\auto_update.py", repair)
         self.assertIn(r"examenverwerker/question_fragments.py", repair)
@@ -360,16 +386,19 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn("api.github.com", repair)
 
 
-    def test_manual_update_recovery_scripts_never_bootstrap_from_main(self):
+    def test_manual_update_recovery_scripts_use_main_default_and_safe_branch_override(self):
         root = Path(__file__).parents[1]
-        branch = "bouw/examenverwerker-0.21-erratum-score"
         enable = (root / "enable-auto-updates.ps1").read_text(encoding="utf-8")
         resume = (root / "resume-auto-updates.ps1").read_text(encoding="utf-8")
+        self.assertIn("else { 'main' }", enable)
+        self.assertIn('else { "main" }', resume)
         for script in (enable, resume):
-            self.assertIn(branch, script)
+            self.assertIn("EXAMENVERWERKER_UPDATE_BRANCH", script)
+            self.assertIn('DEFAULT_BRANCH = "main"', script)
             self.assertIn("auto_update.bootstrap.tmp", script)
             self.assertIn("_VERSION_PATTERN", script)
-            self.assertNotIn("raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/", script)
+            self.assertIn("($Branch -split '/') -contains '..'", script)
+            self.assertNotIn("bouw/examenverwerker-0.21-erratum-score", script)
 
     def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -499,6 +528,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
 
 
 
+    def test_manual_question_start_accepts_colon_suffixed_numbers(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn(r"/^(?:vraag\s*)?\d{1,2}[:.)]?$/i.test(word.text)", js)
+        self.assertIn("x + 72", js)
+        self.assertIn("const numberWord = (page.words || [])", js)
+
     def test_closed_type_change_triggers_redetection_without_overwriting_manual_options(self):
         js = APP_JS.read_text(encoding="utf-8")
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
@@ -518,7 +553,15 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("closedAnswerOptionState", js)
         self.assertIn('data-closed-answer-option="${questionNumber}"', js)
         self.assertIn("Gesloten antwoordvorm:", js)
+        self.assertIn("closedAnswerNumberRangeState", js)
+        self.assertIn('data-closed-number-range="${questionNumber}"', js)
+        self.assertIn("Nummerbereik (verplicht)", js)
+        self.assertIn("required maxlength=\"9\"", js)
+        self.assertIn("verplicht nummerbereik ontbreekt of is ongeldig", js)
+        self.assertIn("closed_answer_number_range_detected", js)
         self.assertIn("closed_answer_options:closedAnswerOptions", js)
+        self.assertIn("closed_answer_number_range:questionType === 'gesloten'", js)
+        self.assertIn("parseClosedNumberRange", js)
         self.assertNotIn('class="analysis-option-letter">${option.letter}', js)
         self.assertNotIn("type === 'gesloten' && options.length > 0", js)
         # Echte meerkeuze gebruikt nog steeds het bestaande A-Z-aantalveld.
@@ -669,12 +712,54 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("applyBoundaryPointer", editor)
         self.assertIn("snapBoundary(", editor)
 
-    def test_snippets_show_cv_and_supplement_as_separate_source_documents(self):
+    def test_cv_supplement_replace_explains_and_shows_visual_comment_replacement(self):
         js = APP_JS.read_text(encoding="utf-8")
-        self.assertIn('data-source-document="correctievoorschrift"', js)
-        self.assertIn('data-source-document="aanvulling_correctievoorschrift"', js)
-        self.assertIn("result.correctievoorschrift.document?.filename", js)
-        self.assertIn("result.cv_aanvulling_document?.filename", js)
+        start = js.index("async function renderCvSupplementStage")
+        end = js.index("async function renderAnswersStage", start)
+        stage = js[start:end]
+        self.assertIn("data-supplement-help", stage)
+        self.assertIn("updateActionHelp", stage)
+        self.assertIn("Opmerking(en)-sectie wordt uit het definitieve CV-fragment geknipt", stage)
+
+        answers_start = js.index("async function renderAnswersStage")
+        answers_end = js.index("async function renderRelationsStage", answers_start)
+        answers = js[answers_start:answers_end]
+        self.assertIn("/answers/automatic-complete", answers)
+        self.assertNotIn("data-answer-text", answers)
+        self.assertNotIn("answer_text", answers)
+
+        snippets_start = js.index("async function renderSnippetsStage")
+        snippets_end = js.index("/* De integrale eindcontrole", snippets_start)
+        snippets = js[snippets_start:snippets_end]
+        self.assertIn("/snippets/review", snippets)
+        self.assertIn("/steps/snippets/complete", snippets)
+        self.assertNotIn("data-context-from", snippets)
+        self.assertNotIn("data-context-to", snippets)
+
+    def test_automatic_snippet_data_keeps_cv_and_supplement_sources_separate(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = backend.index("def get_snippets")
+        end = backend.index("def _record_snippet_learning_feedback", start)
+        snippets = backend[start:end]
+        self.assertIn('"correctievoorschrift": cv', snippets)
+        self.assertIn('"cv_aanvulling_document": supplement_document', snippets)
+        self.assertIn('"snippets": supplement_snippets', snippets)
+
+    def test_snippet_stage_reuses_step_three_context_titles_without_prompting(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderSnippetsStage")
+        end = js.index("/* De integrale eindcontrole", start)
+        stage = js[start:end]
+        self.assertIn("${escapeHtml(context.title || 'Context')}", stage)
+        self.assertNotIn("data-context-title", stage)
+        self.assertNotIn("Contexttitel", stage)
+        self.assertNotIn("context.label", stage)
+        self.assertNotIn("Automatisch contextvoorstel", stage)
+        self.assertNotIn("herkenbare inhoudelijke titel", stage)
+        self.assertIn("/snippets/review", stage)
+        self.assertIn("/steps/snippets/complete", stage)
+        self.assertNotIn("data-context-from", stage)
+        self.assertNotIn("data-context-to", stage)
 
     def test_cross_page_context_group_association_is_separate_from_fragment_geometry(self):
         fragments = (
@@ -695,6 +780,251 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("assign_context_group_question_numbers(", main)
         self.assertIn("_stitched_context_selection_starts_new_group(", main)
         self.assertIn("top/bottom blijven", main)
+
+
+    def test_stitched_context_inspector_uses_explicit_group_id_and_full_question_range(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        render_start = js.index("const render = () => {", js.index("async function renderStitchedOpgavenStage"))
+        start = js.index("const contextGroups = new Map();", render_start)
+        end = js.index("const orderedContextGroups", start)
+        grouping = js[start:end]
+
+        # New fragments can belong to one context while their local question
+        # ranges do not overlap. The explicit group ID must therefore win.
+        self.assertIn("entry.item.context_group_id", grouping)
+        self.assertIn("context_group_question_numbers", grouping)
+        self.assertIn("hasExplicitQuestionRange", grouping)
+        self.assertIn("addQuestionNumbers(group.questionNumbers, explicitRange)", grouping)
+        # Legacy records without group metadata retain the overlap fallback.
+        self.assertIn("legacyEntries", grouping)
+        self.assertIn("questionSetsOverlap", grouping)
+        self.assertIn("legacyEntries.length", grouping)
+        self.assertNotIn("left < contextSelections.length", grouping)
+
+    def test_snippet_publication_reconstructs_legacy_context_groups_without_mutating_local_links(self):
+        main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = main.index("def get_snippets(")
+        end = main.index("def _record_snippet_learning_feedback", start)
+        snippets = main[start:end]
+
+        # Old completed exams may not have saved context_group_id metadata.
+        # Reconstruct it in memory with the same PDF heading detection as step 3.
+        self.assertIn("stitched_selections = [", snippets)
+        self.assertIn("_stitched_context_selection_starts_new_group(", snippets)
+        self.assertIn("assign_context_group_question_numbers(", snippets)
+        self.assertIn("target_context_ids=set()", snippets)
+        # Reconstruct the group before the anchor's complete range is used
+        # for the published context image.
+        self.assertLess(
+            snippets.index("assign_context_group_question_numbers("),
+            snippets.index("context_question_numbers_for_publication("),
+        )
+
+    def test_context_group_titles_prefer_explicit_group_metadata(self):
+        main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = main.index("def _context_group_titles_for_selections")
+        end = main.index("def _nearest_white_row", start)
+        logic = main[start:end]
+        self.assertIn("explicit_groups", logic)
+        self.assertIn("context_group_id", logic)
+        self.assertIn("legacy_items", logic)
+        self.assertIn("overlapkoppeling", logic)
+
+    def test_completed_step_inspection_does_not_reopen_step_until_actual_edit(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        list_start = js.index("function renderWorkflowStepList()")
+        list_end = js.index("function renderWorkspace()", list_start)
+        workflow_list = js[list_start:list_end]
+        start = list_end
+        end = js.index("\nfunction renderMetadataStage()", start)
+        workspace = js[start:end]
+        self.assertIn("state.inspectStepKey", workspace)
+        self.assertIn("data-inspect-step", workflow_list)
+        self.assertIn("async function returnToCurrentWorkflowStep()", js)
+        self.assertIn("returnToCurrentWorkflowStep", js)
+        self.assertIn("Afgerond · klik om te bekijken", workflow_list)
+        self.assertNotIn("/steps/${key}/reopen", workspace + workflow_list)
+        self.assertIn("activeStep?.key === 'opgaven_starts'", workspace)
+        self.assertIn("panel?._stageAutoSaveIsDirty?.()", workflow_list)
+
+    def test_metadata_inspection_skips_unchanged_draft_saves(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderMetadataStage")
+        end = js.index("async function showPreview", start)
+        stage = js[start:end]
+        self.assertIn("const hasMetadataDraftChanges = () =>", stage)
+        self.assertIn("if (!force && !hasMetadataDraftChanges()) return null;", stage)
+        self.assertIn("if (hasMetadataDraftChanges()) saveMetadataDraft().catch(() => {});", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasMetadataDraftChanges;", stage)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveMetadataDraft(true);", stage)
+
+    def test_generic_stage_autosave_skips_unchanged_form_and_pagehide(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function bindStageAutoSave(")
+        end = js.index("/* De afrondknop", start)
+        binder = js[start:end]
+        self.assertIn("const snapshot = () =>", binder)
+        self.assertIn("const isDirty = () => snapshot() !== savedSnapshot", binder)
+        self.assertIn("if (!force && !isDirty()) return saveChain;", binder)
+        self.assertIn("if (!force && !isDirty()) return null;", binder)
+        self.assertIn("panel._stageAutoSaveIsDirty = isDirty;", binder)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveNow(true);", binder)
+        self.assertIn("const flushOnHide = () => saveNow(false)", binder)
+
+    def test_question_start_inspection_does_not_post_unchanged_candidates(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;", stage)
+        self.assertIn("if (!hasUnsavedStartChanges()) {", stage)
+        self.assertIn("saved || lastSavedStartResponse || saveReview()", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
+        self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
+
+    def test_final_review_restores_question_by_question_interface(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = js.index("async function renderFinalReviewStage")
+        end = js.index("async function renderPublicationStage", start)
+        stage = js[start:end]
+        self.assertIn("/final-review/review", stage)
+        self.assertIn("visited.add(question.question_number)", stage)
+        self.assertIn("data-final-jump", stage)
+        self.assertIn("previousFinalQuestion", stage)
+        self.assertIn("nextFinalQuestion", stage)
+        self.assertIn("saveFinalReview", stage)
+        self.assertIn("mark_all_reviewed: true", stage)
+        self.assertIn("data-final-note", stage)
+        self.assertIn("Antwoord / beoordelingscriteria", stage)
+        self.assertIn("question.answer_text", stage)
+        self.assertIn("Herstelmogelijkheden voor deze vraag", stage)
+        self.assertIn("/steps/eindcontrole/complete", stage)
+        self.assertNotIn("data-final-reviewed", stage)
+        self.assertNotIn("bindStageAutoSave(panel, save", stage)
+        self.assertNotIn("/final-review/automatic-complete", stage)
+        self.assertIn('"answer_text": answer.get("answer_text", "")', main)
+        legacy_route = main.split('def complete_final_review_automatically', 1)[1]
+        self.assertIn("raise HTTPException(\n        409", legacy_route)
+        self.assertIn("De integrale eindcontrole is handmatig", legacy_route)
+
+    def test_first_page_preview_scrolls_into_view(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function showPreview")
+        end = js.index("async function confirmMetadata", start)
+        preview = js[start:end]
+        self.assertIn("scrollIntoView", preview)
+        self.assertIn("requestAnimationFrame", preview)
+        self.assertIn("addEventListener('load'", preview)
+
+    def test_stitched_fragment_inspection_skips_noop_hide_save_and_cleans_listeners(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderStitchedOpgavenStage")
+        end = js.index("async function renderQuestionFragmentsStage", start)
+        stage = js[start:end]
+        self.assertIn("const hasSelectionChanges = () => selectionSnapshot() !== lastSavedSelectionSnapshot;", stage)
+        self.assertIn("if (!explicitRecoverySave && !hasSelectionChanges())", stage)
+        self.assertIn("if (completingStep || recoveryNeedsExplicitSave || !hasSelectionChanges()) return;", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasSelectionChanges;", stage)
+        self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
+        self.assertIn("document.removeEventListener('visibilitychange', onVisibilityChange);", stage)
+        self.assertIn("window.removeEventListener('pagehide', saveOnHide);", stage)
+
+
+    def test_answers_stage_names_and_refreshes_exact_missing_question_start_step(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        domain = (ROOT / "examenverwerker" / "domain.py").read_text(encoding="utf-8")
+        fragment_loader = backend.split("def _load_document_fragments", 1)[1].split(
+            "def get_document_question_fragments", 1
+        )[0]
+        self.assertIn("STORE.restore_step_if_unchanged(exam_id, starts_step_key)", fragment_loader)
+        self.assertIn("changed_question_start_details(", fragment_loader)
+        self.assertIn("changed_question_start_numbers(", fragment_loader)
+        self.assertIn('"changed_question_starts": changed_details', fragment_loader)
+        self.assertIn('"step_key": starts_step_key', fragment_loader)
+        self.assertIn('"changed_question_numbers": changed_numbers', fragment_loader)
+        self.assertIn('"Vraagstarts correctievoorschrift"', domain)
+        stage_start = js.index("async function renderAnswersStage")
+        stage_end = js.index("async function renderRelationsStage", stage_start)
+        stage = js[stage_start:stage_end]
+        self.assertIn("if (error.detail?.step_key)", stage)
+        self.assertIn("state.workflowNotice = error.message;", stage)
+        self.assertIn("await openWorkspace(state.examId);", stage)
+
+    def test_question_start_save_immediately_updates_workflow_status_and_requires_reapproval(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("const describeStartSave = saved =>", stage)
+        self.assertIn("state.exam = await api(`/api/exams/${state.examId}`);", stage)
+        self.assertIn("renderWorkflowStepList();", stage)
+        self.assertIn("staat nu op niet-afgerond en is daarom niet groen", stage)
+        self.assertIn("flushStartAutosave(true)", stage)
+        self.assertIn("Vraagstarts goedkeuren en doorgaan", stage)
+        start_backend = backend.split("def _save_document_question_start_review", 1)[1].split(
+            "@app.get(\"/api/exams/{exam_id}/question-starts\")", 1
+        )[0]
+        self.assertIn('"step_status": "complete" if same_approved_candidates else "pending"', start_backend)
+        self.assertIn("Review als concept opgeslagen.", start_backend)
+
+    def test_question_start_explicit_save_returns_response_even_without_field_changes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("let lastSavedStartResponse = null;", stage)
+        self.assertIn("saved || lastSavedStartResponse || saveReview()", stage)
+        self.assertIn("const flushStartAutosave = (requireResponse = false)", stage)
+        self.assertIn("await flushStartAutosave(true)", stage)
+
+    def test_all_generic_autosaves_refresh_server_workflow_status_after_real_changes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("async function refreshWorkflowStepStatuses()", js)
+        self.assertIn("state.exam = await api(`/api/exams/${state.examId}`);", js)
+        self.assertIn("renderWorkflowStepList();", js)
+        self.assertIn("function bindStageAutoSave(panel, save, statusSelector, stepKey = null)", js)
+        self.assertIn("if (stepKey) {", js)
+        self.assertIn("await refreshWorkflowStepStatuses();", js)
+        for key in ("cv_aanvulling", "relaties", "stepKey", "opgaven_analyse"):
+            self.assertRegex(
+                js,
+                r"bindStageAutoSave\([^;]*" + re.escape(key) + r"[^;]*\);",
+            )
+        # Antwoorden en snippets worden zonder handmatige conceptreview afgerond.
+        self.assertIn("/answers/automatic-complete", js)
+        self.assertIn("/snippets/review", js)
+        self.assertIn("/steps/snippets/complete", js)
+
+    def test_stitched_and_final_review_autosaves_refresh_the_workflow_sidebar(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        stitched_start = js.index("function renderStitchedOpgavenStage")
+        stitched_end = js.index("async function renderQuestionFragmentsStage", stitched_start)
+        stitched = js[stitched_start:stitched_end]
+        self.assertIn("await refreshWorkflowStepStatuses();", stitched)
+        self.assertIn("stap staat ter hercontrole open", stitched)
+
+        final_start = js.index("async function renderFinalReviewStage")
+        final_end = js.index("async function renderPublicationStage", final_start)
+        final_review = js[final_start:final_end]
+        self.assertIn("panel._stageAutoSaveFlush = () => saveDraft(true)", final_review)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedChanges", final_review)
+        self.assertIn("document.addEventListener('visibilitychange', saveWhenHidden)", final_review)
+        self.assertIn("/final-review/review", final_review)
+        self.assertNotIn("/final-review/automatic-complete", final_review)
+        self.assertIn("eindcontrole", final_review.lower())
+
+    def test_workspace_surfaces_a_prerequisite_diagnostic_after_refresh(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderWorkspace()")
+        end = js.index("\nfunction renderMetadataStage()", start)
+        workspace = js[start:end]
+        self.assertIn("else if (state.workflowNotice)", workspace)
+        self.assertIn("escapeHtml(state.workflowNotice)", workspace)
+        self.assertIn("dismissWorkflowNotice", workspace)
+
 
 
 if __name__ == "__main__":

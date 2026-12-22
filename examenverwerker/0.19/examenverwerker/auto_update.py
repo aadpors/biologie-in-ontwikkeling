@@ -32,7 +32,27 @@ from typing import Any
 
 OWNER = "aadpors"
 REPOSITORY = "biologie-in-ontwikkeling"
-BRANCH = "bouw/examenverwerker-0.21-erratum-score"
+DEFAULT_BRANCH = "main"
+
+
+def _configured_branch() -> str:
+    """Kies de expliciete CI-testbranch of standaard de publieke main-branch.
+
+    De omgevingsoverride wordt alleen gebruikt door de Windows-smoketest om
+    dezelfde updater tegen de branch-inhoud te testen waarop de CI-build draait.
+    Een normale installatie heeft die variabele niet en gebruikt altijd main.
+    """
+    branch = str(os.environ.get("EXAMENVERWERKER_UPDATE_BRANCH") or DEFAULT_BRANCH).strip()
+    if (
+        not re.fullmatch(r"[A-Za-z0-9._/-]{1,120}", branch)
+        or branch.startswith("/")
+        or ".." in branch.split("/")
+    ):
+        raise ValueError("Ongeldige EXAMENVERWERKER_UPDATE_BRANCH; automatische update geweigerd.")
+    return branch
+
+
+BRANCH = _configured_branch()
 REMOTE_PREFIX = "examenverwerker/0.19/"
 STATE_FILE = ".auto-update-state.json"
 STAGING_DIR = ".auto-update-staging"

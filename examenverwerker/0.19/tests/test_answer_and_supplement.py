@@ -5,7 +5,10 @@ from pathlib import Path
 
 import fitz
 
-from examenverwerker.answer_detection import (detect_cv_answer, detect_cv_max_points, validate_answer_review, build_answer_review_feedback)
+from examenverwerker.answer_detection import (
+    analyse_answers, answer_kind_for_question_type, detect_cv_answer,
+    detect_cv_max_points, validate_answer_review, build_answer_review_feedback,
+)
 from examenverwerker.cv_supplement import (
     analyse_supplement, validate_supplement_review,
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
@@ -71,6 +74,32 @@ class AnswerAndSupplementTests(unittest.TestCase):
             [{"selection_id": "a", "question_numbers": [1]}],
             [{"selection_id": "b", "action": "negeren", "reviewed": True}],
         ))
+
+    def test_checked_question_type_is_the_only_source_of_answer_form(self):
+        fragments = {
+            "questions": [
+                {"question_number": 1, "extracted_text": "B 2"},
+                {"question_number": 2, "extracted_text": "Uit het antwoord moet blijken dat de diffusieafstand toeneemt."},
+                {"question_number": 3, "extracted_text": "A 1"},
+            ]
+        }
+        analysis = {
+            "questions": [
+                {"question_number": 1, "question_type": "open"},
+                {"question_number": 2, "question_type": "gesloten"},
+                {"question_number": 3, "question_type": "onbekend"},
+            ]
+        }
+
+        result = analyse_answers(fragments, analysis)
+        by_number = {item["question_number"]: item for item in result["questions"]}
+
+        self.assertEqual(by_number[1]["answer_kind"], "open")
+        self.assertEqual(by_number[2]["answer_kind"], "gesloten")
+        self.assertEqual(by_number[3]["answer_kind"], "handmatig")
+        self.assertEqual(by_number[1]["expected_question_type"], "open")
+        self.assertEqual(answer_kind_for_question_type("meerkeuze"), "meerkeuze")
+        self.assertEqual(answer_kind_for_question_type(None), "handmatig")
 
     def test_multiple_choice_answer_requires_explicit_letter_and_score(self):
         result = detect_cv_answer("2\nB 2\n", 2)

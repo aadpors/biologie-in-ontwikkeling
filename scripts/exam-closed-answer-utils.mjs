@@ -32,43 +32,79 @@ function answerMatchesOption(answerText, optionText) {
  * not contain an explicit range. If both sources exist, they must agree.
  */
 export function resolveClosedAnswerItemCount({
-  questionId, answerRange, reviewedOverride = null
-}) {
-  if (!questionId) {
-    throw new Error("Gesloten vraag mist een geldig ID voor het onderdeelbereik.");
-  }
-
-  let rangeCount = null;
-  if (answerRange !== null && answerRange !== undefined && String(answerRange).trim()) {
-    const match = String(answerRange).trim().match(/^1\s*[-–—]\s*(\d{1,2})$/u);
-    if (!match) {
-      throw new Error(questionId + ": ongeldig gecontroleerd bereik van gesloten vraagonderdelen (" + answerRange + ").");
-    }
-    const last = Number(match[1]);
-    if (!Number.isInteger(last) || last < 1) {
-      throw new Error(questionId + ": ongeldig eindnummer in het bereik van gesloten vraagonderdelen.");
-    }
-    rangeCount = last;
-  }
-
-  let overrideCount = null;
+  questionId,
+  numberRange = null,
+  numberRangeDetected = false,
+  numberRangeSource = null,
+  answerText = "",
+  reviewedOverride = null
+} = {}) {
   if (reviewedOverride !== null && reviewedOverride !== undefined) {
-    overrideCount = Number(reviewedOverride);
-    if (!Number.isInteger(overrideCount) || overrideCount < 1) {
-      throw new Error(questionId + ": ongeldige handmatig gecontroleerde override voor het aantal gesloten onderdelen.");
+    if (!Number.isInteger(reviewedOverride) || reviewedOverride < 1 || reviewedOverride > 99) {
+      throw new Error(
+        (questionId || "Gesloten vraag") +
+        ": de handmatig gecontroleerde hoeveelheid antwoordonderdelen is ongeldig."
+      );
+    }
+    return reviewedOverride;
+  }
+
+  // Newer question-analysis reviews preserve the explicit detected flag and
+  // range, but older stored evidence may not preserve the detector-source label.
+  // The validated boolean therefore acts as the durable provenance marker.
+  const trustedRangeSource = numberRangeDetected === true ||
+    ["PDF-tekst", "lokale OCR"].includes(String(numberRangeSource || ""));
+  if (trustedRangeSource) {
+    const range = String(numberRange || "").trim().match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/);
+    if (range) {
+      const first = Number(range[1]);
+      const last = Number(range[2]);
+      if (first === 1 && last >= first && last <= 99) {
+        return last - first + 1;
+      }
     }
   }
 
-  if (rangeCount !== null && overrideCount !== null && rangeCount !== overrideCount) {
-    throw new Error(questionId + ": het gecontroleerde vraagbereik wijkt af van de bestaande onderdeeloverride.");
+  // The official CV may itself contain a complete numbered or labelled
+  // answer series. Count it only when every row is present and unambiguous.
+  const lines = String(answerText ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const numbered = lines.map(line => {
+    const match = line.match(/^(\d{1,2})\s*(?:[.):]\s*|\s+)(.+?)\s*$/);
+    return match ? Number(match[1]) : null;
+  }).filter(Number.isInteger);
+
+  let answerRowCount = null;
+  if (numbered.length) {
+    const unique = [...new Set(numbered)].sort((a, b) => a - b);
+    const isComplete = unique.length === numbered.length &&
+      unique[0] === 1 &&
+      unique.every((value, index) => value === index + 1);
+    if (isComplete) answerRowCount = unique.length;
+  } else {
+    const labelled = lines.filter(line => {
+      const match = line.match(/^([^:]{1,50}):\s*(.+?)\s*$/);
+      return match && !/^(aanvulling|toelichting|opmerking|let op)$/i.test(match[1].trim());
+    });
+    if (labelled.length === lines.length && labelled.length > 0) {
+      answerRowCount = labelled.length;
+    }
   }
 
-  const resolved = rangeCount ?? overrideCount;
-  if (resolved === null) {
-    throw new Error(questionId + ": geen expliciet vraagbereik of gecontroleerde override voor het aantal gesloten onderdelen.");
+  if (Number.isInteger(answerRowCount) && answerRowCount >= 1 && answerRowCount <= 99) {
+    return answerRowCount;
   }
-  return resolved;
+
+  const question = questionId || "onbekende gesloten vraag";
+  throw new Error(
+    question + ": aantal antwoordonderdelen is niet veilig te bepalen " +
+    "(vraagbereik=" + String(numberRange ?? "ontbreekt") +
+    ", bereik-herkend=" + String(numberRangeDetected === true) +
+    ", bron=" + String(numberRangeSource ?? "niet opgeslagen") +
+    ", herkende CV-antwoordeindregels=" + String(answerRowCount ?? "geen volledige reeks") + "). " +
+    "Controleer de bronselectie of leg een visueel gecontroleerd aantal vast."
+  );
 }
+
 
 function parseAnswerRows(answerText, itemCount) {
   const lines = String(answerText ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
@@ -177,9 +213,16 @@ export function resolveClosedAnswerGrading({
   questionId, answerText, answerForm, itemCount, maxPoints, legacyKey = null,
   reviewedScoreOverride = null
 }) {
-  if (!questionId || !Number.isInteger(itemCount) || itemCount < 1 ||
-      !Number.isInteger(maxPoints) || maxPoints < 1) {
-    throw new Error("Gesloten vraag mist een geldig ID, onderdeelnummer of maximumscore.");
+  const invalidFields = [];
+  if (!questionId) invalidFields.push("vraag-ID");
+  if (!Number.isInteger(itemCount) || itemCount < 1) invalidFields.push("aantal antwoordonderdelen");
+  if (!Number.isInteger(maxPoints) || maxPoints < 1) invalidFields.push("maximumscore");
+  if (invalidFields.length) {
+    throw new Error(
+      (questionId || "Gesloten vraag") + ": publicatie geblokkeerd; ontbreekt/ongeldig: " +
+      invalidFields.join(", ") + " (aantal=" + String(itemCount) +
+      ", maximumscore=" + String(maxPoints) + ")."
+    );
   }
   const options = String(answerForm ?? "").split(/\s+\/\s+/).map(value => value.trim()).filter(Boolean);
   if (options.length < 2) throw new Error(questionId + ": gesloten antwoordvorm bevat onvoldoende opties.");

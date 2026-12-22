@@ -2,7 +2,7 @@
 #
 # Deze test simuleert een bestaande 0.20-installatie en start de normale
 # start.bat. Daarmee worden de updater-bootstrap, semantische versiecontrole,
-# update van 0.20.0 naar 0.21.0, Python-omgeving, server en EXAMENVERWERKER_DATA
+# upgrade van een oudere versie naar de actuele pakketversie, Python-omgeving, server en EXAMENVERWERKER_DATA
 # gecontroleerd. De test gebruikt uitsluitend test-data/ binnen deze versie-map.
 
 $ErrorActionPreference = 'Stop'
@@ -27,7 +27,7 @@ Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
 
 # Parse ook de handmatige rollback-/hervatscripts zonder ze uit te voeren.
 # Zo wordt syntaxfoutencontrole onderdeel van de Windows-CI.
-foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1')) {
+foreach ($scriptName in @('enable-auto-updates.ps1', 'rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1')) {
     $scriptPath = Join-Path $appRoot $scriptName
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
         throw "Beheerscript ontbreekt: $scriptPath"
@@ -89,9 +89,9 @@ $env:EXAMENVERWERKER_NO_BROWSER = '1'
 $env:EXAMENVERWERKER_DATA = $testData
 Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
 try {
-    # Simuleer een al bestaande 0.20-installatie. start.bat haalt de
-    # 0.21-updater bootstrap op, werkt programmabestanden bij en start daarna
-    # de server zonder een lokale AI-engine te installeren.
+    # Simuleer een oudere installatie. start.bat haalt de updaterbootstrap
+    # op van de branch die deze Windows-CI-run test, werkt programmabestanden
+    # bij en start daarna de server zonder een lokale AI-engine te installeren.
     $olderVersionSource = $originalVersionSource.Replace(
         '__version__ = "' + $expectedVersion + '"',
         '__version__ = "0.20.0"'
@@ -157,8 +157,18 @@ try {
         throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
     }
     $installedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
-    if ($installedUpdater -notmatch 'BRANCH = "bouw/examenverwerker-0.21-erratum-score"') {
-        throw 'De geüpdatete lokale updater verwijst niet naar de vaste 0.21-releasebranch.'
+    if ($installedUpdater -notmatch 'EXAMENVERWERKER_UPDATE_BRANCH' -or
+        $installedUpdater -notmatch 'DEFAULT_BRANCH = "main"') {
+        throw 'De geüpdatete lokale updater mist de veilige main-default of CI-branchoverride.'
+    }
+    $expectedUpdateBranch = $env:EXAMENVERWERKER_UPDATE_BRANCH
+    if ([string]::IsNullOrWhiteSpace($expectedUpdateBranch)) {
+        $expectedUpdateBranch = 'main'
+    }
+    if ($expectedUpdateBranch -match '[^A-Za-z0-9._/-]' -or
+        $expectedUpdateBranch.StartsWith('/') -or
+        (($expectedUpdateBranch -split '/') -contains '..')) {
+        throw 'De Windows-smoketest heeft een ongeldige updatebranch ontvangen.'
     }
 
     # Controleer ook dat de analyseknop in de werkelijk geserveerde

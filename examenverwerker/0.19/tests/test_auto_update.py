@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +11,7 @@ from pathlib import Path
 from examenverwerker.auto_update import (
     ROLLBACK_BOOTSTRAP_FILES,
     STATE_FILE,
+    _configured_branch,
     _download_commit_file,
     _git_blob_sha,
     _is_managed_program_file,
@@ -89,18 +91,47 @@ class AutomaticUpdateTests(unittest.TestCase):
             (0, 21, 0),
         )
 
+    def test_updater_defaults_to_main_and_accepts_only_safe_ci_branch_override(self):
+        from unittest.mock import patch
+
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(_configured_branch(), "main")
+        with patch.dict(os.environ, {"EXAMENVERWERKER_UPDATE_BRANCH": "release/examenverwerker-1.0.0-integration"}):
+            self.assertEqual(
+                _configured_branch(),
+                "release/examenverwerker-1.0.0-integration",
+            )
+        for invalid in ("../main", "/main", "main/../private", "main\\\\private"):
+            with self.subTest(branch=invalid), patch.dict(
+                os.environ, {"EXAMENVERWERKER_UPDATE_BRANCH": invalid}
+            ):
+                with self.assertRaises(ValueError):
+                    _configured_branch()
+
     def test_start_scripts_refresh_updater_before_running_it(self):
         root = Path(__file__).resolve().parents[1]
-        release_branch = "bouw/examenverwerker-0.21-erratum-score"
+        release_branch = "main"
         for filename in ("start.bat", "start.ps1"):
             with self.subTest(filename=filename):
                 content = (root / filename).read_text(encoding="utf-8")
                 self.assertIn(release_branch, content)
+                self.assertIn('EXAMENVERWERKER_UPDATE_BRANCH', content)
                 self.assertIn("auto_update.bootstrap.tmp", content)
                 self.assertIn("auto_update.py", content)
                 # Een oude updater wordt niet meer uitgevoerd wanneer de
                 # bootstrapdownload van de releasebranch mislukt.
                 self.assertIn("bestaande programmaversie blijft behouden", content.lower())
+
+        batch = (root / "start.bat").read_text(encoding="utf-8")
+        powershell = (root / "start.ps1").read_text(encoding="utf-8")
+        smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
+        self.assertIn("if ($b -notmatch '^[A-Za-z0-9._/-]{1,120}$'", batch)
+        self.assertIn("'+$b+'/examenverwerker/0.19/examenverwerker/auto_update.py'", batch)
+        self.assertIn("if ($UpdateBranch -notmatch '^[A-Za-z0-9._/-]{1,120}$'", powershell)
+        self.assertIn("/$UpdateBranch/examenverwerker/0.19/examenverwerker/auto_update.py", powershell)
+        self.assertNotIn("bouw/examenverwerker-0.21-erratum-score", batch + powershell)
+        self.assertIn("if ($expectedUpdateBranch -match '[^A-Za-z0-9._/-]' -or", smoke_test)
+        self.assertIn("($expectedUpdateBranch -split '/') -contains '..'", smoke_test)
 
     def test_browser_runtime_modules_survive_program_rollback(self):
         self.assertIn("examenverwerker/launcher.py", ROLLBACK_BOOTSTRAP_FILES)

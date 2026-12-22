@@ -537,7 +537,10 @@ for (const exam of sourceExams) {
     const closedAnswerItemCount = interactionType === "gesloten"
       ? resolveClosedAnswerItemCount({
           questionId: closedQuestionId,
-          answerRange: analysis.closed_answer_number_range,
+          numberRange: analysis.closed_answer_number_range,
+          numberRangeDetected: analysis.closed_answer_number_range_detected === true,
+          numberRangeSource: analysis.closed_answer_number_range_source,
+          answerText,
           reviewedOverride: closedAnswerItemCountOverrides[examKey]?.[number] ?? null
         })
       : null;
