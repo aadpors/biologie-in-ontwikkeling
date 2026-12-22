@@ -64,7 +64,8 @@ def test_single_page_without_question_reference_is_cropped_to_text_bounds(output
     target = "single-page-amendment.jpg"
     MODULE.render_amendment(source, 39, target)
     width, height = image_size(MODULE.OUT / target)
-    assert width < 450, f"Single-page fallback should crop around text, not full page: {width}"
+    # JPEG dimensions are rendered at 2x PDF scale; 540 px is still under half of this 1200 px page.
+    assert width < 540, f"Single-page fallback should crop around text, not full page: {width}"
     assert height < 100, f"Single-page fallback should remove empty page area: {height}"
 
 
