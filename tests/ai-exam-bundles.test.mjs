@@ -151,8 +151,10 @@ test("the reviewed self-contained havo 2022 t3 question is complete without a se
   assert.equal(bundle.context.standalone,true);
   assert.match(bundle.context.standaloneEvidence,/volledige stemtekst/i);
   assert.deepEqual(bundle.images.map(image=>image.kind),["question","official_answer_model"]);
-  const otherStandaloneQuestion={...question,id:"havo-2022-t3-q09"};
-  const notReviewedStandalone=createQuestionBundle(dataset,otherStandaloneQuestion,standalone,exam,sourceRoot,repositoryRoot,null);
+  const otherStandaloneQuestion={...dataset.questions[0],id:"havo-2022-t3-q09"};
+  const notReviewedStandalone=createQuestionBundle(
+    dataset,otherStandaloneQuestion,dataset.contextGroups[0],dataset.exams[0],sourceRoot,repositoryRoot,null
+  );
   assert.equal(notReviewedStandalone.complete,false,"A standalone question outside the explicit source-evidence allowlist remains incomplete");
   fs.rmSync(root,{recursive:true,force:true});
 });
