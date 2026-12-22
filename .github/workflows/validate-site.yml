@@ -15,6 +15,7 @@ on:
       - 'publicaties.json'
       - 'examenoefenen.html'
       - 'scripts/render-published-cv-snippets.py'
+      - 'tests/render-published-cv-snippets-test.py'
       - 'scripts/build-ai-exam-bundles.mjs'
       - 'scripts/reassemble-examenverwerker-source.mjs'
       - 'tests/examenverwerker-chunks.test.mjs'
@@ -122,6 +123,7 @@ jobs:
             exam:
               - 'examenoefenen.html'
               - 'scripts/render-published-cv-snippets.py'
+              - 'tests/render-published-cv-snippets-test.py'
               - 'scripts/build-ai-exam-bundles.mjs'
               - 'scripts/reassemble-examenverwerker-source.mjs'
               - 'tests/examenverwerker-chunks.test.mjs'
@@ -435,6 +437,8 @@ jobs:
           python-version: "3.12"
       - name: Install PDF renderer for published answer-model snippets
         run: python -m pip install --disable-pip-version-check PyMuPDF
+      - name: Test question-specific correction-supplement crops
+        run: python tests/render-published-cv-snippets-test.py
       - name: Render snippets for every eligible published open question
         run: |
           python scripts/render-published-cv-snippets.py \
