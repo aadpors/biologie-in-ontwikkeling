@@ -9,6 +9,10 @@ Laatst bijgewerkt: 15 december 2026
 - De vervolgaanpassing is nog niet live. Main en GitHub Pages zijn door deze branch niet gewijzigd.
 - PR #63 is dus niet meer open; oudere statusregels in eerdere handovers zijn achterhaald.
 
+## Release 1.0.1
+
+De beheerpagina controleert de nieuwste geslaagde Examenverwerker-build op de exacte actuele `main`-commit en toont uitsluitend het artifact `examenverwerker-1.0.1-portable`.
+
 ## Vastgestelde architectuur
 
 Er is precies één examenverwerkingsroute: de Windows-Examenverwerker.
