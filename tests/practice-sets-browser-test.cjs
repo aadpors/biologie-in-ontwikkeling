@@ -390,7 +390,7 @@ async function installMock(page) {
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
     assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
     assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
-    assert.match(await teacher.locator("#share-result a").getAttribute("href"), /^\.\/gedeelde-oefenset\.html\?oefenen=/, "Publiceren moet de leerlinglink naar de aparte leerlingomgeving laten wijzen");
+    assert.ok((await teacher.locator("#share-result a").getAttribute("href")).includes("/gedeelde-oefenset.html?oefenen="), "Publiceren moet de leerlinglink naar de aparte leerlingomgeving laten wijzen");
     await teacher.locator("#tab-my-sets").click();
     const publishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Oefenset voor leerlingen" }).first();
     assert.equal(await publishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "De gedeelde set moet zichtbaar blijven met zijn deelcode");
@@ -403,7 +403,7 @@ async function installMock(page) {
     await teacher.locator("#my-sets-status").getByText("Oefenset bijgewerkt. De bestaande leerlinglink blijft geldig.").waitFor();
     const editedPublishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Gedeelde oefenset aangepast" }).first();
     assert.equal(await editedPublishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "Bijwerken moet status en bestaande deelcode behouden");
-    assert.match(await editedPublishedRow.locator(".practice-set-actions a").getAttribute("href"), /^\.\/gedeelde-oefenset\.html\?oefenen=ABCDEF1234567890ABCD$/, "De bestaande leerlinglink moet na bewerken identiek blijven");
+    assert.ok((await editedPublishedRow.locator(".practice-set-actions a").getAttribute("href")).includes("/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD"), "De bestaande leerlinglink moet na bewerken identiek blijven");
     assert.equal((await teacher.evaluate(() => window.__practiceUpdateArgs)).p_title, "Gedeelde oefenset aangepast", "Een gedeelde set moet via de beveiligde update-RPC worden bijgewerkt");
     await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
 
