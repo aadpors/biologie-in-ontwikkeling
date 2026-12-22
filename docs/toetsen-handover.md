@@ -207,3 +207,12 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Willekeurige vraagvolgorde staat standaard uit. De bestaande keuze blijft bij opslaan en publiceren in de setinstellingen opgeslagen.
 - Naam van de oefenset en **Instructie of leerdoel** staan samen in één kader boven het filterkader.
 - Browserregressietest uitgebreid met dropdown sluiten bij buitenklik, default shuffle uit, volgorde en positie van de nieuwe kaders/knoppen en selecteren/deselecteren van de zichtbare vragen.
+
+
+## Correctie indeling oefensetbouwer — 22 december 2026
+
+- De eerdere indeling is aangescherpt op basis van de visuele terugkoppeling: het bedieningsdeel **Oefenset** is niet langer een afzonderlijke kaart, maar is opgenomen in hetzelfde bovenste kader als **Nieuwe oefenset**.
+- In dit gecombineerde kader staan de titel, naam, instructie/leerdoel, geselecteerde-vragenteller, **Wis selectie**, de standaard uitgeschakelde optie voor willekeurige vraagvolgorde en de acties **Concept opslaan** en **Oefenset delen**.
+- De filterkaart staat direct onder het gecombineerde kader. De database-totalen (vragen, contexten en examens) staan onder de filtervelden.
+- De teller met het aantal zichtbare vragen staat nu in de linkerkolom bij **Vraagbank**, direct bij de uitleg over groepering en boven **Selecteer alles** / **Deselecteer alles**.
+- De browserregressietest controleert expliciet dat de Oefenset-bediening in het bovenste kader zit, dat beide tellers in de juiste kaarten staan en dat de desktop-, tablet- en mobiele indeling behouden blijft.
