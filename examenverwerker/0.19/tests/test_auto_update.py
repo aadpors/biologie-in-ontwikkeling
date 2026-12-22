@@ -244,7 +244,7 @@ class AutomaticUpdateTests(unittest.TestCase):
 
             previous_state = {
                 "repository": "aadpors/biologie-in-ontwikkeling",
-                "branch": "bouw/examenverwerker-0.19-voorzichtig",
+                "branch": "data/examenverwerker-sync",
                 "commit": "previous-commit",
                 # De oude updater had zowel templates als root-configuratie uitgesloten.
                 "managed_files": [],
@@ -320,7 +320,7 @@ class AutomaticUpdateTests(unittest.TestCase):
 
             previous_state = {
                 "repository": "aadpors/biologie-in-ontwikkeling",
-                "branch": "bouw/examenverwerker-0.19-voorzichtig",
+                "branch": "data/examenverwerker-sync",
                 "commit": "previous-commit",
                 "managed_files": [
                     "examenverwerker/main.py",
