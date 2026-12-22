@@ -22,6 +22,7 @@ on:
       - 'ai-exam-bundles/**'
       - 'cloudflare/ai-exam-coach/**'
       - 'tests/ai-exam-bundles.test.mjs'
+      - 'tests/ai-source-review-page.test.mjs'
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -121,6 +122,7 @@ jobs:
               - 'tests/examenverwerker-chunks.test.mjs'
               - 'ai-exam-bundles/**'
               - 'tests/ai-exam-bundles.test.mjs'
+              - 'tests/ai-source-review-page.test.mjs'
               - 'cloudflare/ai-exam-coach/**'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
@@ -219,7 +221,7 @@ jobs:
           node --check scripts/build-ai-exam-bundles.mjs
           node --check scripts/run-ai-model-evaluation.mjs
           node --check scripts/review-ai-model-evaluation.mjs
-          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
+          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs tests/ai-source-review-page.test.mjs
       - name: Test isolated Cloudflare AI helper and usage limits
         working-directory: cloudflare/ai-exam-coach
         run: |
