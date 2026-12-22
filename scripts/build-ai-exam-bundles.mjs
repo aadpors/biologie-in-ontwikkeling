@@ -229,6 +229,9 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       textNormalizationRevision: TEXT_NORMALIZATION_REVISION,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerItemCount: Number.isInteger(question.closedAnswerItemCount)
+        ? question.closedAnswerItemCount
+        : Array.isArray(question.closedAnswerCorrectOptions) ? question.closedAnswerCorrectOptions.length : null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
       scoreOverride: question.scoreOverride || null
@@ -302,6 +305,9 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       cvMaxPoints: question.cvMaxPoints ?? null,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerItemCount: Number.isInteger(question.closedAnswerItemCount)
+        ? question.closedAnswerItemCount
+        : Array.isArray(question.closedAnswerCorrectOptions) ? question.closedAnswerCorrectOptions.length : null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
       scoreOverride: question.scoreOverride || null
