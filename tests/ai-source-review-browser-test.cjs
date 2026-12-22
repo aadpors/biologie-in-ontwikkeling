@@ -1,0 +1,146 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ acceptDownloads: true });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const nonReadRequests = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("request", request => {
+    if (!["GET", "OPTIONS"].includes(request.method())) {
+      nonReadRequests.push(request.method() + " " + request.url());
+    }
+  });
+
+  try {
+    await page.goto("http://127.0.0.1:8000/ai-exam-bundles/review.html", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() =>
+      document.querySelector("#loadState")?.textContent === "Acht bronbundels gecontroleerd",
+      null,
+      { timeout: 60000 }
+    );
+    assert.equal(await page.locator("#candidateList .candidate").count(), 8);
+    assert.equal(await page.locator("#globalState").innerText(), "Bronintegriteit akkoord");
+    assert.equal(await page.locator("#export").isEnabled(), true);
+
+    const candidates = await page.locator("#candidateList .candidate-title").allTextContents();
+    assert.equal(candidates.length, 8);
+    assert.ok(candidates.some(value => value.includes("havo-2021-t1-q01")));
+
+    const candidateButtons = page.locator("#candidateList .candidate");
+    for (let index = 0; index < 8; index++) {
+      await candidateButtons.nth(index).click();
+      await page.waitForFunction(() => {
+        const results = [...document.querySelectorAll("#main .image-check")];
+        return results.length > 0 && results.every(node => node.classList.contains("ok"));
+      }, null, { timeout: 60000 });
+      assert.ok(await page.locator("#main figure").count() >= 3,
+        "Iedere kandidaat moet context-, vraag- en officieel CV-beeld tonen.");
+    }
+
+    const first = page.locator("#candidateList .candidate").nth(0);
+    await first.click();
+    await page.waitForFunction(() => {
+      const results = [...document.querySelectorAll("#main .image-check")];
+      return results.length > 0 && results.every(node => node.classList.contains("ok"));
+    }, null, { timeout: 60000 });
+    const firstImageCount = await page.locator("#main figure").count();
+    assert.ok(firstImageCount >= 3, "De context-, vraag- en CV-beelden moeten worden getoond.");
+    assert.ok(await page.locator('.doc a[href^="https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"]').count() >= 2,
+      "Opgaven en correctievoorschrift moeten als oorspronkelijke PDF bereikbaar zijn.");
+    assert.equal(await page.locator(".check input[type=checkbox]:checked").count(), 0);
+    assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
+      "Goedkeuren blijft uitgeschakeld voordat de reviewer de inhoudelijke controles bevestigt.");
+
+    await page.locator('input[autocomplete="name"]').fill("Browser-test (geen menselijke goedkeuring)");
+    await page.locator('input[type="date"]').fill("2026-12-22");
+    await page.locator(".check input[type=checkbox]").first().check();
+    await page.locator(".check input[type=checkbox]").nth(1).check();
+    await page.locator(".check input[type=checkbox]").nth(2).check();
+    await page.locator(".check input[type=checkbox]").nth(3).check();
+    await page.locator(".check input[type=checkbox]").nth(4).check();
+    assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
+      "Alle vijf checks zijn onvoldoende wanneer een inhoudelijke reviewnotitie ontbreekt.");
+    await page.locator("textarea").fill("CI-regressietest: alle opgave-, context-, CV- en rubriceringsbronnen vergeleken.");
+    assert.equal(await page.locator(".decision-row .approve").isEnabled(), true,
+      "De lokale goedkeuringsactie wordt pas beschikbaar na alle checks en hashcontrole.");
+    await page.locator(".decision-row .approve").click();
+    assert.match(await page.locator("#reviewMessage").innerText(), /Lokaal als goedgekeurd vastgelegd/);
+    assert.match(await page.locator("#candidateList .candidate").nth(0).innerText(), /Lokaal: goedgekeurd/);
+
+    await page.locator("#candidateList .candidate").nth(1).click();
+    await page.waitForFunction(() => {
+      const results = [...document.querySelectorAll("#main .image-check")];
+      return results.length > 0 && results.every(node => node.classList.contains("ok"));
+    }, null, { timeout: 60000 });
+    await page.locator('input[autocomplete="name"]').fill("Browser-test (geen menselijke goedkeuring)");
+    await page.locator('input[type="date"]').fill("2026-12-22");
+    await page.locator("textarea").fill("CI-regressietest: voorbeeldcorrectie, niet bedoeld als inhoudelijke review.");
+    await page.locator(".decision-row .reject").click();
+    assert.match(await page.locator("#reviewMessage").innerText(), /Correctie geregistreerd/);
+    assert.match(await page.locator("#candidateList .candidate").nth(1).innerText(), /Lokaal: correctie nodig/);
+    assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
+      "Een correctieverzoek blokkeert goedkeuring op dezelfde bronfingerprint.");
+    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
+      "De inhoudelijke reviewchecks blijven vergrendeld totdat de bron opnieuw is opgebouwd.");
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() =>
+      document.querySelector("#loadState")?.textContent === "Acht bronbundels gecontroleerd"
+    );
+    await page.waitForFunction(() => {
+      const results = [...document.querySelectorAll("#main .image-check")];
+      return results.length > 0 && results.every(node => node.classList.contains("ok"));
+    }, null, { timeout: 60000 });
+    await page.locator("#candidateList .candidate").nth(1).click();
+    await page.waitForFunction(() => {
+      const results = [...document.querySelectorAll("#main .image-check")];
+      return results.length > 0 && results.every(node => node.classList.contains("ok"));
+    }, null, { timeout: 60000 });
+    assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
+      "Een correctieverzoek blijft na herladen geblokkeerd op dezelfde fingerprint.");
+    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
+      "Ook na herladen blijft de correctiechecklist vergrendeld.");
+
+    const downloadPromise = page.waitForEvent("download");
+    await page.locator("#export").click();
+    const download = await downloadPromise;
+    const stream = await download.createReadStream();
+    const chunks = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    const exported = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    assert.equal(exported.purpose, "human_source_review_export_not_a_deployment");
+    const publishedManifestResponse = await page.request.get("http://127.0.0.1:8000/ai-exam-bundles/manifest.json");
+    assert.equal(publishedManifestResponse.status(), 200);
+    const publishedManifest = await publishedManifestResponse.json();
+    assert.equal(exported.bundleVersion, publishedManifest.bundleVersion);
+    const patchIds = Object.keys(exported.approvalPatch.questions);
+    assert.deepEqual(patchIds, ["havo-2021-t1-q01"],
+      "Alleen de expliciet goedgekeurde kandidaat mag in de approval patch komen.");
+    assert.equal(exported.approvalPatch.questions["havo-2021-t1-q01"].reviewedBy,
+      "Browser-test (geen menselijke goedkeuring)");
+    assert.equal(exported.decisions.length, 2);
+    assert.equal(exported.decisions.find(item => item.questionId === "havo-2021-t1-q03").decision, "changes_required");
+    assert.equal(nonReadRequests.length, 0,
+      "De reviewpagina mag geen goedkeuringsbeslissing naar een server versturen: " + nonReadRequests.join(" | "));
+    assert.deepEqual(pageErrors, [], "De reviewpagina mag geen JavaScript-fouten opleveren: " + pageErrors.join(" | "));
+
+    console.log(JSON.stringify({
+      result: "PASS",
+      candidateCount: candidates.length,
+      verifiedImagesOnFirstCandidate: firstImageCount,
+      approvedPatchCount: patchIds.length,
+      correctionCount: 1,
+      nonReadRequests,
+      pageErrors
+    }, null, 2));
+  } finally {
+    await context.close();
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exit(1);
+});
