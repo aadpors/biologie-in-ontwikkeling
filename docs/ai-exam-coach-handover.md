@@ -879,3 +879,15 @@ Geen bestaande bron-PDF of Examenverwerker-dossier is aangepast. Productiefeatur
 #### Definitieve negatieve test zelfstandige vragen — 22 december 2026
 
 De regressietest gebruikt nu twee volledige examenvraagrecords in dezelfde standalone-contextfixture: de expliciet onderbouwde havo 2022 tijdvak 3 vraag 8 en een tweede vraag 9 zonder bronbewijs. Beide hebben een eigen geselecteerd vraagbeeld en CV-fragment. De test bouwt ze via de publieke bundelbouwer en bewijst dat uitsluitend vraag 8 technisch compleet wordt. Vraag 9 blijft onvolledig en onbeschikbaar. Er wordt geen interne helper buiten de publieke API aangeroepen.
+
+
+### Bron-PDF-browsercontrole voor gechunkte documenten — 22 december 2026
+
+De integrale Chromium-run doorliep alle 1.785 geselecteerde context- en vraagafbeeldingen. De volgende assertie stopte vervolgens op de aanname dat elk PDF-document een directe \`url\` moet hebben. De vier grote oorspronkelijke opgaven-PDF's hebben in de gepubliceerde dataset bewust een lijst van gehashte chunks en geen directe bestand-URL.
+
+De browsercontrole is nu gelijkgetrokken met het gegevensmodel:
+- Direct opgeslagen PDF's worden op de vastgelegde broncommit en HTTP-bereikbaarheid gecontroleerd.
+- Gechunkte PDF's moeten een volledige SHA-256, totale bestandsgrootte, minstens één deel en per deel een geldige SHA-256, grootte en broncommit-URL bevatten.
+- De Chromium-proef controleert de HTTP-bereikbaarheid van ieder afzonderlijk PDF-deel, niet een niet-bestaande samengestelde URL.
+
+De Worker-bronbeschrijving geeft zowel de exacte volgorde van de feitelijk meegestuurde beelden als de bestaande algemene volgorderegel voor normale contextvragen. Voor een expliciet zelfstandige vraag blijft de aparte instructie gelden.

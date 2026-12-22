@@ -350,6 +350,9 @@ function buildSourceDescription(bundle) {
     "Correcte gesloten antwoorden: " + (Array.isArray(official.closedAnswerCorrectOptions) ? official.closedAnswerCorrectOptions.join(" / ") : "Niet van toepassing"),
     "Scoreverdeling gesloten antwoord: " + (Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap.join(", ") : "Niet van toepassing"),
     "Exacte beeldvolgorde: " + (Array.isArray(bundle.images) ? bundle.images.map((image, index) => (index + 1) + ". " + image.kind + " — " + (image.alt || "")).join("; ") : "Niet beschikbaar"),
+    context.standalone === true
+      ? "Beeldvolgorde: de zelfstandige vraag bevat geen afzonderlijk contextbeeld; gebruik de volledige stemtekst van het vraagbeeld."
+      : "Beeldvolgorde: eerst alle relevante contextfragmenten in de oorspronkelijke volgorde; daarna het vraagfragment; daarna, indien aanwezig, de afbeelding van het officiële correctievoorschrift; als laatste, indien aanwezig, de officiële aanvulling op het correctievoorschrift.",
     "Bronbestanden (traceerbaar): " + (Array.isArray(bundle.sources) && bundle.sources.length
       ? bundle.sources.map(source => describeSourceDocument(source)).join("; ")
       : "Niet beschikbaar")
