@@ -340,7 +340,7 @@ function buildSourceDescription(bundle) {
     }).join("; ");
   };
   const scoreMap = Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap : null;
-  const itemCount = Number(official.closedAnswerItemCount);
+  const itemCount = Number(official.closedAnswerItemCount ?? (Array.isArray(official.closedAnswerCorrectOptions) ? official.closedAnswerCorrectOptions.length : NaN));
   const scoreDescription = scoreMap
     ? Number.isInteger(itemCount) && itemCount >= 1 && scoreMap.length === itemCount + 1
       ? scoreMap.map(function (points, correct) {
