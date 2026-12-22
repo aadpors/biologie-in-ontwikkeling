@@ -703,7 +703,6 @@ for (const exam of sourceExams) {
         examId + ": vraag " + number + " heeft analysebewijs voor een verkeerd vraagnummer");
       programmeClassification = { current: currentResult, from2029: futureResult, review_status: programmeRubricItem.review_status };
     }
-    const questionId = examId + "-q" + pad(number);
     const contextGroupId = groupIdByQuestion.get(number);
     assert.ok(contextGroupId, examId + ": vraag " + number + " heeft geen contextgroep");
 
