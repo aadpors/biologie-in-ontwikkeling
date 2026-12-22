@@ -626,7 +626,26 @@ for (const exam of sourceExams) {
       metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
 
     let programmeClassification = null;
+    let studyReferences = [];
     if (programmeRubricItem) {
+      const rawStudyReferences = programmeRubricItem.study_references ?? [];
+      assert.ok(Array.isArray(rawStudyReferences), examId + ": externe naslagverwijzingen moeten een lijst zijn");
+      studyReferences = rawStudyReferences.map((reference, index) => {
+        assert.equal(reference?.kind, "external_reference", examId + ": onbekend type naslagverwijzing " + (index + 1));
+        const title = String(reference.title || "").trim();
+        const usage = String(reference.usage || "").trim();
+        const locator = reference.locator == null ? null : String(reference.locator).trim();
+        assert.ok(title.length >= 2 && title.length <= 160, examId + ": titel externe naslagbron ontbreekt of is te lang");
+        assert.ok(usage.length >= 20 && usage.length <= 500, examId + ": gebruiksinstructie externe naslagbron ontbreekt of is te lang");
+        assert.ok(locator === null || (locator.length >= 1 && locator.length <= 100), examId + ": locator externe naslagbron is ongeldig");
+        return {
+          kind: "external_reference",
+          title,
+          locator,
+          usage: normalizeOfficialAnswerText(usage)
+        };
+      });
+    }
       assert.equal(programmeRubricItem.exam_key, examKey, examId + ": programmarubricering verwijst naar een verkeerd examendossier");
       assert.equal(programmeRubricItem.level, metadata.level, examId + ": programmarubricering heeft een verkeerd examenniveau");
       assert.equal(Number(programmeRubricItem.year), Number(metadata.year), examId + ": programmarubricering heeft een verkeerd examenjaar");
@@ -828,7 +847,8 @@ for (const exam of sourceExams) {
         ends: classificationEnds,
         mappings: currentMappings,
         source: classificationSource,
-        ...(programmeClassification ? { programmes: programmeClassification } : {})
+        ...(programmeClassification ? { programmes: programmeClassification } : {}),
+        ...(studyReferences.length ? { studyReferences } : {})
       } : {
         status: "not_classified",
         theme: null,
