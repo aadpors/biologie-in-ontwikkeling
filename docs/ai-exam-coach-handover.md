@@ -992,7 +992,7 @@ De acht representatieve bronbundels uit de tien benchmarkgevallen kunnen voortaa
 
 ### Tests toegevoegd
 - `tests/ai-source-review-page.test.mjs`: syntaxis-, integriteits-, fingerprint-, lokale opslag-, export- en privacycontroles.
-- `tests/ai-source-review-browser-test.cjs`: Chromium-proef die acht kandidaten laadt, de beeldhashes controleert, één lokale goedkeuring en één correctieverzoek simuleert, de export controleert en assert dat geen niet-leesverzoeken worden verstuurd.
+- `tests/ai-source-review-browser-test.cjs`: Chromium-proef die acht kandidaten laadt, de beeldhashes controleert, één lokale goedkeuring en één controlepunt simuleert, de export controleert en assert dat geen niet-leesverzoeken worden verstuurd.
 - De tests zijn toegevoegd aan `.github/workflows/validate-site.yml`. De Chromium-proef wordt uitgevoerd in de bestaande `browser-practical`-job. Het aparte importscript `scripts/apply-ai-source-review.mjs` past een menselijke approval-patch alleen lokaal en atomair toe na controle van datasetversie, broncommit, source fingerprint, bundelhash, reviewer, datum, alle vijf checks en de aansluiting met de approval-patch.
 
 ### Vrijgavegrenzen blijven ongewijzigd
@@ -1012,7 +1012,7 @@ Aanvullend op de reviewpagina is een gecontroleerde lokale importstap toegevoegd
 - Test: `tests/apply-ai-source-review.test.mjs`.
 - Gebruik na de echte menselijke review: `node scripts/apply-ai-source-review.mjs <review-export.json>`.
 - Het script controleert datasetversie, broncommit, vraag-ID's, pending-status, source fingerprint, bundelhash en -inhoud, reviewer, geldige reviewdatum, alle vijf checks en de exacte aansluiting tussen beslissingen en approval-patch.
-- Een goedkeuring vereist een concrete auditnotitie. Correctieverzoeken worden nooit als goedkeuring verwerkt.
+- Een goedkeuring vereist een concrete auditnotitie. Controlepunten worden nooit als goedkeuring verwerkt.
 - Bestaande goedkeuringen worden niet overschreven. Verouderde of aangepaste exports worden geweigerd.
 - Bij succes wordt alleen `ai-exam-bundles/reviewed-question-ids.json` atomair lokaal bijgewerkt. Geen git-commit, push, modelaanroep, Worker-deployment of Supabase-wijziging.
 - Na controle van de lokale diff maakt de beheerder een afzonderlijke PR voor de menselijke reviewrecords. Het importscript doet zelf geen commit of push. De normale publicatieworkflow bouwt daarna de fingerprint-gebonden bundels opnieuw.
@@ -1034,8 +1034,8 @@ Dit statusblok is leidend boven de eerdere vermeldingen dat de review-PR nog ope
 - GitHub Pages-build en deployment: [run 51108422557](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51108422557) — geslaagd.
 - Volledige websitevalidatie: [run 51106639903](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51106639903) — geslaagd. Daarin zijn ook de nieuwe AI-bronreviewbrowser en de volledige oefenmodulebrowser geslaagd.
 - Publicatie-/datasetvalidatie: [run 51106639887](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51106639887) — geslaagd.
-- AI-reviewbrowser: `PASS`; acht kandidaten geladen; bronafbeeldingen hash-gecontroleerd; één lokale goedkeuring en één lokaal correctieverzoek gesimuleerd; de correctieblokkade bleef na verversen actief; export bevatte alleen de expliciet goedgekeurde kandidaat; nul niet-leesverzoeken en nul browserfouten.
-- De browsergoedkeuring en het correctieverzoek waren uitsluitend CI-testdata in een geïsoleerde browsersessie. Er is geen enkel reviewrecord naar `main` of een server geschreven.
+- AI-reviewbrowser: `PASS`; acht kandidaten geladen; bronafbeeldingen hash-gecontroleerd; één lokale goedkeuring en één lokaal controlepunt gesimuleerd; de herzienbaarheid van het controlepunt bleef na verversen actief; export bevatte alleen de expliciet goedgekeurde kandidaat; nul niet-leesverzoeken en nul browserfouten.
+- De browsergoedkeuring en het controlepunt waren uitsluitend CI-testdata in een geïsoleerde browsersessie. Er is geen enkel reviewrecord naar `main` of een server geschreven.
 
 ### Live reviewpagina
 - Publieke reviewpagina: [BioScope AI-bronreview](https://aadpors.github.io/biologie-in-ontwikkeling/ai-exam-bundles/review.html).
@@ -1048,7 +1048,7 @@ Dit statusblok is leidend boven de eerdere vermeldingen dat de review-PR nog ope
 - Script: `scripts/apply-ai-source-review.mjs`.
 - Uitvoeren vanuit de repository-root na een echte menselijke review: `node scripts/apply-ai-source-review.mjs <review-export.json>`.
 - Het script controleert de exacte datasetversie, broncommit, vraag-ID's, pending-status, source fingerprint, bundel-SHA-256 en -inhoud, reviewer, geldige datum, vijf booleaanse checklistwaarden, verplichte auditnotitie en de exacte aansluiting tussen reviewbeslissing en approval-patch.
-- Correctieverzoeken worden nooit als goedkeuring verwerkt. Verouderde of aangepaste exports, dubbele beslissingen, onvolledige checks en overschrijven van bestaande goedkeuringen worden geweigerd.
+- Controlepunten worden nooit als goedkeuring verwerkt. Verouderde of aangepaste exports, dubbele beslissingen, onvolledige checks en overschrijven van bestaande goedkeuringen worden geweigerd.
 - Bij succes wordt alleen `ai-exam-bundles/reviewed-question-ids.json` atomair lokaal bijgewerkt. De importeur doet geen commit, push, modelaanroep, Worker-deployment of Supabase-wijziging.
 - Na controle van de lokale diff maakt de beheerder een afzonderlijke PR voor uitsluitend de door de docent goedgekeurde reviewrecords. De normale publicatieworkflow bouwt daarna de fingerprint-gebonden bronbundels opnieuw.
 
@@ -1077,7 +1077,7 @@ Dit statusblok vervangt de eerdere vermeldingen dat de reviewwerkbank nog op een
 - De pagina controleert de bundelhash, bronfingerprint, status, toegestane bronhost en SHA-256 van alle context-, vraag-, correctievoorschrift- en aanvullingsbeelden. Een kandidaat kan niet worden goedgekeurd als één bronbeeld niet geverifieerd is.
 - De reviewer vult lokaal naam/initialen, datum, vijf inhoudelijke checks en een auditnotitie in. Een controlepunt blijft pending en is herzienbaar; het betekent niet dat al een fout is vastgesteld. Alleen een expliciete goedkeuring na vijf bevestigde controles kan worden geëxporteerd.
 - Lokale reviewgegevens blijven in de browseropslag. De export maakt alleen een reviewbestand; de pagina verstuurt geen POST- of andere schrijfverzoeken naar GitHub, Supabase of Cloudflare. Er is geen account, token of API-sleutel nodig.
-- De Chromium-reviewproef is geslaagd in PR-validatierun [51106639903](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51106639903): acht kandidaten geladen, alle bronbeelden geverifieerd, lokale goedkeuring/correctieverzoek en export getest, nul niet-leesverzoeken en nul browserfouten.
+- De Chromium-reviewproef is geslaagd in PR-validatierun [51106639903](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51106639903): acht kandidaten geladen, alle bronbeelden geverifieerd, lokale goedkeuring/controlepunt en export getest, nul niet-leesverzoeken en nul browserfouten.
 - GitHub Pages-build en deployment na de merge zijn geslaagd in [run 51108422557](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51108422557).
 
 ### Veilige verwerking van de reviewexport
@@ -1085,7 +1085,7 @@ Dit statusblok vervangt de eerdere vermeldingen dat de reviewwerkbank nog op een
 1. Open de [AI-bronreviewpagina](https://aadpors.github.io/biologie-in-ontwikkeling/ai-exam-bundles/review.html) in de browser waarin de review wordt uitgevoerd. Lokale keuzes blijven bij gebruik van dezelfde browser en hetzelfde domein bewaard.
 2. Open iedere kandidaat en vergelijk de volledige oorspronkelijke opgave, alle relevante contextbeelden in volgorde, het officiële correctievoorschrift, eventuele aanvulling en beide curriculumkoppelingen.
 3. Vink de vijf controles alleen aan als ze inhoudelijk zijn uitgevoerd. Vul naam/initialen, datum en een concrete notitie in. Kies daarna `Bronbundel goedkeuren` of `Controle nodig`. Een controlepunt blijft open en kan later opnieuw worden beoordeeld.
-4. Exporteer het reviewbestand. Onbesliste kandidaten worden niet als goedgekeurd geëxporteerd; correctieverzoeken leveren geen approval-record op.
+4. Exporteer het reviewbestand. Onbesliste kandidaten worden niet als goedgekeurd geëxporteerd; controlepunten leveren geen approval-record op.
 5. Lever het gedownloade JSON-bestand aan de projectbeheerder aan. Het bestand kan hier in de projectchat worden toegevoegd. Het importscript valideert de export opnieuw voordat uitsluitend expliciete menselijke goedkeuringen lokaal in het reviewregister worden verwerkt.
 6. De beheerder controleert de diff en maakt een afzonderlijke PR voor de reviewrecords. Pas na merge bouwt en publiceert de normale workflow de fingerprint-gebonden AI-bronbundels opnieuw.
 
