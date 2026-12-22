@@ -1001,3 +1001,44 @@ Aanvullend op de reviewpagina is een gecontroleerde lokale importstap toegevoegd
 De importeur vervangt geen menselijke inhoudelijke controle. De docent bepaalt de reviewbeslissing; het script valideert alleen dat de geëxporteerde beslissing bij de actuele, complete bronbundel hoort. Een goedkeuring vereist een korte inhoudelijke auditnotitie.
 
 **Actuele status:** reviewpagina, importscript, statische tests, importtests en Chromium-test zijn toegevoegd aan PR #132. De volledige CI-controle wordt opnieuw uitgevoerd op de meest recente commit. Geen kandidaatbronbundel is namens de docent goedgekeurd.
+
+
+
+
+## Definitieve status AI-bronreview werkbank — 22 december 2026
+
+Dit statusblok is leidend boven de eerdere vermeldingen dat de review-PR nog openstaat of dat de werkbank nog niet is gepubliceerd.
+
+### Publicatie en controles
+- PR [#135 — Veilige review- en importstap voor AI-examenbronnen](https://github.com/aadpors/biologie-in-ontwikkeling/pull/135) is op 22 december 2026 samengevoegd naar `main`.
+- Mergecommit: `972f8c7245cd39bdf6a099bf100c4f91b9eeef04`.
+- GitHub Pages-build en deployment: [run 51108422557](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51108422557) — geslaagd.
+- Volledige websitevalidatie: [run 51106639903](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51106639903) — geslaagd. Daarin zijn ook de nieuwe AI-bronreviewbrowser en de volledige oefenmodulebrowser geslaagd.
+- Publicatie-/datasetvalidatie: [run 51106639887](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51106639887) — geslaagd.
+- AI-reviewbrowser: `PASS`; acht kandidaten geladen; bronafbeeldingen hash-gecontroleerd; één lokale goedkeuring en één lokaal correctieverzoek gesimuleerd; de correctieblokkade bleef na verversen actief; export bevatte alleen de expliciet goedgekeurde kandidaat; nul niet-leesverzoeken en nul browserfouten.
+- De browsergoedkeuring en het correctieverzoek waren uitsluitend CI-testdata in een geïsoleerde browsersessie. Er is geen enkel reviewrecord naar `main` of een server geschreven.
+
+### Live reviewpagina
+- Publieke reviewpagina: [BioScope AI-bronreview](https://aadpors.github.io/biologie-in-ontwikkeling/ai-exam-bundles/review.html).
+- README met gebruiksinstructies: [ai-exam-bundles/README.md](https://github.com/aadpors/biologie-in-ontwikkeling/blob/main/ai-exam-bundles/README.md).
+- De pagina is alleen-lezen richting servers. De beslissingen blijven in de lokale browseropslag; export levert een JSON-bestand op. Er worden geen leerlinggegevens, tokens of prompts verstuurd.
+- De pagina toont de oorspronkelijke opgaven-PDF, het correctievoorschrift en waar aanwezig de aanvulling, naast alle hash-gecontroleerde context-, vraag- en CV-beelden en beide curriculumkoppelingen.
+- De naam/initialen in de reviewpagina zijn zelf opgegeven en worden niet via een account geauthenticeerd. De beheerder moet vóór import buiten de pagina verifiëren dat de export werkelijk van de aangewezen BioScope-docent/reviewer afkomstig is.
+
+### Gecontroleerde lokale import
+- Script: `scripts/apply-ai-source-review.mjs`.
+- Uitvoeren vanuit de repository-root na een echte menselijke review: `node scripts/apply-ai-source-review.mjs <review-export.json>`.
+- Het script controleert de exacte datasetversie, broncommit, vraag-ID's, pending-status, source fingerprint, bundel-SHA-256 en -inhoud, reviewer, geldige datum, vijf booleaanse checklistwaarden, verplichte auditnotitie en de exacte aansluiting tussen reviewbeslissing en approval-patch.
+- Correctieverzoeken worden nooit als goedkeuring verwerkt. Verouderde of aangepaste exports, dubbele beslissingen, onvolledige checks en overschrijven van bestaande goedkeuringen worden geweigerd.
+- Bij succes wordt alleen `ai-exam-bundles/reviewed-question-ids.json` atomair lokaal bijgewerkt. De importeur doet geen commit, push, modelaanroep, Worker-deployment of Supabase-wijziging.
+- Na controle van de lokale diff maakt de beheerder een afzonderlijke PR voor uitsluitend de door de docent goedgekeurde reviewrecords. De normale publicatieworkflow bouwt daarna de fingerprint-gebonden bronbundels opnieuw.
+
+### AI blijft bewust uitgeschakeld
+- De actuele manifeststatus blijft: 1.189 compleet, 0 incompleet, 0 goedgekeurd, 1.189 pending.
+- De acht representatieve kandidaten in `reviewed-question-ids.json` hebben nog steeds `reviewedBy: null` en `reviewedAt: null`.
+- `assets/bioscope-ai-coach-config.js` houdt `enabled: false` en een leeg endpoint.
+- De productie-Worker is niet gedeployed; `AI_ENABLED` blijft `false`.
+- De AI-Supabase-migratie `20261221110000_bioscope_ai_assistance.sql` is niet op productie toegepast.
+- Er zijn geen echte modelantwoorden verzameld. De benchmarkstatus blijft `not_run_real_model_output`.
+
+**Volgende verplichte stap:** de BioScope-docent controleert zelfstandig de acht kandidaatbundels in de reviewpagina en exporteert de eigen beslissingen. Pas na verificatie van de revieweridentiteit en gecontroleerde import/publicatie van goedgekeurde records mag de evaluatie-Worker de twintig modeluitvoeren genereren. De twee onafhankelijke beoordelaars moeten vervolgens ieder alle uitvoer beoordelen. De leerling-AI blijft uit totdat alle vrijgavevoorwaarden en de afzonderlijke go-beslissing zijn afgerond.
