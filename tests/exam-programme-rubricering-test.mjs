@@ -95,22 +95,25 @@ for (const item of rubric.questions) {
 
 
 const reviewedMultiMappingRecords = [
-  { id: "vwo-2021-t1-q03", current: 2, from2029: 2 },
-  { id: "vwo-2021-t1-q20", current: 2, from2029: 1 }
+  { label: "vwo-2021-t1-q03", level: "vwo", year: 2021, period: 1, number: 3, current: 2, from2029: 2 },
+  { label: "vwo-2021-t1-q20", level: "vwo", year: 2021, period: 1, number: 20, current: 2, from2029: 1 }
 ];
 for (const expected of reviewedMultiMappingRecords) {
   const item = rubric.questions.find(question =>
-    question.exam_key + "-" + question.question_number === expected.id
+    question.level === expected.level &&
+    Number(question.year) === expected.year &&
+    Number(question.period) === expected.period &&
+    Number(question.question_number) === expected.number
   );
-  assert.ok(item, expected.id + ": aanvullende rubricering ontbreekt");
+  assert.ok(item, expected.label + ": aanvullende rubricering ontbreekt");
   const currentMappings = Array.isArray(item.current.mappings)
     ? item.current.mappings
     : [item.current, ...(item.current.additional_mappings || [])];
   const futureMappings = Array.isArray(item.from2029.mappings)
     ? item.from2029.mappings
     : [item.from2029, ...(item.from2029.additional_mappings || [])];
-  assert.equal(currentMappings.length, expected.current, expected.id + ": CvTE-aanvullende koppeling ontbreekt");
-  assert.equal(futureMappings.length, expected.from2029, expected.id + ": SLO-aanvullende koppeling ontbreekt");
+  assert.equal(currentMappings.length, expected.current, expected.label + ": CvTE-aanvullende koppeling ontbreekt");
+  assert.equal(futureMappings.length, expected.from2029, expected.label + ": SLO-aanvullende koppeling ontbreekt");
 }
 
 for (const listedExam of rubric.exams) {
