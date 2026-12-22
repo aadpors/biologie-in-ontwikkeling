@@ -121,18 +121,54 @@ const unauthenticatedRpc = await request("/rest/v1/rpc/get_public_teacher_practi
 assert(!unauthenticatedRpc.response.ok,
   "Share-code RPC unexpectedly allowed a request without an Auth session.");
 
-const postPublishEdit = await request("/rest/v1/rpc/update_teacher_practice_set", {
+const updatedPublished = await expectOk("/rest/v1/rpc/update_teacher_practice_set", {
   token: login.access_token,
   method: "POST",
   body: {
     p_practice_set_id: createdSet.id,
-    p_title: "Ongewenste wijziging",
-    p_instructions: "",
-    p_settings: {},
-    p_items: [{ question_id: "changed", question: {}, feedback: {} }]
+    p_title: "Supabase integratietest bijgewerkt",
+    p_instructions: "Nieuwe instructie",
+    p_settings: { shuffle: true },
+    p_items: [{ question_id: "smoke-q2", question: { number: 2 }, feedback: { answerText: "Nieuw antwoordmodel" } }]
   }
-});
-assert(!postPublishEdit.response.ok,
-  "Published practice set was unexpectedly editable.");
+}, "Update published practice set");
+assert(updatedPublished.status === "published",
+  "Update RPC must preserve the published status.");
 
-console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published share-code access, direct-table RLS, private-schema exposure and published-set immutability.");
+const anonymous = await expectOk("/auth/v1/signup", {
+  method: "POST",
+  body: { data: {} }
+}, "Anonymous Auth sign-in");
+assert(anonymous.access_token && anonymous.user?.is_anonymous === true,
+  "Auth did not create an anonymous user session.");
+
+const studentSet = await expectOk("/rest/v1/rpc/get_public_teacher_practice_set", {
+  token: anonymous.access_token,
+  method: "POST",
+  body: { p_access_code: published.access_code }
+}, "Student share-code RPC");
+assert(studentSet.title === "Supabase integratietest bijgewerkt" && studentSet.instructions === "Nieuwe instructie" && studentSet.items?.length === 1,
+  "The existing student share code did not return the updated published set.");
+assert(studentSet.items[0].question_id === "smoke-q2",
+  "Updated published question snapshot was not returned to the student.");
+
+const directRead = await expectOk("/rest/v1/teacher_practice_sets?select=id", {
+  token: anonymous.access_token
+}, "Student direct table read");
+assert(Array.isArray(directRead) && directRead.length === 0,
+  "Student could read teacher-owned table rows directly.");
+
+const privateSchema = await request("/rest/v1/", {
+  headers: { "Accept-Profile": "bioscope_private" }
+});
+assert(privateSchema.response.status === 406,
+  "bioscope_private is exposed through PostgREST (expected HTTP 406).");
+
+const unauthenticatedRpc = await request("/rest/v1/rpc/get_public_teacher_practice_set", {
+  method: "POST",
+  body: { p_access_code: published.access_code }
+});
+assert(!unauthenticatedRpc.response.ok,
+  "Share-code RPC unexpectedly allowed a request without an Auth session.");
+
+console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published-set editing with stable share code, direct-table RLS and private-schema exposure.");
