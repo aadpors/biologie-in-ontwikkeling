@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 15 december 2026 — docentnavigatie en validatie bijgewerkt
+Laatst bijgewerkt: 22 december 2026 — contextleesvenster functioneel heringericht
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -119,3 +119,16 @@ Na de migratie rapporteert de Advisor waarschuwingen voor (1) RLS-policies op `a
 - De losse informatiekaart onder de tabs en de afzonderlijke link in de bovenste hoofdnavigatie zijn verwijderd.
 - Regressiecontrole toegevoegd aan `scripts/validate-site.mjs`; PR-CI `49626102042` volledig geslaagd.
 - GitHub Pages-build/deployment `49626573535` en main-branch websitevalidatie `49626577373` zijn geslaagd. Geen Supabase- of databasewijzigingen.
+
+## Contextleesvenster functioneel heringericht — 22 december 2026
+
+Werkbranch: `fix/context-reader-functional-layout-20261222`, gebaseerd op `feature/ai-exam-coach-20261221`.
+
+- De docentbouwer gebruikt op brede schermen drie kolommen: vraagbank, smallere setbediening en een afzonderlijk contextleesvenster. De leeskolom heeft bewust meer breedte dan de selectie-/setbedieningskolom.
+- Op middelgrote schermen verhuist het leesvenster naar een eigen rij over de volledige breedte. Op mobiel worden de onderdelen onder elkaar gezet.
+- Na `Lees context` toont het leesvenster alleen de bronafbeeldingen: eerst de contextfragmenten op fragmentvolgorde, daarna de vraagafbeeldingen op vraagnummervolgorde. Er staan geen beschrijvingen of labels tussen de afbeeldingen.
+- De afbeeldingen staan met 7 px tussenruimte direct onder elkaar. Een afbeelding blijft aanklikbaar om deze op volledige grootte in een nieuw tabblad te openen.
+- De wijziging beperkt zich tot de weergave in `toetsen.html` en de bijbehorende browser-/statische regressietests. Selectie, filters, concept opslaan/bewerken, publiceren, leerlingweergave, examendata en Supabase-schema's zijn niet aangepast.
+- De browserproef controleert onder meer de volgorde en volledigheid van alle context- en vraagafbeeldingen, het ontbreken van tekst tussen afbeeldingen, de tussenruimte en de verhouding tussen de breedte van het leesvenster en de setbediening.
+
+**Status:** implementatie en tests staan op de genoemde werkbranch. De regressietests moeten nog door CI worden uitgevoerd; deze wijziging is nog niet samengevoegd naar de AI-werkbranch of `main` en is niet afzonderlijk gepubliceerd.
