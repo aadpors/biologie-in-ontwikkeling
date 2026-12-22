@@ -185,8 +185,12 @@ async function installMock(page) {
     await teacher.locator("#set-title").click();
     assert.equal(await dropdowns.first().evaluate(details => details.open), false, "Filterdropdown moet sluiten bij klik buiten het menu");
     assert.equal(await teacher.locator("#shuffle").isChecked(), false, "Willekeurige vraagvolgorde moet standaard uit staan");
-    assert.equal(await teacher.locator(".set-meta").count(), 1, "Naam en instructie moeten samen in het bovenste kader staan");
-    assert.ok(await teacher.locator(".set-meta").evaluate(el => el.compareDocumentPosition(document.querySelector(".multi-filter")) & Node.DOCUMENT_POSITION_FOLLOWING), "Naam/instructiekader moet boven de filters staan");
+    assert.equal(await teacher.locator(".set-meta").count(), 1, "Naam, instructie en Oefenset-bediening moeten één bovenste kader vormen");
+    assert.equal(await teacher.locator(".set-meta .set-builder").count(), 1, "Oefenset-bediening moet binnen het kader Nieuwe oefenset staan");
+    assert.ok(await teacher.locator(".set-meta").evaluate(el => el.compareDocumentPosition(document.querySelector(".multi-filter")) & Node.DOCUMENT_POSITION_FOLLOWING), "Gecombineerd oefensetkader moet boven de filters staan");
+    assert.equal(await teacher.locator("#source-count").evaluate(el => el.closest(".panel") === document.querySelector("#filter-level").closest(".panel")), true, "Totaal aantal vragen, contexten en examens moet onder de filters staan");
+    assert.equal(await teacher.locator(".layout > section:first-child #visible-count").count(), 1, "Aantal zichtbare vragen moet in de linkerkolom bij de vraagbank staan");
+    assert.ok(await teacher.locator("#visible-count").evaluate(el => el.previousElementSibling?.textContent.includes("Vragen zijn per examencontext gegroepeerd.") && el.nextElementSibling?.classList.contains("question-selection-actions")), "Zichtbare-vragenteller moet direct bij de uitleg staan, boven de selectieknoppen");
     assert.equal(await teacher.locator(".set-builder-heading #clear-selection").count(), 1, "Wis selectie moet onder de geselecteerde-vragenteller staan");
     assert.equal(await teacher.locator(".question-selection-actions button").nth(0).innerText(), "Selecteer alles");
     assert.equal(await teacher.locator(".question-selection-actions button").nth(1).innerText(), "Deselecteer alles");
@@ -258,6 +262,7 @@ async function installMock(page) {
         questionBank: questionBank.getBoundingClientRect().width,
         layout: layout.getBoundingClientRect().width,
         builder: builder.getBoundingClientRect().width,
+        meta: document.querySelector(".set-meta").getBoundingClientRect().width,
         builderBottom: builder.getBoundingClientRect().bottom,
         layoutTop: layout.getBoundingClientRect().top,
         columns: document.querySelectorAll(".layout > *").length,
@@ -266,20 +271,20 @@ async function installMock(page) {
     });
     assert.equal(widths.columns, 2, "Onder de Oefenset-balk moeten alleen vraagbank en contextleesvenster naast elkaar staan");
     assert.equal(widths.builderColumns, 3, "De Oefenset-balk moet teller, shuffle en verticale actieknoppen in drie kolommen verdelen");
-    assert.ok(Math.abs(widths.builder - widths.layout) < 1, "De Oefenset-balk moet even breed zijn als de volledige inhoudsrij");
+    assert.ok(Math.abs(widths.meta - widths.layout) < 1, "Het gecombineerde oefensetkader moet even breed zijn als de volledige inhoudsrij");
     assert.ok(widths.builderBottom < widths.layoutTop, "De Oefenset-balk moet boven de vraagbank en het leesvenster staan");
     assert.ok(widths.reader > widths.questionBank * 1.4, "Het leesvenster moet de vrijgekomen middelste kolomruimte benutten");
     await teacher.setViewportSize({ width: 1024, height: 1000 });
     const tablet = await teacher.evaluate(() => ({
       reader: document.querySelector("#context-reader").getBoundingClientRect().width,
       questionBank: document.querySelector(".layout > section:first-child").getBoundingClientRect().width,
-      builder: document.querySelector(".set-builder").getBoundingClientRect().width,
+      meta: document.querySelector(".set-meta").getBoundingClientRect().width,
       layout: document.querySelector(".layout").getBoundingClientRect().width,
       viewport: innerWidth,
       document: document.documentElement.scrollWidth
     }));
     assert.ok(tablet.reader > tablet.questionBank, "Op middelgrote schermen moet het leesvenster breder blijven dan de vraagbank");
-    assert.ok(Math.abs(tablet.builder - tablet.layout) < 1, "Ook op middelgrote schermen moet Oefenset de volledige inhoudsbreedte gebruiken");
+    assert.ok(Math.abs(tablet.meta - tablet.layout) < 1, "Ook op middelgrote schermen moet het gecombineerde kader de volledige inhoudsbreedte gebruiken");
     assert.ok(tablet.document <= tablet.viewport, "Middelgrote docentlayout mag geen horizontale overflow hebben");
     await teacher.setViewportSize({ width: 390, height: 844 });
     const mobileTeacher = await teacher.evaluate(() => ({
