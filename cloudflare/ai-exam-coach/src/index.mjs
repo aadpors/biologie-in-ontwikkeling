@@ -323,6 +323,17 @@ function buildSourceDescription(bundle) {
   const classification = question.classification || {};
   const official = bundle.officialAssessment || {};
   const studyReferences = Array.isArray(question.studyReferences) ? question.studyReferences : [];
+  const closedAnswerScoreMap = Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap : [];
+  const closedAnswerItemCount = Number.isInteger(official.closedAnswerItemCount) && official.closedAnswerItemCount > 0
+    ? official.closedAnswerItemCount
+    : Array.isArray(official.closedAnswerCorrectOptions)
+      ? official.closedAnswerCorrectOptions.length
+      : closedAnswerScoreMap.length ? closedAnswerScoreMap.length - 1 : null;
+  const closedAnswerScoreDescription = closedAnswerScoreMap.length && Number.isInteger(closedAnswerItemCount)
+    ? closedAnswerScoreMap.map((points, correctCount) =>
+        correctCount + " van " + closedAnswerItemCount + " correct → " + points + (Number(points) === 1 ? " punt" : " punten")
+      ).join("; ")
+    : closedAnswerScoreMap.length ? closedAnswerScoreMap.join(", ") : "Niet van toepassing";
 
   return [
     "VASTGELEGDE EXAMENBRON",
@@ -359,7 +370,7 @@ function buildSourceDescription(bundle) {
     "Vraagopties: " + (Array.isArray(question.options) ? question.options.map(option => (option.letter || "") + " " + (option.text || "")).join(" | ") : "Niet beschikbaar"),
     "Gesloten antwoordvorm: " + (official.closedAnswerForm || "Niet van toepassing"),
     "Correcte gesloten antwoorden: " + (Array.isArray(official.closedAnswerCorrectOptions) ? official.closedAnswerCorrectOptions.join(" / ") : "Niet van toepassing"),
-    "Scoreverdeling gesloten antwoord: " + (Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap.join(", ") : "Niet van toepassing"),
+    "Scoreverdeling gesloten antwoord per aantal correct beantwoorde onderdelen: " + closedAnswerScoreDescription,
     "Exacte beeldvolgorde: " + (Array.isArray(bundle.images) ? bundle.images.map((image, index) => (index + 1) + ". " + image.kind + " — " + (image.alt || "")).join("; ") : "Niet beschikbaar"),
     context.standalone === true
       ? "Beeldvolgorde: de zelfstandige vraag bevat geen afzonderlijk contextbeeld; gebruik de volledige stemtekst van het vraagbeeld."
