@@ -1,7 +1,7 @@
 // Bump when publication/build logic changes can alter the public question dataset
 // without changing the source exam evidence. This forces the scheduled publisher
 // to rebuild and validate the checked-in exercise data after code-only fixes.
-const PUBLICATION_LOGIC_REVISION = 2;
+const PUBLICATION_LOGIC_REVISION = 3;
 
 const PUBLISHED_EVIDENCE_STEPS = [
   "opgaven_analyse",
