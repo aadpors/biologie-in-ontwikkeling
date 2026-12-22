@@ -131,6 +131,15 @@ async function installMock(page) {
     const currentDataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
     const expectedSourceCount = currentDataset.totals.questionCount + " vragen";
     await teacher.locator("#source-count").filter({ hasText: expectedSourceCount }).waitFor({ state: "visible" });
+    const expectedYears = [...new Set(currentDataset.questions.map(question => String(question.year)))].sort((a, b) => Number(a) - Number(b));
+    const yearOptions = await teacher.locator("#filter-year option").evaluateAll(options => options.slice(1).map(option => option.value));
+    assert.deepEqual(yearOptions, expectedYears, "Jaartalfilter moet alle examenjaren uit de actuele dataset bevatten");
+    for (const year of expectedYears) {
+      await teacher.locator("#filter-year").selectOption(year);
+      const matchingQuestions = currentDataset.questions.filter(question => String(question.year) === year).length;
+      assert.equal(await teacher.locator("#visible-count").innerText(), `${matchingQuestions} vragen zichtbaar`, `Het jaartalfilter moet alle vragen uit ${year} tonen`);
+    }
+    await teacher.locator("#filter-year").selectOption("");
     assert.equal(await teacher.locator("#login-panel").isVisible(), false, "Docentlogin moet verdwijnen na aanmelding");
     assert.ok(await teacher.locator("#filter-end option").count() > 1, "Eindtermfilter moet worden gevuld");
     const firstGroup = teacher.locator("#question-groups .group").first();

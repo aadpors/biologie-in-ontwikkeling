@@ -12,6 +12,8 @@ assert.ok(page.includes('Er wordt niets ingeleverd of becijferd'),'Leerling moet
 assert.ok(page.includes('Bekijk feedback')&&page.includes('answerText'),'Leerling moet feedback en antwoordmodel kunnen bekijken');
 assert.ok(page.includes('correctAnswerLetter'),'Meerkeuze-feedback moet het juiste antwoord kunnen tonen');
 assert.ok(page.includes('filter-end') && page.includes('c.end===end'),'Docent moet ook op eindterm kunnen filteren');
+assert.ok(page.includes('dataset.questions.map(q=>String(q.year))') && page.includes('sort((a,b)=>Number(a)-Number(b))') && page.includes('$("filter-year").append(o)'),'Jaartalfilter moet alle beschikbare examenjaren dynamisch uit de dataset vullen');
+assert.ok(!['<option>2021</option>','<option>2022</option>','<option>2023</option>','<option>2024</option>','<option>2025</option>','<option>2026</option>'].some(option=>page.includes(option)),'Examenjaren mogen niet hardcoded in de HTML staan');
 assert.ok(page.includes('class="panel set-builder"') && page.includes('class="layout"'),'Oefenset-bediening moet als afzonderlijke balk boven de vraagbank en het contextleesvenster staan');
 assert.ok(page.includes('grid-template-columns:minmax(0,1.22fr) minmax(0,1.97fr)'),'Desktop moet de vrijgekomen middelste kolomruimte aan het contextleesvenster toewijzen');
 assert.ok(page.includes('.set-builder-actions{display:flex') && page.includes('.set-builder{display:grid;'),'Oefenset-bediening moet horizontaal worden opgebouwd');
