@@ -187,6 +187,7 @@ async function installMock(page) {
     assert.equal(await teacher.locator("#shuffle").isChecked(), false, "Willekeurige vraagvolgorde moet standaard uit staan");
     assert.equal(await teacher.locator(".set-meta").count(), 1, "Naam, instructie en Oefenset-bediening moeten één bovenste kader vormen");
     assert.equal(await teacher.locator(".set-meta .set-builder").count(), 1, "Oefenset-bediening moet binnen het kader Nieuwe oefenset staan");
+    assert.equal(await teacher.locator(".set-builder-heading h2").count(), 0, "De dubbele subtitel Oefenset moet uit het bovenste kader verwijderd zijn");
     assert.ok(await teacher.locator(".set-meta").evaluate(el => el.compareDocumentPosition(document.querySelector(".multi-filter")) & Node.DOCUMENT_POSITION_FOLLOWING), "Gecombineerd oefensetkader moet boven de filters staan");
     assert.equal(await teacher.locator("#source-count").evaluate(el => el.closest(".panel") === document.querySelector("#filter-level").closest(".panel")), true, "Totaal aantal vragen, contexten en examens moet onder de filters staan");
     assert.equal(await teacher.locator(".layout > section:first-child #visible-count").count(), 1, "Aantal zichtbare vragen moet in de linkerkolom bij de vraagbank staan");

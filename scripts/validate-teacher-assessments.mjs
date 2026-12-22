@@ -18,6 +18,7 @@ assert.ok(page.includes('masterText.textContent=all?"Deselecteer alles":"Selecte
 assert.ok(page.includes('read:q=>q.year') && page.includes('Number(a)-Number(b)'),'Jaartalfilter moet alle beschikbare examenjaren dynamisch en chronologisch uit de dataset vullen');
 assert.ok(!['<option>2021</option>','<option>2022</option>','<option>2023</option>','<option>2024</option>','<option>2025</option>','<option>2026</option>'].some(option=>page.includes(option)),'Examenjaren mogen niet hardcoded in de HTML staan');
 assert.ok(page.includes('class="set-builder"') && page.includes('class="panel set-meta"') && page.indexOf('class="set-meta"')<page.indexOf('class="set-builder"') && page.indexOf('class="set-builder"')<page.indexOf('id="filter-level"') && page.includes('class="layout"'),'Oefenset-bediening moet onderdeel zijn van het bovenste Nieuwe oefenset-kader, boven de filters en de vraagbank');
+assert.ok(!page.includes('<h2>Oefenset</h2>'),'Het dubbele kopje Oefenset mag niet onder de scheidingslijn in het bovenste kader staan');
 assert.ok(page.includes('grid-template-columns:minmax(0,1.22fr) minmax(0,1.97fr)'),'Desktop moet de vrijgekomen middelste kolomruimte aan het contextleesvenster toewijzen');
 assert.ok(page.includes('.set-builder-actions{display:flex') && page.includes('.set-builder{display:grid;'),'Oefenset-bediening moet horizontaal worden opgebouwd');
 assert.ok(page.includes('className="reader-images"') && page.includes('gap:12px'),'Context- en vraagfragmenten moeten compact als afbeeldingen met iets ruimere tussenruimte worden gestapeld');
