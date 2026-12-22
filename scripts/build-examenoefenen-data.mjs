@@ -661,6 +661,7 @@ for (const exam of sourceExams) {
             endterm_code: mappingTerm.code,
             endterm: mappingTerm.label,
             concept_code: mapping.concept_code,
+            theme: mappingTerm.suggestedTheme || null,
             rationale: normalizeOfficialAnswerText(rationale)
           };
         });
@@ -773,6 +774,14 @@ for (const exam of sourceExams) {
     const contextGroupId = groupIdByQuestion.get(number);
     assert.ok(contextGroupId, examId + ": vraag " + number + " heeft geen contextgroep");
 
+    const currentMappings = programmeClassification?.current?.mappings || [];
+    const classificationThemes = [...new Set(currentMappings.map(mapping => mapping.theme).filter(Boolean))];
+    const classificationConcepts = [...new Set(currentMappings.map(mapping => mapping.concept_code).filter(Boolean))];
+    const classificationEnds = [...new Set(currentMappings.map(mapping => mapping.endterm).filter(Boolean))];
+    if (!classificationThemes.length && rubricItem?.theme) classificationThemes.push(rubricItem.theme);
+    if (!classificationConcepts.length && rubricItem?.concept) classificationConcepts.push(rubricItem.concept);
+    if (!classificationEnds.length && rubricItem?.end) classificationEnds.push(rubricItem.end);
+
     const question = {
       id: questionId,
       examKey,
@@ -814,6 +823,9 @@ for (const exam of sourceExams) {
         theme: rubricItem.theme || null,
         concept: rubricItem.concept || null,
         end: rubricItem.end || null,
+        themes: classificationThemes,
+        concepts: classificationConcepts,
+        ends: classificationEnds,
         source: classificationSource,
         ...(programmeClassification ? { programmes: programmeClassification } : {})
       } : {
@@ -821,6 +833,9 @@ for (const exam of sourceExams) {
         theme: null,
         concept: null,
         end: null,
+        themes: [],
+        concepts: [],
+        ends: [],
         source: null
       },
       classificationConflict: analysis.question_type !== answer.answer_kind,
