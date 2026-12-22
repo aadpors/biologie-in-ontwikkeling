@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:58 CET
+Laatst bijgewerkt: 22 december 2026
 
 ## Doel en uitgangspunten
 
@@ -47,7 +47,7 @@ Gespreksgeschiedenis wordt alleen in het geheugen van de geopende pagina bijgeho
 - Alleen complete, goedgekeurde bundels mogen naar de Worker. De Worker controleert manifest, bundelhash, afbeeldingshashes, toegestane GitHub-host/paden en bestandsgroottes opnieuw.
 - De Examenverwerker wordt voor dit proces niet aangepast.
 
-Er zijn acht kandidaat-bronbundels met fingerprints en voorlopige AI-observaties voorbereid. Er staan bewust nul definitieve bron-goedkeuringen geregistreerd. De BioScope-docent moet iedere bundel zelfstandig controleren en zelf `reviewedBy` en `reviewedAt` invullen. De modelbenchmark blijft geblokkeerd totdat die menselijke goedkeuringen zijn vastgelegd en de bundels zijn gepubliceerd.
+Er zijn acht kandidaat-bronbundels geselecteerd uit de 1.189 technisch complete bundels. De acht bronreviewrecords zijn op 22 december 2026 opnieuw gekoppeld aan de actuele fingerprints van datasetversie `2026-12-22-af572c7` (commit `8cbb696d1394c2d32260d6dff5dc8070a7ce0352`). De oude opmerkingen zijn expliciet als voorlopige aanwijzingen gemarkeerd; ze zijn geen controle van de huidige bronversie. Alle acht velden `reviewedBy` en `reviewedAt` blijven `null`, en alle acht bundels zijn `pending` en niet beschikbaar voor de Worker. De BioScope-docent moet de huidige opgave, alle contextbeelden, het officiële correctievoorschrift en eventuele aanvulling zelfstandig controleren.
 
 ### Cloudflare Worker en limieten
 
@@ -262,55 +262,64 @@ De tweede learner-browserrun op `8761f2449bb24cb5712df73711bb95f538164d31` faald
 ### Actuele branch en pull request
 
 - PR: [#115 — Voeg gecontroleerde AI-examencoach toe aan BioScope](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115).
-- Branch: `feature/ai-exam-coach-20261221`.
-- Laatst volledig gevalideerde product-/testcode-head: `27772c1904f5da37491440c9b0a5c5fb794039d6`.
-- Na de gevalideerde product-/testcode-head `27772c1904f5da37491440c9b0a5c5fb794039d6` zijn uitsluitend documentatie-/handoverupdates toegevoegd; productcode en tests zijn niet gewijzigd. De actuele commit-hash staat altijd bovenaan PR #115.
-- PR staat open als **draft**. Niet mergen zolang de bronreview en vrijgavegates niet zijn afgerond.
-- `main`, examendata en bestaande leerlinggegevens zijn niet aangepast. De volgende handoverupdate verandert alleen documentatie.
+- Branch: `feature/ai-exam-coach-20261221`, basis `main`.
+- PR #115 blijft open als **draft**. De laatste volledig geslaagde code-head vóór de fingerprintverversing is `0520c385770d34eb68fad421f5e620b70d9257a1`.
+- De laatste volledig geslaagde workflows op die head zijn:
+  - [Validate website — run 51074033111](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51074033111): alle jobs geslaagd, inclusief `validate`, `browser-practical`, `practice-browser`, homepage-, admin- en leerlingaccountbrowser, en lokale Supabase-validatie.
+  - [Publish reviewed exams — run 51074033098](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51074033098): datasetbouw, CV-snippets, AI-bronbundels en complete website-/browservalidatie geslaagd. Publicatie naar `main` is terecht overgeslagen omdat de run door een pull request is gestart.
+- De productiefeatureflag in `assets/bioscope-ai-coach-config.js` blijft `enabled: false`; de productie-Worker houdt `AI_ENABLED: false`.
+- Geen Cloudflare Worker is gedeployed en geen Supabase-migratie is op de bestaande database toegepast.
 
-### Volledige validatie op code-head 27772c1
+### Gevalideerde examendataset en rubricering
 
-GitHub Actions-run `50898336782` is uitgevoerd op de genoemde head. De volgende jobs zijn geslaagd:
+De geslaagde datasetbouw en `browser-practical`-run op head `0520c385` rapporteren:
 
-- `validate`: AI-bronbundels, modelrunner/reviewscorer, Worker- en limiettests, Wrangler dry-runs, website- en learner-integratiecontroles.
-- `learner-account-browser`: geslaagd. Dit omvat de leerlingaccountflow, accountwisseling, vertraagde AI-response en de aangepaste invoercontrole bij `Formuleren`.
-- `learner-supabase-local`: geslaagd.
-- `practice-browser`: geslaagd.
-- `homepage-browser`: geslaagd.
-- `admin-browser`: geslaagd.
+- 28 volledig gepubliceerde examens.
+- 1.189 vragen en 1.189 geselecteerde vraagafbeeldingen.
+- 176 contextgroepen met 596 contextfragmenten.
+- 1.187 vragen geclassificeerd; 2 vragen hebben een expliciete niet-directe match; 0 vragen zijn ongerubriceerd.
+- 1.189 programmarubriceringsrecords voor de 28 examens.
+- De Chromium-proef rapporteerde `PASS` en controleerde de 28 examens en 1.189 vragen.
 
-De enige mislukte job was `browser-practical`, bij de afzonderlijke dual-programme rubricering. De log bevat de exacte fout uit `tests/exam-programme-rubricering-test.mjs:104`: **21 rubriceringsrecords aangetroffen waar 25 volledig gepubliceerde examens worden verwacht** (`21 !== 25`). Daardoor zijn de daaropvolgende herbouw- en browserstappen in die job overgeslagen. Dit is een bestaande, niet-AI-gerelateerde brondata-/rubriceringsblokkade. De toetsnorm is niet afgezwakt en de controle is niet overgeslagen.
+De oudere 21/25-rubriceringsblokkade in de historische CI-notities is daarmee voor de actuele PR-head opgelost. De huidige toetsnorm is niet verlaagd; de programmarubricering is uitgebreid tot de volledige actuele broninventaris. De historische vermeldingen hieronder documenteren de eerdere mislukte runs en zijn geen actuele blokkade meer.
 
-### Publicatie- en reviewartefacten
+### AI-bronbundels en menselijke review
 
-GitHub Actions-run `50898336633` op dezelfde code-head is volledig geslaagd:
-- De kandidaatbundels zijn opgebouwd.
-- De bestaande oefenmodule is in Chromium getest.
-- De publicatiestap naar `main` is overgeslagen omdat de run door een pull request is gestart.
+- De builder heeft 1.189 complete kandidaatbundels opgebouwd; 0 zijn goedgekeurd en 1.189 blijven standaard pending.
+- De reviewlijst bevat precies acht geselecteerde kandidaten:
+  `havo-2021-t1-q01`, `vwo-2021-t1-q03`, `havo-2021-t1-q03`, `vwo-2021-t1-q01`, `havo-2021-t1-q04`, `vwo-2021-t1-q20`, `vwo-2021-t2-q30` en `vwo-2024-t1-q32`.
+- Bij een controle van de gegenereerde bundlemanifest bleek dat de acht opgeslagen fingerprints nog naar een eerdere datasetversie verwezen. Commit `8cbb696d1394c2d32260d6dff5dc8070a7ce0352` heeft de fingerprints bijgewerkt naar de exacte actuele bundels en de reviewnotities expliciet als voorlopig gemarkeerd.
+- De acht `reviewedBy`- en `reviewedAt`-velden zijn nog steeds `null`. Er is dus geen menselijke goedkeuring verleend en geen bundel is voor leerlingen beschikbaar.
+- De kandidaatbundelartifact bevat de 1.189 JSON-bundels. De reviewlijst selecteert slechts acht menselijke reviewkandidaten; de overige bundels zijn niet goedgekeurd. De losse reviewweergave die in deze werksessie is gemaakt toont alleen deze acht kandidaten.
 
-Beschikbare artefacten:
-- **AI-bronkandidaten:** `bioscope-ai-exam-bundle-review-candidates`, artifact ID `17480930978`, vervalt op 4 januari 2027 om 21:04:50 UTC.
-  [Open de publicatierun](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50898336633).
-- **Oefenmodulebrowserreview:** `bioscope-exam-publication-browser-review`, artifact ID `17478824677`, vervalt op 28 december 2026 om 21:06:23 UTC.
+### Artefacten en CI op de laatste code-head
 
-De bronreviewstatus is bewust nog **0 definitieve goedkeuringen van 8 kandidaten**. De BioScope-docent moet elke kandidaat zelfstandig beoordelen en pas daarna zelf `reviewedBy` en `reviewedAt` invullen. De kandidaten blijven `pending`; ze zijn niet voor leerlinggebruik beschikbaar.
+Beschikbare artefacten van de geslaagde run 51074033098:
+- AI-kandidaatbundels: artifact ID `17553553132`, verloopt 5 januari 2027 om 13:52:54 UTC.
+- Browserreview van de volledige oefenmodule: artifact ID `17554270615`, verloopt 29 december 2026 om 13:54:33 UTC.
+
+Na de fingerprintverversing is een nieuwe validatieronde gestart:
+- [Publish reviewed exams — run 51081209273](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51081209273).
+- [Validate website — run 51081209685](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51081209685).
+
+Deze nieuwe run moet volledig slagen voordat de fingerprintverversing als gevalideerd geldt.
 
 ### Wat resteert
 
-- De vier ontbrekende programmarubriceringsrecords moeten in een afzonderlijk traject worden onderzocht en hersteld. De fout wordt niet omzeild om de AI-PR groen te maken.
-- PR #115 blijft draft totdat de bronreview door de docent is afgerond en de publicatievoorwaarden zijn gecontroleerd.
-- De modelbenchmark is nog niet uitgevoerd met echte modelantwoorden. Er zijn geen Workers AI-modelaanroepen gedaan.
-- De Worker-streamlimiet van 16 kB en de test voor een oversized request zonder `Content-Length` zijn in de hoofdvalidatie geslaagd.
+- Laat de nieuwe CI-run op commit `8cbb696d` volledig afronden en controleer dat de huidige acht fingerprints overeenkomen met de nieuw opgebouwde manifestbundels.
+- De BioScope-docent voert daarna zelf de inhoudelijke bronreview van de acht kandidaten uit. Alleen de menselijke reviewer vult daarna `reviewedBy` en `reviewedAt` in.
+- De tien benchmarkgevallen moeten vervolgens tweemaal worden uitgevoerd (twintig echte modelantwoorden) op de aparte evaluatie-Worker. Dit vereist een lokaal geauthenticeerde Wrangler-sessie, de juiste Cloudflare-account en een afzonderlijke geheime runner-sleutel.
+- Twee onafhankelijke beoordelaars moeten iedere output beoordelen: minimaal 8/10 per beoordelaar per output, zonder enige hard failure.
+- Na de benchmark moet de evaluatie-Worker worden uitgeschakeld/verwijderd. Pas na een geteste niet-productie-Supabase-migratie, privacy-/rechtencontrole en afzonderlijke vrijgavebeslissing kan een beperkte leerlingpilot worden voorbereid.
+- PR #115 blijft draft; er wordt niet gemerged of gedeployed en er wordt geen betaalde Cloudflare-billing geactiveerd.
 
 ## Directe vervolgstappen
 
-1. Breng de vier ontbrekende records in de programmarubricering afzonderlijk in kaart en herstel deze in het Examenverwerker-/brondata-traject. Verlaag de 25/25-testnorm niet en sla de controle niet over.
-2. De BioScope-docent voert zelf de definitieve controle uit op alle acht AI-bronkandidaten: oorspronkelijke opgave, toepasselijke contextfragmenten en afbeeldingen, officieel correctievoorschrift en eventuele aanvulling. Pas daarna vult de docent zelf `reviewedBy` en `reviewedAt` in.
-3. Na die menselijke review: laat alleen de expliciet goedgekeurde bronbundels publiceren naar `main`. Controleer dat de leerlingfeatureflags uitgeschakeld blijven.
-4. Pas nadat de acht goedgekeurde bundels op `main` aantoonbaar beschikbaar zijn, kan de aparte evaluatie-Worker worden gedeployed. Dat vereist een lokaal geauthenticeerde Wrangler-sessie, de juiste Cloudflare-account en een afzonderlijke geheime runner-sleutel. Controleer expliciet dat het account Workers Free gebruikt; geen upgrade of betaalde billing.
-5. Voer de twintig synthetische modelaanroepen uit. Twee onafhankelijke beoordelaars moeten alle uitvoer beoordelen; minimaal 8/10 per beoordelaar per uitvoer en geen enkele hard failure.
-6. Schakel/verwijder de evaluatie-Worker na de benchmark. Pas na een volledig geslaagde benchmark, geteste Supabase-migratie en aparte vrijgavebeslissing kan een beperkte leerlingpilot worden voorbereid.
-7. Houd PR #115 draft tot de rubriceringsblokkade afzonderlijk is opgelost, de acht bronbundels door de docent zijn vrijgegeven en alle releasegates zijn gehaald.
+1. Controleer de eindstatus van runs `51081209273` en `51081209685` na de fingerprintverversing.
+2. De docent controleert uitsluitend de acht geselecteerde kandidaten met de actuele bronfingerprints: vraagbeeld tegen origineel, alle contextbeelden en hun volgorde, officieel CV, eventuele aanvulling en rubricering. Voorlopige AI-notities zijn geen goedkeuring.
+3. Na eigen controle vult de docent zelf `reviewedBy`, `reviewedAt` en beknopte reviewnotities in bij uitsluitend de goedgekeurde vragen. Laat de publicatieworkflow daarna alleen die fingerprints vrijgeven.
+4. Wanneer de acht goedgekeurde bundels op `main` aantoonbaar beschikbaar zijn, kan de geïsoleerde evaluatie-Worker worden uitgerold en de twintig modelaanroepen uitvoeren. Houd het Cloudflare-account op Workers Free.
+5. Pas na een geslaagde dubbele review van alle modelantwoorden en de aparte privacy-/rechten-/vrijgavecontrole kan een beperkte leerlingpilot worden besproken.
 
 ## Dingen die nadrukkelijk niet zijn gedaan
 
