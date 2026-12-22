@@ -196,3 +196,14 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Meerdere waarden binnen één filter worden met OF gecombineerd (bijvoorbeeld thema A of thema B). Verschillende filtergroepen worden onderling met EN gecombineerd.
 - Een lege selectie levert bewust geen resultaten op; met **Selecteer alles** kan de volledige set opties direct worden hersteld.
 - De browserregressietest controleert alle zes filters, het jaartal per afzonderlijke optie, meerdere thema's tegelijk, de alles-/niets-schakelaar en het passen van de dropdown binnen het mobiele scherm.
+
+
+## Herindeling oefensetbouwer en selectiebediening — 22 december 2026
+
+- De filter-dropdowns sluiten automatisch zodra buiten de geopende dropdown wordt geklikt; klikken binnen de dropdown houdt deze open.
+- De knop **Wis selectie** staat direct onder het aantal geselecteerde vragen in de Oefenset-balk.
+- In de linkerkolom staat onder de uitleg dat vragen per examencontext gegroepeerd zijn een rij met **Selecteer alles** en **Deselecteer alles**. Deze acties werken op de op dat moment gefilterde/zichtbare vragen; vragen buiten de actieve filters blijven ongemoeid.
+- **Concept opslaan** en **Oefenset delen** staan onder elkaar.
+- Willekeurige vraagvolgorde staat standaard uit. De bestaande keuze blijft bij opslaan en publiceren in de setinstellingen opgeslagen.
+- Naam van de oefenset en **Instructie of leerdoel** staan samen in één kader boven het filterkader.
+- Browserregressietest uitgebreid met dropdown sluiten bij buitenklik, default shuffle uit, volgorde en positie van de nieuwe kaders/knoppen en selecteren/deselecteren van de zichtbare vragen.
