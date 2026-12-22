@@ -650,6 +650,265 @@
       "source_pdf": "https://www.examenblad.nl/system/files/2021/ex2021/VW-1018-a-21-1-c.pdf",
       "source_page": 12,
       "evidence": "Officieel CvTE-correctievoorschrift, vwo-2021-t1-q35, gedrukte pagina 12: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten."
+    },
+    "vwo-2022-t1-q08": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/VW-1018-a-22-1-c.pdf",
+      "source_page": 7,
+      "evidence": "Officieel CvTE-correctievoorschrift, vwo-2022-t1-q08, gedrukte pagina 7: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "vwo-2022-t1-q13": {
+      "itemCount": 4,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/VW-1018-a-22-1-c.pdf",
+      "source_page": 8,
+      "evidence": "Officieel CvTE-correctievoorschrift, vwo-2022-t1-q13, gedrukte pagina 8: vier juiste antwoorden = 2 punten; drie = 1 punt; minder dan drie = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "vwo-2022-t1-q17": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/VW-1018-a-22-1-c.pdf",
+      "source_page": 9,
+      "evidence": "Officieel CvTE-correctievoorschrift, vwo-2022-t1-q17, gedrukte pagina 9: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "vwo-2022-t1-q21": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/VW-1018-a-22-1-c.pdf",
+      "source_page": 10,
+      "evidence": "Officieel CvTE-correctievoorschrift, vwo-2022-t1-q21, gedrukte pagina 10: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "vwo-2022-t1-q27": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/VW-1018-a-22-1-c.pdf",
+      "source_page": 11,
+      "evidence": "Officieel CvTE-correctievoorschrift, vwo-2022-t1-q27, gedrukte pagina 11: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t1-q27": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-1-c.pdf",
+      "source_page": 8,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t1-q27, gedrukte pagina 8: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t1-q43": {
+      "itemCount": 4,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-1-c.pdf",
+      "source_page": 11,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t1-q43, gedrukte pagina 11: vier juiste antwoorden = 2 punten; drie = 1 punt; minder dan drie = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t3-q08": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-c.pdf",
+      "source_page": 6,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t3-q08, gedrukte pagina 6: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t3-q14": {
+      "itemCount": 4,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-c.pdf",
+      "source_page": 7,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t3-q14, gedrukte pagina 7: vier juiste antwoorden = 2 punten; drie = 1 punt; minder dan drie = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t3-q23": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-c.pdf",
+      "source_page": 9,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t3-q23, gedrukte pagina 9: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t3-q25": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-c.pdf",
+      "source_page": 10,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t3-q25, gedrukte pagina 10: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t3-q31": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-c.pdf",
+      "source_page": 10,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t3-q31, gedrukte pagina 10: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t3-q33": {
+      "itemCount": 4,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-c.pdf",
+      "source_page": 11,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t3-q33, gedrukte pagina 11: vier juiste antwoorden = 2 punten; drie = 1 punt; minder dan drie = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t3-q40": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-c.pdf",
+      "source_page": 12,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t3-q40, gedrukte pagina 12: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "havo-2022-t3-q43": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-3-c.pdf",
+      "source_page": 12,
+      "evidence": "Officieel CvTE-correctievoorschrift, havo-2022-t3-q43, gedrukte pagina 12: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "vwo-2022-t2-q06": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/VW-1018-a-22-2-c.pdf",
+      "source_page": 5,
+      "evidence": "Officieel CvTE-correctievoorschrift, vwo-2022-t2-q06, gedrukte pagina 5: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
+    },
+    "vwo-2022-t2-q16": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_pdf": "https://www.examenblad.nl/system/files/2022/ex2022/VW-1018-a-22-2-c.pdf",
+      "source_page": 8,
+      "evidence": "Officieel CvTE-correctievoorschrift, vwo-2022-t2-q16, gedrukte pagina 8: drie juiste antwoorden = 2 punten; twee = 1 punt; minder dan twee = 0 punten.",
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true
     }
   }
 }

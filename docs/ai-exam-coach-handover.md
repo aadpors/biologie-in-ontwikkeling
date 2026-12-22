@@ -793,3 +793,18 @@ De laatste CI-run van 22 december bevestigt dat de dual-programme rubriceringste
 - De test voor gesloten vragen gebruikt voortaan de 122 vragen uit de eerdere 21-examenset als ondergrens; nieuw gepubliceerde historische examens mogen het aantal verhogen. Iedere gesloten vraag blijft individueel op antwoordsleutel en scoreverdeling gecontroleerd.
 
 **Vrijgavepoort.** De actuele runs \`51039644503\` (Validate website) en \`51039644585\` (Publish reviewed exams) faalden uitsluitend nadat de bronrubriceringstest was uitgevoerd; de datasetbouw stopte op de ontbrekende onderdeelconfiguratie. Na deze correctie moeten de volledige builder, CV-snippets, AI-bronbundelbouw, browserproeven en alle CI-jobs opnieuw slagen. Pas daarna kan de kandidaatbundelset worden beoordeeld. De PR blijft draft; er wordt niet naar \`main\` gepubliceerd, er wordt niets gedeployed en productie-AI blijft uitgeschakeld.
+
+
+### CV-scoreverdelingen 2022 voor de historische gepubliceerde examens — 22 december 2026
+
+De officiële CvTE-correctievoorschriften zijn per vraagbeeld gecontroleerd. Voor de 17 gesloten vragen zonder eerder opgenomen scoretabel zijn de ontbrekende scorekaarten nu vastgelegd in `scripts/closed-answer-score-overrides.json`, steeds met de officiële examenblad-PDF en gedrukte paginaverwijzing.
+
+Toegevoegd:
+- vwo 2022 tijdvak 1: vragen 8, 13, 17, 21 en 27.
+- havo 2022 tijdvak 1: vragen 27 en 43.
+- havo 2022 tijdvak 3: vragen 8, 14, 23, 25, 31, 33, 40 en 43.
+- vwo 2022 tijdvak 2: vragen 6 en 16.
+
+De drie-onderdelenvragen gebruiken uitsluitend de in het CV vermelde verdeling (3 correct = 2 punten, 2 = 1, minder dan 2 = 0). De vier-onderdelenvragen gebruiken de afzonderlijk gecontroleerde verdeling (4 correct = 2 punten, 3 = 1, minder dan 3 = 0). Daarmee ontstaan respectievelijk `[0,0,1,2]` en `[0,0,0,1,2]`; dit zijn overgenomen officiële scoretabellen en geen geschatte regels.
+
+Tijdens dezelfde CI-run werd een dubbele lokale `questionId`-declaratie zichtbaar. De tijdelijke variabele voor de scorecontrole wordt daarom `closedQuestionId`; de latere oefenvraag-ID blijft afzonderlijk en ongewijzigd. De browser-, admin-, homepage- en leerlingaccountjobs en de lokale Supabase-tests waren in de voorgaande run geslaagd. De publicatiebouwer en hoofdvalidatie moeten na deze herstelcommit opnieuw volledig slagen voordat de kandidaatbundels verder mogen.

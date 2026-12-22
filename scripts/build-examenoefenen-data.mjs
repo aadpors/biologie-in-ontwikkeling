@@ -530,10 +530,10 @@ for (const exam of sourceExams) {
       closedAnswerForm,
       override: interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)]
     });
-    const questionId = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
+    const closedQuestionId = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
     const closedAnswerItemCount = interactionType === "gesloten"
       ? resolveClosedAnswerItemCount({
-          questionId,
+          questionId: closedQuestionId,
           answerRange: analysis.closed_answer_number_range,
           reviewedOverride: closedAnswerItemCountOverrides[examKey]?.[number] ?? null
         })
@@ -543,7 +543,7 @@ for (const exam of sourceExams) {
       String(metadata.year).slice(-2) + "t" + metadata.period + "-open-" + Number(number);
     const closedAnswerGrading = interactionType === "gesloten"
       ? resolveClosedAnswerGrading({
-          questionId,
+          questionId: closedQuestionId,
           answerText,
           answerForm: closedAnswerForm,
           itemCount: closedAnswerItemCount,
