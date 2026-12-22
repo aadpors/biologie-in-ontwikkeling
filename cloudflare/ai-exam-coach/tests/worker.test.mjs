@@ -50,6 +50,29 @@ test("source description preserves direct and chunked PDF provenance without und
   assert.doesNotMatch(description,/undefined|null/);
 });
 
+test("source description identifies standalone questions and gives the actual source image order", () => {
+  const description=buildSourceDescription({
+    questionId:"havo-2022-t3-q08",
+    exam:{level:"havo",year:2022,period:3},
+    context:{
+      title:"Losse vraag 8",
+      standalone:true,
+      standaloneEvidence:"De volledige stemtekst staat in het vraagbeeld."
+    },
+    question:{number:8,interactionType:"gesloten",maxPoints:2,options:[]},
+    officialAssessment:{answerText:"1. juist\n2. onjuist\n3. juist"},
+    images:[
+      {kind:"question",alt:"Examenopgave 8"},
+      {kind:"official_answer_model",alt:"Officieel correctievoorschrift bij vraag 8"}
+    ],
+    sources:[]
+  });
+  assert.match(description,/expliciet als zelfstandig gemarkeerde vraag/i);
+  assert.match(description,/geen afzonderlijke contextafbeelding/i);
+  assert.match(description,/1\\. question — Examenopgave 8; 2\\. official_answer_model — Officieel correctievoorschrift bij vraag 8/);
+  assert.doesNotMatch(description,/De beelden bevatten achtereenvolgens context/);
+});
+
 test("health endpoint exposes only feature status and model identity", async () => {
   const response = await worker.fetch(request("/health", { method: "GET", token: null }), disabledEnv());
   assert.equal(response.status, 200);
