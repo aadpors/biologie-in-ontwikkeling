@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizeOfficialAnswerText } from "../scripts/exam-answer-text-utils.mjs";
 
-test("converts the recurring private-use dash glyph into a readable list marker", () => {
-  const source = "Voorbeelden:\n\uF02D  eerste punt\n\uF02D tweede punt\n• gewoon bolletje";
+test("converts the identified private-use list and mathematical glyphs", () => {
+  const source = "Opsomming: \\uF02D punt\\n2 \\uF0E0 60 = 120 \\uF0B4 uitkomst\\np \\uF02B 2pq; \\uF044c / \\uF044x\\n• rond bolletje";
   assert.equal(
     normalizeOfficialAnswerText(source),
-    "Voorbeelden:\n–  eerste punt\n– tweede punt\n• gewoon bolletje"
+    "Opsomming: – punt\\n2 × 60 = 120 → uitkomst\\np + 2pq; Δc / Δx\\n• rond bolletje"
   );
 });
 
