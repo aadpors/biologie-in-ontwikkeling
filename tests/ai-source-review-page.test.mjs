@@ -47,7 +47,7 @@ assert.match(script, /Lokaal: controle nodig/);
 assert.doesNotMatch(script, /correctionRequired/,
   "Een aandachtspunt mag de checklist niet permanent vergrendelen.");
 assert.match(script, /!decision\.notes\.trim\(\)/,
-  "Een correctieverzoek vereist een concrete menselijke notitie.");
+  "Een controlepunt vereist een concrete menselijke notitie.");
 assert.match(script, /localStorage\.setItem/);
 assert.match(script, /sourceFingerprint:\s*state\.manifest\?\.questions\?\.\[id\]\?\.sourceFingerprint/,
   "Lokale beslissingen moeten aan de exacte bronfingerprint worden gekoppeld.");
