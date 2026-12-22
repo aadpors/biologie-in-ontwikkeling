@@ -808,3 +808,25 @@ Toegevoegd:
 De drie-onderdelenvragen gebruiken uitsluitend de in het CV vermelde verdeling (3 correct = 2 punten, 2 = 1, minder dan 2 = 0). De vier-onderdelenvragen gebruiken de afzonderlijk gecontroleerde verdeling (4 correct = 2 punten, 3 = 1, minder dan 3 = 0). Daarmee ontstaan respectievelijk `[0,0,1,2]` en `[0,0,0,1,2]`; dit zijn overgenomen officiële scoretabellen en geen geschatte regels.
 
 Tijdens dezelfde CI-run werd een dubbele lokale `questionId`-declaratie zichtbaar. De tijdelijke variabele voor de scorecontrole wordt daarom `closedQuestionId`; de latere oefenvraag-ID blijft afzonderlijk en ongewijzigd. De browser-, admin-, homepage- en leerlingaccountjobs en de lokale Supabase-tests waren in de voorgaande run geslaagd. De publicatiebouwer en hoofdvalidatie moeten na deze herstelcommit opnieuw volledig slagen voordat de kandidaatbundels verder mogen.
+
+
+### Integrale controle van alle gesloten vragen in de volledige bronexport — 22 december 2026
+
+De eerdere losse inzage van de leerdataset was niet volledig: de bronexport bestaat uit acht GitHub-chunks. De publicatieworkflow assembleert deze delen eerst en controleert ieder deel en het samengestelde bestand met SHA-256. Diezelfde volledige dataset is nu als basis gebruikt voor de inventarisatie.
+
+Volledige broninventaris:
+- 28 examenrecords; alle 28 hebben een complete gepubliceerde status.
+- 152 gesloten vragen in de gepubliceerde set.
+- Na de eerdere 17 scorekaarten bleken nog 10 ontbrekende scoreverdelingen over te zijn.
+- De officiële CvTE-correctievoorschriften zijn per vraagbeeld en gedrukte paginanummer gecontroleerd. De tien scorekaarten zijn vastgelegd in `scripts/closed-answer-score-overrides.json`.
+
+Toegevoegd:
+- havo 2021 tijdvak 2: vragen 4, 13 en 14.
+- havo 2022 tijdvak 2: vragen 2, 7, 8, 16 en 30.
+- havo 2021 tijdvak 3: vragen 10 en 24.
+
+De vijfdelige vraag havo 2021 tijdvak 2 vraag 14 heeft een afwijkende officiële grens: vijf correct = 2 punten; drie of vier = 1 punt; minder dan drie = 0 punten (`[0,0,0,1,1,2]`). Havo 2021 tijdvak 3 vraag 24: vier correct = 2 punten; drie = 1 punt; twee of minder = 0 punten (`[0,0,0,1,2]`). De overige acht gebruiken drie onderdelen met de officiële verdeling 3/2/<2 correct = 2/1/0 punten.
+
+Alle nieuwe records bevatten een verwijzing naar het oorspronkelijke officiële CvTE-PDF-bestand, de gedrukte pagina en een beschrijving van de scoregrens. Er is geen generieke scoreverdeling afgeleid uit alleen het aantal onderdelen.
+
+De volgende CI-run moet bevestigen dat de datasetbouwer nu alle 152 gesloten vragen volledig kan voorzien van een gecontroleerde antwoordsleutel en scoremap. Daarna moeten de officiële CV-snippets, de AI-kandidaatbundels, de website-, browser- en Supabase-tests afzonderlijk slagen. Geen merge, deployment, leerlingproductie-AI of modelaanroepen.
