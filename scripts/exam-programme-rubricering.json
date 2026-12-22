@@ -27512,7 +27512,14 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag toetst de bouw en werking van het geleidingssysteem van het hart, in het bijzonder de AV-knoop en de timing van de kamersamentrekking. Dit is een functioneel onderdeel van de bloedsomloop."
+        "rationale": "De vraag toetst de bouw en werking van het geleidingssysteem van het hart, in het bijzonder de AV-knoop en de timing van de kamersamentrekking. Dit is een functioneel onderdeel van de bloedsomloop.",
+        "additional_mappings": [
+          {
+            "endterm_code": "O1",
+            "concept_code": "O1.1 Orgaan",
+            "rationale": "De vraag betrekt de bouw van het hart: het niet-geleidende tussenschot en de gespecialiseerde AV-knoop bepalen langs welke route prikkels de kamers bereiken. De orgaanstructuur verklaart zo de werking van de hartspier."
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -27521,7 +27528,13 @@
         "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
         "subdomain_code": "B4",
         "subdomain": "Cellen en meercellige organismen",
-        "rationale": "De vraag toetst de werking van de AV-knoop binnen de functionele bouw van het hart en de bloedsomloop. De koppeling is gericht op transport via het bloedvatenstelsel."
+        "rationale": "De vraag toetst de werking van de AV-knoop binnen de functionele bouw van het hart en de bloedsomloop. De koppeling is gericht op transport via het bloedvatenstelsel.",
+        "additional_mappings": [
+          {
+            "endterm_id": "ET25",
+            "rationale": "De kandidaat verklaart de functie vanuit de structuur: het niet-geleidende tussenschot voorkomt rechtstreekse prikkeloverdracht, terwijl de AV-knoop impulsen vertraagd doorgeeft. De relatie tussen structuur en functie is hier expliciet onderwerp van de redenering."
+          }
+        ]
       },
       "reviewed": true,
       "review_status": "ai_reviewed",
