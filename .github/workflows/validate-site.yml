@@ -16,6 +16,8 @@ on:
       - 'examenoefenen.html'
       - 'scripts/render-published-cv-snippets.py'
       - 'scripts/build-ai-exam-bundles.mjs'
+      - 'scripts/reassemble-examenverwerker-source.mjs'
+      - 'tests/examenverwerker-chunks.test.mjs'
       - 'scripts/run-ai-model-evaluation.mjs'
       - 'ai-exam-bundles/**'
       - 'cloudflare/ai-exam-coach/**'
@@ -109,6 +111,8 @@ jobs:
               - 'examenoefenen.html'
               - 'scripts/render-published-cv-snippets.py'
               - 'scripts/build-ai-exam-bundles.mjs'
+              - 'scripts/reassemble-examenverwerker-source.mjs'
+              - 'tests/examenverwerker-chunks.test.mjs'
               - 'ai-exam-bundles/**'
               - 'tests/ai-exam-bundles.test.mjs'
               - 'cloudflare/ai-exam-coach/**'
@@ -221,7 +225,9 @@ jobs:
           node --check scripts/exam-publish-content.mjs
           node --check scripts/exam-correct-answer-utils.mjs
           node --check scripts/exam-closed-answer-utils.mjs
+          node --check scripts/reassemble-examenverwerker-source.mjs
           node --check tests/exam-programme-rubricering-test.mjs
+          node --test tests/examenverwerker-chunks.test.mjs
       - name: Test multi-answer parsing and historical rubric coverage
         run: node --test tests/exam-correct-answer-utils.test.mjs tests/exam-closed-answer-utils.test.mjs tests/historical-vwo21t2-rubric.test.mjs
       - name: Test canonical publication content projection
@@ -356,6 +362,8 @@ jobs:
         with:
           ref: bouw/examenverwerker-0.19-voorzichtig
           path: examenverwerker-source
+      - name: Restore and verify split Examenverwerker source snapshots
+        run: node scripts/reassemble-examenverwerker-source.mjs examenverwerker-source/examenverwerker/0.19/synced-data
       - name: Validate dual-programme rubrics and source evidence
         run: node tests/exam-programme-rubricering-test.mjs examenverwerker-source/examenverwerker/0.19/synced-data
       - name: Build exam practice data from currently published local exams
