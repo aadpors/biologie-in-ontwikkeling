@@ -181,3 +181,9 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Zodra alle zichtbare vragen in de groep geselecteerd zijn, verandert de knop in **Deselecteer context**. Eén klik verwijdert dan de selectie van alle vragen uit die groep.
 - De knoptekst wordt ook direct bijgewerkt wanneer de docent vragen afzonderlijk aanvinkt of uitvinkt. Een gedeeltelijke selectie blijft herkenbaar als gedeeltelijk.
 - De browserregressietest controleert gedeeltelijk selecteren, de volledige context in één keer selecteren en deselecteren, en het omschakelen nadat alle vragen afzonderlijk zijn geselecteerd.
+
+## Jaartalfilter docentbouwer — 22 december 2026
+
+- De opties van het filter **Examenjaar** worden bij het laden opgebouwd uit de unieke jaartallen in `dataset.questions`; de HTML bevat geen vaste lijst meer.
+- Alle jaren uit de actuele examendataset zijn daardoor beschikbaar (momenteel 2021–2026). Nieuwe examenjaren verschijnen automatisch zodra ze aan de dataset zijn toegevoegd.
+- De oefensetbrowserregressietest vergelijkt de filteropties met alle unieke jaren uit de actuele dataset en controleert per jaar het aantal getoonde vragen.
