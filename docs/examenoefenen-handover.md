@@ -445,3 +445,14 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 
 
 - Op de CI-regressietest bleek dat de expliciete docentoverride de machine-detectie moet overstemmen. De resolver volgt nu de vastgelegde prioriteit: handmatig gecontroleerde hoeveelheid eerst; anders een herkend PDF-/OCR-bereik; anders volledige officiële CV-antwoordeindregels. Een afwijkend ouder, expliciet gecontroleerd `answerRange` blijft wel een fout. Het onbewezen standaardbereik `1-1` blijft uitgesloten. Publicatierevisie opgehoogd naar `2026-12-22.closed-answer-item-count-evidence-v4`.
+
+
+### 22 december 2026 — 1.0.0 samengevoegd naar main
+
+- PR #137 is succesvol samengevoegd op commit `f5f5d67967806fb01542b00ed018c0c12f53ffb2`. `main` rapporteert nu Examenverwerker `1.0.0`.
+- De functionele basis is 0.21.30; de kernmodules voor analyse, fragmenten, contexten, correctievoorschriften, opslag en synchronisatie zijn byte-identiek aan de 0.21.30-releasebranch. Alleen versie-/release-informatie, Windows-start-/updaterbootstrap, tests en noodzakelijke integratiecompatibiliteit verschillen.
+- Alle PR-validaties zijn geslaagd: Examenverwerker Python/JS/VWO-diagnose, Windows-start- en portable build, websitevalidator, homepage, beheer, leerlingaccounts, examenoefenmodule, AI-reviewbrowser en full practice browser.
+- Portable artifact op de geteste geïntegreerde commit: `examenverwerker-1.0.0-portable`, ID `17569374085`, 453.406 bytes, SHA-256 `e25a76b76e16a153253e766ddea88aeb06b9fb10762a0389b826e5a668794b1b`. De main-build wordt apart gecontroleerd.
+- De code-updater staat op standaardbranch `main`. De examendata blijft naar de afzonderlijke branch `bouw/examenverwerker-0.19-voorzichtig` synchroniseren; die branch is niet gewijzigd door de merge.
+- Afbakening AI-bronbundels: de inhoudelijke bronbundels/reviewlijsten worden door de gebruiker in een aparte chat beheerd en zijn in deze release niet handmatig aangepast. De bestaande workflow `.github/workflows/publish-examenoefenen.yml` bouwt bij een gewijzigde publicatiefingerprint ook AI-bundelreviewkandidaten en kan `ai-exam-bundles/` samen met dataset en snippets naar `main` publiceren. Main-workflowrun `51139236845` is gestart na de merge; controleer de uiteindelijke file changes/artifacts voordat een conclusie over bundelwijzigingen wordt getrokken.
+- Nog te controleren: voltooiing van de main-workflows, het definitieve main-portable artifact en de downloadresolutie op de beheerpagina. Er is nog geen afzonderlijke GitHub Release/tag gepubliceerd.

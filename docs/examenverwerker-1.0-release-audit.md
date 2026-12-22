@@ -127,3 +127,16 @@ These branches correspond mostly to merged PRs (#53, #55, #59, #68, #75, #79, #8
 - De eenmalige cleanup-workflow is na succesvolle uitvoering verwijderd uit de actieve auditbranch. Het workflowbestand en de volledige uitvoering blijven via de Git-geschiedenis en run [#50842370520](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50842370520) controleerbaar.
 
 **Wat nog niet is gebeurd:** de geïntegreerde branch is nog niet door de volledige 1.0-CI, Windows-/browser-/sitevalidatie en sync-/hersteltests gekomen; er is nog geen PR naar `main` gemerged en geen publieke 1.0.0-release gepubliceerd. De actieve 0.21.30-branch en `main` blijven ongewijzigd.
+
+
+## Eindstatus 22 december 2026 — Examenverwerker 1.0.0 geïntegreerd
+
+- PR [#137](https://github.com/aadpors/biologie-in-ontwikkeling/pull/137) is op 22 december 2026 met squash-merge samengevoegd naar `main`.
+- Mergecommit: `f5f5d67967806fb01542b00ed018c0c12f53ffb2`. De applicatie rapporteert op `main` nu `__version__ = "1.0.0"`.
+- De Examenverwerker-kernmodules zijn functioneel overgenomen uit de gevalideerde 0.21.30-codebasis. PDF-analyse, fragmentselectie, vraagtypeherkenning, correctievoorschriften, contexten, lokale opslag en gegevenssynchronisatie zijn inhoudelijk gelijk; versie-, bootstrap-/updater- en test-/integratiebestanden zijn aangepast.
+- De code-updater gebruikt standaard `main`; examendata blijft gescheiden en synchroniseert uitsluitend naar `bouw/examenverwerker-0.19-voorzichtig`.
+- Op dezelfde PR-head zijn alle Examenverwerker-, Windows-, website-, homepage-, beheer-, leerlingaccount-, examenoefenmodule- en AI-reviewbrowsercontroles geslaagd. De publicatiepreview bouwde alle 28 gepubliceerde examens opnieuw en doorliep de volledige vraag-/contextbrowserproef. De PR-publicatiestap zelf is terecht niet naar `main` geschreven.
+- De push-build op de geïntegreerde branch is geslaagd: Windows-smoketest, schone portable packagecontrole en artifact-upload. Artifact `examenverwerker-1.0.0-portable`, ID `17569374085`, 453.406 bytes, SHA-256 `e25a76b76e16a153253e766ddea88aeb06b9fb10762a0389b826e5a668794b1b`.
+- Na de merge zijn de normale `main`-workflows gestart. De publicatieworkflow bouwt bij gewijzigde publicatiefingerprint ook AI-examenbronbundelreviewkandidaten en kan `ai-exam-bundles/` samen met dataset en snippets naar `main` publiceren. De bundelbestanden en reviewlijsten zijn in deze Examenverwerker-PR niet handmatig aangepast. Main-run `51139236845` is nog in uitvoering; controleer de uiteindelijke file changes/artifacts voordat wordt geconcludeerd dat de AI-bronbundelinhoud ongewijzigd is.
+- De vaste gegevenssynchronisatiebranch `bouw/examenverwerker-0.19-voorzichtig` is niet gewijzigd door de 1.0-merge.
+- Er is nog geen afzonderlijke GitHub Release/tag aangemaakt. Het portable ZIP is voorlopig beschikbaar als Actions-artifact via run [#51114428656](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51114428656). De definitieve main-build moet worden gecontroleerd voordat de beheerpagina als definitief downloadpunt wordt beschouwd.
