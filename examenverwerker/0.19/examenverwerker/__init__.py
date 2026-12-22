@@ -7,4 +7,4 @@ gebruiken in plaats van eigen, losstaande projectbestanden te maken.
 """
 
 # Houd deze versie gelijk aan de portable build en de changelog.
-__version__ = "1.0.0"
+__version__ = "1.0.1"
