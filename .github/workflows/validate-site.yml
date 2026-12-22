@@ -22,6 +22,10 @@ on:
       - 'ai-exam-bundles/**'
       - 'cloudflare/ai-exam-coach/**'
       - 'tests/ai-exam-bundles.test.mjs'
+      - 'tests/ai-source-review-page.test.mjs'
+      - 'tests/ai-source-review-browser-test.cjs'
+      - 'scripts/apply-ai-source-review.mjs'
+      - 'tests/apply-ai-source-review.test.mjs'
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -121,6 +125,10 @@ jobs:
               - 'tests/examenverwerker-chunks.test.mjs'
               - 'ai-exam-bundles/**'
               - 'tests/ai-exam-bundles.test.mjs'
+              - 'tests/ai-source-review-page.test.mjs'
+              - 'tests/ai-source-review-browser-test.cjs'
+              - 'scripts/apply-ai-source-review.mjs'
+              - 'tests/apply-ai-source-review.test.mjs'
               - 'cloudflare/ai-exam-coach/**'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
@@ -219,7 +227,8 @@ jobs:
           node --check scripts/build-ai-exam-bundles.mjs
           node --check scripts/run-ai-model-evaluation.mjs
           node --check scripts/review-ai-model-evaluation.mjs
-          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
+          node --check scripts/apply-ai-source-review.mjs
+          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs tests/ai-source-review-page.test.mjs tests/apply-ai-source-review.test.mjs
       - name: Test isolated Cloudflare AI helper and usage limits
         working-directory: cloudflare/ai-exam-coach
         run: |
@@ -438,6 +447,9 @@ jobs:
           done
           cat /tmp/exam-site.log
           exit 1
+      - name: Test the read-only AI source review workbench in Chromium
+        if: github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true'
+        run: node tests/ai-source-review-browser-test.cjs
       - name: Exercise the rebuilt exam practice module in Chromium
         run: node tests/examenoefenen-browser-test.cjs
       - name: Upload exam practice screenshots for visual review
