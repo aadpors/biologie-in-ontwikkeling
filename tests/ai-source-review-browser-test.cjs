@@ -45,6 +45,7 @@ const assert = require("node:assert/strict");
 
     await page.locator('input[autocomplete="name"]').fill("Browser-test (geen menselijke goedkeuring)");
     await page.locator('input[type="date"]').fill("2026-12-22");
+    await page.locator("textarea").fill("CI-regressietest: alle opgave-, context-, CV- en rubriceringsbronnen vergeleken.");
     await page.locator(".check input[type=checkbox]").first().check();
     await page.locator(".check input[type=checkbox]").nth(1).check();
     await page.locator(".check input[type=checkbox]").nth(2).check();
