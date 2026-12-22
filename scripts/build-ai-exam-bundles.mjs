@@ -9,6 +9,18 @@ const LEVEL_PREFIX = { havo: "ha", vwo: "vw" };
 const QUESTION_KIND = { open: "open", meerkeuze: "mcq", gesloten: "closed" };
 const MAX_BUNDLE_IMAGE_BYTES = 1_000_000;
 const MAX_BUNDLE_IMAGE_TOTAL_BYTES = 1_000_000;
+const TEXT_NORMALIZATION_REVISION = "2026-12-22.pua-pdf-fonts-v1";
+
+// Embedded PDF fonts can leak private-use glyphs into extracted text. Normalize
+// only the AI bundle's text layer; original exam data and source PDFs stay intact.
+const EXAM_TEXT_GLYPH_REPLACEMENTS = new Map([
+  ["\uF02D", "•"],
+  ["\uF020", " "],
+  ["\uF0B4", "×"],
+  ["\uF0E0", "→"],
+  ["\uF044", "Δ"],
+  ["\uF02B", "+"]
+]);
 
 // This one reviewed standalone item has its complete stem (including the local
 // biological context) inside the selected question crop. It has no separate
@@ -16,6 +28,24 @@ const MAX_BUNDLE_IMAGE_TOTAL_BYTES = 1_000_000;
 const REVIEWED_SELF_CONTAINED_QUESTION_EVIDENCE = {
   "havo-2022-t3-q08": "Broncontrole 22 december 2026: de definitieve vraaguitsnede bevat de volledige stemtekst over Brandon en zijn getrainde hart, gevolgd door alle drie de juist/onjuist-uitspraken. De officiële CV-afbeelding is als afzonderlijk bronbeeld aanwezig. Er is voor deze vraag geen afzonderlijk contextfragment geselecteerd."
 };
+
+export function normalizeExamText(value) {
+  if (typeof value !== "string") return value;
+  let normalized = value;
+  for (const [source, replacement] of EXAM_TEXT_GLYPH_REPLACEMENTS) {
+    normalized = normalized.split(source).join(replacement);
+  }
+  return normalized.replace(/(^|\\n)([ \\t]*)•[ \\t]*/g, "$1$2• ");
+}
+
+function normalizeExamTextTree(value) {
+  if (typeof value === "string") return normalizeExamText(value);
+  if (Array.isArray(value)) return value.map(normalizeExamTextTree);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, normalizeExamTextTree(child)]));
+  }
+  return value;
+}
 
 export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -92,6 +122,8 @@ function sourceDocumentDescriptor(document) {
 
 export function createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord = null) {
   if (!question || !context || !exam) throw new Error("Een AI-bronbundel mist een vraag, contextgroep of examen.");
+  const normalizedAnswerText = normalizeExamText(question.answerText);
+  const normalizedClassification = normalizeExamTextTree(question.classification || null);
   const relevantFragments = (context.fragments || [])
     .filter(fragment => (fragment.questionNumbers || []).map(Number).includes(Number(question.number)))
     .sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
@@ -191,8 +223,9 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       interactionType: question.interactionType,
       maxPoints: question.maxPoints,
       options: question.options || [],
-      classification: question.classification || null,
-      answerText: question.answerText,
+      classification: normalizedClassification,
+      answerText: normalizedAnswerText,
+      textNormalizationRevision: TEXT_NORMALIZATION_REVISION,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
@@ -259,10 +292,10 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       answerKind: question.answerKind,
       maxPoints: question.maxPoints,
       options: question.options || [],
-      classification: question.classification || null
+      classification: normalizedClassification
     },
     officialAssessment: {
-      answerText: question.answerText,
+      answerText: normalizedAnswerText,
       maxPoints: question.maxPoints,
       cvMaxPoints: question.cvMaxPoints ?? null,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
