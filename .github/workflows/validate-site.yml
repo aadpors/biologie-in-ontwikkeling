@@ -296,7 +296,7 @@ jobs:
         if: needs.changes.outputs.exam_processing == 'true'
         uses: actions/checkout@v4
         with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
+          ref: data/examenverwerker-sync
           path: examenverwerker-source
       # Rebuild only when the PR changes exam source material or publication inputs.
       # For a UI-only change, exercise the browser against the checked-in published dataset.
@@ -365,7 +365,7 @@ jobs:
       - name: Check out current Examenverwerker data
         uses: actions/checkout@v4
         with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
+          ref: data/examenverwerker-sync
           path: examenverwerker-source
       - name: Build current exam practice data
         run: |
