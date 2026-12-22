@@ -161,6 +161,14 @@ for (const exam of unresolvedRubricExams) {
   assert.equal(assignedCount, sourceCount, exam.exam_key + ": niet alle vragen met een open rubricering zijn dubbel gerubriceerd");
 }
 
+const vwoCirculationQuestion = rubric.questions.find(item => item.id === "vwo-2021-t1-q01");
+assert.ok(vwoCirculationQuestion?.study_references?.some(reference =>
+  reference.kind === "external_reference" &&
+  reference.title === "BiNaS (7e editie)" &&
+  reference.locator === null &&
+  /geen BiNaS-inhoud/i.test(reference.usage)
+), "VWO 2021-I vraag 1 moet BiNaS als externe wegwijzer tonen zonder tabelinhoud te publiceren.");
+
 const grouped = new Map();
 for (const item of rubric.questions) {
   const key = item.exam_key;

@@ -27455,7 +27455,15 @@
           "question_number": 1,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
-      }
+      },
+      "study_references": [
+        {
+          "kind": "external_reference",
+          "title": "BiNaS (7e editie)",
+          "locator": null,
+          "usage": "Wijs de leerling zo nodig op een eigen of rechtmatig beschikbaar exemplaar van BiNaS als naslagbron bij de bloedsomloop. BioScope bevat of reproduceert geen BiNaS-inhoud."
+        }
+      ]
     },
     {
       "id": "vwo-2021-t1-q02",
