@@ -131,8 +131,9 @@ async function installMock(page) {
     assert.equal(await teacher.locator("#tab-my-sets").getAttribute("aria-selected"), "true", "Mijn oefensets moet het standaardtabblad zijn");
     assert.equal(await teacher.locator("#my-sets-panel").isVisible(), true, "Mijn oefensets moet direct zichtbaar zijn na docentlogin");
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), false, "Nieuwe oefenset moet bij binnenkomst verborgen zijn");
-    await teacher.locator("#tab-new-set").click();
-    assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "Nieuwe oefenset moet via het tabblad zichtbaar worden");
+    assert.match(await teacher.locator("#my-sets").innerText(), /Je hebt nog geen oefensets opgeslagen/);
+    await teacher.locator("#my-sets .my-sets-empty button").click();
+    assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "De lege lijst moet direct naar Nieuwe oefenset kunnen navigeren");
     assert.equal(await teacher.locator("#tab-new-set").getAttribute("aria-selected"), "true", "Nieuw tabblad moet als geselecteerd worden gemarkeerd");
     const openFilter = async filter => {
       if (!(await filter.locator("details").evaluate(details => details.open))) await filter.locator("summary").click();
@@ -294,6 +295,15 @@ async function installMock(page) {
     assert.ok(Math.abs(tablet.meta - tablet.layout) < 1, "Ook op middelgrote schermen moet het gecombineerde kader de volledige inhoudsbreedte gebruiken");
     assert.ok(tablet.document <= tablet.viewport, "Middelgrote docentlayout mag geen horizontale overflow hebben");
     await teacher.setViewportSize({ width: 390, height: 844 });
+    const mobileTeacher = await teacher.evaluate(() => ({
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth,
+      builderColumns: getComputedStyle(document.querySelector(".set-builder")).gridTemplateColumns.split(" ").length,
+      layoutColumns: getComputedStyle(document.querySelector(".layout")).gridTemplateColumns.split(" ").length
+    }));
+    assert.equal(mobileTeacher.builderColumns, 1, "Op mobiel moet de Oefenset-bediening onder elkaar staan");
+    assert.equal(mobileTeacher.layoutColumns, 1, "Op mobiel moeten vraagbank en contextleesvenster onder elkaar staan");
+    assert.ok(mobileTeacher.document <= mobileTeacher.viewport, "Mobiele docentlayout mag geen horizontale overflow hebben");
     await teacher.locator("#tab-my-sets").click();
     const mobileSetRow = teacher.locator("#my-sets .practice-set-row").first();
     assert.equal(await mobileSetRow.isVisible(), true, "Mijn oefensets moet ook op mobiel toegankelijk zijn");
@@ -306,15 +316,6 @@ async function installMock(page) {
     });
     assert.ok(mobileRowLayout.title.y === mobileRowLayout.actions.y, "Mobiele lijst moet de bewerkknop naast de naam houden");
     assert.ok(mobileRowLayout.status.y === mobileRowLayout.count.y, "Mobiele lijst moet status en aantal vragen naast elkaar houden");
-    const mobileTeacher = await teacher.evaluate(() => ({
-      viewport: innerWidth,
-      document: document.documentElement.scrollWidth,
-      builderColumns: getComputedStyle(document.querySelector(".set-builder")).gridTemplateColumns.split(" ").length,
-      layoutColumns: getComputedStyle(document.querySelector(".layout")).gridTemplateColumns.split(" ").length
-    }));
-    assert.equal(mobileTeacher.builderColumns, 1, "Op mobiel moet de Oefenset-bediening onder elkaar staan");
-    assert.equal(mobileTeacher.layoutColumns, 1, "Op mobiel moeten vraagbank en contextleesvenster onder elkaar staan");
-    assert.ok(mobileTeacher.document <= mobileTeacher.viewport, "Mobiele docentlayout mag geen horizontale overflow hebben");
     await teacher.locator("#tab-new-set").click();
     await teacher.locator("#filter-theme summary").click();
     const mobileFilterMenu = await teacher.locator("#filter-theme .multi-filter-menu").boundingBox();
