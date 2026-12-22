@@ -167,7 +167,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       sourcePage: link.getAttribute("data-bioscope-source-page")
     })));
     const fullPageNumbers = fullPageReferences.map(reference => {
-      const hrefPage = String(reference.href || "").match(/#page=(\\d+)$/);
+      const hrefPage = String(reference.href || "").match(/#page=(\d+)$/);
       return Number(reference.sourcePage || hrefPage?.[1] || 0);
     });
     assert.ok(fullPageNumbers.includes(2) && fullPageNumbers.includes(3),
