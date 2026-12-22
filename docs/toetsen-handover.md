@@ -216,3 +216,9 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De filterkaart staat direct onder het gecombineerde kader. De database-totalen (vragen, contexten en examens) staan onder de filtervelden.
 - De teller met het aantal zichtbare vragen staat nu in de linkerkolom bij **Vraagbank**, direct bij de uitleg over groepering en boven **Selecteer alles** / **Deselecteer alles**.
 - De browserregressietest controleert expliciet dat de Oefenset-bediening in het bovenste kader zit, dat beide tellers in de juiste kaarten staan en dat de desktop-, tablet- en mobiele indeling behouden blijft.
+
+
+## Visuele verfijning oefensetkader — 22 december 2026
+
+- Het tussenkopje **Oefenset** onder de scheidingslijn in het gecombineerde bovenste kader is verwijderd. De geselecteerde-vragenteller, **Wis selectie**, shuffle-instelling en actieknoppen blijven ongewijzigd.
+- Browserregressietest en statische validatie controleren dat het dubbele tussenkopje niet terugkomt.
