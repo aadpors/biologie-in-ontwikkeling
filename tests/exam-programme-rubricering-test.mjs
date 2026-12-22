@@ -48,6 +48,18 @@ for (const item of rubric.questions) {
     assert.ok(currentTerm, key + ": onbekende CvTE-eindterm");
     assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
     assert.ok(currentTerm.concepts?.includes(item.current.concept_code), key + ": ongeldig CvTE-subconcept");
+    const additional = item.current.additional_mappings || [];
+    assert.ok(Array.isArray(additional), key + ": aanvullende CvTE-koppelingen moeten een lijst zijn");
+    const seenAdditional = new Set([item.current.endterm_code + "|" + item.current.concept_code]);
+    for (const mapping of additional) {
+      const term = frameworks.current.endterms.find(candidate => candidate.code === mapping.endterm_code);
+      assert.ok(term, key + ": onbekende aanvullende CvTE-eindterm");
+      assert.ok(term.concepts?.includes(mapping.concept_code), key + ": ongeldig aanvullend CvTE-subconcept");
+      assert.ok(String(mapping.rationale || "").trim().length >= 20, key + ": aanvullende CvTE-koppeling mist motivering");
+      const mappingKey = mapping.endterm_code + "|" + mapping.concept_code;
+      assert.ok(!seenAdditional.has(mappingKey), key + ": dubbele CvTE-koppeling");
+      seenAdditional.add(mappingKey);
+    }
   }
 
   assert.equal(item.from2029?.framework_id, frameworks.from2029.id, key + ": verkeerde SLO-bron");
@@ -58,8 +70,19 @@ for (const item of rubric.questions) {
     assert.equal(item.from2029.endterm_label, term.label, key + ": afwijkend SLO-label");
     assert.equal(item.from2029.subdomain_code, term.subdomain_code, key + ": afwijkende SLO-subdomeincode");
     assert.equal(item.from2029.subdomain, term.subdomain, key + ": afwijkend SLO-subdomein");
+    const additional = item.from2029.additional_mappings || [];
+    assert.ok(Array.isArray(additional), key + ": aanvullende SLO-koppelingen moeten een lijst zijn");
+    const seenAdditional = new Set([item.from2029.endterm_id]);
+    for (const mapping of additional) {
+      const additionalTerm = frameworks.from2029.endterms.find(candidate => candidate.id === mapping.endterm_id);
+      assert.ok(additionalTerm, key + ": onbekende aanvullende SLO-eindterm");
+      assert.ok(String(mapping.rationale || "").trim().length >= 20, key + ": aanvullende SLO-koppeling mist motivering");
+      assert.ok(!seenAdditional.has(mapping.endterm_id), key + ": dubbele SLO-koppeling");
+      seenAdditional.add(mapping.endterm_id);
+    }
   } else {
     assert.equal(item.from2029.status, "no_direct_match", key + ": ongeldige SLO-status");
+    assert.deepEqual(item.from2029.additional_mappings || [], [], key + ": no_direct_match mag geen aanvullende SLO-koppeling bevatten");
     assert.ok(String(item.from2029.reason || "").trim().length >= 20, key + ": no_direct_match zonder motivering");
   }
 
