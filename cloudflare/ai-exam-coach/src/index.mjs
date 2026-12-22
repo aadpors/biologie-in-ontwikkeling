@@ -325,6 +325,14 @@ function buildSourceDescription(bundle) {
   const classification = question.classification || {};
   const official = bundle.officialAssessment || {};
   const programmes = classification.programmes || {};
+  const studyReferences = Array.isArray(classification.studyReferences) ? classification.studyReferences : [];
+  const studyReferenceDescription = studyReferences.length
+    ? studyReferences.map(function (reference, index) {
+        const locator = reference.locator ? " — " + reference.locator : "";
+        return (index + 1) + ". " + (reference.title || "Externe naslagbron") + locator +
+          (reference.usage ? " (" + reference.usage + ")" : "");
+      }).join("; ")
+    : "Geen externe naslagverwijzing vastgelegd";
   const describeMappings = function (record) {
     if (!record || record.status === "no_direct_match") {
       return record?.reason || "Geen directe koppeling vastgelegd";
@@ -371,6 +379,7 @@ function buildSourceDescription(bundle) {
     "Examenonderdeel/eindterm: " + (classification.end || "Niet beschikbaar"),
     "Koppelingen huidig examenprogramma: " + describeMappings(programmes.current),
     "Koppelingen nieuw examenprogramma: " + describeMappings(programmes.from2029),
+    "Externe naslagverwijzingen (alleen bronmetadata; de inhoud is niet opgenomen): " + studyReferenceDescription,
     "Officieel correctievoorschrift en beoordelingsinformatie:",
     official.answerText || "Geen volledige antwoordtekst beschikbaar.",
     "Correcte meerkeuzeoptie(s): " + (Array.isArray(official.correctAnswerLetters) ? official.correctAnswerLetters.join(", ") : "Niet van toepassing of onbekend"),
