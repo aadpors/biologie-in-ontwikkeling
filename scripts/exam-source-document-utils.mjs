@@ -14,7 +14,7 @@ function documentTypeFor(filename, documentTypes) {
     "overig";
 }
 
-function checkedOfficialUrl(value, where) {
+function checkedOfficialUrl(value, where, requirePdf = true) {
   let parsed;
   try {
     parsed = new URL(value);
@@ -23,7 +23,7 @@ function checkedOfficialUrl(value, where) {
   }
   assert.equal(parsed.protocol, "https:", where + ": bronlink moet HTTPS gebruiken");
   assert.equal(parsed.hostname, "www.examenblad.nl", where + ": externe bronlink moet naar Examenblad.nl verwijzen");
-  assert.ok(parsed.pathname.toLowerCase().endsWith(".pdf"), where + ": bronlink moet naar een PDF verwijzen");
+  if (requirePdf) assert.ok(parsed.pathname.toLowerCase().endsWith(".pdf"), where + ": bronlink moet naar een PDF verwijzen");
   assert.equal(parsed.username, "", where + ": URL mag geen gebruikersnaam bevatten");
   assert.equal(parsed.password, "", where + ": URL mag geen wachtwoord bevatten");
   return parsed.href;
@@ -75,7 +75,7 @@ export function resolveExamSourceDocuments({ examKey, files, documentTypes, rawB
     assert.ok(typeof override.evidence === "string" && override.evidence.trim().length >= 40,
       where + ": controlebewijs ontbreekt");
     const url = checkedOfficialUrl(override.url, where);
-    if (override.officialPageUrl) checkedOfficialUrl(override.officialPageUrl, where + " (officiële verwijspagina)");
+    if (override.officialPageUrl) checkedOfficialUrl(override.officialPageUrl, where + " (officiële verwijspagina)", false);
     assert.ok(override.evidence.includes(override.filename.replace(/-/g, "-")),
       where + ": bewijs moet de bestandsnaam noemen");
 
