@@ -187,3 +187,12 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De opties van het filter **Examenjaar** worden bij het laden opgebouwd uit de unieke jaartallen in `dataset.questions`; de HTML bevat geen vaste lijst meer.
 - Alle jaren uit de actuele examendataset zijn daardoor beschikbaar (momenteel 2021–2026). Nieuwe examenjaren verschijnen automatisch zodra ze aan de dataset zijn toegevoegd.
 - De oefensetbrowserregressietest vergelijkt de filteropties met alle unieke jaren uit de actuele dataset en controleert per jaar het aantal getoonde vragen.
+
+## Meerkeuzefilters in de docentbouwer — 22 december 2026
+
+- De filters **Niveau**, **Examenjaar**, **Vraagtype**, **Thema**, **Concept** en **Eindterm** zijn meerkeuze-dropdowns met selectievakjes.
+- De beschikbare opties worden dynamisch uit de actuele examendataset opgebouwd. De jaartallen blijven numeriek oplopend gesorteerd; niveau en vraagtype hebben een vaste, leesbare volgorde.
+- De bovenste checkbox werkt als **Selecteer alles** / **Deselecteer alles**. Bij een gedeeltelijke selectie toont hij de tussenstatus; de dropdown toont hoeveel opties geselecteerd zijn.
+- Meerdere waarden binnen één filter worden met OF gecombineerd (bijvoorbeeld thema A of thema B). Verschillende filtergroepen worden onderling met EN gecombineerd.
+- Een lege selectie levert bewust geen resultaten op; met **Selecteer alles** kan de volledige set opties direct worden hersteld.
+- De browserregressietest controleert alle zes filters, het jaartal per afzonderlijke optie, meerdere thema's tegelijk, de alles-/niets-schakelaar en het passen van de dropdown binnen het mobiele scherm.
