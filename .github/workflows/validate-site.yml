@@ -24,6 +24,8 @@ on:
       - 'tests/ai-exam-bundles.test.mjs'
       - 'tests/ai-source-review-page.test.mjs'
       - 'tests/ai-source-review-browser-test.cjs'
+      - 'scripts/apply-ai-source-review.mjs'
+      - 'tests/apply-ai-source-review.test.mjs'
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -125,6 +127,8 @@ jobs:
               - 'tests/ai-exam-bundles.test.mjs'
               - 'tests/ai-source-review-page.test.mjs'
               - 'tests/ai-source-review-browser-test.cjs'
+              - 'scripts/apply-ai-source-review.mjs'
+              - 'tests/apply-ai-source-review.test.mjs'
               - 'cloudflare/ai-exam-coach/**'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
@@ -223,7 +227,8 @@ jobs:
           node --check scripts/build-ai-exam-bundles.mjs
           node --check scripts/run-ai-model-evaluation.mjs
           node --check scripts/review-ai-model-evaluation.mjs
-          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs tests/ai-source-review-page.test.mjs
+          node --check scripts/apply-ai-source-review.mjs
+          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs tests/ai-source-review-page.test.mjs tests/apply-ai-source-review.test.mjs
       - name: Test isolated Cloudflare AI helper and usage limits
         working-directory: cloudflare/ai-exam-coach
         run: |
