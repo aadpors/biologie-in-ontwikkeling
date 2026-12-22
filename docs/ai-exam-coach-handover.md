@@ -37,12 +37,15 @@ Pull request [#142 — Verwerk brede feedback op AI-bronreview en examenbundels]
 
 ### Huidige vrijgavestatus
 
-- PR #142 staat open; eerst moeten alle betrokken GitHub Actions-workflows voor de laatste commit slagen. Geen merge op basis van alleen een groene deelworkflow.
-- Na merge moet de normale examenpublicatieworkflow de examendataset opnieuw bouwen en publiceren; daarna worden alle AI-bronbundels opnieuw opgebouwd met de normalisatie en bijgewerkte curriculummetadata.
-- De fingerprints van de acht bronreviewkandidaten veranderen. Ze blijven `pending` totdat de docent de nieuwe bundels opnieuw heeft bekeken en zelf een verse reviewexport aanlevert.
-- De modelbenchmark mag niet starten voordat alle acht nieuwe bronbundels expliciet door de docent zijn goedgekeurd en op `main` zijn gepubliceerd.
-- De leerling-AI blijft uitgeschakeld. De productie-Worker blijft uitgeschakeld/niet gedeployed; de evaluatie-Worker blijft niet gedeployed; de Supabase-productiemigratie is niet toegepast. PR #142 verandert deze vrijgavevoorwaarden niet.
-
+- PR [#142 — Verwerk brede feedback op AI-bronreview en examenbundels](https://github.com/aadpors/biologie-in-ontwikkeling/pull/142) staat open op branch `fix/ai-review-control-and-bundle-text`. Laatst gecontroleerde head: `9e1930cc4f4b41e95734db7df3b9b4050df317cb`.
+- De laatste head heeft 15 afgeronde GitHub-checks: 11 geslaagd, 4 overgeslagen en 0 mislukt. De relevante controles zijn geslaagd: `validate`, `browser-practical`, `ai-source-review-browser`, `learner-supabase-local`, `homepage-browser`, `admin-browser`, `learner-account-browser`, `practice-browser`, `Build, validate and publish reviewed exams` en `Python-, JavaScript- en examendiagnose`. De check `changes` is eveneens geslaagd.
+- Overgeslagen zijn `Windows-startcontrole en portable downloadpakket`, `reprocess`, `preview-package` en `hosted-learner-edge-smoke`. Dit zijn geen mislukte tests; de bijbehorende pakket-/deploychecks zijn in deze PR-run niet uitgevoerd.
+- GitHub rapporteert PR #142 als mergebaar met status `clean`. De PR is nog niet samengevoegd. `main`, de gepubliceerde examendataset en de productieomgeving zijn door deze PR nog niet gewijzigd.
+- PR [#140](https://github.com/aadpors/biologie-in-ontwikkeling/pull/140) staat ook nog open op een afzonderlijke, divergerende branch. Behandel #142 als het actuele validatiespoor voor deze brede bronreview. Voeg PR #140 niet daarnaast samen; controleer eerst eventuele unieke wijzigingen voordat die PR wordt gesloten of vervangen.
+- Na samenvoegen moet de normale examenpublicatieworkflow de dataset opnieuw opbouwen. Daarna moeten de AI-bronbundels opnieuw worden gegenereerd met de nieuwe tekstnormalisatie, curriculumkoppelingen en aanvullingsuitsneden.
+- De huidige manifest-snapshot op deze branch is nog datasetversie `2026-12-22-af572c7`, broncommit `af572c753057da60c3102a87dc7cceb444f14e02`: 1.189 complete bundels, 0 goedgekeurd en 1.189 pending. De acht geselecteerde reviewkandidaten hebben geen menselijke goedkeuring. De oude reviewexport is niet geïmporteerd; de enige eerdere approval wordt niet hergebruikt omdat de nieuwe bronverwerking fingerprints verandert.
+- Na herbouw moeten alle acht kandidaten opnieuw worden gecontroleerd aan de hand van de actuele opgave, contextbeelden, officiële correctievoorschriften, eventuele vraaggerichte aanvulling en curriculumkoppelingen. Pas na menselijke goedkeuring op de nieuwe fingerprints mogen die bundels beschikbaar komen voor de evaluatie-Worker.
+- De modelbenchmark is nog niet uitgevoerd met echte modelantwoorden. De leerling-AI blijft uitgeschakeld; productie-Worker en evaluatie-Worker zijn niet gedeployed; de Supabase-productiemigratie is niet toegepast. Geen betaalde Cloudflare-billing activeren.
 ---
 
 
@@ -93,7 +96,7 @@ Gespreksgeschiedenis wordt alleen in het geheugen van de geopende pagina bijgeho
 - Alleen complete, goedgekeurde bundels mogen naar de Worker. De Worker controleert manifest, bundelhash, afbeeldingshashes, toegestane GitHub-host/paden en bestandsgroottes opnieuw.
 - De Examenverwerker wordt voor dit proces niet aangepast.
 
-Er zijn acht kandidaat-bronbundels geselecteerd uit de 1.189 technisch complete bundels. De acht bronreviewrecords zijn op 22 december 2026 opnieuw gekoppeld aan de actuele fingerprints van datasetversie `2026-12-22-af572c7` (commit `8cbb696d1394c2d32260d6dff5dc8070a7ce0352`). De oude opmerkingen zijn expliciet als voorlopige aanwijzingen gemarkeerd; ze zijn geen controle van de huidige bronversie. Alle acht velden `reviewedBy` en `reviewedAt` blijven `null`, en alle acht bundels zijn `pending` en niet beschikbaar voor de Worker. De BioScope-docent moet de huidige opgave, alle contextbeelden, het officiële correctievoorschrift en eventuele aanvulling zelfstandig controleren.
+Er zijn acht kandidaat-bronbundels geselecteerd uit de 1.189 technisch complete bundels. De acht bronreviewrecords zijn op 22 december 2026 opnieuw gekoppeld aan de actuele fingerprints van datasetversie `2026-12-22-af572c7` (Examenverwerker-broncommit `af572c753057da60c3102a87dc7cceb444f14e02`). De oude opmerkingen zijn expliciet als voorlopige aanwijzingen gemarkeerd; ze zijn geen controle van de huidige bronversie. Alle acht velden `reviewedBy` en `reviewedAt` blijven `null`, en alle acht bundels zijn `pending` en niet beschikbaar voor de Worker. De BioScope-docent moet de huidige opgave, alle contextbeelden, het officiële correctievoorschrift en eventuele aanvulling zelfstandig controleren.
 
 ### Cloudflare Worker en limieten
 
