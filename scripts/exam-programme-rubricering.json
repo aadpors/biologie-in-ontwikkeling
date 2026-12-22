@@ -3,7 +3,7 @@
   "description": "Per-vraagkoppelingen naar het actuele CvTE-examenprogramma 2027 en het SLO-conceptexamenprogramma versie 2. Dit bestand staat los van de onveranderde, door de docent gepubliceerde bronbestanden.",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
-    "branch": "bouw/examenverwerker-0.19-voorzichtig",
+    "branch": "data/examenverwerker-sync",
     "learning_dataset": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     "taxonomy": "examenverwerker/0.19/rubricering-taxonomy.json",
     "review_date": "2026-12-22"
