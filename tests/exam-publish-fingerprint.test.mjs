@@ -4,7 +4,7 @@ import { calculatePublishedExamFingerprint } from "../scripts/exam-publish-finge
 
 const manifest = { files: [] };
 const learning = { exams: [] };
-const stableInputs = ["rubric", "context titles", "programme rubric", "taxonomy"];
+const stableInputs = ["rubric", "context titles", JSON.stringify({ questions: [], exams: [] }), "taxonomy"];
 
 test("external source-document overrides participate in the published fingerprint", () => {
   const first = calculatePublishedExamFingerprint(
