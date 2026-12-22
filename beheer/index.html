@@ -90,9 +90,9 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = id => document.getElementById(id);
 const RELEASE_BRANCH = "main";
-const RELEASE_VERSION = "1.0.0";
-const BRANCH_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/branches/bouw%2Fexamenverwerker-0.21-erratum-score";
-const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=20&branch=bouw%2Fexamenverwerker-0.21-erratum-score";
+const RELEASE_VERSION = "1.0.1";
+const BRANCH_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/branches/main";
+const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=20&branch=main";
 const WORKFLOW_PAGE = "https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Amain";
 function message(text,kind=""){const el=$("message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
 function dashboardMessage(text,kind=""){const el=$("dashboard-message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
