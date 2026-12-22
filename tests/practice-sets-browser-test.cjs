@@ -152,6 +152,7 @@ async function installMock(page) {
     }
     await yearMaster.check();
     assert.equal(await teacher.locator("#visible-count").innerText(), `${currentDataset.questions.length} vragen zichtbaar`, "Selecteer alles moet alle vragen herstellen");
+    await yearFilter.locator("summary").click();
     for (const filterId of ["level", "year", "type", "theme", "concept", "end"]) {
       const filter = teacher.locator(`#filter-${filterId}`);
       assert.ok(await filter.locator(".multi-filter-option input").count() > 0, `Filter ${filterId} moet opties uit de dataset bevatten`);
@@ -176,6 +177,7 @@ async function installMock(page) {
     await themeMaster.uncheck();
     assert.equal(await teacher.locator("#visible-count").innerText(), "0 vragen zichtbaar", "Deselecteer alles moet alle thema's uitschakelen");
     await themeMaster.check();
+    await themeFilter.locator("summary").click();
     assert.equal(await teacher.locator("#login-panel").isVisible(), false, "Docentlogin moet verdwijnen na aanmelding");
     assert.ok(await teacher.locator("#filter-end .multi-filter-option input").count() > 0, "Eindtermfilter moet worden gevuld");
     const firstGroup = teacher.locator("#question-groups .group").first();
