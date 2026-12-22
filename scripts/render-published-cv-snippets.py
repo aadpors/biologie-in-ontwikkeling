@@ -184,8 +184,18 @@ def render_amendment(pdf_path, question_number, output):
                 )
             page = document[0]
             lines = page_lines(page)
+            footer_index = next((
+                index for index, line in enumerate(lines)
+                if re.match(
+                    r"^(?:NB\b|Ik verzoek u\b|Namens het College\b|drs\\.)",
+                    re.sub(r"\s+", " ", line["text"]).strip(),
+                    re.I
+                )
+            ), None)
+            if footer_index is not None:
+                lines = lines[:footer_index]
             if not lines:
-                raise RuntimeError(f"Correction-scheme amendment contains no readable text: {pdf_path}")
+                raise RuntimeError(f"Correction-scheme amendment contains no readable question-specific text: {pdf_path}")
             selected = (
                 0,
                 page,
