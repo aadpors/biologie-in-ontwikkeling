@@ -874,3 +874,8 @@ Dezelfde review heeft twee verbeteringen voor AI-bronbundels opgeleverd:
 - Een test bewaakt dat andere vragen zonder contextbeeld niet ineens compleet worden, en dat de bronhash van een gechunkte PDF onderdeel blijft van de reviewfingerprint.
 
 Geen bestaande bron-PDF of Examenverwerker-dossier is aangepast. Productiefeatureflags en \`AI_ENABLED\` blijven uitgeschakeld; nul bundels hebben definitieve menselijke goedkeuring, er zijn geen echte modelaanroepen gedaan en er is niets naar \`main\` gepubliceerd.
+
+
+#### Definitieve negatieve test zelfstandige vragen — 22 december 2026
+
+De regressietest gebruikt nu twee volledige examenvraagrecords in dezelfde standalone-contextfixture: de expliciet onderbouwde havo 2022 tijdvak 3 vraag 8 en een tweede vraag 9 zonder bronbewijs. Beide hebben een eigen geselecteerd vraagbeeld en CV-fragment. De test bouwt ze via de publieke bundelbouwer en bewijst dat uitsluitend vraag 8 technisch compleet wordt. Vraag 9 blijft onvolledig en onbeschikbaar. Er wordt geen interne helper buiten de publieke API aangeroepen.

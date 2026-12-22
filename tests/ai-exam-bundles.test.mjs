@@ -151,11 +151,25 @@ test("the reviewed self-contained havo 2022 t3 question is complete without a se
   assert.equal(bundle.context.standalone,true);
   assert.match(bundle.context.standaloneEvidence,/volledige stemtekst/i);
   assert.deepEqual(bundle.images.map(image=>image.kind),["question","official_answer_model"]);
-  const otherStandaloneQuestion={...dataset.questions[0],id:"havo-2022-t3-q09"};
-  const notReviewedStandalone=createQuestionBundle(
-    dataset,otherStandaloneQuestion,dataset.contextGroups[0],dataset.exams[0],sourceRoot,repositoryRoot,null
-  );
-  assert.equal(notReviewedStandalone.complete,false,"A standalone question outside the explicit source-evidence allowlist remains incomplete");
+  // A second standalone question must not inherit the one reviewed exception.
+  const secondQuestionImage=path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments","question-09.png");
+  fs.writeFileSync(secondQuestionImage,"question 9 crop");
+  fs.writeFileSync(path.join(repositoryRoot,"exam-snippets","cv-ha22t3-closed-9.jpg"),"official CV snippet for question 9");
+  const otherStandaloneQuestion={
+    ...dataset.questions[0],
+    id:"havo-2022-t3-q09",
+    number:9,
+    answerText:"1. onjuist\n2. juist\n3. onjuist",
+    questionImages:[{url:"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"+commit+"/examenverwerker/0.19/synced-data/exams/fixture/derived/opgaven_fragments/question-09.png"}]
+  };
+  dataset.contextGroups[0].questionNumbers.push(9);
+  dataset.questions.push(otherStandaloneQuestion);
+  fs.writeFileSync(datasetPath,JSON.stringify(dataset));
+  const secondManifest=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.equal(secondManifest.questions["havo-2022-t3-q08"].complete,true);
+  assert.equal(secondManifest.questions["havo-2022-t3-q09"].complete,false,
+    "A standalone question outside the explicit source-evidence allowlist remains incomplete");
+  assert.equal(secondManifest.questions["havo-2022-t3-q09"].available,false);
   fs.rmSync(root,{recursive:true,force:true});
 });
 
