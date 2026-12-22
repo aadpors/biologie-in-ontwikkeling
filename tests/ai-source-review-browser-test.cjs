@@ -37,7 +37,7 @@ const assert = require("node:assert/strict");
     }, null, { timeout: 60000 });
     const firstImageCount = await page.locator("#main figure").count();
     assert.ok(firstImageCount >= 3, "De context-, vraag- en CV-beelden moeten worden getoond.");
-    assert.ok(await page.locator('#main a[href^="https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"]').count() >= 2,
+    assert.ok(await page.locator('.doc a[href^="https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"]').count() >= 2,
       "Opgaven en correctievoorschrift moeten als oorspronkelijke PDF bereikbaar zijn.");
     assert.equal(await page.locator(".check input[type=checkbox]:checked").count(), 0);
     assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
@@ -45,7 +45,7 @@ const assert = require("node:assert/strict");
 
     await page.locator('input[autocomplete="name"]').fill("Browser-test (geen menselijke goedkeuring)");
     await page.locator('input[type="date"]').fill("2026-12-22");
-    await page.locator(".check input[type=checkbox]").check();
+    await page.locator(".check input[type=checkbox]").first().check();
     await page.locator(".check input[type=checkbox]").nth(1).check();
     await page.locator(".check input[type=checkbox]").nth(2).check();
     await page.locator(".check input[type=checkbox]").nth(3).check();
@@ -90,7 +90,7 @@ const assert = require("node:assert/strict");
     assert.equal(exported.approvalPatch.questions["havo-2021-t1-q01"].reviewedBy,
       "Browser-test (geen menselijke goedkeuring)");
     assert.equal(exported.decisions.length, 2);
-    assert.equal(exported.decisions.find(item => item.questionId === "vwo-2021-t1-q03").decision, "changes_required");
+    assert.equal(exported.decisions.find(item => item.questionId === "havo-2021-t1-q03").decision, "changes_required");
     assert.equal(nonReadRequests.length, 0,
       "De reviewpagina mag geen goedkeuringsbeslissing naar een server versturen: " + nonReadRequests.join(" | "));
     assert.deepEqual(pageErrors, [], "De reviewpagina mag geen JavaScript-fouten opleveren: " + pageErrors.join(" | "));
