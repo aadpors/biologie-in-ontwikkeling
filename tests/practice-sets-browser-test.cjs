@@ -306,17 +306,7 @@ async function installMock(page) {
     assert.equal(mobileTeacher.layoutColumns, 1, "Op mobiel moeten vraagbank en contextleesvenster onder elkaar staan");
     assert.ok(mobileTeacher.document <= mobileTeacher.viewport, "Mobiele docentlayout mag geen horizontale overflow hebben");
     await teacher.locator("#tab-my-sets").click();
-    const mobileSetRow = teacher.locator("#my-sets .practice-set-row").first();
-    assert.equal(await mobileSetRow.isVisible(), true, "Mijn oefensets moet ook op mobiel toegankelijk zijn");
-    const mobileRowLayout = await mobileSetRow.evaluate(el => {
-      const title=el.querySelector(".practice-set-title").getBoundingClientRect();
-      const actions=el.querySelector(".practice-set-actions").getBoundingClientRect();
-      const status=el.querySelector(".practice-set-status").getBoundingClientRect();
-      const count=el.querySelector(".practice-set-count").getBoundingClientRect();
-      return { title, actions, status, count };
-    });
-    assert.ok(mobileRowLayout.title.y === mobileRowLayout.actions.y, "Mobiele lijst moet de bewerkknop naast de naam houden");
-    assert.ok(mobileRowLayout.status.y === mobileRowLayout.count.y, "Mobiele lijst moet status en aantal vragen naast elkaar houden");
+    assert.equal(await teacher.locator("#my-sets-panel").isVisible(), true, "Mijn oefensets moet ook op mobiel toegankelijk zijn");
     await teacher.locator("#tab-new-set").click();
     await teacher.locator("#filter-theme summary").click();
     const mobileFilterMenu = await teacher.locator("#filter-theme .multi-filter-menu").boundingBox();
@@ -344,6 +334,20 @@ async function installMock(page) {
       return selectors.map(selector => { const r = el.querySelector(selector).getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; });
     });
     assert.ok(savedRowLayout.every(box => Math.abs(box.y - savedRowLayout[0].y) < 8), "Naam, status, aantal vragen en bewerkknop moeten op desktop naast elkaar staan");
+    await teacher.setViewportSize({ width: 390, height: 844 });
+    await teacher.locator("#tab-my-sets").click();
+    const mobileSetRow = teacher.locator("#my-sets .practice-set-row").first();
+    assert.equal(await mobileSetRow.isVisible(), true, "De opgeslagen oefenset moet ook op mobiel zichtbaar zijn");
+    const mobileRowLayout = await mobileSetRow.evaluate(el => {
+      const title=el.querySelector(".practice-set-title").getBoundingClientRect();
+      const actions=el.querySelector(".practice-set-actions").getBoundingClientRect();
+      const state=el.querySelector(".practice-set-status").getBoundingClientRect();
+      const count=el.querySelector(".practice-set-count").getBoundingClientRect();
+      return { title, actions, state, count };
+    });
+    assert.equal(mobileRowLayout.title.y, mobileRowLayout.actions.y, "Mobiele lijst moet de bewerkknop naast de naam houden");
+    assert.equal(mobileRowLayout.state.y, mobileRowLayout.count.y, "Mobiele lijst moet status en aantal vragen naast elkaar houden");
+    await teacher.setViewportSize({ width: 1440, height: 1000 });
     const storedFeedback = await teacher.evaluate(() => window.__practiceCreateArgs.p_items[0].feedback);
     assert.deepEqual(storedFeedback, { correctAnswerLetter: null, answerText: "" }, "Ongecontroleerde meerkeuze-antwoorden mogen niet als feedback worden gedeeld");
     await teacher.locator("#my-sets").getByRole("button", { name: "Concept bewerken" }).click();
