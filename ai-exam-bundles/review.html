@@ -236,6 +236,7 @@
       reviewDate: localDate(),
       notes: "",
       decision: "pending",
+      correctionRequired: false,
       checks: Object.fromEntries(checks.map(function (item) { return [item.id, false]; }))
     };
   }
@@ -502,6 +503,7 @@
       const input = document.createElement("input");
       input.type = "checkbox";
       input.checked = Boolean(decision.checks[item.id]);
+      input.disabled = Boolean(decision.correctionRequired);
       input.addEventListener("change", function () {
         decision.checks[item.id] = input.checked;
         decision.decision = "pending";
@@ -514,6 +516,9 @@
       checklist.append(row);
     });
     wrap.append(checklist);
+    if (decision.correctionRequired) {
+      addText(wrap, "div", "Correctie vereist: deze kandidaat kan niet opnieuw worden goedgekeurd zolang de bronfingerprint gelijk blijft. Laat de bron herstellen en opnieuw publiceren.", "message warn");
+    }
 
     const fields = document.createElement("div");
     fields.className = "fields";
@@ -575,6 +580,7 @@
         return;
       }
       decision.decision = "changes_required";
+      decision.correctionRequired = true;
       saveDecision(id);
       renderCurrent();
       showMessage("Correctie geregistreerd in de lokale review. De bronbundel blijft pending.", "warn");
@@ -596,7 +602,7 @@
     if (entry.reviewStatus !== "pending" || bundle.review.status !== "pending") return "De kandidaat staat niet meer op pending.";
     if (!decision.reviewer.trim()) return "Vul eerst je naam of initialen als menselijke reviewer in.";
     if (!decision.reviewDate) return "Vul de datum van je eigen broncontrole in.";
-    if (decision.decision === "changes_required") return "Er staat een correctieverzoek open. De bron moet eerst worden hersteld en met een nieuwe fingerprint worden gepubliceerd.";
+    if (decision.correctionRequired === true) return "Er staat een correctieverzoek open. De bron moet eerst worden hersteld en met een nieuwe fingerprint worden gepubliceerd.";
     if (checks.some(function (item) { return !decision.checks[item.id]; })) return "Niet alle vijf inhoudelijke controles zijn bevestigd.";
     if ((bundle.images || []).some(function (asset) { return state.imageStatus.get(asset.url) !== true; })) return "Niet alle bronafbeeldingen zijn opgehaald en op SHA-256 gecontroleerd.";
     if (entry.sourceFingerprint !== bundle.sourceFingerprint) return "De bronfingerprint van het manifest en de bundel verschilt.";
