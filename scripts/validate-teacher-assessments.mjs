@@ -11,8 +11,11 @@ assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|
 assert.ok(page.includes('Er wordt niets ingeleverd of becijferd'),'Leerling moet weten dat het om oefenen gaat, zonder inlevering of cijfer');
 assert.ok(page.includes('Bekijk feedback')&&page.includes('answerText'),'Leerling moet feedback en antwoordmodel kunnen bekijken');
 assert.ok(page.includes('correctAnswerLetter'),'Meerkeuze-feedback moet het juiste antwoord kunnen tonen');
-assert.ok(page.includes('filter-end') && page.includes('c.end===end'),'Docent moet ook op eindterm kunnen filteren');
-assert.ok(page.includes('dataset.questions.map(q=>String(q.year))') && page.includes('sort((a,b)=>Number(a)-Number(b))') && page.includes('$("filter-year").append(o)'),'Jaartalfilter moet alle beschikbare examenjaren dynamisch uit de dataset vullen');
+assert.ok(page.includes('filter-end') && page.includes('matches("end",c.end)'),'Docent moet ook op eindterm kunnen filteren');
+assert.ok(page.includes('const filterOptions=new Map(),filterSelections=new Map()') && page.includes('filterOptions.set(def.id,values)') && page.includes('chosen.has(String(value??""))'),'Alle filters moeten hun meerkeuzeselecties uit de examendataset verwerken');
+assert.ok(['level','year','type','theme','concept','end'].every(id=>page.includes('id="filter-'+id+'"')) && page.includes('class="multi-filter-all"') && page.includes('class="multi-filter-option"'),'Alle zes filtervelden moeten selectievakjes en een bovenste alles-schakelaar gebruiken');
+assert.ok(page.includes('masterText.textContent=all?"Deselecteer alles":"Selecteer alles"') && page.includes('master.indeterminate=chosen.size>0&&!all'),'De alles-schakelaar moet alle/gedeeltelijke selectie herkenbaar tonen');
+assert.ok(page.includes('read:q=>q.year') && page.includes('Number(a)-Number(b)'),'Jaartalfilter moet alle beschikbare examenjaren dynamisch en chronologisch uit de dataset vullen');
 assert.ok(!['<option>2021</option>','<option>2022</option>','<option>2023</option>','<option>2024</option>','<option>2025</option>','<option>2026</option>'].some(option=>page.includes(option)),'Examenjaren mogen niet hardcoded in de HTML staan');
 assert.ok(page.includes('class="panel set-builder"') && page.includes('class="layout"'),'Oefenset-bediening moet als afzonderlijke balk boven de vraagbank en het contextleesvenster staan');
 assert.ok(page.includes('grid-template-columns:minmax(0,1.22fr) minmax(0,1.97fr)'),'Desktop moet de vrijgekomen middelste kolomruimte aan het contextleesvenster toewijzen');
