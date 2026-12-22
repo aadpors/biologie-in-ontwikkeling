@@ -246,6 +246,8 @@ jobs:
       - name: Check reproducible exam dataset builder syntax
         run: |
           node --check scripts/build-examenoefenen-data.mjs
+          node --check scripts/exam-answer-text-utils.mjs
+          node --test tests/exam-answer-text-utils.test.mjs
           node --check scripts/exam-erratum-utils.mjs
           node --check scripts/exam-score-override-utils.mjs
           node --check scripts/exam-interaction-type-utils.mjs
