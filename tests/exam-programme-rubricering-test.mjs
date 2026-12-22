@@ -30,6 +30,16 @@ for (const item of rubric.questions) {
   assert.equal(item.reviewed, true, key + ": rubricering niet als gecontroleerd gemarkeerd");
   assert.ok(["ai_reviewed", "teacher_reviewed"].includes(item.review_status), key + ": onbekende reviewstatus");
 
+  const studyReferences = item.study_references || [];
+  assert.ok(Array.isArray(studyReferences), key + ": naslagverwijzingen moeten een lijst zijn");
+  for (const reference of studyReferences) {
+    assert.equal(reference?.kind, "external_reference", key + ": onbekend type naslagverwijzing");
+    assert.ok(String(reference.title || "").trim(), key + ": naslagverwijzing mist titel");
+    assert.ok(String(reference.usage || "").trim().length >= 20, key + ": naslagverwijzing mist gebruiksinstructie");
+    assert.ok(!["text", "content", "excerpt", "body", "fullText"].some(field => field in reference),
+      key + ": externe naslagverwijzing mag geen beschermde broninhoud bevatten");
+  }
+
   const answers = exam.steps?.antwoorden?.evidence?.questions || [];
   const analyses = exam.steps?.opgaven_analyse?.evidence?.questions || [];
   const answer = answers.find(question => Number(question.question_number) === Number(item.question_number));
