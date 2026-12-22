@@ -830,3 +830,14 @@ De vijfdelige vraag havo 2021 tijdvak 2 vraag 14 heeft een afwijkende officiële
 Alle nieuwe records bevatten een verwijzing naar het oorspronkelijke officiële CvTE-PDF-bestand, de gedrukte pagina en een beschrijving van de scoregrens. Er is geen generieke scoreverdeling afgeleid uit alleen het aantal onderdelen.
 
 De volgende CI-run moet bevestigen dat de datasetbouwer nu alle 152 gesloten vragen volledig kan voorzien van een gecontroleerde antwoordsleutel en scoremap. Daarna moeten de officiële CV-snippets, de AI-kandidaatbundels, de website-, browser- en Supabase-tests afzonderlijk slagen. Geen merge, deployment, leerlingproductie-AI of modelaanroepen.
+
+
+### Dubbele vraagafbeeldingen — definitieve fragmentgrenzen gebruiken — 22 december 2026
+
+Na de volledige scorekaartreparatie stopte de datasetbouwer bij vwo 2022 tijdvak 1, vraag 33: twee hashedupdates van `selected-question-33` stonden nog in de immutable synchronisatiesnapshot. De volledige inventaris van alle 28 gepubliceerde examens vond precies twee vragen zonder unieke beeldkeuze: vraag 33 en 34 uit hetzelfde examen.
+
+De definitieve Examenverwerker-selecties op pagina 17 zijn vergeleken met beide opgeslagen beelden:
+- Vraag 33: de gecontroleerde selectie loopt van y=12502 tot y=12573 en bevat alleen de volledige vraagtekst en de opties A–C. Gekozen: `selected-question-33-3d0431e24a59.png`. De alternatieve oude crop bevat ook de toelichting en afbeelding die voor vraag 34 nodig zijn.
+- Vraag 34: de gecontroleerde selectie loopt van y=12595 tot y=12909 en bevat de meetopstelling, de begeleidende tekst en de vraag. Gekozen: `selected-question-34-56415ed9f403.png`. De alternatieve oude crop bevat alleen de slotvraag en mist de benodigde stimulus.
+
+Beide exacte bestandsnamen zijn toegevoegd aan `selectedQuestionOverrides`. Er is niets uit de bronmap verwijderd; oudere crops blijven behouden voor reproduceerbaarheid. De controle van de volledige manifestinventaris vond geen andere examenvragen met een niet-opgeloste dubbele beeldkeuze.

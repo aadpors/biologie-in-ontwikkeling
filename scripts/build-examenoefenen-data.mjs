@@ -89,7 +89,14 @@ const selectedQuestionOverrides = {
     "3": "selected-question-03-0b5bcb7ac78a.png",
     "5": "selected-question-05-d563e8440883.png"
   },
-  // Visueel gecontroleerde complete selectie; de standaardselectie bevat alleen de instructieregel.
+  // The final reviewed boundaries on page 17 split question 33 from the
+  // stimulus and diagram needed by question 34. Older hashed crops remain
+  // in the immutable source snapshot, so choose the exact reviewed crops.
+  "436031b0d5fff7fee7e3": {
+    "33": "selected-question-33-3d0431e24a59.png",
+    "34": "selected-question-34-56415ed9f403.png"
+  },
+  // Visually gecontroleerde complete selectie; de standaardselectie bevat alleen de instructieregel.
   "dec33635fcfd2ac1562f": {
     "32": "selected-question-32-f9ffffbe536a.png"
   }
