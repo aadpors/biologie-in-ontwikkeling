@@ -83,7 +83,7 @@ test("source description preserves multiple curriculum mappings and explains sco
     },
     officialAssessment: {
       answerText: "1. wel\\n2. niet\\n3. wel",
-      closedAnswerItemCount: 3,
+      closedAnswerCorrectOptions: ["wel", "niet", "wel"],
       closedAnswerScoreMap: [0, 0, 1, 2]
     },
     images: [],
