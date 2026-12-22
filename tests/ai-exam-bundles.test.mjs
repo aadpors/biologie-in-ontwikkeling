@@ -133,6 +133,7 @@ test("the reviewed self-contained havo 2022 t3 question is complete without a se
       maxPoints:2,cvMaxPoints:2,options:[],classification:{theme:"Regeling en homeostase"},
       answerText:"1. juist\n2. onjuist\n3. juist",
       closedAnswerForm:"juist / onjuist",
+      closedAnswerItemCount:3,
       closedAnswerCorrectOptions:["juist","onjuist","juist"],
       closedAnswerScoreMap:[0,0,1,2],
       questionImages:[{url:"https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"+commit+"/examenverwerker/0.19/synced-data/exams/fixture/derived/opgaven_fragments/question-08.png"}]
@@ -150,6 +151,9 @@ test("the reviewed self-contained havo 2022 t3 question is complete without a se
   const bundle=JSON.parse(fs.readFileSync(path.join(outputDir,entry.bundlePath),"utf8"));
   assert.equal(bundle.context.standalone,true);
   assert.match(bundle.context.standaloneEvidence,/volledige stemtekst/i);
+  assert.equal(bundle.officialAssessment.closedAnswerItemCount,3,
+    "The source bundle must carry the count that defines closed-answer score-map positions");
+  assert.deepEqual(bundle.officialAssessment.closedAnswerScoreMap,[0,0,1,2]);
   assert.deepEqual(bundle.images.map(image=>image.kind),["question","official_answer_model"]);
   // A second standalone question must not inherit the one reviewed exception.
   const secondQuestionImage=path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments","question-09.png");
