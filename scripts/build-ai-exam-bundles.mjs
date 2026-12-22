@@ -35,7 +35,7 @@ export function normalizeExamText(value) {
   for (const [source, replacement] of EXAM_TEXT_GLYPH_REPLACEMENTS) {
     normalized = normalized.split(source).join(replacement);
   }
-  return normalized.replace(/(^|\\n)([ \\t]*)•[ \\t]*/g, "$1$2• ");
+  return normalized.replace(/(^|\n)([ \t]*)•[ \t]*/g, "$1$2• ");
 }
 
 function normalizeExamTextTree(value) {
