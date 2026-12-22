@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - bouw/examenverwerker-0.19-voorzichtig
+      - data/examenverwerker-sync
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'examenoefenen.html'
@@ -96,7 +96,7 @@ jobs:
       - name: Check out the Examenverwerker synchronization snapshot
         uses: actions/checkout@v4
         with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
+          ref: data/examenverwerker-sync
           path: examenverwerker-source
 
       - name: Set up Node.js
@@ -170,7 +170,7 @@ jobs:
         if: steps.detect.outputs.dataset_changed == 'true'
         working-directory: website
         env:
-          EXAM_DATA_SOURCE_BRANCH: bouw/examenverwerker-0.19-voorzichtig
+          EXAM_DATA_SOURCE_BRANCH: data/examenverwerker-sync
         run: |
           node scripts/build-examenoefenen-data.mjs \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
