@@ -90,6 +90,10 @@ const assert = require("node:assert/strict");
     await page.waitForFunction(() =>
       document.querySelector("#loadState")?.textContent === "Acht bronbundels gecontroleerd"
     );
+    await page.waitForFunction(() => {
+      const results = [...document.querySelectorAll("#main .image-check")];
+      return results.length > 0 && results.every(node => node.classList.contains("ok"));
+    }, null, { timeout: 60000 });
     await page.locator("#candidateList .candidate").nth(1).click();
     await page.waitForFunction(() => {
       const results = [...document.querySelectorAll("#main .image-check")];
