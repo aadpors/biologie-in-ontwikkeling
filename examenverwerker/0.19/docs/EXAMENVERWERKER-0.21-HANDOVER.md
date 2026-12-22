@@ -1,5 +1,8 @@
 # Handover Examenverwerker 0.21.7 — herstel van Ollama-start op Windows
 
+> **Historisch document.** De hieronder beschreven scheiding tussen programmabranches en `bouw/examenverwerker-0.19-voorzichtig` gold vóór de 1.0.1-migratie van 22 december 2026. De actuele Examenverwerker synchroniseert naar `main`, onder `examenverwerker/0.19/synced-data/`. De oude branch-head blijft via `archief/examenverwerker-sync-2026-12-21` bereikbaar voor bestaande bronlinks.
+
+
 ## Releasekandidaat 0.21.7
 
 - De foutmelding `De lokale Ollama-server is niet bereikbaar` kon blijven optreden wanneer de Windows-achtergrondservice niet actief was. De vorige bootstrap probeerde uitsluitend `ollama.exe serve` te starten.

@@ -10,8 +10,6 @@ on:
   pull_request:
     branches:
       - main
-      - bouw/examenverwerker-0.21-erratum-score
-      - release/examenverwerker-1.0.0-mainline
     paths:
       - 'examenverwerker/0.19/**'
       - '!examenverwerker/0.19/synced-data/**'
@@ -20,13 +18,14 @@ on:
       - 'scripts/build-examenoefenen-data.mjs'
       - 'tests/admin-browser-test.cjs'
   push:
-    # Iedere commit op een ondersteunde releasebranch krijgt een build. De
-    # beheerpagina accepteert uitsluitend een geslaagde push-run voor exact de
-    # branch-head; een path-filter zou anders geen actueel portable artifact opleveren.
+    # Data-only synchronisatiecommits veranderen het portable programma niet.
+    # Ze mogen dus geen nieuwe Windows-build starten; de oefenmodule-publicatie
+    # reageert afzonderlijk op wijzigingen onder synced-data.
     branches:
       - main
-      - bouw/examenverwerker-0.21-erratum-score
-      - release/examenverwerker-1.0.0-mainline
+    paths-ignore:
+      - 'examenverwerker/0.19/synced-data/**'
+      - 'examenverwerker/0.19/learning/**'
   workflow_dispatch:
 
 concurrency:
@@ -49,18 +48,6 @@ jobs:
       # Controleer exact de code die in de pull request wordt beoordeeld.
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Check out the current synchronized exam source data for regression fixtures
-        uses: actions/checkout@v4
-        with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
-          path: _examenverwerker-source
-          sparse-checkout: |
-            examenverwerker/0.19/synced-data
-          sparse-checkout-cone-mode: true
-
-      - name: Restore source-image fixtures used by regression tests
-        run: cp -a ../../_examenverwerker-source/examenverwerker/0.19/synced-data ./synced-data
 
       # Gebruik dezelfde Python-hoofdversie als de Windows-startscripts.
       - name: Set up Python 3.12
@@ -129,7 +116,7 @@ jobs:
     name: Windows-startcontrole en portable downloadpakket
     # Test de echte updater tegen de branch die wordt gebouwd. De geïnstalleerde
     # app gebruikt standaard main; de CI-override is alleen voor deze smoketest.
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score' || github.ref == 'refs/heads/release/examenverwerker-1.0.0-mainline'
+    if: github.ref == 'refs/heads/main'
     needs: verify
     runs-on: windows-latest
     timeout-minutes: 35

@@ -50,7 +50,8 @@ STATUS = ".github-sync-status.json"
 # De standaardbestemming is de door de gebruiker aangewezen ontwikkelbranch.
 # Een ontbrekende branch wordt nooit stilzwijgend vervangen door main.
 DEFAULT_REPOSITORY = "aadpors/biologie-in-ontwikkeling"
-DEFAULT_BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
+LEGACY_SYNC_BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
+DEFAULT_BRANCH = "main"
 # Alle door de runtime gemaakte bestanden blijven buiten de Bioscope-site-root.
 SYNC_DATA_DIR = "examenverwerker/0.19/synced-data"
 # De Git Database API ontvangt create-blob-inhoud als Base64 in JSON.
@@ -188,7 +189,32 @@ def _config(root: Path) -> dict[str, Any]:
     if not isinstance(value, dict):
         value = {}
     value.setdefault("repository", DEFAULT_REPOSITORY)
-    value.setdefault("branch", DEFAULT_BRANCH)
+
+    # Bestaande 1.0-installaties synchroniseerden naar de aparte gegevensbranch.
+    # Verhuis alleen de bekende oude configuratie van deze repository naar main;
+    # behoud token (in Windows Credential Manager), repository en overige instellingen.
+    if (
+        str(value.get("repository") or "") == DEFAULT_REPOSITORY
+        and str(value.get("branch") or "").strip() == LEGACY_SYNC_BRANCH
+    ):
+        value["branch"] = DEFAULT_BRANCH
+        _write(root / CONFIG, value)
+
+        # Verhuis tegelijk de content-hashcheckpoint naar dezelfde bestemming.
+        # De oude branchdata is als identieke subtree naar main overgezet; door
+        # de checkpoint te behouden blijven pending uploads en conflictcontrole
+        # intact en wordt niet onnodig de volledige databibliotheek opnieuw geüpload.
+        state_path = root / STATE
+        state = _read(state_path, {})
+        if (
+            isinstance(state, dict)
+            and str(state.get("repository") or "") == DEFAULT_REPOSITORY
+            and str(state.get("branch") or "").strip() == LEGACY_SYNC_BRANCH
+        ):
+            state["branch"] = DEFAULT_BRANCH
+            _write(state_path, state)
+    else:
+        value.setdefault("branch", DEFAULT_BRANCH)
     return value
 
 

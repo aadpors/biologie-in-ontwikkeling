@@ -8,14 +8,16 @@ De module is een zelfstandige HTML/JavaScript-implementatie. Er wordt geen ifram
 
 ## Welke Examenverwerker-bron is leidend?
 
+De gegevenssynchronisatie staat sinds 22 december 2026 op `main`. De oorspronkelijke branch-head `af572c753057da60c3102a87dc7cceb444f14e02` blijft bereikbaar via de archiefbranch `archief/examenverwerker-sync-2026-12-21`. Bestaande, op commit-SHA gebaseerde links in de gepubliceerde dataset blijven daardoor werken; de dataset-URL's zijn niet herschreven.
+
 Er zijn twee synchronisatiesnapshots aangetroffen:
 
 | Branch | Manifest | Volledig geregistreerde examens | Beoordeling |
 |---|---:|---:|---|
 | \`examen-data\` | 2.095 bestanden | 7 | Onvoldoende voor havo/vwo 2023–2026 |
-| \`bouw/examenverwerker-0.19-voorzichtig\` | 4.772 bestanden | 16 | Gebruikt voor deze herbouw |
+| \`main\` (snapshot overgezet op 22-12-2026) | 8.084 manifestbestanden | Actuele status in leerdataset | Huidige synchronisatiebron |
 
-De branch \`examen-data\` bevat inderdaad 2.095 bestanden, maar het manifest en bronregister tonen slechts zeven examens. Deze snapshot is dus geen volledige bron voor de gevraagde periode. De actieve Examenverwerker-werkbranch bevat de zestien volledig verwerkte examens en daarnaast twaalf aanvullende bron-/holdoutmappen. Alleen de zestien volledig verwerkte examens zijn in de oefenmodule opgenomen.
+De branch \`examen-data\` bevat inderdaad 2.095 bestanden, maar het manifest en bronregister tonen slechts zeven examens. Deze snapshot is dus geen volledige bron voor de gevraagde periode. Het overgezette Examenverwerker-snapshot bevat zowel afgeronde examens als aanvullende bron- en holdoutimports. De actuele leerdataset en databaseback-up zijn leidend voor de verwerkingsstatus; behandel een import niet als volledig verwerkt zonder afgeronde workflow- en publicatie-evidence.
 
 De gebruikte bronversie is vastgezet op commit:
 
@@ -58,7 +60,7 @@ In 19 gevallen verschillen het geregistreerde vraagtype uit de vraaganalyse en h
 De builder verwacht een lokale checkout/worktree van de bronbranch en de exacte broncommit. Vanuit de Bioscope-repository:
 
 \`\`\`bash
-git fetch origin bouw/examenverwerker-0.19-voorzichtig
+git fetch origin main
 git worktree add ../examenverwerker-bron 5d97a346394848f0079e6dd48cc83abf8022c629
 node scripts/build-examenoefenen-data.mjs ../examenverwerker-bron/examenverwerker/0.19/synced-data 5d97a346394848f0079e6dd48cc83abf8022c629
 \`\`\`

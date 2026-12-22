@@ -90,9 +90,8 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = id => document.getElementById(id);
 const RELEASE_BRANCH = "main";
-const RELEASE_VERSION = "1.0.0";
-const BRANCH_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/branches/bouw%2Fexamenverwerker-0.21-erratum-score";
-const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=20&branch=bouw%2Fexamenverwerker-0.21-erratum-score";
+const RELEASE_VERSION = "1.0.1";
+const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=20&branch=main";
 const WORKFLOW_PAGE = "https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Amain";
 function message(text,kind=""){const el=$("message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
 function dashboardMessage(text,kind=""){const el=$("dashboard-message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
@@ -105,42 +104,32 @@ async function loadPackage(){
   $("package-status").textContent="Nieuwste gecontroleerde portable build wordt opgezocht…";
   $("package-link").href=WORKFLOW_PAGE;
   try{
-    // Vraag eerst de huidige branch-head op. Een eerder geslaagde build
-    // mag nooit worden aangeboden wanneer nieuwere 0.21-code nog niet is
-    // gevalideerd of wanneer de laatste workflow voor die commit faalde.
-    const branchResponse=await fetch(BRANCH_API,{headers:{Accept:"application/vnd.github+json"}});
-    if(!branchResponse.ok)throw new Error("GitHub branch API "+branchResponse.status);
-    const branchPayload=await branchResponse.json();
-    const currentSha=branchPayload.commit?.sha;
-    if(!currentSha)throw new Error("GitHub gaf geen actuele 0.21-branchcommit terug.");
+    // Data-only commits worden bewust niet als programmabuild uitgevoerd.
+    // Controleer daarom de nieuwste Examenverwerker-pushrun op main en eis
+    // zowel een geslaagde workflow als het exacte, actuele programmaversienummer.
     const response=await fetch(WORKFLOW_API,{headers:{Accept:"application/vnd.github+json"}});
     if(!response.ok)throw new Error("GitHub Actions API "+response.status);
     const payload=await response.json();
     const runs=(payload.workflow_runs||[]).filter(run=>
-      run.status==="completed" &&
-      run.conclusion==="success" &&
-      run.event==="push" &&
-      run.head_branch===RELEASE_BRANCH &&
-      run.head_sha===currentSha
+      run.event==="push" && run.head_branch===RELEASE_BRANCH
     );
-    for(const run of runs){
-      const artifactResponse=await fetch("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/runs/"+run.id+"/artifacts",{headers:{Accept:"application/vnd.github+json"}});
-      if(!artifactResponse.ok)continue;
-      const artifactPayload=await artifactResponse.json();
-      const artifact=(artifactPayload.artifacts||[]).find(item=>!item.expired&&item.name==="examenverwerker-"+RELEASE_VERSION+"-portable");
-      if(!artifact)continue;
-      const version=artifact.name.replace(/^examenverwerker-/,"").replace(/-portable$/,"");
-      $("package-version").textContent="Examenverwerker "+version;
-      $("package-status").textContent="Laatste geslaagde build · "+new Date(run.updated_at).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"})+" · artifact beschikbaar tot "+new Date(artifact.expires_at).toLocaleDateString("nl-NL");
-      $("package-link").href=artifact.archive_download_url;
-      $("package-link").textContent="Download "+version;
-      return;
+    const latestRun=runs[0];
+    if(!latestRun || latestRun.status!=="completed" || latestRun.conclusion!=="success"){
+      throw new Error("De nieuwste Examenverwerker-build op main is nog niet succesvol afgerond.");
     }
-    $("package-version").textContent="Examenverwerker-download";
-    $("package-status").textContent="Geen niet-verlopen portable build gevonden. Open de workflow voor de actuele status.";
+    const artifactResponse=await fetch("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/runs/"+latestRun.id+"/artifacts",{headers:{Accept:"application/vnd.github+json"}});
+    if(!artifactResponse.ok)throw new Error("GitHub artifact API "+artifactResponse.status);
+    const artifactPayload=await artifactResponse.json();
+    const artifact=(artifactPayload.artifacts||[]).find(item=>!item.expired&&item.name==="examenverwerker-"+RELEASE_VERSION+"-portable");
+    if(!artifact)throw new Error("De nieuwste geslaagde build bevat geen portable pakket voor deze programmaversie.");
+    const version=artifact.name.replace(/^examenverwerker-/,"").replace(/-portable$/,"");
+    $("package-version").textContent="Examenverwerker "+version;
+    $("package-status").textContent="Nieuwste geslaagde programmabuild · "+new Date(latestRun.updated_at).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"})+" · artifact beschikbaar tot "+new Date(artifact.expires_at).toLocaleDateString("nl-NL");
+    $("package-link").href=artifact.archive_download_url;
+    $("package-link").textContent="Download "+version;
   }catch(error){
     $("package-version").textContent="Examenverwerker-download";
-    $("package-status").textContent="De buildstatus kon niet automatisch worden opgehaald. Open de workflow om de nieuwste geslaagde build te kiezen.";
+    $("package-status").textContent="Geen actuele, geslaagde portable build gevonden. Open de workflow om de nieuwste status te controleren.";
   }
 }
 function renderDaily(events){

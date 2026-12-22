@@ -1,0 +1,48 @@
+{
+  "exam_key": "05a0c54cdf31d9bc8134",
+  "title": "VW-1018-a-18-2",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "VW-1018-a-18-2-u.pdf",
+      "source_sha256": "558baff50857a0c9ef1459cb27195bc9c8fdf229a565f19bbeb729d548efcbd6",
+      "page_count": 1,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 11.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "VW-1018-a-18-2-o.pdf",
+      "source_sha256": "b796b92489a08435a6ed4173fc6d5a30071225851f3e4fd135845745a0d91c7e",
+      "page_count": 21,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 11.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "VW-1018-a-18-2-c.pdf",
+      "source_sha256": "6f49fbe6d4525bf64cec760330c2a86e24acfd3f1dfa009b01d94169df1e57b8",
+      "page_count": 14,
+      "author": "Jose Bruens",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": "Correctievoorschrift VMBO-BB/KB/GL en TL/HAVO/VWO",
+      "pdf_creator": "Acrobat PDFMaker 11 voor Word",
+      "pdf_producer": "Adobe PDF Library 11.0",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    }
+  ]
+}

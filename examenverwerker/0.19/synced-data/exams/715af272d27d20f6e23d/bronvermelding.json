@@ -1,0 +1,67 @@
+{
+  "exam_key": "715af272d27d20f6e23d",
+  "title": "HA-1018-a-19-1",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "HA-1018-a-19-1-c-A.pdf",
+      "source_sha256": "b3aa2b6ef35a2e9b753a112e5b249858c048285ccc2d077226fdb6cd6352cab0",
+      "page_count": 2,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "HA-1018-a-19-1-c-A2.pdf",
+      "source_sha256": "a2a60fc364cad1dd418d400ff39ca69ad2884e2afd8d7089b12a8b5fe01e507b",
+      "page_count": 2,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens",
+        "CvTE",
+        "Cito"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 11.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "HA-1018-a-19-1-c.pdf",
+      "source_sha256": "7a919cb7608f2502b0e6f876946f3cd812a521e62e2104cdb3123a1a15e54d5f",
+      "page_count": 16,
+      "author": "Rieneke van der Wal1",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "Acrobat PDFMaker 11 voor Word",
+      "pdf_producer": "Adobe PDF Library 11.0",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    },
+    {
+      "filename": "HA-1018-a-19-1-o.pdf",
+      "source_sha256": "116a8973a13c67e2591f12d2bab6d7621fd044ace94a9903e2c770c54e88df1a",
+      "page_count": 24,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 11.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    }
+  ]
+}

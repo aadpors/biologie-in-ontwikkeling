@@ -1,0 +1,1725 @@
+{
+  "cache_version": 18,
+  "clean_cv": false,
+  "source_sha256": "f4112d5410d994468cb4eda1019805c5b58b2cd6daab48d67410c8fdf239e2f0",
+  "start_page": 1,
+  "end_page": null,
+  "start_y": 0.0,
+  "metadata": {
+    "width": 745,
+    "height": 15136,
+    "page_gap": 0,
+    "pages": [
+      {
+        "page_number": 2,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          945
+        ],
+        "render_width": 745,
+        "render_height": 945,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 28,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 0,
+        "bottom": 945,
+        "stitched_width": 745,
+        "stitched_height": 945
+      },
+      {
+        "page_number": 3,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          624
+        ],
+        "render_width": 745,
+        "render_height": 624,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 349,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 945,
+        "bottom": 1569,
+        "stitched_width": 745,
+        "stitched_height": 624
+      },
+      {
+        "page_number": 4,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          644
+        ],
+        "render_width": 745,
+        "render_height": 644,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 329,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 1569,
+        "bottom": 2213,
+        "stitched_width": 745,
+        "stitched_height": 644
+      },
+      {
+        "page_number": 5,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          855
+        ],
+        "render_width": 745,
+        "render_height": 855,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 118,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 2213,
+        "bottom": 3068,
+        "stitched_width": 745,
+        "stitched_height": 855
+      },
+      {
+        "page_number": 6,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          973
+        ],
+        "render_width": 745,
+        "render_height": 973,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 0,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 3068,
+        "bottom": 4041,
+        "stitched_width": 745,
+        "stitched_height": 973
+      },
+      {
+        "page_number": 7,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          913
+        ],
+        "render_width": 745,
+        "render_height": 913,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 60,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 4041,
+        "bottom": 4954,
+        "stitched_width": 745,
+        "stitched_height": 913
+      },
+      {
+        "page_number": 8,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          606
+        ],
+        "render_width": 745,
+        "render_height": 606,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 367,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 4954,
+        "bottom": 5560,
+        "stitched_width": 745,
+        "stitched_height": 606
+      },
+      {
+        "page_number": 9,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          946
+        ],
+        "render_width": 745,
+        "render_height": 946,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 27,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 5560,
+        "bottom": 6506,
+        "stitched_width": 745,
+        "stitched_height": 946
+      },
+      {
+        "page_number": 10,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          863
+        ],
+        "render_width": 745,
+        "render_height": 863,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 110,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 6506,
+        "bottom": 7369,
+        "stitched_width": 745,
+        "stitched_height": 863
+      },
+      {
+        "page_number": 11,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          860
+        ],
+        "render_width": 745,
+        "render_height": 860,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 113,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 7369,
+        "bottom": 8229,
+        "stitched_width": 745,
+        "stitched_height": 860
+      },
+      {
+        "page_number": 12,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          800
+        ],
+        "render_width": 745,
+        "render_height": 800,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 173,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 8229,
+        "bottom": 9029,
+        "stitched_width": 745,
+        "stitched_height": 800
+      },
+      {
+        "page_number": 13,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          652
+        ],
+        "render_width": 745,
+        "render_height": 652,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 321,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 9029,
+        "bottom": 9681,
+        "stitched_width": 745,
+        "stitched_height": 652
+      },
+      {
+        "page_number": 14,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          861
+        ],
+        "render_width": 745,
+        "render_height": 861,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 112,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 9681,
+        "bottom": 10542,
+        "stitched_width": 745,
+        "stitched_height": 861
+      },
+      {
+        "page_number": 15,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          947
+        ],
+        "render_width": 745,
+        "render_height": 947,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 26,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 10542,
+        "bottom": 11489,
+        "stitched_width": 745,
+        "stitched_height": 947
+      },
+      {
+        "page_number": 16,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          916
+        ],
+        "render_width": 745,
+        "render_height": 916,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 57,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 11489,
+        "bottom": 12405,
+        "stitched_width": 745,
+        "stitched_height": 916
+      },
+      {
+        "page_number": 17,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          870
+        ],
+        "render_width": 745,
+        "render_height": 870,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 103,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 12405,
+        "bottom": 13275,
+        "stitched_width": 745,
+        "stitched_height": 870
+      },
+      {
+        "page_number": 18,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          888
+        ],
+        "render_width": 745,
+        "render_height": 888,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 85,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 13275,
+        "bottom": 14163,
+        "stitched_width": 745,
+        "stitched_height": 888
+      },
+      {
+        "page_number": 19,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          973
+        ],
+        "render_width": 745,
+        "render_height": 973,
+        "footer_cropped": true,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 0,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 14163,
+        "bottom": 15136,
+        "stitched_width": 745,
+        "stitched_height": 973
+      }
+    ]
+  },
+  "white_row_ranges": [
+    [
+      0,
+      57
+    ],
+    [
+      73,
+      75
+    ],
+    [
+      78,
+      78
+    ],
+    [
+      91,
+      131
+    ],
+    [
+      149,
+      150
+    ],
+    [
+      158,
+      180
+    ],
+    [
+      196,
+      199
+    ],
+    [
+      413,
+      422
+    ],
+    [
+      859,
+      868
+    ],
+    [
+      884,
+      887
+    ],
+    [
+      900,
+      906
+    ],
+    [
+      922,
+      924
+    ],
+    [
+      937,
+      1002
+    ],
+    [
+      1018,
+      1020
+    ],
+    [
+      1036,
+      1039
+    ],
+    [
+      1055,
+      1058
+    ],
+    [
+      1071,
+      1077
+    ],
+    [
+      1090,
+      1095
+    ],
+    [
+      1108,
+      1114
+    ],
+    [
+      1127,
+      1138
+    ],
+    [
+      1423,
+      1433
+    ],
+    [
+      1449,
+      1452
+    ],
+    [
+      1465,
+      1470
+    ],
+    [
+      1486,
+      1489
+    ],
+    [
+      1505,
+      1508
+    ],
+    [
+      1524,
+      1527
+    ],
+    [
+      1543,
+      1545
+    ],
+    [
+      1561,
+      1613
+    ],
+    [
+      2067,
+      2078
+    ],
+    [
+      2094,
+      2096
+    ],
+    [
+      2109,
+      2115
+    ],
+    [
+      2129,
+      2134
+    ],
+    [
+      2150,
+      2153
+    ],
+    [
+      2169,
+      2171
+    ],
+    [
+      2187,
+      2190
+    ],
+    [
+      2205,
+      2256
+    ],
+    [
+      2749,
+      2759
+    ],
+    [
+      2775,
+      2778
+    ],
+    [
+      2793,
+      2803
+    ],
+    [
+      2820,
+      2823
+    ],
+    [
+      2839,
+      2842
+    ],
+    [
+      2858,
+      2860
+    ],
+    [
+      2876,
+      2879
+    ],
+    [
+      2895,
+      2897
+    ],
+    [
+      2900,
+      2905
+    ],
+    [
+      2921,
+      2922
+    ],
+    [
+      2925,
+      2932
+    ],
+    [
+      2945,
+      2950
+    ],
+    [
+      2966,
+      2969
+    ],
+    [
+      2985,
+      2988
+    ],
+    [
+      3004,
+      3025
+    ],
+    [
+      3041,
+      3047
+    ],
+    [
+      3060,
+      3124
+    ],
+    [
+      3142,
+      3143
+    ],
+    [
+      3151,
+      3173
+    ],
+    [
+      3189,
+      3192
+    ],
+    [
+      3208,
+      3210
+    ],
+    [
+      3226,
+      3235
+    ],
+    [
+      3632,
+      3642
+    ],
+    [
+      3658,
+      3660
+    ],
+    [
+      3673,
+      3698
+    ],
+    [
+      3714,
+      3717
+    ],
+    [
+      3733,
+      3735
+    ],
+    [
+      3751,
+      3754
+    ],
+    [
+      3770,
+      3773
+    ],
+    [
+      3789,
+      3792
+    ],
+    [
+      3808,
+      3810
+    ],
+    [
+      3826,
+      3829
+    ],
+    [
+      3842,
+      3867
+    ],
+    [
+      3882,
+      3885
+    ],
+    [
+      3898,
+      3904
+    ],
+    [
+      3919,
+      3923
+    ],
+    [
+      3938,
+      3942
+    ],
+    [
+      3958,
+      3960
+    ],
+    [
+      3976,
+      3979
+    ],
+    [
+      3995,
+      3998
+    ],
+    [
+      4014,
+      4085
+    ],
+    [
+      4640,
+      4648
+    ],
+    [
+      4664,
+      4667
+    ],
+    [
+      4683,
+      4685
+    ],
+    [
+      4701,
+      4704
+    ],
+    [
+      4720,
+      4723
+    ],
+    [
+      4739,
+      4742
+    ],
+    [
+      4758,
+      4761
+    ],
+    [
+      4776,
+      4780
+    ],
+    [
+      4796,
+      4798
+    ],
+    [
+      4813,
+      4817
+    ],
+    [
+      4833,
+      4836
+    ],
+    [
+      4852,
+      4873
+    ],
+    [
+      4889,
+      4892
+    ],
+    [
+      4905,
+      4911
+    ],
+    [
+      4927,
+      4930
+    ],
+    [
+      4946,
+      5001
+    ],
+    [
+      5057,
+      5067
+    ],
+    [
+      5083,
+      5086
+    ],
+    [
+      5102,
+      5104
+    ],
+    [
+      5120,
+      5123
+    ],
+    [
+      5139,
+      5142
+    ],
+    [
+      5158,
+      5161
+    ],
+    [
+      5177,
+      5179
+    ],
+    [
+      5195,
+      5198
+    ],
+    [
+      5214,
+      5217
+    ],
+    [
+      5233,
+      5254
+    ],
+    [
+      5270,
+      5273
+    ],
+    [
+      5289,
+      5291
+    ],
+    [
+      5307,
+      5311
+    ],
+    [
+      5327,
+      5329
+    ],
+    [
+      5345,
+      5367
+    ],
+    [
+      5383,
+      5386
+    ],
+    [
+      5402,
+      5404
+    ],
+    [
+      5420,
+      5423
+    ],
+    [
+      5439,
+      5442
+    ],
+    [
+      5458,
+      5461
+    ],
+    [
+      5477,
+      5479
+    ],
+    [
+      5495,
+      5498
+    ],
+    [
+      5514,
+      5517
+    ],
+    [
+      5533,
+      5536
+    ],
+    [
+      5552,
+      5616
+    ],
+    [
+      5631,
+      5635
+    ],
+    [
+      5643,
+      5665
+    ],
+    [
+      5678,
+      5684
+    ],
+    [
+      5700,
+      5708
+    ],
+    [
+      6266,
+      6276
+    ],
+    [
+      6291,
+      6295
+    ],
+    [
+      6311,
+      6314
+    ],
+    [
+      6330,
+      6332
+    ],
+    [
+      6345,
+      6370
+    ],
+    [
+      6386,
+      6389
+    ],
+    [
+      6405,
+      6407
+    ],
+    [
+      6423,
+      6426
+    ],
+    [
+      6442,
+      6445
+    ],
+    [
+      6461,
+      6464
+    ],
+    [
+      6480,
+      6482
+    ],
+    [
+      6498,
+      6563
+    ],
+    [
+      6579,
+      6581
+    ],
+    [
+      6594,
+      6600
+    ],
+    [
+      6616,
+      6619
+    ],
+    [
+      6635,
+      6638
+    ],
+    [
+      6654,
+      6656
+    ],
+    [
+      6670,
+      6675
+    ],
+    [
+      6691,
+      6694
+    ],
+    [
+      6710,
+      6712
+    ],
+    [
+      6715,
+      6720
+    ],
+    [
+      6736,
+      6737
+    ],
+    [
+      6740,
+      6746
+    ],
+    [
+      6762,
+      6765
+    ],
+    [
+      6781,
+      6784
+    ],
+    [
+      6800,
+      6803
+    ],
+    [
+      6818,
+      6827
+    ],
+    [
+      7241,
+      7251
+    ],
+    [
+      7267,
+      7270
+    ],
+    [
+      7286,
+      7288
+    ],
+    [
+      7303,
+      7307
+    ],
+    [
+      7322,
+      7326
+    ],
+    [
+      7342,
+      7345
+    ],
+    [
+      7361,
+      7426
+    ],
+    [
+      7441,
+      7445
+    ],
+    [
+      7460,
+      7463
+    ],
+    [
+      7479,
+      7482
+    ],
+    [
+      7495,
+      7501
+    ],
+    [
+      7517,
+      7520
+    ],
+    [
+      7536,
+      7538
+    ],
+    [
+      7554,
+      7557
+    ],
+    [
+      7573,
+      7576
+    ],
+    [
+      7592,
+      7595
+    ],
+    [
+      7611,
+      7613
+    ],
+    [
+      7629,
+      7632
+    ],
+    [
+      7648,
+      7651
+    ],
+    [
+      7667,
+      7688
+    ],
+    [
+      7704,
+      7707
+    ],
+    [
+      7723,
+      7726
+    ],
+    [
+      7742,
+      7745
+    ],
+    [
+      7761,
+      7766
+    ],
+    [
+      8116,
+      8130
+    ],
+    [
+      8146,
+      8149
+    ],
+    [
+      8165,
+      8167
+    ],
+    [
+      8183,
+      8186
+    ],
+    [
+      8202,
+      8205
+    ],
+    [
+      8221,
+      8274
+    ],
+    [
+      8755,
+      8765
+    ],
+    [
+      8781,
+      8784
+    ],
+    [
+      8800,
+      8802
+    ],
+    [
+      8818,
+      8821
+    ],
+    [
+      8836,
+      8840
+    ],
+    [
+      8843,
+      8847
+    ],
+    [
+      8860,
+      8865
+    ],
+    [
+      8868,
+      8873
+    ],
+    [
+      8889,
+      8892
+    ],
+    [
+      8908,
+      8911
+    ],
+    [
+      8926,
+      8929
+    ],
+    [
+      8944,
+      8967
+    ],
+    [
+      8983,
+      8986
+    ],
+    [
+      9002,
+      9005
+    ],
+    [
+      9021,
+      9085
+    ],
+    [
+      9103,
+      9104
+    ],
+    [
+      9112,
+      9134
+    ],
+    [
+      9150,
+      9153
+    ],
+    [
+      9169,
+      9171
+    ],
+    [
+      9184,
+      9196
+    ],
+    [
+      9460,
+      9470
+    ],
+    [
+      9483,
+      9488
+    ],
+    [
+      9504,
+      9507
+    ],
+    [
+      9523,
+      9526
+    ],
+    [
+      9542,
+      9545
+    ],
+    [
+      9561,
+      9563
+    ],
+    [
+      9579,
+      9601
+    ],
+    [
+      9617,
+      9620
+    ],
+    [
+      9636,
+      9638
+    ],
+    [
+      9652,
+      9657
+    ],
+    [
+      9673,
+      9725
+    ],
+    [
+      9766,
+      9775
+    ],
+    [
+      9790,
+      9794
+    ],
+    [
+      9810,
+      9813
+    ],
+    [
+      9829,
+      9831
+    ],
+    [
+      9845,
+      9850
+    ],
+    [
+      9863,
+      9869
+    ],
+    [
+      9882,
+      9888
+    ],
+    [
+      9901,
+      9906
+    ],
+    [
+      9919,
+      9925
+    ],
+    [
+      9938,
+      9949
+    ],
+    [
+      10046,
+      10056
+    ],
+    [
+      10072,
+      10075
+    ],
+    [
+      10090,
+      10094
+    ],
+    [
+      10110,
+      10113
+    ],
+    [
+      10128,
+      10131
+    ],
+    [
+      10144,
+      10150
+    ],
+    [
+      10166,
+      10169
+    ],
+    [
+      10185,
+      10188
+    ],
+    [
+      10204,
+      10206
+    ],
+    [
+      10222,
+      10225
+    ],
+    [
+      10241,
+      10250
+    ],
+    [
+      10534,
+      10599
+    ],
+    [
+      10615,
+      10617
+    ],
+    [
+      10633,
+      10639
+    ],
+    [
+      10847,
+      10850
+    ],
+    [
+      10866,
+      10869
+    ],
+    [
+      10884,
+      10887
+    ],
+    [
+      10903,
+      10909
+    ],
+    [
+      10922,
+      10925
+    ],
+    [
+      10941,
+      10944
+    ],
+    [
+      10960,
+      10968
+    ],
+    [
+      11139,
+      11150
+    ],
+    [
+      11166,
+      11169
+    ],
+    [
+      11185,
+      11193
+    ],
+    [
+      11206,
+      11221
+    ],
+    [
+      11236,
+      11238
+    ],
+    [
+      11251,
+      11257
+    ],
+    [
+      11270,
+      11276
+    ],
+    [
+      11289,
+      11294
+    ],
+    [
+      11307,
+      11313
+    ],
+    [
+      11326,
+      11332
+    ],
+    [
+      11345,
+      11371
+    ],
+    [
+      11385,
+      11390
+    ],
+    [
+      11406,
+      11427
+    ],
+    [
+      11443,
+      11446
+    ],
+    [
+      11459,
+      11465
+    ],
+    [
+      11481,
+      11532
+    ],
+    [
+      12164,
+      12175
+    ],
+    [
+      12190,
+      12194
+    ],
+    [
+      12210,
+      12231
+    ],
+    [
+      12246,
+      12250
+    ],
+    [
+      12265,
+      12269
+    ],
+    [
+      12284,
+      12287
+    ],
+    [
+      12303,
+      12306
+    ],
+    [
+      12322,
+      12325
+    ],
+    [
+      12340,
+      12362
+    ],
+    [
+      12378,
+      12381
+    ],
+    [
+      12397,
+      12461
+    ],
+    [
+      12479,
+      12480
+    ],
+    [
+      12488,
+      12510
+    ],
+    [
+      12525,
+      12529
+    ],
+    [
+      12545,
+      12547
+    ],
+    [
+      12563,
+      12571
+    ],
+    [
+      13002,
+      13010
+    ],
+    [
+      13026,
+      13029
+    ],
+    [
+      13045,
+      13048
+    ],
+    [
+      13064,
+      13067
+    ],
+    [
+      13083,
+      13085
+    ],
+    [
+      13101,
+      13104
+    ],
+    [
+      13120,
+      13142
+    ],
+    [
+      13158,
+      13160
+    ],
+    [
+      13176,
+      13179
+    ],
+    [
+      13195,
+      13198
+    ],
+    [
+      13211,
+      13217
+    ],
+    [
+      13233,
+      13235
+    ],
+    [
+      13248,
+      13254
+    ],
+    [
+      13267,
+      13332
+    ],
+    [
+      13348,
+      13350
+    ],
+    [
+      13366,
+      13369
+    ],
+    [
+      13385,
+      13388
+    ],
+    [
+      13404,
+      13407
+    ],
+    [
+      13423,
+      13425
+    ],
+    [
+      13438,
+      13444
+    ],
+    [
+      13460,
+      13463
+    ],
+    [
+      13479,
+      13482
+    ],
+    [
+      13495,
+      13500
+    ],
+    [
+      13516,
+      13519
+    ],
+    [
+      13535,
+      13544
+    ],
+    [
+      13889,
+      13898
+    ],
+    [
+      13914,
+      13917
+    ],
+    [
+      13933,
+      13935
+    ],
+    [
+      13951,
+      13954
+    ],
+    [
+      13970,
+      13973
+    ],
+    [
+      13989,
+      13992
+    ],
+    [
+      14008,
+      14010
+    ],
+    [
+      14026,
+      14048
+    ],
+    [
+      14064,
+      14067
+    ],
+    [
+      14083,
+      14085
+    ],
+    [
+      14100,
+      14104
+    ],
+    [
+      14117,
+      14123
+    ],
+    [
+      14136,
+      14142
+    ],
+    [
+      14155,
+      14207
+    ],
+    [
+      14658,
+      14671
+    ],
+    [
+      14687,
+      14708
+    ],
+    [
+      14724,
+      15075
+    ],
+    [
+      15078,
+      15088
+    ],
+    [
+      15100,
+      15103
+    ],
+    [
+      15115,
+      15118
+    ],
+    [
+      15128,
+      15135
+    ]
+  ]
+}

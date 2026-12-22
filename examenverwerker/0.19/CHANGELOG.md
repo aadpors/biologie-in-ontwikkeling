@@ -1,4 +1,14 @@
-# Examenverwerker 1.0.0 — geïntegreerde stabiele release
+# Examenverwerker — wijzigingen
+
+## 1.0.1 — gegevenssynchronisatie geconsolideerd op main (22 december 2026)
+
+- Synchroniseer examenbronnen, fragmenten, databaseback-up, leerdataset en analysebestanden naar `main` onder `examenverwerker/0.19/synced-data/`.
+- Migreer een bestaande lokale configuratie met de oude gegevensbranch automatisch naar `main`; repository, overige instellingen, Windows Credential Manager-token en lokale SQLite-database blijven behouden.
+- Behoud de oude bronbranch-head als aparte archiefbranch `archief/examenverwerker-sync-2026-12-21`, zodat bestaande bronlinks met oude commit-SHA's geldig blijven zonder duizenden historische commits in de main-geschiedenis te trekken.
+- Laat CI, de oefenmodule-publicatie en de sitevalidatie hun bronbestanden uit de huidige `main`- of PR-revisie lezen. Data-only synchronisatiecommits starten geen nieuwe portable programmabuild.
+- De portable installatie blijft uitsluitend programmabestanden bevatten; de gesynchroniseerde database en examenbestanden blijven buiten het ZIP-pakket.
+
+## 1.0.0 — geïntegreerde stabiele release
 
 ## 1.0.0 — integratie vanaf main en geteste 0.21.30-code
 

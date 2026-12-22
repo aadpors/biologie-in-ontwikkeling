@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - bouw/examenverwerker-0.19-voorzichtig
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'examenoefenen.html'
@@ -44,6 +43,7 @@ on:
       - main
     paths:
       - 'scripts/render-published-cv-snippets.py'
+      - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/build-examenoefenen-data.mjs'
       - 'scripts/exam-context-group-utils.mjs'
       - 'tests/exam-context-group-utils.test.mjs'
@@ -93,10 +93,10 @@ jobs:
           fetch-depth: 2
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Check out the Examenverwerker synchronization snapshot
+      - name: Check out the Examenverwerker source snapshot from the current revision
         uses: actions/checkout@v4
         with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: examenverwerker-source
 
       - name: Set up Node.js
@@ -170,7 +170,7 @@ jobs:
         if: steps.detect.outputs.dataset_changed == 'true'
         working-directory: website
         env:
-          EXAM_DATA_SOURCE_BRANCH: bouw/examenverwerker-0.19-voorzichtig
+          EXAM_DATA_SOURCE_BRANCH: main
         run: |
           node scripts/build-examenoefenen-data.mjs \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \

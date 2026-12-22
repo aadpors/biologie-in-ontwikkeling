@@ -1044,7 +1044,7 @@ class FragmentRecoveryMappingTests(unittest.TestCase):
 class GitHubSyncValidationTests(unittest.TestCase):
     def test_sync_defaults_are_the_fixed_repository_and_development_branch(self):
         self.assertEqual(DEFAULT_REPOSITORY, "aadpors/biologie-in-ontwikkeling")
-        self.assertEqual(DEFAULT_BRANCH, "bouw/examenverwerker-0.19-voorzichtig")
+        self.assertEqual(DEFAULT_BRANCH, "main")
 
     def test_empty_configuration_uses_the_fixed_repository_and_branch(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -1053,7 +1053,42 @@ class GitHubSyncValidationTests(unittest.TestCase):
         self.assertEqual(result["branch"], DEFAULT_BRANCH)
         self.assertFalse(result["configured"])
 
-    def test_old_main_configuration_is_not_reported_as_sync_ready(self):
+    def test_legacy_sync_branch_configuration_is_migrated_to_main(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            config_path = root / ".github-sync-config.json"
+            config_path.write_text(json.dumps({
+                "repository": DEFAULT_REPOSITORY,
+                "branch": "bouw/examenverwerker-0.19-voorzichtig",
+                "custom_setting": "behouden",
+            }), encoding="utf-8")
+            state_path = root / STATE
+            original_state = {
+                "repository": DEFAULT_REPOSITORY,
+                "branch": "bouw/examenverwerker-0.19-voorzichtig",
+                "last_commit": "old-sync-commit",
+                "database_sha256": "database-baseline",
+                "database_snapshot_sha256": "compressed-baseline",
+                "files": {"examenverwerker/0.19/synced-data/sync-manifest.json": "manifest-baseline"},
+                "source_files": {"source.pdf": "source-baseline"},
+            }
+            state_path.write_text(json.dumps(original_state), encoding="utf-8")
+
+            result = get_status(root)
+            stored = json.loads(config_path.read_text(encoding="utf-8"))
+            migrated_state = json.loads(state_path.read_text(encoding="utf-8"))
+
+            self.assertEqual(stored["branch"], "main")
+            self.assertEqual(stored["repository"], DEFAULT_REPOSITORY)
+            self.assertEqual(stored["custom_setting"], "behouden")
+            self.assertEqual(result["branch"], "main")
+            self.assertEqual(migrated_state["branch"], "main")
+            for key, value in original_state.items():
+                if key != "branch":
+                    self.assertEqual(migrated_state[key], value)
+            self.assertFalse(result["configured"])
+
+    def test_other_repository_configuration_is_not_reported_as_sync_ready(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / ".github-sync-config.json").write_text(json.dumps({
@@ -1064,12 +1099,12 @@ class GitHubSyncValidationTests(unittest.TestCase):
             self.assertEqual(result["branch"], DEFAULT_BRANCH)
             self.assertFalse(result["configured"])
 
-    def test_sync_refuses_main_before_reading_token_or_snapshot(self):
+    def test_sync_refuses_legacy_branch_for_other_repository_before_reading_token_or_snapshot(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / ".github-sync-config.json").write_text(json.dumps({
                 "repository": "aadpors/examen-data",
-                "branch": "main",
+                "branch": "bouw/examenverwerker-0.19-voorzichtig",
             }), encoding="utf-8")
             with patch("examenverwerker.github_sync._token") as token:
                 with self.assertRaisesRegex(GitHubSyncError, "alleen branch"):
@@ -1092,7 +1127,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
         request.assert_called_once_with(
             "test-token",
             "GET",
-            "/repos/aadpors/examen-data/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig",
+            "/repos/aadpors/examen-data/git/ref/heads/main",
         )
 
     def test_repository_name_requires_owner_and_repository(self):
@@ -1129,7 +1164,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
 
             def fake_request(token, method, endpoint, payload=None):
                 calls.append((method, endpoint, payload))
-                if method == "GET" and endpoint.endswith("/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+                if method == "GET" and endpoint.endswith("/git/ref/heads/main"):
                     return {"object": {"sha": "base-commit"}}
                 if method == "GET" and endpoint.endswith("/git/commits/base-commit"):
                     return {"tree": {"sha": "base-tree"}}
@@ -1139,7 +1174,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
                     return {"sha": "new-tree"}
                 if method == "POST" and endpoint.endswith("/git/commits"):
                     return {"sha": "new-commit"}
-                if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+                if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
                     return {}
                 self.fail(f"Onverwachte GitHub API-aanroep: {method} {endpoint}")
 
@@ -1350,7 +1385,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
             successful_blob_paths = []
 
             def fake_request(_token, method, endpoint, payload=None):
-                if method == "GET" and endpoint.endswith("/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+                if method == "GET" and endpoint.endswith("/git/ref/heads/main"):
                     return {"object": {"sha": branch_head["sha"]}}
                 if method == "GET" and "/git/commits/" in endpoint:
                     return {"tree": {"sha": "tree-" + branch_head["sha"]}}
@@ -1366,7 +1401,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
                 if method == "POST" and endpoint.endswith("/git/commits"):
                     commit_number["value"] += 1
                     return {"sha": f"commit-{commit_number['value']}"}
-                if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+                if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
                     branch_head["sha"] = payload["sha"]
                     return {}
                 raise AssertionError(f"Onverwachte API-aanroep: {method} {endpoint}")
@@ -1407,7 +1442,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
                 return {"sha": "tree-sha"}
             if method == "POST" and endpoint.endswith("/git/commits"):
                 return {"sha": "new-commit"}
-            if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+            if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
                 # Simuleer een gatewayfout nadat GitHub de branch-update al
                 # heeft verwerkt. De daaropvolgende head-controle moet dit zien.
                 raise GitHubSyncError("GitHub gaf HTTP 502 terug.")

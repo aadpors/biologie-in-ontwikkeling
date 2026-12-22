@@ -384,10 +384,10 @@ jobs:
           done
           curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null
           node tests/examenoefenen-browser-test.cjs
-      - name: Check out the current Examenverwerker synchronization snapshot
+      - name: Check out the Examenverwerker source snapshot from the revision under test
         uses: actions/checkout@v4
         with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
+          ref: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha || github.sha }}
           path: examenverwerker-source
       - name: Restore and verify split Examenverwerker source snapshots
         run: node scripts/reassemble-examenverwerker-source.mjs examenverwerker-source/examenverwerker/0.19/synced-data
@@ -501,7 +501,7 @@ jobs:
       - name: Check out current Examenverwerker data
         uses: actions/checkout@v4
         with:
-          ref: bouw/examenverwerker-0.19-voorzichtig
+          ref: main
           path: examenverwerker-source
       - name: Build current exam practice data
         run: |
