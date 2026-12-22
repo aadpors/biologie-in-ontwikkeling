@@ -12,6 +12,7 @@ import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { PUBLICATION_LOGIC_REVISION } from "./exam-publication-revision.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
+import { normalizeOfficialAnswerText } from "./exam-answer-text-utils.mjs";
 import { resolveClosedAnswerGrading, resolveClosedAnswerItemCount } from "./exam-closed-answer-utils.mjs";
 import { resolveExamSourceDocuments } from "./exam-source-document-utils.mjs";
 import { resolveContextGroupQuestionNumbers } from "./exam-context-group-utils.mjs";
@@ -532,7 +533,7 @@ for (const exam of sourceExams) {
       return match && Number(match[1]) === number ? Number(match[2]) : null;
     }).filter(Number.isInteger).sort((a, b) => a - b);
 
-    const answerText = String(answer.answer_text ?? "");
+    const answerText = normalizeOfficialAnswerText(answer.answer_text ?? "");
     const correctAnswerLetters = resolveCorrectAnswerLetters(answerText, answer.answer_kind);
     const answerLetter = correctAnswerLetters[0] || null;
     const scoreOverride = getUnconditionalScoreOverride(answer.score_override ?? answer.erratum_score_override);
@@ -648,7 +649,7 @@ for (const exam of sourceExams) {
           endterm_code: currentTerm.code,
           endterm: currentTerm.label,
           concept_code: currentAssignment.concept_code,
-          rationale: currentAssignment.rationale,
+          rationale: normalizeOfficialAnswerText(currentAssignment.rationale),
           source: currentFramework.source,
           reviewed: true
         };
@@ -686,7 +687,7 @@ for (const exam of sourceExams) {
           framework_id: futureFramework.id,
           framework_label: futureFramework.label,
           source: futureFramework.source,
-          rationale: futureAssignment.rationale,
+          rationale: normalizeOfficialAnswerText(futureAssignment.rationale),
           reviewed: true
         };
       } else if (futureAssignment.status === "no_direct_match") {
