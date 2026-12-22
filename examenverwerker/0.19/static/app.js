@@ -4048,7 +4048,7 @@ function setupGithubSync() {
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
           repository: 'aadpors/biologie-in-ontwikkeling',
-          branch: 'bouw/examenverwerker-0.19-voorzichtig',
+          branch: 'data/examenverwerker-sync',
           token: $('#githubSyncToken').value
         })
       });
