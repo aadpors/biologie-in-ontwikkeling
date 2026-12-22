@@ -764,7 +764,7 @@ function renderQuestion(q,index){
  const images=(q.questionImages||[]).map((item,i)=>snippetImageMarkup(item.url,"Origineel examenfragment bij "+q.level.toUpperCase()+" "+q.year+" tijdvak "+q.period+", vraag "+q.number+(q.questionImages.length>1?", deel "+(i+1):""),"Open vraagfragment op ware grootte",true,"",true)).join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
- return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
+ return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(classificationValues(c,"theme").join(" | "))+'" data-concept="'+esc(classificationValues(c,"concept_code").join(" | "))+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
   tags+scoreRule+'<figure class="question-fragment">'+images+'<figcaption class="snippet-caption"><span class="snippet-caption-info">Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</span>'+snippetZoomControlMarkup()+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+aiCoachMarkup(q)+'</article>';
@@ -1284,7 +1284,7 @@ window.BioScopeExam={
  renderQuestion:(question,index)=>renderQuestion(question,index),
  bindQuestionControls:(group)=>bindQuestionControls(group),
  isQuestionAnswered:(question)=>questionAnswered(question),
- getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
+ getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:unique(group.questions.flatMap(q=>classificationValues(q.classification,"theme"))),concepts:unique(group.questions.flatMap(q=>classificationValues(q.classification,"concept_code"))),sourcePages:group.context.source_pages||[]}))
 };
 supabase.auth.onAuthStateChange((event)=>{
  if(event!=="SIGNED_OUT"||!learnerSession)return;
