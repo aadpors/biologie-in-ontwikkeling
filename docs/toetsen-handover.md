@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 22 december 2026 — Oefenset-balk en contextleesvenster opnieuw ingedeeld
+Laatst bijgewerkt: 22 december 2026 — contextselectie in de oefensetbouwer schakelbaar gemaakt
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -172,3 +172,12 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De AI-configuratie staat op `enabled: false` en heeft geen endpoint. De productie-Worker is niet gedeployed en de AI-Supabase-migratie is niet op productie toegepast.
 
 **Huidige status:** de examenverwerking, rubricering, publicatie van de oefenmodule, officiële antwoordmodelafbeeldingen en technische AI-bronbundelbouw zijn afgerond en live gepubliceerd. Alleen de menselijke inhoudelijke AI-bronreview en de daaropvolgende echte modelbenchmark blokkeren de activering van AI-hulp voor leerlingen.
+
+
+## Contextselectie in de docentbouwer — 22 december 2026
+
+- De knop bij iedere contextgroep werkt als schakelaar.
+- Bij geen of gedeeltelijke selectie heet de knop **Selecteer context** en selecteert hij alle vragen die op dat moment in die contextgroep zichtbaar zijn.
+- Zodra alle zichtbare vragen in de groep geselecteerd zijn, verandert de knop in **Deselecteer context**. Eén klik verwijdert dan de selectie van alle vragen uit die groep.
+- De knoptekst wordt ook direct bijgewerkt wanneer de docent vragen afzonderlijk aanvinkt of uitvinkt. Een gedeeltelijke selectie blijft herkenbaar als gedeeltelijk.
+- De browserregressietest controleert gedeeltelijk selecteren, de volledige context in één keer selecteren en deselecteren, en het omschakelen nadat alle vragen afzonderlijk zijn geselecteerd.
