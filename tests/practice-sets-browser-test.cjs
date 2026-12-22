@@ -13,6 +13,8 @@ export function createClient() {
     auth: {
       onAuthStateChange: callback => ({ data: { subscription: { unsubscribe() {} } } }),
       getSession: async () => ({ data: { session: isTeacher ? { user: { id: "practice-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } } } : null } }),
+      // The learner client uses its own auth storage and must not inherit the teacher identity.
+      getUser: async () => ({ data: { user: null }, error: null }),
       signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
     },
     rpc: async (name, args) => {
