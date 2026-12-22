@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2021-t1-q17",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "1860f155296eeff5a330c216e44df58ab893fb3b08cc51e831606a43065b74b4",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-03",
+    "title": "Galstenen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q13",
+        "title": "Galstenen",
+        "order": 7,
+        "pageNumber": 8
+      },
+      {
+        "id": "auto-context-between-p8-13-14",
+        "title": "Galstenen",
+        "order": 8,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q17",
+    "number": 17,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.5 Uitscheiding",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.5 Uitscheiding",
+          "rationale": "Ultrafiltratie in de nieren zorgt ervoor dat bilirubine vanuit bloed in de urine terechtkomt.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET10",
+          "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst uitscheiding en filtratie in de nieren.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+      "sha256": "e98a72703e49e80f5846f5b3814622a711c3596c8efb7ab5c68113843d33c63d",
+      "contentType": "image/png",
+      "sizeBytes": 126884,
+      "alt": "Contextfragment 7 bij Galstenen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-08.png",
+      "sha256": "da135840a359121260812150d646055ef1d120ae972e35c3d2b068308c54cf6f",
+      "contentType": "image/png",
+      "sizeBytes": 32332,
+      "alt": "Contextfragment 8 bij Galstenen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-17-4cb46b98e95a.png",
+      "sha256": "10273f028b06a29b66dc94c8c3350d8dd51f921813988cea2557f9051ddaca64",
+      "contentType": "image/png",
+      "sizeBytes": 22761,
+      "alt": "Examenopgave 17"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-mcq-17.jpg?v=1e342925cc4b67edac6ddb2f9b1ce15be0515d9ca842cdf3e277e11b106bde2f",
+      "sha256": "1e342925cc4b67edac6ddb2f9b1ce15be0515d9ca842cdf3e277e11b106bde2f",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2391,
+      "alt": "Officieel correctievoorschrift bij vraag 17"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2021-t1-q17",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-03"
+  }
+}

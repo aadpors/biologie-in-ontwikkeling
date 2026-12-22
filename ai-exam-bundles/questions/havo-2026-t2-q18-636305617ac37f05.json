@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2026-t2-q18",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "24d67ffd97dbf2ffd87874ece7c3f5130352386eb6aa7136af8bbc6821b085ec",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "6ff10e6da5b33b42cac2-context-03",
+    "title": "Oma's aan de top",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q17",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 6,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t2-q18",
+    "number": 18,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "alleen tot de 2e orde",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "alleen tot de 2e en 3e orde",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "alleen tot de 3e en 4e orde",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "alleen tot de 4e en 5e orde",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "alleen tot de 3e, 4e en 5e orde",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "F",
+        "text": "tot de 2e, 3e, 4e en 5e orde",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P3.1 Voedselrelatie",
+      "end": "P3 · Interactie in ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "P3",
+          "endterm": "P3 · Interactie in ecosystemen",
+          "concept_code": "P3.1 Voedselrelatie",
+          "rationale": "De leerling bepaalt de trofische positie van een orka uit een voedselweb; de kern is de voedselrelatie.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET5",
+          "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B1",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst de positie van een organisme in een voedselweb.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "E",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "E"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-06.png",
+      "sha256": "6b35e0f92207bb286dc44577178f7da9ca67ae5eea2faba411d818c3ef4248de",
+      "contentType": "image/png",
+      "sizeBytes": 127736,
+      "alt": "Contextfragment 6 bij Oma's aan de top"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-18-4588d4ecf48f.png",
+      "sha256": "253ec5475e1e13dd8a08c2a59d1792854eaf2ccd39d4ceb8a96728940282333f",
+      "contentType": "image/png",
+      "sizeBytes": 27943,
+      "alt": "Examenopgave 18"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t2-mcq-18.jpg?v=810b859c7bedced35d7ab977033dc51de0c103e75b9becb446e9034dd5a30921",
+      "sha256": "810b859c7bedced35d7ab977033dc51de0c103e75b9becb446e9034dd5a30921",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2574,
+      "alt": "Officieel correctievoorschrift bij vraag 18"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "effedf44e2681a919d2f5fef703a7c20148075de9bb0c014d60881a5aa0388e9",
+      "sizeBytes": 6818994,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0001",
+          "sha256": "431b50a97dd50656451867532df9e36b6e82c6f95a2e2001cd0fde2daf3e665f",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0002",
+          "sha256": "c7bd536d79da272b178586740a46ab3ae27a5da23538684a74ff8fd8036c6e47",
+          "sizeBytes": 527538
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2026-t2-q18",
+    "contextGroupId": "6ff10e6da5b33b42cac2-context-03"
+  }
+}

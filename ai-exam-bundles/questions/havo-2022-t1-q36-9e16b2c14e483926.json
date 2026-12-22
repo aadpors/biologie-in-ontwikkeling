@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t1-q36",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "e11aa34d67dc89a2fa7191c02b754ea8c74dba77cc81bca9c184bf1081036374",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-07",
+    "title": "Vaccinatie tegen mazelen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p19-q31",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 15,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-between-p19-31-32",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 16,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-before-p20-q34",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 17,
+        "pageNumber": 20
+      },
+      {
+        "id": "auto-context-between-p20-34-35",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 18,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q36",
+    "number": 36,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O3",
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beschrijft hoe het dekweefsel van de luchtwegen ziekteverwekkers tegenhoudt of afvoert; dit is een aangeboren beschermingsmechanisme.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET16",
+          "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+          "subdomain_code": "B6",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst De vraag beschrijft hoe het dekweefsel van de luchtwegen ziekteverwekkers tegenhoudt of afvoert; dit is een aangeboren beschermingsmechanisme. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens..",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n   Trilharen; deze verwijderen slijm met bacteriën.\n  Het dekweefsel vormt een aaneengesloten laag. Daar kunnen\nbacteriën moeilijk doorheen dringen.\n  De cellen produceren slijm dat de bacteriën vangt.\n   Slijm bevat lysozymen die bacteriën doden.\n•   voor een juiste eigenschap                                         1\n•   voor een daarbij passende toelichting                                1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-15.png",
+      "sha256": "9046d9c555550aba5158921fea34884eab8ffd398fb23b198bd9cd93a370d1a6",
+      "contentType": "image/png",
+      "sizeBytes": 31631,
+      "alt": "Contextfragment 15 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-16.png",
+      "sha256": "9d2546fd651d38162a5dc0f4cb79433639635fea3d11a43579e710c22c7f2a70",
+      "contentType": "image/png",
+      "sizeBytes": 52673,
+      "alt": "Contextfragment 16 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-17.png",
+      "sha256": "e6982f42163fd8ad4066bb63983b7d6799e7cfa39138124587dfa2154add0686",
+      "contentType": "image/png",
+      "sizeBytes": 24772,
+      "alt": "Contextfragment 17 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-18.png",
+      "sha256": "2a6f7f8fdf63034062c985106bd3a4b76fe9ba84ac818bba82fde3176506ee78",
+      "contentType": "image/png",
+      "sizeBytes": 34973,
+      "alt": "Contextfragment 18 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-36-bc2ddd9c157d.png",
+      "sha256": "a3601ba2e1f57f41a9d1846dc6ba2b1bef8860c04b601888d979965a3346c2c2",
+      "contentType": "image/png",
+      "sizeBytes": 35664,
+      "alt": "Examenopgave 36"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-open-36.jpg?v=a991ecbc3bd1332f7458cc27a11e8b6a295ae8d98067e9a588daeb58a628dc09",
+      "sha256": "a991ecbc3bd1332f7458cc27a11e8b6a295ae8d98067e9a588daeb58a628dc09",
+      "contentType": "image/jpeg",
+      "sizeBytes": 62789,
+      "alt": "Officieel correctievoorschrift bij vraag 36"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2022-t1-q36",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-07"
+  }
+}

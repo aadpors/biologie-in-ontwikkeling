@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2025-t2-q26",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "99bdb73dd7319e262a80ce1971d0592f2d87f342f8b84ac5e74ace04a2ae09e4",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "f525a72f519f8e8d725a-context-04",
+    "title": "Zwanger met de ziekte van Graves",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p11-q23",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 14,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-before-p12-q25",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 12
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t2-q26",
+    "number": 26,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M4.1 Genregulatie",
+      "end": "M4 · Moleculaire en cellulaire interactie",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M4",
+          "endterm": "M4 · Moleculaire en cellulaire interactie",
+          "concept_code": "M4.1 Genregulatie",
+          "rationale": "T3 bindt aan het receptorcomplex bij het TRE en verandert via co-repressor en co-activator de chromatinestructuur en transcriptie.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET9",
+          "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst de regulatie van genexpressie door een hormoon-receptorcomplex.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. onjuist\n3. juist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "onjuist",
+      "juist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-14.png",
+      "sha256": "0a99ccdf1ca0b9c67c4b72640b25289dde1082e5821323ea25dc4d069e262bce",
+      "contentType": "image/png",
+      "sizeBytes": 134574,
+      "alt": "Contextfragment 14 bij Zwanger met de ziekte van Graves"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-15.png",
+      "sha256": "24e336e4bfcc8a9a171660080fc6d537dcae10f5ad7e5b73cadb7d2c16ed7031",
+      "contentType": "image/png",
+      "sizeBytes": 117542,
+      "alt": "Contextfragment 15 bij Zwanger met de ziekte van Graves"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/opgaven_fragments/selected-question-26-242cc458ca5f.png",
+      "sha256": "e1ef486d43a1f9dd75652ffd1a722b0049a58d8cf3addc2b04e5eb51df647ca6",
+      "contentType": "image/png",
+      "sizeBytes": 33011,
+      "alt": "Examenopgave 26"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t2-closed-26.jpg?v=42d39dd3ec31ab474115014a7ab6614b57370f90474e437399e4e5140d4e56fa",
+      "sha256": "42d39dd3ec31ab474115014a7ab6614b57370f90474e437399e4e5140d4e56fa",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26568,
+      "alt": "Officieel correctievoorschrift bij vraag 26"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "vwo-2025-t2-q26",
+    "contextGroupId": "f525a72f519f8e8d725a-context-04"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2025-t2-q42",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b324f58ec226384b6529e52897d6d0a1d191ec654105d4a119fea0f938a9ec57",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "f525a72f519f8e8d725a-context-06",
+    "title": "Dwergolifanten op Sicilië",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 21,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-between-p19-40-41",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 22,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-before-p20-q42",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 23,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t2-q42",
+    "number": 42,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "0,0049 mm per generatie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "0,0093 mm per generatie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "0,15 mm per generatie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "0,29 mm per generatie",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "A5",
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "rationale": "De leerling berekent de minimale snelheid van verdwerging per generatie uit de hoogte van fossielen, de datering en de generatietijd.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET40",
+          "endterm_label": "ET40 · De leerling past wiskunde toe. (E2 · Werkwijzen)",
+          "subdomain_code": "E2",
+          "subdomain": "Werkwijzen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst het toepassen van wiskunde op biologische meetgegevens.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-21.png",
+      "sha256": "9ccb10aa9bdd5130adf39a80970e6fc02272a94f764010077c7cc461d60b5798",
+      "contentType": "image/png",
+      "sizeBytes": 104620,
+      "alt": "Contextfragment 21 bij Dwergolifanten op Sicilië"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-22.png",
+      "sha256": "4a10dd28ae845ae09f74fca479fd9d0b1e56af626325571e738d2d3fa08c738b",
+      "contentType": "image/png",
+      "sizeBytes": 92070,
+      "alt": "Contextfragment 22 bij Dwergolifanten op Sicilië"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-23.png",
+      "sha256": "7f8803ed96f1f3937c6673757d7a97354e1caa8abdc73480fbd1a550a9bd5265",
+      "contentType": "image/png",
+      "sizeBytes": 101395,
+      "alt": "Contextfragment 23 bij Dwergolifanten op Sicilië"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/opgaven_fragments/selected-question-42-065cd09c15ae.png",
+      "sha256": "6adf79626df33d477ad606ec31bad279e888f607a0dd75b03b7d80ee507f3607",
+      "contentType": "image/png",
+      "sizeBytes": 38319,
+      "alt": "Examenopgave 42"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t2-mcq-42.jpg?v=88a3016b4df68328b55ae34768d094e6f3ae68da6b7fed1e40c7a8062cc16b3f",
+      "sha256": "88a3016b4df68328b55ae34768d094e6f3ae68da6b7fed1e40c7a8062cc16b3f",
+      "contentType": "image/jpeg",
+      "sizeBytes": 131361,
+      "alt": "Officieel correctievoorschrift bij vraag 42"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "vwo-2025-t2-q42",
+    "contextGroupId": "f525a72f519f8e8d725a-context-06"
+  }
+}

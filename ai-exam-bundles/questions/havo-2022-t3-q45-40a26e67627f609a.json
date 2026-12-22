@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t3-q45",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "6823f3918acf1f105e832b2f0b00ec69c0fc90efd65415e6d33dccc1ba654d9c",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "b39d2ee16167688dc068-context-07",
+    "title": "Essentaksterfte",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p21-q41",
+        "title": "Essentaksterfte",
+        "order": 18,
+        "pageNumber": 21
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t3-q45",
+    "number": 45,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.3 Selectie",
+      "end": "P4 · Soortvorming",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "P4",
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.3 Selectie",
+          "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verbindt ziekte en selectiedruk met het ontstaan van een populatie essen die resistent is tegen de schimmel.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET15",
+          "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst De vraag verbindt ziekte en selectiedruk met het ontstaan van een populatie essen die resistent is tegen de schimmel. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling toont inzicht in evolutionaire processen..",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png",
+      "sha256": "5df04623529ff7af8855ad64b8c24549726755c927782f343c88a1bb2ac5d48b",
+      "contentType": "image/png",
+      "sizeBytes": 159802,
+      "alt": "Contextfragment 18 bij Essentaksterfte"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-45-36e8361f8483.png",
+      "sha256": "8d30727d732ce71e6b9f931a352ee287c1f62c0539afa6e5a91e755d26e7c3c5",
+      "contentType": "image/png",
+      "sizeBytes": 65099,
+      "alt": "Examenopgave 45"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t3-mcq-45.jpg?v=e0a2bbe7f60cd0e5153455d7b90ba2e9385de7da795f66ab3ccbfb22a94360d2",
+      "sha256": "e0a2bbe7f60cd0e5153455d7b90ba2e9385de7da795f66ab3ccbfb22a94360d2",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2690,
+      "alt": "Officieel correctievoorschrift bij vraag 45"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-3-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "898233abb9c6f2f24433fc59842ded79b7a43e44550006148610452725bf4503",
+      "sizeBytes": 6800340,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0001",
+          "sha256": "0dec836414a19df4d35851c1472c97f5bc20433fcad59d777a480af650315c39",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0002",
+          "sha256": "5f441c0436f6deda86daa017a76c4527c0d73c1fa82062a144dbf04b7142bdbd",
+          "sizeBytes": 508884
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-22-3-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2022-t3-q45",
+    "contextGroupId": "b39d2ee16167688dc068-context-07"
+  }
+}

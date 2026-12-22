@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2021-t3-q32",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "babbea1d213e247c39dd774cfa304f27ec86ae9c19016041b7876e9e1bb43ea0",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "dd8c5bd626a4cf5f14e7-context-07",
+    "title": "Kwieker ouder door genmutatie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      31,
+      32,
+      33,
+      34
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-p13-30-31",
+        "title": "Kwieker ouder door genmutatie",
+        "order": 13,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-before-p14-q32",
+        "title": "Kwieker ouder door genmutatie",
+        "order": 14,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t3-q32",
+    "number": 32,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Erfelijke eigenschap",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "M7",
+          "endterm": "M7 · Erfelijke eigenschap",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "rationale": "De leerling interpreteert de overerving van een allel dat samenhangt met de ziekte van Alzheimer. Dit valt binnen M7 · Erfelijke eigenschap; het bijbehorende concept is M7.1 Erfelijke eigenschap.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET13",
+          "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De leerling interpreteert de overerving van een allel dat samenhangt met de ziekte van Alzheimer. Dit sluit aan bij ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven) binnen het SLO-conceptprogramma.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-13.png",
+      "sha256": "0058ead69261dfecb082e727ce529300a44b95e729da939cf87346b5565a55ad",
+      "contentType": "image/png",
+      "sizeBytes": 40355,
+      "alt": "Contextfragment 13 bij Kwieker ouder door genmutatie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-14.png",
+      "sha256": "b2e87e0ce0efd33009de5f27d5e502b034be6320f8128fdb8a042c2da436f69f",
+      "contentType": "image/png",
+      "sizeBytes": 74956,
+      "alt": "Contextfragment 14 bij Kwieker ouder door genmutatie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-32-72b01c36aaa4.png",
+      "sha256": "57e82ebb7662c1e43811ef6913dea2cbd4ab87d0e6bfb63a52cee2a4a44551ee",
+      "contentType": "image/png",
+      "sizeBytes": 33726,
+      "alt": "Examenopgave 32"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t3-mcq-32.jpg?v=d7972fd5666ff6cc94032cc66f80af1c8da81f2a6f33ce764c8f8c9ae1c28bca",
+      "sha256": "d7972fd5666ff6cc94032cc66f80af1c8da81f2a6f33ce764c8f8c9ae1c28bca",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2705,
+      "alt": "Officieel correctievoorschrift bij vraag 32"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2021-t3-q32",
+    "contextGroupId": "dd8c5bd626a4cf5f14e7-context-07"
+  }
+}

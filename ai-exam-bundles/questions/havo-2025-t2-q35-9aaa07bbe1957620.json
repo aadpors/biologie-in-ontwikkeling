@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2025-t2-q35",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "4a4975b4fbf83eab0156b058936f0d1dc5a8619751b57288e626c47db7e87465",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "6c725b2b6305bb4deb8d-context-07",
+    "title": "Kameleon bekent kleur",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q34",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 19,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t2-q35",
+    "number": 35,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.4 Soortvorming",
+      "end": "P4 · Soortvorming",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "P4",
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.4 Soortvorming",
+          "rationale": "De vraag toetst P4.4 Soortvorming binnen het thema evolutie en erfelijkheid. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat de tijd (vanaf 1972) dat de populaties gescheiden zijn geweest, te kort is (om dusdanig grote verschillen te laten ontstaan waardoor gee.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET15",
+          "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst P4.4 Soortvorming binnen het thema evolutie en erfelijkheid. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat de tijd (vanaf 1972) dat de populaties gescheiden zijn geweest, te kort is (om dusdanig grote verschillen te laten ontstaan waardoor gee.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat de tijd (vanaf 1972) dat de populaties\ngescheiden zijn geweest, te kort is (om dusdanig grote verschillen te laten\nontstaan waardoor geen vruchtbare nakomelingen meer zouden kunnen\nontstaan bij kruising van individuen uit de verschillende populaties).",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-19.png",
+      "sha256": "dc9d52ea5851f1acd5e7abfa678973799c463e37f1cdde315b57a70e27c58bee",
+      "contentType": "image/png",
+      "sizeBytes": 57589,
+      "alt": "Contextfragment 19 bij Kameleon bekent kleur"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-35-5b03d01a7a51.png",
+      "sha256": "55118886ed3efe51dc701e2665ed97117dbfb14d8069f5710757e32f5272e89e",
+      "contentType": "image/png",
+      "sizeBytes": 27446,
+      "alt": "Examenopgave 35"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t2-open-35.jpg?v=0713bb4b458e50f4007811a07d4f1c690302d8d55e423ac17662a71d7c08793e",
+      "sha256": "0713bb4b458e50f4007811a07d4f1c690302d8d55e423ac17662a71d7c08793e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 50243,
+      "alt": "Officieel correctievoorschrift bij vraag 35"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2025-t2-q35",
+    "contextGroupId": "6c725b2b6305bb4deb8d-context-07"
+  }
+}

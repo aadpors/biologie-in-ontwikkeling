@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2025-t1-q32",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0925ef822e3b0a7ba1346e16d06ec8f65a734a1833ccdfb7b9d8f553369ca131",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "a48e776ab50b1fb414a3-context-04",
+    "title": "De Bajau",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p12-q26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 11,
+        "pageNumber": 12
+      },
+      {
+        "id": "auto-context-between-p12-26-27",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 12,
+        "pageNumber": 12
+      },
+      {
+        "id": "auto-context-between-p13-29-30",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 13,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t1-q32",
+    "number": 32,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "A5",
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "rationale": "De leerling formuleert een vervolgvergelijking tussen groepen om een genetisch effect op miltgrootte te onderscheiden van een effect van duiktraining.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET38",
+          "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+          "subdomain_code": "E2",
+          "subdomain": "Werkwijzen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst het opzetten en analyseren van vergelijkend onderzoek.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   Bajau-vrouwen worden vergeleken met Saluan-vrouwen.                1\n•   de (gemiddelde) miltgrootte van de Bajau-vrouwen groter is (dan die\nvan de Saluan-vrouwen).                                          1\nof\n•   Bajau-kinderen worden vergeleken met Saluan-kinderen.                1\n•   de (gemiddelde) miltgrootte van de Bajau-kinderen groter is (dan die\nvan de Saluan-kinderen).                                          1\nof\n•   niet-duikende Bajau(-mannen) worden vergeleken met niet-duikende\nSaluan(-mannen).                                                1\n•   de (gemiddelde) miltgrootte van de niet-duikende Bajau(-mannen)\ngroter is (dan die van de niet-duikende Saluan-mannen).                1\nof\n•   duikende Bajau(-mannen) worden vergeleken met niet-duikende\nBajau(-mannen).                                                 1\n•    bij deze groepen de milt (gemiddeld ongeveer) dezelfde omvang heeft.    1\nOpmerking\nHet tweede scorepunt kan alleen worden toegekend als het eerste\nscorepunt is behaald.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-11.png",
+      "sha256": "2eedef978eec765ba12789f28053337d1b67834043beca8784f6e495d61aa309",
+      "contentType": "image/png",
+      "sizeBytes": 86604,
+      "alt": "Contextfragment 11 bij De Bajau"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-12.png",
+      "sha256": "2ac4518930e1eef589825523bf325086f70ee697f2310bfbdce3d491cbf14dc7",
+      "contentType": "image/png",
+      "sizeBytes": 16452,
+      "alt": "Contextfragment 12 bij De Bajau"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-13.png",
+      "sha256": "931ffe23e3a3af45d3f5a2168e600e4b30e9c451a63fe80dae5f80b2ac5fdf6e",
+      "contentType": "image/png",
+      "sizeBytes": 40072,
+      "alt": "Contextfragment 13 bij De Bajau"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-32-377974be8948.png",
+      "sha256": "c5b3c58f15a9d2d5c31dc8d1098367254eade38e40c8c26e9e0b55a3c61744d8",
+      "contentType": "image/png",
+      "sizeBytes": 46520,
+      "alt": "Examenopgave 32"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t1-open-32.jpg?v=5287e52c94b18bfce801f7f42d943730849df078b11133c985c4b72860b6e060",
+      "sha256": "5287e52c94b18bfce801f7f42d943730849df078b11133c985c4b72860b6e060",
+      "contentType": "image/jpeg",
+      "sizeBytes": 142152,
+      "alt": "Officieel correctievoorschrift bij vraag 32"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "ha-1018-a-25-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2025-t1-q32",
+    "contextGroupId": "a48e776ab50b1fb414a3-context-04"
+  }
+}

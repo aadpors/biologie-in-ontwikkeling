@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2024-t2-q24",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0311d16ba68660518ea89fda5325fdf1e9f94710c4ddddaec109722358900ab1",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-03",
+    "title": "Gentherapie nagemaakt",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p10-q19",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 9,
+        "pageNumber": 10
+      },
+      {
+        "id": "auto-context-before-p11-q21",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 10,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-before-p13-q24",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 12,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q24",
+    "number": 24,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "rationale": "De vraag toetst O1.6 Transport binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • het spierweefsel dan LPL (maakt op basis van het ingebrachte gen en dit) afgeeft aan het bloed. 1 • (het LPL meereist met het bloed, w.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET11",
+          "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+          "subdomain_code": "B4",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst O1.6 Transport binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • het spierweefsel dan LPL (maakt op basis van het ingebrachte gen en dit) afgeeft aan het bloed. 1 • (het LPL meereist met het bloed, w.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   het spierweefsel dan LPL (maakt op basis van het ingebrachte gen en\ndit) afgeeft aan het bloed.                                          1\n•   (het LPL meereist met het bloed, waarna) het zich ook in andere\nweefsels / delen van het lichaam hecht aan het endotheel.              1\nOpmerkingen\n  Aan het antwoord dat het spierweefsel dan LPL afgeeft aan het bloed\nen dat dit lokaal zoveel LPL-activiteit heeft, dat voldoende\nafbraakproducten van chylomicronen ter beschikking komen aan alle\nlichaamscellen, 2 scorepunten toekennen.\n  Aan het antwoord dat het virus meereist met het bloed en ook andere\ncellen infecteert die vervolgens LPL aanmaken en afgeven aan het\nbloed, in totaal 1 scorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-09.png",
+      "sha256": "6643ceea06d7ccc0fd4ce2e3434e79deb4700fcd4de9eaffcadf6f0a5b430bf2",
+      "contentType": "image/png",
+      "sizeBytes": 121839,
+      "alt": "Contextfragment 9 bij Gentherapie nagemaakt"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-10.png",
+      "sha256": "de89c41d7a7ed40ee0bb074da45b4bdfaf01142c965072e3fd7bef61c5687f69",
+      "contentType": "image/png",
+      "sizeBytes": 124742,
+      "alt": "Contextfragment 10 bij Gentherapie nagemaakt"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-12.png",
+      "sha256": "c21b0e9d4b26acd0a6f143b9524c80c1eb3567c2ceaa5212266e6a43341fed73",
+      "contentType": "image/png",
+      "sizeBytes": 32347,
+      "alt": "Contextfragment 12 bij Gentherapie nagemaakt"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-24-76555ef15706.png",
+      "sha256": "c6214688f3ad7bc297e946ea1a321ae69f2310d82bafa90cf362e46e4ef210e5",
+      "contentType": "image/png",
+      "sizeBytes": 11085,
+      "alt": "Examenopgave 24"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-open-24.jpg?v=a97a8dde94c0f8138bccb23927d95e6e36b6208411d0ae7973e730cb3b4fc5a0",
+      "sha256": "a97a8dde94c0f8138bccb23927d95e6e36b6208411d0ae7973e730cb3b4fc5a0",
+      "contentType": "image/jpeg",
+      "sizeBytes": 113502,
+      "alt": "Officieel correctievoorschrift bij vraag 24"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "vwo-2024-t2-q24",
+    "contextGroupId": "7bb76280054b93554797-context-03"
+  }
+}

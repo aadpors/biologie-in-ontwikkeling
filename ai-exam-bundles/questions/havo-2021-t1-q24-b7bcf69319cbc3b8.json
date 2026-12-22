@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2021-t1-q24",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "81ed48fd37538903930d5c1ab5b8627cecd0e75b1965c4e09aad1540af32717f",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-04",
+    "title": "Verdachte chrysanten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p11-q19",
+        "title": "Verdachte chrysanten",
+        "order": 10,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-before-p12-q22",
+        "title": "Verdachte chrysanten",
+        "order": 12,
+        "pageNumber": 12
+      },
+      {
+        "id": "fragment-1797340518806-65",
+        "title": "Verdachte chrysanten",
+        "order": 13,
+        "pageNumber": 12
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q24",
+    "number": 24,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.1 DNA",
+      "end": "M8 · Selectie",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "M8",
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.1 DNA",
+          "rationale": "Een verschil in de DNA-nucleotidenvolgorde is de oorzaak van een uniek DNA-profiel tussen rassen.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET13",
+          "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst de relatie tussen DNA-variatie en erfelijke eigenschappen.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+      "sha256": "aae1092a787bec2902ba3518f3a5c40274df36335e7eaef3ce5629ccd0d79e87",
+      "contentType": "image/png",
+      "sizeBytes": 74831,
+      "alt": "Contextfragment 10 bij Verdachte chrysanten"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-12.png",
+      "sha256": "03f46a42e58b94de282da2bf22b64811734fb9b5e8ee5dd79b397b85434c8992",
+      "contentType": "image/png",
+      "sizeBytes": 49256,
+      "alt": "Contextfragment 12 bij Verdachte chrysanten"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png",
+      "sha256": "b5f6635560b7467a49c292e275805b27b4379bc764b8b8030a391f755dea80cb",
+      "contentType": "image/png",
+      "sizeBytes": 130041,
+      "alt": "Contextfragment 13 bij Verdachte chrysanten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-24-399d6baecad3.png",
+      "sha256": "ddd1acdfa7ad2062f430fa86d71bfedba09d4f81abac1137dc01ce8ff39d0ac1",
+      "contentType": "image/png",
+      "sizeBytes": 21473,
+      "alt": "Examenopgave 24"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-mcq-24.jpg?v=2e1b2c3bbc6efb0b39d71afa9787e7f3f18d82cb397633ee3651982dba513522",
+      "sha256": "2e1b2c3bbc6efb0b39d71afa9787e7f3f18d82cb397633ee3651982dba513522",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2529,
+      "alt": "Officieel correctievoorschrift bij vraag 24"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2021-t1-q24",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-04"
+  }
+}

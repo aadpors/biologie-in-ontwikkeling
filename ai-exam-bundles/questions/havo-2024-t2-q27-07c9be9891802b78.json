@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2024-t2-q27",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d672865711903cb10c6d983124c756f3ab10a573c080367ae921b6913bf1a383",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "fbb8b2b8145b9e89f6a4-context-05",
+    "title": "Levertransplantatie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p12-q26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 13,
+        "pageNumber": 12
+      },
+      {
+        "id": "fragment-1796409568203-68",
+        "title": "Handmatig geselecteerde context",
+        "order": 14,
+        "pageNumber": 12
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t2-q27",
+    "number": 27,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "De afbraak van bloedcellen neemt toe.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "De productie van insuline neemt af.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "De vertering van koolhydraten gaat minder snel.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "De vorming van ureum neemt af.",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.5 Uitscheiding",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.5 Uitscheiding",
+          "rationale": "De vraag koppelt leverfunctie aan de vorming van ureum en uitscheiding van afvalstoffen.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET10",
+          "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag koppelt leverfunctie aan de vorming van ureum en uitscheiding van afvalstoffen.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-13.png",
+      "sha256": "8917cfec637263f8cf4c9a23f93d8ed3c5fc8a15ba7479252c4f1795b58011fa",
+      "contentType": "image/png",
+      "sizeBytes": 31975,
+      "alt": "Contextfragment 13 bij Levertransplantatie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-14.png",
+      "sha256": "b85ac2b7eaf1f1d04b3abd8bc3ce318c1ad70caf53dc10b0418e85f241f1e388",
+      "contentType": "image/png",
+      "sizeBytes": 31525,
+      "alt": "Contextfragment 14 bij Levertransplantatie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/opgaven_fragments/selected-question-27-96c78646c96f.png",
+      "sha256": "ade4b591da0786b7d6ce3d6e7e57fe5bf07b2cdc8e391b4d8608af06fa10c984",
+      "contentType": "image/png",
+      "sizeBytes": 20988,
+      "alt": "Examenopgave 27"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t2-mcq-27.jpg?v=9b624d9550297809fc2f533e243e1c6efabf0d7f192fc5f8e5ecd77b265fea11",
+      "sha256": "9b624d9550297809fc2f533e243e1c6efabf0d7f192fc5f8e5ecd77b265fea11",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2555,
+      "alt": "Officieel correctievoorschrift bij vraag 27"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2024-t2-q27",
+    "contextGroupId": "fbb8b2b8145b9e89f6a4-context-05"
+  }
+}

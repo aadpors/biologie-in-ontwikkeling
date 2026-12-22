@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2021-t2-q28",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "34fed552fed516ba9b8aeb33e8ef27a47f4b3f310b7e76f11b0025d6878365d2",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "d1d5775d212505481244-context-05",
+    "title": "De hielprik en PKU",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q28",
+        "title": "De hielprik en PKU",
+        "order": 19,
+        "pageNumber": 15
+      },
+      {
+        "id": "fragment-1797544661990-61",
+        "title": "De hielprik en PKU",
+        "order": 20,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t2-q28",
+    "number": 28,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M2",
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "rationale": "De vraag herkent fenylalanine-ophoping bij PKU en verklaart het tyrosinegehalte vanuit een verstoorde stofwisselingsreactie.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET8",
+          "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag herkent fenylalanine-ophoping bij PKU en verklaart het tyrosinegehalte vanuit een verstoorde stofwisselingsreactie.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "•   voor een toelichting waaruit blijkt dat baby 1 PKU heeft omdat er\nophoping van Phe/fenylalanine is                                    1\n•   voor een verklaring waaruit blijkt dat er voldoende tyrosine aanwezig is\nin (borst)voeding                                                 1\nOpmerking\nAls de kandidaat antwoordt dat aminozuren van de moeder / via de\nplacenta zijn overgedragen, het tweede scorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-19.png",
+      "sha256": "440e3e3871036227f07108409560f21f266cd9685fccd186e96f42f820d250be",
+      "contentType": "image/png",
+      "sizeBytes": 17014,
+      "alt": "Contextfragment 19 bij De hielprik en PKU"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-20.png",
+      "sha256": "f5d5ed7d771664e102cab708f40366a3927877b61ce5c09da26f02c803365b21",
+      "contentType": "image/png",
+      "sizeBytes": 38805,
+      "alt": "Contextfragment 20 bij De hielprik en PKU"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-28-5aed469d8615.png",
+      "sha256": "31b4301d20a6b1b8bd813ca7f0be8287f16e0310dfac9763177f55a4cd330602",
+      "contentType": "image/png",
+      "sizeBytes": 107321,
+      "alt": "Examenopgave 28"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-open-28.jpg?v=c41ba5b1e211ffa35a22d35180f46eb53e2b2a96f3f39aad28c142cd3a79ec8a",
+      "sha256": "c41ba5b1e211ffa35a22d35180f46eb53e2b2a96f3f39aad28c142cd3a79ec8a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 59039,
+      "alt": "Officieel correctievoorschrift bij vraag 28"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "vwo-2021-t2-q28",
+    "contextGroupId": "d1d5775d212505481244-context-05"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2024-t1-q29",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b2285fe86b4e72b105575da715cf8cbeb8243ad4b75b4d2b37b3ea1b554eeddf",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "0f7289667395649db252-context-04",
+    "title": "Het syndroom van Swyer",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p11-q22",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 10,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-between-p13-25-26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 12,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-between-p14-27-28",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 13,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t1-q29",
+    "number": 29,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.1 Homeostase",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O2",
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.1 Homeostase",
+          "rationale": "De vraag toetst O2.1 Homeostase binnen het thema regeling en homeostase. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat oestradiol wordt uitgescheiden door de lever. / dat oestradiol via de gal terechtkomt in de darm..",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET8",
+          "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+          "subdomain_code": "B2",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst O2.1 Homeostase binnen het thema regeling en homeostase. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat oestradiol wordt uitgescheiden door de lever. / dat oestradiol via de gal terechtkomt in de darm..",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat oestradiol wordt uitgescheiden door de\nlever. / dat oestradiol via de gal terechtkomt in de darm.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-10.png",
+      "sha256": "04200297f177f879c29570ea91a62f3a85b56d74df5118964d8f99f0b26a3912",
+      "contentType": "image/png",
+      "sizeBytes": 100634,
+      "alt": "Contextfragment 10 bij Het syndroom van Swyer"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-12.png",
+      "sha256": "ee0354bb6a44773ae9006b24db6b4a391d519ff4794d073c974ca51d82aa8579",
+      "contentType": "image/png",
+      "sizeBytes": 11862,
+      "alt": "Contextfragment 12 bij Het syndroom van Swyer"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-13.png",
+      "sha256": "715828f02ea5a8024ee6cc50be50681ce17d384caf74a584828eafaf74a910f6",
+      "contentType": "image/png",
+      "sizeBytes": 16445,
+      "alt": "Contextfragment 13 bij Het syndroom van Swyer"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/opgaven_fragments/selected-question-29-b8d07369ba93.png",
+      "sha256": "1ae03335187d530124572ab3fa905fd9b3eb908b7c32868f9dc30f5d377070c3",
+      "contentType": "image/png",
+      "sizeBytes": 18891,
+      "alt": "Examenopgave 29"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t1-open-29.jpg?v=4b387e5ed825b3f043f9d147697b547315e92c68d15ba05c6b3d5480475b3336",
+      "sha256": "4b387e5ed825b3f043f9d147697b547315e92c68d15ba05c6b3d5480475b3336",
+      "contentType": "image/jpeg",
+      "sizeBytes": 25489,
+      "alt": "Officieel correctievoorschrift bij vraag 29"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2024-t1-q29",
+    "contextGroupId": "0f7289667395649db252-context-04"
+  }
+}

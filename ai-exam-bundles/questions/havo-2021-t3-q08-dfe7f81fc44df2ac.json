@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2021-t3-q08",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "67bb3286324d09574a40352de7a5a85eae7147fd6bd18ae9457b25e7b38ec02f",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "dd8c5bd626a4cf5f14e7-context-02",
+    "title": "Voedsel-allergieën",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p4-q5",
+        "title": "Voedsel-allergieën",
+        "order": 3,
+        "pageNumber": 4
+      },
+      {
+        "id": "fragment-1797892798505-60",
+        "title": "Voedsel-allergieën",
+        "order": 4,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t3-q08",
+    "number": 8,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O3",
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "rationale": "De leerling verklaart de verwantschap tussen primaire en secundaire allergenen en de kruisreactie van het afweersysteem. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET16",
+          "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+          "subdomain_code": "B6",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De leerling verklaart de verwantschap tussen primaire en secundaire allergenen en de kruisreactie van het afweersysteem. Dit sluit aan bij ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen) binnen het SLO-conceptprogramma.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  De veroorzaker van een secundaire allergie en de veroorzaker van de\nbijbehorende primaire allergie behoren tot hetzelfde rijk.\n  Een secundaire allergie tegen een dier komt voort uit een primaire\nallergie tegen een dier en een secundaire allergie tegen een plant komt\nvoort uit een primaire allergie tegen een plant.\n  De allergenen zijn allebei plantaardig of allebei dierlijk.\nOpmerking\nAls de kandidaat enkel een dier-dier- of enkel een plant-plant-\nverwantschap noemt, het scorepunt niet toekennen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-03.png",
+      "sha256": "04d5c7065b8e7b36f37d03a29185fad27c7e33fd6e1e876ec208b0a8a95e3465",
+      "contentType": "image/png",
+      "sizeBytes": 66618,
+      "alt": "Contextfragment 3 bij Voedsel-allergieën"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-04.png",
+      "sha256": "408b1ee59012b113ed2754002c0c6658eaa5b8465eaa2a7c3f08ce1c1ccec24d",
+      "contentType": "image/png",
+      "sizeBytes": 37038,
+      "alt": "Contextfragment 4 bij Voedsel-allergieën"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-08-2189eb02c495.png",
+      "sha256": "2f0ba802c604feb7fd8d3a35d54a3e34497cea9bf66fdf5e77f0a2b05dbcfae7",
+      "contentType": "image/png",
+      "sizeBytes": 70250,
+      "alt": "Examenopgave 8"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t3-open-8.jpg?v=b12d42b1324796320b06c10aefa57a18e49d36e1193dad428d8e822c3421208f",
+      "sha256": "b12d42b1324796320b06c10aefa57a18e49d36e1193dad428d8e822c3421208f",
+      "contentType": "image/jpeg",
+      "sizeBytes": 88663,
+      "alt": "Officieel correctievoorschrift bij vraag 8"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2021-t3-q08",
+    "contextGroupId": "dd8c5bd626a4cf5f14e7-context-02"
+  }
+}

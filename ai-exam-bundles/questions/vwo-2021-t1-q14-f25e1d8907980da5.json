@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2021-t1-q14",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "c24735278d8a56951e64d325c907273e72470f89110e9d01f4d911950a69027d",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "f0a2f11e42b6c02f96bc-context-02",
+    "title": "Een vismigratierivier",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-p5-6-7",
+        "title": "Een vismigratierivier",
+        "order": 5,
+        "pageNumber": 5
+      },
+      {
+        "id": "fragment-1797535347432-52",
+        "title": "Een vismigratierivier",
+        "order": 6,
+        "pageNumber": 6
+      },
+      {
+        "id": "fragment-1797535374242-54",
+        "title": "Een vismigratierivier",
+        "order": 8,
+        "pageNumber": 7
+      },
+      {
+        "id": "auto-context-before-p9-q11",
+        "title": "Een vismigratierivier",
+        "order": 9,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t1-q14",
+    "number": 14,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.1 Homeostase",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O2",
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.1 Homeostase",
+          "rationale": "De vraag behandelt korte- en langetermijnreacties van het zouttransport op veranderingen in de zoutconcentratie van het water.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET8",
+          "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag behandelt korte- en langetermijnreacties van het zouttransport op veranderingen in de zoutconcentratie van het water.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (kleine schommelingen opgevangen worden doordat) de activiteit van\nde Na-K-pompen/ionenpompen verandert / de activiteit van het\nzouttransport kan variëren                                         1\n•    (bij grote overgangen) het ene MR-celtype moet overgaan in het\nandere MR-celtype / andere transporteiwitten moeten worden\nbijgemaakt / de juiste MR-cellen (uit stamcellen) gevormd worden (en\ndat vergt tijd)                                                    1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+      "sha256": "69e946bf9519987806287386a9cc9005dfdc0e05373ef1f701ca6bee6287507a",
+      "contentType": "image/png",
+      "sizeBytes": 109217,
+      "alt": "Contextfragment 5 bij Een vismigratierivier"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-06.png",
+      "sha256": "c94e8c32b6190812306e230bf97c9edc3853cf00b50ebb0591489c374ba68f65",
+      "contentType": "image/png",
+      "sizeBytes": 149947,
+      "alt": "Contextfragment 6 bij Een vismigratierivier"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-08.png",
+      "sha256": "5a85406ba9da0fc3e340394872f7f763207a22baea2fd9c8eba4707ec682913a",
+      "contentType": "image/png",
+      "sizeBytes": 74600,
+      "alt": "Contextfragment 8 bij Een vismigratierivier"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-09.png",
+      "sha256": "f060dca302ac408ba274b149466a37168d8ffd6b8e7f31e1fdcaa395da6f8105",
+      "contentType": "image/png",
+      "sizeBytes": 156638,
+      "alt": "Contextfragment 9 bij Een vismigratierivier"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-14-155a4aeac35c.png",
+      "sha256": "ca0b26c55151d9104d95d7a72215c39844e0a9276c10683c7807dfdbf0216fa8",
+      "contentType": "image/png",
+      "sizeBytes": 40333,
+      "alt": "Examenopgave 14"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t1-open-14.jpg?v=9839822b81cc57f2ccf6b0222f3b963a374b9c557864171deb26a8001a5f8af9",
+      "sha256": "9839822b81cc57f2ccf6b0222f3b963a374b9c557864171deb26a8001a5f8af9",
+      "contentType": "image/jpeg",
+      "sizeBytes": 71131,
+      "alt": "Officieel correctievoorschrift bij vraag 14"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "vwo-2021-t1-q14",
+    "contextGroupId": "f0a2f11e42b6c02f96bc-context-02"
+  }
+}

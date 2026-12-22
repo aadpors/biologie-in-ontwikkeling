@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2021-t3-q35",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "656ec9e3ed7e849259e3a9c4fda6fd21666987b7c97b900fea88ef21dcc47a38",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "45ac916f16f8fb8a7e46-context-05",
+    "title": "Gemodificeerde zweepwormen tegen de ziekte van Crohn",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q30",
+        "title": "Gemodificeerde zweepwormen tegen de ziekte van Crohn",
+        "order": 17,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-before-p19-q31",
+        "title": "Gemodificeerde zweepwormen tegen de ziekte van Crohn",
+        "order": 18,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-before-p20-q34",
+        "title": "Gemodificeerde zweepwormen tegen de ziekte van Crohn",
+        "order": 19,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t3-q35",
+    "number": 35,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en cellen",
+      "concept": "M1.1 DNA",
+      "end": "M1 · Eiwitsynthese",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M1",
+          "endterm": "M1 · Eiwitsynthese",
+          "concept_code": "M1.1 DNA",
+          "rationale": "De vraag toetst waarom voor expressie van een eukaryoot IL-10-gen in een bacterie een intronvrije kopie nodig is.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET9",
+          "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag verbindt genstructuur, RNA-verwerking en de productie van een functioneel eiwit.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-17.png",
+      "sha256": "ad24751a29e95d1dbf1528adf71c23c2293becdf01436bc94f08747d7579c386",
+      "contentType": "image/png",
+      "sizeBytes": 64447,
+      "alt": "Contextfragment 17 bij Gemodificeerde zweepwormen tegen de ziekte van Crohn"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-18.png",
+      "sha256": "ef7c841f9297efcf0fac2934c3b6e066e3f2b640f2495e780281ea369655dfdb",
+      "contentType": "image/png",
+      "sizeBytes": 33380,
+      "alt": "Contextfragment 18 bij Gemodificeerde zweepwormen tegen de ziekte van Crohn"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-19.png",
+      "sha256": "bd21e806144f369779ef16664ab32c39f39e5ed1bb2a6f56958eb349dd7ed258",
+      "contentType": "image/png",
+      "sizeBytes": 44583,
+      "alt": "Contextfragment 19 bij Gemodificeerde zweepwormen tegen de ziekte van Crohn"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/opgaven_fragments/selected-question-35-6c0f673e6061.png",
+      "sha256": "72313f1cd8c4a6c512f74fd70733c9b78bf2c0997deaff3ee3cd1237a6abcdc5",
+      "contentType": "image/png",
+      "sizeBytes": 51365,
+      "alt": "Examenopgave 35"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t3-mcq-35.jpg?v=92334f7d3df9a843aac4a62d026ba161264b30d29bd887b56ce5b3aaad88c75c",
+      "sha256": "92334f7d3df9a843aac4a62d026ba161264b30d29bd887b56ce5b3aaad88c75c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2684,
+      "alt": "Officieel correctievoorschrift bij vraag 35"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "vwo-2021-t3-q35",
+    "contextGroupId": "45ac916f16f8fb8a7e46-context-05"
+  }
+}

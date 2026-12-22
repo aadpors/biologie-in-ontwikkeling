@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2021-t2-q30",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "bd36c4e3594ff3cc1ab8e565f685890a3f0ff7a973a26e5ce7e237064edd667b",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "d1d5775d212505481244-context-05",
+    "title": "De hielprik en PKU",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q28",
+        "title": "De hielprik en PKU",
+        "order": 19,
+        "pageNumber": 15
+      },
+      {
+        "id": "fragment-1797544661990-61",
+        "title": "De hielprik en PKU",
+        "order": 20,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t2-q30",
+    "number": 30,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      },
+      {
+        "letter": "E"
+      },
+      {
+        "letter": "F"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M2",
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "rationale": "De vraag vergelijkt de essentiële status van fenylalanine en tyrosine bij een PKU-patiënt en bij mensen zonder PKU.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET8",
+          "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+          "subdomain_code": "B3",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag vergelijkt de essentiële status van fenylalanine en tyrosine bij een PKU-patiënt en bij mensen zonder PKU.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "D\n\nAanvulling: Op pagina 10, bij vraag 30, moeten naast antwoord D ook voor antwoord B twee\nscorepunten worden toegekend.\n\nToelichting:\nDoor de inleiding bij vraag 33 waarin wordt vermeld dat fenylalanine ontbreekt in het\nstrenge dieet van PKU-patiënten, kan er bij de kandidaat verwarring zijn ontstaan over\nhet essentieel zijn van het aminozuur fenylalanine bij PKU-patiënten. De kandidaat zou\ndan bij vraag 30 voor alternatief B kiezen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D",
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-19.png",
+      "sha256": "440e3e3871036227f07108409560f21f266cd9685fccd186e96f42f820d250be",
+      "contentType": "image/png",
+      "sizeBytes": 17014,
+      "alt": "Contextfragment 19 bij De hielprik en PKU"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-20.png",
+      "sha256": "f5d5ed7d771664e102cab708f40366a3927877b61ce5c09da26f02c803365b21",
+      "contentType": "image/png",
+      "sizeBytes": 38805,
+      "alt": "Contextfragment 20 bij De hielprik en PKU"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-30-702270fca176.png",
+      "sha256": "7b8b3a9cf94762752c542f4f174417bd564ac980d732409353471f5e5e55d6e0",
+      "contentType": "image/png",
+      "sizeBytes": 49231,
+      "alt": "Examenopgave 30"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-mcq-30.jpg?v=72a2e99a29e7aff2bab7f1415c85f661c0faddf173b080ec7c25bfb47cfe4eb6",
+      "sha256": "72a2e99a29e7aff2bab7f1415c85f661c0faddf173b080ec7c25bfb47cfe4eb6",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2621,
+      "alt": "Officieel correctievoorschrift bij vraag 30"
+    },
+    {
+      "kind": "official_correction_supplement",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-mcq-30-amendment.jpg?v=dfb006e23f634d4abc20816cb8c733fe949680b902dec9fb05d776f6548a2eb6",
+      "sha256": "dfb006e23f634d4abc20816cb8c733fe949680b902dec9fb05d776f6548a2eb6",
+      "contentType": "image/jpeg",
+      "sizeBytes": 132917,
+      "alt": "Officiële aanvulling op het correctievoorschrift bij vraag 30"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "vwo-2021-t2-q30",
+    "contextGroupId": "d1d5775d212505481244-context-05"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t1-q20",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "04645e5b9056099d65142fb5e37ff32003f47220afc1d04dfe3d8e4a786e3284",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-04",
+    "title": "Okselfris",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      18,
+      19,
+      20
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p11-q18",
+        "title": "Okselfris",
+        "order": 9,
+        "pageNumber": 11
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q20",
+    "number": 20,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 3,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "A5",
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeeld van een juist antwoord: Je maakt twee groepen kleding (van mensen) met Corynebacterium. Je bepa; dat sluit aan bij Onderzoeken.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET33",
+          "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+          "subdomain_code": "E1",
+          "subdomain": "Werkwijzen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. Dat sluit aan bij de SLO-eindterm De leerling stelt een plan van aanpak op., die deze biologische relatie of werkwijze expliciet omvat.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "officialAssessment": {
+    "answerText": "voorbeeld van een juist antwoord:\nJe maakt twee groepen kleding (van mensen) met Corynebacterium. Je\nbepaalt hoeveel bacteriën hierin aanwezig zijn. De ene groep was je met\nwasmiddel, de andere groep zonder wasmiddel bij hetzelfde\nwasprogramma. Daarna bepaal je weer hoeveel bacteriën aanwezig zijn.\n•   voor een verdeling in twee groepen kledingstukken/lapjes met de\nbacterie (van het geslacht Corynebacterium)                          1\n•   voor de twee behandelingen: wassen met en wassen zonder\nwasmiddel met de overige omstandigheden gelijk                      1\n•   voor een bepaling/meting van aanwezigheid/activiteit van bacteriën\n(voor en) na het wassen                                           1",
+    "maxPoints": 3,
+    "cvMaxPoints": 3,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-09.png",
+      "sha256": "8f893e60409745c36462f846bd7d65aea17b922b1bf9bb6ecc80ae3515f87424",
+      "contentType": "image/png",
+      "sizeBytes": 189292,
+      "alt": "Contextfragment 9 bij Okselfris"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-20-412b9d57e0e3.png",
+      "sha256": "1253bffeb39f6d4841f0e6f2d99331e336a3bb559a3008a2dfaacfa651c6e761",
+      "contentType": "image/png",
+      "sizeBytes": 54023,
+      "alt": "Examenopgave 20"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-open-20.jpg?v=9fdef04bc3f1c83315f478acc05416ec5aa52ab036b80614b322d5966e4b0e7b",
+      "sha256": "9fdef04bc3f1c83315f478acc05416ec5aa52ab036b80614b322d5966e4b0e7b",
+      "contentType": "image/jpeg",
+      "sizeBytes": 105092,
+      "alt": "Officieel correctievoorschrift bij vraag 20"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "bouw/examenverwerker-0.19-voorzichtig",
+    "questionId": "havo-2022-t1-q20",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-04"
+  }
+}
