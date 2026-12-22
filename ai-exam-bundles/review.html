@@ -432,15 +432,31 @@
       const dl = document.createElement("dl");
       [
         ["Status", record.status],
-        ["Eindterm", record.endterm || record.endterm_label || record.endterm_id],
-        ["Subdomein / concept", record.concept_code || record.subdomain],
-        ["Redenering", record.rationale],
         ["Bron", record.source]
       ].forEach(function (pair) {
         if (!pair[1]) return;
         addText(dl, "dt", pair[0]);
         addText(dl, "dd", pair[1]);
       });
+      const mappings = Array.isArray(record.mappings) && record.mappings.length
+        ? record.mappings
+        : [record];
+      mappings.forEach(function (mapping, index) {
+        if (mappings.length > 1) addText(box, "h4", "Koppeling " + (index + 1));
+        [
+          ["Eindterm", mapping.endterm || mapping.endterm_label || mapping.endterm_id],
+          ["Subdomein / concept", mapping.concept_code || mapping.subdomain],
+          ["Redenering", mapping.rationale || (index === 0 ? record.rationale : "")]
+        ].forEach(function (pair) {
+          if (!pair[1]) return;
+          addText(dl, "dt", pair[0]);
+          addText(dl, "dd", pair[1]);
+        });
+      });
+      if (record.reason) {
+        addText(dl, "dt", "Geen directe koppeling");
+        addText(dl, "dd", record.reason);
+      }
       box.append(dl);
       grid.append(box);
     });
