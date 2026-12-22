@@ -983,3 +983,21 @@ De acht representatieve bronbundels uit de tien benchmarkgevallen kunnen voortaa
 - De echte benchmark blijft geblokkeerd totdat de acht bronbundels door de BioScope-docent zelfstandig zijn gecontroleerd, de geldige goedkeuringen op `main` staan en alle twintig modeluitvoeren door twee onafhankelijke beoordelaars zijn beoordeeld.
 
 **Actuele status op deze branch:** implementatie, statische test en browserregressietest zijn toegevoegd. PR #132 is geopend tegen `main`; de volledige CI-validatie loopt. Geen merge of deployment door deze wijziging voordat de PR-controles zijn geslaagd.
+
+
+### Verwerking van de menselijke reviewexport
+
+Aanvullend op de reviewpagina is een gecontroleerde lokale importstap toegevoegd:
+
+- Script: `scripts/apply-ai-source-review.mjs`.
+- Test: `tests/apply-ai-source-review.test.mjs`.
+- Gebruik na de echte menselijke review: `node scripts/apply-ai-source-review.mjs <review-export.json>`.
+- Het script controleert datasetversie, broncommit, vraag-ID's, pending-status, source fingerprint, bundelhash en -inhoud, reviewer, geldige reviewdatum, alle vijf checks en de exacte aansluiting tussen beslissingen en approval-patch.
+- Een goedkeuring vereist een concrete auditnotitie. Correctieverzoeken worden nooit als goedkeuring verwerkt.
+- Bestaande goedkeuringen worden niet overschreven. Verouderde of aangepaste exports worden geweigerd.
+- Bij succes wordt alleen `ai-exam-bundles/reviewed-question-ids.json` atomair lokaal bijgewerkt. Geen git-commit, push, modelaanroep, Worker-deployment of Supabase-wijziging.
+- Na controle van de lokale diff maakt de beheerder een afzonderlijke PR voor de menselijke reviewrecords. De normale publicatieworkflow bouwt daarna de fingerprint-gebonden bundels opnieuw.
+
+De importeur vervangt geen menselijke inhoudelijke controle. De docent bepaalt de reviewbeslissing; het script valideert alleen dat de geëxporteerde beslissing bij de actuele, complete bronbundel hoort.
+
+**Actuele status:** reviewpagina, importscript, statische tests, importtests en Chromium-test zijn toegevoegd aan PR #132. De volledige CI-controle wordt opnieuw uitgevoerd op de meest recente commit. Geen kandidaatbronbundel is namens de docent goedgekeurd.
