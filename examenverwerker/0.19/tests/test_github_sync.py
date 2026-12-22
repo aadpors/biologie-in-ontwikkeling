@@ -1170,7 +1170,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
                     return {"sha": "new-tree"}
                 if method == "POST" and endpoint.endswith("/git/commits"):
                     return {"sha": "new-commit"}
-                if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+                if method == "PATCH" and endpoint.endswith("/git/refs/heads/data%2Fexamenverwerker-sync"):
                     return {}
                 self.fail(f"Onverwachte GitHub API-aanroep: {method} {endpoint}")
 
@@ -1397,7 +1397,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
                 if method == "POST" and endpoint.endswith("/git/commits"):
                     commit_number["value"] += 1
                     return {"sha": f"commit-{commit_number['value']}"}
-                if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+                if method == "PATCH" and endpoint.endswith("/git/refs/heads/data%2Fexamenverwerker-sync"):
                     branch_head["sha"] = payload["sha"]
                     return {}
                 raise AssertionError(f"Onverwachte API-aanroep: {method} {endpoint}")
@@ -1438,7 +1438,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
                 return {"sha": "tree-sha"}
             if method == "POST" and endpoint.endswith("/git/commits"):
                 return {"sha": "new-commit"}
-            if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
+            if method == "PATCH" and endpoint.endswith("/git/refs/heads/data%2Fexamenverwerker-sync"):
                 # Simuleer een gatewayfout nadat GitHub de branch-update al
                 # heeft verwerkt. De daaropvolgende head-controle moet dit zien.
                 raise GitHubSyncError("GitHub gaf HTTP 502 terug.")
