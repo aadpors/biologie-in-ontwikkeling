@@ -19,8 +19,15 @@
         ]
       },
       "titlesBySelectionId": {
+        "auto-context-before-p2-q1": "Pas op voor tekenbeten!",
+        "auto-context-before-p5-q8": "Groenten telen op Mars",
+        "auto-context-before-p8-q13": "Galstenen",
+        "auto-context-before-p11-q19": "Verdachte chrysanten",
         "auto-context-before-p14-q26": "Zeeslak maakt pijnstiller",
-        "fragment-1797340586663-66": "Zeeslak maakt pijnstiller"
+        "fragment-1797340586663-66": "Zeeslak maakt pijnstiller",
+        "auto-context-before-p16-q29": "Zombieplanten",
+        "auto-context-before-p18-q34": "18p-tetrasomie",
+        "auto-context-before-p20-q37": "Vleermuizen bedreigd!"
       },
       "rationale": "De contextsnede op pagina 14 begint met het nieuwe kopje 'Zeeslak maakt pijnstiller'. De eerdere automatische selectie vóór vraag 19 omvatte ten onrechte ook vraag 26, waardoor de twee visueel aparte contexten door een overlappend vraagnummer werden samengevoegd."
     }
