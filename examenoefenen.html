@@ -791,7 +791,7 @@ function scrollToContextStart(){
  const top=stage.getBoundingClientRect().top+window.scrollY-18;
  window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
 }
-function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);queueLearnerProgressSync(id);const question=state.allQuestions.find(item=>item.id===id);if(question&&pointsForQuestion(question)!==null)queueLearnerFirstAttempt(question);if(activePracticeSet&&practiceSetProgressReady){queuePracticeSetProgress(id);if(question&&pointsForQuestion(question)!==null)queuePracticeSetFirstAttempt(question);}}
+function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);queueLearnerProgressSync(id);const question=state.allQuestions.find(item=>item.id===id);if(activePracticeSet&&question){window.__practiceSetAttemptDiagnostic={active:true,ready:practiceSetProgressReady,learner:learnerSession,hasLearnerId:Boolean(learnerUserId),questionFound:true,answered:questionAnswered(question),points:pointsForQuestion(question),saved:practiceSetFirstAttemptSaved.has(id)};}if(question&&pointsForQuestion(question)!==null)queueLearnerFirstAttempt(question);if(activePracticeSet&&practiceSetProgressReady){queuePracticeSetProgress(id);if(question&&pointsForQuestion(question)!==null)queuePracticeSetFirstAttempt(question);}}
 function setFeedback(q,card){
  const answer=state.answers[q.id]||{};
  const correct=getCorrectChoices(q);
@@ -1286,7 +1286,8 @@ async function persistPracticeSetFirstAttempt(questionId,userId){
  return true;
 }
 function queuePracticeSetFirstAttempt(q){
- if(!activePracticeSet||!learnerSession||!learnerUserId||!q)return Promise.resolve(false);
+ if(!activePracticeSet||!learnerSession||!learnerUserId||!q){window.__practiceSetAttemptQueueDiagnostic={reason:"missing-session-or-set"};return Promise.resolve(false);}
+ if(window.__practiceSetAttemptDiagnostic)window.__practiceSetAttemptQueueDiagnostic={reason:"checked",active:true,learner:true,points:pointsForQuestion(q),answered:questionAnswered(q),saved:practiceSetFirstAttemptSaved.has(q.id)};
  if(practiceSetFirstAttemptSaved.has(q.id))return Promise.resolve(true);
  const earned=pointsForQuestion(q),possible=Number(q.maxPoints||0);
  if(!Number.isFinite(earned)||!Number.isFinite(possible)||possible<=0||earned<0||earned>possible)return Promise.resolve(false);
