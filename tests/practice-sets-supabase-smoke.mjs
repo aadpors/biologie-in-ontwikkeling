@@ -181,7 +181,7 @@ const start = await expectOk("/rest/v1/rpc/start_teacher_practice_set", {
 }, "Start set as a permanent learner");
 assert(start.started === true, "Set participation did not start.");
 const initialProgress = await expectOk("/rest/v1/rpc/get_my_teacher_practice_set_progress", {
-  token: learnerLogin.access_token, method: "POST', body: { p_practice_set_id: createdSet.id }
+  token: learnerLogin.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
 }, "Read own set progress");
 assert(Array.isArray(initialProgress) && initialProgress.length === 0, "A new participant should start with empty progress.");
 
