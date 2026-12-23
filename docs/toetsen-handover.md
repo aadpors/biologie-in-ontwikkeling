@@ -286,6 +286,7 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De aparte pagina oefenset-rapportage.html?id=... toont deelnemers, voortgang, eerste beoordeelde pogingen, punten en geregistreerd AI-gebruik. Per leerling zijn de oorspronkelijke eerste antwoorden en de score zichtbaar.
 - De rapportage gebruikt alleen de pseudonieme leerlingcode. De databasefunctie controleert zowel de server-beheerde docentrol als het eigenaarschap van de gepubliceerde set. De gegevens staan in het niet via PostgREST blootgestelde schema bioscope_private; er zijn geen directe tabelrechten aan leerlingen gegeven.
 - De docent kan alleen de rapportage van een eigen oefenset ophalen.
+- Zodra een leerling een gepubliceerde set heeft gestart, blijven de geordende vraag-ID's vaststaan. De docent kan titel, instructie en instellingen nog aanpassen, maar kan de vraagselectie of volgorde niet meer wijzigen. Zo blijven opgeslagen antwoorden en eerste pogingen aan dezelfde setvragen gekoppeld.
 
 ### Databasewijziging en compatibiliteit
 - Aanvullende migratie: supabase/migrations/20261223120000_teacher_practice_set_progress_reporting.sql.
