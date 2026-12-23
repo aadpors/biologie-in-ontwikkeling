@@ -29,6 +29,7 @@ test("private R2 setup verifies the exact source file and disables public delive
   assert.match(setupScript, /3cc3083cc4a8f6b11f55cba870b00947d771d3bd0a5e9f5a89e13b68b37bf5c3/i);
   assert.match(setupScript, /--jurisdiction eu/);
   assert.match(setupScript, /r2 bucket dev-url disable/);
+  assert.match(setupScript, /r2 bucket domain list/);
   assert.match(setupScript, /r2 object put/);
   assert.match(setupScript, /r2 object get/);
   assert.match(setupScript, /deploy --dry-run/);
