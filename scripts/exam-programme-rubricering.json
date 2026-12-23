@@ -2289,12 +2289,17 @@
       "question_number": 37,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Producenten zijn het ontbrekende trofische niveau in het voedselweb.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.1 Energiestroom",
+        "rationale": "P1.1, specificatie 2, is rechtstreeks getoetst: de kandidaat herkent welke organismen een ontbrekend trofisch niveau in een ecosysteem-voedselweb vormen. Producenten (autotrofe organismen) zetten lichtenergie om in chemische energie en vormen de basis van de energiestroom.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P1.1, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag toont een vereenvoudigd voedselweb waarin vleermuizen en hun prooi en predatoren zijn opgenomen. Reducenten ontbreken volgens de vraagstelling al; de kandidaat moet het andere ontbrekende trofische niveau noemen. Het officiële correctievoorschrift geeft 'producenten' en accepteert 'autotrofe organismen' of consumenten van de vijfde orde of hoger. De bedoelde aanvulling is het producentenniveau aan de basis van de energiestroom.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2342,9 +2347,14 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "Vaker ontwaken tijdens de winterslaap verhoogt het metabolisme en zorgt dat vetreserves sneller worden verbruikt.",
+        "rationale": "M2.3, specificatie 6, is rechtstreeks getoetst: vaker ontwaken tijdens de winterslaap verhoogt de activiteit en het energieverbruik van vleermuizen, waardoor meer vet wordt gedissimileerd en de vetreserves sneller opraken.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M2.3, specificatie 6",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt uit te leggen waarom vaker ontwaken tijdens de winterslaap leidt tot eerder opraken van de vetreserve. Het officiële correctievoorschrift vereist dat activiteit/energieverbruik/stofwisselingsniveau/lichaamstemperatuur hoger is en dat daardoor meer vet wordt verbrand.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2392,9 +2402,14 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "Fysiologische zoutoplossing zonder schimmel is de controlevloeistof waarmee het effect van de schimmel kan worden vergeleken.",
+        "rationale": "A5, specificatie 5, is rechtstreeks getoetst: de kandidaat herkent de samenstelling van de controlegroep in een experimenteel onderzoeksontwerp. De controlegroep krijgt dezelfde fysiologische zoutoplossing zonder de onderzochte schimmel, zodat het effect van de schimmel kan worden vergeleken.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De context beschrijft drie groepen vleermuizen: een groep geïnjecteerd met NAPd in fysiologische zoutoplossing, een groep met EUPd in fysiologische zoutoplossing en een controlegroep. De vraag vraagt wat de injectievloeistof van groep 3 bevatte. Het officiële correctievoorschrift geeft fysiologische zoutoplossing zonder schimmel.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2439,12 +2454,17 @@
       "question_number": 40,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A5",
-        "endterm_label": "A5 · Onderzoeken",
-        "concept_code": "Onderzoeken",
-        "rationale": "De leerling interpreteert temperatuurmetingen over meerdere perioden om het kenmerkende patroon voor een geïnfecteerde vleermuis te herkennen.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "A8, specificatie 7, is rechtstreeks getoetst: de kandidaat legt een verband tussen de gegevens over het aantal ontwakingen per periode en de temperatuurcurven en selecteert de grafiek die past bij vleermuizen met EUPd. De EUPd-groep ontwaakt het vaakst en moet daarom de meeste temperatuurpieken vertonen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De context geeft in afbeelding 4 per periode het aantal keren dat vleermuizen wakker worden en in afbeelding 3 een temperatuurverloop. De vraag vraagt welk van vier diagrammen kenmerkend is voor een met EUPd besmette vleermuis. Het officiële correctievoorschrift geeft B. De koppeling is A8.7 (verbanden leggen op basis van tabel- en grafiekgegevens), niet alleen algemene informatie uit een grafiek aflezen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2492,9 +2512,14 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De vraag combineert de aanwezigheid van schimmelvarianten met overlevingsgegevens om te beoordelen welke variant massale sterfte kan verklaren.",
+        "rationale": "A5, specificatie 8, is rechtstreeks getoetst: de kandidaat trekt op grond van experimentele gegevens en veldwaarnemingen een onderbouwde conclusie over de mogelijke oorzaak van massale vleermuissterfte in Noord-Amerika. EUPd komt daar niet voor en veroorzaakte in het experiment geen massale sterfte; NAPd komt er wel voor en leidde in het experiment tot sterfte.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De context vermeldt dat EUPd in Europa voorkomt maar niet in Noord-Amerika, en dat NAPd in Noord-Amerika voorkomt. In het experiment veroorzaakte NAPd sterfte, terwijl EUPd niet tot massale sterfte leidde. De vraag vraagt afzonderlijk of EUPd en NAPd verantwoordelijk kunnen zijn. Het officiële correctievoorschrift geeft twee afzonderlijke conclusies met bijbehorende onderbouwing: EUPd niet; NAPd wel mogelijk.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2542,9 +2567,14 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling beoordeelt welke onderdelen van de afweerreactie tijdens de winterslaap van vleermuizen nog actief zijn.",
+        "rationale": "O3.1, specificaties 2 en 3, zijn rechtstreeks getoetst: de kandidaat onderscheidt aangeboren, niet-specifieke afweer van verworven, specifieke afweer. Fagocytose door macrofagen (aangeboren afweer) blijft actief; deling van B-cellen en productie van antistoffen (specifieke afweer) zijn tijdens de winterslaap niet geactiveerd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O3.1, specificatie 2; O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag noemt drie afweerprocessen: deling van B-cellen, fagocytose door macrofagen en productie van antistoffen, en vraagt welke tijdens de winterslaap van geïnfecteerde vleermuizen geactiveerd worden. Het officiële correctievoorschrift geeft: 1 niet, 2 wel, 3 niet. De context vermeldt expliciet dat de niet-specifieke afweer wel actief is en de specifieke afweer niet.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2592,9 +2622,14 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "Verworven immuniteit van ouderdieren wordt niet genetisch overgedragen aan nakomelingen.",
+        "rationale": "M7.1, specificatie 1, is rechtstreeks getoetst: de kandidaat onderscheidt een verworven eigenschap/immuunreactie van een erfelijke eigenschap. Immuniteit die een vleermuis na een infectie opbouwt, is niet onderdeel van het genotype en wordt daarom niet aan het nageslacht doorgegeven.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M7.1, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "De vraag beschrijft als mogelijke oplossing dat geïnfecteerde vleermuizen in warme zones tijdens de winterslaap immuniteit tegen de schimmel opbouwen en vraagt te beargumenteren waarom hun nakomelingen daar geen profijt van hebben. Het officiële correctievoorschrift vereist dat immuniteit niet wordt doorgegeven aan het nageslacht. De relevante inhoud is het onderscheid tussen verworven kenmerken en eigenschappen die via het genotype worden overgedragen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
