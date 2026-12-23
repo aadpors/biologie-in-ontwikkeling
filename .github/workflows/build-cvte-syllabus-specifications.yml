@@ -3,7 +3,8 @@ name: Build source-grounded CE 2028 specifications
 on:
   push:
     branches:
-      - docs/biologie-rubricering-ce-2028
+      - main
+      - feature/ce-2028-specification-index
     paths:
       - scripts/extract-cvte-syllabus-specifications.py
       - .github/workflows/build-cvte-syllabus-specifications.yml
@@ -22,10 +23,11 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      - name: Install Poppler text extractor
+      - name: Install PDF extraction dependencies
         run: |
           sudo apt-get update
           sudo apt-get install --yes poppler-utils
+          python -m pip install pdfplumber==0.11.9
 
       - name: Extract the exact candidate-action clauses
         run: python scripts/extract-cvte-syllabus-specifications.py
@@ -39,9 +41,32 @@ jobs:
           specs = data["rubriceringGuidance2028"]["specificationTextByLevel"]
           assert len(specs["havo"]["content"]) > 15000
           assert len(specs["vwo"]["content"]) > 20000
+          assert len(specs["havo"]["mop_content"]) > 10000
+          assert len(specs["vwo"]["mop_content"]) > 15000
           assert "Subdomein A1." in specs["havo"]["content"] and "M2.1" in specs["havo"]["content"] and "P4.4" in specs["havo"]["content"]
           assert "Subdomein A1." in specs["vwo"]["content"] and "M1.1" in specs["vwo"]["content"] and "O9.1" in specs["vwo"]["content"] and "P4.4" in specs["vwo"]["content"]
-          print({level: len(item["content"]) for level, item in specs.items()})
+          index = data["rubriceringGuidance2028"]["specificationIndexByLevel"]
+          expected = {"havo": (29, 103, 15, 41), "vwo": (35, 167, 15, 42)}
+          for level, (mop_codes, mop_rows, a_codes, a_rows) in expected.items():
+              current = index[level]
+              assert len(current["mop"]) == mop_codes
+              assert sum(len(item["specifications"]) for item in current["mop"].values()) == mop_rows
+              assert len(current["domain_a"]) == a_codes
+              assert sum(len(item["specifications"]) for item in current["domain_a"].values()) == a_rows
+              assert "A10" not in current["domain_a"]
+          assert [x["number"] for x in index["havo"]["domain_a"]["A6"]["specifications"]] == [1, 4, 9]
+          assert index["havo"]["domain_a"]["A6"]["excluded_se_specification_numbers"] == [2, 3, 5, 6, 8, 10]
+          assert [x["number"] for x in index["vwo"]["domain_a"]["A7"]["specifications"]] == [1, 2, 3, 4, 5, 7, 8]
+          assert index["vwo"]["domain_a"]["A15"]["manual_review_required"] is True
+          assert index["vwo"]["domain_a"]["A16"]["manual_review_required"] is True
+          assert "herkennen dat cellen zichzelf reguleren" in next(x for x in index["havo"]["mop"]["M2.1"]["specifications"] if x["number"] == 4)["candidate_action"]
+          assert "beargumenteren" in next(x for x in index["vwo"]["mop"]["P2.1"]["specifications"] if x["number"] == 4)["candidate_action"]
+          print({level: {
+              "mop_codes": len(item["mop"]),
+              "mop_rows": item["counts"]["mop_specifications"],
+              "a_rows": item["counts"]["domain_a_ce_specifications"],
+              "mop_text_chars": len(specs[level]["mop_content"]),
+          } for level, item in index.items()})
           PY
 
       - name: Commit generated syllabus specification text
