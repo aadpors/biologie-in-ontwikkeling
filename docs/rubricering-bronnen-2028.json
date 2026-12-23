@@ -12,7 +12,8 @@
       "pages": 44,
       "official_url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf",
       "sha256": "6660e9f1cefe3941e097ec9458b0a01d7a5ff90696c070c4f4bfd991667bb758",
-      "repository_status": "source URL and SHA-256 recorded; original PDF binary not committed by this change"
+      "repository_status": "committed and SHA-256 verified in GitHub",
+      "repository_path": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf"
     },
     {
       "level": "vwo",
@@ -23,8 +24,9 @@
       "pages": 52,
       "official_url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf",
       "sha256": "5690e08f6664eecc60f198bd6018eff05d63e00781fd1d4aeeae2540db63e41d",
-      "repository_status": "source URL and SHA-256 recorded; original PDF binary not committed by this change"
+      "repository_status": "committed and SHA-256 verified in GitHub",
+      "repository_path": "docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf"
     }
   ],
-  "note": "De checksums horen bij de door de gebruiker aangeleverde PDF-bestanden. De originele binaire PDF-bestanden zijn niet fysiek in deze commit opgenomen; de officiële Examenblad-bronbestanden zijn via de vastgelegde URL's raadpleegbaar."
+  "note": "Beide originele PDF-binaries zijn in de repository opgeslagen. De SHA-256-controlesommen zijn vóór commit exact geverifieerd door de archiveringsworkflow."
 }
