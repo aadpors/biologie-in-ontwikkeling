@@ -497,3 +497,25 @@ Vwo-bronnuance: tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16) gebruiken de nam
 - AI-revisie is \`rubricering-ai-v5-source-specifications-ce-2028\`; de letterlijke syllabuspecificaties worden aan de AI meegegeven.
 
 De nieuwe CE 2028-rubricering is technisch actief en gepubliceerd. De inhoudelijke detailherbeoordeling en menselijke bronreview zijn de resterende stappen; behandel deze niet als afgerond.
+
+
+## Aanvulling 23 december 2026 — detailherbeoordeling havo 2021 tijdvak 1 (pilot)
+
+De eerste complete havo-contextgroep **“Pas op voor tekenbeten!”** (HA-1018-a-21-1, vragen 1–7) is opnieuw beoordeeld tegen de concrete CvTE-syllabus CE 2028-specificaties. De zeven beslissingen zijn bijgewerkt in \`scripts/exam-programme-rubricering.json\`, met per vraag een exacte specificatiereferentie, beheersingsniveau/-werkwoord en bewijs uit vraag, context en correctievoorschrift.
+
+| Vraag | Primaire koppeling | Detail |
+|---|---|---|
+| 1 | A11 | Vorm-functie; A11.1 |
+| 2 | A8 | Meten, eenheden en schaalvergroting; A8.3 en A8.6 |
+| 3 | A11 | Bouw-functie relatie; A11.3 |
+| 4 | O2 | Homeostase; O2.1 specificatie 1 |
+| 5 | O3 | Verworven afweer; O3.1 specificatie 3 |
+| 6 | M8 | Mutatie en fenotype; M8.2 specificatie 3, met aanvullende directe koppeling O3.1 specificatie 3 |
+| 7 | P4 | Variatie door mutatie en selectie; P4.2 specificatie 1 en P4.3 specificatie 1 |
+
+Bij vraag 6 zijn twee afzonderlijke CE-eindtermen rechtstreeks nodig om het antwoord en de beoordelingssleutel te verklaren. Bij vraag 7 zijn twee specificaties binnen P4 rechtstreeks getoetst; deze zijn als twee specificatiereferenties opgeslagen zonder een fictieve tweede eindterm te creëren. De officiële crosswalk blijft P4 → F2.
+
+De publicatiebouwer en validator zijn uitgebreid om aanvullende directe eindtermkoppelingen, meerdere specificatiereferenties en hun bewijs te bewaren en te controleren. De publicatierevisie is verhoogd naar \`2026-12-23.current-ce-rubric-2028-v2-detailed-review\`, zodat de oefendataset en de fingerprints van de AI-bronbundels opnieuw worden opgebouwd.
+
+**Statusgrens:** dit is een detailherbeoordeling in de centrale publicatie-rubricering (\`scripts/exam-programme-rubricering.json\`). De afzonderlijke stap \`steps.rubricering\` in de Examenverwerker-leerdataset staat nog op \`pending\`; die is in deze pilot niet kunstmatig op \`complete\` gezet. Ook worden AI-bronbundels niet door deze curriculumherbeoordeling goedgekeurd: zij blijven afhankelijk van de afzonderlijke menselijke bronreview.
+
