@@ -157,6 +157,13 @@ async function installMock(page) {
     assert.match(await teacher.locator("#my-sets").innerText(), /Je hebt nog geen oefensets opgeslagen/);
     await teacher.locator("#my-sets .my-sets-empty button").click();
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "De lege lijst moet direct naar Nieuwe oefenset kunnen navigeren");
+    await teacher.locator("#set-title").fill("Hersteltest oefenset");
+    await teacher.locator("#autosave-status").getByText(/Herstelkopie lokaal bijgewerkt/).waitFor();
+    await teacher.reload({ waitUntil: "networkidle" });
+    await teacher.locator("#recovery-notice").waitFor({ state: "visible" });
+    await teacher.locator("#restore-recovery").click();
+    assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "Herstellen moet het bewerkvenster opnieuw openen");
+    assert.equal(await teacher.locator("#set-title").inputValue(), "Hersteltest oefenset", "Een tussentijds lokaal opgeslagen naam moet na herladen herstelbaar zijn");
     assert.equal(await teacher.locator("#tab-new-set").getAttribute("aria-selected"), "true", "Nieuw tabblad moet als geselecteerd worden gemarkeerd");
     const openFilter = async filter => {
       if (!(await filter.locator("details").evaluate(details => details.open))) await filter.locator("summary").click();
@@ -382,6 +389,8 @@ async function installMock(page) {
     assert.equal(await teacher.locator("#tab-new-set").getAttribute("aria-selected"), "true", "Na Concept bewerken moet Nieuwe oefenset actief zijn");
     assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset bewerken", "Bij het bewerken van een opgeslagen concept moet de tweede tab Oefenset bewerken heten");
     await teacher.locator("#set-title").fill("Oefenset bijgewerkt");
+    await teacher.locator("#autosave-status").getByText(/Concept automatisch opgeslagen om/).waitFor();
+    assert.equal((await teacher.evaluate(() => window.__practiceUpdateArgs)).p_title, "Oefenset bijgewerkt", "Een bestaand concept moet automatisch op de server worden bijgewerkt");
     await teacher.locator("#save-draft").click();
     await teacher.locator("#my-sets-status").getByText("Concept opgeslagen.").waitFor();
     assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset maken", "Na het opslaan van de bewerkte set moet de tweede tab weer Oefenset maken heten");
@@ -396,6 +405,8 @@ async function installMock(page) {
     await typeFilter.locator(".multi-filter-all input").check();
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
+    await teacher.locator("#autosave-status").getByText(/Concept automatisch opgeslagen om/).waitFor();
+    assert.equal((await teacher.evaluate(() => window.__practiceCreateArgs)).p_title, "Oefenset voor leerlingen", "Een nieuwe set moet na naam en eerste vraag automatisch als concept op de server worden opgeslagen");
     await teacher.locator("#publish-set").evaluate(button => button.click());
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
     assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
@@ -409,6 +420,8 @@ async function installMock(page) {
     assert.equal(await teacher.locator("#save-draft").innerText(), "Wijzigingen opslaan", "Gepubliceerde sets krijgen een expliciete wijzigingsknop");
     assert.equal(await teacher.locator("#publish-set").isVisible(), false, "Een al gedeelde set mag niet opnieuw worden gepubliceerd");
     await teacher.locator("#set-title").fill("Gedeelde oefenset aangepast");
+    await teacher.locator("#autosave-status").getByText(/Herstelkopie lokaal bijgewerkt/).waitFor();
+    assert.notEqual((await teacher.evaluate(() => window.__practiceUpdateArgs)).p_title, "Gedeelde oefenset aangepast", "Een gepubliceerde set mag tijdens automatisch opslaan niet tussentijds live worden bijgewerkt");
     await teacher.locator("#save-draft").click();
     await teacher.locator("#my-sets-status").getByText("Oefenset bijgewerkt. De bestaande leerlinglink blijft geldig.").waitFor();
     const editedPublishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Gedeelde oefenset aangepast" }).first();
