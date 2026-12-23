@@ -71,6 +71,9 @@ def mapped_model_response():
             "current_matches": [{
                 "code": "M2",
                 "concept": "M2.1 Homeostase",
+                "specification_ref": "M2.1, specificatie 4",
+                "mastery_level": "verklaren",
+                "mastery_verb": "uitleggen",
                 "theme": "Regeling en homeostase",
                 "confidence": 0.94,
                 "rationale": "De leerling moet het effect van enzymactiviteit op de regulatie van de cel verklaren.",
@@ -530,6 +533,13 @@ class RubriceringAITests(unittest.TestCase):
                 "Gebruik alleen de CE-subdomeinen.",
                 "Het programma vanaf 2029 is buiten scope."
             ],
+            "specificationText": {
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2",
+                "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+                "source_sha256": "test-hash",
+                "pdf_pages": "16-27",
+                "content": "M2.1\nSpecificatie\nDe kandidaat kan in een context ... uitleggen ...",
+            },
         }
         messages = rubricering_ai._messages(
             [{"question_number": 1, "question_text": "Leg uit hoe homeostase werkt."}],
@@ -541,6 +551,14 @@ class RubriceringAITests(unittest.TestCase):
         self.assertEqual(payload["current_programme"]["endterms"][0]["official_codes"], ["B2"])
         self.assertEqual(payload["context_areas"], config["guidance"]["contextAreas"])
         self.assertEqual(payload["mastery_levels_and_verbs"], config["guidance"]["masteryLevels"])
+        self.assertEqual(
+            payload["curriculum_specification_source"]["candidate_action_specifications_and_endterms"],
+            config["guidance"]["specificationText"]["content"],
+        )
+        self.assertEqual(
+            payload["curriculum_specification_source"]["source_sha256"],
+            config["guidance"]["specificationText"]["source_sha256"],
+        )
         self.assertTrue(any("vanaf 2029" in rule for rule in payload["rules"]))
         self.assertNotIn("future_programme", payload)
         self.assertNotIn("future_matches", payload["required_json"]["questions"][0])
@@ -551,7 +569,17 @@ class RubriceringAITests(unittest.TestCase):
         config["future"] = None
         config["current"]["id"] = "havo-current-ce-2028"
         config["current"]["endterms"][0]["official_codes"] = ["B2"]
-        config["guidance"] = {"classificationRules": ["CE only"]}
+        config["guidance"] = {
+            "classificationRules": ["CE only"],
+            "masteryLevels": {"benoemen": ["beschrijven"], "verklaren": ["uitleggen"]},
+            "specificationText": {
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2",
+                "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+                "source_sha256": "test-hash",
+                "pdf_pages": "16-27",
+                "content": "M2.1 specificatie 4: uitleggen",
+            },
+        }
         response = mapped_model_response()
         response["questions"][0].pop("future_matches")
         response["questions"][0].pop("future_no_match_reason")
@@ -567,7 +595,13 @@ class RubriceringAITests(unittest.TestCase):
         assignment = result["questions"][0]
         self.assertIsNone(assignment["future_programme"])
         self.assertEqual(assignment["current_programme_matches"][0]["official_codes"], ["B2"])
-        self.assertEqual(result["ai_revision"], "rubricering-ai-v4-current-ce-2028")
+        self.assertEqual(
+            assignment["current_programme_matches"][0]["specification_ref"],
+            "M2.1, specificatie 4",
+        )
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_level"], "verklaren")
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_verb"], "uitleggen")
+        self.assertEqual(result["ai_revision"], "rubricering-ai-v5-source-specifications-ce-2028")
 
 
 if __name__ == "__main__":
