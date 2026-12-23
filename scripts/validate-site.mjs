@@ -191,6 +191,8 @@ for (const question of sourceDataset.questions) {
         seenAdditionalCodes.add(match.endterm_code);
         assert.deepEqual(match.official_codes || [], term.official_codes || [],
           question.id + ': aanvullende officiële B–F-crosswalk wijkt af');
+        assert.ok(String(match.role || '').trim().length >= 3,
+          question.id + ': aanvullende koppeling mist haar inhoudelijke rol');
         assert.ok(term.concepts?.includes(match.concept_code),
           question.id + ': aanvullend deelconcept hoort niet bij de CE-eindterm');
         assert.ok(String(match.rationale || '').trim().length >= 20,
