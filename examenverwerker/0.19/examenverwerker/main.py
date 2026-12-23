@@ -123,6 +123,9 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
                     "specificationText": data.get("rubriceringGuidance2028", {}).get(
                         "specificationTextByLevel", {}
                     ).get(level_key, {}),
+                    "specificationIndex": data.get("rubriceringGuidance2028", {}).get(
+                        "specificationTextByLevel", {}
+                    ).get(level_key, {}).get("specification_index", {}),
                 },
             }
     year_taxonomy = data.get("levels", {}).get(level_key, {}).get(str(year_number))
@@ -140,6 +143,9 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
                     "specificationText": data.get("rubriceringGuidance2028", {}).get(
                         "specificationTextByLevel", {}
                     ).get(level_key, {}),
+                    "specificationIndex": data.get("rubriceringGuidance2028", {}).get(
+                        "specificationTextByLevel", {}
+                    ).get(level_key, {}).get("specification_index", {}),
             },
         }
     return None
