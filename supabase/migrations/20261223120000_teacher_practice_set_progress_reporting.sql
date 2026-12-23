@@ -212,8 +212,13 @@ begin
  if not exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=p_practice_set_id and i.question_id=p_question_id) then
   raise exception 'Deze vraag hoort niet bij de oefenset';
  end if;
- insert into bioscope_private.teacher_practice_set_participants(practice_set_id,user_id)
- values(p_practice_set_id,v_user) on conflict(practice_set_id,user_id) do update set last_active_at=now();
+ if not exists(select 1 from bioscope_private.teacher_practice_set_participants
+   where practice_set_id=p_practice_set_id and user_id=v_user) then
+  raise exception 'Start deze oefenset via de gedeelde leerlinglink';
+ end if;
+ update bioscope_private.teacher_practice_set_participants
+ set last_active_at=now()
+ where practice_set_id=p_practice_set_id and user_id=v_user;
  insert into bioscope_private.teacher_practice_set_progress(
   practice_set_id,user_id,question_id,answer,answered,self_score,answer_model_revealed
  ) values(p_practice_set_id,v_user,p_question_id,coalesce(p_answer,'{}'::jsonb),coalesce(p_answered,false),p_self_score,coalesce(p_answer_model_revealed,false))
@@ -246,14 +251,17 @@ begin
  if not exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=p_practice_set_id and i.question_id=p_question_id) then
   raise exception 'Deze vraag hoort niet bij de oefenset';
  end if;
+ if not exists(select 1 from bioscope_private.teacher_practice_set_participants
+   where practice_set_id=p_practice_set_id and user_id=v_user) then
+  raise exception 'Start deze oefenset via de gedeelde leerlinglink';
+ end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_user::text||':'||p_question_id,0));
- insert into bioscope_private.teacher_practice_set_participants(practice_set_id,user_id)
- values(p_practice_set_id,v_user) on conflict(practice_set_id,user_id) do update set last_active_at=now();
  select exists(select 1 from bioscope_private.teacher_practice_set_ai_usage a
-  where a.practice_set_id=p_practice_set_id and a.user_id=v_user and a.question_id=p_question_id) into v_ai_used;
+  where a.practice_set_id=p_practice_set_id and a.user_id=v_user and a.question_id=p_question_id
+    and a.first_successful_at <= pg_catalog.clock_timestamp()) into v_ai_used;
  insert into bioscope_private.teacher_practice_set_first_attempts(
   practice_set_id,user_id,question_id,answer,earned_points,max_points,attempted_at,ai_used_before_attempt
- ) values(p_practice_set_id,v_user,p_question_id,coalesce(p_answer,'{}'::jsonb),p_earned_points,p_max_points,coalesce(p_attempted_at,now()),v_ai_used)
+ ) values(p_practice_set_id,v_user,p_question_id,coalesce(p_answer,'{}'::jsonb),p_earned_points,p_max_points,pg_catalog.clock_timestamp(),v_ai_used)
  on conflict(practice_set_id,user_id,question_id) do nothing;
  return true;
 end; $fn$;
@@ -287,8 +295,18 @@ begin
   where s.id=p_practice_set_id and s.status='published' and i.question_id=p_question_id
  ) then raise exception 'The learner has not started this published practice set or the question is not part of it'; end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text||':'||p_question_id,0));
- v_has_first_attempt:=exists(select 1 from public.bioscope_learner_first_attempts a where a.user_id=p_user_id and a.question_id=p_question_id)
-  or exists(select 1 from bioscope_private.teacher_practice_set_first_attempts a where a.user_id=p_user_id and a.question_id=p_question_id);
+ if p_practice_set_id is null then
+  v_has_first_attempt:=exists(
+   select 1 from public.bioscope_learner_first_attempts a
+   where a.user_id=p_user_id and a.question_id=p_question_id
+  );
+ else
+  v_has_first_attempt:=exists(
+   select 1 from bioscope_private.teacher_practice_set_first_attempts a
+   where a.practice_set_id=p_practice_set_id
+     and a.user_id=p_user_id and a.question_id=p_question_id
+  );
+ end if;
  insert into bioscope_private.learner_ai_question_usage(user_id,question_id)
  values(p_user_id,p_question_id)
  on conflict(user_id,question_id) do update set last_successful_at=now(),successful_response_count=bioscope_private.learner_ai_question_usage.successful_response_count+1;
