@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "6519d7938be17297a33a6a670677ff38487042a8fe064e3054d0e06a5c91bc73",
+    "publishedFingerprint": "acbbe6a2be49feb5bfd543f1021b810c8ef1aa9587233e0e7fd7432d5052d92e",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "b658bef07a6f8b9c106714f9066973b81f10ab1c",
+    "programmeRubricSha": "d9b853883e1bb4579ca3e47373334bf13c9243cd",
     "contextTitlesPath": "scripts/exam-context-titles.json",
     "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
     "contextGroupOverridesPath": "scripts/exam-context-group-overrides.json",
@@ -18452,18 +18452,19 @@
             ],
             "endterm": "M8 · Selectie",
             "concept_code": "M8.2 Mutatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Een extra isochromosoom 18p is een chromosomale afwijking die het karyotype verandert.",
+            "specification_ref": "M8.2, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "M8.2, specificatie 1, is rechtstreeks getoetst: de kandidaat herkent een chromosomale afwijking waarbij een extra isochromosoom met twee korte armen van chromosoom 18 aanwezig is. Daardoor heeft elke lichaamscel één extra chromosoom en komt het materiaal van de korte arm van chromosoom 18 vier keer voor.",
+            "evidence": "De context beschrijft dat naast het normale chromosoom 18 een extra i(18p) voorkomt, opgebouwd uit twee korte armen. De vraag vermeldt dat Maranja een meisje is en vraagt het karyotype. Het officiële correctievoorschrift geeft C: 47, XX, +i(18p).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -18535,18 +18536,19 @@
             ],
             "endterm": "O1 · Stofwisseling van het organisme",
             "concept_code": "O1.6 Transport",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling bepaalt de stroomrichting van bloed tussen hartkamers en het effect daarvan op de bloeddruk in de longen.",
+            "specification_ref": "O1.6, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "O1.6, specificatie 1, is rechtstreeks getoetst: de kandidaat past kennis toe over de werking van het hart en de bloedsomloop om de stroomrichting bij een opening tussen de hartboezems en het effect op de longcirculatie te bepalen. Omdat de druk in de linkerharthelft hoger is dan in de rechterharthelft, stroomt bloed van links naar rechts en neemt de bloeddruk in de longen toe.",
+            "evidence": "De vraag beschrijft een opening tussen de twee hartboezems waardoor bloed van de ene naar de andere stroomt. Zij vraagt de stroomrichting en of de bloeddruk in de longen hierdoor hoger of lager wordt. Het officiële correctievoorschrift geeft A: van linkerboezem naar rechterboezem; hogere bloeddruk in de longen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -18586,33 +18588,34 @@
       "correctAnswerLetter": null,
       "classification": {
         "status": "classified",
-        "theme": "Stofwisseling en transport",
-        "concept": "O1.4 Vertering",
-        "end": "O1 · Stofwisseling van het organisme",
+        "theme": "Stofwisseling en energie",
+        "concept": "M2.3 Assimilatie en dissimilatie",
+        "end": "M2 · Stofwisseling van de cel",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "O1",
+            "endterm_code": "M2",
             "official_codes": [
-              "B3"
+              "B2"
             ],
-            "endterm": "O1 · Stofwisseling van het organisme",
-            "concept_code": "O1.4 Vertering",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Speekselamylase verliest in de zure maaginhoud zijn werking en verteert daardoor geen zetmeel.",
+            "endterm": "M2 · Stofwisseling van de cel",
+            "concept_code": "M2.3 Assimilatie en dissimilatie",
+            "specification_ref": "M2.3, specificatie 9",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "M2.3, specificatie 9, is de meest specifieke koppeling: de kandidaat verklaart dat speekselamylase in de maag niet of nauwelijks werkt doordat de lage pH de enzymwerking belemmert. Het correctievoorschrift noemt expliciet de lage pH als geaccepteerde verklaring; daarom staat de invloed van pH op enzymwerking centraal, niet een algemene beschrijving van het verteringsstelsel.",
+            "evidence": "De vraag vraagt waarom speekselenzymen zetmeel in de maag niet kunnen verteren. Het officiële correctievoorschrift accepteert dat de speekselenzymen/amylase daar worden verteerd of niet werken bij een lage pH. Dit sluit rechtstreeks aan op de specificatie dat pH de enzymwerking beïnvloedt.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -18654,32 +18657,33 @@
       "classification": {
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
-        "concept": "P3.1 Voedselrelatie",
-        "end": "P3 · Interactie in ecosystemen",
+        "concept": "P1.1 Energiestroom",
+        "end": "P1 · Regulatie van ecosystemen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P3",
+            "endterm_code": "P1",
             "official_codes": [
-              "D4"
+              "B8"
             ],
-            "endterm": "P3 · Interactie in ecosystemen",
-            "concept_code": "P3.1 Voedselrelatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Producenten zijn het ontbrekende trofische niveau in het voedselweb.",
+            "endterm": "P1 · Regulatie van ecosystemen",
+            "concept_code": "P1.1 Energiestroom",
+            "specification_ref": "P1.1, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "P1.1, specificatie 2, is rechtstreeks getoetst: de kandidaat herkent welke organismen een ontbrekend trofisch niveau in een ecosysteem-voedselweb vormen. Producenten (autotrofe organismen) zetten lichtenergie om in chemische energie en vormen de basis van de energiestroom.",
+            "evidence": "De vraag toont een vereenvoudigd voedselweb waarin vleermuizen en hun prooi en predatoren zijn opgenomen. Reducenten ontbreken volgens de vraagstelling al; de kandidaat moet het andere ontbrekende trofische niveau noemen. Het officiële correctievoorschrift geeft 'producenten' en accepteert 'autotrofe organismen' of consumenten van de vijfde orde of hoger. De bedoelde aanvulling is het producentenniveau aan de basis van de energiestroom.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -18735,18 +18739,19 @@
             ],
             "endterm": "M2 · Stofwisseling van de cel",
             "concept_code": "M2.3 Assimilatie en dissimilatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Vaker ontwaken tijdens de winterslaap verhoogt het metabolisme en zorgt dat vetreserves sneller worden verbruikt.",
+            "specification_ref": "M2.3, specificatie 6",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "M2.3, specificatie 6, is rechtstreeks getoetst: vaker ontwaken tijdens de winterslaap verhoogt de activiteit en het energieverbruik van vleermuizen, waardoor meer vet wordt gedissimileerd en de vetreserves sneller opraken.",
+            "evidence": "De vraag vraagt uit te leggen waarom vaker ontwaken tijdens de winterslaap leidt tot eerder opraken van de vetreserve. Het officiële correctievoorschrift vereist dat activiteit/energieverbruik/stofwisselingsniveau/lichaamstemperatuur hoger is en dat daardoor meer vet wordt verbrand.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -18801,18 +18806,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Fysiologische zoutoplossing zonder schimmel is de controlevloeistof waarmee het effect van de schimmel kan worden vergeleken.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "A5, specificatie 5, is rechtstreeks getoetst: de kandidaat herkent de samenstelling van de controlegroep in een experimenteel onderzoeksontwerp. De controlegroep krijgt dezelfde fysiologische zoutoplossing zonder de onderzochte schimmel, zodat het effect van de schimmel kan worden vergeleken.",
+            "evidence": "De context beschrijft drie groepen vleermuizen: een groep geïnjecteerd met NAPd in fysiologische zoutoplossing, een groep met EUPd in fysiologische zoutoplossing en een controlegroep. De vraag vraagt wat de injectievloeistof van groep 3 bevatte. Het officiële correctievoorschrift geeft fysiologische zoutoplossing zonder schimmel.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -18871,32 +18877,33 @@
       "classification": {
         "status": "classified",
         "theme": "Biologische vaardigheden",
-        "concept": "Onderzoeken",
-        "end": "A5 · Onderzoeken",
+        "concept": "Natuurwetenschappelijk instrumentarium",
+        "end": "A8 · Natuurwetenschappelijk instrumentarium",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "A5",
+            "endterm_code": "A8",
             "official_codes": [
-              "A5"
+              "A8"
             ],
-            "endterm": "A5 · Onderzoeken",
-            "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling interpreteert temperatuurmetingen over meerdere perioden om het kenmerkende patroon voor een geïnfecteerde vleermuis te herkennen.",
+            "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "A8, specificatie 7, is rechtstreeks getoetst: de kandidaat legt een verband tussen de gegevens over het aantal ontwakingen per periode en de temperatuurcurven en selecteert de grafiek die past bij vleermuizen met EUPd. De EUPd-groep ontwaakt het vaakst en moet daarom de meeste temperatuurpieken vertonen.",
+            "evidence": "De context geeft in afbeelding 4 per periode het aantal keren dat vleermuizen wakker worden en in afbeelding 3 een temperatuurverloop. De vraag vraagt welk van vier diagrammen kenmerkend is voor een met EUPd besmette vleermuis. Het officiële correctievoorschrift geeft B. De koppeling is A8.7 (verbanden leggen op basis van tabel- en grafiekgegevens), niet alleen algemene informatie uit een grafiek aflezen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -18952,18 +18959,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag combineert de aanwezigheid van schimmelvarianten met overlevingsgegevens om te beoordelen welke variant massale sterfte kan verklaren.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "A5, specificatie 8, is rechtstreeks getoetst: de kandidaat trekt op grond van experimentele gegevens en veldwaarnemingen een onderbouwde conclusie over de mogelijke oorzaak van massale vleermuissterfte in Noord-Amerika. EUPd komt daar niet voor en veroorzaakte in het experiment geen massale sterfte; NAPd komt er wel voor en leidde in het experiment tot sterfte.",
+            "evidence": "De context vermeldt dat EUPd in Europa voorkomt maar niet in Noord-Amerika, en dat NAPd in Noord-Amerika voorkomt. In het experiment veroorzaakte NAPd sterfte, terwijl EUPd niet tot massale sterfte leidde. De vraag vraagt afzonderlijk of EUPd en NAPd verantwoordelijk kunnen zijn. Het officiële correctievoorschrift geeft twee afzonderlijke conclusies met bijbehorende onderbouwing: EUPd niet; NAPd wel mogelijk.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -19035,18 +19043,19 @@
             ],
             "endterm": "O3 · Afweer van het organisme",
             "concept_code": "O3.1 Afweer",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling beoordeelt welke onderdelen van de afweerreactie tijdens de winterslaap van vleermuizen nog actief zijn.",
+            "specification_ref": "O3.1, specificatie 2; O3.1, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "O3.1, specificaties 2 en 3, zijn rechtstreeks getoetst: de kandidaat onderscheidt aangeboren, niet-specifieke afweer van verworven, specifieke afweer. Fagocytose door macrofagen (aangeboren afweer) blijft actief; deling van B-cellen en productie van antistoffen (specifieke afweer) zijn tijdens de winterslaap niet geactiveerd.",
+            "evidence": "De vraag noemt drie afweerprocessen: deling van B-cellen, fagocytose door macrofagen en productie van antistoffen, en vraagt welke tijdens de winterslaap van geïnfecteerde vleermuizen geactiveerd worden. Het officiële correctievoorschrift geeft: 1 niet, 2 wel, 3 niet. De context vermeldt expliciet dat de niet-specifieke afweer wel actief is en de specifieke afweer niet.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -19101,18 +19110,19 @@
             ],
             "endterm": "M7 · Erfelijke eigenschap",
             "concept_code": "M7.1 Erfelijke eigenschap",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Verworven immuniteit van ouderdieren wordt niet genetisch overgedragen aan nakomelingen.",
+            "specification_ref": "M7.1, specificatie 1",
+            "mastery_level": "verklaren",
+            "mastery_verb": "toelichten",
+            "rationale": "M7.1, specificatie 1, is rechtstreeks getoetst: de kandidaat onderscheidt een verworven eigenschap/immuunreactie van een erfelijke eigenschap. Immuniteit die een vleermuis na een infectie opbouwt, is niet onderdeel van het genotype en wordt daarom niet aan het nageslacht doorgegeven.",
+            "evidence": "De vraag beschrijft als mogelijke oplossing dat geïnfecteerde vleermuizen in warme zones tijdens de winterslaap immuniteit tegen de schimmel opbouwen en vraagt te beargumenteren waarom hun nakomelingen daar geen profijt van hebben. Het officiële correctievoorschrift vereist dat immuniteit niet wordt doorgegeven aan het nageslacht. De relevante inhoud is het onderscheid tussen verworven kenmerken en eigenschappen die via het genotype worden overgedragen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
