@@ -94,6 +94,8 @@ async function performAutosave(state){if(state.session!==editorSession)return;if
 function restoreEditorRecovery(){const item=readRecoveryCopy();if(!item)return;const existing=item.editingId?sets.find(set=>set.id===item.editingId):null;editorSession++;editorRevision=1;editorTouched=true;editingId=existing?.id||null;editingPublished=existing?.status==="published";selected=new Set(item.selectedQuestionIds.filter(id=>dataset.questions.some(question=>question.id===id)));$("set-title").value=item.title;$("set-instructions").value=item.instructions||"";$("shuffle").checked=item.shuffle!==false;$("save-draft").textContent=editingId?(editingPublished?"Wijzigingen opslaan":"Concept bijwerken"):"Concept opslaan";$("publish-set").classList.toggle("hidden",editingPublished);$("share-result").classList.add("hidden");autosaveLastSignature="";$("recovery-notice").classList.add("hidden");showTeacherTab("new");renderGroups();updateCount();if(item.editingId&&!existing)setAutosaveStatus("De eerder opgeslagen set is niet meer beschikbaar; je herstelkopie wordt als nieuwe oefenset hersteld.");else setAutosaveStatus("Herstelkopie teruggezet.");if(!editingPublished)scheduleAutosave(300);else setAutosaveStatus("Herstelkopie teruggezet. De wijzigingen worden pas live na ‘Wijzigingen opslaan’.");}
 async function discardRecoveryBeforeSwitch(){if(!readRecoveryCopy())return true;const accepted=confirm("Er staan nog niet definitief opgeslagen wijzigingen in de herstelkopie. Wil je die verwijderen en een andere oefenset openen?");if(!accepted)return false;if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=null;}clearRecoveryCopy();editorTouched=false;return true;}
 async function saveSet(publish){
+ if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=null;}
+ await autosaveQueue.catch(()=>{});
  const items=payload(),title=$("set-title").value.trim();
  if(!items.length){status("builder-status","Selecteer minimaal één oefenvraag.",true);return;}
  if(items.length>100){status("builder-status","Maximaal 100 vragen per oefenset.",true);return;}
@@ -125,6 +127,7 @@ async function saveSet(publish){
   }else{
    status("builder-status","Concept opgeslagen.");
   }
+  clearRecoveryCopy();editorSession++;editorRevision=0;editorTouched=false;autosaveLastSignature="";setAutosaveStatus("");
   selected.clear();editingId=null;editingPublished=false;updateEditorTabLabel();
   $("set-title").value="";$("set-instructions").value="";
   $("save-draft").textContent="Concept opslaan";
@@ -163,23 +166,26 @@ function renderSets(){
  }
 }
 async function editSet(s){
+ if(!await discardRecoveryBeforeSwitch())return;
+ if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=null;}
+ await autosaveQueue.catch(()=>{});
  const r=await supabase.from("teacher_practice_set_items").select("question_id").eq("practice_set_id",s.id).order("position");
  if(r.error){status("builder-status",r.error.message,true);return;}
- editingId=s.id;editingPublished=s.status==="published";
+ editingId=s.id;editingPublished=s.status==="published";editorSession++;editorRevision=0;editorTouched=false;
  selected=new Set((r.data||[]).map(x=>x.question_id));
  $("set-title").value=s.title;$("set-instructions").value=s.instructions||"";
  $("shuffle").checked=s.settings?.shuffle!==false;
  $("save-draft").textContent=editingPublished?"Wijzigingen opslaan":"Concept bijwerken";
  $("publish-set").classList.toggle("hidden",editingPublished);
- $("share-result").classList.add("hidden");
+ $("share-result").classList.add("hidden");autosaveLastSignature=editorSignature(editorSnapshot());setAutosaveStatus("");
  showTeacherTab("new");renderGroups();updateCount();$("set-title").scrollIntoView({behavior:"smooth",block:"center"});
 }
-async function init(){if(shareCode){location.replace("./gedeelde-oefenset.html?oefenen="+encodeURIComponent(shareCode));return;}const r=await supabase.auth.getSession();const user=r.data.session?.user,isTeacher=["admin","teacher"].includes(user?.app_metadata?.role);if(!teacherMode&&!isTeacher){location.replace("./gedeelde-oefenset.html");return;}$("login-panel").classList.remove("hidden");if(r.data.session){if(!isTeacher){status("login-status","Dit account heeft geen BioScope-docentenrol.");return;}$("login-panel").classList.add("hidden");$("teacher-view").classList.remove("hidden");$("logout").classList.remove("hidden");$("login-panel").querySelector("p").textContent="Aangemeld als "+user.email;const db=await fetch(DATA_URL,{cache:"no-store"});if(!db.ok)throw Error("Vraagdatabase niet beschikbaar ("+db.status+")");dataset=await db.json();fillFilters();renderGroups();updateCount();await loadSets();}else status("login-status","Meld je aan met het bestaande docentenaccount.");}
+async function init(){if(shareCode){location.replace("./gedeelde-oefenset.html?oefenen="+encodeURIComponent(shareCode));return;}const r=await supabase.auth.getSession();const user=r.data.session?.user,isTeacher=["admin","teacher"].includes(user?.app_metadata?.role);if(!teacherMode&&!isTeacher){location.replace("./gedeelde-oefenset.html");return;}$("login-panel").classList.remove("hidden");if(r.data.session){if(!isTeacher){status("login-status","Dit account heeft geen BioScope-docentenrol.");return;}$("login-panel").classList.add("hidden");$("teacher-view").classList.remove("hidden");$("logout").classList.remove("hidden");$("login-panel").querySelector("p").textContent="Aangemeld als "+user.email;const db=await fetch(DATA_URL,{cache:"no-store"});if(!db.ok)throw Error("Vraagdatabase niet beschikbaar ("+db.status+")");dataset=await db.json();currentTeacherId=user.id;recoveryKey="bioscope_teacher_practice_set_recovery_v1_"+user.id;fillFilters();renderGroups();updateCount();await loadSets();showRecoveryNotice();}else status("login-status","Meld je aan met het bestaande docentenaccount.");}
 $("tab-my-sets").onclick=()=>showTeacherTab("mine");$("tab-new-set").onclick=()=>showTeacherTab("new");
 $("send-link").onclick=async()=>{const email=$("teacher-email").value.trim();if(!email){status("login-status","Vul je e-mailadres in.",true);return;}const r=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href,shouldCreateUser:false}});status("login-status",r.error?r.error.message:"Aanmeldlink verstuurd.");};
 $("logout").onclick=async()=>{await supabase.auth.signOut();location.reload();};
-$("filter-search").addEventListener("input",renderGroups);document.addEventListener("click",event=>{document.querySelectorAll(".multi-filter-dropdown[open]").forEach(details=>{if(!details.contains(event.target))details.open=false;});});
-$("select-visible").onclick=()=>{filtered().forEach(q=>selected.add(q.id));renderGroups();updateCount();};$("deselect-visible").onclick=()=>{filtered().forEach(q=>selected.delete(q.id));renderGroups();updateCount();};$("clear-selection").onclick=()=>{selected.clear();renderGroups();updateCount();};
+$("filter-search").addEventListener("input",renderGroups);$("set-title").addEventListener("input",markEditorChanged);$("set-instructions").addEventListener("input",markEditorChanged);$("shuffle").addEventListener("change",markEditorChanged);$("restore-recovery").onclick=restoreEditorRecovery;$("discard-recovery").onclick=()=>{clearRecoveryCopy();setAutosaveStatus("Herstelkopie verwijderd.");};document.addEventListener("click",event=>{document.querySelectorAll(".multi-filter-dropdown[open]").forEach(details=>{if(!details.contains(event.target))details.open=false;});});
+$("select-visible").onclick=()=>{filtered().forEach(q=>selected.add(q.id));renderGroups();updateCount();markEditorChanged();};$("deselect-visible").onclick=()=>{filtered().forEach(q=>selected.delete(q.id));renderGroups();updateCount();markEditorChanged();};$("clear-selection").onclick=()=>{selected.clear();renderGroups();updateCount();markEditorChanged();};
 $("save-draft").onclick=()=>saveSet(false);$("publish-set").onclick=()=>saveSet(true);
 init().catch(e=>status("login-status",e.message||String(e),true));
 </script></body></html>
