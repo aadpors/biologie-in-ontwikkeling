@@ -69,6 +69,49 @@ function hasCorrectionSupplement(question, exam) {
     (exam.sourceDocuments || []).some(document => document.type === "aanvulling_correctievoorschrift");
 }
 
+/**
+ * Repair common private-use-area bullet glyphs emitted by OCR/PDF text
+ * extraction. Keep the official wording and line structure otherwise intact.
+ */
+export function normalizeCvText(value) {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\uF0AD\uF0B7\uF0A7]/g, "•")
+    .replace(/[\u00A0\u2007\u202F]/g, " ")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function mergeEditorialValue(base, override) {
+  if (Array.isArray(override)) return override.map(value => structuredClone(value));
+  if (!isPlainObject(override)) return override;
+  const result = isPlainObject(base) ? structuredClone(base) : {};
+  for (const [key, value] of Object.entries(override)) {
+    result[key] = isPlainObject(value)
+      ? mergeEditorialValue(result[key], value)
+      : Array.isArray(value)
+        ? value.map(item => structuredClone(item))
+        : value;
+  }
+  return result;
+}
+
+export function applyEditorialOverride(question, override = {}) {
+  const result = structuredClone(question);
+  if (override.classification) {
+    result.classification = mergeEditorialValue(result.classification || {}, override.classification);
+  }
+  if (Array.isArray(override.referenceResources)) {
+    result.referenceResources = override.referenceResources.map(resource => structuredClone(resource));
+  }
+  return result;
+}
 
 function sourceDocumentDescriptor(document) {
   const chunks = Array.isArray(document.chunks) ? document.chunks.map(chunk => ({
@@ -90,8 +133,10 @@ function sourceDocumentDescriptor(document) {
   };
 }
 
-export function createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord = null) {
+export function createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord = null, editorialOverride = {}) {
   if (!question || !context || !exam) throw new Error("Een AI-bronbundel mist een vraag, contextgroep of examen.");
+  question = applyEditorialOverride(question, editorialOverride);
+  const officialAnswerText = normalizeCvText(question.answerText);
   const relevantFragments = (context.fragments || [])
     .filter(fragment => (fragment.questionNumbers || []).map(Number).includes(Number(question.number)))
     .sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
@@ -192,7 +237,8 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       maxPoints: question.maxPoints,
       options: question.options || [],
       classification: question.classification || null,
-      answerText: question.answerText,
+      answerText: officialAnswerText,
+      referenceResources: question.referenceResources || [],
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
@@ -261,14 +307,21 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       options: question.options || [],
       classification: question.classification || null
     },
+    referenceResources: question.referenceResources || [],
     officialAssessment: {
-      answerText: question.answerText,
+      answerText: officialAnswerText,
       maxPoints: question.maxPoints,
       cvMaxPoints: question.cvMaxPoints ?? null,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
       closedAnswerScoreMap: question.closedAnswerScoreMap || null,
+      closedAnswerScoreByCorrectCount: Array.isArray(question.closedAnswerScoreMap)
+        ? question.closedAnswerScoreMap.map((points, correctCount) => ({ correctCount, points }))
+        : null,
+      closedAnswerPositionCount: Array.isArray(question.closedAnswerCorrectOptions)
+        ? question.closedAnswerCorrectOptions.length
+        : null,
       scoreOverride: question.scoreOverride || null
     },
     images,
@@ -286,11 +339,23 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
   return { bundle, sourceFingerprint, complete, approved };
 }
 
-export async function buildAiBundles({ datasetPath, sourceRoot, outputDir, repositoryRoot, reviewPath }) {
+export async function buildAiBundles({ datasetPath, sourceRoot, outputDir, repositoryRoot, reviewPath, editorialOverridesPath }) {
   const dataset = JSON.parse(fs.readFileSync(datasetPath, "utf8"));
   const review = JSON.parse(fs.readFileSync(reviewPath, "utf8"));
   if (review.schemaVersion !== 1 || !review.questions || typeof review.questions !== "object") {
     throw new Error("AI-bundelreview heeft een onbekende schema-indeling.");
+  }
+  const overridePath = editorialOverridesPath || path.join(repositoryRoot, "ai-exam-bundles", "editorial-overrides.json");
+  const editorialOverrides = fs.existsSync(overridePath)
+    ? JSON.parse(fs.readFileSync(overridePath, "utf8"))
+    : { schemaVersion: 1, questions: {} };
+  if (editorialOverrides.schemaVersion !== 1 || !isPlainObject(editorialOverrides.questions || {})) {
+    throw new Error("AI-redactionele overrides hebben een onbekende schema-indeling.");
+  }
+  const knownQuestionIds = new Set((dataset.questions || []).map(question => question.id));
+  const unknownOverrideIds = Object.keys(editorialOverrides.questions || {}).filter(id => !knownQuestionIds.has(id));
+  if (unknownOverrideIds.length) {
+    throw new Error("AI-redactionele override verwijst naar onbekende vragen: " + unknownOverrideIds.join(", "));
   }
   const contexts = new Map((dataset.contextGroups || []).map(group => [group.id, group]));
   const exams = new Map((dataset.exams || []).map(exam => [exam.examId || exam.id, exam]));
@@ -319,7 +384,8 @@ export async function buildAiBundles({ datasetPath, sourceRoot, outputDir, repos
     }
 
     const reviewRecord = review.questions[question.id] || null;
-    const built = createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord);
+    const editorialOverride = editorialOverrides.questions[question.id] || {};
+    const built = createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord, editorialOverride);
     const bundleText = JSON.stringify(built.bundle, null, 2) + "\n";
     const bundleSha256 = sha256(bundleText);
     const bundleFilename = question.id + "-" + bundleSha256.slice(0, 16) + ".json";
