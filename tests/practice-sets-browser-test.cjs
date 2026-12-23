@@ -101,7 +101,7 @@ async function installMock(page) {
     student.on("pageerror", e => errors.push("student: " + e.message));
     await installMock(student);
     await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
-    await student.waitForURL(/examenoefenen\\.html\\?oefenen=ABCDEF1234567890ABCD/);
+    await student.waitForURL(/examenoefenen\.html\?oefenen=ABCDEF1234567890ABCD/);
     await student.locator("#practiceSetIntro").waitFor({ state: "visible" });
     await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"]').waitFor({ state: "visible" });
     assert.equal(await student.locator("#practiceSetTitle").innerText(), "Oefenen: tekenbeten");
@@ -119,7 +119,7 @@ async function installMock(page) {
     assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_earned_points), 2, "De eerste poging moet de bestaande puntberekening gebruiken");
     assert.equal(await student.evaluate(() => window.__practiceSetProgress[0].p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3");
     await student.locator("#leavePracticeSet").click();
-    await student.waitForURL(/examenoefenen\\.html$/);
+    await student.waitForURL(/examenoefenen\.html$/);
     await student.locator("#examFilters").waitFor({ state: "visible" });
     await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html", { waitUntil: "networkidle" });
     assert.equal(await student.locator("#code-entry").isVisible(), true, "Zonder code moet de invoerpagina zichtbaar blijven");
@@ -129,13 +129,13 @@ async function installMock(page) {
     assert.match(await student.locator("#student-code-status").innerText(), /20 tekens/);
     await student.locator("#student-code").fill("ABCDEF1234567890ABCD");
     await student.locator("#open-student-set").click();
-    await student.waitForURL(/examenoefenen\\.html\\?oefenen=ABCDEF1234567890ABCD/);
+    await student.waitForURL(/examenoefenen\.html\?oefenen=ABCDEF1234567890ABCD/);
     await student.locator("#practiceSetIntro").waitFor({ state: "visible" });
     await student.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
     await student.locator("#code-entry").waitFor({ state: "visible" });
-    assert.match(student.url(), /gedeelde-oefenset\\.html$/, "Oud toetsen-adres zonder code moet naar de leerlingcode-invoer verwijzen");
+    assert.match(student.url(), /gedeelde-oefenset\.html$/, "Oud toetsen-adres zonder code moet naar de leerlingcode-invoer verwijzen");
     await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
-    await student.waitForURL(/examenoefenen\\.html\\?oefenen=ABCDEF1234567890ABCD/);
+    await student.waitForURL(/examenoefenen\.html\?oefenen=ABCDEF1234567890ABCD/);
     await student.locator("#practiceSetIntro").waitFor({ state: "visible" });
     const desktop = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(desktop.width <= desktop.viewport, "Desktop-layout van de gedeelde oefenset heeft horizontale overflow");
@@ -433,7 +433,7 @@ async function installMock(page) {
     const publishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Oefenset voor leerlingen" }).first();
     assert.equal(await publishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "De gedeelde set moet zichtbaar blijven met zijn deelcode");
     assert.equal(await publishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).count(), 1, "Elke gepubliceerde set moet een rapportageknop hebben");
-    assert.match(await publishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).getAttribute("href"), /oefenset-rapportage\\.html\\?id=/, "Rapportageknop moet naar de aparte rapportagepagina verwijzen");
+    assert.match(await publishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).getAttribute("href"), /oefenset-rapportage\.html\?id=/, "Rapportageknop moet naar de aparte rapportagepagina verwijzen");
     assert.equal(await publishedRow.locator(".practice-set-actions button").innerText(), "Oefenset bewerken", "De rapportageknop mag de bestaande bewerkactie niet vervangen");
     await publishedRow.getByRole("button", { name: "Oefenset bewerken" }).click();
     assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset bewerken", "Een gepubliceerde set moet als bestaande set in de bewerkmodus openen");
