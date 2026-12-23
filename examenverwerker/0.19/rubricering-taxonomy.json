@@ -4088,7 +4088,8 @@
       "Een vaardigheid uit domein A wordt alleen gekoppeld als die vaardigheid daadwerkelijk wordt getoetst, niet automatisch omdat de vraag een grafiek, tabel of afbeelding bevat.",
       "Koppel één primaire eindterm en alleen aanvullende eindtermen wanneer zelfstandige, rechtstreeks getoetste leerlinghandelingen aantoonbaar zijn; forceer geen match.",
       "Leg bij iedere koppeling concreet bewijs uit vraag, context of correctievoorschrift en een korte inhoudelijke motivering vast.",
-      "Wanneer de vraag buiten de expliciete CE-specificaties valt of de bron ambigu is, markeer haar voor controle in plaats van een passende code te verzinnen."
+      "Wanneer de vraag buiten de expliciete CE-specificaties valt of de bron ambigu is, markeer haar voor controle in plaats van een passende code te verzinnen.",
+      "Bij vwo is er een broninconsistentie tussen tabel 1.4 en hoofdstuk 3 over de namen van A15 en A16. Wijs A15/A16 niet automatisch toe; markeer een relevante vaardigheidskoppeling voor menselijke controle en leg vast welke formulering uit welke paragraaf wordt gebruikt."
     ],
     "deferredFramework": "SLO-nieuw-examenprogramma-vanaf-2029",
     "deferredFrameworkActive": false
