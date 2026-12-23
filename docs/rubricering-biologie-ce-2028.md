@@ -137,7 +137,7 @@ Koppel een A-subdomein niet automatisch omdat een vraag een grafiek, tabel, afbe
 
 ## 9. Bronnuances die niet stilzwijgend mogen worden gladgestreken
 
-- In de havo-syllabus staat op pagina 27 bij de kop van P4.4 een verwijzing naar F2.1. De CE-tabel op pagina 8 en bijlage 3 koppelen P4 aan F2 en de volgorde van deelconcepten maakt P4.4 de vierde specificatie binnen F2. Gebruik daarom voor de crosswalk **P4.4 ↔ F2.4**; noteer de afwijkende koptekst als bronfout, maar wijzig de CvTE-bron zelf niet.
+- In de havo-syllabus verwijst de kop van P4.4 op pagina 27 naar F2.1, terwijl P4.1 die verwijzing al heeft. De CE-tabel op pagina 8 en bijlage 3 op pagina 34 bevestigen de officiële crosswalk **P4 → F2**. Behoud **P4.4** als specificatiecode en **F2** als officiële subdomeincode. Leid geen officiële code F2.4 af; noteer de afwijkende koptekst als bronfout en wijzig de CvTE-bron zelf niet.
 - In de vwo-syllabus wijkt de naamvolgorde van A15 en A16 af tussen tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16): tabel 1.4 noemt A15 Contexten en A16 Kennisontwikkeling en -toepassing; hoofdstuk 3 drukt dit omgekeerd af. Beide codes staan als CE vermeld. Ken deze vaardigheidscodes daarom niet automatisch toe. Markeer een relevante A15/A16-koppeling voor menselijke controle en noteer de gebruikte bronpassage.
 - De syllabusnummering is aanvullend en vervangt de officiële code niet. Een koppeling zonder oorspronkelijke code is onvolledig.
 - Als een vraag buiten de expliciet opgenomen CE-specificaties valt, betekent dat niet automatisch dat de vraag ongeldig is: de syllabus zegt dat ze geen volledig gesloten opsomming is. Een koppeling in het verlengde van de syllabus moet dan wel inhoudelijk worden gemotiveerd en zo nodig door een deskundige worden gecontroleerd.
