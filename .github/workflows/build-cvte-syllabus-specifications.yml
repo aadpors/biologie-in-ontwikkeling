@@ -20,7 +20,7 @@ jobs:
       - name: Check out rubricering branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
 
       - name: Install Poppler text extractor
         run: |
