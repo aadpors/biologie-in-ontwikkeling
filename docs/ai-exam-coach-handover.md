@@ -1233,3 +1233,44 @@ Havo-bronnuance: op pagina 27 noemt de kop van P4.4 `(F2.1)`, dezelfde verwijzin
 1. De 1.189 overgezette rubriceringen opnieuw inhoudelijk beoordelen tegen de exacte 2028-specificatierijen, inclusief beheersingsniveau en handelingswerkwoord. Prioriteit bij A15/A16 vwo, de specificatienauwkeurigheid van M/O/P en de twee niet-match-beslissingen.
 2. De AI-bronbundels inhoudelijk laten beoordelen door de bevoegde docent en alleen expliciet goedgekeurde beslissingen importeren. De manifeststatus blijft pending totdat die menselijke review is afgerond.
 3. Pas daarna eventuele benchmark/modelvrijgave uitvoeren. Een geslaagde build of publicatie activeert geen leerling-AI en geldt niet als menselijke goedkeuring.
+
+
+## Aanvulling 23 december 2026 — privé BiNaS 7-bron en Cloudflare R2
+
+### Gebruikersafspraken
+
+- De BiNaS 7e editie is de standaardbron totdat de 8e editie verschijnt.
+- Deel met leerlingen **geen** BiNaS-afbeeldingen, scans, screenshots, paginaweergaven of gereconstrueerde tabellen.
+- BiNaS-hulp aan leerlingen is uitsluitend schriftelijk, in eigen bewoordingen, met waar onderbouwd verwijzingen naar tabel/pagina en uitleg over het lezen van rijen, kolommen, eenheden en grootheden.
+- Het PDF-bestand is een private interne bron. Het wordt niet naar GitHub, GitHub Pages, oefendataset of AI-bronbundels gekopieerd.
+
+### Bronbestand en checksum
+
+- Gebruikersbestand: `BiNaS 7e editie.pdf`, 80.147.652 bytes.
+- SHA-256: `3cc3083cc4a8f6b11f55cba870b00947d771d3bd0a5e9f5a89e13b68b37bf5c3`.
+- ChatGPT Library-pad: `/BioScope/Privébronnen/BiNaS 7e editie.pdf`.
+- Geplande Cloudflare R2-bucket: `bioscope-private-binas`, object `sources/binas-7e-editie.pdf`, jurisdictie `eu`.
+- Productie-Worker-binding: `BINAS_PRIVATE`; de evaluatie-Worker krijgt geen R2-binding.
+
+### Technische wijzigingen op branch
+
+Werkbranch: `feat/private-binas-r2-20261223`.
+
+- `cloudflare/ai-exam-coach/wrangler.jsonc`: private R2-binding toegevoegd met EU-jurisdictie.
+- `cloudflare/ai-exam-coach/wrangler.eval.jsonc`: ongewijzigd; geen R2-toegang.
+- `cloudflare/ai-exam-coach/src/index.mjs`: systeemprompt aangescherpt voor uitsluitend tekstuele BiNaS-hulp, geen beeld-/tabelreproductie en geen claim dat de PDF is geraadpleegd wanneer broninformatie ontbreekt.
+- `scripts/setup-private-binas-r2.ps1`: gecontroleerde Windows-uploadprocedure; controleert PDF-header en exacte SHA-256, maakt of controleert een EU-bucket, schakelt publieke r2.dev-toegang uit, uploadt het object, leest het terug en vergelijkt de hash opnieuw, daarna alleen een Worker dry-run.
+- `cloudflare/ai-exam-coach/tests/private-binas-storage.test.mjs`: controles op productie-/evaluatiescheiding, EU-binding, tekstbeleid en uploadcontroles.
+- `docs/binas-private-source.md`: technische instructies en toegangsmodel.
+- README van de Worker aangevuld met de lokale uploadstappen.
+
+### Status en grenzen
+
+- De PDF staat in de privé ChatGPT Library, niet in de repository.
+- De feitelijke R2-bucket en upload zijn **nog niet** aangemaakt. Deze ChatGPT-sessie heeft geen gekoppelde Cloudflare-accountactie of Cloudflare-authenticatie. De gebruiker moet het PowerShell-script lokaal uitvoeren nadat Wrangler in het juiste Cloudflare-account is aangemeld.
+- De configuratie geeft de Worker pas toegang na een latere deployment met deze configuratie. De setupprocedure zelf deployt niet.
+- `AI_ENABLED` blijft `false`; de browserfeatureflag blijft uit. Er is geen leerling-AI geactiveerd.
+- ChatGPT heeft in deze sessie toegang tot het aangeleverde PDF-bestand, maar heeft geen permanente rechtstreekse R2-verbinding. De toekomstige R2-binding is voor de BioScope Worker.
+- Technische private opslag is geen zelfstandige auteursrechtelijke toestemming voor het digitaliseren of AI-verwerken van de PDF. Dat blijft een afzonderlijke rechtenkwestie.
+
+**Volgende stap:** PR-controle en regressietests; daarna voert de gebruiker het uploadscript lokaal uit met zijn eigen Cloudflare-login. Pas later, na de bestaande menselijke bronreview-, modelbenchmark- en vrijgavepoorten, kan de productie-Worker met R2-binding worden gedeployed.
