@@ -11,8 +11,9 @@ for(const rpc of ['create_teacher_practice_set','update_teacher_practice_set','p
 assert.ok(studentPage.includes('examenoefenen.html?oefenen=')&&studentPage.includes('location.replace'),'Gedeelde oefenlinks moeten naar de normale oefenmodule doorsturen');
 assert.ok(examPage.includes('get_public_teacher_practice_set')&&examPage.includes('question_id'),'Normale leerlingomgeving moet de gedeelde set als lijst met vraag-ID\'s ophalen');
 assert.ok(examPage.includes('record_teacher_practice_set_progress')&&examPage.includes('record_teacher_practice_set_first_attempt'),'Normale leerlingomgeving mist setgebonden voortgangs- of eerste-pogingenregistratie');
-const answerSave=examPage.match(/function saveAnswer\\(id,value\\)\\{[^\\n]+/);
-assert.ok(answerSave&&answerSave[0].includes('queuePracticeSetProgress(id)')&&answerSave[0].includes('queuePracticeSetFirstAttempt(question)'),'Gewijzigde antwoorden moeten de setgebonden voortgang en eerste poging opslaan');
+const answerSaveStart=examPage.indexOf('function saveAnswer(id,value){');
+const answerSave=answerSaveStart>=0?examPage.slice(answerSaveStart,examPage.indexOf('\n',answerSaveStart)):'';
+assert.ok(answerSave.includes('queuePracticeSetProgress(id)')&&answerSave.includes('queuePracticeSetFirstAttempt(question)'),'Gewijzigde antwoorden moeten de setgebonden voortgang en eerste poging opslaan');
 const controlBinding=examPage.slice(examPage.indexOf('function bindQuestionControls'),examPage.indexOf('function bindAiCoach'));
 assert.ok(controlBinding.includes('queuePracticeSetProgress(q.id)')&&controlBinding.includes('queuePracticeSetFirstAttempt(q)'),'Antwoordmodel- en scoreacties moeten ook setgebonden voortgang registreren');
 
