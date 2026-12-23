@@ -28,5 +28,29 @@
       "repository_path": "docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf"
     }
   ],
-  "note": "Beide originele PDF-binaries zijn in de repository opgeslagen. De SHA-256-controlesommen zijn vóór commit exact geverifieerd door de archiveringsworkflow."
+  "note": "Beide originele PDF-binaries zijn in de repository opgeslagen. De SHA-256-controlesommen zijn vóór commit exact geverifieerd door de archiveringsworkflow.",
+  "specification_extraction": {
+    "file": "examenverwerker/0.19/rubricering-taxonomy.json",
+    "havo": {
+      "pdf_pages": "11-27",
+      "printed_pages": "11-27",
+      "characters": 27835,
+      "sha256": "6660e9f1cefe3941e097ec9458b0a01d7a5ff90696c070c4f4bfd991667bb758"
+    },
+    "vwo": {
+      "pdf_pages": "12-33",
+      "printed_pages": "12-33",
+      "characters": 36273,
+      "sha256": "5690e08f6664eecc60f198bd6018eff05d63e00781fd1d4aeeae2540db63e41d"
+    },
+    "includes": "Domein A CE-subdomeinen A1-A9 en A11-A16, plus de M/O/P-eindtermteksten en kandidaat-specificaties; A10 is uitgesloten omdat uitsluitend SE.",
+    "ai_fields": [
+      "specification_ref",
+      "mastery_level",
+      "mastery_verb"
+    ],
+    "domain_a_rule": "Verwijs naar A-code; mastery_level=vaardigheid; mastery_verb=n.v.t.",
+    "vwo_a15_a16": "Broninconsistentie tussen tabel 1.4 (p.8) en hoofdstuk 3 (p.16); niet automatisch rubriceren, menselijke controle.",
+    "status": "stored in active rubricering taxonomy and passed to current-only AI prompt"
+  }
 }
