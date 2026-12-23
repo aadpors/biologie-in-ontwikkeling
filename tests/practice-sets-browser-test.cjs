@@ -396,8 +396,11 @@ async function installMock(page) {
     assert.ok(mobileRowLayout.title.x < mobileRowLayout.actions.x, "Mobiele lijst moet de bewerkknop naast de naam houden");
     assert.ok(mobileRowLayout.state.x < mobileRowLayout.count.x, "Mobiele lijst moet status en aantal vragen naast elkaar houden");
     await teacher.setViewportSize({ width: 1440, height: 1000 });
-    const storedFeedback = await teacher.evaluate(() => window.__practiceCreateArgs.p_items[0].feedback);
-    assert.deepEqual(storedFeedback, { correctAnswerLetter: null, answerText: "" }, "Ongecontroleerde meerkeuze-antwoorden mogen niet als feedback worden gedeeld");
+    const storedItems = await teacher.evaluate(() => window.__practiceCreateArgs.p_items);
+    assert.equal(storedItems.length, 1, "De oefenset moet de geselecteerde vraag bevatten");
+    assert.ok(storedItems[0].question_id, "Een oefensetitem moet een stabiel vraag-ID bevatten");
+    assert.equal(Object.hasOwn(storedItems[0], "question"), false, "Een oefenset mag geen vraagkopie opslaan");
+    assert.equal(Object.hasOwn(storedItems[0], "feedback"), false, "Een oefenset mag geen feedbackkopie opslaan");
     await teacher.locator("#my-sets").getByRole("button", { name: "Concept bewerken" }).click();
     await teacher.locator("#new-set-panel").waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "Concept bewerken moet automatisch het tabblad Nieuwe oefenset openen");
@@ -430,6 +433,9 @@ async function installMock(page) {
     await teacher.locator("#tab-my-sets").click();
     const publishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Oefenset voor leerlingen" }).first();
     assert.equal(await publishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "De gedeelde set moet zichtbaar blijven met zijn deelcode");
+    assert.equal(await publishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).count(), 1, "Elke gepubliceerde set moet een rapportageknop hebben");
+    assert.match(await publishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).getAttribute("href"), /oefenset-rapportage\\.html\\?id=/, "Rapportageknop moet naar de aparte rapportagepagina verwijzen");
+    assert.equal(await publishedRow.locator(".practice-set-actions button").innerText(), "Oefenset bewerken", "De rapportageknop mag de bestaande bewerkactie niet vervangen");
     await publishedRow.getByRole("button", { name: "Oefenset bewerken" }).click();
     assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset bewerken", "Een gepubliceerde set moet als bestaande set in de bewerkmodus openen");
     assert.equal(await teacher.locator("#save-draft").innerText(), "Wijzigingen opslaan", "Gepubliceerde sets krijgen een expliciete wijzigingsknop");
@@ -441,7 +447,8 @@ async function installMock(page) {
     await teacher.locator("#my-sets-status").getByText("Oefenset bijgewerkt. De bestaande leerlinglink blijft geldig.").waitFor();
     const editedPublishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Gedeelde oefenset aangepast" }).first();
     assert.equal(await editedPublishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "Bijwerken moet status en bestaande deelcode behouden");
-    assert.ok((await editedPublishedRow.locator(".practice-set-actions a").getAttribute("href")).includes("/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD"), "De bestaande leerlinglink moet na bewerken identiek blijven");
+    assert.ok((await editedPublishedRow.locator(".practice-set-actions a").filter({ hasText: "Open leerlinglink" }).getAttribute("href")).includes("/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD"), "De bestaande leerlinglink moet na bewerken identiek blijven");
+    assert.equal(await editedPublishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).count(), 1, "Rapportageknop moet na bewerken beschikbaar blijven");
     assert.equal((await teacher.evaluate(() => window.__practiceUpdateArgs)).p_title, "Gedeelde oefenset aangepast", "Een gedeelde set moet via de beveiligde update-RPC worden bijgewerkt");
     await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
 
