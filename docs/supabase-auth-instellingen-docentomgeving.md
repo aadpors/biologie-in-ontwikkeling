@@ -89,6 +89,7 @@ Daarmee kan BioScope proberen te verzenden vanaf bijvoorbeeld `noreply@bioscope.
 - De domeinvalidatie gebeurt via DNS. De EU.org-delegatie en het actieve BioScope-webadres zijn nog niet beschikbaar; de daadwerkelijke validatie stellen we daarom uit tot na de goedkeuring van EU.org.
 - Het Mailjet-logo verschijnt volgens de documentatie alleen in templates die zijn gemaakt met de Email Editor of Subscription Form Builder. BioScope gebruikt Supabase-e-mailtemplates via SMTP Relay; we gebruiken de Mailjet-editor niet.
 - Het gratis plan heeft wel een limiet van 200 berichten per dag. Bij pieken boven de limiet kunnen berichten in de wachtrij komen. Dit moet in de praktijk worden gemonitord.
+- **Privacy-instelling verplicht vóór de eerste testmail:** schakel in Mailjet bij Account settings → Account tracking settings zowel **Track openers** als **Track clicks** uit. Deze instellingen gelden ook voor transactionele berichten. Open tracking voegt anders een trackingpixel toe; click tracking herschrijft links. Controleer daarnaast bij de API-key dat beide instellingen niet opnieuw per key zijn ingeschakeld. Zo voorkomt BioScope onnodige tracking van ontvangers en het herschrijven van eenmalige Supabase-aanmeldlinks.
 
 **Andere kandidaten**
 - **Brevo Free:** maximaal 300 verzonden e-mails per dag; transactionele e-mail is inbegrepen. Alle e-mails op het gratis plan bevatten echter de zichtbare “Sent with Brevo”-vermelding. Brevo zegt daarnaast dat je het verzenddomein zelf of via je bedrijf moet bezitten en beheren; acceptatie van een gedelegeerd EU.org-subdomein is dus onzeker.
@@ -107,7 +108,7 @@ Bronnen:
 - [Mailjet — SMTP Relay-configuratie](https://dev.mailjet.com/docs/smtp-relay/configuration)
 - [Mailjet — privacy en DPA](https://documentation.mailjet.com/hc/en-us/articles/360042749974-How-does-Mailjet-protect-my-personal-data)
 - [Mailjet — datacenters en privacy](https://www.mailjet.com/legal/security-privacy/)
-- [Mailjet — plaats van Mailjet-logo](https://documentation.mailjet.com/hc/en-us/articles/360043179813-Can-I-remove-the-Mailjet-logo-from-my-campaign-footer)
+- [Mailjet — plaats van Mailjet-logo](https://documentation.mailjet.com/hc/en-us/articles/360043179813-Can-I-remove-the-Mailjet-logo-from-my-campaign-footer)\n- [Mailjet — tracking uitschakelen voor opens en clicks](https://documentation.mailjet.com/hc/en-us/articles/51109335532571-Email-Tracking-Pixels-and-Consent-CNIL-and-Garante-Guidance)
 - [Brevo — Free-planlimieten](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
 - [Brevo — domeinauthenticatie](https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC)
 - [SMTP2GO — Free-planlimieten](https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan)
