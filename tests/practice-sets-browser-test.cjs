@@ -45,8 +45,7 @@ export function createClient() {
         id: "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3",
         title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { shuffle: false },
         items: [
-          { question_id: "havo-2021-t1-q03", position: 1 },
-          { question_id: "havo-2021-t1-q05", position: 2 }
+          { question_id: "havo-2023-t1-q23", position: 1 }
         ]
       }, error: null };
       if (name === "start_teacher_practice_set") { window.__practiceSetStarted = args; return { data: { started: true }, error: null }; }
@@ -54,8 +53,8 @@ export function createClient() {
       if (name === "record_teacher_practice_set_progress") { window.__practiceSetProgress = (window.__practiceSetProgress || []).concat(args); return { data: true, error: null }; }
       if (name === "record_teacher_practice_set_first_attempt") { window.__practiceSetFirstAttempts = (window.__practiceSetFirstAttempts || []).concat(args); return { data: true, error: null }; }
       if (name === "get_teacher_practice_set_report") return { data: {
-        set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", question_count: 2 },
-        participants: [{ learner_code: "ABCDEF1234", started_at: "2026-12-23T10:00:00Z", last_active_at: "2026-12-23T10:15:00Z", answered_count: 1, scored_count: 1, ai_used_question_count: 1, ai_response_count: 2, earned_points: 1, possible_points: 1, first_attempts: [{ question_id: "havo-2021-t1-q03", answer: { choice: "C" }, earned_points: 1, max_points: 1, attempted_at: "2026-12-23T10:10:00Z", ai_used: true, ai_used_before_attempt: false }] }]
+        set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", question_count: 1 },
+        participants: [{ learner_code: "ABCDEF1234", started_at: "2026-12-23T10:00:00Z", last_active_at: "2026-12-23T10:15:00Z", answered_count: 1, scored_count: 1, ai_used_question_count: 1, ai_response_count: 2, earned_points: 2, possible_points: 2, first_attempts: [{ question_id: "havo-2023-t1-q23", answer: { choice: "C" }, earned_points: 2, max_points: 2, attempted_at: "2026-12-23T10:10:00Z", ai_used: true, ai_used_before_attempt: false }] }]
       }, error: null };
       return { data: null, error: { message: "Invalid test request: " + name } };
     },
@@ -104,20 +103,20 @@ async function installMock(page) {
     await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
     await student.waitForURL(/examenoefenen\\.html\\?oefenen=ABCDEF1234567890ABCD/);
     await student.locator("#practiceSetIntro").waitFor({ state: "visible" });
-    await student.locator('#contextStage [data-question-id="havo-2021-t1-q03"]').waitFor({ state: "visible" });
+    await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"]').waitFor({ state: "visible" });
     assert.equal(await student.locator("#practiceSetTitle").innerText(), "Oefenen: tekenbeten");
     assert.equal(await student.locator("#examFilters").isVisible(), false, "Filters moeten tijdens een docentgestuurde oefenset verborgen en niet wijzigbaar zijn");
-    assert.equal(await student.locator("#contextStage [data-question-id]").count(), 2, "Alleen de vraag-ID's uit de gedeelde set mogen zichtbaar zijn");
-    assert.equal(await student.locator("#contextStage .question-item").count(), 2, "Gedeelde vragen moeten met de bestaande normale vraagweergave worden gerenderd");
+    assert.equal(await student.locator("#contextStage [data-question-id]").count(), 1, "Alleen de vraag-ID uit de gedeelde set mag zichtbaar zijn");
+    assert.equal(await student.locator("#contextStage .question-item").count(), 1, "De gedeelde vraag moet met de bestaande normale vraagweergave worden gerenderd");
     assert.equal(await student.locator(".student-question").count(), 0, "De oude aparte gedeelde-setrenderer mag niet meer worden gebruikt");
     assert.equal(await student.locator("#leavePracticeSet").innerText(), "Verlaat deze oefenset");
     assert.equal(await student.evaluate(() => window.__practiceSetStarted?.p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", "Startregistratie moet de correcte oefenset gebruiken");
-    await student.locator('[data-question-id="havo-2021-t1-q03"] [data-choice-radio][value="C"]').check();
-    await student.locator('[data-question-id="havo-2021-t1-q03"] [data-check-answer]').click();
+    await student.locator('[data-question-id="havo-2023-t1-q23"] [data-choice-radio][value="C"]').check();
+    await student.locator('[data-question-id="havo-2023-t1-q23"] [data-check-answer]').click();
     await student.waitForFunction(() => window.__practiceSetFirstAttempts?.length === 1);
     await student.waitForFunction(() => window.__practiceSetProgress?.length >= 1);
-    assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_question_id), "havo-2021-t1-q03");
-    assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_earned_points), 1, "De eerste poging moet de bestaande puntberekening gebruiken");
+    assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_question_id), "havo-2023-t1-q23");
+    assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_earned_points), 2, "De eerste poging moet de bestaande puntberekening gebruiken");
     assert.equal(await student.evaluate(() => window.__practiceSetProgress[0].p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3");
     await student.locator("#leavePracticeSet").click();
     await student.waitForURL(/examenoefenen\\.html$/);
