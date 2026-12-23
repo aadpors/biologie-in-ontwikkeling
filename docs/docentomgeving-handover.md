@@ -235,34 +235,65 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - PR #158 blijft draft. Providerkeuze, SMTP-inrichting, Auth URL-configuratie en e-mailtemplates zijn nog niet live ingesteld.
 
 
-## Onderzoek gratis EU.org-domein voor BioScope (23 december 2026)
+## EU.org-domeinaanvraag en DNS-voorbereiding (24 december 2026)
 
-### Antwoord op voorstel bioscope.eu.org
-- Ja: een gratis EU.org-subdomein kan in beginsel zowel de zichtbare GitHub Pages-URL als een DNS-zone voor mailauthenticatie opleveren.
-- EU.org vermeldt `EDU.eu.org` expliciet voor educatieve websites. Daarom is `bioscope.edu.eu.org` de voorkeursaanvraag, in plaats van `bioscope.eu.org` rechtstreeks onder EU.org.
-- EU.org vraagt om namenservers vooraf te configureren en bevestigt aanvragen na handmatige controle. De aanvraag kan enkele dagen duren; goedkeuring of beschikbaarheid is nog niet bevestigd.
-- EU.org staat los van de Europese Unie. De algemene policy richt zich op individuen en non-profitorganisaties; kleine commerciële sites worden slechts als laatste redmiddel geaccepteerd. Beschrijf BioScope daarom eerlijk als educatief project en controleer de regels voordat aanvraag wordt ingediend.
+### EU.org-aanvraag
+- De gebruiker heeft de DNS-zone `bioscope.edu.eu.org` bij deSEC aangemaakt en daarna bij EU.org de domeinnaam aangevraagd.
+- EU.org-aanvraagnummer: `20261224000209-arf-11498`.
+- EU.org heeft de nameservers geaccepteerd zonder foutmelding: `ns1.desec.io` en `ns2.desec.org`. De aanvraag is opgeslagen voor handmatige validatie. Goedkeuring is nog niet ontvangen.
+- EU.org noemt handmatige beoordeling als onderdeel van de procedure; volgens de eigen registratiepagina kan dit enkele dagen duren. Geen domeinwijziging uitvoeren voordat de toekenning bevestigd is.
 
-### Website en GitHub Pages
-- GitHub Pages ondersteunt een custom domain op GitHub Free wanneer de repository openbaar is.
-- Met `bioscope.edu.eu.org` kunnen bezoekers de BioScope-URL in de adresbalk zien, zonder `github.io`.
-- Het maakt de GitHub-repository of de broncode niet privé. De repository blijft via GitHub te vinden.
-- De naam wordt als gedelegeerde DNS-zone beheerd. Voor GitHub Pages wordt de zone-apex met de vier A-records van GitHub Pages ingericht (niet met een CNAME op dezelfde apex). Een TXT-record verifieert het domein bij GitHub; daarna wordt HTTPS ingeschakeld.
-- De huidige site gebruikt grotendeels relatieve links. Voor de omschakeling moet nog een volledige zoekactie naar hard-coded GitHub Pages-URL's en externe callback/redirect-paden worden gedaan.
+### deSEC-zone — records voorbereid, nog niet publiek actief
+De volgende records zijn in de zone `bioscope.edu.eu.org` opgeslagen:
+- TXT voor GitHub-domeinverificatie:
+  - Host: `_github-pages-challenge-aadpors`
+  - Waarde: `adab6aa686b486ddd91eccba3d2fc9`
+- A-recordset op de zone-apex:
+  - `185.199.108.153`
+  - `185.199.109.153`
+  - `185.199.110.153`
+  - `185.199.111.153`
+- AAAA-recordset op de zone-apex:
+  - `2606:50c0:8000::153`
+  - `2606:50c0:8001::153`
+  - `2606:50c0:8002::153`
+  - `2606:50c0:8003::153`
+- CNAME: `www` → `aadpors.github.io.`
 
-### E-mail
-- Dezelfde DNS-zone kan Brevo-verificatie, DKIM en DMARC-records bevatten; daarmee kan een afzender zoals `noreply@bioscope.edu.eu.org` worden geprobeerd.
-- Brevo vereist dat de verzender het domein bezit en beheert. Omdat EU.org een gratis gedelegeerde subdomeinnaam biedt in plaats van een betaald registrar-domein, moet worden bevestigd dat Brevo deze vorm van controle accepteert. Dit is technisch aannemelijk met volledige DNS-delegatie, maar niet gegarandeerd vóór verificatie.
-- Supabase ondersteunt custom SMTP op het Free-plan. De SMTP-provider blijft dus de enige aanvullende maildienst; er is geen Supabase-upgrade nodig voor SMTP.
-- De magic link gebruikt zonder de betaalde Supabase Custom Domain-add-on nog het Supabase Auth-hostadres. De gebruiker keert na verificatie wel terug naar de BioScope-URL. De add-on kost momenteel ongeveer $10 per project per maand en is niet nodig voor de branded website-URL.
+### DNSSEC
+- deSEC toont het volgende DS-record:
+  - Key tag: `34788`
+  - Algorithm: `13`
+  - Digest type: `2`
+  - Digest: `9b2f88ca4d8ddf5b345af3ee525774a1014be13e31532b929651f941096d804e`
+- Volledige DS-waarde: `34788 13 2 9b2f88ca4d8ddf5b345af3ee525774a1014be13e31532b929651f941096d804e`.
+- Dit DS-record is nog niet bij EU.org ingevoerd. Eerst domeintoekenning afwachten en daarna vaststellen welke EU.org-interface/route voor DS-publicatie beschikbaar is. DNSSEC pas als compleet beschouwen nadat parent DS en child DNSSEC-keten publiek gecontroleerd zijn.
+- Omdat de EU.org-delegatie nog niet actief is, zijn de in deSEC opgeslagen A-, AAAA-, TXT- en CNAME-records nog niet publiek zichtbaar. GitHub TXT-verificatie is nog niet uitvoerbaar.
 
-### DNS-hosting en uitvoering
-- EU.org levert de domeindelegatie en vraagt vooraf ingestelde NS-records. Er is dus een externe DNS-host nodig voor A-, TXT-, CNAME- en eventuele MX-records.
-- deSEC is onderzocht als gratis DNS-host. deSEC ondersteunt DNSSEC en gedelegeerde zones, maar vereist een werkende DNSSEC-keten en NS/DS-records bij de bovenliggende zone. De EU.org-aanvraaginterface en DS-ondersteuning moeten tijdens voorbereiding worden gecontroleerd.
-- EU.org noemt daarnaast gratis primaire/secundaire DNS-hosting via Granite Canyon; dit is een ouder alternatief en moet eerst op actuele beschikbaarheid en ondersteuning van alle benodigde recordtypen worden gecontroleerd.
+### Voorbereidende controle GitHub Pages
+- De huidige hoofdbranch `main` is read-only gecontroleerd op hardgecodeerde verwijzingen naar `/biologie-in-ontwikkeling/` en `aadpors.github.io`.
+- Geen dergelijke verwijzingen gevonden in `index.html`, `toetsen.html`, `bibliotheek.html`, `examenoefenen.html`, `gedeelde-oefenset.html` en `oefenset-rapportage.html`.
+- Dit is een beperkte controle van de belangrijkste webpagina's; aanvullende scripts, CSS, assets, overige pagina's en de feature-branch moeten voor de uiteindelijke domeinwissel nog worden gecontroleerd.
+- Er is geen CNAME-bestand op de huidige `main`-branch aangetroffen. Het custom domain is nog niet in GitHub Pages ingesteld. Bij instelling via repository Settings → Pages moet de publishing source worden gecontroleerd; GitHub schrijft alleen automatisch een CNAME-bestand wanneer vanaf een branch wordt gepubliceerd, niet bij een custom GitHub Actions workflow.
 
-### Niet gewijzigd
-- Geen EU.org- of deSEC-account aangemaakt.
-- Geen domein aangevraagd of geclaimd.
-- Geen DNS-record, GitHub Pages custom domain, Supabase Site URL, redirect-allowlist, SMTP-instelling of e-mailtemplate gewijzigd.
-- PR #158 blijft draft. Domein- en DNS-werk zijn een afzonderlijke voorbereidende fase vóór de SMTP-configuratie en uiteindelijke vrijgave.
+### SMTP-verzendroute — actuele opties
+- Supabase Auth ondersteunt een externe SMTP-provider; de standaard Supabase-maildienst is niet geschikt voor openbare docentregistratie omdat die alleen vooraf geautoriseerde teamadressen bedient en een lage volumelimiet heeft.
+- **Brevo Free:** maximaal 300 e-mails per dag; transactionele mail is inbegrepen. Het gratis plan zet wel “Sent with Brevo”-branding op uitgaande berichten. Brevo vereist domeinauthenticatie met TXT, DKIM (TXT of CNAME) en DMARC en stelt dat de gebruiker het domein moet bezitten en beheren. Acceptatie van het gratis gedelegeerde EU.org-subdomein is nog niet bevestigd.
+- **SMTP2GO Free:** 1.000 e-mails per maand en 200 per dag; zolang er geen verzenddomein is geverifieerd, geldt 25 e-mails per uur. Domeinverificatie heft die uurbeperking op. Aanmelden vereist een werkadres of adres op een eigen domein; publieke mailboxdiensten zoals Gmail, Outlook en Yahoo worden niet geaccepteerd.
+- Beide zijn SMTP-geschikt voor Supabase. Nog geen provider gekozen, account aangemaakt of DNS-records voor e-mail toegevoegd. Geen SMTP-configuratie of secrets gewijzigd.
+- Bronnen: [Supabase custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp), [Brevo Free-limieten](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan), [Brevo domeinauthenticatie](https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC), [SMTP2GO Free-plan](https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan), [SMTP2GO registratievoorwaarden](https://support.smtp2go.com/hc/en-gb/articles/12747932085145-Quick-Start-Guide).
+
+### Vervolg zodra EU.org goedkeurt
+1. Lees de goedkeuringsmail en controleer de status van aanvraag `20261224000209-arf-11498`.
+2. Publiceer het juiste DS-record bij EU.org indien de interface dit ondersteunt; controleer daarna NS-, DS-, DNSKEY- en A/AAAA/TXT/CNAME-resolutie van buiten de deSEC-zone.
+3. Voltooi GitHub-domeinverificatie met het al opgeslagen TXT-record.
+4. Stel `bioscope.edu.eu.org` in bij repository `aadpors/biologie-in-ontwikkeling` → Settings → Pages. Controleer eerst de publishing source en voorkom dat de custom-domaininstelling de bestaande website onderbreekt.
+5. Wacht op GitHub HTTPS-certificaat en test zowel apex als `www`; stel waar nodig de gewenste canonical redirect in.
+6. Kies/verifieer een SMTP-provider, voeg alleen de door die provider opgegeven records toe, configureer daarna pas Supabase custom SMTP, Auth Site URL, redirect-allowlist en e-mailtemplates.
+7. Test de magic-linkflows vóór openbare docentregistratie.
+
+### Productiegrens
+- EU.org-aanvraag is ingediend maar nog niet goedgekeurd.
+- Geen GitHub Pages custom domain ingesteld; bestaande GitHub Pages-website blijft ongewijzigd.
+- Geen Supabase Auth-instellingen, SMTP-credentials, e-mailtemplates, secrets of productiegegevens gewijzigd.
+- PR #158 blijft draft; de Auth- en privacywijzigingen staan nog op `feature/docentomgeving-auth-privacy` en zijn niet naar `main` gepubliceerd.
