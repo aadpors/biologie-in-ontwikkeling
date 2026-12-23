@@ -6,7 +6,7 @@ Deze map bevat de door BioScope samengestelde bronbundels voor de AI-begeleider.
 
 1. De bestaande, definitief gepubliceerde examendataset wordt als bron gebruikt.
 2. `scripts/build-ai-exam-bundles.mjs` koppelt per vraag alle contextfragmenten die die vraag daadwerkelijk bevatten, het vraagfragment en het officiële CV-fragment.
-3. Het script maakt per bundel een SHA-256-fingerprint over vraag, rubricering (inclusief meerdere onderbouwde koppelingen per programma), context, geregistreerde naslagwerkverwijzingen en afbeeldingsbestanden.
+3. Het script maakt per bundel een SHA-256-fingerprint over vraag, de actuele CvTE-CE-rubricering (inclusief meerdere onderbouwde eindtermkoppelingen), context, geregistreerde naslagwerkverwijzingen en afbeeldingsbestanden.
 4. Redactionele aanvullingen voor AI-bronbundels staan uitsluitend in `editorial-overrides.json`; ze wijzigen de Examenverwerker-brondata niet. Wijzigingen aan rubricering, rationale, BiNaS-verwijzingen of officiële antwoordtekst veranderen de fingerprint en maken bestaande reviewrecords ongeldig.
 5. Alleen een record in `reviewed-question-ids.json` met dezelfde fingerprint maakt een bundel beschikbaar. Verandert de inhoud, dan vervalt de goedkeuring vanzelf.
 6. Cloudflare Workers AI mag alleen bundels gebruiken die in `manifest.json` als `available: true` staan en zelf `review.status: approved` hebben.
@@ -28,13 +28,13 @@ De acht kandidaten voor de eerste modelbenchmark kunnen worden gecontroleerd met
 
 - De reviewpagina haalt uitsluitend de acht vraagbundels op die in `reviewed-question-ids.json` staan. De lijst moet exact overeenkomen met de unieke vraag-ID's van de tien benchmarkgevallen.
 - Vóór de review controleert de pagina de manifeststructuur, bundelhash, bronfingerprint, status, toegestane bronhosts en de SHA-256 van iedere context-, vraag-, CV- en aanvullingsafbeelding.
-- De oorspronkelijke opgaven-PDF, het correctievoorschrift en een eventuele aanvulling zijn als afzonderlijke PDF-bronnen te openen. De huidige en toekomstige rubricering worden naast de bronbeelden getoond.
+- De oorspronkelijke opgaven-PDF, het correctievoorschrift en een eventuele aanvulling zijn als afzonderlijke PDF-bronnen te openen. Uitsluitend de huidige CvTE-rubricering voor het CE wordt naast de bronbeelden getoond. De SLO-indeling vanaf 2029 is uitgesteld en wordt niet getoond of gebruikt.
 - Een kandidaat kan alleen lokaal als goedgekeurd worden gemarkeerd wanneer de reviewer alle vijf inhoudelijke controles bevestigt, een eigen naam/initialen, datum en korte auditnotitie invult en alle bronbeelden hash-gecontroleerd zijn. De export controleert deze voorwaarden opnieuw voordat de approval-patch wordt samengesteld.
 - De pagina bewaart de invoer uitsluitend in de lokale browseropslag. De export bevat reviewbeslissingen en een beperkte approval-patch voor expliciet goedgekeurde kandidaten. Er wordt niets naar GitHub of een andere server geschreven.
 - Kandidaten die al op `main` zijn goedgekeurd blijven zichtbaar als alleen-lezen en kunnen niet opnieuw worden gewijzigd. Een lokale beslissing `Controle nodig` (exportwaarde `changes_required`) blijft pending en levert geen approval-record op. De reviewer kan de checklist en notitie daarna verder aanpassen op dezelfde fingerprint en pas na afronding expliciet goedkeuren. De exportwaarde `changes_required` betekent dus uitsluitend dat extra controle nodig is; ze is geen goedkeuring, definitieve afkeuring of automatische blokkade.
 - De export is geen deployment en geen automatische vrijgave. De projectbeheerder verwerkt uitsluitend de door de docent zelf afgetekende approval-patch in `reviewed-question-ids.json`; daarna bouwt en publiceert de normale workflow de actuele bundels opnieuw.
 
-De reviewpagina kan worden gebruikt zonder account, token of API-sleutel. Er worden geen leerlinggegevens of leerlingantwoorden verwerkt. De AI-bronbundels bevatten examenmateriaal en curriculumrubricering. BiNaS wordt uitsluitend als naslagwerkverwijzing (editie en alleen waar bekend tabelnummer) geregistreerd; geen BiNaS-PDF, afbeelding of tabelinhoud wordt gekopieerd, opgeslagen of publiek beschikbaar gemaakt. Leerlingen gebruiken daarvoor uitsluitend een eigen, rechtmatig verkregen exemplaar.
+De reviewpagina kan worden gebruikt zonder account, token of API-sleutel. Er worden geen leerlinggegevens of leerlingantwoorden verwerkt. De AI-bronbundels bevatten examenmateriaal en de actieve rubricering volgens het huidige CvTE-examenprogramma CE 2028. BiNaS wordt uitsluitend als naslagwerkverwijzing (editie en alleen waar bekend tabelnummer) geregistreerd; geen BiNaS-PDF, afbeelding of tabelinhoud wordt gekopieerd, opgeslagen of publiek beschikbaar gemaakt. Leerlingen gebruiken daarvoor uitsluitend een eigen, rechtmatig verkregen exemplaar.
 
 
 ### Veilige lokale verwerking van een reviewexport
@@ -59,3 +59,6 @@ Bij succes wordt uitsluitend `ai-exam-bundles/reviewed-question-ids.json` atomai
 - Vraaggerichte uitsneden van officiële aanvullingen worden gebruikt waar de bronbrief meer niet-relevante administratieve tekst bevat. De hele relevante beoordelingsregel blijft behouden.
 - `BiNaS` wordt alleen als verwijzing naar een rechtmatig beschikbaar exemplaar opgenomen. BioScope distribueert geen BiNaS-bestand of afbeelding.
 - Een lokale status `Controle nodig` is een reviewnotitie, geen definitieve blokkade. De kandidaat blijft `pending`; de reviewer kan dezelfde fingerprint verder controleren en pas daarna expliciet goedkeuren.
+
+De actieve redactionele overrides bevatten alleen actuele CvTE-koppelingen. Eerdere SLO-koppelingen vanaf 2029 zijn apart bewaard in \`editorial-overrides-2029-archive.json\`; dit archief wordt niet door de bundelbouwer geladen.
+

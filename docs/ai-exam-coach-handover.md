@@ -1188,3 +1188,23 @@ Dit blok vervangt de eerdere status dat PR #153 nog openstond of dat de broncorr
 - Er is geen leerling-AI vrijgegeven. Een geslaagde bronbouw, CI of Pages-deployment is nadrukkelijk geen AI-vrijgave.
 
 **Huidige status:** de bronreviewcorrecties zijn samengevoegd en de nieuwe, fingerprintgebonden bronbundels zijn gepubliceerd. De techniek is gevalideerd; de volgende stap is uitsluitend de nieuwe menselijke bronreview van de acht kandidaten, daarna pas de echte modelbenchmark en de afzonderlijke vrijgavebeslissing.
+
+
+## Aanvulling 23 december 2026 — rubricering uitsluitend op huidig CE-programma
+
+Deze aanvulling gaat vóór op eerdere passages in deze handover waarin de actieve vergelijking tussen het CvTE-programma en het SLO-conceptprogramma vanaf 2029 als uitgangspunt wordt beschreven.
+
+- De actieve rubriceringsbasis is voor havo en vwo de **CvTE-syllabus CE 2028, versie 2 (april 2026)**. De syllabusbestanden en de bronregistratie zijn gekoppeld in \`docs/rubricering-biologie-ce-2028.md\` en \`docs/rubricering-bronnen-2028.json\`.
+- De Examenverwerker-taxonomie gebruikt de M/O/P-codes van syllabus 2028 en bewaart de oorspronkelijke officiële B–F-codes als crosswalk. Alleen CE-subdomeinen zijn beschikbaar; uitsluitend-SE-subdomeinen worden niet aangeboden.
+- AI-revision: \`rubricering-ai-v4-current-ce-2028\`. De prompt gebruikt de vraag, context, antwoordopties, antwoordmodel en beoordelingscriteria. Hij onderscheidt beheersingswerkwoorden uit de syllabus van examenwerkwoorden en gebruikt deelconcepten als niveau-/detailaanduiding, niet als verplichte trefwoordenlijst.
+- Historische examens 2021–2028 worden voor de actieve rubricering vergeleken met de huidige CE 2028-taxonomie. Het SLO-programma vanaf 2029 is uitgesteld en wordt niet aangeboden, gevalideerd of gepubliceerd.
+- De 1.189 eerder beoordeelde vraagrecords zijn overgezet naar de CE 2028-taxonomie op basis van de ongewijzigde officiële code- en conceptkoppelingen. Per record staat \`revalidation_status\` op \`carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending\`. Dit is dus een gecontroleerde overgang van de bestaande indeling, **geen afgeronde inhoudelijke herbeoordeling van alle 1.189 vragen aan de gedetailleerde specificaties van 2028**. Twee vragen zijn als \`no_direct_match\` behouden.
+- De oude \`from2029\`-velden in \`scripts/exam-programme-rubricering.json\` zijn uitsluitend archiefmetadata (\`active: false\`, \`retained_for_archive: true\)). De oefendatasetbouwer neemt ze niet meer over in \`classification.programmes\`.
+- De publicatiebouwer controleert de huidige CE-koppeling tegen de actieve 2028-taxonomie en levert de officiële codes mee. De AI-bronbundels tonen alleen de huidige CvTE-rubricering.
+- De oorspronkelijke PDF-binaries zijn nog niet in deze GitHub-wijziging opgenomen. De officiële Examenblad-downloadadressen en SHA-256-controlesommen zijn wel vastgelegd; de manifestnotitie noemt deze opslagbeperking expliciet.
+
+**Vervolg:** gebruik deze werkinstructie voor nieuwe of opnieuw te beoordelen vragen. Plan daarna een inhoudelijke herbeoordeling van de overgezette 1.189 records, met bijzondere aandacht voor de specifieke deelconcepten, beheersingsniveaus, contextgebieden en het bewijs uit het correctievoorschrift. Zet het 2029-programma pas weer op de agenda wanneer de overgang daadwerkelijk voorbereid moet worden.
+
+Vwo-bronnuance: tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16) gebruiken de namen van A15 en A16 in omgekeerde volgorde. Een A15/A16-koppeling wordt daarom niet automatisch toegekend; bij relevante vragen is menselijke controle vereist.
+
+Havo-bronnuance: op pagina 27 noemt de kop van P4.4 `(F2.1)`, dezelfde verwijzing als P4.1. Bijlage 3 bevestigt de officiële subdomeincrosswalk P4 → F2. Houd P4.4 als specificatiecode en F2 als officiële code aan; leid geen officiële F2.4-code af.

@@ -71,6 +71,9 @@ def mapped_model_response():
             "current_matches": [{
                 "code": "M2",
                 "concept": "M2.1 Homeostase",
+                "specification_ref": "M2.1, specificatie 4",
+                "mastery_level": "verklaren",
+                "mastery_verb": "uitleggen",
                 "theme": "Regeling en homeostase",
                 "confidence": 0.94,
                 "rationale": "De leerling moet het effect van enzymactiviteit op de regulatie van de cel verklaren.",
@@ -514,6 +517,158 @@ class RubriceringAITests(unittest.TestCase):
                 self.assertEqual(chat.call_count, 2)
                 self.assertEqual(result["reviewed_count"], 1)
                 self.assertIn(expected_feedback, chat.call_args_list[1].args[0][-1]["content"])
+
+
+    def test_current_only_prompt_uses_2028_guidance_and_official_crosswalk(self):
+        config = small_config()
+        config["mode"] = "current_only"
+        config["future"] = None
+        config["current"]["id"] = "havo-current-ce-2028"
+        config["current"]["source"] = "CvTE, Syllabus biologie havo 2028, versie 2"
+        config["current"]["endterms"][0]["official_codes"] = ["B2"]
+        config["guidance"] = {
+            "contextAreas": ["Energie", "Gezondheid", "Duurzaamheid"],
+            "masteryLevels": {"benoemen": ["beschrijven"], "verklaren": ["uitleggen"]},
+            "classificationRules": [
+                "Gebruik alleen de CE-subdomeinen.",
+                "Het programma vanaf 2029 is buiten scope."
+            ],
+            "specificationText": {
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2",
+                "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+                "source_sha256": "test-hash",
+                "pdf_pages": "16-27",
+                "content": "M2.1\nSpecificatie\nDe kandidaat kan in een context ... uitleggen ...",
+            },
+        }
+        messages = rubricering_ai._messages(
+            [{"question_number": 1, "question_text": "Leg uit hoe homeostase werkt."}],
+            config["current"], None, config["themes"], config["guidance"],
+        )
+        payload = json.loads(messages[-1]["content"])
+        self.assertIn("uitsluitend", payload["task"])
+        self.assertIn("CE 2028", payload["task"])
+        self.assertEqual(payload["current_programme"]["endterms"][0]["official_codes"], ["B2"])
+        self.assertEqual(payload["context_areas"], config["guidance"]["contextAreas"])
+        self.assertEqual(payload["mastery_levels_and_verbs"], config["guidance"]["masteryLevels"])
+        self.assertEqual(
+            payload["curriculum_specification_source"]["candidate_action_specifications_and_endterms"],
+            config["guidance"]["specificationText"]["content"],
+        )
+        self.assertEqual(
+            payload["curriculum_specification_source"]["source_sha256"],
+            config["guidance"]["specificationText"]["source_sha256"],
+        )
+        self.assertTrue(any("vanaf 2029" in rule for rule in payload["rules"]))
+        self.assertNotIn("future_programme", payload)
+        self.assertNotIn("future_matches", payload["required_json"]["questions"][0])
+
+
+    def test_current_only_domain_a_skill_uses_the_official_a_code(self):
+        config = small_config()
+        framework = config["current"]
+        framework["endterms"].append({
+            "code": "A1",
+            "label": "A1 · Informatievaardigheden",
+            "title": "Informatievaardigheden",
+            "concepts": ["Informatievaardigheden"],
+            "suggestedTheme": "Biologische vaardigheden",
+            "official_codes": ["A1"],
+        })
+        result = rubricering_ai._normalise_current(
+            [{
+                "code": "A1",
+                "concept": "Informatievaardigheden",
+                "specification_ref": "A1",
+                "mastery_level": "vaardigheid",
+                "mastery_verb": "n.v.t.",
+                "theme": "Biologische vaardigheden",
+                "confidence": 0.9,
+                "rationale": "De kandidaat moet gegevens doelgericht verwerken.",
+                "evidence": "De vraag vraagt om informatie uit de tabel te selecteren.",
+            }],
+            framework,
+            config["themes"] + ["Biologische vaardigheden"],
+            1,
+            require_specification=True,
+            mastery_levels={"benoemen": ["beschrijven"]},
+        )
+        self.assertEqual(result[0]["code"], "A1")
+        self.assertEqual(result[0]["specification_ref"], "A1")
+        self.assertEqual(result[0]["mastery_level"], "vaardigheid")
+        self.assertEqual(result[0]["mastery_verb"], "n.v.t.")
+
+    def test_current_only_domain_a_skill_rejects_wrong_specification_code(self):
+        config = small_config()
+        framework = config["current"]
+        framework["endterms"].append({
+            "code": "A1",
+            "label": "A1 · Informatievaardigheden",
+            "title": "Informatievaardigheden",
+            "concepts": ["Informatievaardigheden"],
+            "suggestedTheme": "Regeling en homeostase",
+            "official_codes": ["A1"],
+        })
+        with self.assertRaisesRegex(rubricering_ai.RubriceringAIError, "domein-A-koppeling"):
+            rubricering_ai._normalise_current(
+                [{
+                    "code": "A1",
+                    "concept": "Informatievaardigheden",
+                    "specification_ref": "Informatievaardigheden",
+                    "mastery_level": "vaardigheid",
+                    "mastery_verb": "n.v.t.",
+                    "theme": "Regeling en homeostase",
+                    "confidence": 0.9,
+                    "rationale": "De kandidaat moet gegevens doelgericht verwerken.",
+                    "evidence": "De vraag vraagt om informatie uit de tabel te selecteren.",
+                }],
+                framework,
+                config["themes"],
+                1,
+                require_specification=True,
+                mastery_levels={"benoemen": ["beschrijven"]},
+            )
+
+
+    def test_rubricate_current_only_returns_official_code_without_future_mapping(self):
+        config = small_config()
+        config["mode"] = "current_only"
+        config["future"] = None
+        config["current"]["id"] = "havo-current-ce-2028"
+        config["current"]["endterms"][0]["official_codes"] = ["B2"]
+        config["guidance"] = {
+            "classificationRules": ["CE only"],
+            "masteryLevels": {"benoemen": ["beschrijven"], "verklaren": ["uitleggen"]},
+            "specificationText": {
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2",
+                "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+                "source_sha256": "test-hash",
+                "pdf_pages": "16-27",
+                "content": "M2.1 specificatie 4: uitleggen",
+            },
+        }
+        response = mapped_model_response()
+        response["questions"][0].pop("future_matches")
+        response["questions"][0].pop("future_no_match_reason")
+        with patch.object(
+            rubricering_ai, "_chat",
+            return_value=json.dumps(response, ensure_ascii=False),
+        ):
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=question_payload(),
+                answers=[],
+                config=config,
+            )
+        assignment = result["questions"][0]
+        self.assertIsNone(assignment["future_programme"])
+        self.assertEqual(assignment["current_programme_matches"][0]["official_codes"], ["B2"])
+        self.assertEqual(
+            assignment["current_programme_matches"][0]["specification_ref"],
+            "M2.1, specificatie 4",
+        )
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_level"], "verklaren")
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_verb"], "uitleggen")
+        self.assertEqual(result["ai_revision"], "rubricering-ai-v5-source-specifications-ce-2028")
 
 
 if __name__ == "__main__":

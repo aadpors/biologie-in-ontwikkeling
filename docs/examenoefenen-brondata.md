@@ -215,3 +215,11 @@ De rubricering voor vwo 2023 tijdvak 2 is uitgebreid tot en met vraag 30. De tot
 ## Volledige rubricering 2023–2026
 
 Alle 691 vragen in de genormaliseerde examendatabase zijn nu thematisch ingedeeld: 519 vragen uit 2024–2026 en 172 vragen uit 2023. De 2023-vragen zijn gerubriceerd met de afzonderlijke historische CvTE-syllabi havo 2023 versie 2 en vwo 2023 versie 2. Datasetversie `2026-12-12-v26`; geen niet-gerubriceerde vragen meer.
+
+
+## Rubriceringsbasis bijgewerkt — CE 2028
+
+Per 23 december 2026 is de actieve indeling van havo- en vwo-examenvragen gebaseerd op de CvTE-syllabi biologie 2028, versie 2 (april 2026). De officiële CE/SE-afbakening is leidend. De rubricering gebruikt de syllabuscodes M/O/P en bewaart de oorspronkelijke B–F-codes als crosswalk. De inhoudelijke werkwijze staat in \`docs/rubricering-biologie-ce-2028.md\`; de officiële bronadressen en SHA-256-controlesommen staan in \`docs/rubricering-bronnen-2028.json\`.
+
+Het SLO-programma vanaf 2029 wordt op dit moment niet gebruikt. De eerder opgeslagen \`from2029\`-koppelingen zijn alleen archiefmetadata en worden niet meegenomen in de oefendataset of AI-bronbundels. De bestaande 1.189 vraagkoppelingen zijn naar de CE 2028-frameworks overgezet; hun aanvullende herbeoordeling op de gedetailleerde syllabus-specificaties is nog niet afgerond.
+

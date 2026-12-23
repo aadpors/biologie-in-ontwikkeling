@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { PUBLICATION_LOGIC_REVISION } from './exam-publication-revision.mjs';
 
 const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
@@ -40,6 +41,8 @@ const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefen
 const sourceTotals = sourceDataset.totals || {};
 const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
 const programmeTaxonomy = JSON.parse(fs.readFileSync('examenverwerker/0.19/rubricering-taxonomy.json', 'utf8'));
+const hasLegacyUnrefreshedDataset =
+  sourceDataset.source.publicationLogicRevision !== PUBLICATION_LOGIC_REVISION;
 assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
 const sourceBranch = String(sourceDataset.source.branch || '');
 const sourceCommit = String(sourceDataset.source.commit || '');
@@ -49,12 +52,12 @@ assert.ok(
   'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen; alleen de bestaande, exact vastgepinde migratiesnapshot mag nog de oude branchnaam bevatten'
 );
 assert.match(sourceCommit, /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
-const hasDualProgrammeRubricSnapshot = Boolean(sourceDataset.source.programmeRubricPath);
-if (hasDualProgrammeRubricSnapshot) {
+const hasProgrammeRubricSnapshot = Boolean(sourceDataset.source.programmeRubricPath);
+if (hasProgrammeRubricSnapshot) {
   assert.equal(sourceDataset.source.programmeRubricPath, 'scripts/exam-programme-rubricering.json',
-    'De onafhankelijke dubbelrubricering moet als publicatiebron zijn vastgelegd');
+    'De onafhankelijke huidige CE-rubricering moet als publicatiebron zijn vastgelegd');
   assert.match(sourceDataset.source.programmeRubricSha || '', /^[0-9a-f]{40}$/i,
-    'De dubbelrubricering moet met een controleerbare SHA zijn vastgelegd');
+    'De huidige CE-rubricering moet met een controleerbare SHA zijn vastgelegd');
   assert.equal(sourceDataset.audit?.unresolvedPublishedRubricExamCount, 0,
     'Er mogen geen gepubliceerde examens met een open rubriceringsstatus overblijven');
 }
@@ -93,8 +96,9 @@ for (const question of sourceDataset.questions) {
     assert.ok(classification.theme && classification.concept && classification.end,
       question.id + ': thema, concept of eindterm ontbreekt');
   } else {
-    assert.equal(classification.source, 'dual-programme-ai-reviewed',
-      question.id + ': een expliciete niet-match moet uit de gecontroleerde dubbelrubricering komen');
+    assert.ok(classification.source === 'current-programme-ai-reviewed' ||
+      (classification.source === 'dual-programme-ai-reviewed' && hasLegacyUnrefreshedDataset),
+      question.id + ': een expliciete niet-match moet uit de huidige CE-rubricering komen');
     assert.equal(classification.programmes?.current?.status, 'no_direct_match',
       question.id + ': no_direct_match moet ook in het huidige examenprogramma zijn vastgelegd');
     assert.ok(String(classification.programmes.current.reason || '').trim().length >= 20,
@@ -102,51 +106,91 @@ for (const question of sourceDataset.questions) {
   }
   assert.ok([
     'teacher-reviewed', 'legacy-curated-rubric', 'historical-curated-rubric',
-    'reviewed-rubric-2023', 'existing-rubric-2024-2026', 'dual-programme-ai-reviewed'
+    'reviewed-rubric-2023', 'existing-rubric-2024-2026',
+    'current-programme-ai-reviewed', 'dual-programme-ai-reviewed'
   ].includes(classification.source),
     question.id + ': rubricering heeft geen toegestane gecontroleerde herkomst');
   if (classification.source === 'dual-programme-ai-reviewed') {
-    const frameworks = programmeTaxonomy.programmeFrameworks?.[question.level];
-    const programmes = classification.programmes || {};
-    assert.ok(frameworks?.current && frameworks?.from2029,
-      question.id + ': curriculumraamwerken ontbreken voor het examenniveau');
-    assert.equal(programmes.review_status === 'ai_reviewed' || programmes.review_status === 'teacher_reviewed', true,
-      question.id + ': dubbelrubricering heeft geen toegestane reviewstatus');
-    assert.equal(programmes.current?.framework_id, frameworks.current.id,
-      question.id + ': huidige rubricering verwijst naar de verkeerde CvTE-bron');
-    assert.equal(programmes.from2029?.framework_id, frameworks.from2029.id,
-      question.id + ': toekomstige rubricering verwijst naar de verkeerde SLO-bron');
-    assert.equal(programmes.current?.reviewed, true,
-      question.id + ': CvTE-koppeling is niet gecontroleerd');
-    assert.equal(programmes.from2029?.reviewed, true,
-      question.id + ': SLO-koppeling is niet gecontroleerd');
-    if (programmes.current.status === 'mapped') {
-      const term = frameworks.current.endterms.find(item => item.code === programmes.current.endterm_code);
-      assert.ok(term, question.id + ': onbekende CvTE-eindterm');
-      assert.equal(programmes.current.endterm, term.label,
-        question.id + ': CvTE-eindtermtekst wijkt af');
-      assert.ok(term.concepts?.includes(programmes.current.concept_code),
-        question.id + ': onbekend concept bij de CvTE-eindterm');
+    // De reeds gepubliceerde snapshot in de repository is tijdelijk nog ouder
+    // dan deze PR. De publication workflow bouwt vóór publicatie een nieuwe
+    // dataset; alleen die nieuwe uitvoer moet current-only zijn.
+    assert.ok(hasLegacyUnrefreshedDataset,
+      question.id + ': oude dubbele rubricering mag niet terugkeren in een nieuwe dataset');
+    const framework = programmeTaxonomy.programmeFrameworks?.[question.level];
+    const current = classification.programmes?.current;
+    assert.ok(framework?.current?.status === 'established' && framework.current.scope === 'CE',
+      question.id + ': huidige CE-taxonomie ontbreekt voor legacy-controle');
+    assert.ok(framework?.from2029?.active === false && framework.from2029.status === 'deferred',
+      question.id + ': toekomstprogramma moet inactief blijven');
+    assert.ok(current && ['mapped', 'no_direct_match'].includes(current.status),
+      question.id + ': bestaande huidige CE-beslissing ontbreekt');
+    if (current.status === 'mapped') {
+      const term = framework.current.endterms.find(item => item.code === current.endterm_code);
+      assert.ok(term, question.id + ': onbekende bestaande CE-eindterm');
+      assert.equal(current.endterm, term.label,
+        question.id + ': bestaande CE-eindtermtekst wijkt af');
+      assert.ok(term.concepts?.includes(current.concept_code),
+        question.id + ': onbekend bestaand deelconcept bij CE-eindterm');
     } else {
-      assert.equal(programmes.current.status, 'no_direct_match',
-        question.id + ': ongeldige status voor de CvTE-koppeling');
-      assert.ok(String(programmes.current.reason || '').trim().length >= 20,
-        question.id + ': CvTE-no-direct-match is onvoldoende gemotiveerd');
+      assert.ok(String(current.reason || '').trim().length >= 20,
+        question.id + ': bestaande CvTE-no-direct-match is onvoldoende gemotiveerd');
     }
-    if (programmes.from2029.status === 'mapped') {
-      const term = frameworks.from2029.endterms.find(item => item.id === programmes.from2029.endterm_id);
-      assert.ok(term, question.id + ': onbekende SLO-eindterm');
-      assert.equal(programmes.from2029.endterm_label, term.label,
-        question.id + ': SLO-eindtermtekst wijkt af');
-      assert.equal(programmes.from2029.subdomain_code, term.subdomain_code,
-        question.id + ': SLO-subdomeincode wijkt af');
-      assert.equal(programmes.from2029.subdomain, term.subdomain,
-        question.id + ': SLO-subdomein wijkt af');
+  }
+  if (classification.source === 'current-programme-ai-reviewed') {
+    const framework = programmeTaxonomy.programmeFrameworks?.[question.level]?.current;
+    const current = classification.programmes?.current;
+    assert.ok(framework && framework.status === 'established' && framework.scope === 'CE',
+      question.id + ': actieve CE-taxonomie ontbreekt voor het examenniveau');
+    assert.equal(classification.programmes?.review_status === 'ai_reviewed' ||
+      classification.programmes?.review_status === 'teacher_reviewed', true,
+      question.id + ': huidige rubricering heeft geen toegestane reviewstatus');
+    assert.equal(current?.framework_id, framework.id,
+      question.id + ': huidige rubricering verwijst naar de verkeerde CvTE-bron');
+    assert.equal(current?.reviewed, true,
+      question.id + ': huidige CE-koppeling is niet gecontroleerd');
+    const detailedReviewPending = String(current?.revalidation_status || '').includes('pending');
+    if (detailedReviewPending) {
+      assert.equal(classification.programmes?.detailed_2028_review, 'pending',
+        question.id + ': openstaande detailcontrole is niet zichtbaar');
+    } else if (current?.status === 'mapped') {
+      assert.equal(classification.programmes?.detailed_2028_review, 'complete',
+        question.id + ': volledig herbeoordeelde specificatie ontbreekt in de status');
+      const conceptCode = String(current.concept_code || '').split(' ', 1)[0];
+      if (String(current.endterm_code || '').startsWith('A')) {
+        assert.equal(current.specification_ref, current.endterm_code,
+          question.id + ': domein-A-specificatie verwijst niet naar de A-code');
+        assert.equal(current.mastery_level, 'vaardigheid',
+          question.id + ': domein-A-beheersingsniveau is ongeldig');
+        assert.equal(current.mastery_verb, 'n.v.t.',
+          question.id + ': domein-A-vaardigheid mag geen biologisch beheersingswerkwoord krijgen');
+      } else {
+        assert.ok(String(current.specification_ref || '').startsWith(conceptCode + ', specificatie '),
+          question.id + ': exacte M/O/P-specificatierij ontbreekt');
+        const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
+        assert.ok((mastery[current.mastery_level] || []).some(verb =>
+          String(verb).toLowerCase() === String(current.mastery_verb || '').toLowerCase()),
+          question.id + ': beheersingswerkwoord komt niet voor bij het gekozen niveau');
+      }
     } else {
-      assert.equal(programmes.from2029.status, 'no_direct_match',
-        question.id + ': ongeldige status voor de SLO-koppeling');
-      assert.ok(String(programmes.from2029.reason || '').trim().length >= 20,
-        question.id + ': SLO-no-direct-match is onvoldoende gemotiveerd');
+      assert.equal(classification.programmes?.detailed_2028_review, 'complete',
+        question.id + ': beoordeelde niet-match heeft geen afgeronde status');
+    }
+    assert.ok(!Object.prototype.hasOwnProperty.call(classification.programmes, 'from2029'),
+      question.id + ': toekomstprogramma mag niet actief in de oefendataset staan');
+    if (current.status === 'mapped') {
+      const term = framework.endterms.find(item => item.code === current.endterm_code);
+      assert.ok(term, question.id + ': onbekende CE-eindterm');
+      assert.equal(current.endterm, term.label,
+        question.id + ': CE-eindtermtekst wijkt af');
+      assert.ok(term.concepts?.includes(current.concept_code),
+        question.id + ': onbekend deelconcept bij de CE-eindterm');
+      assert.deepEqual(current.official_codes || [], term.official_codes || [],
+        question.id + ': officiële B–F-crosswalk wijkt af');
+    } else {
+      assert.equal(current.status, 'no_direct_match',
+        question.id + ': ongeldige status voor de huidige CE-koppeling');
+      assert.ok(String(current.reason || '').trim().length >= 20,
+        question.id + ': huidige CE-no-direct-match is onvoldoende gemotiveerd');
     }
   }
   if (question.correctAnswerLetter) {
@@ -251,14 +295,19 @@ assert.equal(sourceTotals.classifiedQuestionCount, classifiedQuestions.length, '
 assert.equal(sourceTotals.noDirectMatchQuestionCount ?? 0, noDirectMatchQuestions.length,
   'Het aantal expliciete curriculum-niet-matches in de totalen wijkt af');
 assert.equal(sourceTotals.unclassifiedQuestionCount, unclassifiedQuestions.length, 'Het aantal ongeclassificeerde vragen in de totalen wijkt af');
-if (hasDualProgrammeRubricSnapshot) {
+if (hasProgrammeRubricSnapshot) {
+  const validatedProgrammeQuestions = sourceDataset.questions.filter(question =>
+    hasLegacyUnrefreshedDataset
+      ? question.classification.source === 'dual-programme-ai-reviewed'
+      : question.classification.source === 'current-programme-ai-reviewed'
+  );
   assert.equal(sourceTotals.programmeRubricQuestionCount,
-    sourceDataset.questions.filter(question => question.classification.source === 'dual-programme-ai-reviewed').length,
-    'Het aantal dubbelgerubriceerde vragen in de totalen wijkt af');
+    validatedProgrammeQuestions.length,
+    'Het aantal vragen met de actuele rubriceringsbron in de totalen wijkt af');
 }
 for (const question of noDirectMatchQuestions) {
   const programmes = question.classification.programmes || {};
-  const decisions = [programmes.current, programmes.from2029].filter(Boolean);
+  const decisions = [programmes.current].filter(Boolean);
   assert.ok(decisions.some(decision => decision.status === 'no_direct_match'),
     question.id + ': expliciete niet-match ontbreekt bij de curriculumkoppelingen');
   for (const decision of decisions.filter(item => item.status === 'no_direct_match')) {

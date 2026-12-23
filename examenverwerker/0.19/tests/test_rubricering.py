@@ -147,48 +147,64 @@ class RubriceringTests(unittest.TestCase):
         )
         self.assertEqual(suggestion, {})
 
-    def test_havo_2021_has_dual_current_and_from_2029_programmes(self):
-        response = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021")
-        self.assertEqual(response.status_code, 200, response.text)
-        payload = response.json()
-        self.assertEqual(payload["rubricering_mode"], "dual_programme")
-        self.assertEqual(payload["schemaVersion"], 2)
-        self.assertEqual(payload["current_programme"]["id"], "havo-current-ce-2024")
-        self.assertIn("CvTE", payload["current_programme"]["source"])
-        self.assertEqual(payload["future_programme"]["id"], "slo-havo-concept-v2-2029")
-        self.assertEqual(payload["future_programme"]["status"], "concept")
-        self.assertIn("SLO", payload["future_programme"]["source"])
-        future_terms = payload["future_programme"]["endterms"]
-        self.assertEqual(len(future_terms), 45)
-        self.assertEqual({term["id"] for term in future_terms},
-                         {f"ET{number}" for number in range(1, 46)})
-        self.assertTrue(all("allocation" not in term for term in future_terms))
-        self.assertTrue(all(term["id"].startswith("ET") for term in future_terms))
-        # Ook SE-onderdelen blijven gewoon beschikbaar als inhoudelijke
-        # koppeling; de CE/SE-indeling beperkt de keuzelijst niet.
-        self.assertTrue(any(term["subdomain_code"] == "E1" for term in future_terms))
+    def test_2028_havo_and_vwo_have_explicit_current_ce_taxonomies(self):
+        expected = {
+            "havo": ("havo-current-ce-2028", 25),
+            "vwo": ("vwo-current-ce-2028", 29),
+        }
+        for level, (framework_id, count) in expected.items():
+            response = self.client.get(f"/api/rubricering/taxonomy?level={level}&year=2028")
+            self.assertEqual(response.status_code, 200, response.text)
+            payload = response.json()
+            self.assertEqual(payload["rubricering_mode"], "current_only")
+            self.assertEqual(payload["current_programme"]["id"], framework_id)
+            self.assertIn("2028", payload["current_programme"]["source"])
+            self.assertEqual(payload["current_programme"]["scope"], "CE")
+            self.assertIsNone(payload.get("future_programme"))
+            self.assertEqual(len(payload["endterms"]), count)
+            self.assertTrue(payload["rubricering_guidance"]["contextAreas"])
+            self.assertTrue(payload["rubricering_guidance"]["masteryLevels"])
+            self.assertIn("classificationRules", payload["rubricering_guidance"])
+            specification_text = payload["rubricering_guidance"]["specificationText"]["content"]
+            self.assertGreater(len(specification_text), 15000 if level == "havo" else 20000)
+            self.assertIn("Subdomein A1.", specification_text)
+            self.assertNotIn("Subdomein A10.", specification_text)
+            if level == "havo":
+                self.assertIn("M2.1", specification_text)
+            else:
+                self.assertIn("M1.1", specification_text)
+                self.assertIn("O9.1", specification_text)
+                self.assertTrue(any("A15" in item and "A16" in item for item in payload["rubricering_guidance"]["sourceInconsistencies"]))
+        self.assertEqual(
+            "Afleiden" in payload["rubricering_guidance"]["masteryLevels"]["verklaren"],
+            level == "vwo",
+        )
+        havo_terms = {
+            term["code"]: term for term in
+            self.client.get("/api/rubricering/taxonomy?level=havo&year=2028").json()["endterms"]
+        }
+        vwo_terms = {
+            term["code"]: term for term in
+            self.client.get("/api/rubricering/taxonomy?level=vwo&year=2028").json()["endterms"]
+        }
+        self.assertEqual(havo_terms["M2"]["official_codes"], ["B2"])
+        self.assertEqual(havo_terms["M7"]["official_codes"], ["E4"])
+        self.assertEqual(vwo_terms["M4"]["official_codes"], ["D1", "D2"])
+        self.assertEqual(vwo_terms["M7"]["official_codes"], ["E3.2"])
+        self.assertEqual(vwo_terms["O9"]["official_codes"], ["E3.1"])
 
     def _mock_ai_rubricering_result(self, level="havo"):
         config = main._load_rubricering_config(level, 2021)
         current_term = next(term for term in config["current"]["endterms"] if term["code"] == "M2")
-        future_term = next(term for term in config["future"]["endterms"] if term["id"] == "ET8")
         current_match = {
             "code": current_term["code"],
             "end": current_term["label"],
             "concept": current_term["concepts"][0],
+            "official_codes": current_term.get("official_codes", []),
             "theme": current_term["suggestedTheme"],
             "confidence": 0.94,
             "rationale": "De vraag vraagt om uitleg van het biologische proces dat in deze eindterm staat.",
             "evidence": "De vraag vraagt om het proces uit te leggen.",
-        }
-        future_match = {
-            "endterm_id": future_term["id"],
-            "endterm_label": future_term["label"],
-            "subdomain_code": future_term["subdomain_code"],
-            "subdomain": future_term["subdomain"],
-            "confidence": 0.91,
-            "rationale": "De gevraagde kennis en denkhandeling vallen rechtstreeks onder deze toekomstige eindterm.",
-            "evidence": "De opgave vraagt om een biologische verklaring.",
         }
         return {
             "questions": [{
@@ -201,14 +217,6 @@ class RubriceringTests(unittest.TestCase):
                     "status": "mapped", "matches": [current_match], "reason": "",
                     "source": config["current"]["id"], "reviewed": True,
                 },
-                "future_programme": {
-                    "status": "mapped", "matches": [future_match],
-                    "endterm_id": future_term["id"],
-                    "endterm_label": future_term["label"],
-                    "subdomain_code": future_term["subdomain_code"],
-                    "subdomain": future_term["subdomain"],
-                    "reason": "", "source": config["future"]["id"], "reviewed": True,
-                },
                 "overall_confidence": 0.92,
                 "review_note": "",
                 "source": "ai-rubricering",
@@ -216,13 +224,13 @@ class RubriceringTests(unittest.TestCase):
             }],
             "ai_provider": "http://127.0.0.1:11434",
             "ai_model": "qwen3:8b",
-            "ai_revision": "rubricering-ai-v3",
+            "ai_revision": "rubricering-ai-v4-current-ce-2028",
             "reviewed_count": 1,
             "reviewed_all_questions": True,
             "reviewed": True,
         }
 
-    def test_ai_rubricering_automatically_maps_both_programmes(self):
+    def test_ai_rubricering_automatically_maps_current_programme_only(self):
         exam_id = self.import_exam(year=2021, level="havo")
         self.prepare_rubric_prerequisites(exam_id)
         generated = self._mock_ai_rubricering_result()
@@ -233,25 +241,21 @@ class RubriceringTests(unittest.TestCase):
             rubric = self.client.get(f"/api/exams/{exam_id}/rubricering")
             self.assertEqual(rubric.status_code, 200, rubric.text)
             payload = rubric.json()
-            self.assertEqual(payload["rubricering_mode"], "dual_programme")
+            self.assertEqual(payload["rubricering_mode"], "current_only")
             self.assertTrue(payload["complete"])
             self.assertEqual(payload["source_type"], "ai-rubricering")
             self.assertEqual(payload["ai_model"], "qwen3:8b")
             self.assertEqual(len(payload["questions"][0]["current_programme_matches"]), 1)
-            self.assertEqual(
-                payload["questions"][0]["future_assignment"]["matches"][0]["endterm_id"],
-                "ET8",
-            )
+            self.assertIsNone(payload["future_programme"])
+            self.assertEqual(payload["questions"][0]["future_assignment"], {})
             evidence = main.STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]
             self.assertEqual(evidence["source"], "ai-rubricering")
-            self.assertEqual(evidence["current_programme_id"], "havo-current-ce-2024")
-            self.assertEqual(evidence["future_programme_id"], "slo-havo-concept-v2-2029")
+            self.assertEqual(evidence["current_programme_id"], "havo-current-ce-2028")
+            self.assertIsNone(evidence["future_programme_id"])
             self.assertEqual(
-                main.STORE.get_exam(exam_id)["steps"]["rubricering"]["status"], "complete"
+                evidence["questions"][0]["current_programme_matches"][0]["official_codes"],
+                ["B2"],
             )
-
-            # Dezelfde vraag- en programmafingerprints gebruiken de opgeslagen
-            # AI-rubricering; de lokale modelserver wordt niet opnieuw aangeroepen.
             second = self.client.get(f"/api/exams/{exam_id}/rubricering")
             self.assertEqual(second.status_code, 200, second.text)
             self.assertEqual(ai.call_count, 1)
@@ -267,8 +271,8 @@ class RubriceringTests(unittest.TestCase):
             first = self.client.get(f"/api/exams/{exam_id}/rubricering")
             self.assertEqual(first.status_code, 200, first.text)
             changed_config = main._load_rubricering_config("havo", 2021)
-            changed_config["future"]["endterms"][0]["title"] += " Nieuwe programmaversie."
-            changed_config["future"]["source"] += " bijgewerkt"
+            changed_config["current"]["endterms"][0]["title"] += " Nieuwe syllabusversie."
+            changed_config["current"]["source"] += " bijgewerkt"
             with patch.object(main, "_load_rubricering_config", return_value=changed_config):
                 second = self.client.get(f"/api/exams/{exam_id}/rubricering")
             self.assertEqual(second.status_code, 200, second.text)
@@ -277,38 +281,20 @@ class RubriceringTests(unittest.TestCase):
             self.assertTrue(evidence["questions"][0].get("previous_assignment"))
             self.assertTrue(evidence["ai_taxonomy_fingerprint"])
 
-    def test_all_historical_havo_and_vwo_exams_use_current_and_future_programmes(self):
-        for level in ("havo", "vwo"):
-            for year in range(2021, 2028):
-                config = main._load_rubricering_config(level, year)
-                self.assertEqual(config["mode"], "dual_programme", f"{level} {year}")
-                self.assertTrue(config["current"]["endterms"])
-                self.assertEqual(len(config["future"]["endterms"]), 45)
-                self.assertIn("SLO", config["future"]["source"])
-
-    def test_havo_2021_allows_documented_no_direct_future_match(self):
-        exam_id = self.import_exam(year=2021, level="havo")
-        self.prepare_rubric_prerequisites(exam_id)
-        taxonomy = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021").json()
-        current_term = next(term for term in taxonomy["endterms"] if term["code"] == "M2")
-        payload = {
-            "questions": [{
-                "question_number": 1,
-                "theme": "Stofwisseling en energie",
-                "end": current_term["label"],
-                "concept": current_term["concepts"][0],
-                "future_endterm_id": "__no_direct_match__",
-                "future_no_match_reason": "De historische opgave toetst een detail dat niet afzonderlijk terugkomt in een eindterm van het toekomstige programma.",
-            }],
+    def test_historical_havo_and_vwo_exams_use_current_2028_programme_only(self):
+        expected = {
+            "havo": "havo-current-ce-2028",
+            "vwo": "vwo-current-ce-2028",
         }
-        saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json=payload)
-        self.assertEqual(saved.status_code, 200, saved.text)
-        self.assertTrue(saved.json()["complete"])
-        future = main.STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]["questions"][0]["future_programme"]
-        self.assertEqual(future["status"], "no_direct_match")
-        self.assertTrue(future["reason"])
+        for level, framework_id in expected.items():
+            for year in range(2021, 2029):
+                config = main._load_rubricering_config(level, year)
+                self.assertEqual(config["mode"], "current_only", f"{level} {year}")
+                self.assertEqual(config["current"]["id"], framework_id)
+                self.assertIsNone(config["future"])
+                self.assertIn("2028", config["current"]["source"])
 
-    def test_havo_2021_no_direct_future_match_requires_a_reason(self):
+    def test_manual_rubricering_does_not_require_future_programme(self):
         exam_id = self.import_exam(year=2021, level="havo")
         self.prepare_rubric_prerequisites(exam_id)
         taxonomy = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021").json()
@@ -316,32 +302,16 @@ class RubriceringTests(unittest.TestCase):
         saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
             "questions": [{
                 "question_number": 1,
-                "theme": "Stofwisseling en energie",
+                "theme": current_term["suggestedTheme"],
                 "end": current_term["label"],
                 "concept": current_term["concepts"][0],
-                "future_endterm_id": "__no_direct_match__",
-                "future_no_match_reason": "",
             }],
         })
         self.assertEqual(saved.status_code, 200, saved.text)
-        self.assertFalse(saved.json()["complete"])
-        self.assertFalse(saved.json()["questions"][0]["reviewed"])
-
-    def test_havo_2021_rejects_unknown_future_endterm(self):
-        exam_id = self.import_exam(year=2021, level="havo")
-        self.prepare_rubric_prerequisites(exam_id)
-        taxonomy = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021").json()
-        current_term = next(term for term in taxonomy["endterms"] if term["code"] == "M2")
-        response = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
-            "questions": [{
-                "question_number": 1,
-                "theme": "Stofwisseling en energie",
-                "end": current_term["label"],
-                "concept": current_term["concepts"][0],
-                "future_endterm_id": "ET999",
-            }],
-        })
-        self.assertEqual(response.status_code, 422)
+        self.assertTrue(saved.json()["complete"])
+        stored = main.STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]
+        self.assertNotIn("future_programme", stored["questions"][0])
+        self.assertIsNone(stored["future_programme_id"])
 
     def test_corpus_recheck_scans_historical_havo_and_vwo_and_continues_after_one_exam_error(self):
         def exam(exam_id, level, year, analysis="complete", relations="complete"):
@@ -375,8 +345,8 @@ class RubriceringTests(unittest.TestCase):
 
         def ensure(exam_id, current_exam, config):
             attempted.append(exam_id)
-            self.assertEqual(config["mode"], "dual_programme")
-            self.assertEqual(len(config["future"]["endterms"]), 45)
+            self.assertEqual(config["mode"], "current_only")
+            self.assertIsNone(config["future"])
             if exam_id == "havo-2021":
                 raise RuntimeError("Simulated per-exam processing error")
             return {"source": "ai-rubricering"}
@@ -387,7 +357,7 @@ class RubriceringTests(unittest.TestCase):
         ):
             main._recheck_rubricering_corpus()
 
-        self.assertEqual(attempted, ["havo-2021", "vwo-2022"])
+        self.assertEqual(attempted, ["havo-2021", "vwo-2022", "havo-2028"])
 
     def test_ai_rubricering_setup_script_is_downloadable(self):
         response = self.client.get("/api/rubricering/ai-setup")
@@ -397,23 +367,19 @@ class RubriceringTests(unittest.TestCase):
         self.assertIn("attachment;", response.headers.get("content-disposition", ""))
 
     def test_unknown_syllabus_year_is_not_guessed(self):
-        response = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2028")
+        response = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2029")
         self.assertEqual(response.status_code, 404)
 
     def test_every_question_must_have_a_valid_theme_concept_and_endterm(self):
         exam_id = self.import_exam()
         self.prepare_rubric_prerequisites(exam_id)
         taxonomy = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2027").json()
-        future_term = next(
-            term for term in taxonomy["future_programme"]["endterms"] if term["id"] == "ET8"
-        )
         saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
             "questions": [{
                 "question_number": 1,
                 "theme": "Stofwisseling en energie",
                 "end": "M2 · Stofwisseling van de cel",
                 "concept": "M2.1 Homeostase",
-                "future_endterm_id": future_term["id"],
             }],
         })
         self.assertEqual(saved.status_code, 200, saved.text)

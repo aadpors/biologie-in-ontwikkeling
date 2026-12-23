@@ -166,7 +166,7 @@ jobs:
             echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
           fi
 
-      - name: Validate dual-programme rubric coverage before publishing new exam data
+      - name: Validate current CE rubric coverage before publishing new exam data
         if: steps.detect.outputs.dataset_changed == 'true'
         working-directory: website
         run: node tests/exam-programme-rubricering-test.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data

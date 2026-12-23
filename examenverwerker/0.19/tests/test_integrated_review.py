@@ -715,14 +715,14 @@ class IntegratedReviewTests(unittest.TestCase):
         dual_taxonomy = self.client.get(
             "/api/rubricering/taxonomy?level=vwo&year=2026"
         ).json()
-        future_term = dual_taxonomy["future_programme"]["endterms"][0]
+        self.assertEqual(dual_taxonomy["rubricering_mode"], "current_only")
+        self.assertIsNone(dual_taxonomy.get("future_programme"))
         rubric_review = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
             "questions": [{
                 "question_number": 1,
                 "theme": rubric_term["suggestedTheme"],
                 "concept": rubric_term["concepts"][0],
                 "end": rubric_term["label"],
-                "future_endterm_id": future_term["id"],
             }]
         })
         self.assertEqual(rubric_review.status_code, 200, rubric_review.text)
@@ -980,73 +980,63 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(question["supplement_fragments"][0]["action"], "vervangen")
         self.assertTrue(question["supplement_fragments"][0]["urls"][0].endswith("selected-question-01.png"))
 
-    def test_historical_havo_and_vwo_use_current_and_future_programmes(self):
-        """Havo- en vwo-examens 2021/2022 krijgen beide curriculumkoppelingen."""
-        expected_sources = {
+    def test_historical_havo_and_vwo_use_current_ce_2028_programme_only(self):
+        """Historische havo- en vwo-examens gebruiken uitsluitend de CvTE-basis CE 2028."""
+        expected = {
             "havo": (
-                "CvTE, Syllabus biologie havo 2027, versie 2",
-                "https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf",
+                "havo-current-ce-2028",
+                "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+                25,
+                "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf",
             ),
             "vwo": (
-                "CvTE, Syllabus biologie vwo 2027, versie 2",
-                "https://www.slo.nl/publish/pages/22463/conceptexamenprogramma-biologie-vwo-versie-2.pdf",
+                "vwo-current-ce-2028",
+                "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+                29,
+                "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf",
             ),
         }
-        for level, (current_source, future_url) in expected_sources.items():
+        for level, (framework_id, source, count, source_url) in expected.items():
             for year in (2021, 2022):
                 response = self.client.get(
                     f"/api/rubricering/taxonomy?level={level}&year={year}"
                 )
                 self.assertEqual(response.status_code, 200, response.text)
                 data = response.json()
-                self.assertEqual(data["rubricering_mode"], "dual_programme")
+                self.assertEqual(data["rubricering_mode"], "current_only")
                 self.assertEqual(data["level"], level)
                 self.assertEqual(data["year"], year)
-                self.assertIn(current_source, data["source"])
-                self.assertIn("SLO", data["future_programme"]["source"])
-                self.assertIn("versie 2", data["future_programme"]["source"])
-                self.assertEqual(data["future_programme"]["source_url"], future_url)
+                self.assertEqual(data["source"], source)
+                self.assertEqual(data["source_url"], source_url)
+                self.assertEqual(data["current_programme"]["id"], framework_id)
+                self.assertEqual(data["current_programme"]["scope"], "CE")
                 self.assertTrue(data["current_programme"]["endterms"])
-                self.assertTrue(data["future_programme"]["endterms"])
+                self.assertEqual(len(data["endterms"]), count)
+                self.assertIsNone(data.get("future_programme"))
                 self.assertNotIn("2021-syllabus", data["source"])
-                future_terms = data["future_programme"]["endterms"]
-                self.assertEqual(len(future_terms), 45)
-                self.assertEqual({item["id"] for item in future_terms},
-                                 {f"ET{number}" for number in range(1, 46)})
-                # De volledige SLO-lijst wordt gebruikt; SE/CE-toewijzing
-                # wordt niet gebruikt om termen te filteren of te valideren.
-                self.assertTrue(all("allocation" not in item for item in future_terms))
-                self.assertIn("alle 45 eindtermen", data["future_programme"]["note"])
+                self.assertIn("classificationRules", data["rubricering_guidance"])
 
-                future_term = next(item for item in future_terms if item["id"] == "ET32")
-                assignment = {
-                    "status": "mapped",
-                    "source": data["future_programme"]["id"],
-                    "endterm_id": future_term["id"],
-                    "endterm_label": future_term["label"],
-                    "subdomain_code": future_term["subdomain_code"],
-                    "subdomain": future_term["subdomain"],
-                    "reviewed": True,
-                }
-                # ET32 hoort bij E1 (SE in het raamwerk), maar is gewoon
-                # beschikbaar en geldig als inhoudelijke curriculumkoppeling.
-                self.assertIsNone(
-                    main._future_programme_assignment_error(
-                        assignment, data["future_programme"]
-                    )
-                )
-
+        havo = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021").json()
         vwo = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2021").json()
-        future_codes = {item["subdomain_code"] for item in vwo["future_programme"]["endterms"]}
-        self.assertTrue({"A", "B1", "B2", "B3", "B4", "B5", "B6", "B7",
-                         "B8", "B9", "C", "D1", "D2", "E1", "E2", "F"}.issubset(future_codes))
+        self.assertEqual(
+            next(item for item in havo["endterms"] if item["code"] == "M2")["official_codes"],
+            ["B2"],
+        )
+        self.assertEqual(
+            next(item for item in vwo["endterms"] if item["code"] == "M4")["official_codes"],
+            ["D1", "D2"],
+        )
+        self.assertIn("Afleiden", vwo["rubricering_guidance"]["masteryLevels"]["verklaren"])
+        self.assertNotIn("Afleiden", havo["rubricering_guidance"]["masteryLevels"]["verklaren"])
+
+        future_taxonomy = self.client.get(
+            "/api/rubricering/taxonomy?level=vwo&year=2029"
+        )
+        self.assertEqual(future_taxonomy.status_code, 404)
 
         app_js = (
             Path(main.__file__).resolve().parents[1] / "static" / "app.js"
         ).read_text(encoding="utf-8")
-        # De volledige curriculumtaxonomie wordt server-side getest.
-        # De rubriceringsinterface zelf hoort niet meer in de lokale app:
-        # rubricering vindt na GitHub-publicatie buiten deze workflow plaats.
         self.assertNotIn("rubricering", app_js.lower())
         self.assertNotIn("renderRubricStage", app_js)
 

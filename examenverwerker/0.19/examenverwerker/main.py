@@ -93,11 +93,12 @@ RUBRICERING_TAXONOMY_PATH = ROOT / "rubricering-taxonomy.json"
 
 
 def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
-    """Laad het actuele en toekomstige examenprogramma voor havo en vwo.
+    """Laad voor havo en vwo de actieve CvTE-basis voor CE 2028.
 
-    Historische examenopgaven 2021–2027 worden onafhankelijk van hun
-    oorspronkelijke syllabus vergeleken met de actuele CvTE-basis en het
-    SLO-conceptprogramma versie 2. SE/CE-allocatie wordt niet als filter gebruikt.
+    Historische examenopgaven 2021–2028 worden op dezelfde, actuele
+    CE-taxonomie beoordeeld. Het SLO-programma vanaf 2029 valt buiten de
+    actieve rubricering. Jaargebonden historische syllabi zijn geen doel
+    voor de huidige curriculumindeling.
     """
     try:
         data = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
@@ -105,20 +106,24 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
     except (OSError, json.JSONDecodeError, TypeError, ValueError):
         return None
     level_key = str(level).lower()
-    # Voor alle historische havo- en vwo-examens wordt dezelfde inhoudelijke
-    # vergelijking uitgevoerd: het actuele CvTE-programma én het toekomstige
-    # SLO-conceptprogramma. Jaargebonden historische syllabi zijn geen doel
-    # voor de nieuwe curriculumrubricering.
-    if level_key in {"havo", "vwo"} and 2021 <= year_number <= 2027:
+    if level_key in {"havo", "vwo"} and 2021 <= year_number <= 2028:
         frameworks = data.get("programmeFrameworks", {}).get(level_key, {})
         current = frameworks.get("current")
-        future = frameworks.get("from2029")
-        if current and current.get("endterms") and future and future.get("endterms"):
+        if current and current.get("endterms"):
             return {
-                "mode": "dual_programme",
+                "mode": "current_only",
                 "themes": data.get("themes", []),
                 "current": current,
-                "future": future,
+                "future": None,
+                "guidance": {
+                    **data.get("rubriceringGuidance2028", {}),
+                    "masteryLevels": data.get("rubriceringGuidance2028", {}).get(
+                        "masteryLevels", {}
+                    ).get(level_key, {}),
+                    "specificationText": data.get("rubriceringGuidance2028", {}).get(
+                        "specificationTextByLevel", {}
+                    ).get(level_key, {}),
+                },
             }
     year_taxonomy = data.get("levels", {}).get(level_key, {}).get(str(year_number))
     if year_taxonomy:
@@ -127,9 +132,17 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
             "themes": data.get("themes", []),
             "current": year_taxonomy,
             "future": None,
+            "guidance": {
+                **data.get("rubriceringGuidance2028", {}),
+                "masteryLevels": data.get("rubriceringGuidance2028", {}).get(
+                    "masteryLevels", {}
+                ).get(level_key, {}),
+                    "specificationText": data.get("rubriceringGuidance2028", {}).get(
+                        "specificationTextByLevel", {}
+                    ).get(level_key, {}),
+            },
         }
     return None
-
 
 def _load_rubricering_taxonomy(level: str, year: int) -> dict[str, Any] | None:
     """Compatibiliteitshelper voor de bestaande jaargebonden rubricering."""
@@ -5181,7 +5194,7 @@ def complete_answers_automatically(exam_id: str):
 
 @app.get("/api/rubricering/taxonomy")
 def get_rubricering_taxonomy(level: str, year: int):
-    """Geef de juiste rubriceringsbasis terug, inclusief beide programma's waar nodig."""
+    """Geef de actuele CE-rubriceringsbasis en de bijbehorende syllabusinstructie terug."""
     config = _load_rubricering_config(level, year)
     if not config:
         raise HTTPException(
@@ -5198,6 +5211,7 @@ def get_rubricering_taxonomy(level: str, year: int):
         "source": config["current"].get("source"),
         "source_url": config["current"].get("source_url", config["current"].get("url")),
         "current_programme": config["current"],
+        "rubricering_guidance": config.get("guidance", {}),
     }
     if config["future"]:
         payload["future_programme"] = config["future"]
@@ -5389,7 +5403,7 @@ def _recheck_rubricering_corpus(exclude_exam_id: str | None = None) -> None:
             year = int(metadata.get("year") or 0)
         except (TypeError, ValueError):
             continue
-        if level not in {"havo", "vwo"} or not 2021 <= year <= 2027:
+        if level not in {"havo", "vwo"} or not 2021 <= year <= 2028:
             continue
         if exam.get("steps", {}).get("opgaven_analyse", {}).get("status") != "complete":
             continue
