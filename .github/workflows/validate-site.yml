@@ -712,6 +712,8 @@ jobs:
         run: supabase db query --file tests/learner-rate-limit-rls-check.sql --output json
       - name: Test Auth, RLS ownership, role exclusions, data constraints and signup limits
         run: node tests/learner-profiles-supabase-e2e.mjs
+      - name: Test teacher-linked publication votes and public aggregate totals
+        run: node tests/publication-feedback-supabase-e2e.mjs
       - name: Test provisioning, forwarded-IP login and account deletion Edge Functions locally
         shell: bash
         run: |
