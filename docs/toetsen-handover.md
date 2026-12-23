@@ -478,3 +478,12 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De projecteigenaar moet in GitHub Environment `production` het secret `SUPABASE_PRODUCTION_DB_URL` toevoegen (PostgreSQL connection URI uit Supabase; nooit in repository of chat plakken).
 - Daarna: open Actions → **Supabase production migrations** → Run workflow; selecteer branch `feature/practice-set-progress-reporting`, modus `preview`, voer projectref `xhlkjruauimxrjyvqiac` in. Controleer dat uitsluitend de drie bedoelde migraties worden genoemd. Alleen daarna een aparte run met `mode=apply` starten.
 - De workflow is nog niet uitgevoerd. Productie is nog niet gemigreerd; PR #154 blijft bewust open.
+
+
+### Extra beveiliging productiedatabase-URI — 23 december 2026
+- De deploymentworkflow controleert nu vóór CLI-installatie en vóór de dry-run dat de connection URI werkelijk bij de bevestigde projectref hoort.
+- Toegestaan zijn de directe Supabase-databasehost `db.xhlkjruauimxrjyvqiac.supabase.co` met gebruiker `postgres`, of een Supavisor-host onder `.pooler.supabase.com` met gebruiker `postgres.xhlkjruauimxrjyvqiac`. Verkeerde projectref, afwijkende host/gebruiker of niet-PostgreSQL-schema laat de job stoppen; de connection string wordt niet gelogd.
+- De URI-controle is lokaal getest met geldige directe verbinding, geldige poolerverbinding en een bewust verkeerde projecthost; de verkeerde host wordt afgewezen.
+- De dry-run-parser is afgestemd op de Supabase CLI-uitvoer: de CLI toont de bestandsnamen van de pending migraties. De exacte drie-bestandencontrole blijft daardoor actief.
+- Deze extra controle staat in de featurebranch-workflow die voor de dispatch moet worden geselecteerd. De identieke triggerworkflow op `main` maakt de handmatige actie zichtbaar.
+- PR #154 actuele feature-head na deze beveiligingsverbetering: `d91f04464070468b7d336e2b48725a028465818c` (de handover wordt nog bijgewerkt; daarna volgen nieuwe CI-runs).
