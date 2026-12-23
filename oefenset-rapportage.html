@@ -141,6 +141,23 @@ function renderReport(data){
     else if(attempt.ai_used){const tag=document.createElement("span");tag.className="report-tag";tag.textContent="AI na eerste poging";tags.append(tag);}
     card.append(heading,answer,metaRow,tags);inner.append(card);
    }
+   const aiUses=Array.isArray(participant.ai_uses)?participant.ai_uses:[];
+   if(aiUses.length){
+    const aiHeading=document.createElement("h3");aiHeading.className="report-attempt";aiHeading.textContent="AI-gebruik per vraag";inner.append(aiHeading);
+    for(const usage of aiUses){
+     const card=document.createElement("article");card.className="report-attempt";
+     const heading=document.createElement("h3");heading.textContent=questionLabel(usage.question_id);
+     const meta=document.createElement("p");meta.className="report-muted";
+     meta.textContent=time(usage.first_used_at)+" · "+Number(usage.successful_response_count||0)+" succesvolle AI-reacties";
+     const tags=document.createElement("div");tags.className="report-tags";
+     const tag=document.createElement("span");
+     tag.className="report-tag warning";
+     tag.textContent=usage.has_first_attempt
+      ?(usage.used_before_first_attempt?"AI vóór eerste poging":"AI na eerste poging")
+      :"AI gebruikt; nog geen beoordeelde eerste poging";
+     tags.append(tag);card.append(heading,meta,tags);inner.append(card);
+    }
+   }
    section.append(inner);details.append(section);
   }
  }
