@@ -165,10 +165,26 @@ class RubriceringTests(unittest.TestCase):
             self.assertTrue(payload["rubricering_guidance"]["contextAreas"])
             self.assertTrue(payload["rubricering_guidance"]["masteryLevels"])
             self.assertIn("classificationRules", payload["rubricering_guidance"])
+            specification_index = payload["rubricering_guidance"]["specificationIndex"]
+            self.assertTrue(specification_index["mop"])
+            self.assertTrue(specification_index["domain_a"])
+            self.assertIn("M2.1", specification_index["mop"])
+            self.assertIn("A6", specification_index["domain_a"])
+            self.assertNotIn("A10", specification_index["domain_a"])
+            self.assertEqual(
+                [row["number"] for row in specification_index["domain_a"]["A6"]["specifications"]],
+                [1, 4, 9],
+            )
+            if level == "vwo":
+                self.assertTrue(specification_index["domain_a"]["A15"]["manual_review_required"])
+                self.assertTrue(specification_index["domain_a"]["A16"]["manual_review_required"])
             specification_text = payload["rubricering_guidance"]["specificationText"]["content"]
             self.assertGreater(len(specification_text), 15000 if level == "havo" else 20000)
             self.assertIn("Subdomein A1.", specification_text)
             self.assertNotIn("Subdomein A10.", specification_text)
+            mop_text = payload["rubricering_guidance"]["specificationText"]["mop_content"]
+            self.assertIn("M2.1", mop_text)
+            self.assertNotIn("Subdomein A6.", mop_text)
             if level == "havo":
                 self.assertIn("M2.1", specification_text)
             else:
@@ -224,7 +240,7 @@ class RubriceringTests(unittest.TestCase):
             }],
             "ai_provider": "http://127.0.0.1:11434",
             "ai_model": "qwen3:8b",
-            "ai_revision": "rubricering-ai-v4-current-ce-2028",
+            "ai_revision": "rubricering-ai-v6-verified-specification-index",
             "reviewed_count": 1,
             "reviewed_all_questions": True,
             "reviewed": True,
