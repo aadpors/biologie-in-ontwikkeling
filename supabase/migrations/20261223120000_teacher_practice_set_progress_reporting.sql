@@ -30,25 +30,92 @@ create or replace function public.update_teacher_practice_set(
  p_practice_set_id uuid,p_title text,p_instructions text,p_settings jsonb,p_items jsonb
 )
 returns jsonb language plpgsql security definer set search_path='' as $fn$
-declare v_owner uuid:=auth.uid();v_item jsonb;v_pos integer:=0;v_count integer:=0;v_status text;
+declare
+ v_owner uuid:=auth.uid();
+ v_item jsonb;
+ v_pos integer:=0;
+ v_count integer:=0;
+ v_status text;
+ v_has_participants boolean:=false;
+ v_existing_ids jsonb;
+ v_requested_ids jsonb;
 begin
- if v_owner is null or not public.is_bioscope_teacher() then raise exception 'Een bevoegd BioScope-docentenaccount is vereist'; end if;
- if coalesce(char_length(trim(p_title)),0) not between 1 and 180 then raise exception 'Geef de oefenset een naam'; end if;
- if jsonb_typeof(p_items) is distinct from 'array' then raise exception 'Een oefenset bevat minimaal 1 en maximaal 100 vragen'; end if;
- if jsonb_array_length(p_items) not between 1 and 100 then raise exception 'Een oefenset bevat minimaal 1 en maximaal 100 vragen'; end if;
+ if v_owner is null or not public.is_bioscope_teacher() then
+  raise exception 'Een bevoegd BioScope-docentenaccount is vereist';
+ end if;
+ if coalesce(char_length(trim(p_title)),0) not between 1 and 180 then
+  raise exception 'Geef de oefenset een naam';
+ end if;
+ if jsonb_typeof(p_items) is distinct from 'array' then
+  raise exception 'Een oefenset bevat minimaal 1 en maximaal 100 vragen';
+ end if;
+ if jsonb_array_length(p_items) not between 1 and 100 then
+  raise exception 'Een oefenset bevat minimaal 1 en maximaal 100 vragen';
+ end if;
+ if exists (
+  select 1
+  from jsonb_array_elements(p_items) as submitted(item)
+  where coalesce(submitted.item->>'question_id','')=''
+ ) then
+  raise exception 'Vraag zonder ID';
+ end if;
+
+ select exists (
+  select 1 from bioscope_private.teacher_practice_set_participants p
+  where p.practice_set_id=p_practice_set_id
+ ) into v_has_participants;
+
+ -- Once a learner has started, keep the exact ordered question list immutable.
+ -- This preserves progress and first attempts when teachers edit title/instructions.
+ if v_has_participants then
+  select coalesce(jsonb_agg(i.question_id order by i.position),'[]'::jsonb)
+   into v_existing_ids
+  from public.teacher_practice_set_items i
+  where i.practice_set_id=p_practice_set_id;
+
+  select coalesce(jsonb_agg(submitted.item->>'question_id' order by submitted.ordinality),'[]'::jsonb)
+   into v_requested_ids
+  from jsonb_array_elements(p_items) with ordinality as submitted(item,ordinality);
+
+  if v_existing_ids is distinct from v_requested_ids then
+   raise exception 'Leerlingen zijn al gestart. De vraagselectie en volgorde kunnen niet meer worden aangepast; titel en instructie wel.';
+  end if;
+ end if;
+
  update public.teacher_practice_sets
- set title=trim(p_title),instructions=coalesce(p_instructions,''),settings=coalesce(p_settings,'{}'::jsonb),updated_at=now()
- where id=p_practice_set_id and owner_id=v_owner and status in ('draft','published')
+ set title=trim(p_title),
+     instructions=coalesce(p_instructions,''),
+     settings=coalesce(p_settings,'{}'::jsonb),
+     updated_at=now()
+ where id=p_practice_set_id
+   and owner_id=v_owner
+   and status in ('draft','published')
  returning status into v_status;
- if not found then raise exception 'Oefenset niet gevonden of niet meer bewerkbaar'; end if;
- delete from public.teacher_practice_set_items where practice_set_id=p_practice_set_id;
- for v_item in select value from jsonb_array_elements(p_items) loop
-  v_pos:=v_pos+1;
-  if coalesce(v_item->>'question_id','')='' then raise exception 'Vraag zonder ID'; end if;
-  insert into public.teacher_practice_set_items(practice_set_id,position,question_id,question_snapshot,feedback)
-  values(p_practice_set_id,v_pos,v_item->>'question_id',case when v_item ? 'question' then v_item->'question' else null end,coalesce(v_item->'feedback','{}'::jsonb));
-  v_count:=v_count+1;
- end loop;
+ if not found then
+  raise exception 'Oefenset niet gevonden of niet meer bewerkbaar';
+ end if;
+
+ -- Preserve item rows (and their reporting references) once students have started.
+ if not v_has_participants then
+  delete from public.teacher_practice_set_items where practice_set_id=p_practice_set_id;
+  for v_item in select value from jsonb_array_elements(p_items) loop
+   v_pos:=v_pos+1;
+   insert into public.teacher_practice_set_items(
+    practice_set_id,position,question_id,question_snapshot,feedback
+   )
+   values(
+    p_practice_set_id,v_pos,v_item->>'question_id',
+    case when v_item ? 'question' then v_item->'question' else null end,
+    coalesce(v_item->'feedback','{}'::jsonb)
+   );
+   v_count:=v_count+1;
+  end loop;
+ else
+  select count(*) into v_count
+  from public.teacher_practice_set_items i
+  where i.practice_set_id=p_practice_set_id;
+ end if;
+
  return jsonb_build_object('id',p_practice_set_id,'status',v_status,'question_count',v_count);
 end; $fn$;
 
