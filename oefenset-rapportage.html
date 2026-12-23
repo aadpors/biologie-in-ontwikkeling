@@ -65,7 +65,7 @@ body.report-page{font-family:'DM Sans',Arial,sans-serif}
     <div class="report-stat"><strong id="report-ai-usage">0</strong><span>Leerlingen met geregistreerd AI-gebruik</span></div>
    </div>
   </section>
-  <section class="report-panel"><h2>Overzicht per leerling</h2><p class="report-muted">Leerlingen worden weergegeven met hun zelf aangemaakte leerlingcode. Er worden geen namen of e-mailadressen getoond.</p><div class="report-table-wrap"><table class="report-table"><thead><tr><th>Leerlingcode</th><th>Voortgang</th><th>Eerste pogingen</th><th>Punten</th><th>AI-gebruik</th><th>Laatst actief</th></tr></thead><tbody id="report-participant-rows"></tbody></table></div><p class="report-muted" style="margin-top:10px">Voortgang is het aantal vragen waarop een antwoord is opgeslagen. Eerste pogingen en punten zijn alleen afkomstig uit de eerste beoordeelde poging per vraag.</p></section>
+  <section class="report-panel"><h2>Overzicht per leerling</h2><p class="report-muted">Leerlingen worden weergegeven met hun zelf aangemaakte leerlingcode. Er worden geen namen of e-mailadressen getoond.</p><div class="report-table-wrap"><table class="report-table"><thead><tr><th>Leerlingcode</th><th>Voortgang</th><th>Eerste pogingen</th><th>Punten totaal</th><th>Zelfstandig</th><th>AI-gebruik</th><th>Laatst actief</th></tr></thead><tbody id="report-participant-rows"></tbody></table></div><p class="report-muted" style="margin-top:10px">Voortgang is het aantal vragen waarop een antwoord is opgeslagen. Punten komen uit de eerste beoordeelde poging per vraag. Zelfstandige punten sluiten vragen uit waarbij AI-hulp vóór de eerste beoordeelde poging is gebruikt.</p></section>
   <section class="report-panel"><h2>Eerste pogingen per leerling</h2><p class="report-muted">De oorspronkelijke antwoorden en scores worden bewaard. Latere wijzigingen overschrijven deze eerste poging niet.</p><div id="report-learner-details"></div></section>
  </section>
  <section id="report-error" class="report-panel" hidden><h2>Rapportage niet beschikbaar</h2><p id="report-error-message" class="report-muted"></p></section>
@@ -111,6 +111,7 @@ function renderReport(data){
    Number(participant.answered_count||0)+" / "+Number(set.question_count||0),
    Number(participant.scored_count||0),
    Number(participant.earned_points||0)+" / "+Number(participant.possible_points||0),
+   Number(participant.independent_earned_points||0)+" / "+Number(participant.independent_possible_points||0),
    Number(participant.ai_used_question_count||0)+" vragen · "+Number(participant.ai_response_count||0)+" keer",
    time(participant.last_active_at)
   ];
@@ -125,7 +126,7 @@ function renderReport(data){
    const section=document.createElement("details");section.className="report-learner";
    const summary=document.createElement("summary");
    const code=document.createElement("span");code.className="report-code";code.textContent=participant.learner_code||"Onbekende code";
-   const meta=document.createElement("span");meta.className="report-learner-meta";meta.textContent=Number(participant.scored_count||0)+" eerste pogingen · "+Number(participant.earned_points||0)+" / "+Number(participant.possible_points||0)+" punten";
+   const meta=document.createElement("span");meta.className="report-learner-meta";meta.textContent=Number(participant.scored_count||0)+" eerste pogingen · "+Number(participant.earned_points||0)+" / "+Number(participant.possible_points||0)+" punten totaal · zelfstandig "+Number(participant.independent_earned_points||0)+" / "+Number(participant.independent_possible_points||0);
    summary.append(code,meta);section.append(summary);
    const inner=document.createElement("div");inner.className="report-learner-content";
    const attempts=Array.isArray(participant.first_attempts)?participant.first_attempts:[];
@@ -136,9 +137,11 @@ function renderReport(data){
     const answer=document.createElement("p");answer.className="report-answer";answer.textContent=answerText(attempt.answer);
     const metaRow=document.createElement("p");metaRow.className="report-muted";metaRow.textContent=Number(attempt.earned_points||0)+" / "+Number(attempt.max_points||0)+" punten · "+time(attempt.attempted_at);
     const tags=document.createElement("div");tags.className="report-tags";
-    if(attempt.ai_used){const tag=document.createElement("span");tag.className="report-tag warning";tag.textContent="AI-hulp gebruikt";tags.append(tag);}
-    if(attempt.ai_used_before_attempt){const tag=document.createElement("span");tag.className="report-tag warning";tag.textContent="AI vóór eerste poging";tags.append(tag);}
-    else if(attempt.ai_used){const tag=document.createElement("span");tag.className="report-tag";tag.textContent="AI na eerste poging";tags.append(tag);}
+    if(attempt.ai_used_before_attempt){const tag=document.createElement("span");tag.className="report-tag warning";tag.textContent="AI vóór eerste poging · niet meegeteld als zelfstandig";tags.append(tag);}
+    else{
+     const independent=document.createElement("span");independent.className="report-tag";independent.textContent="Telt mee als zelfstandige prestatie";tags.append(independent);
+     if(attempt.ai_used){const tag=document.createElement("span");tag.className="report-tag";tag.textContent="AI na eerste poging";tags.append(tag);}
+    }
     card.append(heading,answer,metaRow,tags);inner.append(card);
    }
    const aiUses=Array.isArray(participant.ai_uses)?participant.ai_uses:[];
