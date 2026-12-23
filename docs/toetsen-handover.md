@@ -529,3 +529,13 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - PR #154 blijft open en ongemerged totdat de nieuwe CI op de herstelde migraties groen is, daarna de handmatige productie-preview exact drie migraties toont, en de afzonderlijke apply-/databehoudcontrole is geslaagd.
 - Productie blijft ongewijzigd: 1 bestaande set, 78 items, 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL. De migratiehistorie bevat nog niet de drie nieuwe oefensetversies.
 - Deze migratieherstelactie is alleen op de featurebranch uitgevoerd. Er is geen wijziging naar `main` gemerged en geen productiemigratie gestart.
+
+
+### Herstelde migratiereeks: schone lokale integratie geslaagd — 23 december 2026
+- Op branch-head `47525e5608eb2bb174192ff351ca64526c824750` zijn de volledige herstelde migratiereeks en nieuwe oefensetmigraties opnieuw getest.
+- Supabase Auth/PostgREST-integratie run `51371730557` (run 230): **success**. De workflow heeft Supabase CLI 3.4.0 geïnstalleerd, `supabase config validate` geslaagd, de geïsoleerde lokale Supabase-stack volledig gestart en de echte GoTrue/PostgREST-integratieproef afgerond. Daarmee zijn de historische migraties vanaf een schone lokale omgeving toegepast en vervolgens de nieuwe rapportage-/voortgangs- en RPC-paden getest.
+- PostgreSQL-integratie run `51371730563` (run 155): **success**. De PostgreSQL-migratie- en permissietest is volledig geslaagd.
+- De websitevalidatie is nog niet volledig afgerond. In run `51371503974` (branch-head `951a62ed728510af498d6fd509adcb34a813bd43`, dezelfde applicatie-/migratiebestanden en alleen een latere handover-commit verschilt) zijn de voorafgaande examenomgeving-stappen geslaagd: checked-in dataset, Examenverwerker-bronsynchronisatie, split-snapshotcontrole, dual-programme-rubricering, datasetbouw, antwoordmodeluitsneden en het serveren van de PR-site. De Chromium-proef op de volledig opnieuw opgebouwde examenmodule draait nog. Andere jobgroepen zijn door de opeenvolgende PR-commits deels geannuleerd en worden op de actuele head opnieuw ingepland.
+- De actuele PR-head is `47525e5608eb2bb174192ff351ca64526c824750`; PR #154 is open en mergeable.
+- Productie-Supabase is ongewijzigd: 15 historische migraties aanwezig; de drie featuremigraties ontbreken nog; 1 bestaande set, 78 items en 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL.
+- Productiepreview/apply is nog niet gestart; Environment-secret `SUPABASE_PRODUCTION_DB_URL` moet eerst door de projecteigenaar worden ingesteld en de handmatige workflow moet daarna met `mode=preview` worden gestart. Geen productie- of Pages-uitrol, geen AI-activatie en geen Worker-deployment.
