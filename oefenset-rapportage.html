@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rapportage oefenset · BioScope</title>
+<link rel="stylesheet" href="./assets/css/bioscope-shell.css">
+<style>
+body.report-page{font-family:'DM Sans',Arial,sans-serif}
+.report-main{max-width:1180px;margin:0 auto;padding:24px 20px 70px}
+.report-panel{background:#fff;border:1px solid var(--bs-line);border-radius:13px;padding:20px;margin-bottom:16px}
+.report-panel h2{margin:0 0 7px;color:var(--bs-forest);font:750 19px Manrope,sans-serif}
+.report-muted{margin:0;color:var(--bs-muted);font-size:12px;line-height:1.55}
+.report-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.report-header a,.report-actions button,.report-login button{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:8px 13px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:none;cursor:pointer}
+.report-header a:hover,.report-actions button:hover,.report-login button:hover{background:var(--bs-soft)}
+.report-login{max-width:440px;margin:0 auto}
+.report-login label{display:block;margin:12px 0 5px;color:var(--bs-muted);font-size:12px;font-weight:700}
+.report-login input{width:100%;min-height:42px;padding:9px 10px;border:1px solid var(--bs-line);border-radius:8px;font:inherit}
+.report-login button{margin-top:12px;background:var(--bs-forest);color:#fff;border:0}
+.report-status{margin:10px 0 0;color:var(--bs-muted);font-size:12px}
+.report-status.error{color:#913b42}
+.report-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.report-stat{padding:14px;border:1px solid var(--bs-line);border-radius:10px;background:#fbfcfa}
+.report-stat strong{display:block;color:var(--bs-forest);font:800 26px/1.1 Manrope,sans-serif}
+.report-stat span{display:block;margin-top:5px;color:var(--bs-muted);font-size:11px}
+.report-table-wrap{overflow-x:auto}
+.report-table{width:100%;border-collapse:collapse;font-size:12px}
+.report-table th,.report-table td{padding:10px 9px;border-bottom:1px solid var(--bs-line);text-align:left;vertical-align:top;white-space:nowrap}
+.report-table th{color:var(--bs-forest);background:#f7f9f5;font-weight:750}
+.report-table td:last-child,.report-table th:last-child{text-align:right}
+.report-learner{border:1px solid var(--bs-line);border-radius:10px;margin:12px 0;overflow:hidden}
+.report-learner summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 15px;background:#fbfcfa;cursor:pointer;list-style:none}
+.report-learner summary::-webkit-details-marker{display:none}
+.report-code{font-weight:800;color:var(--bs-forest);letter-spacing:.08em}
+.report-learner-meta{color:var(--bs-muted);font-size:11px}
+.report-learner-content{padding:14px}
+.report-attempt{padding:12px 0;border-top:1px solid var(--bs-line)}
+.report-attempt:first-child{border-top:0}
+.report-attempt h3{margin:0 0 5px;color:var(--bs-forest);font:750 13px Manrope,sans-serif}
+.report-answer{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;color:var(--bs-ink);font-size:12px;line-height:1.55}
+.report-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.report-tag{padding:3px 7px;border-radius:20px;background:#eef3ec;color:#4b6c4a;font-size:10px;font-weight:700}
+.report-tag.warning{background:#fff3e4;color:#865b26}
+.report-empty{padding:18px;border:1px dashed var(--bs-line);border-radius:9px;color:var(--bs-muted);font-size:13px}
+@media(max-width:680px){.report-main{padding:16px 14px 50px}.report-panel{padding:15px}.report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.report-table th,.report-table td{padding:8px 7px}.report-learner summary{gap:7px}}
+</style>
+</head>
+<body class="exam-page report-page">
+<header class="bs-topbar"><div class="bs-topbar-inner">
+ <a class="bs-brand" href="./index.html" aria-label="BioScope startpagina"><span class="bs-brandmark">BS</span><span class="bs-brandname">BioScope<small>Kijk verder dan het boek.</small></span></a>
+ <nav class="bs-nav" aria-label="Hoofdnavigatie"><a href="./toetsen.html?docent=1">Mijn oefensets</a><a href="./examenoefenen.html">Leerlingomgeving</a></nav>
+</div></header>
+<section class="bs-page-hero"><div class="bs-page-hero-inner"><div class="bs-kicker">Docentomgeving · Oefensetrapportage</div><h1>Voortgang en prestaties</h1><p>Bekijk de deelname, eerste beoordeelde pogingen en het geregistreerde AI-gebruik bij een gedeelde oefenset.</p></div></section>
+<main class="report-main">
+ <section id="report-login" class="report-panel report-login" hidden><h2>Docentlogin</h2><p class="report-muted">Log in met het bestaande BioScope-docentenaccount. Er is geen openbare registratie.</p><form id="report-login-form"><label for="report-email">E-mailadres</label><input id="report-email" type="email" autocomplete="email" required><button type="submit">Verstuur aanmeldlink</button></form><p id="report-login-status" class="report-status" role="status" aria-live="polite"></p></section>
+ <section id="report-denied" class="report-panel" hidden><h2>Geen toegang</h2><p class="report-muted">Deze rapportage is alleen beschikbaar voor de docent die de oefenset heeft aangemaakt.</p></section>
+ <section id="report-content" hidden>
+  <section class="report-panel">
+   <div class="report-header"><div><div class="bs-kicker">Rapportage van gedeelde oefenset</div><h2 id="report-set-title">Oefenset</h2><p id="report-set-instructions" class="report-muted"></p><p id="report-meta" class="report-muted"></p></div><a id="report-back" href="./toetsen.html?docent=1">Terug naar Mijn oefensets</a></div>
+   <div class="report-stats">
+    <div class="report-stat"><strong id="report-participants">0</strong><span>Deelnemende leerlingen</span></div>
+    <div class="report-stat"><strong id="report-answered">0</strong><span>Ingevulde vraagregistraties</span></div>
+    <div class="report-stat"><strong id="report-first-attempts">0</strong><span>Eerste beoordeelde pogingen</span></div>
+    <div class="report-stat"><strong id="report-ai-usage">0</strong><span>Leerlingen met geregistreerd AI-gebruik</span></div>
+   </div>
+  </section>
+  <section class="report-panel"><h2>Overzicht per leerling</h2><p class="report-muted">Leerlingen worden weergegeven met hun zelf aangemaakte leerlingcode. Er worden geen namen of e-mailadressen getoond.</p><div class="report-table-wrap"><table class="report-table"><thead><tr><th>Leerlingcode</th><th>Voortgang</th><th>Eerste pogingen</th><th>Punten</th><th>AI-gebruik</th><th>Laatst actief</th></tr></thead><tbody id="report-participant-rows"></tbody></table></div><p class="report-muted" style="margin-top:10px">Voortgang is het aantal vragen waarop een antwoord is opgeslagen. Eerste pogingen en punten zijn alleen afkomstig uit de eerste beoordeelde poging per vraag.</p></section>
+  <section class="report-panel"><h2>Eerste pogingen per leerling</h2><p class="report-muted">De oorspronkelijke antwoorden en scores worden bewaard. Latere wijzigingen overschrijven deze eerste poging niet.</p><div id="report-learner-details"></div></section>
+ </section>
+ <section id="report-error" class="report-panel" hidden><h2>Rapportage niet beschikbaar</h2><p id="report-error-message" class="report-muted"></p></section>
+</main>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Docentrapportage · Formatief oefenen</span><span>Leerlingcodes zijn pseudoniem; deel geen rapportages buiten de bevoegde docentomgeving.</span></div></footer>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+"use strict";
+const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const setId=(new URLSearchParams(location.search).get("id")||"").trim();
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const time=value=>{if(!value)return"—";const date=new Date(value);return Number.isNaN(date.getTime())?"—":date.toLocaleString("nl-NL",{dateStyle:"short",timeStyle:"short"});};
+const answerText=value=>{
+ if(value===null||value===undefined)return"Geen antwoord opgeslagen";
+ if(typeof value==="string")return value;
+ if(Array.isArray(value))return value.map(item=>String(item??"")).join(" · ");
+ if(typeof value==="object"){
+  if(value.choice)return"Gekozen antwoord: "+value.choice;
+  if(Array.isArray(value.response))return value.response.map((item,index)=>(index+1)+". "+String(item??"")).join("\n");
+  if(typeof value.response==="string")return value.response;
+  if(Object.keys(value).length===0)return"Geen antwoord opgeslagen";
+ }
+ return JSON.stringify(value);
+};
+function showError(message){$("report-error").hidden=false;$("report-error-message").textContent=message||"Er ging iets mis bij het ophalen van de rapportage.";}
+function renderReport(data){
+ const set=data.set||{},participants=Array.isArray(data.participants)?data.participants:[];
+ $("report-set-title").textContent=set.title||"Oefenset";
+ $("report-set-instructions").textContent=set.instructions||"";
+ $("report-meta").textContent=Number(set.question_count||0)+" vragen · "+participants.length+" deelnemende leerlingen";
+ $("report-participants").textContent=participants.length;
+ $("report-answered").textContent=participants.reduce((sum,item)=>sum+Number(item.answered_count||0),0);
+ $("report-first-attempts").textContent=participants.reduce((sum,item)=>sum+Number(item.scored_count||0),0);
+ $("report-ai-usage").textContent=participants.filter(item=>Number(item.ai_used_question_count||0)>0).length;
+ const rows=$("report-participant-rows");rows.replaceChildren();
+ for(const participant of participants){
+  const tr=document.createElement("tr");
+  const values=[
+   participant.learner_code||"Onbekende code",
+   Number(participant.answered_count||0)+" / "+Number(set.question_count||0),
+   Number(participant.scored_count||0),
+   Number(participant.earned_points||0)+" / "+Number(participant.possible_points||0),
+   Number(participant.ai_used_question_count||0)+" vragen · "+Number(participant.ai_response_count||0)+" keer",
+   time(participant.last_active_at)
+  ];
+  values.forEach((value,index)=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td);});
+  rows.append(tr);
+ }
+ const details=$("report-learner-details");details.replaceChildren();
+ if(!participants.length){
+  const empty=document.createElement("div");empty.className="report-empty";empty.textContent="Er zijn nog geen leerlingen gestart met deze oefenset.";details.append(empty);
+ }else{
+  for(const participant of participants){
+   const section=document.createElement("details");section.className="report-learner";
+   const summary=document.createElement("summary");
+   const code=document.createElement("span");code.className="report-code";code.textContent=participant.learner_code||"Onbekende code";
+   const meta=document.createElement("span");meta.className="report-learner-meta";meta.textContent=Number(participant.scored_count||0)+" eerste pogingen · "+Number(participant.earned_points||0)+" / "+Number(participant.possible_points||0)+" punten";
+   summary.append(code,meta);section.append(summary);
+   const inner=document.createElement("div");inner.className="report-learner-content";
+   const attempts=Array.isArray(participant.first_attempts)?participant.first_attempts:[];
+   if(!attempts.length){const empty=document.createElement("p");empty.className="report-muted";empty.textContent="Er zijn nog geen eerste beoordeelde pogingen opgeslagen.";inner.append(empty);}
+   for(const attempt of attempts){
+    const card=document.createElement("article");card.className="report-attempt";
+    const heading=document.createElement("h3");heading.textContent=attempt.question_id||"Vraag zonder ID";
+    const answer=document.createElement("p");answer.className="report-answer";answer.textContent=answerText(attempt.answer);
+    const metaRow=document.createElement("p");metaRow.className="report-muted";metaRow.textContent=Number(attempt.earned_points||0)+" / "+Number(attempt.max_points||0)+" punten · "+time(attempt.attempted_at);
+    const tags=document.createElement("div");tags.className="report-tags";
+    if(attempt.ai_used){const tag=document.createElement("span");tag.className="report-tag warning";tag.textContent="AI-hulp gebruikt";tags.append(tag);}
+    if(attempt.ai_used_before_attempt){const tag=document.createElement("span");tag.className="report-tag warning";tag.textContent="AI vóór eerste poging";tags.append(tag);}
+    else if(attempt.ai_used){const tag=document.createElement("span");tag.className="report-tag";tag.textContent="AI na eerste poging";tags.append(tag);}
+    card.append(heading,answer,metaRow,tags);inner.append(card);
+   }
+   section.append(inner);details.append(section);
+  }
+ }
+ $("report-content").hidden=false;
+}
+async function loadReport(user){
+ if(!["admin","teacher"].includes(user?.app_metadata?.role)){$("report-denied").hidden=false;return;}
+ const result=await supabase.rpc("get_teacher_practice_set_report",{p_practice_set_id:setId});
+ if(result.error||!result.data){showError("Je hebt geen toegang tot deze rapportage of de gedeelde oefenset bestaat niet meer.");return;}
+ renderReport(result.data);
+}
+async function init(){
+ if(!uuidPattern.test(setId)){showError("De rapportagelink bevat geen geldige oefenset-ID.");return;}
+ const session=await supabase.auth.getSession();
+ if(session.error){showError("De docentaanmelding kon niet worden gecontroleerd.");return;}
+ if(!session.data.session){
+  $("report-login").hidden=false;
+  $("report-login-form").addEventListener("submit",async event=>{
+   event.preventDefault();const button=$("report-login-form").querySelector("button");button.disabled=true;
+   const result=await supabase.auth.signInWithOtp({email:$("report-email").value.trim(),options:{emailRedirectTo:location.href,shouldCreateUser:false}});
+   $("report-login-status").textContent=result.error?result.error.message:"Aanmeldlink verstuurd. Open de link in deze browser om de rapportage te bekijken.";
+   button.disabled=false;
+  });
+  return;
+ }
+ const current=await supabase.auth.getUser();
+ if(current.error||!current.data.user){$("report-login").hidden=false;return;}
+ await loadReport(current.data.user);
+}
+init().catch(error=>showError(error.message||String(error)));
+</script>
+</body>
+</html>
