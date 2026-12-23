@@ -159,7 +159,6 @@ function renderSets(){
   const count=document.createElement("span");count.className="practice-set-count";count.textContent=(s.teacher_practice_set_items||[]).length+" vragen";
   const actions=document.createElement("div");actions.className="practice-set-actions";
   const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent=s.status==="published"?"Oefenset bewerken":"Concept bewerken";edit.onclick=()=>editSet(s);actions.append(edit);
-  const report=document.createElement("a");report.className="btn secondary";report.href="./rapportage-oefenset.html?id="+encodeURIComponent(s.id);report.textContent="Rapportage";report.setAttribute("aria-label","Rapportage van "+s.title);actions.append(report);
   if(s.status==="published"){
    const report=document.createElement("a");report.className="btn secondary";report.href="./oefenset-rapportage.html?id="+encodeURIComponent(s.id);report.textContent="Rapportage";actions.append(report);
    const a=document.createElement("a");a.className="btn secondary";a.href="./examenoefenen.html?oefenen="+encodeURIComponent(s.access_code);a.textContent="Open leerlinglink";a.target="_blank";a.rel="noopener";actions.append(a);
