@@ -42,9 +42,29 @@
           "type": "licensed_reference",
           "title": "BiNaS",
           "edition": "7e editie",
-          "table": null,
-          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar een eigen, rechtmatig verkregen exemplaar van de leerling of school. Verzin geen tabelnummer."
+          "table": "84C1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84A1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 84C1, om de linker- en rechterboezem in het hart te herkennen. Volg vanaf beide boezems de verbinding naar de bijbehorende kamer en let op de labels; baseer links en rechts niet alleen op de plaats op de afbeelding."
+        },
+        {
+          "stage": 2,
+          "text": "Volg daarna in tabel 84A1 de bloedstroom vanaf beide harthelften. Vergelijk welke route via de aorta naar het lichaam en het hoofd gaat en welke route eerst via de longslagader naar de longen loopt. Koppel die route aan de vraag waar een stolsel de hersenen kan bereiken."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord A: alleen een stolsel in de linkerboezem kan via de linkerkamer en aorta in de grote bloedsomloop en richting de hersenen komen. Een stolsel uit de rechterboezem gaat eerst via de rechterkamer naar de longen. Gebruik de labels in 84C1 om verwarring over de kijkrichting van het hart te voorkomen."
       ]
     },
     "vwo-2021-t1-q03": {
@@ -65,7 +85,29 @@
             ]
           }
         }
-      }
+      },
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84D2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Prikkelgeleiding van het hart' (84D2) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 84D2, het schema 'Prikkelgeleiding van het hart'. Volg de impuls vanaf de sinusknoop via de AV-knoop en verder door het geleidingssysteem. Let op de stap waarbij de impuls wordt vertraagd."
+        },
+        {
+          "stage": 2,
+          "text": "Leg het schema naast de context: het bindweefseltussenschot geleidt elektrische impulsen slecht, terwijl de AV-knoop de gerichte verbinding naar het kamerspierweefsel vormt. Bedenk wat dit betekent voor het doorgeven van snelle impulsen tijdens boezemfibrilleren."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift verlangt dat het antwoord zowel de isolerende werking van het niet-geleidende bindweefseltussenschot als de impulsgeleiding via de AV-knoop benoemt. Alleen zeggen dat de kamers blijven samentrekken is onvoldoende; de rol van de AV-knoop en het niet doorgeven van alle boezemimpulsen moet blijken."
+      ]
     },
     "vwo-2021-t1-q20": {
       "classification": {
@@ -91,7 +133,29 @@
             ]
           }
         }
-      }
+      },
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Transcriptie en translatie' (71E) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding of tabelinhoud."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 71E, om het verschil tussen transcriptie en translatie scherp te krijgen. Volg in het schema welke stap informatie van DNA naar RNA overschrijft en welke stap met behulp van RNA een eiwit opbouwt."
+        },
+        {
+          "stage": 2,
+          "text": "Ga terug naar figuur 3 in de context en bepaal welke producten het CRISPR-systeem nodig heeft: Cas-eiwitten en spacer-RNA. Koppel de vorming van die producten aan transcriptie of translatie. Kijk ook goed welk DNA het Cas-complex herkent en doorknipt."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft voor de drie genoemde processen achtereenvolgens: wel, wel, niet. Cas-eiwitten zijn eiwitten en moeten via translatie worden gevormd; de CRISPR-locus wordt getranscribeerd tot RNA. De faag-DNA-sequentie wordt door het Cas-complex herkend en doorgeknipt; translatie van faag-RNA is geen noodzakelijke stap in de beschreven afweerreactie."
+      ]
     },
     "vwo-2021-t2-q30": {
       "referenceResources": [
