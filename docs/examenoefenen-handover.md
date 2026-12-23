@@ -589,3 +589,43 @@ De zes records zijn bijgewerkt in \`scripts/exam-programme-rubricering.json\`, i
 
 **Statusgrens:** de centrale publicatie-rubricering is voor deze zes vragen inhoudelijk herbeoordeeld en gemarkeerd als \`reviewed_against_ce_2028_specifications\`. Dit maakt de afzonderlijke Examenverwerker-stap \`steps.rubricering\` niet automatisch compleet. De zes AI-bronbundels blijven eveneens afhankelijk van een aparte menselijke bronreview.
 
+
+## Aanvulling 23 december 2026 — detailherbeoordeling havo 2021 tijdvak 1, vragen 19–28 en herstel contextgrens
+
+De examengroep **“Verdachte chrysanten”** bestaat uit vragen 19–25. De opgavenpagina 14 begint met een nieuw kopje **“Zeeslak maakt pijnstiller”**; vragen 26–28 horen daarom bij een aparte contextgroep. De oorspronkelijke selectie vóór vraag 19 omvatte ten onrechte ook vraag 26, waardoor de publicatiebouwer beide contexten samenvoegde.
+
+De contextgrens is met een publicatie-override per bronfragment-ID hersteld:
+- selectie \`auto-context-before-p11-q19\`: alleen vragen 19–25;
+- selectie \`auto-context-before-p14-q26\`: vragen 26–28;
+- selectie \`fragment-1797340586663-66\`: vervolgfragment binnen “Zeeslak maakt pijnstiller”.
+
+De correctie staat in \`scripts/exam-context-group-overrides.json\`. De override wordt door de datasetbouwer toegepast vóór het koppelen van fragmenten, de inhoud wordt in de fingerprint opgenomen en de validator controleert exact twee groepen met vraaglidmaatschappen [19–25] en [26–28]. De Examenverwerker-bronsnapshot is niet aangepast. De contexttitels worden expliciet per fragment-ID bepaald; de positie-afhankelijke havo-2021-t1-titellijst is verwijderd.
+
+### Vragen 19–25 — Verdachte chrysanten
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Niveau / werkwoord |
+|---|---|---|---|
+| 19 | P4.3 Selectie | P4.3 specificatie 2 | benoemen / beschrijven |
+| 20 | M8.2 Mutatie | M8.2 specificatie 2 | benoemen / beschrijven |
+| 21 | M3.2 Celdifferentiatie | M3.2 specificatie 3 | benoemen / beschrijven |
+| 22 | M7.1 Erfelijke eigenschap | M7.1 specificatie 1 | verklaren / toelichten |
+| 23 | A5 Onderzoeken | A5 specificatie 5 | vaardigheid / n.v.t. |
+| 24 | M8.1 DNA | M8.1 specificatie 1 | benoemen / beschrijven |
+| 25 | M8.1 DNA | M8.1 specificatie 3 | verklaren / toelichten |
+
+Bij vraag 19 is de isolatie nodig om uitsluitend de geselecteerde planten met gewenste eigenschappen te laten kruisen; dit hoort bij kunstmatige selectie/veredeling, niet bij reproductieve isolatie bij soortvorming. Vraag 20 toetst dat radioactieve straling mutageen is. Vraag 21 toetst genexpressie als mechanisme van celdifferentiatie. Vraag 22 betreft de genetische basis van fenotypische raskenmerken; de vraag toetst niet de kansberekening van monohybride kruisingen. Vraag 23 toetst het controleren van variabelen in de onderzoeksopzet: verschillen mogen niet door milieufactoren worden veroorzaakt. Vraag 24 betreft de nucleotidenvolgorde van DNA. Vraag 25 vergelijkt DNA-fingerprintpatronen om de genetische verwantschap van Tokio en Red Sun te beoordelen; A8 is aanvullend vastgelegd omdat de bandpatronen uit de afbeelding moeten worden geïnterpreteerd.
+
+### Vragen 26–28 — Zeeslak maakt pijnstiller
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Niveau / werkwoord |
+|---|---|---|---|
+| 26 | M3.1 Genexpressie | M3.1 specificatie 1 | benoemen / benoemen |
+| 27 | A13 Evolutionair denken | A13 | vaardigheid / n.v.t. |
+| 28 | O2.3 Neurale regulatie | O2.3 specificatie 2 | benoemen / beschrijven |
+
+Vraag 26 gebruikt de relatie tussen RNA en eiwit: 17 aminozuren worden gecodeerd door 17 codons van elk drie nucleotiden; antwoord 51. Vraag 27 gebruikt overeenkomsten in aminozuurvolgorde om de soorten op de evolutionaire stamboom te plaatsen; het correctievoorschrift geeft 1 *Conus stercusmuscarum*, 2 *Conus striatus*, 3 *Conus kinoshitai*. Dit is evolutionair denken; er wordt geen specifieke selectie- of soortvormingsspecificatie geforceerd. Vraag 28 toetst de volgorde van neurale signaalverwerking en de invloed van blokkade van calciumkanalen op neurotransmitterafgifte; correctievoorschrift 2–3–1–4, waarbij stap 1 als eerste wordt beïnvloed.
+
+De tien centrale records zijn opgeslagen met onderbouwing, bronbewijs, exacte specificatiereferentie, beheersingsniveau en handelingswerkwoord. De centrale detailrubricering voor het havo 2021 t1-examen staat daarmee op 28 volledig herbeoordeelde vragen (Q1–28); de overige vragen van dit examen moeten nog worden behandeld.
+
+**Statusgrens:** de centrale rubricering is niet hetzelfde als de afzonderlijke rubriceringsstap van de Examenverwerker en ook niet als menselijke goedkeuring van de AI-bronbundels. De publicatie van de contextcorrectie en de nieuwe rubriceringen wordt pas als afgerond beschouwd nadat de publicatie- en websiteworkflows zijn geslaagd en de gepubliceerde dataset de tweedeling exact laat zien.
+
