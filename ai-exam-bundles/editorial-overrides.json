@@ -2,14 +2,9 @@
   "schemaVersion": 1,
   "questions": {
     "havo-2021-t1-q03": {
-      "referenceResources": [
-        {
-          "type": "licensed_reference",
-          "title": "BiNaS",
-          "edition": "7e editie",
-          "table": null,
-          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar een eigen, rechtmatig verkregen exemplaar van de leerling of school. Verzin geen tabelnummer."
-        }
+      "referenceResources": [],
+      "editorialNotes": [
+        "Voor deze vraag over de huidlaag die een teek moet bereiken is in BiNaS 7 geen directe, bruikbare huiddoorsnede gevonden die epidermis, dermis en de ligging van bloedvaten samen toont. De weefseloverzichten 80B en 80C tonen algemene weefseltypen, maar zijn geen rechtstreekse afbeelding van de menselijke huid. Verwijs daarom niet naar een van die tabellen alsof het antwoord daar rechtstreeks uit af te leiden is; verzin geen tabelnummer."
       ]
     },
     "vwo-2021-t1-q01": {
