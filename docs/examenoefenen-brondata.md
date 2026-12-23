@@ -238,3 +238,10 @@ De contextgroep “Groenten telen op Mars” (vragen 8–12) is inhoudelijk opni
 
 Deze vijf records zijn centrale detailrubriceringen. Ze vormen geen menselijke AI-brongoedkeuring en maken de aparte Examenverwerker-stap niet automatisch compleet.
 
+
+## Detailherbeoordeling CE 2028 — havo 2021 tijdvak 1 vragen 13–18
+
+De contextgroep “Galstenen” (vragen 13–18) is inhoudelijk opnieuw gekoppeld aan syllabus CE 2028 versie 2. De primaire indeling is A8.1 (q13), O1.6.3 (q14), O1.4.1/O1.4.3 (q15), O1.6.1 (q16), O1.5.3 (q17) en O1.4.3 (q18). Bij q14 is daarnaast A8.1 vastgelegd voor het interpreteren van de gelabelde anatomische afbeelding. Per vraag staan de specifieke syllabusrij, het beheersingsniveau, het handelingswerkwoord en bewijs uit vraag/context/CV in \`scripts/exam-programme-rubricering.json\`.
+
+Deze zes records zijn centrale detailrubriceringen; ze vormen geen menselijke AI-brongoedkeuring en maken de aparte Examenverwerker-stap niet automatisch compleet.
+
