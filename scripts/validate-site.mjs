@@ -152,24 +152,69 @@ for (const question of sourceDataset.questions) {
     if (detailedReviewPending) {
       assert.equal(classification.programmes?.detailed_2028_review, 'pending',
         question.id + ': openstaande detailcontrole is niet zichtbaar');
+      if (current?.manual_review_required === true) {
+        assert.ok((current.manual_review_reasons || []).length > 0,
+          question.id + ': handmatige controle vereist maar reden ontbreekt');
+      }
     } else if (current?.status === 'mapped') {
       assert.equal(classification.programmes?.detailed_2028_review, 'complete',
         question.id + ': volledig herbeoordeelde specificatie ontbreekt in de status');
+      assert.notEqual(current.manual_review_required, true,
+        question.id + ': een koppeling met handmatige controle kan niet als afgerond gelden');
       const conceptCode = String(current.concept_code || '').split(' ', 1)[0];
+      const index = programmeTaxonomy.rubriceringGuidance2028.specificationIndexByLevel?.[question.level] || {};
+      const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
+      const containsPhrase = (source, phrase) =>
+        String(source || '').toLocaleLowerCase().includes(String(phrase || '').toLocaleLowerCase());
       if (String(current.endterm_code || '').startsWith('A')) {
-        assert.equal(current.specification_ref, current.endterm_code,
-          question.id + ': domein-A-specificatie verwijst niet naar de A-code');
+        const domainSkill = index.domain_a?.[current.endterm_code];
+        assert.ok(domainSkill, question.id + ': domein-A-code ontbreekt in de CE-index');
+        assert.notEqual(domainSkill.manual_review_required, true,
+          question.id + ': vwo A15/A16 vereist menselijke controle');
         assert.equal(current.mastery_level, 'vaardigheid',
           question.id + ': domein-A-beheersingsniveau is ongeldig');
-        assert.equal(current.mastery_verb, 'n.v.t.',
-          question.id + ': domein-A-vaardigheid mag geen biologisch beheersingswerkwoord krijgen');
+        if ((domainSkill.specifications || []).length) {
+          const match = String(current.specification_ref || '').match(/^A\d+,\s*specificatie\s+(\d+)$/i);
+          assert.ok(match, question.id + ': domein-A-specificatie mist het exacte CE-rijnummer');
+          const row = domainSkill.specifications.find(item => Number(item.number) === Number(match[1]));
+          assert.ok(row, question.id + ': domein-A-specificatierij bestaat niet of is SE-only');
+          assert.ok(containsPhrase(row.candidate_action, current.mastery_verb),
+            question.id + ': domein-A-handelingswerkwoord staat niet in de gekozen CE-rij');
+        } else {
+          assert.equal(current.specification_ref, current.endterm_code,
+            question.id + ': ongespecificeerd domein-A-skilldoel moet naar de A-code verwijzen');
+          assert.equal(current.mastery_verb, 'n.v.t.',
+            question.id + ': ongespecificeerd domein-A-skilldoel mag geen handelingswerkwoord claimen');
+        }
       } else {
-        assert.ok(String(current.specification_ref || '').startsWith(conceptCode + ', specificatie '),
-          question.id + ': exacte M/O/P-specificatierij ontbreekt');
-        const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
-        assert.ok((mastery[current.mastery_level] || []).some(verb =>
-          String(verb).toLowerCase() === String(current.mastery_verb || '').toLowerCase()),
-          question.id + ': beheersingswerkwoord komt niet voor bij het gekozen niveau');
+        const match = String(current.specification_ref || '').match(/^([MOP]\d+\.\d+),\s*specificatie\s+(\d+)$/i);
+        assert.ok(match && match[1] === conceptCode,
+          question.id + ': exacte M/O/P-specificatiecode en -rij ontbreken');
+        const specification = index.mop?.[conceptCode];
+        assert.ok(specification, question.id + ': M/O/P-specificatiecode ontbreekt in de CE-index');
+        const row = specification.specifications?.find(item => Number(item.number) === Number(match[2]));
+        assert.ok(row, question.id + ': specificatierij bestaat niet in de CvTE-syllabus 2028');
+        assert.ok(containsPhrase(row.candidate_action, current.mastery_verb),
+          question.id + ': handelingswerkwoord staat niet in de gekozen CvTE-specificatierij');
+        assert.ok(Object.prototype.hasOwnProperty.call(mastery, current.mastery_level),
+          question.id + ': beheersingsniveau is ongeldig');
+        const canonical = String(current.mastery_verb || '').toLowerCase();
+        const aliases = {
+          'verbanden leggen': 'relaties/verbanden leggen',
+          'relaties leggen': 'relaties/verbanden leggen',
+          'conclusies trekken': 'conclusie trekken',
+          'hypothesen opstellen': 'hypothese opstellen',
+          'keuzes maken': 'keuze maken',
+          'een voorstel doen': 'voorstel doen'
+        };
+        const mappedVerb = aliases[canonical] || canonical;
+        const matchingLevels = Object.entries(mastery)
+          .filter(([, verbs]) => (verbs || []).some(verb => String(verb).toLowerCase() === mappedVerb))
+          .map(([level]) => level);
+        assert.ok(matchingLevels.length > 0,
+          question.id + ': niet-geclassificeerd handelingswerkwoord mag niet als volledig beoordeeld worden gepubliceerd');
+        assert.ok(matchingLevels.includes(current.mastery_level),
+          question.id + ': beheersingsniveau past niet bij het handelingswerkwoord in de CE-rij');
       }
     } else {
       assert.equal(classification.programmes?.detailed_2028_review, 'complete',
