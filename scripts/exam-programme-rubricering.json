@@ -594,7 +594,10 @@
             "mastery_verb": "beschrijven",
             "role": "aanvullende rechtstreekse koppeling",
             "rationale": "Ook O3.1, specificatie 3 wordt rechtstreeks getoetst: de vraag vereist kennis van de verworven, specifieke afweer en de herkenning van antigenen door antistoffen en geheugencellen.",
-            "evidence": "De officiële beoordelingssleutel noemt expliciet de aanwezige geheugencellen/antistoffen en het niet meer herkennen van de veranderde oppervlakte-eiwitten."
+            "evidence": "De officiële beoordelingssleutel noemt expliciet de aanwezige geheugencellen/antistoffen en het niet meer herkennen van de veranderde oppervlakte-eiwitten.",
+            "official_codes": [
+              "B5"
+            ]
           }
         ]
       },
