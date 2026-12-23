@@ -215,7 +215,7 @@ BEGIN
   RAISE EXCEPTION 'Student unexpectedly created a practice set';
 EXCEPTION WHEN raise_exception THEN
   IF SQLERRM = 'Student unexpectedly created a practice set' THEN RAISE; END IF;
-END $;
+END $$;
 RESET ROLE;
 
 \echo 'Different teacher cannot see another teacher\'s set'
