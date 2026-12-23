@@ -294,11 +294,11 @@ begin
  end if;
  return not v_has_first_attempt;
 end; $fn$;
+drop function if exists public.record_bioscope_ai_assistance(uuid,text);
 drop function if exists bioscope_private.record_bioscope_ai_assistance(uuid,text);
 revoke all on function bioscope_private.record_bioscope_ai_assistance(uuid,text,uuid) from public,anon,authenticated,service_role;
 grant usage on schema bioscope_private to service_role;
 grant execute on function bioscope_private.record_bioscope_ai_assistance(uuid,text,uuid) to service_role;
-drop function if exists public.record_bioscope_ai_assistance(uuid,text);
 create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text,p_practice_set_id uuid default null)
 returns boolean language sql volatile security invoker set search_path='' as $fn$
  select bioscope_private.record_bioscope_ai_assistance($1,$2,$3);
