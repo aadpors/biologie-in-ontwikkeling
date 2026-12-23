@@ -18,10 +18,17 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
 
 - De volledige BiNaS 7-PDF is uitsluitend beschikbaar in de privébibliotheek van ChatGPT; het bestand is niet naar GitHub gekopieerd en niet naar Cloudflare geüpload.
 - De inhoudsopgave is geïnventariseerd. De belangrijkste biologiehoofdstukken lopen globaal van tabel 67 tot en met 95: aminozuren/eiwitten, dissimilatie, fotosynthese, DNA/RNA, cellen, weefsels, vertering, ademhaling, bloed/circulatie, uitscheiding, voortplanting, zintuigen, zenuwstelsel, hormonen, beweging, planten, ecologie en evolutie.
-- Eerste inhoudelijk bevestigde koppeling: `vwo-2021-t2-q30` (PKU) → BiNaS 7, tabel `67H1`. De oorspronkelijke vraag, de twee contextfragmenten en de relevante tabelpagina zijn visueel gecontroleerd.
+- Inhoudelijk bevestigde koppelingen in deze benchmarkbatch:
+  - `vwo-2021-t2-q30` (PKU) → BiNaS 7, tabel `67H1` (fenylalanine en tyrosine).
+  - `vwo-2021-t1-q01` (stolsel linker-/rechterboezem) → tabellen `84C1` (hartbouw) en `84A1` (bloedsomloop).
+  - `vwo-2021-t1-q03` (boezemfibrilleren en prikkelgeleiding) → tabel `84D2` (prikkelgeleiding van het hart).
+  - `vwo-2021-t1-q20` (CRISPR-Cas, transcriptie/translatie) → tabel `71E`.
+  - De examenvraag/context en de relevante BiNaS-pagina's zijn visueel gecontroleerd; bij vraag 30 is ook de officiële aanvulling gecontroleerd.
+- Bij drie andere benchmarkvragen is geen voldoende directe BiNaS-tabel gevonden (tekenzuigsnuit/skin depth, temperatuurreacties en X-gebonden stamboom). Daar voegen we bewust geen geforceerde verwijzing toe. Voor de tickvraag 3 blijft de bestaande BiNaS-verwijzing zonder tabelnummer staan; er is geen passend huiddoorsnedeschema in de geraadpleegde weefseloverzichten gevonden.
 - De vraag heeft een officiële aanvulling: zowel antwoord B als D wordt volledig geaccepteerd. Dit staat als redactioneel aandachtspunt in de AI-bundel zodat de coach B niet als fout afwijst.
 - De voorgestelde wijziging introduceert `preparedHints` (getrapte, eigen formuleringen) en `editorialNotes` in de bundelbuilder. Beide worden onderdeel van de source fingerprint; elke wijziging maakt een eerdere bronreview dus ongeldig.
 - De AI-Worker krijgt deze velden in zijn broncontext en moet maximaal één hintstap per beurt vrijgeven. Geen BiNaS-tabelinhoud, PDF-pagina, afbeelding of databestand wordt gekopieerd.
+- De acht bronreviewkandidaten hadden in `reviewed-question-ids.json` nog fingerprints van een eerdere bundelversie. De reviewpagina blokkeerde daardoor alle pending kandidaten. De controle is aangepast: een pending kandidaat mag opnieuw worden beoordeeld met de actuele manifestfingerprint; een reeds goedgekeurde kandidaat blijft een exacte fingerprintmatch vereisen. Lokale beslissingen worden alleen hergebruikt als hun fingerprint actueel is. Geen reviewrecord is hiermee goedgekeurd of inhoudelijk aangepast.
 - De verdere BiNaS-examkoppeling volgt in kleine batches. Een tabelnummer wordt alleen toegevoegd na controle van zowel de examenvraag/context als de betreffende BiNaS-tabel; bij twijfel blijft de verwijzing leeg.
 - Deze eerste batch staat op branch `feat/binas-ai-hints-step1`. Na merge moet de publicatieworkflow de bundels opnieuw bouwen. De leerling-AI blijft uitgeschakeld; er is geen Worker-deployment of Cloudflare-aanroep uitgevoerd.
 
