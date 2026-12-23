@@ -183,18 +183,26 @@ async function editSet(s){
 }
 async function init(){
  if(shareCode){location.replace("./examenoefenen.html?oefenen="+encodeURIComponent(shareCode));return;}
- if(!teacherMode){location.replace("./gedeelde-oefenset.html");return;}
 
  const portalTarget="./docentomgeving.html?next="+encodeURIComponent("toetsen.html?docent=1");
  const sessionResult=await supabase.auth.getSession();
  if(sessionResult.error)throw sessionResult.error;
- if(!sessionResult.data.session){location.replace(portalTarget);return;}
+ if(!sessionResult.data.session){
+  location.replace(teacherMode?portalTarget:"./gedeelde-oefenset.html");
+  return;
+ }
 
  const current=await supabase.auth.getUser();
- if(current.error||!current.data.user){location.replace(portalTarget);return;}
+ if(current.error||!current.data.user){
+  location.replace(teacherMode?portalTarget:"./gedeelde-oefenset.html");
+  return;
+ }
  const user=current.data.user;
  const isTeacher=["admin","teacher"].includes(user.app_metadata?.role);
- if(!isTeacher){location.replace(portalTarget);return;}
+ if(!isTeacher){
+  location.replace(teacherMode?portalTarget:"./gedeelde-oefenset.html");
+  return;
+ }
 
  $("login-panel").classList.add("hidden");
  $("teacher-view").classList.remove("hidden");
