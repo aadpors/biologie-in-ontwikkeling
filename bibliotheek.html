@@ -309,6 +309,13 @@ async function initFeedback(){
    const current=await supabaseClient.auth.getUser();
    if(current.error)throw current.error;
    currentUser=current.data.user||null;
+   // Legacy library voting created anonymous sessions in the shared default Auth key.
+   // Retire that obsolete browser session; historical vote rows remain untouched.
+   if(currentUser?.is_anonymous===true){
+    const signedOut=await supabaseClient.auth.signOut();
+    if(signedOut.error)throw signedOut.error;
+    currentUser=null;
+   }
   }
 
   const role=currentUser?.app_metadata?.role;
