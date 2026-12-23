@@ -294,6 +294,186 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift geeft antwoord C: eiwitten. De vraag vraagt naar het product waarvan de concentratie als maat voor genexpressie is gemeten; verwar eiwitten niet met de aminozuren waaruit ze zijn opgebouwd."
       ]
+    },
+    "havo-2022-t1-q31": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bepaal eerst wat met het vaccin wordt toegediend: herkenbare virusfragmenten of verzwakte virussen, of juist kant-en-klare antistoffen. Dat onderscheid is belangrijker dan de vraag of het virus volledig actief is."
+        },
+        {
+          "stage": 2,
+          "text": "Vraag je af wie de afweerreactie uitvoert. Als het lichaam van Kiki zelf de antigenen herkent en zelf antistoffen en geheugencellen vormt, is de immunisatie actief. Passief is de overdracht van al gevormde antistoffen van buitenaf."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord A: zowel de poliovaccinatie met virusfragmenten als de mazelenvaccinatie met verzwakte virussen leidt tot actieve immunisatie. Het onderscheid actief/passief gaat over wie de afweerreactie en antistofproductie uitvoert, niet over de vraag of het toegediende virus verzwakt of geïnactiveerd is. Er is in BiNaS 7 geen tabel gevonden die deze specifieke actief/passief-vaccinatievergelijking rechtstreeks weergeeft; verzin daarom geen tabelnummer."
+      ]
+    },
+    "havo-2022-t1-q32": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88C1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88C1 (mediane doorsnede van de hersenen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 88C1, de hersenstam en de verlengde merg. Vergelijk hun ligging met de grote hersenen en de kleine hersenen; het gaat hier om de plaats van een onbewuste reflexregeling."
+        },
+        {
+          "stage": 2,
+          "text": "Een nies is een automatische reflex en geen bewuste keuze. Koppel dat aan het hersengebied dat automatische lichaamsfuncties en reflexmatige reacties coördineert. Gebruik 88C1 om de hersenstam anatomisch te herkennen; de tabel zelf beschrijft de niesreflex niet."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord B: de hersenstam. BiNaS 88C1 is uitsluitend een anatomische wegwijzer voor de hersenstam en de verlengde merg; presenteer de tabel niet alsof hij specifiek het verloop van de niesreflex uitlegt."
+      ]
+    },
+    "havo-2022-t1-q34": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "67G3",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67G3 (fosfolipiden) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "67H2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H2 (molecuulstructuren van eiwitten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk in BiNaS 7, tabel 67G3, de bouw van een fosfolipide met de eiwitstructuren in tabel 67H2. Let erop dat een fosfolipide een kop en twee vetzuurstaarten heeft, terwijl een eiwit uit een aminozuurketen bestaat."
+        },
+        {
+          "stage": 2,
+          "text": "Een receptor in het celmembraan herkent een bepaalde signaalstof via een specifiek bindingsdeel. Koppel die functie aan de macromolecuulsoort met een aminozuurketen; verwar de receptor niet met de fosfolipiden waaruit de membraanlaag is opgebouwd."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord A: eiwitten. De vraag vraagt naar de molecuulklasse van een receptor, niet naar de molecuulklasse van de membraan waarin deze receptor zich bevindt."
+      ]
+    },
+    "havo-2022-t1-q35": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84A (bloedsomloop van een volwassene) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84N",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84N (lymfevaten en lymfoïde organen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 84A, en begin bij de bovenste holle ader. Volg de bloedstroom door de rechterharthelft naar de longen en daarna via de longaders naar de linkerharthelft. Let op het verschil tussen longslagader en longader."
+        },
+        {
+          "stage": 2,
+          "text": "Ga vanuit de linkerharthelft verder via de aorta naar een orgaanarterie. De bestemming is de milt; tabel 84N helpt je de milt als lymfoïd orgaan te herkennen. Kies uit de lijst de slagader die bloed naar de milt toe voert, niet een ader die bloed ervan af voert."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft de volgorde 2 – 4 – 3 – 1 – 6: bovenste holle ader, longslagader, longader, aorta en miltslagader. De route gaat eerst door de kleine bloedsomloop en daarna via de grote bloedsomloop naar de milt. Let erop dat de miltslagader bloed naar de milt brengt; een miltader voert bloed juist van de milt af."
+      ]
+    },
+    "havo-2022-t1-q36": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84J2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84J2 (niet-specifieke barrières tegen binnendringen van micro-organismen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 84J2, de regels voor de neusholte en de luchtpijp. Kijk welke fysieke bescherming het trilhaarepitheel biedt en in welke richting het slijm wordt verplaatst."
+        },
+        {
+          "stage": 2,
+          "text": "Verbind dit met de vraag: slijm kan bacteriën vasthouden en trilharen voeren het slijm richting keelholte, zodat het wordt doorgeslikt. Denk ook aan de aaneengesloten dekweefsellaag en aan lysozym als mogelijke beschermende eigenschappen; noem steeds de eigenschap én de werking."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift accepteert onder meer: trilharen die slijm met bacteriën verwijderen, een aaneengesloten dekweefsellaag waar bacteriën moeilijk doorheen dringen, slijmproductie die bacteriën vangt, of lysozymen in slijm die bacteriën doden. Er zijn twee punten: één voor een juiste eigenschap en één voor de bijpassende toelichting. Alleen 'trilharen' of 'slijm' noemen zonder functie is onvoldoende."
+      ]
+    },
+    "havo-2022-t1-q37": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "83A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83A (longen en vertakkingen van de luchtwegen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 83A. Volg de luchtweg vanaf de luchtpijp via de bronchi naar de steeds fijnere vertakkingen in de longen. Let op het onderscheid tussen een bronchiole en een longblaasje."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk de vergroting in de examenvraag met het schema van BiNaS 83A: een bronchiole is het kleine buisvormige luchtwegdeel dat naar longblaasjes leidt; de longblaasjes zelf vormen de trosvormige uiteinden. Zoek welk label naar dat buisvormige deel wijst."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft letter R. In BiNaS 83A staat de bronchiole als zodanig benoemd; verwar de bronchiole niet met de longblaasjes die eraan vastzitten."
+      ]
+    },
+    "havo-2022-t1-q38": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84J3",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84J3 (verschil tussen niet-specifieke en specifieke afweer) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84L2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L2 (humorale en cellulaire immuniteit) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bekijk in BiNaS 7, tabel 84L2, zowel de humorale als de cellulaire afweer. Volg bij B-lymfocyten de vorming van B-geheugencellen en bij T-lymfocyten de vorming van T-geheugencellen."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk daarna met tabel 84J3: geheugencellen horen bij de specifieke, verworven afweer en zorgen voor een grotere weerstand bij een volgende infectie. Macrofagen zijn fagocyten van de niet-specifieke afweer en vormen niet het immunologisch geheugen."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord B: bepaalde B- en T-cellen vormen het immunologisch geheugen en behoren tot de verworven (specifieke) afweer. Macrofagen zijn betrokken bij de aangeboren, niet-specifieke afweer en zijn niet de geheugencellen waar de vraag naar vraagt."
+      ]
     }
   }
 }
