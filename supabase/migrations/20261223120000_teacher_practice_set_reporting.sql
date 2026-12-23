@@ -104,18 +104,6 @@ begin
     'title', s.title,
     'instructions', s.instructions,
     'settings', s.settings,
-    'progress', coalesce((
-      select jsonb_agg(jsonb_build_object(
-        'question_id', p.question_id,
-        'answer', p.answer,
-        'self_score', p.self_score,
-        'answer_model_revealed', p.answer_model_revealed
-      ) order by i.position)
-      from public.teacher_practice_set_progress p
-      join public.teacher_practice_set_items i
-        on i.practice_set_id = p.practice_set_id and i.question_id = p.question_id
-      where p.participant_id = v_participant_id
-    ), '[]'::jsonb),
     'items', coalesce((
       select jsonb_agg(
         jsonb_build_object('question_id', i.question_id, 'position', i.position)
@@ -267,7 +255,44 @@ begin
     updated_at = pg_catalog.now();
 
   update public.teacher_practice_set_participants
-  set last_activity_at = pg_catalog.now()
+  set
+    last_activity_at = pg_catalog.now(),
+    completed_at = case
+      when (
+        select count(*) from public.teacher_practice_set_items i
+        where i.practice_set_id = p_practice_set_id
+      ) > 0 and (
+        select count(*) from public.teacher_practice_set_progress g
+        where g.participant_id = v_participant_id
+          and (
+            nullif(pg_catalog.btrim(g.answer->>'choice'), '') is not null
+            or (
+              pg_catalog.jsonb_typeof(g.answer->'response') = 'string'
+              and nullif(pg_catalog.btrim(g.answer->>'response'), '') is not null
+            )
+            or (
+              pg_catalog.jsonb_typeof(g.answer->'response') = 'array'
+              and pg_catalog.jsonb_array_length(g.answer->'response') > 0
+              and not exists (
+                select 1
+                from pg_catalog.jsonb_array_elements_text(
+                  case
+                    when pg_catalog.jsonb_typeof(g.answer->'response') = 'array'
+                    then g.answer->'response'
+                    else '[]'::jsonb
+                  end
+                ) as response_item(value)
+                where coalesce(pg_catalog.btrim(response_item.value), '') = ''
+              )
+            )
+          )
+      ) >= (
+        select count(*) from public.teacher_practice_set_items i
+        where i.practice_set_id = p_practice_set_id
+      )
+      then coalesce(completed_at, pg_catalog.now())
+      else completed_at
+    end
   where id = v_participant_id;
 
   return true;
@@ -461,7 +486,13 @@ begin
               and pg_catalog.jsonb_array_length(g.answer->'response') > 0
               and not exists (
                 select 1
-                from pg_catalog.jsonb_array_elements_text(g.answer->'response') response_item(value)
+                from pg_catalog.jsonb_array_elements_text(
+                  case
+                    when pg_catalog.jsonb_typeof(g.answer->'response') = 'array'
+                    then g.answer->'response'
+                    else '[]'::jsonb
+                  end
+                ) as response_item(value)
                 where coalesce(pg_catalog.btrim(response_item.value), '') = ''
               )
             )
