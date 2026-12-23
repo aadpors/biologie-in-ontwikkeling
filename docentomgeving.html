@@ -261,6 +261,15 @@
         }
 
         const user = userData.user;
+        if (user.is_anonymous === true) {
+          // Older public-library versions left an anonymous Auth session in this
+          // browser's shared storage key. It is not a permanent BioScope account.
+          const { error: signOutError } = await supabase.auth.signOut();
+          if (signOutError) throw signOutError;
+          visitorPanel.hidden = false;
+          showStatus("Een oude anonieme browsersessie is beëindigd. Je kunt nu inloggen of een docentaccount aanmaken.");
+          return;
+        }
         const role = user.app_metadata?.role;
         if (!["teacher", "admin"].includes(role)) {
           deniedPanel.hidden = false;
