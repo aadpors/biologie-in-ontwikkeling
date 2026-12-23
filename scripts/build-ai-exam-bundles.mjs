@@ -256,8 +256,8 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       classification: question.classification || null,
       answerText: officialAnswerText,
       referenceResources: question.referenceResources || [],
-      preparedHints,
-      editorialNotes,
+      ...(preparedHints.length ? { preparedHints } : {}),
+      ...(editorialNotes.length ? { editorialNotes } : {}),
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
@@ -327,8 +327,8 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       classification: question.classification || null
     },
     referenceResources: question.referenceResources || [],
-    preparedHints: structuredClone(preparedHints),
-    editorialNotes: [...editorialNotes],
+    ...(preparedHints.length ? { preparedHints: structuredClone(preparedHints) } : {}),
+    ...(editorialNotes.length ? { editorialNotes: [...editorialNotes] } : {}),
     officialAssessment: {
       answerText: officialAnswerText,
       maxPoints: question.maxPoints,
