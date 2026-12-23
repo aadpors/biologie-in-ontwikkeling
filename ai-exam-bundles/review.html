@@ -814,10 +814,14 @@
         if (isApproved && (!record.reviewedBy || !record.reviewedAt)) {
           throw new Error(id + ": het goedgekeurde manifest mist de menselijke reviewer of reviewdatum.");
         }
+        // Een pending kandidaat mag opnieuw worden beoordeeld als de bronfingerprint
+        // sinds de vorige review is veranderd. Lokale beslissingen worden hieronder
+        // uitsluitend met de actuele manifestfingerprint hergebruikt. Een goedgekeurde
+        // kandidaat vereist altijd een exacte match met het geregistreerde reviewrecord.
         if (!/^[a-f0-9]{64}$/i.test(entry.bundleSha256 || "") ||
             !/^[a-f0-9]{64}$/i.test(entry.sourceFingerprint || "") ||
-            record.sourceFingerprint !== entry.sourceFingerprint ||
-            !/^[a-f0-9]{64}$/i.test(record.sourceFingerprint || "")) {
+            !/^[a-f0-9]{64}$/i.test(record.sourceFingerprint || "") ||
+            (isApproved && record.sourceFingerprint !== entry.sourceFingerprint)) {
           throw new Error(id + ": fingerprint of bundelhash is ongeldig of verouderd.");
         }
         if (!/^questions\/[a-z0-9][a-z0-9._-]*\.json$/i.test(entry.bundlePath)) throw new Error(id + ": onveilig bundelpad.");
