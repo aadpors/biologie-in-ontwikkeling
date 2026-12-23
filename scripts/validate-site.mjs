@@ -4,6 +4,7 @@ import { PUBLICATION_LOGIC_REVISION } from './exam-publication-revision.mjs';
 
 const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
+const teacherPortalPage = fs.readFileSync('docentomgeving.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
 const sharedPracticePage = fs.readFileSync('gedeelde-oefenset.html', 'utf8');
@@ -582,7 +583,9 @@ assert.ok(html.includes('function updateRoleFilterSummary()') && html.includes('
 assert.ok(html.includes('function normaliseSearchText(') && html.includes('function matchesSearch('), 'Zoeken moet genormaliseerd en op afzonderlijke zoektermen werken');
 
 assert.ok(bioscopeHome.includes('<section id="home">'), 'BioScope-startpagina ontbreekt');
-assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.includes('href="./bibliotheek.html"'), 'BioScope-startpagina moet rechtstreeks naar de leerling- en docentomgeving verwijzen');
+assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.includes('href="./docentomgeving.html"'), 'BioScope-startpagina moet naar de leerlingomgeving en de centrale docentlandingspagina verwijzen');
+assert.ok(teacherPortalPage.includes('id="visitor-panel"') && teacherPortalPage.includes('id="member-panel"') && teacherPortalPage.includes('id="access-denied"'), 'Centrale docentomgeving moet bezoeker-, ingelogde- en geweigerde toestanden bevatten');
+assert.ok(teacherPortalPage.includes('shouldCreateUser: mode === "signup"') && teacherPortalPage.includes('persistSession: true') && teacherPortalPage.includes('supabase.auth.getUser()'), 'Docentportal moet accountaanmaak, persistente sessie en servergevalideerde rolcontrole gebruiken');
 assert.ok(!/<iframe\b/i.test(bioscopeHome + html), 'Startpagina en docentbibliotheek mogen niet met iframes worden ingebed');
 assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpagina mag geen iframe-hoogtekoppeling bevatten');
 assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
