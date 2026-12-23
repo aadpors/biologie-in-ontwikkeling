@@ -273,3 +273,11 @@ De keuze voor O1.1.1 bij vraag 30 is bewust: O1.6 betreft in de havo-syllabus de
 
 De context “18p-tetrasomie” (Q34–36) is opnieuw gekoppeld aan de CE 2028-specificaties: Q34 M8.2.1, Q35 O1.6.1 en Q36 M2.3.9. Per vraag zijn rationale, bewijs, specificatieverwijzing, niveau en handelingswerkwoord opgeslagen. De centrale detailrubricering voor havo 2021 t1 staat hiermee op 36 vragen.
 
+
+## Detailherbeoordeling CE 2028 — havo 2021 tijdvak 1 vragen 37–43
+
+De context “Vleermuizen bedreigd!” (Q37–43) is opnieuw gekoppeld aan de CE 2028-specificaties:
+- Q37 P1.1.2; Q38 M2.3.6; Q39 A5.5; Q40 A8.7; Q41 A5.8; Q42 O3.1.2/O3.1.3; Q43 M7.1.1.
+
+De zeven records bevatten exacte syllabusverwijzing, niveau/werkwoord, rationale en bewijs uit context, vraag en correctievoorschrift. Alle 43 vragen van havo 2021 tijdvak 1 zijn nu centraal gedetailleerd herbeoordeeld. De contextgrens tussen chrysanten en zeeslakken moet nog in de nieuw gepubliceerde dataset worden bevestigd.
+
