@@ -1233,3 +1233,17 @@ Havo-bronnuance: op pagina 27 noemt de kop van P4.4 `(F2.1)`, dezelfde verwijzin
 1. De 1.189 overgezette rubriceringen opnieuw inhoudelijk beoordelen tegen de exacte 2028-specificatierijen, inclusief beheersingsniveau en handelingswerkwoord. Prioriteit bij A15/A16 vwo, de specificatienauwkeurigheid van M/O/P en de twee niet-match-beslissingen.
 2. De AI-bronbundels inhoudelijk laten beoordelen door de bevoegde docent en alleen expliciet goedgekeurde beslissingen importeren. De manifeststatus blijft pending totdat die menselijke review is afgerond.
 3. Pas daarna eventuele benchmark/modelvrijgave uitvoeren. Een geslaagde build of publicatie activeert geen leerling-AI en geldt niet als menselijke goedkeuring.
+
+
+## Aanvulling 23 december 2026 — herbeoordeling havo 2021 t1 vragen 8–12
+
+De contextgroep **“Groenten telen op Mars”** (HA-1018-a-21-1, vragen 8–12) is in de centrale rubricering opnieuw beoordeeld aan de hand van de havo-syllabus CE 2028 versie 2, contextfragmenten pagina 5–7, de vraagbeelden en het officiële correctievoorschrift.
+
+- Q8: A5 Onderzoeken; A5.5 en A5.6; domein-A-notatie \`specification_ref=A5\`, vaardigheid/n.v.t.
+- Q9: M2.3, specificaties 4 en 9; fotosynthese en temperatuur-afhankelijke enzymwerking.
+- Q10: M2.3, specificatie 5; assimilatie en vorming van organische bouwstoffen.
+- Q11: P1.2, specificaties 1 en 2; processen in de stikstofkringloop.
+- Q12: primair P1.2 (specificaties 1 en 2); daarnaast één alternatieve M2.3-koppeling (specificaties 6 en 9) voor de door het correctievoorschrift geaccepteerde routes via lage O2 of hoge CO2/bodemverzuring. De kandidaat hoeft slechts één passende uitlegroute te geven.
+
+De vijf centrale records zijn opgeslagen met rationale, bewijs, specificatieverwijzing, beheersingsniveau en handelingswerkwoord. Voor Q12 is de aanvullende M2.3-koppeling nadrukkelijk als alternatieve route gemarkeerd. Deze updates zijn nog geen goedkeuring van de vijf AI-bronbundels en wijzigen de afzonderlijke Examenverwerker-rubriceringsstap niet.
+
