@@ -195,12 +195,8 @@
       $("teacher-email").disabled = busy;
     }
 
-    function friendlyError(error) {
-      const message = String(error?.message || "");
-      if (/rate limit|too many requests|over_email_send_rate_limit/i.test(message)) {
-        return "Er zijn kort achter elkaar te veel aanmeldlinks aangevraagd. Wacht even en probeer het opnieuw.";
-      }
-      // Never reveal whether an e-mailadres is registered in BioScope.
+    function friendlyError() {
+      // Keep every Auth failure indistinguishable; even rate-limit errors can reveal account state.
       return "De aanvraag is niet gelukt. Controleer het e-mailadres en probeer het opnieuw.";
     }
 
