@@ -22,7 +22,7 @@
 </style></head><body>
 <header><div class="wrap head"><a class="brand" href="./bibliotheek.html">BioScope <small>Docentomgeving · Oefensets</small></a><nav class="nav"><a href="./bibliotheek.html">Bibliotheek</a><a href="./examenoefenen.html">Leerlingomgeving</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">Oefensets samenstellen</div><h1>Stel je eigen oefenroute samen.</h1><p>Kies vragen rond een hoofdstuk, thema, concept of eindterm en deel de oefenset met leerlingen. Zij oefenen in hun eigen tempo en bekijken na iedere vraag de feedback en het antwoordmodel. Geen cijfer, geen inlevering: het blijft een oefentool.</p></div></section>
-<main class="wrap"><section id="login-panel" class="panel hidden"><h2>Docentlogin</h2><p class="muted">Log in met het bestaande BioScope-docentenaccount. Er is geen openbare registratie.</p><div class="field" style="max-width:430px"><label for="teacher-email">E-mailadres</label><input id="teacher-email" type="email" autocomplete="email" required></div><div class="toolbar"><button id="send-link" class="btn primary">Verstuur aanmeldlink</button><button id="logout" class="btn secondary hidden">Uitloggen</button></div><p id="login-status" class="status" role="status"></p></section>
+<main class="wrap"><section id="login-panel" class="panel hidden"><h2>Docentomgeving</h2><p class="muted">Oefensets samenstellen is onderdeel van de centrale docentomgeving. Meld je daar aan om verder te gaan.</p><a id="open-teacher-portal" class="btn primary" href="./docentomgeving.html?next=toetsen.html%3Fdocent%3D1">Naar centrale docentaanmelding</a><p id="login-status" class="status" role="status"></p></section>
 <section id="teacher-view" class="hidden">
 <div class="teacher-tabs" role="tablist" aria-label="Oefensets">
 <button id="tab-my-sets" class="teacher-tab" type="button" role="tab" aria-selected="true" aria-controls="my-sets-panel" tabindex="0">Mijn oefensets</button>
@@ -181,12 +181,41 @@ async function editSet(s){
  $("share-result").classList.add("hidden");autosaveLastSignature=editorSignature(editorSnapshot());setAutosaveStatus("");
  showTeacherTab("new");renderGroups();updateCount();$("set-title").scrollIntoView({behavior:"smooth",block:"center"});
 }
-async function init(){if(shareCode){location.replace("./examenoefenen.html?oefenen="+encodeURIComponent(shareCode));return;}const r=await supabase.auth.getSession();const user=r.data.session?.user,isTeacher=["admin","teacher"].includes(user?.app_metadata?.role);if(!teacherMode&&!isTeacher){location.replace("./gedeelde-oefenset.html");return;}$("login-panel").classList.remove("hidden");if(r.data.session){if(!isTeacher){status("login-status","Dit account heeft geen BioScope-docentenrol.");return;}$("login-panel").classList.add("hidden");$("teacher-view").classList.remove("hidden");$("logout").classList.remove("hidden");$("login-panel").querySelector("p").textContent="Aangemeld als "+user.email;const db=await fetch(DATA_URL,{cache:"no-store"});if(!db.ok)throw Error("Vraagdatabase niet beschikbaar ("+db.status+")");dataset=await db.json();currentTeacherId=user.id;recoveryKey="bioscope_teacher_practice_set_recovery_v1_"+user.id;fillFilters();renderGroups();updateCount();await loadSets();showRecoveryNotice();}else status("login-status","Meld je aan met het bestaande docentenaccount.");}
+async function init(){
+ if(shareCode){location.replace("./examenoefenen.html?oefenen="+encodeURIComponent(shareCode));return;}
+
+ const portalTarget="./docentomgeving.html?next="+encodeURIComponent("toetsen.html?docent=1");
+ const sessionResult=await supabase.auth.getSession();
+ if(sessionResult.error)throw sessionResult.error;
+ if(!sessionResult.data.session){
+  location.replace(teacherMode?portalTarget:"./gedeelde-oefenset.html");
+  return;
+ }
+
+ const current=await supabase.auth.getUser();
+ if(current.error||!current.data.user){
+  location.replace(teacherMode?portalTarget:"./gedeelde-oefenset.html");
+  return;
+ }
+ const user=current.data.user;
+ const isTeacher=["admin","teacher"].includes(user.app_metadata?.role);
+ if(!isTeacher){
+  location.replace(teacherMode?portalTarget:"./gedeelde-oefenset.html");
+  return;
+ }
+
+ $("login-panel").classList.add("hidden");
+ $("teacher-view").classList.remove("hidden");
+ const db=await fetch(DATA_URL,{cache:"no-store"});
+ if(!db.ok)throw Error("Vraagdatabase niet beschikbaar ("+db.status+")");
+ dataset=await db.json();
+ currentTeacherId=user.id;
+ recoveryKey="bioscope_teacher_practice_set_recovery_v1_"+user.id;
+ fillFilters();renderGroups();updateCount();await loadSets();showRecoveryNotice();
+}
 $("tab-my-sets").onclick=()=>showTeacherTab("mine");$("tab-new-set").onclick=()=>showTeacherTab("new");
-$("send-link").onclick=async()=>{const email=$("teacher-email").value.trim();if(!email){status("login-status","Vul je e-mailadres in.",true);return;}const r=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href,shouldCreateUser:false}});status("login-status",r.error?r.error.message:"Aanmeldlink verstuurd.");};
-$("logout").onclick=async()=>{await supabase.auth.signOut();location.reload();};
 $("filter-search").addEventListener("input",renderGroups);$("set-title").addEventListener("input",markEditorChanged);$("set-instructions").addEventListener("input",markEditorChanged);$("shuffle").addEventListener("change",markEditorChanged);$("restore-recovery").onclick=restoreEditorRecovery;$("discard-recovery").onclick=()=>{clearRecoveryCopy();setAutosaveStatus("Herstelkopie verwijderd.");};document.addEventListener("click",event=>{document.querySelectorAll(".multi-filter-dropdown[open]").forEach(details=>{if(!details.contains(event.target))details.open=false;});});
 $("select-visible").onclick=()=>{filtered().forEach(q=>selected.add(q.id));renderGroups();updateCount();markEditorChanged();};$("deselect-visible").onclick=()=>{filtered().forEach(q=>selected.delete(q.id));renderGroups();updateCount();markEditorChanged();};$("clear-selection").onclick=()=>{selected.clear();renderGroups();updateCount();markEditorChanged();};
 $("save-draft").onclick=()=>saveSet(false);$("publish-set").onclick=()=>saveSet(true);
-init().catch(e=>status("login-status",e.message||String(e),true));
+init().catch(e=>{console.error("Docentomgeving kon niet worden geopend.",e);$("login-panel").classList.remove("hidden");status("login-status","De centrale docentaanmelding kon niet worden gecontroleerd. Open de docentomgeving en probeer het opnieuw.",true);});
 </script></body></html>

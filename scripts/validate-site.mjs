@@ -4,6 +4,7 @@ import { PUBLICATION_LOGIC_REVISION } from './exam-publication-revision.mjs';
 
 const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
+const teacherPortalPage = fs.readFileSync('docentomgeving.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
 const sharedPracticePage = fs.readFileSync('gedeelde-oefenset.html', 'utf8');
@@ -669,7 +670,9 @@ assert.ok(html.includes('function updateRoleFilterSummary()') && html.includes('
 assert.ok(html.includes('function normaliseSearchText(') && html.includes('function matchesSearch('), 'Zoeken moet genormaliseerd en op afzonderlijke zoektermen werken');
 
 assert.ok(bioscopeHome.includes('<section id="home">'), 'BioScope-startpagina ontbreekt');
-assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.includes('href="./bibliotheek.html"'), 'BioScope-startpagina moet rechtstreeks naar de leerling- en docentomgeving verwijzen');
+assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.includes('href="./docentomgeving.html"'), 'BioScope-startpagina moet naar de leerlingomgeving en de centrale docentlandingspagina verwijzen');
+assert.ok(teacherPortalPage.includes('id="visitor-panel"') && teacherPortalPage.includes('id="member-panel"') && teacherPortalPage.includes('id="access-denied"'), 'Centrale docentomgeving moet bezoeker-, ingelogde- en geweigerde toestanden bevatten');
+assert.ok(teacherPortalPage.includes('shouldCreateUser: mode === "signup"') && teacherPortalPage.includes('persistSession: true') && teacherPortalPage.includes('supabase.auth.getUser()'), 'Docentportal moet accountaanmaak, persistente sessie en servergevalideerde rolcontrole gebruiken');
 assert.ok(!/<iframe\b/i.test(bioscopeHome + html), 'Startpagina en docentbibliotheek mogen niet met iframes worden ingebed');
 assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpagina mag geen iframe-hoogtekoppeling bevatten');
 assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
@@ -701,7 +704,7 @@ assert.ok(examPage.includes('record_teacher_practice_set_progress') && examPage.
 assert.ok(examPage.includes('Verlaat deze oefenset') && examPage.includes('practice-set-pending'), 'Setmodus moet een duidelijke uitgang en een vergrendelde starttoestand bieden');
 assert.ok(practiceSetReportPage.includes('get_teacher_practice_set_report') && practiceSetReportPage.includes('first_attempts') && practiceSetReportPage.includes('ai_used_before_attempt'), 'Docentrapportage moet eerste pogingen en AI-gebruik tonen');
 assert.ok(!assessmentPage.includes('get_public_teacher_practice_set') && !assessmentPage.includes('Bekijk feedback'), 'De docentbouwer mag geen gedeelde leerlingomgeving bevatten');
-assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Oefensetomgeving mag geen openbare docentregistratie toestaan');
+assert.ok(assessmentPage.includes('./docentomgeving.html?next=') && !assessmentPage.includes('signInWithOtp'), 'Oefensetbouwer moet aanmelden via de centrale docentomgeving en mag geen eigen loginflow meer bevatten');
 assert.ok(assessmentPage.includes('app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
 assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('user?.app_metadata?.role==="admin"'), 'Beheeromgeving moet de server-beheerde adminrol controleren');
 assert.ok(adminPage.includes('signInWithPassword') && !adminPage.includes('signUp('), 'Beheeromgeving mag geen openbare registratie aanbieden');
@@ -723,7 +726,15 @@ for (const table of ['teacher_practice_sets', 'teacher_practice_set_items']) {
 }
 assert.ok(html.includes('publication_feedback'), 'Supabase-feedbacktabel ontbreekt in frontend');
 assert.ok(html.includes('publication_feedback_totals'), 'Supabase-totalenfunctie ontbreekt in frontend');
-assert.ok(html.includes('signInAnonymously'), 'Anonieme authenticatie ontbreekt in frontend');
+assert.ok(html.includes('feedback-login-link') && html.includes('app_metadata?.role') && html.includes('auth.getUser()'), 'Publicatiestemmen moeten gekoppeld zijn aan een servergeverifieerd docentaccount');
+assert.ok(!html.includes('signInAnonymously'), 'De openbare bibliotheek mag voor het stemmen geen anonieme Auth-accounts aanmaken');
+assert.ok(html.includes('persistSession:true') && html.includes('autoRefreshToken:true'), 'De bibliotheek moet dezelfde persistente docentauthenticatie gebruiken als de centrale omgeving');
+assert.ok(practiceSetReportPage.includes('./docentomgeving.html?next=') && !practiceSetReportPage.includes('signInWithOtp'), 'Rapportage moet via de centrale docentaanmelding worden geopend'); 
+const publicationFeedbackMigration = fs.readFileSync('supabase/migrations/20261223213000_publication_feedback_teacher_votes.sql', 'utf8');
+assert.ok(publicationFeedbackMigration.includes('Teachers can insert their own publication feedback') && publicationFeedbackMigration.includes('app_metadata'), 'Publicatiestemmen moeten RLS-beveiligd zijn voor eigen docentaccounts');
+assert.ok(publicationFeedbackMigration.includes('primary key (user_id, publication_id, audience)'), 'Elke docent moet per publicatie en doelgroep een afzonderlijke stem kunnen bewaren');
+assert.ok(publicationFeedbackMigration.includes('grant execute on function public.publication_feedback_totals() to anon, authenticated'), 'De openbare bibliotheek moet alleen geaggregeerde stemtotalen kunnen ophalen');
+assert.ok(!/delete\\s+from\\s+public\\.publication_feedback/i.test(publicationFeedbackMigration), 'Historische anonieme publicatiestemmen mogen niet worden verwijderd');
 
 const counts = publications.reduce((result, item) => {
   result[item.page] = (result[item.page] || 0) + 1;

@@ -158,6 +158,34 @@ async function installMock(page) {
     await student.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./gedeelde-oefenset.html", "Normale oefenmodule moet de code-invoer voor gedeelde oefensets blijven aanbieden");
 
+    // Protected teacher pages must hand unauthenticated visitors to the one central login.
+    const unauthContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const unauthPage = await unauthContext.newPage();
+    unauthPage.on("pageerror", e => errors.push("unauthenticated: " + e.message));
+    await installMock(unauthPage);
+    await unauthPage.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
+    await unauthPage.waitForURL(/docentomgeving\.html\?next=/);
+    assert.equal(new URL(unauthPage.url()).searchParams.get("next"), "toetsen.html?docent=1",
+      "De docentbouwer moet na centrale aanmelding de oorspronkelijke bestemming behouden");
+
+    await unauthPage.goto("http://127.0.0.1:8000/oefenset-rapportage.html?id=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", { waitUntil: "networkidle" });
+    await unauthPage.waitForURL(/docentomgeving\.html\?next=/);
+    assert.equal(new URL(unauthPage.url()).searchParams.get("next"),
+      "oefenset-rapportage.html?id=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3",
+      "De rapportage moet na centrale aanmelding terugkeren naar dezelfde oefenset");
+    await unauthContext.close();
+
+    // A learner session is not a docent-session and may not enter the protected builder.
+    const learnerGateContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await learnerGateContext.addInitScript(() => localStorage.setItem("mockRole", "learner"));
+    const learnerGate = await learnerGateContext.newPage();
+    learnerGate.on("pageerror", e => errors.push("learner-gate: " + e.message));
+    await installMock(learnerGate);
+    await learnerGate.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
+    await learnerGate.waitForURL(/docentomgeving\.html\?next=/);
+    await learnerGate.locator("#access-denied").waitFor({ state: "visible" });
+    await learnerGateContext.close();
+
     // Teacher composes, saves and publishes a set using the current exam dataset.
     const teacherContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     await teacherContext.addInitScript(() => localStorage.setItem("mockRole", "teacher"));
