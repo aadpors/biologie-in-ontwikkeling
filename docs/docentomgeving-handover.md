@@ -176,3 +176,27 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - De volledige actuele workflow-run #5415 is geslaagd op commit `089ae4cdfb72ad9cff8c01ffeba1f41eb2eed847`. Alle zeven actieve jobs zijn succesvol; geen relevante testjob is mislukt of overgeslagen.
 - De Supabase-dashboardinstellingen voor Auth URL-allowlist en e-mailtemplates (**Confirm sign up** en **Magic link or OTP**) blijven een handmatige controle. De beschikbare GitHub/Supabase-connector kan deze Auth-dashboardinstellingen niet aanpassen; er is niets aan die instellingen gewijzigd.
 - PR #158 blijft draft. Niet samenvoegen, niet deployen en de nieuwe stemmigratie niet op productie toepassen zonder afzonderlijke vrijgavebeslissing.
+
+
+## Supabase Auth-voorbereiding — URL Configuration en e-mailverzending (23 december 2026)
+
+### Nieuwe bevinding: beperking standaard e-maildienst op Free
+- De gekoppelde Supabase-organisatie is gecontroleerd: abonnement `free`.
+- Het Supabase-project `xhlkjruauimxrjyvqiac` is aangemaakt op 16 november 2026.
+- Volgens de actuele Supabase-documentatie kunnen Free-projecten die op of na 3 juni 2026 zijn aangemaakt geen Auth-e-mailtemplates wijzigen zolang de ingebouwde e-maildienst wordt gebruikt.
+- De standaardmaildienst kan alleen berichten sturen naar vooraf geautoriseerde teamadressen en is op het moment van controle gelimiteerd tot twee berichten per uur. Dit is niet geschikt voor openbare docentregistratie.
+- Niet vastgesteld of dit project momenteel al een eigen SMTP-server of Send Email Hook heeft; deze status moet in het Dashboard worden gecontroleerd. De nieuwe handleiding behandelt dit daarom als een voorwaarde en niet als een vastgestelde afwezigheid.
+
+### Nieuwe voorbereide handleiding
+- Nieuw: `docs/supabase-auth-instellingen-docentomgeving.md`.
+- De handleiding bevat de voorgestelde GitHub Pages Site URL, een smalle redirect-allowlist-regel voor `docentomgeving.html` inclusief de toegestane querystring, de concepten voor **Confirm sign up** en **Magic link or OTP**, de rol van **Confirm email** en een testplan.
+- De voorgestelde Site URL is `https://aadpors.github.io/biologie-in-ontwikkeling/`.
+- De voorgestelde Additional Redirect URL is `https://aadpors.github.io/biologie-in-ontwikkeling/docentomgeving.html**`. Deze smalle suffix-wildcard is nodig omdat de huidige portal de gevalideerde `next`-querystring in `emailRedirectTo` behoudt. Er wordt geen brede wildcard voor de hele website voorgesteld.
+- Controleer de bestaande Site URL vóór wijziging, omdat dit de algemene fallback voor Auth-redirects is en dus ook andere Auth-flows kan raken.
+
+### Vereiste vervolgstap en productiegrens
+- Eerst vaststellen of custom SMTP of een Send Email Hook al is ingericht. Zo niet, moet een verzendroute worden gekozen en ingesteld voordat niet-teamadressen zich kunnen registreren.
+- Mogelijke routes: custom SMTP, Supabase Send Email Hook, of een betaald Supabase-abonnement. Een abonnementupgrade alleen maakt de standaard SMTP-dienst niet geschikt voor openbare verzending; die blijft beperkt tot vooraf geautoriseerde adressen en een lage volumelimiet.
+- De e-mailtemplates mogen pas in de hosted projectinstellingen worden aangepast nadat de verzendroute hiervoor geschikt is.
+- Er zijn geen Auth-instellingen, SMTP-gegevens, secrets, accounts of productiegegevens gewijzigd.
+- PR #158 blijft draft; de redirect-URL en templates zijn voorbereid, maar niet ingesteld of live getest.
