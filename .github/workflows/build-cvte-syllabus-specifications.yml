@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - docs/biologie-rubricering-ce-2028
+      - rubricering/ce-2028-specificatievalidatie
     paths:
       - scripts/extract-cvte-syllabus-specifications.py
       - .github/workflows/build-cvte-syllabus-specifications.yml
