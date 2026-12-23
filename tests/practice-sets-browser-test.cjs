@@ -50,7 +50,7 @@ export function createClient() {
       }, error: null };
       if (name === "start_teacher_practice_set") { window.__practiceSetStarted = args; return { data: { started: true }, error: null }; }
       if (name === "get_my_teacher_practice_set_progress") return { data: [], error: null };
-      if (name === "record_teacher_practice_set_progress") { window.__practiceSetProgress = (window.__practiceSetProgress || []).concat(args); return { data: true, error: null }; }
+      if (name === "record_teacher_practice_set_progress") { window.__practiceSetProgress = (window.__practiceSetProgress || []).concat(args); const stored = JSON.parse(localStorage.getItem("mockPracticeSetProgress") || "[]"); stored.push(args); localStorage.setItem("mockPracticeSetProgress", JSON.stringify(stored)); return { data: true, error: null }; }
       if (name === "record_teacher_practice_set_first_attempt") { window.__practiceSetFirstAttempts = (window.__practiceSetFirstAttempts || []).concat(args); return { data: true, error: null }; }
       if (name === "get_teacher_practice_set_report") return { data: {
         set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", question_count: 1 },
@@ -126,10 +126,10 @@ async function installMock(page) {
     assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_question_id), "havo-2023-t1-q23");
     assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_earned_points), 2, "De eerste poging moet de bestaande puntberekening gebruiken");
     assert.equal(await student.evaluate(() => window.__practiceSetProgress[0].p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3");
-    const progressWritesBeforeLeave = await student.evaluate(() => (window.__practiceSetProgress || []).length);
+    const progressWritesBeforeLeave = await student.evaluate(() => JSON.parse(localStorage.getItem("mockPracticeSetProgress") || "[]").length);
     await student.locator("#leavePracticeSet").click();
     await student.waitForURL(/examenoefenen\.html$/);
-    const progressWritesAfterLeave = await student.evaluate(() => (window.__practiceSetProgress || []).length);
+    const progressWritesAfterLeave = await student.evaluate(() => JSON.parse(localStorage.getItem("mockPracticeSetProgress") || "[]").length);
     assert.ok(progressWritesAfterLeave > progressWritesBeforeLeave, "Verlaten moet de laatste setvoortgang nog synchroniseren voordat de leerling teruggaat");
     await student.locator("#examFilters").waitFor({ state: "visible" });
     await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html", { waitUntil: "networkidle" });
