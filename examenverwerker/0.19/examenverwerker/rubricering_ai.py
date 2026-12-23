@@ -1,6 +1,7 @@
 """Local AI engine for automatic Dutch biology exam curriculum mapping."""
 from __future__ import annotations
 
+import re
 import hashlib
 import json
 import os
@@ -15,7 +16,7 @@ from typing import Any
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
 DEFAULT_MODEL = "qwen3:8b"
-AI_REVISION = "rubricering-ai-v5-source-specifications-ce-2028"
+AI_REVISION = "rubricering-ai-v6-validated-specification-index-ce-2028"
 # Houd elke prompt ruim binnen het lokale Qwen3-contextvenster van 16k tokens.
 BATCH_SIZE = 2
 
@@ -330,13 +331,24 @@ def _build_question(question, answer, context_map):
     }
 
 
-def _normalise_current(raw, framework, themes, number, *, require_specification=False, mastery_levels=None):
+def _normalise_current(
+    raw,
+    framework,
+    themes,
+    number,
+    *,
+    require_specification=False,
+    mastery_levels=None,
+    specification_index=None,
+    school_level="",
+):
     if not isinstance(raw, list):
         raise RubriceringAIError(f"Vraag {number}: actuele koppelingen ontbreken.")
     if len(raw) > 5:
         raise RubriceringAIError(f"Vraag {number}: de AI heeft meer dan vijf actuele eindtermen voorgesteld.")
     terms = {str(x.get("code")): x for x in framework.get("endterms", [])
              if isinstance(x, dict) and x.get("code")}
+    specification_index = specification_index if isinstance(specification_index, dict) else {}
     clean, seen = [], set()
     for index, item in enumerate(raw, start=1):
         if not isinstance(item, dict):
@@ -379,46 +391,120 @@ def _normalise_current(raw, framework, themes, number, *, require_specification=
             confidence = max(0.0, min(1.0, float(item.get("confidence", 0))))
         except (TypeError, ValueError):
             confidence = 0.0
+
         specification_ref = str(item.get("specification_ref") or "").strip()
-        mastery_level = str(item.get("mastery_level") or "").strip()
-        mastery_verb = str(item.get("mastery_verb") or "").strip()
+        mastery_level = ""
+        mastery_verb = ""
+        mastery_verbs: list[str] = []
+        requires_human_review = bool(item.get("requires_human_review", False))
+        human_review_reason = str(item.get("human_review_reason") or "").strip()
+
         if require_specification:
-            concept_code = concept.split(" ", 1)[0]
             if code.startswith("A"):
+                entry = specification_index.get(code)
+                if not isinstance(entry, dict) or entry.get("kind") != "domain_a":
+                    raise RubriceringAIError(
+                        f"Vraag {number}: domein-A-code '{code}' ontbreekt in de gecontroleerde syllabus-index."
+                    )
                 if specification_ref != code:
                     raise RubriceringAIError(
-                        f"Vraag {number}: domein-A-koppeling '{code}' mist de juiste specificatieverwijzing."
+                        f"Vraag {number}: domein-A-koppeling '{code}' moet exact naar '{code}' verwijzen."
                     )
-                if mastery_level != "vaardigheid" or mastery_verb != "n.v.t.":
-                    raise RubriceringAIError(
-                        f"Vraag {number}: domein-A-koppeling '{concept_code}' heeft ongeldige beheersingsmetadata."
+                mastery_level = "vaardigheid"
+                mastery_verb = "n.v.t."
+                if str(school_level).lower() == "vwo" and code in {"A15", "A16"}:
+                    requires_human_review = True
+                    human_review_reason = (
+                        "De vwo-syllabus gebruikt de namen van A15 en A16 in omgekeerde volgorde "
+                        "tussen tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16). Controleer de "
+                        "betekenis van deze vaardigheidskoppeling aan de brontekst."
                     )
             else:
-                if not specification_ref.startswith(concept_code + ", specificatie "):
+                concept_code = concept.split(" ", 1)[0]
+                entry = specification_index.get(concept_code)
+                if not isinstance(entry, dict) or entry.get("kind") != "biology":
                     raise RubriceringAIError(
-                        f"Vraag {number}: koppeling '{concept_code}' mist een specifieke syllabusrij."
+                        f"Vraag {number}: deelconcept '{concept_code}' ontbreekt in de CE-specificatie-index."
                     )
-                allowed_verbs = mastery_levels if isinstance(mastery_levels, dict) else {}
-                valid_levels = {
-                    level: [str(x).casefold() for x in verbs]
-                    for level, verbs in allowed_verbs.items() if isinstance(verbs, list)
-                }
-                if mastery_level not in valid_levels or mastery_verb.casefold() not in valid_levels[mastery_level]:
+                match = re.fullmatch(r"([MOP]\d+\.\d+), specificatie (\d+)", specification_ref)
+                if not match or match.group(1) != concept_code:
                     raise RubriceringAIError(
-                        f"Vraag {number}: beheersingsniveau of handelingswerkwoord past niet bij de syllabus 2028."
+                        f"Vraag {number}: verwijs naar een exacte rij van '{concept_code}' in de vorm "
+                        "'M2.1, specificatie 4'."
                     )
+                row_number = int(match.group(2))
+                rows = entry.get("rows", [])
+                row = next(
+                    (candidate for candidate in rows
+                     if isinstance(candidate, dict) and candidate.get("number") == row_number),
+                    None,
+                )
+                if not row:
+                    raise RubriceringAIError(
+                        f"Vraag {number}: '{specification_ref}' bestaat niet in de officiële CvTE-syllabus."
+                    )
+
+                mastery_verbs = [str(x) for x in row.get("mastery_verbs", [])]
+                mastery_level = str(row.get("mastery_level") or "niet_in_tabel")
+                unmapped_action = str(row.get("unmapped_action") or "").strip()
+                if mastery_verbs:
+                    mastery_verb = " / ".join(mastery_verbs)
+                else:
+                    mastery_verb = unmapped_action or "niet_in_tabel"
+
+                row_requires_review = bool(row.get("requires_human_review", False))
+                row_review_reason = str(row.get("human_review_reason") or "").strip()
+                if row_requires_review:
+                    requires_human_review = True
+                    human_review_reason = row_review_reason or human_review_reason or (
+                        f"Specificatierij {specification_ref} vereist menselijke controle."
+                    )
+                if confidence < 0.75:
+                    requires_human_review = True
+                    human_review_reason = human_review_reason or (
+                        f"De AI-betrouwbaarheid ({confidence:.2f}) ligt onder de controledrempel 0,75."
+                    )
+                if requires_human_review and not human_review_reason:
+                    human_review_reason = (
+                        str(item.get("review_note") or "").strip()
+                        or f"Vraag {number}: de AI vraagt om menselijke controle van {specification_ref}."
+                    )
+        else:
+            mastery_level = str(item.get("mastery_level") or "").strip()
+            mastery_verb = str(item.get("mastery_verb") or "").strip()
+            mastery_verbs = [str(x) for x in item.get("mastery_verbs", [])]
+            if mastery_level and mastery_verbs:
+                allowed = mastery_levels if isinstance(mastery_levels, dict) else {}
+                valid = [str(x).casefold() for x in allowed.get(mastery_level, [])]
+                if not all(value.casefold() in valid for value in mastery_verbs):
+                    raise RubriceringAIError(
+                        f"Vraag {number}: het beheersingswerkwoord past niet bij het opgegeven niveau."
+                    )
+
+        if requires_human_review and not human_review_reason:
+            human_review_reason = (
+                str(item.get("review_note") or "").strip()
+                or f"Vraag {number}: controleer de koppeling met {specification_ref or code} handmatig."
+            )
+
         clean.append({
-            "code": code, "end": str(term.get("label") or ""), "concept": concept,
+            "code": code,
+            "end": str(term.get("label") or ""),
+            "concept": concept,
             "official_codes": [str(x) for x in term.get("official_codes", [])],
             "specification_ref": specification_ref,
             "mastery_level": mastery_level,
             "mastery_verb": mastery_verb,
-            "theme": theme, "confidence": confidence,
-            "rationale": reason[:1200], "evidence": evidence[:800],
+            "mastery_verbs": mastery_verbs,
+            "requires_human_review": requires_human_review,
+            "human_review_reason": human_review_reason[:1000],
+            "theme": theme,
+            "confidence": confidence,
+            "rationale": reason[:1200],
+            "evidence": evidence[:800],
         })
         seen.add(code)
     return clean
-
 
 def _normalise_future(raw, framework, number):
     if not isinstance(raw, list):
@@ -474,9 +560,9 @@ def _messages(batch, current, future, themes, guidance=None):
         "current_matches": [{
             "code": "exact current M/O/P or A code",
             "concept": "exact listed sub-concept code and label",
-            "specification_ref": "M2.1, specificatie 4; use A1 for a domain-A skill",
-            "mastery_level": "benoemen|verklaren|beargumenteren or vaardigheid for domain A",
-            "mastery_verb": "exact verb from the matching syllabus specification, or n.v.t. for domain A",
+            "specification_ref": "exact code and row from the provided CE specification index, e.g. M2.1, specificatie 4; for domain A use A11",
+            "requires_human_review": False,
+            "human_review_reason": "",
             "theme": "allowed BioScope theme",
             "confidence": 0.9,
             "rationale": "content-based explanation",
@@ -490,9 +576,12 @@ def _messages(batch, current, future, themes, guidance=None):
         "Analyseer de feitelijke leer- en denkhandeling; gebruik geen losse trefwoordmatch.",
         "Gebruik de vraag, relevante context, antwoordmodel, beoordelingscriteria en antwoordopties als één geheel.",
         "Selecteer alle rechtstreeks getoetste eindtermen (meestal 1-3, maximaal 5).",
-        "Bij iedere M/O/P-koppeling: verwijs naar de exacte specificatierij, bijvoorbeeld 'M2.1, specificatie 4'; kies het beheersingsniveau en het handelingswerkwoord uit die rij.",
-        "Vul mastery_verb in met het werkwoord uit de specificatierij, niet met het examenwerkwoord uit de vraag. De twee kunnen verschillen.",
-        "Bij een domein-A-vaardigheid: verwijs naar de A-code en gebruik mastery_level='vaardigheid' en mastery_verb='n.v.t.'.",
+        "Bij iedere M/O/P-koppeling: verwijs naar een exact bestaande specificatieregel uit specification_index. Het deelconceptnummer en het specificatienummer moeten allebei exact kloppen.",
+        "Kies geen specificatienummer op basis van vermoedens. Gebruik uitsluitend rijen die letterlijk in specification_index staan.",
+        "De mastery_level en mastery_verb worden achteraf uit de gevalideerde syllabusrij afgeleid; verzin deze niet zelf.",
+        "Als een specificatieregel in specification_index requires_human_review=true heeft, of geen werkwoord uit paragraaf 2.4 bevat, zet requires_human_review=true en geef de reden op.",
+        "Bij een domein-A-vaardigheid: verwijs naar de A-code (bijvoorbeeld A11); er is geen M/O/P-deelconcept of beheersingswerkwoord nodig.",
+        "Bij vwo A15 of A16: zet requires_human_review=true vanwege de expliciete broninconsistentie tussen tabel 1.4 en hoofdstuk 3.",
         "Laat slechts zijdelings genoemde begrippen en contextinformatie weg.",
         "Voer vóór het antwoord een kritische tweede controle van alle kandidaatkoppelingen uit.",
         "Controleer dat iedere resterende match echt door de leerling moet worden toegepast en dat geen rechtstreeks getoetste eindterm ontbreekt.",
@@ -513,8 +602,8 @@ def _messages(batch, current, future, themes, guidance=None):
                 "source_file": guidance.get("specificationText", {}).get("source_file", ""),
                 "source_sha256": guidance.get("specificationText", {}).get("source_sha256", ""),
                 "pdf_pages": guidance.get("specificationText", {}).get("pdf_pages", ""),
-                "candidate_action_specifications_and_endterms": guidance.get("specificationText", {}).get("content", ""),
             },
+            "specification_index": guidance.get("specificationIndex", {}),
             "classification_guidance": guidance.get("classificationRules", []),
             "current_programme": {
                 "id": current.get("id"), "source": current.get("source"),
@@ -645,6 +734,8 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
                         number,
                         require_specification=not bool(future),
                         mastery_levels=(config.get("guidance") or {}).get("masteryLevels", {}),
+                        specification_index=(config.get("guidance") or {}).get("specificationIndex", {}),
+                        school_level=str((config.get("guidance") or {}).get("level") or ""),
                     )
                     current_no_match_reason = ""
                     if not current_matches:
@@ -691,6 +782,17 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
                             "reason": current_no_match_reason[:1000],
                             "source": current.get("id"),
                             "reviewed": True,
+                            "requires_human_review": (
+                                not current_matches
+                                or any(match.get("requires_human_review") for match in current_matches)
+                            ),
+                            "human_review_reason": (
+                                current_no_match_reason[:1000] if not current_matches else
+                                " | ".join(dict.fromkeys(
+                                    match.get("human_review_reason", "")
+                                    for match in current_matches if match.get("human_review_reason")
+                                ))[:1000]
+                            ),
                         },
                         "future_programme": future_assignment,
                         "overall_confidence": overall,

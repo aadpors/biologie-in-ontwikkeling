@@ -55,6 +55,35 @@ def small_config():
     }
 
 
+
+def small_specification_index():
+    return {
+        "A1": {"code": "A1", "title": "Informatievaardigheden", "kind": "domain_a", "rows": []},
+        "A15": {"code": "A15", "title": "Contexten", "kind": "domain_a", "rows": []},
+        "M2.1": {
+            "code": "M2.1", "title": "Homeostase", "kind": "biology",
+            "rows": [{
+                "number": 4,
+                "text": "herkennen dat cellen zichzelf reguleren waardoor homeostase in de cel gerealiseerd wordt.",
+                "mastery_verbs": ["Herkennen"], "mastery_level": "benoemen",
+                "requires_human_review": False, "human_review_reason": "",
+                "unmapped_action": "", "specification_ref": "M2.1, specificatie 4",
+            }],
+        },
+        "P4.1": {
+            "code": "P4.1", "title": "Populatie", "kind": "biology",
+            "rows": [{
+                "number": 1,
+                "text": "omschrijven wat onder een soort en wat onder een populatie wordt verstaan;",
+                "mastery_verbs": [], "mastery_level": "niet_in_tabel",
+                "requires_human_review": True,
+                "human_review_reason": "Het werkwoord omschrijven staat niet in de niveautabel van paragraaf 2.4.",
+                "unmapped_action": "omschrijven", "specification_ref": "P4.1, specificatie 1",
+            }],
+        },
+    }
+
+
 def question_payload():
     return [{
         "question_number": 1,
@@ -533,12 +562,13 @@ class RubriceringAITests(unittest.TestCase):
                 "Gebruik alleen de CE-subdomeinen.",
                 "Het programma vanaf 2029 is buiten scope."
             ],
+            "level": "havo",
+            "specificationIndex": small_specification_index(),
             "specificationText": {
                 "source": "CvTE, Syllabus biologie havo 2028, versie 2",
                 "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
                 "source_sha256": "test-hash",
                 "pdf_pages": "16-27",
-                "content": "M2.1\nSpecificatie\nDe kandidaat kan in een context ... uitleggen ...",
             },
         }
         messages = rubricering_ai._messages(
@@ -551,14 +581,12 @@ class RubriceringAITests(unittest.TestCase):
         self.assertEqual(payload["current_programme"]["endterms"][0]["official_codes"], ["B2"])
         self.assertEqual(payload["context_areas"], config["guidance"]["contextAreas"])
         self.assertEqual(payload["mastery_levels_and_verbs"], config["guidance"]["masteryLevels"])
-        self.assertEqual(
-            payload["curriculum_specification_source"]["candidate_action_specifications_and_endterms"],
-            config["guidance"]["specificationText"]["content"],
-        )
+        self.assertEqual(payload["specification_index"], config["guidance"]["specificationIndex"])
         self.assertEqual(
             payload["curriculum_specification_source"]["source_sha256"],
             config["guidance"]["specificationText"]["source_sha256"],
         )
+        self.assertNotIn("candidate_action_specifications_and_endterms", payload["curriculum_specification_source"])
         self.assertTrue(any("vanaf 2029" in rule for rule in payload["rules"]))
         self.assertNotIn("future_programme", payload)
         self.assertNotIn("future_matches", payload["required_json"]["questions"][0])
@@ -592,6 +620,8 @@ class RubriceringAITests(unittest.TestCase):
             1,
             require_specification=True,
             mastery_levels={"benoemen": ["beschrijven"]},
+            specification_index=small_specification_index(),
+            school_level="havo",
         )
         self.assertEqual(result[0]["code"], "A1")
         self.assertEqual(result[0]["specification_ref"], "A1")
@@ -627,7 +657,137 @@ class RubriceringAITests(unittest.TestCase):
                 1,
                 require_specification=True,
                 mastery_levels={"benoemen": ["beschrijven"]},
+                specification_index=small_specification_index(),
+                school_level="havo",
             )
+
+
+
+    def test_current_only_mop_reference_must_exist_in_exact_specification_index(self):
+        framework = small_config()["current"]
+        with self.assertRaisesRegex(rubricering_ai.RubriceringAIError, "bestaat niet in de officiële CvTE-syllabus"):
+            rubricering_ai._normalise_current(
+                [{
+                    "code": "M2",
+                    "concept": "M2.1 Homeostase",
+                    "specification_ref": "M2.1, specificatie 5",
+                    "theme": "Regeling en homeostase",
+                    "confidence": 0.9,
+                    "rationale": "De vraag vraagt om een beschrijving van celregulatie.",
+                    "evidence": "De vraag noemt homeostase.",
+                }],
+                framework,
+                ["Regeling en homeostase", "Stofwisseling en energie"],
+                1,
+                require_specification=True,
+                mastery_levels={"benoemen": ["herkennen"]},
+                specification_index=small_specification_index(),
+                school_level="havo",
+            )
+
+    def test_unlisted_havo_specification_verb_requires_human_review(self):
+        framework = {
+            "id": "havo-current-ce-2028",
+            "endterms": [{
+                "code": "P4",
+                "label": "P4 · Soortvorming",
+                "concepts": ["P4.1 Populatie"],
+                "suggestedTheme": "Ecologie en evolutie",
+            }],
+        }
+        result = rubricering_ai._normalise_current(
+            [{
+                "code": "P4",
+                "concept": "P4.1 Populatie",
+                "specification_ref": "P4.1, specificatie 1",
+                "theme": "Ecologie en evolutie",
+                "confidence": 0.94,
+                "rationale": "De leerling moet een soort en populatie afbakenen.",
+                "evidence": "De vraag vraagt wat een populatie is.",
+            }],
+            framework,
+            ["Ecologie en evolutie"],
+            1,
+            require_specification=True,
+            mastery_levels={"benoemen": ["benoemen", "beschrijven"]},
+            specification_index=small_specification_index(),
+            school_level="havo",
+        )
+        self.assertEqual(result[0]["mastery_level"], "niet_in_tabel")
+        self.assertEqual(result[0]["mastery_verb"], "omschrijven")
+        self.assertTrue(result[0]["requires_human_review"])
+        self.assertIn("omschrijven", result[0]["human_review_reason"])
+
+    def test_vwo_a15_a16_source_inconsistency_requires_human_review(self):
+        framework = {
+            "id": "vwo-current-ce-2028",
+            "endterms": [{
+                "code": "A15",
+                "label": "A15 · Kennisontwikkeling en -toepassing",
+                "concepts": ["Kennisontwikkeling en -toepassing"],
+                "suggestedTheme": "Biologische vaardigheden",
+                "official_codes": ["A15"],
+            }],
+        }
+        result = rubricering_ai._normalise_current(
+            [{
+                "code": "A15",
+                "concept": "Kennisontwikkeling en -toepassing",
+                "specification_ref": "A15",
+                "theme": "Biologische vaardigheden",
+                "confidence": 0.95,
+                "rationale": "De vraag vraagt om analyse van de ontwikkeling van kennis.",
+                "evidence": "De opgave vraagt om een ontwikkeling van kennis te analyseren.",
+            }],
+            framework,
+            ["Biologische vaardigheden"],
+            1,
+            require_specification=True,
+            specification_index=small_specification_index(),
+            school_level="vwo",
+        )
+        self.assertEqual(result[0]["mastery_level"], "vaardigheid")
+        self.assertTrue(result[0]["requires_human_review"])
+        self.assertIn("A15 en A16", result[0]["human_review_reason"])
+
+
+
+    def test_current_only_no_direct_match_is_always_flagged_for_human_review(self):
+        config = small_config()
+        config["mode"] = "current_only"
+        config["future"] = None
+        config["guidance"] = {
+            "level": "havo",
+            "masteryLevels": {"benoemen": ["beschrijven"]},
+            "specificationIndex": small_specification_index(),
+            "specificationText": {
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2",
+                "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+                "source_sha256": "test-hash",
+                "pdf_pages": "16-27",
+            },
+            "classificationRules": ["CE only"],
+        }
+        response = mapped_model_response()
+        response["questions"][0]["current_matches"] = []
+        response["questions"][0]["current_no_match_reason"] = (
+            "De vraag toetst een combinatie die niet rechtstreeks onder een CE-specificatie valt."
+        )
+        response["questions"][0].pop("future_matches")
+        response["questions"][0].pop("future_no_match_reason")
+        with patch.object(
+            rubricering_ai, "_chat",
+            return_value=json.dumps(response, ensure_ascii=False),
+        ):
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=question_payload(),
+                answers=[],
+                config=config,
+            )
+        assignment = result["questions"][0]["current_programme"]
+        self.assertEqual(assignment["status"], "no_direct_match")
+        self.assertTrue(assignment["requires_human_review"])
+        self.assertIn("niet rechtstreeks", assignment["human_review_reason"])
 
 
     def test_rubricate_current_only_returns_official_code_without_future_mapping(self):
@@ -637,14 +797,15 @@ class RubriceringAITests(unittest.TestCase):
         config["current"]["id"] = "havo-current-ce-2028"
         config["current"]["endterms"][0]["official_codes"] = ["B2"]
         config["guidance"] = {
+            "level": "havo",
             "classificationRules": ["CE only"],
-            "masteryLevels": {"benoemen": ["beschrijven"], "verklaren": ["uitleggen"]},
+            "masteryLevels": {"benoemen": ["beschrijven", "herkennen"], "verklaren": ["uitleggen"]},
+            "specificationIndex": small_specification_index(),
             "specificationText": {
                 "source": "CvTE, Syllabus biologie havo 2028, versie 2",
                 "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
                 "source_sha256": "test-hash",
                 "pdf_pages": "16-27",
-                "content": "M2.1 specificatie 4: uitleggen",
             },
         }
         response = mapped_model_response()
@@ -666,9 +827,12 @@ class RubriceringAITests(unittest.TestCase):
             assignment["current_programme_matches"][0]["specification_ref"],
             "M2.1, specificatie 4",
         )
-        self.assertEqual(assignment["current_programme_matches"][0]["mastery_level"], "verklaren")
-        self.assertEqual(assignment["current_programme_matches"][0]["mastery_verb"], "uitleggen")
-        self.assertEqual(result["ai_revision"], "rubricering-ai-v5-source-specifications-ce-2028")
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_level"], "benoemen")
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_verb"], "Herkennen")
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_verbs"], ["Herkennen"])
+        self.assertFalse(assignment["current_programme_matches"][0]["requires_human_review"])
+        self.assertFalse(assignment["current_programme"]["requires_human_review"])
+        self.assertEqual(result["ai_revision"], "rubricering-ai-v6-validated-specification-index-ce-2028")
 
 
 if __name__ == "__main__":
