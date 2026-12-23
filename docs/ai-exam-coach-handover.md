@@ -1292,3 +1292,13 @@ De groep “Zombieplanten” is opnieuw beoordeeld tegen de havo-syllabus CE 202
 
 De vijf centrale records zijn opgeslagen met onderbouwing en bronbewijs. Havo 2021 t1 telt nu 33 detailherbeoordeelde vragen (Q1–33). De contextscheiding tussen chrysanten (19–25) en zeeslak (26–28) wordt nog via de actuele publicatieworkflow bevestigd.
 
+
+## Aanvulling 23 december 2026 — havo 2021 t1 vragen 34–36 “18p-tetrasomie”
+
+De contextgroep “18p-tetrasomie” (Q34–36) is opnieuw beoordeeld tegen de havo-syllabus CE 2028:
+- Q34 M8.2.1: chromosomale mutatie; karyotype 47, XX, +i(18p).
+- Q35 O1.6.1: werking van de bloedsomloop; stroom van de linkerboezem naar rechterboezem en hogere longbloeddruk.
+- Q36 M2.3.9: lage pH remt de werking van speekselamylase in de maag.
+
+De drie centrale records zijn inhoudelijk herbeoordeeld met bronbewijs. De centrale havo 2021 t1-rubricering omvat nu Q1–36.
+
