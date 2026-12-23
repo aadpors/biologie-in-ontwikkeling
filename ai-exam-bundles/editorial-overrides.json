@@ -474,6 +474,130 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift geeft antwoord B: bepaalde B- en T-cellen vormen het immunologisch geheugen en behoren tot de verworven (specifieke) afweer. Macrofagen zijn betrokken bij de aangeboren, niet-specifieke afweer en zijn niet de geheugencellen waar de vraag naar vraagt."
       ]
+    },
+    "havo-2022-t1-q39": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93B (ecosysteem en kringloop van stoffen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bekijk BiNaS 7, tabel 93B, en vergelijk de rollen producent, consument en afbreker. Let op wat er met organische stoffen gebeurt wanneer een organisme doodgaat en welk type organisme het materiaal weer afbreekt."
+        },
+        {
+          "stage": 2,
+          "text": "Pas die rollen toe op de context: gieren eten het kadaver en gebruiken de organische stoffen zelf; bacteriën breken organisch materiaal af tot anorganische stoffen. Koppel die twee rollen aan de genummerde vakken in afbeelding 2."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft bacteriën in vak 3 en gieren in vak 2. De aanvulling accepteert ook de termen 'reducenten' voor bacteriën en 'consumenten' voor gieren, maar kent aan die woordelijke formulering samen 1 scorepunt toe. Houd dat onderscheid bij de beoordeling aan."
+      ]
+    },
+    "havo-2022-t1-q40": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bedenk eerst welke nadelen veren op de kop kunnen hebben bij het eten van een kadaver. Denk aan bloed en bacteriën die aan veren blijven kleven, extra poetsgedrag en de bewegingsruimte van de kop."
+        },
+        {
+          "stage": 2,
+          "text": "Kies één voordeel van een kale kop en verbind dat aan een gevolg voor de overlevingskans: bijvoorbeeld minder kans op infectie, minder tijd kwijt aan poetsen of gemakkelijker voedsel opnemen. Alleen een bouwkenmerk noemen is nog geen uitleg van de overlevingskans."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift accepteert meerdere voorbeelden: minder bloed/bacteriën die aan veren blijven kleven, minder tijd kwijt aan poetsen, of gemakkelijker met de kop in het kadaver kunnen bewegen. Voor 2 punten moet naast het voordeel/nadeel ook een passend gevolg voor de overlevingskans worden uitgelegd. Er is geen specifieke BiNaS-tabel die deze aanpassing van de kale kop rechtstreeks onderbouwt; verwijs daarom niet naar een willekeurige huid- of veertabel."
+      ]
+    },
+    "havo-2022-t1-q41": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "87A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87A (huid en de ligging van bloedvaten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "87B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B (warmteregulatie en warmteafgifte) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 87B, om na te gaan hoe warmte via het bloed naar de huid wordt vervoerd. Vergelijk dat met tabel 87A, waarop de huid en de bloedvaten in de huid zijn weergegeven."
+        },
+        {
+          "stage": 2,
+          "text": "Pas het principe toe op de kale kop: warmte uit de romp wordt met het bloed naar de huid van de kop vervoerd. Omdat daar geen veren als isolerende laag zitten, kan de warmte gemakkelijker aan de omgeving worden afgegeven."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift vereist twee afzonderlijke onderdelen: de warmte van de romp wordt met het bloed naar de (huid van de) kop vervoerd (1 punt); door de afwezigheid van veren is daar weinig isolatie en kan de warmteafgifte groot zijn (1 punt). De tabellen 87A/87B tonen algemene huid- en warmteregulatie bij de mens; presenteer ze als natuurkundige/biologische principes, niet als een afbeelding van een gier."
+      ]
+    },
+    "havo-2022-t1-q42": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "82F",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82F (samenstelling van verteringssappen, waaronder maagsap) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 82F, het onderdeel 'maagsap'. Let op de pH en op de functie die bij zoutzuur (HCl) staat vermeld."
+        },
+        {
+          "stage": 2,
+          "text": "Verbind de lage pH van maagsap met het eten van kadavers: een zeer zuur milieu kan ziekteverwekkende bacteriën doden. Bedenk daarnaast dat maagzuur mineralen uit bot kan oplossen, zodat de voedingsstoffen uit bot beschikbaar komen."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift accepteert twee routes voor 2 punten: (1) gieren krijgen veel schadelijke/ziekteverwekkende bacteriën binnen en de lage pH doodt deze; of (2) het zuur lost bot/kalk op, waardoor voedingsstoffen verteerd/opgenomen kunnen worden. In BiNaS 82F staat dat HCl in maagsap micro-organismen doodt en eiwitten denatureert; de botmineralen-toelichting komt uit het CV en mag niet als een letterlijk tabelgegeven worden gepresenteerd."
+      ]
+    },
+    "havo-2022-t1-q43": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Let op het woord 'persistent': het gaat om een stof die niet gemakkelijk wordt afgebroken of uitgescheiden. Onderscheid daarom processen die de stof door het lichaam vervoeren of vasthouden van processen die de stof juist het lichaam uit laten gaan."
+        },
+        {
+          "stage": 2,
+          "text": "Beoordeel elk onderdeel afzonderlijk. Bloed kan een stof door het lichaam vervoeren en levercellen kunnen stoffen opnemen of vasthouden. Gal en voorurine horen bij uitscheidingsroutes richting darm respectievelijk urine; vraag je af of dat bijdraagt aan ophoping in het lichaam of juist aan verwijdering."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft achtereenvolgens: 1 wel, 2 niet, 3 niet, 4 wel. De vraag gaat over bijdragen aan ophoping van de persistente stof, niet over alle organen waar de stof tijdelijk langs kan komen. Er is geen BiNaS-tabel gevonden die het lot van deze specifieke persistente stof rechtstreeks weergeeft; forceer geen verwijzing naar een algemene nier- of gal-tabel."
+      ]
+    },
+    "havo-2022-t1-q44": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees afbeelding 3 zorgvuldig en vergelijk de situaties mét en zonder gieren. Kies één meetbare verandering uit de grafieken, bijvoorbeeld het aantal andere aaseters bij een kadaver of de tijd die zij daar doorbrengen."
+        },
+        {
+          "stage": 2,
+          "text": "Verbind die verandering met contact tussen aaseters en het kadaver. Als meer dieren langer bij hetzelfde kadaver eten, kunnen meer dieren met ziekteverwekkende bacteriën in aanraking komen. Je antwoord moet zowel een verandering uit de grafiek als het gevolg voor de verspreiding noemen."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift verlangt 1 punt voor een relevante verandering die uit afbeelding 3 is afgeleid en 1 punt voor de verklaring van de toename van infectieverspreiding. Voorbeelden zijn meer aaseters bij een kadaver, langer verblijf bij een kadaver of meer contact tussen dieren. De grafiek/context is hier de directe bron; er is geen BiNaS-tabel die deze onderzoeksuitkomst specifieker onderbouwt."
+      ]
     }
   }
 }
