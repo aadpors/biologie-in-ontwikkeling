@@ -56,6 +56,10 @@ assert.match(script, /saved\.sourceFingerprint\s*===\s*expectedFingerprint/,
 assert.match(script, /!decision\.notes\.trim\(\)/,
   "Een brongoedkeuring vereist een inhoudelijke reviewnotitie.");
 assert.match(script, /reject\.textContent = "Controle nodig"/,
+  "De reviewactie moet Controle nodig heten.");
+assert.match(script, /decision\.decision === "changes_required" \? "Lokaal: controle nodig"/,
+  "Een controleverzoek is zichtbaar als controle nodig en blijft geen definitieve blokkade.");
+assert.match(script, /reject\.textContent = "Controle nodig"/,
   "Een negatieve reviewbeslissing moet als controleverzoek worden geformuleerd.");
 assert.match(script, /De bronbundel blijft pending/,
   "Een controleverzoek houdt de bronbundel pending totdat de reviewer expliciet goedkeurt.");
