@@ -635,10 +635,14 @@ for (const exam of sourceExams) {
       assert.equal(currentAssignment?.framework_id, currentFramework.id, examId + ": onbekende CvTE-bron");
       assert.ok(String(currentAssignment.rationale || "").trim().length >= 20, examId + ": CvTE-motivering ontbreekt");
       let currentResult;
+      const previousDetailedReviewPending = String(currentAssignment.revalidation_status || "").includes("pending");
+      let detailedReviewComplete = false;
       if (currentStatus === "mapped") {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
         assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
+        detailedReviewComplete = !previousDetailedReviewPending &&
+          Boolean(currentAssignment.specification_ref && currentAssignment.mastery_level && currentAssignment.mastery_verb);
         currentResult = {
           status: "mapped",
           framework_id: currentFramework.id,
@@ -654,11 +658,13 @@ for (const exam of sourceExams) {
           source: currentFramework.source,
           reviewed: true,
           previous_framework_id: currentAssignment.previous_framework_id || null,
-          revalidation_status: currentAssignment.revalidation_status || "not_recorded"
+          revalidation_status: currentAssignment.revalidation_status ||
+            (detailedReviewComplete ? "reviewed_against_ce_2028_specifications" : "not_recorded")
         };
       } else if (currentStatus === "no_direct_match") {
         const reason = String(currentAssignment.reason || "").trim();
         assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": CvTE no_direct_match mist een motivering");
+        detailedReviewComplete = !previousDetailedReviewPending;
         currentResult = {
           status: "no_direct_match",
           reason,
@@ -668,7 +674,8 @@ for (const exam of sourceExams) {
           source: currentFramework.source,
           reviewed: true,
           previous_framework_id: currentAssignment.previous_framework_id || null,
-          revalidation_status: currentAssignment.revalidation_status || "not_recorded"
+          revalidation_status: currentAssignment.revalidation_status ||
+            (detailedReviewComplete ? "reviewed_against_ce_2028_specifications" : "not_recorded")
         };
       } else {
         throw new Error(examId + ": vraag " + number + " heeft geen geldige CvTE-status");
@@ -692,7 +699,7 @@ for (const exam of sourceExams) {
       programmeClassification = {
         current: currentResult,
         review_status: programmeRubricItem.review_status,
-        detailed_2028_review: "pending"
+        detailed_2028_review: detailedReviewComplete ? "complete" : "pending"
       };
     }
     const questionId = examId + "-q" + pad(number);
