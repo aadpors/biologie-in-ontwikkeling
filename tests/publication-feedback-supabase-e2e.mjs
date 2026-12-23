@@ -32,20 +32,59 @@ async function createPermanentAccount(app_metadata = {}) {
   const suffix = randomUUID();
   const email = `publication-feedback-${suffix}@example.invalid`;
   const password = `BioScope-${suffix}-Aa1!`;
-  const created = checkOk(await api("/auth/v1/admin/users", {
-    method: "POST",
-    key: serviceRoleKey,
-    token: serviceRoleKey,
-    body: { email, password, email_confirm: true, app_metadata }
-  }), "Create local publication-feedback account");
-  const user = created.user || created;
-  assert.ok(user.id, "Auth Admin API must return the new user ID");
+  let user;
+
+  if (Object.keys(app_metadata).length) {
+    // Learner accounts are provisioned by trusted server code with an explicit marker.
+    const created = checkOk(await api("/auth/v1/admin/users", {
+      method: "POST",
+      key: serviceRoleKey,
+      token: serviceRoleKey,
+      body: { email, password, email_confirm: true, app_metadata }
+    }), "Create local server-provisioned learner account");
+    user = created.user || created;
+  } else {
+    // Simulate public permanent e-mail registration. The Auth provider marks this
+    // account as provider=email before the database signup trigger runs.
+    const signup = checkOk(await api("/auth/v1/signup", {
+      method: "POST",
+      body: { email, password }
+    }), "Sign up a permanent e-mail account through public Auth");
+    user = signup.user || signup;
+  }
+
+  assert.ok(user.id, "Auth must return the new user ID");
+  const userId = user.id;
+
+  // If local Auth confirmations are enabled, confirm this synthetic local account
+  // with the test-only service key before creating a password session.
+  if (!signupHasSession(user)) {
+    checkOk(await api(`/auth/v1/admin/users/${userId}`, {
+      method: "PUT",
+      key: serviceRoleKey,
+      token: serviceRoleKey,
+      body: { email_confirm: true }
+    }), "Confirm local e-mail test account");
+  }
+
   const session = checkOk(await api("/auth/v1/token?grant_type=password", {
     method: "POST",
     body: { email, password }
   }), "Sign in publication-feedback test account");
-  assert.equal(session.user?.id, user.id, "The sign-in response must identify the created account");
-  return { id: user.id, email, password, accessToken: session.access_token, user: session.user };
+  assert.equal(session.user?.id, userId, "The sign-in response must identify the created account");
+
+  // Read the canonical user after the trigger has run; do not rely on a signup
+  // response that may contain a pre-trigger representation.
+  const canonical = checkOk(await api(`/auth/v1/admin/users/${userId}`, {
+    key: serviceRoleKey,
+    token: serviceRoleKey
+  }), "Read canonical publication-feedback test account");
+  const canonicalUser = canonical.user || canonical;
+  return { id: userId, email, password, accessToken: session.access_token, user: canonicalUser };
+}
+
+function signupHasSession(user) {
+  return typeof user?.access_token === "string" || typeof user?.session?.access_token === "string";
 }
 
 const createdIds = [];
