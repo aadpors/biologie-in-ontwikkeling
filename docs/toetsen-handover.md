@@ -302,3 +302,33 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De databaseproeven controleren ID-only opslag, permanente leerlingtoegang, eigenaarschap, immutable eerste pogingen en AI-gebruik vóór/na de eerste poging.
 - Featurebranch: feature/practice-set-progress-reporting.
 - **Productie is nog niet gewijzigd.** De databasewijzigingen en frontend worden pas na geslaagde PR-validatie en de afzonderlijke productie-migratiecontrole vrijgegeven.
+
+
+## Timeoutbestendige voortzetting en actuele validatie — 23 december 2026, 14:31 CET
+
+### Werkafspraak bij lange sessies
+- Bij grote oefenomgevingswijzigingen niet wachten tot een volledige bouw-/test-/documentatieronde klaar is voordat de handover wordt opgeslagen.
+- Werk in kleine, zelfstandig controleerbare stappen: (1) handover/branch/PR-status vaststellen, (2) één gerichte wijziging, (3) gerichte tests, (4) handover direct bijwerken en committen, (5) pas daarna volgende wijziging.
+- Als een sessie of toolcall timeout, is de laatste gecommitte handover het herstelpunt. Geen ongedocumenteerde wijzigingen of claims over afgeronde tests.
+- Houd main, productie-Supabase en GitHub Pages buiten deze iteratieve ontwikkelstappen; wijzig ze alleen na expliciete releasebeslissing en gecontroleerde checks.
+
+### Oefenomgeving: actuele ontwikkelstand
+- Featurebranch: feature/practice-set-progress-reporting.
+- PR [#154](https://github.com/aadpors/biologie-in-ontwikkeling/pull/154), base main, open en niet gemerged.
+- Laatst gecontroleerde branch-head: a7a221909e6d2cdd7901a313fe27a782d68a7b32.
+- De branch bevat de gedeelde-oefensetroute in de normale oefenmodule, filtervergrendeling en Verlaat deze oefenset, setgebonden voortgang/eerste beoordeelde pogingen/AI-marker en de rapportageknop/-pagina. De docent-editor heeft autosave/herstel en gepubliceerde sets blijven expliciet opslaan; de leerlingset-ID's zijn verankerd zodra deelnemers starten.
+- Geen merge of nieuwe productie-Supabase-migratie uitgevoerd vanuit deze branch. De PR-beschrijving vermeldt dat de frontend/databasewijzigingen nog niet live zijn.
+
+### Laatste CI-resultaat voor branch-head a7a2219
+- Supabase Auth/PostgREST practice-set-integratie: geslaagd, run 51341781136.
+- PostgreSQL practice-set-integratie: geslaagd, run 51341781150.
+- Websitevalidatie: run 51341781226, overall failure.
+- In die websitevalidatie zijn homepagebrowser, algemene validate, oefensetbrowser, adminbrowser, leerlingaccountbrowser, lokale Supabase-leerlingtests en browser-practical geslaagd.
+- De enige falende job is ai-source-review-browser, stap Verify all source bundles, local human review and export in Chromium. Dit is een AI-bronreview-workbench-regressie, geen mislukte oefensetbrowser-/rapportagetest. Wel blokkeert deze job de groene integrale PR-CI; eerst de concrete assertion/log vaststellen en gericht oplossen.
+- Laatste PR-checkstatus moet opnieuw worden opgehaald voordat merge-/releaseklaar wordt gemeld.
+
+### Eerstvolgende kleine stap
+1. Haal de failure-output/log van run 51341781226 voor job ai-source-review-browser op en identificeer de exacte falende assertion.
+2. Reproduceer en herstel uitsluitend die regressie (of documenteer indien aantoonbaar een testfixture/fingerprint-stale issue); geen brede refactor.
+3. Voeg/commit de gerichte fix en update deze handover met commit + rerun-resultaat.
+4. Daarna oefenset-PR #154 opnieuw integraal valideren; merge en productie blijven afzonderlijke expliciete stappen.
