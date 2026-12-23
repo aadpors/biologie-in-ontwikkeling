@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v2-detailed-review",
-    "publishedFingerprint": "0a72a091b174bc9b4d3e4140abce6d86d26a7ab92e50358a22f964afcf76fea1",
+    "publishedFingerprint": "2fb36622920524e5498e0ddb783fd4dc42bfffd5255825508ea785b5768366f7",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "3c33792e219c30e01663ec7919c570917b054943",
+    "programmeRubricSha": "a5284f9fb27d73436ae83dbb7ef68325934bb52c",
     "contextTitlesPath": "scripts/exam-context-titles.json",
     "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
     "sourceDocumentOverridesPath": "scripts/exam-source-document-overrides.json",
@@ -16403,18 +16403,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling beschrijft een vergelijkend experiment met bonen op Marszand en potgrond, inclusief controle van omstandigheden en meting van biomassa.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "A5, specificaties 5 en 6, zijn rechtstreeks getoetst: de kandidaat beschrijft een uitvoerbaar werkplan voor een vergelijkend experiment, houdt de overige omstandigheden gelijk, gebruikt een gelijk aantal bonenplanten per conditie en bepaalt de biomassa door de planten te drogen en te wegen. De examenvraag vraagt daarmee zowel om de opzet van het onderzoek als om de relevante meting.",
+            "evidence": "De vraag vraagt expliciet om de opzet van het experiment en om de bepaling van biomassa. Het correctievoorschrift kent afzonderlijk punten toe voor twee groepen kweekbakken met verschillende grond, meerdere bonen met gelijke aantallen, identieke omstandigheden behalve de grond, en het drogen en wegen van de planten. Dit correspondeert met A5.5 (werkplan) en A5.6 (waarnemingen en meetgegevens verzamelen). De weegschaal is als materiaal beschikbaar, maar het correctievoorschrift vraagt niet afzonderlijk om de naam van een meetinstrument.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -16472,33 +16473,34 @@
       },
       "classification": {
         "status": "classified",
-        "theme": "Stofwisseling en transport",
-        "concept": "O1.2 Fotosynthese",
-        "end": "O1 · Stofwisseling van het organisme",
+        "theme": "Stofwisseling en energie",
+        "concept": "M2.3 Assimilatie en dissimilatie",
+        "end": "M2 · Stofwisseling van de cel",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "O1",
+            "endterm_code": "M2",
             "official_codes": [
-              "B3"
+              "B2"
             ],
-            "endterm": "O1 · Stofwisseling van het organisme",
-            "concept_code": "O1.2 Fotosynthese",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag beoordeelt de invloed van de Marsatmosfeer, zuurstofbeschikbaarheid en temperatuur op huidmondjes, fotosynthese en enzymactiviteit.",
+            "endterm": "M2 · Stofwisseling van de cel",
+            "concept_code": "M2.3 Assimilatie en dissimilatie",
+            "specification_ref": "M2.3, specificatie 4; M2.3, specificatie 9",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "M2.3, specificaties 4 en 9, zijn rechtstreeks getoetst. De drie uitspraken vragen om herkenning van de rol van CO2 bij de fotosynthese en de invloed van temperatuur op enzymwerking. De uitspraak over zuurstof als beperkende factor voor fotosynthese wordt beoordeeld vanuit de stoffen die bij fotosynthese worden verbruikt en gevormd. De uitspraak over huidmondjes wordt in deze context gekoppeld aan CO2-opname voor de fotosynthese; de vraag toetst niet afzonderlijk de osmotische werking van sluitcellen.",
+            "evidence": "De vraag bevat drie uitspraken over huidmondjes, zuurstof als mogelijke beperkende factor voor fotosynthese en temperatuur als beperkende factor voor enzymactiviteit. De context vermeldt een Marsatmosfeer met 96,0% CO2, 1,9% N2 en 0,15% O2 en een gemiddelde temperatuur van -55 °C. Het officiële correctievoorschrift geeft als juiste beoordeling: uitspraak 1 onjuist, 2 onjuist, 3 juist. Dit sluit aan bij M2.3.4 (fotosynthese) en M2.3.9 (temperatuur en pH beïnvloeden enzymwerking).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -16575,18 +16577,19 @@
             ],
             "endterm": "M2 · Stofwisseling van de cel",
             "concept_code": "M2.3 Assimilatie en dissimilatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag herkent fosfor en stikstof in DNA en aminozuren als bestanddelen van organische stoffen die planten opbouwen.",
+            "specification_ref": "M2.3, specificatie 5",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "M2.3, specificatie 5, is de meest directe CE-koppeling: de vraag toetst de elementaire samenstelling van organische bouwstoffen die bij assimilatie in planten worden gevormd. De kandidaat moet herkennen dat DNA zowel fosfor als stikstof bevat en aminozuren stikstof maar geen fosfor.",
+            "evidence": "De context beschrijft dat Marszand fosfor als fosfaat en stikstof als nitraat en ammonium bevat. De vraag vraagt vervolgens of DNA en aminozuren fosfor en/of stikstof bevatten. Het officiële correctievoorschrift geeft antwoord E: DNA bevat zowel fosfor als stikstof; aminozuren bevatten alleen stikstof. Dit betreft de samenstelling van bouwstoffen binnen de assimilatiecontext, niet genexpressie of erfelijkheid.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -16659,18 +16662,19 @@
             ],
             "endterm": "P1 · Regulatie van ecosystemen",
             "concept_code": "P1.2 Kringloop",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Bodembacteriën zetten organisch gebonden stikstof om in nitraat en spelen zo een rol in de stikstofkringloop.",
+            "specification_ref": "P1.2, specificatie 1; P1.2, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "benoemen",
+            "rationale": "P1.2, specificaties 1 en 2, zijn rechtstreeks getoetst: de kandidaat herkent welke bacteriën de omzetting van organisch gebonden stikstof naar nitraat mogelijk maken en onderscheidt de processen in de stikstofkringloop. Rottingsbacteriën breken organische stikstofverbindingen af; nitrificerende bacteriën zetten ammonium om in nitriet/nitraat; denitrificerende bacteriën zetten nitraat juist om in stikstofgas.",
+            "evidence": "De vraag beschrijft dat na het onderspitten van bonenplanten stikstofhoudende organische stoffen uit plantenresten naar nitraat moeten worden omgezet. De kandidaat beoordeelt drie bacteriegroepen: denitrificerende, nitrificerende en rottingsbacteriën. Het officiële correctievoorschrift geeft: 1 niet, 2 wel, 3 wel. De vraag raakt daarmee zowel het verloop van de stikstofkringloop als de processen die daarop van invloed zijn.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -16711,32 +16715,53 @@
       "classification": {
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
-        "concept": "P3.1 Voedselrelatie",
-        "end": "P3 · Interactie in ecosystemen",
+        "concept": "P1.2 Kringloop",
+        "end": "P1 · Regulatie van ecosystemen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P3",
+            "endterm_code": "P1",
             "official_codes": [
-              "D4"
+              "B8"
             ],
-            "endterm": "P3 · Interactie in ecosystemen",
-            "concept_code": "P3.1 Voedselrelatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling verklaart het effect van een afwijkende Marsatmosfeer op knolletjesbacteriën die in symbiose met bonenplanten leven.",
-            "additional_matches": [],
+            "endterm": "P1 · Regulatie van ecosystemen",
+            "concept_code": "P1.2 Kringloop",
+            "specification_ref": "P1.2, specificatie 1; P1.2, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "P1.2, specificaties 1 en 2, vormen de primaire koppeling: de vraag vraagt waarom stikstofbinding door knolletjesbacteriën op Mars lager is en toetst daarmee een proces in de stikstofkringloop. De antwoordkey accepteert drie alternatieve verklaringsroutes: minder beschikbaar N2 voor stikstoffixatie; minder O2 waardoor minder aerobe dissimilatie/respiratie plaatsvindt; of hogere CO2 waardoor bodemverzuring de enzymwerking vermindert. Omdat één van deze routes voldoende is voor het ene scorepunt, zijn de twee laatste routes als alternatieve M2.3-koppeling vastgelegd en niet als gezamenlijk vereiste extra eindtermen. Het examenwerkwoord 'verklaar' bepaalt niet zelfstandig het beheersingsniveau; de gekozen syllabusregels gebruiken 'beschrijven' en 'benoemen'.",
+            "evidence": "De context vermeldt voor Mars 1,9% N2 en 0,15% O2 tegenover 78,1% N2 en 20,9% O2 op aarde, en 96,0% CO2 tegenover 0,05% op aarde. De vraag vraagt waarom de stikstofbinding door knolletjesbacteriën lager zal zijn. Het officiële correctievoorschrift noemt als toegestane voorbeelden: lagere N2-concentratie waardoor stikstof minder makkelijk wordt gebonden; lagere O2-concentratie waardoor minder verbranding/respiratie plaatsvindt; hogere CO2-concentratie waardoor bodemverzuring en minder goede enzymwerking optreden.",
+            "additional_matches": [
+              {
+                "status": "mapped",
+                "framework_id": "havo-current-ce-2028",
+                "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+                "endterm_code": "M2",
+                "official_codes": [
+                  "B2"
+                ],
+                "endterm": "M2 · Stofwisseling van de cel",
+                "concept_code": "M2.3 Assimilatie en dissimilatie",
+                "specification_ref": "M2.3, specificatie 6; M2.3, specificatie 9",
+                "mastery_level": "benoemen",
+                "mastery_verb": "beschrijven",
+                "role": "alternatieve door de antwoordkey geaccepteerde uitlegroute; niet gezamenlijk verplicht met de primaire P1.2-koppeling",
+                "rationale": "De antwoordkey accepteert als alternatieve uitleg dat minder O2 op Mars tot minder aerobe dissimilatie/respiratie in knolletjesbacteriën leidt (M2.3.6), of dat hogere CO2-concentratie de bodem verzuurt en enzymwerking vermindert (M2.3.9). Deze routes zijn inhoudelijk geldig, maar de kandidaat hoeft voor het ene scorepunt slechts één passende verklaring te geven.",
+                "evidence": "Het officiële correctievoorschrift noemt expliciet de lagere O2-concentratie met minder verbranding in knolletjesbacteriën en de hogere CO2-concentratie met bodemverzuring en minder goed werkende enzymen.",
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+                "reviewed": true
+              }
+            ],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
