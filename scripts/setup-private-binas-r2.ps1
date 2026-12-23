@@ -97,7 +97,7 @@ try {
         throw "De custom-domainstatus kon niet worden gecontroleerd. Upload afgebroken. $($domainOutput -join ' ')"
     }
     $domainText = ($domainOutput | ForEach-Object { [string]$_ }) -join [Environment]::NewLine
-    $domainMatches = [regex]::Matches($domainText, '(?i)\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}\b')
+    $domainMatches = [regex]::Matches($domainText, '(?i)\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b')
     if ($domainMatches.Count -gt 0) {
         $domains = ($domainMatches | ForEach-Object { $_.Value } | Select-Object -Unique) -join ", "
         throw "Deze bucket heeft een custom domain gekoppeld ($domains). Verwijder die eerst in Cloudflare R2 en voer de upload daarna opnieuw uit."
