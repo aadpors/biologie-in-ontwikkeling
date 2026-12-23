@@ -450,6 +450,19 @@ async function installMock(page) {
     assert.ok((await editedPublishedRow.locator(".practice-set-actions a").filter({ hasText: "Open leerlinglink" }).getAttribute("href")).includes("/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD"), "De bestaande leerlinglink moet na bewerken identiek blijven");
     assert.equal(await editedPublishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).count(), 1, "Rapportageknop moet na bewerken beschikbaar blijven");
     assert.equal((await teacher.evaluate(() => window.__practiceUpdateArgs)).p_title, "Gedeelde oefenset aangepast", "Een gedeelde set moet via de beveiligde update-RPC worden bijgewerkt");
+    const reportPage = await teacherContext.newPage();
+    reportPage.on("pageerror", e => errors.push("report: " + e.message));
+    await installMock(reportPage);
+    await reportPage.goto("http://127.0.0.1:8000/oefenset-rapportage.html?id=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", { waitUntil: "networkidle" });
+    await reportPage.locator("#report-content").waitFor({ state: "visible" });
+    assert.equal(await reportPage.locator("#report-set-title").innerText(), "Oefenen: tekenbeten");
+    assert.equal(await reportPage.locator("#report-participants").innerText(), "1");
+    assert.match(await reportPage.locator("#report-participant-rows").innerText(), /ABCDEF1234/);
+    await reportPage.locator("#report-learner-details details").first().locator("summary").click();
+    assert.match(await reportPage.locator("#report-learner-details").innerText(), /AI na eerste poging/);
+    assert.doesNotMatch(await reportPage.locator("#report-content").innerText(), /docent@example\.test|learners\.bioscope\.invalid/, "Rapportage mag geen e-mailadressen tonen");
+    const reportMetrics = await reportPage.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+    assert.ok(reportMetrics.document <= reportMetrics.viewport, "De rapportage mag geen horizontale overflow veroorzaken");
     await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
 
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
