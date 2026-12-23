@@ -224,7 +224,7 @@ create or replace function public.record_teacher_practice_set_progress(
  p_practice_set_id uuid,p_question_id text,p_answer jsonb,p_self_score integer,p_answer_model_revealed boolean,p_answered boolean
 )
 returns boolean language sql volatile security invoker set search_path='' as $fn$
- select bioscope_private.record_teacher_practice_set_progress($1,$2,$3,$4,$5);
+ select bioscope_private.record_teacher_practice_set_progress($1,$2,$3,$4,$5,$6);
 $fn$;
 revoke all on function public.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean,boolean) from public,anon;
 grant execute on function public.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean,boolean) to authenticated;
@@ -243,7 +243,7 @@ begin
  if not exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=p_practice_set_id and i.question_id=p_question_id) then
   raise exception 'Deze vraag hoort niet bij de oefenset';
  end if;
- perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_user::text||':'||p_practice_set_id::text||':'||p_question_id,0));
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_user::text||':'||p_question_id,0));
  insert into bioscope_private.teacher_practice_set_participants(practice_set_id,user_id)
  values(p_practice_set_id,v_user) on conflict(practice_set_id,user_id) do update set last_active_at=now();
  select exists(select 1 from bioscope_private.teacher_practice_set_ai_usage a
