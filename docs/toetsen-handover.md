@@ -249,3 +249,15 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Het oude adres `toetsen.html` zonder code leidt bezoekers zonder actieve docentrol naar de code-invoer van de leerlingomgeving. Oude links met `toetsen.html?oefenen=...` worden doorgestuurd met behoud van de code. De interne docentnavigatie gebruikt expliciet `toetsen.html?docent=1`; een bestaande aangemelde docent kan ook een oude bladwijzer zonder parameter blijven gebruiken.
 - De databaseaanpassing staat als aanvullende migratie `20261222190000_allow_published_practice_set_updates.sql`. Deze vervangt uitsluitend de update-RPC; de controle op docentrol en eigenaarschap blijft gelden. Rechtstreekse schrijftoegang op tabellen wordt niet verleend.
 - Browser-, PostgreSQL- en Supabase-integratietests controleren de leerlingroute, het bewerken van een gedeelde set, het behoud van de deelcode en het ophalen van de bijgewerkte set.
+
+
+## Automatisch opslaan en herstel van oefensets — 23 december 2026
+
+- De editor schrijft tussentijdse wijzigingen direct weg naar een lokale herstelkopie in de browseropslag. Bij opnieuw openen van de docentomgeving verschijnt een herstelmelding met **Herstel bewerking** en **Verwijder herstelkopie**.
+- Een nieuwe oefenset wordt automatisch als serverconcept aangemaakt zodra de set een naam en minimaal één geselecteerde vraag bevat. Daarna worden wijzigingen aan dat concept automatisch via de bestaande beveiligde update-RPC opgeslagen.
+- Bestaande concepten worden automatisch op de server bijgewerkt. De bewerkstatus blijft actief; er wordt niet automatisch teruggeschakeld naar Mijn oefensets.
+- Bij een al gepubliceerde oefenset wordt alleen de lokale herstelkopie automatisch bijgewerkt. De gedeelde versie en leerlinglink veranderen pas wanneer de docent expliciet **Wijzigingen opslaan** kiest. Zo zien leerlingen geen tussentijdse, onvolledige aanpassingen.
+- De lokale herstelkopie is per ingelogde docent gescheiden. Als een nieuwe set nog geen naam of vraag heeft, blijft de herstelkopie lokaal totdat de servervoorwaarden voor een concept zijn vervuld.
+- De editor toont een aparte opslagstatus, waaronder wanneer een concept automatisch is opgeslagen of wanneer alleen de lokale herstelkopie is bijgewerkt.
+- Browserregressietests controleren herstel na herladen, automatisch aanmaken van een serverconcept, automatisch bijwerken van een bestaand concept en het uitstellen van wijzigingen aan gepubliceerde sets tot de expliciete opslagactie.
+- Er is geen databaseschemawijziging nodig; de bestaande beveiligde RPC's voor aanmaken en bijwerken worden hergebruikt.
