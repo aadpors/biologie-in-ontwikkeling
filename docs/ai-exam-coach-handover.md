@@ -79,6 +79,19 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
   - `havo-2022-t1-q30` — twee hints die natuurlijke selectie (predatie/energiekosten) onderscheiden van seksuele selectie (partnerkeuze). Geen specifieke BiNaS-tabel gevonden die deze situatie rechtstreeks behandelt.
 - Tabellen over menselijke genlocaties zijn bewust niet als bron voor zebravis-transgenen gebruikt; de vraagafbeelding geeft de relevante chromosomen en transgenposities zelf.
 
+### Zesde inhoudelijke batch — havo 2022 tijdvak 1, context Alg doet oliepalm na (24 december 2026)
+
+- Alle acht vragen in de contextgroep zijn voorzien van twee stapsgewijze hints; zes hebben een gecontroleerde BiNaS-verwijzing:
+  - `havo-2022-t1-q01` — geen tabel: de vraag vraagt om een tweede ecologisch argument naast verlies van bosgebied. De hint stuurt naar bestrijdingsmiddelen, CO₂-uitstoot bij verwerking, koolstofopslag door bos of transportenergie.
+  - `havo-2022-t1-q02` — BiNaS `69A` (fotosynthese/koolstofassimilatie): de tabel laat C3-suiker als uitgangspunt zien voor de vorming van onder meer vetzuren. Het officiële antwoord is D, voortgezette assimilatie.
+  - `havo-2022-t1-q03` — BiNaS `78` (de vier rijken): dieren hebben geen celwand; schimmels wel. Het officiële antwoord is B.
+  - `havo-2022-t1-q04` — BiNaS `75` (osmotische waarden): hogere NaCl-concentratie geeft een hogere osmotische waarde; de oplossing is hypertoon en de algencellen verliezen water en krimpen. Het officiële antwoord is A.
+  - `havo-2022-t1-q05` — BiNaS `69A` als contrast voor lichtafhankelijke autotrofe koolstofassimilatie. Omdat het experiment in het donker plaatsvindt en glucose is toegevoegd, is de levenswijze in deze proef alleen heterotroof. Het officiële antwoord is C.
+  - `havo-2022-t1-q06` — geen tabel: de grafiek is de directe bron. Nitraat raakt op terwijl glucose aanwezig blijft en de populatiedichtheid stabiliseert; het officiële antwoord is D.
+  - `havo-2022-t1-q07` — BiNaS `67G2` (vetzuurstructuren) en `67H1` (aminozuurstructuren). Vetzuren bevatten geen N in de getoonde structuur, aminozuren wel; een hoge C/N-verhouding betekent relatief weinig N. Het officiële antwoord is C.
+  - `havo-2022-t1-q08` — BiNaS `71M1` (gebruik van plasmiden bij genetische modificatie). De tabel ondersteunt het algemene principe van het inbrengen van een gewenst gen; de concrete zouttolerantiegenen en algen komen uit de examenvraag. Het CV vereist dat die genen in het DNA/genoom van S. obliquus worden gebracht.
+- De geselecteerde BiNaS-pagina's 69A, 75, 78, 67G2, 67H1 en 71M1 zijn visueel gecontroleerd. De PDF of afbeeldingen zijn niet in GitHub of Cloudflare opgeslagen.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.

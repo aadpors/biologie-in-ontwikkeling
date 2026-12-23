@@ -70,7 +70,13 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
     "havo-2022-t1-q41": ["87A", "87B"],
     "havo-2022-t1-q42": ["82F"],
     "havo-2022-t1-q28": ["76B"],
-    "havo-2022-t1-q29": ["76B"]
+    "havo-2022-t1-q29": ["76B"],
+    "havo-2022-t1-q02": ["69A"],
+    "havo-2022-t1-q03": ["78"],
+    "havo-2022-t1-q04": ["75"],
+    "havo-2022-t1-q05": ["69A"],
+    "havo-2022-t1-q07": ["67G2", "67H1"],
+    "havo-2022-t1-q08": ["71M1"]
   };
   for (const [questionId, tables] of Object.entries(expected)) {
     const override = active.questions[questionId];
@@ -87,7 +93,7 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
   assert.ok(activeImmunization.editorialNotes?.some(note => note.includes("verzin daarom geen tabelnummer")));
   assert.ok(!active.questions["havo-2022-t1-q33"],
     "Vraag 33 blijft ongemapt omdat de normale respiratiegrafiek de niesreflex/buikspieren niet rechtstreeks onderbouwt.");
-  for (const id of ["havo-2022-t1-q40", "havo-2022-t1-q43", "havo-2022-t1-q44", "havo-2022-t1-q27", "havo-2022-t1-q30"]) {
+  for (const id of ["havo-2022-t1-q40", "havo-2022-t1-q43", "havo-2022-t1-q44", "havo-2022-t1-q27", "havo-2022-t1-q30", "havo-2022-t1-q01", "havo-2022-t1-q06"]) {
     assert.equal(active.questions[id]?.referenceResources, undefined,
       id + ": er mag geen niet-onderbouwde BiNaS-verwijzing worden toegevoegd.");
     assert.deepEqual(active.questions[id]?.preparedHints?.map(hint => hint.stage), [1, 2]);
@@ -99,6 +105,11 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
   assert.ok(active.questions["havo-2022-t1-q29"].editorialNotes.some(note => note.includes("antwoord C")));
   assert.ok(active.questions["havo-2022-t1-q27"].editorialNotes.some(note => note.includes("1 onjuist, 2 onjuist, 3 juist")));
   assert.ok(active.questions["havo-2022-t1-q30"].editorialNotes.some(note => note.includes("seksuele selectie")));
+  assert.ok(active.questions["havo-2022-t1-q04"].editorialNotes.some(note => note.includes("hypertoon")));
+  assert.ok(active.questions["havo-2022-t1-q05"].editorialNotes.some(note => note.includes("alleen een heterotrofe levenswijze")));
+  assert.ok(active.questions["havo-2022-t1-q06"].editorialNotes.some(note => note.includes("nitraat")));
+  assert.ok(active.questions["havo-2022-t1-q07"].editorialNotes.some(note => note.includes("hoge C/N-verhouding")));
+  assert.ok(active.questions["havo-2022-t1-q08"].editorialNotes.some(note => note.includes("71M1")));
   assert.ok(active.questions["havo-2022-t1-q43"].editorialNotes.some(note => note.includes("1 wel, 2 niet, 3 niet, 4 wel")));
 });
 
