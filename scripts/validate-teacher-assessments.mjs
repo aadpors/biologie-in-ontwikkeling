@@ -21,7 +21,7 @@ for(const table of ['teacher_practice_sets','teacher_practice_set_items']) {
  assert.ok(sql.includes('alter table public.'+table+' enable row level security'),'RLS ontbreekt voor '+table);
 }
 assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback|beoordeling opslaan/i.test(studentPage),'Gedeelde oefenmodule bevat nog summatieve inlever- of beoordelingslogica');
-assert.ok(studentPage.includes('Je docent kan je voortgang')&&studentPage.includes('Er wordt geen cijfer gegeven'),'Leerling moet vooraf geïnformeerd worden over zichtbare voortgang en dat de set geen cijfer oplevert');
+assert.ok(studentPage.includes('kan je docent je voortgang')&&studentPage.includes('Er wordt geen cijfer gegeven'),'Leerling moet vooraf geïnformeerd worden over zichtbare voortgang en dat de set geen cijfer oplevert');
 assert.ok(examPage.includes('function renderQuestion(q,index)')&&examPage.includes('answerModelMarkup(q)'),'De gedeelde set moet de bestaande vraagweergave en antwoordmodellen gebruiken');
 assert.ok(page.includes('filter-end') && page.includes('matches("end",c.end)'),'Docent moet ook op eindterm kunnen filteren');
 assert.ok(page.includes('const filterOptions=new Map(),filterSelections=new Map()') && page.includes('filterOptions.set(def.id,values)') && page.includes('chosen.has(String(value??""))'),'Alle filters moeten hun meerkeuzeselecties uit de examendataset verwerken');
