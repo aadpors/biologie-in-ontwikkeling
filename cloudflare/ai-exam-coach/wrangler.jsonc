@@ -18,7 +18,9 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["AiUsageLimiter"]
+      "new_sqlite_classes": [
+        "AiUsageLimiter"
+      ]
     }
   ],
   "vars": {
@@ -31,5 +33,12 @@
   },
   "observability": {
     "enabled": false
-  }
+  },
+  "r2_buckets": [
+    {
+      "binding": "BINAS_PRIVATE",
+      "bucket_name": "bioscope-private-binas",
+      "jurisdiction": "eu"
+    }
+  ]
 }
