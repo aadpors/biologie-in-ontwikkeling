@@ -56,6 +56,30 @@ jobs:
             exit 1
           fi
           echo "::add-mask::$SUPABASE_PRODUCTION_DB_URL"
+          python3 - "$SUPABASE_PRODUCTION_DB_URL" "$CONFIRM_PROJECT_REF" <<'PY'
+          import sys
+          from urllib.parse import unquote, urlsplit
+
+          connection = urlsplit(sys.argv[1])
+          project_ref = sys.argv[2]
+          username = unquote(connection.username or "")
+          hostname = (connection.hostname or "").lower()
+
+          direct_connection = (
+              hostname == f"db.{project_ref}.supabase.co"
+              and username == "postgres"
+          )
+          pooler_connection = (
+              hostname.endswith(".pooler.supabase.com")
+              and username == f"postgres.{project_ref}"
+          )
+          if connection.scheme not in {"postgres", "postgresql"} or not (direct_connection or pooler_connection):
+              raise SystemExit(
+                  "The database URI does not identify the confirmed Supabase project. "
+                  "Use that project's direct connection URI or its Supavisor pooler URI."
+              )
+          print("Database URI project identity matches the confirmed Supabase project.")
+          PY
           echo "Target confirmation accepted for Supabase project xhlkjruauimxrjyvqiac."
           echo "Requested mode: $REQUESTED_MODE"
 
