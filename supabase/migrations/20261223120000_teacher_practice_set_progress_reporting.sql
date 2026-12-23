@@ -85,6 +85,7 @@ create table if not exists bioscope_private.teacher_practice_set_progress (
  user_id uuid not null,
  question_id text not null,
  answer jsonb not null default '{}'::jsonb,
+ answered boolean not null default true,
  self_score integer,
  answer_model_revealed boolean not null default false,
  first_answered_at timestamptz not null default now(),
@@ -176,7 +177,8 @@ begin
  end if;
  select coalesce(jsonb_agg(jsonb_build_object(
   'question_id',p.question_id,'answer',p.answer,'self_score',p.self_score,
-  'answer_model_revealed',p.answer_model_revealed,'updated_at',p.updated_at
+  'answered',p.answered,'answer_model_revealed',p.answer_model_revealed,'updated_at',p.updated_at,
+  'first_attempted',exists(select 1 from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=p.practice_set_id and a.user_id=p.user_id and a.question_id=p.question_id)
  ) order by i.position),'[]'::jsonb)
  into v_result
  from bioscope_private.teacher_practice_set_progress p
@@ -194,7 +196,7 @@ revoke all on function public.get_my_teacher_practice_set_progress(uuid) from pu
 grant execute on function public.get_my_teacher_practice_set_progress(uuid) to authenticated;
 
 create or replace function bioscope_private.record_teacher_practice_set_progress(
- p_practice_set_id uuid,p_question_id text,p_answer jsonb,p_self_score integer,p_answer_model_revealed boolean
+ p_practice_set_id uuid,p_question_id text,p_answer jsonb,p_self_score integer,p_answer_model_revealed boolean,p_answered boolean
 )
 returns boolean language plpgsql security definer set search_path='' as $fn$
 declare v_user uuid;
@@ -208,22 +210,22 @@ begin
  insert into bioscope_private.teacher_practice_set_participants(practice_set_id,user_id)
  values(p_practice_set_id,v_user) on conflict(practice_set_id,user_id) do update set last_active_at=now();
  insert into bioscope_private.teacher_practice_set_progress(
-  practice_set_id,user_id,question_id,answer,self_score,answer_model_revealed
- ) values(p_practice_set_id,v_user,p_question_id,coalesce(p_answer,'{}'::jsonb),p_self_score,coalesce(p_answer_model_revealed,false))
+  practice_set_id,user_id,question_id,answer,answered,self_score,answer_model_revealed
+ ) values(p_practice_set_id,v_user,p_question_id,coalesce(p_answer,'{}'::jsonb),coalesce(p_answered,false),p_self_score,coalesce(p_answer_model_revealed,false))
  on conflict(practice_set_id,user_id,question_id) do update set
-  answer=excluded.answer,self_score=excluded.self_score,answer_model_revealed=excluded.answer_model_revealed,updated_at=now();
+  answer=excluded.answer,answered=excluded.answered,self_score=excluded.self_score,answer_model_revealed=excluded.answer_model_revealed,updated_at=now();
  return true;
 end; $fn$;
-revoke all on function bioscope_private.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean) from public,anon;
-grant execute on function bioscope_private.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean) to authenticated;
+revoke all on function bioscope_private.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean,boolean) from public,anon;
+grant execute on function bioscope_private.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean,boolean) to authenticated;
 create or replace function public.record_teacher_practice_set_progress(
- p_practice_set_id uuid,p_question_id text,p_answer jsonb,p_self_score integer,p_answer_model_revealed boolean
+ p_practice_set_id uuid,p_question_id text,p_answer jsonb,p_self_score integer,p_answer_model_revealed boolean,p_answered boolean
 )
 returns boolean language sql volatile security invoker set search_path='' as $fn$
  select bioscope_private.record_teacher_practice_set_progress($1,$2,$3,$4,$5);
 $fn$;
-revoke all on function public.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean) from public,anon;
-grant execute on function public.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean) to authenticated;
+revoke all on function public.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean,boolean) from public,anon;
+grant execute on function public.record_teacher_practice_set_progress(uuid,text,jsonb,integer,boolean,boolean) to authenticated;
 
 create or replace function bioscope_private.record_teacher_practice_set_first_attempt(
  p_practice_set_id uuid,p_question_id text,p_answer jsonb,p_earned_points numeric,p_max_points numeric,p_attempted_at timestamptz
@@ -317,7 +319,7 @@ begin
    select jsonb_agg(jsonb_build_object(
     'learner_code',split_part(u.email,'@',1),
     'started_at',p.started_at,'last_active_at',p.last_active_at,
-    'answered_count',(select count(*) from bioscope_private.teacher_practice_set_progress pr where pr.practice_set_id=s.id and pr.user_id=p.user_id),
+    'answered_count',(select count(*) from bioscope_private.teacher_practice_set_progress pr where pr.practice_set_id=s.id and pr.user_id=p.user_id and pr.answered),
     'scored_count',(select count(*) from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=s.id and a.user_id=p.user_id),
     'ai_used_question_count',(select count(*) from bioscope_private.teacher_practice_set_ai_usage au where au.practice_set_id=s.id and au.user_id=p.user_id),
     'ai_response_count',(select coalesce(sum(au.successful_response_count),0) from bioscope_private.teacher_practice_set_ai_usage au where au.practice_set_id=s.id and au.user_id=p.user_id),
