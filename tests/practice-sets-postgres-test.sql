@@ -192,6 +192,18 @@ SET ROLE service_role;
 SELECT set_config('request.jwt.claims','{"role":"service_role","app_metadata":{}}',false);
 SELECT public.record_bioscope_ai_assistance('22222222-2222-4222-8222-222222222222','havo-2026-t1-q01',current_setting('bioscope_test.set_id')::uuid);
 SELECT public.record_bioscope_ai_assistance('22222222-2222-4222-8222-222222222222','havo-2026-t1-q02',current_setting('bioscope_test.set_id')::uuid);
+-- The old deployed Worker calls the same RPC without a set identifier.
+SELECT public.record_bioscope_ai_assistance('22222222-2222-4222-8222-222222222222','havo-2026-t1-q03');
+DO $legacy_ai_api$
+DECLARE v_user uuid:='22222222-2222-4222-8222-222222222222';v_set uuid:=current_setting('bioscope_test.set_id')::uuid;
+BEGIN
+ IF NOT EXISTS(select 1 from bioscope_private.learner_ai_question_usage where user_id=v_user and question_id='havo-2026-t1-q03') THEN
+  RAISE EXCEPTION 'Legacy two-argument AI marker did not record global use';
+ END IF;
+ IF EXISTS(select 1 from bioscope_private.teacher_practice_set_ai_usage where practice_set_id=v_set and user_id=v_user and question_id='havo-2026-t1-q03') THEN
+  RAISE EXCEPTION 'Legacy AI marker must not attribute non-set assistance to a practice set';
+ END IF;
+END $legacy_ai_api$;
 RESET ROLE;
 
 SET ROLE authenticated;
