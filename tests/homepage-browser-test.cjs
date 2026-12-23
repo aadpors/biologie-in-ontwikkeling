@@ -131,7 +131,8 @@ const fs = require("node:fs");
           return {
             auth: {
               getSession: async () => ({ data: { session }, error: null }),
-              getUser: async () => ({ data: { user: session?.user || null }, error: null })
+              getUser: async () => ({ data: { user: session?.user || null }, error: null }),
+              signOut: async () => { localStorage.removeItem("mockLibrarySession"); return { error: null }; }
             },
             rpc: async name => name === "publication_feedback_totals"
               ? ({ data: window.__libraryFeedback.totals, error: null })
@@ -203,6 +204,30 @@ const fs = require("node:fs");
       "Een openbare bezoeker mag geen publicatiestemmen uitbrengen");
     assert.deepEqual(await page.evaluate(() => window.__libraryFeedback.writes), [],
       "De openbare bibliotheek mag geen stem registreren zonder docentaccount");
+
+    const libraryLegacyContext = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+    await libraryLegacyContext.addInitScript(() => {
+      localStorage.setItem("bioAudience", "Beide");
+      localStorage.setItem("mockLibrarySession", JSON.stringify({
+        access_token: "legacy-anonymous-token",
+        refresh_token: "legacy-anonymous-refresh",
+        user: { id: "legacy-anonymous-library", is_anonymous: true, app_metadata: {} }
+      }));
+    });
+    const libraryLegacy = await libraryLegacyContext.newPage();
+    await libraryLegacy.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0", route => route.fulfill({
+      status: 200, contentType: "application/javascript", body: libraryMock
+    }));
+    await libraryLegacy.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+      status: 200, contentType: "application/javascript", body: analyticsMock
+    }));
+    await libraryLegacy.goto(base + "/bibliotheek.html", { waitUntil: "networkidle" });
+    await libraryLegacy.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
+    assert.equal(await libraryLegacy.evaluate(() => localStorage.getItem("mockLibrarySession")), null,
+      "De openbare bibliotheek moet de oude anonieme stem-sessie beëindigen");
+    assert.ok(await libraryLegacy.locator("#feedback-login-link").isVisible());
+    await libraryLegacyContext.close();
+
     assert.ok(await page.locator("#tab-education").isVisible(), "De pedagogisch-didactische bibliotheek moet bereikbaar zijn");
     await page.locator("#tab-education").click();
     await page.waitForFunction(() => Number(document.querySelector("#count")?.textContent.match(/\d+/)?.[0] || 0) > 0);
