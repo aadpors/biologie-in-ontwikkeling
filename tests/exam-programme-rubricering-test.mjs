@@ -53,6 +53,35 @@ for (const item of rubric.questions) {
   } else if (manualReviewRequired) {
     assert.ok(String(item.current.human_review_reason || item.current.reason || "").trim().length >= 20,
       key + ": menselijke controle mist een inhoudelijke reden");
+    if (item.current.status === "mapped") {
+      const conceptCode = String(item.current.concept_code || "").split(" ", 1)[0];
+      if (String(item.current.endterm_code || "").startsWith("A")) {
+        assert.equal(item.current.specification_ref, item.current.endterm_code,
+          key + ": handmatige domein-A-koppeling mist de A-code als verwijzing");
+        assert.ok(specificationIndex[item.current.endterm_code]?.kind === "domain_a",
+          key + ": handmatige domein-A-code ontbreekt in de index");
+        if (item.level === "vwo" && ["A15", "A16"].includes(item.current.endterm_code)) {
+          assert.equal(item.current.requires_human_review, true,
+            key + ": vwo A15/A16 moet handmatig worden gecontroleerd");
+        }
+      } else {
+        const entry = specificationIndex[conceptCode];
+        assert.ok(entry?.kind === "biology", key + ": deelconcept ontbreekt in index");
+        const match = String(item.current.specification_ref || "").match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+        assert.ok(match && match[1] === conceptCode, key + ": handmatige koppeling mist exacte rij");
+        const row = entry.rows.find(candidate => Number(candidate.number) === Number(match[2]));
+        assert.ok(row, key + ": handmatige specificatierij bestaat niet");
+        assert.equal(item.current.mastery_level, row.mastery_level, key + ": handmatig werkwoordniveau wijkt af");
+        assert.deepEqual(item.current.mastery_verbs || [], row.mastery_verbs || [], key + ": handmatige werkwoorden wijken af");
+        assert.equal(item.current.mastery_verb,
+          row.mastery_verbs?.length ? row.mastery_verbs.join(" / ") : (row.unmapped_action || "niet_in_tabel"),
+          key + ": handmatig handelingswerkwoord wijkt af");
+        assert.equal(item.current.requires_human_review, true,
+          key + ": handmatige controlemarkering ontbreekt");
+      }
+    } else {
+      assert.equal(item.current.status, "no_direct_match", key + ": handmatige controle heeft ongeldige status");
+    }
   } else {
     assert.equal(item.current.status, "mapped", key + ": onbekende status na detailcontrole");
     const currentTerm = frameworks.current.endterms.find(term => term.code === item.current.endterm_code);
