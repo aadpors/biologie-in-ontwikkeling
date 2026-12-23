@@ -474,3 +474,13 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Main-artifact `examenverwerker-1.0.0-portable`, ID `17583330931`, 453.406 bytes, SHA-256 `0cfb94e10163a6c0225a0f5e6d0ddcd326a407427de52d37126333070242f3af`. Het artifact verloopt op 21 januari 2027.
 - Op dat moment wees `main` exact naar de geteste commit. Deze documentatie-update veroorzaakt nog een laatste package-run op de nieuwe docs-only head, zodat de beheerpagina's strikte head-SHA-controle ook na het bijwerken van deze audit blijft voldoen.
 - De main-publicatieworkflow heeft uitsluitend `exam-data/bioscope-examenoefenen.json` gewijzigd; geen bestand in `ai-exam-bundles/`, geen review-ID-lijst en geen model-evaluatiecase is door deze Examenverwerker-release gewijzigd.
+
+
+## Aanvulling 23 december 2026 — rubricering CE 2028
+
+De actieve rubriceringsbasis voor havo en vwo is voortaan de CvTE-syllabus 2028 versie 2. Zie \`docs/rubricering-biologie-ce-2028.md\` voor de volledige indeling, CE-afbakening, M/O/P-nummering met officiële crosswalk, deelconcepten, contextgebieden en beheersingswerkwoorden.
+
+De publicatiebouwer gebruikt alleen de huidige CE-rubricering. De toekomstige SLO-indeling vanaf 2029 wordt niet getoond of toegepast; eventuele oude gegevens zijn uitsluitend archiefmetadata. De bestaande 1.189 vraagkoppelingen zijn technisch overgezet en aan de CE 2028-taxonomie gespiegeld, maar de gedetailleerde inhoudelijke controle aan de specificaties van 2028 staat nog open. Twee bestaande vragen behouden een gemotiveerde \`no_direct_match\`.
+
+De test \`tests/exam-programme-rubricering-test.mjs\` controleert de actuele framework-id, CE-afbakening, eindterm, deelconcept, bewijs en de inactieve status van de archiefvelden. De volledige publicatieworkflow moet na samenvoegen worden gecontroleerd voordat de nieuwe dataset als gepubliceerd wordt beschouwd.
+
