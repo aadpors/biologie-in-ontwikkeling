@@ -261,3 +261,41 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De editor toont een aparte opslagstatus, waaronder wanneer een concept automatisch is opgeslagen of wanneer alleen de lokale herstelkopie is bijgewerkt.
 - Browserregressietests controleren herstel na herladen, automatisch aanmaken van een serverconcept, automatisch bijwerken van een bestaand concept en het uitstellen van wijzigingen aan gepubliceerde sets tot de expliciete opslagactie.
 - Er is geen databaseschemawijziging nodig; de bestaande beveiligde RPC's voor aanmaken en bijwerken worden hergebruikt.
+
+
+## Gedeelde oefensets in de normale leerlingmodule en docentrapportage — 23 december 2026
+
+### Leerlingomgeving
+- Een gedeelde oefenset is inhoudelijk alleen een geordende lijst met canonieke vraag-ID's plus titel, instructie en instellingen. Nieuwe sets slaan geen vraagkopieën of feedbackkopieën meer op.
+- De leerling opent de bestaande examenoefenen.html. Die haalt de gepubliceerde set via de deelcode-RPC op en gebruikt de actuele examendatabase om de vragen en contexten weer te geven.
+- De aparte gedeelde-oefenset.html is teruggebracht tot een compatibele code-invoer en doorstuurpagina. De oude deeplinks via toetsen.html?oefenen=... worden eveneens naar de normale oefenmodule doorgestuurd.
+- In setmodus zijn de gewone filters verborgen en kan de leerling de vraagselectie niet aanpassen. De knop **Verlaat deze oefenset** brengt de leerling terug naar de normale oefenmodule.
+- De normale vraagrenderer, contextgroepering, antwoordinteracties, antwoordmodellen en AI-coachcomponent blijven de bestaande implementaties. Alleen de toegestane vraag-ID's worden in setmodus gefilterd.
+- Een setgebonden deelnemer moet zijn aangemeld met een permanent BioScope-leerlingprofiel. Een anonieme sessie kan de deelcode ophalen, maar kan niet als deelnemer starten. Zo blijft de rapportage aan een pseudonieme leerlingcode gekoppeld; er worden geen namen of e-mailadressen getoond.
+
+### Voortgang, eerste pogingen en AI-gebruik
+- De voortgang is afzonderlijk opgeslagen per oefenset, leerling en vraag. Deze records worden niet vermengd met de reguliere voortgangstabel.
+- Antwoorden, zelfscore en het openen van het antwoordmodel worden per set bijgehouden.
+- De eerste **beoordeelde** poging per set/vraag wordt server-side onveranderlijk vastgelegd. Latere antwoorden of scores overschrijven die poging niet.
+- Het AI-gebruik wordt per set/vraag als metadata geregistreerd: eerste/laatste succesvolle hulp en aantal succesvolle reacties. Prompt- en chatinhoud worden niet in de rapportage opgeslagen.
+- De eerste poging bewaart of AI-hulp voor die poging al was gebruikt. AI-gebruik na de eerste poging wijzigt die indicator niet.
+- De AI-coachconfiguratie blijft ongewijzigd en staat nog steeds op enabled: false. De setgebonden AI-marker is voorbereid voor het moment waarop AI-hulp later inhoudelijk en technisch wordt vrijgegeven.
+
+### Docentrapportage
+- In **Mijn oefensets** heeft iedere gepubliceerde set naast de bewerkactie een knop **Rapportage**.
+- De aparte pagina oefenset-rapportage.html?id=... toont deelnemers, voortgang, eerste beoordeelde pogingen, punten en geregistreerd AI-gebruik. Per leerling zijn de oorspronkelijke eerste antwoorden en de score zichtbaar.
+- De rapportage gebruikt alleen de pseudonieme leerlingcode. De databasefunctie controleert zowel de server-beheerde docentrol als het eigenaarschap van de gepubliceerde set. De gegevens staan in het niet via PostgREST blootgestelde schema bioscope_private; er zijn geen directe tabelrechten aan leerlingen gegeven.
+- De docent kan alleen de rapportage van een eigen oefenset ophalen.
+
+### Databasewijziging en compatibiliteit
+- Aanvullende migratie: supabase/migrations/20261223120000_teacher_practice_set_progress_reporting.sql.
+- De bestaande kolom question_snapshot wordt nullable gemaakt, zodat oude records behouden blijven. Nieuwe setitems schrijven uitsluitend question_id en position; de leerling-RPC geeft uitsluitend die ID-lijst terug.
+- Oude gepubliceerde deelcodes blijven geldig. De update-RPC voor bestaande sets behoudt status en deelcode.
+- De migratie verwacht de bestaande leerlingprofielen en de AI-registratietabel. De productievolgorde is daarom: AI-assistancemigratie 20261221110000, update-RPC 20261222190000, daarna de nieuwe rapportagemigratie 20261223120000.
+
+### Validatie en vrijgave
+- Toegevoegd/uitgebreid: tests/practice-sets-postgres-test.sql, tests/practice-sets-supabase-smoke.mjs, tests/practice-sets-browser-test.cjs en de AI-Worker-integratietests.
+- De browserproef controleert de doorstuurroute, de normale vraagrenderer, de filtervergrendeling, voortgangs- en eerste-pogingenregistratie, de knop **Verlaat deze oefenset**, de rapportageknop en de pseudonieme rapportageweergave.
+- De databaseproeven controleren ID-only opslag, permanente leerlingtoegang, eigenaarschap, immutable eerste pogingen en AI-gebruik vóór/na de eerste poging.
+- Featurebranch: feature/practice-set-progress-reporting.
+- **Productie is nog niet gewijzigd.** De databasewijzigingen en frontend worden pas na geslaagde PR-validatie en de afzonderlijke productie-migratiecontrole vrijgegeven.
