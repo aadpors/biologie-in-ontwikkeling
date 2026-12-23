@@ -1,4 +1,5 @@
 const { chromium } = require("playwright");
+const { buildExamContentSequence } = require("../scripts/exam-content-sequence-utils.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 fs.mkdirSync("artifacts", { recursive: true });
@@ -6,7 +7,6 @@ const testStartedAt = Date.now();
 function progress(message) { console.log(`[browser-test +${Math.round((Date.now() - testStartedAt) / 1000)}s] ${message}`); }
 
 (async () => {
-  const { buildExamContentSequence } = await import("../scripts/exam-content-sequence-utils.mjs");
   const sequenceDataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
   const sequenceGroup = sequenceDataset.contextGroups.find(group => group.id === "04315bb45dd3ca224cf1-context-01");
   assert.ok(sequenceGroup, "De tekenbeten-contextgroep moet als volgorderegressie beschikbaar zijn");
