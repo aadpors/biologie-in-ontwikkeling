@@ -115,7 +115,12 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
                 "themes": data.get("themes", []),
                 "current": current,
                 "future": None,
-                "guidance": data.get("rubriceringGuidance2028", {}),
+                "guidance": {
+                    **data.get("rubriceringGuidance2028", {}),
+                    "masteryLevels": data.get("rubriceringGuidance2028", {}).get(
+                        "masteryLevels", {}
+                    ).get(level_key, {}),
+                },
             }
     year_taxonomy = data.get("levels", {}).get(level_key, {}).get(str(year_number))
     if year_taxonomy:
@@ -124,7 +129,12 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
             "themes": data.get("themes", []),
             "current": year_taxonomy,
             "future": None,
-            "guidance": data.get("rubriceringGuidance2028", {}),
+            "guidance": {
+                **data.get("rubriceringGuidance2028", {}),
+                "masteryLevels": data.get("rubriceringGuidance2028", {}).get(
+                    "masteryLevels", {}
+                ).get(level_key, {}),
+            },
         }
     return None
 
