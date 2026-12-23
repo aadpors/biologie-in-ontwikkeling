@@ -143,4 +143,8 @@ Koppel een A-subdomein niet automatisch omdat een vraag een grafiek, tabel, afbe
 - [CvTE — Syllabus biologie havo 2028, versie 2 (april 2026)](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf)
 - [CvTE — Syllabus biologie vwo 2028, versie 2 (april 2026)](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf)
 
+De geverifieerde PDF-originelen zijn daarnaast in deze repository opgeslagen:
+- `docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf`
+- `docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf`
+
 De officiële bronadressen, versies en SHA-256-controlesommen staan tevens in \`rubricering-bronnen-2028.json\`.
