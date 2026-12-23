@@ -221,7 +221,7 @@ SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 SELECT set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated","app_metadata":{"role":"teacher"}}',false);
 DO $teacher_report$
-DECLARE v_report jsonb;v_set uuid:=current_setting('bioscope_test.set_id')::uuid;
+DECLARE v_report jsonb;v_after jsonb;v_set uuid:=current_setting('bioscope_test.set_id')::uuid;
 BEGIN
   v_report:=public.get_teacher_practice_set_report(v_set);
   IF v_report->'set'->>'title' <> 'Gedeelde oefenset bijgewerkt' THEN RAISE EXCEPTION 'Teacher report set metadata missing'; END IF;
@@ -238,8 +238,9 @@ BEGIN
     v_set,'Gedeelde oefenset hernoemd','Nieuwe instructie','{"shuffle":false}'::jsonb,
     '[{"question_id":"havo-2026-t1-q01"},{"question_id":"havo-2026-t1-q02"}]'::jsonb
   );
-  IF (SELECT count(*) FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set) <> 2
-     OR (SELECT count(*) FROM public.teacher_practice_set_items WHERE practice_set_id=v_set) <> 2 THEN
+  v_after:=public.get_teacher_practice_set_report(v_set);
+  IF jsonb_array_length(v_after->'participants'->0->'first_attempts') <> 2
+     OR (v_after->'set'->>'question_count')::integer <> 2 THEN
     RAISE EXCEPTION 'Metadata edit removed historical practice-set reporting rows';
   END IF;
   BEGIN
@@ -251,8 +252,9 @@ BEGIN
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM = 'A started practice set unexpectedly changed its question selection' THEN RAISE; END IF;
   END;
-  IF (SELECT count(*) FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set) <> 2
-     OR (SELECT count(*) FROM public.teacher_practice_set_items WHERE practice_set_id=v_set) <> 2 THEN
+  v_after:=public.get_teacher_practice_set_report(v_set);
+  IF jsonb_array_length(v_after->'participants'->0->'first_attempts') <> 2
+     OR (v_after->'set'->>'question_count')::integer <> 2 THEN
     RAISE EXCEPTION 'Rejected question-selection edit damaged historical reporting rows';
   END IF;
 END $teacher_report$;
