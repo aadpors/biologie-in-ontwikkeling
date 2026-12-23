@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2022-t1-q28",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "2c36c96a8ce708f43528f4776d4de2eb0ee1013c9e2cf3c89eac82b726a6679f",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-06",
+    "title": "GloFish®",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q27",
+        "title": "GloFish®",
+        "order": 13,
+        "pageNumber": 16
+      },
+      {
+        "id": "fragment-1797851827386-63",
+        "title": "Op Adrianna’s highschool hebben ze de volgende vissen:",
+        "order": 14,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q28",
+    "number": 28,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Erfelijke eigenschap",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E4"
+          ],
+          "endterm": "M7 · Erfelijke eigenschap",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de overerving en tot uiting komen van erfelijke eigenschappen. De vraag vraagt om voorbeelden van een juist antwoord:   Je kruist een (homozygoot) rood mannetje met een grijs vrouwtje. Al; dat sluit aan bij M7.1 Erfelijke eigenschap.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "76B",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B (mitose en meiose, vorming van haploïde geslachtscellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Gebruik BiNaS 7, tabel 76B, om te herinneren hoe tijdens meiose de chromosomen over geslachtscellen worden verdeeld. Bepaal daarna welke ouder het transgen voor rood bevat en welke ouder dat transgen niet heeft."
+    },
+    {
+      "stage": 2,
+      "text": "Kies een kruising waarmee je kunt zien of één exemplaar van het rode transgen voldoende is: de rode GloFish is homozygoot voor het rode transgen en de gewone grijze vis draagt het niet. Als één kopie voldoende is, krijgt elk jong het rode transgen van de rode ouder en wordt de F1 rood."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift verlangt een kruising van een rode vis met een grijze vis en, als de hypothese klopt, rode nakomelingen. Het CV accepteert ook een rode vis met een gele vis: voor die kruising worden de tweede scorepunten toegekend als alle nakomelingen rood of oranje zijn. Wijs deze expliciet toegestane alternatieve uitwerking dus niet af."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  Je kruist een (homozygoot) rood mannetje met een grijs vrouwtje. Als\néén transgen voor rood voldoende is, zullen alle nakomelingen rood\nzijn.\n  Een kruising tussen een rode GloFish® en een gewone vis. Als de\nhypothese juist is dan is de F1 rood.\nUit het antwoord moet blijken dat\n•   een rode vis met een grijze vis gekruist moet worden                   1\n•   (als de hypothese juist is,) alle nakomelingen rood zijn                  1\nOpmerkingen\n   Als de kandidaat antwoordt dat een rode vis met een gele vis moet\nworden gekruist, het eerste scorepunt toekennen.\n   Als de kandidaat uitgaat van een kruising tussen een rode vis en een\ngele vis, het tweede scorepunt toekennen voor het antwoord alle\nnakomelingen zijn rood / alle nakomelingen zijn oranje.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-13.png",
+      "sha256": "e52c67a10909c529e1d01218970054ba90df33a4a262444ae9f1f7b9ad403b2b",
+      "contentType": "image/png",
+      "sizeBytes": 79157,
+      "alt": "Contextfragment 13 bij GloFish®"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-14.png",
+      "sha256": "e99f55945539a10468523598e696b646caa3399dd0727ac69b53bf859b81e738",
+      "contentType": "image/png",
+      "sizeBytes": 29620,
+      "alt": "Contextfragment 14 bij GloFish®"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-28-5f5835851bb3.png",
+      "sha256": "bb61e730db58ea52ec22f027f92d395244dccc91ddb18cd2619f43d4a257c409",
+      "contentType": "image/png",
+      "sizeBytes": 25431,
+      "alt": "Examenopgave 28"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-open-28.jpg?v=1ac72340c5bdd76445f87e6a9b4b10e52c2db8968cb36f93f9220750bc45bb35",
+      "sha256": "1ac72340c5bdd76445f87e6a9b4b10e52c2db8968cb36f93f9220750bc45bb35",
+      "contentType": "image/jpeg",
+      "sizeBytes": 126835,
+      "alt": "Officieel correctievoorschrift bij vraag 28"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q28",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-06"
+  }
+}
