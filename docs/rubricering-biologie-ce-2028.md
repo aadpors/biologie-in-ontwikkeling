@@ -123,6 +123,9 @@ Koppel een A-subdomein niet automatisch omdat een vraag een grafiek, tabel, afbe
 
 ## 8. Werkwijze voor de AI-rubricering
 
+- De domein-A-specificaties zijn als brontekst beschikbaar gemaakt voor de AI. A10 is uitgesloten omdat het uitsluitend SE is; de CE-vaardigheden A1–A9 en A11–A16 blijven beschikbaar. Voor M/O/P worden de letterlijke kandidaat-handelingen en eindtermteksten doorgegeven; de deelconcepten staan afzonderlijk in de taxonomie.
+
+
 1. **Lees de volledige bron.** Betrek de vraagtekst, alle bijbehorende contextfragmenten, afbeeldingen, antwoordopties, het antwoordmodel, beoordelingscriteria en eventuele aanvullingen op het correctievoorschrift. Gebruik contexten breed voor alle vragen die eraan gekoppeld zijn.
 2. **Bepaal de daadwerkelijke leerlinghandeling.** Wat moet de leerling aantonen, verklaren, berekenen, vergelijken, analyseren of beargumenteren? Ga uit van de correctiecriteria en niet alleen van de formulering in de vraag.
 3. **Zoek in de CE-specificaties van het juiste niveau.** Vergelijk de inhoud met de eindterm en de specificatie; houd CE/SE strikt gescheiden.
@@ -135,6 +138,7 @@ Koppel een A-subdomein niet automatisch omdat een vraag een grafiek, tabel, afbe
 ## 9. Bronnuances die niet stilzwijgend mogen worden gladgestreken
 
 - In de havo-syllabus staat op pagina 27 bij de kop van P4.4 een verwijzing naar F2.1. De CE-tabel op pagina 8 en bijlage 3 koppelen P4 aan F2 en de volgorde van deelconcepten maakt P4.4 de vierde specificatie binnen F2. Gebruik daarom voor de crosswalk **P4.4 ↔ F2.4**; noteer de afwijkende koptekst als bronfout, maar wijzig de CvTE-bron zelf niet.
+- In de vwo-syllabus wijkt de naamvolgorde van A15 en A16 af tussen tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16): tabel 1.4 noemt A15 Contexten en A16 Kennisontwikkeling en -toepassing; hoofdstuk 3 drukt dit omgekeerd af. Beide codes staan als CE vermeld. Ken deze vaardigheidscodes daarom niet automatisch toe. Markeer een relevante A15/A16-koppeling voor menselijke controle en noteer de gebruikte bronpassage.
 - De syllabusnummering is aanvullend en vervangt de officiële code niet. Een koppeling zonder oorspronkelijke code is onvolledig.
 - Als een vraag buiten de expliciet opgenomen CE-specificaties valt, betekent dat niet automatisch dat de vraag ongeldig is: de syllabus zegt dat ze geen volledig gesloten opsomming is. Een koppeling in het verlengde van de syllabus moet dan wel inhoudelijk worden gemotiveerd en zo nodig door een deskundige worden gecontroleerd.
 
