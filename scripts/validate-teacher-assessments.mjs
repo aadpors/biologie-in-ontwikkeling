@@ -37,7 +37,7 @@ assert.ok(page.includes('className="reader-images"') && page.includes('gap:12px'
 assert.ok(page.includes('questionNumbers||[]') && page.includes('emittedFragments') && page.includes('leadingFragments'),'Het contextleesvenster moet de contextfragmenten per vraag verweven zoals in de oefenmodule');
 assert.ok(!page.includes('reader-fragment') && !page.includes('reader-label'),'Het contextleesvenster mag geen overbodige tekstblokken rond fragmenten tonen');
 assert.ok(page.includes('"Deselecteer context"') && page.includes('items.every(q=>selected.has(q.id))') && page.includes('selected.delete(q.id)'),'Een volledig geselecteerde context moet met dezelfde knop in één keer kunnen worden gedeselecteerd');
-assert.ok(page.includes('q.optionsReviewed===false?null:'),'Niet-gecontroleerde meerkeuze-antwoorden mogen niet als correctiemodel worden getoond');
+assert.ok(page.includes('return dataset.questions.filter(q=>chosen.has(q.id)).map(q=>({question_id:q.id}))'),'Oefensets moeten alleen vraag-ID\'s opslaan en mogen geen antwoordmodel of feedback kopiëren');
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
 assert.ok(examPage.includes('signInAnonymously()') && examPage.includes('storageKey:"bioscope-learner-auth"'),'Leerling moet de bestaande leerlingauthenticatie gebruiken voor de deelcode-RPC');
 assert.ok(studentPage.includes('id="student-code"') && studentPage.includes('id="open-student-set"'),'Leerling moet in de leerlingomgeving een oefencode kunnen invoeren');
