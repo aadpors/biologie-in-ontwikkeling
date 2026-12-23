@@ -70,6 +70,15 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
   - `havo-2022-t1-q44` — geen directe BiNaS-tabel: de examengrafiek zelf is de bron voor aantal aaseters, verblijfsduur en afbraaksnelheid bij kadavers; hints sturen de leerling naar een verandering in de grafiek en de relatie met contact/infectieverspreiding.
 - Alle tabelnummers zijn aan de hand van de betreffende pagina's van BiNaS 7 gecontroleerd. De PDF of afbeeldingen zijn niet in GitHub of Cloudflare opgeslagen.
 
+### Vijfde inhoudelijke batch — havo 2022 tijdvak 1, context GloFish (24 december 2026)
+
+- Vier vragen zijn inhoudelijk verwerkt; alleen de twee vragen over chromosoomovererving krijgen een concrete BiNaS-verwijzing:
+  - `havo-2022-t1-q27` — twee hints over celtype-specifieke genexpressie, de rol van celdeling en de invloed van weefseldikte op waargenomen fluorescentie. Geen directe BiNaS-tabel gevonden voor de drie specifieke uitspraken.
+  - `havo-2022-t1-q28` — BiNaS `76B` (meiose): een kruising tussen een homozygote rode GloFish en een gewone grijze vis test of één rood transgen voldoende is. De officiële CV-opmerking accepteert ook een rode × gele kruising; de bijbehorende uitkomst rood/oranje mag niet worden afgewezen.
+  - `havo-2022-t1-q29` — BiNaS `76B` (meiose): de tabel ondersteunt de verdeling van homologe chromosomen over gameten. De transgenlocaties zelf staan in de examenvraag: rood op Q, geel op S. Het officiële antwoord is C.
+  - `havo-2022-t1-q30` — twee hints die natuurlijke selectie (predatie/energiekosten) onderscheiden van seksuele selectie (partnerkeuze). Geen specifieke BiNaS-tabel gevonden die deze situatie rechtstreeks behandelt.
+- Tabellen over menselijke genlocaties zijn bewust niet als bron voor zebravis-transgenen gebruikt; de vraagafbeelding geeft de relevante chromosomen en transgenposities zelf.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
