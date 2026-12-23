@@ -58,8 +58,13 @@ for (const item of rubric.questions) {
         assert.equal(item.current.mastery_level, "vaardigheid", key + ": domein-A-beheersingsniveau ontbreekt");
         assert.equal(item.current.mastery_verb, "n.v.t.", key + ": domein-A-beheersingswerkwoord is ongeldig");
       } else {
-        assert.ok(String(item.current.specification_ref || "").startsWith(conceptCode + ", specificatie "),
-          key + ": exacte syllabus-specificatierij ontbreekt");
+        const conceptCodes = new Set((currentTerm.concepts || []).map(value => String(value).split(" ", 1)[0]));
+        const references = String(item.current.specification_ref || "").split(";").map(value => value.trim()).filter(Boolean);
+        assert.ok(references.length > 0, key + ": exacte syllabus-specificatierij ontbreekt");
+        for (const reference of references) {
+          const parsed = reference.match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+          assert.ok(parsed && conceptCodes.has(parsed[1]), key + ": ongeldige syllabus-specificatie " + reference);
+        }
         const mastery = taxonomy.rubriceringGuidance2028.masteryLevels[item.level] || {};
         assert.ok((mastery[item.current.mastery_level] || []).some(verb =>
           String(verb).toLowerCase() === String(item.current.mastery_verb || "").toLowerCase()
@@ -76,6 +81,7 @@ for (const item of rubric.questions) {
         seenAdditionalCodes.add(match.endterm_code);
         assert.deepEqual(match.official_codes || [], term.official_codes || [], key + ": aanvullende officiële crosswalk wijkt af");
         assert.ok(term.concepts?.includes(match.concept_code), key + ": aanvullend concept hoort niet bij de eindterm");
+        assert.ok(String(match.role || "").trim().length >= 3, key + ": rol van aanvullende koppeling ontbreekt");
         assert.ok(String(match.rationale || "").trim().length >= 20, key + ": aanvullende motivering ontbreekt");
         assert.ok(String(match.evidence || "").trim().length >= 3, key + ": aanvullend bronbewijs ontbreekt");
         if (String(term.code).startsWith("A")) {
