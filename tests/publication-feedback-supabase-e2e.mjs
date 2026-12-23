@@ -56,16 +56,14 @@ async function createPermanentAccount(app_metadata = {}) {
   assert.ok(user.id, "Auth must return the new user ID");
   const userId = user.id;
 
-  // If local Auth confirmations are enabled, confirm this synthetic local account
-  // with the test-only service key before creating a password session.
-  if (!signupHasSession(user)) {
-    checkOk(await api(`/auth/v1/admin/users/${userId}`, {
-      method: "PUT",
-      key: serviceRoleKey,
-      token: serviceRoleKey,
-      body: { email_confirm: true }
-    }), "Confirm local e-mail test account");
-  }
+  // Confirm this synthetic local account with the test-only service key
+  // before creating a password session. This does not bypass the signup trigger.
+  checkOk(await api(`/auth/v1/admin/users/${userId}`, {
+    method: "PUT",
+    key: serviceRoleKey,
+    token: serviceRoleKey,
+    body: { email_confirm: true }
+  }), "Confirm local e-mail test account");
 
   const session = checkOk(await api("/auth/v1/token?grant_type=password", {
     method: "POST",
@@ -83,9 +81,6 @@ async function createPermanentAccount(app_metadata = {}) {
   return { id: userId, email, password, accessToken: session.access_token, user: canonicalUser };
 }
 
-function signupHasSession(user) {
-  return typeof user?.access_token === "string" || typeof user?.session?.access_token === "string";
-}
 
 const createdIds = [];
 const publicationId = `__publication-feedback-e2e-${randomUUID()}__`;
