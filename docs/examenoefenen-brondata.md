@@ -245,3 +245,14 @@ De contextgroep “Galstenen” (vragen 13–18) is inhoudelijk opnieuw gekoppel
 
 Deze zes records zijn centrale detailrubriceringen; ze vormen geen menselijke AI-brongoedkeuring en maken de aparte Examenverwerker-stap niet automatisch compleet.
 
+
+## Detailherbeoordeling CE 2028 — havo 2021 tijdvak 1 vragen 19–28 en contextgrens
+
+De context “Verdachte chrysanten” is beperkt tot vragen 19–25. De vanaf pagina 14 expliciet nieuw getitelde context “Zeeslak maakt pijnstiller” omvat vragen 26–28. De overlap via vraag 26 is verwijderd met de publicatie-override \`scripts/exam-context-group-overrides.json\`, die per bronfragment-ID het juiste groepslidmaatschap en de contexttitel vastlegt. Deze override wordt in de publicatiefingerprint verwerkt; de nieuwe validator controleert beide groepen exact.
+
+Detailrubricering:
+- Q19 P4.3.2; Q20 M8.2.2; Q21 M3.2.3; Q22 M7.1.1; Q23 A5.5; Q24 M8.1.1; Q25 M8.1.3 (plus A8.1 voor het rechtstreeks interpreteren van DNA-fingerprintbanden);
+- Q26 M3.1.1; Q27 A13; Q28 O2.3.2.
+
+Alle tien records bevatten exacte bronverwijzing, niveau/werkwoord, rationale en bewijs uit vraag, context en correctievoorschrift. Hiermee zijn 28 vragen van havo 2021 tijdvak 1 gedetailleerd herbeoordeeld. De publicatie van de tweedeling en nieuwe dataset moet nog door de GitHub-workflows worden bevestigd.
+
