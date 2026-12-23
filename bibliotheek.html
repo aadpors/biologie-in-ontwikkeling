@@ -129,9 +129,9 @@ button[data-tip]{cursor:pointer}.pill[data-tip]{cursor:help}.empty{background:wh
 </section>
 <p id="library-view-note" class="scale-note" aria-live="polite">Standaard worden de kernleskaarten getoond. De volledige verdiepingslaag blijft beschikbaar via het filter Didactische lesrol.</p><p class="scale-note"><b>Bronkwaliteit</b> beschrijft de herkomst en redactionele toetsing van de bron. <b>Bewijssterkte</b> beschrijft wat de onderzoeksopzet en beperkingen toelaten te concluderen. <b>Curriculumrelevantie</b> (vakinhoudelijk) of <b>onderwijsrelevantie</b> (didactisch) beschrijft de aansluiting op de examenstof of lespraktijk. Dit zijn drie onafhankelijke beoordelingen, geen totaalscore of formeel keurmerk. Beweeg over de labels voor de toelichting.</p>
 </section>
-<p id="feedback-status" role="status">Gezamenlijke stemmen worden voorbereid.</p><section class="cards" id="cards" aria-live="polite"></section>
+<p id="feedback-status" role="status">Gezamenlijke stemmen worden voorbereid.</p><a id="feedback-login-link" href="./docentomgeving.html?next=bibliotheek.html" hidden style="display:inline-block;margin:0 0 15px;color:#087b80;font-weight:bold;font-size:13px">Log in met je BioScope-docentaccount om te stemmen</a><section class="cards" id="cards" aria-live="polite"></section>
 <section class="sources"><h3 id="source-heading">Officiële kaders en zoekportalen</h3><p id="source-note" style="font-size:13px;color:#52616b;margin:0 0 8px">De links hieronder zijn naslagwerken en zoekingangen, geen afzonderlijke inhoudelijke bijdragen. Publicaties worden pas als kaart opgenomen na inhoudelijke koppeling aan de examenstof.</p><div id="source-list"></div></section>
-</main><footer>Calvijn College · Biologie · Anonieme stemmen worden gezamenlijk geteld; er worden geen namen of e-mailadressen gevraagd.</footer>
+</main><footer>BioScope · De bibliotheek is openbaar. Publicatiestemmen worden aan het BioScope-docentaccount gekoppeld; alleen gezamenlijke aantallen zijn zichtbaar.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Supabase-projectconfiguratie: uitsluitend de publieke publishable key staat in de frontend. */
@@ -235,7 +235,7 @@ $('cards').addEventListener('click',async e=>{
  }
 });
 
-// --- Gezamenlijke anonieme feedback via Supabase ---
+// --- Docentstemmen en openbare aggregaten via Supabase ---
 function setFeedbackStatus(message,isError=false){
  const el=$('feedback-status');if(!el)return;el.textContent=message;el.classList.toggle('error',!!isError);
 }
@@ -289,30 +289,55 @@ function initOnlinePresence(){
 
 async function initFeedback(){
  if(!SUPABASE_URL.startsWith('https://')||SUPABASE_ANON_KEY.startsWith('VUL_HIER')){
-  setFeedbackStatus('De gezamenlijke stemfunctie is voorbereid, maar nog niet verbonden. Na het instellen van Supabase worden stemmen hier gezamenlijk geteld.');
+  setFeedbackStatus('De gezamenlijke stemfunctie is voorbereid, maar nog niet verbonden. De bibliotheek blijft wel beschikbaar.');
+  $('feedback-login-link').hidden=true;
   render();return;
  }
  try{
-  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  // Dezelfde opslag- en refreshinstellingen als de centrale docentaanmelding.
+  // Een bezoeker krijgt geen anonieme Auth-account; openbare totalen zijn een aparte aggregate-RPC.
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  });
   initOnlinePresence();
-  let {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
   if(sessionError)throw sessionError;
-  if(!sessionData.session){
-   const signed=await supabaseClient.auth.signInAnonymously();
-   if(signed.error)throw signed.error;
-   sessionData={session:signed.data.session};
+
+  let currentUser=null;
+  if(sessionData.session){
+   const current=await supabaseClient.auth.getUser();
+   if(current.error)throw current.error;
+   currentUser=current.data.user||null;
   }
-  feedbackUser=sessionData.session.user;
-  const own=await supabaseClient.from('publication_feedback').select('publication_id,audience,rating');
-  if(own.error)throw own.error;
-  ownVotes={};(own.data||[]).forEach(v=>ownVotes[voteKey(v.publication_id,v.audience)]={rating:v.rating,audience:v.audience});
+
+  const role=currentUser?.app_metadata?.role;
+  const isTeacher=!!currentUser&&['teacher','admin'].includes(role)&&currentUser.is_anonymous!==true;
+
+  if(isTeacher){
+   feedbackUser=currentUser;
+   const own=await supabaseClient.from('publication_feedback').select('publication_id,audience,rating');
+   if(own.error)throw own.error;
+   ownVotes={};
+   (own.data||[]).forEach(v=>ownVotes[voteKey(v.publication_id,v.audience)]={rating:v.rating,audience:v.audience});
+   feedbackReady=true;
+   $('feedback-login-link').hidden=true;
+   setFeedbackStatus('Ingelogd met je BioScope-docentaccount. Je stem wordt aan je account gekoppeld; gezamenlijke aantallen zijn per doelgroep zichtbaar.');
+  }else{
+   feedbackUser=null;
+   ownVotes={};
+   feedbackReady=false;
+   $('feedback-login-link').hidden=false;
+   setFeedbackStatus('De bibliotheek is openbaar. Stemmen op publicaties is beschikbaar voor ingelogde BioScope-docenten.');
+  }
+
   await loadFeedbackTotals();
-  feedbackReady=true;
-  setFeedbackStatus('Je bent anoniem verbonden. Stemmen zijn gezamenlijk zichtbaar als aantallen per doelgroep; alleen jouw eigen stem kun je wijzigen.');
   render();
  }catch(error){
-  feedbackReady=false;feedbackError=error.message||String(error);
-  setFeedbackStatus('De gezamenlijke stemfunctie kon niet worden gestart. Controleer de Supabase-instellingen. ('+feedbackError+')',true);
+  feedbackReady=false;
+  feedbackError=error.message||String(error);
+  $('feedback-login-link').hidden=false;
+  setFeedbackStatus('De gezamenlijke stemfunctie kon niet worden gestart. De bibliotheek blijft beschikbaar. ('+feedbackError+')',true);
   render();
  }
 }
