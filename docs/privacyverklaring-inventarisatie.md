@@ -170,3 +170,35 @@ Op de feature-branch `feature/docentomgeving-auth-privacy` is een centrale docen
 De sessie wordt door Supabase JS in de browseropslag bewaard (`localStorage`), niet in een cookie. De sessie bevat tokens die nodig zijn om de docent op hetzelfde browserprofiel ingelogd te houden en automatisch te vernieuwen. De nieuwe pagina controleert de sessie vervolgens met Supabase Auth (`getUser`) en vertrouwt de serverbeheerde `app_metadata.role`, niet zelf ingevoerde browsergegevens.
 
 **Implementatiestatus:** de code staat op een niet-gemergede feature-branch en is nog niet op de publieke website actief. De Supabase-e-mailtemplates, URL-allowlist en overige docentpagina's zijn nog niet aangepast. Deze aanvulling beschrijft dus de beoogde branchimplementatie, niet een al live verwerkingsproces.
+
+
+## Aanvulling — centrale docenttoegang en accountgebonden publicatiestemmen (23 december 2026)
+
+Deze paragraaf beschrijft de implementatie op de nog niet gemergede feature-branch `feature/docentomgeving-auth-privacy`. De voorgaande inventarisatie beschrijft waar nodig de bestaande productie-implementatie van vóór vrijgave van deze branch. De onderstaande wijzigingen zijn dus nog niet actief op de publieke website of in de productie-Supabase.
+
+### Centrale docenttoegang
+- De docentlandingspagina `docentomgeving.html` biedt inloggen en accountaanmaak met een eenmalige magic link. Een wachtwoord wordt niet gevraagd.
+- De aanmeldsessie wordt door Supabase JS in `localStorage` bewaard en automatisch vernieuwd. De sessie is browser-/apparaatgebonden; op een nieuw apparaat vraagt de docent opnieuw een link aan met hetzelfde account-e-mailadres.
+- Een sessie wordt met Supabase Auth `getUser()` gecontroleerd. De docentrol wordt uitsluitend gelezen uit serverbeheerde `app_metadata.role`.
+- De docentbouwer en oefensetrapportage gebruiken de centrale aanmeldroute. De eigen loginformulieren op die twee pagina's zijn op de branch verwijderd. Rapportage en oefensetdata blijven daarnaast door bestaande database-RLS en SECURITY DEFINER-RPC's op rol en eigenaarschap gecontroleerd.
+- De bibliotheekinhoud blijft openbaar; het lezen van publicaties vereist geen account.
+
+### Publicatiestemmen na de voorgenomen omschakeling
+- De bibliotheek maakt niet langer een anoniem Auth-account aan wanneer een bezoeker de pagina opent.
+- Alleen een geverifieerd, niet-anoniem account met de serverbeheerde rol `teacher` of `admin` kan een publicatiestem toevoegen, lezen, wijzigen of intrekken.
+- De stem wordt opgeslagen met de Auth-gebruikers-ID, publicatie-ID, doelgroep en keuze. De stem is daarmee aan het docentaccount gekoppeld en kan op andere apparaten met hetzelfde account worden opgehaald.
+- Leerlingaccounts, anonieme bezoekers en niet-geautoriseerde accounts krijgen geen toegang tot individuele stemrijen.
+- De openbare bibliotheek ontvangt uitsluitend aggregate totals per publicatie en doelgroep. De RPC geeft geen Auth-ID, e-mailadres of individuele stem terug.
+- Bij de read-only controle van de productiegegevens vóór de migratie waren er vijf bestaande stemmen en alle vijf hoorden bij anonieme Auth-sessies. De nieuwe branchmigratie verwijdert die rijen niet en koppelt ze niet aan willekeurige docentaccounts. Ze blijven uitsluitend als historische bijdragen in de aggregate totals meetellen.
+
+### Databasewijziging en status
+- Nieuw op de branch: `supabase/migrations/20261223213000_publication_feedback_teacher_votes.sql`.
+- De migratie vervangt de anonymous-only RLS-policies door eigen-stem policies voor niet-anonieme docent-/beheeraccounts.
+- De private aggregate-helper telt alle bestaande en nieuwe stemmen op, maar levert uitsluitend totalen. De publieke RPC-wrapper blijft SECURITY INVOKER.
+- De migratie is niet op productie toegepast. Totdat de branch afzonderlijk is beoordeeld, gemerged en uitgerold, blijft productie de oude stemarchitectuur gebruiken.
+- Er zijn tijdens deze implementatiestap geen productieaccounts, sessies, stemmen, oefensets of leerlinggegevens gewijzigd. Er zijn geen echte testaccounts in productie aangemaakt.
+
+### Testaanpak
+- De browserproef gebruikt gemockte Auth-sessies om openbare bibliotheektoegang, geweigerde bezoekersstemmen en accountgekoppelde docentstemmen te testen.
+- De oefensetbrowserproef test de centrale aanmeldredirects en het behoud van de gevraagde bestemming voor bouwer en rapportage. Een leerlingaccount mag de docentbouwer niet openen.
+- Een afzonderlijke lokale Supabase-e2e-test dekt docentroltoekenning, leerlinguitsluiting, eigen-stem-RLS, openbare aggregate totals en het blokkeren van individuele stemrijen af. Deze test gebruikt een geïsoleerde lokale testdatabase en ruimt de tijdelijke testaccounts op.
