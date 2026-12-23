@@ -656,3 +656,22 @@ De vijf centrale records zijn bijgewerkt met rationale, bewijs, exacte specifica
 
 **Contexttitelcontrole:** de oude gepubliceerde momentopname bevatte nog positie-afhankelijke contexttitels en een foutieve overlap tussen “Verdachte chrysanten” en “Zeeslak maakt pijnstiller”. Een expliciete publicatie-override per fragment-ID herstelt de groepsgrens en de titels. Dit wordt pas als afgerond beschouwd nadat de nieuwe dataset is gepubliceerd en de validator bevestigt dat de twee groepen exact [19–25] en [26–28] bevatten.
 
+
+## Aanvulling 23 december 2026 — detailherbeoordeling havo 2021 tijdvak 1, contextgroep “18p-tetrasomie” (vragen 34–36)
+
+De contextgroep **“18p-tetrasomie”** omvat vragen 34–36 en loopt over pagina 18–19. De context beschrijft een extra isochromosoom met twee korte armen van chromosoom 18, een opening tussen de hartboezems en sondevoeding.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Niveau / werkwoord |
+|---|---|---|---|
+| 34 | M8.2 Mutatie | M8.2 specificatie 1 | benoemen / beschrijven |
+| 35 | O1.6 Transport | O1.6 specificatie 1 | benoemen / beschrijven |
+| 36 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 9 | verklaren / beschrijven |
+
+Vraag 34 toetst de chromosomale afwijking: het extra isochromosoom i(18p) leidt tot 47 chromosomen en het karyotype **47, XX, +i(18p)** (correctievoorschrift C). Dit past bij M8.2.1, typen mutaties.
+
+Vraag 35 toetst de werking van de bloedsomloop bij een opening tussen de hartboezems. Het bloed stroomt van de linkerboezem naar de rechterboezem en de bloeddruk in de longen wordt hoger. Dit past bij O1.6.1 (correctievoorschrift A).
+
+Vraag 36 toetst de invloed van pH op enzymwerking: speekselamylase kan zetmeel in de maag niet of nauwelijks verteren doordat het enzym daar niet werkt bij de lage pH. Het correctievoorschrift accepteert ook dat het enzym in de maag wordt verteerd. De primaire koppeling is M2.3.9, niet een algemene verteringskoppeling.
+
+De drie centrale records zijn bijgewerkt met rationale, bewijs, exacte specificatiereferentie, niveau en werkwoord. Havo 2021 tijdvak 1 staat hiermee op 36 detailherbeoordeelde vragen (Q1–36); vragen 37–43 moeten nog worden behandeld.
+
