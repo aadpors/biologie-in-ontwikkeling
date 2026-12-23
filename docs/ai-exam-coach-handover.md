@@ -1261,3 +1261,22 @@ De contextgroep **“Galstenen”** (HA-1018-a-21-1, vragen 13–18) is inhoudel
 
 De zes centrale records bevatten nu rationale, bewijs en specifieke syllabusrijen. Deze classificaties zijn niet hetzelfde als een menselijke bronbundelgoedkeuring en maken de afzonderlijke Examenverwerker-rubriceringsstap niet automatisch compleet.
 
+
+## Aanvulling 23 december 2026 — havo 2021 t1 vragen 19–28 en contextscheiding
+
+De havo 2021 t1-groep **“Verdachte chrysanten”** omvat vragen 19–25. Vanaf pagina 14 begint een nieuw contextkopje **“Zeeslak maakt pijnstiller”**, dat bij vragen 26–28 hoort. De oude contextselectie voor vraag 19 overlaptte onjuist met vraag 26. Dit is niet opgelost door de brondata te herschrijven: een publicatie-override per selectie-ID splitst de groepen en kent de contexttitels expliciet toe. De publicatievalidator controleert deze grens op exact vraagniveau.
+
+Nieuwe detailrubriceringen:
+- Q19 P4.3.2 kunstmatige selectie/veredeling;
+- Q20 M8.2.2 mutagene factoren;
+- Q21 M3.2.3 genexpressie bij celdifferentiatie;
+- Q22 M7.1.1 erfelijke eigenschap en genotype/fenotype;
+- Q23 A5.5 gecontroleerde onderzoeksopzet;
+- Q24 M8.1.1 DNA als drager van genetische informatie/nucleotidenvolgorde;
+- Q25 M8.1.3 verwantschap uit DNA-analyse, met aanvullend A8.1 voor interpreteren van de DNA-fingerprintafbeelding;
+- Q26 M3.1.1 relatie RNA en eiwit (17 aminozuren = 51 nucleotiden);
+- Q27 A13 evolutionair denken bij plaatsing op een evolutionaire stamboom;
+- Q28 O2.3.2 neurale signaalverwerking (CV-volgorde 2–3–1–4; stap 1 wordt eerst beïnvloed).
+
+De tien records zijn centraal opgeslagen en gemarkeerd als inhoudelijk herbeoordeeld tegen de CE 2028-specificaties. Het havo 2021 t1-examen heeft nu 28 zulke records (vragen 1–28). De afzonderlijke AI-bronbundels moeten nog menselijke review krijgen; centrale rubricering keurt die bundels niet automatisch goed.
+
