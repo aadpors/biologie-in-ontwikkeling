@@ -86,7 +86,8 @@ as $function$
 $function$;
 
 revoke all on function private.publication_feedback_totals() from public, anon, authenticated;
-grant execute on function private.publication_feedback_totals() to authenticated;
+grant usage on schema private to anon, authenticated;
+grant execute on function private.publication_feedback_totals() to anon, authenticated;
 
 -- De publieke wrapper geeft uitsluitend geaggregeerde totalen terug.
 -- Geen individuele stemmen of identifiers worden via deze RPC blootgesteld.
@@ -99,7 +100,7 @@ returns table (
 )
 language sql
 stable
-security definer
+security invoker
 set search_path = ''
 as $function$
   select * from private.publication_feedback_totals();
