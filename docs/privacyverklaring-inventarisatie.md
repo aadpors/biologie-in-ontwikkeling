@@ -161,3 +161,12 @@ De volgende onderdelen moeten worden ingevuld of vastgesteld voordat een openbar
 - ACM — cookies en vergelijkbare technieken: https://www.acm.nl/nl/verkoop-aan-consumenten/reclame-en-verleiden/online-beinvloeden/cookies-plaatsen
 
 De privacyverklaring moet concreet beschrijven wat BioScope feitelijk doet. Het enkele opnemen van juridische standaardteksten is niet voldoende.
+
+
+## Aanvulling — centrale docentlandingspagina (23 december 2026)
+
+Op de feature-branch `feature/docentomgeving-auth-privacy` is een centrale docentlandingspagina gebouwd. De registratie en login gebruiken dezelfde Supabase Auth-client, projectconfiguratie en persistente sessieopslag als de bestaande docentomgeving. Een nieuwe accountaanmaak wordt via de magic-linkflow gestart; de registratie wordt pas voltooid wanneer de gebruiker de ontvangen e-mail bevestigt. De server kent dan de docentrol toe via de trigger uit de migratie `20261223202448_auto_assign_teacher_role`.
+
+De sessie wordt door Supabase JS in de browseropslag bewaard (`localStorage`), niet in een cookie. De sessie bevat tokens die nodig zijn om de docent op hetzelfde browserprofiel ingelogd te houden en automatisch te vernieuwen. De nieuwe pagina controleert de sessie vervolgens met Supabase Auth (`getUser`) en vertrouwt de serverbeheerde `app_metadata.role`, niet zelf ingevoerde browsergegevens.
+
+**Implementatiestatus:** de code staat op een niet-gemergede feature-branch en is nog niet op de publieke website actief. De Supabase-e-mailtemplates, URL-allowlist en overige docentpagina's zijn nog niet aangepast. Deze aanvulling beschrijft dus de beoogde branchimplementatie, niet een al live verwerkingsproces.
