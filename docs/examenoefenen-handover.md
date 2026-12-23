@@ -629,3 +629,30 @@ De tien centrale records zijn opgeslagen met onderbouwing, bronbewijs, exacte sp
 
 **Statusgrens:** de centrale rubricering is niet hetzelfde als de afzonderlijke rubriceringsstap van de Examenverwerker en ook niet als menselijke goedkeuring van de AI-bronbundels. De publicatie van de contextcorrectie en de nieuwe rubriceringen wordt pas als afgerond beschouwd nadat de publicatie- en websiteworkflows zijn geslaagd en de gepubliceerde dataset de tweedeling exact laat zien.
 
+
+## Aanvulling 23 december 2026 — detailherbeoordeling havo 2021 tijdvak 1, contextgroep 6 “Zombieplanten”
+
+De contextgroep **“Zombieplanten”** omvat vragen 29–33 (pagina 16–18). De context beschrijft hoe fytoplasma's plantenontwikkeling beïnvloeden en hoe dwergcicaden de bacterie verspreiden.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Niveau / werkwoord |
+|---|---|---|---|
+| 29 | M2.3 Assimilatie en dissimilatie | M2.3 specificaties 4 en 5 | benoemen / beschrijven |
+| 30 | O1.1 Orgaan | O1.1 specificatie 1 | benoemen / beschrijven |
+| 31 | P3.1 Voedselrelatie | P3.1 specificatie 1 | benoemen / beschrijven |
+| 32 | A5 Onderzoeken | A5 specificatie 8 | vaardigheid / n.v.t. |
+| 33 | M3.1 Genexpressie | M3.1 specificatie 1 | benoemen / benoemen |
+
+Vraag 29 toetst twee door het correctievoorschrift geaccepteerde routes: meer bladeren geven meer fotosynthese en assimilatieproducten beschikbaar voor fytoplasma's; of bloem-/vruchtvorming verbruikt assimilatieproducten die dan niet voor fytoplasma's beschikbaar zijn. Daarom zijn M2.3.4 en M2.3.5 samen in de specificatiereferentie opgenomen.
+
+Vraag 30 is bewust niet aan O1.6 gekoppeld. De havo-specificaties van O1.6 beschrijven de menselijke bloedsomloop, bloedbestanddelen en lymfe. De vraag gaat over bastvaten in een plantenblad en past bij O1.1.1: groepen cellen vormen een weefsel met een gezamenlijke functie. A8.1 is aanvullend vastgelegd omdat de kandidaat het betreffende weefsel uit de gelabelde doorsnede moet halen.
+
+Vraag 31 toetst mutualisme: beide organismen hebben voordeel. Het fytoplasma wordt door de dwergcicade verspreid en de dwergcicade heeft meer blad ter beschikking op geïnfecteerde planten. Dit valt onder interacties tussen organismen (P3.1.1).
+
+Vraag 32 toetst welk onderzoeksresultaat een hypothese bevestigt: relatief meer dwergcicaden op geïnfecteerde planten. Dit is A5.8, conclusies trekken uit verzamelde onderzoeksgegevens.
+
+Vraag 33 toetst de relatie DNA–RNA–eiwit: in geïnfecteerd weefsel zijn zowel de hoeveelheden bloem-eiwitten als het RNA van de bloemgenen lager; het aantal verschillende bloemgenen is niet lager. Dit past bij M3.1.1.
+
+De vijf centrale records zijn bijgewerkt met rationale, bewijs, exacte specificatiereferentie, niveau en handelingswerkwoord. De centrale detailrubricering voor havo 2021 tijdvak 1 omvat nu vragen 1–33 (33 detailherbeoordeelde vragen). Vragen 34–43 moeten nog worden behandeld.
+
+**Contexttitelcontrole:** de oude gepubliceerde momentopname bevatte nog positie-afhankelijke contexttitels en een foutieve overlap tussen “Verdachte chrysanten” en “Zeeslak maakt pijnstiller”. Een expliciete publicatie-override per fragment-ID herstelt de groepsgrens en de titels. Dit wordt pas als afgerond beschouwd nadat de nieuwe dataset is gepubliceerd en de validator bevestigt dat de twee groepen exact [19–25] en [26–28] bevatten.
+
