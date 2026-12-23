@@ -69,7 +69,7 @@ declare
 begin
   -- Only the trusted Cloudflare Worker may record completed model responses.
   -- Learner JWTs cannot call this operation directly to alter their index.
-  if auth.role() is distinct from 'service_role' then
+  if (auth.jwt()->>'role') is distinct from 'service_role' then
     raise exception 'Trusted AI backend required';
   end if;
 
