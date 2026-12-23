@@ -345,7 +345,7 @@ grant execute on function public.record_teacher_practice_set_first_attempt(uuid,
 
 -- Called only by the trusted Cloudflare Worker with a service-role JWT.
 create or replace function bioscope_private.record_bioscope_ai_assistance(
- p_user_id uuid,p_question_id text,p_practice_set_id uuid default null
+ p_user_id uuid,p_question_id text,p_practice_set_id uuid
 )
 returns boolean language plpgsql security definer set search_path='' as $fn$
 declare v_has_first_attempt boolean;
@@ -393,8 +393,18 @@ begin
  end if;
  return not v_has_first_attempt;
 end; $fn$;
-drop function if exists public.record_bioscope_ai_assistance(uuid,text);
-drop function if exists bioscope_private.record_bioscope_ai_assistance(uuid,text);
+-- Retain the original two-argument API while the deployed Worker is rolled forward.
+-- The old signature records ordinary (non-set) assistance. New Workers use the
+-- three-argument overload to attribute successful assistance to a started set.
+create or replace function bioscope_private.record_bioscope_ai_assistance(
+ p_user_id uuid,p_question_id text
+)
+returns boolean language sql volatile security definer set search_path='' as $fn$
+ select bioscope_private.record_bioscope_ai_assistance($1,$2,null::uuid);
+$fn$;
+revoke all on function bioscope_private.record_bioscope_ai_assistance(uuid,text) from public,anon,authenticated,service_role;
+grant usage on schema bioscope_private to service_role;
+grant execute on function bioscope_private.record_bioscope_ai_assistance(uuid,text) to service_role;
 revoke all on function bioscope_private.record_bioscope_ai_assistance(uuid,text,uuid) from public,anon,authenticated,service_role;
 grant usage on schema bioscope_private to service_role;
 grant execute on function bioscope_private.record_bioscope_ai_assistance(uuid,text,uuid) to service_role;
@@ -404,6 +414,12 @@ returns boolean language sql volatile security invoker set search_path='' as $fn
 $fn$;
 revoke all on function public.record_bioscope_ai_assistance(uuid,text,uuid) from public,anon,authenticated,service_role;
 grant execute on function public.record_bioscope_ai_assistance(uuid,text,uuid) to service_role;
+create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text)
+returns boolean language sql volatile security invoker set search_path='' as $fn$
+ select bioscope_private.record_bioscope_ai_assistance($1,$2);
+$fn$;
+revoke all on function public.record_bioscope_ai_assistance(uuid,text) from public,anon,authenticated,service_role;
+grant execute on function public.record_bioscope_ai_assistance(uuid,text) to service_role;
 
 create or replace function bioscope_private.get_teacher_practice_set_report(p_practice_set_id uuid)
 returns jsonb language plpgsql stable security definer set search_path='' as $fn$
