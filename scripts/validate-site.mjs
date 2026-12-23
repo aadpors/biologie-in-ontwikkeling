@@ -164,12 +164,59 @@ for (const question of sourceDataset.questions) {
         assert.equal(current.mastery_verb, 'n.v.t.',
           question.id + ': domein-A-vaardigheid mag geen biologisch beheersingswerkwoord krijgen');
       } else {
-        assert.ok(String(current.specification_ref || '').startsWith(conceptCode + ', specificatie '),
-          question.id + ': exacte M/O/P-specificatierij ontbreekt');
+        const conceptCodes = new Set((framework.endterms.find(term => term.code === current.endterm_code)?.concepts || [])
+          .map(value => String(value).split(' ', 1)[0]));
+        const references = String(current.specification_ref || '').split(';').map(value => value.trim()).filter(Boolean);
+        assert.ok(references.length > 0, question.id + ': exacte M/O/P-specificatierij ontbreekt');
+        for (const reference of references) {
+          const parsed = reference.match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+          assert.ok(parsed && conceptCodes.has(parsed[1]),
+            question.id + ': ongeldige specificatieverwijzing ' + reference);
+        }
         const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
         assert.ok((mastery[current.mastery_level] || []).some(verb =>
           String(verb).toLowerCase() === String(current.mastery_verb || '').toLowerCase()),
           question.id + ': beheersingswerkwoord komt niet voor bij het gekozen niveau');
+      }
+      assert.ok(String(current.evidence || '').trim().length >= 3,
+        question.id + ': concrete brononderbouwing van de primaire koppeling ontbreekt');
+      const additionalMatches = Array.isArray(current.additional_matches) ? current.additional_matches : [];
+      assert.ok(additionalMatches.length <= 4, question.id + ': meer dan vier aanvullende CE-koppelingen');
+      const seenAdditionalCodes = new Set([current.endterm_code]);
+      for (const match of additionalMatches) {
+        const term = framework.endterms.find(item => item.code === match.endterm_code);
+        assert.ok(term, question.id + ': aanvullende koppeling verwijst naar onbekende CE-eindterm');
+        assert.ok(!seenAdditionalCodes.has(match.endterm_code),
+          question.id + ': dubbele aanvullende CE-eindterm ' + match.endterm_code);
+        seenAdditionalCodes.add(match.endterm_code);
+        assert.deepEqual(match.official_codes || [], term.official_codes || [],
+          question.id + ': aanvullende officiële B–F-crosswalk wijkt af');
+        assert.ok(term.concepts?.includes(match.concept_code),
+          question.id + ': aanvullend deelconcept hoort niet bij de CE-eindterm');
+        assert.ok(String(match.rationale || '').trim().length >= 20,
+          question.id + ': aanvullende koppeling mist inhoudelijke motivering');
+        assert.ok(String(match.evidence || '').trim().length >= 3,
+          question.id + ': aanvullende koppeling mist concreet vraagbewijs');
+        if (String(term.code).startsWith('A')) {
+          assert.equal(match.specification_ref, term.code,
+            question.id + ': aanvullende domein-A-koppeling mist de A-code');
+          assert.equal(match.mastery_level, 'vaardigheid',
+            question.id + ': aanvullend domein-A-beheersingsniveau is ongeldig');
+          assert.equal(match.mastery_verb, 'n.v.t.',
+            question.id + ': aanvullend domein-A-beheersingswerkwoord is ongeldig');
+        } else {
+          const allowedConceptCodes = new Set((term.concepts || []).map(value => String(value).split(' ', 1)[0]));
+          const refs = String(match.specification_ref || '').split(';').map(value => value.trim()).filter(Boolean);
+          assert.ok(refs.length > 0, question.id + ': aanvullende specificatieverwijzing ontbreekt');
+          for (const reference of refs) {
+            const parsed = reference.match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+            assert.ok(parsed && allowedConceptCodes.has(parsed[1]),
+              question.id + ': ongeldige aanvullende specificatieverwijzing ' + reference);
+          }
+          assert.ok((mastery[match.mastery_level] || []).some(verb =>
+            String(verb).toLowerCase() === String(match.mastery_verb || '').toLowerCase()
+          ), question.id + ': aanvullend beheersingswerkwoord past niet bij het niveau');
+        }
       }
     } else {
       assert.equal(classification.programmes?.detailed_2028_review, 'complete',
