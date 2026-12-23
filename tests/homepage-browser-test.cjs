@@ -32,11 +32,70 @@ const fs = require("node:fs");
       "De leerlingkaart moet rechtstreeks naar de bestaande examentrainer verwijzen");
 
     const teacherCard = page.locator(".choice").filter({ hasText: "Ik ben docent" });
-    assert.equal(await teacherCard.getAttribute("href"), "./bibliotheek.html",
-      "De docentkaart moet rechtstreeks naar de geïntegreerde bibliotheek verwijzen");
-    await teacherCard.click();
-    await page.waitForURL(/bibliotheek\.html$/);
-    assert.ok(await page.locator(".bs-topbar").isVisible(), "De docentomgeving moet dezelfde BioScope-navigatie tonen");
+    assert.equal(await teacherCard.getAttribute("href"), "./docentomgeving.html",
+      "De docentkaart moet eerst naar de centrale docentlandingspagina verwijzen");
+
+    // Test the central portal separately with a mocked Auth client; never create a real test account.
+    const portalContext = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+    const portalPage = await portalContext.newPage();
+    const authMock = [
+      "export function createClient(url, key, options) {",
+      "  window.__supabaseAuthOptions = options.auth;",
+      "  const currentSession = () => { const raw = localStorage.getItem('mockTeacherSession'); return raw ? JSON.parse(raw) : null; };",
+      "  return { auth: {",
+      "    getSession: async () => ({ data: { session: currentSession() }, error: null }),",
+      "    getUser: async () => ({ data: { user: currentSession()?.user || null }, error: null }),",
+      "    signInWithOtp: async args => { window.__lastOtpRequest = { email: args.email, options: args.options }; return { data: {}, error: null }; },",
+      "    signOut: async () => { localStorage.removeItem('mockTeacherSession'); return { error: null }; }",
+      "  } };",
+      "}"
+    ].join("\\n");
+    await portalPage.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+      status: 200, contentType: "application/javascript",
+      headers: { "Access-Control-Allow-Origin": "*" }, body: authMock
+    }));
+    const authErrors = [];
+    portalPage.on("pageerror", error => authErrors.push(error.message));
+    await portalPage.goto(base + "/docentomgeving.html", { waitUntil: "networkidle" });
+    await portalPage.locator("#visitor-panel").waitFor({ state: "visible" });
+    assert.ok(await portalPage.locator("#create-account").isVisible(), "Nieuwe docent moet account kunnen aanmaken");
+    assert.ok(await portalPage.locator("#send-link").isVisible(), "Bestaande docent moet kunnen inloggen");
+    await portalPage.locator("#teacher-email").fill("docent@example.test");
+    await portalPage.locator("#create-account").click();
+    await portalPage.waitForFunction(() => window.__lastOtpRequest?.options?.shouldCreateUser === true);
+    const signupRequest = await portalPage.evaluate(() => window.__lastOtpRequest);
+    assert.equal(signupRequest.email, "docent@example.test");
+    assert.equal(signupRequest.options.emailRedirectTo, base + "/docentomgeving.html");
+    assert.equal(await portalPage.evaluate(() => window.__supabaseAuthOptions.persistSession), true,
+      "Docentsessie moet in de browser worden onthouden");
+    assert.match(await portalPage.locator("#login-status").innerText(), /Controleer je e-mail/);
+
+    await portalPage.locator("#send-link").click();
+    await portalPage.waitForFunction(() => window.__lastOtpRequest?.options?.shouldCreateUser === false);
+    assert.equal((await portalPage.evaluate(() => window.__lastOtpRequest)).options.shouldCreateUser, false,
+      "Inloggen mag geen nieuw account aanmaken");
+
+    await portalPage.evaluate(() => localStorage.setItem("mockTeacherSession", JSON.stringify({
+      access_token: "mock-access-token",
+      refresh_token: "mock-refresh-token",
+      user: { id: "mock-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } }
+    })));
+    await portalPage.reload({ waitUntil: "networkidle" });
+    await portalPage.locator("#member-panel").waitFor({ state: "visible" });
+    assert.match(await portalPage.locator("#welcome-heading").innerText(), /Welkom terug/);
+    assert.equal(await portalPage.locator("#member-email").innerText(), "docent@example.test");
+    assert.equal(await portalPage.locator('a[href="./toetsen.html?docent=1"]').count(), 1,
+      "Ingelogde docent moet naar de bestaande oefensetbouwer kunnen");
+    await portalPage.screenshot({ path: "artifacts/bioscope-teacher-portal-signed-in.png", fullPage: true });
+
+    await portalPage.locator("#logout").click();
+    await portalPage.locator("#visitor-panel").waitFor({ state: "visible" });
+    assert.deepEqual(authErrors, [], "JavaScript-fouten in de centrale docentomgeving: " + authErrors.join(" | "));
+    await portalContext.close();
+
+    // Continue the existing public-library regression checks independently of the portal mock.
+    await page.goto(base + "/bibliotheek.html", { waitUntil: "networkidle" });
+    assert.ok(await page.locator(".bs-topbar").isVisible(), "De docentbibliotheek moet dezelfde BioScope-navigatie tonen");
     assert.equal(await page.locator("iframe").count(), 0, "De docentbibliotheek mag niet in een iframe zijn ingebed");
     await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
     assert.ok(await page.locator("#tab-education").isVisible(), "De pedagogisch-didactische bibliotheek moet bereikbaar zijn");
