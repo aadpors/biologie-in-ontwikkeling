@@ -18,7 +18,7 @@ DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
 DEFAULT_MODEL = "qwen3:8b"
 AI_REVISION = "rubricering-ai-v6-verified-specification-index"
 # Houd elke prompt ruim binnen het lokale Qwen3-contextvenster van 16k tokens.
-BATCH_SIZE = 2
+BATCH_SIZE = 1
 
 
 class RubriceringAIError(RuntimeError):
@@ -617,6 +617,44 @@ def _normalise_future(raw, framework, number):
         seen.add(identifier)
     return clean
 
+
+def _compact_specification_index(index):
+    """Keep only the exact row keys and candidate-action text needed by the model."""
+    if not isinstance(index, dict):
+        return {"mop": {}, "domain_a": {}}
+    mop = {}
+    for code, item in (index.get("mop") or {}).items():
+        if not isinstance(item, dict):
+            continue
+        mop[str(code)] = [
+            {
+                "number": int(row["number"]),
+                "candidate_action": str(row.get("candidate_action") or ""),
+            }
+            for row in item.get("specifications", [])
+            if isinstance(row, dict) and row.get("number") is not None
+        ]
+    domain_a = {}
+    for code, item in (index.get("domain_a") or {}).items():
+        if not isinstance(item, dict):
+            continue
+        domain_a[str(code)] = {
+            "endterm": str(item.get("endterm") or ""),
+            "manual_review_required": item.get("manual_review_required") is True,
+            "manual_review_reason": str(item.get("manual_review_reason") or ""),
+            "specifications": [
+                {
+                    "number": int(row["number"]),
+                    "candidate_action": str(row.get("candidate_action") or ""),
+                }
+                for row in item.get("specifications", [])
+                if isinstance(row, dict) and row.get("number") is not None
+            ],
+        }
+    return {"mop": mop, "domain_a": domain_a}
+
+
+
 def _messages(batch, current, future, themes, guidance=None):
     guidance = guidance if isinstance(guidance, dict) else {}
     current_catalogue = _catalogue(current)
@@ -668,9 +706,10 @@ def _messages(batch, current, future, themes, guidance=None):
                 "source_file": guidance.get("specificationText", {}).get("source_file", ""),
                 "source_sha256": guidance.get("specificationText", {}).get("source_sha256", ""),
                 "pdf_pages": guidance.get("specificationText", {}).get("pdf_pages", ""),
-                "candidate_action_specifications_and_endterms": guidance.get("specificationText", {}).get("mop_content", ""),
             },
-            "curriculum_specification_index": guidance.get("specificationIndex", {}),
+            "curriculum_specification_index": _compact_specification_index(
+                guidance.get("specificationIndex", {})
+            ),
             "classification_guidance": guidance.get("classificationRules", []),
             "current_programme": {
                 "id": current.get("id"), "source": current.get("source"),
