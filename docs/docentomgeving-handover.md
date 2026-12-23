@@ -301,6 +301,16 @@ De volgende records zijn in de zone `bioscope.edu.eu.org` opgeslagen:
 - Volgende voorbereidende handeling: in Mailjet onder Account settings → Senders & Domains → Add a domain `bioscope.edu.eu.org` invoeren om het validatie-TXT-record te laten genereren. DNS-validatie niet uitvoeren voordat EU.org de delegatie heeft goedgekeurd.
 - Mailjet-documentatie: [Quick Start](https://documentation.mailjet.com/hc/en-us/articles/37251169295003--Quick-Start-with-Mailjet), [domeinverificatie](https://documentation.mailjet.com/hc/en-us/articles/360042561594-How-to-validate-an-entire-sending-domain).
 
+### Mailjet SPF/DKIM-melding — 24 december 2026
+- De gebruiker heeft in Mailjet de melding gezien: “Your SPF record is missing. There seems to be an error with your DomainKey record.”
+- Op basis van de laatst bekende status is de EU.org-aanvraag nog niet goedgekeurd/gedelegeerd. Daarom zijn de bij deSEC opgeslagen SPF- en DKIM-records nog niet via de publieke delegatie beschikbaar voor Mailjet. De foutmelding is op dit moment dus te verwachten en bewijst nog geen fout in de recordwaarden.
+- Bedoelde SPF-zone-apex: leeg subname-veld bij deSEC; waarde exact zoals door Mailjet opgegeven: `v=spf1 include:spf.mailjet.com ?all`. Mailjets API-documentatie noemt `?all` als standaardwaarde. Niet vervangen door `~all` zonder dat Mailjet dit specifiek voor het account voorschrijft.
+- Bedoelde DKIM-record: TXT-subname `mailjet._domainkey`; waarde is de volledige door Mailjet gegenereerde `k=rsa; p=...`-sleutel. Niet de volledige domeinnaam achter het subname-veld zetten; deSEC voegt de zonenaam toe.
+- deSEC vereist dat TXT-recordwaarden in DNS-presentatienotatie tussen dubbele aanhalingstekens staan. TXT-tokenstrings langer dan 255 tekens worden automatisch in meerdere DNS-strings gesplitst.
+- Na de EU.org-delegatie controleren we eerst publieke NS- en DS/DNSSEC-resolutie, daarna publieke TXT-resolutie voor SPF, DKIM en het Mailjet ownership-token. Pas als de publieke records correct zichtbaar zijn, wordt Mailjet opnieuw op Validate/Check gezet.
+- Bronnen: [Mailjet SPF/DKIM-handleiding](https://documentation.mailjet.com/hc/en-us/articles/360049641733-Authenticating-Domains-with-SPF-and-DKIM-A-Complete-Guide), [Mailjet SPF/DKIM API-documentatie](https://dev.mailjet.com/docs/email-api/senders-domains/spf-dkim-validation), [deSEC TXT-records](https://desec.readthedocs.io/en/latest/dns/rrsets.html).
+
+
 ### Vervolg zodra EU.org goedkeurt
 1. Lees de goedkeuringsmail en controleer de status van aanvraag `20261224000209-arf-11498`.
 2. Publiceer het juiste DS-record bij EU.org indien de interface dit ondersteunt; controleer daarna NS-, DS-, DNSKEY- en A/AAAA/TXT/CNAME-resolutie van buiten de deSEC-zone.
