@@ -152,3 +152,25 @@ De geverifieerde PDF-originelen zijn daarnaast in deze repository opgeslagen:
 - `docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf`
 
 De officiële bronadressen, versies en SHA-256-controlesommen staan tevens in \`rubricering-bronnen-2028.json\`.
+
+## 11. Exacte CE-specificatie-index en controle op CE/SE
+
+De taxonomie bevat naast de brongetrouwe tekst een gestructureerde index met de **exacte specificatierijen** uit beide PDF's. Deze index is de technische bron voor de AI-validatie en bevat per rij het nummer, de letterlijke kandidaat-handeling en het PDF-paginanummer.
+
+| Niveau | M/O/P-codes | M/O/P-specificatierijen | Domein-A-vaardigheden | CE-regels domein A |
+|---|---:|---:|---:|---:|
+| Havo | 29 | 103 | 15 | 41 |
+| Vwo | 35 | 167 | 15 | 42 |
+
+Voor domein A is de typografie in de officiële syllabus meegenomen. Zwarte regels zijn opgenomen als CE-specificaties; grijze/cursieve regels die uitsluitend bij het SE horen staan niet in de actieve index. A10 ontbreekt volledig, omdat het uitsluitend SE is.
+
+Voorbeelden van de controle:
+- Havo A6: CE-specificaties 1, 4 en 9; regels 2, 3, 5, 6, 7, 8 en 10 zijn uitgesloten.
+- Vwo A7: CE-specificaties 1, 2, 3, 4, 5, 7 en 8; regels 6 en 9 zijn uitgesloten.
+- Havo M2.1, specificatie 4: de kandidaat moet herkennen dat cellen zichzelf reguleren waardoor homeostase in de cel wordt gerealiseerd.
+
+De AI moet voor iedere M/O/P-koppeling bijvoorbeeld M2.1, specificatie 4 en voor een genummerde domein-A-koppeling bijvoorbeeld A6, specificatie 4 opgeven. De Examenverwerker controleert of de code en het rijnummer exact in de index bestaan, of het opgegeven handelingswerkwoord letterlijk in de gekozen kandidaat-handeling staat, of het beheersingsniveau overeenkomt met de algemene tabel met beheersingswerkwoorden en of bij domein A uitsluitend een daadwerkelijke CE-regel wordt gebruikt.
+
+Domein-A-vaardigheden zonder genummerde specificatieregels (zoals A1-A4) verwijzen naar de A-code en gebruiken mastery_level=vaardigheid en mastery_verb=n.v.t. Als een specifiek werkwoord wel in de syllabusrij staat maar niet in de algemene tabel met beheersingswerkwoorden voorkomt, wordt de koppeling niet automatisch als volledig beschouwd; zij krijgt een expliciete status voor menselijke controle.
+
+De vwo-codes A15/A16 blijven vanwege de broninconsistentie verplicht voor menselijke controle. De officiële index is opgeslagen in examenverwerker/0.19/rubricering-taxonomy.json onder rubriceringGuidance2028.specificationIndexByLevel. De reproduceerbare extractie staat in scripts/extract-cvte-syllabus-specifications.py.
