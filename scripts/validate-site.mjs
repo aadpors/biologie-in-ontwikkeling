@@ -156,6 +156,7 @@ for (const question of sourceDataset.questions) {
       assert.equal(classification.programmes?.detailed_2028_review, 'complete',
         question.id + ': volledig herbeoordeelde specificatie ontbreekt in de status');
       const conceptCode = String(current.concept_code || '').split(' ', 1)[0];
+      const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
       if (String(current.endterm_code || '').startsWith('A')) {
         assert.equal(current.specification_ref, current.endterm_code,
           question.id + ': domein-A-specificatie verwijst niet naar de A-code');
@@ -173,7 +174,6 @@ for (const question of sourceDataset.questions) {
           assert.ok(parsed && conceptCodes.has(parsed[1]),
             question.id + ': ongeldige specificatieverwijzing ' + reference);
         }
-        const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
         assert.ok((mastery[current.mastery_level] || []).some(verb =>
           String(verb).toLowerCase() === String(current.mastery_verb || '').toLowerCase()),
           question.id + ': beheersingswerkwoord komt niet voor bij het gekozen niveau');
