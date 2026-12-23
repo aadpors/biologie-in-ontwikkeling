@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "92e85ef29c860284570a734b02bc47f49a1971a2024d2ee7adb4fe4fe471009d",
+    "publishedFingerprint": "7435f5a172b0200cfa626f9c9c3023f64e94bc805f512ca42bee7326e3474a2e",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "31f729f53e765b26ef39003ffa915a96e3c4f308",
+    "programmeRubricSha": "cf258ef4b8c17a7045a60237c4b51abd603fe0dc",
     "contextTitlesPath": "scripts/exam-context-titles.json",
     "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
     "contextGroupOverridesPath": "scripts/exam-context-group-overrides.json",
@@ -19959,18 +19959,19 @@
             ],
             "endterm": "P1 · Regulatie van ecosystemen",
             "concept_code": "P1.2 Kringloop",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag vraagt de stappen in de stikstofkringloop te herkennen en te verbinden met hun biologische processen. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop.",
+            "specification_ref": "P1.2, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "benoemen",
+            "rationale": "P1.2, specificatie 2 is rechtstreeks getoetst: de kandidaat benoemt processen die van invloed zijn op de stikstofkringloop. In het schema worden achtereenvolgens stikstofbinding, ammonificatie en nitrificatie gevraagd.",
+            "evidence": "Afbeelding 2 toont N2-binding door knolletjesbacteriën (P), afbraak van organische stikstofverbindingen tot ammonium (Q) en omzetting van ammonium in nitraat (R). Het officiële correctievoorschrift accepteert P stikstofbinding/stikstoffixatie, Q ammonificatie/rotting en R nitrificatie; alle drie correct leveren twee punten op.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20025,18 +20026,19 @@
             ],
             "endterm": "P3 · Interactie in ecosystemen",
             "concept_code": "P3.2 Duurzame ontwikkeling",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling onderbouwt waarom kunstmest minder duurzaam kan zijn dan biologische bemesting. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.2 Duurzame ontwikkeling.",
+            "specification_ref": "P3.2, specificatie 3",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "P3.2, specificatie 3 is rechtstreeks getoetst: de kandidaat legt uit hoe bij voedselproductie rekening wordt gehouden met duurzame ontwikkeling. De vraag vraagt een argument waarom kunstmest minder duurzaam is dan groenbemesters.",
+            "evidence": "Het officiële correctievoorschrift accepteert onder meer dat de productie van kunstmest energie kost, dat kunstmest eerder tot eutrofiëring leidt, dat transport fossiele brandstoffen verbruikt of dat de grondstoffen opraken. Elk genoemd argument verbindt kunstmestgebruik aan de duurzaamheid van voedselproductie.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20094,33 +20096,34 @@
       },
       "classification": {
         "status": "classified",
-        "theme": "Ecologie en ecosystemen",
-        "concept": "P1.2 Kringloop",
-        "end": "P1 · Regulatie van ecosystemen",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P1",
+            "endterm_code": "A5",
             "official_codes": [
-              "B8"
+              "A5"
             ],
-            "endterm": "P1 · Regulatie van ecosystemen",
-            "concept_code": "P1.2 Kringloop",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling beoordeelt uitspraken over stikstofstromen en de bijdrage van planten en micro-organismen aan de kringloop. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop.",
+            "endterm": "A5 · Onderzoeken",
+            "concept_code": "Onderzoeken",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "Domein A5 Onderzoeken is rechtstreeks getoetst, in het bijzonder specificatie A5.8: op grond van verzamelde gegevens van een uitgevoerd onderzoek conclusies trekken die aansluiten bij de onderzoeksvraag. De kandidaat beoordeelt drie uitspraken aan de hand van de resultaten van een zouttolerantieproef.",
+            "evidence": "De vraag vraagt expliciet of drie uitspraken juist of niet juist zijn op basis van afbeelding 3. Het officiële correctievoorschrift geeft voor alle drie de uitspraken ‘niet’. De kandidaat moet de biomassagrafiek en de grafiek met het aandeel stikstof uit de lucht gezamenlijk interpreteren en daaruit conclusies trekken. De grafieken zijn het bewijsmateriaal voor de onderzoeksconclusies; er is geen afzonderlijke A8-koppeling toegevoegd.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20183,7 +20186,7 @@
       "classification": {
         "status": "classified",
         "theme": "Stofwisseling en transport",
-        "concept": "O1.1 Orgaan",
+        "concept": "O1.3 Ademhaling",
         "end": "O1 · Stofwisseling van het organisme",
         "source": "current-programme-ai-reviewed",
         "programmes": {
@@ -20196,19 +20199,20 @@
               "B3"
             ],
             "endterm": "O1 · Stofwisseling van het organisme",
-            "concept_code": "O1.1 Orgaan",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag toetst welke ademhalingsspieren bij diepe inademing samentrekken en koppelt spierwerking aan ventilatie. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan.",
+            "concept_code": "O1.3 Ademhaling",
+            "specification_ref": "O1.3, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "O1.3, specificatie 3 is rechtstreeks getoetst: de kandidaat beschrijft hoe longventilatie tot stand komt. De vraag laat vaststellen welke spiergroepen samentrekken bij een diepe inademing en welke niet.",
+            "evidence": "Afbeelding 2 labelt halsspieren, buitenste en binnenste tussenribspieren, middenrifspieren en buikspieren. Het officiële correctievoorschrift geeft: 1 wel, 2 wel, 3 niet, 4 wel, 5 niet. Dit past bij de spierwerking tijdens diepe inspiratie.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20280,18 +20284,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.2 Hormonale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling verklaart hoe ADH de terugresorptie van water in de nieren regelt. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+            "specification_ref": "O2.2, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "O2.2, specificatie 2 is rechtstreeks getoetst: de kandidaat beschrijft hoe een doelorgaan op een hormoon reageert. ADH beïnvloedt de waterdoorlaatbaarheid van de verzamelbuisjes in de nieren en vergroot daardoor de terugresorptie van water naar het bloed.",
+            "evidence": "De context vermeldt dat de hypofyse bij watertekort ADH afgeeft. De vraag vraagt naar de richting van het door ADH beïnvloede watertransport. Het officiële correctievoorschrift geeft D: van de verzamelbuisjes naar de nierhaarvaten.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20347,33 +20352,34 @@
       ],
       "classification": {
         "status": "classified",
-        "theme": "Stofwisseling en transport",
-        "concept": "O1.6 Transport",
-        "end": "O1 · Stofwisseling van het organisme",
+        "theme": "Biologische vaardigheden",
+        "concept": "Natuurwetenschappelijk instrumentarium",
+        "end": "A8 · Natuurwetenschappelijk instrumentarium",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "O1",
+            "endterm_code": "A8",
             "official_codes": [
-              "B3"
+              "A8"
             ],
-            "endterm": "O1 · Stofwisseling van het organisme",
-            "concept_code": "O1.6 Transport",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling redeneert over diffusie van zuurstof tussen longblaasjes en bloed bij een veranderde diffusieafstand. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+            "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "Domein A8 Natuurwetenschappelijk instrumentarium is rechtstreeks getoetst, in het bijzonder specificatie A8.8: toelichten wat de invloed van een variabele in een gegeven formule is op het beschreven biologische proces. De kandidaat moet de diffusieafstand x in de formule voor diffusiesnelheid interpreteren.",
+            "evidence": "De formule is V = D · A · (c2 − c1) / x. Bij longoedeem wordt de diffusieafstand groter; daardoor wordt de diffusiesnelheid kleiner. Het officiële correctievoorschrift geeft B: diffusieafstand groter, diffusiesnelheid kleiner. De koppeling betreft de invloed van een formulevariabele en niet alleen het lezen van de formule.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20429,18 +20435,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.3 Neurale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag vraagt een regelschema van ademhalingsfrequentie, chemoreceptoren en het ademhalingscentrum te interpreteren. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+            "specification_ref": "O2.3, specificatie 3",
+            "mastery_level": "verklaren",
+            "mastery_verb": "toelichten",
+            "rationale": "O2.3, specificatie 3 is rechtstreeks getoetst: de kandidaat licht toe hoe een regelkring in het zenuwstelsel werkt. De ademhalingsfrequentie wordt via chemoreceptoren, het ademcentrum en de ademhalingsspieren gereguleerd.",
+            "evidence": "De vraag toont een regelkring voor longventilatie en vraagt de termen ademcentrum, ademhalingsspieren en chemoreceptoren op de juiste plaats te zetten en de stimulerende (+) en remmende (−) verbindingen aan te geven. Het officiële correctievoorschrift kent punten toe voor de drie termen en voor de vijf juiste tekens.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20495,18 +20502,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.3 Neurale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling benoemt neurotransmitters als signaalstoffen bij impuls- en informatieoverdracht tussen zenuwcellen. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+            "specification_ref": "O2.3, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "O2.3, specificatie 2 is rechtstreeks getoetst: de kandidaat beschrijft hoe signaalverwerking in het zenuwstelsel tot stand komt. Neurotransmitters brengen signalen over tussen zenuwcellen.",
+            "evidence": "De vraag vraagt naar de biologische naam van stoffen zoals dopamine die zorgen voor impuls-overdracht tussen zenuwcellen in de hersenen. Het officiële correctievoorschrift geeft ‘neurotransmitter(s)’.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20562,18 +20570,19 @@
             ],
             "endterm": "P3 · Interactie in ecosystemen",
             "concept_code": "P3.1 Voedselrelatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag onderscheidt de organismen die voordeel hebben bij een commensale relatie tussen mug en malariaparasiet. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+            "specification_ref": "P3.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "P3.1, specificatie 1 is rechtstreeks getoetst: de kandidaat beschrijft welke relaties tussen organismen voorkomen. De vraag toetst wie voordeel heeft bij de genoemde commensale relatie tussen malariamug en malariaparasiet.",
+            "evidence": "De context vermeldt dat de malariaparasiet voor verspreiding afhankelijk is van de malariamug en dat de parasiet via de mug op een niet-besmet persoon kan worden overgebracht. De vraag vraagt welk organisme voordeel heeft bij commensalisme; het officiële correctievoorschrift geeft uitsluitend de malariaparasiet.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -20613,33 +20622,34 @@
       "correctAnswerLetter": null,
       "classification": {
         "status": "classified",
-        "theme": "Biologische vaardigheden",
-        "concept": "Kennisontwikkeling en -toepassing",
-        "end": "A16 · Kennisontwikkeling en -toepassing",
+        "theme": "Stofwisseling en energie",
+        "concept": "M2.1 Homeostase",
+        "end": "M2 · Stofwisseling van de cel",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "A16",
+            "endterm_code": "M2",
             "official_codes": [
-              "A16"
+              "B2"
             ],
-            "endterm": "A16 · Kennisontwikkeling en -toepassing",
-            "concept_code": "Kennisontwikkeling en -toepassing",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling gebruikt celkenmerken om eukaryote cellen van planten, schimmels en bacteriën te onderscheiden. Dit valt binnen A16 · Kennisontwikkeling en -toepassing; het bijbehorende concept is Kennisontwikkeling en -toepassing.",
+            "endterm": "M2 · Stofwisseling van de cel",
+            "concept_code": "M2.1 Homeostase",
+            "specification_ref": "M2.1, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "benoemen",
+            "rationale": "M2.1, specificatie 3 is rechtstreeks getoetst: de kandidaat benoemt onderdelen van eukaryote cellen en gebruikt de kenmerken daarvan om een cel te onderscheiden van plantencellen, schimmelcellen en bacteriën. De malariaparasiet is eukaryoot, maar heeft geen celwand of grote centrale vacuole.",
+            "evidence": "De opgave toont een schematische eukaryote cel van de malariaparasiet met kern, mitochondrium, golgi-apparaat en endoplasmatisch reticulum. Het officiële correctievoorschrift accepteert bij vergelijking met planten en schimmels ‘geen celwand’ of ‘geen grote centrale vacuole’ en bij vergelijking met bacteriën een kern, mitochondrium, golgi-apparaat of ER.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
