@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2021-t1-q35",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "17d68e825d29793ea45b3678b02a8eeae91b4e0dca9b8dae63d50e1a0217f40a",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-06",
+    "title": "18p-tetrasomie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q34",
+        "title": "18p-tetrasomie",
+        "order": 19,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q35",
+    "number": 35,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling bepaalt de stroomrichting van bloed tussen hartkamers en het effect daarvan op de bloeddruk in de longen.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-19.png",
+      "sha256": "b89bcaf9b7867b7aed2866dfc9ecc15fa46b6e9f6de9c9584219e00e6984a529",
+      "contentType": "image/png",
+      "sizeBytes": 74562,
+      "alt": "Contextfragment 19 bij 18p-tetrasomie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-35-971c8f061415.png",
+      "sha256": "7cfde10a081dbb5b6a9a8ca2531e52cf64862d299753dc40318e6998c1982176",
+      "contentType": "image/png",
+      "sizeBytes": 38503,
+      "alt": "Examenopgave 35"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-mcq-35.jpg?v=116f2bc7e8e29e4eb29909a1f9b0d9000364156bbeb4ef677421f8a6c30b7139",
+      "sha256": "116f2bc7e8e29e4eb29909a1f9b0d9000364156bbeb4ef677421f8a6c30b7139",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2766,
+      "alt": "Officieel correctievoorschrift bij vraag 35"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q35",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-06"
+  }
+}

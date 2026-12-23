@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2022-t2-q16",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d32b2f347ba101e7ead598f6eef1aca3c0d8d6302efe442e3b7d09e7ff75ea04",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "b8ef3f627c0d6e3f89a2-context-03",
+    "title": "Bruinvis werd rivierbewoner",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q14",
+        "title": "Bruinvis werd rivierbewoner",
+        "order": 5,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t2-q16",
+    "number": 16,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.4 Soortvorming",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.4 Soortvorming",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag interpreteert een fylogenetische stamboom en uitspraken over verwantschap en evolutionaire afstamming.",
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. juist\n3. juist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "juist",
+      "juist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-05.png",
+      "sha256": "52c7b0a8559ea6f37b0f9bdbfe29fc9435ff5b158694e17e6f4d2a95f9a634fc",
+      "contentType": "image/png",
+      "sizeBytes": 97895,
+      "alt": "Contextfragment 5 bij Bruinvis werd rivierbewoner"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-16-db2f2b5464d7.png",
+      "sha256": "06c5bc1559314dd35922d451ec87c008b20d265b9eab51ce48b1cb760fa455bc",
+      "contentType": "image/png",
+      "sizeBytes": 108260,
+      "alt": "Examenopgave 16"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t2-closed-16.jpg?v=b567397b2810a6a39b46b044e93cf7c60ab4d3f81f29d19809a742dc6a80df37",
+      "sha256": "b567397b2810a6a39b46b044e93cf7c60ab4d3f81f29d19809a742dc6a80df37",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26120,
+      "alt": "Officieel correctievoorschrift bij vraag 16"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t2-q16",
+    "contextGroupId": "b8ef3f627c0d6e3f89a2-context-03"
+  }
+}

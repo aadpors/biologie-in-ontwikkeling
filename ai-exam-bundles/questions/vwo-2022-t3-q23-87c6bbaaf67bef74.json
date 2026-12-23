@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2022-t3-q23",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "3bd8c327d6add9480d2c3ead8f69be5ee5cd12b50c663a6380ec40df621f556a",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "4c161da4556ff0632f6d-context-03",
+    "title": "Fosfietbemesting in strijd tegen onkruid",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p10-q14",
+        "title": "Fosfietbemesting in strijd tegen onkruid",
+        "order": 9,
+        "pageNumber": 10
+      },
+      {
+        "id": "fragment-1797696118087-61",
+        "title": "Fosfietbemesting in strijd tegen onkruid",
+        "order": 12,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-between-p11-18-19",
+        "title": "Fosfietbemesting in strijd tegen onkruid",
+        "order": 13,
+        "pageNumber": 11
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t3-q23",
+    "number": 23,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.2 Kringloop",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.2 Kringloop",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag voorspelt of fosfiet bij gebruik als meststof tot algengroei leidt en gebruikt kennis over opname en omzetting van fosforverbindingen.",
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n   Fosfiet zal waarschijnlijk niet kunnen worden gebruikt door algen en\ndaardoor zal geen algenbloei ontstaan.\n  Er zijn bacteriën die fosfiet tot fosfaat kunnen omzetten. Als die\nbacteriën in het oppervlaktewater vóórkomen, kan er toch algenbloei\nplaatsvinden.\nOpmerking\nEen juist antwoord geeft aan of algenbloei wel of niet zal optreden, met\neen daarbij passende verklaring.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-09.png",
+      "sha256": "3c0b99406b7611b9af4aca3d7166a96d338b8751db7ba84aee4981c2ec29bf50",
+      "contentType": "image/png",
+      "sizeBytes": 27100,
+      "alt": "Contextfragment 9 bij Fosfietbemesting in strijd tegen onkruid"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-12.png",
+      "sha256": "b79a32f05e771530dc6478fe277b8981dd379f86083a5c1bb9241f15f5bed33f",
+      "contentType": "image/png",
+      "sizeBytes": 73795,
+      "alt": "Contextfragment 12 bij Fosfietbemesting in strijd tegen onkruid"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-13.png",
+      "sha256": "2ab9d9b29fdfabb7d681615e711aeeae49ade657b173dd2adf97b7826d76d711",
+      "contentType": "image/png",
+      "sizeBytes": 52295,
+      "alt": "Contextfragment 13 bij Fosfietbemesting in strijd tegen onkruid"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/opgaven_fragments/selected-question-23-97cb15c28f93.png",
+      "sha256": "9274a2f45a3af3b5c5038862330e0b7144947742b1247c3ca9c1e3bd4055f7c1",
+      "contentType": "image/png",
+      "sizeBytes": 18451,
+      "alt": "Examenopgave 23"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t3-open-23.jpg?v=1cb364ef99d7af894af634c3e29bc5090b4f51585aa38dea4404c1d19daf36f6",
+      "sha256": "1cb364ef99d7af894af634c3e29bc5090b4f51585aa38dea4404c1d19daf36f6",
+      "contentType": "image/jpeg",
+      "sizeBytes": 71117,
+      "alt": "Officieel correctievoorschrift bij vraag 23"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t3-q23",
+    "contextGroupId": "4c161da4556ff0632f6d-context-03"
+  }
+}

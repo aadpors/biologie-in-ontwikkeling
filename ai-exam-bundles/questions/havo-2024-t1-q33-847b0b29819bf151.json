@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2024-t1-q33",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "420a3e7bdf3d364ffb035e380a0dd01aecf05ed7d0cb404727144eb40c55bcb0",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "0f7289667395649db252-context-05",
+    "title": "Psychose door auto-immuunreactie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q31",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 14,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t1-q33",
+    "number": 33,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "in de grote hersenen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "in de kleine hersenen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "in het ruggenmerg",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag gaat over de werking van het centrale zenuwstelsel en de verwerking van zintuiglijke informatie.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-14.png",
+      "sha256": "1d3880c8f33e9e247a7ca154813d134e797113e31504d654899b9869d6b0e4bc",
+      "contentType": "image/png",
+      "sizeBytes": 94347,
+      "alt": "Contextfragment 14 bij Psychose door auto-immuunreactie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/opgaven_fragments/selected-question-33-06a697f84aec.png",
+      "sha256": "67e987093b423aec699eee55dfb7e0383356f4bda7225c1f2b3d259303f09863",
+      "contentType": "image/png",
+      "sizeBytes": 33740,
+      "alt": "Examenopgave 33"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t1-mcq-33.jpg?v=87f541fa37eb02d55c568450b20ff02b55853572296aa74e5caa662ddf39667d",
+      "sha256": "87f541fa37eb02d55c568450b20ff02b55853572296aa74e5caa662ddf39667d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2601,
+      "alt": "Officieel correctievoorschrift bij vraag 33"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t1-q33",
+    "contextGroupId": "0f7289667395649db252-context-05"
+  }
+}

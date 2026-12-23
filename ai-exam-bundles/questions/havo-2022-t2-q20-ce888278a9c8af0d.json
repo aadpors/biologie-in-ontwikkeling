@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2022-t2-q20",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "1a0c3fbeaafc3454abe62a78e099ee85a360060ae50792ff6102e0529e8431f1",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-05",
+    "title": "Hoelang nog voor de Yangtze-bruinvissen?",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      18,
+      19,
+      20,
+      21
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p10-q18",
+        "title": "Hoelang nog voor de Yangtze-bruinvissen?",
+        "order": 12,
+        "pageNumber": 10
+      },
+      {
+        "id": "fragment-1797859411184-66",
+        "title": "Hoelang nog voor de Yangtze-bruinvissen?",
+        "order": 13,
+        "pageNumber": 11
+      },
+      {
+        "id": "fragment-1797859424239-67",
+        "title": "Hoelang nog voor de Yangtze-bruinvissen?",
+        "order": 14,
+        "pageNumber": 11
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q20",
+    "number": 20,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.2 Hormonale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.2 Hormonale regulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling vergelijkt ADH-afgifte en urineconcentratie bij dieren in zoet en zout water. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-12.png",
+      "sha256": "8b2c3e6483c30e015f1a5a2c15a29fd76993d0f77baaea7eb6104f92fb34f86b",
+      "contentType": "image/png",
+      "sizeBytes": 121317,
+      "alt": "Contextfragment 12 bij Hoelang nog voor de Yangtze-bruinvissen?"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-13.png",
+      "sha256": "f34a460d5d38df06f6db767406940d74aa6001fb25e9eb72469dd472dca3856d",
+      "contentType": "image/png",
+      "sizeBytes": 30316,
+      "alt": "Contextfragment 13 bij Hoelang nog voor de Yangtze-bruinvissen?"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-14.png",
+      "sha256": "5504ca478b0326e35fd3b3ecd11e898ff1cf07f45aa20298eb1fd9224cdb4226",
+      "contentType": "image/png",
+      "sizeBytes": 27279,
+      "alt": "Contextfragment 14 bij Hoelang nog voor de Yangtze-bruinvissen?"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-20-47b7fbc75de6.png",
+      "sha256": "14156f6f1691ad44aa9b8a3f715e2fbec370a2a7db21e34ad5795080930360ab",
+      "contentType": "image/png",
+      "sizeBytes": 29357,
+      "alt": "Examenopgave 20"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-mcq-20.jpg?v=21f48599c7535b18ba2692334d3a252610e9ebd3a72e5dcc4957f00e3c3929eb",
+      "sha256": "21f48599c7535b18ba2692334d3a252610e9ebd3a72e5dcc4957f00e3c3929eb",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2683,
+      "alt": "Officieel correctievoorschrift bij vraag 20"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q20",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-05"
+  }
+}

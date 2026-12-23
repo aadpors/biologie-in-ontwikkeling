@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2025-t1-q26",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "6c983873a80c60a04b56fe3a81b27167995f003d50928538045214798d7d819c",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "9ef3ccfcdb1a06722ecb-context-04",
+    "title": "Onderzoek naar pijnbeleving",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p13-q24",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 11,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-before-p14-q26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 12,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t1-q26",
+    "number": 26,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Voortplanting en ontwikkeling",
+      "concept": "O9.1 Voortplanting",
+      "end": "O9 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O9",
+          "official_codes": [
+            "E3.1"
+          ],
+          "endterm": "O9 · Reproductie van het organisme",
+          "concept_code": "O9.1 Voortplanting",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst O9.1 Voortplanting binnen het thema voortplanting en ontwikkeling. Het correctievoorschrift vraagt om: myeline(schede) / cellen van Schwann Opmerking Aan het antwoord insnoering van Ranvier, het scorepunt toekennen..",
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "myeline(schede) / cellen van Schwann\nOpmerking\nAan het antwoord insnoering van Ranvier, het scorepunt toekennen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-11.png",
+      "sha256": "4f8c923787e7ca8075e186e8dcda6c9c9c067f8d35f2bd0bedd2e8d1baea8dc6",
+      "contentType": "image/png",
+      "sizeBytes": 95367,
+      "alt": "Contextfragment 11 bij Onderzoek naar pijnbeleving"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-12.png",
+      "sha256": "aa979b2b1aac78c9ee4611fa675fbbef0246c00efeb52881a8bca3d25739e4ff",
+      "contentType": "image/png",
+      "sizeBytes": 50076,
+      "alt": "Contextfragment 12 bij Onderzoek naar pijnbeleving"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/opgaven_fragments/selected-question-26-b036f0f5e98c.png",
+      "sha256": "7e318c81ce22132d01d8c2e19aab96f3f4e6602b5cd112f542d015f2b52ea9b2",
+      "contentType": "image/png",
+      "sizeBytes": 17823,
+      "alt": "Examenopgave 26"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t1-open-26.jpg?v=f59953cb764cf3e7d8150ae063ae30df3bf81153733e4b65d0e02d7066b00e87",
+      "sha256": "f59953cb764cf3e7d8150ae063ae30df3bf81153733e4b65d0e02d7066b00e87",
+      "contentType": "image/jpeg",
+      "sizeBytes": 24187,
+      "alt": "Officieel correctievoorschrift bij vraag 26"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2025-t1-q26",
+    "contextGroupId": "9ef3ccfcdb1a06722ecb-context-04"
+  }
+}

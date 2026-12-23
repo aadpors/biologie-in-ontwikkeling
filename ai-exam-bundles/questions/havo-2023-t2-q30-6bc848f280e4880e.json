@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2023-t2-q30",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "23c46edcfe249edb15c1e1ef999964963513c56dcd83ddeb64755d35c3c8ee94",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7460367b61ceebaac46b-context-05",
+    "title": "Het gevaar van mestgassen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p14-q29",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t2-q30",
+    "number": 30,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "geen van beide",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "alleen 1",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "alleen 2",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "zowel 1 als 2",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart veranderingen in soortensamenstelling door eutrofiëring en verschuivende tolerantiegrenzen.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-15.png",
+      "sha256": "172aa3d2e307b9e831fe9720bb2b4d7c16a3191cbb7121bcb142120834c9daf3",
+      "contentType": "image/png",
+      "sizeBytes": 95891,
+      "alt": "Contextfragment 15 bij Het gevaar van mestgassen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-30-c26a4c203fb6.png",
+      "sha256": "4b638888174b62c0bc6a5855af05aac9161643bd523d3277bdd61ab8c340930b",
+      "contentType": "image/png",
+      "sizeBytes": 38689,
+      "alt": "Examenopgave 30"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t2-mcq-30.jpg?v=40ecf918885705bcd7e808cf9dfd31b94f2ccbccb788d3567fb970c3557a3a96",
+      "sha256": "40ecf918885705bcd7e808cf9dfd31b94f2ccbccb788d3567fb970c3557a3a96",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2707,
+      "alt": "Officieel correctievoorschrift bij vraag 30"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/ha-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/HA-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t2-q30",
+    "contextGroupId": "7460367b61ceebaac46b-context-05"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2024-t1-q17",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "64e672b93b2bd7a454f45263fbc786aa1ed00f446d25fc0633e2b7a682e35d3c",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "0f7289667395649db252-context-03",
+    "title": "Last van de eikenprocessierups",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p9-q14",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 8,
+        "pageNumber": 8
+      },
+      {
+        "id": "fragment-1796378517926-62",
+        "title": "Handmatig geselecteerde context",
+        "order": 9,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t1-q17",
+    "number": 17,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.1 Homeostase",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.1 Homeostase",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst O2.1 Homeostase binnen het thema regeling en homeostase. Het correctievoorschrift vraagt om: 60 °C, met een verklaring waaruit blijkt dat eiwitten dan hun vorm/werking verliezen / dat eiwitten dan denatureren (en bij –20 °C niet) Opmerkingen  Als de kandidaat an.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "60 °C, met een verklaring waaruit blijkt dat eiwitten dan hun vorm/werking\nverliezen / dat eiwitten dan denatureren (en bij –20 °C niet)\nOpmerkingen\n   Als de kandidaat antwoordt dat eiwitten bij 60 °C doodgaan, het\nscorepunt niet toekennen.\n   Als de kandidaat enzymen noemt in plaats van eiwitten, dit niet fout\nrekenen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-08.png",
+      "sha256": "8ee69417a1e509ab7287b15ad49917faa7438a3043231c8936cb42c46a2dc0d7",
+      "contentType": "image/png",
+      "sizeBytes": 193299,
+      "alt": "Contextfragment 8 bij Last van de eikenprocessierups"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-09.png",
+      "sha256": "b54cb736b634bfbc7d864e07d6c175e203fc9d85084751794e61cf91f2babe52",
+      "contentType": "image/png",
+      "sizeBytes": 34120,
+      "alt": "Contextfragment 9 bij Last van de eikenprocessierups"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/opgaven_fragments/selected-question-17-eb9db18a0295.png",
+      "sha256": "0393d77903f68fb073516bf0e9818b227bb6e3134a59377a670a9d8d6a164c39",
+      "contentType": "image/png",
+      "sizeBytes": 36555,
+      "alt": "Examenopgave 17"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t1-open-17.jpg?v=a54376be24f7f70aeec664c7fbecf439bbcdf2f503acfff723aa1860b25e9d3d",
+      "sha256": "a54376be24f7f70aeec664c7fbecf439bbcdf2f503acfff723aa1860b25e9d3d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 55510,
+      "alt": "Officieel correctievoorschrift bij vraag 17"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t1-q17",
+    "contextGroupId": "0f7289667395649db252-context-03"
+  }
+}

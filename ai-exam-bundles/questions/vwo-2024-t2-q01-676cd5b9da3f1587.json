@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2024-t2-q01",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "044b1c5e4bc8d0146fdcd082ecd5241f93b5f7813e5bec34cd4808796b17e02b",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-01",
+    "title": "De herintroductie van het przewalskipaard",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q01",
+    "number": 1,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst P1.3 Dynamiek en evenwicht binnen het thema ecologie en ecosystemen. Het correctievoorschrift vraagt om: voorbeelden van een juist antwoord:  Equus przewalskii: Omdat het aantal chromosomen van het przewalskipaard verschilt van het gewone paard, is het przewalskipaard een a.",
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  Equus przewalskii:\nOmdat het aantal chromosomen van het przewalskipaard verschilt van\nhet gewone paard, is het przewalskipaard een andere soort.\n   E. przewalskii:\nHet aantal chromosomen is anders.\n  Equus ferus przewalskii:\nOmdat kruising van gewone paarden en przewalskipaarden vruchtbare\nnakomelingen oplevert, behoren zij tot dezelfde soort.\n   E. ferus przewalskii:\nUit een kruising van gewone paarden en przewalskipaarden ontstaan\nvruchtbare nakomelingen.\nOpmerking\nHet scorepunt toekennen voor een correcte toelichting, passend bij de\ngekozen naamgeving.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-01.png",
+      "sha256": "318b655719acc614e7fccd33d3891d8e7702f24b319d3762b9319c60ff3216fb",
+      "contentType": "image/png",
+      "sizeBytes": 130249,
+      "alt": "Contextfragment 1 bij De herintroductie van het przewalskipaard"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-01-7c9ff5ed164f.png",
+      "sha256": "8b29096d327822c38d724507b7110df5b774619b788850647f99744860a47a36",
+      "contentType": "image/png",
+      "sizeBytes": 17344,
+      "alt": "Examenopgave 1"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-open-1.jpg?v=ad882783b5d608e0da21a7bc09fe650752b3a722c0668663497113eead3d5eb4",
+      "sha256": "ad882783b5d608e0da21a7bc09fe650752b3a722c0668663497113eead3d5eb4",
+      "contentType": "image/jpeg",
+      "sizeBytes": 104360,
+      "alt": "Officieel correctievoorschrift bij vraag 1"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q01",
+    "contextGroupId": "7bb76280054b93554797-context-01"
+  }
+}

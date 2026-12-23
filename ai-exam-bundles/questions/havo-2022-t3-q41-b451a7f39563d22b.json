@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2022-t3-q41",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "10970568997cbf7a27d1f69ae05b5661b9200b80a42c16d0d4b877c907e9be06",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "b39d2ee16167688dc068-context-07",
+    "title": "Essentaksterfte",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p21-q41",
+        "title": "Essentaksterfte",
+        "order": 18,
+        "pageNumber": 21
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t3-q41",
+    "number": 41,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om C; dat sluit aan bij O3.1 Afweer.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png",
+      "sha256": "5df04623529ff7af8855ad64b8c24549726755c927782f343c88a1bb2ac5d48b",
+      "contentType": "image/png",
+      "sizeBytes": 159802,
+      "alt": "Contextfragment 18 bij Essentaksterfte"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-41-b2ec7ef468a8.png",
+      "sha256": "8c0b08b4675f79546664dbd90b39ae44ae1508d5b08c28b14eaf8aa3acd3a64e",
+      "contentType": "image/png",
+      "sizeBytes": 14347,
+      "alt": "Examenopgave 41"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t3-mcq-41.jpg?v=7f5fdb5c7faf35afe9e7b6df694b006182a27e6064cf698f9704f802630582db",
+      "sha256": "7f5fdb5c7faf35afe9e7b6df694b006182a27e6064cf698f9704f802630582db",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2563,
+      "alt": "Officieel correctievoorschrift bij vraag 41"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-3-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "898233abb9c6f2f24433fc59842ded79b7a43e44550006148610452725bf4503",
+      "sizeBytes": 6800340,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0001",
+          "sha256": "0dec836414a19df4d35851c1472c97f5bc20433fcad59d777a480af650315c39",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0002",
+          "sha256": "5f441c0436f6deda86daa017a76c4527c0d73c1fa82062a144dbf04b7142bdbd",
+          "sizeBytes": 508884
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-22-3-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t3-q41",
+    "contextGroupId": "b39d2ee16167688dc068-context-07"
+  }
+}

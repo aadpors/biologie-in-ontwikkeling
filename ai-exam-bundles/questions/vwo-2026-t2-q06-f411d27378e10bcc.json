@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2026-t2-q06",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b4004c0381ddcce783acc48a9acb3a7ff6a5121998b89033c06fdfbe4de9a958",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "dec33635fcfd2ac1562f-context-01",
+    "title": "Opwinding door kattenkruid",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-1",
+        "title": "Automatisch contextvoorstel — zichtbare inhoud vóór de eerste vragen",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-between-4-5",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 5,
+        "pageNumber": 5
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t2-q06",
+    "number": 6,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M4.1 Genregulatie",
+      "end": "M4 · Moleculaire en cellulaire interactie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M4",
+          "official_codes": [
+            "D1",
+            "D2"
+          ],
+          "endterm": "M4 · Moleculaire en cellulaire interactie",
+          "concept_code": "M4.1 Genregulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag vraagt waarom twee genen een verschillende promotor hebben en toetst regulatie van genexpressie.",
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat de genen een verschillende afleesrichting\nhebben.\nOpmerking\nAls de kandidaat antwoordt dat elk (eukaryoot) gen (dat codeert voor een\neiwit) zijn eigen promotor heeft, het scorepunt toekennen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-01.png",
+      "sha256": "c9cd110bceaeb0a1b07f00c1d457b69a30ea5ff3e82a9e5f0316cdd00b715818",
+      "contentType": "image/png",
+      "sizeBytes": 191318,
+      "alt": "Contextfragment 1 bij Opwinding door kattenkruid"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-05.png",
+      "sha256": "9efab722d2acdff81032cf7b984c807f459103010c4406c5781387fd03c3d61f",
+      "contentType": "image/png",
+      "sizeBytes": 81676,
+      "alt": "Contextfragment 5 bij Opwinding door kattenkruid"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-06.png",
+      "sha256": "0db4998291f9d898a6d33c73ac384f0b34e6b8e9fc9618c0e8e533bf6de1cc4a",
+      "contentType": "image/png",
+      "sizeBytes": 6947,
+      "alt": "Examenopgave 6"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t2-open-6.jpg?v=d9dc63dfd00f48d9bb8c4006e854eb9890b417ba0f004d5f918354c01476c3ad",
+      "sha256": "d9dc63dfd00f48d9bb8c4006e854eb9890b417ba0f004d5f918354c01476c3ad",
+      "contentType": "image/jpeg",
+      "sizeBytes": 43082,
+      "alt": "Officieel correctievoorschrift bij vraag 6"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "f4112d5410d994468cb4eda1019805c5b58b2cd6daab48d67410c8fdf239e2f0",
+      "sizeBytes": 6402636,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0001",
+          "sha256": "ba27335401c4acba6af94498fbb074d7a486cfadfdc3d84eb82bfef3323a4b56",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0002",
+          "sha256": "71c3fe33dc4d87e85234a295c456449bc4df2737a7afdb6c65d0ca3a3a62a7bf",
+          "sizeBytes": 111180
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "vw-1018-a-26-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t2-q06",
+    "contextGroupId": "dec33635fcfd2ac1562f-context-01"
+  }
+}

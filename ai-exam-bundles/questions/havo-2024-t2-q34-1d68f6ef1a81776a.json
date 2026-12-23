@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2024-t2-q34",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "160ec24d79e6651861c041ef7e9ada1864e3cf4826f8d28f65794c012df5d1e3",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "fbb8b2b8145b9e89f6a4-context-05",
+    "title": "Levertransplantatie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p12-q26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 13,
+        "pageNumber": 12
+      },
+      {
+        "id": "auto-context-between-p14-32-33",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 17,
+        "pageNumber": 14
+      },
+      {
+        "id": "fragment-1796409598376-70",
+        "title": "Handmatig geselecteerde context",
+        "order": 18,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t2-q34",
+    "number": 34,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "alleen bepaalde tussenribspieren",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "alleen de buikspieren",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "alleen het middenrif",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "bepaalde tussenribspieren en de buikspieren",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "bepaalde tussenribspieren en het middenrif",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "F",
+        "text": "de buikspieren en het middenrif",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.3 Ademhaling",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.3 Ademhaling",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag gaat over de spieren die tijdens maximale uitademing actief zijn.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-13.png",
+      "sha256": "8917cfec637263f8cf4c9a23f93d8ed3c5fc8a15ba7479252c4f1795b58011fa",
+      "contentType": "image/png",
+      "sizeBytes": 31975,
+      "alt": "Contextfragment 13 bij Levertransplantatie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-17.png",
+      "sha256": "fdb5fb34d18d4c18e956879f4c9e45232b5d89dd0531714a2ebeaf854772cdcf",
+      "contentType": "image/png",
+      "sizeBytes": 28941,
+      "alt": "Contextfragment 17 bij Levertransplantatie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-18.png",
+      "sha256": "a50b1e87314adc05b15a66f1f55e9e6e7423a56cf06aaabe44424f2af8d57272",
+      "contentType": "image/png",
+      "sizeBytes": 18497,
+      "alt": "Contextfragment 18 bij Levertransplantatie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/opgaven_fragments/selected-question-34-1f87092db4aa.png",
+      "sha256": "34fa2097a6fcf1e36b06f2edc9ae17ada44879f44e09624590dc3482afaecea2",
+      "contentType": "image/png",
+      "sizeBytes": 29372,
+      "alt": "Examenopgave 34"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t2-mcq-34.jpg?v=7b41b904cb1a6abed2100a9d7cc4113501a85c3fbadc85c61b3861259b2cf6a2",
+      "sha256": "7b41b904cb1a6abed2100a9d7cc4113501a85c3fbadc85c61b3861259b2cf6a2",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2622,
+      "alt": "Officieel correctievoorschrift bij vraag 34"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t2-q34",
+    "contextGroupId": "fbb8b2b8145b9e89f6a4-context-05"
+  }
+}

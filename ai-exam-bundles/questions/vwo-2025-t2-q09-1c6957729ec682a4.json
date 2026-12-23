@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2025-t2-q09",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "100f97689b4d6810a759893373898747f34603f93a9b81eea0e7d47d4e978d7b",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "f525a72f519f8e8d725a-context-02",
+    "title": "Jakobskruiskruid uit de berm",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p4-q6",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 4,
+        "pageNumber": 4
+      },
+      {
+        "id": "fragment-1796237293660-64",
+        "title": "Handmatig geselecteerde context",
+        "order": 5,
+        "pageNumber": 4
+      },
+      {
+        "id": "auto-context-between-p5-8-9",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 6,
+        "pageNumber": 5
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t2-q09",
+    "number": 9,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Portale hypertensie leidt tot filtratie van bloedplasma uit bloedvaten naar de buikholte en een verminderde terugresorptie van weefselvloeistof.",
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "•    filtratie                                                          1\n•   een verklaring waaruit blijkt dat (door de hogere bloeddruk in de\npoortader) er een verminderde (terug)resorptie plaatsvindt (in de\nweefsels rondom de buikholte) / er minder weefselvloeistof terug in het\nbloed kan worden opgenomen                                      1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-04.png",
+      "sha256": "1594d760472830152420eb90ba7f3ca4de86b9e9064f29b3e43b38b241eedecf",
+      "contentType": "image/png",
+      "sizeBytes": 160851,
+      "alt": "Contextfragment 4 bij Jakobskruiskruid uit de berm"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-05.png",
+      "sha256": "a9fe739d0dc05ec170a1170b67d173d424367f17a9503e0b6d264f54fd765901",
+      "contentType": "image/png",
+      "sizeBytes": 63228,
+      "alt": "Contextfragment 5 bij Jakobskruiskruid uit de berm"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-06.png",
+      "sha256": "894bec8d5210199aa039e7694d4cf28b83a1e291aaf01587d902a36ddc631600",
+      "contentType": "image/png",
+      "sizeBytes": 38370,
+      "alt": "Contextfragment 6 bij Jakobskruiskruid uit de berm"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/opgaven_fragments/selected-question-09-e7abebe2e513.png",
+      "sha256": "de6e4957a32cd480f79e68aa67be63dbb9dd6fe84e0cfde7065915a3811fe16c",
+      "contentType": "image/png",
+      "sizeBytes": 34928,
+      "alt": "Examenopgave 9"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t2-open-9.jpg?v=9b933e55b32e662f014b14703745d7f3b4b4dc249f77290de20f45255919fb1b",
+      "sha256": "9b933e55b32e662f014b14703745d7f3b4b4dc249f77290de20f45255919fb1b",
+      "contentType": "image/jpeg",
+      "sizeBytes": 42460,
+      "alt": "Officieel correctievoorschrift bij vraag 9"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2025-t2-q09",
+    "contextGroupId": "f525a72f519f8e8d725a-context-02"
+  }
+}

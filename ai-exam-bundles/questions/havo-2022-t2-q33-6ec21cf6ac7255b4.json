@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2022-t2-q33",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "a276ca8db0e354739a369a0ceecf3850f58ec0b04d1de534bc6c0c637cfa8616",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-07",
+    "title": "Insecten resistent tegen GM-gewassen?",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q28",
+        "title": "Insecten resistent tegen GM-gewassen?",
+        "order": 18,
+        "pageNumber": 16
+      },
+      {
+        "id": "auto-context-between-p16-29-30",
+        "title": "Insecten resistent tegen GM-gewassen?",
+        "order": 19,
+        "pageNumber": 16
+      },
+      {
+        "id": "fragment-1797843649538-65",
+        "title": "Insecten resistent tegen GM-gewassen?",
+        "order": 20,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q33",
+    "number": 33,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.1 DNA",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.1 DNA",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag beoordeelt een genetische modificatie als technologie om resistentieontwikkeling bij plaaginsecten te beperken. Dit valt binnen M8 · Selectie; het bijbehorende concept is M8.1 DNA.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-18.png",
+      "sha256": "ef0ea86b19c4b6b2c46190ba937ecac9eb5ca31570282e01bd88e213beb9551d",
+      "contentType": "image/png",
+      "sizeBytes": 87805,
+      "alt": "Contextfragment 18 bij Insecten resistent tegen GM-gewassen?"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-19.png",
+      "sha256": "774dcc26e0d64cfc5433afe0054b67a89a59e6d5f63384c1326df78277f85c5e",
+      "contentType": "image/png",
+      "sizeBytes": 67872,
+      "alt": "Contextfragment 19 bij Insecten resistent tegen GM-gewassen?"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-20.png",
+      "sha256": "47270c9d810284da370ad2cf7cd98ea8f2b324772cf17895a28a7c3328ca1cd9",
+      "contentType": "image/png",
+      "sizeBytes": 21909,
+      "alt": "Contextfragment 20 bij Insecten resistent tegen GM-gewassen?"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-33-919303825c3f.png",
+      "sha256": "6b18e8c81e568ffd6002a9d8578a12409618d87e3d6ce2a31d62b492c06070a4",
+      "contentType": "image/png",
+      "sizeBytes": 55818,
+      "alt": "Examenopgave 33"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-mcq-33.jpg?v=87f541fa37eb02d55c568450b20ff02b55853572296aa74e5caa662ddf39667d",
+      "sha256": "87f541fa37eb02d55c568450b20ff02b55853572296aa74e5caa662ddf39667d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2601,
+      "alt": "Officieel correctievoorschrift bij vraag 33"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q33",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-07"
+  }
+}

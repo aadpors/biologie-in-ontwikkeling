@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2026-t2-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "fe5c9a02fc58c3cd41c080bd72f8b71c25de36956222445c047907c301128f8c",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "6ff10e6da5b33b42cac2-context-06",
+    "title": "Katten bekennen kleur",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q33",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 12,
+        "pageNumber": 16
+      },
+      {
+        "id": "fragment-1796071270486-66",
+        "title": "Handmatig geselecteerde context",
+        "order": 14,
+        "pageNumber": 17
+      },
+      {
+        "id": "auto-context-between-p17-37-38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 15,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t2-q39",
+    "number": 39,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Erfelijke eigenschap",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E4"
+          ],
+          "endterm": "M7 · Erfelijke eigenschap",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling kiest een oudercombinatie op basis van fenotypen om de kans op nakomelingen met mink-kleuring te maximaliseren.",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Siamese kleuring en Burmese kleuring",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-12.png",
+      "sha256": "92e835b7340855e7fdfefce595e8737c2168662c79cb9957c1969e85ebe3c06b",
+      "contentType": "image/png",
+      "sizeBytes": 108807,
+      "alt": "Contextfragment 12 bij Katten bekennen kleur"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-14.png",
+      "sha256": "41b6d82d46acea6c82fe306ce43c66a05cb2fa33d94b444423f2ac1313e76872",
+      "contentType": "image/png",
+      "sizeBytes": 34051,
+      "alt": "Contextfragment 14 bij Katten bekennen kleur"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-15.png",
+      "sha256": "5d77b5571d7280689505ef810b43e26ac85e717fe6749d72029a7b2767def75c",
+      "contentType": "image/png",
+      "sizeBytes": 46256,
+      "alt": "Contextfragment 15 bij Katten bekennen kleur"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-39-bacd08982702.png",
+      "sha256": "22daaf6caea532bb4e905351d4767d795045a7383a61b8a5f5b2d53205015617",
+      "contentType": "image/png",
+      "sizeBytes": 21077,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t2-open-39.jpg?v=c45ee7c07ec788d9680d3e1e2963f2843061f66524c022f426cc46c841fd846e",
+      "sha256": "c45ee7c07ec788d9680d3e1e2963f2843061f66524c022f426cc46c841fd846e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 11622,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "effedf44e2681a919d2f5fef703a7c20148075de9bb0c014d60881a5aa0388e9",
+      "sizeBytes": 6818994,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0001",
+          "sha256": "431b50a97dd50656451867532df9e36b6e82c6f95a2e2001cd0fde2daf3e665f",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0002",
+          "sha256": "c7bd536d79da272b178586740a46ab3ae27a5da23538684a74ff8fd8036c6e47",
+          "sizeBytes": 527538
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t2-q39",
+    "contextGroupId": "6ff10e6da5b33b42cac2-context-06"
+  }
+}

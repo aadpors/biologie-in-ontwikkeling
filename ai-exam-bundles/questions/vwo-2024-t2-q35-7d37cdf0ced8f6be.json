@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2024-t2-q35",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "279674eed9bc5edfadb960f4852af710c90ce06a1a933163789d063ee5ad0bbb",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-04",
+    "title": "Slaap herstelt DNA",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p15-q29",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 15
+      },
+      {
+        "id": "auto-context-before-p16-q33",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 17,
+        "pageNumber": 16
+      },
+      {
+        "id": "auto-context-before-p17-q34",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 18,
+        "pageNumber": 16
+      },
+      {
+        "id": "fragment-1796130620259-62",
+        "title": "Handmatig geselecteerde context",
+        "order": 19,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q35",
+    "number": 35,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "door lijn P, want dsb’s ontstaan vooral overdag",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "door lijn P, want dsb’s worden vooral overdag hersteld",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "door lijn Q, want dsb’s ontstaan vooral overdag",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "door lijn Q, want dsb’s worden vooral overdag hersteld",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en cellen",
+      "concept": "M1.1 DNA",
+      "end": "M1 · Eiwitsynthese",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M1",
+          "official_codes": [
+            "B1"
+          ],
+          "endterm": "M1 · Eiwitsynthese",
+          "concept_code": "M1.1 DNA",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag interpreteert een marker voor DNA-schade en dubbelstrengsbreuken tijdens chromosoomdynamiek.",
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-15.png",
+      "sha256": "84bff382edc5b603a60de2a013ab8885c90f38c3abac41c473155909d99cdade",
+      "contentType": "image/png",
+      "sizeBytes": 52788,
+      "alt": "Contextfragment 15 bij Slaap herstelt DNA"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-17.png",
+      "sha256": "e69c75ae6a0032d5295720bc243b7b4200e58484f4ad3af9f546c45565f15ded",
+      "contentType": "image/png",
+      "sizeBytes": 16825,
+      "alt": "Contextfragment 17 bij Slaap herstelt DNA"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-18.png",
+      "sha256": "547931c934a95f75adbd3d534e95940b7dfc0ab70c6a1287af35dbee41d4f102",
+      "contentType": "image/png",
+      "sizeBytes": 160391,
+      "alt": "Contextfragment 18 bij Slaap herstelt DNA"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-19.png",
+      "sha256": "ccab19031f1e1f065b40524253cd5cf322321265e75f15eb9f10080fa7090827",
+      "contentType": "image/png",
+      "sizeBytes": 31088,
+      "alt": "Contextfragment 19 bij Slaap herstelt DNA"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-35-1f1efff43614.png",
+      "sha256": "ea0f3983d2b4d4c3d39f17ce19b57f35450d3447222b90a8c9194f059aae8904",
+      "contentType": "image/png",
+      "sizeBytes": 85530,
+      "alt": "Examenopgave 35"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-mcq-35.jpg?v=3f85bc000df6b91a4dba4e03d40df2e3d27f1bfe37f2f217ec54c13907e55ca8",
+      "sha256": "3f85bc000df6b91a4dba4e03d40df2e3d27f1bfe37f2f217ec54c13907e55ca8",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2714,
+      "alt": "Officieel correctievoorschrift bij vraag 35"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q35",
+    "contextGroupId": "7bb76280054b93554797-context-04"
+  }
+}
