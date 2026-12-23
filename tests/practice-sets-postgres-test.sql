@@ -231,6 +231,30 @@ BEGIN
   IF (v_report->'participants'->0->>'scored_count')::integer <> 2 THEN RAISE EXCEPTION 'First-attempt count missing'; END IF;
   IF (v_report->'participants'->0->>'answered_count')::integer <> 1 THEN RAISE EXCEPTION 'Answered progress count missing'; END IF;
   IF jsonb_array_length(v_report->'participants'->0->'first_attempts') <> 2 THEN RAISE EXCEPTION 'First-attempt details missing'; END IF;
+
+  -- Editing metadata is safe after participation, but changing the questions would
+  -- orphan the historical report and must be rejected atomically.
+  PERFORM public.update_teacher_practice_set(
+    v_set,'Gedeelde oefenset hernoemd','Nieuwe instructie','{"shuffle":false}'::jsonb,
+    '[{"question_id":"havo-2026-t1-q01"},{"question_id":"havo-2026-t1-q02"}]'::jsonb
+  );
+  IF (SELECT count(*) FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set) <> 2
+     OR (SELECT count(*) FROM public.teacher_practice_set_items WHERE practice_set_id=v_set) <> 2 THEN
+    RAISE EXCEPTION 'Metadata edit removed historical practice-set reporting rows';
+  END IF;
+  BEGIN
+    PERFORM public.update_teacher_practice_set(
+      v_set,'Deze selectie moet worden geweigerd','', '{}'::jsonb,
+      '[{"question_id":"havo-2026-t1-q03"}]'::jsonb
+    );
+    RAISE EXCEPTION 'A started practice set unexpectedly changed its question selection';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'A started practice set unexpectedly changed its question selection' THEN RAISE; END IF;
+  END;
+  IF (SELECT count(*) FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set) <> 2
+     OR (SELECT count(*) FROM public.teacher_practice_set_items WHERE practice_set_id=v_set) <> 2 THEN
+    RAISE EXCEPTION 'Rejected question-selection edit damaged historical reporting rows';
+  END IF;
 END $teacher_report$;
 
 SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
