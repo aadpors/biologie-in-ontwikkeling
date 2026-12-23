@@ -3,7 +3,7 @@
 **Laatst bijgewerkt:** 23 december 2026, 22:37 uur  
 **Werkbranch:** feature/docentomgeving-auth-privacy  
 **Basis:** main  
-**Status per 23 december 2026:** stappen 1 tot en met 4 zijn gebouwd op de feature-branch. De roltrigger uit stap 2 staat in productie. De volledige CI-runs #5415, #5416 en #5419 zijn succesvol afgerond voor alle zeven actieve jobs. Voor de nieuwste SMTP-/Cloudflare-handleiding is CI-run #5425 gestart; de uitslag is nog niet bekend. De nieuwe stemmigratie en frontendwijzigingen zijn niet naar `main` gemerged of live gepubliceerd.
+**Status per 23 december 2026:** stappen 1 tot en met 4 zijn gebouwd op de feature-branch. De roltrigger uit stap 2 staat in productie. De volledige CI-runs #5415, #5416 en #5419 zijn succesvol afgerond voor alle zeven actieve jobs. CI-run #5425 op de toenmalige branch-head `bef8ad8bf2cd3ea3908f5225b2c63d2fdf9eca96` is inmiddels volledig geslaagd. De nieuwe stemmigratie en frontendwijzigingen zijn niet naar `main` gemerged of live gepubliceerd.
 
 ## Doel
 
@@ -202,7 +202,38 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - PR #158 blijft draft; de redirect-URL en templates zijn voorbereid, maar niet ingesteld of live getest.
 
 
-## Nacontrole mailverzending — Cloudflare en SMTP-keuze (23 december 2026)
+## Nacontrole mailverzending — Cloudflare, SMTP en ontbreken eigen domein (23 december 2026)
+
+### CI na Auth-runbook
+- CI-run #5419 (`51442863154`) is volledig geslaagd op commit `4dc31f65c9a3ecd16582f588012bc0f142931ace`. Alle zeven actieve jobs zijn succesvol afgerond; de conditionele jobs die niet van toepassing waren zijn overgeslagen.
+- CI-run #5425 (`51444595961`) is inmiddels volledig geslaagd op de branch-head `bef8ad8bf2cd3ea3908f5225b2c63d2fdf9eca96`.
+- PR #158 bleef open als draft; er is niets gemerged of gepubliceerd.
+
+### Cloudflare-account read-only gecontroleerd
+- De gekoppelde Cloudflare-account is opgehaald via de account- en zone-API's.
+- Deze account bevat op het moment van controle geen domeinzones.
+- Cloudflare Email Sending meldt `recipient_mode = verified_only` en `quota = null`.
+- De huidige Free-capaciteit kan dus alleen naar geverifieerde bestemmingsadressen versturen. Voor willekeurige ontvangers is Workers Paid vereist; het domein moet bovendien via Cloudflare DNS beschikbaar zijn.
+- Er is geen domein naar Cloudflare toegevoegd en er is geen plan gewijzigd.
+
+### Bevestiging eigenaar: geen eigen domein
+- De eigenaar heeft bevestigd geen eigen domein te beheren.
+- Daarmee vervalt Brevo SMTP Free als voorkeursroute: Brevo vereist een geauthenticeerd verzenddomein. Resend vereist dat eveneens.
+- De handleiding `docs/supabase-auth-instellingen-docentomgeving.md` is aangepast en beschrijft nu ook alternatieven die zonder eigen DNS-beheer kunnen worden onderzocht.
+
+### Alternatieven zonder eigen domein
+- **SMTP2GO:** kan een afzonderlijk e-mailadres verifiëren zonder domeinverificatie. Het Free-plan laat 1.000 berichten per maand en 200 per dag toe; zonder geverifieerd domein geldt bovendien 25 per uur. Aanmelden vereist een werk-/zakelijk adres. SPF/DKIM sluiten bij single-sender-verificatie niet aan, waardoor bezorging minder betrouwbaar kan zijn; een DMARC-beleid kan de route blokkeren.
+- **Gmail SMTP:** technisch te testen met een afzonderlijk Google-account en een app-wachtwoord als tweestapsverificatie en accountbeleid dit toestaan. Google waarschuwt dat app-wachtwoorden minder veilig zijn en vermeldt voor standaard Gmail een daglimiet van maximaal 500 berichten. Dit is niet als structurele BioScope-afzender aanbevolen.
+- **Bestaande organisatie-SMTP:** mogelijk alleen met expliciete toestemming van de organisatie en SMTP-toegang van de beheerder. Geen school-/werkadres gebruiken zonder toestemming.
+- **Eigen domein registreren:** blijft de structureel zuiverste oplossing, maar brengt jaarlijkse kosten en DNS-beheer met zich mee. DNS hoeft niet bij Cloudflare te staan.
+
+### Niet vastgesteld / niet gewijzigd
+- Het is niet mogelijk gebleken de hosted Auth SMTP-configuratie en Auth Hook-instellingen uit te lezen via de beschikbare Supabase-projectkoppeling. Een al bestaande externe SMTP-configuratie of externe hook is dus niet uitgesloten.
+- De repository bevat geen SMTP-configuratie en er staat geen lokale `send-email`-Edge Function in de Supabase-configuratie.
+- Geen SMTP-account, API-key, SMTP-key, DNS-record, domein, Auth Hook of Supabase-instelling aangemaakt of aangepast.
+- Eerst moet worden vastgesteld of er een werk-/schooladres beschikbaar is dat uitdrukkelijk voor BioScope gebruikt mag worden en of de organisatie SMTP-verzending toestaat. Zo niet, dan moet de eigenaar kiezen of een eigen domein wordt geregistreerd.
+- PR #158 blijft draft. Providerkeuze, SMTP-inrichting, Auth URL-configuratie en e-mailtemplates zijn nog niet live ingesteld.
+
 
 ### CI na Auth-runbook
 - CI-run #5419 (`51442863154`) is volledig geslaagd op commit `4dc31f65c9a3ecd16582f588012bc0f142931ace`. Alle zeven actieve jobs zijn succesvol afgerond; de conditionele jobs die niet van toepassing waren zijn overgeslagen.

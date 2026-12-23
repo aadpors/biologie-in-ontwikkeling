@@ -1,6 +1,6 @@
 # Supabase Auth — instellingen voor de centrale docentomgeving
 
-**Laatst bijgewerkt:** 23 december 2026  
+**Laatst bijgewerkt:** 23 december 2026 (bijgewerkt na bevestiging dat er geen eigen domein beschikbaar is)  
 **Supabase-project:** `biologie-in-ontwikkeling` (`xhlkjruauimxrjyvqiac`)  
 **GitHub Pages-site:** `https://aadpors.github.io/biologie-in-ontwikkeling/`  
 **Status:** voorbereide handleiding; er zijn geen Auth-dashboardinstellingen gewijzigd.
@@ -21,72 +21,78 @@ Daarom is vóór openstelling van docentregistratie een eigen e-mailafzender nod
 
 Kies nog geen provider zonder eerst afzenderdomein, kosten, verzendlimieten en privacy-/verwerkersvoorwaarden te beoordelen. Bewaar SMTP-wachtwoorden/API-sleutels uitsluitend in de Supabase-instellingen of de daarvoor bedoelde secretopslag, nooit in GitHub of frontendcode.
 
-## 1A. Onderzochte verzendroutes en voorkeursroute
+## 1A. Onderzochte verzendroutes — geen eigen domein beschikbaar
 
-### Cloudflare Email Sending — op dit moment niet geschikt voor openbare docentregistratie
+### Cloudflare Email Sending — niet geschikt
 De gekoppelde Cloudflare-account is read-only gecontroleerd:
 - Er zijn geen domeinzones aanwezig in deze account.
 - De Email Sending API geeft `recipient_mode = verified_only` terug en nog geen vastgestelde quota.
 - Op Workers Free kan Cloudflare Email Sending alleen naar geverifieerde bestemmingsadressen versturen. Voor willekeurige adressen is Workers Paid nodig.
 - Een domein moet bovendien via Cloudflare DNS zijn onboarded voordat Email Sending kan worden gebruikt.
 
-Daarmee is Cloudflare Email Sending in de huidige configuratie geen bruikbare gratis route voor docentregistratie. De account staat op dit moment niet klaar voor verzending naar algemene docentadressen. Hiervoor is geen instelling gewijzigd.
+Daarmee is Cloudflare Email Sending in de huidige configuratie geen bruikbare gratis route voor docentregistratie. Er is niets gewijzigd.
 
 Documentatie:
 - [Cloudflare Email Service — Pricing](https://developers.cloudflare.com/email-service/platform/pricing/)
 - [Cloudflare Email Service — Send emails](https://developers.cloudflare.com/email-service/get-started/send-emails/)
 
-### Voorkeurskandidaat: Brevo SMTP Free
-Voor de huidige omvang lijkt Brevo SMTP de eenvoudigste optie om te onderzoeken:
-- De gratis versie vermeldt 300 e-mails per dag; transactionele e-mail is inbegrepen.
-- Brevo biedt een SMTP-relay die rechtstreeks met Supabase Auth kan worden gebruikt.
-- De vrije limiet is een daglimiet, geen onbeperkte garantie. Na het bereiken ervan worden tot 1.000 extra transactionele e-mails in een wachtrij gezet; berichten daarboven worden niet verzonden.
-- Brevo vereist een geauthenticeerd verzenddomein en een aangemaakte transactionele afzender.
+### Brevo en Resend — niet uitvoerbaar zonder domeinbeheer
+- Brevo Free biedt volgens de huidige documentatie 300 transactionele e-mails per dag, maar vereist een geauthenticeerd verzenddomein en een transactionele afzender.
+- Resend Free biedt 100 e-mails per dag (3.000 per maand) en vereist eveneens verificatie van een eigen verzenddomein.
+- Omdat de eigenaar heeft bevestigd geen eigen domein te beheren, zijn deze twee routes op dit moment geen uitvoerbare opties. De eerder genoemde voorkeur voor Brevo vervalt dus.
 
-Voorgestelde SMTP-parameters zodra een Brevo-account en verzenddomein zijn ingericht:
-```
-SMTP host: smtp-relay.brevo.com
-Port:      587
-Encryption: STARTTLS
-Username:  de SMTP-login die Brevo toont
-Password:  de SMTP key die Brevo genereert
-From name: BioScope
-From email: noreply@auth.<eigen-domein>
-```
-
-Gebruik expliciet de SMTP key en niet de algemene Brevo API key. De SMTP-login is de login die op de SMTP-instellingenpagina van Brevo staat; ga niet automatisch uit van het e-mailadres waarmee het account is aangemaakt.
-
-Officiële documentatie:
+Documentatie:
 - [Brevo Free-planlimieten](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
 - [Brevo SMTP instellen](https://help.brevo.com/hc/en-us/articles/7924908994450-Send-transactional-emails-using-Brevo-SMTP)
+- [Resend Free-planlimieten](https://resend.com/pricing)
 
-Resend is een mogelijk alternatief, maar de huidige gratis limiet is 100 berichten per dag (3.000 per maand). Voor de verwachte docentaanmeldingen biedt Brevo op papier meer dagelijkse ruimte.
+### Mogelijke tussenroute: SMTP2GO met één geverifieerd e-mailadres
+SMTP2GO ondersteunt verificatie van één afzonderlijk afzenderadres; daarvoor hoeft niet per se het hele domein via DNS te worden geverifieerd.
+- Het Free-plan heeft een limiet van 1.000 berichten per maand en 200 per dag.
+- Zonder geverifieerd verzenddomein geldt een aanvullende limiet van 25 berichten per uur.
+- Registratie vereist een werkadres of adres op een zakelijk domein; gewone Gmail-, Outlook- en Yahoo-adressen worden niet geaccepteerd.
+- Bij verificatie van alleen één e-mailadres sluiten SPF en DKIM niet op dat domein aan. De mail kan daardoor zichtbaar zijn als verzonden 'via smtpcorp.com' en kan in spam of quarantaine belanden.
+- Een DMARC-beleid van het gebruikte domein kan deze methode zelfs blokkeren.
 
-### Domein is nog nodig
-De GitHub Pages-hostnaam is geen verzenddomein dat BioScope als afzender kan beheren. Er is in de gekoppelde Cloudflare-account geen eigen domein aangetroffen; dat sluit niet uit dat er elders een domein wordt beheerd.
+Dit is hooguit een te testen tussenoplossing als er een werk-/schooladres beschikbaar is én de eigenaar en de organisatie toestemming geven voor gebruik als BioScope-afzender. Gebruik geen schooladres zonder toestemming van de schoolbeheerder.
 
-Gebruik bij voorkeur een aparte subdomeinnaam voor Auth-mail, bijvoorbeeld `auth.<eigen-domein>`, met een afzender zoals `noreply@auth.<eigen-domein>`. Daarmee blijven transactionele Auth-mails gescheiden van eventuele gewone e-mail en marketing.
+Documentatie:
+- [SMTP2GO Free-plan en limieten](https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan)
+- [SMTP2GO — verificatie van afzonderlijke afzenderadressen](https://support.smtp2go.com/hc/en-gb/articles/9150216032537-Verified-Senders-Sender-Domain-vs-Single-Sender-Emails)
+- [SMTP2GO — registratievoorwaarden](https://support.smtp2go.com/hc/en-gb/articles/12747932085145-Quick-Start-Guide)
 
-Brevo geeft SPF/DKIM-records (en waar nodig aanvullende verificatie) die moeten worden toegevoegd bij de DNS-provider die het domein beheert. Voeg niet blind een tweede SPF-record toe: bestaande SPF-records moeten correct worden samengevoegd. Bestaande DMARC-beleidsregels moeten behouden en gecontroleerd worden.
+### Technisch mogelijk, maar niet aanbevolen als permanente oplossing: Gmail SMTP
+Supabase accepteert SMTP-servers; Google ondersteunt app-wachtwoorden voor externe apps wanneer tweestapsverificatie is ingeschakeld en het account dit toestaat.
+- Een apart, uitsluitend voor BioScope gebruikt Google-account zou technisch als SMTP-afzender kunnen worden getest via `smtp.gmail.com`.
+- Google beschouwt app-wachtwoorden als minder veilig dan aanmelden via Google en raadt ze niet aan wanneer een veiligere koppeling beschikbaar is.
+- Een standaard Gmail-account heeft een dagelijkse verzendlimiet van maximaal 500 berichten. Supabase heeft met custom SMTP daarnaast een eigen Auth-limiet.
+- Dit geeft een persoonlijke mailbox een directe afhankelijkheid van BioScope-authenticatie en is daarom geen goede structurele afzender voor een onderwijsplatform.
+
+Dit alternatief is alleen geschikt voor een beperkte proef, met een afzonderlijk account en zonder het persoonlijke hoofdaccount van de eigenaar te gebruiken. Het is nog niet getest.
+
+Documentatie:
+- [Google — app-wachtwoorden](https://support.google.com/mail/answer/185833)
+- [Google — Gmail-verzendlimieten](https://support.google.com/mail/answer/22839)
+- [Supabase — custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+
+### Mogelijke route via een organisatie
+Een bestaand SMTP-relay of een zakelijke Google Workspace/Microsoft 365-mailbox kan alleen worden gebruikt als de organisatie dit toestaat en de beheerder de benodigde SMTP-toegang en afzender toestaat. Dit moet expliciet worden afgestemd; een werkadres gebruiken zonder toestemming is geen optie.
+
+### Structureel zuiverste oplossing
+Een eigen domein registreren en alleen het Auth-verzenddomein bij een mailprovider verifiëren blijft de meest betrouwbare en professionele route. De DNS-host hoeft niet Cloudflare te zijn. Dit brengt wel jaarlijkse domeinkosten en DNS-beheer met zich mee.
 
 ### Wat is wel en niet gecontroleerd?
 - Wel gecontroleerd: de gekoppelde Cloudflare-account heeft geen zones en Email Sending accepteert op het huidige accountniveau alleen geverifieerde ontvangers.
 - Wel gecontroleerd: de Supabase-organisatie is Free en het project is aangemaakt op 16 november 2026.
+- De eigenaar heeft bevestigd geen eigen domein te beheren.
 - In de repository staat geen SMTP-configuratie of lokale `send-email`-Edge Function.
 - De actuele hosted SMTP- en Auth Hook-instellingen van het Supabase-project konden niet via de beschikbare Supabase-projectkoppeling worden uitgelezen. Een bestaande externe SMTP-configuratie of externe Auth Hook is dus niet uitgesloten; controleer dat in het Supabase-dashboard voordat je iets vervangt.
 - Er zijn geen accounts, providers, SMTP-credentials, DNS-records, secrets of productie-instellingen aangemaakt of aangepast.
 
-### Handmatige inrichting zodra het domein en de provider zijn gekozen
-1. Maak bij Brevo een account aan en verifieer het verzenddomein.
-2. Maak een transactionele afzender aan, bijvoorbeeld `noreply@auth.<eigen-domein>`.
-3. Controleer SPF/DKIM en publiceer de records bij de huidige DNS-provider.
-4. Test eerst een bericht naar een eigen adres via Brevo.
-5. Configureer daarna in Supabase **Authentication → SMTP Settings** de SMTP-gegevens hierboven.
-6. Stel daarna in Supabase **Authentication → Email Templates** de twee BioScope-templates uit hoofdstuk 3 en 4 in.
-7. Laat **Confirm email** ingeschakeld, zodat nieuwe accounts hun e-mailadres moeten bevestigen. Test zowel een nieuw account als een bestaand account.
-8. Controleer de Supabase Auth-limieten voor e-mailverzending. Verhoog limieten alleen als de verwachte piek dit vereist en de providerlimiet dit toestaat.
+### Volgende stap
+Eerst vaststellen of de eigenaar een werk-/schooladres beschikbaar heeft dat uitdrukkelijk voor BioScope gebruikt mag worden en of de organisatie SMTP-verzending toestaat. Zonder die toestemming gebruiken we geen institutionele mailbox. Als dat niet kan, is een eigen domein registreren de zuiverste vervolgstap. Pas daarna kiezen en configureren we een provider.
 
-De providerkeuze is nog niet door de eigenaar bevestigd. Dit document bereidt de route voor, maar autoriseert geen accountregistratie, betaling of configuratiewijziging.
+De providerkeuze is nog niet bevestigd. Deze handleiding autoriseert geen accountregistratie, betaling of configuratiewijziging.
 
 ---
 
