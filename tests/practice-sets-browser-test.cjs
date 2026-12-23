@@ -106,8 +106,12 @@ async function installMock(page) {
     await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"]').waitFor({ state: "visible" });
     assert.equal(await student.locator("#practiceSetTitle").innerText(), "Oefenen: tekenbeten");
     assert.equal(await student.locator("#examFilters").isVisible(), false, "Filters moeten tijdens een docentgestuurde oefenset verborgen zijn");
-    assert.equal(await student.locator("#examFilters select:disabled, #examFilters input:disabled, #examFilters button:disabled").count(), 8,
-      "Alle filtervelden en filteracties moeten ook technisch zijn uitgeschakeld in setmodus");
+    const filterControlState = await student.locator("#examFilters select, #examFilters input, #examFilters button").evaluateAll(controls => ({
+      total: controls.length,
+      enabled: controls.filter(control => !control.disabled).length
+    }));
+    assert.ok(filterControlState.total > 0 && filterControlState.enabled === 0,
+      "Alle aanwezige filtervelden en filteracties moeten ook technisch zijn uitgeschakeld in setmodus");
     assert.equal(await student.locator("#contextStage [data-question-id]").count(), 1, "Alleen de vraag-ID uit de gedeelde set mag zichtbaar zijn");
     assert.equal(await student.locator("#contextStage .question-item").count(), 1, "De gedeelde vraag moet met de bestaande normale vraagweergave worden gerenderd");
     assert.equal(await student.locator(".student-question").count(), 0, "De oude aparte gedeelde-setrenderer mag niet meer worden gebruikt");
