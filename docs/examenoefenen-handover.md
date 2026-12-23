@@ -708,3 +708,10 @@ De zeven centrale records zijn opgeslagen met rationale, bewijs, specificatieref
 
 **Statusgrens:** dit rondt de centrale rubricering van alle 43 vragen af, maar zet niet automatisch de afzonderlijke rubriceringstap van de Examenverwerker op \`complete\` en is geen menselijke goedkeuring van de AI-bronbundels. De gepubliceerde oefendataset en AI-bronbundels moeten na de laatste bronupdates nog worden herbouwd en gevalideerd. De contextscheiding tussen vragen 19–25 en 26–28 wordt pas als afgerond beschouwd nadat de nieuwe dataset deze groepen exact zo toont.
 
+
+## Aanvulling 24 december 2026 — voortgang detailrubricering CE 2028
+
+Havo 2021 tijdvak 2 vragen 1–10 zijn inhoudelijk herbeoordeeld aan de hand van de havo-syllabus CE 2028 versie 2, originele contexten, opgaven en correctievoorschrift. De nieuwe records bevatten exacte specificatieverwijzingen en beheersingsmetadata. De contexten zijn “Bionisch oog” (Q1–6) en “Zilte landbouw” (Q7–10). Zie docs/ai-exam-coach-handover.md voor de volledige uitwerking.
+
+Centrale voortgang: 53/1.189 vragen volledig op detailniveau beoordeeld; 1.136 vragen staan nog open. Havo 2021 tijdvak 2 Q11–42 moet nog worden behandeld. De dataset wordt na deze wijzigingen opnieuw door de publicatieworkflow gevalideerd; deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
+
