@@ -91,6 +91,18 @@ try {
         throw "Publieke r2.dev-toegang kon niet aantoonbaar worden uitgeschakeld. Upload afgebroken. $($disablePublicOutput -join ' ')"
     }
 
+    # Also fail closed if an existing bucket has any custom domain attached.
+    $domainOutput = & $WranglerCommand r2 bucket domain list $BucketName --jurisdiction eu 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        throw "De custom-domainstatus kon niet worden gecontroleerd. Upload afgebroken. $($domainOutput -join ' ')"
+    }
+    $domainText = ($domainOutput | ForEach-Object { [string]$_ }) -join [Environment]::NewLine
+    $domainMatches = [regex]::Matches($domainText, '(?i)\\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}\\b')
+    if ($domainMatches.Count -gt 0) {
+        $domains = ($domainMatches | ForEach-Object { $_.Value } | Select-Object -Unique) -join ", "
+        throw "Deze bucket heeft een custom domain gekoppeld ($domains). Verwijder die eerst in Cloudflare R2 en voer de upload daarna opnieuw uit."
+    }
+
     Write-Host "Upload naar private R2-opslag (EU-jurisdictie)..."
     $putArguments = @(
         "r2", "object", "put", "$BucketName/$ObjectKey",
