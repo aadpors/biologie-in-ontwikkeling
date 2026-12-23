@@ -1218,7 +1218,7 @@ Havo-bronnuance: op pagina 27 noemt de kop van P4.4 `(F2.1)`, dezelfde verwijzin
 - GitHub Pages-deployment voor deze publicatie is geslaagd (run \`51428870574\`).
 
 **Actieve rubricering**
-- AI-revision: \`rubricering-ai-v5-source-specifications-ce-2028\`.
+- AI-revision: \`rubricering-ai-v6-verified-specification-index\`.
 - De AI ontvangt de uit de PDF's geëxtraheerde letterlijke specificaties en eindtermteksten voor havo en vwo, naast de taxonomie met M/O/P-codes, officiële B–F-crosswalk en deelconcepten. Bronbestand, SHA-256 en pagina's worden meegestuurd.
 - Per nieuwe koppeling moet de AI \`specification_ref\`, \`mastery_level\` en \`mastery_verb\` leveren. De normalisatie valideert de vorm van de verwijzing, het niveau en het werkwoord. Domein A gebruikt de A-code, \`mastery_level=vaardigheid\` en \`mastery_verb=n.v.t.\`.
 - Havo P4.4 behoudt specificatiecode P4.4 en officiële subdomeincode F2; de afwijkende koptekst F2.1 is als bronfout geregistreerd. Vwo A15/A16 blijft een menselijk controlepunt.
@@ -1233,3 +1233,16 @@ Havo-bronnuance: op pagina 27 noemt de kop van P4.4 `(F2.1)`, dezelfde verwijzin
 1. De 1.189 overgezette rubriceringen opnieuw inhoudelijk beoordelen tegen de exacte 2028-specificatierijen, inclusief beheersingsniveau en handelingswerkwoord. Prioriteit bij A15/A16 vwo, de specificatienauwkeurigheid van M/O/P en de twee niet-match-beslissingen.
 2. De AI-bronbundels inhoudelijk laten beoordelen door de bevoegde docent en alleen expliciet goedgekeurde beslissingen importeren. De manifeststatus blijft pending totdat die menselijke review is afgerond.
 3. Pas daarna eventuele benchmark/modelvrijgave uitvoeren. Een geslaagde build of publicatie activeert geen leerling-AI en geldt niet als menselijke goedkeuring.
+
+## Aanvulling 23 december 2026 — v6 exacte syllabusrijvalidatie in ontwikkeling
+
+- Nieuwe codebranch: feature/ce-2028-specification-index.
+- De PDF-extractie levert per niveau een gestructureerde index met 29/35 M/O/P-codes, respectievelijk 103/167 M/O/P-specificatierijen, en 41/42 CE-regels binnen de 15 domein-A-vaardigheden.
+- De domein-A-index gebruikt de tekststijl van de PDF: grijze/cursieve SE-only-regels worden uitgesloten; A10 is niet opgenomen. Havo A6 CE=[1,4,9], SE-exclusies=[2,3,5,6,7,8,10]; vwo A7 CE=[1,2,3,4,5,7,8], SE-exclusies=[6,9].
+- Vwo A15/A16 worden als handmatige controle gemarkeerd vanwege de broninconsistentie.
+- AI-revision wordt rubricering-ai-v6-verified-specification-index. De prompt ontvangt een compacte index met exacte codes, rijnummers en kandidaat-handelingen; de volledige index blijft in de taxonomie als validatiebron.
+- De Examenverwerker controleert nu de exacte rij, het woordelijke handelingswerkwoord en de match met het beheersingsniveau. Onbekende werkwoorden en broninconsistenties krijgen handmatige controle. Niet-bestaande rijnummers of SE-only-regels worden geweigerd.
+- De nieuwe regressietests dekken een niet-bestaande M/O/P-rij, een werkwoord uit een andere rij, CE/SE-onderscheid binnen A6, niet-geclassificeerde werkwoorden en vwo A15/A16.
+
+De gepubliceerde dataset en de AI-bronbundels op main blijven ongewijzigd totdat deze PR volledig is getest en samengevoegd. De bestaande 1.189 classificaties blijven op detailniveau pending; de bronbundels blijven pending tot menselijke review.
+
