@@ -4006,39 +4006,77 @@
       "Veiligheid"
     ],
     "masteryLevels": {
-      "benoemen": [
-        "Benoemen",
-        "Beschrijven",
-        "Herkennen",
-        "Identificeren",
-        "Selecteren"
-      ],
-      "verklaren": [
-        "Bepalen",
-        "Onderscheiden",
-        "Specificeren",
-        "Toelichten",
-        "Toepassen",
-        "Uitleggen",
-        "Verklaren",
-        "Verrichten",
-        "Verwerken",
-        "Voorstel doen"
-      ],
-      "beargumenteren": [
-        "Analyseren",
-        "(Be)argumenteren",
-        "Beoordelen",
-        "Beredeneren",
-        "Conclusie trekken",
-        "Hypothese opstellen",
-        "Keuze maken",
-        "Realiseren",
-        "Redeneringen hanteren",
-        "Relaties/verbanden leggen",
-        "Vereenvoudigen",
-        "Evalueren"
-      ]
+      "havo": {
+        "benoemen": [
+          "Benoemen",
+          "Beschrijven",
+          "Herkennen",
+          "Identificeren",
+          "Selecteren"
+        ],
+        "verklaren": [
+          "Bepalen",
+          "Onderscheiden",
+          "Specificeren",
+          "Toelichten",
+          "Toepassen",
+          "Uitleggen",
+          "Verklaren",
+          "Verrichten",
+          "Verwerken",
+          "Voorstel doen"
+        ],
+        "beargumenteren": [
+          "Analyseren",
+          "(Be)argumenteren",
+          "Beoordelen",
+          "Beredeneren",
+          "Conclusie trekken",
+          "Hypothese opstellen",
+          "Keuze maken",
+          "Realiseren",
+          "Redeneringen hanteren",
+          "Relaties/verbanden leggen",
+          "Vereenvoudigen",
+          "Evalueren"
+        ]
+      },
+      "vwo": {
+        "benoemen": [
+          "Benoemen",
+          "Beschrijven",
+          "Herkennen",
+          "Identificeren",
+          "Selecteren"
+        ],
+        "verklaren": [
+          "Afleiden",
+          "Bepalen",
+          "Onderscheiden",
+          "Specificeren",
+          "Toelichten",
+          "Toepassen",
+          "Uitleggen",
+          "Verklaren",
+          "Verrichten",
+          "Verwerken",
+          "Voorstel doen"
+        ],
+        "beargumenteren": [
+          "Analyseren",
+          "(Be)argumenteren",
+          "Beoordelen",
+          "Beredeneren",
+          "Conclusie trekken",
+          "Hypothese opstellen",
+          "Keuze maken",
+          "Realiseren",
+          "Redeneringen hanteren",
+          "Relaties/verbanden leggen",
+          "Vereenvoudigen",
+          "Evalueren"
+        ]
+      }
     },
     "classificationRules": [
       "Gebruik de CE-eindtermen en specificaties voor het juiste schoolniveau; gebruik SE-only subdomeinen niet als CE-doel.",
