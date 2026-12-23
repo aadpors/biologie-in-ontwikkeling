@@ -612,4 +612,9 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De leerlingweergave bouwt de inhoudsvolgorde nu op vanuit de volledige oorspronkelijke contextgroep. Niet-geselecteerde vragen worden weggelaten, maar de contextfragmenten blijven op hun oorspronkelijke plaats tussen de vragen staan. Fragmenten zonder vraagnummertoewijzing blijven vooraan staan.
 - Bij een oefenset met ingeschakelde willekeurige volgorde blijft de bestaande shuffle-afhandeling behouden.
 - Nieuwe regressietest gebruikt de echte contextgroep havo 2021-I, vragen 1–7, en controleert zowel de volledige volgorde als de gefilterde weergave met alleen vraag 4. Verwachte volgorde voor die selectie: contextfragment 1, contextfragment 2, vraag 4, contextfragment 3.
-- De wijziging staat op branch `fix/leerling-volgorde-contextfragmenten`; PR-validatie en publicatie moeten nog plaatsvinden. Tot die tijd is de aanpassing niet live.
+- De wijziging is via PR [#156](https://github.com/aadpors/biologie-in-ontwikkeling/pull/156) samengevoegd naar `main` op 23 december 2026. Merge-/main-commit: `3ce97345b1e077283c3258f6a2c003db05625fc6`.
+- De ESM-helper is vervangen door `scripts/exam-content-sequence-utils.js`, als klassiek script geladen vóór de inline module in `examenoefenen.html`. Daarmee blijft de bestaande statische validator compatibel; de test gebruikt hetzelfde bestand via CommonJS.
+- PR-validatie: de algemene sitevalidatie en de browsercontroles voor homepage, docentomgeving, gedeelde oefensets en leerlingaccounts zijn geslaagd. De lokale Supabase/Auth/RLS-test is eveneens geslaagd.
+- De volledige publicatiebrowserproef (`tests/examenoefenen-browser-test.cjs`) is op de PR-commit geslaagd: alle 1.189 vragen en 176 contextgroepen werden in Chromium gecontroleerd, inclusief de nieuwe regressietest.
+- GitHub Pages build en deploy zijn succesvol afgerond in run `51416947128`. De wijziging is daarmee gepubliceerd.
+- De publicatievingerafdruk was ongewijzigd; de bestaande examendataset is niet opnieuw opgebouwd of aangepast. Er zijn geen database-, Supabase-, oefenset- of leerlingvoortgangsgegevens gewijzigd.
