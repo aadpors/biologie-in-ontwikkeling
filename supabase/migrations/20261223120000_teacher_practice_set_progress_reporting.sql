@@ -277,9 +277,12 @@ begin
  if not exists(select 1 from public.bioscope_learner_profiles p where p.user_id=p_user_id) then raise exception 'A learner profile is required'; end if;
  if exists(select 1 from auth.users u where u.id=p_user_id and coalesce(u.raw_app_meta_data->>'role','') in ('admin','teacher')) then raise exception 'A learner account is required'; end if;
  if p_practice_set_id is not null and not exists(
-  select 1 from public.teacher_practice_sets s join public.teacher_practice_set_items i on i.practice_set_id=s.id
+  select 1 from public.teacher_practice_sets s
+  join public.teacher_practice_set_items i on i.practice_set_id=s.id
+  join bioscope_private.teacher_practice_set_participants participant
+    on participant.practice_set_id=s.id and participant.user_id=p_user_id
   where s.id=p_practice_set_id and s.status='published' and i.question_id=p_question_id
- ) then raise exception 'The question is not part of this published practice set'; end if;
+ ) then raise exception 'The learner has not started this published practice set or the question is not part of it'; end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text||':'||p_question_id,0));
  v_has_first_attempt:=exists(select 1 from public.bioscope_learner_first_attempts a where a.user_id=p_user_id and a.question_id=p_question_id)
   or exists(select 1 from bioscope_private.teacher_practice_set_first_attempts a where a.user_id=p_user_id and a.question_id=p_question_id);
@@ -320,7 +323,7 @@ begin
     'question_count',(select count(*) from public.teacher_practice_set_items i where i.practice_set_id=s.id)),
   'participants',coalesce((
    select jsonb_agg(jsonb_build_object(
-    'learner_code',split_part(u.email,'@',1),
+    'learner_code',upper(split_part(u.email,'@',1)),
     'started_at',p.started_at,'last_active_at',p.last_active_at,
     'answered_count',(select count(*) from bioscope_private.teacher_practice_set_progress pr where pr.practice_set_id=s.id and pr.user_id=p.user_id and pr.answered),
     'scored_count',(select count(*) from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=s.id and a.user_id=p.user_id),
