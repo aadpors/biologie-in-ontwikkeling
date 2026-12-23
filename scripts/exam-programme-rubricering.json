@@ -2136,9 +2136,14 @@
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
         "concept_code": "M8.2 Mutatie",
-        "rationale": "Een extra isochromosoom 18p is een chromosomale afwijking die het karyotype verandert.",
+        "rationale": "M8.2, specificatie 1, is rechtstreeks getoetst: de kandidaat herkent een chromosomale afwijking waarbij een extra isochromosoom met twee korte armen van chromosoom 18 aanwezig is. Daardoor heeft elke lichaamscel één extra chromosoom en komt het materiaal van de korte arm van chromosoom 18 vier keer voor.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M8.2, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De context beschrijft dat naast het normale chromosoom 18 een extra i(18p) voorkomt, opgebouwd uit twee korte armen. De vraag vermeldt dat Maranja een meisje is en vraagt het karyotype. Het officiële correctievoorschrift geeft C: 47, XX, +i(18p).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2183,9 +2188,14 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De leerling bepaalt de stroomrichting van bloed tussen hartkamers en het effect daarvan op de bloeddruk in de longen.",
+        "rationale": "O1.6, specificatie 1, is rechtstreeks getoetst: de kandidaat past kennis toe over de werking van het hart en de bloedsomloop om de stroomrichting bij een opening tussen de hartboezems en het effect op de longcirculatie te bepalen. Omdat de druk in de linkerharthelft hoger is dan in de rechterharthelft, stroomt bloed van links naar rechts en neemt de bloeddruk in de longen toe.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag beschrijft een opening tussen de twee hartboezems waardoor bloed van de ene naar de andere stroomt. Zij vraagt de stroomrichting en of de bloeddruk in de longen hierdoor hoger of lager wordt. Het officiële correctievoorschrift geeft A: van linkerboezem naar rechterboezem; hogere bloeddruk in de longen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2227,12 +2237,17 @@
       "question_number": 36,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.4 Vertering",
-        "rationale": "Speekselamylase verliest in de zure maaginhoud zijn werking en verteert daardoor geen zetmeel.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "M2.3, specificatie 9, is de meest specifieke koppeling: de kandidaat verklaart dat speekselamylase in de maag niet of nauwelijks werkt doordat de lage pH de enzymwerking belemmert. Het correctievoorschrift noemt expliciet de lage pH als geaccepteerde verklaring; daarom staat de invloed van pH op enzymwerking centraal, niet een algemene beschrijving van het verteringsstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M2.3, specificatie 9",
+        "mastery_level": "verklaren",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt waarom speekselenzymen zetmeel in de maag niet kunnen verteren. Het officiële correctievoorschrift accepteert dat de speekselenzymen/amylase daar worden verteerd of niet werken bij een lage pH. Dit sluit rechtstreeks aan op de specificatie dat pH de enzymwerking beïnvloedt.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
