@@ -129,6 +129,7 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 ### Openbare bibliotheek en publicatiestemmen
 - `bibliotheek.html` blijft publiek toegankelijk; wetenschap, didactiek, publicaties en filters zijn zonder docentlogin leesbaar.
 - De bibliotheek maakt niet langer automatisch een anoniem Supabase Auth-account aan voor stemmen. Een bezoeker zonder docentrol ziet een verwijzing naar de centrale docentlogin en kan geen stem uitbrengen.
+- Oude anonieme Supabase-sessies die door de eerdere bibliotheekversie in dezelfde browseropslag zijn achtergelaten, worden bij een bezoek aan bibliotheek of centrale docentpagina uitgelogd. Dit verwijdert geen Auth-account of historische stemrij; alleen de lokale sessie wordt beëindigd. Een permanent leerlingaccount wordt niet automatisch uitgelogd of omgezet.
 - Een geverifieerd account met serverbeheerde `app_metadata.role = teacher|admin` kan een stem per publicatie en doelgroep vastleggen. De stem wordt aan de Auth-ID gekoppeld en synchroniseert daardoor tussen apparaten waarop met hetzelfde account is ingelogd.
 - De frontend gebruikt dezelfde persistente Supabase-sessie en SDK-versie als de centrale docentomgeving. Een leerlingaccount of anonieme sessie krijgt geen stemrechten.
 - Gezamenlijke totalen blijven beschikbaar in de openbare bibliotheek. De RPC geeft uitsluitend aantallen per publicatie en doelgroep terug; geen individuele gebruikers-ID's of stemrijen.
