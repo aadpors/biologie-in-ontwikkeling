@@ -607,7 +607,6 @@
         return;
       }
       decision.decision = "changes_required";
-      delete decision.correctionRequired;
       saveDecision(id);
       renderCurrent();
       showMessage("Controle nodig geregistreerd. De bronbundel blijft pending; na verdere controle kun je de checklist bijwerken of expliciet goedkeuren.", "warn");
