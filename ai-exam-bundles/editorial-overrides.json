@@ -676,6 +676,187 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift vereist één voorbeeld van natuurlijke selectie en één voorbeeld van seksuele selectie. Geaccepteerde voorbeelden voor natuurlijke selectie zijn grotere zichtbaarheid voor predatoren, moeilijker prooien vangen of extra energieverbruik door productie van het fluorescerende eiwit; het CV accepteert dat energieverbruik expliciet als natuurlijk-selelectievoorbeeld. Voor seksuele selectie is een voorkeur voor gewone zebravissen of het vermijden van GloFish als partner aanvaardbaar. Er is geen specifieke BiNaS-tabel gevonden die deze situatie rechtstreeks behandelt."
       ]
+    },
+    "havo-2022-t1-q01": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag vraagt om een ander ecologisch argument dan het verlies van bosgebied; herhaal dus niet alleen dat er regenwoud wordt gekapt. Kijk naar de hele productieketen van palmolie en vergelijk die met de productie van algenolie in Nederland."
+        },
+        {
+          "stage": 2,
+          "text": "Kies één concreet verschil dat ecologisch relevant is: bijvoorbeeld het gebruik van bestrijdingsmiddelen op oliepalmplantages, CO₂-uitstoot bij de verwerking, het verlies van bomen die CO₂ opslaan, of energie voor transport. Leg uit waarom juist dat verschil de palmolie minder duurzaam maakt."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift accepteert meerdere voorbeelden: bestrijdingsmiddelen op plantages, CO₂-uitstoot bij verwerking, verlies van bos als CO₂-opslag, of energie voor transport naar Nederland. De vraag vraagt om een argument naast het al genoemde verlies van leefgebied/boskap. Er is geen specifieke BiNaS-tabel gevonden die deze ketenvergelijking rechtstreeks ondersteunt."
+      ]
+    },
+    "havo-2022-t1-q02": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "69A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese en koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont dat C3-suiker kan worden gebruikt voor de vorming van onder meer vetzuren; de tabel beschrijft niet alle tussenstappen van de vetzuursynthese."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 69A, en volg wat er met de C3-suiker uit de Calvin-cyclus kan gebeuren. De vraag gaat niet over het afbreken van monosachariden om ATP te maken, maar over het opbouwen van een grotere organische stof."
+        },
+        {
+          "stage": 2,
+          "text": "Bij assimilatie worden kleine moleculen omgezet in grotere organische stoffen. Wanneer de gevormde suikers verder worden omgezet in vetzuren, heet dat voortgezette assimilatie. Controleer welke antwoordoptie dit opbouwen benoemt."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord D: voortgezette assimilatie. Onderscheid dit van aerobe/anaerobe dissimilatie (afbraak voor energie) en van koolstofassimilatie in de Calvin-cyclus zelf. Tabel 69A laat de koolstofroute van C3-suiker naar vetzuren zien, maar bevat niet alle biochemische tussenstappen."
+      ]
+    },
+    "havo-2022-t1-q03": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "78",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 78 (de vier rijken: celkern, celwand en overige celkenmerken) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk in BiNaS 7, tabel 78, de kenmerken van dieren en schimmels. Let niet alleen op de aanwezigheid van een celkern: beide rijken bestaan uit eukaryote cellen."
+        },
+        {
+          "stage": 2,
+          "text": "Zoek het verschil bij de celwand. In de tabel hebben schimmelcellen een celwand, terwijl dierlijke cellen geen celwand hebben. Koppel dat aan de antwoordopties en controleer welk kenmerk daarom past bij 'dieren en niet schimmels'."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord B: er is geen celwand. Tabel 78 vermeldt expliciet dat dieren geen celwand hebben en schimmels wel. Verwar dit niet met chloroplasten: zowel dieren als schimmels hebben geen chloroplasten."
+      ]
+    },
+    "havo-2022-t1-q04": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "75",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 75 (osmotische waarden van oplossingen, waaronder NaCl) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk in BiNaS 7, tabel 75, wat er met de osmotische waarde gebeurt wanneer de NaCl-concentratie stijgt. Vergelijk daarna de zoutconcentratie van de twee kweekvloeistoffen uit de context."
+        },
+        {
+          "stage": 2,
+          "text": "De kweekvloeistof voor N. oleoabundans bevat meer zout en heeft dus een hogere osmotische waarde dan het milieu waaraan S. obliquus gewend is. Water verplaatst zich door osmose naar de oplossing met de hogere osmotische waarde; de cellen verliezen water en krimpen."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord A: de zoute kweekvloeistof is hypertoon ten opzichte van de cellen en de cellen zullen krimpen. Tabel 75 geeft osmotische waarden bij verschillende NaCl-concentraties; de richting van de waterverplaatsing moet de leerling zelf toepassen."
+      ]
+    },
+    "havo-2022-t1-q05": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "69A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese en koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel ondersteunt de rol van licht en CO₂ bij autotrofe koolstofassimilatie; de heterotrofe opname van glucose volgt uit de examenomstandigheden."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Kijk in de context welke stoffen aan de kweekvloeistof zijn toegevoegd en onder welke omstandigheden de algen zijn gekweekt. In dit experiment was er geen licht, maar wel glucose."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk dat met BiNaS 7, tabel 69A: voor fotosynthese en autotrofe koolstofassimilatie is licht nodig om uit CO₂ organische stoffen te maken. Hier gebruiken de algen de al aanwezige organische stof glucose; dat is heterotroof. Beoordeel de levenswijze tijdens dit experiment, niet wat de alg onder andere omstandigheden zou kunnen."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord C: alleen een heterotrofe levenswijze. De algen groeien in het donker en krijgen glucose als organische koolstofbron. Tabel 69A toont de lichtafhankelijke fotosynthese; het feit dat glucose in deze proef wordt gebruikt staat in de context en is de grond voor heterotrofie."
+      ]
+    },
+    "havo-2022-t1-q06": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees de drie grafieken afzonderlijk. De vraag gaat naar de factor die de toename van de populatie begrenst: let vooral op het moment waarop de populatiedichtheid niet verder stijgt en vergelijk dat met de concentraties glucose en nitraat."
+        },
+        {
+          "stage": 2,
+          "text": "Kijk welke voedingsstof rond het moment van stabilisatie opraakt. De nitraatconcentratie daalt tot nul, terwijl er nog glucose over is. Verbind de uitgeputte voedingsstof met het uitblijven van verdere populatiegroei; het afnemen van de biomassa is niet hetzelfde als het stabiliseren van de populatiedichtheid."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord D: nitraat, af te leiden uit het stabiliseren van de populatiedichtheid. De grafiek laat zien dat nitraat opraakt terwijl glucose nog aanwezig is. Er is geen specifieke BiNaS-tabel nodig: de gegevens in afbeelding 2 zijn de directe bron."
+      ]
+    },
+    "havo-2022-t1-q07": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "67G2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67G2 (structuurformules van verzadigde en onverzadigde vetzuren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "67H1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 (structuurformules van aminozuren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk in BiNaS 7, tabel 67G2, de structuur van een vetzuur met de aminozuren in tabel 67H1. Let op welke atoomsoorten in beide structuren voorkomen en zoek bij aminozuren de aminogroep."
+        },
+        {
+          "stage": 2,
+          "text": "Een vetzuur bevat in de getoonde structuur C, H en O, maar geen N; een aminozuur bevat wel stikstof in de aminogroep. Een hoge C/N-verhouding van de kweekvloeistof betekent relatief veel koolstof en weinig stikstof. Daardoor is stikstof beperkter beschikbaar voor aminozuurvorming en kan relatief meer koolstof naar vetzuurvorming gaan."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord C: vetzuren bevatten minder stikstof dan aminozuren en er ontstaan meer vetzuren bij een hoge C/N-verhouding. Tabel 67G2 toont de vetzuurstructuren; tabel 67H1 toont de aminogroep met stikstof bij aminozuren. De relatie tussen hoge C/N-verhouding en de opbrengst volgt uit de proefcontext/CV, niet uit de tabel alleen."
+      ]
+    },
+    "havo-2022-t1-q08": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71M1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71M1 (gebruik van plasmiden bij genetische modificatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De figuur toont een algemene methode voor het inbrengen en laten functioneren van een gewenst gen; zij beschrijft niet specifiek de zouttolerantiegenen van deze algensoorten."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 71M1, om het principe van genetische modificatie met een gewenst gen te bekijken. Volg de stap waarin het DNA-fragment met het gewenste gen wordt geïsoleerd en vervolgens in het DNA van een ander organisme wordt ingebracht."
+        },
+        {
+          "stage": 2,
+          "text": "Pas dat principe toe op de context: isoleer de genen die bij N. oleoabundans samenhangen met zouttolerantie en breng die genen met genetische modificatie in het genoom/DNA van S. obliquus. Het gaat om overdracht van erfelijke informatie, niet alleen om het toevoegen van zout aan de kweekvloeistof."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift verlangt dat de zouttolerantiegenen van N. oleoabundans in het genoom/DNA van S. obliquus worden gebracht, bijvoorbeeld met genetische modificatie. Tabel 71M1 toont het algemene principe van gewenst DNA inbrengen; de specifieke genen en de twee algensoorten komen uit de examenvraag en context."
+      ]
     }
   }
 }
