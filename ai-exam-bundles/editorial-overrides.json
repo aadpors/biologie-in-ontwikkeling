@@ -102,6 +102,19 @@
           "table": "67H1",
           "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 in een eigen, rechtmatig verkregen exemplaar van de leerling of school; reproduceer geen tabelinhoud."
         }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 67H1, de regels voor fenylalanine en tyrosine. Let op de markering die aangeeft welke aminozuren voor mensen essentieel zijn; gebruik dit eerst voor de algemene situatie bij mensen zonder PKU."
+        },
+        {
+          "stage": 2,
+          "text": "Lees daarna in de context wat het enzym PAH normaal doet en wat er bij Bianca door de mutatie ontbreekt. Redeneer welke omzetting daardoor niet plaatsvindt en wat dat betekent voor de beschikbaarheid van tyrosine."
+        }
+      ],
+      "editorialNotes": [
+        "De officiële aanvulling accepteert zowel antwoord D als antwoord B met 2 punten. De toelichting noemt mogelijke verwarring over de essentiële status van fenylalanine door de context over het strenge dieet. Presenteer D daarom niet als de enige volledig juiste keuze en wijs B niet af."
       ]
     },
     "vwo-2024-t1-q32": {
