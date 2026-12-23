@@ -29,6 +29,7 @@ const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "data/examenverwerke
 const rubricPath = path.resolve("scripts/exam-rubricering.json");
 const programmeRubricPath = path.resolve("scripts/exam-programme-rubricering.json");
 const contextTitlesPath = path.resolve("scripts/exam-context-titles.json");
+const contextGroupOverridesPath = path.resolve("scripts/exam-context-group-overrides.json");
 const sourceDocumentOverridesPath = path.resolve("scripts/exam-source-document-overrides.json");
 const manifestPath = path.join(sourceRoot, "sync-manifest.json");
 const learningPath = path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json");
@@ -38,6 +39,7 @@ const learningText = fs.readFileSync(learningPath, "utf8");
 const rubricText = fs.readFileSync(rubricPath, "utf8");
 const programmeRubricText = fs.readFileSync(programmeRubricPath, "utf8");
 const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
+const contextGroupOverridesText = fs.readFileSync(contextGroupOverridesPath, "utf8");
 const sourceDocumentOverridesText = fs.readFileSync(sourceDocumentOverridesPath, "utf8");
 const manifest = JSON.parse(manifestText);
 const learning = JSON.parse(learningText);
@@ -55,6 +57,10 @@ const programmeTaxonomyPath = path.resolve("examenverwerker/0.19/rubricering-tax
 const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
 const programmeTaxonomies = JSON.parse(programmeTaxonomyText);
 const contextTitles = JSON.parse(contextTitlesText);
+const contextGroupOverridesConfig = JSON.parse(contextGroupOverridesText);
+assert.equal(contextGroupOverridesConfig.schemaVersion, 1, "De contextgroepscorrecties hebben een onbekende schemaversie");
+assert.ok(contextGroupOverridesConfig.exams && typeof contextGroupOverridesConfig.exams === "object",
+  "De contextgroepscorrecties bevatten geen examendossierlijst");
 const sourceDocumentOverridesConfig = JSON.parse(sourceDocumentOverridesText);
 assert.equal(sourceDocumentOverridesConfig.schemaVersion, 1, "De bron-PDF-override heeft een onbekende schemaversie");
 assert.ok(Array.isArray(sourceDocumentOverridesConfig.documents), "De bron-PDF-override bevat geen documentenlijst");
@@ -365,6 +371,7 @@ const publishedFingerprint = createHash("sha256")
     programmeRubricSha: gitBlobSha(programmeRubricText),
     programmeTaxonomySha: gitBlobSha(programmeTaxonomyText),
     contextTitlesSha: gitBlobSha(contextTitlesText),
+    contextGroupOverridesSha: gitBlobSha(contextGroupOverridesText),
     sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText),
     publicationLogicRevision: PUBLICATION_LOGIC_REVISION
   }))
@@ -381,6 +388,9 @@ for (const exam of sourceExams) {
   const examKey = exam.exam_key;
   const metadata = exam.metadata;
   const examId = metadata.level + "-" + metadata.year + "-t" + metadata.period;
+  const examContextGroupOverrides = contextGroupOverridesConfig.exams?.[examId] || {};
+  const questionNumbersBySelectionId = examContextGroupOverrides.questionNumbersBySelectionId || {};
+  const titlesBySelectionId = examContextGroupOverrides.titlesBySelectionId || {};
   const prefix = "examenverwerker/0.19/synced-data/exams/" + examKey + "/";
   const files = manifest.files
     .filter(file => file.path.startsWith(prefix))
@@ -411,9 +421,11 @@ for (const exam of sourceExams) {
     assert.ok(fileSet.has(relativePath), examId + ": contextafbeelding ontbreekt: " + relativePath);
     return {
       id: record.id,
-      title: String(record.title || "").trim(),
-      questionNumbers: filterQuestionNumbers(resolveContextGroupQuestionNumbers(selection), excludedQuestionNumbers)
-        .sort((a, b) => a - b),
+      title: String(titlesBySelectionId[record.id] || record.title || "").trim(),
+      questionNumbers: filterQuestionNumbers(
+        resolveContextGroupQuestionNumbers(selection, questionNumbersBySelectionId),
+        excludedQuestionNumbers
+      ).sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
       bottom: selection.bottom ?? null,
@@ -917,6 +929,8 @@ const bundle = {
     programmeRubricSha: gitBlobSha(programmeRubricText),
     contextTitlesPath: "scripts/exam-context-titles.json",
     contextTitlesSha: gitBlobSha(contextTitlesText),
+    contextGroupOverridesPath: "scripts/exam-context-group-overrides.json",
+    contextGroupOverridesSha: gitBlobSha(contextGroupOverridesText),
     sourceDocumentOverridesPath: "scripts/exam-source-document-overrides.json",
     sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText),
     rubricStepPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json"
