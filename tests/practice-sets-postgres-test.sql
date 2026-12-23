@@ -108,6 +108,7 @@ END $rollback$;
 SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
 SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
 SELECT set_config('bioscope_test.access_code', :'access_code', false);
+SELECT set_config('bioscope_test.set_id', :'set_id', false);
 DO $sharecode$ BEGIN IF char_length(current_setting('bioscope_test.access_code')) <> 20 THEN RAISE EXCEPTION 'Share code must contain 20 characters'; END IF; END $sharecode$;
 
 \echo 'Published practice sets remain shared and can be safely updated by their owner'
@@ -158,7 +159,57 @@ BEGIN
     RAISE EXCEPTION 'Unknown share code returned a set';
   END IF;
 END $$;
-DO $$
+
+DO $set_progress$ DECLARE v_set uuid:=current_setting('bioscope_test.set_id')::uuid; BEGIN
+  PERFORM public.start_teacher_practice_set(v_set);
+  PERFORM public.record_teacher_practice_set_progress(v_set,'havo-2026-t1-q01','{"response":"Eerste antwoord"}'::jsonb,1,false,true);
+  PERFORM public.record_teacher_practice_set_first_attempt(v_set,'havo-2026-t1-q01','{"response":"Eerste antwoord"}'::jsonb,1,2,now());
+END $set_progress$;
+RESET ROLE;
+
+SET ROLE service_role;
+SELECT set_config('request.jwt.claims','{"role":"service_role","app_metadata":{}}',false);
+SELECT public.record_bioscope_ai_assistance('22222222-2222-4222-8222-222222222222','havo-2026-t1-q01',current_setting('bioscope_test.set_id')::uuid);
+SELECT public.record_bioscope_ai_assistance('22222222-2222-4222-8222-222222222222','havo-2026-t1-q02',current_setting('bioscope_test.set_id')::uuid);
+RESET ROLE;
+
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
+SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":false,"app_metadata":{"bioscope_account_type":"learner"}}',false);
+SELECT public.record_teacher_practice_set_first_attempt(current_setting('bioscope_test.set_id')::uuid,'havo-2026-t1-q02','{"response":"Antwoord met AI-hulp"}'::jsonb,2,2,now());
+SELECT public.record_teacher_practice_set_first_attempt(current_setting('bioscope_test.set_id')::uuid,'havo-2026-t1-q01','{"response":"Latere poging"}'::jsonb,2,2,now());
+DO $first_attempts$
+DECLARE v_user uuid:=auth.uid();v_set uuid:=current_setting('bioscope_test.set_id')::uuid;
+BEGIN
+  IF (SELECT ai_used_before_attempt FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set AND user_id=v_user AND question_id='havo-2026-t1-q02') IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'AI use before first attempt was not captured';
+  END IF;
+  IF (SELECT ai_used_before_attempt FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set AND user_id=v_user AND question_id='havo-2026-t1-q01') IS DISTINCT FROM false THEN
+    RAISE EXCEPTION 'AI use after first attempt changed the initial flag';
+  END IF;
+  IF (SELECT answer->>'response' FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set AND user_id=v_user AND question_id='havo-2026-t1-q01') <> 'Eerste antwoord' THEN
+    RAISE EXCEPTION 'A later answer overwrote the first attempt';
+  END IF;
+END $first_attempts$;
+RESET ROLE;
+
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+SELECT set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated","app_metadata":{"role":"teacher"}}',false);
+DO $teacher_report$
+DECLARE v_report jsonb;v_set uuid:=current_setting('bioscope_test.set_id')::uuid;
+BEGIN
+  v_report:=public.get_teacher_practice_set_report(v_set);
+  IF v_report->'set'->>'title' <> 'Gedeelde oefenset bijgewerkt' THEN RAISE EXCEPTION 'Teacher report set metadata missing'; END IF;
+  IF jsonb_array_length(v_report->'participants') <> 1 THEN RAISE EXCEPTION 'Teacher report participant missing'; END IF;
+  IF v_report->'participants'->0->>'learner_code' <> 'ABCDEF1234' THEN RAISE EXCEPTION 'Report must show the pseudonymous learner code only'; END IF;
+  IF (v_report->'participants'->0->>'ai_used_question_count')::integer <> 2 THEN RAISE EXCEPTION 'AI use count missing'; END IF;
+  IF (v_report->'participants'->0->>'scored_count')::integer <> 2 THEN RAISE EXCEPTION 'First-attempt count missing'; END IF;
+  IF (v_report->'participants'->0->>'answered_count')::integer <> 1 THEN RAISE EXCEPTION 'Answered progress count missing'; END IF;
+  IF jsonb_array_length(v_report->'participants'->0->'first_attempts') <> 2 THEN RAISE EXCEPTION 'First-attempt details missing'; END IF;
+END $teacher_report$;
+
+DO $
 BEGIN
   PERFORM public.create_teacher_practice_set('Not allowed','','{}','[{"question_id":"x"}]');
   RAISE EXCEPTION 'Student unexpectedly created a practice set';
