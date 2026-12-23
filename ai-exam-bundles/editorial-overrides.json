@@ -34,26 +34,6 @@
                 "rationale": "De vraag toetst hoe een stolsel met de bloedstroom kan worden vervoerd en een herseninfarct kan veroorzaken."
               }
             ]
-          },
-          "from2029": {
-            "endterms": [
-              {
-                "endterm_id": "ET11",
-                "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
-                "subdomain_code": "B4",
-                "subdomain": "Cellen en meercellige organismen",
-                "role": "primary",
-                "rationale": "De vraag toetst de relatie tussen bloedtransport, een stolsel en het functioneren van het organisme."
-              },
-              {
-                "endterm_id": "ET25",
-                "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
-                "subdomain_code": "C",
-                "subdomain": "Denkwijzen",
-                "role": "related",
-                "rationale": "De bouw van het hart en de ligging van de linkerboezem verklaren waar het stolsel ontstaat."
-              }
-            ]
           }
         }
       },
@@ -83,26 +63,6 @@
                 "rationale": "Het hart wordt als orgaan onderzocht; de vraag toetst de bouw en functie van het prikkelgeleidingssysteem."
               }
             ]
-          },
-          "from2029": {
-            "endterms": [
-              {
-                "endterm_id": "ET23",
-                "endterm_label": "ET23 · De leerling redeneert met systemen. (C · Denkwijzen)",
-                "subdomain_code": "C",
-                "subdomain": "Denkwijzen",
-                "role": "primary",
-                "rationale": "De vraag vraagt om redeneren over het samenwerkende prikkelgeleidingssysteem van boezems, tussenschot, AV-knoop en kamers."
-              },
-              {
-                "endterm_id": "ET25",
-                "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
-                "subdomain_code": "C",
-                "subdomain": "Denkwijzen",
-                "role": "related",
-                "rationale": "De structuur van het niet-geleidende tussenschot en de AV-knoop verklaart de functie van de elektrische geleiding."
-              }
-            ]
           }
         }
       }
@@ -129,18 +89,6 @@
                 "rationale": "De vraag toetst transcriptie van DNA-informatie naar RNA als onderdeel van genexpressie."
               }
             ]
-          },
-          "from2029": {
-            "endterms": [
-              {
-                "endterm_id": "ET9",
-                "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
-                "subdomain_code": "B3",
-                "subdomain": "Cellen en meercellige organismen",
-                "role": "primary",
-                "rationale": "De vraag verbindt transcriptie en translatie met de vorming en functie van Cas-eiwitten."
-              }
-            ]
           }
         }
       }
@@ -161,9 +109,6 @@
         "programmes": {
           "current": {
             "rationale": "De vraag toetst X-gebonden overerving van G6PD-varianten en het beredeneren welke allelen de genoemde personen via hun moeder kunnen hebben gekregen."
-          },
-          "from2029": {
-            "rationale": "De vraag toetst hoe een erfelijke eigenschap bij nakomelingen tot uiting komt en hoe de overervingsroute van een allel uit de stamboom kan worden afgeleid."
           }
         }
       }
