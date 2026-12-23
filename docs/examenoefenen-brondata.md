@@ -284,5 +284,4 @@ De zeven records bevatten exacte syllabusverwijzing, niveau/werkwoord, rationale
 
 ## Voortgang herbeoordeling CE 2028 — 24 december 2026
 
-De centrale rubricering bevat nu 53 volledig herbeoordeelde vragen: havo 2021 tijdvak 1 Q1–43 en havo 2021 tijdvak 2 Q1–10. Er zijn 1.136 detailherbeoordelingen over. De nieuwe havo 2021 tijdvak 2-batch is opgeslagen met specifieke syllabusrijen, beheersingsniveaus, handelingswerkwoorden en bewijs uit opgaven/contexten/correctievoorschrift. De SLO-velden vanaf 2029 blijven inactief archief.
-
+De centrale rubricering bevat nu 63 volledig herbeoordeelde vragen: havo 2021 tijdvak 1 Q1–43 en havo 2021 tijdvak 2 Q1–20. Er zijn 1.126 detailherbeoordelingen over. De nieuwe havo 2021 tijdvak 2-batches zijn opgeslagen met specifieke syllabusrijen, beheersingsniveaus, handelingswerkwoorden en bewijs uit opgaven/contexten/correctievoorschrift. De nog openstaande vragen van dit examen zijn Q21–42. De SLO-velden vanaf 2029 blijven inactief archief.
