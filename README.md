@@ -1,2 +1,10 @@
 # biologie-in-ontwikkeling
 Biologie in ontwikkeling – vakinhoudelijke en pedagogisch-didactische actualiteiten
+
+## Rubricering biologie CE 2028
+
+De actieve rubriceringsbasis voor havo en vwo is de CvTE-syllabus 2028, versie 2. Het nieuwe examenprogramma vanaf 2029 is uitgesteld en wordt niet gebruikt in de huidige indeling.
+
+- [Rubriceringskader en werkinstructie](docs/rubricering-biologie-ce-2028.md)
+- [Officiële syllabusbronnen, versies en SHA-256-controlesommen](docs/rubricering-bronnen-2028.json)
+
