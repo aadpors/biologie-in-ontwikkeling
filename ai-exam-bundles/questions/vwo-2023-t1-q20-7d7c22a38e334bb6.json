@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2023-t1-q20",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "c6c425d06325a122637062b0a92c16bb5b55a740f06a6c1a3bfedaf3de5b67e2",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "17d02f9047462a871354-context-03",
+    "title": "Koorts en ziek zijn",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p11-q16",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 10,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-between-p13-19-20",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 12,
+        "pageNumber": 13
+      },
+      {
+        "id": "fragment-1796302644712-57",
+        "title": "Handmatig geselecteerde context",
+        "order": 13,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t1-q20",
+    "number": 20,
+    "interactionType": "gesloten",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.1 Homeostase",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.1 Homeostase",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De kandidaat analyseert een terugkoppelingssysteem waarin pyrogenen, koorts, thermo-miRNA en de temperatuurregeling elkaar beïnvloeden.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "1   stimulering / +\n2  remming / −\n3  remming / −\n4  remming / −\nindien vier nummers correct                                           2\nindien drie nummers correct                                           1\nindien minder dan drie nummers correct                                 0",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "stimulering (+) / remming (−)",
+    "closedAnswerCorrectOptions": [
+      "stimulering (+)",
+      "remming (−)",
+      "remming (−)",
+      "remming (−)"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 0
+      },
+      {
+        "correctCount": 3,
+        "points": 1
+      },
+      {
+        "correctCount": 4,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 4,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-10.png",
+      "sha256": "94108cdcb839f31a11386b95f10723ec10b56d0fae510284b1ab768b3a7e59b1",
+      "contentType": "image/png",
+      "sizeBytes": 156489,
+      "alt": "Contextfragment 10 bij Koorts en ziek zijn"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-12.png",
+      "sha256": "62f1bbb175b9649c4d4ae4d764ce62073c0115185099c9b49fe2c09ef2a91e5f",
+      "contentType": "image/png",
+      "sizeBytes": 30511,
+      "alt": "Contextfragment 12 bij Koorts en ziek zijn"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-13.png",
+      "sha256": "fbb38af1b972b638091aaecc47eeffea0bb28b6e16863620e3e1b190a57da75a",
+      "contentType": "image/png",
+      "sizeBytes": 45021,
+      "alt": "Contextfragment 13 bij Koorts en ziek zijn"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-20-c5061010992b.png",
+      "sha256": "6f684f1ce7fe3f98236249b30ef84bfe5bd19da7683173529602a34783ea3497",
+      "contentType": "image/png",
+      "sizeBytes": 16517,
+      "alt": "Examenopgave 20"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t1-closed-20.jpg?v=5a439cf8fece15972a5b7415362ba62583c8fb6b6cec377321fc7bce028558a4",
+      "sha256": "5a439cf8fece15972a5b7415362ba62583c8fb6b6cec377321fc7bce028558a4",
+      "contentType": "image/jpeg",
+      "sizeBytes": 31004,
+      "alt": "Officieel correctievoorschrift bij vraag 20"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-23-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/vw-1018-a-23-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/VW-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t1-q20",
+    "contextGroupId": "17d02f9047462a871354-context-03"
+  }
+}

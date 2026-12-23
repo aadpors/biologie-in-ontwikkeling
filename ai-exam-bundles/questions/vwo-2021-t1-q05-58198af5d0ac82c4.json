@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2021-t1-q05",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "a88d78a611c16a17a8cfc6fade68c08629ae9889798cf09394fdd6ed62282b6e",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "f0a2f11e42b6c02f96bc-context-01",
+    "title": "Ledlampjes voorkomen hartritmestoornis",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Ledlampjes voorkomen hartritmestoornis",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p4-q4",
+        "title": "Ledlampjes voorkomen hartritmestoornis",
+        "order": 3,
+        "pageNumber": 4
+      },
+      {
+        "id": "auto-context-between-p4-4-5",
+        "title": "Ledlampjes voorkomen hartritmestoornis",
+        "order": 4,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t1-q05",
+    "number": 5,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.1 Homeostase",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.1 Homeostase",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag selecteert sensoren die een pacemaker kunnen aansturen en gaat over de bewaking en regeling van de hartfunctie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-01.png",
+      "sha256": "483bdc1605f38e299083096ea9a4de049aff56a8112e92e2f6412ba7624fd53b",
+      "contentType": "image/png",
+      "sizeBytes": 155584,
+      "alt": "Contextfragment 1 bij Ledlampjes voorkomen hartritmestoornis"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-03.png",
+      "sha256": "c4e2362d451036aeaaf3d50210b755a0097ea060f6a58ef5e17aa173a9986a26",
+      "contentType": "image/png",
+      "sizeBytes": 67273,
+      "alt": "Contextfragment 3 bij Ledlampjes voorkomen hartritmestoornis"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-04.png",
+      "sha256": "360f43250c8ef7c64f1a2dd115b3b0b1d5a4456ee91e4c47db7713578516129b",
+      "contentType": "image/png",
+      "sizeBytes": 35619,
+      "alt": "Contextfragment 4 bij Ledlampjes voorkomen hartritmestoornis"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-05-f9479d2862f1.png",
+      "sha256": "b7b0f85a3ed62505622e0f7b204cdc2e6d04279e04dcd74f28a908e5fb1bd1a0",
+      "contentType": "image/png",
+      "sizeBytes": 44400,
+      "alt": "Examenopgave 5"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t1-mcq-5.jpg?v=5827a5de9a82348f5660de62cf9b164f40d4b30b8b284d4b4e65ed338e5ce696",
+      "sha256": "5827a5de9a82348f5660de62cf9b164f40d4b30b8b284d4b4e65ed338e5ce696",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2391,
+      "alt": "Officieel correctievoorschrift bij vraag 5"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t1-q05",
+    "contextGroupId": "f0a2f11e42b6c02f96bc-context-01"
+  }
+}

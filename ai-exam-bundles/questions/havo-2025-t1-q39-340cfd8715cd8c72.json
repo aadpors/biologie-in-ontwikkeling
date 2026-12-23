@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2025-t1-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "e02ac9af2efa0283e78e48b7069c772c9722bb18eb56b637236c404038a67c85",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "a48e776ab50b1fb414a3-context-05",
+    "title": "Gevaarlijke sporen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p15-q35",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 15
+      },
+      {
+        "id": "auto-context-before-p17-q38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 17,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t1-q39",
+    "number": 39,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "de eerste base",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "de tweede base",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "de derde base",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.2 Mutatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.2 Mutatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag herkent dat een puntmutatie een codon verandert en daarmee de aminozuurvolgorde en werking van een enzym kan beïnvloeden.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-15.png",
+      "sha256": "cca70f306370a6c582ce9fc484adc52eee5d5063f6da9abd725f74b6fdcd7438",
+      "contentType": "image/png",
+      "sizeBytes": 103351,
+      "alt": "Contextfragment 15 bij Gevaarlijke sporen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-17.png",
+      "sha256": "0eb6486cd355af6240c4a589e9e11ab58e489f342dfbe9f2e0bd85ec8e2af19a",
+      "contentType": "image/png",
+      "sizeBytes": 20856,
+      "alt": "Contextfragment 17 bij Gevaarlijke sporen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-39-b2fc06e97ff6.png",
+      "sha256": "802dbf666938b8e7e71cab66fd91150f5c0536073ce18c04c5aad17afacd5ac1",
+      "contentType": "image/png",
+      "sizeBytes": 46304,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t1-mcq-39.jpg?v=c0b106e1337a13e353d87f564837930bc94b09539644c225172f3a394167a28c",
+      "sha256": "c0b106e1337a13e353d87f564837930bc94b09539644c225172f3a394167a28c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2620,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "ha-1018-a-25-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t1-q39",
+    "contextGroupId": "a48e776ab50b1fb414a3-context-05"
+  }
+}

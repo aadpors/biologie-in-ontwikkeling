@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2022-t3-q38",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "e75bf0e63ad4a840ca329d75397c2decc4102f757c7274c5dba08d90bcd05c42",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "b39d2ee16167688dc068-context-06",
+    "title": "Leven zonder milt",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q35",
+        "title": "Leven zonder milt",
+        "order": 15,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-between-p19-36-37",
+        "title": "Leven zonder milt",
+        "order": 16,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-before-p20-q39",
+        "title": "Leven zonder milt",
+        "order": 17,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t3-q38",
+    "number": 38,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om B; dat sluit aan bij O3.1 Afweer.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-15.png",
+      "sha256": "442077ef40716547395d63c536c09a93694a0c66b699b04813cbd5f126f4698b",
+      "contentType": "image/png",
+      "sizeBytes": 135388,
+      "alt": "Contextfragment 15 bij Leven zonder milt"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-16.png",
+      "sha256": "2d8446b97ef5e1da4afed2edb2eac14c6972d9189997def5a6ba82797258f7d6",
+      "contentType": "image/png",
+      "sizeBytes": 85347,
+      "alt": "Contextfragment 16 bij Leven zonder milt"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-17.png",
+      "sha256": "0568822fe00021542cf1da808241e9844571f2fbc10652bcabebad73e32e8946",
+      "contentType": "image/png",
+      "sizeBytes": 25800,
+      "alt": "Contextfragment 17 bij Leven zonder milt"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-38-0d11d3912288.png",
+      "sha256": "08ef647248e3f13b5c91a695a977b3ad21affd7e1fbdee733ea479682abf621e",
+      "contentType": "image/png",
+      "sizeBytes": 37838,
+      "alt": "Examenopgave 38"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t3-mcq-38.jpg?v=8205e9caae520a95daa75c0c76df0f22f8de1cfc249a48e3b9fe64456e500172",
+      "sha256": "8205e9caae520a95daa75c0c76df0f22f8de1cfc249a48e3b9fe64456e500172",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2629,
+      "alt": "Officieel correctievoorschrift bij vraag 38"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-3-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "898233abb9c6f2f24433fc59842ded79b7a43e44550006148610452725bf4503",
+      "sizeBytes": 6800340,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0001",
+          "sha256": "0dec836414a19df4d35851c1472c97f5bc20433fcad59d777a480af650315c39",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0002",
+          "sha256": "5f441c0436f6deda86daa017a76c4527c0d73c1fa82062a144dbf04b7142bdbd",
+          "sizeBytes": 508884
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-22-3-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t3-q38",
+    "contextGroupId": "b39d2ee16167688dc068-context-06"
+  }
+}

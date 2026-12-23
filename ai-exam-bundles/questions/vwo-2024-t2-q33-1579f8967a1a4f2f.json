@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2024-t2-q33",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "9a74cf1bb4962341a6501602d20b6843e1c75a58fe2a2ddb04a4c9053aa8c22e",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-04",
+    "title": "Slaap herstelt DNA",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p15-q29",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 15
+      },
+      {
+        "id": "auto-context-before-p16-q33",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 17,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q33",
+    "number": 33,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "geen van beide",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "alleen 1",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "alleen 2",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "zowel 1 als 2",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.2 Mutatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.2 Mutatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag analyseert het effect van inserties en deleties op het leesraam en de eiwitlengte.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-15.png",
+      "sha256": "84bff382edc5b603a60de2a013ab8885c90f38c3abac41c473155909d99cdade",
+      "contentType": "image/png",
+      "sizeBytes": 52788,
+      "alt": "Contextfragment 15 bij Slaap herstelt DNA"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-17.png",
+      "sha256": "e69c75ae6a0032d5295720bc243b7b4200e58484f4ad3af9f546c45565f15ded",
+      "contentType": "image/png",
+      "sizeBytes": 16825,
+      "alt": "Contextfragment 17 bij Slaap herstelt DNA"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-33-e7c6edefa452.png",
+      "sha256": "60f0be9765acfef926925af0fa787fc5366a6ce8dc5db5a4c0307e93a81b07ad",
+      "contentType": "image/png",
+      "sizeBytes": 24427,
+      "alt": "Examenopgave 33"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-mcq-33.jpg?v=f1b0a875f5bfb58a84f9dde6730ce6c09633116203f96f4d7d648a55ddcfa151",
+      "sha256": "f1b0a875f5bfb58a84f9dde6730ce6c09633116203f96f4d7d648a55ddcfa151",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2663,
+      "alt": "Officieel correctievoorschrift bij vraag 33"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q33",
+    "contextGroupId": "7bb76280054b93554797-context-04"
+  }
+}

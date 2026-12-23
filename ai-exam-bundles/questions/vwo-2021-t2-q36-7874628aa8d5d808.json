@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2021-t2-q36",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "c60d88e64eae0afe9cb9f780f8e65beae3675bb6b1fa6bcab86c928cf87fdb4a",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "d1d5775d212505481244-context-06",
+    "title": "Veroudering en verjonging",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p19-q36",
+        "title": "Veroudering en verjonging",
+        "order": 24,
+        "pageNumber": 19
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t2-q36",
+    "number": 36,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A5",
+          "official_codes": [
+            "A5"
+          ],
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag onderscheidt betrouwbaarheid en validiteit bij een cross-sectioneel onderzoek naar veroudering.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-24.png",
+      "sha256": "38f8a96851b972e02607ede1e396f5a645be05d87d83dd44ccf6570f475f391f",
+      "contentType": "image/png",
+      "sizeBytes": 35234,
+      "alt": "Contextfragment 24 bij Veroudering en verjonging"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-36-a5753844dd31.png",
+      "sha256": "cbfacbf12261112a1c74efee432c76524b1498f4309edaf3e6ce1840fa4e3e97",
+      "contentType": "image/png",
+      "sizeBytes": 96525,
+      "alt": "Examenopgave 36"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-mcq-36.jpg?v=9b70ab4b61f92362b96188115ec0ae91c2b946dacaf5c90a538b194d3f6ca219",
+      "sha256": "9b70ab4b61f92362b96188115ec0ae91c2b946dacaf5c90a538b194d3f6ca219",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2639,
+      "alt": "Officieel correctievoorschrift bij vraag 36"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t2-q36",
+    "contextGroupId": "d1d5775d212505481244-context-06"
+  }
+}

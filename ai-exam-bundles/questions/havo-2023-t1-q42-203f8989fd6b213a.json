@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2023-t1-q42",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "8294058779e761aba298f0345879d2fb7c34cabbd238894d41a94bcc5f86cbc3",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "02bc2c7b77e88f1a4a02-context-06",
+    "title": "Mens temde het paard al in de oertijd",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p20-q40",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 19,
+        "pageNumber": 20
+      },
+      {
+        "id": "auto-context-between-p20-41-42",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 20,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t1-q42",
+    "number": 42,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.4 Variatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.4 Variatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De kandidaat verklaart dat gericht fokken en inteelt bepaalde allelen bevoordelen en genetische variatie verkleinen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n−  Door het fokken selecteer je op bepaalde allelen, waardoor andere\nallelen verloren gaan.\n−  Er wordt slechts een klein aantal dieren gebruikt.\n−   Bij fokken wordt vaak gebruikgemaakt van inteelt, en dan krijg je\nsteeds meer homozygoten.\n−  Er wordt vaak met dezelfde hengst gefokt.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/contexts/selected-context-19.png",
+      "sha256": "a9a4835cb924094bbaf57bdd31df523bcad8710c68fb78b0c8554e40f1518d3d",
+      "contentType": "image/png",
+      "sizeBytes": 26107,
+      "alt": "Contextfragment 19 bij Mens temde het paard al in de oertijd"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/contexts/selected-context-20.png",
+      "sha256": "85d1ade00d1ee9b788419984d67879bd44b692a8f9a486871e100d723156f4c1",
+      "contentType": "image/png",
+      "sizeBytes": 31300,
+      "alt": "Contextfragment 20 bij Mens temde het paard al in de oertijd"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-42-2a429db90aaa.png",
+      "sha256": "1a48283f576c54f0940bb7344930371860becde9a1aee65d27ec29d7fd09470c",
+      "contentType": "image/png",
+      "sizeBytes": 15770,
+      "alt": "Examenopgave 42"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t1-open-42.jpg?v=c3ed227aa6b2eb46d32b0867173a6495f0d671d33eb779c44d1b0450d051b846",
+      "sha256": "c3ed227aa6b2eb46d32b0867173a6495f0d671d33eb779c44d1b0450d051b846",
+      "contentType": "image/jpeg",
+      "sizeBytes": 54003,
+      "alt": "Officieel correctievoorschrift bij vraag 42"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-1-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "7bb5183064388954e4a6378a40e1927099f361467d30878f8a444fae876e171e",
+      "sizeBytes": 6993862,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0001",
+          "sha256": "15619ad8b9598735a95f137f92ccdbefceb977b6889bc7f90355f0171dd09315",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0002",
+          "sha256": "6b557cce71516277a7d0543723fb527b97d6f10a2bac6d3bab0e9ef33b7860be",
+          "sizeBytes": 702406
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/HA-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t1-q42",
+    "contextGroupId": "02bc2c7b77e88f1a4a02-context-06"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2022-t3-q34",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "11e319c3ffdddad9ed4466c2d8071805354c4047601deb7900dd2d5063fd31bb",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "4c161da4556ff0632f6d-context-05",
+    "title": "Planten maken nieuw poliovaccin",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797694424498-60",
+        "title": "Planten maken nieuw poliovaccin",
+        "order": 20,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t3-q34",
+    "number": 34,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M3.1 Genexpressie",
+      "end": "M3 · Zelforganisatie van cellen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M3",
+          "official_codes": [
+            "C1"
+          ],
+          "endterm": "M3 · Zelforganisatie van cellen",
+          "concept_code": "M3.1 Genexpressie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling verklaart waarom poliovirus alleen bepaalde neuronen infecteert door de celtype-specifieke expressie van het gen voor de virusreceptor.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-20.png",
+      "sha256": "e20f636246467633a4d380a7fc30850e795eb1abf6dd2f21ed386f18a6c7d238",
+      "contentType": "image/png",
+      "sizeBytes": 144600,
+      "alt": "Contextfragment 20 bij Planten maken nieuw poliovaccin"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/opgaven_fragments/selected-question-34-02592de4d6f6.png",
+      "sha256": "a795af5c81b2c0189e8a1673d46c0bce1fb104d406a54ab46fc1a48ae39b2ffb",
+      "contentType": "image/png",
+      "sizeBytes": 45513,
+      "alt": "Examenopgave 34"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t3-mcq-34.jpg?v=23abf2929b469d0d5b22f13b896625b8610330de52c4a5702891f6ae618aec8b",
+      "sha256": "23abf2929b469d0d5b22f13b896625b8610330de52c4a5702891f6ae618aec8b",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2692,
+      "alt": "Officieel correctievoorschrift bij vraag 34"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t3-q34",
+    "contextGroupId": "4c161da4556ff0632f6d-context-05"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2026-t1-q04",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "5bea114794406e6dacc758ad2aadcb78e0be822f3dc6d9cf9001448a03a54677",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "b2fdee7aa9f3e3a51f34-context-01",
+    "title": "Vanya in actie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-1",
+        "title": "Automatisch contextvoorstel — zichtbare inhoud vóór de eerste vragen",
+        "order": 1,
+        "pageNumber": null
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t1-q04",
+    "number": 4,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart dat een groter slagvolume per hartslag de hoeveelheid bloed in de slagaders vergroot en daarmee de druk op de vaatwanden.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat er (per samentrekking) een grote(re)\nhoeveelheid bloed de slagaders/aorta/bloedvaten ingaat (waardoor de druk\nop de vaatwanden stijgt).",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-01.png",
+      "sha256": "a0d03b62e4b752f9bba3ec0afc0caf169bdafe770c8031ee15ce90655bcb70c1",
+      "contentType": "image/png",
+      "sizeBytes": 122554,
+      "alt": "Contextfragment 1 bij Vanya in actie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/opgaven_fragments/selected-question-04.png",
+      "sha256": "f4939680ad6709f344c782656510a3dc7ddfbf8cf766878f85da98a1ff291782",
+      "contentType": "image/png",
+      "sizeBytes": 16926,
+      "alt": "Examenopgave 4"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t1-open-4.jpg?v=a751f08540cb8c8b3b43625d7e82777d40b1fa00cf391e00b58c115e2c0840b4",
+      "sha256": "a751f08540cb8c8b3b43625d7e82777d40b1fa00cf391e00b58c115e2c0840b4",
+      "contentType": "image/jpeg",
+      "sizeBytes": 32403,
+      "alt": "Officieel correctievoorschrift bij vraag 4"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c-a1_0.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c-a1_0.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t1-q04",
+    "contextGroupId": "b2fdee7aa9f3e3a51f34-context-01"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2024-t2-q18",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b6a6067985d08956ebccd9eabd2f3eeaccf458a763c17ea0f498d39b7a35cf10",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "fbb8b2b8145b9e89f6a4-context-03",
+    "title": "Gifkikkers",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q14",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 8,
+        "pageNumber": 8
+      },
+      {
+        "id": "fragment-1796409346739-66",
+        "title": "Handmatig geselecteerde context",
+        "order": 9,
+        "pageNumber": 8
+      },
+      {
+        "id": "auto-context-before-p9-q17",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 10,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t2-q18",
+    "number": 18,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "een A vervangen door een U.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "een C vervangen door een A.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "een G vervangen door een C.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "een U vervangen door een G.",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.2 Mutatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.2 Mutatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag behandelt een mutatie in een gen en de gevolgen voor eiwitstructuur of celdeling.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-08.png",
+      "sha256": "7a516029baaed1c1eb2d3303e57c2d92345f2d8f905025ff6352966c189ae091",
+      "contentType": "image/png",
+      "sizeBytes": 97733,
+      "alt": "Contextfragment 8 bij Gifkikkers"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-09.png",
+      "sha256": "2ddb0a4fafcf25bd696be52a5014b338057edc8f3530d221d5d9ef1008d3dd07",
+      "contentType": "image/png",
+      "sizeBytes": 29819,
+      "alt": "Contextfragment 9 bij Gifkikkers"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-10.png",
+      "sha256": "3036ff91f424d04c7e86707b2b1c47057111c36bb96c44cda0eaec1bfd7f313c",
+      "contentType": "image/png",
+      "sizeBytes": 21668,
+      "alt": "Contextfragment 10 bij Gifkikkers"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/opgaven_fragments/selected-question-18-bbdbc745fa3e.png",
+      "sha256": "7ed7dc4ea7569b1b834412192783f7fb004cfa767e88c92753727fd300b803d9",
+      "contentType": "image/png",
+      "sizeBytes": 108076,
+      "alt": "Examenopgave 18"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t2-mcq-18.jpg?v=a15be4a3f0c4a4bdb9ecdc00b7c13e7ca11625c0015f4b305cdba5085e556193",
+      "sha256": "a15be4a3f0c4a4bdb9ecdc00b7c13e7ca11625c0015f4b305cdba5085e556193",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2531,
+      "alt": "Officieel correctievoorschrift bij vraag 18"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t2-q18",
+    "contextGroupId": "fbb8b2b8145b9e89f6a4-context-03"
+  }
+}

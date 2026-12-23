@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2026-t1-q04",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ebbf394b6c7a1db1ca4ee4a4ef0cf2c4023c831658dd647ba56e5902f43c346a",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "564b6b3a936efeb7cc0b-context-01",
+    "title": "Bloedplaatjes belaagd",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-1",
+        "title": "Automatisch contextvoorstel — zichtbare inhoud vóór de eerste vragen",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t1-q04",
+    "number": 4,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag herkent welke stollingsfactoren bij een tekort aan bloedplaatjes lager zijn; dit gaat om de samenhang tussen bloedplaatjes en bloedstolling.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "2 en 4\nindien alleen de twee juiste nummers                                   2\nindien alleen de twee juiste nummers met daarbij een onjuist nummer\nextra                                                               1\nindien alleen één juist nummer                                         1\nin alle andere gevallen                                                0",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-01.png",
+      "sha256": "a4e345bf69a589cd98383f3cfea64fd6c839f7da01873131af31b7f574baf5dd",
+      "contentType": "image/png",
+      "sizeBytes": 60827,
+      "alt": "Contextfragment 1 bij Bloedplaatjes belaagd"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/opgaven_fragments/selected-question-04.png",
+      "sha256": "f91505fa72fdfc0e9bdaf6a5e646d5a355bd09adb9ae363f76f6d7e507e0b03d",
+      "contentType": "image/png",
+      "sizeBytes": 38359,
+      "alt": "Examenopgave 4"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t1-open-4.jpg?v=cf612e70896517eee562c9639c388c66a8b671fd61c29bb9b69fe27da0b3e15d",
+      "sha256": "cf612e70896517eee562c9639c388c66a8b671fd61c29bb9b69fe27da0b3e15d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 34991,
+      "alt": "Officieel correctievoorschrift bij vraag 4"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t1-q04",
+    "contextGroupId": "564b6b3a936efeb7cc0b-context-01"
+  }
+}

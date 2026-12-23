@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2026-t2-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "710acba406820dad34e5baefc6ac0d23cecc83af6f7e294a43c2b8fbe1d9d796",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "dec33635fcfd2ac1562f-context-05",
+    "title": "Flamingo's op Bonaire",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-32-33",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 19,
+        "pageNumber": 17
+      },
+      {
+        "id": "auto-vraag-35-35",
+        "title": "Automatisch voorstel — begrensd door witregel/kader",
+        "order": 20,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-between-37-38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 21,
+        "pageNumber": 19
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t2-q39",
+    "number": 39,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P2.1 Dynamiek en evenwicht",
+      "end": "P2 · Zelforganisatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P2",
+          "official_codes": [
+            "C3"
+          ],
+          "endterm": "P2 · Zelforganisatie van ecosystemen",
+          "concept_code": "P2.1 Dynamiek en evenwicht",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling verklaart afvlakking van populatiegroei door beperkende factoren en het bereiken van de draagkracht.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  De groei neemt uiteindelijk af door voedselgebrek.\n  De groei zal dan worden geremd door predatoren.\n  Door ruimtegebrek zal de populatie niet verder kunnen toenemen.\n   Als de draagkracht van het gebied wordt bereikt, neemt de populatie\nniet verder toe.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-19.png",
+      "sha256": "4cfde939d6689a9719a9b52c140d26d2bd62654fc7a9d11116421a3b4370efa5",
+      "contentType": "image/png",
+      "sizeBytes": 186060,
+      "alt": "Contextfragment 19 bij Flamingo's op Bonaire"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-20.png",
+      "sha256": "37bf917eaa41de55a188178cb027366dd3442fbef6841b0c4f147633cb76a399",
+      "contentType": "image/png",
+      "sizeBytes": 76868,
+      "alt": "Contextfragment 20 bij Flamingo's op Bonaire"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-21.png",
+      "sha256": "c25ff3773bf697645686d81f58716ec9da44b006a336a7fe8ecc325e911a3ca0",
+      "contentType": "image/png",
+      "sizeBytes": 49654,
+      "alt": "Contextfragment 21 bij Flamingo's op Bonaire"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-39.png",
+      "sha256": "fe383ce757ca38b3c68a2ccbccf0cd8660d55fd2ece19768182ed527e4db938b",
+      "contentType": "image/png",
+      "sizeBytes": 6526,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t2-open-39.jpg?v=72b1892439607ec1a8cd57bab4070a4d49339a5ea6c5b83f6eb300d3dcb8ac80",
+      "sha256": "72b1892439607ec1a8cd57bab4070a4d49339a5ea6c5b83f6eb300d3dcb8ac80",
+      "contentType": "image/jpeg",
+      "sizeBytes": 50519,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "f4112d5410d994468cb4eda1019805c5b58b2cd6daab48d67410c8fdf239e2f0",
+      "sizeBytes": 6402636,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0001",
+          "sha256": "ba27335401c4acba6af94498fbb074d7a486cfadfdc3d84eb82bfef3323a4b56",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0002",
+          "sha256": "71c3fe33dc4d87e85234a295c456449bc4df2737a7afdb6c65d0ca3a3a62a7bf",
+          "sizeBytes": 111180
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "vw-1018-a-26-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t2-q39",
+    "contextGroupId": "dec33635fcfd2ac1562f-context-05"
+  }
+}

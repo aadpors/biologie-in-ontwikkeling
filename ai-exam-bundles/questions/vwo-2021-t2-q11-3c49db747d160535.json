@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "vwo-2021-t2-q11",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "052c03f46a3c06f5a78b17cca8003129dbb2e58627b3b5f2608a4b1e218561a7",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "d1d5775d212505481244-context-02",
+    "title": "Trekganzen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q8",
+        "title": "Trekganzen",
+        "order": 7,
+        "pageNumber": 6
+      },
+      {
+        "id": "fragment-1797675571144-63",
+        "title": "Trekganzen",
+        "order": 8,
+        "pageNumber": 7
+      },
+      {
+        "id": "fragment-1797675539289-62",
+        "title": "Trekganzen",
+        "order": 9,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t2-q11",
+    "number": 11,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A5",
+          "official_codes": [
+            "A5"
+          ],
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag vraagt om een experimenteel ontwerp waarmee de hypothese over water-vlooien en eutrofiëring kan worden getoetst.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "voorbeeld van een juist antwoord:\nVerdeel aquaria met water uit de meertjes op Spitsbergen in twee groepen.\nDe ene groep krijgt water zonder Daphnia en de andere groep water met\nDaphnia. Houd de overige omstandigheden gelijk aan die op Spitsbergen.\nVergelijk na enkele weken de algengroei. Als er minder algengroei is in de\naquaria met Daphnia, is de hypothese juist.\n•   voor het gebruik van twee (groepen) watermonsters: één met en één\nzonder Daphnia, (beide) onder omstandigheden zoals op Spitsbergen     1\n•   voor een resultaat: minder algengroei in aanwezigheid van Daphnia /\nalgenbloei in afwezigheid van Daphnia                               1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-07.png",
+      "sha256": "095614c820674af41b7a62af45686a0e4695ffe858512e5f0871e9a54718a08f",
+      "contentType": "image/png",
+      "sizeBytes": 184586,
+      "alt": "Contextfragment 7 bij Trekganzen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-08.png",
+      "sha256": "78a9238652888a3aa84e1e42e0b5181b81c177b7c5d1907126aabb03b867f017",
+      "contentType": "image/png",
+      "sizeBytes": 22330,
+      "alt": "Contextfragment 8 bij Trekganzen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-09.png",
+      "sha256": "406eec25fca211df2b28ef6d96d46812689656d9800c8159e2c9e4aecd1a4b07",
+      "contentType": "image/png",
+      "sizeBytes": 13522,
+      "alt": "Contextfragment 9 bij Trekganzen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-11-1272bd885520.png",
+      "sha256": "b3d5c8c854d88938bf97e42bfdebab8331542da49c7cca3098175cf3751a543e",
+      "contentType": "image/png",
+      "sizeBytes": 26796,
+      "alt": "Examenopgave 11"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-open-11.jpg?v=236bf8406b638fd62fd048c2b4169db13bbb18d0e1b37d5f10e14fab5d4aa1e9",
+      "sha256": "236bf8406b638fd62fd048c2b4169db13bbb18d0e1b37d5f10e14fab5d4aa1e9",
+      "contentType": "image/jpeg",
+      "sizeBytes": 105340,
+      "alt": "Officieel correctievoorschrift bij vraag 11"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t2-q11",
+    "contextGroupId": "d1d5775d212505481244-context-02"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2022-t2-q42",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ff15a40445175ff2c48e25d70ce6f0fcbba4c42fb971013f871f3c0f5350b18b",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-09",
+    "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p21-q40",
+        "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+        "order": 24,
+        "pageNumber": 21
+      },
+      {
+        "id": "auto-context-before-p22-q42",
+        "title": "Op zoek naar de grootste bloedzuiger van Nederland",
+        "order": 25,
+        "pageNumber": 22
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q42",
+    "number": 42,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.3 Selectie",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.3 Selectie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling verklaart hoe een verdovende stof de fitness van bloedzuigers kan vergroten en zo door selectie is ontstaan. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (door de verdoving) de bloedzuiger niet wordt opgemerkt / de\nbloedzuiger langer/meer bloed kan zuigen                            1\n•   (waardoor) de overlevingskans/voortplantingskans/fitness groter is\n(dan bij de soortgenoten die deze eigenschap niet/minder hebben)       1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-24.png",
+      "sha256": "9449c3c8984d98b0e75e90d20019e20da8d6e1da8b9c40e260209c104dbde489",
+      "contentType": "image/png",
+      "sizeBytes": 145127,
+      "alt": "Contextfragment 24 bij Op zoek naar de grootste bloedzuiger van Nederland"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-25.png",
+      "sha256": "754495417f248cb84592d73beb153de904757f84dfd7a3b5f4074029b18f4b0a",
+      "contentType": "image/png",
+      "sizeBytes": 40327,
+      "alt": "Contextfragment 25 bij Op zoek naar de grootste bloedzuiger van Nederland"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-42-4772c9ae05c7.png",
+      "sha256": "b528e49e8d34fcc533cf24f98df024d3b97be0086019fe350691a25d4db1510c",
+      "contentType": "image/png",
+      "sizeBytes": 16725,
+      "alt": "Examenopgave 42"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-open-42.jpg?v=521bfdd042b1c7876011096da27be77e346215b18d9e56401ecd880fe824e3f7",
+      "sha256": "521bfdd042b1c7876011096da27be77e346215b18d9e56401ecd880fe824e3f7",
+      "contentType": "image/jpeg",
+      "sizeBytes": 49428,
+      "alt": "Officieel correctievoorschrift bij vraag 42"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q42",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-09"
+  }
+}
