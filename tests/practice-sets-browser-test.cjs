@@ -126,8 +126,11 @@ async function installMock(page) {
     assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_question_id), "havo-2023-t1-q23");
     assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_earned_points), 2, "De eerste poging moet de bestaande puntberekening gebruiken");
     assert.equal(await student.evaluate(() => window.__practiceSetProgress[0].p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3");
+    const progressWritesBeforeLeave = await student.evaluate(() => (window.__practiceSetProgress || []).length);
     await student.locator("#leavePracticeSet").click();
     await student.waitForURL(/examenoefenen\.html$/);
+    const progressWritesAfterLeave = await student.evaluate(() => (window.__practiceSetProgress || []).length);
+    assert.ok(progressWritesAfterLeave > progressWritesBeforeLeave, "Verlaten moet de laatste setvoortgang nog synchroniseren voordat de leerling teruggaat");
     await student.locator("#examFilters").waitFor({ state: "visible" });
     await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html", { waitUntil: "networkidle" });
     assert.equal(await student.locator("#code-entry").isVisible(), true, "Zonder code moet de invoerpagina zichtbaar blijven");
