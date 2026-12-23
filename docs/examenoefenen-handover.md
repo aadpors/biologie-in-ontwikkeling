@@ -559,3 +559,33 @@ De vijf records zijn bijgewerkt in \`scripts/exam-programme-rubricering.json\`, 
 
 **Statusgrens:** de centrale publicatie-rubricering is voor deze vijf vragen inhoudelijk herbeoordeeld en gemarkeerd als \`reviewed_against_ce_2028_specifications\`. Dit zet de afzonderlijke stap \`steps.rubricering\` in de Examenverwerker-leerdataset niet automatisch op \`complete\`. Ook worden de AI-bronbundels hierdoor niet goedgekeurd: menselijke bronreview blijft een afzonderlijke stap. De publicatieworkflow moet na deze wijziging de oefendataset en AI-bronbundels opnieuw bouwen en valideren.
 
+
+## Aanvulling 23 december 2026 — detailherbeoordeling havo 2021 tijdvak 1, contextgroep 3
+
+De derde aaneengesloten havo-contextgroep **“Galstenen”** (HA-1018-a-21-1, vragen 13–18) is opnieuw beoordeeld aan de hand van de contextfragmenten op pagina 8–9, de zes vraagbeelden en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Niveau / werkwoord |
+|---|---|---|---|
+| 13 | A8 Natuurwetenschappelijk instrumentarium | A8.1 | vaardigheid / n.v.t. |
+| 14 | O1.6 Transport | O1.6 specificatie 3 | benoemen / beschrijven |
+| 15 | O1.4 Vertering | O1.4 specificaties 1 en 3 | benoemen / beschrijven |
+| 16 | O1.6 Transport | O1.6 specificatie 1 | benoemen / beschrijven |
+| 17 | O1.5 Uitscheiding | O1.5 specificatie 3 | benoemen / benoemen |
+| 18 | O1.4 Vertering | O1.4 specificatie 3 | benoemen / beschrijven |
+
+Vraag 13 vraagt uitsluitend om de letter van de lever op een CT-scan. Daarom is A8.1 (informatie uit een visuele bron halen) gekoppeld; er is geen aanvullende inhoudelijke lever-eindterm geforceerd die de vraag niet daadwerkelijk toetst.
+
+Vraag 14 toetst de functie van bloedplasma/bloedtransport bij hergebruik van ijzer dat vrijkomt uit hemoglobine. De primaire koppeling is O1.6.3. A8.1 is aanvullend vastgelegd omdat de kandidaat het betrokken orgaan ook uit de gelabelde anatomische afbeelding moet selecteren.
+
+Vraag 15 vraagt welke stof zich ophoopt in buis X wanneer de afvoer naar de twaalfvingerige darm geblokkeerd raakt. Het correctievoorschrift geeft trypsinogeen. De koppeling O1.4.1 en O1.4.3 dekt de functie van de verteringsorganen/afvoergang en de rol van verteringsenzymen.
+
+Vraag 16 toetst de kortste route van bilirubine vanaf de leverader naar de huid. Het correctievoorschrift geeft **5–9–8–3–7–1**: leverader, onderste holle ader, longslagader, longhaarvaten, longader en aorta. Dit valt onder O1.6.1.
+
+Vraag 17 toetst de rol van de nieren bij uitscheiding: bilirubine komt door ultrafiltratie vanuit het bloed in de voorurine. Het officiële antwoord is C en de koppeling is O1.5.3.
+
+Vraag 18 toetst dat te weinig gal leidt tot minder emulgering van vet, waardoor lipase vet minder goed kan afbreken. De twee beoordelingsstappen sluiten aan bij O1.4.3.
+
+De zes records zijn bijgewerkt in \`scripts/exam-programme-rubricering.json\`, inclusief exacte specificatiereferenties, niveau/werkwoord, onderbouwing en bewijs uit vraag, context en correctievoorschrift.
+
+**Statusgrens:** de centrale publicatie-rubricering is voor deze zes vragen inhoudelijk herbeoordeeld en gemarkeerd als \`reviewed_against_ce_2028_specifications\`. Dit maakt de afzonderlijke Examenverwerker-stap \`steps.rubricering\` niet automatisch compleet. De zes AI-bronbundels blijven eveneens afhankelijk van een aparte menselijke bronreview.
+
