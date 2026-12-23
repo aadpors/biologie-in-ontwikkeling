@@ -53,7 +53,7 @@ body.report-page{font-family:'DM Sans',Arial,sans-serif}
 </div></header>
 <section class="bs-page-hero"><div class="bs-page-hero-inner"><div class="bs-kicker">Docentomgeving · Oefensetrapportage</div><h1>Voortgang en prestaties</h1><p>Bekijk de deelname, eerste beoordeelde pogingen en het geregistreerde AI-gebruik bij een gedeelde oefenset.</p></div></section>
 <main class="report-main">
- <section id="report-login" class="report-panel report-login" hidden><h2>Docentlogin</h2><p class="report-muted">Log in met het bestaande BioScope-docentenaccount. Er is geen openbare registratie.</p><form id="report-login-form"><label for="report-email">E-mailadres</label><input id="report-email" type="email" autocomplete="email" required><button type="submit">Verstuur aanmeldlink</button></form><p id="report-login-status" class="report-status" role="status" aria-live="polite"></p></section>
+ <section id="report-login" class="report-panel report-login" hidden><h2>Docentomgeving</h2><p class="report-muted">Voor deze rapportage is de centrale BioScope-docentaanmelding nodig.</p><a id="report-login-link" href="./docentomgeving.html?next=oefenset-rapportage.html">Open centrale docentaanmelding</a></section>
  <section id="report-denied" class="report-panel" hidden><h2>Geen toegang</h2><p class="report-muted">Deze rapportage is alleen beschikbaar voor de docent die de oefenset heeft aangemaakt.</p></section>
  <section id="report-content" hidden>
   <section class="report-panel">
@@ -172,23 +172,29 @@ async function loadReport(user){
  if(result.error||!result.data){showError("Je hebt geen toegang tot deze rapportage of de gedeelde oefenset bestaat niet meer.");return;}
  renderReport(result.data);
 }
+function teacherPortalTarget(){
+ const requested="oefenset-rapportage.html?id="+encodeURIComponent(setId);
+ return "./docentomgeving.html?next="+encodeURIComponent(requested);
+}
 async function init(){
  if(!uuidPattern.test(setId)){showError("De rapportagelink bevat geen geldige oefenset-ID.");return;}
  const session=await supabase.auth.getSession();
  if(session.error){showError("De docentaanmelding kon niet worden gecontroleerd.");return;}
  if(!session.data.session){
-  $("report-login").hidden=false;
-  $("report-login-form").addEventListener("submit",async event=>{
-   event.preventDefault();const button=$("report-login-form").querySelector("button");button.disabled=true;
-   const result=await supabase.auth.signInWithOtp({email:$("report-email").value.trim(),options:{emailRedirectTo:location.href,shouldCreateUser:false}});
-   $("report-login-status").textContent=result.error?result.error.message:"Aanmeldlink verstuurd. Open de link in deze browser om de rapportage te bekijken.";
-   button.disabled=false;
-  });
+  location.replace(teacherPortalTarget());
   return;
  }
  const current=await supabase.auth.getUser();
- if(current.error||!current.data.user){$("report-login").hidden=false;return;}
- await loadReport(current.data.user);
+ if(current.error||!current.data.user){
+  location.replace(teacherPortalTarget());
+  return;
+ }
+ const user=current.data.user;
+ if(!["admin","teacher"].includes(user.app_metadata?.role)){
+  location.replace(teacherPortalTarget());
+  return;
+ }
+ await loadReport(user);
 }
 init().catch(error=>showError(error.message||String(error)));
 </script>
