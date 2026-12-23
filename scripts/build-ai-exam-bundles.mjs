@@ -110,6 +110,12 @@ export function applyEditorialOverride(question, override = {}) {
   if (Array.isArray(override.referenceResources)) {
     result.referenceResources = override.referenceResources.map(resource => structuredClone(resource));
   }
+  if (Array.isArray(override.preparedHints)) {
+    result.preparedHints = override.preparedHints.map(hint => structuredClone(hint));
+  }
+  if (Array.isArray(override.editorialNotes)) {
+    result.editorialNotes = override.editorialNotes.map(note => String(note));
+  }
   return result;
 }
 
@@ -136,6 +142,17 @@ function sourceDocumentDescriptor(document) {
 export function createQuestionBundle(dataset, question, context, exam, sourceRoot, repositoryRoot, reviewRecord = null, editorialOverride = {}) {
   if (!question || !context || !exam) throw new Error("Een AI-bronbundel mist een vraag, contextgroep of examen.");
   question = applyEditorialOverride(question, editorialOverride);
+  const preparedHints = Array.isArray(question.preparedHints) ? question.preparedHints : [];
+  const editorialNotes = Array.isArray(question.editorialNotes) ? question.editorialNotes : [];
+  if (preparedHints.some((hint, index) =>
+    !isPlainObject(hint) || hint.stage !== index + 1 ||
+    typeof hint.text !== "string" || !hint.text.trim()
+  )) {
+    throw new Error("Voorbereide vraaghints moeten opeenvolgende stages met niet-lege tekst bevatten: " + question.id);
+  }
+  if (editorialNotes.some(note => typeof note !== "string" || !note.trim())) {
+    throw new Error("Redactionele aandachtspunten moeten niet-lege tekst bevatten: " + question.id);
+  }
   const officialAnswerText = normalizeCvText(question.answerText);
   const relevantFragments = (context.fragments || [])
     .filter(fragment => (fragment.questionNumbers || []).map(Number).includes(Number(question.number)))
@@ -239,6 +256,8 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       classification: question.classification || null,
       answerText: officialAnswerText,
       referenceResources: question.referenceResources || [],
+      preparedHints,
+      editorialNotes,
       correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
       closedAnswerForm: question.closedAnswerForm || null,
       closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
@@ -308,6 +327,8 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       classification: question.classification || null
     },
     referenceResources: question.referenceResources || [],
+    preparedHints: structuredClone(preparedHints),
+    editorialNotes: [...editorialNotes],
     officialAssessment: {
       answerText: officialAnswerText,
       maxPoints: question.maxPoints,
