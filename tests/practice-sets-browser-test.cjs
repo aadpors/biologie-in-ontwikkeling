@@ -121,8 +121,7 @@ async function installMock(page) {
     assert.equal(await student.evaluate(() => window.__practiceSetStarted?.p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", "Startregistratie moet de correcte oefenset gebruiken");
     await student.locator('[data-question-id="havo-2023-t1-q23"] [data-choice-radio][value="C"]').check();
     await student.locator('[data-question-id="havo-2023-t1-q23"] [data-check-answer]').click();
-    await student.waitForTimeout(300);
-    assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts?.length || 0), 1, "Eerste poging moet via setregistratie worden opgeslagen; diagnostiek: "+JSON.stringify(await student.evaluate(() => ({attempt:window.__practiceSetAttemptDiagnostic,queue:window.__practiceSetAttemptQueueDiagnostic,progress:window.__practiceSetProgress?.length||0}))));
+    await student.waitForFunction(() => window.__practiceSetFirstAttempts?.length === 1);
     await student.waitForFunction(() => window.__practiceSetProgress?.length >= 1);
     assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_question_id), "havo-2023-t1-q23");
     assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_earned_points), 2, "De eerste poging moet de bestaande puntberekening gebruiken");
