@@ -45,7 +45,7 @@ const fs = require("node:fs");
       "  return { auth: {",
       "    getSession: async () => ({ data: { session: currentSession() }, error: null }),",
       "    getUser: async () => ({ data: { user: currentSession()?.user || null }, error: null }),",
-      "    signInWithOtp: async args => { window.__lastOtpRequest = { email: args.email, options: args.options }; return { data: {}, error: null }; },",
+      "    signInWithOtp: async args => { window.__lastOtpRequest = { email: args.email, options: args.options }; return { data: {}, error: window.__otpError || null }; },",
       "    signOut: async () => { localStorage.removeItem('mockTeacherSession'); return { error: null }; }",
       "  } };",
       "}"
@@ -74,6 +74,17 @@ const fs = require("node:fs");
     await portalPage.waitForFunction(() => window.__lastOtpRequest?.options?.shouldCreateUser === false);
     assert.equal((await portalPage.evaluate(() => window.__lastOtpRequest)).options.shouldCreateUser, false,
       "Inloggen mag geen nieuw account aanmaken");
+
+    // Auth error responses must not reveal whether the requested email has an account.
+    await portalPage.evaluate(() => { window.__otpError = { message: "User not found" }; });
+    await portalPage.locator("#send-link").click();
+    await portalPage.waitForFunction(() =>
+      document.querySelector("#login-status")?.textContent.includes("De aanvraag is niet gelukt.")
+    );
+    const genericLoginError = await portalPage.locator("#login-status").innerText();
+    assert.doesNotMatch(genericLoginError, /bestaat nog geen account|account aanmaken/i,
+      "Een loginfout mag niet verraden of het e-mailadres geregistreerd is");
+    await portalPage.evaluate(() => { window.__otpError = null; });
 
     await portalPage.evaluate(() => localStorage.setItem("mockTeacherSession", JSON.stringify({
       access_token: "mock-access-token",
