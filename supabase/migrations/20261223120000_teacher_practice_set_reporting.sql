@@ -16,6 +16,25 @@ create table if not exists public.teacher_practice_set_participants (
 create index if not exists teacher_practice_set_participants_set_started_idx
   on public.teacher_practice_set_participants(practice_set_id, started_at);
 
+create table if not exists public.teacher_practice_set_progress (
+  practice_set_id uuid not null,
+  participant_id uuid not null,
+  question_id text not null,
+  answer jsonb not null default '{}'::jsonb
+    check (pg_catalog.jsonb_typeof(answer) = 'object'
+      and pg_catalog.octet_length(answer::text) <= 16384),
+  self_score smallint check (self_score is null or self_score between 0 and 100),
+  answer_model_revealed boolean not null default false,
+  updated_at timestamptz not null default pg_catalog.now(),
+  primary key (participant_id, question_id),
+  foreign key (practice_set_id, participant_id)
+    references public.teacher_practice_set_participants(practice_set_id, id) on delete cascade,
+  foreign key (practice_set_id, question_id)
+    references public.teacher_practice_set_items(practice_set_id, question_id) on delete cascade
+);
+create index if not exists teacher_practice_set_progress_set_participant_idx
+  on public.teacher_practice_set_progress(practice_set_id, participant_id);
+
 create table if not exists public.teacher_practice_set_first_attempts (
   practice_set_id uuid not null,
   participant_id uuid not null,
@@ -51,12 +70,15 @@ create index if not exists teacher_practice_set_ai_usage_set_participant_idx
   on public.teacher_practice_set_ai_usage(practice_set_id, participant_id);
 
 alter table public.teacher_practice_set_participants enable row level security;
+alter table public.teacher_practice_set_progress enable row level security;
 alter table public.teacher_practice_set_first_attempts enable row level security;
 alter table public.teacher_practice_set_ai_usage enable row level security;
 revoke all on public.teacher_practice_set_participants,
+  public.teacher_practice_set_progress,
   public.teacher_practice_set_first_attempts,
   public.teacher_practice_set_ai_usage from public, anon, authenticated;
 grant all on public.teacher_practice_set_participants,
+  public.teacher_practice_set_progress,
   public.teacher_practice_set_first_attempts,
   public.teacher_practice_set_ai_usage to service_role;
 grant usage on schema bioscope_private to authenticated;
@@ -82,6 +104,18 @@ begin
     'title', s.title,
     'instructions', s.instructions,
     'settings', s.settings,
+    'progress', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'question_id', p.question_id,
+        'answer', p.answer,
+        'self_score', p.self_score,
+        'answer_model_revealed', p.answer_model_revealed
+      ) order by i.position)
+      from public.teacher_practice_set_progress p
+      join public.teacher_practice_set_items i
+        on i.practice_set_id = p.practice_set_id and i.question_id = p.question_id
+      where p.participant_id = v_participant_id
+    ), '[]'::jsonb),
     'items', coalesce((
       select jsonb_agg(
         jsonb_build_object('question_id', i.question_id, 'position', i.position)
@@ -174,6 +208,69 @@ begin
   where s.id = v_set_id and s.status = 'published';
 
   return v_result;
+end;
+$function$;
+
+create or replace function bioscope_private.record_teacher_practice_set_progress(
+  p_practice_set_id uuid,
+  p_question_id text,
+  p_answer jsonb,
+  p_self_score smallint,
+  p_answer_model_revealed boolean
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_user_id uuid := auth.uid();
+  v_participant_id uuid;
+begin
+  if v_user_id is null
+     or coalesce(((auth.jwt())->>'is_anonymous')::boolean, true)
+     or coalesce((auth.jwt())->'app_metadata'->>'role', '') in ('admin', 'teacher') then
+    raise exception 'Een actief BioScope-leerlingprofiel is vereist';
+  end if;
+  if pg_catalog.jsonb_typeof(p_answer) is distinct from 'object'
+     or pg_catalog.octet_length(p_answer::text) > 16384
+     or (p_self_score is not null and p_self_score not between 0 and 100) then
+    raise exception 'Ongeldige voortgang';
+  end if;
+
+  select p.id into v_participant_id
+  from public.teacher_practice_set_participants p
+  where p.practice_set_id = p_practice_set_id
+    and p.user_id = v_user_id;
+
+  if v_participant_id is null
+     or not exists (
+       select 1 from public.teacher_practice_set_items i
+       where i.practice_set_id = p_practice_set_id
+         and i.question_id = p_question_id
+     ) then
+    raise exception 'Oefenset of vraag niet beschikbaar voor deze leerling';
+  end if;
+
+  insert into public.teacher_practice_set_progress(
+    practice_set_id, participant_id, question_id, answer, self_score, answer_model_revealed
+  )
+  values(
+    p_practice_set_id, v_participant_id, p_question_id, p_answer,
+    p_self_score, coalesce(p_answer_model_revealed, false)
+  )
+  on conflict (participant_id, question_id)
+  do update set
+    answer = excluded.answer,
+    self_score = excluded.self_score,
+    answer_model_revealed = excluded.answer_model_revealed,
+    updated_at = pg_catalog.now();
+
+  update public.teacher_practice_set_participants
+  set last_activity_at = pg_catalog.now()
+  where id = v_participant_id;
+
+  return true;
 end;
 $function$;
 
@@ -351,6 +448,25 @@ begin
         'started_at', p.started_at,
         'last_activity_at', p.last_activity_at,
         'completed_at', p.completed_at,
+        'answered_count', (
+          select count(*) from public.teacher_practice_set_progress g
+          where g.participant_id = p.id and (
+            nullif(pg_catalog.btrim(g.answer->>'choice'), '') is not null
+            or (
+              pg_catalog.jsonb_typeof(g.answer->'response') = 'string'
+              and nullif(pg_catalog.btrim(g.answer->>'response'), '') is not null
+            )
+            or (
+              pg_catalog.jsonb_typeof(g.answer->'response') = 'array'
+              and pg_catalog.jsonb_array_length(g.answer->'response') > 0
+              and not exists (
+                select 1
+                from pg_catalog.jsonb_array_elements_text(g.answer->'response') response_item(value)
+                where coalesce(pg_catalog.btrim(response_item.value), '') = ''
+              )
+            )
+          )
+        ),
         'attempted_count', (
           select count(*) from public.teacher_practice_set_first_attempts a
           where a.participant_id = p.id
@@ -419,10 +535,12 @@ end;
 $function$;
 
 revoke all on function bioscope_private.start_teacher_practice_set(text) from public, anon, authenticated;
+revoke all on function bioscope_private.record_teacher_practice_set_progress(uuid, text, jsonb, smallint, boolean) from public, anon, authenticated;
 revoke all on function bioscope_private.record_teacher_practice_set_attempt(uuid, text, jsonb, numeric, numeric) from public, anon, authenticated;
 revoke all on function bioscope_private.record_teacher_practice_set_ai_use(uuid, text) from public, anon, authenticated;
 revoke all on function bioscope_private.get_teacher_practice_set_report(uuid) from public, anon, authenticated;
 grant execute on function bioscope_private.start_teacher_practice_set(text) to authenticated;
+grant execute on function bioscope_private.record_teacher_practice_set_progress(uuid, text, jsonb, smallint, boolean) to authenticated;
 grant execute on function bioscope_private.record_teacher_practice_set_attempt(uuid, text, jsonb, numeric, numeric) to authenticated;
 grant execute on function bioscope_private.record_teacher_practice_set_ai_use(uuid, text) to authenticated;
 grant execute on function bioscope_private.get_teacher_practice_set_report(uuid) to authenticated;
@@ -434,6 +552,19 @@ security invoker
 set search_path = ''
 as $function$
   select bioscope_private.start_teacher_practice_set($1);
+$function$;
+create or replace function public.record_teacher_practice_set_progress(
+  p_practice_set_id uuid, p_question_id text, p_answer jsonb,
+  p_self_score smallint, p_answer_model_revealed boolean
+)
+returns boolean
+language sql
+security invoker
+set search_path = ''
+as $function$
+  select bioscope_private.record_teacher_practice_set_progress(
+    $1, $2, $3, $4, $5
+  );
 $function$;
 create or replace function public.record_teacher_practice_set_attempt(
   p_practice_set_id uuid, p_question_id text, p_answer jsonb,
@@ -469,10 +600,12 @@ as $function$
 $function$;
 
 revoke all on function public.start_teacher_practice_set(text) from public, anon;
+revoke all on function public.record_teacher_practice_set_progress(uuid, text, jsonb, smallint, boolean) from public, anon;
 revoke all on function public.record_teacher_practice_set_attempt(uuid, text, jsonb, numeric, numeric) from public, anon;
 revoke all on function public.record_teacher_practice_set_ai_use(uuid, text) from public, anon;
 revoke all on function public.get_teacher_practice_set_report(uuid) from public, anon;
 grant execute on function public.start_teacher_practice_set(text) to authenticated;
+grant execute on function public.record_teacher_practice_set_progress(uuid, text, jsonb, smallint, boolean) to authenticated;
 grant execute on function public.record_teacher_practice_set_attempt(uuid, text, jsonb, numeric, numeric) to authenticated;
 grant execute on function public.record_teacher_practice_set_ai_use(uuid, text) to authenticated;
 grant execute on function public.get_teacher_practice_set_report(uuid) to authenticated;
