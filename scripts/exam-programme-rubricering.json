@@ -4125,7 +4125,21 @@
         "mastery_level": "benoemen",
         "mastery_verb": "beschrijven",
         "evidence": "Het officiële correctievoorschrift accepteert onder meer verminderde opname van bouwstoffen door beschadigd darmweefsel en het verbruik van voedingsstoffen voor herstel van darmepitheel. Het noemt ook een grotere kans op infectie waardoor meer energie nodig is voor afweer. De primaire koppeling is de verminderde darmopname; de aanvullende koppeling betreft herstel van het darmepitheel.",
-        "additional_matches": []
+        "additional_matches": [
+          {
+            "endterm_code": "M2",
+            "concept_code": "M2.3 Assimilatie en dissimilatie",
+            "specification_ref": "M2.3, specificatie 5",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "aanvullende rechtstreekse uitlegroute: voedingsstoffen zijn nodig voor herstel en opbouw van darmepitheel",
+            "rationale": "M2.3, specificatie 5 wordt rechtstreeks getoetst als de kandidaat verklaart dat herstel van beschadigd darmepitheel voedingsstoffen vraagt. Assimilatieprocessen in dieren leveren onder meer bouwstoffen en enzymen voor de opbouw en het herstel van weefsel.",
+            "evidence": "Het officiële correctievoorschrift accepteert expliciet dat voor herstel van beschadigd darmepitheel voedingsstoffen nodig zijn.",
+            "official_codes": [
+              "B2"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
