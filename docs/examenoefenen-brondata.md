@@ -256,3 +256,15 @@ Detailrubricering:
 
 Alle tien records bevatten exacte bronverwijzing, niveau/werkwoord, rationale en bewijs uit vraag, context en correctievoorschrift. Hiermee zijn 28 vragen van havo 2021 tijdvak 1 gedetailleerd herbeoordeeld. De publicatie van de tweedeling en nieuwe dataset moet nog door de GitHub-workflows worden bevestigd.
 
+
+## Detailherbeoordeling CE 2028 — havo 2021 tijdvak 1 vragen 29–33
+
+De contextgroep “Zombieplanten” (Q29–33) is opnieuw gekoppeld aan de CE 2028-specificaties:
+- Q29 M2.3.4 + M2.3.5;
+- Q30 O1.1.1, met aanvullend A8.1 voor de gelabelde bladdoorsnede;
+- Q31 P3.1.1;
+- Q32 A5.8;
+- Q33 M3.1.1.
+
+De keuze voor O1.1.1 bij vraag 30 is bewust: O1.6 betreft in de havo-syllabus de bloedsomloop van de mens, niet de bastvaten van planten. De vijf centrale records zijn gedetailleerd herbeoordeeld; havo 2021 t1 staat hiermee op 33 volledig beoordeelde vragen.
+
