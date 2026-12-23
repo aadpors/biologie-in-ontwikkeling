@@ -9,12 +9,14 @@ let nextSetId = 0;
 export function createClient() {
   const role = localStorage.getItem("mockRole") || "student";
   const isTeacher = role === "teacher";
+  const isLearner = role === "learner";
+  const currentUser = isTeacher ? { id: "practice-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } } : isLearner ? { id: "practice-learner", email: "ABCDEF1234@learners.bioscope.invalid", app_metadata: { bioscope_account_type: "learner" } } : null;
   return {
     auth: {
       onAuthStateChange: callback => ({ data: { subscription: { unsubscribe() {} } } }),
-      getSession: async () => ({ data: { session: isTeacher ? { user: { id: "practice-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } } } : null } }),
+      getSession: async () => ({ data: { session: currentUser ? { user: currentUser } : null } }),
       // The learner client uses its own auth storage and must not inherit the teacher identity.
-      getUser: async () => ({ data: { user: null }, error: null }),
+      getUser: async () => ({ data: { user: currentUser }, error: null }),
       signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
     },
     rpc: async (name, args) => {
@@ -40,11 +42,20 @@ export function createClient() {
         return { data: { id: args.p_practice_set_id, access_code: "ABCDEF1234567890ABCD", status: "published" }, error: null };
       }
       if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF1234567890ABCD") return { data: {
-        title: "Oefenen: celbiologie", instructions: "Oefen met de basisbegrippen.", settings: { shuffle: false },
+        id: "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3",
+        title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { shuffle: false },
         items: [
-          { question_id: "mcq-1", question: { number: 1, level: "vwo", year: 2025, period: 1, interactionType: "meerkeuze", options: [{ letter: "A", text: "Mitochondrium" }, { letter: "B", text: "Ribosoom" }], contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { correctAnswerLetter: "B", answerText: "Ribosomen maken eiwitten." } },
-          { question_id: "open-2", question: { number: 2, level: "vwo", year: 2025, period: 1, interactionType: "open", contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { answerText: "Het celmembraan begrenst de cel en regelt transport." } }
+          { question_id: "havo-2021-t1-q03", position: 1 },
+          { question_id: "havo-2021-t1-q05", position: 2 }
         ]
+      }, error: null };
+      if (name === "start_teacher_practice_set") { window.__practiceSetStarted = args; return { data: { started: true }, error: null }; }
+      if (name === "get_my_teacher_practice_set_progress") return { data: [], error: null };
+      if (name === "record_teacher_practice_set_progress") { window.__practiceSetProgress = (window.__practiceSetProgress || []).concat(args); return { data: true, error: null }; }
+      if (name === "record_teacher_practice_set_first_attempt") { window.__practiceSetFirstAttempts = (window.__practiceSetFirstAttempts || []).concat(args); return { data: true, error: null }; }
+      if (name === "get_teacher_practice_set_report") return { data: {
+        set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", question_count: 2 },
+        participants: [{ learner_code: "ABCDEF1234", started_at: "2026-12-23T10:00:00Z", last_active_at: "2026-12-23T10:15:00Z", answered_count: 1, scored_count: 1, ai_used_question_count: 1, ai_response_count: 2, earned_points: 1, possible_points: 1, first_attempts: [{ question_id: "havo-2021-t1-q03", answer: { choice: "C" }, earned_points: 1, max_points: 1, attempted_at: "2026-12-23T10:10:00Z", ai_used: true, ai_used_before_attempt: false }] }]
       }, error: null };
       return { data: null, error: { message: "Invalid test request: " + name } };
     },
@@ -52,11 +63,13 @@ export function createClient() {
       let practiceSetId = null;
       if (table === "site_usage_events") return { insert: async payload => { window.__siteAnalyticsEvents = (window.__siteAnalyticsEvents || []).concat(payload); return { data: null, error: null }; } };
       const query = {
+        maybeSingle: async () => ({ data: table === "bioscope_learner_profiles" && isLearner ? { user_id: currentUser.id } : null, error: null }),
         select() { return query; }, order() { return query; }, limit() { return query; },
         eq(column, value) { if (column === "practice_set_id") practiceSetId = value; return query; },
         then(resolve, reject) {
           let data = [];
-          if (table === "teacher_practice_sets") {
+          if (table === "bioscope_learner_profiles") { data = isLearner ? [{ user_id: currentUser.id }] : []; }
+          else if (table === "teacher_practice_sets") {
             data = savedSets.map(set => ({ ...set, teacher_practice_set_items: (savedItems.get(set.id) || []).map(item => ({ question_id: item.question_id })) }));
           } else if (table === "teacher_practice_set_items") {
             data = (savedItems.get(practiceSetId) || []).map(item => ({ question_id: item.question_id }));
