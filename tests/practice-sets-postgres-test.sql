@@ -129,7 +129,7 @@ BEGIN
     RAISE EXCEPTION 'Published update changed the wrong fields or rotated the share code';
   END IF;
   SELECT count(*) INTO v_count FROM public.teacher_practice_set_items WHERE practice_set_id=v_id;
-  IF v_count <> 1 OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='havo-2026-t1-q01') THEN
+  IF v_count <> 2 OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='havo-2026-t1-q01') OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='havo-2026-t1-q02') THEN
     RAISE EXCEPTION 'Published update did not replace the selected questions';
   END IF;
 END $published$;
@@ -215,7 +215,7 @@ BEGIN
   RAISE EXCEPTION 'Student unexpectedly created a practice set';
 EXCEPTION WHEN raise_exception THEN
   IF SQLERRM = 'Student unexpectedly created a practice set' THEN RAISE; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 \echo 'Different teacher cannot see another teacher\'s set'
