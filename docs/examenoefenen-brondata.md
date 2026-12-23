@@ -281,3 +281,8 @@ De context “Vleermuizen bedreigd!” (Q37–43) is opnieuw gekoppeld aan de CE
 
 De zeven records bevatten exacte syllabusverwijzing, niveau/werkwoord, rationale en bewijs uit context, vraag en correctievoorschrift. Alle 43 vragen van havo 2021 tijdvak 1 zijn nu centraal gedetailleerd herbeoordeeld. De contextgrens tussen chrysanten en zeeslakken moet nog in de nieuw gepubliceerde dataset worden bevestigd.
 
+
+## Voortgang herbeoordeling CE 2028 — 24 december 2026
+
+De centrale rubricering bevat nu 53 volledig herbeoordeelde vragen: havo 2021 tijdvak 1 Q1–43 en havo 2021 tijdvak 2 Q1–10. Er zijn 1.136 detailherbeoordelingen over. De nieuwe havo 2021 tijdvak 2-batch is opgeslagen met specifieke syllabusrijen, beheersingsniveaus, handelingswerkwoorden en bewijs uit opgaven/contexten/correctievoorschrift. De SLO-velden vanaf 2029 blijven inactief archief.
+
