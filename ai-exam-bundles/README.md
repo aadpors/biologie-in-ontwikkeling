@@ -54,7 +54,7 @@ Bij succes wordt uitsluitend `ai-exam-bundles/reviewed-question-ids.json` atomai
 ## Redactionele broncorrecties — 23 december 2026
 
 - OCR-opsommingstekens uit de private-use-area (onder meer U+F0AD) worden bij bundelbouw omgezet naar een normaal leesbaar bulletteken. De officiële inhoud blijft verder ongewijzigd.
-- Curriculumkoppelingen kunnen per huidige en toekomstige programma meerdere eindtermen/concepten bevatten, elk met een rol en eigen inhoudelijke reden. De oorspronkelijke enkelvoudige velden blijven voor compatibiliteit behouden.
+- De actieve bronreview toont uitsluitend de huidige CvTE-rubricering voor het centraal examen (syllabus 2028, versie 2). Per vraag kunnen meerdere rechtstreeks getoetste eindtermen en specificaties binnen dit huidige programma worden vastgelegd, elk met een eigen rol en inhoudelijke onderbouwing. Het SLO-programma vanaf 2029 is uitgesteld en wordt niet getoond of gebruikt; oude koppelingen zijn alleen inactief archiefmateriaal.
 - Gesloten scorekaarten worden expliciet geïnterpreteerd als score per aantal correcte antwoordposities. Bij drie posities en scorekaart `[0,0,1,2]` zijn de vier uitkomsten dus 0 correcte = 0 punten, 1 = 0, 2 = 1 en 3 = 2.
 - Vraaggerichte uitsneden van officiële aanvullingen worden gebruikt waar de bronbrief meer niet-relevante administratieve tekst bevat. De hele relevante beoordelingsregel blijft behouden.
 - `BiNaS` wordt alleen als verwijzing naar een rechtmatig beschikbaar exemplaar opgenomen. BioScope distribueert geen BiNaS-bestand of afbeelding.

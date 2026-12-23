@@ -24,6 +24,16 @@ const assert = require("node:assert/strict");
     assert.equal(await page.locator("#candidateList .candidate").count(), 8);
     assert.equal(await page.locator("#globalState").innerText(), "Bronintegriteit akkoord");
     assert.equal(await page.locator("#export").isEnabled(), true);
+    assert.deepEqual(
+      await page.locator("#main .rubric h3").allTextContents(),
+      ["Huidig examenprogramma CE 2028"],
+      "De AI-bronreview mag uitsluitend de actuele CvTE-basis CE 2028 tonen."
+    );
+    assert.equal(
+      await page.getByText("Nieuw examenprogramma", { exact: true }).count(),
+      0,
+      "Het uitgestelde examenprogramma vanaf 2029 mag niet in de actieve bronreview verschijnen."
+    );
 
     const candidates = await page.locator("#candidateList .candidate-title").allTextContents();
     assert.equal(candidates.length, 8);

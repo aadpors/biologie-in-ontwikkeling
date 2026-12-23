@@ -313,9 +313,14 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "Weerhaken, spits en lengte van de teekzuigsnuit verklaren vasthechting, doorboring van de huid en het bereiken van bloedvaten.",
+        "rationale": "A11.1 is rechtstreeks getoetst: de kandidaat herkent hoe de zichtbare vorm van de zuigsnuit (weerhaken, spits en lengte) samenhangt met de functie (vasthechten, doorboren en bloedvaten bereiken).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt een zichtbaar bouwkenmerk en de functionele geschiktheid daarvan; het correctievoorschrift noemt weerhaken/vasthechten, spits/doorboren en lengte/bereiken van bloedvaten.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -361,9 +366,14 @@
         "endterm_code": "A8",
         "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
         "concept_code": "Natuurwetenschappelijk instrumentarium",
-        "rationale": "De leerling meet een afbeelding met schaalvergroting om de werkelijke lengte van de zuigsnuit te berekenen en vergelijkt die met de dikte van de opperhuid.",
+        "rationale": "A8.3 en A8.6 zijn rechtstreeks getoetst: de kandidaat gebruikt lengte-eenheden en prefixen, meet een afgebeelde lengte, rekent met de vergrotingsverhouding en zet de uitkomst om naar micrometer.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt om de zuigsnuitlengte in micrometer en een berekening vanaf afbeelding 2 (100×); het correctievoorschrift kent afzonderlijk punten toe voor de meting, een passende berekening in micrometer en de vergelijking met de epidermisdikte.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -409,9 +419,14 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "De leerling koppelt de diepte van de zuigsnuit aan de huidlagen en aan het bereiken van onderhuidse bloedvaten.",
+        "rationale": "A11.3 is rechtstreeks getoetst: de kandidaat verbindt de bouw en ligging van huidlagen en bloedvaten met de functie van de verdovende en bloedstollingsremmende stoffen in het tekenspeeksel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt welke huidlaag minimaal bereikt moet worden; de context noemt verdoving en remming van bloedstolling, en de officiële antwoordkey is C (lederhuid), waar de bloedvaten bereikbaar zijn.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -457,9 +472,14 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.1 Homeostase",
-        "rationale": "De vraag beoordeelt het effect van rillen, klappertanden, zweten en vernauwing van huidbloedvaten op de lichaamstemperatuur.",
+        "rationale": "O2.1, specificatie 1 is rechtstreeks getoetst: de kandidaat beschrijft hoe de huid en andere lichaamsprocessen bijdragen aan homeostase, hier de regeling van de lichaamstemperatuur.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag laat drie processen beoordelen op hun effect op de lichaamstemperatuur; het correctievoorschrift geeft stijgen/dalen/stijgen en aanvaardt ook juiste symbolen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -505,9 +525,14 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling herkent antistoffen tegen Borrelia in het bloed en classificeert de ontstane bescherming als actieve immuniteit.",
+        "rationale": "O3.1, specificatie 3 is rechtstreeks getoetst: de kandidaat herkent de antistoffen als onderdeel van de verworven, specifieke afweer en onderscheidt actieve van passieve immuniteit.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt welke stof in het bloed is aangetoond en of de immuniteit actief of passief is; de officiële antwoordkey is C: antistoffen tegen Borrelia en actieve immuniteit.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -553,9 +578,28 @@
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
         "concept_code": "M8.2 Mutatie",
-        "rationale": "Een mutatie in oppervlakte-eiwitten van Borrelia kan ertoe leiden dat geheugencellen en antistoffen de bacterie niet meer herkennen.",
+        "rationale": "M8.2, specificatie 3 is rechtstreeks getoetst: de kandidaat legt uit hoe een mutatie het fenotype kan beïnvloeden. De verandering van oppervlakte-eiwitten verandert de herkenbare antigenen van Borrelia.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M8.2, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "De vraag vermeldt dat mutaties de oppervlakte-eiwitten veranderen en vraagt waarom daardoor geen directe specifieke afweerreactie optreedt; het correctievoorschrift vereist dat de veranderde eiwitten niet meer door aanwezige geheugencellen/antistoffen worden herkend.",
+        "additional_matches": [
+          {
+            "endterm_code": "O3",
+            "concept_code": "O3.1 Afweer",
+            "specification_ref": "O3.1, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "aanvullende rechtstreekse koppeling",
+            "rationale": "Ook O3.1, specificatie 3 wordt rechtstreeks getoetst: de vraag vereist kennis van de verworven, specifieke afweer en de herkenning van antigenen door antistoffen en geheugencellen.",
+            "evidence": "De officiële beoordelingssleutel noemt expliciet de aanwezige geheugencellen/antistoffen en het niet meer herkennen van de veranderde oppervlakte-eiwitten.",
+            "official_codes": [
+              "B5"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -601,9 +645,14 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "Antibioticagebruik selecteert resistente bacteriën doordat gevoelige bacteriën verdwijnen en resistente varianten overleven en zich voortplanten.",
+        "rationale": "P4.3, specificatie 1 en P4.2, specificatie 1 worden beide rechtstreeks getoetst: de kandidaat legt uit hoe willekeurige mutatie genetische variatie in de populatie veroorzaakt en hoe selectiedruk door antibioticagebruik ervoor zorgt dat resistente bacteriën overleven en zich voortplanten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.3, specificatie 1; P4.2, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Het correctievoorschrift verdeelt de twee scorepunten expliciet: (1) variatie in resistentie door mutatie, waardoor resistente bacteriën kunnen ontstaan; (2) overleving en voortplanting van resistente bacteriën door selectievoordeel/hogere fitness.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
