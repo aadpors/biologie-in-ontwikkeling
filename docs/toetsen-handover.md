@@ -279,7 +279,7 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De eerste **beoordeelde** poging per set/vraag wordt server-side onveranderlijk vastgelegd. Latere antwoorden of scores overschrijven die poging niet.
 - Het AI-gebruik wordt per set/vraag als metadata geregistreerd: eerste/laatste succesvolle hulp en aantal succesvolle reacties. Prompt- en chatinhoud worden niet in de rapportage opgeslagen.
 - De eerste poging bewaart of AI-hulp voor die poging al was gebruikt. AI-gebruik na de eerste poging wijzigt die indicator niet.
-- De AI-coachconfiguratie blijft ongewijzigd en staat nog steeds op enabled: false. De setgebonden AI-marker is voorbereid voor het moment waarop AI-hulp later inhoudelijk en technisch wordt vrijgegeven.
+- De AI-coachconfiguratie blijft ongewijzigd en staat nog steeds op enabled: false. De setgebonden AI-marker is voorbereid voor het moment waarop AI-hulp later inhoudelijk en technisch wordt vrijgegeven. De migratie behoudt ook de bestaande twee-argumenten RPC voor de al uitgerolde Worker; de nieuwe Worker kan daarnaast de drie-argumentenvariant gebruiken om hulp aan een set toe te schrijven. Zo blijft de uitrol compatibel zolang de Worker nog niet is bijgewerkt.
 
 ### Docentrapportage
 - In **Mijn oefensets** heeft iedere gepubliceerde set naast de bewerkactie een knop **Rapportage**.
