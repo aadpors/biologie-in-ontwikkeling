@@ -487,3 +487,15 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De dry-run-parser is afgestemd op de Supabase CLI-uitvoer: de CLI toont de bestandsnamen van de pending migraties. De exacte drie-bestandencontrole blijft daardoor actief.
 - Deze extra controle staat in de featurebranch-workflow die voor de dispatch moet worden geselecteerd. De identieke triggerworkflow op `main` maakt de handmatige actie zichtbaar.
 - PR #154 actuele feature-head na deze beveiligingsverbetering: `d91f04464070468b7d336e2b48725a028465818c` (de handover wordt nog bijgewerkt; daarna volgen nieuwe CI-runs).
+
+
+## Laatste status einde sessie — 23 december 2026, 16:00 CET
+
+- PR #155 is gemerged in `main` via commit `42ec1a5833aaaf0447d6a65035703df936ae7b08`. De workflow-trigger staat daarmee op de default branch.
+- De featurebranch is bijgewerkt met `main` en is 0 commits achter. De extra verbinding-URI-controle staat op branch-head `d91f04464070468b7d336e2b48725a028465818c`; dit handoverblok zelf wordt direct erna gecommit.
+- PR #154 staat open, niet gemerged en GitHub meldde bij de laatste controle `mergeable: true`.
+- De nieuwste checks op de huidige featurebranch draaien: PostgreSQL-integratie en Supabase Auth/PostgREST-integratie zijn beide `in_progress`; websitevalidatie staat nog `pending`. Eerdere iteratie op dezelfde code slaagde al voor beide integratietests en de gerelateerde browser-/websitevalidaties.
+- De push naar `main` na PR #155 activeerde de bestaande Examenverwerker 1.0-workflow (run `51366018689`). De Python-, JavaScript- en examendiagnosejob is geslaagd; de Windows-startcontrole draait nog. Deze workflow bouwt alleen een CI-portable artifact en publiceert geen examens of databasewijzigingen.
+- Productie-Supabase is opnieuw read-only gecontroleerd: de historie eindigt op `20261220200309`; 1 bestaande set, 78 items, 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL; nieuwe private tabellen en rapportage/AI RPC's ontbreken nog.
+- Productiemigratie is niet uitgevoerd. De workflow moet handmatig worden gestart nadat `SUPABASE_PRODUCTION_DB_URL` is toegevoegd aan GitHub Environment `production`. De workflow zelf is niet via de beschikbare GitHub-connector te dispatchen en secretbeheer is via deze koppeling niet toegankelijk.
+- Vrijgavevolgorde blijft: secret instellen → preview run vanaf featurebranch en exacte drie migraties controleren → aparte apply run → read-only databehoud-/schema-/securitycontrole → pas daarna PR #154 beoordelen voor merge.
