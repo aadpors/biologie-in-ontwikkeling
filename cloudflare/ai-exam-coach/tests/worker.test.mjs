@@ -50,6 +50,28 @@ test("source description preserves direct and chunked PDF provenance without und
   assert.doesNotMatch(description,/undefined|null/);
 });
 
+test("source description includes prepared question hints and editorial assessment notes", () => {
+  const description=buildSourceDescription({
+    questionId:"vwo-2021-t2-q30",
+    exam:{level:"vwo",year:2021,period:2},
+    context:{title:"De hielprik en PKU"},
+    question:{number:30,interactionType:"meerkeuze",maxPoints:2,options:[]},
+    referenceResources:[{title:"BiNaS",edition:"7e editie",table:"67H1"}],
+    preparedHints:[
+      {stage:1,text:"Zoek fenylalanine en tyrosine op in tabel 67H1."},
+      {stage:2,text:"Verbind de gegevens met de rol van PAH in de context."}
+    ],
+    editorialNotes:["De officiële aanvulling accepteert zowel antwoord B als D volledig."],
+    officialAssessment:{answerText:"D; aanvulling: ook B."},
+    images:[],
+    sources:[]
+  });
+  assert.match(description,/Voorbereide vraaghints/);
+  assert.match(description,/Stap 1: Zoek fenylalanine en tyrosine op in tabel 67H1/);
+  assert.match(description,/Stap 2: Verbind de gegevens met de rol van PAH/);
+  assert.match(description,/De officiële aanvulling accepteert zowel antwoord B als D volledig/);
+});
+
 test("source description identifies standalone questions and gives the actual source image order", () => {
   const description=buildSourceDescription({
     questionId:"havo-2022-t3-q08",
