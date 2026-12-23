@@ -75,6 +75,63 @@ for (const year of new Set(sourceDataset.exams.map(exam => String(exam.year)))) 
 
 const sourceCommitPath = '/' + sourceDataset.source.commit + '/';
 const sourceQuestionById = new Map();
+
+function assertCurrentSpecificityMatches(current, framework, specificationIndex, level, questionId) {
+  assert.ok(Array.isArray(current.matches) && current.matches.length > 0,
+    questionId + ': alle actuele CE-eindtermmatches moeten worden bewaard');
+  assert.equal(current.matches[0].endterm_code, current.endterm_code,
+    questionId + ': primaire rubricering komt niet overeen met de eerste CE-match');
+  for (const match of current.matches) {
+    const term = framework.endterms.find(item => item.code === match.endterm_code);
+    assert.ok(term, questionId + ': onbekende CE-eindterm in aanvullende match');
+    assert.ok(term.concepts?.includes(match.concept_code),
+      questionId + ': onbekend deelconcept in aanvullende match');
+    assert.deepEqual(match.official_codes || [], term.official_codes || [],
+      questionId + ': officiële B–F-crosswalk wijkt af in aanvullende match');
+    const confidence = Number(match.confidence ?? 0);
+    if (match.endterm_code.startsWith('A')) {
+      const entry = specificationIndex[match.endterm_code];
+      assert.ok(entry?.kind === 'domain_a',
+        questionId + ': domein-A-specificatie ontbreekt in index');
+      assert.equal(match.specification_ref, match.endterm_code,
+        questionId + ': domein-A-specificatie verwijst niet naar de A-code');
+      assert.equal(match.mastery_level, 'vaardigheid',
+        questionId + ': domein-A-beheersingsniveau is ongeldig');
+      assert.equal(match.mastery_verb, 'n.v.t.',
+        questionId + ': domein-A-vaardigheid mag geen biologisch beheersingswerkwoord krijgen');
+      if (level === 'vwo' && ['A15', 'A16'].includes(match.endterm_code)) {
+        assert.equal(match.requires_human_review, true,
+          questionId + ': vwo A15/A16 moet menselijke controle vereisen');
+      }
+    } else {
+      const conceptCode = String(match.concept_code || '').split(' ', 1)[0];
+      const entry = specificationIndex[conceptCode];
+      assert.ok(entry?.kind === 'biology',
+        questionId + ': deelconcept ontbreekt in de CE-specificatie-index');
+      const reference = String(match.specification_ref || '').match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+      assert.ok(reference && reference[1] === conceptCode,
+        questionId + ': exacte M/O/P-specificatierij ontbreekt');
+      const row = entry.rows.find(item => Number(item.number) === Number(reference[2]));
+      assert.ok(row, questionId + ': specificatierij bestaat niet in de CvTE-syllabus');
+      assert.equal(match.mastery_level, row.mastery_level,
+        questionId + ': beheersingsniveau wijkt af van CvTE-specificatierij');
+      assert.deepEqual(match.mastery_verbs || [], row.mastery_verbs || [],
+        questionId + ': beheersingswerkwoorden wijken af van CvTE-specificatierij');
+      const expectedVerb = row.mastery_verbs?.length
+        ? row.mastery_verbs.join(' / ')
+        : (row.unmapped_action || 'niet_in_tabel');
+      assert.equal(match.mastery_verb, expectedVerb,
+        questionId + ': handelingswerkwoord wijkt af van CvTE-specificatierij');
+      if (row.requires_human_review || confidence < 0.75) {
+        assert.equal(match.requires_human_review, true,
+          questionId + ': bronregel of lage betrouwbaarheid vereist menselijke controle');
+        assert.ok(String(match.human_review_reason || '').trim().length >= 20,
+          questionId + ': aanvullende match heeft geen reden voor menselijke controle');
+      }
+    }
+  }
+}
+
 for (const question of sourceDataset.questions) {
   assert.ok(question.id && !sourceQuestionById.has(question.id), 'Ontbrekend of dubbel vraag-ID: ' + question.id);
   sourceQuestionById.set(question.id, question);
@@ -160,6 +217,7 @@ for (const question of sourceDataset.questions) {
       assert.ok(String(current.human_review_reason || current.reason || '').trim().length >= 20,
         question.id + ': menselijke controle heeft geen inhoudelijke reden');
       if (current.status === 'mapped') {
+        assertCurrentSpecificityMatches(current, framework, specificationIndex, question.level, question.id);
         const conceptCode = String(current.concept_code || '').split(' ', 1)[0];
         if (String(current.endterm_code || '').startsWith('A')) {
           assert.equal(current.specification_ref, current.endterm_code,
@@ -201,6 +259,7 @@ for (const question of sourceDataset.questions) {
     } else if (current?.status === 'mapped') {
       assert.equal(classification.programmes?.detailed_2028_review, 'complete',
         question.id + ': volledig herbeoordeelde specificatie ontbreekt in de status');
+      assertCurrentSpecificityMatches(current, framework, specificationIndex, question.level, question.id);
       const conceptCode = String(current.concept_code || '').split(' ', 1)[0];
       if (String(current.endterm_code || '').startsWith('A')) {
         const entry = specificationIndex[current.endterm_code];
