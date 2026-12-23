@@ -6,8 +6,8 @@ import path from "node:path";
 import { buildAiBundles, answerSnippetFilename, normalizeCvText, applyEditorialOverride } from "../scripts/build-ai-exam-bundles.mjs";
 
 test("OCR private-use bullet glyphs are normalized without rewriting answer content", () => {
-  assert.equal(normalizeCvText("Voorbeeld:\\n\\uF0AD eerste criterium\\n\\uF0AD tweede criterium"), "Voorbeeld:\\n• eerste criterium\\n• tweede criterium");
-  assert.equal(normalizeCvText("A\\u00A0B\\r\\nC"), "A B\\nC");
+  assert.equal(normalizeCvText("Voorbeeld:\n\uF0AD eerste criterium\n\uF0AD tweede criterium"), "Voorbeeld:\n• eerste criterium\n• tweede criterium");
+  assert.equal(normalizeCvText("A\u00A0B\r\nC"), "A B\nC");
 });
 
 test("editorial overrides merge programme links and private reference pointers without erasing base metadata", () => {
