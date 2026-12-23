@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="De centrale docentomgeving van BioScope voor wetenschappelijke verdieping, onderwijsverbindingen en examenoefening.">
+  <title>Docentomgeving · BioScope</title>
+  <link rel="stylesheet" href="./assets/css/bioscope-shell.css">
+  <style>
+    .portal-hero{background:linear-gradient(112deg,#123b32,#1c5143);color:#fff;border:0}
+    .portal-hero:after{border-color:#ffffff20;box-shadow:0 0 0 35px #ffffff0a,0 0 0 70px #ffffff08}
+    .portal-hero .bs-kicker{color:#d8e9ae}
+    .portal-hero h1{color:#fff}
+    .portal-hero p{color:#e1eae4}
+    .portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:0 0 24px}
+    .portal-card{padding:18px 19px;background:#fff;border:1px solid var(--bs-line);border-radius:13px;box-shadow:var(--bs-shadow)}
+    .portal-card h2{margin:0 0 6px;color:var(--bs-forest);font:750 17px Manrope,sans-serif}
+    .portal-card p{margin:0;color:var(--bs-muted);font-size:13px;line-height:1.65}
+    .portal-access{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(290px,.95fr);gap:22px;align-items:start;padding:25px;background:#fff;border:1px solid var(--bs-line);border-radius:15px;box-shadow:var(--bs-shadow)}
+    .portal-access h2{margin:0 0 7px;color:var(--bs-forest);font:800 23px/1.2 Manrope,sans-serif;letter-spacing:-.04em}
+    .portal-access-copy p{margin:6px 0;color:var(--bs-muted);font-size:13px;line-height:1.7}
+    .portal-access-copy ul{margin:12px 0 0;padding-left:19px;color:var(--bs-muted);font-size:13px;line-height:1.75}
+    .portal-form{padding:17px;border:1px solid var(--bs-line);border-radius:11px;background:#fbfcfa}
+    .portal-form label{display:block;margin:0 0 6px;color:var(--bs-muted);font-size:12px;font-weight:700}
+    .portal-form input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink);font:inherit}
+    .portal-form input:focus{outline:2px solid #b8d0a6;outline-offset:1px}
+    .portal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .portal-button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 14px;border:1px solid var(--bs-forest);border-radius:8px;background:var(--bs-forest);color:#fff;font-size:12px;font-weight:750;cursor:pointer}
+    .portal-button.secondary{background:#fff;color:var(--bs-forest);border-color:#d5dfd4}
+    .portal-button:disabled{opacity:.55;cursor:wait}
+    .portal-status{min-height:22px;margin:11px 0 0;color:#42634a;font-size:12px;line-height:1.5}
+    .portal-status.error{color:#913b42}
+    .portal-small{margin:11px 0 0;color:var(--bs-muted);font-size:11px;line-height:1.6}
+    .portal-session{padding:23px;background:#fff;border:1px solid var(--bs-line);border-radius:15px;box-shadow:var(--bs-shadow)}
+    .portal-session h2{margin:0 0 5px;color:var(--bs-forest);font:800 23px Manrope,sans-serif}
+    .portal-session p{margin:5px 0;color:var(--bs-muted);font-size:13px;line-height:1.65}
+    .portal-session-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+    .portal-session-link{display:block;padding:14px;border:1px solid var(--bs-line);border-radius:10px;background:#fbfcfa;color:var(--bs-forest);text-decoration:none}
+    .portal-session-link:hover{background:#edf3e9}
+    .portal-session-link strong{display:block;margin-bottom:4px;font:750 14px Manrope,sans-serif}
+    .portal-session-link span{display:block;color:var(--bs-muted);font-size:11px;line-height:1.5}
+    .portal-session-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .portal-session-email{font-weight:700;color:var(--bs-forest)}
+    .portal-denied{padding:20px;border:1px solid #ead8d9;border-radius:12px;background:#fff}
+    .portal-denied h2{margin:0 0 5px;color:#823a43;font:750 18px Manrope,sans-serif}
+    .portal-denied p{margin:4px 0;color:var(--bs-muted);font-size:13px}
+    .portal-return{display:none;margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--bs-soft);font-size:12px}
+    .portal-return a{color:var(--bs-forest);font-weight:750}
+    @media(max-width:760px){.portal-access{grid-template-columns:1fr}.portal-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.portal-access{padding:17px}.portal-session-links{grid-template-columns:1fr}.portal-actions .portal-button{flex:1}}
+  </style>
+</head>
+<body class="docentportal-page">
+  <header class="bs-topbar">
+    <div class="bs-topbar-inner">
+      <a class="bs-brand" href="./" aria-label="BioScope startpagina">
+        <span class="bs-brandmark" aria-hidden="true">B</span>
+        <span class="bs-brandname">BioScope<small>VERDIEPEN · VERBINDEN · OEFENEN</small></span>
+      </a>
+      <nav class="bs-nav" aria-label="Hoofdnavigatie">
+        <a href="./">Startpagina</a>
+        <a href="./examenoefenen.html">Leerlingomgeving</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="bs-page-hero portal-hero">
+    <div class="bs-page-hero-inner">
+      <div class="bs-kicker">Docentomgeving</div>
+      <h1>Verdieping, verbinding en oefening voor je biologieonderwijs.</h1>
+      <p>BioScope brengt actuele biologie, onderwijsinhoud en examenvragen bij elkaar. In de docentomgeving vind je materiaal om je vakkennis te verdiepen, lessen te verbinden met actuele ontwikkelingen en gerichte oefensets voor leerlingen samen te stellen.</p>
+    </div>
+  </section>
+
+  <main class="bs-main">
+    <section class="portal-grid" aria-label="Wat je in de docentomgeving kunt doen">
+      <article class="portal-card">
+        <h2>Wetenschap volgen</h2>
+        <p>Bekijk wetenschappelijke ontwikkelingen en achtergrondinformatie die aansluiten bij de biologie in het voortgezet onderwijs.</p>
+      </article>
+      <article class="portal-card">
+        <h2>Onderwijs verbinden</h2>
+        <p>Verbind vakinhoud met curriculum, concepten, thema's, didactiek en pedagogiek.</p>
+      </article>
+      <article class="portal-card">
+        <h2>Oefensets samenstellen</h2>
+        <p>Selecteer examenvragen, maak een eigen oefenroute en deel die met leerlingen.</p>
+      </article>
+      <article class="portal-card">
+        <h2>Leerlingvoortgang bekijken</h2>
+        <p>Bekijk bij je gedeelde oefensets de voortgang, eerste pogingen en de registratie van AI-hulp.</p>
+      </article>
+    </section>
+
+    <section id="visitor-panel" class="portal-access" aria-labelledby="access-heading">
+      <div class="portal-access-copy">
+        <h2 id="access-heading">Toegang tot de docentomgeving</h2>
+        <p>Je hebt alleen een e-mailadres nodig. BioScope werkt met een persoonlijke aanmeldlink; je hoeft geen wachtwoord te bedenken of te onthouden.</p>
+        <ul>
+          <li>Maak een account aan of log in met het e-mailadres dat bij je account hoort.</li>
+          <li>De aanmeldlink in de e-mail is persoonlijk en kan maar één keer worden gebruikt.</li>
+          <li>Op een apparaat waarop je bent ingelogd, onthoudt BioScope je aanmelding.</li>
+          <li>Op een ander apparaat vraag je met hetzelfde e-mailadres een nieuwe aanmeldlink aan.</li>
+        </ul>
+      </div>
+      <form id="access-form" class="portal-form" novalidate>
+        <label for="teacher-email">E-mailadres</label>
+        <input id="teacher-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="naam@school.nl" required>
+        <div class="portal-actions">
+          <button id="send-link" class="portal-button" type="button">Inloggen</button>
+          <button id="create-account" class="portal-button secondary" type="button">Account aanmaken</button>
+        </div>
+        <p id="login-status" class="portal-status" role="status" aria-live="polite"></p>
+        <p class="portal-small">Een nieuw account wordt na bevestiging van het e-mailadres automatisch als docentaccount ingericht. De docentrol geeft geen toegang tot de beheeromgeving of gegevens van andere docenten.</p>
+      </form>
+    </section>
+
+    <section id="member-panel" class="portal-session" hidden aria-labelledby="welcome-heading">
+      <h2 id="welcome-heading">Welkom terug in de BioScope-docentomgeving</h2>
+      <p>Aangemeld als <span id="member-email" class="portal-session-email"></span>.</p>
+      <p>Deze browser onthoudt je aanmelding. Je kunt op dit apparaat verder werken zonder telkens opnieuw in te loggen.</p>
+      <div id="return-notice" class="portal-return">Je wilde verder naar: <a id="return-link" href="./">open de gevraagde pagina</a>.</div>
+      <div class="portal-session-links">
+        <a class="portal-session-link" href="./bibliotheek.html">
+          <strong>Wetenschap en onderwijs</strong>
+          <span>Open de bibliotheek met publicaties, didactiek en curriculumverbindingen.</span>
+        </a>
+        <a class="portal-session-link" href="./toetsen.html?docent=1">
+          <strong>Oefensets samenstellen</strong>
+          <span>Maak, beheer en deel oefensets met examenvragen.</span>
+        </a>
+      </div>
+      <div class="portal-session-actions">
+        <button id="logout" class="portal-button secondary" type="button">Uitloggen op dit apparaat</button>
+        <a class="portal-small" href="./examenoefenen.html">Naar de leerlingomgeving</a>
+      </div>
+    </section>
+
+    <section id="access-denied" class="portal-denied" hidden aria-labelledby="denied-heading">
+      <h2 id="denied-heading">Dit account heeft geen docentbevoegdheid</h2>
+      <p>De docentomgeving is alleen beschikbaar voor accounts met een door BioScope toegekende docent- of beheerrol. Je kunt uitloggen en met het juiste e-mailadres opnieuw aanmelden.</p>
+      <div class="portal-session-actions">
+        <button id="logout-denied" class="portal-button secondary" type="button">Uitloggen</button>
+        <a class="portal-small" href="./">Terug naar BioScope</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bs-footer">
+    <div class="bs-footer-inner">
+      <span><strong>BioScope</strong> · Kijk verder dan het boek.</span>
+      <span>Verdiepen · Verbinden · Oefenen</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+
+    const supabase = createClient(
+      "https://xhlkjruauimxrjyvqiac.supabase.co",
+      "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",
+      { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+    );
+
+    const $ = id => document.getElementById(id);
+    const visitorPanel = $("visitor-panel");
+    const memberPanel = $("member-panel");
+    const deniedPanel = $("access-denied");
+    const loginStatus = $("login-status");
+    const accessButtons = [$("send-link"), $("create-account")];
+
+    function showStatus(message, isError = false) {
+      loginStatus.textContent = message;
+      loginStatus.classList.toggle("error", isError);
+    }
+
+    function getReturnTarget() {
+      const requested = new URLSearchParams(location.search).get("next");
+      if (!requested) return null;
+      try {
+        const target = new URL(requested, location.href);
+        const basePath = location.pathname.slice(0, location.pathname.lastIndexOf("/") + 1);
+        const allowed = new Set(["bibliotheek.html", "toetsen.html", "oefenset-rapportage.html"]);
+        const filename = target.pathname.split("/").pop();
+        if (target.origin !== location.origin || !target.pathname.startsWith(basePath) || !allowed.has(filename)) return null;
+        if (filename === "toetsen.html") target.searchParams.set("docent", "1");
+        return target.href;
+      } catch {
+        return null;
+      }
+    }
+
+    function setBusy(busy) {
+      accessButtons.forEach(button => { button.disabled = busy; });
+      $("teacher-email").disabled = busy;
+    }
+
+    function friendlyError(error) {
+      const message = String(error?.message || "");
+      if (/rate limit|too many requests|over_email_send_rate_limit/i.test(message)) {
+        return "Er zijn kort achter elkaar te veel aanmeldlinks aangevraagd. Wacht even en probeer het opnieuw.";
+      }
+      if (/user not found|email not found/i.test(message)) {
+        return "Voor dit e-mailadres bestaat nog geen account. Kies ‘Account aanmaken’ om te registreren.";
+      }
+      return "De aanvraag is niet gelukt. Controleer het e-mailadres en probeer het opnieuw.";
+    }
+
+    async function requestLink(mode) {
+      const email = $("teacher-email").value.trim();
+      if (!email || !$("teacher-email").checkValidity()) {
+        showStatus("Vul een geldig e-mailadres in.", true);
+        $("teacher-email").focus();
+        return;
+      }
+
+      setBusy(true);
+      showStatus("De aanmeldlink wordt aangevraagd…");
+      try {
+        const redirectTo = location.href.split("#")[0];
+        const { error } = await supabase.auth.signInWithOtp({
+          email,
+          options: {
+            emailRedirectTo: redirectTo,
+            shouldCreateUser: mode === "signup"
+          }
+        });
+        if (error) throw error;
+
+        if (mode === "signup") {
+          showStatus("Controleer je e-mail. Als dit adres nog geen BioScope-account heeft, wordt het account aangemaakt. Bestaat er al een account, dan kun je daarmee inloggen.");
+        } else {
+          showStatus("Als er een BioScope-account bij dit e-mailadres hoort, ontvang je een eenmalige aanmeldlink. Controleer ook je spammap.");
+        }
+      } catch (error) {
+        showStatus(friendlyError(error), true);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function renderSession() {
+      visitorPanel.hidden = true;
+      memberPanel.hidden = true;
+      deniedPanel.hidden = true;
+
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) {
+          visitorPanel.hidden = false;
+          return;
+        }
+
+        // Verify the stored session with Auth before trusting its role claim.
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+        if (userError || !userData.user) {
+          visitorPanel.hidden = false;
+          showStatus("Je sessie kon niet worden gecontroleerd. Vraag zo nodig een nieuwe aanmeldlink aan.", true);
+          return;
+        }
+
+        const user = userData.user;
+        const role = user.app_metadata?.role;
+        if (!["teacher", "admin"].includes(role)) {
+          deniedPanel.hidden = false;
+          return;
+        }
+
+        $("member-email").textContent = user.email || "e-mailadres niet beschikbaar";
+        const returnTarget = getReturnTarget();
+        if (returnTarget) {
+          $("return-link").href = returnTarget;
+          $("return-notice").style.display = "block";
+        }
+        memberPanel.hidden = false;
+      } catch (error) {
+        visitorPanel.hidden = false;
+        showStatus("De aanmeldstatus kon niet worden opgehaald. Vernieuw de pagina of probeer opnieuw.", true);
+      }
+    }
+
+    $("send-link").addEventListener("click", () => requestLink("login"));
+    $("create-account").addEventListener("click", () => requestLink("signup"));
+    $("access-form").addEventListener("submit", event => {
+      event.preventDefault();
+      requestLink("login");
+    });
+
+    async function signOut() {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        showStatus("Uitloggen is niet gelukt. Probeer het opnieuw.", true);
+        return;
+      }
+      $("return-notice").style.display = "none";
+      showStatus("");
+      await renderSession();
+    }
+
+    $("logout").addEventListener("click", signOut);
+    $("logout-denied").addEventListener("click", signOut);
+
+    renderSession();
+  </script>
+</body>
+</html>
