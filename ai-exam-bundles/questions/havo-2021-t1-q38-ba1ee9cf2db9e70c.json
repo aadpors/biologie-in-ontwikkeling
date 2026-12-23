@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2021-t1-q38",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "06ed1bf316b39480ee906ca759dacc8ad0dc618f55f6d1d30cbd58beb09ba3f3",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-07",
+    "title": "18p-tetrasomie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p20-q37",
+        "title": "Vleermuizen bedreigd!",
+        "order": 21,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q38",
+    "number": 38,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M2",
+          "official_codes": [
+            "B2"
+          ],
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Vaker ontwaken tijdens de winterslaap verhoogt het metabolisme en zorgt dat vetreserves sneller worden verbruikt.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•    (bij wakkere vleermuizen) de activiteit / het energieverbruik / het\nstofwisselingsniveau / de lichaamstemperatuur hoger is             1\n•   er meer (vet)verbranding is (waardoor de vetreserves eerder opraken) 1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+      "sha256": "10d0e9b54dcfaf6cf3b207baab32d5005bd0f7917cecc1d174613dc19e65b396",
+      "contentType": "image/png",
+      "sizeBytes": 180780,
+      "alt": "Contextfragment 21 bij 18p-tetrasomie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-38-ef0ecf36b5b0.png",
+      "sha256": "6b83a54859da0b7cdfec3cf8da540fae9cbfcc9211d5d5966512982222fda490",
+      "contentType": "image/png",
+      "sizeBytes": 17896,
+      "alt": "Examenopgave 38"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-open-38.jpg?v=cfb72ce131cd1fc3a2b382c83735e859bcfdff839dc851aa569b4ea4dd24b767",
+      "sha256": "cfb72ce131cd1fc3a2b382c83735e859bcfdff839dc851aa569b4ea4dd24b767",
+      "contentType": "image/jpeg",
+      "sizeBytes": 41483,
+      "alt": "Officieel correctievoorschrift bij vraag 38"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q38",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-07"
+  }
+}
