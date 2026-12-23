@@ -1,0 +1,59 @@
+name: Archive official CvTE biology syllabi 2028
+
+on:
+  push:
+    branches:
+      - docs/biologie-rubricering-ce-2028
+    paths:
+      - .github/workflows/archive-cvte-syllabi-2028.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive-sources:
+    name: Download, verify and commit the official PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the rubricering branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Download the official Examenblad PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/bronnen
+          curl --fail --location --retry 3 \
+            "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf" \
+            --output docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf
+          curl --fail --location --retry 3 \
+            "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf" \
+            --output docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf
+
+      - name: Verify the exact uploaded source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' \
+            "6660e9f1cefe3941e097ec9458b0a01d7a5ff90696c070c4f4bfd991667bb758" \
+            "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf" \
+            "5690e08f6664eecc60f198bd6018eff05d63e00781fd1d4aeeae2540db63e41d" \
+            "docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf" \
+            | sha256sum --check --strict
+
+      - name: Commit the verified PDFs to the rubricering branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf
+          if git diff --cached --quiet; then
+            echo "Both verified source PDFs are already archived."
+            exit 0
+          fi
+          git commit -m "Archive official biology syllabi CE 2028"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
