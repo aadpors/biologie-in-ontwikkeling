@@ -1194,6 +1194,41 @@ $("copyLearnerCode").addEventListener("click",async()=>{try{await navigator.clip
 
 
 function onFilterChange(){if(activePracticeSet)return;state.currentIndex=0;applyFilters();}
+async function leavePracticeSet(){
+ const button=$("leavePracticeSet");
+ if(button)button.disabled=true;
+ try{
+  if(activePracticeSet&&practiceSetProgressReady&&learnerSession&&learnerUserId){
+   const setId=activePracticeSet.id,userId=learnerUserId;
+   for(const timer of practiceSetProgressTimers.values())clearTimeout(timer);
+   practiceSetProgressTimers.clear();
+   const touchedIds=new Set([
+    ...Object.keys(state.answers),
+    ...Object.keys(state.scores),
+    ...Object.keys(state.revealed)
+   ].filter(id=>activePracticeSet.questionIds.includes(id)));
+   for(const questionId of touchedIds){
+    if(!learnerSession||learnerUserId!==userId||activePracticeSet?.id!==setId)throw new Error("De leerlingaanmelding of oefenset is ondertussen gewijzigd.");
+    const question=state.allQuestions.find(item=>item.id===questionId);
+    if(!question)continue;
+    const {error}=await supabase.rpc("record_teacher_practice_set_progress",{
+     p_practice_set_id:setId,p_question_id:questionId,p_answer:state.answers[questionId]||{},
+     p_self_score:Number.isInteger(state.scores[questionId])?state.scores[questionId]:null,
+     p_answer_model_revealed:Boolean(state.revealed[questionId]),p_answered:questionAnswered(question)
+    });
+    if(error)throw error;
+   }
+   await syncPendingPracticeSetFirstAttempts();
+   const pending=readPracticeSetFirstAttemptPending(userId,setId)||{};
+   if(Object.keys(pending).length)throw new Error("Niet alle eerste pogingen konden online worden opgeslagen. Controleer je verbinding en probeer opnieuw.");
+  }
+  location.replace(new URL("./examenoefenen.html",location.href).href);
+ }catch(error){
+  if(button)button.disabled=false;
+  $("practiceSetStatus").textContent="De laatste voortgang kon niet volledig worden opgeslagen. "+(error.message||"Probeer opnieuw voordat je de oefenset verlaat.");
+  $("practiceSetStatus").classList.add("error");
+ }
+}
 async function loadPublicPracticeSet(){
  if(!practiceSetCode)return;
  if(!/^[A-F0-9]{20}$/.test(practiceSetCode)){
@@ -1219,7 +1254,7 @@ async function loadPublicPracticeSet(){
   document.querySelectorAll("#examFilters select,#examFilters input,#examFilters button").forEach(control=>{control.disabled=true;});
   $("practiceSetGate").hidden=false;
   $("practiceSetStatus").textContent="Je werkt in de normale BioScope-oefenmodule. De vragen en contexten komen uit de actuele examendatabase.";
-  $("leavePracticeSet").addEventListener("click",()=>location.replace(new URL("./examenoefenen.html",location.href).href),{once:true});
+  $("leavePracticeSet").addEventListener("click",leavePracticeSet,{once:true});
   learnerStatus("Voor deze docentgestuurde oefenset is een leerlingprofiel nodig. Log in met je leerlingcode of maak een profiel aan; er is geen naam of e-mailadres nodig.");
  }catch(error){
   $("learnerAccount").hidden=false;
