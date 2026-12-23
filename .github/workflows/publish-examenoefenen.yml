@@ -12,6 +12,8 @@ on:
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/merge-ai-exam-programme-rubrics.mjs'
+      - 'tests/merge-ai-exam-programme-rubrics.test.mjs'
       - 'scripts/exam-context-group-utils.mjs'
       - 'tests/exam-context-group-utils.test.mjs'
       - 'scripts/exam-source-document-utils.mjs'
@@ -46,6 +48,8 @@ on:
     paths:
       - 'scripts/render-published-cv-snippets.py'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/merge-ai-exam-programme-rubrics.mjs'
+      - 'tests/merge-ai-exam-programme-rubrics.test.mjs'
       - 'scripts/exam-context-group-utils.mjs'
       - 'tests/exam-context-group-utils.test.mjs'
       - 'scripts/exam-source-document-utils.mjs'
@@ -111,6 +115,15 @@ jobs:
         run: |
           node scripts/reassemble-examenverwerker-source.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
           node --test tests/examenverwerker-chunks.test.mjs
+
+      - name: Merge completed AI rubricering from Examenverwerker
+        working-directory: website
+        run: |
+          node scripts/merge-ai-exam-programme-rubrics.mjs \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json \
+            scripts/exam-programme-rubricering.json \
+            examenverwerker/0.19/rubricering-taxonomy.json
+          node --test tests/merge-ai-exam-programme-rubrics.test.mjs
 
       - name: Detect whether published exam content has changed
         id: detect
@@ -275,7 +288,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add exam-data/bioscope-examenoefenen.json exam-snippets/ ai-exam-bundles/
+          git add scripts/exam-programme-rubricering.json exam-data/bioscope-examenoefenen.json exam-snippets/ ai-exam-bundles/
           if git diff --cached --quiet; then
             echo "Dataset is al actueel; geen commit nodig."
             exit 0
