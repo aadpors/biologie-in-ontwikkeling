@@ -167,6 +167,11 @@ const assert = require("node:assert/strict");
     assert.equal(publishedManifestResponse.status(), 200);
     const publishedManifest = await publishedManifestResponse.json();
     assert.equal(exported.bundleVersion, publishedManifest.bundleVersion);
+    assert.equal(
+      exported.approvalPatch.questions["havo-2021-t1-q01"].sourceFingerprint,
+      publishedManifest.questions["havo-2021-t1-q01"].sourceFingerprint,
+      "Een nieuwe goedkeuring moet worden vastgelegd tegen de actuele manifestfingerprint."
+    );
     const patchIds = Object.keys(exported.approvalPatch.questions);
     assert.deepEqual(patchIds, ["havo-2021-t1-q01"],
       "Alleen de expliciet goedgekeurde kandidaat mag in de approval patch komen.");
