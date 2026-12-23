@@ -164,12 +164,12 @@ async function installMock(page) {
     unauthPage.on("pageerror", e => errors.push("unauthenticated: " + e.message));
     await installMock(unauthPage);
     await unauthPage.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
-    await unauthPage.waitForURL(/docentomgeving\\.html\\?next=/);
+    await unauthPage.waitForURL(/docentomgeving\.html\?next=/);
     assert.equal(new URL(unauthPage.url()).searchParams.get("next"), "toetsen.html?docent=1",
       "De docentbouwer moet na centrale aanmelding de oorspronkelijke bestemming behouden");
 
     await unauthPage.goto("http://127.0.0.1:8000/oefenset-rapportage.html?id=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", { waitUntil: "networkidle" });
-    await unauthPage.waitForURL(/docentomgeving\\.html\\?next=/);
+    await unauthPage.waitForURL(/docentomgeving\.html\?next=/);
     assert.equal(new URL(unauthPage.url()).searchParams.get("next"),
       "oefenset-rapportage.html?id=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3",
       "De rapportage moet na centrale aanmelding terugkeren naar dezelfde oefenset");
@@ -182,7 +182,7 @@ async function installMock(page) {
     learnerGate.on("pageerror", e => errors.push("learner-gate: " + e.message));
     await installMock(learnerGate);
     await learnerGate.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
-    await learnerGate.waitForURL(/docentomgeving\\.html\\?next=/);
+    await learnerGate.waitForURL(/docentomgeving\.html\?next=/);
     await learnerGate.locator("#access-denied").waitFor({ state: "visible" });
     await learnerGateContext.close();
 
