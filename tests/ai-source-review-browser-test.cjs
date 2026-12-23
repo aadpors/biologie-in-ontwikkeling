@@ -51,8 +51,12 @@ const assert = require("node:assert/strict");
         httpErrors
       }) + " · " + error.message);
     }
-    assert.equal(await page.locator("#loadState").innerText(), "Acht bronbundels gecontroleerd",
-      "De reviewpagina moet alle acht kandidaten met geldige bronhashes laden.");
+    const loadState = await page.locator("#loadState").innerText();
+    const loadDetail = await page.locator("#loadDetail").innerText();
+    assert.equal(loadState, "Acht bronbundels gecontroleerd",
+      "De reviewpagina moet alle acht kandidaten met geldige bronhashes laden. " + JSON.stringify({
+        loadState, loadDetail, pageErrors, consoleErrors, failedRequests, httpErrors
+      }));
     assert.equal(await page.locator("#candidateList .candidate").count(), 8);
     assert.equal(await page.locator("#globalState").innerText(), "Bronintegriteit akkoord");
     assert.equal(await page.locator("#export").isEnabled(), true);
