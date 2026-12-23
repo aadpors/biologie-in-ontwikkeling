@@ -384,10 +384,10 @@ def _normalise_current(raw, framework, themes, number, *, require_specification=
         mastery_verb = str(item.get("mastery_verb") or "").strip()
         if require_specification:
             concept_code = concept.split(" ", 1)[0]
-            if concept_code.startswith("A"):
-                if specification_ref != concept_code:
+            if code.startswith("A"):
+                if specification_ref != code:
                     raise RubriceringAIError(
-                        f"Vraag {number}: domein-A-koppeling '{concept_code}' mist de juiste specificatieverwijzing."
+                        f"Vraag {number}: domein-A-koppeling '{code}' mist de juiste specificatieverwijzing."
                     )
                 if mastery_level != "vaardigheid" or mastery_verb != "n.v.t.":
                     raise RubriceringAIError(
