@@ -182,7 +182,7 @@
         const basePath = location.pathname.slice(0, location.pathname.lastIndexOf("/") + 1);
         const allowed = new Set(["bibliotheek.html", "toetsen.html", "oefenset-rapportage.html"]);
         const filename = target.pathname.split("/").pop();
-        if (target.origin !== location.origin || !target.pathname.startsWith(basePath) || !allowed.has(filename)) return null;
+        if (target.origin !== location.origin || target.pathname !== basePath + filename || !allowed.has(filename)) return null;
         if (filename === "toetsen.html") target.searchParams.set("docent", "1");
         return target.href;
       } catch {
