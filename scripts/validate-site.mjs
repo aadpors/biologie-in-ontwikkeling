@@ -271,9 +271,14 @@ assert.equal(sourceTotals.noDirectMatchQuestionCount ?? 0, noDirectMatchQuestion
   'Het aantal expliciete curriculum-niet-matches in de totalen wijkt af');
 assert.equal(sourceTotals.unclassifiedQuestionCount, unclassifiedQuestions.length, 'Het aantal ongeclassificeerde vragen in de totalen wijkt af');
 if (hasProgrammeRubricSnapshot) {
+  const validatedProgrammeQuestions = sourceDataset.questions.filter(question =>
+    hasLegacyUnrefreshedDataset
+      ? question.classification.source === 'dual-programme-ai-reviewed'
+      : question.classification.source === 'current-programme-ai-reviewed'
+  );
   assert.equal(sourceTotals.programmeRubricQuestionCount,
-    sourceDataset.questions.filter(question => question.classification.source === 'current-programme-ai-reviewed').length,
-    'Het aantal vragen met de huidige CE-rubricering in de totalen wijkt af');
+    validatedProgrammeQuestions.length,
+    'Het aantal vragen met de actuele rubriceringsbron in de totalen wijkt af');
 }
 for (const question of noDirectMatchQuestions) {
   const programmes = question.classification.programmes || {};
