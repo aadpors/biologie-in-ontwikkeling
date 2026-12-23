@@ -3,7 +3,7 @@
 **Laatst bijgewerkt:** 23 december 2026  
 **Werkbranch:** feature/docentomgeving-auth-privacy  
 **Basis:** main  
-**Status per 23 december 2026:** stappen 1 tot en met 4 zijn gebouwd op de feature-branch. De roltrigger uit stap 2 staat in productie. De volledige CI-run #5411 is afgerond met succes voor alle zeven actieve jobs. Daarna is nog een gerichte beveiligingsverbetering tegen account-enumeratie toegevoegd; CI-run #5413 voor die laatste codewijziging staat bij deze update nog in de wachtrij. De nieuwe stemmigratie en frontendwijzigingen zijn niet naar `main` gemerged of live gepubliceerd.
+**Status per 23 december 2026:** stappen 1 tot en met 4 zijn gebouwd op de feature-branch. De roltrigger uit stap 2 staat in productie. De volledige actuele CI-run #5415 (`51439109328`) is afgerond met succes voor alle zeven actieve jobs, inclusief de aanvullende afscherming tegen account-enumeratie. De nieuwe stemmigratie en frontendwijzigingen zijn niet naar `main` gemerged of live gepubliceerd.
 
 ## Doel
 
@@ -156,8 +156,9 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - Geen productieaccounts, rollen, oefensets, leerlinggegevens of historische stemmen gewijzigd.
 
 ### Nog te valideren
-- CI-run #5411 (`51437644207`, commit vóór de aanvullende account-enumeratiehardening): alle zeven actieve jobs geslaagd, waaronder `homepage-browser`, `practice-browser`, `admin-browser`, `learner-account-browser`, `validate` en `learner-supabase-local`. De vijf conditionele jobs die niet voor deze wijziging van toepassing waren, zijn overgeslagen.
-- CI-run #5413 (`51438799793`, commit `d0988945ef4c55e1ca0b35ffceb6742e61c2859e`): gestart na de aanvullende loginfout-hardening; status was bij deze handover-update nog `queued`. Controleer deze run voordat de PR uit draft wordt gehaald.
+- CI-run #5415 (`51439109328`, commit `089ae4cdfb72ad9cff8c01ffeba1f41eb2eed847`): volledig geslaagd. Alle zeven actieve jobs zijn succesvol afgerond: `changes`, `admin-browser`, `validate`, `homepage-browser`, `learner-account-browser`, `practice-browser` en `learner-supabase-local`. De vijf conditionele jobs zijn overgeslagen omdat ze niet van toepassing waren.
+- De actuele `homepage-browser`-job bevat de regressietests voor de neutrale loginfout bij zowel een onbekend e-mailadres als een rate-limitfout. De lokale Supabase-job heeft de nieuwe test voor docentrollen, eigen stemmen, leerlinguitsluiting en openbare aggregate totals succesvol uitgevoerd.
+- Eerdere tussentijdse runs #5413 en #5414 zijn tijdens opvolgende branchupdates geannuleerd en tellen niet mee als eindvalidatie.
 - Controleer de Supabase Auth URL allowlist en de beide e-mailtemplates (**Confirm sign up** en **Magic link or OTP**) vóór een uiteindelijke livegang.
 - Een echte productie-smoketest met een bestaand of expliciet aangemaakt docentaccount pas na afzonderlijke vrijgavebeslissing; tijdens deze stap is geen account gebruikt of aangemaakt.
 
@@ -172,7 +173,6 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - Commits van de eerste gerichte wijziging: `591fff1f5f37375584ffaee5333ccb4bf3ecbd01` (frontend) en `d0988945ef4c55e1ca0b35ffceb6742e61c2859e` (regressietest). De aanscherping die ook rate-limitfouten neutraliseert, staat in de daaropvolgende commits `28f88355533781f75e01a34eab2ab8379d494f55` (frontend) en `5b34d6eb87c8dcfa615b2ac331f5bf3296240c50` (regressietest).
 
 ### Laatste status en vervolgstappen
-- De eerdere volledige workflow-run #5411 is volledig geslaagd; de eerder hangende `homepage-browser`-job is dus alsnog succesvol afgerond.
-- Run #5413 valideert de extra beveiligingswijziging. Op het moment van schrijven stond deze run nog in de wachtrij; de uitslag is nog niet bekend.
+- De volledige actuele workflow-run #5415 is geslaagd op commit `089ae4cdfb72ad9cff8c01ffeba1f41eb2eed847`. Alle zeven actieve jobs zijn succesvol; geen relevante testjob is mislukt of overgeslagen.
 - De Supabase-dashboardinstellingen voor Auth URL-allowlist en e-mailtemplates (**Confirm sign up** en **Magic link or OTP**) blijven een handmatige controle. De beschikbare GitHub/Supabase-connector kan deze Auth-dashboardinstellingen niet aanpassen; er is niets aan die instellingen gewijzigd.
 - PR #158 blijft draft. Niet samenvoegen, niet deployen en de nieuwe stemmigratie niet op productie toepassen zonder afzonderlijke vrijgavebeslissing.
