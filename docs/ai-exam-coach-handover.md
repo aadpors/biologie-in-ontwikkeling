@@ -1247,3 +1247,17 @@ De contextgroep **“Groenten telen op Mars”** (HA-1018-a-21-1, vragen 8–12)
 
 De vijf centrale records zijn opgeslagen met rationale, bewijs, specificatieverwijzing, beheersingsniveau en handelingswerkwoord. Voor Q12 is de aanvullende M2.3-koppeling nadrukkelijk als alternatieve route gemarkeerd. Deze updates zijn nog geen goedkeuring van de vijf AI-bronbundels en wijzigen de afzonderlijke Examenverwerker-rubriceringsstap niet.
 
+
+## Aanvulling 23 december 2026 — herbeoordeling havo 2021 tijdvak 1 vragen 13–18
+
+De contextgroep **“Galstenen”** (HA-1018-a-21-1, vragen 13–18) is inhoudelijk opnieuw beoordeeld met de havo-syllabus CE 2028 versie 2, contextfragmenten pagina 8–9, vraagbeelden en officiële antwoordmodellen.
+
+- Q13: A8.1 (CT-scan/visuele informatie interpreteren); geen niet-getoetste lever-eindterm toegevoegd.
+- Q14: primair O1.6.3 (ijzer in bloedplasma en hergebruik voor hemoglobine); aanvullende A8.1-koppeling voor het lezen van de gelabelde organenafbeelding.
+- Q15: O1.4.1 en O1.4.3 (afvoergang/verteringsorgaan en verteringsenzym trypsinogeen).
+- Q16: O1.6.1 (kortste route van leverader naar huid; CV-volgorde 5–9–8–3–7–1).
+- Q17: O1.5.3 (uitscheidende rol van de nieren; ultrafiltratie).
+- Q18: O1.4.3 (minder emulgering door galtekort en daardoor minder effectieve vetvertering door lipase).
+
+De zes centrale records bevatten nu rationale, bewijs en specifieke syllabusrijen. Deze classificaties zijn niet hetzelfde als een menselijke bronbundelgoedkeuring en maken de afzonderlijke Examenverwerker-rubriceringsstap niet automatisch compleet.
+
