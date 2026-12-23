@@ -176,6 +176,12 @@ const anonymousStart = await request("/rest/v1/rpc/start_teacher_practice_set", 
 });
 assert(!anonymousStart.response.ok, "Anonymous learners must not create reportable set participation.");
 
+const beforeStartProgress = await request("/rest/v1/rpc/record_teacher_practice_set_progress", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_answer: { choice: "C" }, p_self_score: null, p_answer_model_revealed: false, p_answered: true }
+});
+assert(!beforeStartProgress.response.ok, "Learners must start the set before writing set progress.");
+
 const start = await expectOk("/rest/v1/rpc/start_teacher_practice_set", {
   token: learnerLogin.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
 }, "Start set as a permanent learner");
@@ -193,6 +199,14 @@ await expectOk("/rest/v1/rpc/record_teacher_practice_set_first_attempt", {
   token: learnerLogin.access_token, method: "POST",
   body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_answer: { choice: "C", checked: true }, p_earned_points: 1, p_max_points: 1, p_attempted_at: new Date().toISOString() }
 }, "Save first independent set attempt");
+
+// A normal-module first attempt on the same question must not count as an attempt in this set.
+const globalAttempt = await request("/rest/v1/bioscope_learner_first_attempts", {
+  key: serviceKey, token: serviceKey, method: "POST",
+  body: { user_id: learner.id, question_id: "havo-2026-t1-q02", earned_points: 1, max_points: 2 },
+  headers: { Prefer: "return=minimal" }
+});
+assert(globalAttempt.response.ok, "Service role could not create the normal-module attempt fixture.");
 
 const aiAfterFirst = await expectOk("/rest/v1/rpc/record_bioscope_ai_assistance", {
   key: serviceKey, token: serviceKey, method: "POST",
@@ -229,4 +243,33 @@ assert(reportAttempts.find(item => item.question_id === "havo-2026-t1-q01")?.ai_
 assert(reportAttempts.find(item => item.question_id === "havo-2026-t1-q02")?.ai_used_before_attempt === true,
   "AI used before an attempt must be visible in the report.");
 
-console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published-set editing with stable share code, direct-table RLS and private-schema exposure.");
+// Metadata edits keep reporting intact after a learner has started; changing the
+// ordered question list is rejected so historical attempts cannot be orphaned.
+await expectOk("/rest/v1/rpc/update_teacher_practice_set", {
+  token: login.access_token, method: "POST",
+  body: {
+    p_practice_set_id: createdSet.id,
+    p_title: "Supabase integratietest hernoemd",
+    p_instructions: "Instructie bijgewerkt",
+    p_settings: { shuffle: false },
+    p_items: [{ question_id: "havo-2026-t1-q01" }, { question_id: "havo-2026-t1-q02" }]
+  }
+}, "Edit metadata without changing a started set's questions");
+const changedSetQuestions = await request("/rest/v1/rpc/update_teacher_practice_set", {
+  token: login.access_token, method: "POST",
+  body: {
+    p_practice_set_id: createdSet.id,
+    p_title: "Deze vraagselectie mag niet worden opgeslagen",
+    p_instructions: "",
+    p_settings: { shuffle: false },
+    p_items: [{ question_id: "havo-2026-t1-q03" }]
+  }
+});
+assert(!changedSetQuestions.response.ok, "A started set must reject question-list changes.");
+const reportAfterEdit = await expectOk("/rest/v1/rpc/get_teacher_practice_set_report", {
+  token: login.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Read report after metadata edit");
+assert(reportAfterEdit.participants[0].first_attempts.length === 2,
+  "Editing set metadata must not remove historical first attempts.");
+
+console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published-set editing with stable share code, set-scoped first attempts, report preservation, direct-table RLS and private-schema exposure.");
