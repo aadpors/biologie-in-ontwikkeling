@@ -200,9 +200,7 @@
       if (/rate limit|too many requests|over_email_send_rate_limit/i.test(message)) {
         return "Er zijn kort achter elkaar te veel aanmeldlinks aangevraagd. Wacht even en probeer het opnieuw.";
       }
-      if (/user not found|email not found/i.test(message)) {
-        return "Voor dit e-mailadres bestaat nog geen account. Kies ‘Account aanmaken’ om te registreren.";
-      }
+      // Never reveal whether an e-mailadres is registered in BioScope.
       return "De aanvraag is niet gelukt. Controleer het e-mailadres en probeer het opnieuw.";
     }
 
