@@ -620,8 +620,8 @@ class RubriceringAITests(unittest.TestCase):
             1,
             require_specification=True,
             mastery_levels={"benoemen": ["beschrijven"]},
-        specification_index=small_specification_index(),
-        school_level="havo",
+            specification_index=small_specification_index(),
+            school_level="havo",
         )
         self.assertEqual(result[0]["code"], "A1")
         self.assertEqual(result[0]["specification_ref"], "A1")
@@ -657,8 +657,8 @@ class RubriceringAITests(unittest.TestCase):
                 1,
                 require_specification=True,
                 mastery_levels={"benoemen": ["beschrijven"]},
-            specification_index=small_specification_index(),
-            school_level="havo",
+                specification_index=small_specification_index(),
+                school_level="havo",
             )
 
 
