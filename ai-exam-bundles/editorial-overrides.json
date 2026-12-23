@@ -857,6 +857,138 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift verlangt dat de zouttolerantiegenen van N. oleoabundans in het genoom/DNA van S. obliquus worden gebracht, bijvoorbeeld met genetische modificatie. Tabel 71M1 toont het algemene principe van gewenst DNA inbrengen; de specifieke genen en de twee algensoorten komen uit de examenvraag en context."
       ]
+    },
+    "havo-2022-t1-q09": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (zenuwcellen en de verbinding tussen sensorische zenuwcel, schakelneuron en motorische zenuwcel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont algemene zenuwceltypen en verbindingen, maar beeldt de kniepeesreflex niet specifiek af."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (anatomische indeling van het zenuwstelsel in hersenen, ruggenmerg en perifere zenuwen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont de plaats van het ruggenmerg binnen het centrale zenuwstelsel; de reflexboog zelf moet uit de examenvraag en kennis van reflexen worden beredeneerd."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk bij de kniepeesreflex aan een reflexboog: een prikkel uit de spier wordt via een sensorische zenuwcel naar het ruggenmerg geleid; daar kan via een schakelneuron een motorische zenuwcel worden geactiveerd. Gebruik BiNaS 7, tabel 88A, om de verschillende zenuwceltypen uit elkaar te houden."
+        },
+        {
+          "stage": 2,
+          "text": "Bekijk vervolgens tabel 88B: het ruggenmerg hoort bij het centrale zenuwstelsel, maar is niet hetzelfde als de hersenen. Bij deze reflex hoeft het signaal niet eerst naar de hersenen; als de plaatselijke reflexboog in het ruggenmerg intact is, kan de knie nog reflexmatig bewegen."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift verlangt dat blijkt dat voor de kniepeesreflex geen verbinding met de hersenen nodig is, dat alleen een deel van de zenuwcellen in het ruggenmerg betrokken is of dat de reflexboog intact is. BiNaS 88A/88B ondersteunen de algemene anatomie en celtypen, maar tonen de kniepeesreflex niet als specifieke reflexboog."
+      ]
+    },
+    "havo-2022-t1-q10": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (motorische zenuwcellen en hun verbinding met spiervezels) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (functionele indeling van het zenuwstelsel: autonoom versus dierlijk/animale zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 88A, en volg de motorische zenuwcel tot aan de spiervezels. Een motorische zenuwcel voert impulsen van het centrale zenuwstelsel naar een spier; een sensorische zenuwcel voert informatie juist naar het centrale zenuwstelsel."
+        },
+        {
+          "stage": 2,
+          "text": "Bekijk tabel 88B voor het onderscheid tussen het autonome en het animale zenuwstelsel. De beenspieren waarmee Tobias bewust fietst behoren tot het animale (somatische) zenuwstelsel. Combineer dus het type zenuwcel met het juiste deel van het zenuwstelsel."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord A: motorische zenuwcellen van het animale zenuwstelsel. De vraag gaat om het stimuleren van de zenuwen die skeletspieren aansturen, niet om sensorische zenuwcellen of het autonome zenuwstelsel."
+      ]
+    },
+    "havo-2022-t1-q11": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek het begrip voor cellen die nog niet zijn gespecialiseerd en die zich kunnen ontwikkelen tot verschillende typen gespecialiseerde cellen. In de context gaat het om zulke cellen die onderzoekers willen laten uitgroeien tot zenuwcellen."
+        },
+        {
+          "stage": 2,
+          "text": "Maak onderscheid tussen een ongedifferentieerde cel en een gespecialiseerde zenuwcel. De naam die voor de ongedifferentieerde cellen in deze context wordt gebruikt, is 'stamcellen'."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift verlangt uitsluitend de term 'stamcellen'. Er is in BiNaS 7 geen tabel gevonden die deze specifieke stamceltoepassing rechtstreeks behandelt; forceer daarom geen tabelnummer."
+      ]
+    },
+    "havo-2022-t1-q12": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71F",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71F (schema regeling transcriptie en genexpressie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk eerst na over wat er bij celdifferentiatie verandert: krijgen zenuwcellen een ander DNA, of worden in een zenuwcel andere genen afgelezen dan in een ongedifferentieerde cel? Gebruik BiNaS 7, tabel 71F, om te zien hoe transcriptie van genen kan worden geactiveerd of geremd."
+        },
+        {
+          "stage": 2,
+          "text": "Een zenuwcel en een stamcel van dezelfde persoon hebben in beginsel hetzelfde genoom. Ze verschillen doordat andere genen tot expressie komen: bepaalde genen worden wel of niet getranscribeerd en daardoor ontstaan andere eiwitten. Koppel dit aan de antwoordoptie over genexpressie."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord D: zenuwcellen hebben een andere genexpressie. Wijs antwoorden over een ander genoom, genotype of karyotype af: de vraag toetst het verschil in welke genen actief zijn, niet een andere DNA-inhoud."
+      ]
+    },
+    "havo-2022-t1-q13": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (Schwann-cellen en myelineschede rond axonen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (anatomische indeling in centraal en perifeer zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 88A, de Schwanncel bij een myeline-omhuld axon. Let erop dat Schwanncellen om axonen liggen en de myelineschede vormen; ze zijn dus niet de zenuwcel zelf."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik daarna tabel 88B om centraal en perifeer zenuwstelsel te onderscheiden. De zenuwen buiten hersenen en ruggenmerg behoren tot het perifere zenuwstelsel. Koppel de Schwanncel aan dat deel van het zenuwstelsel."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord B: cellen van Schwann in het perifere zenuwstelsel. De tabel 88A benoemt de Schwanncel; tabel 88B helpt de plaats van het perifere zenuwstelsel te herkennen. Verwar Schwanncellen niet met de gliacellen die myeline in het centrale zenuwstelsel vormen."
+      ]
     }
   }
 }
