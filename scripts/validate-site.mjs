@@ -93,8 +93,8 @@ for (const question of sourceDataset.questions) {
     assert.ok(classification.theme && classification.concept && classification.end,
       question.id + ': thema, concept of eindterm ontbreekt');
   } else {
-    assert.equal(classification.source, 'dual-programme-ai-reviewed',
-      question.id + ': een expliciete niet-match moet uit de gecontroleerde dubbelrubricering komen');
+    assert.equal(classification.source, 'current-programme-ai-reviewed',
+      question.id + ': een expliciete niet-match moet uit de gecontroleerde huidige CE-rubricering komen');
     assert.equal(classification.programmes?.current?.status, 'no_direct_match',
       question.id + ': no_direct_match moet ook in het huidige examenprogramma zijn vastgelegd');
     assert.ok(String(classification.programmes.current.reason || '').trim().length >= 20,
@@ -102,51 +102,39 @@ for (const question of sourceDataset.questions) {
   }
   assert.ok([
     'teacher-reviewed', 'legacy-curated-rubric', 'historical-curated-rubric',
-    'reviewed-rubric-2023', 'existing-rubric-2024-2026', 'dual-programme-ai-reviewed'
+    'reviewed-rubric-2023', 'existing-rubric-2024-2026', 'current-programme-ai-reviewed'
   ].includes(classification.source),
     question.id + ': rubricering heeft geen toegestane gecontroleerde herkomst');
-  if (classification.source === 'dual-programme-ai-reviewed') {
-    const frameworks = programmeTaxonomy.programmeFrameworks?.[question.level];
-    const programmes = classification.programmes || {};
-    assert.ok(frameworks?.current && frameworks?.from2029,
-      question.id + ': curriculumraamwerken ontbreken voor het examenniveau');
-    assert.equal(programmes.review_status === 'ai_reviewed' || programmes.review_status === 'teacher_reviewed', true,
-      question.id + ': dubbelrubricering heeft geen toegestane reviewstatus');
-    assert.equal(programmes.current?.framework_id, frameworks.current.id,
+  if (classification.source === 'current-programme-ai-reviewed') {
+    const framework = programmeTaxonomy.programmeFrameworks?.[question.level]?.current;
+    const current = classification.programmes?.current;
+    assert.ok(framework && framework.status === 'established' && framework.scope === 'CE',
+      question.id + ': actieve CE-taxonomie ontbreekt voor het examenniveau');
+    assert.equal(classification.programmes?.review_status === 'ai_reviewed' ||
+      classification.programmes?.review_status === 'teacher_reviewed', true,
+      question.id + ': huidige rubricering heeft geen toegestane reviewstatus');
+    assert.equal(current?.framework_id, framework.id,
       question.id + ': huidige rubricering verwijst naar de verkeerde CvTE-bron');
-    assert.equal(programmes.from2029?.framework_id, frameworks.from2029.id,
-      question.id + ': toekomstige rubricering verwijst naar de verkeerde SLO-bron');
-    assert.equal(programmes.current?.reviewed, true,
-      question.id + ': CvTE-koppeling is niet gecontroleerd');
-    assert.equal(programmes.from2029?.reviewed, true,
-      question.id + ': SLO-koppeling is niet gecontroleerd');
-    if (programmes.current.status === 'mapped') {
-      const term = frameworks.current.endterms.find(item => item.code === programmes.current.endterm_code);
-      assert.ok(term, question.id + ': onbekende CvTE-eindterm');
-      assert.equal(programmes.current.endterm, term.label,
-        question.id + ': CvTE-eindtermtekst wijkt af');
-      assert.ok(term.concepts?.includes(programmes.current.concept_code),
-        question.id + ': onbekend concept bij de CvTE-eindterm');
+    assert.equal(current?.reviewed, true,
+      question.id + ': huidige CE-koppeling is niet gecontroleerd');
+    assert.ok(String(current?.revalidation_status || '').includes('pending'),
+      question.id + ': gedetailleerde hercontrole tegen syllabus 2028 is niet zichtbaar');
+    assert.ok(!Object.prototype.hasOwnProperty.call(classification.programmes, 'from2029'),
+      question.id + ': toekomstprogramma mag niet actief in de oefendataset staan');
+    if (current.status === 'mapped') {
+      const term = framework.endterms.find(item => item.code === current.endterm_code);
+      assert.ok(term, question.id + ': onbekende CE-eindterm');
+      assert.equal(current.endterm, term.label,
+        question.id + ': CE-eindtermtekst wijkt af');
+      assert.ok(term.concepts?.includes(current.concept_code),
+        question.id + ': onbekend deelconcept bij de CE-eindterm');
+      assert.deepEqual(current.official_codes || [], term.official_codes || [],
+        question.id + ': officiële B–F-crosswalk wijkt af');
     } else {
-      assert.equal(programmes.current.status, 'no_direct_match',
-        question.id + ': ongeldige status voor de CvTE-koppeling');
-      assert.ok(String(programmes.current.reason || '').trim().length >= 20,
-        question.id + ': CvTE-no-direct-match is onvoldoende gemotiveerd');
-    }
-    if (programmes.from2029.status === 'mapped') {
-      const term = frameworks.from2029.endterms.find(item => item.id === programmes.from2029.endterm_id);
-      assert.ok(term, question.id + ': onbekende SLO-eindterm');
-      assert.equal(programmes.from2029.endterm_label, term.label,
-        question.id + ': SLO-eindtermtekst wijkt af');
-      assert.equal(programmes.from2029.subdomain_code, term.subdomain_code,
-        question.id + ': SLO-subdomeincode wijkt af');
-      assert.equal(programmes.from2029.subdomain, term.subdomain,
-        question.id + ': SLO-subdomein wijkt af');
-    } else {
-      assert.equal(programmes.from2029.status, 'no_direct_match',
-        question.id + ': ongeldige status voor de SLO-koppeling');
-      assert.ok(String(programmes.from2029.reason || '').trim().length >= 20,
-        question.id + ': SLO-no-direct-match is onvoldoende gemotiveerd');
+      assert.equal(current.status, 'no_direct_match',
+        question.id + ': ongeldige status voor de huidige CE-koppeling');
+      assert.ok(String(current.reason || '').trim().length >= 20,
+        question.id + ': huidige CE-no-direct-match is onvoldoende gemotiveerd');
     }
   }
   if (question.correctAnswerLetter) {
