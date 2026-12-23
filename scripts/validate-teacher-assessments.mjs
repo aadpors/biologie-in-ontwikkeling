@@ -13,9 +13,13 @@ assert.ok(examPage.includes('get_public_teacher_practice_set')&&examPage.include
 assert.ok(examPage.includes('record_teacher_practice_set_progress')&&examPage.includes('record_teacher_practice_set_first_attempt'),'Normale leerlingomgeving mist setgebonden voortgangs- of eerste-pogingenregistratie');
 const answerSaveStart=examPage.indexOf('function saveAnswer(id,value){');
 const answerSave=answerSaveStart>=0?examPage.slice(answerSaveStart,examPage.indexOf('\n',answerSaveStart)):'';
-assert.ok(answerSave.includes('queuePracticeSetProgress(id)')&&answerSave.includes('queuePracticeSetFirstAttempt(question)'),'Gewijzigde antwoorden moeten de setgebonden voortgang en eerste poging opslaan');
+assert.ok(answerSave.includes('queueLearnerProgressSync(id)')&&answerSave.includes('queueLearnerFirstAttempt(question)')&&!answerSave.includes('queuePracticeSetProgress')&&!answerSave.includes('queuePracticeSetFirstAttempt'),'Gewijzigde antwoorden moeten via de bestaande leerlingroutering worden opgeslagen, zonder dubbele setregistratie');
+const progressDispatcher=examPage.slice(examPage.indexOf('function queueLearnerProgressSync'),examPage.indexOf('function readLearnerPending'));
+assert.ok(progressDispatcher.includes('if(activePracticeSet){queuePracticeSetProgress(questionId);return;}'),'De centrale voortgangsrouter moet setvoortgang registreren in setmodus');
+const firstAttemptDispatcher=examPage.slice(examPage.indexOf('function queueLearnerFirstAttempt'),examPage.indexOf('async function syncPendingLearnerFirstAttempts'));
+assert.ok(firstAttemptDispatcher.includes('if(activePracticeSet&&!forceGlobal)return queuePracticeSetFirstAttempt(q);'),'De centrale eerste-pogingsrouter moet setpogingen registreren in setmodus');
 const controlBinding=examPage.slice(examPage.indexOf('function bindQuestionControls'),examPage.indexOf('function bindAiCoach'));
-assert.ok(controlBinding.includes('queuePracticeSetProgress(q.id)')&&controlBinding.includes('queuePracticeSetFirstAttempt(q)'),'Antwoordmodel- en scoreacties moeten ook setgebonden voortgang registreren');
+assert.ok(controlBinding.includes('queueLearnerProgressSync(q.id)')&&controlBinding.includes('queueLearnerFirstAttempt(q)'),'Antwoordmodel- en scoreacties moeten via dezelfde leerlingroutering lopen');
 
 assert.ok(examPage.includes('practiceSetPreparing')&&examPage.includes('Verlaat deze oefenset'),'Setmodus moet toegang en een expliciete uitgang afhandelen');
 assert.ok(examPage.includes('async function leavePracticeSet()')&&examPage.includes('await syncPendingPracticeSetFirstAttempts()')&&examPage.includes('Niet alle eerste pogingen konden online worden opgeslagen'),'Verlaten moet openstaande voortgang en eerste pogingen veilig wegschrijven vóór navigatie');
