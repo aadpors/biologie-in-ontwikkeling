@@ -281,7 +281,8 @@ begin
   where s.id=p_practice_set_id and s.status='published' and i.question_id=p_question_id
  ) then raise exception 'The question is not part of this published practice set'; end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text||':'||p_question_id,0));
- v_has_first_attempt:=exists(select 1 from public.bioscope_learner_first_attempts a where a.user_id=p_user_id and a.question_id=p_question_id);
+ v_has_first_attempt:=exists(select 1 from public.bioscope_learner_first_attempts a where a.user_id=p_user_id and a.question_id=p_question_id)
+  or exists(select 1 from bioscope_private.teacher_practice_set_first_attempts a where a.user_id=p_user_id and a.question_id=p_question_id);
  insert into bioscope_private.learner_ai_question_usage(user_id,question_id)
  values(p_user_id,p_question_id)
  on conflict(user_id,question_id) do update set last_successful_at=now(),successful_response_count=bioscope_private.learner_ai_question_usage.successful_response_count+1;
