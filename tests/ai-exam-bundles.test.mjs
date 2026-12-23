@@ -41,6 +41,28 @@ test("editorial overrides merge programme links and private reference pointers w
   assert.equal(original.classification.theme, "Bestaand thema", "Overrides must not mutate the source dataset object");
 });
 
+
+test("active AI source-review overrides contain no deferred 2029 programme links", () => {
+  const activePath = new URL("../ai-exam-bundles/editorial-overrides.json", import.meta.url);
+  const archivePath = new URL("../ai-exam-bundles/editorial-overrides-2029-archive.json", import.meta.url);
+  const active = JSON.parse(fs.readFileSync(activePath, "utf8"));
+  const archived = JSON.parse(fs.readFileSync(archivePath, "utf8"));
+  for (const [questionId, override] of Object.entries(active.questions)) {
+    assert.equal(
+      Object.prototype.hasOwnProperty.call(override.classification?.programmes || {}, "from2029"),
+      false,
+      questionId + ": uitgesteld 2029-programma mag niet in actieve AI-bronbundels worden geladen"
+    );
+  }
+  assert.equal(archived.active, false);
+  assert.equal(archived.scope, "archive_only");
+  assert.ok(Object.keys(archived.questions).length > 0);
+  assert.ok(Object.values(archived.questions).every(question =>
+    Boolean(question.classification?.programmes?.from2029)
+  ));
+});
+
+
 test("answer model naming follows the published exercise module", () => {
   assert.equal(answerSnippetFilename({level:"havo",year:2026,period:1,interactionType:"open",number:4}),"cv-ha26t1-open-4.jpg");
   assert.equal(answerSnippetFilename({level:"vwo",year:2025,period:2,interactionType:"gesloten",number:12}),"cv-vw25t2-closed-12.jpg");
