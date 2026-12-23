@@ -346,9 +346,9 @@ assert.equal(sourceTotals.noDirectMatchQuestionCount ?? 0, noDirectMatchQuestion
 assert.equal(sourceTotals.unclassifiedQuestionCount, unclassifiedQuestions.length, 'Het aantal ongeclassificeerde vragen in de totalen wijkt af');
 if (hasProgrammeRubricSnapshot) {
   const validatedProgrammeQuestions = sourceDataset.questions.filter(question =>
-    hasLegacyUnrefreshedDataset
-      ? question.classification.source === 'dual-programme-ai-reviewed'
-      : question.classification.source === 'current-programme-ai-reviewed'
+    question.classification.source === 'current-programme-ai-reviewed' ||
+    (hasLegacyUnrefreshedDataset &&
+      question.classification.source === 'dual-programme-ai-reviewed')
   );
   assert.equal(sourceTotals.programmeRubricQuestionCount,
     validatedProgrammeQuestions.length,
