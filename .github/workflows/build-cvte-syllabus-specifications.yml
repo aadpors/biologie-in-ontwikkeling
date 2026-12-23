@@ -41,7 +41,28 @@ jobs:
           assert len(specs["vwo"]["content"]) > 20000
           assert "Subdomein A1." in specs["havo"]["content"] and "M2.1" in specs["havo"]["content"] and "P4.4" in specs["havo"]["content"]
           assert "Subdomein A1." in specs["vwo"]["content"] and "M1.1" in specs["vwo"]["content"] and "O9.1" in specs["vwo"]["content"] and "P4.4" in specs["vwo"]["content"]
-          print({level: len(item["content"]) for level, item in specs.items()})
+          for level, item in specs.items():
+              index = item["specification_index"]
+              assert len(index) >= (25 if level == "havo" else 29)
+              assert "A1" in index and "A5" in index
+              assert "A10" not in index
+              assert all(entry["rows"] for code, entry in index.items() if code.startswith(("M", "O", "P")))
+          assert specs["havo"]["specification_index"]["M2.1"]["rows"][3]["mastery_level"] == "benoemen"
+          assert specs["havo"]["specification_index"]["P1.2"]["rows"][2]["mastery_level"] == "beargumenteren"
+          assert specs["havo"]["specification_index"]["P4.1"]["rows"][0]["mastery_level"] == "niet_in_tabel"
+          assert specs["havo"]["specification_index"]["P4.1"]["rows"][0]["requires_human_review"] is True
+          assert specs["vwo"]["specification_index"]["M1.1"]["rows"][0]["mastery_level"] == "benoemen"
+          assert specs["vwo"]["specification_index"]["O9.1"]["rows"][0]["mastery_level"] == "benoemen"
+          assert specs["vwo"]["specification_index"]["P1.2"]["rows"][4]["mastery_level"] == "beargumenteren"
+          print({
+              level: {
+                  "characters": len(item["content"]),
+                  "specification_codes": len(item["specification_index"]),
+                  "specification_rows": sum(len(entry["rows"]) for entry in item["specification_index"].values()),
+                  "human_review_rows": sum(1 for entry in item["specification_index"].values() for row in entry["rows"] if row["requires_human_review"]),
+              }
+              for level, item in specs.items()
+          })
           PY
 
       - name: Commit generated syllabus specification text
