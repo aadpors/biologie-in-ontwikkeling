@@ -563,6 +563,73 @@ class RubriceringAITests(unittest.TestCase):
         self.assertNotIn("future_programme", payload)
         self.assertNotIn("future_matches", payload["required_json"]["questions"][0])
 
+
+    def test_current_only_domain_a_skill_uses_the_official_a_code(self):
+        config = small_config()
+        framework = config["current"]
+        framework["endterms"].append({
+            "code": "A1",
+            "label": "A1 · Informatievaardigheden",
+            "title": "Informatievaardigheden",
+            "concepts": ["Informatievaardigheden"],
+            "suggestedTheme": "Biologische vaardigheden",
+            "official_codes": ["A1"],
+        })
+        result = rubricering_ai._normalise_current(
+            [{
+                "code": "A1",
+                "concept": "Informatievaardigheden",
+                "specification_ref": "A1",
+                "mastery_level": "vaardigheid",
+                "mastery_verb": "n.v.t.",
+                "theme": "Biologische vaardigheden",
+                "confidence": 0.9,
+                "rationale": "De kandidaat moet gegevens doelgericht verwerken.",
+                "evidence": "De vraag vraagt om informatie uit de tabel te selecteren.",
+            }],
+            framework,
+            config["themes"] + ["Biologische vaardigheden"],
+            1,
+            require_specification=True,
+            mastery_levels={"benoemen": ["beschrijven"]},
+        )
+        self.assertEqual(result[0]["code"], "A1")
+        self.assertEqual(result[0]["specification_ref"], "A1")
+        self.assertEqual(result[0]["mastery_level"], "vaardigheid")
+        self.assertEqual(result[0]["mastery_verb"], "n.v.t.")
+
+    def test_current_only_domain_a_skill_rejects_wrong_specification_code(self):
+        config = small_config()
+        framework = config["current"]
+        framework["endterms"].append({
+            "code": "A1",
+            "label": "A1 · Informatievaardigheden",
+            "title": "Informatievaardigheden",
+            "concepts": ["Informatievaardigheden"],
+            "suggestedTheme": "Regeling en homeostase",
+            "official_codes": ["A1"],
+        })
+        with self.assertRaisesRegex(rubricering_ai.RubriceringAIError, "domein-A-koppeling"):
+            rubricering_ai._normalise_current(
+                [{
+                    "code": "A1",
+                    "concept": "Informatievaardigheden",
+                    "specification_ref": "Informatievaardigheden",
+                    "mastery_level": "vaardigheid",
+                    "mastery_verb": "n.v.t.",
+                    "theme": "Regeling en homeostase",
+                    "confidence": 0.9,
+                    "rationale": "De kandidaat moet gegevens doelgericht verwerken.",
+                    "evidence": "De vraag vraagt om informatie uit de tabel te selecteren.",
+                }],
+                framework,
+                config["themes"],
+                1,
+                require_specification=True,
+                mastery_levels={"benoemen": ["beschrijven"]},
+            )
+
+
     def test_rubricate_current_only_returns_official_code_without_future_mapping(self):
         config = small_config()
         config["mode"] = "current_only"
