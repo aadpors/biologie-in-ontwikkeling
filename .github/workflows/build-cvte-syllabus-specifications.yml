@@ -37,10 +37,10 @@ jobs:
           from pathlib import Path
           data = json.loads(Path("examenverwerker/0.19/rubricering-taxonomy.json").read_text(encoding="utf-8"))
           specs = data["rubriceringGuidance2028"]["specificationTextByLevel"]
-          assert len(specs["havo"]["content"]) > 5000
-          assert len(specs["vwo"]["content"]) > 10000
-          assert "M2.1" in specs["havo"]["content"] and "P4.4" in specs["havo"]["content"]
-          assert "M1.1" in specs["vwo"]["content"] and "O9.1" in specs["vwo"]["content"] and "P4.4" in specs["vwo"]["content"]
+          assert len(specs["havo"]["content"]) > 15000
+          assert len(specs["vwo"]["content"]) > 20000
+          assert "Subdomein A1." in specs["havo"]["content"] and "M2.1" in specs["havo"]["content"] and "P4.4" in specs["havo"]["content"]
+          assert "Subdomein A1." in specs["vwo"]["content"] and "M1.1" in specs["vwo"]["content"] and "O9.1" in specs["vwo"]["content"] and "P4.4" in specs["vwo"]["content"]
           print({level: len(item["content"]) for level, item in specs.items()})
           PY
 
