@@ -202,3 +202,7 @@ Deze paragraaf beschrijft de implementatie op de nog niet gemergede feature-bran
 - De browserproef gebruikt gemockte Auth-sessies om openbare bibliotheektoegang, geweigerde bezoekersstemmen en accountgekoppelde docentstemmen te testen.
 - De oefensetbrowserproef test de centrale aanmeldredirects en het behoud van de gevraagde bestemming voor bouwer en rapportage. Een leerlingaccount mag de docentbouwer niet openen.
 - Een afzonderlijke lokale Supabase-e2e-test dekt docentroltoekenning, leerlinguitsluiting, eigen-stem-RLS, openbare aggregate totals en het blokkeren van individuele stemrijen af. Deze test gebruikt een geïsoleerde lokale testdatabase en ruimt de tijdelijke testaccounts op.
+
+
+### Overgang vanaf oude anonieme bibliotheeksessies
+De oude bibliotheekversie gebruikte een anonieme Supabase Auth-sessie in de standaard browseropslag. De branchimplementatie beëindigt zo'n bestaande anonieme sessie automatisch wanneer de bibliotheek of centrale docentpagina wordt geopend. Er wordt geen Auth-account verwijderd en er worden geen historische stemrijen aangepast. De vijf bestaande anonieme stemmen blijven als historische records bewaard en tellen mee in de aggregate totals. Een bestaand permanent leerlingaccount wordt niet automatisch uitgelogd of als docent behandeld.
