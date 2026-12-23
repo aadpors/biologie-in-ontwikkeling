@@ -1302,3 +1302,17 @@ De contextgroep “18p-tetrasomie” (Q34–36) is opnieuw beoordeeld tegen de h
 
 De drie centrale records zijn inhoudelijk herbeoordeeld met bronbewijs. De centrale havo 2021 t1-rubricering omvat nu Q1–36.
 
+
+## Aanvulling 23 december 2026 — havo 2021 t1 vragen 37–43 “Vleermuizen bedreigd!”
+
+De laatste contextgroep is opnieuw beoordeeld tegen de havo-syllabus CE 2028:
+- Q37 P1.1.2: producenten vormen het ontbrekende trofische niveau in de energiestroom;
+- Q38 M2.3.6: vaker ontwaken verhoogt de dissimilatie/vetverbranding;
+- Q39 A5.5: controlegroep krijgt fysiologische zoutoplossing zonder schimmel;
+- Q40 A8.7: het verband tussen ontwakingsfrequentie en temperatuurpieken bepalen (antwoord B);
+- Q41 A5.8: conclusie uit veldwaarnemingen en experiment: EUPd niet, NAPd wel mogelijk verantwoordelijk voor massale sterfte;
+- Q42 O3.1.2 en O3.1.3: aangeboren fagocytose actief, specifieke B-cel/antistofreactie niet;
+- Q43 M7.1.1: verworven immuniteit wordt niet aan nakomelingen doorgegeven.
+
+De zeven centrale records zijn opgeslagen met exacte specificaties, rationale en correctievoorschriftbewijs. Daarmee zijn alle 43 vragen van havo 2021 tijdvak 1 centraal detailherbeoordeeld tegen CE 2028. De datasetpublicatie en menselijke AI-bronreview blijven afzonderlijke vervolgstappen.
+
