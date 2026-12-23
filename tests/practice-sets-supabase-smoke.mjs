@@ -237,6 +237,7 @@ assert(report.participants[0].answered_count === 1 && report.participants[0].sco
   "Teacher report should contain learner progress and first attempts.");
 assert(report.participants[0].ai_used_question_count === 2 && report.participants[0].ai_response_count === 2,
   "Teacher report should aggregate set-specific AI use.");
+assert(report.participants[0].ai_uses?.length === 2, "Teacher report should identify AI use per question.");
 const reportAttempts = report.participants[0].first_attempts;
 assert(reportAttempts.find(item => item.question_id === "havo-2026-t1-q01")?.ai_used_before_attempt === false,
   "AI used after an attempt must not retroactively mark it as AI-assisted.");
