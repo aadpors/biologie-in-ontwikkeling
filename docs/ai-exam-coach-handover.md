@@ -14,6 +14,17 @@ De AI-examencoach geeft leerlingen uitsluitend vraaggebonden formatieve onderste
 
 Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy, bescherming tegen prompt injection en geen kosten voor de school. De AI is geen examinator en mag geen beoordelingscriteria of toegestane alternatieven verzinnen.
 
+## BiNaS-hints — eerste gecontroleerde stap (23 december 2026)
+
+- De volledige BiNaS 7-PDF is uitsluitend beschikbaar in de privébibliotheek van ChatGPT; het bestand is niet naar GitHub gekopieerd en niet naar Cloudflare geüpload.
+- De inhoudsopgave is geïnventariseerd. De belangrijkste biologiehoofdstukken lopen globaal van tabel 67 tot en met 95: aminozuren/eiwitten, dissimilatie, fotosynthese, DNA/RNA, cellen, weefsels, vertering, ademhaling, bloed/circulatie, uitscheiding, voortplanting, zintuigen, zenuwstelsel, hormonen, beweging, planten, ecologie en evolutie.
+- Eerste inhoudelijk bevestigde koppeling: `vwo-2021-t2-q30` (PKU) → BiNaS 7, tabel `67H1`. De oorspronkelijke vraag, de twee contextfragmenten en de relevante tabelpagina zijn visueel gecontroleerd.
+- De vraag heeft een officiële aanvulling: zowel antwoord B als D wordt volledig geaccepteerd. Dit staat als redactioneel aandachtspunt in de AI-bundel zodat de coach B niet als fout afwijst.
+- De voorgestelde wijziging introduceert `preparedHints` (getrapte, eigen formuleringen) en `editorialNotes` in de bundelbuilder. Beide worden onderdeel van de source fingerprint; elke wijziging maakt een eerdere bronreview dus ongeldig.
+- De AI-Worker krijgt deze velden in zijn broncontext en moet maximaal één hintstap per beurt vrijgeven. Geen BiNaS-tabelinhoud, PDF-pagina, afbeelding of databestand wordt gekopieerd.
+- De verdere BiNaS-examkoppeling volgt in kleine batches. Een tabelnummer wordt alleen toegevoegd na controle van zowel de examenvraag/context als de betreffende BiNaS-tabel; bij twijfel blijft de verwijzing leeg.
+- Deze eerste batch staat op branch `feat/binas-ai-hints-step1`. Na merge moet de publicatieworkflow de bundels opnieuw bouwen. De leerling-AI blijft uitgeschakeld; er is geen Worker-deployment of Cloudflare-aanroep uitgevoerd.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
