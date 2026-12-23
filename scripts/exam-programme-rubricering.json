@@ -3705,9 +3705,14 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "De leerling vult een overervingsschema in voor een genetisch gemodificeerde mug en haar nakomelingen. Dit valt binnen M7 · Erfelijke eigenschap; het bijbehorende concept is M7.1 Erfelijke eigenschap.",
+        "rationale": "M7.1, specificatie 4 is rechtstreeks getoetst: de kandidaat bepaalt met een kruisingsschema de genotypen van ouders, geslachtscellen, zygote en nakomelingen bij een monohybride kruising. Het genetisch gemodificeerde mannetje is homozygoot RR en het gewone vrouwtje rr; na bevruchting is de zygote Rr. De ingebrachte modificatie maakt de nakomeling homozygoot RR, waarna de geslachtscellen R bevatten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M7.1, specificatie 4",
+        "mastery_level": "verklaren",
+        "mastery_verb": "bepalen",
+        "evidence": "Afbeelding 2 toont het kruisingsschema van een gemodificeerd mannetje met genotype RR en een gewoon vrouwtje met genotype rr. De vraag vraagt om de genotypen van de geslachtscellen van de ouders, de zygote, de nakomelingen en de geslachtscellen van de nakomelingen. In de toelichting staat dat de modificatie het resistentie-gen naar het homologe chromosoom kopieert en zo de heterozygote cel homozygoot maakt.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3752,9 +3757,14 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De leerling benoemt een ecologische functie van muggen in voedselwebben en ecosystemen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "rationale": "P3.1, specificatie 1 is rechtstreeks getoetst: de kandidaat beschrijft welke voedselrelaties tussen organismen bestaan en welke ecologische functie een soort in het voedselweb kan hebben. De vraag vraagt een ecologisch voordeel van het niet uitroeien van malariamuggen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Het officiële correctievoorschrift accepteert onder meer dat het voedselweb niet wordt beïnvloed, dat muggen planten bestuiven of dat muggen voedsel zijn voor vogels. Deze antwoorden leggen een concrete relatie tussen de mug en andere organismen in het ecosysteem.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3796,12 +3806,17 @@
       "question_number": 23,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A1",
-        "endterm_label": "A1 · Informatievaardigheden",
-        "concept_code": "Informatievaardigheden",
-        "rationale": "De leerling kiest de juiste grafische weergave van de relatie tussen omgevingstemperatuur en energieverbruik. Dit valt binnen A1 · Informatievaardigheden; het bijbehorende concept is Informatievaardigheden.",
+        "endterm_code": "A7",
+        "endterm_label": "A7 · Modelvorming",
+        "concept_code": "Modelvorming",
+        "rationale": "Domein A7 Modelvorming is rechtstreeks getoetst, in het bijzonder specificatie A7.5: voor een model een geschikte fysieke, schematische of wiskundige weergave selecteren. De kandidaat kiest het diagram dat de relatie tussen omgevingstemperatuur en energieverbruik van een hommel met een lichaamstemperatuur van 32 °C weergeeft. Omdat alle gegeven omgevingstemperaturen lager zijn dan 32 °C, neemt het energieverbruik af wanneer de omgeving warmer wordt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A7",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag toont vier mogelijke diagrammen en vraagt welk diagram de relatie juist weergeeft. Het officiële correctievoorschrift geeft diagram 3: bij een stijgende omgevingstemperatuur tussen 0 en 15 °C daalt het energieverbruik om de hogere lichaamstemperatuur te handhaven.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3845,9 +3860,14 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "De leerling verklaart hoe lichaamsgrootte en oppervlak-volume-verhouding warmteverlies beïnvloeden. Dit valt binnen A11 · Vorm-functie denken; het bijbehorende concept is Vorm-functie denken.",
+        "rationale": "Domein A11 Vorm-functie-denken is rechtstreeks getoetst, in het bijzonder specificatie A11.1: vanuit een gegeven vorm van een biologisch object naar de bijbehorende functie redeneren. De grotere en dikkere lichaamsbouw van de hommel leidt tot een kleinere oppervlakte-volume-verhouding, waardoor relatief minder warmte verloren gaat.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt te verklaren hoe het verschil in grootte ervoor zorgt dat een hommel warmte beter vasthoudt dan een honingbij. Het officiële correctievoorschrift vereist dat het relatief kleine lichaamsoppervlak ten opzichte van het volume wordt genoemd.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3891,9 +3911,14 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.3 Dynamiek en evenwicht",
-        "rationale": "De leerling herkent biotische veranderingen die de populatiegrootte en het voortbestaan van hommels kunnen beïnvloeden. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.3 Dynamiek en evenwicht.",
+        "rationale": "P1.3, specificatie 2 is rechtstreeks getoetst: de kandidaat legt uit welke rol biotische en abiotische factoren spelen bij de dynamiek van een ecosysteem. De vraag vraagt een andere verandering in een biotische factor die kan bijdragen aan het verdwijnen van hommelsoorten uit bepaalde gebieden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Het officiële correctievoorschrift accepteert onder meer een toename van concurrentie met andere organismen, andere ziekteverwekkers, de komst van andere predatoren of de introductie van exoten. Het gaat om een verandering in biotische factoren die de populatieomvang en het voortbestaan van hommels beïnvloedt.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3938,9 +3963,14 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De leerling verklaart hoe een korte generatietijd de snelheid van evolutionaire aanpassing door natuurlijke selectie vergroot. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "P4.2, specificatie 1 en P4.3, specificatie 1 worden beide rechtstreeks getoetst: genetische variatie ontstaat door willekeurige mutatie en selectie van organismen kan tot aanpassing van populaties leiden. Een korte generatietijd maakt het mogelijk dat variatie en selectieveranderingen in meer generaties binnen dezelfde tijd optreden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.2, specificatie 1; P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Het officiële correctievoorschrift verdeelt de twee punten over (1) het ontstaan van genetische variatie per generatie door recombinatie en/of mutaties en (2) het feit dat bij een korte generatietijd natuurlijke selectie vaker kan plaatsvinden, waardoor aanpassing van een soort kan optreden.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3985,9 +4015,14 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De vraag verbindt verschillen in tonglengte, bloemvorm en bestuivingssucces met natuurlijke selectie. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "P4.3, specificatie 1 is rechtstreeks getoetst: de kandidaat legt uit hoe adaptaties van populaties door selectie van organismen tot stand komen. De afname van hommels die bloemen met lange bloembuis bezoeken verlaagt het voortplantingssucces van deze planten; daardoor neemt hun aantal af en hebben hommels met een kortere zuigsnuit een selectievoordeel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Het officiële correctievoorschrift vraagt drie schakels: minder bestuiving/bevruchting van planten met een lange bloembuis, daardoor steeds minder planten met een lange bloembuis en vervolgens een selectievoordeel/hogere fitness voor hommels met een korte zuigsnuit.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -4031,10 +4066,15 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.4 Vertering",
-        "rationale": "De leerling volgt de route van een parasiet door het lichaam en verbindt darmweefselbeschadiging aan verteringsproblemen. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering.",
+        "concept_code": "O1.6 Transport",
+        "rationale": "O1.6, specificatie 1 is rechtstreeks getoetst: de kandidaat gebruikt kennis van de bouw en werking van de bloedsomloop om de route van een parasiet door het lichaam te volgen. De cercarie bereikt de longen via de rechterharthelft; de volwassen platworm bereikt het darmweefsel via de mesenteriale slagader.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag beschrijft dat een cercarie via de huid de bloedbaan binnendringt en de longen bereikt, en vraagt ook hoe de volwassen platworm vanuit de longen het darmweefsel bereikt. Het officiële correctievoorschrift geeft C: rechterharthelft en darmslagader (mesenteriale slagader).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -4078,9 +4118,14 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "De leerling verklaart hoe beschadiging van darmweefsel de opname van voedingsstoffen en groei van een gastheer beïnvloedt. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering.",
+        "rationale": "O1.4, specificatie 4 is de primaire koppeling: de kandidaat beschrijft waar en op welke wijze voedingsstoffen worden opgenomen en welke factoren dit beïnvloeden. Beschadiging van het darmweefsel kan de opname van bouwstoffen verminderen. Een aanvullend rechtstreeks getoetste uitlegroute is M2.3, specificatie 5: herstel van beschadigd darmepitheel vraagt om voedingsstoffen/bouwstoffen die voor assimilatie worden gebruikt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.4, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Het officiële correctievoorschrift accepteert onder meer verminderde opname van bouwstoffen door beschadigd darmweefsel en het verbruik van voedingsstoffen voor herstel van darmepitheel. Het noemt ook een grotere kans op infectie waardoor meer energie nodig is voor afweer. De primaire koppeling is de verminderde darmopname; de aanvullende koppeling betreft herstel van het darmepitheel.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -4124,9 +4169,14 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De vraag onderscheidt betrouwbaarheid en validiteit van onderzoeksopzetten en meetmethoden. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "Domein A5 Onderzoeken is rechtstreeks getoetst, in het bijzonder specificatie A5.9: de uitvoering en uitkomsten van een onderzoek evalueren. De kandidaat onderscheidt betrouwbaarheid van validiteit bij twee kenmerken van de onderzoeksopzet: meerdere watermonsters en een unieke nucleotidevolgorde.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt of het gebruik van meerdere watermonsters de betrouwbaarheid of validiteit verhoogt en of een unieke nucleotidevolgorde van Trichobilharzia ocellata de betrouwbaarheid of validiteit vergroot. Het officiële correctievoorschrift geeft B: meerdere monsters verhogen de betrouwbaarheid; de unieke nucleotidevolgorde verhoogt de validiteit.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
