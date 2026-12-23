@@ -112,6 +112,8 @@ async function installMock(page) {
     }));
     assert.ok(filterControlState.total > 0 && filterControlState.enabled === 0,
       "Alle aanwezige filtervelden en filteracties moeten ook technisch zijn uitgeschakeld in setmodus");
+    assert.equal(await student.locator("#concept").isDisabled(), true,
+      "De dynamisch gevulde conceptfilter moet ook na het laden van de examendatabase vergrendeld blijven");
     assert.equal(await student.locator("#contextStage [data-question-id]").count(), 1, "Alleen de vraag-ID uit de gedeelde set mag zichtbaar zijn");
     assert.equal(await student.locator("#contextStage .question-item").count(), 1, "De gedeelde vraag moet met de bestaande normale vraagweergave worden gerenderd");
     assert.equal(await student.locator(".student-question").count(), 0, "De oude aparte gedeelde-setrenderer mag niet meer worden gebruikt");
