@@ -104,17 +104,63 @@ def render_trimmed_region(page, rect, output, scale=2.0):
     return pixmap
 
 
-def render_amendment(pdf_path, output):
+# For these two reviewed candidates, the official addition contains a single
+# question-specific paragraph inside a formal letter. Crop to the full relevant
+# paragraph rather than exposing the entire administrative letter page.
+AMENDMENT_CROP_ANCHORS = {
+    "vwo-2021-t2-q30": {
+        "start": "Op pagina 10, bij vraag 30",
+        "end": "alternatief B kiezen.",
+    },
+    "vwo-2024-t1-q32": {
+        "start": "Op pagina 11, bij vraag 32",
+        "end": "hieraan in totaal 1 scorepunt toekennen.",
+    },
+}
+
+
+def amendment_crop_rect(page, anchors):
+    if not anchors:
+        return fitz.Rect(0, 75, page.rect.width, page.rect.height - 72)
+
+    start_hits = page.search_for(anchors["start"])
+    end_hits = page.search_for(anchors["end"])
+    if not start_hits or not end_hits:
+        raise RuntimeError(
+            "Cannot locate the complete question-specific amendment text; "
+            f"start={anchors['start']!r}, end={anchors['end']!r}"
+        )
+    start = min(start_hits, key=lambda rect: (rect.y0, rect.x0))
+    later_ends = [rect for rect in end_hits if rect.y1 > start.y0]
+    if not later_ends:
+        raise RuntimeError(
+            "The amendment end anchor appears before the start anchor; "
+            "refusing to render an incomplete or unrelated crop."
+        )
+    end = max(later_ends, key=lambda rect: (rect.y1, rect.x1))
+    top = max(0, start.y0 - 5)
+    bottom = min(page.rect.height, end.y1 + 8)
+    if bottom <= top + 20:
+        raise RuntimeError("Question-specific amendment crop is implausibly small.")
+    return fitz.Rect(0, top, page.rect.width, bottom)
+
+
+def render_amendment(pdf_path, output, anchors=None):
     with fitz.open(pdf_path) as document:
         if not len(document):
             raise RuntimeError(f"Correction-scheme amendment is empty: {pdf_path}")
         page = document[0]
-        rect = fitz.Rect(0, 75, page.rect.width, page.rect.height - 72)
+        rect = amendment_crop_rect(page, anchors)
         target = OUT / output
         pixmap = render_trimmed_region(page, rect, target)
         if not target.is_file() or target.stat().st_size < 1000:
             raise RuntimeError(f"Generated correction-scheme amendment is empty: {target}")
-        print(f"Rendered amendment {output} from {pdf_path.name}, page 1")
+        if anchors and pixmap.height > pixmap.width * 1.15:
+            raise RuntimeError(
+                f"Question-specific amendment crop is still too tall: {output} "
+                f"({pixmap.width}x{pixmap.height})"
+            )
+        print(f"Rendered amendment {output} from {pdf_path.name}, page 1, question-specific crop={bool(anchors)}")
 
 
 def render_question(pdf_path, number, output):
@@ -275,7 +321,11 @@ def main():
         render_question(pdf_path, int(question["number"]), output)
         if amendment_pdf:
             amendment_output = output.removesuffix(".jpg") + "-amendment.jpg"
-            render_amendment(amendment_pdf, amendment_output)
+            render_amendment(
+                amendment_pdf,
+                amendment_output,
+                AMENDMENT_CROP_ANCHORS.get(question["id"])
+            )
 
     missing = [output for output in outputs if not (OUT / output).is_file()]
     if missing:
