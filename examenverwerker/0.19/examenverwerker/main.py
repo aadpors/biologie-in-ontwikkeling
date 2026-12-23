@@ -5188,7 +5188,7 @@ def complete_answers_automatically(exam_id: str):
 
 @app.get("/api/rubricering/taxonomy")
 def get_rubricering_taxonomy(level: str, year: int):
-    """Geef de juiste rubriceringsbasis terug, inclusief beide programma's waar nodig."""
+    """Geef de actuele CE-rubriceringsbasis en de bijbehorende syllabusinstructie terug."""
     config = _load_rubricering_config(level, year)
     if not config:
         raise HTTPException(
