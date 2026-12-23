@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 23 december 2026
+Laatst bijgewerkt: 23 december 2026 — na bronreviewronde 2 en publicatie op main
 
 ## Doel en uitgangspunten
 
@@ -16,16 +16,14 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
 
 ## Actuele implementatiestatus
 
-- Pull request: [#115 — Voeg gecontroleerde AI-examencoach toe aan BioScope](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115).
-- Branch: `feature/ai-exam-coach-20261221`.
-- Basis: `main`.
-- De PR staat open als draft. Niet samenvoegen zolang de review- en vrijgavevoorwaarden niet zijn afgerond.
-- `main` en de gepubliceerde oefenmodule zijn door deze branchwijzigingen niet gewijzigd.
-- De productiefeatureflag in `assets/bioscope-ai-coach-config.js` staat op `enabled: false`.
-- De productie-Worker heeft in `cloudflare/ai-exam-coach/wrangler.jsonc` `AI_ENABLED: false`.
-- De productie-Worker en de aparte evaluatie-Worker zijn nog niet gedeployed.
-- De Supabase-migratie `20261221110000_bioscope_ai_assistance.sql` staat alleen als bestand in deze branch. De migratie is niet op de bestaande productie-/leerlingdatabase toegepast.
-- Er zijn nog geen echte modelantwoorden verzameld. De modelbenchmarkstatus blijft `not_run_real_model_output`.
+- De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
+- De bronreviewcorrecties en structurele bundelverbeteringen zijn samengevoegd via [PR #153 — Herstel AI-bronreview en verbeter bronbundels](https://github.com/aadpors/biologie-in-ontwikkeling/pull/153) op 23 december 2026.
+- Mergecommit PR #153: `276ea93ba4d8dfccef0e9f5ea865783b2acef081`. De daaropvolgende gevalideerde dataset-/AI-bundelpublicatie staat in commit `52af20b14c6fe9aab622fbc5e2ebc1ebdcdc1fb5`.
+- De actuele `main` bevat de bronnormalisatie, redactionele overrides, meerdere curriculumkoppelingen, expliciete scorekaartbetekenis, BiNaS-verwijzingen zonder BiNaS-bestand en de vraaggerichte aanvullinguitsneden.
+- De AI-bronmanifeststatus is 1.189 compleet, 0 incompleet, 0 goedgekeurd en 1.189 `pending`. De acht representatieve kandidaten hebben nieuwe fingerprints en moeten opnieuw door de BioScope-docent worden beoordeeld.
+- De leerlingfeature blijft bewust uitgeschakeld: `assets/bioscope-ai-coach-config.js` heeft `enabled: false`; de productie-Worker heeft `AI_ENABLED: false`.
+- De productie-Worker en de aparte evaluatie-Worker zijn niet gedeployed. De Supabase-migratie `20261221110000_bioscope_ai_assistance.sql` is niet op de bestaande productie-/leerlingdatabase toegepast.
+- Er zijn geen echte modelantwoorden verzameld; de modelbenchmarkstatus blijft `not_run_real_model_output`.
 
 ## Architectuur
 
@@ -1144,3 +1142,49 @@ Werkbranch: `ai/source-review-round2-dec23`.
 - PR-head: `c3eee111351853767100c972fc4c552c01ef93d7`.
 - Publicatieworkflow: [run 51313596364](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51313596364), workflow `Publish reviewed exams to BioScope`. Bij deze handoverupdate is de run gestart en staat hij nog in `queued`; er is dus nog geen CI-succes vastgesteld.
 - De PR is nog niet samengevoegd. Wacht op de volledige uitkomst van de bundelbouw, examenfragment-rendering, AI-bundeltests, sitevalidatie en browserproeven. Bij een mislukte job moet de onderliggende fout worden hersteld voordat de PR kan worden samengevoegd.
+
+
+## Definitieve bronreviewronde 2 — merge, publicatie en CI — 23 december 2026 (leidend)
+
+Dit blok vervangt de eerdere status dat PR #153 nog openstond of dat de broncorrecties nog uitsluitend op een werkbranch stonden.
+
+### Integratie en geverifieerde publicatie
+
+- PR [#153 — Herstel AI-bronreview en verbeter bronbundels](https://github.com/aadpors/biologie-in-ontwikkeling/pull/153) is samengevoegd naar `main`.
+- Mergecommit: `276ea93ba4d8dfccef0e9f5ea865783b2acef081`.
+- De publicatieworkflow heeft daarna de gegenereerde dataset, antwoordmodelbeelden en AI-bronbundels gevalideerd en gepubliceerd in commit `52af20b14c6fe9aab622fbc5e2ebc1ebdcdc1fb5`.
+- Publicatie op `main`: [workflowrun 51315773709](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51315773709) — **geslaagd**.
+- Websitevalidatie op de mergecommit: [run 51315773604](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51315773604) — **geslaagd**, inclusief homepage-, leerlingaccount-, oefenset- en beheerbrowserproeven.
+- Pages-build en -deployment van de gepubliceerde datasetcommit: [run 51316622484](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51316622484) — **geslaagd**.
+- Examenverwerker 1.0-regressie- en Windows-startcontrole: [run 51315773638](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51315773638) — **geslaagd**, inclusief Python-/JavaScript-/examendiagnose en de Windows-start-/portable-pakketcontrole.
+- De pre-mergevalidatie op de exacte code-head `df8718e1d7e1f0fcd7a1a96c61c94fa3c42ade81` was eveneens volledig groen: [AI-bundelpublicatie en -validatie 51314256610](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51314256610) en [websitevalidatie 51314256630](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51314256630) — beide **geslaagd**.
+
+### Nieuwe bronbundels gecontroleerd
+
+- De normale publicatieworkflow heeft alle 1.189 AI-bronbundels opnieuw gebouwd met de nieuwe redactionele laag en fingerprints. De build en browser-/datasetvalidatie zijn geslaagd.
+- Actueel manifest: datasetversie `2026-12-22-af572c7`, 1.189 compleet, 0 incompleet, 0 goedgekeurd, 1.189 pending.
+- Het reviewregister bevat acht kandidaatrecords, maar **geen enkele record heeft een menselijke goedkeuring**: voor alle acht staan `reviewedBy` en `reviewedAt` op `null`. Er is geen approval uit de oude export overgenomen.
+- De bronfingerprints van de kandidaten zijn gewijzigd door OCR-normalisatie en redactionele rubricering. De export `bioscope-ai-bronreview-2026-12-22-af572c7.json` is daarom verouderd en mag niet opnieuw worden geïmporteerd.
+- De scorekaarten bij havo 2021-I vraag 4 en vwo 2021-I vraag 20 zijn opnieuw gecontroleerd in de gepubliceerde bundels. Beide hebben drie antwoordposities en score-uitkomsten 0→0, 1→0, 2→1, 3→2.
+- De private-use-OCR-bullettekens zijn in de bundeltekst genormaliseerd; de gecontroleerde antwoorden bevatten geen U+F0AD/U+F0B7/U+F0A7 meer.
+- De meervoudige curriculumkoppelingen zijn in de gepubliceerde bundels aanwezig voor vwo 2021-I vraag 1, vraag 3 en vraag 20. De extra koppelingen zijn voorzien van een inhoudelijke rol/rationale.
+- BiNaS is uitsluitend opgenomen als naslagwerkverwijzing: editie 7 bij de relevante vragen en tabel 67H1 waar dat expliciet is onderbouwd. Er staat geen BiNaS-PDF, afbeelding of tabelinhoud in BioScope.
+- De twee officiële aanvullingen zijn als afzonderlijke vraaggerichte afbeeldingen gepubliceerd. Visuele controle bevestigt dat de aanvulling bij vwo 2021-II vraag 30 alleen de volledige beoordelingsregel over D/B en de toelichting bevat, en de aanvulling bij vwo 2024-I vraag 32 alleen de volledige relevante opmerking over alternatief R. De rest van de briefpagina is niet opgenomen.
+
+### Reviewwerkbank en browservalidatie
+
+- De knop heet nu `Controle nodig`; de interne exportwaarde `changes_required` blijft compatibel.
+- `Controle nodig` houdt een bundel `pending`, maar is geen definitieve afkeuring en geen permanente blokkade. De reviewer kan de checklist en notitie aanpassen en daarna expliciet goedkeuren.
+- De AI-bronreviewbrowserproef op de PR-head is geslaagd: acht kandidaten geladen, bronbeelden gecontroleerd, lokale goedkeurings- en controleactie/export getest, nul niet-leesverzoeken en nul browserfouten. Dit betrof uitsluitend geïsoleerde CI-testdata.
+- De brede oefenmodulebrowserproef is zowel voor de bestaande module als voor de opnieuw opgebouwde module geslaagd. De publicatieworkflow heeft alle gepubliceerde vragen en contextgroepen in Chromium doorlopen.
+- De websitevalidatie, AI-bronbundle-tests, model-evaluatierunner-tests en geïsoleerde Cloudflare AI-/limiettests zijn geslaagd.
+
+### Vrijgave blijft geblokkeerd — bewust
+
+- Er zijn **nul** menselijke brongoedkeuringen op de nieuwe fingerprints. De BioScope-docent moet alle acht actuele kandidaten opnieuw controleren op de live [AI-bronreviewpagina](https://aadpors.github.io/biologie-in-ontwikkeling/ai-exam-bundles/review.html) en een nieuwe export maken.
+- De oude reviewexport is niet geldig voor de nieuwe fingerprints. De in die export opgenomen ene goedkeuring is dus niet op `main` toegepast.
+- Er zijn geen echte Workers AI-modelaanroepen uitgevoerd. De benchmark blijft `not_run_real_model_output`; na brongoedkeuring moeten twintig echte modelantwoorden door twee onafhankelijke beoordelaars worden beoordeeld.
+- `assets/bioscope-ai-coach-config.js` blijft `enabled: false`; de productie-Worker en evaluatie-Worker blijven niet gedeployed; de AI-Supabase-migratie is niet op productie toegepast.
+- Er is geen leerling-AI vrijgegeven. Een geslaagde bronbouw, CI of Pages-deployment is nadrukkelijk geen AI-vrijgave.
+
+**Huidige status:** de bronreviewcorrecties zijn samengevoegd en de nieuwe, fingerprintgebonden bronbundels zijn gepubliceerd. De techniek is gevalideerd; de volgende stap is uitsluitend de nieuwe menselijke bronreview van de acht kandidaten, daarna pas de echte modelbenchmark en de afzonderlijke vrijgavebeslissing.
