@@ -171,11 +171,22 @@ BEGIN
 END $$;
 
 DO $set_progress$ DECLARE v_set uuid:=current_setting('bioscope_test.set_id')::uuid; BEGIN
+  -- A learner must explicitly start the set; a progress RPC cannot silently create participation.
+  BEGIN
+    PERFORM public.record_teacher_practice_set_progress(v_set,'havo-2026-t1-q01','{"response":"Vooraf"}'::jsonb,1,false,true);
+    RAISE EXCEPTION 'Progress unexpectedly created a participant';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'Progress unexpectedly created a participant' THEN RAISE; END IF;
+  END;
   PERFORM public.start_teacher_practice_set(v_set);
   PERFORM public.record_teacher_practice_set_progress(v_set,'havo-2026-t1-q01','{"response":"Eerste antwoord"}'::jsonb,1,false,true);
-  PERFORM public.record_teacher_practice_set_first_attempt(v_set,'havo-2026-t1-q01','{"response":"Eerste antwoord"}'::jsonb,1,2,now());
+  PERFORM public.record_teacher_practice_set_first_attempt(v_set,'havo-2026-t1-q01','{"response":"Eerste antwoord"}'::jsonb,1,2,'2000-01-01'::timestamptz);
 END $set_progress$;
 RESET ROLE;
+
+-- An earlier normal-module attempt must not be mistaken for an attempt in this set.
+INSERT INTO public.bioscope_learner_first_attempts(user_id,question_id,earned_points,max_points)
+VALUES ('22222222-2222-4222-8222-222222222222','havo-2026-t1-q02',1,2);
 
 SET ROLE service_role;
 SELECT set_config('request.jwt.claims','{"role":"service_role","app_metadata":{}}',false);
@@ -200,6 +211,9 @@ BEGIN
   END IF;
   IF (SELECT answer->>'response' FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set AND user_id=v_user AND question_id='havo-2026-t1-q01') <> 'Eerste antwoord' THEN
     RAISE EXCEPTION 'A later answer overwrote the first attempt';
+  END IF;
+  IF (SELECT attempted_at < '2020-01-01'::timestamptz FROM bioscope_private.teacher_practice_set_first_attempts WHERE practice_set_id=v_set AND user_id=v_user AND question_id='havo-2026-t1-q01') THEN
+    RAISE EXCEPTION 'Client-supplied timestamp must not replace the database timestamp';
   END IF;
 END $first_attempts$;
 
