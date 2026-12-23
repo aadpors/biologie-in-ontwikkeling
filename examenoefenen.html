@@ -791,7 +791,7 @@ function scrollToContextStart(){
  const top=stage.getBoundingClientRect().top+window.scrollY-18;
  window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
 }
-function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);queueLearnerProgressSync(id);const question=state.allQuestions.find(item=>item.id===id);if(question&&pointsForQuestion(question)!==null)queueLearnerFirstAttempt(question);}
+function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);queueLearnerProgressSync(id);const question=state.allQuestions.find(item=>item.id===id);if(question&&pointsForQuestion(question)!==null)queueLearnerFirstAttempt(question);if(activePracticeSet&&practiceSetProgressReady){queuePracticeSetProgress(id);if(question&&pointsForQuestion(question)!==null)queuePracticeSetFirstAttempt(question);}}
 function setFeedback(q,card){
  const answer=state.answers[q.id]||{};
  const correct=getCorrectChoices(q);
@@ -898,19 +898,19 @@ function bindQuestionControls(group){
   const modelButton=card.querySelector("[data-show-model]");
   if(modelButton)modelButton.addEventListener("click",()=>{
    if(!canRevealAnswerModel(q))return;
-   state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);queueLearnerProgressSync(q.id);updateModelButton(q,card);
+   state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);queueLearnerProgressSync(q.id);if(activePracticeSet&&practiceSetProgressReady)queuePracticeSetProgress(q.id);updateModelButton(q,card);
   });
   card.querySelectorAll("[data-score-value]").forEach(button=>button.addEventListener("click",()=>{
    const number=Number(button.dataset.scoreValue);
    if(!Number.isInteger(number)||number<0||number>Number(q.maxPoints||0))return;
    state.scores[q.id]=number;
-   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);if(questionAnswered(q))queueLearnerFirstAttempt(q);
+   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);if(questionAnswered(q))queueLearnerFirstAttempt(q);if(activePracticeSet&&practiceSetProgressReady){queuePracticeSetProgress(q.id);if(pointsForQuestion(q)!==null)queuePracticeSetFirstAttempt(q);}
    updateSelfScoreButtons(q,card);updateProgress();
   }));
   const clearScoreButton=card.querySelector("[data-score-clear]");
   if(clearScoreButton)clearScoreButton.addEventListener("click",()=>{
    delete state.scores[q.id];
-   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);
+   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);if(activePracticeSet&&practiceSetProgressReady)queuePracticeSetProgress(q.id);
    updateSelfScoreButtons(q,card);updateProgress();
   });
 
