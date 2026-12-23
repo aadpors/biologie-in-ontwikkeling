@@ -1208,3 +1208,28 @@ Deze aanvulling gaat vóór op eerdere passages in deze handover waarin de actie
 Vwo-bronnuance: tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16) gebruiken de namen van A15 en A16 in omgekeerde volgorde. Een A15/A16-koppeling wordt daarom niet automatisch toegekend; bij relevante vragen is menselijke controle vereist.
 
 Havo-bronnuance: op pagina 27 noemt de kop van P4.4 `(F2.1)`, dezelfde verwijzing als P4.1. Bijlage 3 bevestigt de officiële subdomeincrosswalk P4 → F2. Houd P4.4 als specificatiecode en F2 als officiële code aan; leid geen officiële F2.4-code af.
+
+## Aanvulling 23 december 2026 — CE 2028-rubricering samengevoegd en gepubliceerd
+
+**Definitieve GitHub-status**
+- PR [#157](https://github.com/aadpors/biologie-in-ontwikkeling/pull/157) is samengevoegd in commit \`4771d03964470510749e4f51c82ad4eebf665064\`.
+- De Examenverwerker-, website-, dataset- en browsercontroles zijn geslaagd.
+- De dataset en 1.189 AI-bronbundels zijn automatisch gepubliceerd in commit \`4d2e5fb568013941767175e7071f0d943562b440\`.
+- GitHub Pages-deployment voor deze publicatie is geslaagd (run \`51428870574\`).
+
+**Actieve rubricering**
+- AI-revision: \`rubricering-ai-v5-source-specifications-ce-2028\`.
+- De AI ontvangt de uit de PDF's geëxtraheerde letterlijke specificaties en eindtermteksten voor havo en vwo, naast de taxonomie met M/O/P-codes, officiële B–F-crosswalk en deelconcepten. Bronbestand, SHA-256 en pagina's worden meegestuurd.
+- Per nieuwe koppeling moet de AI \`specification_ref\`, \`mastery_level\` en \`mastery_verb\` leveren. De normalisatie valideert de vorm van de verwijzing, het niveau en het werkwoord. Domein A gebruikt de A-code, \`mastery_level=vaardigheid\` en \`mastery_verb=n.v.t.\`.
+- Havo P4.4 behoudt specificatiecode P4.4 en officiële subdomeincode F2; de afwijkende koptekst F2.1 is als bronfout geregistreerd. Vwo A15/A16 blijft een menselijk controlepunt.
+
+**Gepubliceerde data**
+- De actuele oefendataset bevat 1.189 vragen: havo 630, vwo 559. Er zijn 1.187 eindtermkoppelingen en twee gemotiveerde \`no_direct_match\`-beslissingen.
+- Alle 1.189 records gebruiken de actieve frameworks \`havo-current-ce-2028\` of \`vwo-current-ce-2028\`. Geen enkel gepubliceerd record bevat een actief \`from2029\`-veld.
+- De 1.189 bestaande vraagkoppelingen zijn overgezet uit de vorige actieve taxonomie. Voor alle 1.189 staat \`detailed_2028_review=pending\`; \`specification_ref\`, \`mastery_level\` en \`mastery_verb\` zijn nog niet ingevuld. Dit is dus een overgang van bestaande rubriceringen, geen afgeronde detailherbeoordeling.
+- AI-bronbundelmanifest: 1.189 compleet, 0 goedgekeurd, 1.189 pending, 0 incompleet. De nieuwe actieve bundels bevatten alleen de huidige CvTE-rubricering. De oude SLO-koppelingen blijven uitsluitend in archiefbestanden.
+
+**Volgende inhoudelijke stappen**
+1. De 1.189 overgezette rubriceringen opnieuw inhoudelijk beoordelen tegen de exacte 2028-specificatierijen, inclusief beheersingsniveau en handelingswerkwoord. Prioriteit bij A15/A16 vwo, de specificatienauwkeurigheid van M/O/P en de twee niet-match-beslissingen.
+2. De AI-bronbundels inhoudelijk laten beoordelen door de bevoegde docent en alleen expliciet goedgekeurde beslissingen importeren. De manifeststatus blijft pending totdat die menselijke review is afgerond.
+3. Pas daarna eventuele benchmark/modelvrijgave uitvoeren. Een geslaagde build of publicatie activeert geen leerling-AI en geldt niet als menselijke goedkeuring.
