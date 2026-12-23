@@ -218,6 +218,15 @@ const aiBeforeFirst = await expectOk("/rest/v1/rpc/record_bioscope_ai_assistance
   body: { p_user_id: learner.id, p_question_id: "havo-2026-t1-q02", p_practice_set_id: createdSet.id }
 }, "Record AI help before first attempt");
 assert(aiBeforeFirst === true, "AI help before a first attempt must be marked as affecting independent performance.");
+
+// Backward compatibility: the currently deployed Worker still calls the original
+// two-argument RPC for ordinary practice outside a teacher-prepared set.
+const legacyAiMarker = await expectOk("/rest/v1/rpc/record_bioscope_ai_assistance", {
+  key: serviceKey, token: serviceKey, method: "POST",
+  body: { p_user_id: learner.id, p_question_id: "havo-2026-t1-q03" }
+}, "Record ordinary AI help through the legacy two-argument RPC");
+assert(legacyAiMarker === true, "The old two-argument AI marker must remain callable.");
+
 await expectOk("/rest/v1/rpc/record_teacher_practice_set_first_attempt", {
   token: learnerLogin.access_token, method: "POST",
   body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q02", p_answer: { response: "Met AI-hulp" }, p_earned_points: 1, p_max_points: 2, p_attempted_at: new Date().toISOString() }
