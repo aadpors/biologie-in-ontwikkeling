@@ -194,6 +194,7 @@ SELECT public.record_bioscope_ai_assistance('22222222-2222-4222-8222-22222222222
 SELECT public.record_bioscope_ai_assistance('22222222-2222-4222-8222-222222222222','havo-2026-t1-q02',current_setting('bioscope_test.set_id')::uuid);
 -- The old deployed Worker calls the same RPC without a set identifier.
 SELECT public.record_bioscope_ai_assistance('22222222-2222-4222-8222-222222222222','havo-2026-t1-q03');
+RESET ROLE;
 DO $legacy_ai_api$
 DECLARE v_user uuid:='22222222-2222-4222-8222-222222222222';v_set uuid:=current_setting('bioscope_test.set_id')::uuid;
 BEGIN
@@ -204,7 +205,6 @@ BEGIN
   RAISE EXCEPTION 'Legacy AI marker must not attribute non-set assistance to a practice set';
  END IF;
 END $legacy_ai_api$;
-RESET ROLE;
 
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
