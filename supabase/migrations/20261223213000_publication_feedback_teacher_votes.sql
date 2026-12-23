@@ -7,6 +7,36 @@ alter table public.publication_feedback enable row level security;
 revoke all on table public.publication_feedback from public, anon;
 grant select, insert, update, delete on table public.publication_feedback to authenticated;
 
+-- The checked-in bootstrap migration predates audience-scoped voting, while
+-- production already has this three-column key. Align clean local databases
+-- with production without rebuilding an already-correct production primary key.
+do $migration$
+declare
+  v_primary_key_name text;
+  v_primary_key_definition text;
+begin
+  select conname, pg_get_constraintdef(oid)
+    into v_primary_key_name, v_primary_key_definition
+  from pg_constraint
+  where conrelid = 'public.publication_feedback'::regclass
+    and contype = 'p';
+
+  if v_primary_key_definition is distinct from
+     'PRIMARY KEY (user_id, publication_id, audience)' then
+    if v_primary_key_name is not null then
+      execute format(
+        'alter table public.publication_feedback drop constraint %I',
+        v_primary_key_name
+      );
+    end if;
+
+    alter table public.publication_feedback
+      add constraint publication_feedback_pkey
+      primary key (user_id, publication_id, audience);
+  end if;
+end
+$migration$;
+
 drop policy if exists "Users can read their own feedback" on public.publication_feedback;
 drop policy if exists "Users can insert their own feedback" on public.publication_feedback;
 drop policy if exists "Users can update their own feedback" on public.publication_feedback;
