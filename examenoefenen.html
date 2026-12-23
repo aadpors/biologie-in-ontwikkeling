@@ -1295,6 +1295,15 @@ function queuePracticeSetProgress(questionId){
 async function activatePracticeSetForLearner(){
  if(!activePracticeSet||!state.allGroups.length)return false;
  if(practiceSetProgressReady)return true;
+ const availableQuestionIds=new Set(state.allQuestions.map(question=>question.id));
+ practiceSetMissingQuestionIds=activePracticeSet.questionIds.filter(id=>!availableQuestionIds.has(id));
+ if(practiceSetMissingQuestionIds.length){
+  $("practiceSetGate").hidden=false;
+  $("practiceSetGateMessage").textContent="Deze oefenset bevat "+practiceSetMissingQuestionIds.length+" vraag/vraagvragen die niet meer in de actuele examendatabase staan. De set is daarom niet gestart. Vraag je docent om de oefenset te controleren.";
+  $("practiceSetStatus").textContent="De oefenset is onvolledig en kan niet worden gestart.";
+  $("practiceSetStatus").classList.add("error");
+  return false;
+ }
  if(!learnerSession||!learnerUserId){
   document.body.classList.add("practice-set-pending");
   $("practiceSetGate").hidden=false;
@@ -1324,7 +1333,6 @@ async function activatePracticeSetForLearner(){
    if(row.first_attempted)practiceSetFirstAttemptSaved.add(row.question_id);
   }
   state.filteredGroups=state.allGroups.map(group=>({...group,questions:group.questions.filter(question=>allowed.has(question.id))})).filter(group=>group.questions.length);
-  practiceSetMissingQuestionIds=activePracticeSet.questionIds.filter(id=>!state.allQuestions.some(question=>question.id===id));
   if(activePracticeSet.settings?.shuffle===true){
    for(const group of state.filteredGroups){
     for(let i=group.questions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[group.questions[i],group.questions[j]]=[group.questions[j],group.questions[i]];}
@@ -1333,9 +1341,7 @@ async function activatePracticeSetForLearner(){
   }
   state.currentIndex=0;
   const count=state.filteredGroups.reduce((total,group)=>total+group.questions.length,0);
-  if(practiceSetMissingQuestionIds.length){
-   $("practiceSetStatus").textContent=practiceSetMissingQuestionIds.length+" vraag/vraagvragen uit deze set staan niet meer in de actuele examendatabase.";
-  }else $("practiceSetStatus").textContent=count+" vragen · je voortgang en eerste pogingen worden voor deze set bijgehouden.";
+  $("practiceSetStatus").textContent=count+" vragen · je voortgang en eerste pogingen worden voor deze set bijgehouden.";
   if(!count)throw new Error("Geen van de vragen uit deze oefenset staat nog in de actuele examendatabase.");
   $("practiceSetGate").hidden=true;
   document.body.classList.remove("practice-set-pending");
