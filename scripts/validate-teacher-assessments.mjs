@@ -15,7 +15,12 @@ assert.ok(examPage.includes('practiceSetPreparing')&&examPage.includes('Verlaat 
 assert.ok(reportPage.includes('get_teacher_practice_set_report')&&reportPage.includes('AI vóór eerste poging'),'Docentrapportage mist veilige rapportage van eerste pogingen en AI-indicator');
 assert.ok(page.includes('oefenset-rapportage.html?id=')&&page.includes('Rapportage'),'Mijn oefensets moet gepubliceerde sets naar hun rapportage kunnen openen');
 assert.ok(page.includes('return dataset.questions.filter(q=>chosen.has(q.id)).map(q=>({question_id:q.id}))'),'Oefensets moeten alleen vraag-ID\'s opslaan, geen snapshots of feedbackkopieën');
-assert.ok(reporting.includes('alter column question_snapshot drop not null')&&reporting.includes("'items',coalesce((select jsonb_agg(jsonb_build_object('question_id',i.question_id,'position',i.position)"),'Database moet vraag-ID\'s in plaats van kopieën aan de leerling geven');
+assert.ok(
+ reporting.includes('alter column question_snapshot drop not null') &&
+ reporting.includes("jsonb_build_object('question_id',i.question_id,'position',i.position)") &&
+ reporting.includes("case when i.question_snapshot is not null then jsonb_build_object('question',i.question_snapshot,'feedback',i.feedback) else '{}'::jsonb end"),
+ 'Nieuwe oefensets moeten alleen vraag-ID\'s teruggeven; oude snapshots blijven uitsluitend voor bestaande sets compatibel'
+);
 for(const table of ['teacher_practice_sets','teacher_practice_set_items']) {
  assert.ok(sql.includes('create table if not exists public.'+table),'Migratie mist tabel '+table);
  assert.ok(sql.includes('alter table public.'+table+' enable row level security'),'RLS ontbreekt voor '+table);
