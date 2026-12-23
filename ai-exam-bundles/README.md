@@ -59,3 +59,6 @@ Bij succes wordt uitsluitend `ai-exam-bundles/reviewed-question-ids.json` atomai
 - Vraaggerichte uitsneden van officiële aanvullingen worden gebruikt waar de bronbrief meer niet-relevante administratieve tekst bevat. De hele relevante beoordelingsregel blijft behouden.
 - `BiNaS` wordt alleen als verwijzing naar een rechtmatig beschikbaar exemplaar opgenomen. BioScope distribueert geen BiNaS-bestand of afbeelding.
 - Een lokale status `Controle nodig` is een reviewnotitie, geen definitieve blokkade. De kandidaat blijft `pending`; de reviewer kan dezelfde fingerprint verder controleren en pas daarna expliciet goedkeuren.
+
+De actieve redactionele overrides bevatten alleen actuele CvTE-koppelingen. Eerdere SLO-koppelingen vanaf 2029 zijn apart bewaard in \`editorial-overrides-2029-archive.json\`; dit archief wordt niet door de bundelbouwer geladen.
+
