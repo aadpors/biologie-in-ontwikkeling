@@ -1206,3 +1206,5 @@ Deze aanvulling gaat vóór op eerdere passages in deze handover waarin de actie
 **Vervolg:** gebruik deze werkinstructie voor nieuwe of opnieuw te beoordelen vragen. Plan daarna een inhoudelijke herbeoordeling van de overgezette 1.189 records, met bijzondere aandacht voor de specifieke deelconcepten, beheersingsniveaus, contextgebieden en het bewijs uit het correctievoorschrift. Zet het 2029-programma pas weer op de agenda wanneer de overgang daadwerkelijk voorbereid moet worden.
 
 Vwo-bronnuance: tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16) gebruiken de namen van A15 en A16 in omgekeerde volgorde. Een A15/A16-koppeling wordt daarom niet automatisch toegekend; bij relevante vragen is menselijke controle vereist.
+
+Havo-bronnuance: op pagina 27 noemt de kop van P4.4 `(F2.1)`, dezelfde verwijzing als P4.1. Bijlage 3 bevestigt de officiële subdomeincrosswalk P4 → F2. Houd P4.4 als specificatiecode en F2 als officiële code aan; leid geen officiële F2.4-code af.
