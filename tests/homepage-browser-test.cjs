@@ -93,6 +93,26 @@ const fs = require("node:fs");
     assert.deepEqual(authErrors, [], "JavaScript-fouten in de centrale docentomgeving: " + authErrors.join(" | "));
     await portalContext.close();
 
+    // Older versions created anonymous library sessions in this same storage key.
+    const legacyAnonContext = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+    await legacyAnonContext.addInitScript(() => localStorage.setItem("mockTeacherSession", JSON.stringify({
+      access_token: "legacy-anonymous-token",
+      refresh_token: "legacy-anonymous-refresh",
+      user: { id: "legacy-anonymous", is_anonymous: true, app_metadata: {} }
+    })));
+    const legacyAnonPage = await legacyAnonContext.newPage();
+    await legacyAnonPage.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+      status: 200, contentType: "application/javascript",
+      headers: { "Access-Control-Allow-Origin": "*" }, body: authMock
+    }));
+    await legacyAnonPage.goto(base + "/docentomgeving.html", { waitUntil: "networkidle" });
+    await legacyAnonPage.locator("#visitor-panel").waitFor({ state: "visible" });
+    assert.equal(await legacyAnonPage.locator("#access-denied").isVisible(), false,
+      "Een oude anonieme bibliotheeksessie mag de centrale docentregistratie niet blokkeren");
+    assert.equal(await legacyAnonPage.evaluate(() => localStorage.getItem("mockTeacherSession")), null,
+      "De oude anonieme sessie moet automatisch worden beëindigd");
+    await legacyAnonContext.close();
+
     // The publication library stays public. Only account-linked voting requires a teacher.
     const libraryMock = `
       window.__libraryFeedback = {
