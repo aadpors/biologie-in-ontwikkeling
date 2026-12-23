@@ -165,6 +165,21 @@ class RubriceringTests(unittest.TestCase):
             self.assertTrue(payload["rubricering_guidance"]["contextAreas"])
             self.assertTrue(payload["rubricering_guidance"]["masteryLevels"])
             self.assertIn("classificationRules", payload["rubricering_guidance"])
+            self.assertEqual(payload["rubricering_guidance"]["level"], level)
+            specification_index = payload["rubricering_guidance"]["specificationIndex"]
+            self.assertIn("A1", specification_index)
+            self.assertNotIn("A10", specification_index)
+            self.assertEqual(
+                specification_index["M2.1"]["rows"][3]["mastery_level"] if level == "havo"
+                else specification_index["M1.1"]["rows"][0]["mastery_level"],
+                "benoemen",
+            )
+            if level == "havo":
+                self.assertEqual(
+                    specification_index["P4.1"]["rows"][0]["mastery_level"],
+                    "niet_in_tabel",
+                )
+                self.assertTrue(specification_index["P4.1"]["rows"][0]["requires_human_review"])
             specification_text = payload["rubricering_guidance"]["specificationText"]["content"]
             self.assertGreater(len(specification_text), 15000 if level == "havo" else 20000)
             self.assertIn("Subdomein A1.", specification_text)
@@ -201,6 +216,12 @@ class RubriceringTests(unittest.TestCase):
             "end": current_term["label"],
             "concept": current_term["concepts"][0],
             "official_codes": current_term.get("official_codes", []),
+            "specification_ref": "M2.1, specificatie 4",
+            "mastery_level": "benoemen",
+            "mastery_verb": "Herkennen",
+            "mastery_verbs": ["Herkennen"],
+            "requires_human_review": False,
+            "human_review_reason": "",
             "theme": current_term["suggestedTheme"],
             "confidence": 0.94,
             "rationale": "De vraag vraagt om uitleg van het biologische proces dat in deze eindterm staat.",
@@ -224,7 +245,7 @@ class RubriceringTests(unittest.TestCase):
             }],
             "ai_provider": "http://127.0.0.1:11434",
             "ai_model": "qwen3:8b",
-            "ai_revision": "rubricering-ai-v4-current-ce-2028",
+            "ai_revision": "rubricering-ai-v6-validated-specification-index-ce-2028",
             "reviewed_count": 1,
             "reviewed_all_questions": True,
             "reviewed": True,
