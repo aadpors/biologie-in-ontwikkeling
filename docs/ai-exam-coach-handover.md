@@ -1382,15 +1382,17 @@ De laatste contextgroep is opnieuw beoordeeld tegen de havo-syllabus CE 2028:
 De zeven centrale records zijn opgeslagen met exacte specificaties, rationale en correctievoorschriftbewijs. Daarmee zijn alle 43 vragen van havo 2021 tijdvak 1 centraal detailherbeoordeeld tegen CE 2028. De datasetpublicatie en menselijke AI-bronreview blijven afzonderlijke vervolgstappen.
 
 
-## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 2 vragen 1–20
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 2 vragen 1–30
 
-De eerste twintig vragen van havo 2021 tijdvak 2 zijn opnieuw beoordeeld tegen de CvTE-syllabus biologie havo 2028 versie 2, met de originele opgaven, bijbehorende contextfragmenten en het officiële correctievoorschrift.
+De eerste dertig vragen van havo 2021 tijdvak 2 zijn opnieuw beoordeeld tegen de CvTE-syllabus biologie havo 2028 versie 2, met de originele opgaven, bijbehorende contextfragmenten en het officiële correctievoorschrift.
 
 De contextgroepen:
 - **Bionisch oog** — vragen 1–6;
 - **Zilte landbouw** — vragen 7–13;
 - **De Mont Blanc: adembenemend** — vragen 14–18;
-- **Modificatie van malariamuggen** — vragen 19–20.
+- **Modificatie van malariamuggen** — vragen 19–22;
+- **Klimaat en hommel-evolutie** — vragen 23–27;
+- **Zwemmerseuk** — vragen 28–30.
 
 Detailrubricering:
 
@@ -1407,7 +1409,7 @@ Detailrubricering:
 | 9 | M2.1.3 | Zoutionen worden opgeslagen in de vacuole (C). |
 | 10 | A8.1, A8.6 en A8.7 | Gegevens uit tabel en grafiek halen, relatie tussen Zmax en opbrengstdaling gebruiken en Z50% berekenen. Z50% = Zmax + 50 / opbrengstdaling per dS/m. Broccoli heeft de hoogste Z50% (circa 14,3 dS/m; B). |
 | 11 | P1.2.2 | Processen in de stikstofkringloop benoemen: P stikstofbinding/-fixatie, Q ammonificatie, R nitrificatie. |
-| 12 | P3.2.3 | Uitleggen waarom kunstmest minder duurzaam is dan groenbemesters. Het correctievoorschrift accepteert energiegebruik bij productie, eutrofiëring, fossiele brandstoffen voor transport en eindige grondstoffen. |
+| 12 | P3.2.3 | Uitleggen waarom kunstmest minder duurzaam is dan groenbemesters. Het correctievoorschrift accepteert onder meer energiegebruik bij productie, eutrofiëring, fossiele brandstoffen voor transport en eindige grondstoffen. |
 | 13 | A5.8 | Op grond van onderzoeksgegevens conclusies trekken. De drie uitspraken over biomassadaling, stikstofopname en knolletjesbacteriën zijn volgens het correctievoorschrift alle drie niet juist. Geen extra A8-koppeling: het gaat om de conclusie uit een uitgevoerd onderzoek, niet om losse grafiekvaardigheid. |
 | 14 | O1.3.3 | Longventilatie: bij diepe inademing trekken halsspieren, buitenste tussenribspieren en middenrifspieren samen; binnenste tussenribspieren en buikspieren niet (1, 2 en 4 wel; 3 en 5 niet). |
 | 15 | O2.2.2 | Doelorgaanrespons op ADH: water gaat van de verzamelbuisjes naar de nierhaarvaten (D). |
@@ -1416,8 +1418,18 @@ Detailrubricering:
 | 18 | O2.3.2 | Signaalverwerking in het zenuwstelsel: stoffen zoals dopamine die impulsoverdracht tussen zenuwcellen verzorgen zijn neurotransmitters. |
 | 19 | P3.1.1 | Interactie/voedselrelatie tussen organismen: bij de genoemde commensale relatie heeft alleen de malariaparasiet voordeel. |
 | 20 | M2.1.3 | Kenmerken van eukaryote cellen: de malariaparasiet heeft geen celwand of grote centrale vacuole; voor onderscheid met bacteriën gelden kern, mitochondrium, golgi-apparaat of ER als kenmerken. |
+| 21 | M7.1.4 | Kruisingsschema van gemodificeerde RR-mug en gewone rr-mug: ouderlijke geslachtscellen R en r, zygote Rr, na modificatie RR en geslachtscellen van de nakomeling R. |
+| 22 | P3.1.1 | Ecologisch voordeel van niet uitroeien van muggen: voedselbron voor vogels, bestuiving of behoud van voedselweb/biodiversiteit. |
+| 23 | A7.5 | Een geschikte modelweergave selecteren: bij een hommel met lichaamstemperatuur 32 °C daalt het energieverbruik wanneer de omgevingstemperatuur stijgt maar onder 32 °C blijft; correct diagram 3. |
+| 24 | A11.1 | Van lichaamsvorm naar functie redeneren: de grotere hommel heeft een relatief kleiner oppervlak ten opzichte van volume en verliest daardoor relatief minder warmte. |
+| 25 | P1.3.2 | Biotische factoren en ecosysteemdynamiek: voorbeelden zijn toegenomen concurrentie, andere ziekteverwekkers, nieuwe predatoren of exoten. |
+| 26 | P4.2.1 en P4.3.1 | Genetische variatie door mutatie/recombinatie en vaker optredende natuurlijke selectie bij een korte generatietijd verklaren samen een snellere aanpassing. |
+| 27 | P4.3.1 | Minder bezoek aan bloemen met lange bloembuis leidt tot minder bestuiving/bevruchting, minder van deze planten en selectievoordeel voor hommels met een kortere zuigsnuit. |
+| 28 | O1.6.1 | Route door de bloedsomloop: cercarie bereikt de longen via de rechterharthelft; volwassen platworm bereikt darmweefsel via de mesenteriale slagader (C). |
+| 29 | O1.4.4, met aanvullend M2.3.5 | Beschadigd darmweefsel vermindert opname van voedingsstoffen; herstel van darmepitheel vraagt bouwstoffen. De tweede koppeling is een afzonderlijke, door het correctievoorschrift geaccepteerde uitlegroute. |
+| 30 | A5.9 | Onderzoeksuitvoering en -uitkomsten evalueren: meerdere watermonsters verhogen betrouwbaarheid; een unieke nucleotidevolgorde verhoogt validiteit (B). |
 
-De centrale records bevatten per vraag een onderbouwde rationale, bewijs uit opgaven/context en correctievoorschrift, specificatieverwijzing, beheersingsniveau en handelingswerkwoord. Voor domein-A-koppelingen blijft de vaste notatie gelden: A-code, mastery_level=vaardigheid, mastery_verb=n.v.t. Bij Q10 en Q16 zijn A8-vaardigheden gekoppeld omdat het gebruik van tabel/grafiek respectievelijk de invloed van een formulevariabele rechtstreeks wordt getoetst. Bij Q13 is A5.8 de passende onderzoeksvaardigheid; een grafiek alleen is geen reden voor een extra A8-koppeling.
+De centrale records bevatten per vraag een onderbouwde rationale, bewijs uit opgaven/context en correctievoorschrift, specificatieverwijzing, beheersingsniveau en handelingswerkwoord. Voor domein-A-koppelingen blijft de vaste notatie gelden: A-code, mastery_level=vaardigheid, mastery_verb=n.v.t. Bij Q10, Q16 en Q23 wordt domein A gekoppeld omdat het selecteren van de juiste modelweergave, het werken met gegevens of het interpreteren van een formulevariabele zelf wordt getoetst; bij Q13 is A5.8 de passende onderzoeksvaardigheid.
 
-Voortgang centrale detailherbeoordeling: **63 van 1.189 vragen voltooid; 1.126 nog open**. Dit omvat havo 2021 tijdvak 1 vragen 1–43 en havo 2021 tijdvak 2 vragen 1–20. De resterende vragen van havo 2021 tijdvak 2 (Q21–42) zijn nog niet herbeoordeeld. De detailreview van centrale rubricering is geen menselijke goedkeuring van de afzonderlijke AI-bronbundels.
+Voortgang centrale detailherbeoordeling: **73 van 1.189 vragen voltooid; 1.116 nog open**. Dit omvat havo 2021 tijdvak 1 vragen 1–43 en havo 2021 tijdvak 2 vragen 1–30. De resterende vragen van havo 2021 tijdvak 2 (Q31–42) zijn nog niet herbeoordeeld. De detailreview van centrale rubricering is geen menselijke goedkeuring van de afzonderlijke AI-bronbundels.
 
