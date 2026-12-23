@@ -485,3 +485,15 @@ De publicatiebouwer gebruikt alleen de huidige CE-rubricering. De toekomstige SL
 De test \`tests/exam-programme-rubricering-test.mjs\` controleert de actuele framework-id, CE-afbakening, eindterm, deelconcept, bewijs en de inactieve status van de archiefvelden. De volledige publicatieworkflow moet na samenvoegen worden gecontroleerd voordat de nieuwe dataset als gepubliceerd wordt beschouwd.
 
 Vwo-bronnuance: tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16) gebruiken de namen van A15 en A16 in omgekeerde volgorde. Een A15/A16-koppeling wordt daarom niet automatisch toegekend; bij relevante vragen is menselijke controle vereist.
+
+## Aanvulling 23 december 2026 — publicatie CE 2028 afgerond
+
+- PR #157 is samengevoegd in commit \`4771d03964470510749e4f51c82ad4eebf665064\`.
+- De herbouwde oefendataset is gepubliceerd in commit \`4d2e5fb568013941767175e7071f0d943562b440\`; Pages-deployment \`51428870574\` is geslaagd.
+- De dataset bevat 1.189 vragen (havo 630, vwo 559), allemaal gekoppeld aan het huidige CE 2028-framework. Er zijn 1.187 mapped-vragen en twee gemotiveerde \`no_direct_match\`-beslissingen.
+- Geen van de 1.189 actieve classificaties bevat een \`from2029\`-veld.
+- De bestaande rubriceringen zijn overgezet; alle 1.189 hebben \`detailed_2028_review=pending\`. De exacte specificatierij en het beheersingswerkwoord moeten nog inhoudelijk worden herbeoordeeld.
+- De AI-bronbundels zijn compleet en gepubliceerd, maar alle 1.189 blijven \`pending\` voor menselijke inhoudelijke goedkeuring. 0 bundels zijn goedgekeurd.
+- AI-revisie is \`rubricering-ai-v5-source-specifications-ce-2028\`; de letterlijke syllabuspecificaties worden aan de AI meegegeven.
+
+De nieuwe CE 2028-rubricering is technisch actief en gepubliceerd. De inhoudelijke detailherbeoordeling en menselijke bronreview zijn de resterende stappen; behandel deze niet als afgerond.
