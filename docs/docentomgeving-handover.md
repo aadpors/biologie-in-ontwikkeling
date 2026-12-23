@@ -292,7 +292,12 @@ De volgende records zijn in de zone `bioscope.edu.eu.org` opgeslagen:
 ### Mailjet-account — status 24 december 2026
 - De gebruiker heeft een Mailjet-account aangemaakt.
 - Account tracking settings zijn door de gebruiker uitgeschakeld. Premium-opties die betaald zijn, blijven standaard uit; geen upgrade en geen betaalde API-key-functies geactiveerd.
-- Er is nog geen afzenderadres of verzenddomein bij Mailjet toegevoegd, geen API-key/secret aangemaakt of uitgelezen en geen mail verzonden.
+- Het verzenddomein `bioscope.edu.eu.org` is bij Mailjet toegevoegd. Het ownership-verificatietoken staat als TXT-record in de deSEC-zone:
+  - Host: `mailjet._bb511333`
+  - Waarde: `bb511333db511ee5320a1871a3a86cec`
+  - Volledige naam: `mailjet._bb511333.bioscope.edu.eu.org`
+- Mailjet-verificatie is nog niet uitgevoerd, omdat de EU.org-delegatie nog niet actief is. Na goedkeuring moeten we het token verifiëren en de apart gegenereerde SPF- en DKIM-records ophalen en beoordelen.
+- Er is nog geen afzenderadres toegevoegd, geen API-key/secret aangemaakt of uitgelezen en geen mail verzonden.
 - Volgende voorbereidende handeling: in Mailjet onder Account settings → Senders & Domains → Add a domain `bioscope.edu.eu.org` invoeren om het validatie-TXT-record te laten genereren. DNS-validatie niet uitvoeren voordat EU.org de delegatie heeft goedgekeurd.
 - Mailjet-documentatie: [Quick Start](https://documentation.mailjet.com/hc/en-us/articles/37251169295003--Quick-Start-with-Mailjet), [domeinverificatie](https://documentation.mailjet.com/hc/en-us/articles/360042561594-How-to-validate-an-entire-sending-domain).
 
