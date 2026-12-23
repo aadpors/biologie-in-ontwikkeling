@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { PUBLICATION_LOGIC_REVISION } from './exam-publication-revision.mjs';
 
 const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
@@ -40,6 +41,8 @@ const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefen
 const sourceTotals = sourceDataset.totals || {};
 const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
 const programmeTaxonomy = JSON.parse(fs.readFileSync('examenverwerker/0.19/rubricering-taxonomy.json', 'utf8'));
+const hasLegacyUnrefreshedDataset =
+  sourceDataset.source.publicationLogicRevision !== PUBLICATION_LOGIC_REVISION;
 assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
 const sourceBranch = String(sourceDataset.source.branch || '');
 const sourceCommit = String(sourceDataset.source.commit || '');
@@ -93,8 +96,9 @@ for (const question of sourceDataset.questions) {
     assert.ok(classification.theme && classification.concept && classification.end,
       question.id + ': thema, concept of eindterm ontbreekt');
   } else {
-    assert.equal(classification.source, 'current-programme-ai-reviewed',
-      question.id + ': een expliciete niet-match moet uit de gecontroleerde huidige CE-rubricering komen');
+    assert.ok(classification.source === 'current-programme-ai-reviewed' ||
+      (classification.source === 'dual-programme-ai-reviewed' && hasLegacyUnrefreshedDataset),
+      question.id + ': een expliciete niet-match moet uit de huidige CE-rubricering komen');
     assert.equal(classification.programmes?.current?.status, 'no_direct_match',
       question.id + ': no_direct_match moet ook in het huidige examenprogramma zijn vastgelegd');
     assert.ok(String(classification.programmes.current.reason || '').trim().length >= 20,
@@ -102,9 +106,36 @@ for (const question of sourceDataset.questions) {
   }
   assert.ok([
     'teacher-reviewed', 'legacy-curated-rubric', 'historical-curated-rubric',
-    'reviewed-rubric-2023', 'existing-rubric-2024-2026', 'current-programme-ai-reviewed'
+    'reviewed-rubric-2023', 'existing-rubric-2024-2026',
+    'current-programme-ai-reviewed', 'dual-programme-ai-reviewed'
   ].includes(classification.source),
     question.id + ': rubricering heeft geen toegestane gecontroleerde herkomst');
+  if (classification.source === 'dual-programme-ai-reviewed') {
+    // De reeds gepubliceerde snapshot in de repository is tijdelijk nog ouder
+    // dan deze PR. De publication workflow bouwt vóór publicatie een nieuwe
+    // dataset; alleen die nieuwe uitvoer moet current-only zijn.
+    assert.ok(hasLegacyUnrefreshedDataset,
+      question.id + ': oude dubbele rubricering mag niet terugkeren in een nieuwe dataset');
+    const framework = programmeTaxonomy.programmeFrameworks?.[question.level];
+    const current = classification.programmes?.current;
+    assert.ok(framework?.current?.status === 'established' && framework.current.scope === 'CE',
+      question.id + ': huidige CE-taxonomie ontbreekt voor legacy-controle');
+    assert.ok(framework?.from2029?.active === false && framework.from2029.status === 'deferred',
+      question.id + ': toekomstprogramma moet inactief blijven');
+    assert.ok(current && ['mapped', 'no_direct_match'].includes(current.status),
+      question.id + ': bestaande huidige CE-beslissing ontbreekt');
+    if (current.status === 'mapped') {
+      const term = framework.current.endterms.find(item => item.code === current.endterm_code);
+      assert.ok(term, question.id + ': onbekende bestaande CE-eindterm');
+      assert.equal(current.endterm, term.label,
+        question.id + ': bestaande CE-eindtermtekst wijkt af');
+      assert.ok(term.concepts?.includes(current.concept_code),
+        question.id + ': onbekend bestaand deelconcept bij CE-eindterm');
+    } else {
+      assert.ok(String(current.reason || '').trim().length >= 20,
+        question.id + ': bestaande CvTE-no-direct-match is onvoldoende gemotiveerd');
+    }
+  }
   if (classification.source === 'current-programme-ai-reviewed') {
     const framework = programmeTaxonomy.programmeFrameworks?.[question.level]?.current;
     const current = classification.programmes?.current;
