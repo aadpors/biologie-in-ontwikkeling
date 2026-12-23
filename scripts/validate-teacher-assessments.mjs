@@ -26,6 +26,10 @@ assert.ok(examPage.includes('async function leavePracticeSet()')&&examPage.inclu
 assert.ok(examPage.includes('document.querySelectorAll("#examFilters select,#examFilters input,#examFilters button").forEach(control=>{control.disabled=true;})'),'Alle filters en resetacties moeten tijdens een docentgestuurde oefenset uitgeschakeld zijn');
 
 assert.ok(reportPage.includes('get_teacher_practice_set_report')&&reportPage.includes('AI vóór eerste poging'),'Docentrapportage mist veilige rapportage van eerste pogingen en AI-indicator');
+assert.ok(reporting.includes('create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text)') &&
+ reporting.includes('create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text,p_practice_set_id uuid)') &&
+ reporting.includes('grant execute on function public.record_bioscope_ai_assistance(uuid,text) to service_role;'),
+ 'AI-registratie moet zowel de bestaande twee-argumenten Worker-RPC als de nieuwe setgebonden variant ondersteunen');
 assert.ok(page.includes('oefenset-rapportage.html?id=')&&page.includes('Rapportage'),'Mijn oefensets moet gepubliceerde sets naar hun rapportage kunnen openen');
 assert.ok(page.includes('return dataset.questions.filter(q=>chosen.has(q.id)).map(q=>({question_id:q.id}))'),'Oefensets moeten alleen vraag-ID\'s opslaan, geen snapshots of feedbackkopieën');
 assert.ok(
