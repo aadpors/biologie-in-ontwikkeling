@@ -54,7 +54,7 @@ export function createClient() {
       if (name === "record_teacher_practice_set_first_attempt") { window.__practiceSetFirstAttempts = (window.__practiceSetFirstAttempts || []).concat(args); return { data: true, error: null }; }
       if (name === "get_teacher_practice_set_report") return { data: {
         set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", question_count: 1 },
-        participants: [{ learner_code: "ABCDEF1234", started_at: "2026-12-23T10:00:00Z", last_active_at: "2026-12-23T10:15:00Z", answered_count: 1, scored_count: 1, ai_used_question_count: 1, ai_response_count: 2, earned_points: 2, possible_points: 2, first_attempts: [{ question_id: "havo-2023-t1-q23", answer: { choice: "C" }, earned_points: 2, max_points: 2, attempted_at: "2026-12-23T10:10:00Z", ai_used: true, ai_used_before_attempt: false }], ai_uses: [{ question_id: "havo-2023-t1-q23", first_used_at: "2026-12-23T10:12:00Z", successful_response_count: 2, has_first_attempt: true, used_before_first_attempt: false }] }]
+        participants: [{ learner_code: "ABCDEF1234", started_at: "2026-12-23T10:00:00Z", last_active_at: "2026-12-23T10:15:00Z", answered_count: 1, scored_count: 1, ai_used_question_count: 1, ai_response_count: 2, earned_points: 2, possible_points: 2, independent_earned_points: 2, independent_possible_points: 2, first_attempts: [{ question_id: "havo-2023-t1-q23", answer: { choice: "C" }, earned_points: 2, max_points: 2, attempted_at: "2026-12-23T10:10:00Z", ai_used: true, ai_used_before_attempt: false }], ai_uses: [{ question_id: "havo-2023-t1-q23", first_used_at: "2026-12-23T10:12:00Z", successful_response_count: 2, has_first_attempt: true, used_before_first_attempt: false }] }]
       }, error: null };
       return { data: null, error: { message: "Invalid test request: " + name } };
     },
@@ -468,6 +468,9 @@ async function installMock(page) {
     assert.equal(await reportPage.locator("#report-set-title").innerText(), "Oefenen: tekenbeten");
     assert.equal(await reportPage.locator("#report-participants").innerText(), "1");
     assert.match(await reportPage.locator("#report-participant-rows").innerText(), /ABCDEF1234/);
+    assert.match(await reportPage.locator("#report-participant-rows").innerText(), /2 \/ 2/, "De rapportage moet zelfstandige punten apart van het totaal tonen");
+    assert.match(await reportPage.locator("#report-content").innerText(), /Punten totaal/);
+    assert.match(await reportPage.locator("#report-content").innerText(), /Zelfstandig/);
     await reportPage.locator("#report-learner-details details").first().locator("summary").click();
     assert.match(await reportPage.locator("#report-learner-details").innerText(), /AI na eerste poging/);
     assert.match(await reportPage.locator("#report-learner-details").innerText(), /AI-gebruik per vraag/);
