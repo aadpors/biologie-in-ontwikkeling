@@ -974,12 +974,17 @@
       "question_number": 13,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De vraag lokaliseert de lever op een abdominale scan aan de hand van de anatomische ligging van organen.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "A8, specificatie 1, is rechtstreeks getoetst: de kandidaat haalt gerichte informatie uit een medische beeldbron en koppelt de witte plek aan de juiste anatomische locatie op de CT-scan. De opgave vraagt uitsluitend om de letter van de lever; een niet-gevraagde uitleg over leverfunctie wordt niet als extra biologische eindterm toegevoegd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag verwijst expliciet naar de CT-scan in afbeelding 1 en vraagt welke letter de witte plek op de lever aangeeft. Het officiële correctievoorschrift geeft Q. De relevante A8.1-specificatie betreft gegevens halen uit afbeeldingen/tekeningen en andere visuele bronnen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1025,9 +1030,28 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De leerling identificeert het orgaan dat ijzer uit het bloed opneemt voor de vorming van hemoglobine.",
+        "rationale": "O1.6, specificatie 3, is rechtstreeks getoetst: de kandidaat gebruikt kennis over bloedplasma en de functie van bloedbestanddelen bij het transport van ijzer dat vrijkomt bij de afbraak van hemoglobine en opnieuw wordt gebruikt voor hemoglobineproductie. De afbeelding koppelt de juiste anatomische locatie aan het orgaan dat dit ijzer opneemt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De context vermeldt dat ijzer (Fe3+) vrijkomt bij afbraak van hemoglobine, aan eiwitten in bloedplasma wordt gebonden en naar weefsels wordt vervoerd waar nieuw hemoglobine wordt geproduceerd. De vraag vraagt welk gelabeld orgaan ijzer uit het bloedplasma opneemt. Het officiële correctievoorschrift geeft P (milt).",
+        "additional_matches": [
+          {
+            "endterm_code": "A8",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "role": "aanvullende rechtstreeks getoetste vaardigheid: gegevens halen uit een gelabelde anatomische afbeelding",
+            "rationale": "De kandidaat moet het biologisch juiste orgaan (milt) ook lokaliseren in de gelabelde afbeelding 2 en de letter noteren.",
+            "evidence": "De vraag verwijst expliciet naar afbeelding 2 met organen P, Q, R en S; het antwoord wordt als letter P gegeven in het officiële correctievoorschrift.",
+            "official_codes": [
+              "A8"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -1073,9 +1097,14 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "De vraag voorspelt welk verteringsenzym of voorstadium zich ophoopt wanneer de galgang naar de darm geblokkeerd is.",
+        "rationale": "O1.4, specificaties 1 en 3, zijn rechtstreeks relevant: de kandidaat past kennis toe over de functie van de alvleesklier en haar afvoergang en over de rol van verteringsenzymen bij de afbraak van voedingsstoffen. Bij de blokkade van de galgang hoopt trypsinogeen zich op in de aangeduide buis X.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.4, specificatie 1; O1.4, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Afbeelding 3 toont de galblaas, galstenen en buis X bij de uitmonding in de twaalfvingerige darm. De vraag vraagt welke stof zich in buis X ophoopt. Het officiële correctievoorschrift geeft D: trypsinogeen. Dit is een voorloper van een verteringsenzym uit de alvleesklier.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1121,9 +1150,14 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De leerling reconstrueert de kortste bloedroute waarlangs bilirubine vanuit de lever via de bloedsomloop de huid bereikt.",
+        "rationale": "O1.6, specificatie 1, is rechtstreeks getoetst: de kandidaat reconstrueert de route van een stof via de grote bloedsomloop, de rechterharthelft, de longcirculatie, de linkerharthelft en de aorta naar de huid. De kortste juiste route door de genoemde bloedvaten moet in de juiste volgorde worden geplaatst.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt de kortste route die een bilirubinemolecuul vanaf de leverader naar de huid aflegt via de genummerde bloedvaten. Het officiële correctievoorschrift geeft 5–9–8–3–7–1: leverader, onderste holle ader, longslagader, longhaarvaten, longader en aorta.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1169,9 +1203,14 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.5 Uitscheiding",
-        "rationale": "Ultrafiltratie in de nieren zorgt ervoor dat bilirubine vanuit bloed in de urine terechtkomt.",
+        "rationale": "O1.5, specificatie 3, is rechtstreeks getoetst: de kandidaat benoemt de rol van de nieren bij uitscheiding en herkent ultrafiltratie als het proces waardoor bilirubine vanuit het bloed in de voorurine terechtkomt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.5, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "De vraag beschrijft dat bilirubine in het bloed en de huid terechtkomt en vervolgens in de urine wordt aangetroffen. Zij vraagt welk nierproces bilirubine vanuit het bloed in de urine brengt. Het officiële correctievoorschrift geeft C: ultrafiltratie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1217,9 +1256,14 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "Een tekort aan gal leidt tot minder emulgering van vet en daardoor tot verminderde vetvertering.",
+        "rationale": "O1.4, specificatie 3, is rechtstreeks getoetst: de kandidaat beschrijft hoe gal de emulgering van vet bevordert en waarom een tekort aan gal het contactoppervlak voor lipase verkleint, waardoor vetten minder goed worden verteerd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.4, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt uit te leggen waarom een tekort aan gal na verwijdering van de galblaas ertoe leidt dat vet niet volledig wordt verteerd. Het officiële correctievoorschrift vereist twee schakels: minder emulgering van vet en daardoor minder effectieve afbraak door enzymen (lipase uit de alvleesklier).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
