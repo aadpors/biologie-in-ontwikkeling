@@ -271,10 +271,12 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
 <script src="./assets/bioscope-ai-coach-config.js"></script>
+<script src="./scripts/exam-content-sequence-utils.js"></script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
-import { buildExamContentSequence } from "./scripts/exam-content-sequence-utils.mjs";
+
 "use strict";
+const { buildExamContentSequence } = window.BioScopeExamContentSequence;
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const aiCoachConfig=window.BIOSCOPE_AI_COACH_CONFIG||{enabled:false,endpoint:""};
 const AI_COACH_ENABLED=aiCoachConfig.enabled===true&&typeof aiCoachConfig.endpoint==="string"&&/^https:\/\//i.test(aiCoachConfig.endpoint);
