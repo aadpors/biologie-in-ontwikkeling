@@ -273,6 +273,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 <script src="./assets/bioscope-ai-coach-config.js"></script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { buildExamContentSequence } from "./scripts/exam-content-sequence-utils.mjs";
 "use strict";
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const aiCoachConfig=window.BIOSCOPE_AI_COACH_CONFIG||{enabled:false,endpoint:""};
@@ -755,25 +756,26 @@ function render(){
  const pages=unique(group.context.source_pages||[]);
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
   const contextFragments=group.context.fragments||[];
-  const emittedFragments=new Set();
-  const sequence=[];
-  const leadingFragments=[];
-  for(const question of group.questions){
-   for(const [fragmentIndex,fragment] of contextFragments.entries()){
-    if(emittedFragments.has(fragmentIndex))continue;
-    if((fragment.questionNumbers||[]).map(Number).includes(Number(question.number))){
-     emittedFragments.add(fragmentIndex);
-     sequence.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'" data-before-question="'+Number(question.number)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true,"",true)+'<figcaption class="snippet-caption"><span class="snippet-caption-info">'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></span>'+snippetZoomControlMarkup()+'</figcaption></figure>');
-    }
+  const completeGroup=state.allGroups.find(candidate=>candidate.id===group.id)||group;
+  const preserveShuffle=activePracticeSet?.settings?.shuffle===true;
+  const sequenceQuestions=preserveShuffle?group.questions:completeGroup.questions;
+  const visibleQuestionIds=group.questions.map(question=>question.id);
+  const sequenceItems=buildExamContentSequence({
+   questions:sequenceQuestions,
+   visibleQuestionIds,
+   fragments:contextFragments,
+   unmatchedAtStart:preserveShuffle
+  });
+  const visibleQuestionsById=new Map(group.questions.map(question=>[question.id,question]));
+  const contentSequence=sequenceItems.map(item=>{
+   if(item.type==="question"){
+    const question=visibleQuestionsById.get(item.questionId);
+    return question?renderQuestion(question):"";
    }
-   sequence.push(renderQuestion(question));
-  }
-  for(const [fragmentIndex,fragment] of contextFragments.entries()){
-   if(emittedFragments.has(fragmentIndex))continue;
-   leadingFragments.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true,"",true)+'<figcaption class="snippet-caption"><span class="snippet-caption-info">'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></span>'+snippetZoomControlMarkup()+'</figcaption></figure>');
-  }
-  sequence.unshift(...leadingFragments);
-  const contentSequence=sequence.join("");
+   const fragment=contextFragments[item.fragmentIndex];
+   if(!fragment)return "";
+   return '<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||item.fragmentIndex)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true,"",true)+'<figcaption class="snippet-caption"><span class="snippet-caption-info">'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></span>'+snippetZoomControlMarkup()+'</figcaption></figure>';
+  }).join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>sourceDocumentAnchor(opgavenDocument,page,"Volledige examenpagina "+page+" ↗")).join('<span aria-hidden="true">·</span>'):sourceDocumentAnchor(opgavenDocument,null,"Volledig opgavenboekje (PDF) ↗")):"";
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
