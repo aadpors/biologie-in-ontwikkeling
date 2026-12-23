@@ -91,3 +91,28 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - Directe EXECUTE-rechten op de triggerfunctie gecontroleerd: anon, authenticated en service_role hebben geen EXECUTE.
 - Geen bestaande accounts, rollen, stemmen, oefensets of leerlinggegevens gemigreerd of gewijzigd. Geen frontend gewijzigd; accountregistratie is nog niet bereikbaar via de website.
 - Security Advisor vertoonde geen nieuwe melding voor deze private triggerfunctie. De al bestaande meldingen over oefenset-RPC's, RLS/no-policy in private tabellen en auth-instellingen zijn niet aangepast.
+
+
+## Stap 3 — centrale docentlandingspagina en registratie-interface (23 december 2026)
+
+### Gebouwd op de feature-branch
+- Nieuwe pagina: `docentomgeving.html`.
+- De startpagina verwijst met de kaart **Ik ben docent** naar deze centrale landingspagina (de bestaande openbare bibliotheek wordt in deze stap nog niet afgeschermd).
+- De pagina beschrijft wetenschap volgen, onderwijs verbinden, oefensets samenstellen en leerlingvoortgang bekijken.
+- De bezoeker kan kiezen tussen **Inloggen** en **Account aanmaken**; beide gebruiken e-mail en een magic link, zonder wachtwoord.
+- Inloggen gebruikt `signInWithOtp` met `shouldCreateUser: false`; accountaanmaak gebruikt dezelfde methode met `shouldCreateUser: true`. De server-side trigger uit stap 2 kent bij een nieuwe permanente e-mailregistratie de rol `teacher` toe. De browser stelt geen rol of `app_metadata` in.
+- De callback keert terug naar `docentomgeving.html`. Na openen wordt de bestaande Supabase-sessie opgehaald en met `getUser()` door Auth gecontroleerd; alleen `app_metadata.role = teacher|admin` toont de ingelogde omgeving.
+- Bij een bestaande sessie verschijnt **Welkom terug** en worden de docentfuncties getoond. Uitloggen beëindigt de sessie op het huidige apparaat.
+- De pagina vermeldt dat de link eenmalig is, dat het e-mailadres de vaste aanmeldidentiteit is en dat een bekende browser de sessie bewaart.
+- De pagina gebruikt dezelfde Supabase-projectconfiguratie en de standaard auth-storage key als de bestaande docentpagina's. Daardoor kan een bestaande geldige sessie worden herkend zonder tweede inlogsysteem.
+- `scripts/validate-site.mjs` controleert nu de nieuwe pagina en de centrale auth-eigenschappen. De homepagebrowserproef controleert accountaanmaak, login, sessieherkenning en uitloggen met een gemockte Auth-client; er worden geen echte testaccounts aangemaakt.
+
+### Afbakening en resterende werkzaamheden
+- Deze stap voegt de centrale toegangspagina toe, maar schakelt de bestaande eigen loginpanelen van `toetsen.html` en `oefenset-rapportage.html` nog niet uit. Ook `bibliotheek.html` is nog niet docent-only. Dat volgt in de volgende stap, pagina voor pagina, met behoud van bestaande RLS-controles.
+- De e-mailtemplates in het Supabase-dashboard zijn niet aangepast. Nieuwe, niet-bevestigde e-mailaccounts kunnen afhankelijk van de projectinstelling de template **Confirm sign up** ontvangen; bestaande accounts krijgen de template **Magic link or OTP**. Beide templates moeten later dezelfde heldere uitleg bevatten over eenmalig gebruik, het bewaren van het e-mailadres en het opnieuw aanvragen op een ander apparaat.
+- Controleer vóór livegang of `docentomgeving.html` op de Supabase Auth URL allowlist staat. De huidige flow gebruikt `emailRedirectTo` naar dezelfde pagina.
+- De pagina en tests staan uitsluitend op `feature/docentomgeving-auth-privacy`. Er is nog niets gemerged naar `main`, niets live gepubliceerd en geen productie-Supabase-instelling of account aangepast.
+
+### Implementatiebestanden
+- Nieuw: `docentomgeving.html`.
+- Gewijzigd: `scripts/validate-site.mjs`, `tests/homepage-browser-test.cjs`.
