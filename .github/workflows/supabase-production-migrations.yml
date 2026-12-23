@@ -64,21 +64,23 @@ jobs:
           project_ref = sys.argv[2]
           username = unquote(connection.username or "")
           hostname = (connection.hostname or "").lower()
+          port = connection.port
 
-          direct_connection = (
-              hostname == f"db.{project_ref}.supabase.co"
-              and username == "postgres"
-          )
-          pooler_connection = (
+          # GitHub-hosted runners use IPv4. Session mode on the shared
+          # Supavisor pooler (5432) supports this and behaves like a direct
+          # connection. Transaction mode (6543) is not accepted for migrations.
+          session_pooler_connection = (
               hostname.endswith(".pooler.supabase.com")
               and username == f"postgres.{project_ref}"
+              and port == 5432
           )
-          if connection.scheme not in {"postgres", "postgresql"} or not (direct_connection or pooler_connection):
+          if connection.scheme not in {"postgres", "postgresql"} or not session_pooler_connection:
               raise SystemExit(
-                  "The database URI does not identify the confirmed Supabase project. "
-                  "Use that project's direct connection URI or its Supavisor pooler URI."
+                  "Use the confirmed project's Supabase Session Pooler URI on port 5432 "
+                  "with username postgres.<project-ref>. Direct IPv6 and transaction-pooler "
+                  "connections on port 6543 are rejected by this GitHub Actions workflow."
               )
-          print("Database URI project identity matches the confirmed Supabase project.")
+          print("Supabase Session Pooler project identity and port 5432 verified.")
           PY
           echo "Target confirmation accepted for Supabase project xhlkjruauimxrjyvqiac."
           echo "Requested mode: $REQUESTED_MODE"
