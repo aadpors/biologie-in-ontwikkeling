@@ -52,6 +52,25 @@ test("editorial overrides merge programme links and private reference pointers w
 });
 
 
+test("verified BiNaS hint batches contain explicit tables and two ordered steps", () => {
+  const activePath = new URL("../ai-exam-bundles/editorial-overrides.json", import.meta.url);
+  const active = JSON.parse(fs.readFileSync(activePath, "utf8"));
+  const expected = {
+    "havo-2022-t1-q22": ["85B", "85C"],
+    "havo-2022-t1-q23": ["89A"],
+    "havo-2022-t1-q24": ["89A", "89B"],
+    "havo-2022-t1-q25": ["71E"]
+  };
+  for (const [questionId, tables] of Object.entries(expected)) {
+    const override = active.questions[questionId];
+    assert.ok(override, questionId + ": de gecontroleerde BiNaS-koppeling ontbreekt.");
+    assert.deepEqual(override.referenceResources.map(resource => resource.table), tables);
+    assert.deepEqual(override.preparedHints.map(hint => hint.stage), [1, 2]);
+    assert.ok(override.preparedHints.every(hint => typeof hint.text === "string" && hint.text.trim()));
+    assert.ok(override.editorialNotes?.length, questionId + ": een CV-gerelateerd aandachtspunt ontbreekt.");
+  }
+});
+
 test("active AI source-review overrides contain no deferred 2029 programme links", () => {
   const activePath = new URL("../ai-exam-bundles/editorial-overrides.json", import.meta.url);
   const archivePath = new URL("../ai-exam-bundles/editorial-overrides-2029-archive.json", import.meta.url);
