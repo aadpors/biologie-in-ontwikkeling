@@ -1280,3 +1280,15 @@ Nieuwe detailrubriceringen:
 
 De tien records zijn centraal opgeslagen en gemarkeerd als inhoudelijk herbeoordeeld tegen de CE 2028-specificaties. Het havo 2021 t1-examen heeft nu 28 zulke records (vragen 1–28). De afzonderlijke AI-bronbundels moeten nog menselijke review krijgen; centrale rubricering keurt die bundels niet automatisch goed.
 
+
+## Aanvulling 23 december 2026 — havo 2021 t1 vragen 29–33 “Zombieplanten”
+
+De groep “Zombieplanten” is opnieuw beoordeeld tegen de havo-syllabus CE 2028 versie 2:
+- Q29 M2.3.4 en M2.3.5: fotosynthese en assimilatieproducten leveren de stoffen waarvan fytoplasma's profiteren; bloem-/vruchtvorming kan deze stoffen juist verbruiken.
+- Q30 O1.1.1: bastvaten als weefsel met een gezamenlijke transportfunctie. O1.6 is hier niet juist, omdat de havo-specificaties daarvan de menselijke bloedsomloop betreffen. A8.1 is aanvullend voor het uitlezen van de gelabelde bladdoorsnede.
+- Q31 P3.1.1: interactie tussen organismen; mutualisme omdat beide voordeel hebben.
+- Q32 A5.8: onderzoeksresultaat herkennen dat de hypothese bevestigt.
+- Q33 M3.1.1: relatie tussen DNA, RNA en eiwit; minder RNA van bloemgenen en minder bijbehorende eiwitten.
+
+De vijf centrale records zijn opgeslagen met onderbouwing en bronbewijs. Havo 2021 t1 telt nu 33 detailherbeoordeelde vragen (Q1–33). De contextscheiding tussen chrysanten (19–25) en zeeslak (26–28) wordt nog via de actuele publicatieworkflow bevestigd.
+
