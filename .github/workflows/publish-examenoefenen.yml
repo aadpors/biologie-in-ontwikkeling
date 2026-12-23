@@ -11,9 +11,12 @@ on:
       - 'scripts/render-published-cv-snippets.py'
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
+      - 'scripts/exam-context-group-overrides.json'
       - 'scripts/build-examenoefenen-data.mjs'
       - 'scripts/exam-context-group-utils.mjs'
       - 'tests/exam-context-group-utils.test.mjs'
+      - 'scripts/exam-context-titles.json'
+      - 'scripts/exam-context-group-overrides.json'
       - 'scripts/exam-source-document-utils.mjs'
       - 'scripts/exam-source-document-overrides.json'
       - 'tests/exam-source-document-utils.test.mjs'
@@ -125,7 +128,8 @@ jobs:
             scripts/exam-context-titles.json \
             scripts/exam-programme-rubricering.json \
             examenverwerker/0.19/rubricering-taxonomy.json \
-            scripts/exam-source-document-overrides.json > "$RUNNER_TEMP/current-published-fingerprint.json"
+            scripts/exam-source-document-overrides.json \
+            scripts/exam-context-group-overrides.json > "$RUNNER_TEMP/current-published-fingerprint.json"
           CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
           CURRENT_SOURCE_BRANCH="data/examenverwerker-sync"
           STORED=""
