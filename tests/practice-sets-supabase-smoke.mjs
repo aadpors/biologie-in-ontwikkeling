@@ -151,8 +151,8 @@ const updatedStudentSet = await expectOk("/rest/v1/rpc/get_public_teacher_practi
 }, "Student reads updated share-code RPC");
 assert(updatedStudentSet.title === "Supabase integratietest bijgewerkt" && updatedStudentSet.instructions === "Nieuwe instructie" && updatedStudentSet.items?.length === 2,
   "The existing student share code did not return the updated published set.");
-assert(updatedStudentSet.items[0].question_id === "havo-2026-t1-q02" && !("question" in updatedStudentSet.items[0]),
-  "Updated published canonical question ID was not returned to the student.");
+assert(updatedStudentSet.items[0].question_id === "havo-2026-t1-q01" && updatedStudentSet.items[1].question_id === "havo-2026-t1-q02" && !("question" in updatedStudentSet.items[0]),
+  "Updated published canonical question IDs were not returned to the student.");
 
 // A permanent learner profile is required for set-bound progress and teacher reporting.
 const learnerCode = "A1B2C3D4E5";
