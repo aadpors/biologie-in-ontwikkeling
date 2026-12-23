@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 22 december 2026 — contextselectie in de oefensetbouwer schakelbaar gemaakt
+Laatst bijgewerkt: 23 december 2026 — actuele main geïntegreerd; AI-bronreview en oefensetvalidatie opnieuw getest
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -348,3 +348,26 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De oefensetmigratie, rapportagepagina, leerlingroute, filtervergrendeling, voortgangsregistratie en docentbouwer zijn vanuit de featurebranch meegenomen. De AI-assistancemigratie behoudt de featurebranch-rolcontrole via `auth.jwt()`.
 - Dit is uitsluitend een integratiecommit op de featurebranch. PR #154 blijft open; er is geen merge naar main, geen productie-Supabase-wijziging en geen GitHub Pages-deployment uitgevoerd.
 - Na het bijwerken van de branch moet de volledige PR-validatie opnieuw draaien. De oude run 51341781226 testte de oudere branch-head en is geen bewijs voor deze geïntegreerde versie.
+
+
+## Actuele herstelstand en validatie na integratie — 23 december 2026
+
+### Branch en PR
+- De actuele feature-head is mergecommit `00978d75619b5fbea0ce8f07956452dcaaa7a1c3`. Deze mergecommit heeft twee ouders: de oefensetfeature-head `204bba2cb8c6ff9333486e841e94f43320ee3ead` en de actuele `main` op het moment van integreren.
+- PR [#154](https://github.com/aadpors/biologie-in-ontwikkeling/pull/154) blijft open en niet gemerged. De featurebranch staat inmiddels gelijk met `main` (0 commits achter); de PR bevat 18 featurebestanden.
+- De actuele AI-bronreviewbundels, fingerprints, reviewrecords, redactionele overrides en reviewpagina zijn exact de bestanden van `main`. De tijdelijke image-pinwijzigingen op de oudere bundelbasis zijn niet meegenomen.
+
+### Validatie op mergecommit 00978d7
+- Practice-set PostgreSQL-integratie: geslaagd, run `51355160429`.
+- Practice-set Supabase Auth/PostgREST-integratie: geslaagd, run `51355160396`.
+- Websitevalidatie: run `51355160369`.
+- Binnen die websitevalidatie zijn de algemene statische validator, docent-/oefensetbrowser, leerlingaccountbrowser, adminbrowser, homepagebrowser, lokale Supabase-leerlingtests en **AI-source-review-browser** geslaagd. De AI-source-review-browser slaagt nu op de actuele main-bundels en actuele reviewstatussen; de eerdere afbeeldingshashfout uit run `51341781226` treedt op deze geïntegreerde versie niet meer op.
+- De browser-practical-job heeft de Examenverwerker-bronsynchronisatie, herstel van gesplitste bronbestanden, rubriceringstoets voor beide examenprogramma's, datasetbouw en renderen van antwoordmodeluitsneden succesvol afgerond. De laatste stap, de Chromium-proef op de volledig opnieuw opgebouwde examenmodule, staat bij deze handover-update nog op **in uitvoering**. De run is dus nog niet integraal groen verklaard.
+
+### Veiligheids- en vrijgavestatus
+- Geen wijzigingen naar `main` gemerged; geen productie-Supabase-migratie uitgevoerd; geen GitHub Pages-deployment gestart.
+- De leerling-AI blijft uitgeschakeld. De setgebonden AI-marker is uitsluitend voorbereid en getest; er is geen AI-activatie of Worker-deployment uitgevoerd.
+- De twee oefensetdatabasetests en de setbrowser zijn groen, maar vrijgave blijft geblokkeerd totdat de laatste browser-practical-job en de volledige websitevalidatie succesvol zijn afgerond en de PR afzonderlijk is beoordeeld.
+
+### Eerstvolgende stap
+- Controleer de afronding van browser-practical in websitevalidatierun `51355160369`. Bij succes wordt alleen deze statusregel bijgewerkt; bij falen wordt eerst de exacte falende stap onderzocht en gericht hersteld.
