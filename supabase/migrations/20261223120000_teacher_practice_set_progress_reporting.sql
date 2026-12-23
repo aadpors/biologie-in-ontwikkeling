@@ -374,15 +374,22 @@ begin
      and a.user_id=p_user_id and a.question_id=p_question_id
   );
  end if;
- insert into bioscope_private.learner_ai_question_usage(user_id,question_id)
- values(p_user_id,p_question_id)
- on conflict(user_id,question_id) do update set last_successful_at=now(),successful_response_count=bioscope_private.learner_ai_question_usage.successful_response_count+1;
+ insert into bioscope_private.learner_ai_question_usage(
+  user_id,question_id,first_successful_at,last_successful_at
+ )
+ values(p_user_id,p_question_id,pg_catalog.clock_timestamp(),pg_catalog.clock_timestamp())
+ on conflict(user_id,question_id) do update
+  set last_successful_at=pg_catalog.clock_timestamp(),
+      successful_response_count=bioscope_private.learner_ai_question_usage.successful_response_count+1;
  if p_practice_set_id is not null then
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text||':'||p_practice_set_id::text||':'||p_question_id,0));
-  insert into bioscope_private.teacher_practice_set_ai_usage(practice_set_id,user_id,question_id)
-  values(p_practice_set_id,p_user_id,p_question_id)
-  on conflict(practice_set_id,user_id,question_id) do update set last_successful_at=now(),
-    successful_response_count=bioscope_private.teacher_practice_set_ai_usage.successful_response_count+1;
+  insert into bioscope_private.teacher_practice_set_ai_usage(
+   practice_set_id,user_id,question_id,first_successful_at,last_successful_at
+  )
+  values(p_practice_set_id,p_user_id,p_question_id,pg_catalog.clock_timestamp(),pg_catalog.clock_timestamp())
+  on conflict(practice_set_id,user_id,question_id) do update
+   set last_successful_at=pg_catalog.clock_timestamp(),
+       successful_response_count=bioscope_private.teacher_practice_set_ai_usage.successful_response_count+1;
  end if;
  return not v_has_first_attempt;
 end; $fn$;
