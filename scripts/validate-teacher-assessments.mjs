@@ -74,4 +74,7 @@ assert.ok(page.includes('row.className="result-card practice-set-row"') && page.
 assert.ok(page.includes('function showTeacherTab(tab)') && page.includes('showTeacherTab("mine")') && page.includes('showTeacherTab("new")'),'Tabwissel moet worden gebruikt bij opslaan en conceptbewerking');
 assert.ok(page.includes('function updateEditorTabLabel()') && page.includes('editingId?"Oefenset bewerken":"Oefenset maken"') && page.includes('updateEditorTabLabel();const mine=tab==="mine"'),'Tweede tab moet Oefenset maken of Oefenset bewerken heten afhankelijk van de bewerkstatus');
 assert.ok(page.includes('editingId=null;editingPublished=false;updateEditorTabLabel();'),'Na opslaan of delen moet de tabnaam terugschakelen naar Oefenset maken');
+assert.ok(page.includes('function markEditorChanged()')&&page.includes('function performAutosave(state)')&&page.includes('scheduleAutosave()'),'Wijzigingen in de oefenseteditor moeten automatisch worden opgeslagen');
+assert.ok(page.includes('localStorage.setItem(recoveryKey')&&page.includes('function restoreEditorRecovery()')&&page.includes('id="recovery-notice"'),'Een lokale herstelkopie moet na herladen kunnen worden teruggezet');
+assert.ok(page.includes('state.editingPublished||editingPublished')&&page.includes('gaan pas live na'),'Wijzigingen aan een gepubliceerde oefenset mogen niet automatisch live gaan');
 
