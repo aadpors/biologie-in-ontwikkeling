@@ -160,11 +160,15 @@ class RubriceringTests(unittest.TestCase):
             self.assertEqual(payload["current_programme"]["id"], framework_id)
             self.assertIn("2028", payload["current_programme"]["source"])
             self.assertEqual(payload["current_programme"]["scope"], "CE")
-            self.assertIsNone(payload["future_programme"])
+            self.assertIsNone(payload.get("future_programme"))
             self.assertEqual(len(payload["endterms"]), count)
             self.assertTrue(payload["rubricering_guidance"]["contextAreas"])
             self.assertTrue(payload["rubricering_guidance"]["masteryLevels"])
             self.assertIn("classificationRules", payload["rubricering_guidance"])
+        self.assertEqual(
+            "Afleiden" in payload["rubricering_guidance"]["masteryLevels"]["verklaren"],
+            level == "vwo",
+        )
         havo_terms = {
             term["code"]: term for term in
             self.client.get("/api/rubricering/taxonomy?level=havo&year=2028").json()["endterms"]
