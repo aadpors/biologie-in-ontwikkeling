@@ -154,10 +154,7 @@ for (const question of sourceDataset.questions) {
       current?.revalidation_status === 'human_review_required';
     const specificationIndex =
       programmeTaxonomy.rubriceringGuidance2028.specificationTextByLevel?.[question.level]?.specification_index || {};
-    if (detailedReviewPending) {
-      assert.equal(classification.programmes?.detailed_2028_review, 'pending',
-        question.id + ': openstaande detailcontrole is niet zichtbaar');
-    } else if (manualReviewRequired) {
+    if (manualReviewRequired) {
       assert.equal(classification.programmes?.detailed_2028_review, 'human_review_required',
         question.id + ': vereiste menselijke controle is niet zichtbaar');
       assert.ok(String(current.human_review_reason || current.reason || '').trim().length >= 20,
@@ -198,6 +195,9 @@ for (const question of sourceDataset.questions) {
         assert.equal(current.status, 'no_direct_match',
           question.id + ': handmatige controle zonder geldige no_direct_match-status');
       }
+    } else if (detailedReviewPending) {
+      assert.equal(classification.programmes?.detailed_2028_review, 'pending',
+        question.id + ': openstaande detailcontrole is niet zichtbaar');
     } else if (current?.status === 'mapped') {
       assert.equal(classification.programmes?.detailed_2028_review, 'complete',
         question.id + ': volledig herbeoordeelde specificatie ontbreekt in de status');
