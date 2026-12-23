@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2021-t1-q19",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "5e38dbcf0174dd804ffd3beaf68d68980b3a0b19b09b4ecdb802041f664a59fb",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-04",
+    "title": "Verdachte chrysanten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p11-q19",
+        "title": "Verdachte chrysanten",
+        "order": 10,
+        "pageNumber": 11
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q19",
+    "number": 19,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.3 Selectie",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.3 Selectie",
+          "specification_ref": "P4.3, specificatie 2",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "P4.3, specificatie 2, is rechtstreeks getoetst: de kandidaat beschrijft een aspect van kunstmatige selectie bij klassieke veredeling. Door isolatie kunnen alleen de geselecteerde planten met de gewenste eigenschappen met elkaar kruisen; ongewenste bestuiving met andere rassen wordt voorkomen.",
+          "evidence": "De vraag vraagt waarom klassieke veredeling niet mogelijk is zonder isolatie. Het officiële correctievoorschrift vereist dat kruising met andere dan de geselecteerde planten wordt voorkomen, zodat alleen planten met gewenste eigenschappen onderling kruisen. Dit is een voorwaarde voor kunstmatige selectie/veredeling, niet reproductieve isolatie bij soortvorming.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat (bij klassieke veredeling) moet worden\nvoorkómen dat planten kruisen met andere dan de geselecteerde planten /\ndat er alleen kruisingen mogen plaatsvinden tussen planten met de\ngewenste eigenschappen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+      "sha256": "aae1092a787bec2902ba3518f3a5c40274df36335e7eaef3ce5629ccd0d79e87",
+      "contentType": "image/png",
+      "sizeBytes": 74831,
+      "alt": "Contextfragment 10 bij Verdachte chrysanten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-19-a770196f351d.png",
+      "sha256": "f9380eb0624bc7e7945e147594a5d987f9d3e77d40263f971e6b653fafadd3ca",
+      "contentType": "image/png",
+      "sizeBytes": 26350,
+      "alt": "Examenopgave 19"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-open-19.jpg?v=b7ead25b933bf27838445780eb2c53e64bf3f7b3e4f9d1b033e26c563d1cb8e7",
+      "sha256": "b7ead25b933bf27838445780eb2c53e64bf3f7b3e4f9d1b033e26c563d1cb8e7",
+      "contentType": "image/jpeg",
+      "sizeBytes": 44149,
+      "alt": "Officieel correctievoorschrift bij vraag 19"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q19",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-04"
+  }
+}

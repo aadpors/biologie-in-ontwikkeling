@@ -8,8 +8,8 @@
     "manifestPath": "examenverwerker/0.19/synced-data/sync-manifest.json",
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
-    "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v2-detailed-review",
-    "publishedFingerprint": "eb015ef0ae962fc82ad7ec308b4101502d3d0ecafa7012a45128c7f9c7aa58dc",
+    "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
+    "publishedFingerprint": "bd2a5e78b489b0dca173b758e7b9cf165cebca4cb6651d47475fd3dc54968fd9",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,9 +45,11 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "e14bff9b497ec8eab6c799bf9dd9439294b7a0f5",
+    "programmeRubricSha": "bc96ee93dab48e5257dc29370a102211aa0bac32",
     "contextTitlesPath": "scripts/exam-context-titles.json",
-    "contextTitlesSha": "c2c4188b24db2fdcf73e17c318789319345101c7",
+    "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
+    "contextGroupOverridesPath": "scripts/exam-context-group-overrides.json",
+    "contextGroupOverridesSha": "a5c1247891b7e604e2ab9c1372eccae3dec16644",
     "sourceDocumentOverridesPath": "scripts/exam-source-document-overrides.json",
     "sourceDocumentOverridesSha": "47b4b6bdca94e6010ec66aa1e813917f4fbfa491",
     "rubricStepPath": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json"
@@ -56,7 +58,7 @@
     "examCount": 28,
     "questionCount": 1189,
     "contextFragmentCount": 596,
-    "contextGroupCount": 176,
+    "contextGroupCount": 177,
     "questionImageCount": 1189,
     "classifiedQuestionCount": 1187,
     "noDirectMatchQuestionCount": 2,
@@ -90,7 +92,7 @@
       "period": 1,
       "questionCount": 43,
       "contextFragmentCount": 25,
-      "contextGroupCount": 7,
+      "contextGroupCount": 8,
       "sourceDocuments": [
         {
           "id": "04315bb45dd3ca224cf1/ha-1018-a-21-1-o.pdf",
@@ -1193,10 +1195,7 @@
         22,
         23,
         24,
-        25,
-        26,
-        27,
-        28
+        25
       ],
       "questionIds": [
         "havo-2021-t1-q19",
@@ -1205,15 +1204,11 @@
         "havo-2021-t1-q22",
         "havo-2021-t1-q23",
         "havo-2021-t1-q24",
-        "havo-2021-t1-q25",
-        "havo-2021-t1-q26",
-        "havo-2021-t1-q27",
-        "havo-2021-t1-q28"
+        "havo-2021-t1-q25"
       ],
       "sourcePages": [
         11,
-        12,
-        14
+        12
       ],
       "fragments": [
         {
@@ -1226,8 +1221,7 @@
             22,
             23,
             24,
-            25,
-            26
+            25
           ],
           "pageNumber": 11,
           "top": 6315,
@@ -1276,10 +1270,35 @@
           "bottom": 8048,
           "imageUrl": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png",
           "order": 13
-        },
+        }
+      ]
+    },
+    {
+      "id": "04315bb45dd3ca224cf1-context-05",
+      "examKey": "04315bb45dd3ca224cf1",
+      "examId": "havo-2021-t1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "title": "Zeeslak maakt pijnstiller",
+      "description": "",
+      "questionNumbers": [
+        26,
+        27,
+        28
+      ],
+      "questionIds": [
+        "havo-2021-t1-q26",
+        "havo-2021-t1-q27",
+        "havo-2021-t1-q28"
+      ],
+      "sourcePages": [
+        14
+      ],
+      "fragments": [
         {
           "id": "auto-context-before-p14-q26",
-          "title": "Verdachte chrysanten",
+          "title": "Zeeslak maakt pijnstiller",
           "questionNumbers": [
             26,
             27,
@@ -1293,7 +1312,7 @@
         },
         {
           "id": "fragment-1797340586663-66",
-          "title": "Verdachte chrysanten",
+          "title": "Zeeslak maakt pijnstiller",
           "questionNumbers": [
             27
           ],
@@ -1306,13 +1325,13 @@
       ]
     },
     {
-      "id": "04315bb45dd3ca224cf1-context-05",
+      "id": "04315bb45dd3ca224cf1-context-06",
       "examKey": "04315bb45dd3ca224cf1",
       "examId": "havo-2021-t1",
       "level": "havo",
       "year": 2021,
       "period": 1,
-      "title": "Zeeslak maakt pijnstiller",
+      "title": "Zombieplanten",
       "description": "",
       "questionNumbers": [
         29,
@@ -1378,13 +1397,13 @@
       ]
     },
     {
-      "id": "04315bb45dd3ca224cf1-context-06",
+      "id": "04315bb45dd3ca224cf1-context-07",
       "examKey": "04315bb45dd3ca224cf1",
       "examId": "havo-2021-t1",
       "level": "havo",
       "year": 2021,
       "period": 1,
-      "title": "Zombieplanten",
+      "title": "18p-tetrasomie",
       "description": "",
       "questionNumbers": [
         34,
@@ -1430,13 +1449,13 @@
       ]
     },
     {
-      "id": "04315bb45dd3ca224cf1-context-07",
+      "id": "04315bb45dd3ca224cf1-context-08",
       "examKey": "04315bb45dd3ca224cf1",
       "examId": "havo-2021-t1",
       "level": "havo",
       "year": 2021,
       "period": 1,
-      "title": "18p-tetrasomie",
+      "title": "Vleermuizen bedreigd!",
       "description": "",
       "questionNumbers": [
         37,
@@ -17271,18 +17290,19 @@
             ],
             "endterm": "P4 · Soortvorming",
             "concept_code": "P4.3 Selectie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Klassieke veredeling vereist isolatie om ongewenste kruisingen met andere rassen te voorkomen.",
+            "specification_ref": "P4.3, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "P4.3, specificatie 2, is rechtstreeks getoetst: de kandidaat beschrijft een aspect van kunstmatige selectie bij klassieke veredeling. Door isolatie kunnen alleen de geselecteerde planten met de gewenste eigenschappen met elkaar kruisen; ongewenste bestuiving met andere rassen wordt voorkomen.",
+            "evidence": "De vraag vraagt waarom klassieke veredeling niet mogelijk is zonder isolatie. Het officiële correctievoorschrift vereist dat kruising met andere dan de geselecteerde planten wordt voorkomen, zodat alleen planten met gewenste eigenschappen onderling kruisen. Dit is een voorwaarde voor kunstmatige selectie/veredeling, niet reproductieve isolatie bij soortvorming.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -17353,18 +17373,19 @@
             ],
             "endterm": "M8 · Selectie",
             "concept_code": "M8.2 Mutatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Radioactieve straling is een mutagene factor die veranderingen in erfelijk materiaal veroorzaakt.",
+            "specification_ref": "M8.2, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "M8.2, specificatie 2, is rechtstreeks getoetst: radioactieve straling is een mutagene factor die mutaties in het erfelijk materiaal kan veroorzaken. De vraag vraagt naar de biologische term voor deze eigenschap.",
+            "evidence": "De context zegt dat veredelaars plantendelen met radioactieve straling bestralen om extra variatie in het erfelijk materiaal te veroorzaken. De vraag vraagt hoe deze eigenschap van de straling heet; het officiële correctievoorschrift geeft C: mutageen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -17435,18 +17456,19 @@
             ],
             "endterm": "M3 · Zelforganisatie van cellen",
             "concept_code": "M3.2 Celdifferentiatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Plantenhormonen beïnvloeden de differentiatie van cellen tot wortelcellen via de expressie van bepaalde genen.",
+            "specification_ref": "M3.2, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "M3.2, specificatie 3, is rechtstreeks getoetst: celdifferentiatie ontstaat door expressie van specifieke genen. De vraag vraagt hoe plantenhormonen de differentiatie van cellen tot wortelcellen veroorzaken; het juiste antwoord is dat zij de expressie van bepaalde genen beïnvloeden.",
+            "evidence": "De vraag noemt weefselkweek waarbij plantenhormonen worden toegevoegd en vraagt naar het mechanisme waardoor cellen andere organen vormen. Het officiële correctievoorschrift geeft A: beïnvloeding van de expressie van bepaalde genen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -17519,18 +17541,19 @@
             ],
             "endterm": "M7 · Erfelijke eigenschap",
             "concept_code": "M7.1 Erfelijke eigenschap",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag beoordeelt uitspraken over dominantie en homozygotie bij kenmerken van het chrysantenras Tokio.",
+            "specification_ref": "M7.1, specificatie 1",
+            "mastery_level": "verklaren",
+            "mastery_verb": "toelichten",
+            "rationale": "M7.1, specificatie 1, is de best passende CE-specificatie: de uitspraken vragen of de kenmerken van het ras Tokio uitsluitend door homozygote of dominante genotypen worden bepaald en of kruising met een ander ras onmogelijk is. De kandidaat moet de relatie tussen erfelijke aanleg (genotype) en waarneembare raskenmerken (fenotype) beoordelen. De vraag toetst niet de kansberekening uit monohybride kruisingsschema's.",
+            "evidence": "De vraag vraagt drie uitspraken te beoordelen: alle kenmerkende eigenschappen homozygoot, uitsluitend dominant overervend, en niet kruisbaar met andere chrysantenrassen. Het officiële correctievoorschrift geeft alle drie onjuist. De uitspraken betreffen de genetische basis van fenotypische raskenmerken en de mogelijkheid van kruising; ze rechtvaardigen geen extra eindterm voor monohybride kansberekening.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -17586,18 +17609,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Gelijke groeiomstandigheden zijn nodig om verschillen tussen chrysantenrassen genetisch te kunnen interpreteren.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "A5, specificatie 5, is rechtstreeks getoetst: het ontwerp van een goed onderzoek vereist controle van omgevingsfactoren, zodat de onafhankelijke variabele (het ras/de genetische achtergrond) de uitkomst kan verklaren. Het gelijk houden van de kweekomstandigheden voorkomt dat milieufactoren als alternatieve verklaring optreden.",
+            "evidence": "De vraag vraagt waarom alle planten onder dezelfde omstandigheden moeten worden opgekweekt om een goede conclusie over kwekersrechten te kunnen trekken. Het officiële correctievoorschrift eist dat verschillen niet door milieufactoren maar door genetische factoren worden veroorzaakt; het aanvaarde alternatief luidt dat in het onderzoek maar één variabele anders mag zijn. Dit is het beheersen van variabelen in de onderzoeksopzet (A5.5).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -17665,18 +17689,19 @@
             ],
             "endterm": "M8 · Selectie",
             "concept_code": "M8.1 DNA",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Een verschil in de DNA-nucleotidenvolgorde is de oorzaak van een uniek DNA-profiel tussen rassen.",
+            "specification_ref": "M8.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "M8.1, specificatie 1, is rechtstreeks getoetst: een unieke DNA-fingerprint berust op verschillen in de nucleotidenvolgorde van DNA, dat de genetische informatie van een organisme draagt.",
+            "evidence": "De vraag vraagt door welk DNA-verschil elk chrysantenras een unieke DNA-fingerprint heeft. Het officiële correctievoorschrift geeft A: een verschil in de nucleotidenvolgorde van het DNA.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -17732,33 +17757,54 @@
       ],
       "classification": {
         "status": "classified",
-        "theme": "Biologische vaardigheden",
-        "concept": "Onderzoeken",
-        "end": "A5 · Onderzoeken",
+        "theme": "Evolutie en erfelijkheid",
+        "concept": "M8.1 DNA",
+        "end": "M8 · Selectie",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "A5",
+            "endterm_code": "M8",
             "official_codes": [
-              "A5"
+              "F1"
             ],
-            "endterm": "A5 · Onderzoeken",
-            "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "DNA-fingerprintpatronen van referentierassen worden vergeleken met Tokio en Red Sun om rasidentiteit te beoordelen.",
-            "additional_matches": [],
+            "endterm": "M8 · Selectie",
+            "concept_code": "M8.1 DNA",
+            "specification_ref": "M8.1, specificatie 3",
+            "mastery_level": "verklaren",
+            "mastery_verb": "toelichten",
+            "rationale": "M8.1, specificatie 3, is rechtstreeks getoetst: DNA-analyse wordt gebruikt om de genetische verwantschap van organismen te beoordelen. De kandidaat vergelijkt de verschillen tussen referentierassen met die tussen Tokio en Red Sun en leidt daaruit af of de twee chrysanten tot hetzelfde ras behoren.",
+            "evidence": "De context legt uit dat DNA-fingerprints van referentierassen worden gebruikt om de normale verschillen tussen rassen vast te stellen. De vraag vraagt de verschillen uit de fingerprintpatronen te vergelijken en te concluderen of Tokio en Red Sun hetzelfde ras zijn. Het officiële correctievoorschrift geeft A: de verschillen tussen referentierassen zijn groter dan die tussen Tokio en Red Sun; beide behoren dus tot hetzelfde ras.",
+            "additional_matches": [
+              {
+                "status": "mapped",
+                "framework_id": "havo-current-ce-2028",
+                "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+                "endterm_code": "A8",
+                "official_codes": [
+                  "A8"
+                ],
+                "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+                "concept_code": "Natuurwetenschappelijk instrumentarium",
+                "specification_ref": "A8",
+                "mastery_level": "vaardigheid",
+                "mastery_verb": "n.v.t.",
+                "role": "aanvullende rechtstreeks getoetste vaardigheid: gegevens halen en vergelijken uit de DNA-fingerprintafbeelding",
+                "rationale": "De conclusie berust op het daadwerkelijk vergelijken van de bandpatronen van Tokio, Red Sun en de referentierassen in de visuele DNA-fingerprint.",
+                "evidence": "De context toont de DNA-fingerprintbanen van verschillende rassen; vraag 25 vraagt de omvang van de bandverschillen tussen de referentierassen en tussen Tokio en Red Sun te vergelijken. Zonder de visuele gegevens te lezen kan de kandidaat het correcte antwoord niet bepalen.",
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+                "reviewed": true
+              }
+            ],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -17814,22 +17860,23 @@
             ],
             "endterm": "M3 · Zelforganisatie van cellen",
             "concept_code": "M3.1 Genexpressie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling berekent hoeveel nucleotiden coderen voor een eiwit van 17 aminozuren, waarbij elk aminozuur door een codon wordt gecodeerd.",
+            "specification_ref": "M3.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "benoemen",
+            "rationale": "M3.1, specificatie 1, is rechtstreeks getoetst: de kandidaat gebruikt de relatie tussen RNA en eiwit om het aantal nucleotiden te berekenen dat codeert voor een polypeptide van 17 aminozuren. Elk aminozuur wordt door een codon van drie nucleotiden gecodeerd.",
+            "evidence": "De vraag zegt dat de kleinste gifstoffen uit 17 aminozuren bestaan en dat deze eiwitten worden gemaakt op basis van de code in een RNA-keten. Zij vraagt hoeveel nucleotiden dat coderende deel bevat. Het officiële correctievoorschrift geeft (17 × 3 =) 51 nucleotiden.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-04",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-05",
       "sourcePages": [
         14,
         15
@@ -17881,22 +17928,23 @@
             ],
             "endterm": "A13 · Evolutionair denken",
             "concept_code": "Evolutionair denken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag bepaalt soorten Conus uit een evolutionaire stamboom op basis van overeenkomst in aminozuurvolgorde van gifstoffen.",
+            "specification_ref": "A13",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "A13 (Evolutionair denken) is rechtstreeks getoetst: de kandidaat gebruikt overeenkomst in aminozuurvolgorde om evolutionaire verwantschap tussen Conus-soorten te interpreteren en de soorten op de juiste takken van een evolutionaire stamboom te plaatsen. De vraag toetst geen afzonderlijk mechanisme van selectie of reproductieve isolatie; daarom wordt geen specifieke A13.1–A13.3-subregel geforceerd.",
+            "evidence": "De context vermeldt dat voor een evolutionaire stamboom de aminozuurvolgorden van de gifstoffen worden vergeleken en geeft percentages overeenkomst met Conus consors: 86%, 80% en 75%. De vraag toont de stamboom en vraagt de drie overige soorten op de nummers 1–3 te plaatsen. Het officiële correctievoorschrift geeft: 1 Conus stercusmuscarum; 2 Conus striatus; 3 Conus kinoshitai.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-04",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-05",
       "sourcePages": [
         15
       ],
@@ -17947,22 +17995,23 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.3 Neurale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling ordent de stappen in de overdracht van een pijnprikkel en bepaalt welk onderdeel door het slakkengif wordt geblokkeerd.",
+            "specification_ref": "O2.3, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "O2.3, specificatie 2, is rechtstreeks getoetst: de kandidaat beschrijft de volgorde waarin een pijnprikkel in een sensorisch neuron wordt verwerkt en via een synaps wordt doorgegeven aan een schakelcel. Ook moet worden herkend dat blokkade van calciumkanalen in het axonuiteinde de neurotransmitterafgifte als eerste verstoort.",
+            "evidence": "De vraag beschrijft vier stappen: overschrijden van de drempelwaarde, impulsgeleiding over het axon, neurotransmitterbinding aan het synapsmembraan en binding aan receptoren van een schakelcel. De Conus-gifstof blokkeert Ca2+-kanalen in axonuiteinden. Het officiële correctievoorschrift geeft de volgorde 2–3–1–4 en verlangt dat stap 1 wordt omcirkeld als eerste beïnvloede stap.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-04",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-05",
       "sourcePages": [
         15,
         16
@@ -18029,7 +18078,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-05",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-06",
       "sourcePages": [
         16
       ],
@@ -18095,7 +18144,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-05",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-06",
       "sourcePages": [
         16,
         17
@@ -18162,7 +18211,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-05",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-06",
       "sourcePages": [
         17
       ],
@@ -18228,7 +18277,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-05",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-06",
       "sourcePages": [
         17
       ],
@@ -18310,7 +18359,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-05",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-06",
       "sourcePages": [
         17,
         18
@@ -18393,7 +18442,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-06",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
       "sourcePages": [
         18,
         19
@@ -18476,7 +18525,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-06",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
       "sourcePages": [
         19
       ],
@@ -18542,7 +18591,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-06",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
       "sourcePages": [
         19,
         20
@@ -18609,7 +18658,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-08",
       "sourcePages": [
         20,
         21
@@ -18676,7 +18725,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-08",
       "sourcePages": [
         21
       ],
@@ -18742,7 +18791,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-08",
       "sourcePages": [
         21,
         22,
@@ -18826,7 +18875,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-08",
       "sourcePages": [
         23,
         24
@@ -18893,7 +18942,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-08",
       "sourcePages": [
         24
       ],
@@ -18976,7 +19025,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-08",
       "sourcePages": [
         24
       ],
@@ -19042,7 +19091,7 @@
         }
       },
       "classificationConflict": false,
-      "contextGroupId": "04315bb45dd3ca224cf1-context-07",
+      "contextGroupId": "04315bb45dd3ca224cf1-context-08",
       "sourcePages": [
         24
       ],
