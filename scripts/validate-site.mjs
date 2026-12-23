@@ -67,6 +67,44 @@ assert.equal(sourceTotals.examCount, sourceDataset.exams.length, 'Het examenaant
 assert.equal(sourceTotals.questionCount, sourceDataset.questions.length, 'Het vraagaantal in de totalen wijkt af');
 assert.equal(sourceTotals.contextGroupCount, sourceDataset.contextGroups.length, 'Het aantal contextgroepen in de totalen wijkt af');
 
+// The page-14 heading "Zeeslak maakt pijnstiller" starts a new context.
+// The legacy stitched crop before question 19 also included question 26,
+// which used to connect these two independent contexts through overlap.
+if (!hasLegacyUnrefreshedDataset) {
+  const relevantGroups = sourceDataset.contextGroups.filter(group =>
+    group.examId === 'havo-2021-t1' &&
+    group.questionNumbers.some(number => number >= 19 && number <= 28)
+  );
+  assert.equal(relevantGroups.length, 2,
+    'Havo 2021 t1 vragen 19–28 moeten uit precies twee contextgroepen bestaan');
+  const chrysanthemumGroup = relevantGroups.find(group => group.questionNumbers.includes(19));
+  const seaSlugGroup = relevantGroups.find(group => group.questionNumbers.includes(26));
+  assert.ok(chrysanthemumGroup, 'Contextgroep Verdachte chrysanten ontbreekt');
+  assert.ok(seaSlugGroup, 'Contextgroep Zeeslak maakt pijnstiller ontbreekt');
+  assert.equal(chrysanthemumGroup.title, 'Verdachte chrysanten');
+  assert.deepEqual(chrysanthemumGroup.questionNumbers, [19, 20, 21, 22, 23, 24, 25],
+    'Vraag 26 hoort niet bij de context Verdachte chrysanten');
+  assert.equal(seaSlugGroup.title, 'Zeeslak maakt pijnstiller');
+  assert.deepEqual(seaSlugGroup.questionNumbers, [26, 27, 28],
+    'De context Zeeslak maakt pijnstiller moet precies vragen 26–28 bevatten');
+  assert.notEqual(chrysanthemumGroup.id, seaSlugGroup.id);
+  for (const number of [19, 20, 21, 22, 23, 24, 25]) {
+    const question = sourceDataset.questions.find(item =>
+      item.examId === 'havo-2021-t1' && item.number === number
+    );
+    assert.equal(question?.contextGroupId, chrysanthemumGroup.id,
+      'Vraag ' + number + ' is niet gekoppeld aan de juiste chrysantencontext');
+  }
+  for (const number of [26, 27, 28]) {
+    const question = sourceDataset.questions.find(item =>
+      item.examId === 'havo-2021-t1' && item.number === number
+    );
+    assert.equal(question?.contextGroupId, seaSlugGroup.id,
+      'Vraag ' + number + ' is niet gekoppeld aan de juiste zeeslakcontext');
+  }
+}
+
+
 const yearFilterMarkup = examPage.match(/<select id="year">([\s\S]*?)<\/select>/)?.[1] ?? "";
 const yearFilterOptions = [...yearFilterMarkup.matchAll(/<option value="(\d{4})">/g)].map(match => match[1]);
 for (const year of new Set(sourceDataset.exams.map(exam => String(exam.year)))) {
