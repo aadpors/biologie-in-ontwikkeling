@@ -117,7 +117,7 @@ async function saveSet(publish){
    const r=await supabase.rpc("publish_teacher_practice_set",{p_practice_set_id:id});
    if(r.error)throw r.error;
    code=r.data.access_code;
-   const url=new URL("./gedeelde-oefenset.html?oefenen="+encodeURIComponent(code),location.href).href;
+   const url=new URL("./examenoefenen.html?oefenen="+encodeURIComponent(code),location.href).href;
    $("share-result").classList.remove("hidden");
    $("share-result").innerHTML='<div class="notice"><b>Oefenset gedeeld</b><p>Deel deze code of link met je leerlingen:</p><div class="code-display">'+esc(code)+'</div><p><a target="_blank" rel="noopener" href="'+esc(url)+'">Open oefenset als leerling</a></p><button id="copy-link" class="btn secondary">Kopieer leerlinglink</button></div>';
    $("copy-link").onclick=()=>navigator.clipboard.writeText(url).then(()=>status("builder-status","Leerlinglink gekopieerd."));
@@ -159,9 +159,10 @@ function renderSets(){
   const count=document.createElement("span");count.className="practice-set-count";count.textContent=(s.teacher_practice_set_items||[]).length+" vragen";
   const actions=document.createElement("div");actions.className="practice-set-actions";
   const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent=s.status==="published"?"Oefenset bewerken":"Concept bewerken";edit.onclick=()=>editSet(s);actions.append(edit);
+  const report=document.createElement("a");report.className="btn secondary";report.href="./rapportage-oefenset.html?id="+encodeURIComponent(s.id);report.textContent="Rapportage";report.setAttribute("aria-label","Rapportage van "+s.title);actions.append(report);
   if(s.status==="published"){
    const report=document.createElement("a");report.className="btn secondary";report.href="./oefenset-rapportage.html?id="+encodeURIComponent(s.id);report.textContent="Rapportage";actions.append(report);
-   const a=document.createElement("a");a.className="btn secondary";a.href="./gedeelde-oefenset.html?oefenen="+encodeURIComponent(s.access_code);a.textContent="Open leerlinglink";a.target="_blank";a.rel="noopener";actions.append(a);
+   const a=document.createElement("a");a.className="btn secondary";a.href="./examenoefenen.html?oefenen="+encodeURIComponent(s.access_code);a.textContent="Open leerlinglink";a.target="_blank";a.rel="noopener";actions.append(a);
   }
   row.append(title,state,count,actions);root.append(row);
  }
