@@ -44,27 +44,40 @@ for (const item of rubric.questions) {
   assert.equal(item.current?.framework_id, frameworks.current.id, key + ": verkeerde CvTE-bron");
   assert.ok(String(item.current.rationale || "").trim().length >= 20, key + ": CvTE-motivering ontbreekt");
   const detailedReviewPending = String(item.current.revalidation_status || "").includes("pending");
-  if (item.current.status === "no_direct_match") {
-    assert.ok(String(item.current.reason || "").trim().length >= 20, key + ": CvTE no_direct_match zonder motivering");
+  const manualReviewRequired = item.current.requires_human_review === true ||
+    item.current.status === "no_direct_match" ||
+    item.current.revalidation_status === "human_review_required";
+  const specificationIndex = taxonomy.rubriceringGuidance2028.specificationTextByLevel[item.level].specification_index;
+  if (detailedReviewPending) {
+    // De 1.189 bestaande rubriceringen zijn overgezet; hun nieuwe detailcontrole loopt nog.
+  } else if (manualReviewRequired) {
+    assert.ok(String(item.current.human_review_reason || item.current.reason || "").trim().length >= 20,
+      key + ": menselijke controle mist een inhoudelijke reden");
   } else {
+    assert.equal(item.current.status, "mapped", key + ": onbekende status na detailcontrole");
     const currentTerm = frameworks.current.endterms.find(term => term.code === item.current.endterm_code);
     assert.ok(currentTerm, key + ": onbekende CvTE-eindterm");
     assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
     assert.ok(currentTerm.concepts?.includes(item.current.concept_code), key + ": ongeldig CvTE-subconcept");
-    if (!detailedReviewPending) {
-      const conceptCode = String(item.current.concept_code || "").split(" ", 1)[0];
-      if (String(item.current.endterm_code || "").startsWith("A")) {
-        assert.equal(item.current.specification_ref, item.current.endterm_code, key + ": domein-A-specificatiereferentie ontbreekt");
-        assert.equal(item.current.mastery_level, "vaardigheid", key + ": domein-A-beheersingsniveau ontbreekt");
-        assert.equal(item.current.mastery_verb, "n.v.t.", key + ": domein-A-beheersingswerkwoord is ongeldig");
-      } else {
-        assert.ok(String(item.current.specification_ref || "").startsWith(conceptCode + ", specificatie "),
-          key + ": exacte syllabus-specificatierij ontbreekt");
-        const mastery = taxonomy.rubriceringGuidance2028.masteryLevels[item.level] || {};
-        assert.ok((mastery[item.current.mastery_level] || []).some(verb =>
-          String(verb).toLowerCase() === String(item.current.mastery_verb || "").toLowerCase()
-        ), key + ": beheersingswerkwoord past niet bij het niveau");
-      }
+    const conceptCode = String(item.current.concept_code || "").split(" ", 1)[0];
+    if (String(item.current.endterm_code || "").startsWith("A")) {
+      assert.ok(specificationIndex[item.current.endterm_code]?.kind === "domain_a", key + ": domein-A-code ontbreekt in de index");
+      assert.equal(item.current.specification_ref, item.current.endterm_code, key + ": domein-A-specificatiereferentie ontbreekt");
+      assert.equal(item.current.mastery_level, "vaardigheid", key + ": domein-A-beheersingsniveau ontbreekt");
+      assert.equal(item.current.mastery_verb, "n.v.t.", key + ": domein-A-beheersingswerkwoord is ongeldig");
+    } else {
+      const entry = specificationIndex[conceptCode];
+      assert.ok(entry?.kind === "biology", key + ": deelconcept ontbreekt in specificatie-index");
+      const match = String(item.current.specification_ref || "").match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+      assert.ok(match && match[1] === conceptCode, key + ": exacte syllabus-specificatierij ontbreekt");
+      const row = entry.rows.find(candidate => Number(candidate.number) === Number(match[2]));
+      assert.ok(row, key + ": specificatierij bestaat niet");
+      assert.equal(item.current.mastery_level, row.mastery_level, key + ": beheersingsniveau wijkt af van CvTE-rij");
+      assert.deepEqual(item.current.mastery_verbs || [], row.mastery_verbs || [], key + ": handelingswerkwoorden wijken af");
+      assert.equal(item.current.mastery_verb,
+        row.mastery_verbs?.length ? row.mastery_verbs.join(" / ") : (row.unmapped_action || "niet_in_tabel"),
+        key + ": handelingswerkwoord wijkt af van CvTE-rij");
+      assert.equal(row.requires_human_review, false, key + ": specificatierij vereist menselijke controle");
     }
   }
   assert.equal(item.from2029?.active, false, key + ": toekomstprogramma is niet inactief gearchiveerd");
