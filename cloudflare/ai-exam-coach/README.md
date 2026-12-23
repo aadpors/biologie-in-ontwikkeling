@@ -112,3 +112,25 @@ npm test
 npx wrangler deploy --dry-run
 npx wrangler deploy --dry-run --config wrangler.eval.jsonc
 ```
+
+
+## Private BiNaS 7 source
+
+The private BiNaS 7 PDF is stored outside GitHub. Its intended Cloudflare location is the EU-jurisdiction R2 bucket `bioscope-private-binas`, object `sources/binas-7e-editie.pdf`.
+
+- Only the production Worker has the `BINAS_PRIVATE` R2 binding. The evaluation Worker has no such binding.
+- The bucket is private by default; the setup script also disables its public `r2.dev` endpoint. No public object route or custom domain is configured.
+- The Windows upload script validates the PDF SHA-256 before upload and after downloading it again from R2. It also runs a Wrangler dry-run.
+- The script does **not** deploy the Worker or enable student AI. `AI_ENABLED` and the browser feature flag remain disabled.
+- Student-facing BiNaS support is written-only: no images, scans, page views, reconstructed tables or long copied passages. See [the private source handover](../../docs/binas-private-source.md).
+
+From the repository root, authenticate Wrangler locally and run:
+
+```powershell
+Set-Location .\cloudflare\ai-exam-coach
+npx wrangler login
+Set-Location ..\..
+.\scripts\setup-private-binas-r2.ps1 -PdfPath "C:\pad\naar\BiNaS 7e editie.pdf"
+```
+
+Do not put the PDF or Cloudflare credentials in GitHub or this repository. The R2 upload and Worker deployment are separate actions.
