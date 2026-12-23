@@ -672,12 +672,14 @@ for (const exam of sourceExams) {
             ), examId + ": " + label + " gebruikt een werkwoord dat niet bij het beheersingsniveau hoort");
           }
         };
-        validateDetailedAssignment(currentAssignment, currentTerm, "primaire CE-koppeling vraag " + number);
-
-        const additionalAssignments = Array.isArray(currentAssignment.additional_matches)
+        const additionalAssignments = !previousDetailedReviewPending &&
+          Array.isArray(currentAssignment.additional_matches)
           ? currentAssignment.additional_matches : [];
-        assert.ok(additionalAssignments.length <= 4,
-          examId + ": vraag " + number + " heeft meer dan vier aanvullende CE-koppelingen");
+        if (!previousDetailedReviewPending) {
+          validateDetailedAssignment(currentAssignment, currentTerm, "primaire CE-koppeling vraag " + number);
+          assert.ok(additionalAssignments.length <= 4,
+            examId + ": vraag " + number + " heeft meer dan vier aanvullende CE-koppelingen");
+        }
         const seenAdditionalCodes = new Set([currentTerm.code]);
         const additionalMatches = additionalAssignments.map((assignment, index) => {
           const code = String(assignment.endterm_code || "");
@@ -688,7 +690,9 @@ for (const exam of sourceExams) {
           seenAdditionalCodes.add(code);
           assert.ok(term.concepts?.includes(assignment.concept_code),
             examId + ": aanvullende CE-koppeling " + code + " heeft een ongeldig deelconcept");
-          validateDetailedAssignment(assignment, term, "aanvullende CE-koppeling " + code + " vraag " + number);
+          if (!previousDetailedReviewPending) {
+            validateDetailedAssignment(assignment, term, "aanvullende CE-koppeling " + code + " vraag " + number);
+          }
           return {
             status: "mapped",
             framework_id: currentFramework.id,
