@@ -29914,7 +29914,7 @@
       "current": {
         "status": "no_direct_match",
         "framework_id": "havo-current-ce-2028",
-        "reason": "De CvTE-syllabus havo 2027 v2 bevat geen afzonderlijke eindterm voor het classificeren van soorten op genusniveau; de vraag vraagt alleen om een taxonomische telhandeling.",
+        "reason": "De CvTE-syllabus havo 2028 versie 2 bevat geen afzonderlijke eindterm voor het classificeren van soorten op genusniveau; de vraag vraagt alleen om een taxonomische telhandeling.",
         "rationale": "De vraag vraagt uitsluitend om geslacht en soort te tellen uit wetenschappelijke binomiale namen. De havo-syllabus 2027 bevat geen afzonderlijke actuele eindterm voor systematische classificatie op genusniveau; geen directe CvTE-koppeling forceren.",
         "previous_framework_id": "havo-current-ce-2024",
         "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
