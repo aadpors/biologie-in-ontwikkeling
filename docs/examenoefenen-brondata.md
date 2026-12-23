@@ -268,3 +268,8 @@ De contextgroep “Zombieplanten” (Q29–33) is opnieuw gekoppeld aan de CE 20
 
 De keuze voor O1.1.1 bij vraag 30 is bewust: O1.6 betreft in de havo-syllabus de bloedsomloop van de mens, niet de bastvaten van planten. De vijf centrale records zijn gedetailleerd herbeoordeeld; havo 2021 t1 staat hiermee op 33 volledig beoordeelde vragen.
 
+
+## Detailherbeoordeling CE 2028 — havo 2021 tijdvak 1 vragen 34–36
+
+De context “18p-tetrasomie” (Q34–36) is opnieuw gekoppeld aan de CE 2028-specificaties: Q34 M8.2.1, Q35 O1.6.1 en Q36 M2.3.9. Per vraag zijn rationale, bewijs, specificatieverwijzing, niveau en handelingswerkwoord opgeslagen. De centrale detailrubricering voor havo 2021 t1 staat hiermee op 36 vragen.
+
