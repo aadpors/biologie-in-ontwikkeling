@@ -598,6 +598,84 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift verlangt 1 punt voor een relevante verandering die uit afbeelding 3 is afgeleid en 1 punt voor de verklaring van de toename van infectieverspreiding. Voorbeelden zijn meer aaseters bij een kadaver, langer verblijf bij een kadaver of meer contact tussen dieren. De grafiek/context is hier de directe bron; er is geen BiNaS-tabel die deze onderzoeksuitkomst specifieker onderbouwt."
       ]
+    },
+    "havo-2022-t1-q27": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees in de context dat de transgenen alleen in spiercellen tot expressie komen. Maak onderscheid tussen het aanwezig zijn van een gen in het DNA en het daadwerkelijk aflezen van dat gen in een celtype."
+        },
+        {
+          "stage": 2,
+          "text": "Beoordeel de drie uitspraken los van elkaar. Een andere aminozuursamenstelling van huidcellen verandert niet automatisch de code van het transgen; gewone celdeling verwijdert het transgen niet uit dochtercellen. De hoeveelheid fluorescent eiwit die je kunt waarnemen hangt wel samen met hoeveel weefsel/cellen het eiwit produceren en met de dikte van het weefsel."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft achtereenvolgens: 1 onjuist, 2 onjuist, 3 juist. Houd het onderscheid aan tussen aanwezigheid van een transgen en expressie ervan. De vraag gebruikt weefseldikte als verklaring voor de waargenomen fluorescentie; er is geen BiNaS-tabel gevonden die deze drie specifieke uitspraken rechtstreeks toetst, dus verzin geen tabelnummer."
+      ]
+    },
+    "havo-2022-t1-q28": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "76B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B (mitose en meiose, vorming van haploïde geslachtscellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 76B, om te herinneren hoe tijdens meiose de chromosomen over geslachtscellen worden verdeeld. Bepaal daarna welke ouder het transgen voor rood bevat en welke ouder dat transgen niet heeft."
+        },
+        {
+          "stage": 2,
+          "text": "Kies een kruising waarmee je kunt zien of één exemplaar van het rode transgen voldoende is: de rode GloFish is homozygoot voor het rode transgen en de gewone grijze vis draagt het niet. Als één kopie voldoende is, krijgt elk jong het rode transgen van de rode ouder en wordt de F1 rood."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift verlangt een kruising van een rode vis met een grijze vis en, als de hypothese klopt, rode nakomelingen. Het CV accepteert ook een rode vis met een gele vis: voor die kruising worden de tweede scorepunten toegekend als alle nakomelingen rood of oranje zijn. Wijs deze expliciet toegestane alternatieve uitwerking dus niet af."
+      ]
+    },
+    "havo-2022-t1-q29": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "76B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B (meiose en verdeling van homologe chromosomen over geslachtscellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees afbeelding 2 precies: het transgen voor rood zit op chromosoom Q en het transgen voor geel op chromosoom S. P en R zijn de overeenkomstige chromosomen zonder dat betreffende transgen. De tweede hypothese vraagt om vissen die ieder homozygoot zijn voor één van de twee transgenen."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik BiNaS 7, tabel 76B, om te bedenken dat een geslachtscel na meiose één chromosoom uit elk homoloog paar krijgt. De rode ouder moet dus twee kopieën van het rode transgen hebben en geen geel transgen; de gele ouder moet twee kopieën van het gele transgen hebben en geen rood transgen. Selecteer de combinatie die dat voor beide ouders laat zien."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord C. De rode mannelijke vis is homozygoot voor het rode transgen op Q en heeft geen geel transgen; de gele vrouwelijke vis is homozygoot voor het gele transgen op S en heeft geen rood transgen. Tabel 76B ondersteunt alleen het algemene principe van chromosoomverdeling tijdens meiose; de transgenlocaties zelf staan in de examenvraag."
+      ]
+    },
+    "havo-2022-t1-q30": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Maak eerst onderscheid tussen natuurlijke selectie en seksuele selectie. Bij natuurlijke selectie gaat het om verschillen in overleving of voortplantingssucces door invloeden uit de omgeving; bij seksuele selectie gaat het om verschillen in paringssucces of partnerkeuze."
+        },
+        {
+          "stage": 2,
+          "text": "Pas beide begrippen afzonderlijk toe op de fluorescerende zebravis. Denk bij natuurlijke selectie aan zichtbaarheid voor predatoren of de extra energie die de productie van fluorescerend eiwit kost. Denk bij seksuele selectie aan de voorkeur of afkeer van gewone zebravissen bij het kiezen van een partner."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift vereist één voorbeeld van natuurlijke selectie en één voorbeeld van seksuele selectie. Geaccepteerde voorbeelden voor natuurlijke selectie zijn grotere zichtbaarheid voor predatoren, moeilijker prooien vangen of extra energieverbruik door productie van het fluorescerende eiwit; het CV accepteert dat energieverbruik expliciet als natuurlijk-selelectievoorbeeld. Voor seksuele selectie is een voorkeur voor gewone zebravissen of het vermijden van GloFish als partner aanvaardbaar. Er is geen specifieke BiNaS-tabel gevonden die deze situatie rechtstreeks behandelt."
+      ]
     }
   }
 }
