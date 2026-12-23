@@ -408,3 +408,31 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - PR #154 heeft geen openstaande inline reviewthreads of formele reviewsubmissions. De technische CI voor de applicatiecode slaagde op `00978d75619b5fbea0ce8f07956452dcaaa7a1c3`.
 - Sinds die validatie is alleen `docs/toetsen-handover.md` aangepast; code, migraties en tests zijn ongewijzigd. De branch staat 0 commits achter `main` en is technisch mergebaar, maar blijft vanwege de ontbrekende productiemigraties bewust ongemerged.
 - Geen productie-DML/DDL, geen Worker-deployment, geen AI-activatie en geen Pages/publicatie-uitrol uitgevoerd.
+
+
+## Versiebehoudende productiemigratieroute voorbereid — 23 december 2026
+
+### Nieuwe gecontroleerde deploymentworkflow
+- Workflow: `.github/workflows/supabase-production-migrations.yml`, toegevoegd op de featurebranch.
+- De workflow heeft uitsluitend `workflow_dispatch`; er is geen automatische productie-uitrol bij een push of merge.
+- De job accepteert alleen `main` of `feature/practice-set-progress-reporting`, gebruikt GitHub Environment `production` en vereist dat de uitvoerder de exacte productieprojectref `xhlkjruauimxrjyvqiac` invoert.
+- De workflow gebruikt Supabase CLI 3.4.0, in lijn met de bestaande Supabase Auth/PostgREST-testworkflow en het aanwezige `supabase/config.jsonc`.
+- Vereiste GitHub-secret: `SUPABASE_PRODUCTION_DB_URL` — de PostgreSQL-verbindings-URI van het productieproject. De URI wordt niet in de repository opgeslagen of in workflowlogs afgedrukt.
+- De workflow voert eerst `supabase db push --dry-run --remote=… --skip-vault` uit. De geplande migraties moeten exact overeenkomen met de drie gecontroleerde repositorybestanden:
+  1. `20261221110000_bioscope_ai_assistance.sql`
+  2. `20261222190000_allow_published_practice_set_updates.sql`
+  3. `20261223120000_teacher_practice_set_progress_reporting.sql`
+- Een ontbrekende, extra of anders benoemde migratie laat de workflow stoppen vóór DDL. De standaardmodus is `preview`; alleen een aparte handmatige run met `mode=apply` voert de drie migraties uit. Daarna controleert de workflow of alle drie de oorspronkelijke tijdstempelversies in de remote migratiehistorie staan.
+- De deploy gebruikt de bestaande SQL-bestanden via `supabase db push`; er wordt geen nieuwe migratieversie gegenereerd. Vault, seeddata en custom roles worden niet meegenomen.
+- De workflow is alleen voorbereid en gecommit op de featurebranch. Hij is nog niet uitgevoerd en productie is nog niet gewijzigd.
+
+### Vereiste GitHub-instelling vóór de eerste run
+- Voeg `SUPABASE_PRODUCTION_DB_URL` toe als secret op Environment `production` (of als repository secret als Environment-secrets niet worden gebruikt). Gebruik de productie-URI uit het Supabase-dashboard en codeer speciale tekens in het wachtwoord volgens URL-encoding.
+- Stel bij Environment `production` zo mogelijk een verplichte reviewer in. De workflow heeft daarnaast een expliciete projectref-bevestiging en een afzonderlijke preview/apply-keuze.
+- Start eerst een preview vanaf `feature/practice-set-progress-reporting`. Alleen wanneer de preview exact deze drie bestanden toont, start een afzonderlijke run met `mode=apply`.
+- Na een geslaagde apply moet aanvullend via Supabase read-only worden gecontroleerd: de drie migraties geregistreerd, `question_snapshot` nullable, bestaande set nog aanwezig met 78 items en 78 oorspronkelijke snapshots, nieuwe private tabellen/RPC's aanwezig, en security/performance advisors beoordeeld. Daarna pas PR #154 mergen.
+- De databaseverbindings-URI kan niet via de huidige GitHub-connector worden uitgelezen of ingesteld; de vereiste secret moet door de projecteigenaar in GitHub worden toegevoegd. Er is niet geprobeerd een wachtwoord of token uit een andere bron af te leiden.
+
+### Stand na toevoeging
+- PR #154 is open, niet gemerged; de featurebranch bevat nu ook de gecontroleerde workflow.
+- Geen productie-DML/DDL, geen migration repair, geen Worker-deployment, geen AI-activatie en geen Pages/publicatie-uitrol uitgevoerd.
