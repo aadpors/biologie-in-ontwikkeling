@@ -223,3 +223,10 @@ Per 23 december 2026 is de actieve indeling van havo- en vwo-examenvragen gebase
 
 Het SLO-programma vanaf 2029 wordt op dit moment niet gebruikt. De eerder opgeslagen \`from2029\`-koppelingen zijn alleen archiefmetadata en worden niet meegenomen in de oefendataset of AI-bronbundels. De bestaande 1.189 vraagkoppelingen zijn naar de CE 2028-frameworks overgezet; hun aanvullende herbeoordeling op de gedetailleerde syllabus-specificaties is nog niet afgerond.
 
+## Publicatiestatus 23 december 2026 — CE 2028
+
+PR #157 is samengevoegd (commit \`4771d03964470510749e4f51c82ad4eebf665064\`). De dataset is automatisch opnieuw opgebouwd en gepubliceerd in commit \`4d2e5fb568013941767175e7071f0d943562b440\`; de GitHub Pages-deployment is geslaagd (run \`51428870574\`).
+
+De actieve dataset bevat 1.189 vragen: 630 havo en 559 vwo. Alle vragen verwijzen naar de CE 2028-frameworks; geen van de actieve records bevat een \`from2029\`-veld. Van de bestaande koppelingen zijn er 1.187 mapped en twee gemotiveerde \`no_direct_match\`. Alle 1.189 zijn voor de precieze detailcontrole aan de syllabus-specificaties als \`pending\` gemarkeerd.
+
+De AI-bronbundels zijn compleet gepubliceerd (1.189/1.189), maar blijven alle \`pending\` voor menselijke inhoudelijke review (0 goedgekeurd). De SLO-koppelingen vanaf 2029 zijn uitsluitend archiefdata.
