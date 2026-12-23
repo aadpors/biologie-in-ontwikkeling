@@ -578,12 +578,11 @@ for (const exam of sourceExams) {
     const programmeRubricItem = programmeRubricByKey.get(examKey + "-" + Number(number));
     const frameworks = programmeTaxonomies.programmeFrameworks?.[metadata.level];
     const currentFramework = frameworks?.current;
-    const futureFramework = frameworks?.from2029;
     const currentAssignment = programmeRubricItem?.current;
-    const futureAssignment = programmeRubricItem?.from2029;
-    // Earlier reviewed rubric records omit an explicit status for successful
-    // CvTE mappings; the presence of an endterm_code is the canonical mapped
-    // state. Explicit no_direct_match remains a separate, reasoned decision.
+    // Older AI-reviewed assignments are carried forward only after their
+    // official current-programme code and concept have been checked against
+    // the CE 2028 taxonomy. Their detailed re-review against the 2028
+    // specifications remains explicitly visible as a separate status.
     const currentStatus = currentAssignment?.status ||
       (currentAssignment?.endterm_code ? "mapped" : null);
     const currentTerm = currentStatus === "mapped"
@@ -591,19 +590,17 @@ for (const exam of sourceExams) {
       : null;
     const isCurrentNoDirectMatch = currentStatus === "no_direct_match";
 
-    // A reviewed dual-programme decision is authoritative; legacy topic labels
-    // are fallback-only for questions with an explicit current-curriculum non-match.
     const rubricItem = programmeRubricItem ? {
       theme: isCurrentNoDirectMatch ? legacyRubricItem?.theme || null : currentTerm?.suggestedTheme || null,
       concept: isCurrentNoDirectMatch ? legacyRubricItem?.concept || null : currentAssignment?.concept_code || null,
       end: isCurrentNoDirectMatch ? legacyRubricItem?.end || null : currentTerm?.label || null,
-      source: "dual-programme-rubric",
+      source: "current-programme-rubric",
       reviewed: programmeRubricItem.reviewed === true
     } : legacyRubricItem;
 
-    const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
-    if (requiresDualProgramme) {
-      assert.ok(programmeRubricItem, examId + ": historisch havo-examen mist de onafhankelijke dubbelrubricering");
+    const requiresCurrentProgrammeRubric = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
+    if (requiresCurrentProgrammeRubric) {
+      assert.ok(programmeRubricItem, examId + ": historisch havo-examen mist de onafhankelijke rubricering aan het huidige CE-programma");
     }
     if (!rubricItem || (!isCurrentNoDirectMatch && (!rubricItem.theme || !rubricItem.concept || !rubricItem.end))) {
       throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder inhoudelijke rubriceringsbeslissing");
@@ -618,7 +615,7 @@ for (const exam of sourceExams) {
     if (rubricItem.source === "automatic-keyword-suggestion") {
       throw new Error(examId + ": vraag " + number + " bevat alleen een automatische suggestie en is niet docentbevestigd");
     }
-    const classificationSource = programmeRubricItem ? "dual-programme-ai-reviewed" :
+    const classificationSource = programmeRubricItem ? "current-programme-ai-reviewed" :
       rubricItem.source === "docent-review" ? "teacher-reviewed" :
       rubricItem.source === "legacy-curated-rubric" ? "legacy-curated-rubric" :
       rubricItem.source === "historical-curated-rubric" ? "historical-curated-rubric" :
@@ -632,8 +629,9 @@ for (const exam of sourceExams) {
       assert.equal(Number(programmeRubricItem.period), Number(metadata.period), examId + ": programmarubricering heeft een verkeerd tijdvak");
       assert.equal(Number(programmeRubricItem.question_number), Number(number), examId + ": programmarubricering heeft een verkeerd vraagnummer");
       assert.ok(programmeRubricItem.reviewed === true && ["ai_reviewed", "teacher_reviewed"].includes(programmeRubricItem.review_status),
-        examId + ": vraag " + number + " heeft geen gecontroleerde dubbelrubricering");
-      assert.ok(currentFramework && futureFramework, examId + ": curriculumbronnen ontbreken voor " + metadata.level);
+        examId + ": vraag " + number + " heeft geen gecontroleerde huidige programmarubricering");
+      assert.ok(currentFramework && currentFramework.status === "established" && currentFramework.scope === "CE",
+        examId + ": actieve CE-curriculumbron ontbreekt voor " + metadata.level);
       assert.equal(currentAssignment?.framework_id, currentFramework.id, examId + ": onbekende CvTE-bron");
       assert.ok(String(currentAssignment.rationale || "").trim().length >= 20, examId + ": CvTE-motivering ontbreekt");
       let currentResult;
@@ -646,11 +644,14 @@ for (const exam of sourceExams) {
           framework_id: currentFramework.id,
           framework_label: currentFramework.label,
           endterm_code: currentTerm.code,
+          official_codes: currentTerm.official_codes || [],
           endterm: currentTerm.label,
           concept_code: currentAssignment.concept_code,
           rationale: currentAssignment.rationale,
           source: currentFramework.source,
-          reviewed: true
+          reviewed: true,
+          previous_framework_id: currentAssignment.previous_framework_id || null,
+          revalidation_status: currentAssignment.revalidation_status || "not_recorded"
         };
       } else if (currentStatus === "no_direct_match") {
         const reason = String(currentAssignment.reason || "").trim();
@@ -662,47 +663,12 @@ for (const exam of sourceExams) {
           framework_id: currentFramework.id,
           framework_label: currentFramework.label,
           source: currentFramework.source,
-          reviewed: true
+          reviewed: true,
+          previous_framework_id: currentAssignment.previous_framework_id || null,
+          revalidation_status: currentAssignment.revalidation_status || "not_recorded"
         };
       } else {
         throw new Error(examId + ": vraag " + number + " heeft geen geldige CvTE-status");
-      }
-
-      assert.equal(futureAssignment?.framework_id, futureFramework.id, examId + ": onbekende SLO-bron");
-      assert.ok(String(futureAssignment.rationale || "").trim().length >= 20, examId + ": SLO-motivering ontbreekt");
-      let futureResult;
-      if (futureAssignment.status === "mapped") {
-        const term = futureFramework.endterms.find(entry => entry.id === futureAssignment.endterm_id);
-        assert.ok(term, examId + ": vraag " + number + " heeft een onbekende SLO-eindterm");
-        assert.equal(futureAssignment.endterm_label, term.label);
-        assert.equal(futureAssignment.subdomain_code, term.subdomain_code);
-        assert.equal(futureAssignment.subdomain, term.subdomain);
-        futureResult = {
-          status: "mapped",
-          endterm_id: term.id,
-          endterm_label: term.label,
-          subdomain_code: term.subdomain_code,
-          subdomain: term.subdomain,
-          framework_id: futureFramework.id,
-          framework_label: futureFramework.label,
-          source: futureFramework.source,
-          rationale: futureAssignment.rationale,
-          reviewed: true
-        };
-      } else if (futureAssignment.status === "no_direct_match") {
-        const reason = String(futureAssignment.reason || "").trim();
-        assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": SLO no_direct_match mist een motivering");
-        futureResult = {
-          status: "no_direct_match",
-          reason,
-          framework_id: futureFramework.id,
-          framework_label: futureFramework.label,
-          source: futureFramework.source,
-          rationale: futureAssignment.rationale,
-          reviewed: true
-        };
-      } else {
-        throw new Error(examId + ": vraag " + number + " heeft geen geldige SLO-status");
       }
 
       const evidence = programmeRubricItem.evidence || {};
@@ -720,7 +686,11 @@ for (const exam of sourceExams) {
         examId + ": vraag " + number + " mist analysebewijs");
       assert.equal(Number(evidence.question_analysis?.question_number), Number(number),
         examId + ": vraag " + number + " heeft analysebewijs voor een verkeerd vraagnummer");
-      programmeClassification = { current: currentResult, from2029: futureResult, review_status: programmeRubricItem.review_status };
+      programmeClassification = {
+        current: currentResult,
+        review_status: programmeRubricItem.review_status,
+        detailed_2028_review: "pending"
+      };
     }
     const questionId = examId + "-q" + pad(number);
     const contextGroupId = groupIdByQuestion.get(number);
