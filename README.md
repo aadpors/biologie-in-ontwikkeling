@@ -8,3 +8,8 @@ De actieve rubriceringsbasis voor havo en vwo is de CvTE-syllabus 2028, versie 2
 - [Rubriceringskader en werkinstructie](docs/rubricering-biologie-ce-2028.md)
 - [Officiële syllabusbronnen, versies en SHA-256-controlesommen](docs/rubricering-bronnen-2028.json)
 
+
+De originele, hash-gecontroleerde syllabi zijn ook in de repository gearchiveerd:
+- [Syllabus biologie havo 2028, versie 2 (PDF)](docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf)
+- [Syllabus biologie vwo 2028, versie 2 (PDF)](docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf)
+
