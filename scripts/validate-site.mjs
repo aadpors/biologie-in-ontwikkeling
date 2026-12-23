@@ -148,8 +148,33 @@ for (const question of sourceDataset.questions) {
       question.id + ': huidige rubricering verwijst naar de verkeerde CvTE-bron');
     assert.equal(current?.reviewed, true,
       question.id + ': huidige CE-koppeling is niet gecontroleerd');
-    assert.ok(String(current?.revalidation_status || '').includes('pending'),
-      question.id + ': gedetailleerde hercontrole tegen syllabus 2028 is niet zichtbaar');
+    const detailedReviewPending = String(current?.revalidation_status || '').includes('pending');
+    if (detailedReviewPending) {
+      assert.equal(classification.programmes?.detailed_2028_review, 'pending',
+        question.id + ': openstaande detailcontrole is niet zichtbaar');
+    } else if (current?.status === 'mapped') {
+      assert.equal(classification.programmes?.detailed_2028_review, 'complete',
+        question.id + ': volledig herbeoordeelde specificatie ontbreekt in de status');
+      const conceptCode = String(current.concept_code || '').split(' ', 1)[0];
+      if (String(current.endterm_code || '').startsWith('A')) {
+        assert.equal(current.specification_ref, current.endterm_code,
+          question.id + ': domein-A-specificatie verwijst niet naar de A-code');
+        assert.equal(current.mastery_level, 'vaardigheid',
+          question.id + ': domein-A-beheersingsniveau is ongeldig');
+        assert.equal(current.mastery_verb, 'n.v.t.',
+          question.id + ': domein-A-vaardigheid mag geen biologisch beheersingswerkwoord krijgen');
+      } else {
+        assert.ok(String(current.specification_ref || '').startsWith(conceptCode + ', specificatie '),
+          question.id + ': exacte M/O/P-specificatierij ontbreekt');
+        const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
+        assert.ok((mastery[current.mastery_level] || []).some(verb =>
+          String(verb).toLowerCase() === String(current.mastery_verb || '').toLowerCase()),
+          question.id + ': beheersingswerkwoord komt niet voor bij het gekozen niveau');
+      }
+    } else {
+      assert.equal(classification.programmes?.detailed_2028_review, 'complete',
+        question.id + ': beoordeelde niet-match heeft geen afgeronde status');
+    }
     assert.ok(!Object.prototype.hasOwnProperty.call(classification.programmes, 'from2029'),
       question.id + ': toekomstprogramma mag niet actief in de oefendataset staan');
     if (current.status === 'mapped') {
