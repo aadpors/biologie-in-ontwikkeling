@@ -1857,9 +1857,14 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "Meer bladeren leveren door fotosynthese extra organische stoffen waarvan phytoplasma's kunnen leven en groeien.",
+        "rationale": "M2.3, specificaties 4 en 5, zijn rechtstreeks getoetst: meer blad kan meer fotosynthese en de vorming van organische stoffen opleveren, terwijl de aanleg van bloemen en vruchten juist assimilatieproducten verbruikt. In beide door het correctievoorschrift geaccepteerde routes veranderen daardoor de beschikbare energie-/voedingsstoffen voor de fytoplasma's.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M2.3, specificatie 4; M2.3, specificatie 5",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt uit te leggen waarom het gunstig is voor fytoplasma's dat een geïnfecteerde plant bladeren vormt in plaats van bloemen. Het officiële correctievoorschrift accepteert twee routes: meer bladeren geven meer fotosynthese en meer energierijke organische stoffen als voedsel voor fytoplasma's; of bij bloem-/vruchtvorming gebruikt de plant energierijke stoffen die dan niet meer voor de fytoplasma's beschikbaar zijn. Er wordt ook één punt gegeven voor meer plantweefsel om te infecteren, maar dat is niet de primaire fysiologische verklaring.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1904,10 +1909,29 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.6 Transport",
-        "rationale": "Bastvaten zijn het transportweefsel waaruit dwergcicaden energierijke stoffen en phytoplasma's opnemen.",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "O1.1, specificatie 1, is de best passende biologische specificatie: bastvaten zijn een transportweefsel waarvan de gerangschikte cellen gezamenlijk de functie van transport van assimilatieproducten uitvoeren. De vraag vraagt aan te wijzen welk weefsel in de bladdoorsnede wordt aangezogen. O1.6 is hier niet passend, omdat die specificaties in de havo-syllabus de bloedsomloop van de mens beschrijven.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De afbeelding toont de weefsels in een geïnfecteerd blad en labelt onder meer houtvaten en bastvaten. De vraag vraagt uit welk onderdeel de dwergcicade energierijke stoffen en fytoplasma's opzuigt. Het officiële correctievoorschrift geeft 'bastvaten'.",
+        "additional_matches": [
+          {
+            "endterm_code": "A8",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "role": "aanvullende rechtstreeks getoetste vaardigheid: gegevens halen uit een gelabelde biologische tekening",
+            "rationale": "De leerling moet het juiste weefsel selecteren uit de gelabelde bladdoorsnede; de visuele bron levert de aanduidingen houtvaten en bastvaten.",
+            "evidence": "De vraag verwijst expliciet naar afbeelding 1 en vraagt uit welk gelabeld onderdeel de dwergcicade zuigt.",
+            "official_codes": [
+              "A8"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -1953,9 +1977,14 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De leerling onderbouwt mutualisme door het voordeel voor zowel phytoplasma als dwergcicade te beschrijven.",
+        "rationale": "P3.1, specificatie 1, is rechtstreeks getoetst: de kandidaat beschrijft het type interactie tussen twee organismen. De relatie kan mutualisme worden genoemd omdat zowel het fytoplasma als de dwergcicade voordeel heeft: het fytoplasma verspreidt zich via de cicade en de cicade beschikt bij geïnfecteerde planten over meer blad als voedselbron.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag benoemt de relatie tussen fytoplasma en dwergcicade als symbiose en vraagt te beargumenteren dat zij mutualisme is. Het officiële correctievoorschrift kent punten toe voor het voordeel voor beide organismen, verspreiding van fytoplasma door de dwergcicade en het grotere bladaanbod voor de dwergcicade.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2001,9 +2030,14 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De leerling bepaalt welk experimenteel resultaat de hypothese bevestigt dat dwergcicaden vaker geïnfecteerde planten kiezen.",
+        "rationale": "A5, specificatie 8, is rechtstreeks getoetst: de kandidaat herkent welk onderzoeksresultaat een hypothese bevestigt en trekt een conclusie die bij de onderzoeksvraag aansluit.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag beschrijft een experiment waarin wordt onderzocht of dwergcicaden een voorkeur hebben voor geïnfecteerde tomatenplanten en vraagt welk resultaat de hypothese bevestigt. Het officiële correctievoorschrift vereist dat relatief meer dwergcicaden op besmette dan op niet-besmette planten worden geteld. Dit is de interpretatie van het resultaat en de conclusie op basis van de onderzoeksvraag (A5.8).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2049,9 +2083,14 @@
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
         "concept_code": "M3.1 Genexpressie",
-        "rationale": "Een afname van bloei-eiwitten en bloemgen-RNA toont remming van genexpressie door phytoplasma-eiwitten.",
+        "rationale": "M3.1, specificatie 1, is rechtstreeks getoetst: de kandidaat koppelt de hoeveelheid RNA van bloemgenen aan de hoeveelheid eiwit die op basis van die genetische informatie wordt gemaakt. De vraag gebruikt deze samenhang om het moleculaire effect van het door fytoplasma geproduceerde eiwit te herkennen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Bij geïnfecteerde en gezonde planten worden de hoeveelheid door bloemgenen gecodeerde eiwitten, de hoeveelheid RNA van de bloemgenen en het aantal verschillende bloemgenen vergeleken. De vraag vraagt welke waarden lager zijn in geïnfecteerd weefsel. Het officiële correctievoorschrift geeft A: minder eiwitten én minder RNA van bloemgenen (1 en 2), niet minder verschillende genen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
