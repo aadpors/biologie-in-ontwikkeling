@@ -539,3 +539,10 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De actuele PR-head is `47525e5608eb2bb174192ff351ca64526c824750`; PR #154 is open en mergeable.
 - Productie-Supabase is ongewijzigd: 15 historische migraties aanwezig; de drie featuremigraties ontbreken nog; 1 bestaande set, 78 items en 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL.
 - Productiepreview/apply is nog niet gestart; Environment-secret `SUPABASE_PRODUCTION_DB_URL` moet eerst door de projecteigenaar worden ingesteld en de handmatige workflow moet daarna met `mode=preview` worden gestart. Geen productie- of Pages-uitrol, geen AI-activatie en geen Worker-deployment.
+
+
+### Productie-URI beperkt tot Supabase Session Pooler — 23 december 2026
+- De handmatige productie-workflow accepteert nu uitsluitend de gedeelde Supabase Session Pooler voor het bevestigde project: host onder `.pooler.supabase.com`, gebruiker `postgres.xhlkjruauimxrjyvqiac` en poort `5432`.
+- De beperking is bewust: GitHub-hosted runners zijn IPv4; de Session Pooler op 5432 is de daarvoor geschikte IPv4-verbinding en behoudt sessiegedrag. De Transaction Pooler op 6543 is bedoeld voor korte serverless/edgeverbindingen en wordt voor migraties geweigerd. Een directe IPv6-host wordt eveneens geweigerd.
+- De URI-validatie is lokaal getest: geldige Session Pooler wordt geaccepteerd; Transaction Pooler (6543), verkeerde gebruikers-/projectref en directe DB-host worden afgewezen.
+- Gebruik de Supabase Dashboard Connect-dialog en kies **Session pooler**. Neem de volledige URI over, vervang alleen het databasewachtwoord en URL-encodeer speciale tekens in dat wachtwoord. Bewaar deze uitsluitend als GitHub Environment-secret `SUPABASE_PRODUCTION_DB_URL`; nooit in chat of repository.
