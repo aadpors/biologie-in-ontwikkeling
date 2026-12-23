@@ -48,9 +48,7 @@ for (const item of rubric.questions) {
     item.current.status === "no_direct_match" ||
     item.current.revalidation_status === "human_review_required";
   const specificationIndex = taxonomy.rubriceringGuidance2028.specificationTextByLevel[item.level].specification_index;
-  if (detailedReviewPending) {
-    // De 1.189 bestaande rubriceringen zijn overgezet; hun nieuwe detailcontrole loopt nog.
-  } else if (manualReviewRequired) {
+  if (manualReviewRequired) {
     assert.ok(String(item.current.human_review_reason || item.current.reason || "").trim().length >= 20,
       key + ": menselijke controle mist een inhoudelijke reden");
     if (item.current.status === "mapped") {
@@ -82,6 +80,8 @@ for (const item of rubric.questions) {
     } else {
       assert.equal(item.current.status, "no_direct_match", key + ": handmatige controle heeft ongeldige status");
     }
+  } else if (detailedReviewPending) {
+    // De 1.189 bestaande rubriceringen zijn overgezet; hun nieuwe detailcontrole loopt nog.
   } else {
     assert.equal(item.current.status, "mapped", key + ": onbekende status na detailcontrole");
     const currentTerm = frameworks.current.endterms.find(term => term.code === item.current.endterm_code);
