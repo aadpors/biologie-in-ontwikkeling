@@ -12,9 +12,14 @@ BEGIN
   CREATE ROLE authenticated NOLOGIN;
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
+DO $$
+BEGIN
+  CREATE ROLE service_role NOLOGIN;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
 CREATE SCHEMA auth;
-CREATE TABLE auth.users (id uuid PRIMARY KEY);
+CREATE TABLE auth.users (id uuid PRIMARY KEY,email text,raw_app_meta_data jsonb not null default '{}'::jsonb);
 CREATE OR REPLACE FUNCTION auth.uid()
 RETURNS uuid LANGUAGE sql STABLE
 AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
@@ -24,13 +29,20 @@ AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claims', true), '')::j
 GRANT USAGE ON SCHEMA auth TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION auth.uid(), auth.jwt() TO anon, authenticated;
 
-INSERT INTO auth.users(id) VALUES
- ('11111111-1111-4111-8111-111111111111'),
- ('22222222-2222-4222-8222-222222222222');
+INSERT INTO auth.users(id,email,raw_app_meta_data) VALUES
+ ('11111111-1111-4111-8111-111111111111','teacher@example.test','{"role":"teacher"}'::jsonb),
+ ('22222222-2222-4222-8222-222222222222','ABCDEF1234@learners.bioscope.invalid','{"bioscope_account_type":"learner"}'::jsonb);
 
 \echo 'Applying migration to disposable PostgreSQL'
 \i supabase/migrations/20261215183155_teacher_practice_sets.sql
 \i supabase/migrations/20261222190000_allow_published_practice_set_updates.sql
+
+-- Minimal learner tables required by the reporting migration.
+CREATE TABLE public.bioscope_learner_profiles (user_id uuid PRIMARY KEY REFERENCES auth.users(id),benchmark_eligible boolean NOT NULL DEFAULT false);
+CREATE TABLE public.bioscope_learner_first_attempts (user_id uuid NOT NULL REFERENCES auth.users(id),question_id text NOT NULL,earned_points numeric NOT NULL,max_points numeric NOT NULL,attempted_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(user_id,question_id));
+CREATE TABLE bioscope_private.learner_ai_question_usage (user_id uuid NOT NULL REFERENCES auth.users(id),question_id text NOT NULL,first_successful_at timestamptz NOT NULL DEFAULT now(),last_successful_at timestamptz NOT NULL DEFAULT now(),successful_response_count integer NOT NULL DEFAULT 1,PRIMARY KEY(user_id,question_id));
+INSERT INTO public.bioscope_learner_profiles(user_id) VALUES ('22222222-2222-4222-8222-222222222222');
+\i supabase/migrations/20261223120000_teacher_practice_set_progress_reporting.sql
 
 \echo 'Teacher creates and publishes a practice set'
 SET ROLE authenticated;
@@ -38,7 +50,7 @@ SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111'
 SELECT set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated","app_metadata":{"role":"teacher"}}',false);
 SELECT public.create_teacher_practice_set(
  'Test oefenset','Formatief oefenen','{"shuffle":false}'::jsonb,
- '[{"question_id":"q-1","question":{"number":1},"feedback":{"answerText":"Antwoordmodel"}}]'::jsonb
+ '[{"question_id":"havo-2026-t1-q01","question":{"number":1},"feedback":{"answerText":"Antwoordmodel"}}]'::jsonb
 ) AS created \gset
 SELECT (:'created'::jsonb ->> 'id') AS set_id \gset
 DO $direct_dml$
@@ -62,7 +74,7 @@ SELECT public.update_teacher_practice_set(
  'Test oefenset bijgewerkt',
  'Instructie bijgewerkt',
  '{"shuffle":true}'::jsonb,
- '[{"question_id":"q-2","question":{"number":2},"feedback":{"answerText":"Bijgewerkt antwoordmodel"}}]'::jsonb
+ '[{"question_id":"havo-2026-t1-q02","question":{"number":2},"feedback":{"answerText":"Bijgewerkt antwoordmodel"}}]'::jsonb
 );
 SELECT (:'set_id') AS keep_set_id \gset
 DO $rollback$
@@ -88,7 +100,7 @@ BEGIN
   SELECT title INTO v_title FROM public.teacher_practice_sets WHERE id=v_id;
   SELECT count(*) INTO v_count FROM public.teacher_practice_set_items WHERE practice_set_id=v_id;
   IF v_title <> 'Test oefenset bijgewerkt' OR v_count <> 1
-     OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='q-2') THEN
+     OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='havo-2026-t1-q02') THEN
     RAISE EXCEPTION 'Failed update did not roll back atomically';
   END IF;
 END $rollback$;
@@ -104,7 +116,7 @@ SELECT public.update_teacher_practice_set(
  'Gedeelde oefenset bijgewerkt',
  'Bijgewerkte leerlinginstructie',
  '{"shuffle":false}'::jsonb,
- '[{"question_id":"q-after-publish","question":{"number":3},"feedback":{"answerText":"Nieuw antwoordmodel"}}]'::jsonb
+ '[{"question_id":"havo-2026-t1-q01"},{"question_id":"havo-2026-t1-q02"}]'::jsonb
 );
 DO $published$
 DECLARE v_title text; v_status text; v_code text; v_count integer; v_id uuid;
@@ -116,7 +128,7 @@ BEGIN
     RAISE EXCEPTION 'Published update changed the wrong fields or rotated the share code';
   END IF;
   SELECT count(*) INTO v_count FROM public.teacher_practice_set_items WHERE practice_set_id=v_id;
-  IF v_count <> 1 OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='q-after-publish') THEN
+  IF v_count <> 1 OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='havo-2026-t1-q01') THEN
     RAISE EXCEPTION 'Published update did not replace the selected questions';
   END IF;
 END $published$;
@@ -125,15 +137,17 @@ RESET ROLE;
 \echo 'Student reads published set only through share-code RPC'
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
-SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":true,"app_metadata":{}}',false);
+SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":false,"app_metadata":{"bioscope_account_type":"learner"}}',false);
 DO $$
 DECLARE v jsonb;
 BEGIN
   v := public.get_public_teacher_practice_set(current_setting('bioscope_test.access_code'));
   IF v->>'title' <> 'Gedeelde oefenset bijgewerkt' THEN RAISE EXCEPTION 'Updated published set not returned to student'; END IF;
   IF v->>'instructions' <> 'Bijgewerkte leerlinginstructie' THEN RAISE EXCEPTION 'Updated instructions missing'; END IF;
-  IF jsonb_array_length(v->'items') <> 1 THEN RAISE EXCEPTION 'Question snapshot missing'; END IF;
-  IF v->'items'->0->>'question_id' <> 'q-after-publish' THEN RAISE EXCEPTION 'Published update did not replace the old question'; END IF;
+  IF jsonb_array_length(v->'items') <> 2 THEN RAISE EXCEPTION 'ID-only question list missing'; END IF;
+  IF v->'items'->0->>'question_id' <> 'havo-2026-t1-q01' OR v->'items'->1->>'question_id' <> 'havo-2026-t1-q02' THEN RAISE EXCEPTION 'Published update did not preserve ordered IDs'; END IF;
+  IF v->'items'->0 ? 'question' OR v->'items'->0 ? 'feedback' THEN RAISE EXCEPTION 'Public RPC exposed snapshots or feedback'; END IF;
+  IF EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=(v->>'id')::uuid AND question_snapshot IS NOT NULL) THEN RAISE EXCEPTION 'Newly created sets must not store snapshots'; END IF;
   IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
     RAISE EXCEPTION 'Student can read teacher table directly';
   END IF;
