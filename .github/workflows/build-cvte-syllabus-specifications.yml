@@ -1,0 +1,58 @@
+name: Build source-grounded CE 2028 specifications
+
+on:
+  push:
+    branches:
+      - docs/biologie-rubricering-ce-2028
+    paths:
+      - scripts/extract-cvte-syllabus-specifications.py
+      - .github/workflows/build-cvte-syllabus-specifications.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-specifications:
+    name: Extract and validate havo/vwo CE specifications
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out rubricering branch
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref_name }}
+
+      - name: Install Poppler text extractor
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes poppler-utils
+
+      - name: Extract the exact candidate-action clauses
+        run: python scripts/extract-cvte-syllabus-specifications.py
+
+      - name: Check the generated specification text
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("examenverwerker/0.19/rubricering-taxonomy.json").read_text(encoding="utf-8"))
+          specs = data["rubriceringGuidance2028"]["specificationTextByLevel"]
+          assert len(specs["havo"]["content"]) > 5000
+          assert len(specs["vwo"]["content"]) > 10000
+          assert "M2.1" in specs["havo"]["content"] and "P4.4" in specs["havo"]["content"]
+          assert "M1.1" in specs["vwo"]["content"] and "O9.1" in specs["vwo"]["content"] and "P4.4" in specs["vwo"]["content"]
+          print({level: len(item["content"]) for level, item in specs.items()})
+          PY
+
+      - name: Commit generated syllabus specification text
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add examenverwerker/0.19/rubricering-taxonomy.json
+          if git diff --cached --quiet; then
+            echo "Syllabus specification text is already current."
+            exit 0
+          fi
+          git commit -m "Add source-grounded CE 2028 syllabus specifications"
+          git push origin "HEAD:refs/heads/\${GITHUB_REF_NAME}"
