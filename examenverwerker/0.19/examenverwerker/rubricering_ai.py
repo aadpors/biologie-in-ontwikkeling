@@ -1,6 +1,7 @@
 """Local AI engine for automatic Dutch biology exam curriculum mapping."""
 from __future__ import annotations
 
+import re
 import hashlib
 import json
 import os
@@ -560,7 +561,7 @@ def _messages(batch, current, future, themes, guidance=None):
             "code": "exact current M/O/P or A code",
             "concept": "exact listed sub-concept code and label",
             "specification_ref": "exact code and row from the provided CE specification index, e.g. M2.1, specificatie 4; for domain A use A11",
-            "requires_human_review": false,
+            "requires_human_review": False,
             "human_review_reason": "",
             "theme": "allowed BioScope theme",
             "confidence": 0.9,
