@@ -65,7 +65,10 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
     "havo-2022-t1-q35": ["84A", "84N"],
     "havo-2022-t1-q36": ["84J2"],
     "havo-2022-t1-q37": ["83A"],
-    "havo-2022-t1-q38": ["84J3", "84L2"]
+    "havo-2022-t1-q38": ["84J3", "84L2"],
+    "havo-2022-t1-q39": ["93B"],
+    "havo-2022-t1-q41": ["87A", "87B"],
+    "havo-2022-t1-q42": ["82F"]
   };
   for (const [questionId, tables] of Object.entries(expected)) {
     const override = active.questions[questionId];
@@ -82,6 +85,15 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
   assert.ok(activeImmunization.editorialNotes?.some(note => note.includes("verzin daarom geen tabelnummer")));
   assert.ok(!active.questions["havo-2022-t1-q33"],
     "Vraag 33 blijft ongemapt omdat de normale respiratiegrafiek de niesreflex/buikspieren niet rechtstreeks onderbouwt.");
+  for (const id of ["havo-2022-t1-q40", "havo-2022-t1-q43", "havo-2022-t1-q44"]) {
+    assert.equal(active.questions[id]?.referenceResources, undefined,
+      id + ": er mag geen niet-onderbouwde BiNaS-verwijzing worden toegevoegd.");
+    assert.deepEqual(active.questions[id]?.preparedHints?.map(hint => hint.stage), [1, 2]);
+  }
+  assert.ok(active.questions["havo-2022-t1-q39"].editorialNotes.some(note => note.includes("1 scorepunt")));
+  assert.ok(active.questions["havo-2022-t1-q41"].editorialNotes.some(note => note.includes("87A/87B")));
+  assert.ok(active.questions["havo-2022-t1-q42"].editorialNotes.some(note => note.includes("82F")));
+  assert.ok(active.questions["havo-2022-t1-q43"].editorialNotes.some(note => note.includes("1 wel, 2 niet, 3 niet, 4 wel")));
 });
 
 test("active AI source-review overrides contain no deferred 2029 programme links", () => {
