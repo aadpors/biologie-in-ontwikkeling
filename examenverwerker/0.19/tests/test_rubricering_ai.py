@@ -55,6 +55,55 @@ def small_config():
     }
 
 
+
+def small_specification_index():
+    return {
+        "mop": {
+            "M2.1": {
+                "code": "M2.1",
+                "title": "Homeostase",
+                "type": "MOP",
+                "specifications": [
+                    {
+                        "number": 4,
+                        "candidate_action": "herkennen dat cellen zichzelf reguleren waardoor homeostase in de cel gerealiseerd wordt.",
+                        "pdf_page": 16,
+                    },
+                    {
+                        "number": 5,
+                        "candidate_action": "uitleggen hoe de cel homeostase in stand houdt.",
+                        "pdf_page": 16,
+                    },
+                ],
+            }
+        },
+        "domain_a": {
+            "A1": {
+                "code": "A1",
+                "title": "Informatievaardigheden gebruiken",
+                "type": "domain_a_skill",
+                "endterm": "De kandidaat kan doelgericht informatie zoeken, beoordelen, selecteren en verwerken.",
+                "pdf_page": 11,
+                "specifications": [],
+                "excluded_se_specification_numbers": [],
+            },
+            "A6": {
+                "code": "A6",
+                "title": "Ontwerpen",
+                "type": "domain_a_skill",
+                "pdf_page": 12,
+                "endterm": "De kandidaat kan een technisch ontwerp voorbereiden, uitvoeren, testen en evalueren.",
+                "specifications": [
+                    {"number": 1, "candidate_action": "een ontwerpprobleem specificeren;", "pdf_page": 12},
+                    {"number": 4, "candidate_action": "verbanden leggen tussen natuurwetenschappelijke kennis en taken en eigenschappen van een ontwerp;", "pdf_page": 12},
+                    {"number": 9, "candidate_action": "voorstellen doen voor verbetering van een ontwerp;", "pdf_page": 12},
+                ],
+                "excluded_se_specification_numbers": [2, 3, 5, 6, 8, 10],
+            },
+        },
+    }
+
+
 def question_payload():
     return [{
         "question_number": 1,
@@ -72,11 +121,11 @@ def mapped_model_response():
                 "code": "M2",
                 "concept": "M2.1 Homeostase",
                 "specification_ref": "M2.1, specificatie 4",
-                "mastery_level": "verklaren",
-                "mastery_verb": "uitleggen",
+                "mastery_level": "benoemen",
+                "mastery_verb": "herkennen",
                 "theme": "Regeling en homeostase",
                 "confidence": 0.94,
-                "rationale": "De leerling moet het effect van enzymactiviteit op de regulatie van de cel verklaren.",
+                "rationale": "De leerling moet herkennen dat cellen zichzelf reguleren waardoor homeostase wordt gerealiseerd.",
                 "evidence": "enzymactiviteit ... homeostase",
             }],
             "current_no_match_reason": "",
@@ -538,8 +587,10 @@ class RubriceringAITests(unittest.TestCase):
                 "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
                 "source_sha256": "test-hash",
                 "pdf_pages": "16-27",
-                "content": "M2.1\nSpecificatie\nDe kandidaat kan in een context ... uitleggen ...",
+                "content": "A6 bevat ook grijze SE-regels; de CE-index is leidend.",
+                "mop_content": "M2.1\nSpecificatie\nDe kandidaat kan in een context ... herkennen ...",
             },
+            "specificationIndex": small_specification_index(),
         }
         messages = rubricering_ai._messages(
             [{"question_number": 1, "question_text": "Leg uit hoe homeostase werkt."}],
@@ -553,12 +604,17 @@ class RubriceringAITests(unittest.TestCase):
         self.assertEqual(payload["mastery_levels_and_verbs"], config["guidance"]["masteryLevels"])
         self.assertEqual(
             payload["curriculum_specification_source"]["candidate_action_specifications_and_endterms"],
-            config["guidance"]["specificationText"]["content"],
+            config["guidance"]["specificationText"]["mop_content"],
         )
         self.assertEqual(
             payload["curriculum_specification_source"]["source_sha256"],
             config["guidance"]["specificationText"]["source_sha256"],
         )
+        self.assertEqual(
+            payload["curriculum_specification_index"],
+            config["guidance"]["specificationIndex"],
+        )
+        self.assertIn("A6, specificatie 4", json.dumps(payload["curriculum_specification_index"]))
         self.assertTrue(any("vanaf 2029" in rule for rule in payload["rules"]))
         self.assertNotIn("future_programme", payload)
         self.assertNotIn("future_matches", payload["required_json"]["questions"][0])
@@ -592,6 +648,7 @@ class RubriceringAITests(unittest.TestCase):
             1,
             require_specification=True,
             mastery_levels={"benoemen": ["beschrijven"]},
+            specification_index={"domain_a": {"A1": small_specification_index()["domain_a"]["A1"]}},
         )
         self.assertEqual(result[0]["code"], "A1")
         self.assertEqual(result[0]["specification_ref"], "A1")
@@ -609,7 +666,7 @@ class RubriceringAITests(unittest.TestCase):
             "suggestedTheme": "Regeling en homeostase",
             "official_codes": ["A1"],
         })
-        with self.assertRaisesRegex(rubricering_ai.RubriceringAIError, "domein-A-koppeling"):
+        with self.assertRaisesRegex(rubricering_ai.RubriceringAIError, "ongespecificeerd domein-A-skilldoel"):
             rubricering_ai._normalise_current(
                 [{
                     "code": "A1",
@@ -627,7 +684,180 @@ class RubriceringAITests(unittest.TestCase):
                 1,
                 require_specification=True,
                 mastery_levels={"benoemen": ["beschrijven"]},
+                specification_index={"domain_a": {"A1": small_specification_index()["domain_a"]["A1"]}},
             )
+
+
+    def test_current_only_mop_rejects_a_specification_number_that_is_not_in_the_syllabus(self):
+        config = small_config()
+        with self.assertRaisesRegex(rubricering_ai.RubriceringAIError, "bestaat niet in de CvTE-syllabus 2028"):
+            rubricering_ai._normalise_current(
+                [{
+                    "code": "M2",
+                    "concept": "M2.1 Homeostase",
+                    "specification_ref": "M2.1, specificatie 999",
+                    "mastery_level": "benoemen",
+                    "mastery_verb": "herkennen",
+                    "theme": "Regeling en homeostase",
+                    "confidence": 0.9,
+                    "rationale": "De vraag vraagt om een proces te herkennen.",
+                    "evidence": "cellulaire homeostase",
+                }],
+                config["current"],
+                config["themes"],
+                1,
+                require_specification=True,
+                mastery_levels={"benoemen": ["herkennen"], "verklaren": ["uitleggen"]},
+                specification_index=small_specification_index(),
+            )
+
+    def test_current_only_mop_rejects_a_verb_from_another_specification_row(self):
+        config = small_config()
+        with self.assertRaisesRegex(rubricering_ai.RubriceringAIError, "staat niet in de officiële tekst"):
+            rubricering_ai._normalise_current(
+                [{
+                    "code": "M2",
+                    "concept": "M2.1 Homeostase",
+                    "specification_ref": "M2.1, specificatie 4",
+                    "mastery_level": "verklaren",
+                    "mastery_verb": "uitleggen",
+                    "theme": "Regeling en homeostase",
+                    "confidence": 0.9,
+                    "rationale": "De vraag vraagt om uitleg van het proces.",
+                    "evidence": "cellulaire homeostase",
+                }],
+                config["current"],
+                config["themes"],
+                1,
+                require_specification=True,
+                mastery_levels={"benoemen": ["herkennen"], "verklaren": ["uitleggen"]},
+                specification_index=small_specification_index(),
+            )
+
+    def test_current_only_domain_a_uses_only_black_ce_specification_rows(self):
+        config = small_config()
+        framework = config["current"]
+        framework["endterms"].append({
+            "code": "A6",
+            "label": "A6 · Ontwerpen",
+            "title": "Ontwerpen",
+            "concepts": ["Ontwerpen"],
+            "suggestedTheme": "Regeling en homeostase",
+            "official_codes": ["A6"],
+        })
+        result = rubricering_ai._normalise_current(
+            [{
+                "code": "A6",
+                "concept": "Ontwerpen",
+                "specification_ref": "A6, specificatie 4",
+                "mastery_level": "vaardigheid",
+                "mastery_verb": "verbanden leggen",
+                "theme": "Regeling en homeostase",
+                "confidence": 0.9,
+                "rationale": "De leerling moet de vakkennis verbinden met een ontwerp.",
+                "evidence": "De vraag koppelt een biologisch principe aan een ontwerpkeuze.",
+            }],
+            framework,
+            config["themes"],
+            1,
+            require_specification=True,
+            mastery_levels={"benoemen": ["beschrijven"]},
+            specification_index=small_specification_index(),
+        )
+        self.assertFalse(result[0]["manual_review_required"])
+        self.assertEqual(result[0]["specification_pdf_page"], 12)
+        with self.assertRaisesRegex(rubricering_ai.RubriceringAIError, "bestaat niet als CE-specificatieregel"):
+            rubricering_ai._normalise_current(
+                [{
+                    "code": "A6",
+                    "concept": "Ontwerpen",
+                    "specification_ref": "A6, specificatie 2",
+                    "mastery_level": "vaardigheid",
+                    "mastery_verb": "herleiden",
+                    "theme": "Regeling en homeostase",
+                    "confidence": 0.9,
+                    "rationale": "De leerling moet een ontwerpvraag analyseren.",
+                    "evidence": "De vraag geeft een ontwerpvraag.",
+                }],
+                framework,
+                config["themes"],
+                1,
+                require_specification=True,
+                mastery_levels={"benoemen": ["beschrijven"]},
+                specification_index=small_specification_index(),
+            )
+
+    def test_unmapped_biological_action_verb_requires_human_review(self):
+        config = small_config()
+        index = small_specification_index()
+        index["mop"]["M2.1"]["specifications"].append({
+            "number": 6,
+            "candidate_action": "omschrijven wat onder een cel wordt verstaan;",
+            "pdf_page": 16,
+        })
+        result = rubricering_ai._normalise_current(
+            [{
+                "code": "M2",
+                "concept": "M2.1 Homeostase",
+                "specification_ref": "M2.1, specificatie 6",
+                "mastery_level": "benoemen",
+                "mastery_verb": "omschrijven",
+                "theme": "Regeling en homeostase",
+                "confidence": 0.9,
+                "rationale": "De leerling moet de betekenis van het begrip omschrijven.",
+                "evidence": "De vraag vraagt om een omschrijving.",
+            }],
+            config["current"],
+            config["themes"],
+            1,
+            require_specification=True,
+            mastery_levels={"benoemen": ["beschrijven"], "verklaren": ["uitleggen"]},
+            specification_index=index,
+        )
+        self.assertTrue(result[0]["manual_review_required"])
+        self.assertTrue(result[0]["manual_review_reasons"])
+
+    def test_vwo_domain_a15_a16_are_marked_for_human_review(self):
+        config = small_config()
+        framework = config["current"]
+        framework["endterms"].append({
+            "code": "A15",
+            "label": "A15 · Contexten",
+            "title": "Contexten",
+            "concepts": ["Contexten"],
+            "suggestedTheme": "Stofwisseling en energie",
+            "official_codes": ["A15"],
+        })
+        index = small_specification_index()
+        index["domain_a"]["A15"] = {
+            "code": "A15",
+            "title": "Kennisontwikkeling en toepassing",
+            "endterm": "De kandidaat analyseert kennisontwikkeling en toepassing.",
+            "manual_review_required": True,
+            "manual_review_reason": "Vwo tabel 1.4 en hoofdstuk 3 verschillen.",
+            "specifications": [{"number": 1, "candidate_action": "analyseren op welke wijze kennis wordt ontwikkeld.", "pdf_page": 16}],
+        }
+        result = rubricering_ai._normalise_current(
+            [{
+                "code": "A15",
+                "concept": "Contexten",
+                "specification_ref": "A15, specificatie 1",
+                "mastery_level": "vaardigheid",
+                "mastery_verb": "analyseren",
+                "theme": "Stofwisseling en energie",
+                "confidence": 0.9,
+                "rationale": "De vraag toetst de context van kennisontwikkeling.",
+                "evidence": "De vraag vergelijkt kennisontwikkeling.",
+            }],
+            framework,
+            config["themes"],
+            1,
+            require_specification=True,
+            mastery_levels={"benoemen": ["beschrijven"]},
+            specification_index=index,
+        )
+        self.assertTrue(result[0]["manual_review_required"])
+        self.assertIn("verschillen", result[0]["manual_review_reasons"][0])
 
 
     def test_rubricate_current_only_returns_official_code_without_future_mapping(self):
@@ -644,8 +874,10 @@ class RubriceringAITests(unittest.TestCase):
                 "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
                 "source_sha256": "test-hash",
                 "pdf_pages": "16-27",
-                "content": "M2.1 specificatie 4: uitleggen",
+                "content": "A6 bevat ook grijze SE-regels; de CE-index is leidend.",
+                "mop_content": "M2.1 specificatie 4: herkennen",
             },
+            "specificationIndex": small_specification_index(),
         }
         response = mapped_model_response()
         response["questions"][0].pop("future_matches")
@@ -666,9 +898,10 @@ class RubriceringAITests(unittest.TestCase):
             assignment["current_programme_matches"][0]["specification_ref"],
             "M2.1, specificatie 4",
         )
-        self.assertEqual(assignment["current_programme_matches"][0]["mastery_level"], "verklaren")
-        self.assertEqual(assignment["current_programme_matches"][0]["mastery_verb"], "uitleggen")
-        self.assertEqual(result["ai_revision"], "rubricering-ai-v5-source-specifications-ce-2028")
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_level"], "benoemen")
+        self.assertEqual(assignment["current_programme_matches"][0]["mastery_verb"], "herkennen")
+        self.assertFalse(assignment["current_programme_matches"][0]["manual_review_required"])
+        self.assertEqual(result["ai_revision"], "rubricering-ai-v6-verified-specification-index")
 
 
 if __name__ == "__main__":
