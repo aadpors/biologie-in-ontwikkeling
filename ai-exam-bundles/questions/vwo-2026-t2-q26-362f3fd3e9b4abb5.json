@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2026-t2-q26",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "e30ed7dacc2d68cbccaf9d9d176096e1594939b7a2d09c69656078380ed9c753",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "dec33635fcfd2ac1562f-context-04",
+    "title": "Erfelijk oedeem",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-22-23",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 12,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-between-25-26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 14,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t2-q26",
+    "number": 26,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.2 Mutatie",
+      "end": "M8 · Selectie",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M8",
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.2 Mutatie",
+          "rationale": "De leerling beoordeelt de gevolgen van een spontane mutatie voor eiwitstructuur, enzymactiviteit en het ontstaan in een gedifferentieerde cel.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET15",
+          "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B6",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst mutaties en hun biologische gevolgen als onderdeel van evolutionaire processen.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "1. juist\n2. juist\n3. onjuist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "juist",
+      "juist",
+      "onjuist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-12.png",
+      "sha256": "28f46cfe56300c5ced6c3b1fb165217fd5ce7e0258a2dc2c237c64d68dc62c1a",
+      "contentType": "image/png",
+      "sizeBytes": 86477,
+      "alt": "Contextfragment 12 bij Erfelijk oedeem"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-14.png",
+      "sha256": "a3fab6144653f7ef2f13a427022a5a2a56be6b78b1e67242fd363d40e21728c2",
+      "contentType": "image/png",
+      "sizeBytes": 21939,
+      "alt": "Contextfragment 14 bij Erfelijk oedeem"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-26.png",
+      "sha256": "35bbcfffa989414f4577839697fb0d2271fafbef211bf7928ee7e866f5c07f13",
+      "contentType": "image/png",
+      "sizeBytes": 47569,
+      "alt": "Examenopgave 26"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t2-closed-26.jpg?v=fc8a04fcdcecfc582066a573e0cbd128b7d9e9a15059002e010f10a58c48d785",
+      "sha256": "fc8a04fcdcecfc582066a573e0cbd128b7d9e9a15059002e010f10a58c48d785",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26267,
+      "alt": "Officieel correctievoorschrift bij vraag 26"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "f4112d5410d994468cb4eda1019805c5b58b2cd6daab48d67410c8fdf239e2f0",
+      "sizeBytes": 6402636,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0001",
+          "sha256": "ba27335401c4acba6af94498fbb074d7a486cfadfdc3d84eb82bfef3323a4b56",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0002",
+          "sha256": "71c3fe33dc4d87e85234a295c456449bc4df2737a7afdb6c65d0ca3a3a62a7bf",
+          "sizeBytes": 111180
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "vw-1018-a-26-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t2-q26",
+    "contextGroupId": "dec33635fcfd2ac1562f-context-04"
+  }
+}

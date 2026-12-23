@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2023-t1-q34",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "aa4e2e04b98a4e5c3b4feaa9fff29079be1ad1ff53ae7a971583619a1d37a1bc",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "17d02f9047462a871354-context-06",
+    "title": "Fosfor in een lekkende kringloop",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p20-q34",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 25,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t1-q34",
+    "number": 34,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "bastvaten      koolstofassimilatie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "bastvaten      voortgezette assimilatie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "houtvaten      koolstofassimilatie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "houtvaten     voortgezette assimilatie",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "rationale": "De kandidaat herkent houtvaten als route voor fosfaattransport naar plantencellen en voortgezette assimilatie als inbouw in organische stoffen.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET11",
+          "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+          "subdomain_code": "B4",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst transport en verwerking van stoffen in planten.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-25.png",
+      "sha256": "a2fd33c7ca2e9df2d199f0f82c092895427165974eae8979441cb252cae0f976",
+      "contentType": "image/png",
+      "sizeBytes": 79074,
+      "alt": "Contextfragment 25 bij Fosfor in een lekkende kringloop"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-34-d546c7d59fdb.png",
+      "sha256": "9669348dac594b5737171d9bee5e4785d2bd9a4cdbbfe14fefaa551a0db30212",
+      "contentType": "image/png",
+      "sizeBytes": 38280,
+      "alt": "Examenopgave 34"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t1-mcq-34.jpg?v=c1c428b0d96a8c61427f14766d65ffb2b8110e14c5b11be887d78c91c02ecc14",
+      "sha256": "c1c428b0d96a8c61427f14766d65ffb2b8110e14c5b11be887d78c91c02ecc14",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2649,
+      "alt": "Officieel correctievoorschrift bij vraag 34"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-23-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/vw-1018-a-23-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/VW-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t1-q34",
+    "contextGroupId": "17d02f9047462a871354-context-06"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2024-t1-q14",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0d5e2400b30a272f9b48c70fd7eed0e05204de7f4681d70fe477b4876c916f9c",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "0f7289667395649db252-context-03",
+    "title": "Last van de eikenprocessierups",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p9-q14",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 8,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t1-q14",
+    "number": 14,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.4 Soortvorming",
+      "end": "P4 · Soortvorming",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "P4",
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.4 Soortvorming",
+          "rationale": "De vraag toetst P4.4 Soortvorming binnen het thema evolutie en erfelijkheid. Het correctievoorschrift vraagt om: • (aantal soorten:) 3 1 • (aantal genera:) 2 1.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET15",
+          "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst P4.4 Soortvorming binnen het thema evolutie en erfelijkheid. Het correctievoorschrift vraagt om: • (aantal soorten:) 3 1 • (aantal genera:) 2 1.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "•   (aantal soorten:) 3                                                1\n•   (aantal genera:) 2                                                 1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-08.png",
+      "sha256": "8ee69417a1e509ab7287b15ad49917faa7438a3043231c8936cb42c46a2dc0d7",
+      "contentType": "image/png",
+      "sizeBytes": 193299,
+      "alt": "Contextfragment 8 bij Last van de eikenprocessierups"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/opgaven_fragments/selected-question-14-6c0dd2d19716.png",
+      "sha256": "2f400833958471b52e6cfb02ab628495014a4e0235af9b733bb3f389e11280f6",
+      "contentType": "image/png",
+      "sizeBytes": 60760,
+      "alt": "Examenopgave 14"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t1-open-14.jpg?v=317a27798cdada6bfde9ed20114eb01b8d7fa517ee4baea40a9a5ce86a038293",
+      "sha256": "317a27798cdada6bfde9ed20114eb01b8d7fa517ee4baea40a9a5ce86a038293",
+      "contentType": "image/jpeg",
+      "sizeBytes": 11829,
+      "alt": "Officieel correctievoorschrift bij vraag 14"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t1-q14",
+    "contextGroupId": "0f7289667395649db252-context-03"
+  }
+}

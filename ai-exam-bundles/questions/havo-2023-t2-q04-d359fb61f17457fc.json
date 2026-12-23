@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2023-t2-q04",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "e7462b2117504bb38635997bbfc734a97e3e1ede008e4473e0f6379bcfc905d0",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7460367b61ceebaac46b-context-01",
+    "title": "Designerkatten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "fragment-1796655168785-66",
+        "title": "Handmatig geselecteerde context",
+        "order": 2,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t2-q04",
+    "number": 4,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "25%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "33%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "50%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "67%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "75%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "F",
+        "text": "100%",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Erfelijke eigenschap",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "M7",
+          "endterm": "M7 · Erfelijke eigenschap",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "rationale": "De vraag gebruikt een overervingspatroon en een kruising om een erfelijke eigenschap te verklaren.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET13",
+          "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag gebruikt een overervingspatroon en een kruising om een erfelijke eigenschap te verklaren.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-01.png",
+      "sha256": "e91361f1c2935a25ce1546515bacf68819d34f719537831731ae0be11675f3c4",
+      "contentType": "image/png",
+      "sizeBytes": 109511,
+      "alt": "Contextfragment 1 bij Designerkatten"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-02.png",
+      "sha256": "3751a48c10377630461bb5c05fd8b7d90c4f42901b90790ae9307bd086d5ef79",
+      "contentType": "image/png",
+      "sizeBytes": 48640,
+      "alt": "Contextfragment 2 bij Designerkatten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-04-333058b458fb.png",
+      "sha256": "826b09db0cd45d73710e48c7831381be4cb25df250eb5fc81ec3c575777f64a3",
+      "contentType": "image/png",
+      "sizeBytes": 19111,
+      "alt": "Examenopgave 4"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t2-mcq-4.jpg?v=8133fd69ab52621f3d63f09380e99f39d4edab56af132c7b73d39d14dfc851bd",
+      "sha256": "8133fd69ab52621f3d63f09380e99f39d4edab56af132c7b73d39d14dfc851bd",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2393,
+      "alt": "Officieel correctievoorschrift bij vraag 4"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/ha-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/HA-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t2-q04",
+    "contextGroupId": "7460367b61ceebaac46b-context-01"
+  }
+}

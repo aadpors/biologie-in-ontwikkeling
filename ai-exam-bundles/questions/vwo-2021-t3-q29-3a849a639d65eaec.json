@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2021-t3-q29",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "584bc5d1ddd900122b9a45f6e64fd03c60178952840a53a70e8b8d8003b00883",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "45ac916f16f8fb8a7e46-context-04",
+    "title": "Het C4-rijstproject",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-p12-21-22",
+        "title": "Het C4-rijstproject",
+        "order": 11,
+        "pageNumber": 12
+      },
+      {
+        "id": "auto-context-before-p13-q23",
+        "title": "Het C4-rijstproject",
+        "order": 12,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-before-p15-q25",
+        "title": "Het C4-rijstproject",
+        "order": 14,
+        "pageNumber": 15
+      },
+      {
+        "id": "auto-context-before-p16-q26",
+        "title": "Het C4-rijstproject",
+        "order": 16,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t3-q29",
+    "number": 29,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      },
+      {
+        "letter": "E"
+      },
+      {
+        "letter": "F"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P3.2 Duurzame ontwikkeling",
+      "end": "P3 · Interactie in ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "P3",
+          "endterm": "P3 · Interactie in ecosystemen",
+          "concept_code": "P3.2 Duurzame ontwikkeling",
+          "rationale": "De kandidaat koppelt eigenschappen van C4-rijst aan efficiënter gebruik van land, stikstof en water voor voedselproductie.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET29",
+          "endterm_label": "ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken)",
+          "subdomain_code": "D1",
+          "subdomain": "Vraagstukken",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag verbindt biologische veredeling aan de efficiëntie en duurzaamheid van voedselproductie.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-11.png",
+      "sha256": "f4534fe7433f88694e8cf6b5b410a4862a36c931b2d585351b2fed566160fa90",
+      "contentType": "image/png",
+      "sizeBytes": 33656,
+      "alt": "Contextfragment 11 bij Het C4-rijstproject"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-12.png",
+      "sha256": "fb8f7eb65c67d1f6e79520cb2dc2b91d361db9ea7afe8221449e4a3f5f8cb518",
+      "contentType": "image/png",
+      "sizeBytes": 95337,
+      "alt": "Contextfragment 12 bij Het C4-rijstproject"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-14.png",
+      "sha256": "36a35c66371a3d34c439e29670eb4067bd84afa7d6657f1bd089b4a96467cea4",
+      "contentType": "image/png",
+      "sizeBytes": 88883,
+      "alt": "Contextfragment 14 bij Het C4-rijstproject"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-16.png",
+      "sha256": "5da141df4bc4e592be3f4a76b5e6b88db21c54038d542ab0c4f41d8d22391d20",
+      "contentType": "image/png",
+      "sizeBytes": 40598,
+      "alt": "Contextfragment 16 bij Het C4-rijstproject"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/opgaven_fragments/selected-question-29-104b2620e0ff.png",
+      "sha256": "efad704571b09d9023146073cd3248ea36ccc1de1e3dbe652b910e053e403df4",
+      "contentType": "image/png",
+      "sizeBytes": 80360,
+      "alt": "Examenopgave 29"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t3-mcq-29.jpg?v=a1138d187d4278e00f25ae797a8845d63bd018b27fbbbb5aa84822ef03d6a668",
+      "sha256": "a1138d187d4278e00f25ae797a8845d63bd018b27fbbbb5aa84822ef03d6a668",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2742,
+      "alt": "Officieel correctievoorschrift bij vraag 29"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t3-q29",
+    "contextGroupId": "45ac916f16f8fb8a7e46-context-04"
+  }
+}

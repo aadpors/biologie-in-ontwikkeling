@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2024-t2-q17",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "9a4c3e03d922b7b3870f782e0983c986d70f26b04764c42149aee0d3b7963446",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-02",
+    "title": "Bestrijding van ambrosia",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q9",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p9-q16",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 7,
+        "pageNumber": 9
+      },
+      {
+        "id": "fragment-1796130772518-62",
+        "title": "Handmatig geselecteerde context",
+        "order": 8,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q17",
+    "number": 17,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "geen van beide",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "alleen 1",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "alleen 2",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "zowel 1 als 2",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "P1",
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "rationale": "De vraag vergelijkt tolerantiecurven en de effecten van stikstofdepositie op plantensoorten.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET6",
+          "endterm_label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B2 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B2",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag vergelijkt tolerantiecurven en de effecten van stikstofdepositie op plantensoorten.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-05.png",
+      "sha256": "4c6495d7a0a28db45ecd136cb34daaf123a79a0c7d3e26a3333908285c4cd94d",
+      "contentType": "image/png",
+      "sizeBytes": 120723,
+      "alt": "Contextfragment 5 bij Bestrijding van ambrosia"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-07.png",
+      "sha256": "df092e8ca4676f4f8229b26594f56de922e44430c1bb5dfd4022b4a526d98869",
+      "contentType": "image/png",
+      "sizeBytes": 39899,
+      "alt": "Contextfragment 7 bij Bestrijding van ambrosia"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-08.png",
+      "sha256": "4f2ab285b8aa8c7d78dfbb9adc9c0fda280a0e719f7753c4392915ff0610b4a4",
+      "contentType": "image/png",
+      "sizeBytes": 72962,
+      "alt": "Contextfragment 8 bij Bestrijding van ambrosia"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-17-8011771bd68e.png",
+      "sha256": "6d19ff8f668d1b791d05526c1e64ba2865c755d53f29c5b5a4abac8ba732a549",
+      "contentType": "image/png",
+      "sizeBytes": 36492,
+      "alt": "Examenopgave 17"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-mcq-17.jpg?v=3c8f19b35f5ff9f8677658788462e01802b325f22ffe78df6e46da98aa4d5907",
+      "sha256": "3c8f19b35f5ff9f8677658788462e01802b325f22ffe78df6e46da98aa4d5907",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2602,
+      "alt": "Officieel correctievoorschrift bij vraag 17"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q17",
+    "contextGroupId": "7bb76280054b93554797-context-02"
+  }
+}

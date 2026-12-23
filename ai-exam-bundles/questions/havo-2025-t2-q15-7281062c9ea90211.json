@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2025-t2-q15",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "afdd94533a03199dcbfabacabbb2f193afb81e73a3227c1fd89f73f9cc17f8f1",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "6c725b2b6305bb4deb8d-context-03",
+    "title": "Groene energie nog groener",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q10",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p7-q14",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 7,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t2-q15",
+    "number": 15,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.4 Variatie",
+      "end": "M8 · Selectie",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "M8",
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.4 Variatie",
+          "rationale": "De vraag toetst M8.4 Variatie binnen het thema evolutie en erfelijkheid. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat de koolstofdioxide (die vrijkomt bij de verbranding van bio-ethanol) recent onttrokken is aan de atmosfeer. / dat gebruik van bio-ethano.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET15",
+          "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst M8.4 Variatie binnen het thema evolutie en erfelijkheid. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat de koolstofdioxide (die vrijkomt bij de verbranding van bio-ethanol) recent onttrokken is aan de atmosfeer. / dat gebruik van bio-ethano.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat de koolstofdioxide (die vrijkomt bij de\nverbranding van bio-ethanol) recent onttrokken is aan de atmosfeer. / dat\ngebruik van bio-ethanol onderdeel is van de korte/snelle koolstofkringloop.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-05.png",
+      "sha256": "757b3c8d2c6a4169d793e7d7f8a5f0314c5d9e424eda486b57d51c2c0b53d40e",
+      "contentType": "image/png",
+      "sizeBytes": 56197,
+      "alt": "Contextfragment 5 bij Groene energie nog groener"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-07.png",
+      "sha256": "1b3eaab52062a36bd55b87cdc2c2816f972ce86d325bdd00f7aaf4254897b04f",
+      "contentType": "image/png",
+      "sizeBytes": 81234,
+      "alt": "Contextfragment 7 bij Groene energie nog groener"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-15-3b4b140c8de1.png",
+      "sha256": "4bae429b288fa93a0c64673f5adcc08fa601de1a7b8b9918a25a6759bdee1787",
+      "contentType": "image/png",
+      "sizeBytes": 25655,
+      "alt": "Examenopgave 15"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t2-open-15.jpg?v=9c963cfe2b9121ff30cfec7a18e461a3cfd7724aead5c842dd7a8f9f8f6c11d3",
+      "sha256": "9c963cfe2b9121ff30cfec7a18e461a3cfd7724aead5c842dd7a8f9f8f6c11d3",
+      "contentType": "image/jpeg",
+      "sizeBytes": 40349,
+      "alt": "Officieel correctievoorschrift bij vraag 15"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t2-q15",
+    "contextGroupId": "6c725b2b6305bb4deb8d-context-03"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2021-t2-q03",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "cc5a999abaa627043d58a889503ee6d583bef4904eccfd87aaf94e9677fb1c76",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "d1d5775d212505481244-context-01",
+    "title": "Alternatieven voor ‘de pil’",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Alternatieven voor ‘de pil’",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p3-q3",
+        "title": "Alternatieven voor ‘de pil’",
+        "order": 2,
+        "pageNumber": 2
+      },
+      {
+        "id": "fragment-1797542757789-57",
+        "title": "Alternatieven voor ‘de pil’",
+        "order": 3,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t2-q03",
+    "number": 3,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "M7",
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "rationale": "De vraag onderscheidt haploïde en diploïde cellen tijdens de vorming van eicellen en de meiose.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET12",
+          "endterm_label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)",
+          "subdomain_code": "B5",
+          "subdomain": "Erfelijkheid en voortbestaan van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag onderscheidt haploïde en diploïde cellen tijdens de vorming van eicellen en de meiose.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "1   diploïd\n2   diploïd\n3   haploïd\n4   haploïd\nindien vier nummers correct                                           2\nindien drie nummers correct                                           1\nindien minder dan drie nummers correct                                 0",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "haploïd / diploïd",
+    "closedAnswerCorrectOptions": [
+      "diploïd",
+      "diploïd",
+      "haploïd",
+      "haploïd"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 0
+      },
+      {
+        "correctCount": 3,
+        "points": 1
+      },
+      {
+        "correctCount": 4,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 4,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-01.png",
+      "sha256": "2f0c649e331c6a4e631f8df0014f60565d2388bde57e7f9a408e5e25e3c772e1",
+      "contentType": "image/png",
+      "sizeBytes": 17664,
+      "alt": "Contextfragment 1 bij Alternatieven voor ‘de pil’"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-02.png",
+      "sha256": "54133946c06b87941de65bdea8e1396ad6d86b395318e41208964e882371da79",
+      "contentType": "image/png",
+      "sizeBytes": 38411,
+      "alt": "Contextfragment 2 bij Alternatieven voor ‘de pil’"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-03.png",
+      "sha256": "864727bbc7eb6450b3fac453418cdcb792345f48e67937bfde3edc190caf3e2e",
+      "contentType": "image/png",
+      "sizeBytes": 45575,
+      "alt": "Contextfragment 3 bij Alternatieven voor ‘de pil’"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-03-0377d9fb8906.png",
+      "sha256": "f7b3b1deaaf496fbdab1f91a6eaf5fb8d6ae3f7663701ffe9248eb9a8dd5d25a",
+      "contentType": "image/png",
+      "sizeBytes": 21435,
+      "alt": "Examenopgave 3"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-closed-3.jpg?v=9f858ea78e32737a398e15749ca63abc5a2ce66a955034be1b68f6cd7ab0d03d",
+      "sha256": "9f858ea78e32737a398e15749ca63abc5a2ce66a955034be1b68f6cd7ab0d03d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 28441,
+      "alt": "Officieel correctievoorschrift bij vraag 3"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t2-q03",
+    "contextGroupId": "d1d5775d212505481244-context-01"
+  }
+}
