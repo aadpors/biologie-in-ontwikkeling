@@ -9,12 +9,14 @@ let nextSetId = 0;
 export function createClient() {
   const role = localStorage.getItem("mockRole") || "student";
   const isTeacher = role === "teacher";
+  const isLearner = role === "learner";
+  const currentUser = isTeacher ? { id: "practice-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } } : isLearner ? { id: "practice-learner", email: "ABCDEF1234@learners.bioscope.invalid", app_metadata: { bioscope_account_type: "learner" } } : null;
   return {
     auth: {
       onAuthStateChange: callback => ({ data: { subscription: { unsubscribe() {} } } }),
-      getSession: async () => ({ data: { session: isTeacher ? { user: { id: "practice-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } } } : null } }),
+      getSession: async () => ({ data: { session: currentUser ? { user: currentUser } : null } }),
       // The learner client uses its own auth storage and must not inherit the teacher identity.
-      getUser: async () => ({ data: { user: null }, error: null }),
+      getUser: async () => ({ data: { user: currentUser }, error: null }),
       signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
     },
     rpc: async (name, args) => {
@@ -40,11 +42,19 @@ export function createClient() {
         return { data: { id: args.p_practice_set_id, access_code: "ABCDEF1234567890ABCD", status: "published" }, error: null };
       }
       if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF1234567890ABCD") return { data: {
-        title: "Oefenen: celbiologie", instructions: "Oefen met de basisbegrippen.", settings: { shuffle: false },
+        id: "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3",
+        title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { shuffle: false },
         items: [
-          { question_id: "mcq-1", question: { number: 1, level: "vwo", year: 2025, period: 1, interactionType: "meerkeuze", options: [{ letter: "A", text: "Mitochondrium" }, { letter: "B", text: "Ribosoom" }], contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { correctAnswerLetter: "B", answerText: "Ribosomen maken eiwitten." } },
-          { question_id: "open-2", question: { number: 2, level: "vwo", year: 2025, period: 1, interactionType: "open", contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { answerText: "Het celmembraan begrenst de cel en regelt transport." } }
+          { question_id: localStorage.getItem("mockMissingQuestion") ? "missing-question-id" : "havo-2023-t1-q23", position: 1 }
         ]
+      }, error: null };
+      if (name === "start_teacher_practice_set") { window.__practiceSetStarted = args; return { data: { started: true }, error: null }; }
+      if (name === "get_my_teacher_practice_set_progress") return { data: [], error: null };
+      if (name === "record_teacher_practice_set_progress") { window.__practiceSetProgress = (window.__practiceSetProgress || []).concat(args); const stored = JSON.parse(localStorage.getItem("mockPracticeSetProgress") || "[]"); stored.push(args); localStorage.setItem("mockPracticeSetProgress", JSON.stringify(stored)); return { data: true, error: null }; }
+      if (name === "record_teacher_practice_set_first_attempt") { window.__practiceSetFirstAttempts = (window.__practiceSetFirstAttempts || []).concat(args); return { data: true, error: null }; }
+      if (name === "get_teacher_practice_set_report") return { data: {
+        set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", question_count: 1 },
+        participants: [{ learner_code: "ABCDEF1234", started_at: "2026-12-23T10:00:00Z", last_active_at: "2026-12-23T10:15:00Z", answered_count: 1, scored_count: 1, ai_used_question_count: 1, ai_response_count: 2, earned_points: 2, possible_points: 2, independent_earned_points: 2, independent_possible_points: 2, first_attempts: [{ question_id: "havo-2023-t1-q23", answer: { choice: "C" }, earned_points: 2, max_points: 2, attempted_at: "2026-12-23T10:10:00Z", ai_used: true, ai_used_before_attempt: false }], ai_uses: [{ question_id: "havo-2023-t1-q23", first_used_at: "2026-12-23T10:12:00Z", successful_response_count: 2, has_first_attempt: true, used_before_first_attempt: false }] }]
       }, error: null };
       return { data: null, error: { message: "Invalid test request: " + name } };
     },
@@ -52,11 +62,13 @@ export function createClient() {
       let practiceSetId = null;
       if (table === "site_usage_events") return { insert: async payload => { window.__siteAnalyticsEvents = (window.__siteAnalyticsEvents || []).concat(payload); return { data: null, error: null }; } };
       const query = {
+        maybeSingle: async () => ({ data: table === "bioscope_learner_profiles" && isLearner ? { user_id: currentUser.id } : null, error: null }),
         select() { return query; }, order() { return query; }, limit() { return query; },
         eq(column, value) { if (column === "practice_set_id") practiceSetId = value; return query; },
         then(resolve, reject) {
           let data = [];
-          if (table === "teacher_practice_sets") {
+          if (table === "bioscope_learner_profiles") { data = isLearner ? [{ user_id: currentUser.id }] : []; }
+          else if (table === "teacher_practice_sets") {
             data = savedSets.map(set => ({ ...set, teacher_practice_set_items: (savedItems.get(set.id) || []).map(item => ({ question_id: item.question_id })) }));
           } else if (table === "teacher_practice_set_items") {
             data = (savedItems.get(practiceSetId) || []).map(item => ({ question_id: item.question_id }));
@@ -82,56 +94,69 @@ async function installMock(page) {
   const browser = await chromium.launch({ headless: true });
   const errors = [];
   try {
-    // Learner opens a shared set directly and checks feedback.
+    // Shared set links now open the canonical learner module in set-filter mode.
     const studentContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await studentContext.addInitScript(() => localStorage.setItem("mockRole", "learner"));
     const student = await studentContext.newPage();
     student.on("pageerror", e => errors.push("student: " + e.message));
     await installMock(student);
     await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
-    await student.locator("#student-view").waitFor({ state: "visible" });
-    assert.equal(await student.locator("#teacher-view, #teacher-email, #send-link").count(), 0, "De gedeelde oefenset mag geen docentomgeving of docentlogin bevatten");
-    await student.getByText("Zelfstandig oefenen").waitFor();
-    assert.match(await student.locator("#student-content").innerText(), /niets ingeleverd of becijferd/i);
-    assert.equal(await student.locator("#participant").count(), 0, "Leerling mag geen naam hoeven in te vullen");
-    assert.equal(await student.locator("#submit-answers").count(), 0, "Er mag geen inleverknop zijn");
-    assert.equal(await student.locator(".student-question").count(), 2, "Beide oefenvragen moeten worden getoond");
-    assert.equal(await student.locator(".context-image").count(), 1, "Een gedeelde context moet één keer worden getoond");
-    assert.equal(await student.locator('input[name="q_mcq-1"][value="A"]').count(), 1, "Meerkeuzeopties uit de echte dataset gebruiken letter-velden");
-    await student.locator('input[name="q_mcq-1"][value="A"]').check();
-    await student.locator(".student-question").nth(0).getByRole("button", { name: "Bekijk feedback" }).click();
-    assert.match(await student.locator(".student-question").nth(0).locator(".feedback").innerText(), /Nog niet goed.*Juiste antwoord: B/s);
-    assert.match(await student.locator(".student-question").nth(0).locator(".feedback").innerText(), /Ribosomen maken eiwitten/);
-    await student.locator(".student-question").nth(1).locator("textarea").fill("Mijn antwoord");
-    await student.locator(".student-question").nth(1).getByRole("button", { name: "Bekijk feedback" }).click();
-    assert.match(await student.locator(".student-question").nth(1).locator(".feedback").innerText(), /celmembraan begrenst de cel/);
-    assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Leerlingroute moet een anonieme Supabase-sessie starten");
+    await student.waitForURL(/examenoefenen\.html\?oefenen=ABCDEF1234567890ABCD/);
+    await student.locator("#practiceSetIntro").waitFor({ state: "visible" });
+    await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"]').waitFor({ state: "visible" });
+    assert.equal(await student.locator("#practiceSetTitle").innerText(), "Oefenen: tekenbeten");
+    assert.equal(await student.locator("#examFilters").isVisible(), false, "Filters moeten tijdens een docentgestuurde oefenset verborgen zijn");
+    const filterControlState = await student.locator("#examFilters select, #examFilters input, #examFilters button").evaluateAll(controls => ({
+      total: controls.length,
+      enabled: controls.filter(control => !control.disabled).length
+    }));
+    assert.ok(filterControlState.total > 0 && filterControlState.enabled === 0,
+      "Alle aanwezige filtervelden en filteracties moeten ook technisch zijn uitgeschakeld in setmodus");
+    assert.equal(await student.locator("#concept").isDisabled(), true,
+      "De dynamisch gevulde conceptfilter moet ook na het laden van de examendatabase vergrendeld blijven");
+    assert.equal(await student.locator("#contextStage [data-question-id]").count(), 1, "Alleen de vraag-ID uit de gedeelde set mag zichtbaar zijn");
+    assert.equal(await student.locator("#contextStage .question-item").count(), 1, "De gedeelde vraag moet met de bestaande normale vraagweergave worden gerenderd");
+    assert.equal(await student.locator(".student-question").count(), 0, "De oude aparte gedeelde-setrenderer mag niet meer worden gebruikt");
+    assert.equal(await student.locator("#leavePracticeSet").innerText(), "Verlaat deze oefenset");
+    assert.equal(await student.evaluate(() => window.__practiceSetStarted?.p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", "Startregistratie moet de correcte oefenset gebruiken");
+    await student.locator('[data-question-id="havo-2023-t1-q23"] [data-choice-radio][value="C"]').check();
+    await student.locator('[data-question-id="havo-2023-t1-q23"] [data-check-answer]').click();
+    await student.waitForFunction(() => window.__practiceSetFirstAttempts?.length === 1);
+    await student.waitForFunction(() => window.__practiceSetProgress?.length >= 1);
+    assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_question_id), "havo-2023-t1-q23");
+    assert.equal(await student.evaluate(() => window.__practiceSetFirstAttempts[0].p_earned_points), 2, "De eerste poging moet de bestaande puntberekening gebruiken");
+    assert.equal(await student.evaluate(() => window.__practiceSetProgress[0].p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3");
+    const progressWritesBeforeLeave = await student.evaluate(() => JSON.parse(localStorage.getItem("mockPracticeSetProgress") || "[]").length);
+    await student.locator("#leavePracticeSet").click();
+    await student.waitForURL(/examenoefenen\.html$/);
+    const progressWritesAfterLeave = await student.evaluate(() => JSON.parse(localStorage.getItem("mockPracticeSetProgress") || "[]").length);
+    assert.ok(progressWritesAfterLeave > progressWritesBeforeLeave, "Verlaten moet de laatste setvoortgang nog synchroniseren voordat de leerling teruggaat");
+    await student.locator("#examFilters").waitFor({ state: "visible" });
     await student.goto("http://127.0.0.1:8000/gedeelde-oefenset.html", { waitUntil: "networkidle" });
-    assert.equal(await student.locator("#code-entry").isVisible(), true, "Zonder code moet de leerling op de code-invoerpagina blijven");
+    assert.equal(await student.locator("#code-entry").isVisible(), true, "Zonder code moet de invoerpagina zichtbaar blijven");
     assert.equal(await student.locator("#teacher-view, #teacher-email, #send-link").count(), 0, "Code-invoer mag geen docentlogin tonen");
     await student.locator("#student-code").fill("ABC");
     await student.locator("#open-student-set").click();
     assert.match(await student.locator("#student-code-status").innerText(), /20 tekens/);
     await student.locator("#student-code").fill("ABCDEF1234567890ABCD");
     await student.locator("#open-student-set").click();
-    await student.getByText("Zelfstandig oefenen").waitFor();
-    assert.match(student.url(), /oefenen=ABCDEF1234567890ABCD/);
-    assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Handmatige code-invoer moet een anonieme leerlingtoegang starten");
+    await student.waitForURL(/examenoefenen\.html\?oefenen=ABCDEF1234567890ABCD/);
+    await student.locator("#practiceSetIntro").waitFor({ state: "visible" });
     await student.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
     await student.locator("#code-entry").waitFor({ state: "visible" });
-    assert.match(student.url(), /gedeelde-oefenset\.html$/, "Het oude adres zonder code moet direct naar de leerlingomgeving verwijzen");
-    assert.equal(await student.locator("#teacher-view, #teacher-email, #send-link").count(), 0, "Een leerling zonder code mag via toetsen.html geen docentomgeving zien");
+    assert.match(student.url(), /gedeelde-oefenset\.html$/, "Oud toetsen-adres zonder code moet naar de leerlingcode-invoer verwijzen");
     await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
-    await student.locator("#student-view").waitFor({ state: "visible" });
-    assert.match(student.url(), /gedeelde-oefenset\.html\?oefenen=ABCDEF1234567890ABCD$/, "Bestaande leerlinglinks moeten naar de aparte leerlingpagina doorsturen");
+    await student.waitForURL(/examenoefenen\.html\?oefenen=ABCDEF1234567890ABCD/);
+    await student.locator("#practiceSetIntro").waitFor({ state: "visible" });
     const desktop = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
-    assert.ok(desktop.width <= desktop.viewport, "Desktop-layout heeft horizontale overflow");
+    assert.ok(desktop.width <= desktop.viewport, "Desktop-layout van de gedeelde oefenset heeft horizontale overflow");
     await student.screenshot({ path: "artifacts/practice-set-student-desktop.png", fullPage: true });
     await student.setViewportSize({ width: 390, height: 844 });
     const mobile = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
-    assert.ok(mobile.width <= mobile.viewport, "Mobiele layout heeft horizontale overflow");
+    assert.ok(mobile.width <= mobile.viewport, "Mobiele layout van de gedeelde oefenset heeft horizontale overflow");
     await student.screenshot({ path: "artifacts/practice-set-student-mobile.png", fullPage: true });
     await student.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
-    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./gedeelde-oefenset.html", "Leerlingomgeving moet rechtstreeks naar de aparte invoer van gedeelde oefencodes verwijzen");
+    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./gedeelde-oefenset.html", "Normale oefenmodule moet de code-invoer voor gedeelde oefensets blijven aanbieden");
 
     // Teacher composes, saves and publishes a set using the current exam dataset.
     const teacherContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
@@ -381,8 +406,11 @@ async function installMock(page) {
     assert.ok(mobileRowLayout.title.x < mobileRowLayout.actions.x, "Mobiele lijst moet de bewerkknop naast de naam houden");
     assert.ok(mobileRowLayout.state.x < mobileRowLayout.count.x, "Mobiele lijst moet status en aantal vragen naast elkaar houden");
     await teacher.setViewportSize({ width: 1440, height: 1000 });
-    const storedFeedback = await teacher.evaluate(() => window.__practiceCreateArgs.p_items[0].feedback);
-    assert.deepEqual(storedFeedback, { correctAnswerLetter: null, answerText: "" }, "Ongecontroleerde meerkeuze-antwoorden mogen niet als feedback worden gedeeld");
+    const storedItems = await teacher.evaluate(() => window.__practiceCreateArgs.p_items);
+    assert.equal(storedItems.length, 1, "De oefenset moet de geselecteerde vraag bevatten");
+    assert.ok(storedItems[0].question_id, "Een oefensetitem moet een stabiel vraag-ID bevatten");
+    assert.equal(Object.hasOwn(storedItems[0], "question"), false, "Een oefenset mag geen vraagkopie opslaan");
+    assert.equal(Object.hasOwn(storedItems[0], "feedback"), false, "Een oefenset mag geen feedbackkopie opslaan");
     await teacher.locator("#my-sets").getByRole("button", { name: "Concept bewerken" }).click();
     await teacher.locator("#new-set-panel").waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "Concept bewerken moet automatisch het tabblad Nieuwe oefenset openen");
@@ -411,10 +439,13 @@ async function installMock(page) {
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
     assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
     assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
-    assert.ok((await teacher.locator("#share-result a").getAttribute("href")).includes("/gedeelde-oefenset.html?oefenen="), "Publiceren moet de leerlinglink naar de aparte leerlingomgeving laten wijzen");
+    assert.ok((await teacher.locator("#share-result a").getAttribute("href")).includes("/examenoefenen.html?oefenen="), "Publiceren moet de leerlinglink direct naar de normale oefenmodule laten wijzen");
     await teacher.locator("#tab-my-sets").click();
     const publishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Oefenset voor leerlingen" }).first();
     assert.equal(await publishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "De gedeelde set moet zichtbaar blijven met zijn deelcode");
+    assert.equal(await publishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).count(), 1, "Elke gepubliceerde set moet een rapportageknop hebben");
+    assert.match(await publishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).getAttribute("href"), /oefenset-rapportage\.html\?id=/, "Rapportageknop moet naar de aparte rapportagepagina verwijzen");
+    assert.equal(await publishedRow.locator(".practice-set-actions button").innerText(), "Oefenset bewerken", "De rapportageknop mag de bestaande bewerkactie niet vervangen");
     await publishedRow.getByRole("button", { name: "Oefenset bewerken" }).click();
     assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset bewerken", "Een gepubliceerde set moet als bestaande set in de bewerkmodus openen");
     assert.equal(await teacher.locator("#save-draft").innerText(), "Wijzigingen opslaan", "Gepubliceerde sets krijgen een expliciete wijzigingsknop");
@@ -426,9 +457,44 @@ async function installMock(page) {
     await teacher.locator("#my-sets-status").getByText("Oefenset bijgewerkt. De bestaande leerlinglink blijft geldig.").waitFor();
     const editedPublishedRow = teacher.locator("#my-sets .practice-set-row").filter({ hasText: "Gedeelde oefenset aangepast" }).first();
     assert.equal(await editedPublishedRow.locator(".practice-set-status").innerText(), "Gedeeld · code ABCDEF1234567890ABCD", "Bijwerken moet status en bestaande deelcode behouden");
-    assert.ok((await editedPublishedRow.locator(".practice-set-actions a").getAttribute("href")).includes("/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD"), "De bestaande leerlinglink moet na bewerken identiek blijven");
+    assert.ok((await editedPublishedRow.locator(".practice-set-actions a").filter({ hasText: "Open leerlinglink" }).getAttribute("href")).includes("/examenoefenen.html?oefenen=ABCDEF1234567890ABCD"), "De bestaande leerlinglink moet na bewerken direct naar dezelfde set in de normale oefenmodule blijven wijzen");
+    assert.equal(await editedPublishedRow.locator(".practice-set-actions a").filter({ hasText: "Rapportage" }).count(), 1, "Rapportageknop moet na bewerken beschikbaar blijven");
     assert.equal((await teacher.evaluate(() => window.__practiceUpdateArgs)).p_title, "Gedeelde oefenset aangepast", "Een gedeelde set moet via de beveiligde update-RPC worden bijgewerkt");
+    const reportPage = await teacherContext.newPage();
+    reportPage.on("pageerror", e => errors.push("report: " + e.message));
+    await installMock(reportPage);
+    await reportPage.goto("http://127.0.0.1:8000/oefenset-rapportage.html?id=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", { waitUntil: "networkidle" });
+    await reportPage.locator("#report-content").waitFor({ state: "visible" });
+    assert.equal(await reportPage.locator("#report-set-title").innerText(), "Oefenen: tekenbeten");
+    assert.equal(await reportPage.locator("#report-participants").innerText(), "1");
+    assert.match(await reportPage.locator("#report-participant-rows").innerText(), /ABCDEF1234/);
+    assert.match(await reportPage.locator("#report-participant-rows").innerText(), /2 \/ 2/, "De rapportage moet zelfstandige punten apart van het totaal tonen");
+    assert.match(await reportPage.locator("#report-content").innerText(), /Punten totaal/);
+    assert.match(await reportPage.locator("#report-content").innerText(), /Zelfstandig/);
+    await reportPage.locator("#report-learner-details details").first().locator("summary").click();
+    assert.match(await reportPage.locator("#report-learner-details").innerText(), /AI na eerste poging/);
+    assert.match(await reportPage.locator("#report-learner-details").innerText(), /AI-gebruik per vraag/);
+    assert.doesNotMatch(await reportPage.locator("#report-content").innerText(), /docent@example\.test|learners\.bioscope\.invalid/, "Rapportage mag geen e-mailadressen tonen");
+    const reportMetrics = await reportPage.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+    assert.ok(reportMetrics.document <= reportMetrics.viewport, "De rapportage mag geen horizontale overflow veroorzaken");
     await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
+
+    // If canonical exam data no longer contains a stored question ID, refuse to
+    // start a partial set or create a misleading participation record.
+    const missingContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await missingContext.addInitScript(() => {
+      localStorage.setItem("mockRole", "learner");
+      localStorage.setItem("mockMissingQuestion", "1");
+    });
+    const missingStudent = await missingContext.newPage();
+    missingStudent.on("pageerror", e => errors.push("missing-question: " + e.message));
+    await installMock(missingStudent);
+    await missingStudent.goto("http://127.0.0.1:8000/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
+    await missingStudent.locator("#practiceSetGate").waitFor({ state: "visible" });
+    assert.match(await missingStudent.locator("#practiceSetGateMessage").innerText(), /niet meer in de actuele examendatabase/);
+    assert.equal(await missingStudent.evaluate(() => window.__practiceSetStarted), undefined,
+      "An incomplete set must not create learner participation.");
+    await missingContext.close();
 
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
     console.log(JSON.stringify({ result: "PASS", checks: ["student feedback", "anonymous access", "manual code entry", "learner navigation", "teacher filters", "draft save", "publish and share"], desktop, mobile, pageErrors: errors }, null, 2));

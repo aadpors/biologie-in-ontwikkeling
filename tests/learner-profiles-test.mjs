@@ -94,10 +94,10 @@ assert.match(html,/window\.addEventListener\("online",/,"An active learner's pen
 assert.match(html,/restoreLearnerProgress\(true\)/,"Reconnect handling must request a retry even when another restore is already running");
 assert.match(html,/if\(error\)\{for\(const \[id,row\] of Object\.entries\(pending\)\)/,"A failed cloud read must restore the account's locally queued answers instead of leaving the exercise state empty");
 assert.match(html,/Je lokaal bewaarde antwoorden zijn hersteld en worden opnieuw gesynchroniseerd zodra de verbinding terugkomt/,"Offline restore must explain that local answers are available and will retry on reconnect");
-assert.match(html,/const activationBefore=learnerActivationToken;if\(!await activateLearnerSession\(preserveGuest\)\)\{if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\);throw new Error\("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd\."\);\}/,"Invalid account role must clean up only its own local session and avoid signing out a newer concurrent activation");
+assert.match(html,/const mergeGuest=preserveGuest;const activationBefore=learnerActivationToken;if\(!await activateLearnerSession\(mergeGuest\)\)\{if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\);throw new Error\("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd\."\);\}/,"Invalid account role must clean up only its own local session and avoid signing out a newer concurrent activation");
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
 const guestMergeSource=html.slice(html.indexOf("async function mergeGuestPracticeIntoLearner"),html.indexOf("async function signInLearner"));
-assert.match(guestMergeSource,/queueLearnerFirstAttempt\(question\)/,"Scored guest questions must be recorded as first attempts when the guest profile is merged into a learner account");
+assert.match(guestMergeSource,/queueLearnerFirstAttempt\(question(?:,true)?\)/,"Scored guest questions must be recorded as first attempts when the guest profile is merged into a learner account");
 assert.match(guestMergeSource,/removeItem\("bioscopeLearnerGuestBackupV1"\)/,"After the guest data is safely queued to the learner account, its shared guest backup must be consumed so a second learner cannot inherit it");
 
 assert.match(html,/await signInLearner\(code,pin\);/);
@@ -368,11 +368,11 @@ assert.match(aiAssistanceMigration,/create or replace function public\.record_bi
 assert.match(aiAssistanceMigration,/filter \(where attempts\.independent\)/i,"Only independently answered questions may contribute points to the performance index");
 assert.doesNotMatch(aiAssistanceMigration,/pg_catalog\.coalesce/i,"COALESCE must not be schema-qualified in PostgreSQL");
 
-assert.match(aiAssistanceMigration,/if auth\.role\(\) is distinct from 'service_role'/i,
+assert.match(aiAssistanceMigration,/if \(auth\.jwt\(\)->>'role'\) is distinct from 'service_role'/i,
   "Only the trusted server-side Worker may write an AI-assistance marker");
 assert.match(aiAssistanceMigration,/revoke all on function public\.record_bioscope_ai_assistance\(uuid, text\) from public, anon, authenticated, service_role/i,
   "Learner and anonymous clients must not call the AI-assistance marker RPC");
-assert.match(aiAssistanceMigration,/if auth\.role\(\) is distinct from 'service_role'/i,
+assert.match(aiAssistanceMigration,/if \(auth\.jwt\(\)->>'role'\) is distinct from 'service_role'/i,
   "Only the trusted server-side Worker may write an AI-assistance marker");
 assert.match(aiAssistanceMigration,/revoke all on function public\.record_bioscope_ai_assistance\(uuid, text\) from public, anon, authenticated, service_role/i,
   "Learner and anonymous clients must not call the AI-assistance marker RPC");

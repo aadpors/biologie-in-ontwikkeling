@@ -2,18 +2,51 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const page=fs.readFileSync('toetsen.html','utf8');
 const studentPage=fs.readFileSync('gedeelde-oefenset.html','utf8');
+const examPage=fs.readFileSync('examenoefenen.html','utf8');
+const reportPage=fs.readFileSync('oefenset-rapportage.html','utf8');
+const reporting=fs.readFileSync('supabase/migrations/20261223120000_teacher_practice_set_progress_reporting.sql','utf8');
 const sql=fs.readFileSync('supabase/migrations/20261215183155_teacher_practice_sets.sql','utf8');
 const updates=fs.readFileSync('supabase/migrations/20261222190000_allow_published_practice_set_updates.sql','utf8');
 for(const rpc of ['create_teacher_practice_set','update_teacher_practice_set','publish_teacher_practice_set']) assert.ok(page.includes(rpc),'Docentfrontend mist RPC '+rpc);
-assert.ok(studentPage.includes('get_public_teacher_practice_set'),'Leerlingfrontend mist de deelcode-RPC');
+assert.ok(studentPage.includes('examenoefenen.html?oefenen=')&&studentPage.includes('location.replace'),'Gedeelde oefenlinks moeten naar de normale oefenmodule doorsturen');
+assert.ok(examPage.includes('get_public_teacher_practice_set')&&examPage.includes('question_id'),'Normale leerlingomgeving moet de gedeelde set als lijst met vraag-ID\'s ophalen');
+assert.ok(examPage.includes('record_teacher_practice_set_progress')&&examPage.includes('record_teacher_practice_set_first_attempt'),'Normale leerlingomgeving mist setgebonden voortgangs- of eerste-pogingenregistratie');
+const answerSaveStart=examPage.indexOf('function saveAnswer(id,value){');
+const answerSave=answerSaveStart>=0?examPage.slice(answerSaveStart,examPage.indexOf('\n',answerSaveStart)):'';
+assert.ok(answerSave.includes('queueLearnerProgressSync(id)')&&answerSave.includes('queueLearnerFirstAttempt(question)')&&!answerSave.includes('queuePracticeSetProgress')&&!answerSave.includes('queuePracticeSetFirstAttempt'),'Gewijzigde antwoorden moeten via de bestaande leerlingroutering worden opgeslagen, zonder dubbele setregistratie');
+const progressDispatcher=examPage.slice(examPage.indexOf('function queueLearnerProgressSync'),examPage.indexOf('function readLearnerPending'));
+assert.ok(progressDispatcher.includes('if(activePracticeSet){queuePracticeSetProgress(questionId);return;}'),'De centrale voortgangsrouter moet setvoortgang registreren in setmodus');
+const firstAttemptDispatcher=examPage.slice(examPage.indexOf('function queueLearnerFirstAttempt'),examPage.indexOf('async function syncPendingLearnerFirstAttempts'));
+assert.ok(firstAttemptDispatcher.includes('if(activePracticeSet&&!forceGlobal)return queuePracticeSetFirstAttempt(q);'),'De centrale eerste-pogingsrouter moet setpogingen registreren in setmodus');
+const controlBinding=examPage.slice(examPage.indexOf('function bindQuestionControls'),examPage.indexOf('function bindAiCoach'));
+assert.ok(controlBinding.includes('queueLearnerProgressSync(q.id)')&&controlBinding.includes('queueLearnerFirstAttempt(q)'),'Antwoordmodel- en scoreacties moeten via dezelfde leerlingroutering lopen');
+
+assert.ok(examPage.includes('practiceSetPreparing')&&examPage.includes('Verlaat deze oefenset'),'Setmodus moet toegang en een expliciete uitgang afhandelen');
+assert.ok(examPage.includes('async function leavePracticeSet()')&&examPage.includes('await syncPendingPracticeSetFirstAttempts()')&&examPage.includes('Niet alle eerste pogingen konden online worden opgeslagen'),'Verlaten moet openstaande voortgang en eerste pogingen veilig wegschrijven vóór navigatie');
+assert.ok(examPage.includes('document.querySelectorAll("#examFilters select,#examFilters input,#examFilters button").forEach(control=>{control.disabled=true;})'),'Alle filters en resetacties moeten tijdens een docentgestuurde oefenset uitgeschakeld zijn');
+
+assert.ok(reportPage.includes('get_teacher_practice_set_report')&&reportPage.includes('AI vóór eerste poging'),'Docentrapportage mist veilige rapportage van eerste pogingen en AI-indicator');
+assert.ok(reporting.includes("'independent_earned_points'")&&reporting.includes("'independent_possible_points'")&&reporting.includes('not a.ai_used_before_attempt'),'Rapportage moet punten met AI vooraf afzonderen van zelfstandige eerste-pogingspunten');
+assert.ok(reportPage.includes('independent_earned_points')&&reportPage.includes('Punten totaal')&&reportPage.includes('Zelfstandig')&&reportPage.includes('niet meegeteld als zelfstandig'),'Docentrapportage moet totaalscore en zelfstandige score afzonderlijk tonen en AI vóór de eerste poging duidelijk markeren');
+assert.ok(reporting.includes('create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text)') &&
+ reporting.includes('create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text,p_practice_set_id uuid)') &&
+ reporting.includes('grant execute on function public.record_bioscope_ai_assistance(uuid,text) to service_role;'),
+ 'AI-registratie moet zowel de bestaande twee-argumenten Worker-RPC als de nieuwe setgebonden variant ondersteunen');
+assert.ok(page.includes('oefenset-rapportage.html?id=')&&page.includes('Rapportage'),'Mijn oefensets moet gepubliceerde sets naar hun rapportage kunnen openen');
+assert.ok(page.includes('return dataset.questions.filter(q=>chosen.has(q.id)).map(q=>({question_id:q.id}))'),'Oefensets moeten alleen vraag-ID\'s opslaan, geen snapshots of feedbackkopieën');
+assert.ok(
+ reporting.includes('alter column question_snapshot drop not null') &&
+ reporting.includes("jsonb_build_object('question_id',i.question_id,'position',i.position)") &&
+ reporting.includes("case when i.question_snapshot is not null then jsonb_build_object('question',i.question_snapshot,'feedback',i.feedback) else '{}'::jsonb end"),
+ 'Nieuwe oefensets moeten alleen vraag-ID\'s teruggeven; oude snapshots blijven uitsluitend voor bestaande sets compatibel'
+);
 for(const table of ['teacher_practice_sets','teacher_practice_set_items']) {
  assert.ok(sql.includes('create table if not exists public.'+table),'Migratie mist tabel '+table);
  assert.ok(sql.includes('alter table public.'+table+' enable row level security'),'RLS ontbreekt voor '+table);
 }
 assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback|beoordeling opslaan/i.test(studentPage),'Gedeelde oefenmodule bevat nog summatieve inlever- of beoordelingslogica');
-assert.ok(studentPage.includes('Er wordt niets ingeleverd of becijferd'),'Leerling moet weten dat het om oefenen gaat, zonder inlevering of cijfer');
-assert.ok(studentPage.includes('Bekijk feedback')&&studentPage.includes('answerText'),'Leerling moet feedback en antwoordmodel kunnen bekijken');
-assert.ok(studentPage.includes('correctAnswerLetter'),'Meerkeuze-feedback moet het juiste antwoord kunnen tonen');
+assert.ok(studentPage.includes('kan je docent je voortgang')&&studentPage.includes('Er wordt geen cijfer gegeven'),'Leerling moet vooraf geïnformeerd worden over zichtbare voortgang en dat de set geen cijfer oplevert');
+assert.ok(examPage.includes('function renderQuestion(q,index)')&&examPage.includes('answerModelMarkup(q)'),'De gedeelde set moet de bestaande vraagweergave en antwoordmodellen gebruiken');
 assert.ok(page.includes('filter-end') && page.includes('matches("end",c.end)'),'Docent moet ook op eindterm kunnen filteren');
 assert.ok(page.includes('const filterOptions=new Map(),filterSelections=new Map()') && page.includes('filterOptions.set(def.id,values)') && page.includes('chosen.has(String(value??""))'),'Alle filters moeten hun meerkeuzeselecties uit de examendataset verwerken');
 assert.ok(['level','year','type','theme','concept','end'].every(id=>page.includes('id="filter-'+id+'"')) && page.includes('class="multi-filter-all"') && page.includes('label.className="multi-filter-option"') && page.includes('input.type="checkbox"'),'Alle zes filtervelden moeten selectievakjes en een bovenste alles-schakelaar gebruiken');
@@ -28,12 +61,12 @@ assert.ok(page.includes('className="reader-images"') && page.includes('gap:12px'
 assert.ok(page.includes('questionNumbers||[]') && page.includes('emittedFragments') && page.includes('leadingFragments'),'Het contextleesvenster moet de contextfragmenten per vraag verweven zoals in de oefenmodule');
 assert.ok(!page.includes('reader-fragment') && !page.includes('reader-label'),'Het contextleesvenster mag geen overbodige tekstblokken rond fragmenten tonen');
 assert.ok(page.includes('"Deselecteer context"') && page.includes('items.every(q=>selected.has(q.id))') && page.includes('selected.delete(q.id)'),'Een volledig geselecteerde context moet met dezelfde knop in één keer kunnen worden gedeselecteerd');
-assert.ok(page.includes('q.optionsReviewed===false?null:'),'Niet-gecontroleerde meerkeuze-antwoorden mogen niet als correctiemodel worden getoond');
+assert.ok(page.includes('return dataset.questions.filter(q=>chosen.has(q.id)).map(q=>({question_id:q.id}))'),'Oefensets moeten alleen vraag-ID\'s opslaan en mogen geen antwoordmodel of feedback kopiëren');
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
-assert.ok(studentPage.includes('signInAnonymously()') && studentPage.includes('storageKey:"bioscope-learner-auth"'),'Leerling moet een aparte anonieme sessie starten voor de deelcode-RPC');
+assert.ok(examPage.includes('signInAnonymously()') && examPage.includes('storageKey:"bioscope-learner-auth"'),'Leerling moet de bestaande leerlingauthenticatie gebruiken voor de deelcode-RPC');
 assert.ok(studentPage.includes('id="student-code"') && studentPage.includes('id="open-student-set"'),'Leerling moet in de leerlingomgeving een oefencode kunnen invoeren');
 assert.ok(!page.includes('id="student-code"')&&!page.includes('id="student-view"'),'De docentomgeving mag geen leerlingcode-invoer of leerling-oefenomgeving tonen');
-assert.ok(page.includes('location.replace("./gedeelde-oefenset.html?oefenen="'),'Oude gedeelde links moeten naar de leerlingomgeving doorsturen');
+assert.ok(page.includes('location.replace("./examenoefenen.html?oefenen="'),'Oude gedeelde links moeten naar de normale leerlingmodule doorsturen');
 assert.ok(page.includes('teacherMode=new URLSearchParams(location.search).get("docent")==="1"') && page.includes('if(!teacherMode&&!isTeacher){location.replace("./gedeelde-oefenset.html");return;}'),'Een onbevoegde of niet-ingelogde bezoeker op het oude toetsen.html-adres moet naar de leerlingomgeving worden geleid');
 assert.ok(fs.readFileSync('bibliotheek.html','utf8').includes('href="./toetsen.html?docent=1"'),'De interne docentnavigatie moet expliciet de docentomgeving openen');
 assert.ok(fs.readFileSync('examenoefenen.html','utf8').includes('href="./gedeelde-oefenset.html"'),'De leerlingingang moet rechtstreeks naar de aparte gedeelde-oefensetpagina verwijzen');
@@ -53,9 +86,9 @@ assert.ok(page.includes('app_metadata?.role')&&sql.includes("in ('admin','teache
 const start=page.indexOf('<script type="module">')+'<script type="module">'.length,end=page.indexOf('</script>',start);
 assert.ok(end>start,'Module-script ontbreekt');
 new Function(page.slice(start,end).replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";',''));
-const studentStart=studentPage.indexOf('<script type="module">')+'<script type="module">'.length,studentEnd=studentPage.indexOf('</script>',studentStart);
-assert.ok(studentEnd>studentStart,'Leerlingmodule-script ontbreekt');
-new Function(studentPage.slice(studentStart,studentEnd).replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";',''));
+const studentStart=studentPage.indexOf('<script>')+'<script>'.length,studentEnd=studentPage.indexOf('</script>',studentStart);
+assert.ok(studentStart>= '<script>'.length && studentEnd>studentStart,'Doorstuur-script van gedeelde oefensets ontbreekt');
+new Function(studentPage.slice(studentStart,studentEnd));
 console.log('BioScope oefensets: docent-/leerlingroutes, syntaxis, rollen, RLS, deelcode, bewerken van gedeelde sets en feedback gecontroleerd; geen inlever- of cijferlogica.');
 
 assert.ok(page.includes('document.querySelectorAll(".multi-filter-dropdown[open]")') && page.includes('if(!details.contains(event.target))details.open=false'),'Dropdownfilters moeten sluiten bij klikken buiten de dropdown');

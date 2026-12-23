@@ -87,6 +87,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
   let limiterCalls = 0;
   let modelInput = null;
   let markedQuestionId = null;
+  let markedPracticeSetId = null;
   const ai = {
     async run(model, input) {
       modelCalls++;
@@ -143,6 +144,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
       const markerBody = JSON.parse(init.body);
       assert.equal(markerBody.p_user_id, userId);
       markedQuestionId = markerBody.p_question_id;
+      markedPracticeSetId = markerBody.p_practice_set_id;
       return Response.json(true);
     }
     if (url.pathname === "/aadpors/biologie-in-ontwikkeling/main/ai-exam-bundles/manifest.json") {
@@ -160,7 +162,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     env,
     mockedFetch,
     get calls() {
-      return { modelCalls, markerCalls, supabaseReadCalls, limiterCalls, modelInput, markedQuestionId };
+      return { modelCalls, markerCalls, supabaseReadCalls, limiterCalls, modelInput, markedQuestionId, markedPracticeSetId };
     }
   };
 }
@@ -329,6 +331,7 @@ test("a successful question-specific AI response uses approved source images and
   assert.equal(fixture.calls.markerCalls, 1);
   assert.equal(fixture.calls.limiterCalls, 1);
   assert.equal(fixture.calls.markedQuestionId, questionId);
+  assert.equal(fixture.calls.markedPracticeSetId, null, "Normal AI help must not be attributed to a practice set.");
   assert.equal(fixture.calls.modelInput.model, "@cf/google/gemma-4-26b-a4b-it");
   const userMessage = fixture.calls.modelInput.input.messages.at(-1);
   assert.equal(userMessage.role, "user");
@@ -341,6 +344,34 @@ test("a successful question-specific AI response uses approved source images and
     "Gemma 4 uses the documented max_completion_tokens parameter");
   assert.equal(Object.hasOwn(fixture.calls.modelInput.input, "max_tokens"), false);
   assert.equal(fixture.calls.modelInput.input.store, false);
+});
+
+test("successful AI assistance is attributed to the active teacher practice set", async () => {
+  const fixture = createFixture();
+  const practiceSetId = "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3";
+  await withMockedFetch(fixture.mockedFetch, async () => {
+    const response = await worker.fetch(makeRequest({
+      questionId, helpType: "hint", sessionId, message: "Hoe begin ik aan deze vraag?", practiceSetId
+    }), fixture.env);
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.status, "ok");
+    assert.equal(result.assistanceRecorded, true);
+  });
+  assert.equal(fixture.calls.markerCalls, 1);
+  assert.equal(fixture.calls.markedPracticeSetId, practiceSetId);
+});
+
+test("an invalid practice-set identifier is rejected before authentication or inference", async () => {
+  const fixture = createFixture();
+  const response = await worker.fetch(makeRequest({
+    questionId, helpType: "hint", sessionId, practiceSetId: "not-a-uuid"
+  }), fixture.env);
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error, "unsupported_exam_request");
+  assert.equal(fixture.calls.supabaseReadCalls, 0);
+  assert.equal(fixture.calls.modelCalls, 0);
+  assert.equal(fixture.calls.markerCalls, 0);
 });
 
 test("formulation requires an existing own answer before any model or rate-limit call", async () => {

@@ -33,10 +33,21 @@ const assert = require("node:assert/strict");
     const candidateButtons = page.locator("#candidateList .candidate");
     for (let index = 0; index < 8; index++) {
       await candidateButtons.nth(index).click();
-      await page.waitForFunction(() => {
-        const results = [...document.querySelectorAll("#main .image-check")];
-        return results.length > 0 && results.every(node => node.classList.contains("ok"));
-      }, null, { timeout: 60000 });
+      try {
+        await page.waitForFunction(() => {
+          const results = [...document.querySelectorAll("#main .image-check")];
+          return results.length > 0 && results.every(node => node.classList.contains("ok"));
+        }, null, { timeout: 60000 });
+      } catch (error) {
+        const diagnostic = await page.locator("#main .image-check").evaluateAll(nodes => nodes.map(node => ({
+          status: node.textContent,
+          className: node.className,
+          imageAlt: node.closest("figure")?.querySelector("img")?.alt || "",
+          imageUrl: node.closest("figure")?.querySelector("img")?.src || ""
+        })));
+        const candidate = candidates[index] || ("kandidaat " + (index + 1));
+        throw new Error("Bronafbeeldingen niet volledig geverifieerd bij " + candidate + ": " + JSON.stringify(diagnostic) + " · " + error.message);
+      }
       assert.ok(await page.locator("#main figure").count() >= 3,
         "Iedere kandidaat moet context-, vraag- en officieel CV-beeld tonen.");
     }

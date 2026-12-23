@@ -1,6 +1,3 @@
--- The frontend uses Supabase anonymous sign-in. Such sessions have the
--- Postgres role "authenticated", not "anon". Restrict the temporary hidden
--- admin access to JWTs explicitly marked as anonymous.
 create policy "Temporary anonymous-session access to exam jobs"
 on public.exam_ingest_jobs
 for all to authenticated

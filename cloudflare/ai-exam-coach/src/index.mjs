@@ -448,7 +448,7 @@ async function verifyLearner(request, env, token) {
   return { id: user.id, accessToken: token };
 }
 
-async function recordSuccessfulAssistance(env, learner, questionId) {
+async function recordSuccessfulAssistance(env, learner, questionId, practiceSetId = null) {
   const supabaseUrl = String(env.SUPABASE_URL).replace(/\/$/, "");
   if (!env.SUPABASE_SERVICE_ROLE_KEY) throw new Error("ai_marker_secret_not_configured");
   const response = await fetch(supabaseUrl + "/rest/v1/rpc/record_bioscope_ai_assistance", {
@@ -458,7 +458,7 @@ async function recordSuccessfulAssistance(env, learner, questionId) {
       Authorization: "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ p_user_id: learner.id, p_question_id: questionId })
+    body: JSON.stringify({ p_user_id: learner.id, p_question_id: questionId, p_practice_set_id: practiceSetId })
   });
   if (!response.ok) throw new Error("ai_assistance_marker_failed");
   const result = await response.json();
@@ -510,6 +510,7 @@ async function handleAssist(request, env, cors) {
   }
 
   const questionId = typeof body.questionId === "string" ? body.questionId.trim() : "";
+  const practiceSetId = body.practiceSetId === undefined || body.practiceSetId === null ? null : String(body.practiceSetId).trim();
   const helpType = typeof body.helpType === "string" ? body.helpType : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const submittedAnswer = safeStudentAnswer(body.answer);
@@ -522,7 +523,7 @@ async function handleAssist(request, env, cors) {
         : "";
   const answer = ["review", "formulate"].includes(helpType) ? submittedAnswer : "";
   const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
-  if (!QUESTION_ID_PATTERN.test(questionId) || !HELP_TYPES.has(helpType)) {
+  if (!QUESTION_ID_PATTERN.test(questionId) || !HELP_TYPES.has(helpType) || (practiceSetId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(practiceSetId))) {
     return jsonResponse({ error: "unsupported_exam_request" }, 400, cors);
   }
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) {
@@ -678,7 +679,7 @@ async function handleAssist(request, env, cors) {
   let beforeFirstAttempt = false;
   if (!evaluationMode) {
     try {
-      beforeFirstAttempt = await recordSuccessfulAssistance(env, learner, questionId);
+      beforeFirstAttempt = await recordSuccessfulAssistance(env, learner, questionId, practiceSetId);
     } catch {
       return jsonResponse({
         error: "assistance_recording_failed",

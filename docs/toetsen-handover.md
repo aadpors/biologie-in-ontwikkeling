@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 22 december 2026 — contextselectie in de oefensetbouwer schakelbaar gemaakt
+Laatst bijgewerkt: 23 december 2026 — actuele main geïntegreerd; AI-bronreview en oefensetvalidatie opnieuw getest
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -261,3 +261,323 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De editor toont een aparte opslagstatus, waaronder wanneer een concept automatisch is opgeslagen of wanneer alleen de lokale herstelkopie is bijgewerkt.
 - Browserregressietests controleren herstel na herladen, automatisch aanmaken van een serverconcept, automatisch bijwerken van een bestaand concept en het uitstellen van wijzigingen aan gepubliceerde sets tot de expliciete opslagactie.
 - Er is geen databaseschemawijziging nodig; de bestaande beveiligde RPC's voor aanmaken en bijwerken worden hergebruikt.
+
+## Gedeelde oefensets in de normale leerlingmodule en docentrapportage — 23 december 2026
+
+### Leerlingomgeving
+- Een gedeelde oefenset is inhoudelijk alleen een geordende lijst met canonieke vraag-ID's plus titel, instructie en instellingen. Nieuwe sets slaan geen vraagkopieën of feedbackkopieën meer op.
+- De leerling opent de bestaande examenoefenen.html. Die haalt de gepubliceerde set via de deelcode-RPC op en gebruikt de actuele examendatabase om de vragen en contexten weer te geven.
+- De aparte gedeelde-oefenset.html is teruggebracht tot een compatibele code-invoer en doorstuurpagina. De oude deeplinks via toetsen.html?oefenen=... worden eveneens naar de normale oefenmodule doorgestuurd.
+- In setmodus zijn de gewone filters verborgen en kan de leerling de vraagselectie niet aanpassen. De knop **Verlaat deze oefenset** brengt de leerling terug naar de normale oefenmodule.
+- De normale vraagrenderer, contextgroepering, antwoordinteracties, antwoordmodellen en AI-coachcomponent blijven de bestaande implementaties. Alleen de toegestane vraag-ID's worden in setmodus gefilterd.
+- Een setgebonden deelnemer moet zijn aangemeld met een permanent BioScope-leerlingprofiel. Een anonieme sessie kan de deelcode ophalen, maar kan niet als deelnemer starten. Zo blijft de rapportage aan een pseudonieme leerlingcode gekoppeld; er worden geen namen of e-mailadressen getoond.
+
+### Voortgang, eerste pogingen en AI-gebruik
+- De voortgang is afzonderlijk opgeslagen per oefenset, leerling en vraag. Deze records worden niet vermengd met de reguliere voortgangstabel.
+- Antwoorden, zelfscore en het openen van het antwoordmodel worden per set bijgehouden.
+- De eerste **beoordeelde** poging per set/vraag wordt server-side onveranderlijk vastgelegd. Latere antwoorden of scores overschrijven die poging niet.
+- Het AI-gebruik wordt per set/vraag als metadata geregistreerd: eerste/laatste succesvolle hulp en aantal succesvolle reacties. Prompt- en chatinhoud worden niet in de rapportage opgeslagen.
+- De eerste poging bewaart of AI-hulp voor die poging al was gebruikt. AI-gebruik na de eerste poging wijzigt die indicator niet.
+- De AI-coachconfiguratie blijft ongewijzigd en staat nog steeds op enabled: false. De setgebonden AI-marker is voorbereid voor het moment waarop AI-hulp later inhoudelijk en technisch wordt vrijgegeven. De migratie behoudt ook de bestaande twee-argumenten RPC voor de al uitgerolde Worker; de nieuwe Worker kan daarnaast de drie-argumentenvariant gebruiken om hulp aan een set toe te schrijven. Zo blijft de uitrol compatibel zolang de Worker nog niet is bijgewerkt.
+
+### Docentrapportage
+- In **Mijn oefensets** heeft iedere gepubliceerde set naast de bewerkactie een knop **Rapportage**.
+- De aparte pagina oefenset-rapportage.html?id=... toont deelnemers, voortgang, eerste beoordeelde pogingen, punten en geregistreerd AI-gebruik. Per leerling zijn de oorspronkelijke eerste antwoorden en de score zichtbaar.
+- De rapportage gebruikt alleen de pseudonieme leerlingcode. De databasefunctie controleert zowel de server-beheerde docentrol als het eigenaarschap van de gepubliceerde set. De gegevens staan in het niet via PostgREST blootgestelde schema bioscope_private; er zijn geen directe tabelrechten aan leerlingen gegeven.
+- De docent kan alleen de rapportage van een eigen oefenset ophalen.
+- De rapportage toont zowel de totale punten uit eerste beoordeelde pogingen als een afzonderlijke zelfstandige puntentelling. Vragen waarbij AI-hulp vóór de eerste beoordeelde poging is gebruikt, blijven zichtbaar met antwoord en score, maar tellen niet mee in het zelfstandige puntentotaal. AI-hulp na de eerste poging verandert de zelfstandige score niet.
+- Zodra een leerling een gepubliceerde set heeft gestart, blijven de geordende vraag-ID's vaststaan. De docent kan titel, instructie en instellingen nog aanpassen, maar kan de vraagselectie of volgorde niet meer wijzigen. Zo blijven opgeslagen antwoorden en eerste pogingen aan dezelfde setvragen gekoppeld.
+
+### Databasewijziging en compatibiliteit
+- Aanvullende migratie: supabase/migrations/20261223120000_teacher_practice_set_progress_reporting.sql.
+- De bestaande kolom question_snapshot wordt nullable gemaakt, zodat oude records behouden blijven. Nieuwe setitems schrijven uitsluitend question_id en position.
+- Voor een veilige deployment-overgang behoudt de RPC een tijdelijke compatibiliteitsroute: oudere, nog geopende clients kunnen snapshots blijven lezen en oude clients die nog een snapshot meesturen kunnen die blijven opslaan. Voor nieuwe sets van de actuele editor blijft question_snapshot null; de normale leerlingmodule gebruikt uitsluitend de vraag-ID-lijst.
+- Oude gepubliceerde deelcodes blijven geldig. De update-RPC voor bestaande sets behoudt status en deelcode.
+- De migratie verwacht de bestaande leerlingprofielen en de AI-registratietabel. De productievolgorde is daarom: AI-assistancemigratie 20261221110000, update-RPC 20261222190000, daarna de nieuwe rapportagemigratie 20261223120000.
+
+### Validatie en vrijgave
+- Toegevoegd/uitgebreid: tests/practice-sets-postgres-test.sql, tests/practice-sets-supabase-smoke.mjs, tests/practice-sets-browser-test.cjs en de AI-Worker-integratietests.
+- De browserproef controleert de doorstuurroute, de normale vraagrenderer, de filtervergrendeling, voortgangs- en eerste-pogingenregistratie, de knop **Verlaat deze oefenset**, de rapportageknop en de pseudonieme rapportageweergave.
+- De databaseproeven controleren ID-only opslag, permanente leerlingtoegang, eigenaarschap, immutable eerste pogingen en AI-gebruik vóór/na de eerste poging.
+- Featurebranch: feature/practice-set-progress-reporting.
+- **Productie is nog niet gewijzigd.** De databasewijzigingen en frontend worden pas na geslaagde PR-validatie en de afzonderlijke productie-migratiecontrole vrijgegeven.
+
+
+## Timeoutbestendige voortzetting en actuele validatie — 23 december 2026, 14:31 CET
+
+### Werkafspraak bij lange sessies
+- Bij grote oefenomgevingswijzigingen niet wachten tot een volledige bouw-/test-/documentatieronde klaar is voordat de handover wordt opgeslagen.
+- Werk in kleine, zelfstandig controleerbare stappen: (1) handover/branch/PR-status vaststellen, (2) één gerichte wijziging, (3) gerichte tests, (4) handover direct bijwerken en committen, (5) pas daarna volgende wijziging.
+- Als een sessie of toolcall timeout, is de laatste gecommitte handover het herstelpunt. Geen ongedocumenteerde wijzigingen of claims over afgeronde tests.
+- Houd main, productie-Supabase en GitHub Pages buiten deze iteratieve ontwikkelstappen; wijzig ze alleen na expliciete releasebeslissing en gecontroleerde checks.
+
+### Oefenomgeving: actuele ontwikkelstand
+- Featurebranch: feature/practice-set-progress-reporting.
+- PR [#154](https://github.com/aadpors/biologie-in-ontwikkeling/pull/154), base main, open en niet gemerged.
+- Laatst gecontroleerde branch-head: a7a221909e6d2cdd7901a313fe27a782d68a7b32.
+- De branch bevat de gedeelde-oefensetroute in de normale oefenmodule, filtervergrendeling en Verlaat deze oefenset, setgebonden voortgang/eerste beoordeelde pogingen/AI-marker en de rapportageknop/-pagina. De docent-editor heeft autosave/herstel en gepubliceerde sets blijven expliciet opslaan; de leerlingset-ID's zijn verankerd zodra deelnemers starten.
+- Geen merge of nieuwe productie-Supabase-migratie uitgevoerd vanuit deze branch. De PR-beschrijving vermeldt dat de frontend/databasewijzigingen nog niet live zijn.
+
+### Laatste CI-resultaat voor branch-head a7a2219
+- Supabase Auth/PostgREST practice-set-integratie: geslaagd, run 51341781136.
+- PostgreSQL practice-set-integratie: geslaagd, run 51341781150.
+- Websitevalidatie: run 51341781226, overall failure.
+- In die websitevalidatie zijn homepagebrowser, algemene validate, oefensetbrowser, adminbrowser, leerlingaccountbrowser, lokale Supabase-leerlingtests en browser-practical geslaagd.
+- De enige falende job is ai-source-review-browser, stap Verify all source bundles, local human review and export in Chromium. Dit is een AI-bronreview-workbench-regressie, geen mislukte oefensetbrowser-/rapportagetest. Wel blokkeert deze job de groene integrale PR-CI; eerst de concrete assertion/log vaststellen en gericht oplossen.
+- Laatste PR-checkstatus moet opnieuw worden opgehaald voordat merge-/releaseklaar wordt gemeld.
+
+### Eerstvolgende kleine stap
+1. Haal de failure-output/log van run 51341781226 voor job ai-source-review-browser op en identificeer de exacte falende assertion.
+2. Reproduceer en herstel uitsluitend die regressie (of documenteer indien aantoonbaar een testfixture/fingerprint-stale issue); geen brede refactor.
+3. Voeg/commit de gerichte fix en update deze handover met commit + rerun-resultaat.
+4. Daarna oefenset-PR #154 opnieuw integraal valideren; merge en productie blijven afzonderlijke expliciete stappen.
+
+
+### Exacte diagnose CI-failure — 23 december 2026, 14:36 CET
+- Joblog van job 158614721025 (run 51341781226) is opgehaald; geen algemene timeout in de oefensetbrowser.
+- De AI-source-review-browser blijft hangen in zijn image-integriteitscheck bij kandidaat vwo-2021-t2, vraag 30. De vier eerste afbeeldingen zijn SHA-256 akkoord; de vijfde, officiële aanvulling op het correctievoorschrift, is niet akkoord.
+- Betrokken bestand: exam-snippets/cv-vw21t2-mcq-30-amendment.jpg. De bundle verwacht SHA-256 dfb006e23f634d4abc20816cb8c733fe949680b902dec9fb05d776f6548a2eb6 en laadt de main-URL met die hash als queryversie. Playwright wacht vervolgens 60 seconden op alle afbeeldingen groen en faalt.
+- Dit is een concrete hash-/bronassetinconsistentie (of een stale reviewbundle versus huidige main-asset), niet een oefenset-functionaliteitsfout. Nog niet gewijzigd: eerst de werkelijke huidige asset-hash en manifest-/bundlereferenties vergelijken. Niet blind de test verslappen of goedkeuring/fingerprint overschrijven.
+
+## Integratie actuele main en herstel AI-bronreviewbeelden — 23 december 2026
+
+- De oefensetfeaturebranch was gebaseerd op commit 2ff540e. De actuele main bevat vier daaropvolgende commits: 276ea93 (AI-bronreview/redactionele broncorrecties), 52af20b (herpublicatie examenbundels en uitsneden), d3985e7 (AI-handover) en 97f7a9c (vernieuwing van fingerprints van pending reviewkandidaten).
+- De integratie neemt de actuele AI-bronreviewcode, redactionele overrides, manifest, pending-reviewrecords en gepubliceerde afbeeldingsuitsneden van main over. De twee tijdelijke branch-only bundelpinwijzigingen en bijbehorende extra bundelbestanden worden niet behouden: ze waren een diagnose-/herstelpoging op de oudere bundelbasis. De actuele main-manifesten en fingerprints zijn leidend; zo worden nieuwere reviewgegevens niet teruggezet.
+- In de AI-Worker zijn de recente main-aanpassingen voor meerdere curriculumkoppelingen, scorekaarten en BiNaS-verwijzingen behouden. Daarop zijn uitsluitend de setgebonden AI-marker (`practiceSetId`) en UUID-validatie toegevoegd. De bijbehorende worker-integratietests komen mee.
+- De AI-bronreviewbrowser gebruikt de recentste main-test voor de status **Controle nodig**; de uitgebreidere foutdiagnostiek bij mislukte afbeeldingscontroles is hieraan toegevoegd.
+- De oefensetmigratie, rapportagepagina, leerlingroute, filtervergrendeling, voortgangsregistratie en docentbouwer zijn vanuit de featurebranch meegenomen. De AI-assistancemigratie behoudt de featurebranch-rolcontrole via `auth.jwt()`.
+- Dit is uitsluitend een integratiecommit op de featurebranch. PR #154 blijft open; er is geen merge naar main, geen productie-Supabase-wijziging en geen GitHub Pages-deployment uitgevoerd.
+- Na het bijwerken van de branch moet de volledige PR-validatie opnieuw draaien. De oude run 51341781226 testte de oudere branch-head en is geen bewijs voor deze geïntegreerde versie.
+
+
+## Actuele herstelstand en validatie na integratie — 23 december 2026
+
+### Branch en PR
+- De actuele feature-head is mergecommit `00978d75619b5fbea0ce8f07956452dcaaa7a1c3`. Deze mergecommit heeft twee ouders: de oefensetfeature-head `204bba2cb8c6ff9333486e841e94f43320ee3ead` en de actuele `main` op het moment van integreren.
+- PR [#154](https://github.com/aadpors/biologie-in-ontwikkeling/pull/154) blijft open en niet gemerged. De featurebranch staat inmiddels gelijk met `main` (0 commits achter); de PR bevat 18 featurebestanden.
+- De actuele AI-bronreviewbundels, fingerprints, reviewrecords, redactionele overrides en reviewpagina zijn exact de bestanden van `main`. De tijdelijke image-pinwijzigingen op de oudere bundelbasis zijn niet meegenomen.
+
+### Validatie op mergecommit 00978d7
+- Practice-set PostgreSQL-integratie: geslaagd, run `51355160429`.
+- Practice-set Supabase Auth/PostgREST-integratie: geslaagd, run `51355160396`.
+- Websitevalidatie: run `51355160369`.
+- Binnen die websitevalidatie zijn de algemene statische validator, docent-/oefensetbrowser, leerlingaccountbrowser, adminbrowser, homepagebrowser, lokale Supabase-leerlingtests en **AI-source-review-browser** geslaagd. De AI-source-review-browser slaagt nu op de actuele main-bundels en actuele reviewstatussen; de eerdere afbeeldingshashfout uit run `51341781226` treedt op deze geïntegreerde versie niet meer op.
+- De browser-practical-job heeft alle stappen succesvol afgerond: Examenverwerker-bronsynchronisatie, herstel van gesplitste bronbestanden, rubriceringstoets voor beide examenprogramma's, datasetbouw, renderen van antwoordmodeluitsneden en de Chromium-proef op de volledig opnieuw opgebouwde examenmodule.
+
+### Veiligheids- en vrijgavestatus
+- Geen wijzigingen naar `main` gemerged; geen productie-Supabase-migratie uitgevoerd; geen GitHub Pages-deployment gestart.
+- De leerling-AI blijft uitgeschakeld. De setgebonden AI-marker is uitsluitend voorbereid en getest; er is geen AI-activatie of Worker-deployment uitgevoerd.
+- De twee oefensetdatabasetests, setbrowser, AI-bronreviewbrowser en volledige websitevalidatie zijn groen. Vrijgave blijft een afzonderlijke stap: PR #154 is nog open en niet gemerged; productie is niet gewijzigd.
+
+### Eerstvolgende stap
+- Voer vóór vrijgave nog een laatste PR-review uit. Pas daarna kan PR #154 afzonderlijk worden gemerged; productiemigratie en GitHub Pages-publicatie vereisen daarna hun eigen gecontroleerde vrijgavestappen.
+
+
+## Eindstand validatie geïntegreerde oefensetfeature — 23 december 2026
+
+- Alle drie CI-workflows zijn op code-integratiecommit `00978d75619b5fbea0ce8f07956452dcaaa7a1c3` volledig geslaagd:
+  - Websitevalidatie run `51355160369`: success. Alle jobs met inhoudelijke checks zijn groen, inclusief `validate`, `practice-browser`, `ai-source-review-browser`, `browser-practical`, `learner-supabase-local`, `learner-account-browser`, `admin-browser` en `homepage-browser`. De optionele preview- en hosted-edge-smoke-jobs zijn overgeslagen volgens workflowvoorwaarden.
+  - Practice-set PostgreSQL-integratie run `51355160429`: success.
+  - Practice-set Supabase Auth/PostgREST-integratie run `51355160396`: success.
+- De `browser-practical`-job is volledig afgerond: datasetbouw vanaf de actuele Examenverwerker-bron, dual-programme rubricering, renderen van officiële antwoordmodeluitsneden en de Chromium-browserproef op de opnieuw opgebouwde examenmodule zijn allemaal geslaagd.
+- De AI-source-reviewbrowser controleerde de acht reviewkandidaten op de actuele `main`-bronbundels; deze job slaagde. De eerdere SHA-mismatch uit de oudere branch-run `51341781226` is hiermee opgelost door de actuele `main`-bundels en reviewmetadata te integreren, niet door de hashcontrole te verzwakken.
+- Na de geslaagde codevalidatie is uitsluitend deze handover bijgewerkt in documentatiecommit `08f4468c93e53059aa399921b0b78625767c8d6c`. Die commit verandert geen applicatiecode, migraties, tests of publicatiedata; de hierboven genoemde groene run valideert de volledige codeboom van zijn ouder `00978d7`.
+- PR #154 staat nog open. GitHub meldt de branch up-to-date met `main` (0 commits achter) en `mergeable: true`. Er is niet gemerged.
+- Geen productie-Supabase-schemawijzigingen, geen Worker-deployment, geen AI-activatie en geen GitHub Pages-deployment uitgevoerd.
+
+
+## Productiecontrole vóór vrijgave — 23 december 2026, 15:53 CET
+
+### Actuele productie-Supabase
+- Project `biologie-in-ontwikkeling` (`xhlkjruauimxrjyvqiac`) is actief en gezond; PostgreSQL 17.12.
+- De geregistreerde productiemigraties lopen tot en met `20261220200309_learner_question_count_from_progress`. De volgende drie benodigde migraties zijn nog niet toegepast:
+  1. `20261221110000_bioscope_ai_assistance.sql`
+  2. `20261222190000_allow_published_practice_set_updates.sql`
+  3. `20261223120000_teacher_practice_set_progress_reporting.sql`
+- De bestaande productietabellen bevatten momenteel één oefenset en 78 setitems. Alle 78 items hebben nog een `question_snapshot`; `question_snapshot` is in productie nog `NOT NULL`.
+- De private tabellen/functies voor setvoortgang, eerste pogingen, setgebonden AI-gebruik en de docentrapportage ontbreken nog. `bioscope_private`-schema-usage bestaat al voor `authenticated` en `service_role`.
+- De bestaande data is niet aangepast. De controle bestond uitsluitend uit migratielijst-, schema- en telqueries.
+
+### Vrijgaveblokkade
+- De PR-code is technisch gevalideerd, maar de nieuwe frontend verstuurt ID-only setitems en roept de nieuwe voortgangs-/rapportage-RPC's aan. Zonder bovenstaande migraties faalt het aanmaken/bijwerken van nieuwe sets (door de verplichte snapshotkolom) en ontbreekt de rapportage-API.
+- **PR #154 daarom nog niet mergen naar `main`.** `examenoefenen.html` staat in het padfilter van `publish-examenoefenen.yml`; een merge triggert dus ook de publicatievalidatie/-workflow. De frontend mag pas live nadat de productieschema-upgrade volledig en gecontroleerd is afgerond.
+- Migratievolgorde is strikt oplopend zoals hierboven. Gebruik de exacte, gecommitte SQL-bestanden en een deploymentpad dat de migratieversies uit de repository behoudt. Niet handmatig uitvoeren met `execute_sql` en niet de Supabase `apply_migration`-helper gebruiken als die een nieuwe versie aanmaakt; dat zou de repositorymigratiehistorie kunnen laten afwijken.
+- Na de migraties: controleer de migratiehistorie, `question_snapshot`-nullability, grants/RLS en Supabase Security Advisors; voer daarna een read-only smoke-test uit op de bestaande set en controleer dat 78 items en hun snapshots behouden zijn. Pas daarna PR #154 mergen en de main-publicatieworkflow volgen.
+
+### PR-review
+- PR #154 heeft geen openstaande inline reviewthreads of formele reviewsubmissions. De technische CI voor de applicatiecode slaagde op `00978d75619b5fbea0ce8f07956452dcaaa7a1c3`.
+- Sinds die validatie is alleen `docs/toetsen-handover.md` aangepast; code, migraties en tests zijn ongewijzigd. De branch staat 0 commits achter `main` en is technisch mergebaar, maar blijft vanwege de ontbrekende productiemigraties bewust ongemerged.
+- Geen productie-DML/DDL, geen Worker-deployment, geen AI-activatie en geen Pages/publicatie-uitrol uitgevoerd.
+
+
+## Versiebehoudende productiemigratieroute voorbereid — 23 december 2026
+
+### Nieuwe gecontroleerde deploymentworkflow
+- Workflow: `.github/workflows/supabase-production-migrations.yml`, toegevoegd op de featurebranch.
+- De workflow heeft uitsluitend `workflow_dispatch`; er is geen automatische productie-uitrol bij een push of merge.
+- De job accepteert alleen `main` of `feature/practice-set-progress-reporting`, gebruikt GitHub Environment `production` en vereist dat de uitvoerder de exacte productieprojectref `xhlkjruauimxrjyvqiac` invoert.
+- De workflow gebruikt Supabase CLI 3.4.0, in lijn met de bestaande Supabase Auth/PostgREST-testworkflow en het aanwezige `supabase/config.jsonc`.
+- Vereiste GitHub-secret: `SUPABASE_PRODUCTION_DB_URL` — de PostgreSQL-verbindings-URI van het productieproject. De URI wordt niet in de repository opgeslagen of in workflowlogs afgedrukt.
+- De workflow voert eerst `supabase db push --dry-run --remote=… --skip-vault` uit. De geplande migraties moeten exact overeenkomen met de drie gecontroleerde repositorybestanden:
+  1. `20261221110000_bioscope_ai_assistance.sql`
+  2. `20261222190000_allow_published_practice_set_updates.sql`
+  3. `20261223120000_teacher_practice_set_progress_reporting.sql`
+- Een ontbrekende, extra of anders benoemde migratie laat de workflow stoppen vóór DDL. De standaardmodus is `preview`; alleen een aparte handmatige run met `mode=apply` voert de drie migraties uit. Daarna controleert de workflow of alle drie de oorspronkelijke tijdstempelversies in de remote migratiehistorie staan.
+- De deploy gebruikt de bestaande SQL-bestanden via `supabase db push`; er wordt geen nieuwe migratieversie gegenereerd. Vault, seeddata en custom roles worden niet meegenomen.
+- De workflow is alleen voorbereid en gecommit op de featurebranch. Hij is nog niet uitgevoerd en productie is nog niet gewijzigd.
+
+### Vereiste GitHub-instelling vóór de eerste run
+- Voeg `SUPABASE_PRODUCTION_DB_URL` toe als secret op Environment `production` (of als repository secret als Environment-secrets niet worden gebruikt). Gebruik de productie-URI uit het Supabase-dashboard en codeer speciale tekens in het wachtwoord volgens URL-encoding.
+- Stel bij Environment `production` zo mogelijk een verplichte reviewer in. De workflow heeft daarnaast een expliciete projectref-bevestiging en een afzonderlijke preview/apply-keuze.
+- Start eerst een preview vanaf `feature/practice-set-progress-reporting`. Alleen wanneer de preview exact deze drie bestanden toont, start een afzonderlijke run met `mode=apply`.
+- Na een geslaagde apply moet aanvullend via Supabase read-only worden gecontroleerd: de drie migraties geregistreerd, `question_snapshot` nullable, bestaande set nog aanwezig met 78 items en 78 oorspronkelijke snapshots, nieuwe private tabellen/RPC's aanwezig, en security/performance advisors beoordeeld. Daarna pas PR #154 mergen.
+- De databaseverbindings-URI kan niet via de huidige GitHub-connector worden uitgelezen of ingesteld; de vereiste secret moet door de projecteigenaar in GitHub worden toegevoegd. Er is niet geprobeerd een wachtwoord of token uit een andere bron af te leiden.
+
+### Stand na toevoeging
+- PR #154 is open, niet gemerged; de featurebranch bevat nu ook de gecontroleerde workflow.
+- Geen productie-DML/DDL, geen migration repair, geen Worker-deployment, geen AI-activatie en geen Pages/publicatie-uitrol uitgevoerd.
+
+
+### Aanvulling: GitHub-trigger vanaf default branch — 23 december 2026
+- GitHub accepteert `workflow_dispatch` alleen voor een workflowbestand dat al op de default branch aanwezig is. Daarom kan de nieuwe workflow nog niet direct vanaf alleen deze featurebranch worden gestart.
+- Om productie vóór PR #154 te kunnen migreren, is dezelfde workflow daarom ook als geïsoleerde infrastructuurwijziging aangeboden in PR [#155](https://github.com/aadpors/biologie-in-ontwikkeling/pull/155). Die PR bevat één bestand: `.github/workflows/supabase-production-migrations.yml`; geen applicatiecode of databasewijzigingen.
+- Na het mergen van PR #155 staat de handmatige trigger op `main`. Start de workflow daarna met de branchselector op `feature/practice-set-progress-reporting`; zo haalt Actions de SQL-migraties en deploydefinitie uit de gecontroleerde featurebranch. PR #154 blijft tot na de databasesuccescontrole open.
+- PR #155 is aangemaakt en mergeable; de websitevalidatie is nog in afwachting. Er is niet gemerged of gedeployed.
+- Dit is een vereiste volgorde, geen reden om PR #154 alvast te mergen. De productiehistorie is opnieuw read-only gecontroleerd en eindigt nog steeds op `20261220200309`; de drie vereiste migraties ontbreken nog.
+- De actuele Supabase Security Issues-controle toont drie waarschuwingen voor bestaande SECURITY DEFINER-RPC's `create_teacher_practice_set`, `publish_teacher_practice_set` en `update_teacher_practice_set` die door `authenticated` kunnen worden aangeroepen. Dit zijn bestaande, bewust aangeroepen docent-RPC's met rol-/eigenaarschapcontroles in de functie; ze moeten bij de post-migratie security review expliciet worden beoordeeld. Daarnaast zijn er twee bestaande RLS-waarschuwingen voor anonieme roltoegang op de oefensettabellen en een waarschuwing dat Auth-leaked-password protection uitstaat. Deze baseline-waarschuwingen zijn niet veroorzaakt of gewijzigd door de nieuwe workflow.
+
+
+## Stand na samenvoegen migratieworkflow-infrastructuur — 23 december 2026
+
+### PR #155 en workflowbeschikbaarheid
+- PR [#155](https://github.com/aadpors/biologie-in-ontwikkeling/pull/155) is op 23 december 2026 samengevoegd naar `main`; squash-commit `42ec1a5833aaaf0447d6a65035703df936ae7b08`.
+- De PR bevatte uitsluitend `.github/workflows/supabase-production-migrations.yml`. De workflow staat nu daadwerkelijk op `main`, zodat de GitHub `workflow_dispatch`-trigger beschikbaar is.
+- De websitevalidatie van PR #155 slaagde (run `51365283764`), inclusief practice-browser, learner-account-browser, algemene validate, homepage-browser en admin-browser. Conditionele jobs zijn volgens hun workflowvoorwaarden overgeslagen.
+- PR [#154](https://github.com/aadpors/biologie-in-ontwikkeling/pull/154) is niet gemerged. Na de merge van #155 is `main` via een gecontroleerde mergecommit in de featurebranch opgenomen: `f61026de369f021e124950231f63cbff47db2d9d`. Compare is nu 135 commits ahead, 0 behind; GitHub meldt `mergeable: true`.
+
+### Nieuwe validatiestand PR #154
+- PostgreSQL practice-set-integratie run `51365388919`: success.
+- Supabase Auth/PostgREST practice-set-integratie run `51365389166`: success.
+- Websitevalidatie run `51365388936`: bij laatste controle nog pending; deze moet op de nieuwe actuele merge-head opnieuw worden opgehaald.
+- Er is geen nieuwe production-Supabase-wijziging verricht.
+
+### SQL- en beveiligingsreview
+- De drie migratiebestanden zijn op DDL, RLS en functiegrants nagelezen. De private settabellen krijgen RLS en expliciet geen directe rechten voor `public`, `anon`, `authenticated` of `service_role`; toegang loopt via beperkte functies.
+- De AI-marker is uitsluitend uitvoerbaar voor `service_role`; de browser kan deze marker niet zelf aanroepen. De eerste-poging- en AI-markerfuncties serialiseren de relevante writes met transactionele advisory locks.
+- De docentrapportage controleert binnen de SECURITY DEFINER-functie zowel docentrol als set-eigenaarschap. De publieke RPC-wrapper is SECURITY INVOKER.
+- De bestaande productie-advisorwaarschuwingen zijn inhoudelijk gecontroleerd: de drie aangemelde SECURITY DEFINER-docent-RPC's `create_teacher_practice_set`, `publish_teacher_practice_set` en `update_teacher_practice_set` controleren in de functie `auth.uid()`, de serverbeheerde docentrol en bij mutaties het eigenaarschap. Hun execute-rechten zijn niet aan `anon` gegeven; dit is een bestaande, bewuste docent-API-constructie, maar blijft een advisor-waarschuwing die expliciet in de releasecontrole moet worden afgetekend.
+- De bestaande RLS-policies op de settabellen zijn effectief rolbeperkt tot `authenticated` en eisen `owner_id = auth.uid()` plus `is_bioscope_teacher()`; die rolhelper leest uitsluitend de serverbeheerde `app_metadata.role`-claim. Anonieme leerlingen krijgen daarmee geen docenttoegang. De Supabase advisor meldt niettemin anonieme rolrisico's; deze baselinewaarschuwingen blijven geregistreerd.
+- De overige bestaande waarschuwing betreft uitgeschakelde Auth leaked-password protection. Geen van deze baseline-instellingen is in deze PR aangepast; geen scope-uitbreiding zonder aparte beoordeling.
+
+### GitHub push-workflow na merge #155
+- De merge naar `main` activeerde ook de bestaande workflow **Examenverwerker 1.0**, run `51366018689`. Dit is de bestaande CI-/Windows-portable-packageworkflow, niet de examendatasetpublicatieworkflow. De run bouwt na de diagnose een portable artifact; hij publiceert geen examens naar de website en wijzigt de productiedatabase niet.
+- Bij laatste controle was deze run nog bezig met het ophalen van de gesynchroniseerde brondata voor regressietests. Resultaat moet worden gecontroleerd voordat de run als geslaagd wordt vermeld.
+
+### Nog benodigde handeling voor productie
+- De handmatige workflow staat op `main`, maar is vanuit de beschikbare GitHub-koppeling niet via een dispatchactie te starten en secrets zijn niet uitleesbaar/instelbaar.
+- De projecteigenaar moet in GitHub Environment `production` het secret `SUPABASE_PRODUCTION_DB_URL` toevoegen (PostgreSQL connection URI uit Supabase; nooit in repository of chat plakken).
+- Daarna: open Actions → **Supabase production migrations** → Run workflow; selecteer branch `feature/practice-set-progress-reporting`, modus `preview`, voer projectref `xhlkjruauimxrjyvqiac` in. Controleer dat uitsluitend de drie bedoelde migraties worden genoemd. Alleen daarna een aparte run met `mode=apply` starten.
+- De workflow is nog niet uitgevoerd. Productie is nog niet gemigreerd; PR #154 blijft bewust open.
+
+
+### Extra beveiliging productiedatabase-URI — 23 december 2026
+- De deploymentworkflow controleert nu vóór CLI-installatie en vóór de dry-run dat de connection URI werkelijk bij de bevestigde projectref hoort.
+- Toegestaan zijn de directe Supabase-databasehost `db.xhlkjruauimxrjyvqiac.supabase.co` met gebruiker `postgres`, of een Supavisor-host onder `.pooler.supabase.com` met gebruiker `postgres.xhlkjruauimxrjyvqiac`. Verkeerde projectref, afwijkende host/gebruiker of niet-PostgreSQL-schema laat de job stoppen; de connection string wordt niet gelogd.
+- De URI-controle is lokaal getest met geldige directe verbinding, geldige poolerverbinding en een bewust verkeerde projecthost; de verkeerde host wordt afgewezen.
+- De dry-run-parser is afgestemd op de Supabase CLI-uitvoer: de CLI toont de bestandsnamen van de pending migraties. De exacte drie-bestandencontrole blijft daardoor actief.
+- Deze extra controle staat in de featurebranch-workflow die voor de dispatch moet worden geselecteerd. De identieke triggerworkflow op `main` maakt de handmatige actie zichtbaar.
+- PR #154 actuele feature-head na deze beveiligingsverbetering: `d91f04464070468b7d336e2b48725a028465818c` (de handover wordt nog bijgewerkt; daarna volgen nieuwe CI-runs).
+
+
+## Laatste status einde sessie — 23 december 2026, 16:00 CET
+
+- PR #155 is gemerged in `main` via commit `42ec1a5833aaaf0447d6a65035703df936ae7b08`. De workflow-trigger staat daarmee op de default branch.
+- De featurebranch is bijgewerkt met `main` en is 0 commits achter. De extra verbinding-URI-controle staat op branch-head `d91f04464070468b7d336e2b48725a028465818c`; dit handoverblok zelf wordt direct erna gecommit.
+- PR #154 staat open, niet gemerged en GitHub meldde bij de laatste controle `mergeable: true`.
+- De nieuwste checks op de huidige featurebranch draaien: PostgreSQL-integratie en Supabase Auth/PostgREST-integratie zijn beide `in_progress`; websitevalidatie staat nog `pending`. Eerdere iteratie op dezelfde code slaagde al voor beide integratietests en de gerelateerde browser-/websitevalidaties.
+- De push naar `main` na PR #155 activeerde de bestaande Examenverwerker 1.0-workflow (run `51366018689`). De Python-, JavaScript- en examendiagnosejob is geslaagd; de Windows-startcontrole draait nog. Deze workflow bouwt alleen een CI-portable artifact en publiceert geen examens of databasewijzigingen.
+- Productie-Supabase is opnieuw read-only gecontroleerd: de historie eindigt op `20261220200309`; 1 bestaande set, 78 items, 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL; nieuwe private tabellen en rapportage/AI RPC's ontbreken nog.
+- Productiemigratie is niet uitgevoerd. De workflow moet handmatig worden gestart nadat `SUPABASE_PRODUCTION_DB_URL` is toegevoegd aan GitHub Environment `production`. De workflow zelf is niet via de beschikbare GitHub-connector te dispatchen en secretbeheer is via deze koppeling niet toegankelijk.
+- Vrijgavevolgorde blijft: secret instellen → preview run vanaf featurebranch en exacte drie migraties controleren → aparte apply run → read-only databehoud-/schema-/securitycontrole → pas daarna PR #154 beoordelen voor merge.
+
+
+## Herstel lokale Supabase-migratiehistorie — 23 december 2026
+
+### Gevonden afwijking
+- De eerste controle vergeleek alleen de hoogste productiemigratie en miste daarmee dat zes oudere migratieversies wel in `supabase_migrations.schema_migrations` stonden, maar niet meer als bestand in de repository aanwezig waren.
+- Productiehistorie bevat die zes versies:
+  - `20261116152521_create_publication_feedback.sql`
+  - `20261116152920_optimize_feedback_rls_policy_claims.sql`
+  - `20261117154315_allow_anonymous_auth_sessions_exam_inbox.sql`
+  - `20261117155651_allow_json_exam_inventory_artifacts.sql`
+  - `20261214072635_secure_exam_ingest_admin_only.sql`
+  - `20261214091415_restrict_exam_ingest_to_permanent_admins.sql`
+- De oude lokale bestanden `20261117160000_allow_anonymous_auth_sessions_exam_inbox.sql` en `20261117173000_allow_json_exam_inventory_artifacts.sql` bevatten exact dezelfde SQL als de al uitgevoerde productieversies `20261117154315` en `20261117155651`, maar onder latere tijdstempels. Ze zouden bij een normale migratiepush als nieuwe, dubbele wijzigingen worden gezien.
+
+### Herstel op de featurebranch
+- De zes ontbrekende, originele migratiebestanden zijn opnieuw aangemaakt met de opgeslagen SQL-statements uit de productiehistorietabel. De SQL is per versie vergeleken met de productiebron; de normaliseerde inhoud komt voor alle zes overeen.
+- De twee dubbele, nog niet toegepaste varianten met tijdstempels `20261117160000` en `20261117173000` zijn uit de featurebranch verwijderd. Er is niets aan de productiemigratiehistorie gewijzigd.
+- De migratie-inventaris is nu exact in chronologische volgorde afgestemd:
+  - Repository featurebranch: 18 migratiebestanden.
+  - Productie: 15 geregistreerde versies.
+  - Ontbrekende lokale bestanden voor al toegepaste productiemigraties: 0.
+  - Lokale, nog niet toegepaste versies: exact 3 — `20261221110000`, `20261222190000`, `20261223120000`.
+- Daarmee is de Supabase CLI-migratievergelijking nu consistent en kan de dry-run van PR #154 exact deze drie bestanden tonen. Er is geen `--include-all`, `migration repair` of handmatige wijziging van `schema_migrations` nodig of toegestaan.
+
+### Validatie en vrijgave
+- De nieuwe bestanden zijn onderdeel van PR #154 en worden met de bestaande lokale Supabase Auth/PostgREST-integratietest opnieuw vanaf een lege testdatabase gevalideerd. Die test is nog niet opnieuw afgerond op de nieuwste branch-head.
+- PR #154 blijft open en ongemerged totdat de nieuwe CI op de herstelde migraties groen is, daarna de handmatige productie-preview exact drie migraties toont, en de afzonderlijke apply-/databehoudcontrole is geslaagd.
+- Productie blijft ongewijzigd: 1 bestaande set, 78 items, 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL. De migratiehistorie bevat nog niet de drie nieuwe oefensetversies.
+- Deze migratieherstelactie is alleen op de featurebranch uitgevoerd. Er is geen wijziging naar `main` gemerged en geen productiemigratie gestart.
+
+
+### Herstelde migratiereeks: schone lokale integratie geslaagd — 23 december 2026
+- Op branch-head `47525e5608eb2bb174192ff351ca64526c824750` zijn de volledige herstelde migratiereeks en nieuwe oefensetmigraties opnieuw getest.
+- Supabase Auth/PostgREST-integratie run `51371730557` (run 230): **success**. De workflow heeft Supabase CLI 3.4.0 geïnstalleerd, `supabase config validate` geslaagd, de geïsoleerde lokale Supabase-stack volledig gestart en de echte GoTrue/PostgREST-integratieproef afgerond. Daarmee zijn de historische migraties vanaf een schone lokale omgeving toegepast en vervolgens de nieuwe rapportage-/voortgangs- en RPC-paden getest.
+- PostgreSQL-integratie run `51371730563` (run 155): **success**. De PostgreSQL-migratie- en permissietest is volledig geslaagd.
+- De websitevalidatie is nog niet volledig afgerond. In run `51371503974` (branch-head `951a62ed728510af498d6fd509adcb34a813bd43`, dezelfde applicatie-/migratiebestanden en alleen een latere handover-commit verschilt) zijn de voorafgaande examenomgeving-stappen geslaagd: checked-in dataset, Examenverwerker-bronsynchronisatie, split-snapshotcontrole, dual-programme-rubricering, datasetbouw, antwoordmodeluitsneden en het serveren van de PR-site. De Chromium-proef op de volledig opnieuw opgebouwde examenmodule draait nog. Andere jobgroepen zijn door de opeenvolgende PR-commits deels geannuleerd en worden op de actuele head opnieuw ingepland.
+- De actuele PR-head is `47525e5608eb2bb174192ff351ca64526c824750`; PR #154 is open en mergeable.
+- Productie-Supabase is ongewijzigd: 15 historische migraties aanwezig; de drie featuremigraties ontbreken nog; 1 bestaande set, 78 items en 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL.
+- Productiepreview/apply is nog niet gestart; Environment-secret `SUPABASE_PRODUCTION_DB_URL` moet eerst door de projecteigenaar worden ingesteld en de handmatige workflow moet daarna met `mode=preview` worden gestart. Geen productie- of Pages-uitrol, geen AI-activatie en geen Worker-deployment.
+
+
+### Productie-URI beperkt tot Supabase Session Pooler — 23 december 2026
+- De handmatige productie-workflow accepteert nu uitsluitend de gedeelde Supabase Session Pooler voor het bevestigde project: host onder `.pooler.supabase.com`, gebruiker `postgres.xhlkjruauimxrjyvqiac` en poort `5432`.
+- De beperking is bewust: GitHub-hosted runners zijn IPv4; de Session Pooler op 5432 is de daarvoor geschikte IPv4-verbinding en behoudt sessiegedrag. De Transaction Pooler op 6543 is bedoeld voor korte serverless/edgeverbindingen en wordt voor migraties geweigerd. Een directe IPv6-host wordt eveneens geweigerd.
+- De URI-validatie is lokaal getest: geldige Session Pooler wordt geaccepteerd; Transaction Pooler (6543), verkeerde gebruikers-/projectref en directe DB-host worden afgewezen.
+- Gebruik de Supabase Dashboard Connect-dialog en kies **Session pooler**. Neem de volledige URI over, vervang alleen het databasewachtwoord en URL-encodeer speciale tekens in dat wachtwoord. Bewaar deze uitsluitend als GitHub Environment-secret `SUPABASE_PRODUCTION_DB_URL`; nooit in chat of repository.
+
+
+### CI volledig groen op actuele PR-head — 23 december 2026, 16:59 CET
+- De drie controles op branch-head `288fced3818c4e86496981d10f0d82385e5c4a0c` zijn nu allemaal volledig afgerond:
+  - PostgreSQL-integratie run `51373592481`: **success**.
+  - Supabase Auth/PostgREST-integratie run `51373592535`: **success**.
+  - Websitevalidatie run `51373592627`: alle vereiste jobs **success**, waaronder `validate`, `practice-browser`, `learner-account-browser`, `ai-source-review-browser`, `browser-practical`, `homepage-browser`, `admin-browser` en `learner-supabase-local`. Alleen optionele jobs `hosted-learner-edge-smoke`, `preview-package` en `reprocess` zijn overgeslagen.
+- Hiermee is ook de laatste validatieronde na herstel van de historische migratiebestanden en de Session Pooler-URI-guard groen. Geen functionele codewijziging nodig naar aanleiding van deze CI-resultaten.
+- PR #154 staat nog open en ongemerged. De productie-workflow is nog niet uitgevoerd.
+- Read-only hercontrole van productie op 23 december 2026: migratiehistorie bevat nog steeds exact de 15 bestaande versies; de drie featuremigraties `20261221110000`, `20261222190000` en `20261223120000` zijn nog niet toegepast. Kolom `public.teacher_practice_set_items.question_snapshot` is nog `NOT NULL`.
+- Databehoudcontrole: 1 bestaande oefenset, 78 items, 78 niet-NULL snapshots en 0 NULL-snapshots. De productiedatabase is bij deze werkzaamheden niet gewijzigd.
+- Enige blokkade voor de vervolgstap is de externe productie-inrichting: de projecteigenaar moet GitHub Environment `production` voorzien van secret `SUPABASE_PRODUCTION_DB_URL` met de correcte Session Pooler-URI (poort 5432, projectgebonden gebruiker). Daarna handmatig de workflow vanaf branch `feature/practice-set-progress-reporting` uitvoeren met `mode=preview` en projectbevestiging `xhlkjruauimxrjyvqiac`. Alleen bij exact de drie verwachte migraties een afzonderlijke `mode=apply`-run starten.
+- Na apply opnieuw read-only controleren: migratiehistorie, nullable `question_snapshot`, behoud van alle bestaande oefensetgegevens, nieuwe rapportage-/voortgangstabellen en RPC's, en Supabase security/performance-advisors. Pas als die controles slagen mag PR #154 worden gemerged.
+- Productiepreview/apply, Pages-publicatie, AI-activatie en Worker-deployment zijn niet gestart.
+
+### Productiemigraties toegepast — verificatieparser hersteld — 23 december 2026, 19:20 CET
+
+- Productie-run 51404486668 (mode=apply, branch feature/practice-set-progress-reporting) heeft alle drie migraties uitgevoerd. De CLI meldt achtereenvolgens:
+  - Applying migration 20261221110000_bioscope_ai_assistance.sql...
+  - Applying migration 20261222190000_allow_published_practice_set_updates.sql...
+  - Applying migration 20261223120000_teacher_practice_set_progress_reporting.sql...
+  - Finished supabase db push.
+- De Actions-run eindigde rood in de daaropvolgende verificatiestap, niet in de migratiestap. De oorzaak is vastgesteld in de workflowcode: supabase migration list toont kolommen met ASCII |, terwijl de verifier uitsluitend Unicode │ splitste. Daardoor vond de parser ten onrechte geen remote versies, hoewel de logtabel alle drie versies in zowel de Local- als Remote-kolom toont.
+- Onafhankelijke read-only verificatie via de Supabase-connector bevestigt nu 18 geregistreerde migraties, waaronder alle drie nieuwe versies 20261221110000, 20261222190000 en 20261223120000.
+- Productieschema gecontroleerd:
+  - public.teacher_practice_set_items.question_snapshot is nu nullable (YES).
+  - De vijf verwachte tabellen in bioscope_private bestaan: learner_ai_question_usage, teacher_practice_set_ai_usage, teacher_practice_set_first_attempts, teacher_practice_set_participants en teacher_practice_set_progress.
+  - Alle vijf hebben RLS ingeschakeld; anon en authenticated hebben geen directe SELECT-rechten.
+  - De zes verwachte publieke RPC-functies voor gedeelde oefensets/voortgang/rapportage zijn aanwezig. De gecontroleerde rapportage-/attempt-RPC's zijn niet uitvoerbaar door anon.
+- Bestaande productiedata is behouden: 1 oefenset, 78 items en 78 niet-NULL snapshots. Er is geen bestaande oefenset of item verwijderd.
+- Supabase security/performance issues na de migratie bevatten nog waarschuwingen voor de bestaande docent-RPC's/RLS-configuratie en uitgeschakelde leaked-password protection. Dit zijn bekende baseline-waarschuwingen; geen nieuwe kritieke bevinding is uit deze controle naar voren gekomen.
+- Herstelcommit fa33691c85fc70a574184e4662052d90f67a230d wijzigt uitsluitend de geschiedenisparser: zowel ASCII-pipes als Unicode box-drawing separators worden ondersteund; alleen een geldige 14-cijferige versie uit de Remote-kolom telt mee. Een lokale test met de exacte CLI-tabel uit run 51404486668 herkent alle drie versies.
+- Laat de workflow na deze codefix nog eenmaal handmatig vanaf de featurebranch draaien met mode=apply. Omdat productie nu geen pending migraties meer heeft, hoort de preview No pending repository migrations were found te melden, wordt de Apply-stap overgeslagen en moet de geschiedeniscontrole groen worden. Dit is uitsluitend een no-op-hercontrole; er horen geen nieuwe DDL-wijzigingen plaats te vinden.
+- PR #154 blijft open en ongemerged totdat de gecorrigeerde verificatierun groen is en de code/teststatus op de nieuwe branch-head is gecontroleerd. De drie productiemigraties zijn echter al toegepast en onafhankelijk geverifieerd.
+- Geen Pages-publicatie, AI-activatie of Cloudflare Worker-deployment uitgevoerd.

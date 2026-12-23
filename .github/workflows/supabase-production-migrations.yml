@@ -56,6 +56,32 @@ jobs:
             exit 1
           fi
           echo "::add-mask::$SUPABASE_PRODUCTION_DB_URL"
+          python3 - "$SUPABASE_PRODUCTION_DB_URL" "$CONFIRM_PROJECT_REF" <<'PY'
+          import sys
+          from urllib.parse import unquote, urlsplit
+
+          connection = urlsplit(sys.argv[1])
+          project_ref = sys.argv[2]
+          username = unquote(connection.username or "")
+          hostname = (connection.hostname or "").lower()
+          port = connection.port
+
+          # GitHub-hosted runners use IPv4. Session mode on the shared
+          # Supavisor pooler (5432) supports this and behaves like a direct
+          # connection. Transaction mode (6543) is not accepted for migrations.
+          session_pooler_connection = (
+              hostname.endswith(".pooler.supabase.com")
+              and username == f"postgres.{project_ref}"
+              and port == 5432
+          )
+          if connection.scheme not in {"postgres", "postgresql"} or not session_pooler_connection:
+              raise SystemExit(
+                  "Use the confirmed project's Supabase Session Pooler URI on port 5432 "
+                  "with username postgres.<project-ref>. Direct IPv6 and transaction-pooler "
+                  "connections on port 6543 are rejected by this GitHub Actions workflow."
+              )
+          print("Supabase Session Pooler project identity and port 5432 verified.")
+          PY
           echo "Target confirmation accepted for Supabase project xhlkjruauimxrjyvqiac."
           echo "Requested mode: $REQUESTED_MODE"
 
@@ -123,8 +149,16 @@ jobs:
             "20261222190000",
             "20261223120000"
           ];
-          const rows = output.split(/\r?\n/).map(line => line.split("│").map(cell => cell.trim()));
-          const remoteVersions = new Set(rows.filter(cells => cells.length >= 2).map(cells => cells[1]));
+          // Supabase CLI output may use either ASCII pipes or Unicode box drawing separators.
+          // Keep the second column (Remote) and accept only timestamp-shaped migration versions.
+          const rows = output.split(/\r?\n/).map(line =>
+            line.split(/[|│]/).map(cell => cell.trim().replace(/^`|`$/g, ""))
+          );
+          const remoteVersions = new Set(
+            rows
+              .filter(cells => cells.length >= 2 && /^\d{14}$/.test(cells[1]))
+              .map(cells => cells[1])
+          );
           const missing = expected.filter(version => !remoteVersions.has(version));
           if (missing.length) {
             console.error("Remote migration history is incomplete:", missing.join(", "));
