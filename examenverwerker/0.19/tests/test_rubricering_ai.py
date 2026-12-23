@@ -751,6 +751,45 @@ class RubriceringAITests(unittest.TestCase):
         self.assertIn("A15 en A16", result[0]["human_review_reason"])
 
 
+
+    def test_current_only_no_direct_match_is_always_flagged_for_human_review(self):
+        config = small_config()
+        config["mode"] = "current_only"
+        config["future"] = None
+        config["guidance"] = {
+            "level": "havo",
+            "masteryLevels": {"benoemen": ["beschrijven"]},
+            "specificationIndex": small_specification_index(),
+            "specificationText": {
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2",
+                "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+                "source_sha256": "test-hash",
+                "pdf_pages": "16-27",
+            },
+            "classificationRules": ["CE only"],
+        }
+        response = mapped_model_response()
+        response["questions"][0]["current_matches"] = []
+        response["questions"][0]["current_no_match_reason"] = (
+            "De vraag toetst een combinatie die niet rechtstreeks onder een CE-specificatie valt."
+        )
+        response["questions"][0].pop("future_matches")
+        response["questions"][0].pop("future_no_match_reason")
+        with patch.object(
+            rubricering_ai, "_chat",
+            return_value=json.dumps(response, ensure_ascii=False),
+        ):
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=question_payload(),
+                answers=[],
+                config=config,
+            )
+        assignment = result["questions"][0]["current_programme"]
+        self.assertEqual(assignment["status"], "no_direct_match")
+        self.assertTrue(assignment["requires_human_review"])
+        self.assertIn("niet rechtstreeks", assignment["human_review_reason"])
+
+
     def test_rubricate_current_only_returns_official_code_without_future_mapping(self):
         config = small_config()
         config["mode"] = "current_only"
