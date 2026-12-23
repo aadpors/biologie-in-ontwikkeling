@@ -1309,9 +1309,14 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "Klassieke veredeling vereist isolatie om ongewenste kruisingen met andere rassen te voorkomen.",
+        "rationale": "P4.3, specificatie 2, is rechtstreeks getoetst: de kandidaat beschrijft een aspect van kunstmatige selectie bij klassieke veredeling. Door isolatie kunnen alleen de geselecteerde planten met de gewenste eigenschappen met elkaar kruisen; ongewenste bestuiving met andere rassen wordt voorkomen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.3, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt waarom klassieke veredeling niet mogelijk is zonder isolatie. Het officiële correctievoorschrift vereist dat kruising met andere dan de geselecteerde planten wordt voorkomen, zodat alleen planten met gewenste eigenschappen onderling kruisen. Dit is een voorwaarde voor kunstmatige selectie/veredeling, niet reproductieve isolatie bij soortvorming.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1358,9 +1363,14 @@
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
         "concept_code": "M8.2 Mutatie",
-        "rationale": "Radioactieve straling is een mutagene factor die veranderingen in erfelijk materiaal veroorzaakt.",
+        "rationale": "M8.2, specificatie 2, is rechtstreeks getoetst: radioactieve straling is een mutagene factor die mutaties in het erfelijk materiaal kan veroorzaken. De vraag vraagt naar de biologische term voor deze eigenschap.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M8.2, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De context zegt dat veredelaars plantendelen met radioactieve straling bestralen om extra variatie in het erfelijk materiaal te veroorzaken. De vraag vraagt hoe deze eigenschap van de straling heet; het officiële correctievoorschrift geeft C: mutageen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1407,9 +1417,14 @@
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
         "concept_code": "M3.2 Celdifferentiatie",
-        "rationale": "Plantenhormonen beïnvloeden de differentiatie van cellen tot wortelcellen via de expressie van bepaalde genen.",
+        "rationale": "M3.2, specificatie 3, is rechtstreeks getoetst: celdifferentiatie ontstaat door expressie van specifieke genen. De vraag vraagt hoe plantenhormonen de differentiatie van cellen tot wortelcellen veroorzaken; het juiste antwoord is dat zij de expressie van bepaalde genen beïnvloeden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M3.2, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag noemt weefselkweek waarbij plantenhormonen worden toegevoegd en vraagt naar het mechanisme waardoor cellen andere organen vormen. Het officiële correctievoorschrift geeft A: beïnvloeding van de expressie van bepaalde genen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1456,9 +1471,14 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "De vraag beoordeelt uitspraken over dominantie en homozygotie bij kenmerken van het chrysantenras Tokio.",
+        "rationale": "M7.1, specificatie 1, is de best passende CE-specificatie: de uitspraken vragen of de kenmerken van het ras Tokio uitsluitend door homozygote of dominante genotypen worden bepaald en of kruising met een ander ras onmogelijk is. De kandidaat moet de relatie tussen erfelijke aanleg (genotype) en waarneembare raskenmerken (fenotype) beoordelen. De vraag toetst niet de kansberekening uit monohybride kruisingsschema's.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M7.1, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "De vraag vraagt drie uitspraken te beoordelen: alle kenmerkende eigenschappen homozygoot, uitsluitend dominant overervend, en niet kruisbaar met andere chrysantenrassen. Het officiële correctievoorschrift geeft alle drie onjuist. De uitspraken betreffen de genetische basis van fenotypische raskenmerken en de mogelijkheid van kruising; ze rechtvaardigen geen extra eindterm voor monohybride kansberekening.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1505,9 +1525,14 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "Gelijke groeiomstandigheden zijn nodig om verschillen tussen chrysantenrassen genetisch te kunnen interpreteren.",
+        "rationale": "A5, specificatie 5, is rechtstreeks getoetst: het ontwerp van een goed onderzoek vereist controle van omgevingsfactoren, zodat de onafhankelijke variabele (het ras/de genetische achtergrond) de uitkomst kan verklaren. Het gelijk houden van de kweekomstandigheden voorkomt dat milieufactoren als alternatieve verklaring optreden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt waarom alle planten onder dezelfde omstandigheden moeten worden opgekweekt om een goede conclusie over kwekersrechten te kunnen trekken. Het officiële correctievoorschrift eist dat verschillen niet door milieufactoren maar door genetische factoren worden veroorzaakt; het aanvaarde alternatief luidt dat in het onderzoek maar één variabele anders mag zijn. Dit is het beheersen van variabelen in de onderzoeksopzet (A5.5).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1554,9 +1579,14 @@
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
         "concept_code": "M8.1 DNA",
-        "rationale": "Een verschil in de DNA-nucleotidenvolgorde is de oorzaak van een uniek DNA-profiel tussen rassen.",
+        "rationale": "M8.1, specificatie 1, is rechtstreeks getoetst: een unieke DNA-fingerprint berust op verschillen in de nucleotidenvolgorde van DNA, dat de genetische informatie van een organisme draagt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M8.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt door welk DNA-verschil elk chrysantenras een unieke DNA-fingerprint heeft. Het officiële correctievoorschrift geeft A: een verschil in de nucleotidenvolgorde van het DNA.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -1600,12 +1630,31 @@
       "question_number": 25,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A5",
-        "endterm_label": "A5 · Onderzoeken",
-        "concept_code": "Onderzoeken",
-        "rationale": "DNA-fingerprintpatronen van referentierassen worden vergeleken met Tokio en Red Sun om rasidentiteit te beoordelen.",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.1 DNA",
+        "rationale": "M8.1, specificatie 3, is rechtstreeks getoetst: DNA-analyse wordt gebruikt om de genetische verwantschap van organismen te beoordelen. De kandidaat vergelijkt de verschillen tussen referentierassen met die tussen Tokio en Red Sun en leidt daaruit af of de twee chrysanten tot hetzelfde ras behoren.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M8.1, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "De context legt uit dat DNA-fingerprints van referentierassen worden gebruikt om de normale verschillen tussen rassen vast te stellen. De vraag vraagt de verschillen uit de fingerprintpatronen te vergelijken en te concluderen of Tokio en Red Sun hetzelfde ras zijn. Het officiële correctievoorschrift geeft A: de verschillen tussen referentierassen zijn groter dan die tussen Tokio en Red Sun; beide behoren dus tot hetzelfde ras.",
+        "additional_matches": [
+          {
+            "endterm_code": "A8",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "role": "aanvullende rechtstreeks getoetste vaardigheid: gegevens halen en vergelijken uit de DNA-fingerprintafbeelding",
+            "rationale": "De conclusie berust op het daadwerkelijk vergelijken van de bandpatronen van Tokio, Red Sun en de referentierassen in de visuele DNA-fingerprint.",
+            "evidence": "De context toont de DNA-fingerprintbanen van verschillende rassen; vraag 25 vraagt de omvang van de bandverschillen tussen de referentierassen en tussen Tokio en Red Sun te vergelijken. Zonder de visuele gegevens te lezen kan de kandidaat het correcte antwoord niet bepalen.",
+            "official_codes": [
+              "A8"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
