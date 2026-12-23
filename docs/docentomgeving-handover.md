@@ -165,11 +165,11 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 ## Nacontrole — account-enumeratie en CI-status (23 december 2026)
 
 ### Beveiligingsverbetering op de feature-branch
-- Bij een mislukte login via de centrale docentpagina gaf de frontend voor Auth-fouten met de tekst `User not found` of `Email not found` expliciet aan dat er nog geen account bestond. Dat onderscheid is verwijderd: niet-rate-limit-gerelateerde fouten krijgen nu één generieke melding.
+- Bij een mislukte login via de centrale docentpagina kon een specifieke Auth-fout (`User not found`, `Email not found` of een e-mailrate-limit) accountbestaan verraden. Alle mislukte Auth-aanvragen krijgen nu dezelfde generieke melding; er is geen aparte account- of rate-limitmelding.
 - De normale succesmelding voor login blijft bewust neutraal: alleen wanneer er een account bij het e-mailadres hoort, wordt een eenmalige aanmeldlink bezorgd.
-- `tests/homepage-browser-test.cjs` simuleert nu expliciet een `User not found`-fout en controleert dat de bezoeker daarmee niet kan afleiden of het e-mailadres geregistreerd is.
+- `tests/homepage-browser-test.cjs` simuleert zowel een `User not found`-fout als `over_email_send_rate_limit` en controleert dat beide exact dezelfde algemene melding opleveren.
 - Gewijzigd: `docentomgeving.html` en `tests/homepage-browser-test.cjs`.
-- Commits: `591fff1f5f37375584ffaee5333ccb4bf3ecbd01` (frontend) en `d0988945ef4c55e1ca0b35ffceb6742e61c2859e` (regressietest).
+- Commits van de eerste gerichte wijziging: `591fff1f5f37375584ffaee5333ccb4bf3ecbd01` (frontend) en `d0988945ef4c55e1ca0b35ffceb6742e61c2859e` (regressietest). De aanscherping die ook rate-limitfouten neutraliseert, staat in de daaropvolgende commits `28f88355533781f75e01a34eab2ab8379d494f55` (frontend) en `5b34d6eb87c8dcfa615b2ac331f5bf3296240c50` (regressietest).
 
 ### Laatste status en vervolgstappen
 - De eerdere volledige workflow-run #5411 is volledig geslaagd; de eerder hangende `homepage-browser`-job is dus alsnog succesvol afgerond.
