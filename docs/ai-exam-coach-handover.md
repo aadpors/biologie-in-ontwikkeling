@@ -59,6 +59,17 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
 - De officiële antwoordcriteria zijn per vraag als redactioneel aandachtspunt vastgelegd. Onder meer: vraag 35 heeft de route `2–4–3–1–6`; bij vraag 36 zijn eigenschap én werking nodig; vraag 38 vraagt zowel B- als T-geheugencellen én verworven afweer.
 - Alle hints zijn eigen, korte formuleringen. Er zijn geen BiNaS-pagina's, scans, tabelwaarden of tabellen naar GitHub gekopieerd.
 
+### Vierde inhoudelijke batch — havo 2022 tijdvak 1, context Gieren in gevaar (24 december 2026)
+
+- Zes vragen uit de contextgroep `Gieren in gevaar` zijn van twee stapsgewijze hints voorzien; drie hebben een directe BiNaS-koppeling:
+  - `havo-2022-t1-q39` — `93B` (ecosysteem en kringloop van stoffen): onderscheid producenten, consumenten en afbrekers. Het CV-antwoord is bacteriën in vak 3 en gieren in vak 2. De officiële aanvulling kent voor de formulering 'bacteriën = reducenten, gieren = consumenten' samen 1 punt toe.
+  - `havo-2022-t1-q40` — geen BiNaS-tabel: de vraag gaat over de evolutionaire functie van de kale kop van gieren; hints laten meerdere geaccepteerde vorm-functie-redeneringen toe.
+  - `havo-2022-t1-q41` — `87A` (huid) en `87B` (warmteregulatie): warmte wordt met het bloed naar de huid van de kale kop vervoerd en kan daar door geringe isolatie worden afgegeven. Tabellen zijn algemene principes bij mensen, niet een afbeelding van een gier.
+  - `havo-2022-t1-q42` — `82F` (samenstelling van verteringssappen): maagsap bevat HCl, pH 1,5–3,5; tabel vermeldt dat HCl micro-organismen doodt. De tweede door het CV geaccepteerde route is het oplossen van bot/kalk door maagzuur; die toelichting komt uit het CV, niet letterlijk uit de tabel.
+  - `havo-2022-t1-q43` — geen directe BiNaS-tabel: de vraag gaat over het lot van een persistente gifstof. Het CV geeft achtereenvolgens `1 wel, 2 niet, 3 niet, 4 wel` (bloed, gal, voorurine, levercellen).
+  - `havo-2022-t1-q44` — geen directe BiNaS-tabel: de examengrafiek zelf is de bron voor aantal aaseters, verblijfsduur en afbraaksnelheid bij kadavers; hints sturen de leerling naar een verandering in de grafiek en de relatie met contact/infectieverspreiding.
+- Alle tabelnummers zijn aan de hand van de betreffende pagina's van BiNaS 7 gecontroleerd. De PDF of afbeeldingen zijn niet in GitHub of Cloudflare opgeslagen.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
