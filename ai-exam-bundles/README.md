@@ -6,7 +6,7 @@ Deze map bevat de door BioScope samengestelde bronbundels voor de AI-begeleider.
 
 1. De bestaande, definitief gepubliceerde examendataset wordt als bron gebruikt.
 2. `scripts/build-ai-exam-bundles.mjs` koppelt per vraag alle contextfragmenten die die vraag daadwerkelijk bevatten, het vraagfragment en het officiële CV-fragment.
-3. Het script maakt per bundel een SHA-256-fingerprint over vraag, de actuele CvTE-CE-rubricering (inclusief meerdere onderbouwde eindtermkoppelingen), context, geregistreerde naslagwerkverwijzingen en afbeeldingsbestanden.
+3. Het script maakt per bundel een SHA-256-fingerprint over vraag, de actuele CvTE-CE-rubricering (inclusief meerdere onderbouwde eindtermkoppelingen), context, geregistreerde naslagwerkverwijzingen, voorbereide vraaghints, redactionele aandachtspunten en afbeeldingsbestanden.
 4. Redactionele aanvullingen voor AI-bronbundels staan uitsluitend in `editorial-overrides.json`; ze wijzigen de Examenverwerker-brondata niet. Wijzigingen aan rubricering, rationale, BiNaS-verwijzingen of officiële antwoordtekst veranderen de fingerprint en maken bestaande reviewrecords ongeldig.
 5. Alleen een record in `reviewed-question-ids.json` met dezelfde fingerprint maakt een bundel beschikbaar. Verandert de inhoud, dan vervalt de goedkeuring vanzelf.
 6. Cloudflare Workers AI mag alleen bundels gebruiken die in `manifest.json` als `available: true` staan en zelf `review.status: approved` hebben.
@@ -57,7 +57,9 @@ Bij succes wordt uitsluitend `ai-exam-bundles/reviewed-question-ids.json` atomai
 - De actieve bronreview toont uitsluitend de huidige CvTE-rubricering voor het centraal examen (syllabus 2028, versie 2). Per vraag kunnen meerdere rechtstreeks getoetste eindtermen en specificaties binnen dit huidige programma worden vastgelegd, elk met een eigen rol en inhoudelijke onderbouwing. Het SLO-programma vanaf 2029 is uitgesteld en wordt niet getoond of gebruikt; oude koppelingen zijn alleen inactief archiefmateriaal.
 - Gesloten scorekaarten worden expliciet geïnterpreteerd als score per aantal correcte antwoordposities. Bij drie posities en scorekaart `[0,0,1,2]` zijn de vier uitkomsten dus 0 correcte = 0 punten, 1 = 0, 2 = 1 en 3 = 2.
 - Vraaggerichte uitsneden van officiële aanvullingen worden gebruikt waar de bronbrief meer niet-relevante administratieve tekst bevat. De hele relevante beoordelingsregel blijft behouden.
-- `BiNaS` wordt alleen als verwijzing naar een rechtmatig beschikbaar exemplaar opgenomen. BioScope distribueert geen BiNaS-bestand of afbeelding.
+- Een pending reviewkandidaat mag opnieuw worden geopend met een nieuwe bronfingerprint; alleen eerder goedgekeurde reviewrecords moeten exact overeenkomen. Lokale beslissingen worden uitsluitend hergebruikt bij de actuele fingerprint.
+- Voorbereide vraaghints moeten vraag- en contextgebonden zijn, in oplopende stappen zijn genummerd en een rechtstreekse bron- of denkstap ondersteunen. Redactionele aandachtspunten leggen afwijkende officiële alternatieven en essentiële CV-nuances vast.
+- `BiNaS` wordt alleen als verwijzing naar een rechtmatig beschikbaar exemplaar opgenomen. BioScope distribueert geen BiNaS-bestand, tabelinhoud of afbeelding. Voorbereide vraaghints zijn eigen, korte aanwijzingen in stappen; zij reproduceren geen BiNaS-tekst, tabellen, waarden of afbeeldingen. Redactionele aandachtspunten kunnen officiële aanvullingen of toegestane antwoordalternatieven expliciet onder de aandacht van de AI brengen.
 - Een lokale status `Controle nodig` is een reviewnotitie, geen definitieve blokkade. De kandidaat blijft `pending`; de reviewer kan dezelfde fingerprint verder controleren en pas daarna expliciet goedkeuren.
 
 De actieve redactionele overrides bevatten alleen actuele CvTE-koppelingen. Eerdere SLO-koppelingen vanaf 2029 zijn apart bewaard in \`editorial-overrides-2029-archive.json\`; dit archief wordt niet door de bundelbouwer geladen.

@@ -6,8 +6,24 @@ const assert = require("node:assert/strict");
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
   const pageErrors = [];
+  const consoleErrors = [];
+  const failedRequests = [];
+  const httpErrors = [];
   const nonReadRequests = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  page.on("requestfailed", request => failedRequests.push({
+    url: request.url(),
+    error: request.failure()?.errorText || "unknown"
+  }));
+  page.on("response", response => {
+    if (response.status() >= 400) httpErrors.push({
+      url: response.url(),
+      status: response.status()
+    });
+  });
   page.on("request", request => {
     if (!["GET", "OPTIONS"].includes(request.method())) {
       nonReadRequests.push(request.method() + " " + request.url());
@@ -16,11 +32,31 @@ const assert = require("node:assert/strict");
 
   try {
     await page.goto("http://127.0.0.1:8000/ai-exam-bundles/review.html", { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() =>
-      document.querySelector("#loadState")?.textContent === "Acht bronbundels gecontroleerd",
-      null,
-      { timeout: 60000 }
-    );
+    try {
+      await page.waitForFunction(() =>
+        ["Acht bronbundels gecontroleerd", "Bronreview geblokkeerd"].includes(
+          document.querySelector("#loadState")?.textContent
+        ),
+        null,
+        { timeout: 60000 }
+      );
+    } catch (error) {
+      const diagnostics = await page.locator("#loadState, #loadDetail, #globalState")
+        .evaluateAll(nodes => nodes.map(node => ({ id: node.id, text: node.textContent })));
+      throw new Error("Bronreviewpagina gaf binnen 60 seconden geen laadstatus. " + JSON.stringify({
+        diagnostics,
+        pageErrors,
+        consoleErrors,
+        failedRequests,
+        httpErrors
+      }) + " · " + error.message);
+    }
+    const loadState = await page.locator("#loadState").innerText();
+    const loadDetail = await page.locator("#loadDetail").innerText();
+    assert.equal(loadState, "Acht bronbundels gecontroleerd",
+      "De reviewpagina moet alle acht kandidaten met geldige bronhashes laden. " + JSON.stringify({
+        loadState, loadDetail, pageErrors, consoleErrors, failedRequests, httpErrors
+      }));
     assert.equal(await page.locator("#candidateList .candidate").count(), 8);
     assert.equal(await page.locator("#globalState").innerText(), "Bronintegriteit akkoord");
     assert.equal(await page.locator("#export").isEnabled(), true);
@@ -141,6 +177,11 @@ const assert = require("node:assert/strict");
     assert.equal(publishedManifestResponse.status(), 200);
     const publishedManifest = await publishedManifestResponse.json();
     assert.equal(exported.bundleVersion, publishedManifest.bundleVersion);
+    assert.equal(
+      exported.approvalPatch.questions["havo-2021-t1-q01"].sourceFingerprint,
+      publishedManifest.questions["havo-2021-t1-q01"].sourceFingerprint,
+      "Een nieuwe goedkeuring moet worden vastgelegd tegen de actuele manifestfingerprint."
+    );
     const patchIds = Object.keys(exported.approvalPatch.questions);
     assert.deepEqual(patchIds, ["havo-2021-t1-q01"],
       "Alleen de expliciet goedgekeurde kandidaat mag in de approval patch komen.");

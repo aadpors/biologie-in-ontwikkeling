@@ -14,6 +14,62 @@ De AI-examencoach geeft leerlingen uitsluitend vraaggebonden formatieve onderste
 
 Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy, bescherming tegen prompt injection en geen kosten voor de school. De AI is geen examinator en mag geen beoordelingscriteria of toegestane alternatieven verzinnen.
 
+## BiNaS-hints — eerste gecontroleerde stap (23 december 2026)
+
+- De volledige BiNaS 7-PDF is uitsluitend beschikbaar in de privébibliotheek van ChatGPT; het bestand is niet naar GitHub gekopieerd en niet naar Cloudflare geüpload.
+- De inhoudsopgave is geïnventariseerd. De belangrijkste biologiehoofdstukken lopen globaal van tabel 67 tot en met 95: aminozuren/eiwitten, dissimilatie, fotosynthese, DNA/RNA, cellen, weefsels, vertering, ademhaling, bloed/circulatie, uitscheiding, voortplanting, zintuigen, zenuwstelsel, hormonen, beweging, planten, ecologie en evolutie.
+- Inhoudelijk bevestigde koppelingen in deze benchmarkbatch:
+  - `vwo-2021-t2-q30` (PKU) → BiNaS 7, tabel `67H1` (fenylalanine en tyrosine).
+  - `vwo-2021-t1-q01` (stolsel linker-/rechterboezem) → tabellen `84C1` (hartbouw) en `84A1` (bloedsomloop).
+  - `vwo-2021-t1-q03` (boezemfibrilleren en prikkelgeleiding) → tabel `84D2` (prikkelgeleiding van het hart).
+  - `vwo-2021-t1-q20` (CRISPR-Cas, transcriptie/translatie) → tabel `71E`.
+  - De examenvraag/context en de relevante BiNaS-pagina's zijn visueel gecontroleerd; bij vraag 30 is ook de officiële aanvulling gecontroleerd.
+- Bij vier andere benchmarkvragen is geen voldoende directe BiNaS-tabel gevonden: `havo-2021-t1-q01` (tekenzuigsnuit/monddeel), `havo-2021-t1-q03` (huidlaag en bloedvaten), `havo-2021-t1-q04` (temperatuurreacties) en `vwo-2024-t1-q32` (X-gebonden stamboom). Daar voegen we bewust geen geforceerde verwijzing toe. Voor de huidvraag is de algemene weefseltabel 80B/80C bekeken, maar die toont geen directe doorsnede van de menselijke huid; de bestaande generieke BiNaS-verwijzing is daarom verwijderd en vervangen door een redactionele waarschuwing om geen tabelnummer te verzinnen.
+- De vraag heeft een officiële aanvulling: zowel antwoord B als D wordt volledig geaccepteerd. Dit staat als redactioneel aandachtspunt in de AI-bundel zodat de coach B niet als fout afwijst.
+- De voorgestelde wijziging introduceert `preparedHints` (getrapte, eigen formuleringen) en `editorialNotes` in de bundelbuilder. Beide worden onderdeel van de source fingerprint; elke wijziging maakt een eerdere bronreview dus ongeldig.
+- De AI-Worker krijgt deze velden in zijn broncontext en moet maximaal één hintstap per beurt vrijgeven. Geen BiNaS-tabelinhoud, PDF-pagina, afbeelding of databestand wordt gekopieerd.
+- De acht bronreviewkandidaten hadden in `reviewed-question-ids.json` nog fingerprints van een eerdere bundelversie. De reviewpagina blokkeerde daardoor alle pending kandidaten. De controle is aangepast: een pending kandidaat mag opnieuw worden beoordeeld met de actuele manifestfingerprint; een reeds goedgekeurde kandidaat blijft een exacte fingerprintmatch vereisen. Lokale beslissingen worden alleen hergebruikt als hun fingerprint actueel is. Geen reviewrecord is hiermee goedgekeurd of inhoudelijk aangepast.
+- De verdere BiNaS-examkoppeling volgt in kleine batches. Een tabelnummer wordt alleen toegevoegd na controle van zowel de examenvraag/context als de betreffende BiNaS-tabel; bij twijfel blijft de verwijzing leeg.
+- Deze eerste batch staat op branch `feat/binas-ai-hints-step1`. Na merge moet de publicatieworkflow de bundels opnieuw bouwen. De leerling-AI blijft uitgeschakeld; er is geen Worker-deployment of Cloudflare-aanroep uitgevoerd.
+
+### Tweede inhoudelijke batch — havo 2022 tijdvak 1 (23 december 2026)
+
+- Vier vragen uit de contextgroep `Obesitas en diabetes type 2` zijn nu inhoudelijk gekoppeld aan BiNaS 7:
+  - `havo-2022-t1-q22` — `85B` (glucose in bloedplasma, voorurine en urine) en `85C` (water- en stoftransport in het nefron).
+  - `havo-2022-t1-q23` — `89A` (werking van insuline).
+  - `havo-2022-t1-q24` — `89A` (werking van insuline) en `89B` (werkingsmechanisme van peptidehormonen in doelcellen).
+  - `havo-2022-t1-q25` — `71E` (transcriptie en translatie; translatie levert eiwitten).
+- Van iedere vraag zijn twee opeenvolgende hints voorbereid, met daarnaast een redactionele notitie die de correcte interpretatie van het officiële CV bewaakt.
+- Voor vraag 22 maakt de hint expliciet onderscheid tussen ultrafiltratie en waterterugresorptie. Voor vraag 24 wordt voorkomen dat de AI een tekort aan insuline noemt als hoofdverklaring, omdat in het experiment insuline is ingespoten.
+- Vraag 26 over epigenetische overdracht is bewust nog niet aan een BiNaS-tabel gekoppeld: de geraadpleegde tabellen over chromosoomstructuur, DNA en transcriptieregulatie ondersteunen deze specifieke epigenetische verklaring niet rechtstreeks.
+- Vraag 21 over organisatieniveaus is zonder BiNaS-verwijzing gelaten. Voor deze reeks zijn alleen concrete, bruikbare naslagwerktabellen opgenomen.
+- De BiNaS-PDF en scanbestanden zijn niet aan GitHub toegevoegd; alleen tabelverwijzingen, eigen hints en beoordelingsnotities staan in de overrides.
+
+### Derde inhoudelijke batch — havo 2022 tijdvak 1, context Vaccinatie tegen mazelen (24 december 2026)
+
+- Zeven vragen uit de contextgroep zijn inhoudelijk bekeken; zes krijgen nieuwe hints, waarvan vijf met directe BiNaS-verwijzingen:
+  - `havo-2022-t1-q31` — twee hints over actief versus passief immuniseren. Er is geen BiNaS-tabel gevonden die dit specifieke onderscheid rechtstreeks weergeeft; daarom geen tabelnummer opgenomen.
+  - `havo-2022-t1-q32` — `88C1` (mediane doorsnede van de hersenen) als anatomische wegwijzer naar de hersenstam. De tabel toont de anatomie, niet het verloop van de niesreflex zelf.
+  - `havo-2022-t1-q34` — `67G3` (fosfolipiden) en `67H2` (molecuulstructuren van eiwitten), om membraanlipiden te onderscheiden van de eiwitklasse waartoe een receptor behoort.
+  - `havo-2022-t1-q35` — `84A` (bloedsomloop van een volwassene) en `84N` (lymfevaten en lymfoïde organen, waaronder de milt) voor de route vanaf de bovenste holle ader naar de milt.
+  - `havo-2022-t1-q36` — `84J2` (niet-specifieke barrières tegen micro-organismen); de tabel noemt de trilharen in neusholte/luchtpijp, slijmafvoer en biochemische barrières. Dit sluit direct aan op de voorbeelden in het CV.
+  - `havo-2022-t1-q37` — `83A` (longen), waarin de bronchiole rechtstreeks is gelabeld.
+  - `havo-2022-t1-q38` — `84J3` (niet-specifieke versus specifieke afweer) en `84L2` (humorale en cellulaire immuniteit); deze tonen respectievelijk verworven afweer en B-/T-geheugencellen.
+- Vraag 33 is bewust niet gekoppeld: tabel 83B toont normale ademhalingsbewegingen, maar geen specifieke niesreflex of de rol van buikspieren tijdens een nies. Er is dus geen directe BiNaS-onderbouwing voor de gevraagde spieractie.
+- De officiële antwoordcriteria zijn per vraag als redactioneel aandachtspunt vastgelegd. Onder meer: vraag 35 heeft de route `2–4–3–1–6`; bij vraag 36 zijn eigenschap én werking nodig; vraag 38 vraagt zowel B- als T-geheugencellen én verworven afweer.
+- Alle hints zijn eigen, korte formuleringen. Er zijn geen BiNaS-pagina's, scans, tabelwaarden of tabellen naar GitHub gekopieerd.
+
+### Vierde inhoudelijke batch — havo 2022 tijdvak 1, context Gieren in gevaar (24 december 2026)
+
+- Zes vragen uit de contextgroep `Gieren in gevaar` zijn van twee stapsgewijze hints voorzien; drie hebben een directe BiNaS-koppeling:
+  - `havo-2022-t1-q39` — `93B` (ecosysteem en kringloop van stoffen): onderscheid producenten, consumenten en afbrekers. Het CV-antwoord is bacteriën in vak 3 en gieren in vak 2. De officiële aanvulling kent voor de formulering 'bacteriën = reducenten, gieren = consumenten' samen 1 punt toe.
+  - `havo-2022-t1-q40` — geen BiNaS-tabel: de vraag gaat over de evolutionaire functie van de kale kop van gieren; hints laten meerdere geaccepteerde vorm-functie-redeneringen toe.
+  - `havo-2022-t1-q41` — `87A` (huid) en `87B` (warmteregulatie): warmte wordt met het bloed naar de huid van de kale kop vervoerd en kan daar door geringe isolatie worden afgegeven. Tabellen zijn algemene principes bij mensen, niet een afbeelding van een gier.
+  - `havo-2022-t1-q42` — `82F` (samenstelling van verteringssappen): maagsap bevat HCl, pH 1,5–3,5; tabel vermeldt dat HCl micro-organismen doodt. De tweede door het CV geaccepteerde route is het oplossen van bot/kalk door maagzuur; die toelichting komt uit het CV, niet letterlijk uit de tabel.
+  - `havo-2022-t1-q43` — geen directe BiNaS-tabel: de vraag gaat over het lot van een persistente gifstof. Het CV geeft achtereenvolgens `1 wel, 2 niet, 3 niet, 4 wel` (bloed, gal, voorurine, levercellen).
+  - `havo-2022-t1-q44` — geen directe BiNaS-tabel: de examengrafiek zelf is de bron voor aantal aaseters, verblijfsduur en afbraaksnelheid bij kadavers; hints sturen de leerling naar een verandering in de grafiek en de relatie met contact/infectieverspreiding.
+- Alle tabelnummers zijn aan de hand van de betreffende pagina's van BiNaS 7 gecontroleerd. De PDF of afbeeldingen zijn niet in GitHub of Cloudflare opgeslagen.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.

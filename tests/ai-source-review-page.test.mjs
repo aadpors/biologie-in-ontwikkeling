@@ -23,7 +23,8 @@ assert.match(script, /model-evaluation-cases\.json/);
 assert.match(script, /JSON\.stringify\(ids\)\s*!==\s*JSON\.stringify\(evalIds\)/,
   "De acht reviewkandidaten moeten exact overeenkomen met de unieke vragen uit de tien benchmarkgevallen.");
 assert.match(script, /entry\.bundleSha256/);
-assert.match(script, /record\.sourceFingerprint\s*!==\s*entry\.sourceFingerprint/);
+assert.match(script, /isApproved\s*&&\s*record\.sourceFingerprint\s*!==\s*entry\.sourceFingerprint/,
+  "Een verlopen fingerprint blokkeert geen pending kandidaat, maar wel het hergebruik van een goedkeuring.");
 assert.match(script, /bundle\.sourceFingerprint\s*!==\s*entry\.sourceFingerprint/);
 assert.match(script, /bundle\.review\.status\s*!==\s*\(isApproved\s*\?\s*"approved"\s*:\s*"pending"\)/,
   "Een reeds goedgekeurde kandidaat en een pending kandidaat moeten beide veilig kunnen worden ingelezen.");
