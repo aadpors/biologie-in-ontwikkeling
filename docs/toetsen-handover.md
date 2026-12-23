@@ -362,12 +362,25 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Practice-set Supabase Auth/PostgREST-integratie: geslaagd, run `51355160396`.
 - Websitevalidatie: run `51355160369`.
 - Binnen die websitevalidatie zijn de algemene statische validator, docent-/oefensetbrowser, leerlingaccountbrowser, adminbrowser, homepagebrowser, lokale Supabase-leerlingtests en **AI-source-review-browser** geslaagd. De AI-source-review-browser slaagt nu op de actuele main-bundels en actuele reviewstatussen; de eerdere afbeeldingshashfout uit run `51341781226` treedt op deze geïntegreerde versie niet meer op.
-- De browser-practical-job heeft de Examenverwerker-bronsynchronisatie, herstel van gesplitste bronbestanden, rubriceringstoets voor beide examenprogramma's, datasetbouw en renderen van antwoordmodeluitsneden succesvol afgerond. De laatste stap, de Chromium-proef op de volledig opnieuw opgebouwde examenmodule, staat bij deze handover-update nog op **in uitvoering**. De run is dus nog niet integraal groen verklaard.
+- De browser-practical-job heeft alle stappen succesvol afgerond: Examenverwerker-bronsynchronisatie, herstel van gesplitste bronbestanden, rubriceringstoets voor beide examenprogramma's, datasetbouw, renderen van antwoordmodeluitsneden en de Chromium-proef op de volledig opnieuw opgebouwde examenmodule.
 
 ### Veiligheids- en vrijgavestatus
 - Geen wijzigingen naar `main` gemerged; geen productie-Supabase-migratie uitgevoerd; geen GitHub Pages-deployment gestart.
 - De leerling-AI blijft uitgeschakeld. De setgebonden AI-marker is uitsluitend voorbereid en getest; er is geen AI-activatie of Worker-deployment uitgevoerd.
-- De twee oefensetdatabasetests en de setbrowser zijn groen, maar vrijgave blijft geblokkeerd totdat de laatste browser-practical-job en de volledige websitevalidatie succesvol zijn afgerond en de PR afzonderlijk is beoordeeld.
+- De twee oefensetdatabasetests, setbrowser, AI-bronreviewbrowser en volledige websitevalidatie zijn groen. Vrijgave blijft een afzonderlijke stap: PR #154 is nog open en niet gemerged; productie is niet gewijzigd.
 
 ### Eerstvolgende stap
-- Controleer de afronding van browser-practical in websitevalidatierun `51355160369`. Bij succes wordt alleen deze statusregel bijgewerkt; bij falen wordt eerst de exacte falende stap onderzocht en gericht hersteld.
+- Voer vóór vrijgave nog een laatste PR-review uit. Pas daarna kan PR #154 afzonderlijk worden gemerged; productiemigratie en GitHub Pages-publicatie vereisen daarna hun eigen gecontroleerde vrijgavestappen.
+
+
+## Eindstand validatie geïntegreerde oefensetfeature — 23 december 2026
+
+- Alle drie CI-workflows zijn op code-integratiecommit `00978d75619b5fbea0ce8f07956452dcaaa7a1c3` volledig geslaagd:
+  - Websitevalidatie run `51355160369`: success. Alle jobs met inhoudelijke checks zijn groen, inclusief `validate`, `practice-browser`, `ai-source-review-browser`, `browser-practical`, `learner-supabase-local`, `learner-account-browser`, `admin-browser` en `homepage-browser`. De optionele preview- en hosted-edge-smoke-jobs zijn overgeslagen volgens workflowvoorwaarden.
+  - Practice-set PostgreSQL-integratie run `51355160429`: success.
+  - Practice-set Supabase Auth/PostgREST-integratie run `51355160396`: success.
+- De `browser-practical`-job is volledig afgerond: datasetbouw vanaf de actuele Examenverwerker-bron, dual-programme rubricering, renderen van officiële antwoordmodeluitsneden en de Chromium-browserproef op de opnieuw opgebouwde examenmodule zijn allemaal geslaagd.
+- De AI-source-reviewbrowser controleerde de acht reviewkandidaten op de actuele `main`-bronbundels; deze job slaagde. De eerdere SHA-mismatch uit de oudere branch-run `51341781226` is hiermee opgelost door de actuele `main`-bundels en reviewmetadata te integreren, niet door de hashcontrole te verzwakken.
+- Na de geslaagde codevalidatie is uitsluitend deze handover bijgewerkt in documentatiecommit `08f4468c93e53059aa399921b0b78625767c8d6c`. Die commit verandert geen applicatiecode, migraties, tests of publicatiedata; de hierboven genoemde groene run valideert de volledige codeboom van zijn ouder `00978d7`.
+- PR #154 staat nog open. GitHub meldt de branch up-to-date met `main` (0 commits achter) en `mergeable: true`. Er is niet gemerged.
+- Geen productie-Supabase-schemawijzigingen, geen Worker-deployment, geen AI-activatie en geen GitHub Pages-deployment uitgevoerd.
