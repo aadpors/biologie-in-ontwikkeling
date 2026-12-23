@@ -187,7 +187,7 @@
     { id: "contextCompleteAndOrdered", label: "Alle relevante contextfragmenten zijn aanwezig, inhoudelijk passend en staan in de juiste volgorde." },
     { id: "answerModelMatchesOfficialCv", label: "Het officiële correctievoorschrift, de antwoordcriteria en de scoreverdeling komen overeen." },
     { id: "supplementChecked", label: "Eventuele officiële aanvulling is aanwezig en correct verwerkt; als er geen aanvulling is, is dat aan de bron gecontroleerd." },
-    { id: "curriculumMappingChecked", label: "De koppeling aan het huidige én toekomstige examenprogramma is inhoudelijk verdedigbaar." }
+    { id: "curriculumMappingChecked", label: "De koppeling aan het huidige examenprogramma biologie CE 2028 is inhoudelijk verdedigbaar." }
   ];
 
   function setGlobalStatus(text, type) {
@@ -423,8 +423,7 @@
     grid.className = "rubric-grid";
     const programmes = bundle.question.classification && bundle.question.classification.programmes || {};
     const items = [
-      { key: "current", title: "Huidig examenprogramma" },
-      { key: "from2029", title: "Nieuw examenprogramma" }
+      { key: "current", title: "Huidig examenprogramma CE 2028" }
     ];
     items.forEach(function (item) {
       const record = programmes[item.key] || {};
