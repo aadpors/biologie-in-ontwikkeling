@@ -484,3 +484,4 @@ De publicatiebouwer gebruikt alleen de huidige CE-rubricering. De toekomstige SL
 
 De test \`tests/exam-programme-rubricering-test.mjs\` controleert de actuele framework-id, CE-afbakening, eindterm, deelconcept, bewijs en de inactieve status van de archiefvelden. De volledige publicatieworkflow moet na samenvoegen worden gecontroleerd voordat de nieuwe dataset als gepubliceerd wordt beschouwd.
 
+Vwo-bronnuance: tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16) gebruiken de namen van A15 en A16 in omgekeerde volgorde. Een A15/A16-koppeling wordt daarom niet automatisch toegekend; bij relevante vragen is menselijke controle vereist.
