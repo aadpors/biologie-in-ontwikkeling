@@ -516,5 +516,59 @@ class RubriceringAITests(unittest.TestCase):
                 self.assertIn(expected_feedback, chat.call_args_list[1].args[0][-1]["content"])
 
 
+    def test_current_only_prompt_uses_2028_guidance_and_official_crosswalk(self):
+        config = small_config()
+        config["mode"] = "current_only"
+        config["future"] = None
+        config["current"]["id"] = "havo-current-ce-2028"
+        config["current"]["source"] = "CvTE, Syllabus biologie havo 2028, versie 2"
+        config["current"]["endterms"][0]["official_codes"] = ["B2"]
+        config["guidance"] = {
+            "contextAreas": ["Energie", "Gezondheid", "Duurzaamheid"],
+            "masteryLevels": {"benoemen": ["beschrijven"], "verklaren": ["uitleggen"]},
+            "classificationRules": [
+                "Gebruik alleen de CE-subdomeinen.",
+                "Het programma vanaf 2029 is buiten scope."
+            ],
+        }
+        messages = rubricering_ai._messages(
+            [{"question_number": 1, "question_text": "Leg uit hoe homeostase werkt."}],
+            config["current"], None, config["themes"], config["guidance"],
+        )
+        payload = json.loads(messages[-1]["content"])
+        self.assertIn("uitsluitend", payload["task"])
+        self.assertIn("CE 2028", payload["task"])
+        self.assertEqual(payload["current_programme"]["endterms"][0]["official_codes"], ["B2"])
+        self.assertEqual(payload["context_areas"], config["guidance"]["contextAreas"])
+        self.assertEqual(payload["mastery_levels_and_verbs"], config["guidance"]["masteryLevels"])
+        self.assertTrue(any("vanaf 2029" in rule for rule in payload["rules"]))
+        self.assertNotIn("future_programme", payload)
+        self.assertNotIn("future_matches", payload["required_json"]["questions"][0])
+
+    def test_rubricate_current_only_returns_official_code_without_future_mapping(self):
+        config = small_config()
+        config["mode"] = "current_only"
+        config["future"] = None
+        config["current"]["id"] = "havo-current-ce-2028"
+        config["current"]["endterms"][0]["official_codes"] = ["B2"]
+        config["guidance"] = {"classificationRules": ["CE only"]}
+        response = mapped_model_response()
+        response["questions"][0].pop("future_matches")
+        response["questions"][0].pop("future_no_match_reason")
+        with patch.object(
+            rubricering_ai, "_chat",
+            return_value=json.dumps(response, ensure_ascii=False),
+        ):
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=question_payload(),
+                answers=[],
+                config=config,
+            )
+        assignment = result["questions"][0]
+        self.assertIsNone(assignment["future_programme"])
+        self.assertEqual(assignment["current_programme_matches"][0]["official_codes"], ["B2"])
+        self.assertEqual(result["ai_revision"], "rubricering-ai-v4-current-ce-2028")
+
+
 if __name__ == "__main__":
     unittest.main()
