@@ -43,8 +43,7 @@ for (const item of rubric.questions) {
   assert.equal(frameworks.current.scope, "CE", key + ": rubricering is niet tot CE afgebakend");
   assert.equal(item.current?.framework_id, frameworks.current.id, key + ": verkeerde CvTE-bron");
   assert.ok(String(item.current.rationale || "").trim().length >= 20, key + ": CvTE-motivering ontbreekt");
-  assert.ok(String(item.current.revalidation_status || "").includes("pending"),
-    key + ": status van detailcontrole aan syllabus 2028 ontbreekt");
+  const detailedReviewPending = String(item.current.revalidation_status || "").includes("pending");
   if (item.current.status === "no_direct_match") {
     assert.ok(String(item.current.reason || "").trim().length >= 20, key + ": CvTE no_direct_match zonder motivering");
   } else {
@@ -52,6 +51,21 @@ for (const item of rubric.questions) {
     assert.ok(currentTerm, key + ": onbekende CvTE-eindterm");
     assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
     assert.ok(currentTerm.concepts?.includes(item.current.concept_code), key + ": ongeldig CvTE-subconcept");
+    if (!detailedReviewPending) {
+      const conceptCode = String(item.current.concept_code || "").split(" ", 1)[0];
+      if (String(item.current.endterm_code || "").startsWith("A")) {
+        assert.equal(item.current.specification_ref, item.current.endterm_code, key + ": domein-A-specificatiereferentie ontbreekt");
+        assert.equal(item.current.mastery_level, "vaardigheid", key + ": domein-A-beheersingsniveau ontbreekt");
+        assert.equal(item.current.mastery_verb, "n.v.t.", key + ": domein-A-beheersingswerkwoord is ongeldig");
+      } else {
+        assert.ok(String(item.current.specification_ref || "").startsWith(conceptCode + ", specificatie "),
+          key + ": exacte syllabus-specificatierij ontbreekt");
+        const mastery = taxonomy.rubriceringGuidance2028.masteryLevels[item.level] || {};
+        assert.ok((mastery[item.current.mastery_level] || []).some(verb =>
+          String(verb).toLowerCase() === String(item.current.mastery_verb || "").toLowerCase()
+        ), key + ": beheersingswerkwoord past niet bij het niveau");
+      }
+    }
   }
   assert.equal(item.from2029?.active, false, key + ": toekomstprogramma is niet inactief gearchiveerd");
 
