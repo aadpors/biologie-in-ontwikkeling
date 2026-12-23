@@ -85,11 +85,24 @@
             ]
           },
           "from2029": {
-            "endterm_id": "ET23",
-            "endterm_label": "ET23 · De leerling redeneert met systemen. (C · Denkwijzen)",
-            "subdomain_code": "C",
-            "subdomain": "Denkwijzen",
-            "rationale": "De vraag vraagt om redeneren over het samenwerkende prikkelgeleidingssysteem van boezems, tussenschot, AV-knoop en kamers."
+            "endterms": [
+              {
+                "endterm_id": "ET23",
+                "endterm_label": "ET23 · De leerling redeneert met systemen. (C · Denkwijzen)",
+                "subdomain_code": "C",
+                "subdomain": "Denkwijzen",
+                "role": "primary",
+                "rationale": "De vraag vraagt om redeneren over het samenwerkende prikkelgeleidingssysteem van boezems, tussenschot, AV-knoop en kamers."
+              },
+              {
+                "endterm_id": "ET25",
+                "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+                "subdomain_code": "C",
+                "subdomain": "Denkwijzen",
+                "role": "related",
+                "rationale": "De structuur van het niet-geleidende tussenschot en de AV-knoop verklaart de functie van de elektrische geleiding."
+              }
+            ]
           },
           "from2029_endterms": [
             {
