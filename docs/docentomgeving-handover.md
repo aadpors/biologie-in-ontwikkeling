@@ -3,7 +3,7 @@
 **Laatst bijgewerkt:** 23 december 2026  
 **Werkbranch:** feature/docentomgeving-auth-privacy  
 **Basis:** main  
-**Status:** stap 1 (inventarisatie) en stap 2 (server-side automatische docentrol) afgerond. De roltrigger is in productie toegepast en getest; de frontendregistratie, centrale login en privacyverklaring zijn nog niet gebouwd.
+**Status per 23 december 2026:** stappen 1 en 2 zijn afgerond; stap 3 (centrale docentlandingspagina en registratie-interface) en stap 4 (aansluiting docentpagina's en accountgebonden publicatiestemmen) zijn op de feature-branch gebouwd. De roltrigger uit stap 2 staat in productie. De nieuwe stemmigratie, frontendwijzigingen en CI-validatie zijn nog niet naar `main` gemerged of live gepubliceerd.
 
 ## Doel
 
@@ -65,9 +65,9 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 
 1. **Eén gedeelde Supabase-clientconfiguratie en auth-helper.** Alle docentpagina's moeten dezelfde projectconfiguratie gebruiken, dezelfde persistente sessie herkennen en dezelfde teacher/admin rolcontrole toepassen. Houd de SDK-versie consistent en gepind.
 2. **Centrale docentlandingspagina.** Beschrijf oefensets, leerlingrapportage, bibliotheek/publicaties en docentvoorkeuren. Toon opties om in te loggen en een account aan te maken. Bewaar na login de beoogde bestemming zodat een docent terugkeert naar de opgevraagde pagina.
-3. **Toegang per paginatype.** Bibliotheek en docentgereedschap worden docent-only; leerlingpagina's blijven publiek/leerlinggericht; beheer- en AI-bronreview blijven admin-only.
+3. **Toegang per paginatype.** De bibliotheekinhoud blijft openbaar leesbaar; stemmen op publicaties zijn alleen beschikbaar voor ingelogde docent-/beheeraccounts. Oefensetbouwer en rapportage vereisen de centrale docentaanmelding. Leerlingpagina's blijven publiek/leerlinggericht; beheer- en AI-bronreview blijven admin-only.
 4. **Accountaanmaak.** Besluit is genomen: iedere nieuwe permanente e-mailregistratie wordt automatisch teacher. De database-trigger is al toegepast; bouw nu de registratie-interface met Supabase magic link en shouldCreateUser=true. Geef nooit vanuit browsercode app_metadata.role uit.
-5. **Stemmen migreren.** Maak de bestaande stemmen geschikt voor ingelogde docenten met RLS die alleen de eigen stemmen laat lezen/wijzigen. Aggregate totalen moeten veilig blijven. Behoud oude anonieme stemmen; bepaal hoe deze als historische totalen worden meegeteld. Geen verlies of automatische identiteitstoewijzing.
+5. **Stemmen migreren.** Op de feature-branch is de nieuwe stemarchitectuur uitgewerkt: nieuwe stemmen zijn gekoppeld aan de Auth-ID van de docent; RLS laat alleen eigen docentstemmen lezen, toevoegen, wijzigen en intrekken. De bestaande vijf anonieme stemmen blijven ongewijzigd in de tabel en blijven meetellen in uitsluitend geaggregeerde totalen. Geen verlies of automatische identiteitstoewijzing. De migratie is nog niet op productie toegepast.
 6. **E-mailtemplate.** Leg expliciet uit: de link is eenmalig; bewaar het e-mailadres waarmee het account is aangemaakt; op een nieuw apparaat vraag je via de docentomgeving een nieuwe link aan; een reeds ingelogde browser onthoudt de sessie. De exacte Supabase Auth e-mailtemplate moet in het Dashboard worden gecontroleerd/aangepast.
 7. **Privacyverklaring.** Maak pas een publieke pagina nadat de verwerkingsverantwoordelijke, contactgegevens, rechtsgronden, bewaartermijnen, verwerkers/subverwerkers, doorgiften en procedure voor privacyverzoeken zijn vastgesteld. Link de verklaring vanaf docentlogin, landingspagina, bibliotheek en leerlingomgeving. Schrijf ook een korte, begrijpelijke leerlinguitleg.
 8. **Tests.** Test loginlink op dezelfde en nieuwe browser, meerdere apparaten, refresh en sessievernieuwing, logout, rolweigering, directe URL-toegang, stem lezen/wijzigen/verwijderen, behoud van oude stemtotalen, leerlinglogin en rapportage-isolatie. Test alle bestaande browser- en Supabase/RLS-tests.
@@ -78,7 +78,7 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - Wat is het formele privacycontactadres en postadres? Is er een FG/privacyfunctionaris?
 - Bestaande, oudere Auth-accounts zonder teacher/adminrol worden niet automatisch gepromoveerd; identificeer en beoordeel zo'n account alleen wanneer de eigenaar daar aanleiding toe geeft.
 - Welke bewaartermijnen zijn passend en worden technisch uitgevoerd?
-- Hoe moeten historische anonieme stemmen na de omzetting worden meegeteld?
+- Historische stemmen: besluit genomen — de vijf bestaande anonieme stemmen blijven als historische records bestaan en tellen mee in de aggregate totals; ze worden niet aan individuele docentaccounts gekoppeld.
 - Welke afspraken en subverwerkers gelden voor GitHub en Supabase?
 
 ## Wijzigingen in stap 1 en 2
@@ -116,3 +116,45 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 ### Implementatiebestanden
 - Nieuw: `docentomgeving.html`.
 - Gewijzigd: `scripts/validate-site.mjs`, `tests/homepage-browser-test.cjs`.
+
+
+## Stap 4 — centrale sessie voor docentgereedschap en accountgebonden publicatiestemmen (23 december 2026)
+
+### Centrale aanmelding op bestaande docentpagina's
+- `toetsen.html?docent=1` gebruikt geen eigen e-mailformulier of `signInWithOtp` meer. Zonder geldige sessie of docentrol verwijst deze route naar `docentomgeving.html` met `next=toetsen.html?docent=1`. Een bestaande geldige docent-/beheersessie geeft direct toegang tot de bouwer.
+- De oude route `toetsen.html` zonder docentparameter blijft de leerlingroute naar de gedeelde-oefensetcode-invoer; gedeelde oefencodes blijven doorsturen naar de leerlingoefenmodule.
+- `oefenset-rapportage.html?id=...` controleert de bestaande sessie met `getSession()` en `getUser()`. Zonder docent-/beheerrol wordt de docent naar de centrale ingang gestuurd met behoud van het rapportage-ID. De rapportage-RPC en eigenaarscontrole blijven ongewijzigd actief.
+- De centrale docentpagina valideert return-bestemmingen op een exacte toegestane bestandspadnaam. Een externe URL of een ander pad wordt niet als terugkeerbestemming geaccepteerd.
+
+### Openbare bibliotheek en publicatiestemmen
+- `bibliotheek.html` blijft publiek toegankelijk; wetenschap, didactiek, publicaties en filters zijn zonder docentlogin leesbaar.
+- De bibliotheek maakt niet langer automatisch een anoniem Supabase Auth-account aan voor stemmen. Een bezoeker zonder docentrol ziet een verwijzing naar de centrale docentlogin en kan geen stem uitbrengen.
+- Een geverifieerd account met serverbeheerde `app_metadata.role = teacher|admin` kan een stem per publicatie en doelgroep vastleggen. De stem wordt aan de Auth-ID gekoppeld en synchroniseert daardoor tussen apparaten waarop met hetzelfde account is ingelogd.
+- De frontend gebruikt dezelfde persistente Supabase-sessie en SDK-versie als de centrale docentomgeving. Een leerlingaccount of anonieme sessie krijgt geen stemrechten.
+- Gezamenlijke totalen blijven beschikbaar in de openbare bibliotheek. De RPC geeft uitsluitend aantallen per publicatie en doelgroep terug; geen individuele gebruikers-ID's of stemrijen.
+- De actuele productie-inventaris vóór deze migratie bevatte vijf stemmen, alle van anonieme sessies. Geen van deze rijen is verwijderd of aan een docentaccount toegewezen.
+
+### Nieuwe database-migratie — nog niet uitgevoerd op productie
+- Nieuw: `supabase/migrations/20261223213000_publication_feedback_teacher_votes.sql`.
+- De migratie vervangt de bestaande anonymous-only RLS-policies door eigen-stem policies voor niet-anonieme accounts met `app_metadata.role = teacher|admin`.
+- De private aggregate-helper telt historische en nieuwe stemmen samen, maar retourneert alleen totalen. De publieke wrapper blijft SECURITY INVOKER.
+- De tabel houdt RLS aan; de migratie geeft geen publieke toegang tot individuele stemrijen.
+- Productie-Supabase is alleen-lezen onderzocht. De migratie is niet toegepast; bestaande rijen, Auth-accounts, rollen en stemtotalen zijn niet gewijzigd.
+
+### Tests toegevoegd / uitgebreid
+- `scripts/validate-site.mjs`: controleert centrale authenticatie op bouwer en rapportage, ontbreken van anonieme bibliotheeksessies en aanwezigheid van de docent-RLS-migratie.
+- `tests/homepage-browser-test.cjs`: controleert dat de bibliotheek publiek leesbaar blijft, bezoekers zonder docentrol niet kunnen stemmen en een docentstem aan de juiste Auth-ID wordt gekoppeld.
+- `tests/practice-sets-browser-test.cjs`: controleert centrale doorsturing vanaf bouwer en rapportage, behoud van de oorspronkelijke bestemming en weigering van een leerlingaccount.
+- Nieuw: `tests/publication-feedback-supabase-e2e.mjs`: lokale Supabase-integratietest voor automatische docentrol, leerlinguitsluiting, eigen stemrechten, openbare aggregate totals en bescherming van individuele stemrijen.
+- `.github/workflows/validate-site.yml`: voert de nieuwe stem/RLS-integratietest uit in de geïsoleerde lokale Supabase-job.
+
+### Publicatie- en productiegrens
+- Alle stap-4-wijzigingen staan op `feature/docentomgeving-auth-privacy` en vallen binnen draft-PR [#158](https://github.com/aadpors/biologie-in-ontwikkeling/pull/158).
+- Niet samengevoegd naar `main`; niet gepubliceerd op GitHub Pages.
+- De nieuwe stemmigratie is niet op productie toegepast. De productieomgeving gebruikt dus nog de oude anonieme stempolicies totdat de feature na review afzonderlijk wordt vrijgegeven.
+- Geen productieaccounts, rollen, oefensets, leerlinggegevens of historische stemmen gewijzigd.
+
+### Nog te valideren
+- Volledige CI op de actuele feature-branch, in het bijzonder de openbare bibliotheek-/docentstem-browserproef, centrale login-redirects en lokale Supabase-e2e-test.
+- Controleer de Supabase Auth URL allowlist en de beide e-mailtemplates (**Confirm sign up** en **Magic link or OTP**) vóór een uiteindelijke livegang.
+- Een echte productie-smoketest met een bestaand of expliciet aangemaakt docentaccount pas na afzonderlijke vrijgavebeslissing; tijdens deze stap is geen account gebruikt of aangemaakt.
