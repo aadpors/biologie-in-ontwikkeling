@@ -11,7 +11,15 @@ for(const rpc of ['create_teacher_practice_set','update_teacher_practice_set','p
 assert.ok(studentPage.includes('examenoefenen.html?oefenen=')&&studentPage.includes('location.replace'),'Gedeelde oefenlinks moeten naar de normale oefenmodule doorsturen');
 assert.ok(examPage.includes('get_public_teacher_practice_set')&&examPage.includes('question_id'),'Normale leerlingomgeving moet de gedeelde set als lijst met vraag-ID\'s ophalen');
 assert.ok(examPage.includes('record_teacher_practice_set_progress')&&examPage.includes('record_teacher_practice_set_first_attempt'),'Normale leerlingomgeving mist setgebonden voortgangs- of eerste-pogingenregistratie');
+const answerSave=examPage.match(/function saveAnswer\\(id,value\\)\\{[^\\n]+/);
+assert.ok(answerSave&&answerSave[0].includes('queuePracticeSetProgress(id)')&&answerSave[0].includes('queuePracticeSetFirstAttempt(question)'),'Gewijzigde antwoorden moeten de setgebonden voortgang en eerste poging opslaan');
+const controlBinding=examPage.slice(examPage.indexOf('function bindQuestionControls'),examPage.indexOf('function bindAiCoach'));
+assert.ok(controlBinding.includes('queuePracticeSetProgress(q.id)')&&controlBinding.includes('queuePracticeSetFirstAttempt(q)'),'Antwoordmodel- en scoreacties moeten ook setgebonden voortgang registreren');
+
 assert.ok(examPage.includes('practiceSetPreparing')&&examPage.includes('Verlaat deze oefenset'),'Setmodus moet toegang en een expliciete uitgang afhandelen');
+assert.ok(examPage.includes('async function leavePracticeSet()')&&examPage.includes('await syncPendingPracticeSetFirstAttempts()')&&examPage.includes('Niet alle eerste pogingen konden online worden opgeslagen'),'Verlaten moet openstaande voortgang en eerste pogingen veilig wegschrijven vóór navigatie');
+assert.ok(examPage.includes('document.querySelectorAll("#examFilters select,#examFilters input,#examFilters button").forEach(control=>{control.disabled=true;})'),'Alle filters en resetacties moeten tijdens een docentgestuurde oefenset uitgeschakeld zijn');
+
 assert.ok(reportPage.includes('get_teacher_practice_set_report')&&reportPage.includes('AI vóór eerste poging'),'Docentrapportage mist veilige rapportage van eerste pogingen en AI-indicator');
 assert.ok(page.includes('oefenset-rapportage.html?id=')&&page.includes('Rapportage'),'Mijn oefensets moet gepubliceerde sets naar hun rapportage kunnen openen');
 assert.ok(page.includes('return dataset.questions.filter(q=>chosen.has(q.id)).map(q=>({question_id:q.id}))'),'Oefensets moeten alleen vraag-ID\'s opslaan, geen snapshots of feedbackkopieën');
