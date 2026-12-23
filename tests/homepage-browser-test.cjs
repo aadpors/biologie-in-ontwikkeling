@@ -93,11 +93,96 @@ const fs = require("node:fs");
     assert.deepEqual(authErrors, [], "JavaScript-fouten in de centrale docentomgeving: " + authErrors.join(" | "));
     await portalContext.close();
 
-    // Continue the existing public-library regression checks independently of the portal mock.
+    // The publication library stays public. Only account-linked voting requires a teacher.
+    const libraryMock = `
+      window.__libraryFeedback = {
+        votes: [],
+        totals: [{ publication_id: "mock-publication", audience: "Beide", interesting_count: 3, not_interesting_count: 1 }],
+        writes: [],
+        deletes: []
+      };
+      window.supabase = {
+        createClient(url, key, options) {
+          window.__libraryClientOptions = options;
+          const session = (() => {
+            const raw = localStorage.getItem("mockLibrarySession");
+            return raw ? JSON.parse(raw) : null;
+          })();
+          return {
+            auth: {
+              getSession: async () => ({ data: { session }, error: null }),
+              getUser: async () => ({ data: { user: session?.user || null }, error: null })
+            },
+            rpc: async name => name === "publication_feedback_totals"
+              ? ({ data: window.__libraryFeedback.totals, error: null })
+              : ({ data: null, error: { message: "Unexpected RPC " + name } }),
+            from(table) {
+              if (table !== "publication_feedback") throw new Error("Unexpected table " + table);
+              const filters = {};
+              let operation = "select";
+              const query = {
+                select() { operation = "select"; return query; },
+                eq(column, value) { filters[column] = value; return query; },
+                upsert: async payload => {
+                  window.__libraryFeedback.writes.push(payload);
+                  const index = window.__libraryFeedback.votes.findIndex(row =>
+                    row.user_id === payload.user_id &&
+                    row.publication_id === payload.publication_id &&
+                    row.audience === payload.audience
+                  );
+                  if (index >= 0) window.__libraryFeedback.votes[index] = payload;
+                  else window.__libraryFeedback.votes.push(payload);
+                  return { data: payload, error: null };
+                },
+                delete() { operation = "delete"; return query; },
+                then(resolve, reject) {
+                  if (operation === "delete") {
+                    window.__libraryFeedback.deletes.push({ ...filters });
+                    window.__libraryFeedback.votes = window.__libraryFeedback.votes.filter(row =>
+                      !Object.entries(filters).every(([key, value]) => row[key] === value)
+                    );
+                    return Promise.resolve({ data: null, error: null }).then(resolve, reject);
+                  }
+                  const rows = window.__libraryFeedback.votes.filter(row =>
+                    Object.entries(filters).every(([key, value]) => row[key] === value)
+                  );
+                  return Promise.resolve({ data: rows, error: null }).then(resolve, reject);
+                }
+              };
+              return query;
+            },
+            channel() {
+              const channel = {
+                on() { return channel; },
+                subscribe(callback) { callback("SUBSCRIBED"); return channel; },
+                track: async () => ({ error: null }),
+                presenceState: () => ({})
+              };
+              return channel;
+            }
+          };
+        }
+      };
+    `;
+    const analyticsMock = `export function createClient() {
+      return { from() { return { insert: async () => ({ error: null }) }; } };
+    }`;
+    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0", route => route.fulfill({
+      status: 200, contentType: "application/javascript", body: libraryMock
+    }));
+    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+      status: 200, contentType: "application/javascript", body: analyticsMock
+    }));
     await page.goto(base + "/bibliotheek.html", { waitUntil: "networkidle" });
     assert.ok(await page.locator(".bs-topbar").isVisible(), "De docentbibliotheek moet dezelfde BioScope-navigatie tonen");
     assert.equal(await page.locator("iframe").count(), 0, "De docentbibliotheek mag niet in een iframe zijn ingebed");
     await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
+    assert.ok(await page.locator("#feedback-login-link").isVisible(),
+      "Een openbare bezoeker moet de bibliotheek kunnen gebruiken en een duidelijke route naar docentlogin zien");
+    assert.ok(await page.locator("#cards button[data-value=interesting]:disabled").count() > 0,
+      "Een openbare bezoeker mag geen publicatiestemmen uitbrengen");
+    assert.deepEqual(await page.evaluate(() => window.__libraryFeedback.writes), [],
+      "De openbare bibliotheek mag geen stem registreren zonder docentaccount");
     assert.ok(await page.locator("#tab-education").isVisible(), "De pedagogisch-didactische bibliotheek moet bereikbaar zijn");
     await page.locator("#tab-education").click();
     await page.waitForFunction(() => Number(document.querySelector("#count")?.textContent.match(/\d+/)?.[0] || 0) > 0);
@@ -184,6 +269,43 @@ const fs = require("node:fs");
     assert.ok(mobileLayout.documentWidth <= mobileLayout.viewport, "Mobiel: horizontale overflow in de pagina");
     await page.locator(".filter-shell").screenshot({ path: "artifacts/science-filters-mobile.png" });
     await page.screenshot({ path: "artifacts/bioscope-library-mobile.png", fullPage: true });
+
+    // A verified teacher session can vote; the vote is tied to that permanent account.
+    const libraryTeacherContext = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+    await libraryTeacherContext.addInitScript(() => {
+      localStorage.setItem("bioAudience", "Beide");
+      localStorage.setItem("mockLibrarySession", JSON.stringify({
+        access_token: "mock-access-token",
+        refresh_token: "mock-refresh-token",
+        user: { id: "mock-teacher", email: "docent@example.test", app_metadata: { role: "teacher" }, is_anonymous: false }
+      }));
+    });
+    const libraryTeacher = await libraryTeacherContext.newPage();
+    const libraryTeacherErrors = [];
+    libraryTeacher.on("pageerror", error => libraryTeacherErrors.push(error.message));
+    await libraryTeacher.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0", route => route.fulfill({
+      status: 200, contentType: "application/javascript", body: libraryMock
+    }));
+    await libraryTeacher.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+      status: 200, contentType: "application/javascript", body: analyticsMock
+    }));
+    await libraryTeacher.goto(base + "/bibliotheek.html", { waitUntil: "networkidle" });
+    await libraryTeacher.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
+    assert.equal(await libraryTeacher.locator("#feedback-login-link").isVisible(), false,
+      "Een ingelogde docent heeft geen aanvullende aanmeldlink nodig");
+    assert.equal(await libraryTeacher.evaluate(() => window.__libraryClientOptions.auth.persistSession), true,
+      "De bibliotheek moet dezelfde persistente Auth-sessie gebruiken als de centrale docentomgeving");
+    const teacherVote = libraryTeacher.locator("#cards button[data-value=interesting]").first();
+    await teacherVote.click();
+    await libraryTeacher.waitForFunction(() => window.__libraryFeedback.writes.length === 1);
+    const savedVote = await libraryTeacher.evaluate(() => window.__libraryFeedback.writes[0]);
+    assert.equal(savedVote.user_id, "mock-teacher");
+    assert.equal(savedVote.audience, "Beide");
+    assert.equal(savedVote.rating, "interesting");
+    assert.equal(await libraryTeacher.evaluate(() => window.__libraryFeedback.votes.length), 1);
+    assert.deepEqual(libraryTeacherErrors, [],
+      "JavaScript-fouten bij docentstemmen: " + libraryTeacherErrors.join(" | "));
+    await libraryTeacherContext.close();
 
     assert.deepEqual(pageErrors, [], "JavaScript-fouten in de homepage: " + pageErrors.join(" | "));
     console.log(JSON.stringify({
