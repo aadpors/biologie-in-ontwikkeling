@@ -117,6 +117,7 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
                 "future": None,
                 "guidance": {
                     **data.get("rubriceringGuidance2028", {}),
+                    "level": level_key,
                     "masteryLevels": data.get("rubriceringGuidance2028", {}).get(
                         "masteryLevels", {}
                     ).get(level_key, {}),
@@ -137,6 +138,7 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
             "future": None,
             "guidance": {
                 **data.get("rubriceringGuidance2028", {}),
+                "level": level_key,
                 "masteryLevels": data.get("rubriceringGuidance2028", {}).get(
                     "masteryLevels", {}
                 ).get(level_key, {}),
