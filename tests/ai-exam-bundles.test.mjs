@@ -3,7 +3,43 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { buildAiBundles, answerSnippetFilename } from "../scripts/build-ai-exam-bundles.mjs";
+import { buildAiBundles, answerSnippetFilename, normalizeCvText, applyEditorialOverride } from "../scripts/build-ai-exam-bundles.mjs";
+
+test("OCR private-use bullet glyphs are normalized without rewriting answer content", () => {
+  assert.equal(normalizeCvText("Voorbeeld:\n\uF0AD eerste criterium\n\uF0AD tweede criterium"), "Voorbeeld:\n• eerste criterium\n• tweede criterium");
+  assert.equal(normalizeCvText("A\u00A0B\r\nC"), "A B\nC");
+});
+
+test("editorial overrides merge programme links and private reference pointers without erasing base metadata", () => {
+  const original = {
+    classification: {
+      theme: "Bestaand thema",
+      programmes: {
+        current: { endterm: "O1 · Stofwisseling van het organisme", source: "CvTE" }
+      }
+    }
+  };
+  const revised = applyEditorialOverride(original, {
+    classification: {
+      theme: "Bijgesteld thema",
+      programmes: {
+        current: {
+          endterms: [
+            { endterm_code: "O1", concept_code: "O1.1", role: "primary" },
+            { endterm_code: "O1", concept_code: "O1.6", role: "primary" }
+          ]
+        }
+      }
+    },
+    referenceResources: [{ title: "BiNaS", edition: "7e editie", table: "67H1" }]
+  });
+  assert.equal(revised.classification.theme, "Bijgesteld thema");
+  assert.equal(revised.classification.programmes.current.endterm, "O1 · Stofwisseling van het organisme");
+  assert.equal(revised.classification.programmes.current.source, "CvTE");
+  assert.deepEqual(revised.classification.programmes.current.endterms.map(item => item.concept_code), ["O1.1", "O1.6"]);
+  assert.deepEqual(revised.referenceResources, [{ title: "BiNaS", edition: "7e editie", table: "67H1" }]);
+  assert.equal(original.classification.theme, "Bestaand thema", "Overrides must not mutate the source dataset object");
+});
 
 test("answer model naming follows the published exercise module", () => {
   assert.equal(answerSnippetFilename({level:"havo",year:2026,period:1,interactionType:"open",number:4}),"cv-ha26t1-open-4.jpg");
@@ -150,6 +186,13 @@ test("the reviewed self-contained havo 2022 t3 question is complete without a se
   const bundle=JSON.parse(fs.readFileSync(path.join(outputDir,entry.bundlePath),"utf8"));
   assert.equal(bundle.context.standalone,true);
   assert.match(bundle.context.standaloneEvidence,/volledige stemtekst/i);
+  assert.equal(bundle.officialAssessment.closedAnswerPositionCount, 3);
+  assert.deepEqual(bundle.officialAssessment.closedAnswerScoreByCorrectCount, [
+    { correctCount: 0, points: 0 },
+    { correctCount: 1, points: 0 },
+    { correctCount: 2, points: 1 },
+    { correctCount: 3, points: 2 }
+  ]);
   assert.deepEqual(bundle.images.map(image=>image.kind),["question","official_answer_model"]);
   // A second standalone question must not inherit the one reviewed exception.
   const secondQuestionImage=path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments","question-09.png");

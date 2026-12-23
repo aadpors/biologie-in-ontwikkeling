@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "questions": {
+    "havo-2021-t1-q03": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": null,
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar een eigen, rechtmatig verkregen exemplaar van de leerling of school. Verzin geen tabelnummer."
+        }
+      ]
+    },
+    "vwo-2021-t1-q01": {
+      "classification": {
+        "programmes": {
+          "current": {
+            "endterms": [
+              {
+                "endterm_code": "O1",
+                "endterm_label": "O1 · Stofwisseling van het organisme",
+                "concept_code": "O1.1",
+                "concept_label": "O1.1 · Orgaan",
+                "role": "primary",
+                "rationale": "De vraag gebruikt de bouw van de bloedsomloop, met name de linkerboezem, als anatomische basis voor het ontstaan van een stolsel."
+              },
+              {
+                "endterm_code": "O1",
+                "endterm_label": "O1 · Stofwisseling van het organisme",
+                "concept_code": "O1.6",
+                "concept_label": "O1.6 · Transport",
+                "role": "primary",
+                "rationale": "De vraag toetst hoe een stolsel met de bloedstroom kan worden vervoerd en een herseninfarct kan veroorzaken."
+              }
+            ]
+          },
+          "from2029": {
+            "endterms": [
+              {
+                "endterm_id": "ET11",
+                "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+                "subdomain_code": "B4",
+                "subdomain": "Cellen en meercellige organismen",
+                "role": "primary",
+                "rationale": "De vraag toetst de relatie tussen bloedtransport, een stolsel en het functioneren van het organisme."
+              },
+              {
+                "endterm_id": "ET25",
+                "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+                "subdomain_code": "C",
+                "subdomain": "Denkwijzen",
+                "role": "related",
+                "rationale": "De bouw van het hart en de ligging van de linkerboezem verklaren waar het stolsel ontstaat."
+              }
+            ]
+          }
+        }
+      },
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": null,
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar een eigen, rechtmatig verkregen exemplaar van de leerling of school. Verzin geen tabelnummer."
+        }
+      ]
+    },
+    "vwo-2021-t1-q03": {
+      "classification": {
+        "theme": "Regeling en homeostase",
+        "programmes": {
+          "current": {
+            "rationale": "De vraag richt zich op de bouw en werking van het intrinsieke prikkelgeleidingssysteem van het hart: het niet-geleidende tussenschot en de AV-knoop zorgen ervoor dat niet iedere boezemimpuls tot kamersamentrekking leidt.",
+            "endterms": [
+              {
+                "endterm_code": "O1",
+                "endterm_label": "O1 · Stofwisseling van het organisme",
+                "concept_code": "O1.1",
+                "concept_label": "O1.1 · Orgaan",
+                "role": "primary",
+                "rationale": "Het hart wordt als orgaan onderzocht; de vraag toetst de bouw en functie van het prikkelgeleidingssysteem."
+              }
+            ]
+          },
+          "from2029": {
+            "endterms": [
+              {
+                "endterm_id": "ET23",
+                "endterm_label": "ET23 · De leerling redeneert met systemen. (C · Denkwijzen)",
+                "subdomain_code": "C",
+                "subdomain": "Denkwijzen",
+                "role": "primary",
+                "rationale": "De vraag vraagt om redeneren over het samenwerkende prikkelgeleidingssysteem van boezems, tussenschot, AV-knoop en kamers."
+              },
+              {
+                "endterm_id": "ET25",
+                "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+                "subdomain_code": "C",
+                "subdomain": "Denkwijzen",
+                "role": "related",
+                "rationale": "De structuur van het niet-geleidende tussenschot en de AV-knoop verklaart de functie van de elektrische geleiding."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vwo-2021-t1-q20": {
+      "classification": {
+        "programmes": {
+          "current": {
+            "endterms": [
+              {
+                "endterm_code": "M1",
+                "endterm_label": "M1 · Eiwitsynthese",
+                "concept_code": "M1.2",
+                "concept_label": "M1.2 · Eiwitsynthese",
+                "role": "primary",
+                "rationale": "De vraag toetst translatie bij het vormen van Cas-eiwitten."
+              },
+              {
+                "endterm_code": "M3",
+                "endterm_label": "M3 · Zelforganisatie van cellen",
+                "concept_code": "M3.1",
+                "concept_label": "M3.1 · Genexpressie",
+                "role": "primary",
+                "rationale": "De vraag toetst transcriptie van DNA-informatie naar RNA als onderdeel van genexpressie."
+              }
+            ]
+          },
+          "from2029": {
+            "endterms": [
+              {
+                "endterm_id": "ET9",
+                "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+                "subdomain_code": "B3",
+                "subdomain": "Cellen en meercellige organismen",
+                "role": "primary",
+                "rationale": "De vraag verbindt transcriptie en translatie met de vorming en functie van Cas-eiwitten."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vwo-2021-t2-q30": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "67H1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 in een eigen, rechtmatig verkregen exemplaar van de leerling of school; reproduceer geen tabelinhoud."
+        }
+      ]
+    },
+    "vwo-2024-t1-q32": {
+      "classification": {
+        "programmes": {
+          "current": {
+            "rationale": "De vraag toetst X-gebonden overerving van G6PD-varianten en het beredeneren welke allelen de genoemde personen via hun moeder kunnen hebben gekregen."
+          },
+          "from2029": {
+            "rationale": "De vraag toetst hoe een erfelijke eigenschap bij nakomelingen tot uiting komt en hoe de overervingsroute van een allel uit de stamboom kan worden afgeleid."
+          }
+        }
+      }
+    }
+  }
+}

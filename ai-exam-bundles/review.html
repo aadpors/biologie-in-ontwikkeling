@@ -236,7 +236,6 @@
       reviewDate: localDate(),
       notes: "",
       decision: "pending",
-      correctionRequired: false,
       checks: Object.fromEntries(checks.map(function (item) { return [item.id, false]; }))
     };
   }
@@ -254,6 +253,10 @@
         const expectedFingerprint = state.manifest?.questions?.[id]?.sourceFingerprint || "";
         if (saved && typeof saved === "object" && saved.sourceFingerprint === expectedFingerprint) {
           value = Object.assign(value, saved);
+          // Earlier reviews called this "Correctie nodig" and locked the
+          // checklist. Migrate that local state to the editable "Controle nodig"
+          // status; the source remains pending until explicit approval.
+          delete value.correctionRequired;
           value.checks = Object.assign(blankDecision(id).checks, saved.checks || {});
         }
       } catch {
@@ -303,7 +306,7 @@
       status.className = "candidate-state";
       status.textContent = candidate.alreadyApproved ? "Op main: goedgekeurd" :
         decision.decision === "approved" ? "Lokaal: goedgekeurd" :
-        decision.decision === "changes_required" ? "Lokaal: correctie nodig" : "Nog niet beoordeeld";
+        decision.decision === "changes_required" ? "Lokaal: controle nodig" : "Nog niet beoordeeld";
       button.append(title, sub, status);
       button.addEventListener("click", function () { selectCandidate(candidate.id); });
       list.append(button);
@@ -431,14 +434,22 @@
       const dl = document.createElement("dl");
       [
         ["Status", record.status],
-        ["Eindterm", record.endterm || record.endterm_label || record.endterm_id],
+        ["Eindterm / conceptkoppelingen", Array.isArray(record.endterms) && record.endterms.length
+          ? record.endterms.map(function (entry) {
+              return (entry.role === "primary" ? "Hoofdkoppeling: " : "Aanvullend: ") +
+                (entry.endterm_label || entry.endterm || entry.endterm_id || entry.endterm_code || "") +
+                (entry.concept_label || entry.concept_code ? " — " + (entry.concept_label || entry.concept_code) : "") +
+                (entry.rationale ? "\n" + entry.rationale : "");
+            }).join("\n\n")
+          : (record.endterm || record.endterm_label || record.endterm_id)],
         ["Subdomein / concept", record.concept_code || record.subdomain],
         ["Redenering", record.rationale],
         ["Bron", record.source]
       ].forEach(function (pair) {
         if (!pair[1]) return;
         addText(dl, "dt", pair[0]);
-        addText(dl, "dd", pair[1]);
+        const value = addText(dl, "dd", pair[1]);
+        if (pair[0] === "Eindterm / conceptkoppelingen") value.style.whiteSpace = "pre-wrap";
       });
       box.append(dl);
       grid.append(box);
@@ -472,6 +483,13 @@
       addText(meta, "span", s, "pill");
     });
     wrap.append(meta);
+    if (Array.isArray(bundle.referenceResources) && bundle.referenceResources.length) {
+      addText(wrap, "h4", "Naslagwerk (geen kopie in BioScope)", "small");
+      bundle.referenceResources.forEach(function (resource) {
+        const label = [resource.title, resource.edition, resource.table ? "tabel " + resource.table : null].filter(Boolean).join(" · ");
+        addText(wrap, "p", label + (resource.availabilityPolicy ? "\n" + resource.availabilityPolicy : ""), "small");
+      });
+    }
     if (a.answerText) {
       addText(wrap, "h4", "Officiële antwoordtekst", "small");
       addText(wrap, "pre", a.answerText, "answer-text");
@@ -479,7 +497,17 @@
     if (a.correctAnswerLetters && a.correctAnswerLetters.length) addText(wrap, "p", "Officiële antwoordletter(s): " + a.correctAnswerLetters.join(", "));
     if (a.closedAnswerForm) addText(wrap, "p", "Gesloten antwoordvorm: " + a.closedAnswerForm);
     if (a.closedAnswerCorrectOptions) addText(wrap, "p", "Correcte opties gesloten vraag: " + a.closedAnswerCorrectOptions.join(", "));
-    if (a.closedAnswerScoreMap) addText(wrap, "p", "Officiële scorekaart: " + a.closedAnswerScoreMap.join(" / "));
+    if (a.closedAnswerScoreMap) {
+      const positions = a.closedAnswerPositionCount ?? (Array.isArray(a.closedAnswerCorrectOptions) ? a.closedAnswerCorrectOptions.length : null);
+      const outcomes = Array.isArray(a.closedAnswerScoreByCorrectCount)
+        ? a.closedAnswerScoreByCorrectCount
+        : a.closedAnswerScoreMap.map(function (points, correctCount) { return { correctCount, points }; });
+      addText(wrap, "p", "Officiële scorekaart: " + a.closedAnswerScoreMap.join(" / "));
+      addText(wrap, "p", "Aantal antwoordposities: " + (positions == null ? "onbekend" : positions) +
+        ". Score per aantal correcte posities: " +
+        outcomes.map(function (item) { return item.correctCount + " correct → " + item.points + " punt(en)"; }).join("; ") +
+        ". De vier getallen bij drie antwoordposities zijn dus score-uitkomsten voor 0, 1, 2 of 3 correcte posities.");
+    }
     return wrap;
   }
 
@@ -503,7 +531,6 @@
       const input = document.createElement("input");
       input.type = "checkbox";
       input.checked = Boolean(decision.checks[item.id]);
-      input.disabled = Boolean(decision.correctionRequired);
       input.addEventListener("change", function () {
         decision.checks[item.id] = input.checked;
         decision.decision = "pending";
@@ -516,8 +543,8 @@
       checklist.append(row);
     });
     wrap.append(checklist);
-    if (decision.correctionRequired) {
-      addText(wrap, "div", "Correctie vereist: deze kandidaat kan niet opnieuw worden goedgekeurd zolang de bronfingerprint gelijk blijft. Laat de bron herstellen en opnieuw publiceren.", "message warn");
+    if (decision.decision === "changes_required") {
+      addText(wrap, "div", "Controle nodig: de bundel blijft pending. Je kunt de checklist en notitie aanpassen en na afronding alsnog expliciet goedkeuren.", "message warn");
     }
 
     const fields = document.createElement("div");
@@ -573,17 +600,16 @@
     const reject = document.createElement("button");
     reject.type = "button";
     reject.className = "reject";
-    reject.textContent = "Correctie nodig";
+    reject.textContent = "Controle nodig";
     reject.addEventListener("click", function () {
       if (!decision.reviewer.trim() || !decision.reviewDate || !decision.notes.trim()) {
         showMessage("Vul je naam, reviewdatum en een concrete correctienotitie in.", "bad");
         return;
       }
       decision.decision = "changes_required";
-      decision.correctionRequired = true;
       saveDecision(id);
       renderCurrent();
-      showMessage("Correctie geregistreerd in de lokale review. De bronbundel blijft pending.", "warn");
+      showMessage("Controle nodig geregistreerd. De bronbundel blijft pending; na verdere controle kun je de checklist bijwerken of expliciet goedkeuren.", "warn");
     });
     if (decision.decision === "approved") approve.classList.add("selected");
     if (decision.decision === "changes_required") reject.classList.add("selected");
@@ -592,7 +618,7 @@
 
     const note = document.createElement("p");
     note.className = "footer-note";
-    note.textContent = "Een goedkeuring wordt alleen in het exportbestand opgenomen als alle vijf controles zijn aangevinkt, de naam en datum zijn ingevuld en alle bronafbeeldingen SHA-256-geverifieerd zijn. Correcties blijven pending; de bron moet eerst worden hersteld en opnieuw opgebouwd.";
+    note.textContent = "Een goedkeuring wordt alleen in het exportbestand opgenomen als alle vijf controles zijn aangevinkt, de naam en datum zijn ingevuld en alle bronafbeeldingen SHA-256-geverifieerd zijn. ‘Controle nodig’ blijft pending en is geen definitieve afkeuring; na verdere controle kan de reviewer de checklist aanpassen en alsnog goedkeuren.";
     wrap.append(note);
     return wrap;
   }
@@ -603,7 +629,6 @@
     if (!decision.reviewer.trim()) return "Vul eerst je naam of initialen als menselijke reviewer in.";
     if (!decision.reviewDate) return "Vul de datum van je eigen broncontrole in.";
     if (!decision.notes.trim()) return "Leg kort vast wat je aan de vraag, context, antwoordmodel en rubricering hebt gecontroleerd.";
-    if (decision.correctionRequired === true) return "Er staat een correctieverzoek open. De bron moet eerst worden hersteld en met een nieuwe fingerprint worden gepubliceerd.";
     if (checks.some(function (item) { return !decision.checks[item.id]; })) return "Niet alle vijf inhoudelijke controles zijn bevestigd.";
     if ((bundle.images || []).some(function (asset) { return state.imageStatus.get(asset.url) !== true; })) return "Niet alle bronafbeeldingen zijn opgehaald en op SHA-256 gecontroleerd.";
     if (entry.sourceFingerprint !== bundle.sourceFingerprint) return "De bronfingerprint van het manifest en de bundel verschilt.";

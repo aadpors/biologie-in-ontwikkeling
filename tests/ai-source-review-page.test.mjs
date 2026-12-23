@@ -43,6 +43,9 @@ assert.match(script, /candidate\.alreadyApproved\) return/,
 assert.match(script, /if \(d\.decision === "pending"\) return/,
   "Onbesliste kandidaten mogen niet als goedgekeurd worden geëxporteerd.");
 assert.match(script, /decision\.decision = "changes_required"/);
+assert.match(script, /Lokaal: controle nodig/);
+assert.match(script, /Score per aantal correcte posities/);
+assert.match(script, /Naslagwerk \(geen kopie in BioScope\)/);
 assert.match(script, /!decision\.notes\.trim\(\)/,
   "Een correctieverzoek vereist een concrete menselijke notitie.");
 assert.match(script, /localStorage\.setItem/);
@@ -52,10 +55,16 @@ assert.match(script, /saved\.sourceFingerprint\s*===\s*expectedFingerprint/,
   "Een lokale review mag nooit worden hergebruikt bij een gewijzigde bronfingerprint.");
 assert.match(script, /!decision\.notes\.trim\(\)/,
   "Een brongoedkeuring vereist een inhoudelijke reviewnotitie.");
-assert.match(script, /decision\.correctionRequired === true\) return/,
-  "Een correctieverzoek moet blijvend blokkeren zolang dezelfde fingerprint actief is.");
-assert.match(script, /decision\.correctionRequired = true/);
-assert.match(script, /input\.disabled = Boolean\(decision\.correctionRequired\)/);
+assert.match(script, /reject\.textContent = "Controle nodig"/,
+  "De reviewactie moet Controle nodig heten.");
+assert.match(script, /decision\.decision === "changes_required" \? "Lokaal: controle nodig"/,
+  "Een controleverzoek is zichtbaar als controle nodig en blijft geen definitieve blokkade.");
+assert.match(script, /reject\.textContent = "Controle nodig"/,
+  "Een negatieve reviewbeslissing moet als controleverzoek worden geformuleerd.");
+assert.match(script, /De bronbundel blijft pending/,
+  "Een controleverzoek houdt de bronbundel pending totdat de reviewer expliciet goedkeurt.");
+assert.doesNotMatch(script, /decision\.correctionRequired/);
+assert.doesNotMatch(script, /input\.disabled = Boolean\(decision\.correctionRequired\)/);
 
 assert.match(script, /approvalPatch:\s*approvalPatch/);
 assert.match(script, /approvalProblem\(/,
