@@ -26,6 +26,8 @@ assert.ok(examPage.includes('async function leavePracticeSet()')&&examPage.inclu
 assert.ok(examPage.includes('document.querySelectorAll("#examFilters select,#examFilters input,#examFilters button").forEach(control=>{control.disabled=true;})'),'Alle filters en resetacties moeten tijdens een docentgestuurde oefenset uitgeschakeld zijn');
 
 assert.ok(reportPage.includes('get_teacher_practice_set_report')&&reportPage.includes('AI vóór eerste poging'),'Docentrapportage mist veilige rapportage van eerste pogingen en AI-indicator');
+assert.ok(reporting.includes("'independent_earned_points'")&&reporting.includes("'independent_possible_points'")&&reporting.includes('not a.ai_used_before_attempt'),'Rapportage moet punten met AI vooraf afzonderen van zelfstandige eerste-pogingspunten');
+assert.ok(reportPage.includes('independent_earned_points')&&reportPage.includes('Punten totaal')&&reportPage.includes('Zelfstandig')&&reportPage.includes('niet meegeteld als zelfstandig'),'Docentrapportage moet totaalscore en zelfstandige score afzonderlijk tonen en AI vóór de eerste poging duidelijk markeren');
 assert.ok(reporting.includes('create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text)') &&
  reporting.includes('create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text,p_practice_set_id uuid)') &&
  reporting.includes('grant execute on function public.record_bioscope_ai_assistance(uuid,text) to service_role;'),
