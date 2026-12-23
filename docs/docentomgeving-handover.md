@@ -3,7 +3,7 @@
 **Laatst bijgewerkt:** 23 december 2026  
 **Werkbranch:** feature/docentomgeving-auth-privacy  
 **Basis:** main  
-**Status per 23 december 2026:** stappen 1 en 2 zijn afgerond; stap 3 (centrale docentlandingspagina en registratie-interface) en stap 4 (aansluiting docentpagina's en accountgebonden publicatiestemmen) zijn op de feature-branch gebouwd. De roltrigger uit stap 2 staat in productie. De nieuwe stemmigratie, frontendwijzigingen en CI-validatie zijn nog niet naar `main` gemerged of live gepubliceerd.
+**Status per 23 december 2026:** stappen 1 tot en met 4 zijn gebouwd op de feature-branch. De roltrigger uit stap 2 staat in productie. De volledige CI-run #5411 is afgerond met succes voor alle zeven actieve jobs. Daarna is nog een gerichte beveiligingsverbetering tegen account-enumeratie toegevoegd; CI-run #5413 voor die laatste codewijziging staat bij deze update nog in de wachtrij. De nieuwe stemmigratie en frontendwijzigingen zijn niet naar `main` gemerged of live gepubliceerd.
 
 ## Doel
 
@@ -156,6 +156,23 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - Geen productieaccounts, rollen, oefensets, leerlinggegevens of historische stemmen gewijzigd.
 
 ### Nog te valideren
-- Volledige CI op de actuele feature-branch, in het bijzonder de openbare bibliotheek-/docentstem-browserproef, centrale login-redirects en lokale Supabase-e2e-test.
+- CI-run #5411 (`51437644207`, commit vóór de aanvullende account-enumeratiehardening): alle zeven actieve jobs geslaagd, waaronder `homepage-browser`, `practice-browser`, `admin-browser`, `learner-account-browser`, `validate` en `learner-supabase-local`. De vijf conditionele jobs die niet voor deze wijziging van toepassing waren, zijn overgeslagen.
+- CI-run #5413 (`51438799793`, commit `d0988945ef4c55e1ca0b35ffceb6742e61c2859e`): gestart na de aanvullende loginfout-hardening; status was bij deze handover-update nog `queued`. Controleer deze run voordat de PR uit draft wordt gehaald.
 - Controleer de Supabase Auth URL allowlist en de beide e-mailtemplates (**Confirm sign up** en **Magic link or OTP**) vóór een uiteindelijke livegang.
 - Een echte productie-smoketest met een bestaand of expliciet aangemaakt docentaccount pas na afzonderlijke vrijgavebeslissing; tijdens deze stap is geen account gebruikt of aangemaakt.
+
+
+## Nacontrole — account-enumeratie en CI-status (23 december 2026)
+
+### Beveiligingsverbetering op de feature-branch
+- Bij een mislukte login via de centrale docentpagina gaf de frontend voor Auth-fouten met de tekst `User not found` of `Email not found` expliciet aan dat er nog geen account bestond. Dat onderscheid is verwijderd: niet-rate-limit-gerelateerde fouten krijgen nu één generieke melding.
+- De normale succesmelding voor login blijft bewust neutraal: alleen wanneer er een account bij het e-mailadres hoort, wordt een eenmalige aanmeldlink bezorgd.
+- `tests/homepage-browser-test.cjs` simuleert nu expliciet een `User not found`-fout en controleert dat de bezoeker daarmee niet kan afleiden of het e-mailadres geregistreerd is.
+- Gewijzigd: `docentomgeving.html` en `tests/homepage-browser-test.cjs`.
+- Commits: `591fff1f5f37375584ffaee5333ccb4bf3ecbd01` (frontend) en `d0988945ef4c55e1ca0b35ffceb6742e61c2859e` (regressietest).
+
+### Laatste status en vervolgstappen
+- De eerdere volledige workflow-run #5411 is volledig geslaagd; de eerder hangende `homepage-browser`-job is dus alsnog succesvol afgerond.
+- Run #5413 valideert de extra beveiligingswijziging. Op het moment van schrijven stond deze run nog in de wachtrij; de uitslag is nog niet bekend.
+- De Supabase-dashboardinstellingen voor Auth URL-allowlist en e-mailtemplates (**Confirm sign up** en **Magic link or OTP**) blijven een handmatige controle. De beschikbare GitHub/Supabase-connector kan deze Auth-dashboardinstellingen niet aanpassen; er is niets aan die instellingen gewijzigd.
+- PR #158 blijft draft. Niet samenvoegen, niet deployen en de nieuwe stemmigratie niet op productie toepassen zonder afzonderlijke vrijgavebeslissing.
