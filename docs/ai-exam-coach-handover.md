@@ -45,6 +45,20 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
 - Vraag 21 over organisatieniveaus is zonder BiNaS-verwijzing gelaten. Voor deze reeks zijn alleen concrete, bruikbare naslagwerktabellen opgenomen.
 - De BiNaS-PDF en scanbestanden zijn niet aan GitHub toegevoegd; alleen tabelverwijzingen, eigen hints en beoordelingsnotities staan in de overrides.
 
+### Derde inhoudelijke batch — havo 2022 tijdvak 1, context Vaccinatie tegen mazelen (24 december 2026)
+
+- Zeven vragen uit de contextgroep zijn inhoudelijk bekeken; zes krijgen nieuwe hints, waarvan vijf met directe BiNaS-verwijzingen:
+  - `havo-2022-t1-q31` — twee hints over actief versus passief immuniseren. Er is geen BiNaS-tabel gevonden die dit specifieke onderscheid rechtstreeks weergeeft; daarom geen tabelnummer opgenomen.
+  - `havo-2022-t1-q32` — `88C1` (mediane doorsnede van de hersenen) als anatomische wegwijzer naar de hersenstam. De tabel toont de anatomie, niet het verloop van de niesreflex zelf.
+  - `havo-2022-t1-q34` — `67G3` (fosfolipiden) en `67H2` (molecuulstructuren van eiwitten), om membraanlipiden te onderscheiden van de eiwitklasse waartoe een receptor behoort.
+  - `havo-2022-t1-q35` — `84A` (bloedsomloop van een volwassene) en `84N` (lymfevaten en lymfoïde organen, waaronder de milt) voor de route vanaf de bovenste holle ader naar de milt.
+  - `havo-2022-t1-q36` — `84J2` (niet-specifieke barrières tegen micro-organismen); de tabel noemt de trilharen in neusholte/luchtpijp, slijmafvoer en biochemische barrières. Dit sluit direct aan op de voorbeelden in het CV.
+  - `havo-2022-t1-q37` — `83A` (longen), waarin de bronchiole rechtstreeks is gelabeld.
+  - `havo-2022-t1-q38` — `84J3` (niet-specifieke versus specifieke afweer) en `84L2` (humorale en cellulaire immuniteit); deze tonen respectievelijk verworven afweer en B-/T-geheugencellen.
+- Vraag 33 is bewust niet gekoppeld: tabel 83B toont normale ademhalingsbewegingen, maar geen specifieke niesreflex of de rol van buikspieren tijdens een nies. Er is dus geen directe BiNaS-onderbouwing voor de gevraagde spieractie.
+- De officiële antwoordcriteria zijn per vraag als redactioneel aandachtspunt vastgelegd. Onder meer: vraag 35 heeft de route `2–4–3–1–6`; bij vraag 36 zijn eigenschap én werking nodig; vraag 38 vraagt zowel B- als T-geheugencellen én verworven afweer.
+- Alle hints zijn eigen, korte formuleringen. Er zijn geen BiNaS-pagina's, scans, tabelwaarden of tabellen naar GitHub gekopieerd.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
