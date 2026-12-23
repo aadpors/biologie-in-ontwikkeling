@@ -675,3 +675,36 @@ Vraag 36 toetst de invloed van pH op enzymwerking: speekselamylase kan zetmeel i
 
 De drie centrale records zijn bijgewerkt met rationale, bewijs, exacte specificatiereferentie, niveau en werkwoord. Havo 2021 tijdvak 1 staat hiermee op 36 detailherbeoordeelde vragen (Q1–36); vragen 37–43 moeten nog worden behandeld.
 
+
+## Aanvulling 23 december 2026 — detailherbeoordeling laatste contextgroep havo 2021 tijdvak 1, “Vleermuizen bedreigd!” (vragen 37–43)
+
+De contextgroep **“Vleermuizen bedreigd!”** omvat vragen 37–43 (pagina 20–24). De context bevat een voedselweb, winterslaap, twee schimmelvarianten (NAPd en EUPd), controlegroepen, metingen van lichaamstemperatuur en ontwakingen en afweerprocessen.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Niveau / werkwoord |
+|---|---|---|---|
+| 37 | P1.1 Energiestroom | P1.1 specificatie 2 | benoemen / beschrijven |
+| 38 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 6 | benoemen / beschrijven |
+| 39 | A5 Onderzoeken | A5 specificatie 5 | vaardigheid / n.v.t. |
+| 40 | A8 Natuurwetenschappelijk instrumentarium | A8 specificatie 7 | vaardigheid / n.v.t. |
+| 41 | A5 Onderzoeken | A5 specificatie 8 | vaardigheid / n.v.t. |
+| 42 | O3.1 Afweer | O3.1 specificaties 2 en 3 | benoemen / beschrijven |
+| 43 | M7.1 Erfelijke eigenschap | M7.1 specificatie 1 | verklaren / toelichten |
+
+Vraag 37 vraagt het ontbrekende trofische niveau naast de al genoemde reducenten. Het correctievoorschrift geeft producenten/autotrofe organismen; dit is de rol van organismen in de energiestroom (P1.1.2).
+
+Vraag 38 vraagt waarom vaker ontwaken tijdens de winterslaap de vetreserve eerder doet opraken: hogere activiteit/energiebehoefte leidt tot meer vetverbranding (M2.3.6).
+
+Vraag 39 vraagt de samenstelling van de injectievloeistof van de controlegroep: fysiologische zoutoplossing zonder schimmel. Dit betreft de opzet van het experiment (A5.5).
+
+Vraag 40 vraagt welk temperatuurdiagram hoort bij vleermuizen met EUPd. De EUPd-groep ontwaakt het vaakst; daarom moet het diagram de meeste temperatuurpieken tonen. Dit vereist verbanden leggen tussen grafiekgegevens (A8.7); correctievoorschrift B.
+
+Vraag 41 combineert de veldwaarnemingen met de experimentele gegevens: EUPd komt niet voor in Noord-Amerika en veroorzaakte in het experiment geen massale sterfte; NAPd komt daar wel voor en leidde tot sterfte. Dit is een conclusie op grond van onderzoeksgegevens (A5.8).
+
+Vraag 42 toetst het onderscheid tussen aangeboren en verworven afweer: fagocytose door macrofagen blijft actief (aangeboren afweer), terwijl B-celdeling en antistofproductie niet geactiveerd worden (specifieke afweer). Daarom zijn zowel O3.1.2 als O3.1.3 relevant.
+
+Vraag 43 toetst dat verworven immuniteit niet als genetische eigenschap aan nakomelingen wordt doorgegeven; de koppeling is M7.1.1.
+
+De zeven centrale records zijn opgeslagen met rationale, bewijs, specificatiereferentie, niveau en handelingswerkwoord. De centrale havo 2021 tijdvak 1-rubricering omvat nu alle 43 vragen. Daarmee is één volledig havo-examen op het niveau van de gedetailleerde CE 2028-specificaties herbeoordeeld.
+
+**Statusgrens:** dit rondt de centrale rubricering van alle 43 vragen af, maar zet niet automatisch de afzonderlijke rubriceringstap van de Examenverwerker op \`complete\` en is geen menselijke goedkeuring van de AI-bronbundels. De gepubliceerde oefendataset en AI-bronbundels moeten na de laatste bronupdates nog worden herbouwd en gevalideerd. De contextscheiding tussen vragen 19–25 en 26–28 wordt pas als afgerond beschouwd nadat de nieuwe dataset deze groepen exact zo toont.
+
