@@ -138,11 +138,24 @@ def amendment_crop_rect(page, anchors):
             "refusing to render an incomplete or unrelated crop."
         )
     end = max(later_ends, key=lambda rect: (rect.y1, rect.x1))
-    top = max(0, start.y0 - 5)
-    bottom = min(page.rect.height, end.y1 + 8)
+    top = max(0, start.y0 - 8)
+    bottom = min(page.rect.height, end.y1 + 10)
     if bottom <= top + 20:
         raise RuntimeError("Question-specific amendment crop is implausibly small.")
-    return fitz.Rect(0, top, page.rect.width, bottom)
+
+    # Also trim the horizontal whitespace around the actual paragraph.
+    # This turns the full-page letter into a genuine question-specific crop.
+    words = [
+        word for word in page.get_text("words")
+        if word[3] > top and word[1] < bottom
+    ]
+    if not words:
+        raise RuntimeError("The question-specific amendment crop contains no extractable text.")
+    left = max(0, min(word[0] for word in words) - 12)
+    right = min(page.rect.width, max(word[2] for word in words) + 12)
+    if right <= left + 40:
+        raise RuntimeError("Question-specific amendment crop is implausibly narrow.")
+    return fitz.Rect(left, top, right, bottom)
 
 
 def render_amendment(pdf_path, output, anchors=None):
