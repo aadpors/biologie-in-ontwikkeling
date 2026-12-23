@@ -428,6 +428,21 @@ begin
       from bioscope_private.teacher_practice_set_first_attempts a
       join public.teacher_practice_set_items i on i.practice_set_id=a.practice_set_id and i.question_id=a.question_id
       where a.practice_set_id=s.id and a.user_id=p.user_id
+    ),'[]'::jsonb),
+    'ai_uses',coalesce((
+      select jsonb_agg(jsonb_build_object(
+       'question_id',au.question_id,
+       'first_used_at',au.first_successful_at,
+       'successful_response_count',au.successful_response_count,
+       'has_first_attempt',a.attempted_at is not null,
+       'used_before_first_attempt',a.attempted_at is null or au.first_successful_at<a.attempted_at
+      ) order by i.position)
+      from bioscope_private.teacher_practice_set_ai_usage au
+      join public.teacher_practice_set_items i
+       on i.practice_set_id=au.practice_set_id and i.question_id=au.question_id
+      left join bioscope_private.teacher_practice_set_first_attempts a
+       on a.practice_set_id=au.practice_set_id and a.user_id=au.user_id and a.question_id=au.question_id
+      where au.practice_set_id=s.id and au.user_id=p.user_id
     ),'[]'::jsonb)
    ) order by p.started_at desc)
    from bioscope_private.teacher_practice_set_participants p
