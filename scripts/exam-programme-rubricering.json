@@ -2674,12 +2674,17 @@
       "question_number": 1,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De vraag toetst de functie van lichtgevoelige zintuigcellen in het netvlies en de omzetting van licht in zenuwsignalen. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan.",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "O2.3, specificatie 1 is rechtstreeks getoetst: de kandidaat gebruikt de functie van lichtgevoelige zintuigcellen in het netvlies om het eerste symptoom van retinitis pigmentosa te herkennen. De context vermeldt dat eerst de staafjes afsterven en pas later meer kegeltjes verdwijnen; daardoor ontstaat vroeg verlies van zien bij weinig licht.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag vraagt naar een van de eerste symptomen van retinitis pigmentosa. Het officiële correctievoorschrift geeft C: in schemerdonker slecht kunnen zien. De context legt uit dat aanvankelijk vooral staafjes afsterven; de functie van het visuele zenuwstelsel en de fotoreceptoren wordt dus direct getoetst.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2723,9 +2728,14 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "De leerling leidt uit een stamboom af hoe retinitis pigmentosa wordt overgeërfd en onderscheidt recessieve van X-gebonden overerving. Dit valt binnen M7 · Erfelijke eigenschap; het bijbehorende concept is M7.1 Erfelijke eigenschap.",
+        "rationale": "M7.1, specificatie 4 is de passende concrete specificatie: de kandidaat bepaalt met behulp van een stamboom welke overervingswijze bij de erfelijke eigenschap past. De vraag vraagt om een oudercombinatie die recessieve overerving aantoont en een combinatie die X-chromosomale overerving uitsluit.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M7.1, specificatie 4",
+        "mastery_level": "verklaren",
+        "mastery_verb": "bepalen",
+        "evidence": "Het officiële correctievoorschrift kent één punt toe voor een combinatie die laat zien dat de aandoening in deze familie recessief overerft (bijvoorbeeld 1 en 2) en één punt voor een combinatie van een kind met vader of moeder waaruit blijkt dat de aandoening niet X-chromosomaal overerft (bijvoorbeeld 5 en 2, 9 en 5, 7 en 6 of 8 en 6). Er wordt geen kans uitgerekend; de stamboom wordt gebruikt om overervingspatronen af te leiden.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2766,12 +2776,17 @@
       "question_number": 3,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De leerling herkent de laag met fotoreceptoren in het oog en koppelt de bouw aan de zintuigfunctie. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan.",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "O2.3, specificatie 1 is rechtstreeks getoetst: de kandidaat herkent in een doorsnede van het netvlies de cellaag waarvan de lichtdetectors de functie overnemen. Daarvoor is kennis nodig van de bouw en functie van het visuele zenuwstelsel en de fotoreceptoren.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De vraag verwijst naar afbeelding 2 met gelabelde cellagen P, Q, R en S. Het officiële correctievoorschrift geeft S. De context vermeldt dat het bionische oog signalen via zenuwcellen in het netvlies naar de hersenen stuurt.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2816,9 +2831,14 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De vraag verbindt lichtdetectie, elektrische signalen en verwerking van visuele informatie in het zenuwstelsel. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "O2.3, specificaties 1 en 2 zijn rechtstreeks getoetst. De kandidaat beoordeelt zowel de functie van fotoreceptoren en de plaats van de gele vlek in het visuele systeem (specificatie 1) als de omzetting van een elektrisch signaal van de elektrode in impulsen in zenuwcellen (specificatie 2).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.3, specificatie 1; O2.3, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De drie uitspraken gaan over de drempelwaarde van lichtdetectors ten opzichte van kegeltjes, het ontstaan van impulsen in zenuwcellen na stimulatie door de elektrode en de beste beeldvorming bij plaatsing van de chip op de gele vlek. Het officiële correctievoorschrift geeft achtereenvolgens: onjuist, juist, juist.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2864,9 +2884,14 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De leerling lokaliseert de hersenfunctie die het waargenomen beeld verwerkt. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "O2.3, specificatie 2 is rechtstreeks getoetst: de kandidaat lokaliseert in welk deel van de hersenen de visuele informatie wordt verwerkt. De vraag gaat daarmee over de plaats waar signaalverwerking in het zenuwstelsel plaatsvindt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.3, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "De context vermeldt dat het signaal via de oogzenuw naar de hersenen wordt gestuurd en dat daar de informatie wordt verwerkt. De vraag vraagt naar het hersengedeelte waar het beeld wordt gevormd; het officiële correctievoorschrift geeft A: de grote hersenen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2910,9 +2935,14 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De leerling ontwerpt een passende controlegroep om het effect van een bionisch oog te kunnen beoordelen. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "Domein A5 Onderzoeken is rechtstreeks getoetst, in het bijzonder specificatie A5.5: een werkplan maken voor een natuurwetenschappelijk onderzoek ter beantwoording van een onderzoeksvraag. De kandidaat beschrijft hoe een controlegroep wordt ingericht om het effect van het bionische oog te kunnen vaststellen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt expliciet hoe de controlegroep in het onderzoek is uitgevoerd. Het officiële correctievoorschrift accepteert onder meer dezelfde test met het bionische oog uitgeschakeld, het oog afplakken of dezelfde test vóór implantatie. De kern is dat de controlegroep de test zonder werkend bionisch oog uitvoert.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -2956,9 +2986,14 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.2 Transport",
-        "rationale": "De vraag vergelijkt de osmotische omstandigheden van bodemvocht met die van plantencellen en de gevolgen voor waterverplaatsing. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.2 Transport.",
+        "rationale": "M2.2, specificatie 2 is rechtstreeks getoetst: de kandidaat licht de relatie toe tussen de osmotische waarde binnen een plantencel en die van de omgeving. Bij het uitdrogen van het bodemvocht verandert de verhouding tussen de osmotische waarden, waardoor wateropname wordt bemoeilijkt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M2.2, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "De vraag vraagt of bodemvocht hypertoon of hypotoon is ten opzichte van het wortelcelvocht en of de osmotische waarde in de wortelcellen tijdens uitdrogen hoger of lager wordt. Het officiële correctievoorschrift geeft A: bodemvocht hypertoon; osmotische waarde van de wortelcellen wordt hoger.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3002,9 +3037,14 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "De leerling verklaart hoe bladkenmerken de verdamping beperken en verbindt structuur aan functie. Dit valt binnen A11 · Vorm-functie denken; het bijbehorende concept is Vorm-functie denken.",
+        "rationale": "Domein A11 Vorm-functie-denken is rechtstreeks getoetst, in het bijzonder specificatie A11.2: herkennen hoe een biologische functie eisen stelt aan de vorm van onderdelen binnen een systeem. De kandidaat verbindt drie bladkenmerken aan hun functie bij het beperken van verdamping.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag beschrijft drie bladkenmerken (aantal huidmondjes, dikte van de cuticula en bladoppervlakte ten opzichte van bladinhoud) en vraagt welke verandering verdamping beperkt. Het officiële correctievoorschrift geeft: huidmondjes per cm² kleiner, cuticula dikker, bladoppervlak ten opzichte van bladinhoud kleiner.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3048,9 +3088,14 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.1 Homeostase",
-        "rationale": "De leerling herkent de vacuole als opslagplaats voor zouten en koppelt dit aan het handhaven van de celomgeving. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.1 Homeostase.",
+        "rationale": "M2.1, specificatie 3 is rechtstreeks getoetst: de kandidaat benoemt een onderdeel van een eukaryote cel en de functie ervan. De vacuole is de plaats waar de plantencel de opgenomen zoutionen kan opslaan.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M2.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "De vraag vraagt in welk deel van de cel zoutionen worden opgeslagen. Het officiële correctievoorschrift geeft C: in de vacuole.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -3091,12 +3136,17 @@
       "question_number": 10,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A1",
-        "endterm_label": "A1 · Informatievaardigheden",
-        "concept_code": "Informatievaardigheden",
-        "rationale": "De leerling vergelijkt gegevens over zouttolerantie en opbrengst om een gewas op basis van een grafiek en tabel te kiezen. Dit valt binnen A1 · Informatievaardigheden; het bijbehorende concept is Informatievaardigheden.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "Domein A8 Natuurwetenschappelijk instrumentarium is rechtstreeks getoetst. De kandidaat haalt waarden uit een tabel en een grafiek (A8.1), past een berekening met verhoudingen toe (A8.6) en legt een verband tussen Zmax, de opbrengstdaling per dS/m en Z50% (A8.7). Voor ieder gewas geldt: Z50% = Zmax + 50 / opbrengstdaling per dS/m. Broccoli heeft daarmee de hoogste Z50%.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De context geeft per gewas Zmax en de opbrengstdaling in procentpunten per 1,0 dS/m. Berekeningen: aardappel 4 + 50/7 ≈ 11,1; broccoli 6 + 50/6 ≈ 14,3; rode ui 6 + 50/12 ≈ 10,2; wortel 3 + 50/9 ≈ 8,6 dS/m. Het officiële correctievoorschrift geeft B: broccoli. Alleen A8 is als vaardigheid gekoppeld; de aanwezigheid van de grafiek op zichzelf is geen reden voor een extra biologische eindterm.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
