@@ -519,3 +519,16 @@ De publicatiebouwer en validator zijn uitgebreid om aanvullende directe eindterm
 
 **Statusgrens:** dit is een detailherbeoordeling in de centrale publicatie-rubricering (\`scripts/exam-programme-rubricering.json\`). De afzonderlijke stap \`steps.rubricering\` in de Examenverwerker-leerdataset staat nog op \`pending\`; die is in deze pilot niet kunstmatig op \`complete\` gezet. Ook worden AI-bronbundels niet door deze curriculumherbeoordeling goedgekeurd: zij blijven afhankelijk van de afzonderlijke menselijke bronreview.
 
+
+## Aanvulling 23 december 2026 — AI-bronreview in lijn gebracht met CE 2028
+
+Bij de PR-controle bleek dat de acht geselecteerde AI-bronreviewkandidaten nog fingerprints uit een oudere manifestversie hadden. De actuele bundels en het manifest waren al vernieuwd. Daarom zijn in \`ai-exam-bundles/reviewed-question-ids.json\` uitsluitend de acht \`sourceFingerprint\`-velden gesynchroniseerd met de fingerprints van de actuele bundels.
+
+Dit is uitsluitend technische synchronisatie:
+- \`reviewedBy\` en \`reviewedAt\` blijven leeg;
+- alle acht kandidaten blijven \`pending\`, niet goedgekeurd en niet beschikbaar;
+- de voorlopige reviewnotities blijven uitdrukkelijk niet-goedkeurend;
+- er wordt geen AI-modelkwaliteit vrijgegeven of als geslaagd gemarkeerd.
+
+De AI-bronreviewpagina toont voortaan alleen de huidige CvTE-rubricering voor CE 2028. De toekomstige SLO-rubricering vanaf 2029 wordt niet getoond en is geen onderdeel van de reviewchecklist. Een regressietest controleert beide afspraken.
+
