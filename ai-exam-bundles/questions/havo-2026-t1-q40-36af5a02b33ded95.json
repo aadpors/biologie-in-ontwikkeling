@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2026-t1-q40",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "df18c317abd0f179e89165f8d0fe25627a0522cb489846f8193ea1c6753cfeea",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "b2fdee7aa9f3e3a51f34-context-07",
+    "title": "Mastitis bestrijden zonder antibiotica",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-35-36",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 16,
+        "pageNumber": null
+      },
+      {
+        "id": "auto-context-between-37-38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 17,
+        "pageNumber": null
+      },
+      {
+        "id": "fragment-1795729287040-60",
+        "title": "Handmatig geselecteerde context",
+        "order": 18,
+        "pageNumber": null
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t1-q40",
+    "number": 40,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "actief          ja",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "actief       nee",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "passief        ja",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "passief      nee",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O3",
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "rationale": "De vraag classificeert toegediende antistoffen als passieve immuniteit en beoordeelt of er geheugencellen worden gevormd.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET16",
+          "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+          "subdomain_code": "B6",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst het verschil tussen actieve en passieve immuniteit.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-16.png",
+      "sha256": "50b1522e513cb3237abbb43fb756f733378abf5944157ee039cf77d56cfa7b60",
+      "contentType": "image/png",
+      "sizeBytes": 160356,
+      "alt": "Contextfragment 16 bij Mastitis bestrijden zonder antibiotica"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-17.png",
+      "sha256": "45df5122ac68d7127968bdf141487e9f4aac0905622d35801182650c025240b9",
+      "contentType": "image/png",
+      "sizeBytes": 22520,
+      "alt": "Contextfragment 17 bij Mastitis bestrijden zonder antibiotica"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-18.png",
+      "sha256": "b0f8dda44d542ccc70a4e69914391bb284f41efa38d14b26d87ebeb89001736b",
+      "contentType": "image/png",
+      "sizeBytes": 60808,
+      "alt": "Contextfragment 18 bij Mastitis bestrijden zonder antibiotica"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/opgaven_fragments/selected-question-40.png",
+      "sha256": "ca75e6e656a74055989457387958380cd617e31d163254b83e0290509f7c36ca",
+      "contentType": "image/png",
+      "sizeBytes": 20762,
+      "alt": "Examenopgave 40"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t1-mcq-40.jpg?v=348034c4349fa199d894346ab2d1c15305d2096f8749b3eb5b5e050463ccc110",
+      "sha256": "348034c4349fa199d894346ab2d1c15305d2096f8749b3eb5b5e050463ccc110",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2669,
+      "alt": "Officieel correctievoorschrift bij vraag 40"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c-a1_0.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c-a1_0.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t1-q40",
+    "contextGroupId": "b2fdee7aa9f3e3a51f34-context-07"
+  }
+}

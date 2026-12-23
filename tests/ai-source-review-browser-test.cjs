@@ -91,12 +91,15 @@ const assert = require("node:assert/strict");
     await page.locator('input[type="date"]').fill("2026-12-22");
     await page.locator("textarea").fill("CI-regressietest: voorbeeldcorrectie, niet bedoeld als inhoudelijke review.");
     await page.locator(".decision-row .reject").click();
-    assert.match(await page.locator("#reviewMessage").innerText(), /Correctie geregistreerd/);
-    assert.match(await page.locator("#candidateList .candidate").nth(1).innerText(), /Lokaal: correctie nodig/);
+    assert.match(await page.locator("#reviewMessage").innerText(), /Controle nodig geregistreerd/);
+    assert.match(await page.locator("#candidateList .candidate").nth(1).innerText(), /Lokaal: controle nodig/);
     assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
-      "Een correctieverzoek blokkeert goedkeuring op dezelfde bronfingerprint.");
-    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
-      "De inhoudelijke reviewchecks blijven vergrendeld totdat de bron opnieuw is opgebouwd.");
+      "Een controleverzoek blijft pending zolang niet expliciet is goedgekeurd.");
+    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), false,
+      "De checklist blijft bewerkbaar na een controleverzoek.");
+    await page.locator(".check input[type=checkbox]").first().check();
+    await page.locator(".decision-row .reject").click();
+    assert.match(await page.locator("#reviewMessage").innerText(), /Controle nodig geregistreerd/);
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() =>
@@ -112,9 +115,9 @@ const assert = require("node:assert/strict");
       return results.length > 0 && results.every(node => node.classList.contains("ok"));
     }, null, { timeout: 60000 });
     assert.equal(await page.locator(".decision-row .approve").isDisabled(), true,
-      "Een correctieverzoek blijft na herladen geblokkeerd op dezelfde fingerprint.");
-    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), true,
-      "Ook na herladen blijft de correctiechecklist vergrendeld.");
+      "Een controleverzoek blijft na herladen pending zolang niet expliciet is goedgekeurd.");
+    assert.equal(await page.locator(".check input[type=checkbox]").first().isDisabled(), false,
+      "Ook na herladen blijft de controlechecklist bewerkbaar.");
 
     const downloadPromise = page.waitForEvent("download");
     await page.locator("#export").click();

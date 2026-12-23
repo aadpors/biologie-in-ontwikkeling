@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2025-t1-q37",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "401a63e42fe408af060f01fb0c62783e7c2bc88c4302e3fcb6cd4d7e679b75ee",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "9ef3ccfcdb1a06722ecb-context-05",
+    "title": "Histamine-intoxicatie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p17-q34",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 17
+      },
+      {
+        "id": "auto-context-before-p18-q36",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 16,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t1-q37",
+    "number": 37,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 3,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "rationale": "De vraag toetst O1.6 Transport binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • (door samentrekking van glad spierweefsel) de bronchiolen nauwer worden, / er minder lucht (per tijdseenheid) doorstroomt, / de ventil.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET11",
+          "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+          "subdomain_code": "B4",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst O1.6 Transport binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • (door samentrekking van glad spierweefsel) de bronchiolen nauwer worden, / er minder lucht (per tijdseenheid) doorstroomt, / de ventil.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (door samentrekking van glad spierweefsel) de bronchiolen nauwer\nworden, / er minder lucht (per tijdseenheid) doorstroomt, / de ventilatie\nafneemt,                                                        1\n•   (waardoor) in het bloed de CO2-concentratie toeneemt, / de pH\nafneemt, / de O2-concentratie afneemt,                               1\n•   (waardoor) (chemo)receptoren een signaal doorgeven (zodat het\nademcentrum wordt gestimuleerd).                                  1",
+    "maxPoints": 3,
+    "cvMaxPoints": 3,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-15.png",
+      "sha256": "58a3d0ab57ac1f8571d28c16a310cdbd462f320d4198106fe5730dbcc24c3a77",
+      "contentType": "image/png",
+      "sizeBytes": 78039,
+      "alt": "Contextfragment 15 bij Histamine-intoxicatie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-16.png",
+      "sha256": "580ae33b7dcdead16aa625a43e3360693b9721e69839eb0fad7a41242322261f",
+      "contentType": "image/png",
+      "sizeBytes": 73357,
+      "alt": "Contextfragment 16 bij Histamine-intoxicatie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/opgaven_fragments/selected-question-37-02b59b59a14d.png",
+      "sha256": "ae50d69d75b2bce418e0ad12e37b30707fc2d3d52d57391c0a57e27d97109fe7",
+      "contentType": "image/png",
+      "sizeBytes": 34835,
+      "alt": "Examenopgave 37"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t1-open-37.jpg?v=89193744084ddd397d84b09480e5f9e4c0afb10cc5f1838ff29eea47c27523d6",
+      "sha256": "89193744084ddd397d84b09480e5f9e4c0afb10cc5f1838ff29eea47c27523d6",
+      "contentType": "image/jpeg",
+      "sizeBytes": 67868,
+      "alt": "Officieel correctievoorschrift bij vraag 37"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2025-t1-q37",
+    "contextGroupId": "9ef3ccfcdb1a06722ecb-context-05"
+  }
+}

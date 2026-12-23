@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2024-t2-q43",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "e5a0e2b093ec32934cbc7d56804119520b29e36f4de00f17055052ddceb660a4",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "fbb8b2b8145b9e89f6a4-context-07",
+    "title": "Gamma Knife",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q43",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 22,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t2-q43",
+    "number": 43,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O2",
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "rationale": "De vraag toetst O2.3 Neurale regulatie binnen het thema regeling en homeostase. Het correctievoorschrift vraagt om: voorbeelden van een juist antwoord:  elektrische isolatie van de zenuwcellen  het sneller laten verlopen van impulsen  Myeline-schedes maken sprongsgewijze impulsgelei.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET18",
+          "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+          "subdomain_code": "B8",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst O2.3 Neurale regulatie binnen het thema regeling en homeostase. Het correctievoorschrift vraagt om: voorbeelden van een juist antwoord:  elektrische isolatie van de zenuwcellen  het sneller laten verlopen van impulsen  Myeline-schedes maken sprongsgewijze impulsgelei.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n   elektrische isolatie van de zenuwcellen\n   het sneller laten verlopen van impulsen\n  Myeline-schedes maken sprongsgewijze impulsgeleiding mogelijk over\nde zenuwuitlopers.\nOpmerkingen\n   Als de kandidaat alleen isolatie noemt, in plaats van elektrische\nisolatie, dit niet aanrekenen.\n   Als de kandidaat alleen antwoordt dat de myeline-schedes regeneratie\nvan uitlopers mogelijk maken, het scorepunt niet toekennen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-22.png",
+      "sha256": "cd74fa7c1c6173cfc7ab1122a3b4ab186868cf50714140f01ceee5187b868eef",
+      "contentType": "image/png",
+      "sizeBytes": 44715,
+      "alt": "Contextfragment 22 bij Gamma Knife"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/opgaven_fragments/selected-question-43-71dbcee4a388.png",
+      "sha256": "5f3958e177ca2ee6e8af9ea3efe0216beb3ffadcdde1ba146ef01167d7a2a0e6",
+      "contentType": "image/png",
+      "sizeBytes": 16072,
+      "alt": "Examenopgave 43"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t2-open-43.jpg?v=8e52d7f87a6721987cc809d3b6c154d5ed115e1aeba684e82351a454a363d022",
+      "sha256": "8e52d7f87a6721987cc809d3b6c154d5ed115e1aeba684e82351a454a363d022",
+      "contentType": "image/jpeg",
+      "sizeBytes": 77079,
+      "alt": "Officieel correctievoorschrift bij vraag 43"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t2-q43",
+    "contextGroupId": "fbb8b2b8145b9e89f6a4-context-07"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2023-t2-q12",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "08550a9b5df99abb058d356e8aad179c68d80e3fc58338d65f54ac5d2ce83e1f",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7460367b61ceebaac46b-context-02",
+    "title": "Tuberculose-bacterie speelt verstoppertje",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p4-q6",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 3,
+        "pageNumber": 4
+      },
+      {
+        "id": "auto-context-before-p6-q10",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 4,
+        "pageNumber": 6
+      },
+      {
+        "id": "fragment-1796655233675-66",
+        "title": "Handmatig geselecteerde context",
+        "order": 5,
+        "pageNumber": 6
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t2-q12",
+    "number": 12,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "komen overeen met lichaamseigen antigenen.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "worden afgebroken door stoffen uit het lysosoom.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "worden niet gepresenteerd.",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "O3",
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "rationale": "De vraag behandelt antigeenherkenning, antistoffen en de specifieke afweer tegen tuberculose.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET16",
+          "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+          "subdomain_code": "B6",
+          "subdomain": "Reageren op veranderingen",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag behandelt antigeenherkenning, antistoffen en de specifieke afweer tegen tuberculose.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-03.png",
+      "sha256": "8b36ec7c83674238564ee94d9abd305b2385e36a5a3feaaf5910a7290cc889db",
+      "contentType": "image/png",
+      "sizeBytes": 160555,
+      "alt": "Contextfragment 3 bij Tuberculose-bacterie speelt verstoppertje"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-04.png",
+      "sha256": "5b27442d78d8701d67221888f01cfc10ccf6c0cf08023bb5748ddd6d236a59b9",
+      "contentType": "image/png",
+      "sizeBytes": 109300,
+      "alt": "Contextfragment 4 bij Tuberculose-bacterie speelt verstoppertje"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-05.png",
+      "sha256": "b8a409d3e90cf462708060d8fc35bb1c42ce1f08b318bf8728747374c765a84c",
+      "contentType": "image/png",
+      "sizeBytes": 13079,
+      "alt": "Contextfragment 5 bij Tuberculose-bacterie speelt verstoppertje"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-12-f7be24bb6970.png",
+      "sha256": "a6c89c42cb14a51ea7adbded19cb4a0b09cb0aec18509f1535a29808fe7d79f3",
+      "contentType": "image/png",
+      "sizeBytes": 35673,
+      "alt": "Examenopgave 12"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t2-mcq-12.jpg?v=e21d532c30d312de98121b6a322272b40a00132e417c77d5556b2a684b09ba19",
+      "sha256": "e21d532c30d312de98121b6a322272b40a00132e417c77d5556b2a684b09ba19",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2519,
+      "alt": "Officieel correctievoorschrift bij vraag 12"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/ha-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/HA-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t2-q12",
+    "contextGroupId": "7460367b61ceebaac46b-context-02"
+  }
+}

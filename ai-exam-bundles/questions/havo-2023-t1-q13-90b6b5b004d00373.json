@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2023-t1-q13",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ea65f68b095d197f11f335b82c21c2c59abda0ddc1e4b9873c9b963bc5c229a9",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "02bc2c7b77e88f1a4a02-context-02",
+    "title": "Een bos om op te eten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p4-q5",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 3,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t1-q13",
+    "number": 13,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.2 Kringloop",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "P1",
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.2 Kringloop",
+          "rationale": "De kandidaat verklaart dat een voedselbos koolstof langer vastlegt dan een eenjarige maïsteelt.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET5",
+          "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B1",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst koolstofvastlegging en kringlopen in relatie tot ecosystemen.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat bij maisteelt de CO2 weer sneller vrijkomt\nin de atmosfeer / dat in het voedselbos de opgenomen CO2 langduriger\nwordt vastgelegd (dan bij mais) / dat in het voedselbos de opgenomen CO2\nwordt vastgelegd in hout.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/contexts/selected-context-03.png",
+      "sha256": "f2064bf15db80926297cebee1df02f2fd576e598b0df3f31a8c4c35bd10698c5",
+      "contentType": "image/png",
+      "sizeBytes": 156674,
+      "alt": "Contextfragment 3 bij Een bos om op te eten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-13-892b5a7c253b.png",
+      "sha256": "b2d305e389059144e957790ae65b0b01c0662db7b3718fb033d8eca6c63f6023",
+      "contentType": "image/png",
+      "sizeBytes": 31262,
+      "alt": "Examenopgave 13"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t1-open-13.jpg?v=1d6e7d992a0c34d057d15e0d138f823a97af0ea0ad3bee01a01c32662b14989c",
+      "sha256": "1d6e7d992a0c34d057d15e0d138f823a97af0ea0ad3bee01a01c32662b14989c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 42867,
+      "alt": "Officieel correctievoorschrift bij vraag 13"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-1-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "7bb5183064388954e4a6378a40e1927099f361467d30878f8a444fae876e171e",
+      "sizeBytes": 6993862,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0001",
+          "sha256": "15619ad8b9598735a95f137f92ccdbefceb977b6889bc7f90355f0171dd09315",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0002",
+          "sha256": "6b557cce71516277a7d0543723fb527b97d6f10a2bac6d3bab0e9ef33b7860be",
+          "sizeBytes": 702406
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/HA-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t1-q13",
+    "contextGroupId": "02bc2c7b77e88f1a4a02-context-02"
+  }
+}

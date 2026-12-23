@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2025-t1-q21",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "8a5bb7f745869d89e96032764a2ffdccdeed3a709e0357b7462a3b3ab2f99190",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "9ef3ccfcdb1a06722ecb-context-03",
+    "title": "De nijlpaarden van Pablo Escobar",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p9-q14",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 9,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t1-q21",
+    "number": 21,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "A5",
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "rationale": "De vraag toetst Onderzoeken binnen het thema biologische vaardigheden. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • de verhouding 13C/12C in meren met nijlpaarden hoog is / hoger is dan in meren zonder nijlpaarden. 1 • dat (waarschijnlijk) veroorzaak.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET31",
+          "endterm_label": "ET31 · De leerling past concepten toe in contexten. (D2 · Contexten)",
+          "subdomain_code": "D2",
+          "subdomain": "Contexten",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst Onderzoeken binnen het thema biologische vaardigheden. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • de verhouding 13C/12C in meren met nijlpaarden hoog is / hoger is dan in meren zonder nijlpaarden. 1 • dat (waarschijnlijk) veroorzaak.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   de verhouding 13C/12C in meren met nijlpaarden hoog is / hoger is dan\nin meren zonder nijlpaarden.                                       1\n•   dat (waarschijnlijk) veroorzaakt wordt door materiaal afkomstig van C4-\nplanten (van het land uit uitwerpselen van nijlpaarden).                 1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-09.png",
+      "sha256": "5f916ad9fbf030232ea5c6cbd9fb078fe984b49f58b7dcd693e8fd716c5751c6",
+      "contentType": "image/png",
+      "sizeBytes": 186283,
+      "alt": "Contextfragment 9 bij De nijlpaarden van Pablo Escobar"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/opgaven_fragments/selected-question-21-4b9384c1e145.png",
+      "sha256": "df827b8230355dc8a2103cfd9915b31edf299305b5678c501244583ce7b37150",
+      "contentType": "image/png",
+      "sizeBytes": 55574,
+      "alt": "Examenopgave 21"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t1-open-21.jpg?v=946bd9f911a042c4e72842173d6626b8e2f4150fedc47ab2617c903a455bcfa8",
+      "sha256": "946bd9f911a042c4e72842173d6626b8e2f4150fedc47ab2617c903a455bcfa8",
+      "contentType": "image/jpeg",
+      "sizeBytes": 45430,
+      "alt": "Officieel correctievoorschrift bij vraag 21"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2025-t1-q21",
+    "contextGroupId": "9ef3ccfcdb1a06722ecb-context-03"
+  }
+}

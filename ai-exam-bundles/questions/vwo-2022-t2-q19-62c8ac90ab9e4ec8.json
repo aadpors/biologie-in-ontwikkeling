@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2022-t2-q19",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "4c5aacdffbf1e660640b26e9e85ce8bf42473c3ac5472647d94efc2aac4a5e99",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "b8ef3f627c0d6e3f89a2-context-03",
+    "title": "Bruinvis werd rivierbewoner",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q14",
+        "title": "Bruinvis werd rivierbewoner",
+        "order": 5,
+        "pageNumber": 8
+      },
+      {
+        "id": "auto-context-before-p10-q17",
+        "title": "Bruinvis werd rivierbewoner",
+        "order": 6,
+        "pageNumber": 10
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t2-q19",
+    "number": 19,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 3,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.4 Soortvorming",
+      "end": "P4 · Soortvorming",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "P4",
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.4 Soortvorming",
+          "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart hoe geografische en ecologische isolatie tussen zee- en rivierpopulaties tot soortvorming kan leiden.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET7",
+          "endterm_label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B2 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B2",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag toetst De vraag verklaart hoe geografische en ecologische isolatie tussen zee- en rivierpopulaties tot soortvorming kan leiden. Dit sluit inhoudelijk aan bij de SLO-eindterm De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven..",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   er (bij bruinvissen die bij de monding van de Yangtze leefden,\ntoevallige) mutaties optraden / genetische variatie aanwezig was\n(waardoor sommige individuen beter aangepast waren aan het\nzoetwatermilieu)                                                  1\n•   de individuen (met gunstige mutaties) in zoet water (meer)\nnakomelingen kregen / een grotere fitness hadden                     1\n•   (reproductieve) isolatie optrad / er geen voortplanting meer optrad met\nindividuen uit zee (waardoor aparte soorten konden ontstaan)            1",
+    "maxPoints": 3,
+    "cvMaxPoints": 3,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-05.png",
+      "sha256": "52c7b0a8559ea6f37b0f9bdbfe29fc9435ff5b158694e17e6f4d2a95f9a634fc",
+      "contentType": "image/png",
+      "sizeBytes": 97895,
+      "alt": "Contextfragment 5 bij Bruinvis werd rivierbewoner"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-06.png",
+      "sha256": "b4543ed720f21ae4c017863ed764a29948e1a592d45e158531f3b49341a14212",
+      "contentType": "image/png",
+      "sizeBytes": 84014,
+      "alt": "Contextfragment 6 bij Bruinvis werd rivierbewoner"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-19-753fc64f7b73.png",
+      "sha256": "7b08747222d3d20ce22eca80bdc6bd66030d399fa7a16717cedc76808f5b913e",
+      "contentType": "image/png",
+      "sizeBytes": 33809,
+      "alt": "Examenopgave 19"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t2-open-19.jpg?v=1938a15c1473e592983dfc0fc12d16eb6890c38b2e14bcae6400d972b49c0fa8",
+      "sha256": "1938a15c1473e592983dfc0fc12d16eb6890c38b2e14bcae6400d972b49c0fa8",
+      "contentType": "image/jpeg",
+      "sizeBytes": 83438,
+      "alt": "Officieel correctievoorschrift bij vraag 19"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t2-q19",
+    "contextGroupId": "b8ef3f627c0d6e3f89a2-context-03"
+  }
+}

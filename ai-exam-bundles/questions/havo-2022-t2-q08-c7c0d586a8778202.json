@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "havo-2022-t2-q08",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "eb7fc43e965b190d9ae704511b27a39514a0c7654369f6f2e8371ff54c3c5cf1",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-03",
+    "title": "Avocado",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-p5-7-8",
+        "title": "Avocado",
+        "order": 6,
+        "pageNumber": 5
+      },
+      {
+        "id": "auto-context-before-p6-q10",
+        "title": "Avocado",
+        "order": 7,
+        "pageNumber": 6
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q08",
+    "number": 8,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Kennisontwikkeling en -toepassing",
+      "end": "A16 · Kennisontwikkeling en -toepassing",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2024",
+          "framework_label": "Huidig examenprogramma havo (vanaf CE 2024)",
+          "endterm_code": "A16",
+          "endterm": "A16 · Kennisontwikkeling en -toepassing",
+          "concept_code": "Kennisontwikkeling en -toepassing",
+          "rationale": "De leerling gebruikt kenmerken van een organisme om Phytophthora als heterotrofe eukaryoot te classificeren. Dit valt binnen A16 · Kennisontwikkeling en -toepassing; het bijbehorende concept is Kennisontwikkeling en -toepassing.",
+          "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET7",
+          "endterm_label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B1 · Biodiversiteit en verbondenheid van leven)",
+          "subdomain_code": "B1",
+          "subdomain": "Biodiversiteit en verbondenheid van leven",
+          "framework_id": "slo-havo-concept-v2-2029",
+          "framework_label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
+          "rationale": "De leerling gebruikt kenmerken van een organisme om Phytophthora als heterotrofe eukaryoot te classificeren. Dit sluit aan bij ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B1 · Biodiversiteit en verbondenheid van leven) binnen het SLO-conceptprogramma.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. onjuist\n3. juist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "onjuist",
+      "juist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-06.png",
+      "sha256": "ee4ae24bf0ba1f8c0b3aa7c076195af2a8dca4d0ac74c28065e4173a26e7a331",
+      "contentType": "image/png",
+      "sizeBytes": 23305,
+      "alt": "Contextfragment 6 bij Avocado"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-07.png",
+      "sha256": "145a3d463e465ca4207fd631893a16b9d231856b48b97ae6aa8955898551f915",
+      "contentType": "image/png",
+      "sizeBytes": 47762,
+      "alt": "Contextfragment 7 bij Avocado"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-08-ec58b7c8874c.png",
+      "sha256": "40c18f3112f5ac45dcd983ef485363d79cf463471d181330587f91f96c6786d3",
+      "contentType": "image/png",
+      "sizeBytes": 26657,
+      "alt": "Examenopgave 8"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-closed-8.jpg?v=a2f55cd16c5d0a38b3dc36db2875a5cd3905ff29e9dfa69b5a518fdc542eebc6",
+      "sha256": "a2f55cd16c5d0a38b3dc36db2875a5cd3905ff29e9dfa69b5a518fdc542eebc6",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26325,
+      "alt": "Officieel correctievoorschrift bij vraag 8"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q08",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-03"
+  }
+}

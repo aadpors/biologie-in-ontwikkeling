@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-22-af572c7",
+  "questionId": "vwo-2024-t1-q38",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "131158ae9aa0facb268bbb950f14c1cd048831dd07e34c6416b1de87916b1ed0",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "aabc9d111d7b4b5ba4fc-context-06",
+    "title": "PFAS in groentetuintjes",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 18,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t1-q38",
+    "number": 38,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mensen behoren tot een ander trofisch niveau dan ratten.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "Mensen hebben relatief meer vetweefsel dan ratten.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "Mensen leven langer dan ratten.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "Mensen zijn groter dan ratten.",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.5 Uitscheiding",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "dual-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2027",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+          "endterm_code": "O1",
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.5 Uitscheiding",
+          "rationale": "De vraag vergelijkt schadelijke blootstelling aan PFOA tussen soorten en het effect van uitscheiding en levensduur.",
+          "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+          "reviewed": true
+        },
+        "from2029": {
+          "status": "mapped",
+          "endterm_id": "ET10",
+          "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+          "subdomain_code": "B4",
+          "subdomain": "Cellen en meercellige organismen",
+          "framework_id": "slo-vwo-concept-v2",
+          "framework_label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+          "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+          "rationale": "De vraag vergelijkt schadelijke blootstelling aan PFOA tussen soorten en het effect van uitscheiding en levensduur.",
+          "reviewed": true
+        },
+        "review_status": "ai_reviewed"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/contexts/selected-context-18.png",
+      "sha256": "b0fa0943ade2cee0afb9f734a22e2921186771d12330eb985c3aba454ed88d2c",
+      "contentType": "image/png",
+      "sizeBytes": 85126,
+      "alt": "Contextfragment 18 bij PFAS in groentetuintjes"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/opgaven_fragments/selected-question-38-f7baacb6c351.png",
+      "sha256": "99975320ba06d1921b0bcba9c32dc5f4e6a4ad1923e6104ded7923d952392b25",
+      "contentType": "image/png",
+      "sizeBytes": 47623,
+      "alt": "Examenopgave 38"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t1-mcq-38.jpg?v=81f371087ef85b9e580125aa44ca7e783ce177820b3ca24116666b8db8bb2d03",
+      "sha256": "81f371087ef85b9e580125aa44ca7e783ce177820b3ca24116666b8db8bb2d03",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2720,
+      "alt": "Officieel correctievoorschrift bij vraag 38"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c-a.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c-a.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-22-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t1-q38",
+    "contextGroupId": "aabc9d111d7b4b5ba4fc-context-06"
+  }
+}

@@ -6,9 +6,10 @@ Deze map bevat de door BioScope samengestelde bronbundels voor de AI-begeleider.
 
 1. De bestaande, definitief gepubliceerde examendataset wordt als bron gebruikt.
 2. `scripts/build-ai-exam-bundles.mjs` koppelt per vraag alle contextfragmenten die die vraag daadwerkelijk bevatten, het vraagfragment en het officiële CV-fragment.
-3. Het script maakt per bundel een SHA-256-fingerprint over vraag, rubricering, context en afbeeldingsbestanden.
-4. Alleen een record in `reviewed-question-ids.json` met dezelfde fingerprint maakt een bundel beschikbaar. Verandert de inhoud, dan vervalt de goedkeuring vanzelf.
-5. Cloudflare Workers AI mag alleen bundels gebruiken die in `manifest.json` als `available: true` staan en zelf `review.status: approved` hebben.
+3. Het script maakt per bundel een SHA-256-fingerprint over vraag, rubricering (inclusief meerdere onderbouwde koppelingen per programma), context, geregistreerde naslagwerkverwijzingen en afbeeldingsbestanden.
+4. Redactionele aanvullingen voor AI-bronbundels staan uitsluitend in `editorial-overrides.json`; ze wijzigen de Examenverwerker-brondata niet. Wijzigingen aan rubricering, rationale, BiNaS-verwijzingen of officiële antwoordtekst veranderen de fingerprint en maken bestaande reviewrecords ongeldig.
+5. Alleen een record in `reviewed-question-ids.json` met dezelfde fingerprint maakt een bundel beschikbaar. Verandert de inhoud, dan vervalt de goedkeuring vanzelf.
+6. Cloudflare Workers AI mag alleen bundels gebruiken die in `manifest.json` als `available: true` staan en zelf `review.status: approved` hebben.
 
 De definitieve reviewlijst is de verantwoordelijkheid van BioScope. De AI kan kandidaatbundels en voorlopige observaties voorbereiden, maar mag nooit zelf een bronbundel definitief goedkeuren. Een voorlopige AI-observatie is alleen een aandachtspunt en geldt niet als inhoudelijke goedkeuring. De BioScope-docent controleert zelfstandig de oorspronkelijke opgave, alle toepasselijke contextfragmenten, het officiële correctievoorschrift en eventuele aanvulling. Pas daarna vult de docent zelf de actuele `sourceFingerprint`, `reviewedBy` en `reviewedAt` in. Een ontbrekende of verouderde fingerprint, of een ontbrekend reviewveld, houdt de bundel `pending`; de Worker en leerlingen krijgen die bron dan niet aangeboden.
 
@@ -30,10 +31,10 @@ De acht kandidaten voor de eerste modelbenchmark kunnen worden gecontroleerd met
 - De oorspronkelijke opgaven-PDF, het correctievoorschrift en een eventuele aanvulling zijn als afzonderlijke PDF-bronnen te openen. De huidige en toekomstige rubricering worden naast de bronbeelden getoond.
 - Een kandidaat kan alleen lokaal als goedgekeurd worden gemarkeerd wanneer de reviewer alle vijf inhoudelijke controles bevestigt, een eigen naam/initialen, datum en korte auditnotitie invult en alle bronbeelden hash-gecontroleerd zijn. De export controleert deze voorwaarden opnieuw voordat de approval-patch wordt samengesteld.
 - De pagina bewaart de invoer uitsluitend in de lokale browseropslag. De export bevat reviewbeslissingen en een beperkte approval-patch voor expliciet goedgekeurde kandidaten. Er wordt niets naar GitHub of een andere server geschreven.
-- Kandidaten die al op `main` zijn goedgekeurd blijven zichtbaar als alleen-lezen en kunnen niet opnieuw worden gewijzigd. Een kandidaat met `correctie nodig` blijft pending en levert geen approval-record op.
+- Kandidaten die al op `main` zijn goedgekeurd blijven zichtbaar als alleen-lezen en kunnen niet opnieuw worden gewijzigd. Een lokale beslissing `Controle nodig` (exportwaarde `changes_required`) blijft pending en levert geen approval-record op. De reviewer kan de checklist en notitie daarna verder aanpassen op dezelfde fingerprint en pas na afronding expliciet goedkeuren. De exportwaarde `changes_required` betekent dus uitsluitend dat extra controle nodig is; ze is geen goedkeuring, definitieve afkeuring of automatische blokkade.
 - De export is geen deployment en geen automatische vrijgave. De projectbeheerder verwerkt uitsluitend de door de docent zelf afgetekende approval-patch in `reviewed-question-ids.json`; daarna bouwt en publiceert de normale workflow de actuele bundels opnieuw.
 
-De reviewpagina kan worden gebruikt zonder account, token of API-sleutel. Er worden geen leerlinggegevens of leerlingantwoorden verwerkt. De acht bundels bevatten uitsluitend openbaar examenmateriaal en bijbehorende curriculumrubricering.
+De reviewpagina kan worden gebruikt zonder account, token of API-sleutel. Er worden geen leerlinggegevens of leerlingantwoorden verwerkt. De AI-bronbundels bevatten examenmateriaal en curriculumrubricering. BiNaS wordt uitsluitend als naslagwerkverwijzing (editie en alleen waar bekend tabelnummer) geregistreerd; geen BiNaS-PDF, afbeelding of tabelinhoud wordt gekopieerd, opgeslagen of publiek beschikbaar gemaakt. Leerlingen gebruiken daarvoor uitsluitend een eigen, rechtmatig verkregen exemplaar.
 
 
 ### Veilige lokale verwerking van een reviewexport
@@ -48,3 +49,13 @@ Na een echte menselijke bronreview:
 Het importscript controleert datasetversie, broncommit, vraag-ID's, huidige pending-status, source fingerprint, bundel-SHA-256, bundelinhoud, reviewer, datum, alle vijf checklistwaarden en de aansluiting tussen reviewbeslissing en approval-patch. Bij een afwijking wordt niets geschreven. Correctieverzoeken worden niet als goedkeuring verwerkt.
 
 Bij succes wordt uitsluitend `ai-exam-bundles/reviewed-question-ids.json` atomair lokaal bijgewerkt. Het script voert geen commit, push, modelaanroep, Worker-deployment of Supabase-wijziging uit. Controleer daarna de diff en maak een afzonderlijke PR voor de menselijke reviewrecords. De normale publicatieworkflow bouwt vervolgens de fingerprint-gebonden bundels opnieuw; pas als manifest en bundel beide `approved` tonen, kan de evaluatie-Worker de bron gebruiken.
+
+
+## Redactionele broncorrecties — 23 december 2026
+
+- OCR-opsommingstekens uit de private-use-area (onder meer U+F0AD) worden bij bundelbouw omgezet naar een normaal leesbaar bulletteken. De officiële inhoud blijft verder ongewijzigd.
+- Curriculumkoppelingen kunnen per huidige en toekomstige programma meerdere eindtermen/concepten bevatten, elk met een rol en eigen inhoudelijke reden. De oorspronkelijke enkelvoudige velden blijven voor compatibiliteit behouden.
+- Gesloten scorekaarten worden expliciet geïnterpreteerd als score per aantal correcte antwoordposities. Bij drie posities en scorekaart `[0,0,1,2]` zijn de vier uitkomsten dus 0 correcte = 0 punten, 1 = 0, 2 = 1 en 3 = 2.
+- Vraaggerichte uitsneden van officiële aanvullingen worden gebruikt waar de bronbrief meer niet-relevante administratieve tekst bevat. De hele relevante beoordelingsregel blijft behouden.
+- `BiNaS` wordt alleen als verwijzing naar een rechtmatig beschikbaar exemplaar opgenomen. BioScope distribueert geen BiNaS-bestand of afbeelding.
+- Een lokale status `Controle nodig` is een reviewnotitie, geen definitieve blokkade. De kandidaat blijft `pending`; de reviewer kan dezelfde fingerprint verder controleren en pas daarna expliciet goedkeuren.

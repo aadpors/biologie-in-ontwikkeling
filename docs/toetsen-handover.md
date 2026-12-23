@@ -262,7 +262,6 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Browserregressietests controleren herstel na herladen, automatisch aanmaken van een serverconcept, automatisch bijwerken van een bestaand concept en het uitstellen van wijzigingen aan gepubliceerde sets tot de expliciete opslagactie.
 - Er is geen databaseschemawijziging nodig; de bestaande beveiligde RPC's voor aanmaken en bijwerken worden hergebruikt.
 
-
 ## Gedeelde oefensets in de normale leerlingmodule en docentrapportage — 23 december 2026
 
 ### Leerlingomgeving
@@ -339,3 +338,13 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De AI-source-review-browser blijft hangen in zijn image-integriteitscheck bij kandidaat vwo-2021-t2, vraag 30. De vier eerste afbeeldingen zijn SHA-256 akkoord; de vijfde, officiële aanvulling op het correctievoorschrift, is niet akkoord.
 - Betrokken bestand: exam-snippets/cv-vw21t2-mcq-30-amendment.jpg. De bundle verwacht SHA-256 dfb006e23f634d4abc20816cb8c733fe949680b902dec9fb05d776f6548a2eb6 en laadt de main-URL met die hash als queryversie. Playwright wacht vervolgens 60 seconden op alle afbeeldingen groen en faalt.
 - Dit is een concrete hash-/bronassetinconsistentie (of een stale reviewbundle versus huidige main-asset), niet een oefenset-functionaliteitsfout. Nog niet gewijzigd: eerst de werkelijke huidige asset-hash en manifest-/bundlereferenties vergelijken. Niet blind de test verslappen of goedkeuring/fingerprint overschrijven.
+
+## Integratie actuele main en herstel AI-bronreviewbeelden — 23 december 2026
+
+- De oefensetfeaturebranch was gebaseerd op commit 2ff540e. De actuele main bevat vier daaropvolgende commits: 276ea93 (AI-bronreview/redactionele broncorrecties), 52af20b (herpublicatie examenbundels en uitsneden), d3985e7 (AI-handover) en 97f7a9c (vernieuwing van fingerprints van pending reviewkandidaten).
+- De integratie neemt de actuele AI-bronreviewcode, redactionele overrides, manifest, pending-reviewrecords en gepubliceerde afbeeldingsuitsneden van main over. De twee tijdelijke branch-only bundelpinwijzigingen en bijbehorende extra bundelbestanden worden niet behouden: ze waren een diagnose-/herstelpoging op de oudere bundelbasis. De actuele main-manifesten en fingerprints zijn leidend; zo worden nieuwere reviewgegevens niet teruggezet.
+- In de AI-Worker zijn de recente main-aanpassingen voor meerdere curriculumkoppelingen, scorekaarten en BiNaS-verwijzingen behouden. Daarop zijn uitsluitend de setgebonden AI-marker (`practiceSetId`) en UUID-validatie toegevoegd. De bijbehorende worker-integratietests komen mee.
+- De AI-bronreviewbrowser gebruikt de recentste main-test voor de status **Controle nodig**; de uitgebreidere foutdiagnostiek bij mislukte afbeeldingscontroles is hieraan toegevoegd.
+- De oefensetmigratie, rapportagepagina, leerlingroute, filtervergrendeling, voortgangsregistratie en docentbouwer zijn vanuit de featurebranch meegenomen. De AI-assistancemigratie behoudt de featurebranch-rolcontrole via `auth.jwt()`.
+- Dit is uitsluitend een integratiecommit op de featurebranch. PR #154 blijft open; er is geen merge naar main, geen productie-Supabase-wijziging en geen GitHub Pages-deployment uitgevoerd.
+- Na het bijwerken van de branch moet de volledige PR-validatie opnieuw draaien. De oude run 51341781226 testte de oudere branch-head en is geen bewijs voor deze geïntegreerde versie.
