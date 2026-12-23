@@ -546,3 +546,17 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De beperking is bewust: GitHub-hosted runners zijn IPv4; de Session Pooler op 5432 is de daarvoor geschikte IPv4-verbinding en behoudt sessiegedrag. De Transaction Pooler op 6543 is bedoeld voor korte serverless/edgeverbindingen en wordt voor migraties geweigerd. Een directe IPv6-host wordt eveneens geweigerd.
 - De URI-validatie is lokaal getest: geldige Session Pooler wordt geaccepteerd; Transaction Pooler (6543), verkeerde gebruikers-/projectref en directe DB-host worden afgewezen.
 - Gebruik de Supabase Dashboard Connect-dialog en kies **Session pooler**. Neem de volledige URI over, vervang alleen het databasewachtwoord en URL-encodeer speciale tekens in dat wachtwoord. Bewaar deze uitsluitend als GitHub Environment-secret `SUPABASE_PRODUCTION_DB_URL`; nooit in chat of repository.
+
+
+### CI volledig groen op actuele PR-head — 23 december 2026, 16:59 CET
+- De drie controles op branch-head `288fced3818c4e86496981d10f0d82385e5c4a0c` zijn nu allemaal volledig afgerond:
+  - PostgreSQL-integratie run `51373592481`: **success**.
+  - Supabase Auth/PostgREST-integratie run `51373592535`: **success**.
+  - Websitevalidatie run `51373592627`: alle vereiste jobs **success**, waaronder `validate`, `practice-browser`, `learner-account-browser`, `ai-source-review-browser`, `browser-practical`, `homepage-browser`, `admin-browser` en `learner-supabase-local`. Alleen optionele jobs `hosted-learner-edge-smoke`, `preview-package` en `reprocess` zijn overgeslagen.
+- Hiermee is ook de laatste validatieronde na herstel van de historische migratiebestanden en de Session Pooler-URI-guard groen. Geen functionele codewijziging nodig naar aanleiding van deze CI-resultaten.
+- PR #154 staat nog open en ongemerged. De productie-workflow is nog niet uitgevoerd.
+- Read-only hercontrole van productie op 23 december 2026: migratiehistorie bevat nog steeds exact de 15 bestaande versies; de drie featuremigraties `20261221110000`, `20261222190000` en `20261223120000` zijn nog niet toegepast. Kolom `public.teacher_practice_set_items.question_snapshot` is nog `NOT NULL`.
+- Databehoudcontrole: 1 bestaande oefenset, 78 items, 78 niet-NULL snapshots en 0 NULL-snapshots. De productiedatabase is bij deze werkzaamheden niet gewijzigd.
+- Enige blokkade voor de vervolgstap is de externe productie-inrichting: de projecteigenaar moet GitHub Environment `production` voorzien van secret `SUPABASE_PRODUCTION_DB_URL` met de correcte Session Pooler-URI (poort 5432, projectgebonden gebruiker). Daarna handmatig de workflow vanaf branch `feature/practice-set-progress-reporting` uitvoeren met `mode=preview` en projectbevestiging `xhlkjruauimxrjyvqiac`. Alleen bij exact de drie verwachte migraties een afzonderlijke `mode=apply`-run starten.
+- Na apply opnieuw read-only controleren: migratiehistorie, nullable `question_snapshot`, behoud van alle bestaande oefensetgegevens, nieuwe rapportage-/voortgangstabellen en RPC's, en Supabase security/performance-advisors. Pas als die controles slagen mag PR #154 worden gemerged.
+- Productiepreview/apply, Pages-publicatie, AI-activatie en Worker-deployment zijn niet gestart.
