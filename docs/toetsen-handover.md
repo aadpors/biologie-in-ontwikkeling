@@ -499,3 +499,33 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Productie-Supabase is opnieuw read-only gecontroleerd: de historie eindigt op `20261220200309`; 1 bestaande set, 78 items, 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL; nieuwe private tabellen en rapportage/AI RPC's ontbreken nog.
 - Productiemigratie is niet uitgevoerd. De workflow moet handmatig worden gestart nadat `SUPABASE_PRODUCTION_DB_URL` is toegevoegd aan GitHub Environment `production`. De workflow zelf is niet via de beschikbare GitHub-connector te dispatchen en secretbeheer is via deze koppeling niet toegankelijk.
 - Vrijgavevolgorde blijft: secret instellen → preview run vanaf featurebranch en exacte drie migraties controleren → aparte apply run → read-only databehoud-/schema-/securitycontrole → pas daarna PR #154 beoordelen voor merge.
+
+
+## Herstel lokale Supabase-migratiehistorie — 23 december 2026
+
+### Gevonden afwijking
+- De eerste controle vergeleek alleen de hoogste productiemigratie en miste daarmee dat zes oudere migratieversies wel in `supabase_migrations.schema_migrations` stonden, maar niet meer als bestand in de repository aanwezig waren.
+- Productiehistorie bevat die zes versies:
+  - `20261116152521_create_publication_feedback.sql`
+  - `20261116152920_optimize_feedback_rls_policy_claims.sql`
+  - `20261117154315_allow_anonymous_auth_sessions_exam_inbox.sql`
+  - `20261117155651_allow_json_exam_inventory_artifacts.sql`
+  - `20261214072635_secure_exam_ingest_admin_only.sql`
+  - `20261214091415_restrict_exam_ingest_to_permanent_admins.sql`
+- De oude lokale bestanden `20261117160000_allow_anonymous_auth_sessions_exam_inbox.sql` en `20261117173000_allow_json_exam_inventory_artifacts.sql` bevatten exact dezelfde SQL als de al uitgevoerde productieversies `20261117154315` en `20261117155651`, maar onder latere tijdstempels. Ze zouden bij een normale migratiepush als nieuwe, dubbele wijzigingen worden gezien.
+
+### Herstel op de featurebranch
+- De zes ontbrekende, originele migratiebestanden zijn opnieuw aangemaakt met de opgeslagen SQL-statements uit de productiehistorietabel. De SQL is per versie vergeleken met de productiebron; de normaliseerde inhoud komt voor alle zes overeen.
+- De twee dubbele, nog niet toegepaste varianten met tijdstempels `20261117160000` en `20261117173000` zijn uit de featurebranch verwijderd. Er is niets aan de productiemigratiehistorie gewijzigd.
+- De migratie-inventaris is nu exact in chronologische volgorde afgestemd:
+  - Repository featurebranch: 18 migratiebestanden.
+  - Productie: 15 geregistreerde versies.
+  - Ontbrekende lokale bestanden voor al toegepaste productiemigraties: 0.
+  - Lokale, nog niet toegepaste versies: exact 3 — `20261221110000`, `20261222190000`, `20261223120000`.
+- Daarmee is de Supabase CLI-migratievergelijking nu consistent en kan de dry-run van PR #154 exact deze drie bestanden tonen. Er is geen `--include-all`, `migration repair` of handmatige wijziging van `schema_migrations` nodig of toegestaan.
+
+### Validatie en vrijgave
+- De nieuwe bestanden zijn onderdeel van PR #154 en worden met de bestaande lokale Supabase Auth/PostgREST-integratietest opnieuw vanaf een lege testdatabase gevalideerd. Die test is nog niet opnieuw afgerond op de nieuwste branch-head.
+- PR #154 blijft open en ongemerged totdat de nieuwe CI op de herstelde migraties groen is, daarna de handmatige productie-preview exact drie migraties toont, en de afzonderlijke apply-/databehoudcontrole is geslaagd.
+- Productie blijft ongewijzigd: 1 bestaande set, 78 items, 78 snapshots aanwezig; `question_snapshot` is nog NOT NULL. De migratiehistorie bevat nog niet de drie nieuwe oefensetversies.
+- Deze migratieherstelactie is alleen op de featurebranch uitgevoerd. Er is geen wijziging naar `main` gemerged en geen productiemigratie gestart.
