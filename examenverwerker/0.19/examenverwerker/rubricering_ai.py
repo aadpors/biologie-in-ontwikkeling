@@ -15,7 +15,7 @@ from typing import Any
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
 DEFAULT_MODEL = "qwen3:8b"
-AI_REVISION = "rubricering-ai-v4-current-ce-2028"
+AI_REVISION = "rubricering-ai-v5-source-specifications-ce-2028"
 # Houd elke prompt ruim binnen het lokale Qwen3-contextvenster van 16k tokens.
 BATCH_SIZE = 2
 
@@ -330,7 +330,7 @@ def _build_question(question, answer, context_map):
     }
 
 
-def _normalise_current(raw, framework, themes, number):
+def _normalise_current(raw, framework, themes, number, *, require_specification=False, mastery_levels=None):
     if not isinstance(raw, list):
         raise RubriceringAIError(f"Vraag {number}: actuele koppelingen ontbreken.")
     if len(raw) > 5:
@@ -379,9 +379,40 @@ def _normalise_current(raw, framework, themes, number):
             confidence = max(0.0, min(1.0, float(item.get("confidence", 0))))
         except (TypeError, ValueError):
             confidence = 0.0
+        specification_ref = str(item.get("specification_ref") or "").strip()
+        mastery_level = str(item.get("mastery_level") or "").strip()
+        mastery_verb = str(item.get("mastery_verb") or "").strip()
+        if require_specification:
+            concept_code = concept.split(" ", 1)[0]
+            if concept_code.startswith("A"):
+                if specification_ref != concept_code:
+                    raise RubriceringAIError(
+                        f"Vraag {number}: domein-A-koppeling '{concept_code}' mist de juiste specificatieverwijzing."
+                    )
+                if mastery_level != "vaardigheid" or mastery_verb != "n.v.t.":
+                    raise RubriceringAIError(
+                        f"Vraag {number}: domein-A-koppeling '{concept_code}' heeft ongeldige beheersingsmetadata."
+                    )
+            else:
+                if not specification_ref.startswith(concept_code + ", specificatie "):
+                    raise RubriceringAIError(
+                        f"Vraag {number}: koppeling '{concept_code}' mist een specifieke syllabusrij."
+                    )
+                allowed_verbs = mastery_levels if isinstance(mastery_levels, dict) else {}
+                valid_levels = {
+                    level: [str(x).casefold() for x in verbs]
+                    for level, verbs in allowed_verbs.items() if isinstance(verbs, list)
+                }
+                if mastery_level not in valid_levels or mastery_verb.casefold() not in valid_levels[mastery_level]:
+                    raise RubriceringAIError(
+                        f"Vraag {number}: beheersingsniveau of handelingswerkwoord past niet bij de syllabus 2028."
+                    )
         clean.append({
             "code": code, "end": str(term.get("label") or ""), "concept": concept,
             "official_codes": [str(x) for x in term.get("official_codes", [])],
+            "specification_ref": specification_ref,
+            "mastery_level": mastery_level,
+            "mastery_verb": mastery_verb,
             "theme": theme, "confidence": confidence,
             "rationale": reason[:1200], "evidence": evidence[:800],
         })
@@ -443,6 +474,9 @@ def _messages(batch, current, future, themes, guidance=None):
         "current_matches": [{
             "code": "exact current M/O/P or A code",
             "concept": "exact listed sub-concept code and label",
+            "specification_ref": "M2.1, specificatie 4; use A1 for a domain-A skill",
+            "mastery_level": "benoemen|verklaren|beargumenteren or vaardigheid for domain A",
+            "mastery_verb": "exact verb from the matching syllabus specification, or n.v.t. for domain A",
             "theme": "allowed BioScope theme",
             "confidence": 0.9,
             "rationale": "content-based explanation",
@@ -456,6 +490,9 @@ def _messages(batch, current, future, themes, guidance=None):
         "Analyseer de feitelijke leer- en denkhandeling; gebruik geen losse trefwoordmatch.",
         "Gebruik de vraag, relevante context, antwoordmodel, beoordelingscriteria en antwoordopties als één geheel.",
         "Selecteer alle rechtstreeks getoetste eindtermen (meestal 1-3, maximaal 5).",
+        "Bij iedere M/O/P-koppeling: verwijs naar de exacte specificatierij, bijvoorbeeld 'M2.1, specificatie 4'; kies het beheersingsniveau en het handelingswerkwoord uit die rij.",
+        "Vul mastery_verb in met het werkwoord uit de specificatierij, niet met het examenwerkwoord uit de vraag. De twee kunnen verschillen.",
+        "Bij een domein-A-vaardigheid: verwijs naar de A-code en gebruik mastery_level='vaardigheid' en mastery_verb='n.v.t.'.",
         "Laat slechts zijdelings genoemde begrippen en contextinformatie weg.",
         "Voer vóór het antwoord een kritische tweede controle van alle kandidaatkoppelingen uit.",
         "Controleer dat iedere resterende match echt door de leerling moet worden toegepast en dat geen rechtstreeks getoetste eindterm ontbreekt.",
@@ -471,6 +508,13 @@ def _messages(batch, current, future, themes, guidance=None):
             "allowed_themes": themes,
             "context_areas": guidance.get("contextAreas", []),
             "mastery_levels_and_verbs": guidance.get("masteryLevels", {}),
+            "curriculum_specification_source": {
+                "source": guidance.get("specificationText", {}).get("source", ""),
+                "source_file": guidance.get("specificationText", {}).get("source_file", ""),
+                "source_sha256": guidance.get("specificationText", {}).get("source_sha256", ""),
+                "pdf_pages": guidance.get("specificationText", {}).get("pdf_pages", ""),
+                "candidate_action_specifications_and_endterms": guidance.get("specificationText", {}).get("content", ""),
+            },
             "classification_guidance": guidance.get("classificationRules", []),
             "current_programme": {
                 "id": current.get("id"), "source": current.get("source"),
@@ -595,7 +639,12 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
                     number = source["question_number"]
                     model_item = by_number[number]
                     current_matches = _normalise_current(
-                        model_item.get("current_matches"), current, themes, number
+                        model_item.get("current_matches"),
+                        current,
+                        themes,
+                        number,
+                        require_specification=not bool(future),
+                        mastery_levels=(config.get("guidance") or {}).get("masteryLevels", {}),
                     )
                     current_no_match_reason = ""
                     if not current_matches:
