@@ -636,12 +636,13 @@ for (const exam of sourceExams) {
       assert.ok(String(currentAssignment.rationale || "").trim().length >= 20, examId + ": CvTE-motivering ontbreekt");
       let currentResult;
       const previousDetailedReviewPending = String(currentAssignment.revalidation_status || "").includes("pending");
+      const manualReviewRequired = currentAssignment.manual_review_required === true;
       let detailedReviewComplete = false;
       if (currentStatus === "mapped") {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
         assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
-        detailedReviewComplete = !previousDetailedReviewPending &&
+        detailedReviewComplete = !previousDetailedReviewPending && !manualReviewRequired &&
           Boolean(currentAssignment.specification_ref && currentAssignment.mastery_level && currentAssignment.mastery_verb);
         currentResult = {
           status: "mapped",
@@ -652,14 +653,19 @@ for (const exam of sourceExams) {
           endterm: currentTerm.label,
           concept_code: currentAssignment.concept_code,
           specification_ref: currentAssignment.specification_ref || null,
+          specification_candidate_action: currentAssignment.specification_candidate_action || null,
+          specification_pdf_page: currentAssignment.specification_pdf_page || null,
           mastery_level: currentAssignment.mastery_level || null,
           mastery_verb: currentAssignment.mastery_verb || null,
+          manual_review_required: manualReviewRequired,
+          manual_review_reasons: currentAssignment.manual_review_reasons || [],
           rationale: currentAssignment.rationale,
           source: currentFramework.source,
           reviewed: true,
           previous_framework_id: currentAssignment.previous_framework_id || null,
           revalidation_status: currentAssignment.revalidation_status ||
-            (detailedReviewComplete ? "reviewed_against_ce_2028_specifications" : "not_recorded")
+            (detailedReviewComplete ? "reviewed_against_ce_2028_specifications" :
+              manualReviewRequired ? "pending_manual_review" : "pending_specification_review")
         };
       } else if (currentStatus === "no_direct_match") {
         const reason = String(currentAssignment.reason || "").trim();
