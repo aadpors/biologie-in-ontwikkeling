@@ -149,8 +149,16 @@ jobs:
             "20261222190000",
             "20261223120000"
           ];
-          const rows = output.split(/\r?\n/).map(line => line.split("│").map(cell => cell.trim()));
-          const remoteVersions = new Set(rows.filter(cells => cells.length >= 2).map(cells => cells[1]));
+          // Supabase CLI output may use either ASCII pipes or Unicode box drawing separators.
+          // Keep the second column (Remote) and accept only timestamp-shaped migration versions.
+          const rows = output.split(/\r?\n/).map(line =>
+            line.split(/[|│]/).map(cell => cell.trim().replace(/^`|`$/g, ""))
+          );
+          const remoteVersions = new Set(
+            rows
+              .filter(cells => cells.length >= 2 && /^\d{14}$/.test(cells[1]))
+              .map(cells => cells[1])
+          );
           const missing = expected.filter(version => !remoteVersions.has(version));
           if (missing.length) {
             console.error("Remote migration history is incomplete:", missing.join(", "));
