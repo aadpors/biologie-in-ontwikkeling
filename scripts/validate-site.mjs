@@ -49,12 +49,12 @@ assert.ok(
   'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen; alleen de bestaande, exact vastgepinde migratiesnapshot mag nog de oude branchnaam bevatten'
 );
 assert.match(sourceCommit, /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
-const hasDualProgrammeRubricSnapshot = Boolean(sourceDataset.source.programmeRubricPath);
-if (hasDualProgrammeRubricSnapshot) {
+const hasProgrammeRubricSnapshot = Boolean(sourceDataset.source.programmeRubricPath);
+if (hasProgrammeRubricSnapshot) {
   assert.equal(sourceDataset.source.programmeRubricPath, 'scripts/exam-programme-rubricering.json',
-    'De onafhankelijke dubbelrubricering moet als publicatiebron zijn vastgelegd');
+    'De onafhankelijke huidige CE-rubricering moet als publicatiebron zijn vastgelegd');
   assert.match(sourceDataset.source.programmeRubricSha || '', /^[0-9a-f]{40}$/i,
-    'De dubbelrubricering moet met een controleerbare SHA zijn vastgelegd');
+    'De huidige CE-rubricering moet met een controleerbare SHA zijn vastgelegd');
   assert.equal(sourceDataset.audit?.unresolvedPublishedRubricExamCount, 0,
     'Er mogen geen gepubliceerde examens met een open rubriceringsstatus overblijven');
 }
@@ -239,14 +239,14 @@ assert.equal(sourceTotals.classifiedQuestionCount, classifiedQuestions.length, '
 assert.equal(sourceTotals.noDirectMatchQuestionCount ?? 0, noDirectMatchQuestions.length,
   'Het aantal expliciete curriculum-niet-matches in de totalen wijkt af');
 assert.equal(sourceTotals.unclassifiedQuestionCount, unclassifiedQuestions.length, 'Het aantal ongeclassificeerde vragen in de totalen wijkt af');
-if (hasDualProgrammeRubricSnapshot) {
+if (hasProgrammeRubricSnapshot) {
   assert.equal(sourceTotals.programmeRubricQuestionCount,
-    sourceDataset.questions.filter(question => question.classification.source === 'dual-programme-ai-reviewed').length,
-    'Het aantal dubbelgerubriceerde vragen in de totalen wijkt af');
+    sourceDataset.questions.filter(question => question.classification.source === 'current-programme-ai-reviewed').length,
+    'Het aantal vragen met de huidige CE-rubricering in de totalen wijkt af');
 }
 for (const question of noDirectMatchQuestions) {
   const programmes = question.classification.programmes || {};
-  const decisions = [programmes.current, programmes.from2029].filter(Boolean);
+  const decisions = [programmes.current].filter(Boolean);
   assert.ok(decisions.some(decision => decision.status === 'no_direct_match'),
     question.id + ': expliciete niet-match ontbreekt bij de curriculumkoppelingen');
   for (const decision of decisions.filter(item => item.status === 'no_direct_match')) {
