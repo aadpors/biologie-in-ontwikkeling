@@ -21,78 +21,89 @@ Daarom is vóór openstelling van docentregistratie een eigen e-mailafzender nod
 
 Kies nog geen provider zonder eerst afzenderdomein, kosten, verzendlimieten en privacy-/verwerkersvoorwaarden te beoordelen. Bewaar SMTP-wachtwoorden/API-sleutels uitsluitend in de Supabase-instellingen of de daarvoor bedoelde secretopslag, nooit in GitHub of frontendcode.
 
-## 1A. Onderzochte verzendroutes — geen eigen domein beschikbaar
+## 1A. Gratis domeinroute via EU.org — website en e-mail-DNS samen
 
-### Cloudflare Email Sending — niet geschikt
-De gekoppelde Cloudflare-account is read-only gecontroleerd:
-- Er zijn geen domeinzones aanwezig in deze account.
-- De Email Sending API geeft `recipient_mode = verified_only` terug en nog geen vastgestelde quota.
-- Op Workers Free kan Cloudflare Email Sending alleen naar geverifieerde bestemmingsadressen versturen. Voor willekeurige adressen is Workers Paid nodig.
-- Een domein moet bovendien via Cloudflare DNS zijn onboarded voordat Email Sending kan worden gebruikt.
+### Conclusie
+Een gratis domeinnaam kan voor BioScope mogelijk zowel de publieke website als de basis voor e-mailauthenticatie leveren. De meest passende aanvraag is waarschijnlijk:
 
-Daarmee is Cloudflare Email Sending in de huidige configuratie geen bruikbare gratis route voor docentregistratie. Er is niets gewijzigd.
+```
+bioscope.edu.eu.org
+```
 
-Documentatie:
-- [Cloudflare Email Service — Pricing](https://developers.cloudflare.com/email-service/platform/pricing/)
-- [Cloudflare Email Service — Send emails](https://developers.cloudflare.com/email-service/get-started/send-emails/)
+EU.org vermeldt `EDU.eu.org` expliciet als open subdomein voor educatieve sites. De aanvraag is gratis, maar niet automatisch: een medewerker controleert elke aanvraag handmatig. EU.org noemt enkele dagen als gebruikelijke orde van grootte, zonder garantie.
 
-### Brevo en Resend — niet uitvoerbaar zonder domeinbeheer
-- Brevo Free biedt volgens de huidige documentatie 300 transactionele e-mails per dag, maar vereist een geauthenticeerd verzenddomein en een transactionele afzender.
-- Resend Free biedt 100 e-mails per dag (3.000 per maand) en vereist eveneens verificatie van een eigen verzenddomein.
-- Omdat de eigenaar heeft bevestigd geen eigen domein te beheren, zijn deze twee routes op dit moment geen uitvoerbare opties. De eerder genoemde voorkeur voor Brevo vervalt dus.
+De kortere naam `bioscope.eu.org` is technisch ook denkbaar, maar dat is een directe registratie onder EU.org. EU.org raadt die route af als een bestaande open subdomeincategorie past, en hanteert daarvoor extra voorwaarden. Rechtstreekse registraties krijgen alleen NS-delegatie; alle andere records moeten in een apart beheerde DNS-zone worden geplaatst. De EDU-route past inhoudelijk beter bij BioScope.
 
-Documentatie:
-- [Brevo Free-planlimieten](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
-- [Brevo SMTP instellen](https://help.brevo.com/hc/en-us/articles/7924908994450-Send-transactional-emails-using-Brevo-SMTP)
-- [Resend Free-planlimieten](https://resend.com/pricing)
+Officiële bronnen:
+- [EU.org — open domeinen](https://nic.eu.org/opendomains.html)
+- [EU.org — registratieprocedure](https://nic.eu.org/register.html)
+- [EU.org — algemene policy](https://nic.eu.org/policy.html)
+- [EU.org — voorwaarden voor directe registraties](https://nic.eu.org/top-policy.html)
 
-### Mogelijke tussenroute: SMTP2GO met één geverifieerd e-mailadres
-SMTP2GO ondersteunt verificatie van één afzonderlijk afzenderadres; daarvoor hoeft niet per se het hele domein via DNS te worden geverifieerd.
-- Het Free-plan heeft een limiet van 1.000 berichten per maand en 200 per dag.
-- Zonder geverifieerd verzenddomein geldt een aanvullende limiet van 25 berichten per uur.
-- Registratie vereist een werkadres of adres op een zakelijk domein; gewone Gmail-, Outlook- en Yahoo-adressen worden niet geaccepteerd.
-- Bij verificatie van alleen één e-mailadres sluiten SPF en DKIM niet op dat domein aan. De mail kan daardoor zichtbaar zijn als verzonden 'via smtpcorp.com' en kan in spam of quarantaine belanden.
-- Een DMARC-beleid van het gebruikte domein kan deze methode zelfs blokkeren.
+EU.org is een onafhankelijke dienst en heeft geen relatie met de Europese Unie. De registratie geeft een gratis gedelegeerd subdomein, geen betaald top-level domein dat je bij een commerciële registrar bezit. EU.org heeft bovendien beperkte ondersteuning. De policy is vooral gericht op individuen en non-profitorganisaties; kleine commerciële sites worden alleen als laatste redmiddel geaccepteerd. De BioScope-aanvraag moet daarom eerlijk als gratis educatief project worden omschreven zolang dat klopt.
 
-Dit is hooguit een te testen tussenoplossing als er een werk-/schooladres beschikbaar is én de eigenaar en de organisatie toestemming geven voor gebruik als BioScope-afzender. Gebruik geen schooladres zonder toestemming van de schoolbeheerder.
+### DNS-hosting is nodig
+EU.org verzorgt de delegatie van de naamservers; het is geen websitehost en geen SMTP-provider. Voor `bioscope.edu.eu.org` moet eerst een DNS-zone bij een DNS-host worden aangemaakt. Die host geeft de NS-records die bij de EU.org-aanvraag moeten worden opgegeven.
 
-Documentatie:
-- [SMTP2GO Free-plan en limieten](https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan)
-- [SMTP2GO — verificatie van afzonderlijke afzenderadressen](https://support.smtp2go.com/hc/en-gb/articles/9150216032537-Verified-Senders-Sender-Domain-vs-Single-Sender-Emails)
-- [SMTP2GO — registratievoorwaarden](https://support.smtp2go.com/hc/en-gb/articles/12747932085145-Quick-Start-Guide)
+Een mogelijke gratis DNS-host is [deSEC](https://desec.io/). deSEC ondersteunt DNS-records zoals A, TXT, CNAME en MX en biedt gratis DNS-hosting. Er is wel een extra technische voorwaarde: deSEC verlangt DNSSEC en bij een gedelegeerd subdomein moeten de bovenliggende zone NS- én DS-records kunnen publiceren. Er bestaat een beschreven werkwijze voor EU.org, maar de exacte NS/DS-invoer moet tijdens de aanvraag worden gecontroleerd. Zonder een werkende DNSSEC-delegatie moet een andere geschikte DNS-host worden gekozen.
 
-### Technisch mogelijk, maar niet aanbevolen als permanente oplossing: Gmail SMTP
-Supabase accepteert SMTP-servers; Google ondersteunt app-wachtwoorden voor externe apps wanneer tweestapsverificatie is ingeschakeld en het account dit toestaat.
-- Een apart, uitsluitend voor BioScope gebruikt Google-account zou technisch als SMTP-afzender kunnen worden getest via `smtp.gmail.com`.
-- Google beschouwt app-wachtwoorden als minder veilig dan aanmelden via Google en raadt ze niet aan wanneer een veiligere koppeling beschikbaar is.
-- Een standaard Gmail-account heeft een dagelijkse verzendlimiet van maximaal 500 berichten. Supabase heeft met custom SMTP daarnaast een eigen Auth-limiet.
-- Dit geeft een persoonlijke mailbox een directe afhankelijkheid van BioScope-authenticatie en is daarom geen goede structurele afzender voor een onderwijsplatform.
+Bronnen:
+- [deSEC FAQ — DNSSEC en gedelegeerde subdomeinen](https://desec.io/faq/)
+- [deSEC-community — EU.org met DNSSEC](https://talk.desec.io/t/using-desec-with-eu-org-domain-and-dnssec-solution/635)
 
-Dit alternatief is alleen geschikt voor een beperkte proef, met een afzonderlijk account en zonder het persoonlijke hoofdaccount van de eigenaar te gebruiken. Het is nog niet getest.
+### Website op GitHub Pages
+GitHub Pages ondersteunt een custom domain ook met GitHub Free voor een openbaar repository. Zodra `bioscope.edu.eu.org` is toegekend en de DNS-zone actief is:
+1. Verifieer de domeinnaam in de GitHub-accountinstellingen voor Pages (TXT-record).
+2. Stel in repository `aadpors/biologie-in-ontwikkeling` onder **Settings → Pages → Custom domain** `bioscope.edu.eu.org` in.
+3. Plaats aan de zone-apex de vier GitHub Pages A-records:
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+4. Schakel **Enforce HTTPS** in zodra GitHub het certificaat heeft uitgegeven.
 
-Documentatie:
-- [Google — app-wachtwoorden](https://support.google.com/mail/answer/185833)
-- [Google — Gmail-verzendlimieten](https://support.google.com/mail/answer/22839)
-- [Supabase — custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+Omdat het gedelegeerde DNS-domein zelf de zone-apex is, gebruiken we A-records en geen CNAME op diezelfde apex. Een CNAME kan niet naast de NS/SOA-records van de zone bestaan.
 
-### Mogelijke route via een organisatie
-Een bestaand SMTP-relay of een zakelijke Google Workspace/Microsoft 365-mailbox kan alleen worden gebruikt als de organisatie dit toestaat en de beheerder de benodigde SMTP-toegang en afzender toestaat. Dit moet expliciet worden afgestemd; een werkadres gebruiken zonder toestemming is geen optie.
+Officiële documentatie:
+- [GitHub Pages — custom domain instellen](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+- [GitHub Pages — domeinverificatie](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)
 
-### Structureel zuiverste oplossing
-Een eigen domein registreren en alleen het Auth-verzenddomein bij een mailprovider verifiëren blijft de meest betrouwbare en professionele route. De DNS-host hoeft niet Cloudflare te zijn. Dit brengt wel jaarlijkse domeinkosten en DNS-beheer met zich mee.
+**Wat bezoekers zien:** de adresbalk toont dan `https://bioscope.edu.eu.org/` in plaats van de GitHub Pages-URL. Dat haalt de zichtbare GitHub-hostnaam uit de normale website-ervaring. Het maakt de GitHub-repository of broncode niet privé; bezoekers kunnen de projectrepository nog steeds via GitHub vinden. Het domein is dus branding, geen afscherming van de broncode.
 
-### Wat is wel en niet gecontroleerd?
-- Wel gecontroleerd: de gekoppelde Cloudflare-account heeft geen zones en Email Sending accepteert op het huidige accountniveau alleen geverifieerde ontvangers.
-- Wel gecontroleerd: de Supabase-organisatie is Free en het project is aangemaakt op 16 november 2026.
-- De eigenaar heeft bevestigd geen eigen domein te beheren.
-- In de repository staat geen SMTP-configuratie of lokale `send-email`-Edge Function.
-- De actuele hosted SMTP- en Auth Hook-instellingen van het Supabase-project konden niet via de beschikbare Supabase-projectkoppeling worden uitgelezen. Een bestaande externe SMTP-configuratie of externe Auth Hook is dus niet uitgesloten; controleer dat in het Supabase-dashboard voordat je iets vervangt.
-- Er zijn geen accounts, providers, SMTP-credentials, DNS-records, secrets of productie-instellingen aangemaakt of aangepast.
+### E-mailverzending met hetzelfde DNS-domein
+Dezelfde beheerde DNS-zone kan ook de verificatierecords voor een SMTP-provider bevatten:
+- Brevo-verificatiecode (TXT);
+- DKIM (TXT of CNAME, afhankelijk van wat Brevo uitgeeft);
+- DMARC (TXT);
+- eventuele SPF-records die de gekozen provider voorschrijft.
 
-### Volgende stap
-Eerst vaststellen of de eigenaar een werk-/schooladres beschikbaar heeft dat uitdrukkelijk voor BioScope gebruikt mag worden en of de organisatie SMTP-verzending toestaat. Zonder die toestemming gebruiken we geen institutionele mailbox. Als dat niet kan, is een eigen domein registreren de zuiverste vervolgstap. Pas daarna kiezen en configureren we een provider.
+Daarmee kan BioScope proberen te verzenden vanaf bijvoorbeeld `noreply@bioscope.edu.eu.org`. Supabase kan op het Free-plan een eigen SMTP-server gebruiken; een Supabase-upgrade is daarvoor niet nodig.
 
-De providerkeuze is nog niet bevestigd. Deze handleiding autoriseert geen accountregistratie, betaling of configuratiewijziging.
+**Belangrijke onzekerheid:** Brevo verlangt dat je de verzenddomeinnaam bezit en beheert. Met een EU.org-subdomein krijg je DNS-delegatie en kun je de vereiste records technisch beheren, maar vóórdat we op deze route vertrouwen moeten we bevestigen dat Brevo deze gratis gedelegeerde naam als voldoende domeincontrole accepteert. De DNS-verificatie kan slagen, maar dat is niet vooraf gegarandeerd. Als Brevo weigert, testen we een andere SMTP-provider die een gedelegeerd subdomein accepteert.
+
+Supabase-documentatie:
+- [Custom SMTP voor Supabase Auth](https://supabase.com/docs/guides/auth/auth-smtp)
+- [Brevo — domeinauthenticatie](https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC)
+
+### Wat hiermee niet automatisch verandert
+- De publieke website kan een BioScope-URL krijgen en de e-mail kan een BioScope-afzender gebruiken.
+- De magic-link-URL zelf verwijst zonder aanvullend betaalde Supabase Custom Domain nog naar het Supabase Auth-endpoint op `<project-ref>.supabase.co`; de `redirect_to` brengt de docent daarna terug naar BioScope.
+- Een branded Supabase Auth/API-hostnaam is een afzonderlijke betaalde Supabase Custom Domain-add-on (ongeveer $10 per maand per project) en is niet nodig om GitHub uit de adresbalk van de website te halen. We voegen die kosten niet toe zonder aparte afweging.
+
+Bron: [Supabase — custom domains en prijs](https://supabase.com/docs/guides/platform/manage-your-usage/custom-domains).
+
+### Volgorde van uitvoering
+1. Eerst een DNS-host kiezen en een zone voor `bioscope.edu.eu.org` klaarzetten; de NS/DS-gegevens verkrijgen.
+2. De gratis naam aanvragen bij EU.org onder de open categorie `EDU.eu.org`. De aanvraag moet nog door EU.org worden goedgekeurd.
+3. Na toekenning DNSSEC/delegatie controleren en GitHub Pages A/TXT-records toevoegen.
+4. Custom domain eerst verifiëren bij GitHub, daarna op repository Pages instellen en HTTPS testen.
+5. De Supabase Site URL en redirect-allowlist aanpassen naar de BioScope-URL; de oude GitHub Pages-URL tijdelijk als toegestane redirect behouden tijdens de overgang.
+6. Een SMTP-provider vragen/verifiëren of `bioscope.edu.eu.org` als verzenddomein wordt geaccepteerd; daarna pas SMTP en e-mailtemplates instellen.
+7. Testen van magic link naar bestaand account, nieuwe registratie, sessieherstel, rapportage-redirects, SPF/DKIM/DMARC en bezorging bij verschillende mailboxproviders.
+
+### Status en grenzen
+- De eigenaar heeft bevestigd geen betaald eigen domein te beheren.
+- `bioscope.eu.org` en `bioscope.edu.eu.org` zijn nog niet aangevraagd; beschikbaarheid en goedkeuring zijn niet bevestigd.
+- Er is nog geen DNS-hostaccount of EU.org-account aangemaakt.
+- Geen CNAME/A/TXT/NS/DS-records gewijzigd, geen SMTP-account aangemaakt en geen Supabase/GitHub Pages-productieconfiguratie veranderd.
+- PR #158 en de docentlogin blijven op de feature-branch; er is niets naar `main` of productie gepubliceerd.
 
 ---
 

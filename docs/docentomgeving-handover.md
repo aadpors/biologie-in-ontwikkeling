@@ -233,3 +233,36 @@ De volledige feitelijke inventaris staat in privacyverklaring-inventarisatie.md.
 - Geen SMTP-account, API-key, SMTP-key, DNS-record, domein, Auth Hook of Supabase-instelling aangemaakt of aangepast.
 - Eerst moet worden vastgesteld of er een werk-/schooladres beschikbaar is dat uitdrukkelijk voor BioScope gebruikt mag worden en of de organisatie SMTP-verzending toestaat. Zo niet, dan moet de eigenaar kiezen of een eigen domein wordt geregistreerd.
 - PR #158 blijft draft. Providerkeuze, SMTP-inrichting, Auth URL-configuratie en e-mailtemplates zijn nog niet live ingesteld.
+
+
+## Onderzoek gratis EU.org-domein voor BioScope (23 december 2026)
+
+### Antwoord op voorstel bioscope.eu.org
+- Ja: een gratis EU.org-subdomein kan in beginsel zowel de zichtbare GitHub Pages-URL als een DNS-zone voor mailauthenticatie opleveren.
+- EU.org vermeldt `EDU.eu.org` expliciet voor educatieve websites. Daarom is `bioscope.edu.eu.org` de voorkeursaanvraag, in plaats van `bioscope.eu.org` rechtstreeks onder EU.org.
+- EU.org vraagt om namenservers vooraf te configureren en bevestigt aanvragen na handmatige controle. De aanvraag kan enkele dagen duren; goedkeuring of beschikbaarheid is nog niet bevestigd.
+- EU.org staat los van de Europese Unie. De algemene policy richt zich op individuen en non-profitorganisaties; kleine commerciële sites worden slechts als laatste redmiddel geaccepteerd. Beschrijf BioScope daarom eerlijk als educatief project en controleer de regels voordat aanvraag wordt ingediend.
+
+### Website en GitHub Pages
+- GitHub Pages ondersteunt een custom domain op GitHub Free wanneer de repository openbaar is.
+- Met `bioscope.edu.eu.org` kunnen bezoekers de BioScope-URL in de adresbalk zien, zonder `github.io`.
+- Het maakt de GitHub-repository of de broncode niet privé. De repository blijft via GitHub te vinden.
+- De naam wordt als gedelegeerde DNS-zone beheerd. Voor GitHub Pages wordt de zone-apex met de vier A-records van GitHub Pages ingericht (niet met een CNAME op dezelfde apex). Een TXT-record verifieert het domein bij GitHub; daarna wordt HTTPS ingeschakeld.
+- De huidige site gebruikt grotendeels relatieve links. Voor de omschakeling moet nog een volledige zoekactie naar hard-coded GitHub Pages-URL's en externe callback/redirect-paden worden gedaan.
+
+### E-mail
+- Dezelfde DNS-zone kan Brevo-verificatie, DKIM en DMARC-records bevatten; daarmee kan een afzender zoals `noreply@bioscope.edu.eu.org` worden geprobeerd.
+- Brevo vereist dat de verzender het domein bezit en beheert. Omdat EU.org een gratis gedelegeerde subdomeinnaam biedt in plaats van een betaald registrar-domein, moet worden bevestigd dat Brevo deze vorm van controle accepteert. Dit is technisch aannemelijk met volledige DNS-delegatie, maar niet gegarandeerd vóór verificatie.
+- Supabase ondersteunt custom SMTP op het Free-plan. De SMTP-provider blijft dus de enige aanvullende maildienst; er is geen Supabase-upgrade nodig voor SMTP.
+- De magic link gebruikt zonder de betaalde Supabase Custom Domain-add-on nog het Supabase Auth-hostadres. De gebruiker keert na verificatie wel terug naar de BioScope-URL. De add-on kost momenteel ongeveer $10 per project per maand en is niet nodig voor de branded website-URL.
+
+### DNS-hosting en uitvoering
+- EU.org levert de domeindelegatie en vraagt vooraf ingestelde NS-records. Er is dus een externe DNS-host nodig voor A-, TXT-, CNAME- en eventuele MX-records.
+- deSEC is onderzocht als gratis DNS-host. deSEC ondersteunt DNSSEC en gedelegeerde zones, maar vereist een werkende DNSSEC-keten en NS/DS-records bij de bovenliggende zone. De EU.org-aanvraaginterface en DS-ondersteuning moeten tijdens voorbereiding worden gecontroleerd.
+- EU.org noemt daarnaast gratis primaire/secundaire DNS-hosting via Granite Canyon; dit is een ouder alternatief en moet eerst op actuele beschikbaarheid en ondersteuning van alle benodigde recordtypen worden gecontroleerd.
+
+### Niet gewijzigd
+- Geen EU.org- of deSEC-account aangemaakt.
+- Geen domein aangevraagd of geclaimd.
+- Geen DNS-record, GitHub Pages custom domain, Supabase Site URL, redirect-allowlist, SMTP-instelling of e-mailtemplate gewijzigd.
+- PR #158 blijft draft. Domein- en DNS-werk zijn een afzonderlijke voorbereidende fase vóór de SMTP-configuratie en uiteindelijke vrijgave.
