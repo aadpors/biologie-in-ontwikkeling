@@ -242,6 +242,8 @@ BEGIN
   IF (v_report->'participants'->0->>'ai_used_question_count')::integer <> 2 THEN RAISE EXCEPTION 'AI use count missing'; END IF;
   IF jsonb_array_length(v_report->'participants'->0->'ai_uses') <> 2 THEN RAISE EXCEPTION 'Per-question AI-use details missing'; END IF;
   IF (v_report->'participants'->0->>'scored_count')::integer <> 2 THEN RAISE EXCEPTION 'First-attempt count missing'; END IF;
+  IF (v_report->'participants'->0->>'earned_points')::numeric <> 3 OR (v_report->'participants'->0->>'possible_points')::numeric <> 4 THEN RAISE EXCEPTION 'Total first-attempt points are incorrect'; END IF;
+  IF (v_report->'participants'->0->>'independent_earned_points')::numeric <> 1 OR (v_report->'participants'->0->>'independent_possible_points')::numeric <> 2 THEN RAISE EXCEPTION 'AI-assisted first attempt must be excluded from independent points'; END IF;
   IF (v_report->'participants'->0->>'answered_count')::integer <> 1 THEN RAISE EXCEPTION 'Answered progress count missing'; END IF;
   IF jsonb_array_length(v_report->'participants'->0->'first_attempts') <> 2 THEN RAISE EXCEPTION 'First-attempt details missing'; END IF;
 
