@@ -436,3 +436,12 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 ### Stand na toevoeging
 - PR #154 is open, niet gemerged; de featurebranch bevat nu ook de gecontroleerde workflow.
 - Geen productie-DML/DDL, geen migration repair, geen Worker-deployment, geen AI-activatie en geen Pages/publicatie-uitrol uitgevoerd.
+
+
+### Aanvulling: GitHub-trigger vanaf default branch — 23 december 2026
+- GitHub accepteert `workflow_dispatch` alleen voor een workflowbestand dat al op de default branch aanwezig is. Daarom kan de nieuwe workflow nog niet direct vanaf alleen deze featurebranch worden gestart.
+- Om productie vóór PR #154 te kunnen migreren, is dezelfde workflow daarom ook als geïsoleerde infrastructuurwijziging aangeboden in PR [#155](https://github.com/aadpors/biologie-in-ontwikkeling/pull/155). Die PR bevat één bestand: `.github/workflows/supabase-production-migrations.yml`; geen applicatiecode of databasewijzigingen.
+- Na het mergen van PR #155 staat de handmatige trigger op `main`. Start de workflow daarna met de branchselector op `feature/practice-set-progress-reporting`; zo haalt Actions de SQL-migraties en deploydefinitie uit de gecontroleerde featurebranch. PR #154 blijft tot na de databasesuccescontrole open.
+- PR #155 is aangemaakt en mergeable; de websitevalidatie is nog in afwachting. Er is niet gemerged of gedeployed.
+- Dit is een vereiste volgorde, geen reden om PR #154 alvast te mergen. De productiehistorie is opnieuw read-only gecontroleerd en eindigt nog steeds op `20261220200309`; de drie vereiste migraties ontbreken nog.
+- De actuele Supabase Security Issues-controle toont drie waarschuwingen voor bestaande SECURITY DEFINER-RPC's `create_teacher_practice_set`, `publish_teacher_practice_set` en `update_teacher_practice_set` die door `authenticated` kunnen worden aangeroepen. Dit zijn bestaande, bewust aangeroepen docent-RPC's met rol-/eigenaarschapcontroles in de functie; ze moeten bij de post-migratie security review expliciet worden beoordeeld. Daarnaast zijn er twee bestaande RLS-waarschuwingen voor anonieme roltoegang op de oefensettabellen en een waarschuwing dat Auth-leaked-password protection uitstaat. Deze baseline-waarschuwingen zijn niet veroorzaakt of gewijzigd door de nieuwe workflow.
