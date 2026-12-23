@@ -113,7 +113,7 @@ AMENDMENT_CROP_ANCHORS = {
         "end": "alternatief B kiezen.",
     },
     "vwo-2024-t1-q32": {
-        "start": "Op pagina 11, bij vraag 32",
+        "start": "Opmerking",
         "end": "hieraan in totaal 1 scorepunt toekennen.",
     },
 }
