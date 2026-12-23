@@ -167,6 +167,12 @@ for (const question of sourceDataset.questions) {
         if (String(current.endterm_code || '').startsWith('A')) {
           assert.equal(current.specification_ref, current.endterm_code,
             question.id + ': domein-A-specificatie verwijst niet naar de A-code');
+          assert.ok(specificationIndex[current.endterm_code]?.kind === 'domain_a',
+            question.id + ': domein-A-code ontbreekt in de CE-specificatie-index');
+          if (question.level === 'vwo' && ['A15', 'A16'].includes(current.endterm_code)) {
+            assert.equal(current.requires_human_review, true,
+              question.id + ': vwo A15/A16 moet naar menselijke controle');
+          }
         } else {
           const entry = specificationIndex[conceptCode];
           assert.ok(entry && entry.kind === 'biology',
@@ -176,6 +182,17 @@ for (const question of sourceDataset.questions) {
             question.id + ': menselijke controle heeft geen exacte specificatieverwijzing');
           const row = entry.rows.find(item => Number(item.number) === Number(match[2]));
           assert.ok(row, question.id + ': specificatierij voor menselijke controle ontbreekt');
+          assert.equal(current.mastery_level, row.mastery_level,
+            question.id + ': gecontroleerd werkwoord wijkt af van CvTE-specificatierij');
+          assert.deepEqual(current.mastery_verbs || [], row.mastery_verbs || [],
+            question.id + ': gecontroleerde werkwoorden wijken af van CvTE-specificatierij');
+          const expectedVerb = row.mastery_verbs?.length
+            ? row.mastery_verbs.join(' / ')
+            : (row.unmapped_action || 'niet_in_tabel');
+          assert.equal(current.mastery_verb, expectedVerb,
+            question.id + ': gecontroleerd handelingswerkwoord wijkt af van CvTE-specificatierij');
+          assert.equal(current.requires_human_review, true,
+            question.id + ': controlemarkering ontbreekt bij een afwijkende/ambigue koppeling');
         }
       } else {
         assert.equal(current.status, 'no_direct_match',
