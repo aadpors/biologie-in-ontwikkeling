@@ -140,7 +140,7 @@ SET ROLE authenticated;
 -- Re-enter the learner role for the negative set-creation authorization check.
 SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
 SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":false,"app_metadata":{"bioscope_account_type":"learner"}}',false);
-DO $
+DO $$
 DECLARE v jsonb;
 BEGIN
   v := public.get_public_teacher_practice_set(current_setting('bioscope_test.access_code'));
@@ -212,13 +212,13 @@ END $teacher_report$;
 
 SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
 SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":false,"app_metadata":{"bioscope_account_type":"learner"}}',false);
-DO $
+DO $$
 BEGIN
   PERFORM public.create_teacher_practice_set('Not allowed','','{}','[{"question_id":"x"}]');
   RAISE EXCEPTION 'Student unexpectedly created a practice set';
 EXCEPTION WHEN raise_exception THEN
   IF SQLERRM = 'Student unexpectedly created a practice set' THEN RAISE; END IF;
-END $;
+END $$;
 RESET ROLE;
 
 \echo 'Different teacher cannot see another teacher\'s set'
