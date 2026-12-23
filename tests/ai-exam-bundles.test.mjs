@@ -31,13 +31,23 @@ test("editorial overrides merge programme links and private reference pointers w
         }
       }
     },
-    referenceResources: [{ title: "BiNaS", edition: "7e editie", table: "67H1" }]
+    referenceResources: [{ title: "BiNaS", edition: "7e editie", table: "67H1" }],
+    preparedHints: [
+      { stage: 1, text: "Zoek de relevante aminozuren op." },
+      { stage: 2, text: "Verbind de tabel met de context." }
+    ],
+    editorialNotes: ["De officiële aanvulling accepteert twee antwoorden."]
   });
   assert.equal(revised.classification.theme, "Bijgesteld thema");
   assert.equal(revised.classification.programmes.current.endterm, "O1 · Stofwisseling van het organisme");
   assert.equal(revised.classification.programmes.current.source, "CvTE");
   assert.deepEqual(revised.classification.programmes.current.endterms.map(item => item.concept_code), ["O1.1", "O1.6"]);
   assert.deepEqual(revised.referenceResources, [{ title: "BiNaS", edition: "7e editie", table: "67H1" }]);
+  assert.deepEqual(revised.preparedHints, [
+    { stage: 1, text: "Zoek de relevante aminozuren op." },
+    { stage: 2, text: "Verbind de tabel met de context." }
+  ]);
+  assert.deepEqual(revised.editorialNotes, ["De officiële aanvulling accepteert twee antwoorden."]);
   assert.equal(original.classification.theme, "Bestaand thema", "Overrides must not mutate the source dataset object");
 });
 
@@ -76,6 +86,18 @@ test("question bundles include all matching context fragments, question and offi
   fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","contexts"),{recursive:true});
   fs.mkdirSync(path.join(sourceRoot,"exams","fixture","derived","opgaven_fragments"),{recursive:true});
   fs.mkdirSync(path.join(repositoryRoot,"exam-snippets"),{recursive:true});
+  fs.mkdirSync(outputDir,{recursive:true});
+  const editorialOverridesPath=path.join(outputDir,"editorial-overrides.json");
+  const editorialOverrides={
+    schemaVersion:1,
+    questions:{
+      "havo-2026-t1-q04":{
+        preparedHints:[{stage:1,text:"Zoek eerst de relevante variabele in de grafiek."}],
+        editorialNotes:["De richting van de verandering moet uit de brongegevens blijken."]
+      }
+    }
+  };
+  fs.writeFileSync(editorialOverridesPath,JSON.stringify(editorialOverrides,null,2)+"\n");
   const put=(relative,content)=>{const full=path.join(sourceRoot,relative);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,content);};
   put("exams/fixture/derived/contexts/context-1.png","context 1");
   put("exams/fixture/derived/contexts/context-2.png","context 2");
@@ -122,6 +144,8 @@ test("question bundles include all matching context fragments, question and offi
   assert.equal(bundle.sources[0].chunks.length,2);
   assert.equal(bundle.sources[0].chunks[0].sizeBytes,7);
   assert.equal(bundle.complete,true);
+  assert.deepEqual(bundle.preparedHints,editorialOverrides.questions["havo-2026-t1-q04"].preparedHints);
+  assert.deepEqual(bundle.editorialNotes,editorialOverrides.questions["havo-2026-t1-q04"].editorialNotes);
 
   fs.writeFileSync(reviewPath,JSON.stringify({
     schemaVersion:1,
@@ -134,15 +158,26 @@ test("question bundles include all matching context fragments, question and offi
   assert.equal(approvedBundle.review.status,"approved");
   assert.notEqual(bundle.bundleVersion,undefined);
 
-  // A change to a chunked official source invalidates the previous content review.
+  // Prepared hints are part of the source fingerprint and invalidate an earlier review.
   const approvedFingerprint=second.questions["havo-2026-t1-q04"].sourceFingerprint;
+  editorialOverrides.questions["havo-2026-t1-q04"].preparedHints[0].text =
+    "Zoek eerst welke grootheid in de grafiek verandert.";
+  fs.writeFileSync(editorialOverridesPath,JSON.stringify(editorialOverrides,null,2)+"\n");
+  const changedHint=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.notEqual(changedHint.questions["havo-2026-t1-q04"].sourceFingerprint,approvedFingerprint);
+  assert.equal(changedHint.questions["havo-2026-t1-q04"].approved,false,
+    "Changing a prepared hint must invalidate the previous source review");
+  assert.equal(changedHint.questions["havo-2026-t1-q04"].available,false);
+
+  // A change to a chunked official source invalidates the previous content review.
+  const hintFingerprint=changedHint.questions["havo-2026-t1-q04"].sourceFingerprint;
   dataset.exams[0].sourceDocuments[0].chunks[0].sha256="d".repeat(64);
   fs.writeFileSync(datasetPath,JSON.stringify(dataset));
   const changedSource=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
   assert.equal(changedSource.questions["havo-2026-t1-q04"].complete,true);
   assert.equal(changedSource.questions["havo-2026-t1-q04"].approved,false);
   assert.equal(changedSource.questions["havo-2026-t1-q04"].available,false);
-  assert.notEqual(changedSource.questions["havo-2026-t1-q04"].sourceFingerprint,approvedFingerprint,
+  assert.notEqual(changedSource.questions["havo-2026-t1-q04"].sourceFingerprint,hintFingerprint,
     "Changing a source-PDF chunk must invalidate the prior bundle approval");
 
   // A published correction-scheme supplement is mandatory source material too.
