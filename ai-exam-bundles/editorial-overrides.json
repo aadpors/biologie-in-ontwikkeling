@@ -184,6 +184,116 @@
           }
         }
       }
+    },
+    "havo-2022-t1-q22": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "85B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "85C",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85C in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 85B, de rij glucose. Vergelijk de hoeveelheid glucose in bloedplasma, voorurine en urine. Let op het verschil tussen wat in de voorurine terechtkomt en wat normaal in de uiteindelijke urine overblijft."
+        },
+        {
+          "stage": 2,
+          "text": "Bekijk daarna tabel 85C en volg waar water in het nefron wordt teruggeresorbeerd. Redeneer wat er gebeurt wanneer glucose in de voorurine achterblijft: de opgeloste glucose houdt water in het nierbuisje vast, waardoor minder water teruggaat naar het bloed en het urinevolume toeneemt."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord A: de terugresorptie van water neemt af. Maak onderscheid tussen ultrafiltratie in het kapsel van Bowman en terugresorptie in het nierbuisje; de vraag vraagt naar de oorzaak van het grotere urinevolume bij glucose die in de voorurine achterblijft."
+      ]
+    },
+    "havo-2022-t1-q23": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 89A, de rij van insuline. Lees wat insuline doet met de glucoseverwerking en met de omzetting van glucose in glycogeen. Bepaal daarmee eerst welke richting je bij de glucoseconcentratie verwacht na een toename van insuline."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk vervolgens beide diagrammen in afbeelding 1. Controleer de richting van de glucoseconcentratie bij uitspraak 1 en vergelijk daarna de twee dieetgroepen om te beoordelen of het dieet samenhangt met verschillen in de glucoseregulatie."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord C: uitsluitend uitspraak 2 is juist. Insuline verlaagt de glucoseconcentratie door de opname en verwerking van glucose te bevorderen; uitspraak 1 keert die richting om. De verschillen tussen VRD en normale voeding ondersteunen uitspraak 2."
+      ]
+    },
+    "havo-2022-t1-q24": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 89A, om vast te stellen wat insuline normaal met de glucoseconcentratie doet. Vergelijk vervolgens in afbeelding 2 hoe de glucoseconcentratie na de insuline-injectie verandert bij de VRD-ratten en bij de ratten met normale voeding."
+        },
+        {
+          "stage": 2,
+          "text": "Bekijk tabel 89B: insuline is een peptidehormoon dat aan een receptor in het celmembraan van een doelcel bindt en daar een signaalreactie op gang brengt. Verbind dit mechanisme met het verschil tussen beide grafieken: wat zegt een geringe daling van glucose na dezelfde insuline-injectie over de reactie van de doelcellen?"
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift verlangt twee elementen: bij VRD-ratten neemt de glucoseconcentratie na de insuline-injectie minder snel af of blijft ongeveer gelijk (1 punt); daaruit moet blijken dat de cellen niet of nauwelijks gevoelig zijn voor insuline of nauwelijks glucose opnemen (1 punt). De AI mag niet uitsluitend 'er is te weinig insuline' als verklaring geven, want insuline is ingespoten."
+      ]
+    },
+    "havo-2022-t1-q25": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71E (transcriptie en translatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 71E, het schema waarin DNA-informatie via RNA wordt omgezet in een product. Volg vooral de stap translatie en let op wat er aan het uiteinde van die stap wordt opgebouwd."
+        },
+        {
+          "stage": 2,
+          "text": "De vraag gaat over genexpressie en de gemeten concentratie van organische stoffen. Onderscheid de bouwstenen waaruit een product wordt gemaakt van het product zelf. Welk type molecuul ontstaat bij translatie aan de ribosomen?"
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord C: eiwitten. De vraag vraagt naar het product waarvan de concentratie als maat voor genexpressie is gemeten; verwar eiwitten niet met de aminozuren waaruit ze zijn opgebouwd."
+      ]
     }
   }
 }
