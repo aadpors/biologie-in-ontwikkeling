@@ -641,8 +641,74 @@ for (const exam of sourceExams) {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
         assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
-        detailedReviewComplete = !previousDetailedReviewPending &&
-          Boolean(currentAssignment.specification_ref && currentAssignment.mastery_level && currentAssignment.mastery_verb);
+
+        const masteryLevels = programmeTaxonomies.rubriceringGuidance2028?.masteryLevels?.[metadata.level] || {};
+        const validateDetailedAssignment = (assignment, term, label) => {
+          assert.ok(String(assignment.rationale || "").trim().length >= 20,
+            examId + ": " + label + " mist een inhoudelijke motivering");
+          assert.ok(String(assignment.evidence || "").trim().length >= 3,
+            examId + ": " + label + " mist concreet bronbewijs");
+          const specificationRef = String(assignment.specification_ref || "").trim();
+          if (term.code.startsWith("A")) {
+            assert.equal(specificationRef, term.code,
+              examId + ": " + label + " moet naar de domein-A-code verwijzen");
+            assert.equal(assignment.mastery_level, "vaardigheid",
+              examId + ": " + label + " heeft een onjuist domein-A-beheersingsniveau");
+            assert.equal(assignment.mastery_verb, "n.v.t.",
+              examId + ": " + label + " mag geen biologisch beheersingswerkwoord bevatten");
+          } else {
+            const conceptCodes = new Set((term.concepts || []).map(value => String(value).split(" ", 1)[0]));
+            const references = specificationRef.split(";").map(value => value.trim()).filter(Boolean);
+            assert.ok(references.length > 0,
+              examId + ": " + label + " mist een specifieke syllabusverwijzing");
+            for (const reference of references) {
+              const parsed = reference.match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+              assert.ok(parsed && conceptCodes.has(parsed[1]),
+                examId + ": " + label + " bevat een ongeldige specificatieverwijzing: " + reference);
+            }
+            const allowedVerbs = masteryLevels[assignment.mastery_level] || [];
+            assert.ok(allowedVerbs.some(verb =>
+              String(verb).toLowerCase() === String(assignment.mastery_verb || "").toLowerCase()
+            ), examId + ": " + label + " gebruikt een werkwoord dat niet bij het beheersingsniveau hoort");
+          }
+        };
+        validateDetailedAssignment(currentAssignment, currentTerm, "primaire CE-koppeling vraag " + number);
+
+        const additionalAssignments = Array.isArray(currentAssignment.additional_matches)
+          ? currentAssignment.additional_matches : [];
+        assert.ok(additionalAssignments.length <= 4,
+          examId + ": vraag " + number + " heeft meer dan vier aanvullende CE-koppelingen");
+        const seenAdditionalCodes = new Set([currentTerm.code]);
+        const additionalMatches = additionalAssignments.map((assignment, index) => {
+          const code = String(assignment.endterm_code || "");
+          const term = currentFramework.endterms.find(item => item.code === code);
+          assert.ok(term, examId + ": aanvullende CE-koppeling " + (index + 1) + " verwijst naar een onbekende eindterm");
+          assert.ok(!seenAdditionalCodes.has(code),
+            examId + ": dubbele CE-eindterm bij aanvullende koppeling " + code);
+          seenAdditionalCodes.add(code);
+          assert.ok(term.concepts?.includes(assignment.concept_code),
+            examId + ": aanvullende CE-koppeling " + code + " heeft een ongeldig deelconcept");
+          validateDetailedAssignment(assignment, term, "aanvullende CE-koppeling " + code + " vraag " + number);
+          return {
+            status: "mapped",
+            framework_id: currentFramework.id,
+            framework_label: currentFramework.label,
+            endterm_code: term.code,
+            official_codes: term.official_codes || [],
+            endterm: term.label,
+            concept_code: assignment.concept_code,
+            specification_ref: assignment.specification_ref,
+            mastery_level: assignment.mastery_level,
+            mastery_verb: assignment.mastery_verb,
+            role: assignment.role || "aanvullende rechtstreekse koppeling",
+            rationale: assignment.rationale,
+            evidence: assignment.evidence,
+            source: currentFramework.source,
+            reviewed: true
+          };
+        });
+
+        detailedReviewComplete = !previousDetailedReviewPending;
         currentResult = {
           status: "mapped",
           framework_id: currentFramework.id,
@@ -655,6 +721,8 @@ for (const exam of sourceExams) {
           mastery_level: currentAssignment.mastery_level || null,
           mastery_verb: currentAssignment.mastery_verb || null,
           rationale: currentAssignment.rationale,
+          evidence: currentAssignment.evidence,
+          additional_matches: additionalMatches,
           source: currentFramework.source,
           reviewed: true,
           previous_framework_id: currentAssignment.previous_framework_id || null,
