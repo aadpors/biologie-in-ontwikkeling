@@ -230,3 +230,11 @@ PR #157 is samengevoegd (commit \`4771d03964470510749e4f51c82ad4eebf665064\`). D
 De actieve dataset bevat 1.189 vragen: 630 havo en 559 vwo. Alle vragen verwijzen naar de CE 2028-frameworks; geen van de actieve records bevat een \`from2029\`-veld. Van de bestaande koppelingen zijn er 1.187 mapped en twee gemotiveerde \`no_direct_match\`. Alle 1.189 zijn voor de precieze detailcontrole aan de syllabus-specificaties als \`pending\` gemarkeerd.
 
 De AI-bronbundels zijn compleet gepubliceerd (1.189/1.189), maar blijven alle \`pending\` voor menselijke inhoudelijke review (0 goedgekeurd). De SLO-koppelingen vanaf 2029 zijn uitsluitend archiefdata.
+
+
+## Detailherbeoordeling CE 2028 — havo 2021 tijdvak 1 vragen 8–12
+
+De contextgroep “Groenten telen op Mars” (vragen 8–12) is inhoudelijk opnieuw gekoppeld aan syllabus CE 2028 versie 2. De vastgelegde primaire koppelingen zijn A5, M2.3, M2.3, P1.2 en P1.2. Bij vraag 12 is aanvullend M2.3 opgenomen als alternatieve verklaring via aerobe dissimilatie of enzymwerking; de alternatieve route is niet cumulatief verplicht. Per vraag zijn de exacte specificatieverwijzing, het beheersingsniveau, het handelingswerkwoord en bewijs uit vraag/context/CV opgeslagen in \`scripts/exam-programme-rubricering.json\`.
+
+Deze vijf records zijn centrale detailrubriceringen. Ze vormen geen menselijke AI-brongoedkeuring en maken de aparte Examenverwerker-stap niet automatisch compleet.
+
