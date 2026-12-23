@@ -137,9 +137,10 @@ RESET ROLE;
 
 \echo 'Student reads published set only through share-code RPC'
 SET ROLE authenticated;
+-- Re-enter the learner role for the negative set-creation authorization check.
 SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
 SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":false,"app_metadata":{"bioscope_account_type":"learner"}}',false);
-DO $$
+DO $
 DECLARE v jsonb;
 BEGIN
   v := public.get_public_teacher_practice_set(current_setting('bioscope_test.access_code'));
