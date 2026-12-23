@@ -637,11 +637,13 @@ for (const exam of sourceExams) {
       let currentResult;
       const previousDetailedReviewPending = String(currentAssignment.revalidation_status || "").includes("pending");
       let detailedReviewComplete = false;
+      const requiresHumanReview = currentAssignment.requires_human_review === true;
+      const humanReviewReason = String(currentAssignment.human_review_reason || "").trim();
       if (currentStatus === "mapped") {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
         assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
-        detailedReviewComplete = !previousDetailedReviewPending &&
+        detailedReviewComplete = !previousDetailedReviewPending && !requiresHumanReview &&
           Boolean(currentAssignment.specification_ref && currentAssignment.mastery_level && currentAssignment.mastery_verb);
         currentResult = {
           status: "mapped",
@@ -654,17 +656,21 @@ for (const exam of sourceExams) {
           specification_ref: currentAssignment.specification_ref || null,
           mastery_level: currentAssignment.mastery_level || null,
           mastery_verb: currentAssignment.mastery_verb || null,
+          mastery_verbs: currentAssignment.mastery_verbs || [],
+          requires_human_review: requiresHumanReview,
+          human_review_reason: humanReviewReason || null,
           rationale: currentAssignment.rationale,
           source: currentFramework.source,
           reviewed: true,
           previous_framework_id: currentAssignment.previous_framework_id || null,
           revalidation_status: currentAssignment.revalidation_status ||
-            (detailedReviewComplete ? "reviewed_against_ce_2028_specifications" : "not_recorded")
+            (requiresHumanReview ? "human_review_required" :
+              detailedReviewComplete ? "reviewed_against_ce_2028_specifications" : "not_recorded")
         };
       } else if (currentStatus === "no_direct_match") {
         const reason = String(currentAssignment.reason || "").trim();
         assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": CvTE no_direct_match mist een motivering");
-        detailedReviewComplete = !previousDetailedReviewPending;
+        detailedReviewComplete = false;
         currentResult = {
           status: "no_direct_match",
           reason,
@@ -673,9 +679,10 @@ for (const exam of sourceExams) {
           framework_label: currentFramework.label,
           source: currentFramework.source,
           reviewed: true,
+          requires_human_review: true,
+          human_review_reason: humanReviewReason || reason,
           previous_framework_id: currentAssignment.previous_framework_id || null,
-          revalidation_status: currentAssignment.revalidation_status ||
-            (detailedReviewComplete ? "reviewed_against_ce_2028_specifications" : "not_recorded")
+          revalidation_status: currentAssignment.revalidation_status || "human_review_required"
         };
       } else {
         throw new Error(examId + ": vraag " + number + " heeft geen geldige CvTE-status");
@@ -696,10 +703,13 @@ for (const exam of sourceExams) {
         examId + ": vraag " + number + " mist analysebewijs");
       assert.equal(Number(evidence.question_analysis?.question_number), Number(number),
         examId + ": vraag " + number + " heeft analysebewijs voor een verkeerd vraagnummer");
+      const detailedReviewStatus = currentResult.requires_human_review
+        ? "human_review_required"
+        : detailedReviewComplete ? "complete" : "pending";
       programmeClassification = {
         current: currentResult,
         review_status: programmeRubricItem.review_status,
-        detailed_2028_review: detailedReviewComplete ? "complete" : "pending"
+        detailed_2028_review: detailedReviewStatus
       };
     }
     const questionId = examId + "-q" + pad(number);
