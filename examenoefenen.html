@@ -335,7 +335,7 @@ function readStore(key){
  try{const value=JSON.parse(localStorage.getItem(key)||"{}");return value&&typeof value==="object"?value:{};}
  catch{return {};}
 }
-function writeStore(key,value){try{const setScopedKeys=["bioScopeExamAnswersV3","bioScopeExamScoresV3","bioScopeExamRevealedV3"];if(activePracticeSet&&learnerUserId&&setScopedKeys.includes(key)){localStorage.setItem("bioScopePracticeSet:"+activePracticeSet.id+":"+learnerUserId+":"+key,JSON.stringify(value));return;}localStorage.setItem(key,JSON.stringify(value));}catch{}}
+function writeStore(key,value){try{const setScopedKeys=["bioScopeExamAnswersV3","bioScopeExamScoresV3","bioScopeExamRevealedV3"];if(activePracticeSet&&practiceSetProgressReady&&learnerUserId&&setScopedKeys.includes(key)){localStorage.setItem("bioScopePracticeSet:"+activePracticeSet.id+":"+learnerUserId+":"+key,JSON.stringify(value));return;}localStorage.setItem(key,JSON.stringify(value));}catch{}}
 function esc(value){
  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
@@ -1216,6 +1216,7 @@ async function loadPublicPracticeSet(){
   $("practiceSetTitle").textContent=activePracticeSet.title;
   $("practiceSetInstructions").textContent=activePracticeSet.instructions;
   document.body.classList.add("practice-set-mode","practice-set-pending");
+  document.querySelectorAll("#examFilters select,#examFilters input,#examFilters button").forEach(control=>{control.disabled=true;});
   $("practiceSetGate").hidden=false;
   $("practiceSetStatus").textContent="Je werkt in de normale BioScope-oefenmodule. De vragen en contexten komen uit de actuele examendatabase.";
   $("leavePracticeSet").addEventListener("click",()=>location.replace(new URL("./examenoefenen.html",location.href).href),{once:true});
