@@ -445,3 +445,36 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - PR #155 is aangemaakt en mergeable; de websitevalidatie is nog in afwachting. Er is niet gemerged of gedeployed.
 - Dit is een vereiste volgorde, geen reden om PR #154 alvast te mergen. De productiehistorie is opnieuw read-only gecontroleerd en eindigt nog steeds op `20261220200309`; de drie vereiste migraties ontbreken nog.
 - De actuele Supabase Security Issues-controle toont drie waarschuwingen voor bestaande SECURITY DEFINER-RPC's `create_teacher_practice_set`, `publish_teacher_practice_set` en `update_teacher_practice_set` die door `authenticated` kunnen worden aangeroepen. Dit zijn bestaande, bewust aangeroepen docent-RPC's met rol-/eigenaarschapcontroles in de functie; ze moeten bij de post-migratie security review expliciet worden beoordeeld. Daarnaast zijn er twee bestaande RLS-waarschuwingen voor anonieme roltoegang op de oefensettabellen en een waarschuwing dat Auth-leaked-password protection uitstaat. Deze baseline-waarschuwingen zijn niet veroorzaakt of gewijzigd door de nieuwe workflow.
+
+
+## Stand na samenvoegen migratieworkflow-infrastructuur — 23 december 2026
+
+### PR #155 en workflowbeschikbaarheid
+- PR [#155](https://github.com/aadpors/biologie-in-ontwikkeling/pull/155) is op 23 december 2026 samengevoegd naar `main`; squash-commit `42ec1a5833aaaf0447d6a65035703df936ae7b08`.
+- De PR bevatte uitsluitend `.github/workflows/supabase-production-migrations.yml`. De workflow staat nu daadwerkelijk op `main`, zodat de GitHub `workflow_dispatch`-trigger beschikbaar is.
+- De websitevalidatie van PR #155 slaagde (run `51365283764`), inclusief practice-browser, learner-account-browser, algemene validate, homepage-browser en admin-browser. Conditionele jobs zijn volgens hun workflowvoorwaarden overgeslagen.
+- PR [#154](https://github.com/aadpors/biologie-in-ontwikkeling/pull/154) is niet gemerged. Na de merge van #155 is `main` via een gecontroleerde mergecommit in de featurebranch opgenomen: `f61026de369f021e124950231f63cbff47db2d9d`. Compare is nu 135 commits ahead, 0 behind; GitHub meldt `mergeable: true`.
+
+### Nieuwe validatiestand PR #154
+- PostgreSQL practice-set-integratie run `51365388919`: success.
+- Supabase Auth/PostgREST practice-set-integratie run `51365389166`: success.
+- Websitevalidatie run `51365388936`: bij laatste controle nog pending; deze moet op de nieuwe actuele merge-head opnieuw worden opgehaald.
+- Er is geen nieuwe production-Supabase-wijziging verricht.
+
+### SQL- en beveiligingsreview
+- De drie migratiebestanden zijn op DDL, RLS en functiegrants nagelezen. De private settabellen krijgen RLS en expliciet geen directe rechten voor `public`, `anon`, `authenticated` of `service_role`; toegang loopt via beperkte functies.
+- De AI-marker is uitsluitend uitvoerbaar voor `service_role`; de browser kan deze marker niet zelf aanroepen. De eerste-poging- en AI-markerfuncties serialiseren de relevante writes met transactionele advisory locks.
+- De docentrapportage controleert binnen de SECURITY DEFINER-functie zowel docentrol als set-eigenaarschap. De publieke RPC-wrapper is SECURITY INVOKER.
+- De bestaande productie-advisorwaarschuwingen zijn inhoudelijk gecontroleerd: de drie aangemelde SECURITY DEFINER-docent-RPC's `create_teacher_practice_set`, `publish_teacher_practice_set` en `update_teacher_practice_set` controleren in de functie `auth.uid()`, de serverbeheerde docentrol en bij mutaties het eigenaarschap. Hun execute-rechten zijn niet aan `anon` gegeven; dit is een bestaande, bewuste docent-API-constructie, maar blijft een advisor-waarschuwing die expliciet in de releasecontrole moet worden afgetekend.
+- De bestaande RLS-policies op de settabellen zijn effectief rolbeperkt tot `authenticated` en eisen `owner_id = auth.uid()` plus `is_bioscope_teacher()`; die rolhelper leest uitsluitend de serverbeheerde `app_metadata.role`-claim. Anonieme leerlingen krijgen daarmee geen docenttoegang. De Supabase advisor meldt niettemin anonieme rolrisico's; deze baselinewaarschuwingen blijven geregistreerd.
+- De overige bestaande waarschuwing betreft uitgeschakelde Auth leaked-password protection. Geen van deze baseline-instellingen is in deze PR aangepast; geen scope-uitbreiding zonder aparte beoordeling.
+
+### GitHub push-workflow na merge #155
+- De merge naar `main` activeerde ook de bestaande workflow **Examenverwerker 1.0**, run `51366018689`. Dit is de bestaande CI-/Windows-portable-packageworkflow, niet de examendatasetpublicatieworkflow. De run bouwt na de diagnose een portable artifact; hij publiceert geen examens naar de website en wijzigt de productiedatabase niet.
+- Bij laatste controle was deze run nog bezig met het ophalen van de gesynchroniseerde brondata voor regressietests. Resultaat moet worden gecontroleerd voordat de run als geslaagd wordt vermeld.
+
+### Nog benodigde handeling voor productie
+- De handmatige workflow staat op `main`, maar is vanuit de beschikbare GitHub-koppeling niet via een dispatchactie te starten en secrets zijn niet uitleesbaar/instelbaar.
+- De projecteigenaar moet in GitHub Environment `production` het secret `SUPABASE_PRODUCTION_DB_URL` toevoegen (PostgreSQL connection URI uit Supabase; nooit in repository of chat plakken).
+- Daarna: open Actions → **Supabase production migrations** → Run workflow; selecteer branch `feature/practice-set-progress-reporting`, modus `preview`, voer projectref `xhlkjruauimxrjyvqiac` in. Controleer dat uitsluitend de drie bedoelde migraties worden genoemd. Alleen daarna een aparte run met `mode=apply` starten.
+- De workflow is nog niet uitgevoerd. Productie is nog niet gemigreerd; PR #154 blijft bewust open.
