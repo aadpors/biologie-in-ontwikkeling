@@ -31,8 +31,8 @@ test("private R2 setup verifies the exact source file and disables public delive
   assert.match(setupScript, /r2 bucket dev-url disable/);
   assert.match(setupScript, /r2 bucket domain list/);
   assert.match(setupScript, /domainMatches\.Count -gt 0/);
-  assert.match(setupScript, /r2 object put/);
-  assert.match(setupScript, /r2 object get/);
+  assert.match(setupScript, /"r2", "object", "put"/);
+  assert.match(setupScript, /"r2", "object", "get"/);
   assert.match(setupScript, /deploy --dry-run/);
   assert.match(setupScript, /AI_ENABLED blijft false/);
 });
