@@ -289,7 +289,8 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 
 ### Databasewijziging en compatibiliteit
 - Aanvullende migratie: supabase/migrations/20261223120000_teacher_practice_set_progress_reporting.sql.
-- De bestaande kolom question_snapshot wordt nullable gemaakt, zodat oude records behouden blijven. Nieuwe setitems schrijven uitsluitend question_id en position; de leerling-RPC geeft uitsluitend die ID-lijst terug.
+- De bestaande kolom question_snapshot wordt nullable gemaakt, zodat oude records behouden blijven. Nieuwe setitems schrijven uitsluitend question_id en position.
+- Voor een veilige deployment-overgang behoudt de RPC een tijdelijke compatibiliteitsroute: oudere, nog geopende clients kunnen snapshots blijven lezen en oude clients die nog een snapshot meesturen kunnen die blijven opslaan. Voor nieuwe sets van de actuele editor blijft question_snapshot null; de normale leerlingmodule gebruikt uitsluitend de vraag-ID-lijst.
 - Oude gepubliceerde deelcodes blijven geldig. De update-RPC voor bestaande sets behoudt status en deelcode.
 - De migratie verwacht de bestaande leerlingprofielen en de AI-registratietabel. De productievolgorde is daarom: AI-assistancemigratie 20261221110000, update-RPC 20261222190000, daarna de nieuwe rapportagemigratie 20261223120000.
 
