@@ -109,6 +109,15 @@ SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
 SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
 SELECT set_config('bioscope_test.access_code', :'access_code', false);
 SELECT set_config('bioscope_test.set_id', :'set_id', false);
+DO $legacy_compat$
+DECLARE v jsonb;
+BEGIN
+  v:=public.get_public_teacher_practice_set(current_setting('bioscope_test.access_code'));
+  IF v->'items'->0->'question'->>'number' <> '2'
+    OR v->'items'->0->'feedback'->>'answerText' <> 'Bijgewerkt antwoordmodel' THEN
+    RAISE EXCEPTION 'A legacy client must still receive its existing question snapshot and feedback during rollout';
+  END IF;
+END $legacy_compat$;
 DO $sharecode$ BEGIN IF char_length(current_setting('bioscope_test.access_code')) <> 20 THEN RAISE EXCEPTION 'Share code must contain 20 characters'; END IF; END $sharecode$;
 
 \echo 'Published practice sets remain shared and can be safely updated by their owner'
