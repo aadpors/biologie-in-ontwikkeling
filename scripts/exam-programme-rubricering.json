@@ -10,10 +10,14 @@
   },
   "frameworks": {
     "current": {
-      "id": "vwo-current-ce-2027",
-      "label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
-      "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
-      "source_url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf"
+      "id": "cvte-biologie-ce-2028",
+      "label": "Huidig examenprogramma biologie havo en vwo (CvTE-syllabi 2028, versie 2)",
+      "status": "established",
+      "scope": "CE",
+      "sources": {
+        "havo": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "vwo": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)"
+      }
     },
     "from2029": {
       "id": "slo-vwo-concept-v2",
@@ -22,6 +26,24 @@
       "source_url": "https://www.slo.nl/publish/pages/22463/conceptexamenprogramma-biologie-vwo-versie-2.pdf",
       "active": false,
       "status": "deferred"
+    },
+    "previousCurrent": {
+      "id": "vwo-current-ce-2027",
+      "label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+      "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+      "source_url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf"
+    },
+    "activeByLevel": {
+      "havo": {
+        "id": "havo-current-ce-2028",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "scope": "CE"
+      },
+      "vwo": {
+        "id": "vwo-current-ce-2028",
+        "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+        "scope": "CE"
+      }
     }
   },
   "exams": [
