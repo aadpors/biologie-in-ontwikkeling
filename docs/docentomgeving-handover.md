@@ -303,12 +303,18 @@ De volgende records zijn in de zone `bioscope.edu.eu.org` opgeslagen:
 
 ### Mailjet SPF/DKIM-melding — 24 december 2026
 - De gebruiker heeft in Mailjet de melding gezien: “Your SPF record is missing. There seems to be an error with your DomainKey record.”
-- Op basis van de laatst bekende status is de EU.org-aanvraag nog niet goedgekeurd/gedelegeerd. Daarom zijn de bij deSEC opgeslagen SPF- en DKIM-records nog niet via de publieke delegatie beschikbaar voor Mailjet. De foutmelding is op dit moment dus te verwachten en bewijst nog geen fout in de recordwaarden.
+- De gebruiker heeft bevestigd dat alle voorbereide DNS-records nu bij deSEC zijn opgeslagen: GitHub-TXT, A, AAAA, www-CNAME, Mailjet ownership-TXT, SPF-TXT en DKIM-TXT. Op basis van de laatst bekende status is de EU.org-aanvraag nog niet goedgekeurd/gedelegeerd. Daardoor zijn de records nog niet via de publieke delegatie beschikbaar voor Mailjet of GitHub. De eerdere Mailjet-waarschuwing is daarom op dit moment te verwachten en bewijst geen fout in de opgeslagen waarden.
 - Bedoelde SPF-zone-apex: leeg subname-veld bij deSEC; waarde exact zoals door Mailjet opgegeven: `v=spf1 include:spf.mailjet.com ?all`. Mailjets API-documentatie noemt `?all` als standaardwaarde. Niet vervangen door `~all` zonder dat Mailjet dit specifiek voor het account voorschrijft.
 - Bedoelde DKIM-record: TXT-subname `mailjet._domainkey`; waarde is de volledige door Mailjet gegenereerde `k=rsa; p=...`-sleutel. Niet de volledige domeinnaam achter het subname-veld zetten; deSEC voegt de zonenaam toe.
 - deSEC vereist dat TXT-recordwaarden in DNS-presentatienotatie tussen dubbele aanhalingstekens staan. TXT-tokenstrings langer dan 255 tekens worden automatisch in meerdere DNS-strings gesplitst.
 - Na de EU.org-delegatie controleren we eerst publieke NS- en DS/DNSSEC-resolutie, daarna publieke TXT-resolutie voor SPF, DKIM en het Mailjet ownership-token. Pas als de publieke records correct zichtbaar zijn, wordt Mailjet opnieuw op Validate/Check gezet.
 - Bronnen: [Mailjet SPF/DKIM-handleiding](https://documentation.mailjet.com/hc/en-us/articles/360049641733-Authenticating-Domains-with-SPF-and-DKIM-A-Complete-Guide), [Mailjet SPF/DKIM API-documentatie](https://dev.mailjet.com/docs/email-api/senders-domains/spf-dkim-validation), [deSEC TXT-records](https://desec.readthedocs.io/en/latest/dns/rrsets.html).
+
+
+### DNS-zone compleet bij deSEC — bevestiging gebruiker
+- De gebruiker bevestigt dat alle DNS-records zijn ingevoerd en opgeslagen in deSEC, inclusief GitHub Pages-records, Mailjet ownership-token, SPF en DKIM.
+- Geen verdere recordwijzigingen bij deSEC nodig zolang er geen foutieve publieke DNS-resolutie is vastgesteld.
+- Wacht op EU.org-validatie/delegatie. Na goedkeuring voeren we publieke DNS-tests uit voordat we opnieuw op Mailjet Verify klikken of GitHub Pages omzetten.
 
 
 ### Vervolg zodra EU.org goedkeurt
