@@ -62,9 +62,9 @@ assert.ok(page.includes('app_metadata?.role')&&sql.includes("in ('admin','teache
 const start=page.indexOf('<script type="module">')+'<script type="module">'.length,end=page.indexOf('</script>',start);
 assert.ok(end>start,'Module-script ontbreekt');
 new Function(page.slice(start,end).replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";',''));
-const studentStart=studentPage.indexOf('<script type="module">')+'<script type="module">'.length,studentEnd=studentPage.indexOf('</script>',studentStart);
-assert.ok(studentEnd>studentStart,'Leerlingmodule-script ontbreekt');
-new Function(studentPage.slice(studentStart,studentEnd).replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";',''));
+const studentStart=studentPage.indexOf('<script>')+'<script>'.length,studentEnd=studentPage.indexOf('</script>',studentStart);
+assert.ok(studentStart>= '<script>'.length && studentEnd>studentStart,'Doorstuur-script van gedeelde oefensets ontbreekt');
+new Function(studentPage.slice(studentStart,studentEnd));
 console.log('BioScope oefensets: docent-/leerlingroutes, syntaxis, rollen, RLS, deelcode, bewerken van gedeelde sets en feedback gecontroleerd; geen inlever- of cijferlogica.');
 
 assert.ok(page.includes('document.querySelectorAll(".multi-filter-dropdown[open]")') && page.includes('if(!details.contains(event.target))details.open=false'),'Dropdownfilters moeten sluiten bij klikken buiten de dropdown');
