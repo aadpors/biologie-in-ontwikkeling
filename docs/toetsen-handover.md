@@ -332,3 +332,10 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 2. Reproduceer en herstel uitsluitend die regressie (of documenteer indien aantoonbaar een testfixture/fingerprint-stale issue); geen brede refactor.
 3. Voeg/commit de gerichte fix en update deze handover met commit + rerun-resultaat.
 4. Daarna oefenset-PR #154 opnieuw integraal valideren; merge en productie blijven afzonderlijke expliciete stappen.
+
+
+### Exacte diagnose CI-failure — 23 december 2026, 14:36 CET
+- Joblog van job 158614721025 (run 51341781226) is opgehaald; geen algemene timeout in de oefensetbrowser.
+- De AI-source-review-browser blijft hangen in zijn image-integriteitscheck bij kandidaat vwo-2021-t2, vraag 30. De vier eerste afbeeldingen zijn SHA-256 akkoord; de vijfde, officiële aanvulling op het correctievoorschrift, is niet akkoord.
+- Betrokken bestand: exam-snippets/cv-vw21t2-mcq-30-amendment.jpg. De bundle verwacht SHA-256 dfb006e23f634d4abc20816cb8c733fe949680b902dec9fb05d776f6548a2eb6 en laadt de main-URL met die hash als queryversie. Playwright wacht vervolgens 60 seconden op alle afbeeldingen groen en faalt.
+- Dit is een concrete hash-/bronassetinconsistentie (of een stale reviewbundle versus huidige main-asset), niet een oefenset-functionaliteitsfout. Nog niet gewijzigd: eerst de werkelijke huidige asset-hash en manifest-/bundlereferenties vergelijken. Niet blind de test verslappen of goedkeuring/fingerprint overschrijven.
