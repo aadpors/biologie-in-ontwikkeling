@@ -165,6 +165,16 @@ class RubriceringTests(unittest.TestCase):
             self.assertTrue(payload["rubricering_guidance"]["contextAreas"])
             self.assertTrue(payload["rubricering_guidance"]["masteryLevels"])
             self.assertIn("classificationRules", payload["rubricering_guidance"])
+            specification_text = payload["rubricering_guidance"]["specificationText"]["content"]
+            self.assertGreater(len(specification_text), 15000 if level == "havo" else 20000)
+            self.assertIn("Subdomein A1.", specification_text)
+            self.assertNotIn("Subdomein A10.", specification_text)
+            if level == "havo":
+                self.assertIn("M2.1", specification_text)
+            else:
+                self.assertIn("M1.1", specification_text)
+                self.assertIn("O9.1", specification_text)
+                self.assertTrue(any("A15" in item and "A16" in item for item in payload["rubricering_guidance"]["sourceInconsistencies"]))
         self.assertEqual(
             "Afleiden" in payload["rubricering_guidance"]["masteryLevels"]["verklaren"],
             level == "vwo",
