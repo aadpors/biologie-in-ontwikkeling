@@ -58,7 +58,7 @@ const createdSet = await expectOk("/rest/v1/rpc/create_teacher_practice_set", {
     p_title: "Supabase integratietest",
     p_instructions: "Formatief oefenen",
     p_settings: { shuffle: false },
-    p_items: [{ question_id: "smoke-q1", question: { number: 1 }, feedback: { answerText: "Antwoordmodel" } }]
+    p_items: [{ question_id: "havo-2026-t1-q01" }]
   }
 }, "Create practice set through PostgREST");
 assert(createdSet.id, "Create RPC returned no set ID.");
@@ -101,6 +101,8 @@ const studentSet = await expectOk("/rest/v1/rpc/get_public_teacher_practice_set"
 }, "Student share-code RPC");
 assert(studentSet.title === "Supabase integratietest" && studentSet.items?.length === 1,
   "Student did not receive the published set and question.");
+assert(studentSet.items[0].question_id === "havo-2026-t1-q01" && !("question" in studentSet.items[0]) && !("feedback" in studentSet.items[0]),
+  "Published sets must expose ordered canonical question IDs, not copied question or feedback data.");
 
 const directRead = await expectOk("/rest/v1/teacher_practice_sets?select=id", {
   token: anonymous.access_token
@@ -129,7 +131,7 @@ const updatedPublished = await expectOk("/rest/v1/rpc/update_teacher_practice_se
     p_title: "Supabase integratietest bijgewerkt",
     p_instructions: "Nieuwe instructie",
     p_settings: { shuffle: true },
-    p_items: [{ question_id: "smoke-q2", question: { number: 2 }, feedback: { answerText: "Nieuw antwoordmodel" } }]
+    p_items: [{ question_id: "havo-2026-t1-q02" }]
   }
 }, "Update published practice set");
 assert(updatedPublished.status === "published",
@@ -149,7 +151,7 @@ const updatedStudentSet = await expectOk("/rest/v1/rpc/get_public_teacher_practi
 }, "Student reads updated share-code RPC");
 assert(updatedStudentSet.title === "Supabase integratietest bijgewerkt" && updatedStudentSet.instructions === "Nieuwe instructie" && updatedStudentSet.items?.length === 1,
   "The existing student share code did not return the updated published set.");
-assert(updatedStudentSet.items[0].question_id === "smoke-q2",
-  "Updated published question snapshot was not returned to the student.");
+assert(updatedStudentSet.items[0].question_id === "havo-2026-t1-q02" && !("question" in updatedStudentSet.items[0]),
+  "Updated published canonical question ID was not returned to the student.");
 
 console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published-set editing with stable share code, direct-table RLS and private-schema exposure.");
