@@ -1,9 +1,9 @@
 # Handover — centrale docentomgeving en privacyverklaring
 
-**Laatst bijgewerkt:** 23 december 2026  
+**Laatst bijgewerkt:** 23 december 2026, 22:37 uur  
 **Werkbranch:** feature/docentomgeving-auth-privacy  
 **Basis:** main  
-**Status per 23 december 2026:** stappen 1 tot en met 4 zijn gebouwd op de feature-branch. De roltrigger uit stap 2 staat in productie. De volledige actuele CI-run #5415 (`51439109328`) is afgerond met succes voor alle zeven actieve jobs, inclusief de aanvullende afscherming tegen account-enumeratie. De nieuwe stemmigratie en frontendwijzigingen zijn niet naar `main` gemerged of live gepubliceerd.
+**Status per 23 december 2026:** stappen 1 tot en met 4 zijn gebouwd op de feature-branch. De roltrigger uit stap 2 staat in productie. De volledige CI-runs #5415, #5416 en #5419 zijn succesvol afgerond voor alle zeven actieve jobs. Voor de nieuwste SMTP-/Cloudflare-handleiding is CI-run #5425 gestart; de uitslag is nog niet bekend. De nieuwe stemmigratie en frontendwijzigingen zijn niet naar `main` gemerged of live gepubliceerd.
 
 ## Doel
 
