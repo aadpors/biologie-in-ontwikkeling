@@ -52,5 +52,60 @@
     "domain_a_rule": "Verwijs naar A-code; mastery_level=vaardigheid; mastery_verb=n.v.t.",
     "vwo_a15_a16": "Broninconsistentie tussen tabel 1.4 (p.8) en hoofdstuk 3 (p.16); niet automatisch rubriceren, menselijke controle.",
     "status": "stored in active rubricering taxonomy and passed to current-only AI prompt"
+  },
+  "specification_index": {
+    "file": "examenverwerker/0.19/rubricering-taxonomy.json#rubriceringGuidance2028.specificationIndexByLevel",
+    "extractor": "scripts/extract-cvte-syllabus-specificaties.py",
+    "extractor_validation": "GitHub Actions build-cvte-syllabus-specifications",
+    "havo": {
+      "mop_codes": 29,
+      "mop_specification_rows": 103,
+      "domain_a_ce_skills": 15,
+      "domain_a_ce_rows": 41,
+      "domain_a6_ce_rows": [
+        1,
+        4,
+        9
+      ],
+      "domain_a6_se_excluded_rows": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    "vwo": {
+      "mop_codes": 35,
+      "mop_specification_rows": 167,
+      "domain_a_ce_skills": 15,
+      "domain_a_ce_rows": 42,
+      "domain_a7_ce_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "domain_a7_se_excluded_rows": [
+        6,
+        9
+      ],
+      "manual_review_codes": [
+        "A15",
+        "A16"
+      ]
+    },
+    "ai_revision": "rubricering-ai-v6-verified-specification-index",
+    "validation_rules": [
+      "Exacte code en rijnummer bestaan in de index",
+      "Handelingswerkwoord staat in de exacte kandidaat-handelingsrij",
+      "Beheersingsniveau komt overeen met de officiële algemene werkwoordenlijst; uitzonderingen krijgen menselijke controle",
+      "Domein A gebruikt uitsluitend zwarte CE-specificatieregels; grijze/cursieve SE-regels worden uitgesloten"
+    ]
   }
 }
