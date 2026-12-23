@@ -1135,3 +1135,12 @@ Werkbranch: `ai/source-review-round2-dec23`.
 - De leerling-AI wordt niet ingeschakeld door een succesvolle bronbouw of een geslaagde CI-run. De menselijke bronreview, twee onafhankelijke beoordelingen van twintig echte modelantwoorden, privacy-/rechtencontrole en afzonderlijke vrijgavebeslissing blijven verplichte poorten.
 
 **Huidige werkstatus:** bronreviewfeedback geanalyseerd en structurele wijzigingen uitgewerkt op een geïsoleerde branch. Er is nog geen publicatie, brongoedkeuring, benchmarkrun of leerlingvrijgave uitgevoerd.
+
+
+### Pull request en CI — 23 december 2026
+
+- Pull request [#153 — Herstel AI-bronreview en verbeter bronbundels](https://github.com/aadpors/biologie-in-ontwikkeling/pull/153) staat open tegen `main`.
+- Werkbranch: `ai/source-review-round2-dec23`.
+- PR-head: `c3eee111351853767100c972fc4c552c01ef93d7`.
+- Publicatieworkflow: [run 51313596364](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51313596364), workflow `Publish reviewed exams to BioScope`. Bij deze handoverupdate is de run gestart en staat hij nog in `queued`; er is dus nog geen CI-succes vastgesteld.
+- De PR is nog niet samengevoegd. Wacht op de volledige uitkomst van de bundelbouw, examenfragment-rendering, AI-bundeltests, sitevalidatie en browserproeven. Bij een mislukte job moet de onderliggende fout worden hersteld voordat de PR kan worden samengevoegd.
