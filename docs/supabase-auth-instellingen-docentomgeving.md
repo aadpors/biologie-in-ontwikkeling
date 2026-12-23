@@ -1,6 +1,6 @@
 # Supabase Auth — instellingen voor de centrale docentomgeving
 
-**Laatst bijgewerkt:** 23 december 2026 (bijgewerkt na bevestiging dat er geen eigen domein beschikbaar is)  
+**Laatst bijgewerkt:** 24 december 2026 (EU.org-aanvraag ingediend; DNS-zone voorbereid)  
 **Supabase-project:** `biologie-in-ontwikkeling` (`xhlkjruauimxrjyvqiac`)  
 **GitHub Pages-site:** `https://aadpors.github.io/biologie-in-ontwikkeling/`  
 **Status:** voorbereide handleiding; er zijn geen Auth-dashboardinstellingen gewijzigd.
@@ -78,6 +78,20 @@ Daarmee kan BioScope proberen te verzenden vanaf bijvoorbeeld `noreply@bioscope.
 
 **Belangrijke onzekerheid:** Brevo verlangt dat je de verzenddomeinnaam bezit en beheert. Met een EU.org-subdomein krijg je DNS-delegatie en kun je de vereiste records technisch beheren, maar vóórdat we op deze route vertrouwen moeten we bevestigen dat Brevo deze gratis gedelegeerde naam als voldoende domeincontrole accepteert. De DNS-verificatie kan slagen, maar dat is niet vooraf gegarandeerd. Als Brevo weigert, testen we een andere SMTP-provider die een gedelegeerd subdomein accepteert.
 
+#### Actuele vergelijking van gratis SMTP-opties (24 december 2026)
+
+- **Brevo Free:** maximaal 300 verzonden e-mails per dag; transactionele e-mail is inbegrepen en het gratis plan kent geen tijdslimiet. De e-mails bevatten wel de Brevo-branding (“Sent with Brevo”). Voor domeinauthenticatie vraagt Brevo om een TXT-verificatie, DKIM (één TXT- of twee CNAME-records) en DMARC. Brevo verlangt dat de gebruiker het domein bezit en beheert; acceptatie van een gratis gedelegeerd EU.org-subdomein is nog niet bevestigd.
+- **SMTP2GO Free:** 1.000 e-mails per maand en maximaal 200 per dag. Zolang geen verzenddomein geverifieerd is, geldt 25 e-mails per uur; domeinverificatie heft die uurbeperking op. Aanmelden vereist een werkadres of een adres op een eigen domein; gratis mailboxdomeinen zoals Gmail, Outlook en Yahoo worden niet geaccepteerd. Bij domeinverificatie levert SMTP2GO de SPF/DKIM-DNS-instructies.
+- Beide diensten bieden SMTP en zijn daardoor bruikbaar met Supabase Auth. Er is nog geen provider gekozen of account aangemaakt. We kiezen pas nadat het EU.org-domein is toegekend en de provider het gedelegeerde subdomein accepteert.
+
+Bronnen:
+- [Supabase — custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+- [Brevo — Free-planlimieten](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
+- [Brevo — domeinauthenticatie](https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC)
+- [SMTP2GO — Free-planlimieten](https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan)
+- [SMTP2GO — registratievoorwaarden](https://support.smtp2go.com/hc/en-gb/articles/12747932085145-Quick-Start-Guide)
+
+
 Supabase-documentatie:
 - [Custom SMTP voor Supabase Auth](https://supabase.com/docs/guides/auth/auth-smtp)
 - [Brevo — domeinauthenticatie](https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC)
@@ -98,12 +112,20 @@ Bron: [Supabase — custom domains en prijs](https://supabase.com/docs/guides/pl
 6. Een SMTP-provider vragen/verifiëren of `bioscope.edu.eu.org` als verzenddomein wordt geaccepteerd; daarna pas SMTP en e-mailtemplates instellen.
 7. Testen van magic link naar bestaand account, nieuwe registratie, sessieherstel, rapportage-redirects, SPF/DKIM/DMARC en bezorging bij verschillende mailboxproviders.
 
-### Status en grenzen
-- De eigenaar heeft bevestigd geen betaald eigen domein te beheren.
-- `bioscope.eu.org` en `bioscope.edu.eu.org` zijn nog niet aangevraagd; beschikbaarheid en goedkeuring zijn niet bevestigd.
-- Er is nog geen DNS-hostaccount of EU.org-account aangemaakt.
-- Geen CNAME/A/TXT/NS/DS-records gewijzigd, geen SMTP-account aangemaakt en geen Supabase/GitHub Pages-productieconfiguratie veranderd.
-- PR #158 en de docentlogin blijven op de feature-branch; er is niets naar `main` of productie gepubliceerd.
+### Status en grenzen (24 december 2026)
+- De gebruiker heeft een deSEC-account aangemaakt en de DNS-zone `bioscope.edu.eu.org` toegevoegd.
+- Nameservers bij EU.org opgegeven: `ns1.desec.io` en `ns2.desec.org`. EU.org heeft de aanvraag opgeslagen als `20261224000209-arf-11498`; de status is nog `for validation`. De domeinnaam is dus nog niet toegekend of publiek gedelegeerd.
+- Bij deSEC zijn de volgende records voorbereid:
+  - TXT voor GitHub-verificatie: host `_github-pages-challenge-aadpors`, waarde `adab6aa686b486ddd91eccba3d2fc9`.
+  - A op de zone-apex: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+  - AAAA op de zone-apex: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+  - CNAME voor `www`: `aadpors.github.io.`.
+- deSEC geeft dit DS-record op: `34788 13 2 9b2f88ca4d8ddf5b345af3ee525774a1014be13e31532b929651f941096d804e`. Het DS-record is nog niet bij EU.org gepubliceerd; dit moet na goedkeuring en via de juiste EU.org DNSSEC-beheerroute gebeuren.
+- Omdat EU.org de zone nog niet delegeert, zijn de DNS-records nog niet publiek actief. GitHub-verificatie kan daarom nog niet slagen.
+- Een read-only controle van de huidige `main`-branch vond in `index.html`, `toetsen.html`, `bibliotheek.html`, `examenoefenen.html`, `gedeelde-oefenset.html` en `oefenset-rapportage.html` geen hardgecodeerde `/biologie-in-ontwikkeling/`-paden of `aadpors.github.io`-URL's. Dit is een gerichte controle van de belangrijkste pagina's, geen volledige repository-audit.
+- Er is nog geen SMTP-provider gekozen of account aangemaakt. Brevo Free en SMTP2GO Free zijn vergeleken; de acceptatie van het EU.org-subdomein als verzenddomein moet na delegatie worden getest.
+- Geen GitHub Pages custom domain, Supabase Site URL, redirect-allowlist, Auth-instelling, SMTP-credential of productieconfiguratie gewijzigd.
+- PR #158 en de docentlogin blijven op de feature-branch; niets is naar `main` of productie gepubliceerd.
 
 ---
 
