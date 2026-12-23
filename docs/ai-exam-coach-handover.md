@@ -47,16 +47,17 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
 
 ### Derde inhoudelijke batch — havo 2022 tijdvak 1, context Vaccinatie tegen mazelen (24 december 2026)
 
-- Zeven vragen uit de contextgroep zijn inhoudelijk bekeken; zes krijgen nieuwe hints, waarvan vijf met directe BiNaS-verwijzingen:
-  - `havo-2022-t1-q31` — twee hints over actief versus passief immuniseren. Er is geen BiNaS-tabel gevonden die dit specifieke onderscheid rechtstreeks weergeeft; daarom geen tabelnummer opgenomen.
+- Alle acht vragen uit de contextgroep zijn inhoudelijk bekeken en hebben twee stapsgewijze hints. Zeven vragen hebben een bruikbare BiNaS-koppeling; bij vraag 33 is bewust geen tabelnummer opgenomen.
+  - `havo-2022-t1-q31` — `84L2` (humorale en cellulaire immuniteit). De tabel ondersteunt de eigen B-celreactie via plasmacellen en B-geheugencellen, maar benoemt het onderscheid actief/passief niet expliciet. De hint maakt die grens duidelijk.
   - `havo-2022-t1-q32` — `88C1` (mediane doorsnede van de hersenen) als anatomische wegwijzer naar de hersenstam. De tabel toont de anatomie, niet het verloop van de niesreflex zelf.
   - `havo-2022-t1-q34` — `67G3` (fosfolipiden) en `67H2` (molecuulstructuren van eiwitten), om membraanlipiden te onderscheiden van de eiwitklasse waartoe een receptor behoort.
   - `havo-2022-t1-q35` — `84A` (bloedsomloop van een volwassene) en `84N` (lymfevaten en lymfoïde organen, waaronder de milt) voor de route vanaf de bovenste holle ader naar de milt.
   - `havo-2022-t1-q36` — `84J2` (niet-specifieke barrières tegen micro-organismen); de tabel noemt de trilharen in neusholte/luchtpijp, slijmafvoer en biochemische barrières. Dit sluit direct aan op de voorbeelden in het CV.
   - `havo-2022-t1-q37` — `83A` (longen), waarin de bronchiole rechtstreeks is gelabeld.
   - `havo-2022-t1-q38` — `84J3` (niet-specifieke versus specifieke afweer) en `84L2` (humorale en cellulaire immuniteit); deze tonen respectievelijk verworven afweer en B-/T-geheugencellen.
-- Vraag 33 is bewust niet gekoppeld: tabel 83B toont normale ademhalingsbewegingen, maar geen specifieke niesreflex of de rol van buikspieren tijdens een nies. Er is dus geen directe BiNaS-onderbouwing voor de gevraagde spieractie.
-- De officiële antwoordcriteria zijn per vraag als redactioneel aandachtspunt vastgelegd. Onder meer: vraag 35 heeft de route `2–4–3–1–6`; bij vraag 36 zijn eigenschap én werking nodig; vraag 38 vraagt zowel B- als T-geheugencellen én verworven afweer.
+- `havo-2022-t1-q33` — twee examengerichte hints zijn toegevoegd zonder BiNaS-verwijzing. Het officiële antwoord is B (alleen buikspieren). Tabel 83B toont de stand van het middenrif bij gewone in- en uitademing, maar niet de buikspieractiviteit tijdens een nies; daarom wordt de tabel niet als bron voor deze vraag gebruikt.
+- De officiële antwoordcriteria zijn per vraag als redactioneel aandachtspunt vastgelegd. Onder meer: vraag 31 heeft bij beide vaccins actieve immunisatie; vraag 35 heeft de route `2–4–3–1–6`; bij vraag 36 zijn eigenschap én werking nodig; vraag 38 vraagt zowel B- als T-geheugencellen én verworven afweer.
+- De tabellen uit BiNaS 7 zijn visueel gecontroleerd op de bron-PDF: 83A (PDF-pagina 214), 83B (215), 84A (218), 84J2/84J3 (227), 84L2 (230–231), 84N (233) en 88C1 (250). Voor de receptorvraag zijn 67G3 en 67H2 op pagina's 167–170 gecontroleerd.
 - Alle hints zijn eigen, korte formuleringen. Er zijn geen BiNaS-pagina's, scans, tabelwaarden of tabellen naar GitHub gekopieerd.
 
 ### Vierde inhoudelijke batch — havo 2022 tijdvak 1, context Gieren in gevaar (24 december 2026)
