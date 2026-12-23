@@ -494,6 +494,13 @@ Vwo-bronnuance: tabel 1.4 (pagina 8) en hoofdstuk 3 (pagina 16) gebruiken de nam
 - Geen van de 1.189 actieve classificaties bevat een \`from2029\`-veld.
 - De bestaande rubriceringen zijn overgezet; alle 1.189 hebben \`detailed_2028_review=pending\`. De exacte specificatierij en het beheersingswerkwoord moeten nog inhoudelijk worden herbeoordeeld.
 - De AI-bronbundels zijn compleet en gepubliceerd, maar alle 1.189 blijven \`pending\` voor menselijke inhoudelijke goedkeuring. 0 bundels zijn goedgekeurd.
-- AI-revisie is \`rubricering-ai-v5-source-specifications-ce-2028\`; de letterlijke syllabuspecificaties worden aan de AI meegegeven.
+- AI-revisie is \`rubricering-ai-v6-verified-specification-index\`; de letterlijke syllabuspecificaties worden aan de AI meegegeven.
 
 De nieuwe CE 2028-rubricering is technisch actief en gepubliceerd. De inhoudelijke detailherbeoordeling en menselijke bronreview zijn de resterende stappen; behandel deze niet als afgerond.
+
+## Aanvulling 23 december 2026 — validatie per exacte syllabusrij
+
+De ontwikkelbranch feature/ce-2028-specification-index voegt een exacte index toe van 103 havo- en 167 vwo-M/O/P-specificatierijen plus 41/42 CE-regels binnen domein A. Grijze/cursieve SE-regels en A10 zijn uitgesloten. De AI moet het exacte rijnummer en het woordelijke handelingswerkwoord uit de betreffende rij noemen; de Examenverwerker verifieert beide. Niet-bestaande rijen en SE-only-rijnen worden afgewezen. Niet-geclassificeerde werkwoorden en vwo A15/A16 worden als handmatige controle gemarkeerd. De volledige index staat in de taxonomie, terwijl de AI een compacte index ontvangt om het contextvenster te bewaken.
+
+Deze wijziging is nog niet samengevoegd; de live oefendataset en bronbundels op main wijzigen niet totdat alle tests slagen. De 1.189 bestaande records blijven pending voor detailherbeoordeling.
+
