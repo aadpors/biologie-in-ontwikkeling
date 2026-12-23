@@ -84,6 +84,14 @@ const fs = require("node:fs");
     const genericLoginError = await portalPage.locator("#login-status").innerText();
     assert.doesNotMatch(genericLoginError, /bestaat nog geen account|account aanmaken/i,
       "Een loginfout mag niet verraden of het e-mailadres geregistreerd is");
+
+    await portalPage.evaluate(() => { window.__otpError = { message: "over_email_send_rate_limit" }; });
+    await portalPage.locator("#send-link").click();
+    await portalPage.waitForFunction(() =>
+      document.querySelector("#login-status")?.textContent.includes("De aanvraag is niet gelukt.")
+    );
+    assert.equal(await portalPage.locator("#login-status").innerText(), genericLoginError,
+      "Een rate-limitfout moet dezelfde algemene melding gebruiken als een onbekend e-mailadres");
     await portalPage.evaluate(() => { window.__otpError = null; });
 
     await portalPage.evaluate(() => localStorage.setItem("mockTeacherSession", JSON.stringify({
