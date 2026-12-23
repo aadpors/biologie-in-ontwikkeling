@@ -178,6 +178,7 @@ SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222'
 SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":false,"app_metadata":{"bioscope_account_type":"learner"}}',false);
 SELECT public.record_teacher_practice_set_first_attempt(current_setting('bioscope_test.set_id')::uuid,'havo-2026-t1-q02','{"response":"Antwoord met AI-hulp"}'::jsonb,2,2,now());
 SELECT public.record_teacher_practice_set_first_attempt(current_setting('bioscope_test.set_id')::uuid,'havo-2026-t1-q01','{"response":"Latere poging"}'::jsonb,2,2,now());
+RESET ROLE;
 DO $first_attempts$
 DECLARE v_user uuid:=auth.uid();v_set uuid:=current_setting('bioscope_test.set_id')::uuid;
 BEGIN
@@ -191,7 +192,6 @@ BEGIN
     RAISE EXCEPTION 'A later answer overwrote the first attempt';
   END IF;
 END $first_attempts$;
-RESET ROLE;
 
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
