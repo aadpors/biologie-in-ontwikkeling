@@ -59,7 +59,13 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
     "havo-2022-t1-q22": ["85B", "85C"],
     "havo-2022-t1-q23": ["89A"],
     "havo-2022-t1-q24": ["89A", "89B"],
-    "havo-2022-t1-q25": ["71E"]
+    "havo-2022-t1-q25": ["71E"],
+    "havo-2022-t1-q32": ["88C1"],
+    "havo-2022-t1-q34": ["67G3", "67H2"],
+    "havo-2022-t1-q35": ["84A", "84N"],
+    "havo-2022-t1-q36": ["84J2"],
+    "havo-2022-t1-q37": ["83A"],
+    "havo-2022-t1-q38": ["84J3", "84L2"]
   };
   for (const [questionId, tables] of Object.entries(expected)) {
     const override = active.questions[questionId];
@@ -69,6 +75,13 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
     assert.ok(override.preparedHints.every(hint => typeof hint.text === "string" && hint.text.trim()));
     assert.ok(override.editorialNotes?.length, questionId + ": een CV-gerelateerd aandachtspunt ontbreekt.");
   }
+  const activeImmunization = active.questions["havo-2022-t1-q31"];
+  assert.ok(activeImmunization?.preparedHints?.length === 2);
+  assert.equal(activeImmunization.referenceResources, undefined,
+    "Vraag 31 mag geen BiNaS-tabel krijgen als er geen directe tabelbron is.");
+  assert.ok(activeImmunization.editorialNotes?.some(note => note.includes("verzin daarom geen tabelnummer")));
+  assert.ok(!active.questions["havo-2022-t1-q33"],
+    "Vraag 33 blijft ongemapt omdat de normale respiratiegrafiek de niesreflex/buikspieren niet rechtstreeks onderbouwt.");
 });
 
 test("active AI source-review overrides contain no deferred 2029 programme links", () => {
