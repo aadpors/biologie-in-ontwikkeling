@@ -205,6 +205,10 @@ def build_specification_index(
         current_row["specification_ref"] = (
             f"{current_code}, specificatie {current_row['number']}"
         )
+        if not verbs:
+            action = re.match(r"^([A-Za-zÀ-ÿ-]+)", text)
+            current_row["unmapped_action"] = action.group(1).lower() if action else ""
+        index[str(current_code)]["rows"].append(current_row)
         current_row = None
 
     for raw_line in content.splitlines():
