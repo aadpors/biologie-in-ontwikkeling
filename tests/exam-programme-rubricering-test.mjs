@@ -7,6 +7,29 @@ const manifest = JSON.parse(fs.readFileSync(path.join(sourceRoot, "sync-manifest
 const learning = JSON.parse(fs.readFileSync(path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json"), "utf8"));
 const taxonomy = JSON.parse(fs.readFileSync("examenverwerker/0.19/rubricering-taxonomy.json", "utf8"));
 const rubric = JSON.parse(fs.readFileSync("scripts/exam-programme-rubricering.json", "utf8"));
+const specificationIndex = taxonomy.rubriceringGuidance2028.specificationIndexByLevel;
+assert.deepEqual(
+  ["havo", "vwo"].map(level => [
+    Object.keys(specificationIndex[level].mop).length,
+    Object.values(specificationIndex[level].mop).reduce((sum, item) => sum + item.specifications.length, 0),
+    Object.keys(specificationIndex[level].domain_a).length
+  ]),
+  [[29, 103, 15], [35, 167, 15]],
+  "De exacte CE-specificatie-index wijkt af van de twee officiële syllabi"
+);
+assert.deepEqual(
+  specificationIndex.havo.domain_a.A6.specifications.map(item => item.number),
+  [1, 4, 9],
+  "Grijze/cursieve SE-regels van havo A6 mogen niet in de CE-index staan"
+);
+assert.deepEqual(
+  specificationIndex.vwo.domain_a.A7.specifications.map(item => item.number),
+  [1, 2, 3, 4, 5, 7, 8],
+  "Grijze/cursieve SE-regels van vwo A7 mogen niet in de CE-index staan"
+);
+assert.equal(specificationIndex.havo.domain_a.A10, undefined, "A10 is uitsluitend SE");
+assert.equal(specificationIndex.vwo.domain_a.A15.manual_review_required, true);
+assert.equal(specificationIndex.vwo.domain_a.A16.manual_review_required, true);
 
 assert.equal(rubric.schemaVersion, 1, "Onbekende programmarubriceringsversie");
 assert.ok(Array.isArray(rubric.questions), "De programmarubricering heeft geen vragen");
@@ -52,18 +75,56 @@ for (const item of rubric.questions) {
     assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
     assert.ok(currentTerm.concepts?.includes(item.current.concept_code), key + ": ongeldig CvTE-subconcept");
     if (!detailedReviewPending) {
+      assert.notEqual(item.current.manual_review_required, true,
+        key + ": handmatige controle kan niet als afgerond gelden");
       const conceptCode = String(item.current.concept_code || "").split(" ", 1)[0];
+      const index = specificationIndex[item.level];
+      const containsPhrase = (source, phrase) =>
+        String(source || "").toLowerCase().includes(String(phrase || "").toLowerCase());
       if (String(item.current.endterm_code || "").startsWith("A")) {
-        assert.equal(item.current.specification_ref, item.current.endterm_code, key + ": domein-A-specificatiereferentie ontbreekt");
+        const domainSkill = index.domain_a?.[item.current.endterm_code];
+        assert.ok(domainSkill, key + ": domein-A-code ontbreekt in de CE-index");
+        assert.notEqual(domainSkill.manual_review_required, true,
+          key + ": vwo A15/A16 vereist menselijke controle");
         assert.equal(item.current.mastery_level, "vaardigheid", key + ": domein-A-beheersingsniveau ontbreekt");
-        assert.equal(item.current.mastery_verb, "n.v.t.", key + ": domein-A-beheersingswerkwoord is ongeldig");
+        if ((domainSkill.specifications || []).length) {
+          const match = String(item.current.specification_ref || "").match(/^A\d+,\s*specificatie\s+(\d+)$/i);
+          assert.ok(match, key + ": domein-A-specificatie mist het exacte CE-rijnummer");
+          const row = domainSkill.specifications.find(spec => Number(spec.number) === Number(match[1]));
+          assert.ok(row, key + ": domein-A-specificatierij bestaat niet of is SE-only");
+          assert.ok(containsPhrase(row.candidate_action, item.current.mastery_verb),
+            key + ": domein-A-handelingswerkwoord staat niet in de gekozen CE-rij");
+        } else {
+          assert.equal(item.current.specification_ref, item.current.endterm_code,
+            key + ": ongespecificeerd domein-A-skilldoel moet naar de A-code verwijzen");
+          assert.equal(item.current.mastery_verb, "n.v.t.",
+            key + ": ongespecificeerd domein-A-skilldoel mag geen werkwoord claimen");
+        }
       } else {
-        assert.ok(String(item.current.specification_ref || "").startsWith(conceptCode + ", specificatie "),
-          key + ": exacte syllabus-specificatierij ontbreekt");
+        const match = String(item.current.specification_ref || "").match(/^([MOP]\d+\.\d+),\s*specificatie\s+(\d+)$/i);
+        assert.ok(match && match[1] === conceptCode, key + ": exacte M/O/P-specificatiecode en -rij ontbreken");
+        const source = index.mop?.[conceptCode];
+        assert.ok(source, key + ": M/O/P-code ontbreekt in de CE-index");
+        const row = source.specifications?.find(spec => Number(spec.number) === Number(match[2]));
+        assert.ok(row, key + ": specificatierij bestaat niet in de CvTE-syllabus 2028");
+        assert.ok(containsPhrase(row.candidate_action, item.current.mastery_verb),
+          key + ": handelingswerkwoord staat niet in de gekozen CE-specificatierij");
         const mastery = taxonomy.rubriceringGuidance2028.masteryLevels[item.level] || {};
-        assert.ok((mastery[item.current.mastery_level] || []).some(verb =>
-          String(verb).toLowerCase() === String(item.current.mastery_verb || "").toLowerCase()
-        ), key + ": beheersingswerkwoord past niet bij het niveau");
+        const aliases = {
+          "verbanden leggen": "relaties/verbanden leggen",
+          "relaties leggen": "relaties/verbanden leggen",
+          "conclusies trekken": "conclusie trekken",
+          "hypothesen opstellen": "hypothese opstellen",
+          "keuzes maken": "keuze maken",
+          "een voorstel doen": "voorstel doen"
+        };
+        const verb = aliases[String(item.current.mastery_verb || "").toLowerCase()] ||
+          String(item.current.mastery_verb || "").toLowerCase();
+        const levels = Object.entries(mastery)
+          .filter(([, verbs]) => (verbs || []).some(value => String(value).toLowerCase() === verb))
+          .map(([level]) => level);
+        assert.ok(levels.includes(item.current.mastery_level),
+          key + ": beheersingsniveau past niet bij het werkwoord uit de CE-specificatierij");
       }
     }
   }
