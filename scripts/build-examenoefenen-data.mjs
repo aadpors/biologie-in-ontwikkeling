@@ -848,7 +848,7 @@ const bundle = {
     classifiedQuestionCount,
     noDirectMatchQuestionCount,
     unclassifiedQuestionCount,
-    programmeRubricQuestionCount: questions.filter(question => question.classification.source === "dual-programme-ai-reviewed").length,
+    programmeRubricQuestionCount: questions.filter(question => question.classification.source === "current-programme-ai-reviewed").length,
     questionTypeMismatchCount
   },
   audit: {
