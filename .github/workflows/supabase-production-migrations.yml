@@ -1,0 +1,140 @@
+name: Supabase production migrations
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Preview the migration plan, or explicitly apply the three reviewed migrations."
+        required: true
+        type: choice
+        options:
+          - preview
+          - apply
+        default: preview
+      confirm_project_ref:
+        description: "Type the exact production Supabase project ref: xhlkjruauimxrjyvqiac"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bioscope-supabase-production-migrations
+  cancel-in-progress: false
+
+jobs:
+  production-migrations:
+    name: Review and optionally apply production migrations
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/practice-set-progress-reporting'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+    env:
+      SUPABASE_PRODUCTION_DB_URL: ${{ secrets.SUPABASE_PRODUCTION_DB_URL }}
+      REQUESTED_MODE: ${{ inputs.mode }}
+      CONFIRM_PROJECT_REF: ${{ inputs.confirm_project_ref }}
+    steps:
+      - name: Check out the selected, reviewed repository ref
+        uses: actions/checkout@v4
+
+      - name: Verify target, branch and protected database credential
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/main" && "$GITHUB_REF" != "refs/heads/feature/practice-set-progress-reporting" ]]; then
+            echo "Production migrations may only run from main or the reviewed practice-set feature branch." >&2
+            exit 1
+          fi
+          if [[ "$CONFIRM_PROJECT_REF" != "xhlkjruauimxrjyvqiac" ]]; then
+            echo "The typed project confirmation does not match the production project." >&2
+            exit 1
+          fi
+          if [[ -z "$SUPABASE_PRODUCTION_DB_URL" ]]; then
+            echo "GitHub secret SUPABASE_PRODUCTION_DB_URL is missing. Add the production PostgreSQL connection URI to the production environment or repository secrets." >&2
+            exit 1
+          fi
+          echo "::add-mask::$SUPABASE_PRODUCTION_DB_URL"
+          echo "Target confirmation accepted for Supabase project xhlkjruauimxrjyvqiac."
+          echo "Requested mode: $REQUESTED_MODE"
+
+      - name: Set up the pinned Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.4.0
+
+      - name: Validate repository Supabase configuration
+        run: supabase config validate --output-format json
+
+      - name: Preview the exact pending migration set
+        id: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          PLAN_FILE="$RUNNER_TEMP/supabase-production-migration-plan.txt"
+          supabase db push --dry-run --remote="$SUPABASE_PRODUCTION_DB_URL" --skip-vault 2>&1 | tee "$PLAN_FILE"
+          node --input-type=module - "$PLAN_FILE" <<'NODE'
+          import fs from "node:fs";
+          const file = process.argv[2];
+          const output = fs.readFileSync(file, "utf8");
+          const expected = [
+            "20261221110000_bioscope_ai_assistance.sql",
+            "20261222190000_allow_published_practice_set_updates.sql",
+            "20261223120000_teacher_practice_set_progress_reporting.sql"
+          ].sort();
+          const planned = [...new Set(
+            [...output.matchAll(/\b(\d{14}_[A-Za-z0-9_-]+\.sql)\b/g)].map(match => match[1])
+          )].sort();
+          const same = (a, b) => a.length === b.length && a.every((value, index) => value === b[index]);
+          if (planned.length === 0) {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "plan=empty\n");
+            console.log("No pending repository migrations were found.");
+          } else if (same(planned, expected)) {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "plan=expected\n");
+            console.log("The dry-run contains exactly the three reviewed migrations, in CLI order.");
+          } else {
+            console.error("Unexpected production migration plan. No migration was applied.");
+            console.error("Expected:", expected.join(", "));
+            console.error("Found:", planned.join(", "));
+            process.exit(1);
+          }
+          NODE
+
+      - name: Apply the reviewed migrations
+        if: inputs.mode == 'apply' && steps.preview.outputs.plan == 'expected'
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase db push --yes --remote="$SUPABASE_PRODUCTION_DB_URL" --skip-vault
+
+      - name: Verify remote migration history after apply
+        if: inputs.mode == 'apply'
+        shell: bash
+        run: |
+          set -euo pipefail
+          HISTORY_FILE="$RUNNER_TEMP/supabase-production-migration-history.txt"
+          supabase migration list --remote="$SUPABASE_PRODUCTION_DB_URL" 2>&1 | tee "$HISTORY_FILE"
+          node --input-type=module - "$HISTORY_FILE" <<'NODE'
+          import fs from "node:fs";
+          const output = fs.readFileSync(process.argv[2], "utf8");
+          const expected = [
+            "20261221110000",
+            "20261222190000",
+            "20261223120000"
+          ];
+          const rows = output.split(/\r?\n/).map(line => line.split("│").map(cell => cell.trim()));
+          const remoteVersions = new Set(rows.filter(cells => cells.length >= 2).map(cells => cells[1]));
+          const missing = expected.filter(version => !remoteVersions.has(version));
+          if (missing.length) {
+            console.error("Remote migration history is incomplete:", missing.join(", "));
+            process.exit(1);
+          }
+          console.log("All three reviewed migration versions are recorded in the remote migration history.");
+          NODE
+
+      - name: Explain preview-only result
+        if: inputs.mode == 'preview'
+        run: |
+          echo "Preview completed. No production changes were made."
+          echo "Review the dry-run output. Only then start a separate workflow_dispatch run with mode=apply.";
