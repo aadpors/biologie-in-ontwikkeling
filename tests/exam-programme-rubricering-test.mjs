@@ -65,6 +65,36 @@ for (const item of rubric.questions) {
           String(verb).toLowerCase() === String(item.current.mastery_verb || "").toLowerCase()
         ), key + ": beheersingswerkwoord past niet bij het niveau");
       }
+      assert.ok(String(item.current.evidence || "").trim().length >= 3, key + ": bronbewijs voor primaire koppeling ontbreekt");
+      const additionalMatches = Array.isArray(item.current.additional_matches) ? item.current.additional_matches : [];
+      assert.ok(additionalMatches.length <= 4, key + ": te veel aanvullende koppelingen");
+      const seenAdditionalCodes = new Set([item.current.endterm_code]);
+      for (const match of additionalMatches) {
+        const term = frameworks.current.endterms.find(value => value.code === match.endterm_code);
+        assert.ok(term, key + ": aanvullende CE-eindterm bestaat niet");
+        assert.ok(!seenAdditionalCodes.has(match.endterm_code), key + ": dubbele CE-eindterm in aanvullende koppeling");
+        seenAdditionalCodes.add(match.endterm_code);
+        assert.deepEqual(match.official_codes || [], term.official_codes || [], key + ": aanvullende officiële crosswalk wijkt af");
+        assert.ok(term.concepts?.includes(match.concept_code), key + ": aanvullend concept hoort niet bij de eindterm");
+        assert.ok(String(match.rationale || "").trim().length >= 20, key + ": aanvullende motivering ontbreekt");
+        assert.ok(String(match.evidence || "").trim().length >= 3, key + ": aanvullend bronbewijs ontbreekt");
+        if (String(term.code).startsWith("A")) {
+          assert.equal(match.specification_ref, term.code, key + ": aanvullende domein-A-specificatie ontbreekt");
+          assert.equal(match.mastery_level, "vaardigheid", key + ": aanvullende domein-A-beheersingsniveau ontbreekt");
+          assert.equal(match.mastery_verb, "n.v.t.", key + ": aanvullend domein-A-werkwoord is ongeldig");
+        } else {
+          const conceptCodes = new Set((term.concepts || []).map(value => String(value).split(" ", 1)[0]));
+          const refs = String(match.specification_ref || "").split(";").map(value => value.trim()).filter(Boolean);
+          assert.ok(refs.length > 0, key + ": aanvullende specifieke syllabusrij ontbreekt");
+          for (const reference of refs) {
+            const parsed = reference.match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+            assert.ok(parsed && conceptCodes.has(parsed[1]), key + ": ongeldige aanvullende syllabusrij " + reference);
+          }
+          assert.ok((taxonomy.rubriceringGuidance2028.masteryLevels[item.level][match.mastery_level] || []).some(verb =>
+            String(verb).toLowerCase() === String(match.mastery_verb || "").toLowerCase()
+          ), key + ": aanvullend beheersingswerkwoord past niet bij het niveau");
+        }
+      }
     }
   }
   assert.equal(item.from2029?.active, false, key + ": toekomstprogramma is niet inactief gearchiveerd");
@@ -81,6 +111,24 @@ for (const item of rubric.questions) {
   assert.equal(Number(evidence.question_analysis?.question_number), Number(item.question_number), key + ": vraaganalyse verwijst naar verkeerd vraagnummer");
 }
 
+
+
+const reviewedHavo2021T1 = rubric.questions.filter(item =>
+  item.exam_key === "04315bb45dd3ca224cf1" && Number(item.question_number) >= 1 && Number(item.question_number) <= 7
+);
+assert.equal(reviewedHavo2021T1.length, 7, "De eerste havo-contextgroep moet zeven detailbeoordeelde vragen bevatten");
+assert.ok(reviewedHavo2021T1.every(item =>
+  item.current.revalidation_status === "reviewed_against_ce_2028_specifications"
+), "Alle zeven vragen van havo 2021 tijdvak 1 moeten de detailcontrole CE 2028 hebben afgerond");
+const reviewedQ6 = reviewedHavo2021T1.find(item => Number(item.question_number) === 6);
+assert.equal(reviewedQ6.current.endterm_code, "M8");
+assert.equal(reviewedQ6.current.additional_matches?.[0]?.endterm_code, "O3",
+  "Vraag 6 moet mutatie en verworven afweer als twee rechtstreeks getoetste eindtermen bewaren");
+const reviewedQ7 = reviewedHavo2021T1.find(item => Number(item.question_number) === 7);
+assert.ok(reviewedQ7.current.specification_ref.includes("P4.2, specificatie 1"),
+  "Vraag 7 moet ook de rechtstreekse specificatie over genetische variatie bewaren");
+assert.ok(reviewedQ7.current.specification_ref.includes("P4.3, specificatie 1"),
+  "Vraag 7 moet de rechtstreekse specificatie over selectie bewaren");
 
 for (const listedExam of rubric.exams) {
   const exam = examsByKey.get(listedExam.exam_key);
