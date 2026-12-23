@@ -6,6 +6,33 @@ const testStartedAt = Date.now();
 function progress(message) { console.log(`[browser-test +${Math.round((Date.now() - testStartedAt) / 1000)}s] ${message}`); }
 
 (async () => {
+  const { buildExamContentSequence } = await import("../scripts/exam-content-sequence-utils.mjs");
+  const sequenceDataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
+  const sequenceGroup = sequenceDataset.contextGroups.find(group => group.id === "04315bb45dd3ca224cf1-context-01");
+  assert.ok(sequenceGroup, "De tekenbeten-contextgroep moet als volgorderegressie beschikbaar zijn");
+  const sequenceQuestionsById = new Map(sequenceDataset.questions.map(question => [question.id, question]));
+  const completeSequenceQuestions = sequenceGroup.questionIds.map(id => sequenceQuestionsById.get(id));
+  assert.ok(completeSequenceQuestions.every(Boolean), "De regressiegroep moet alle oorspronkelijke vragen bevatten");
+  const fullSequence = buildExamContentSequence({
+    questions: completeSequenceQuestions,
+    visibleQuestionIds: sequenceGroup.questionIds,
+    fragments: sequenceGroup.fragments
+  });
+  assert.deepEqual(fullSequence.map(item => item.type === "context" ? "context:" + (item.fragmentIndex + 1) : "question:" + item.questionId),
+    [
+      "context:1", "question:havo-2021-t1-q01", "question:havo-2021-t1-q02",
+      "question:havo-2021-t1-q03", "context:2", "question:havo-2021-t1-q04",
+      "context:3", "question:havo-2021-t1-q05", "question:havo-2021-t1-q06",
+      "question:havo-2021-t1-q07"
+    ], "Een complete contextgroep moet de oorspronkelijke examenvolgorde behouden");
+  const filteredSequence = buildExamContentSequence({
+    questions: completeSequenceQuestions,
+    visibleQuestionIds: ["havo-2021-t1-q04"],
+    fragments: sequenceGroup.fragments
+  });
+  assert.deepEqual(filteredSequence.map(item => item.type === "context" ? "context:" + (item.fragmentIndex + 1) : "question:" + item.questionId),
+    ["context:1", "context:2", "question:havo-2021-t1-q04", "context:3"],
+    "Een contextfragment voor een niet-geselecteerde latere vraag mag niet vóór de geselecteerde vraag springen");
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const pageErrors = [];
