@@ -89,7 +89,7 @@ Daarmee kan BioScope proberen te verzenden vanaf bijvoorbeeld `noreply@bioscope.
 - De domeinvalidatie gebeurt via DNS. De EU.org-delegatie en het actieve BioScope-webadres zijn nog niet beschikbaar; de daadwerkelijke validatie stellen we daarom uit tot na de goedkeuring van EU.org.
 - Het Mailjet-logo verschijnt volgens de documentatie alleen in templates die zijn gemaakt met de Email Editor of Subscription Form Builder. BioScope gebruikt Supabase-e-mailtemplates via SMTP Relay; we gebruiken de Mailjet-editor niet.
 - Het gratis plan heeft wel een limiet van 200 berichten per dag. Bij pieken boven de limiet kunnen berichten in de wachtrij komen. Dit moet in de praktijk worden gemonitord.
-- **Privacy-instelling verplicht vóór de eerste testmail:** schakel in Mailjet bij Account settings → Account tracking settings zowel **Track openers** als **Track clicks** uit. Deze instellingen gelden ook voor transactionele berichten. Open tracking voegt anders een trackingpixel toe; click tracking herschrijft links. Controleer daarnaast bij de API-key dat beide instellingen niet opnieuw per key zijn ingeschakeld. Zo voorkomt BioScope onnodige tracking van ontvangers en het herschrijven van eenmalige Supabase-aanmeldlinks.
+- **Privacy-instelling gecontroleerd door de eigenaar (24 december 2026):** in Account settings → Account tracking settings zijn de trackingopties uitgeschakeld. Premium-opties blijven op hun standaardinstelling uit; hiervoor wordt niet geüpgraded. Dit is voldoende voor de huidige Free-configuratie; er hoeft geen betaalde API-key-trackingfunctie te worden geactiveerd of aangepast. Zo voorkomt BioScope onnodige tracking van ontvangers en het herschrijven van eenmalige Supabase-aanmeldlinks.
 
 **Andere kandidaten**
 - **Brevo Free:** maximaal 300 verzonden e-mails per dag; transactionele e-mail is inbegrepen. Alle e-mails op het gratis plan bevatten echter de zichtbare “Sent with Brevo”-vermelding. Brevo zegt daarnaast dat je het verzenddomein zelf of via je bedrijf moet bezitten en beheren; acceptatie van een gedelegeerd EU.org-subdomein is dus onzeker.
@@ -97,7 +97,7 @@ Daarmee kan BioScope proberen te verzenden vanaf bijvoorbeeld `noreply@bioscope.
 
 **Besluit en productiegrens**
 - Mailjet is uitsluitend de eerste kandidaat voor een verificatietest, nog geen definitieve providerkeuze.
-- Eerst moet EU.org de domeinnaam goedkeuren. Daarna testen we of Mailjet `bioscope.edu.eu.org` als door de gebruiker beheerde DNS-zone accepteert.
+- Eerst moet EU.org de domeinnaam goedkeuren. Daarna testen we of Mailjet `bioscope.edu.eu.org` als door de gebruiker beheerde DNS-zone accepteert. We kunnen het domein bij Mailjet alvast toevoegen om het verificatie-TXT-record op te vragen; pas na de EU.org-delegatie kan Mailjet de publieke DNS-verificatie afronden.
 - Vóór productiegebruik: DPA opvragen/beoordelen, afzender- en DNS-authenticatie testen, SPF/DKIM/DMARC controleren, Supabase-custom-SMTP instellen en magic-linkflows testen.
 - Er is nog geen Mailjet-account aangemaakt, geen provider gekozen, geen e-mail-DNS-record toegevoegd en geen SMTP-credential of Supabase-instelling gewijzigd.
 
