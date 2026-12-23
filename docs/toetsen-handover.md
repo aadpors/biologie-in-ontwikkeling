@@ -384,3 +384,27 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Na de geslaagde codevalidatie is uitsluitend deze handover bijgewerkt in documentatiecommit `08f4468c93e53059aa399921b0b78625767c8d6c`. Die commit verandert geen applicatiecode, migraties, tests of publicatiedata; de hierboven genoemde groene run valideert de volledige codeboom van zijn ouder `00978d7`.
 - PR #154 staat nog open. GitHub meldt de branch up-to-date met `main` (0 commits achter) en `mergeable: true`. Er is niet gemerged.
 - Geen productie-Supabase-schemawijzigingen, geen Worker-deployment, geen AI-activatie en geen GitHub Pages-deployment uitgevoerd.
+
+
+## Productiecontrole vóór vrijgave — 23 december 2026, 15:53 CET
+
+### Actuele productie-Supabase
+- Project `biologie-in-ontwikkeling` (`xhlkjruauimxrjyvqiac`) is actief en gezond; PostgreSQL 17.12.
+- De geregistreerde productiemigraties lopen tot en met `20261220200309_learner_question_count_from_progress`. De volgende drie benodigde migraties zijn nog niet toegepast:
+  1. `20261221110000_bioscope_ai_assistance.sql`
+  2. `20261222190000_allow_published_practice_set_updates.sql`
+  3. `20261223120000_teacher_practice_set_progress_reporting.sql`
+- De bestaande productietabellen bevatten momenteel één oefenset en 78 setitems. Alle 78 items hebben nog een `question_snapshot`; `question_snapshot` is in productie nog `NOT NULL`.
+- De private tabellen/functies voor setvoortgang, eerste pogingen, setgebonden AI-gebruik en de docentrapportage ontbreken nog. `bioscope_private`-schema-usage bestaat al voor `authenticated` en `service_role`.
+- De bestaande data is niet aangepast. De controle bestond uitsluitend uit migratielijst-, schema- en telqueries.
+
+### Vrijgaveblokkade
+- De PR-code is technisch gevalideerd, maar de nieuwe frontend verstuurt ID-only setitems en roept de nieuwe voortgangs-/rapportage-RPC's aan. Zonder bovenstaande migraties faalt het aanmaken/bijwerken van nieuwe sets (door de verplichte snapshotkolom) en ontbreekt de rapportage-API.
+- **PR #154 daarom nog niet mergen naar `main`.** `examenoefenen.html` staat in het padfilter van `publish-examenoefenen.yml`; een merge triggert dus ook de publicatievalidatie/-workflow. De frontend mag pas live nadat de productieschema-upgrade volledig en gecontroleerd is afgerond.
+- Migratievolgorde is strikt oplopend zoals hierboven. Gebruik de exacte, gecommitte SQL-bestanden en een deploymentpad dat de migratieversies uit de repository behoudt. Niet handmatig uitvoeren met `execute_sql` en niet de Supabase `apply_migration`-helper gebruiken als die een nieuwe versie aanmaakt; dat zou de repositorymigratiehistorie kunnen laten afwijken.
+- Na de migraties: controleer de migratiehistorie, `question_snapshot`-nullability, grants/RLS en Supabase Security Advisors; voer daarna een read-only smoke-test uit op de bestaande set en controleer dat 78 items en hun snapshots behouden zijn. Pas daarna PR #154 mergen en de main-publicatieworkflow volgen.
+
+### PR-review
+- PR #154 heeft geen openstaande inline reviewthreads of formele reviewsubmissions. De technische CI voor de applicatiecode slaagde op `00978d75619b5fbea0ce8f07956452dcaaa7a1c3`.
+- Sinds die validatie is alleen `docs/toetsen-handover.md` aangepast; code, migraties en tests zijn ongewijzigd. De branch staat 0 commits achter `main` en is technisch mergebaar, maar blijft vanwege de ontbrekende productiemigraties bewust ongemerged.
+- Geen productie-DML/DDL, geen Worker-deployment, geen AI-activatie en geen Pages/publicatie-uitrol uitgevoerd.
