@@ -9,7 +9,8 @@ declare v_owner uuid:=auth.uid();v_id uuid;v_item jsonb;v_pos integer:=0;v_count
 begin
  if v_owner is null or not public.is_bioscope_teacher() then raise exception 'Een bevoegd BioScope-docentenaccount is vereist'; end if;
  if coalesce(char_length(trim(p_title)),0) not between 1 and 180 then raise exception 'Geef de oefenset een naam'; end if;
- if jsonb_typeof(p_items) is distinct from 'array' or jsonb_array_length(p_items) not between 1 and 100 then raise exception 'Een oefenset bevat minimaal 1 en maximaal 100 vragen'; end if;
+ if jsonb_typeof(p_items) is distinct from 'array' then raise exception 'Een oefenset bevat minimaal 1 en maximaal 100 vragen'; end if;
+ if jsonb_array_length(p_items) not between 1 and 100 then raise exception 'Een oefenset bevat minimaal 1 en maximaal 100 vragen'; end if;
  insert into public.teacher_practice_sets(owner_id,title,instructions,settings)
  values(v_owner,trim(p_title),coalesce(p_instructions,''),coalesce(p_settings,'{}'::jsonb)) returning id into v_id;
  for v_item in select value from jsonb_array_elements(p_items) loop
@@ -168,8 +169,8 @@ begin
   v_answer:=jsonb_build_object('type','meerkeuze','choice',p_first_answer->>'choice');
  elsif p_first_answer->>'type'='gesloten' and jsonb_typeof(p_first_answer->'response')='array'
    and jsonb_array_length(p_first_answer->'response') between 1 and 20
-   and not exists(select 1 from jsonb_array_elements(p_first_answer->'response') x
-     where jsonb_typeof(x)<>'string' or char_length(x#>>'{}')>40) then
+   and not exists(select 1 from jsonb_array_elements(p_first_answer->'response') as item(value)
+     where jsonb_typeof(item.value)<>'string' or char_length(item.value#>>'{}')>40) then
   v_answer:=jsonb_build_object('type','gesloten','response',p_first_answer->'response');
  else
   v_answer:=jsonb_build_object('type','open','answered',true);
