@@ -432,7 +432,7 @@ function updateConceptOptions(preferred){
   select.innerHTML='<option value="">Geen conceptindeling beschikbaar</option>';
   select.disabled=true;return;
  }
- select.disabled=false;
+ select.disabled=Boolean(activePracticeSet);
  fillSelect(select,concepts,"Alle concepten",preferred??select.value);
 }
 function persistFilters(){
@@ -1193,7 +1193,7 @@ $("deleteLearnerAccount").addEventListener("click",async()=>{if(!window.confirm(
 $("copyLearnerCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("createdLearnerCode").textContent);learnerStatus("Leerlingcode gekopieerd. Bewaar hem op een veilige plek.");}catch{learnerStatus("Kopiëren is niet gelukt. Noteer de code handmatig.",true);}});
 
 
-function onFilterChange(){state.currentIndex=0;applyFilters();}
+function onFilterChange(){if(activePracticeSet)return;state.currentIndex=0;applyFilters();}
 async function loadPublicPracticeSet(){
  if(!practiceSetCode)return;
  if(!/^[A-F0-9]{20}$/.test(practiceSetCode)){
@@ -1408,6 +1408,7 @@ async function loadDataset(){
 }));
 $("search").addEventListener("input",()=>onFilterChange());
 $("resetFilters").addEventListener("click",()=>{
+ if(activePracticeSet)return;
  ["level","year","period","questionType","theme","concept","search"].forEach(id=>$(id).value="");
  $("concept").disabled=false;updateConceptOptions("");
  state.currentIndex=0;localStorage.removeItem("bioScopeExamFiltersV3");applyFilters();
