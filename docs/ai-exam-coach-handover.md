@@ -32,6 +32,19 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
 - De verdere BiNaS-examkoppeling volgt in kleine batches. Een tabelnummer wordt alleen toegevoegd na controle van zowel de examenvraag/context als de betreffende BiNaS-tabel; bij twijfel blijft de verwijzing leeg.
 - Deze eerste batch staat op branch `feat/binas-ai-hints-step1`. Na merge moet de publicatieworkflow de bundels opnieuw bouwen. De leerling-AI blijft uitgeschakeld; er is geen Worker-deployment of Cloudflare-aanroep uitgevoerd.
 
+### Tweede inhoudelijke batch — havo 2022 tijdvak 1 (23 december 2026)
+
+- Vier vragen uit de contextgroep `Obesitas en diabetes type 2` zijn nu inhoudelijk gekoppeld aan BiNaS 7:
+  - `havo-2022-t1-q22` — `85B` (glucose in bloedplasma, voorurine en urine) en `85C` (water- en stoftransport in het nefron).
+  - `havo-2022-t1-q23` — `89A` (werking van insuline).
+  - `havo-2022-t1-q24` — `89A` (werking van insuline) en `89B` (werkingsmechanisme van peptidehormonen in doelcellen).
+  - `havo-2022-t1-q25` — `71E` (transcriptie en translatie; translatie levert eiwitten).
+- Van iedere vraag zijn twee opeenvolgende hints voorbereid, met daarnaast een redactionele notitie die de correcte interpretatie van het officiële CV bewaakt.
+- Voor vraag 22 maakt de hint expliciet onderscheid tussen ultrafiltratie en waterterugresorptie. Voor vraag 24 wordt voorkomen dat de AI een tekort aan insuline noemt als hoofdverklaring, omdat in het experiment insuline is ingespoten.
+- Vraag 26 over epigenetische overdracht is bewust nog niet aan een BiNaS-tabel gekoppeld: de geraadpleegde tabellen over chromosoomstructuur, DNA en transcriptieregulatie ondersteunen deze specifieke epigenetische verklaring niet rechtstreeks.
+- Vraag 21 over organisatieniveaus is zonder BiNaS-verwijzing gelaten. Voor deze reeks zijn alleen concrete, bruikbare naslagwerktabellen opgenomen.
+- De BiNaS-PDF en scanbestanden zijn niet aan GitHub toegevoegd; alleen tabelverwijzingen, eigen hints en beoordelingsnotities staan in de overrides.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
