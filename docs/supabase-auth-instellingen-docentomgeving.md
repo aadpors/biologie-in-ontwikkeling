@@ -99,9 +99,16 @@ Daarmee kan BioScope proberen te verzenden vanaf bijvoorbeeld `noreply@bioscope.
 - Mailjet is uitsluitend de eerste kandidaat voor een verificatietest, nog geen definitieve providerkeuze.
 - Eerst moet EU.org de domeinnaam goedkeuren. Daarna testen we of Mailjet `bioscope.edu.eu.org` als door de gebruiker beheerde DNS-zone accepteert. We kunnen het domein bij Mailjet alvast toevoegen om het verificatie-TXT-record op te vragen; pas na de EU.org-delegatie kan Mailjet de publieke DNS-verificatie afronden.
 - Vóór productiegebruik: DPA opvragen/beoordelen, afzender- en DNS-authenticatie testen, SPF/DKIM/DMARC controleren, Supabase-custom-SMTP instellen en magic-linkflows testen.
-- Er is nog geen Mailjet-account aangemaakt, geen provider gekozen, geen e-mail-DNS-record toegevoegd en geen SMTP-credential of Supabase-instelling gewijzigd.
+- De gebruiker heeft het Mailjet-domein `bioscope.edu.eu.org` toegevoegd en het door Mailjet opgegeven ownership TXT-record opgeslagen bij deSEC:
+  - Host/subname: `mailjet._bb511333`
+  - Waarde: `bb511333db511ee5320a1871a3a86cec`
+  - Volledige naam: `mailjet._bb511333.bioscope.edu.eu.org`
+- De Mailjet-verificatie is nog niet uitgevoerd, omdat EU.org de zone nog niet publiek heeft gedelegeerd. Na domeingoedkeuring controleren we het ownership-token en halen we de afzonderlijke SPF- en DKIM-records uit Mailjet op.
+- Er is nog geen SMTP-credential of Supabase-instelling gewijzigd.
 
 Bronnen:
+- [Mailjet — volledige verzenddomein valideren](https://documentation.mailjet.com/hc/en-us/articles/360042561594-How-to-validate-an-entire-sending-domain)
+- [Mailjet — SPF en DKIM instellen](https://documentation.mailjet.com/hc/en-us/articles/360049641733-Authenticating-Domains-with-SPF-and-DKIM-A-Complete-Guide)
 - [Supabase — custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
 - [Mailjet — Free-planlimieten](https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits)
 - [Mailjet — domeinvalidering via DNS](https://documentation.mailjet.com/hc/en-us/articles/360042561594-How-to-validate-an-entire-sending-domain)
