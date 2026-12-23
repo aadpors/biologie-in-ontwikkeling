@@ -9772,8 +9772,8 @@
       "reason": "awaiting_content_review",
       "reviewStatus": "pending",
       "sourceFingerprint": "7f9e90a7eca4da97ff5bf6f9d39371d02b227a5888a46005143e0495409d45a6",
-      "bundlePath": "questions/vwo-2024-t1-q32-70c9b2db2c10b27b.json",
-      "bundleSha256": "70c9b2db2c10b27b6c94e064a54929cc404ebe64b2dee3d13b7e4e1165202fb1"
+      "bundlePath": "questions/vwo-2024-t1-q32-639dd5731bd0a37b.json",
+      "bundleSha256": "639dd5731bd0a37b62362a385308ec8ca29f27d27f0b37542cc4e0f6d7fbe29d"
     },
     "vwo-2024-t1-q33": {
       "complete": true,
