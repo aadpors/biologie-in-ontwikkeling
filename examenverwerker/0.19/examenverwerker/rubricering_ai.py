@@ -15,7 +15,7 @@ from typing import Any
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
 DEFAULT_MODEL = "qwen3:8b"
-AI_REVISION = "rubricering-ai-v3"
+AI_REVISION = "rubricering-ai-v4-current-ce-2028"
 # Houd elke prompt ruim binnen het lokale Qwen3-contextvenster van 16k tokens.
 BATCH_SIZE = 2
 
@@ -299,6 +299,7 @@ def _catalogue(framework):
             output.append({
                 "code": str(term.get("code") or ""), "label": str(term.get("label") or ""),
                 "title": str(term.get("title") or ""),
+                "official_codes": [str(x) for x in term.get("official_codes", [])],
                 "concepts": [str(x) for x in term.get("concepts", [])],
                 "suggestedTheme": str(term.get("suggestedTheme") or ""),
                 "systemConcept": str(term.get("systemConcept") or ""),
@@ -380,6 +381,7 @@ def _normalise_current(raw, framework, themes, number):
             confidence = 0.0
         clean.append({
             "code": code, "end": str(term.get("label") or ""), "concept": concept,
+            "official_codes": [str(x) for x in term.get("official_codes", [])],
             "theme": theme, "confidence": confidence,
             "rationale": reason[:1200], "evidence": evidence[:800],
         })
@@ -433,54 +435,97 @@ def _normalise_future(raw, framework, number):
         seen.add(identifier)
     return clean
 
-def _messages(batch, current, future, themes):
-    user = {
-        "task": "Rubriceer iedere vraag afzonderlijk aan beide programma's.",
-        "allowed_themes": themes,
-        "current_programme": {"id": current.get("id"), "source": current.get("source"),
-                              "endterms": _catalogue(current)},
-        "future_programme": ({"id": future.get("id"), "source": future.get("source"),
-                              "endterms": _catalogue(future)} if future else None),
-        "questions": batch,
-        "required_json": {
-            "questions": [{
-                "question_number": 1,
-                "current_matches": [{
-                    "code": "exact current code", "concept": "exact concept",
-                    "theme": "allowed theme", "confidence": 0.9,
-                    "rationale": "content-based explanation", "evidence": "evidence from question or CV"
-                }],
-                "current_no_match_reason": "explain only when current_matches is empty",
-                "future_matches": [{
-                    "id": "ET1", "confidence": 0.9,
-                    "rationale": "content-based explanation", "evidence": "evidence from question or CV"
-                }],
-                "future_no_match_reason": "explain only when future_matches is empty",
-                "overall_confidence": 0.9, "review_note": ""
-            }]
-        },
-        "rules": [
-            "Analyseer de feitelijke leer- en denkhandeling; gebruik geen losse trefwoordmatch.",
-            "Gebruik de vraag, context, antwoordmodel, beoordelingscriteria en opties als één geheel.",
-            "Selecteer alle rechtstreeks getoetste eindtermen (meestal 1-3, maximaal 5).",
-            "Laat slechts zijdelings genoemde begrippen weg.",
-            "Voer vóór het antwoord een kritische tweede controle van alle kandidaatkoppelingen uit.",
-            "Controleer dat iedere resterende match echt door de leerling moet worden toegepast en dat geen direct getoetste eindterm ontbreekt.",
-            "Onderbouw iedere match met een concrete aanwijzing uit het bronmateriaal.",
-            "Gebruik uitsluitend de opgegeven codes en ET1-ET45 IDs; verzin niets.",
-            "Als geen eindterm in een programma direct past, geef een inhoudelijke reden van minimaal 20 tekens.",
-            "Beoordeel iedere aangeleverde vraag en geef alleen het JSON-object terug."
-        ]
+def _messages(batch, current, future, themes, guidance=None):
+    guidance = guidance if isinstance(guidance, dict) else {}
+    current_catalogue = _catalogue(current)
+    required_question = {
+        "question_number": 1,
+        "current_matches": [{
+            "code": "exact current M/O/P or A code",
+            "concept": "exact listed sub-concept code and label",
+            "theme": "allowed BioScope theme",
+            "confidence": 0.9,
+            "rationale": "content-based explanation",
+            "evidence": "specific evidence from question, context or CV"
+        }],
+        "current_no_match_reason": "explain only when current_matches is empty",
+        "overall_confidence": 0.9,
+        "review_note": ""
     }
+    common_rules = [
+        "Analyseer de feitelijke leer- en denkhandeling; gebruik geen losse trefwoordmatch.",
+        "Gebruik de vraag, relevante context, antwoordmodel, beoordelingscriteria en antwoordopties als één geheel.",
+        "Selecteer alle rechtstreeks getoetste eindtermen (meestal 1-3, maximaal 5).",
+        "Laat slechts zijdelings genoemde begrippen en contextinformatie weg.",
+        "Voer vóór het antwoord een kritische tweede controle van alle kandidaatkoppelingen uit.",
+        "Controleer dat iedere resterende match echt door de leerling moet worden toegepast en dat geen rechtstreeks getoetste eindterm ontbreekt.",
+        "Onderbouw iedere match met concrete aanwijzingen uit het bronmateriaal.",
+        "Gebruik uitsluitend de opgegeven codes en deelconcepten; verzin geen eindtermen of conceptcodes.",
+        "Als geen eindterm direct past, geef een inhoudelijke reden van minimaal 20 tekens.",
+        "Beoordeel iedere aangeleverde vraag en geef alleen het JSON-object terug."
+    ]
+    if not future:
+        user = {
+            "task": "Rubriceer iedere vraag uitsluitend aan het huidige CvTE-examenprogramma biologie CE 2028.",
+            "scope": "Huidig examenprogramma; syllabus 2028 versie 2; centraal examen.",
+            "allowed_themes": themes,
+            "context_areas": guidance.get("contextAreas", []),
+            "mastery_levels_and_verbs": guidance.get("masteryLevels", {}),
+            "classification_guidance": guidance.get("classificationRules", []),
+            "current_programme": {
+                "id": current.get("id"), "source": current.get("source"),
+                "scope": current.get("scope", "CE"),
+                "endterms": current_catalogue
+            },
+            "questions": batch,
+            "required_json": {"questions": [required_question]},
+            "rules": [
+                *common_rules,
+                "Het programma vanaf 2029 is buiten scope: gebruik het niet en maak er geen koppeling mee.",
+                "Gebruik de M/O/P-nummering uit de syllabus als code; de meegeleverde official_codes zijn de ongewijzigde officiële B-F-code(s) en dienen als crosswalk.",
+                "Koppel het meest specifieke deelconcept dat inhoudelijk door de leerling moet worden gehanteerd.",
+                "De lijst met deelconcepten is een aanduiding van niveau en detail, geen verplichte of uitputtende woordenlijst; een nieuw contextbegrip kan passen als de specificatie dat inhoudelijk ondersteunt.",
+                "Ken een contextgebied alleen toe als de inhoudelijke context dit ondersteunt; een contextvermelding alleen is geen inhoudelijke eindtermkoppeling.",
+                "Koppel een domein-A-vaardigheid alleen als de vaardigheid daadwerkelijk wordt getoetst, niet automatisch omdat er een grafiek, tabel, afbeelding of databron staat.",
+                "Gebruik alleen de op dit niveau voor het CE aangewezen subdomeinen. Koppel geen uitsluitend aan het SE toegewezen subdomein als CE-eindterm.",
+                "Bepaal het beheersingsniveau met het handelingswerkwoord uit de specificatie. Verwissel dit niet met het examenwerkwoord in de vraag; de syllabus vermeldt expliciet dat die niet hetzelfde niveau hoeven aan te geven.",
+                "De moeilijkheidsgraad volgt niet automatisch uit het beheersingsniveau; ook contextcomplexiteit telt mee.",
+                "Bij twijfel, onvoldoende bronbewijs of een onderwerp buiten de CE-specificaties: forceer geen match en zet de vraag op controle."
+            ]
+        }
+    else:
+        user = {
+            "task": "Rubriceer iedere vraag afzonderlijk aan beide programma's.",
+            "allowed_themes": themes,
+            "current_programme": {"id": current.get("id"), "source": current.get("source"),
+                                  "endterms": current_catalogue},
+            "future_programme": {"id": future.get("id"), "source": future.get("source"),
+                                 "endterms": _catalogue(future)},
+            "questions": batch,
+            "required_json": {
+                "questions": [{
+                    **required_question,
+                    "future_matches": [{
+                        "id": "ET1", "confidence": 0.9,
+                        "rationale": "content-based explanation", "evidence": "evidence from question or CV"
+                    }],
+                    "future_no_match_reason": "explain only when future_matches is empty"
+                }]
+            },
+            "rules": [
+                *common_rules,
+                "Gebruik uitsluitend de opgegeven codes en ET1-ET45 IDs; verzin niets."
+            ]
+        }
     system = (
         "Je bent een expert in Nederlandse bovenbouwbiologie en curriculumconstructie. "
         "Voer zelfstandig inhoudelijke examenrubricering uit. Vergelijk wat de vraag werkelijk "
         "toetst met de volledige curriculumdoelen. Een contextvermelding alleen is geen match. "
-        "Gebruik de correctiecriteria om de beoogde kennis en denkvaardigheid te bepalen. "
-        "Maak eerst kandidaatkoppelingen en voer daarna een kritische zelfcontrole uit: "
-        "schrap iedere koppeling die slechts zijdelings genoemd wordt, controleer of elke "
-        "resterende koppeling echt door de leerling moet worden toegepast en controleer of "
-        "geen rechtstreeks getoetste eindterm ontbreekt. Wees precies, conservatief en volledig. "
+        "Gebruik het correctievoorschrift en de beoordelingscriteria om de beoogde kennis en "
+        "denkhandeling te bepalen. Maak eerst kandidaatkoppelingen en voer daarna een kritische "
+        "zelfcontrole uit: schrap iedere koppeling die slechts zijdelings genoemd wordt, controleer "
+        "of elke resterende koppeling echt door de leerling moet worden toegepast en of geen "
+        "rechtstreeks getoetste eindterm ontbreekt. Wees precies, conservatief en volledig. "
         "Geef geldige JSON terug, zonder markdown."
     )
     return [{"role": "system", "content": system},
@@ -516,7 +561,7 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
     output = {}
     for start in range(0, len(payloads), BATCH_SIZE):
         batch = payloads[start:start + BATCH_SIZE]
-        messages = _messages(batch, current, future, themes)
+        messages = _messages(batch, current, future, themes, config.get('guidance'))
         batch_output = {}
         last_validation_error = ""
         for attempt in range(2):
