@@ -228,6 +228,7 @@ BEGIN
   IF jsonb_array_length(v_report->'participants') <> 1 THEN RAISE EXCEPTION 'Teacher report participant missing'; END IF;
   IF v_report->'participants'->0->>'learner_code' <> 'ABCDEF1234' THEN RAISE EXCEPTION 'Report must show the pseudonymous learner code only'; END IF;
   IF (v_report->'participants'->0->>'ai_used_question_count')::integer <> 2 THEN RAISE EXCEPTION 'AI use count missing'; END IF;
+  IF jsonb_array_length(v_report->'participants'->0->'ai_uses') <> 2 THEN RAISE EXCEPTION 'Per-question AI-use details missing'; END IF;
   IF (v_report->'participants'->0->>'scored_count')::integer <> 2 THEN RAISE EXCEPTION 'First-attempt count missing'; END IF;
   IF (v_report->'participants'->0->>'answered_count')::integer <> 1 THEN RAISE EXCEPTION 'Answered progress count missing'; END IF;
   IF jsonb_array_length(v_report->'participants'->0->'first_attempts') <> 2 THEN RAISE EXCEPTION 'First-attempt details missing'; END IF;
