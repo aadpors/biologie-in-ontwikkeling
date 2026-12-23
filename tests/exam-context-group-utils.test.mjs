@@ -23,3 +23,40 @@ test("preserves compatibility with older context selections that have no group m
   assert.deepEqual(resolveContextGroupQuestionNumbers({}), []);
   assert.deepEqual(resolveContextGroupQuestionNumbers(null), []);
 });
+
+
+test("a visually verified publication override splits an incorrectly overlapping context fragment", () => {
+  const selection = {
+    id: "auto-context-before-p11-q19",
+    question_numbers: [19, 20, 21, 22, 23, 24, 25, 26]
+  };
+  const overrides = {
+    "auto-context-before-p11-q19": [19, 20, 21, 22, 23, 24, 25],
+    "auto-context-before-p14-q26": [26, 27, 28]
+  };
+  assert.deepEqual(
+    resolveContextGroupQuestionNumbers(selection, overrides),
+    [19, 20, 21, 22, 23, 24, 25]
+  );
+  assert.deepEqual(
+    resolveContextGroupQuestionNumbers({
+      id: "auto-context-before-p14-q26",
+      question_numbers: [26, 27, 28]
+    }, overrides),
+    [26, 27, 28]
+  );
+});
+
+test("explicit publication correction takes precedence over a stale source group-membership field", () => {
+  const selection = {
+    id: "auto-context-before-p11-q19",
+    question_numbers: [19, 20, 21, 22, 23, 24, 25, 26],
+    context_group_question_numbers: [19, 20, 21, 22, 23, 24, 25, 26]
+  };
+  assert.deepEqual(
+    resolveContextGroupQuestionNumbers(selection, {
+      "auto-context-before-p11-q19": [19, 20, 21, 22, 23, 24, 25]
+    }),
+    [19, 20, 21, 22, 23, 24, 25]
+  );
+});
