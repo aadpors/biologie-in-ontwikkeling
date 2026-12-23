@@ -45,7 +45,7 @@ export function createClient() {
         id: "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3",
         title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { shuffle: false },
         items: [
-          { question_id: "havo-2023-t1-q23", position: 1 }
+          { question_id: localStorage.getItem("mockMissingQuestion") ? "missing-question-id" : "havo-2023-t1-q23", position: 1 }
         ]
       }, error: null };
       if (name === "start_teacher_practice_set") { window.__practiceSetStarted = args; return { data: { started: true }, error: null }; }
@@ -465,6 +465,23 @@ async function installMock(page) {
     const reportMetrics = await reportPage.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
     assert.ok(reportMetrics.document <= reportMetrics.viewport, "De rapportage mag geen horizontale overflow veroorzaken");
     await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
+
+    // If canonical exam data no longer contains a stored question ID, refuse to
+    // start a partial set or create a misleading participation record.
+    const missingContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await missingContext.addInitScript(() => {
+      localStorage.setItem("mockRole", "learner");
+      localStorage.setItem("mockMissingQuestion", "1");
+    });
+    const missingStudent = await missingContext.newPage();
+    missingStudent.on("pageerror", e => errors.push("missing-question: " + e.message));
+    await installMock(missingStudent);
+    await missingStudent.goto("http://127.0.0.1:8000/gedeelde-oefenset.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
+    await missingStudent.locator("#practiceSetGate").waitFor({ state: "visible" });
+    assert.match(await missingStudent.locator("#practiceSetGateMessage").innerText(), /niet meer in de actuele examendatabase/);
+    assert.equal(await missingStudent.evaluate(() => window.__practiceSetStarted), undefined,
+      "An incomplete set must not create learner participation.");
+    await missingContext.close();
 
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
     console.log(JSON.stringify({ result: "PASS", checks: ["student feedback", "anonymous access", "manual code entry", "learner navigation", "teacher filters", "draft save", "publish and share"], desktop, mobile, pageErrors: errors }, null, 2));
