@@ -55,4 +55,4 @@ jobs:
             exit 0
           fi
           git commit -m "Add source-grounded CE 2028 syllabus specifications"
-          git push origin "HEAD:refs/heads/\${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
