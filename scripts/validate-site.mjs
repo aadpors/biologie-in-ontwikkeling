@@ -645,6 +645,7 @@ assert.ok(html.includes('persistSession:true') && html.includes('autoRefreshToke
 assert.ok(practiceSetReportPage.includes('./docentomgeving.html?next=') && !practiceSetReportPage.includes('signInWithOtp'), 'Rapportage moet via de centrale docentaanmelding worden geopend'); 
 const publicationFeedbackMigration = fs.readFileSync('supabase/migrations/20261223213000_publication_feedback_teacher_votes.sql', 'utf8');
 assert.ok(publicationFeedbackMigration.includes('Teachers can insert their own publication feedback') && publicationFeedbackMigration.includes('app_metadata'), 'Publicatiestemmen moeten RLS-beveiligd zijn voor eigen docentaccounts');
+assert.ok(publicationFeedbackMigration.includes('primary key (user_id, publication_id, audience)'), 'Elke docent moet per publicatie en doelgroep een afzonderlijke stem kunnen bewaren');
 assert.ok(publicationFeedbackMigration.includes('grant execute on function public.publication_feedback_totals() to anon, authenticated'), 'De openbare bibliotheek moet alleen geaggregeerde stemtotalen kunnen ophalen');
 assert.ok(!/delete\\s+from\\s+public\\.publication_feedback/i.test(publicationFeedbackMigration), 'Historische anonieme publicatiestemmen mogen niet worden verwijderd');
 
