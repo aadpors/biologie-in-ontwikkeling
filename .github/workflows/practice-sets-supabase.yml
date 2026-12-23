@@ -7,6 +7,8 @@ on:
       - 'supabase/config.jsonc'
       - 'supabase/migrations/20261215183155_teacher_practice_sets.sql'
       - 'supabase/migrations/20261222190000_allow_published_practice_set_updates.sql'
+      - 'supabase/migrations/20261223120000_teacher_practice_set_progress_reporting.sql'
+      - 'supabase/migrations/20261221110000_bioscope_ai_assistance.sql'
       - 'tests/practice-sets-supabase-smoke.mjs'
       - '.github/workflows/practice-sets-supabase.yml'
   workflow_dispatch:
