@@ -1,6 +1,6 @@
 # Supabase Auth — instellingen voor de centrale docentomgeving
 
-**Laatst bijgewerkt:** 24 december 2026 (EU.org-aanvraag ingediend; DNS-zone voorbereid)  
+**Laatst bijgewerkt:** 24 december 2026 (EU.org-aanvraag ingediend; DNS-zone en Mailjet-route voorbereid)  
 **Supabase-project:** `biologie-in-ontwikkeling` (`xhlkjruauimxrjyvqiac`)  
 **GitHub Pages-site:** `https://aadpors.github.io/biologie-in-ontwikkeling/`  
 **Status:** voorbereide handleiding; er zijn geen Auth-dashboardinstellingen gewijzigd.
@@ -80,21 +80,39 @@ Daarmee kan BioScope proberen te verzenden vanaf bijvoorbeeld `noreply@bioscope.
 
 #### Actuele vergelijking van gratis SMTP-opties (24 december 2026)
 
-- **Brevo Free:** maximaal 300 verzonden e-mails per dag; transactionele e-mail is inbegrepen en het gratis plan kent geen tijdslimiet. De e-mails bevatten wel de Brevo-branding (“Sent with Brevo”). Voor domeinauthenticatie vraagt Brevo om een TXT-verificatie, DKIM (één TXT- of twee CNAME-records) en DMARC. Brevo verlangt dat de gebruiker het domein bezit en beheert; acceptatie van een gratis gedelegeerd EU.org-subdomein is nog niet bevestigd.
-- **SMTP2GO Free:** 1.000 e-mails per maand en maximaal 200 per dag. Zolang geen verzenddomein geverifieerd is, geldt 25 e-mails per uur; domeinverificatie heft die uurbeperking op. Aanmelden vereist een werkadres of een adres op een eigen domein; gratis mailboxdomeinen zoals Gmail, Outlook en Yahoo worden niet geaccepteerd. Bij domeinverificatie levert SMTP2GO de SPF/DKIM-DNS-instructies.
-- Beide diensten bieden SMTP en zijn daardoor bruikbaar met Supabase Auth. Er is nog geen provider gekozen of account aangemaakt. We kiezen pas nadat het EU.org-domein is toegekend en de provider het gedelegeerde subdomein accepteert.
+**Mailjet Free is op dit moment de eerste kandidaat om te testen.**
+- Maximaal 6.000 e-mails per maand en 200 per dag.
+- SMTP Relay en API zijn inbegrepen; het gratis account vereist volgens Mailjet geen creditcard.
+- Een volledige verzenddomeinnaam kan worden gevalideerd via een DNS-TXT-record. Na domeinvalidatie worden nieuwe afzenderadressen onder dat domein automatisch geverifieerd. Vervolgens moeten SPF en DKIM worden ingesteld.
+- Mailjet ondersteunt verzending voor transactionele berichten zoals accountmeldingen en wachtwoord-/aanmeldlinks.
+- Mailjet meldt dat klantgegevens worden opgeslagen in datacenters in Frankfurt (Duitsland) en Saint-Ghislain (België). Een Data Processing Agreement (DPA) is beschikbaar; die moet vóór productiegebruik worden opgevraagd en beoordeeld.
+- De domeinvalidatie gebeurt via DNS. De EU.org-delegatie en het actieve BioScope-webadres zijn nog niet beschikbaar; de daadwerkelijke validatie stellen we daarom uit tot na de goedkeuring van EU.org.
+- Het Mailjet-logo verschijnt volgens de documentatie alleen in templates die zijn gemaakt met de Email Editor of Subscription Form Builder. BioScope gebruikt Supabase-e-mailtemplates via SMTP Relay; we gebruiken de Mailjet-editor niet.
+- Het gratis plan heeft wel een limiet van 200 berichten per dag. Bij pieken boven de limiet kunnen berichten in de wachtrij komen. Dit moet in de praktijk worden gemonitord.
+
+**Andere kandidaten**
+- **Brevo Free:** maximaal 300 verzonden e-mails per dag; transactionele e-mail is inbegrepen. Alle e-mails op het gratis plan bevatten echter de zichtbare “Sent with Brevo”-vermelding. Brevo zegt daarnaast dat je het verzenddomein zelf of via je bedrijf moet bezitten en beheren; acceptatie van een gedelegeerd EU.org-subdomein is dus onzeker.
+- **SMTP2GO Free:** 1.000 e-mails per maand en maximaal 200 per dag. Zonder geverifieerd verzenddomein geldt 25 e-mails per uur; domeinverificatie heft die uurbeperking op. Aanmelden vereist een werkadres of een adres op een eigen domein. Domeinvalidatie gebruikt CNAME-records.
+
+**Besluit en productiegrens**
+- Mailjet is uitsluitend de eerste kandidaat voor een verificatietest, nog geen definitieve providerkeuze.
+- Eerst moet EU.org de domeinnaam goedkeuren. Daarna testen we of Mailjet `bioscope.edu.eu.org` als door de gebruiker beheerde DNS-zone accepteert.
+- Vóór productiegebruik: DPA opvragen/beoordelen, afzender- en DNS-authenticatie testen, SPF/DKIM/DMARC controleren, Supabase-custom-SMTP instellen en magic-linkflows testen.
+- Er is nog geen Mailjet-account aangemaakt, geen provider gekozen, geen e-mail-DNS-record toegevoegd en geen SMTP-credential of Supabase-instelling gewijzigd.
 
 Bronnen:
 - [Supabase — custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+- [Mailjet — Free-planlimieten](https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits)
+- [Mailjet — domeinvalidering via DNS](https://documentation.mailjet.com/hc/en-us/articles/360042561594-How-to-validate-an-entire-sending-domain)
+- [Mailjet — SMTP Relay-configuratie](https://dev.mailjet.com/docs/smtp-relay/configuration)
+- [Mailjet — privacy en DPA](https://documentation.mailjet.com/hc/en-us/articles/360042749974-How-does-Mailjet-protect-my-personal-data)
+- [Mailjet — datacenters en privacy](https://www.mailjet.com/legal/security-privacy/)
+- [Mailjet — plaats van Mailjet-logo](https://documentation.mailjet.com/hc/en-us/articles/360043179813-Can-I-remove-the-Mailjet-logo-from-my-campaign-footer)
 - [Brevo — Free-planlimieten](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
 - [Brevo — domeinauthenticatie](https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC)
 - [SMTP2GO — Free-planlimieten](https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan)
 - [SMTP2GO — registratievoorwaarden](https://support.smtp2go.com/hc/en-gb/articles/12747932085145-Quick-Start-Guide)
 
-
-Supabase-documentatie:
-- [Custom SMTP voor Supabase Auth](https://supabase.com/docs/guides/auth/auth-smtp)
-- [Brevo — domeinauthenticatie](https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC)
 
 ### Wat hiermee niet automatisch verandert
 - De publieke website kan een BioScope-URL krijgen en de e-mail kan een BioScope-afzender gebruiken.
