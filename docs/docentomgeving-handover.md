@@ -289,6 +289,13 @@ De volgende records zijn in de zone `bioscope.edu.eu.org` opgeslagen:
 - Bronnen: [Supabase custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp), [Mailjet Free-planlimieten](https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits), [Mailjet DNS-verificatie](https://documentation.mailjet.com/hc/en-us/articles/360042561594-How-to-validate-an-entire-sending-domain), [Mailjet SMTP Relay](https://dev.mailjet.com/docs/smtp-relay/configuration), [Mailjet privacy/DPA](https://documentation.mailjet.com/hc/en-us/articles/360042749974-How-does-Mailjet-protect-my-personal-data), [Brevo Free-limieten](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan), [SMTP2GO Free-plan](https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan).
 
 
+### Mailjet-account — status 24 december 2026
+- De gebruiker heeft een Mailjet-account aangemaakt.
+- Account tracking settings zijn door de gebruiker uitgeschakeld. Premium-opties die betaald zijn, blijven standaard uit; geen upgrade en geen betaalde API-key-functies geactiveerd.
+- Er is nog geen afzenderadres of verzenddomein bij Mailjet toegevoegd, geen API-key/secret aangemaakt of uitgelezen en geen mail verzonden.
+- Volgende voorbereidende handeling: in Mailjet onder Account settings → Senders & Domains → Add a domain `bioscope.edu.eu.org` invoeren om het validatie-TXT-record te laten genereren. DNS-validatie niet uitvoeren voordat EU.org de delegatie heeft goedgekeurd.
+- Mailjet-documentatie: [Quick Start](https://documentation.mailjet.com/hc/en-us/articles/37251169295003--Quick-Start-with-Mailjet), [domeinverificatie](https://documentation.mailjet.com/hc/en-us/articles/360042561594-How-to-validate-an-entire-sending-domain).
+
 ### Vervolg zodra EU.org goedkeurt
 1. Lees de goedkeuringsmail en controleer de status van aanvraag `20261224000209-arf-11498`.
 2. Publiceer het juiste DS-record bij EU.org indien de interface dit ondersteunt; controleer daarna NS-, DS-, DNSKEY- en A/AAAA/TXT/CNAME-resolutie van buiten de deSEC-zone.
