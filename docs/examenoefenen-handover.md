@@ -711,7 +711,6 @@ De zeven centrale records zijn opgeslagen met rationale, bewijs, specificatieref
 
 ## Aanvulling 24 december 2026 — voortgang detailrubricering CE 2028
 
-Havo 2021 tijdvak 2 vragen 1–10 zijn inhoudelijk herbeoordeeld aan de hand van de havo-syllabus CE 2028 versie 2, originele contexten, opgaven en correctievoorschrift. De nieuwe records bevatten exacte specificatieverwijzingen en beheersingsmetadata. De contexten zijn “Bionisch oog” (Q1–6) en “Zilte landbouw” (Q7–10). Zie docs/ai-exam-coach-handover.md voor de volledige uitwerking.
+Havo 2021 tijdvak 2 vragen 1–20 zijn inhoudelijk herbeoordeeld aan de hand van de havo-syllabus CE 2028 versie 2, originele contexten, opgaven en correctievoorschrift. De vier contextgroepen in deze batch zijn Bionisch oog (Q1–6), Zilte landbouw (Q7–13), De Mont Blanc: adembenemend (Q14–18) en Modificatie van malariamuggen (Q19–20). De centrale records bevatten de concrete specificatierij, rationale, bewijs en beheersingsmetadata. Zie docs/ai-exam-coach-handover.md voor de volledige uitwerking.
 
-Centrale voortgang: 53/1.189 vragen volledig op detailniveau beoordeeld; 1.136 vragen staan nog open. Havo 2021 tijdvak 2 Q11–42 moet nog worden behandeld. De dataset wordt na deze wijzigingen opnieuw door de publicatieworkflow gevalideerd; deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
-
+Centrale voortgang: 63/1.189 vragen volledig op detailniveau beoordeeld; 1.126 vragen staan nog open. Havo 2021 tijdvak 2 Q21–42 moet nog worden behandeld. De dataset wordt na deze wijzigingen opnieuw door de publicatieworkflow gevalideerd; deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
