@@ -15,6 +15,48 @@ const manifestPaths = new Set(manifest.files.map(file => file.path));
 const examsByKey = new Map(learning.exams.map(exam => [exam.exam_key, exam]));
 const seen = new Set();
 
+function assertCurrentMatches(current, level, taxonomy, key) {
+  assert.ok(Array.isArray(current.matches) && current.matches.length > 0,
+    key + ": alle actuele CE-eindtermmatches moeten worden bewaard");
+  assert.equal(current.matches[0].endterm_code, current.endterm_code,
+    key + ": primaire rubricering komt niet overeen met de eerste CE-match");
+  const framework = taxonomy.programmeFrameworks[level].current;
+  const index = taxonomy.rubriceringGuidance2028.specificationTextByLevel[level].specification_index;
+  for (const match of current.matches) {
+    const term = framework.endterms.find(item => item.code === match.endterm_code);
+    assert.ok(term, key + ": onbekende CE-eindterm in aanvullende match");
+    assert.ok(term.concepts?.includes(match.concept_code), key + ": onbekend deelconcept in aanvullende match");
+    assert.deepEqual(match.official_codes || [], term.official_codes || [], key + ": B-F-crosswalk wijkt af");
+    if (match.endterm_code.startsWith("A")) {
+      assert.ok(index[match.endterm_code]?.kind === "domain_a", key + ": A-specificatie ontbreekt");
+      assert.equal(match.specification_ref, match.endterm_code, key + ": A-specificatieverwijzing wijkt af");
+      assert.equal(match.mastery_level, "vaardigheid", key + ": A-beheersingsniveau wijkt af");
+      assert.equal(match.mastery_verb, "n.v.t.", key + ": A-werkwoord is ongeldig");
+      if (level === "vwo" && ["A15", "A16"].includes(match.endterm_code)) {
+        assert.equal(match.requires_human_review, true, key + ": vwo A15/A16 vereist menselijke controle");
+      }
+    } else {
+      const conceptCode = String(match.concept_code || "").split(" ", 1)[0];
+      const entry = index[conceptCode];
+      assert.ok(entry?.kind === "biology", key + ": deelconcept ontbreekt in index");
+      const reference = String(match.specification_ref || "").match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
+      assert.ok(reference && reference[1] === conceptCode, key + ": exacte specificatierij ontbreekt");
+      const row = entry.rows.find(candidate => Number(candidate.number) === Number(reference[2]));
+      assert.ok(row, key + ": specificatierij bestaat niet");
+      assert.equal(match.mastery_level, row.mastery_level, key + ": beheersingsniveau wijkt af");
+      assert.deepEqual(match.mastery_verbs || [], row.mastery_verbs || [], key + ": beheersingswerkwoorden wijken af");
+      assert.equal(match.mastery_verb,
+        row.mastery_verbs?.length ? row.mastery_verbs.join(" / ") : (row.unmapped_action || "niet_in_tabel"),
+        key + ": handelingswerkwoord wijkt af");
+      if (row.requires_human_review || Number(match.confidence) < 0.75) {
+        assert.equal(match.requires_human_review, true, key + ": bronregel/lage betrouwbaarheid vereist menselijke controle");
+        assert.ok(String(match.human_review_reason || "").trim().length >= 20,
+          key + ": menselijke controle mist een reden");
+      }
+    }
+  }
+}
+
 for (const item of rubric.questions) {
   const key = item.exam_key + "-" + item.question_number;
   assert.ok(!seen.has(key), "Dubbele rubricering: " + key);
@@ -52,6 +94,7 @@ for (const item of rubric.questions) {
     assert.ok(String(item.current.human_review_reason || item.current.reason || "").trim().length >= 20,
       key + ": menselijke controle mist een inhoudelijke reden");
     if (item.current.status === "mapped") {
+      assertCurrentMatches(item.current, item.level, taxonomy, key);
       const conceptCode = String(item.current.concept_code || "").split(" ", 1)[0];
       if (String(item.current.endterm_code || "").startsWith("A")) {
         assert.equal(item.current.specification_ref, item.current.endterm_code,
@@ -84,6 +127,7 @@ for (const item of rubric.questions) {
     // De 1.189 bestaande rubriceringen zijn overgezet; hun nieuwe detailcontrole loopt nog.
   } else {
     assert.equal(item.current.status, "mapped", key + ": onbekende status na detailcontrole");
+    assertCurrentMatches(item.current, item.level, taxonomy, key);
     const currentTerm = frameworks.current.endterms.find(term => term.code === item.current.endterm_code);
     assert.ok(currentTerm, key + ": onbekende CvTE-eindterm");
     assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
