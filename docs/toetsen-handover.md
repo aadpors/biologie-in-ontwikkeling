@@ -604,3 +604,12 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - De enige gepubliceerde productieset bevat 78 vraag-ID's. Alle 78 komen voor in de huidige gepubliceerde examendataset (1.189 vragen, versie 2026-12-22-af572c7); er ontbreekt geen ID. De set kan dus niet door verouderde vraag-ID's worden geblokkeerd.
 - De rapportage toont per leerling de voortgangsteller (ingevuld / totaal), aantal eerste beoordeelde pogingen, punten en zelfstandig meetellende punten, AI-vraag-/responstellingen en laatste activiteit. Onder de leerlingdetails worden eerste pogingen met antwoord, score en AI-status per vraag getoond; AI-gebruik wordt ook per vraag getoond.
 - Tussentijdse voortgang die nog niet tot een eerste beoordeelde poging heeft geleid, wordt momenteel alleen in de ingevuld-teller meegenomen; de actuele tussenantwoorden/statussen per vraag worden niet in detail aan de docent gerapporteerd. Alleen uitbreiden als de gewenste rapportage ook deze ongescoorde tussenstand per vraag moet tonen.
+
+
+## Leerlingvolgorde contextfragmenten bij gefilterde opgaven — 23 december 2026
+
+- Oorzaak gevonden in `examenoefenen.html`: bij filters of een gedeelde oefenset werden contextfragmenten die uitsluitend bij niet-zichtbare vragen horen als losse fragmenten vóór de hele vraagreeks geplaatst. Een later fragment (bijvoorbeeld bij vraag 5) kon daardoor vóór een eerder zichtbare vraag (bijvoorbeeld vraag 4) verschijnen.
+- De leerlingweergave bouwt de inhoudsvolgorde nu op vanuit de volledige oorspronkelijke contextgroep. Niet-geselecteerde vragen worden weggelaten, maar de contextfragmenten blijven op hun oorspronkelijke plaats tussen de vragen staan. Fragmenten zonder vraagnummertoewijzing blijven vooraan staan.
+- Bij een oefenset met ingeschakelde willekeurige volgorde blijft de bestaande shuffle-afhandeling behouden.
+- Nieuwe regressietest gebruikt de echte contextgroep havo 2021-I, vragen 1–7, en controleert zowel de volledige volgorde als de gefilterde weergave met alleen vraag 4. Verwachte volgorde voor die selectie: contextfragment 1, contextfragment 2, vraag 4, contextfragment 3.
+- De wijziging staat op branch `fix/leerling-volgorde-contextfragmenten`; PR-validatie en publicatie moeten nog plaatsvinden. Tot die tijd is de aanpassing niet live.
