@@ -296,18 +296,27 @@
       ]
     },
     "havo-2022-t1-q31": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84L2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L2 (humorale en cellulaire immuniteit) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Bepaal eerst wat met het vaccin wordt toegediend: herkenbare virusfragmenten of verzwakte virussen, of juist kant-en-klare antistoffen. Dat onderscheid is belangrijker dan de vraag of het virus volledig actief is."
+          "text": "Gebruik BiNaS 7, tabel 84L2, om te volgen wat er gebeurt nadat een B-cel een antigeen herkent: de B-cel wordt geactiveerd, kloneert en differentieert onder meer tot plasmacellen en B-geheugencellen. Dit helpt je zien dat het lichaam zelf een afweerreactie opbouwt."
         },
         {
           "stage": 2,
-          "text": "Vraag je af wie de afweerreactie uitvoert. Als het lichaam van Kiki zelf de antigenen herkent en zelf antistoffen en geheugencellen vormt, is de immunisatie actief. Passief is de overdracht van al gevormde antistoffen van buitenaf."
+          "text": "Vergelijk dat mechanisme met wat er in de twee vaccins zit. Virusfragmenten en verzwakte virussen leveren antigenen aan; het lichaam van Kiki maakt vervolgens zelf de afweerreactie en geheugencellen. Bij passieve immunisatie zouden kant-en-klare antistoffen worden overgedragen. Beide vaccinaties zijn daarom actief."
         }
       ],
       "editorialNotes": [
-        "Het officiële correctievoorschrift geeft antwoord A: zowel de poliovaccinatie met virusfragmenten als de mazelenvaccinatie met verzwakte virussen leidt tot actieve immunisatie. Het onderscheid actief/passief gaat over wie de afweerreactie en antistofproductie uitvoert, niet over de vraag of het toegediende virus verzwakt of geïnactiveerd is. Er is in BiNaS 7 geen tabel gevonden die deze specifieke actief/passief-vaccinatievergelijking rechtstreeks weergeeft; verzin daarom geen tabelnummer."
+        "Het officiële correctievoorschrift geeft antwoord A: zowel de poliovaccinatie met virusfragmenten als de mazelenvaccinatie met verzwakte virussen leidt tot actieve immunisatie. Het onderscheid actief/passief gaat over wie de afweerreactie uitvoert. BiNaS 84L2 ondersteunt het mechanisme van de eigen B-celreactie (plasmacellen en B-geheugencellen), maar vergelijkt actieve en passieve immunisatie niet expliciet; die definitie moet uit de biologische kennis en de examenvraag komen."
       ]
     },
     "havo-2022-t1-q32": {
@@ -856,6 +865,21 @@
       ],
       "editorialNotes": [
         "Het officiële correctievoorschrift verlangt dat de zouttolerantiegenen van N. oleoabundans in het genoom/DNA van S. obliquus worden gebracht, bijvoorbeeld met genetische modificatie. Tabel 71M1 toont het algemene principe van gewenst DNA inbrengen; de specifieke genen en de twee algensoorten komen uit de examenvraag en context."
+      ]
+    },
+    "havo-2022-t1-q33": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees de context precies: bij de niesreflex staat dat de binnenste tussenribspieren krachtig samentrekken. De vraag vraagt vervolgens afzonderlijk of ook de buikspieren en/of de middenrifspieren samentrekken. Denk eerst na over het verschil tussen inademen en krachtig uitademen."
+        },
+        {
+          "stage": 2,
+          "text": "Bij krachtige uitademing trekken de buikspieren samen. Daardoor neemt de druk in de buikholte toe en wordt het middenrif omhooggeduwd; het middenrif zelf ontspant en trekt dus niet samen. Kies de optie waarin alleen de buikspieren samentrekken."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord B: alleen de buikspieren. De in de context genoemde binnenste tussenribspieren zijn al expliciet beschreven; de vraag toetst aanvullend of de buikspieren en/of middenrifspieren samentrekken. BiNaS 83B toont de stand van het middenrif bij gewone in- en uitademing, maar beschrijft niet de buikspieractiviteit tijdens een nies. Daarom is voor deze vraag bewust geen BiNaS-tabelverwijzing opgenomen."
       ]
     }
   }

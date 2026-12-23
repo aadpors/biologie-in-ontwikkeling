@@ -87,12 +87,18 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
     assert.ok(override.editorialNotes?.length, questionId + ": een CV-gerelateerd aandachtspunt ontbreekt.");
   }
   const activeImmunization = active.questions["havo-2022-t1-q31"];
-  assert.ok(activeImmunization?.preparedHints?.length === 2);
-  assert.equal(activeImmunization.referenceResources, undefined,
-    "Vraag 31 mag geen BiNaS-tabel krijgen als er geen directe tabelbron is.");
-  assert.ok(activeImmunization.editorialNotes?.some(note => note.includes("verzin daarom geen tabelnummer")));
-  assert.ok(!active.questions["havo-2022-t1-q33"],
-    "Vraag 33 blijft ongemapt omdat de normale respiratiegrafiek de niesreflex/buikspieren niet rechtstreeks onderbouwt.");
+  assert.deepEqual(activeImmunization?.referenceResources?.map(resource => resource.table), ["84L2"],
+    "Vraag 31 mag 84L2 gebruiken als ondersteuning voor de eigen B-celreactie.");
+  assert.deepEqual(activeImmunization?.preparedHints?.map(hint => hint.stage), [1, 2]);
+  assert.ok(activeImmunization.editorialNotes?.some(note =>
+    note.includes("vergelijkt actieve en passieve immunisatie niet expliciet")),
+    "De beperking van 84L2 bij het onderscheid actief/passief moet expliciet zijn.");
+  const sneeze = active.questions["havo-2022-t1-q33"];
+  assert.deepEqual(sneeze?.preparedHints?.map(hint => hint.stage), [1, 2],
+    "Vraag 33 krijgt twee examengerichte hints.");
+  assert.equal(sneeze.referenceResources, undefined,
+    "Vraag 33 mag geen BiNaS-tabel krijgen die de buikspieractiviteit bij niezen niet rechtstreeks toont.");
+  assert.ok(sneeze.editorialNotes?.some(note => note.includes("geen BiNaS-tabelverwijzing")));
   for (const id of ["havo-2022-t1-q40", "havo-2022-t1-q43", "havo-2022-t1-q44", "havo-2022-t1-q27", "havo-2022-t1-q30", "havo-2022-t1-q01", "havo-2022-t1-q06"]) {
     assert.equal(active.questions[id]?.referenceResources, undefined,
       id + ": er mag geen niet-onderbouwde BiNaS-verwijzing worden toegevoegd.");
