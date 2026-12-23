@@ -20,7 +20,7 @@ begin
   v_pos:=v_pos+1;
   if coalesce(v_item->>'question_id','')='' then raise exception 'Vraag zonder ID'; end if;
   insert into public.teacher_practice_set_items(practice_set_id,position,question_id,question_snapshot,feedback)
-  values(v_id,v_pos,v_item->>'question_id',null,'{}'::jsonb);
+  values(v_id,v_pos,v_item->>'question_id',case when v_item ? 'question' then v_item->'question' else null end,coalesce(v_item->'feedback','{}'::jsonb));
   v_count:=v_count+1;
  end loop;
  return jsonb_build_object('id',v_id,'status','draft','question_count',v_count);
@@ -46,7 +46,7 @@ begin
   v_pos:=v_pos+1;
   if coalesce(v_item->>'question_id','')='' then raise exception 'Vraag zonder ID'; end if;
   insert into public.teacher_practice_set_items(practice_set_id,position,question_id,question_snapshot,feedback)
-  values(p_practice_set_id,v_pos,v_item->>'question_id',null,'{}'::jsonb);
+  values(p_practice_set_id,v_pos,v_item->>'question_id',case when v_item ? 'question' then v_item->'question' else null end,coalesce(v_item->'feedback','{}'::jsonb));
   v_count:=v_count+1;
  end loop;
  return jsonb_build_object('id',p_practice_set_id,'status',v_status,'question_count',v_count);
@@ -64,7 +64,10 @@ begin
  if auth.uid() is null then raise exception 'Een actieve leerling- of docentsessie is vereist'; end if;
  select jsonb_build_object(
   'id',s.id,'title',s.title,'instructions',s.instructions,'settings',s.settings,
-  'items',coalesce((select jsonb_agg(jsonb_build_object('question_id',i.question_id,'position',i.position) order by i.position)
+  'items',coalesce((select jsonb_agg(
+    jsonb_build_object('question_id',i.question_id,'position',i.position) ||
+    case when i.question_snapshot is not null then jsonb_build_object('question',i.question_snapshot,'feedback',i.feedback) else '{}'::jsonb end
+    order by i.position)
     from public.teacher_practice_set_items i where i.practice_set_id=s.id),'[]'::jsonb))
  into v_result
  from public.teacher_practice_sets s
