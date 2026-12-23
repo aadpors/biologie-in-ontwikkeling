@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "exams": {
+    "havo-2021-t1": {
+      "questionNumbersBySelectionId": {
+        "auto-context-before-p11-q19": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "auto-context-before-p14-q26": [
+          26,
+          27,
+          28
+        ]
+      },
+      "titlesBySelectionId": {
+        "auto-context-before-p14-q26": "Zeeslak maakt pijnstiller",
+        "fragment-1797340586663-66": "Zeeslak maakt pijnstiller"
+      },
+      "rationale": "De contextsnede op pagina 14 begint met het nieuwe kopje 'Zeeslak maakt pijnstiller'. De eerdere automatische selectie vóór vraag 19 omvatte ten onrechte ook vraag 26, waardoor de twee visueel aparte contexten door een overlappend vraagnummer werden samengevoegd."
+    }
+  }
+}
