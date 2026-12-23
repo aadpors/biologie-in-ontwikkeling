@@ -1372,3 +1372,28 @@ De laatste contextgroep is opnieuw beoordeeld tegen de havo-syllabus CE 2028:
 
 De zeven centrale records zijn opgeslagen met exacte specificaties, rationale en correctievoorschriftbewijs. Daarmee zijn alle 43 vragen van havo 2021 tijdvak 1 centraal detailherbeoordeeld tegen CE 2028. De datasetpublicatie en menselijke AI-bronreview blijven afzonderlijke vervolgstappen.
 
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 2 vragen 1–10
+
+De eerste tien vragen van havo 2021 tijdvak 2 zijn opnieuw beoordeeld tegen de CvTE-syllabus biologie havo 2028 versie 2, met de originele opgaven, bijbehorende contextfragmenten en het officiële correctievoorschrift.
+
+De contexten zijn:
+- **Bionisch oog** — vragen 1–6;
+- **Zilte landbouw** — vanaf vraag 7; de hier beschreven batch omvat vragen 7–10.
+
+Detailrubricering:
+- Q1 O2.3.1, neurale regulatie: eerste symptoom van retinitis pigmentosa door het afsterven van staafjes is slecht zien in schemerdonker (antwoord C).
+- Q2 M7.1.4, erfelijke eigenschap: stamboom gebruiken om recessieve overerving en het niet-X-chromosomale karakter aan te tonen. Het correctievoorschrift kent afzonderlijk een punt toe voor beide conclusies; voorbeelden van geldige paren zijn (1,2) voor recessief en (5,2), (9,5), (7,6) of (8,6) voor niet-X-chromosomaal.
+- Q3 O2.3.1, neurale regulatie: herkennen van de cellaag waarvan de lichtdetectors de functie overnemen (antwoord S).
+- Q4 O2.3.1 en O2.3.2: beoordelen van de functie/drempel van fotoreceptoren, signaaloverdracht naar zenuwcellen en de plaats van de chip bij de gele vlek. Correctievolgorde: onjuist, juist, juist.
+- Q5 O2.3.2, neurale regulatie: lokaliseren waar het beeld wordt gevormd; de grote hersenen (antwoord A).
+- Q6 A5.5, onderzoeken: beschrijven van een controlegroep waarin dezelfde test zonder werkend bionisch oog wordt uitgevoerd. Het correctievoorschrift accepteert onder meer uitschakelen van het bionische oog, het afplakken van het betreffende oog of testen vóór implantatie.
+- Q7 M2.2.2, transport: bodemvocht is hypertoon ten opzichte van het wortelcelvocht; tijdens uitdrogen wordt de osmotische waarde in de wortelcellen hoger (antwoord A).
+- Q8 A11.2, vorm-functie-denken: de kandidaat koppelt bladkenmerken aan het beperken van verdamping. Correctie: aantal huidmondjes per cm² kleiner, cuticula dikker, bladoppervlak ten opzichte van bladinhoud kleiner.
+- Q9 M2.1.3, homeostase: zoutionen worden opgeslagen in de vacuole (antwoord C).
+- Q10 A8.1, A8.6 en A8.7, natuurwetenschappelijk instrumentarium: gegevens uit tabel en grafiek halen, de relatie tussen Zmax en opbrengstdaling gebruiken en Z50% berekenen. De berekening is Z50% = Zmax + 50 / opbrengstdaling per dS/m. Broccoli heeft de hoogste Z50% (circa 14,3 dS/m; antwoord B).
+
+De tien centrale records zijn opgeslagen met rationale, bewijs uit vraag/context en correctievoorschrift, specificatieverwijzing, beheersingsniveau en handelingswerkwoord. Voor domein-A-koppelingen blijft de vaste notatie gelden: A-code, mastery_level=vaardigheid, mastery_verb=n.v.t. Bij Q10 is A8 gekoppeld omdat het selecteren van de tabel-/grafiekgegevens en de berekening zelf rechtstreeks worden getoetst; bij de andere vragen zijn afbeeldingen niet automatisch als extra A8-vaardigheid aangemerkt.
+
+Voortgang centrale detailherbeoordeling: **53 van 1.189 vragen voltooid; 1.136 nog open**. Dit omvat havo 2021 tijdvak 1 vragen 1–43 en havo 2021 tijdvak 2 vragen 1–10. De resterende vragen van havo 2021 tijdvak 2 (Q11–42) zijn nog niet herbeoordeeld. De detailreview van centrale rubricering is geen menselijke goedkeuring van de afzonderlijke AI-bronbundels.
+
