@@ -532,3 +532,30 @@ Dit is uitsluitend technische synchronisatie:
 
 De AI-bronreviewpagina toont voortaan alleen de huidige CvTE-rubricering voor CE 2028. De toekomstige SLO-rubricering vanaf 2029 wordt niet getoond en is geen onderdeel van de reviewchecklist. Een regressietest controleert beide afspraken.
 
+
+## Aanvulling 23 december 2026 — detailherbeoordeling havo 2021 tijdvak 1, contextgroep 2
+
+De tweede aaneengesloten havo-contextgroep **“Groenten telen op Mars”** (HA-1018-a-21-1, vragen 8–12) is opnieuw beoordeeld tegen de concrete CvTE-syllabus CE 2028-specificaties. De bron is in samenhang gelezen: contextfragmenten op pagina 5, 6 en 7, de vijf afzonderlijke vraagfragmenten en de bijbehorende officiële beoordelingscriteria.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Niveau / werkwoord |
+|---|---|---|---|
+| 8 | A5 Onderzoeken | A5; met name specificaties 5 en 6 | vaardigheid / n.v.t. |
+| 9 | M2.3 Assimilatie en dissimilatie | M2.3 specificaties 4 en 9 | benoemen / beschrijven |
+| 10 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 5 | benoemen / beschrijven |
+| 11 | P1.2 Kringloop | P1.2 specificaties 1 en 2 | benoemen / benoemen |
+| 12 | P1.2 Kringloop | P1.2 specificaties 1 en 2 | benoemen / beschrijven |
+
+Bij vraag 8 wordt A5 gekoppeld omdat het correctievoorschrift punten toekent voor een vergelijkbaar werkplan, gelijke aantallen planten, controle van overige omstandigheden en het verzamelen van meetgegevens door drogen en wegen. A8.4 is niet afzonderlijk toegekend: de vraag vraagt niet expliciet naar de naam of keuze van een meetinstrument.
+
+Bij vraag 9 zijn M2.3.4 (fotosynthese) en M2.3.9 (temperatuur/pH en enzymwerking) rechtstreeks relevant. De drie uitspraken toetsen de relatie tussen atmosfeersamenstelling, huidmondjes/fotosynthese en temperatuur-afhankelijke enzymwerking. O2.1 is niet gebruikt: dat betreft in deze syllabus de homeostase bij de mens, niet de regulatie van planten.
+
+Bij vraag 10 hoort de samenstelling van DNA en aminozuren bij de assimilatie van bouwstoffen (M2.3.5). Het officiële antwoord is E: DNA bevat fosfor en stikstof; aminozuren bevatten stikstof maar geen fosfor.
+
+Bij vraag 11 zijn de bacteriegroepen direct gekoppeld aan processen in de stikstofkringloop: denitrificerende bacteriën worden niet toegevoegd; nitrificerende en rottingsbacteriën wel. Daarom zijn zowel het verloop van de kringloop (P1.2.1) als de processen die daarop van invloed zijn (P1.2.2) relevant.
+
+Bij vraag 12 is P1.2 de primaire koppeling: de vraag toetst stikstofbinding door knolletjesbacteriën als onderdeel van de stikstofkringloop. Het correctievoorschrift accepteert drie alternatieve verklaringsroutes. Een afzonderlijke aanvullende M2.3-koppeling (specificaties 6 en 9) is vastgelegd voor de alternatieve verklaringen via minder aerobe dissimilatie bij lage O2-concentratie of minder enzymwerking door bodemverzuring bij hoge CO2-concentratie. Deze aanvullende koppeling betekent **niet** dat een kandidaat al die routes moet noemen; één passende verklaring volstaat voor het punt.
+
+De vijf records zijn bijgewerkt in \`scripts/exam-programme-rubricering.json\`, met per vraag een onderbouwing en concreet bronbewijs. De alternatieve M2.3-route bij vraag 12 is als aanvullende directe koppeling opgeslagen met de rol dat zij een alternatief is voor de primaire P1.2-uitleg.
+
+**Statusgrens:** de centrale publicatie-rubricering is voor deze vijf vragen inhoudelijk herbeoordeeld en gemarkeerd als \`reviewed_against_ce_2028_specifications\`. Dit zet de afzonderlijke stap \`steps.rubricering\` in de Examenverwerker-leerdataset niet automatisch op \`complete\`. Ook worden de AI-bronbundels hierdoor niet goedgekeurd: menselijke bronreview blijft een afzonderlijke stap. De publicatieworkflow moet na deze wijziging de oefendataset en AI-bronbundels opnieuw bouwen en valideren.
+
