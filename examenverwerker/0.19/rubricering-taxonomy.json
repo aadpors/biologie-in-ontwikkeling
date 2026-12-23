@@ -4116,7 +4116,7 @@
     },
     "specificationTextNote": "Bevat de eindtermen en specificaties voor CE-vaardigheden A1-A9 en A11-A16 (A10 is uitsluitend SE) en de kandidaat-handeling uit de M/O/P-specificatietabellen. De M/O/P-rechterkolom met deelconcepten staat in de CE-taxonomie. Bron: CvTE-syllabi biologie havo/vwo 2028, versie 2 (april 2026), met bronvermelding.",
     "sourceInconsistencies": [
-      "Havo: de kop bij P4.4 op pagina 27 verwijst naar F2.1, maar P4.1 heeft die verwijzing al. Bijlage 3 (pagina 34) bevestigt de officiële crosswalk P4 → F2. Behoud P4.4 als specificatiecode en F2 als officiële subdomeincode; leid geen officiële code F2.4 af.",
+      "Havo: de kop bij P4.4 op pagina 27 verwijst naar F2.1, maar P4.1 heeft die verwijzing al. Bijlage 3 op pagina 34 bevestigt de officiële crosswalk P4 → F2. Behoud P4.4 als specificatiecode en F2 als officiële subdomeincode; leid geen officiële code F2.4 af.",
       "Vwo: tabel 1.4 op pagina 8 noemt A15 Contexten en A16 Kennisontwikkeling en -toepassing; hoofdstuk 3 op pagina 16 drukt A15 Kennisontwikkeling en -toepassing en A16 Contexten af. Beide codes staan als CE vermeld. Ken deze vaardigheidscodes niet automatisch toe; markeer een relevante A15/A16-koppeling voor menselijke controle."
     ]
   }
