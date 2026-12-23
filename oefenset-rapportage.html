@@ -80,7 +80,7 @@ const setId=(new URLSearchParams(location.search).get("id")||"").trim();
 const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const time=value=>{if(!value)return"—";const date=new Date(value);return Number.isNaN(date.getTime())?"—":date.toLocaleString("nl-NL",{dateStyle:"short",timeStyle:"short"});};
-const questionLabel=id=>{const match=/^(havo|vwo)-(\\d{4})-t(\\d)-q(\\d+)$/i.exec(String(id||""));return match?"Vraag "+Number(match[4])+" · "+match[1].toUpperCase()+" "+match[2]+" · tijdvak "+match[3]:String(id||"Vraag zonder ID");};
+const questionLabel=id=>{const match=/^(havo|vwo)-(\d{4})-t(\d)-q(\d+)$/i.exec(String(id||""));return match?"Vraag "+Number(match[4])+" · "+match[1].toUpperCase()+" "+match[2]+" · tijdvak "+match[3]:String(id||"Vraag zonder ID");};
 const answerText=value=>{
  if(value===null||value===undefined)return"Geen antwoord opgeslagen";
  if(typeof value==="string")return value;
