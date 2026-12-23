@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -15,7 +16,7 @@ from typing import Any
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
 DEFAULT_MODEL = "qwen3:8b"
-AI_REVISION = "rubricering-ai-v5-source-specifications-ce-2028"
+AI_REVISION = "rubricering-ai-v6-verified-specification-index"
 # Houd elke prompt ruim binnen het lokale Qwen3-contextvenster van 16k tokens.
 BATCH_SIZE = 2
 
@@ -330,18 +331,64 @@ def _build_question(question, answer, context_map):
     }
 
 
-def _normalise_current(raw, framework, themes, number, *, require_specification=False, mastery_levels=None):
+def _contains_source_verb(candidate_action: str, mastery_verb: str) -> bool:
+    phrase = str(mastery_verb or "").strip()
+    if not phrase:
+        return False
+    return re.search(
+        r"(?<!\w)" + re.escape(phrase) + r"(?!\w)",
+        str(candidate_action or ""),
+        flags=re.IGNORECASE,
+    ) is not None
+
+
+def _canonical_mastery_level_for_verb(mastery_verb: str, mastery_levels: dict[str, Any]) -> set[str]:
+    value = str(mastery_verb or "").strip().casefold()
+    aliases = {
+        "verbanden leggen": "relaties/verbanden leggen",
+        "relaties leggen": "relaties/verbanden leggen",
+        "conclusies trekken": "conclusie trekken",
+        "hypothesen opstellen": "hypothese opstellen",
+        "keuzes maken": "keuze maken",
+        "een voorstel doen": "voorstel doen",
+    }
+    canonical = aliases.get(value, value)
+    matches = set()
+    for level, verbs in (mastery_levels or {}).items():
+        if isinstance(verbs, list) and canonical in {str(item).strip().casefold() for item in verbs}:
+            matches.add(str(level))
+    return matches
+
+
+def _normalise_current(
+    raw,
+    framework,
+    themes,
+    number,
+    *,
+    require_specification=False,
+    mastery_levels=None,
+    specification_index=None,
+):
     if not isinstance(raw, list):
         raise RubriceringAIError(f"Vraag {number}: actuele koppelingen ontbreken.")
     if len(raw) > 5:
         raise RubriceringAIError(f"Vraag {number}: de AI heeft meer dan vijf actuele eindtermen voorgesteld.")
-    terms = {str(x.get("code")): x for x in framework.get("endterms", [])
-             if isinstance(x, dict) and x.get("code")}
+    terms = {
+        str(item.get("code")): item
+        for item in framework.get("endterms", [])
+        if isinstance(item, dict) and item.get("code")
+    }
+    index = specification_index if isinstance(specification_index, dict) else {}
+    mop_index = index.get("mop", {}) if isinstance(index.get("mop"), dict) else {}
+    domain_a_index = index.get("domain_a", {}) if isinstance(index.get("domain_a"), dict) else {}
+    allowed_levels = mastery_levels if isinstance(mastery_levels, dict) else {}
     clean, seen = [], set()
-    for index, item in enumerate(raw, start=1):
+
+    for item_index, item in enumerate(raw, start=1):
         if not isinstance(item, dict):
             raise RubriceringAIError(
-                f"Vraag {number}: actuele koppeling {index} heeft geen geldig objectformaat."
+                f"Vraag {number}: actuele koppeling {item_index} heeft geen geldig objectformaat."
             )
         code = str(item.get("code") or "").strip()
         term = terms.get(code)
@@ -379,45 +426,149 @@ def _normalise_current(raw, framework, themes, number, *, require_specification=
             confidence = max(0.0, min(1.0, float(item.get("confidence", 0))))
         except (TypeError, ValueError):
             confidence = 0.0
+
         specification_ref = str(item.get("specification_ref") or "").strip()
         mastery_level = str(item.get("mastery_level") or "").strip()
         mastery_verb = str(item.get("mastery_verb") or "").strip()
+        specification_candidate_action = ""
+        specification_pdf_page = None
+        manual_review_required = False
+        manual_review_reasons: list[str] = []
+
         if require_specification:
-            concept_code = concept.split(" ", 1)[0]
+            if not specification_index:
+                raise RubriceringAIError(
+                    "De gestructureerde CE 2028-specificatie-index ontbreekt; automatische rubricering is geblokkeerd."
+                )
+
             if code.startswith("A"):
-                if specification_ref != code:
+                domain_skill = domain_a_index.get(code)
+                if not isinstance(domain_skill, dict):
                     raise RubriceringAIError(
-                        f"Vraag {number}: domein-A-koppeling '{code}' mist de juiste specificatieverwijzing."
+                        f"Vraag {number}: domein-A-code '{code}' ontbreekt in de CE-specificatie-index."
                     )
-                if mastery_level != "vaardigheid" or mastery_verb != "n.v.t.":
-                    raise RubriceringAIError(
-                        f"Vraag {number}: domein-A-koppeling '{concept_code}' heeft ongeldige beheersingsmetadata."
+                a_rows = domain_skill.get("specifications", [])
+                if not isinstance(a_rows, list):
+                    a_rows = []
+
+                if a_rows:
+                    match = re.fullmatch(r"A\d+,\s*specificatie\s+(\d+)", specification_ref, re.IGNORECASE)
+                    if not match:
+                        raise RubriceringAIError(
+                            f"Vraag {number}: domein-A-koppeling '{code}' moet naar een exacte CE-specificatieregel verwijzen."
+                        )
+                    row_number = int(match.group(1))
+                    source_row = next(
+                        (row for row in a_rows if int(row.get("number", -1)) == row_number),
+                        None,
                     )
+                    if source_row is None:
+                        excluded = domain_skill.get("excluded_se_specification_numbers", [])
+                        suffix = " Deze regel is SE-only of bestaat niet in de CE-specificatie." if row_number in excluded else ""
+                        raise RubriceringAIError(
+                            f"Vraag {number}: {specification_ref} bestaat niet als CE-specificatieregel.{suffix}"
+                        )
+                    if mastery_level != "vaardigheid":
+                        raise RubriceringAIError(
+                            f"Vraag {number}: domein-A-koppeling '{specification_ref}' vereist mastery_level='vaardigheid'."
+                        )
+                    if not _contains_source_verb(source_row.get("candidate_action", ""), mastery_verb):
+                        raise RubriceringAIError(
+                            f"Vraag {number}: handelingswerkwoord '{mastery_verb}' staat niet in de officiële tekst van {specification_ref}."
+                        )
+                    specification_candidate_action = str(source_row.get("candidate_action") or "")
+                    specification_pdf_page = source_row.get("pdf_page")
+                else:
+                    if specification_ref != code:
+                        raise RubriceringAIError(
+                            f"Vraag {number}: domein-A-koppeling '{code}' verwijst niet naar een bestaand, ongespecificeerd CE-skilldoel."
+                        )
+                    if mastery_level != "vaardigheid" or mastery_verb.casefold() != "n.v.t.":
+                        raise RubriceringAIError(
+                            f"Vraag {number}: domein-A-eindterm '{code}' vereist mastery_level='vaardigheid' en mastery_verb='n.v.t.'."
+                        )
+                    specification_candidate_action = str(domain_skill.get("endterm") or "")
+                    specification_pdf_page = domain_skill.get("pdf_page")
+
+                if domain_skill.get("manual_review_required"):
+                    manual_review_required = True
+                    manual_review_reasons.append(
+                        str(domain_skill.get("manual_review_reason") or "De CvTE-bron bevat een inconsistentie bij deze domein-A-code.")
+                    )
+
             else:
-                if not specification_ref.startswith(concept_code + ", specificatie "):
+                concept_code = concept.split(" ", 1)[0]
+                source_specification = mop_index.get(concept_code)
+                if not isinstance(source_specification, dict):
                     raise RubriceringAIError(
-                        f"Vraag {number}: koppeling '{concept_code}' mist een specifieke syllabusrij."
+                        f"Vraag {number}: specificatiecode '{concept_code}' ontbreekt in de CE 2028-index."
                     )
-                allowed_verbs = mastery_levels if isinstance(mastery_levels, dict) else {}
-                valid_levels = {
-                    level: [str(x).casefold() for x in verbs]
-                    for level, verbs in allowed_verbs.items() if isinstance(verbs, list)
-                }
-                if mastery_level not in valid_levels or mastery_verb.casefold() not in valid_levels[mastery_level]:
+                match = re.fullmatch(
+                    re.escape(concept_code) + r",\s*specificatie\s+(\d+)",
+                    specification_ref,
+                    re.IGNORECASE,
+                )
+                if not match:
                     raise RubriceringAIError(
-                        f"Vraag {number}: beheersingsniveau of handelingswerkwoord past niet bij de syllabus 2028."
+                        f"Vraag {number}: verwijs naar een exacte rij, bijvoorbeeld '{concept_code}, specificatie 4'."
                     )
+                row_number = int(match.group(1))
+                source_row = next(
+                    (
+                        row for row in source_specification.get("specifications", [])
+                        if int(row.get("number", -1)) == row_number
+                    ),
+                    None,
+                )
+                if source_row is None:
+                    raise RubriceringAIError(
+                        f"Vraag {number}: {specification_ref} bestaat niet in de CvTE-syllabus 2028."
+                    )
+                if mastery_level not in allowed_levels:
+                    raise RubriceringAIError(
+                        f"Vraag {number}: onbekend beheersingsniveau '{mastery_level}'."
+                    )
+                specification_candidate_action = str(source_row.get("candidate_action") or "")
+                if not _contains_source_verb(specification_candidate_action, mastery_verb):
+                    raise RubriceringAIError(
+                        f"Vraag {number}: handelingswerkwoord '{mastery_verb}' staat niet in de officiële tekst van {specification_ref}."
+                    )
+                specification_pdf_page = source_row.get("pdf_page")
+                levels_for_verb = _canonical_mastery_level_for_verb(mastery_verb, allowed_levels)
+                if levels_for_verb and mastery_level not in levels_for_verb:
+                    raise RubriceringAIError(
+                        f"Vraag {number}: beheersingsniveau '{mastery_level}' past niet bij het handelingswerkwoord '{mastery_verb}'."
+                    )
+                if not levels_for_verb:
+                    # Some exact syllabus verbs (for example "omschrijven") are
+                    # not listed in the general level table. Keep the exact row
+                    # but require human confirmation of the level.
+                    manual_review_required = True
+                    manual_review_reasons.append(
+                        f"Het syllabuswerkwoord '{mastery_verb}' staat niet in de algemene tabel met beheersingswerkwoorden."
+                    )
+
         clean.append({
-            "code": code, "end": str(term.get("label") or ""), "concept": concept,
-            "official_codes": [str(x) for x in term.get("official_codes", [])],
+            "code": code,
+            "end": str(term.get("label") or ""),
+            "concept": concept,
+            "official_codes": [str(value) for value in term.get("official_codes", [])],
             "specification_ref": specification_ref,
+            "specification_candidate_action": specification_candidate_action,
+            "specification_pdf_page": specification_pdf_page,
             "mastery_level": mastery_level,
             "mastery_verb": mastery_verb,
-            "theme": theme, "confidence": confidence,
-            "rationale": reason[:1200], "evidence": evidence[:800],
+            "manual_review_required": manual_review_required,
+            "manual_review_reasons": manual_review_reasons,
+            "theme": theme,
+            "confidence": confidence,
+            "rationale": reason[:1200],
+            "evidence": evidence[:800],
         })
         seen.add(code)
+
     return clean
+
 
 
 def _normalise_future(raw, framework, number):
@@ -474,9 +625,9 @@ def _messages(batch, current, future, themes, guidance=None):
         "current_matches": [{
             "code": "exact current M/O/P or A code",
             "concept": "exact listed sub-concept code and label",
-            "specification_ref": "M2.1, specificatie 4; use A1 for a domain-A skill",
-            "mastery_level": "benoemen|verklaren|beargumenteren or vaardigheid for domain A",
-            "mastery_verb": "exact verb from the matching syllabus specification, or n.v.t. for domain A",
+            "specification_ref": "M2.1, specificatie 4; A6, specificatie 4 for a specified domain-A skill; A1 for an unnumbered domain-A skill",
+            "mastery_level": "benoemen|verklaren|beargumenteren for M/O/P; vaardigheid for domain A",
+            "mastery_verb": "exact verb in the indexed candidate-action row; n.v.t. only for an unnumbered domain-A skill",
             "theme": "allowed BioScope theme",
             "confidence": 0.9,
             "rationale": "content-based explanation",
@@ -490,9 +641,13 @@ def _messages(batch, current, future, themes, guidance=None):
         "Analyseer de feitelijke leer- en denkhandeling; gebruik geen losse trefwoordmatch.",
         "Gebruik de vraag, relevante context, antwoordmodel, beoordelingscriteria en antwoordopties als één geheel.",
         "Selecteer alle rechtstreeks getoetste eindtermen (meestal 1-3, maximaal 5).",
-        "Bij iedere M/O/P-koppeling: verwijs naar de exacte specificatierij, bijvoorbeeld 'M2.1, specificatie 4'; kies het beheersingsniveau en het handelingswerkwoord uit die rij.",
+        "Gebruik de gestructureerde curriculum_specification_index als doorslaggevende bron voor specificatiecodes en rijnummers. Een nummer dat niet in de index staat, mag nooit worden verzonnen.",
+        "Bij iedere M/O/P-koppeling: verwijs naar de exacte rij, bijvoorbeeld 'M2.1, specificatie 4'; mastery_verb moet letterlijk in candidate_action van diezelfde rij voorkomen.",
         "Vul mastery_verb in met het werkwoord uit de specificatierij, niet met het examenwerkwoord uit de vraag. De twee kunnen verschillen.",
-        "Bij een domein-A-vaardigheid: verwijs naar de A-code en gebruik mastery_level='vaardigheid' en mastery_verb='n.v.t.'.",
+        "Bij domein A: als de index genummerde CE-specificaties bevat, verwijs naar bijvoorbeeld 'A6, specificatie 4' en neem het exacte werkwoord uit de rij over; gebruik mastery_level='vaardigheid'.",
+        "Bij domein A zonder genummerde specificaties, zoals A1-A4, verwijs naar de A-code zelf en gebruik mastery_level='vaardigheid' en mastery_verb='n.v.t.'.",
+        "Gebruik bij domein A uitsluitend de CE-regels die in de index staan. Grijze/cursieve regels die niet in de index staan, zijn SE-only en mogen niet als CE-bewijs dienen.",
+        "Bij vwo A15/A16 vereist de index menselijke controle vanwege een broninconsistentie; markeer de koppeling daarom als handmatig te controleren.",
         "Laat slechts zijdelings genoemde begrippen en contextinformatie weg.",
         "Voer vóór het antwoord een kritische tweede controle van alle kandidaatkoppelingen uit.",
         "Controleer dat iedere resterende match echt door de leerling moet worden toegepast en dat geen rechtstreeks getoetste eindterm ontbreekt.",
@@ -513,8 +668,9 @@ def _messages(batch, current, future, themes, guidance=None):
                 "source_file": guidance.get("specificationText", {}).get("source_file", ""),
                 "source_sha256": guidance.get("specificationText", {}).get("source_sha256", ""),
                 "pdf_pages": guidance.get("specificationText", {}).get("pdf_pages", ""),
-                "candidate_action_specifications_and_endterms": guidance.get("specificationText", {}).get("content", ""),
+                "candidate_action_specifications_and_endterms": guidance.get("specificationText", {}).get("mop_content", ""),
             },
+            "curriculum_specification_index": guidance.get("specificationIndex", {}),
             "classification_guidance": guidance.get("classificationRules", []),
             "current_programme": {
                 "id": current.get("id"), "source": current.get("source"),
@@ -645,6 +801,7 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
                         number,
                         require_specification=not bool(future),
                         mastery_levels=(config.get("guidance") or {}).get("masteryLevels", {}),
+                        specification_index=(config.get("guidance") or {}).get("specificationIndex", {}),
                     )
                     current_no_match_reason = ""
                     if not current_matches:
