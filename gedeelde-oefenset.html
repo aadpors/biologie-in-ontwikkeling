@@ -58,37 +58,37 @@
  <section id="student-view" class="shared-set-panel hidden"><div id="student-content">Oefenset laden…</div></section>
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Gedeelde oefensets · formatief oefenen</span><span>Er worden geen antwoorden ingeleverd of becijferd.</span></div></footer>
-<script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+<script>
 "use strict";
-const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-const $=id=>document.getElementById(id);
 const shareCode=(new URLSearchParams(location.search).get("oefenen")||"").trim().toUpperCase();
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const status=(id,msg,error=false)=>{$(id).textContent=msg;$(id).classList.toggle("error",error);};
-async function startStudent(){$("student-view").classList.remove("hidden");const root=$("student-content");const current=await supabase.auth.getSession();if(!current.data.session){const anon=await supabase.auth.signInAnonymously();if(anon.error){root.innerHTML="<h2>Oefensessie niet gestart</h2><p>De anonieme leerlingtoegang is niet beschikbaar. Probeer het later opnieuw.</p>";return;}}const r=await supabase.rpc("get_public_teacher_practice_set",{p_access_code:shareCode});if(r.error||!r.data){root.innerHTML="<h2>Oefenset niet beschikbaar</h2><p>Controleer de link of vraag je docent om een nieuwe.</p>";return;}const data=r.data,items=data.items||[];if(data.settings?.shuffle)items.sort(()=>Math.random()-.5);root.innerHTML='<div class="eyebrow">Zelfstandig oefenen</div><h2>'+esc(data.title)+'</h2><p class="muted">'+esc(data.instructions||"")+'</p><div class="notice">Werk in je eigen tempo. Bekijk na het beantwoorden de feedback of vergelijk je antwoord met het antwoordmodel. Er wordt niets ingeleverd of becijferd.</div><div id="practice-questions"></div>';const container=$("practice-questions"),seen=new Set();for(const item of items){const q=item.question||{},section=document.createElement("section");section.className="student-question";const c=q.context,k=q.contextGroupId||c?.title;if(c&&!seen.has(k)){seen.add(k);const box=document.createElement("div");box.className="context-image";box.innerHTML="<b>Context · "+esc(c.title)+"</b>";for(const f of c.fragments||[]){if(f.imageUrl){const img=document.createElement("img");img.src=f.imageUrl;img.alt="Contextafbeelding";img.loading="lazy";box.append(img);}}section.append(box);}const h=document.createElement("h3");h.textContent="Vraag "+q.number+" · "+q.level.toUpperCase()+" · "+q.year+" tijdvak "+q.period;section.append(h);for(const im of q.questionImages||[]){const img=document.createElement("img");img.src=im.url;img.alt="Bronafbeelding vraag "+q.number;img.loading="lazy";section.append(img);}const field=document.createElement("div");let readAnswer=()=>"";if(q.interactionType==="meerkeuze"&&q.options?.length){for(const opt of q.options){const optionLetter=String(opt.letter??opt.key??"");const l=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="q_"+item.question_id;radio.value=optionLetter;l.append(radio,document.createTextNode(" "+optionLetter+". "+opt.text));field.append(l);}readAnswer=()=>field.querySelector('input:checked')?.value||"";}else if(q.interactionType==="gesloten"&&q.closedAnswerForm){const choices=String(q.closedAnswerForm).split("/").map(x=>x.trim()).filter(Boolean),selects=[];for(let n=0;n<Math.max(1,Number(q.closedAnswerItemCount)||1);n++){const l=document.createElement("label");l.textContent="Onderdeel "+(n+1);const s=document.createElement("select"),empty=document.createElement("option");empty.value="";empty.textContent="Kies een antwoord";s.append(empty);for(const choice of choices){const o=document.createElement("option");o.value=choice;o.textContent=choice;s.append(o);}l.append(s);field.append(l);selects.push(s);}readAnswer=()=>selects.map(x=>x.value);}else{const area=document.createElement("textarea");area.placeholder="Typ je antwoord…";field.append(area);readAnswer=()=>area.value;}section.append(field);const fb=document.createElement("div");fb.className="feedback hidden";const btn=document.createElement("button");btn.className="btn secondary";btn.textContent="Bekijk feedback";btn.onclick=()=>{const answer=readAnswer(),empty=Array.isArray(answer)?answer.every(x=>!x):!String(answer).trim();if(empty){fb.textContent="Vul eerst je antwoord in.";fb.classList.remove("hidden");return;}const key=item.feedback||{};let msg="";if(q.interactionType==="meerkeuze"&&key.correctAnswerLetter){const correct=String(key.correctAnswerLetter).toUpperCase(),opt=q.options.find(x=>String(x.letter??x.key??"").toUpperCase()===correct);msg=(String(answer).toUpperCase()===correct?"Goed!":"Nog niet goed.")+" Juiste antwoord: "+correct+(opt?" · "+opt.text:"");}else msg="Vergelijk je antwoord met het antwoordmodel.";if(key.answerText&&String(key.answerText).trim().toUpperCase()!==String(key.correctAnswerLetter||"").trim().toUpperCase())msg+="\n\nAntwoordmodel / toelichting:\n"+key.answerText;else if(!key.correctAnswerLetter&&!key.answerText)msg+="\nVoor deze vraag is nog geen gecontroleerd antwoordmodel beschikbaar.";fb.textContent=msg;fb.classList.remove("hidden");};section.append(btn,fb);container.append(section);}}
-async function init(){
- if(/^[A-F0-9]{20}$/.test(shareCode)){
-  $("code-entry").classList.add("hidden");
-  $("student-code").value=shareCode;
-  await startStudent();
- }else if(shareCode){
-  $("student-code").value=shareCode;
-  status("student-code-status","Deze oefencode heeft niet het juiste formaat. Controleer de code van je docent.",true);
- }
+const $=id=>document.getElementById(id);
+function openPracticeSet(code){
+ location.replace(new URL("./examenoefenen.html?oefenen="+encodeURIComponent(code),location.href).href);
+}
+if(/^[A-F0-9]{20}$/.test(shareCode)){
+ $("code-entry").classList.add("hidden");
+ openPracticeSet(shareCode);
+}else if(shareCode){
+ $("student-code").value=shareCode;
+ $("student-code-status").textContent="Deze oefencode heeft niet het juiste formaat. Controleer de code van je docent.";
+ $("student-code-status").classList.add("error");
 }
 $("code-form").addEventListener("submit",event=>{
  event.preventDefault();
  const code=$("student-code").value.trim().toUpperCase();
  if(!/^[A-F0-9]{20}$/.test(code)){
-  status("student-code-status","Vul de volledige oefencode van 20 tekens in.",true);
+  $("student-code-status").textContent="Vul de volledige oefencode van 20 tekens in.";
+  $("student-code").classList.add("error");
   $("student-code").focus();
   return;
  }
- location.href=new URL("./gedeelde-oefenset.html?oefenen="+encodeURIComponent(code),location.href).href;
+ openPracticeSet(code);
 });
-$("student-code").addEventListener("input",()=>{$("student-code").value=$("student-code").value.toUpperCase();});
-init().catch(error=>status("student-code-status",error.message||String(error),true));
+$("student-code").addEventListener("input",()=>{
+ $("student-code").value=$("student-code").value.toUpperCase();
+ $("student-code").classList.remove("error");
+ $("student-code-status").textContent="";
+});
 </script>
 </body>
 </html>
