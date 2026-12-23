@@ -43,7 +43,7 @@ De eigen tabel bevat geen account-ID, sessie-ID, IP-adres, cookie-ID of apparaat
 
 ### Auth en accountgegevens
 
-De docentlogin gebruikt Supabase Auth met e-mailadres en een eenmalige magic link. De loginpagina's gebruiken momenteel `shouldCreateUser: false`; er is dus geen openbare registratie. Een geldige docenttoegang vereist een serverbeheerde `app_metadata.role` met waarde `teacher` of `admin`. Een browser mag die rol nooit zelf kunnen instellen.
+De docentlogin gebruikt Supabase Auth met e-mailadres en een eenmalige magic link. De bestaande loginpagina's gebruiken op dit moment nog `shouldCreateUser: false`; de openbare registratie-interface is nog niet gebouwd. Op 23 december 2026 is wel een server-side database-trigger toegevoegd: nieuwe permanente e-mailaccounts krijgen automatisch `app_metadata.role = teacher`. Anonieme accounts, leerlingaccounts met `app_metadata.bioscope_account_type = learner` en het synthetische domein `learners.bioscope.invalid` worden uitgesloten. Bestaande `admin`- en `teacher`-rollen worden behouden. De rol kan niet door browsercode worden ingesteld. Een nieuwe account kan pas inloggen nadat de e-mailbevestiging via de magic link is voltooid.
 
 De relevante gegevens zijn:
 - e-mailadres in Supabase Auth;
@@ -146,7 +146,7 @@ De volgende onderdelen moeten worden ingevuld of vastgesteld voordat een openbar
 2. **Contactgegevens:** naam/rechtspersoon, postadres en een functioneel privacycontactadres. Vaststellen of een Functionaris Gegevensbescherming van toepassing is.
 3. **Rechtsgronden per verwerking:** onder meer docentaccounts, leerlingaccounts, antwoorden/scores, publicatiestemmen, beveiligingslogs en gebruiksstatistieken. Dit kan niet betrouwbaar worden ingevuld zonder de verantwoordelijke en de onderwijscontext vast te stellen.
 4. **Bewaartermijnen:** accounts, stemmen, oefensets, leerlingvoortgang, gebruiksstatistieken, exameninvoer en beveiligingslogs. Alleen noemen wat technisch en organisatorisch ook wordt uitgevoerd.
-5. **Accountregistratie:** bepalen of iedere e-mailgeverifieerde gebruiker automatisch docenttoegang krijgt of dat nieuwe accounts eerst worden goedgekeurd. De rol moet altijd server-/beheerbeheerd blijven.
+5. **Accountregistratie:** de eigenaar heeft besloten dat iedere nieuwe permanente e-mailregistratie automatisch docenttoegang krijgt. De roltoekenning is server-side geïmplementeerd, maar de frontendregistratie ontbreekt nog. De rol blijft altijd server-/beheerbeheerd.
 6. **Oude stemmen:** kiezen hoe de bestaande anonieme stemmen na de omzetting worden behouden en getoond.
 7. **Rechten en verzoeken:** proces en contactpunt voor inzage, correctie, verwijdering, bezwaar, beperking en dataportabiliteit; het leerlingprofiel heeft al een selfservice-verwijderfunctie, maar de docentomgeving nog niet.
 8. **Leerlingen en minderjarigen:** de informatie moet begrijpelijk zijn voor leerlingen. De verantwoordelijke moet bepalen welke informatie/maatregelen nodig zijn voor de concrete onderwijscontext en leeftijdsgroep.
