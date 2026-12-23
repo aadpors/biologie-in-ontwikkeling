@@ -325,12 +325,12 @@ begin
    select jsonb_agg(jsonb_build_object(
     'learner_code',upper(split_part(u.email,'@',1)),
     'started_at',p.started_at,'last_active_at',p.last_active_at,
-    'answered_count',(select count(*) from bioscope_private.teacher_practice_set_progress pr where pr.practice_set_id=s.id and pr.user_id=p.user_id and pr.answered),
-    'scored_count',(select count(*) from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=s.id and a.user_id=p.user_id),
-    'ai_used_question_count',(select count(*) from bioscope_private.teacher_practice_set_ai_usage au where au.practice_set_id=s.id and au.user_id=p.user_id),
-    'ai_response_count',(select coalesce(sum(au.successful_response_count),0) from bioscope_private.teacher_practice_set_ai_usage au where au.practice_set_id=s.id and au.user_id=p.user_id),
-    'earned_points',(select coalesce(sum(a.earned_points),0) from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=s.id and a.user_id=p.user_id),
-    'possible_points',(select coalesce(sum(a.max_points),0) from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=s.id and a.user_id=p.user_id),
+    'answered_count',(select count(*) from bioscope_private.teacher_practice_set_progress pr where pr.practice_set_id=s.id and pr.user_id=p.user_id and pr.answered and exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=s.id and i.question_id=pr.question_id)),
+    'scored_count',(select count(*) from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=s.id and a.user_id=p.user_id and exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=s.id and i.question_id=a.question_id)),
+    'ai_used_question_count',(select count(*) from bioscope_private.teacher_practice_set_ai_usage au where au.practice_set_id=s.id and au.user_id=p.user_id and exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=s.id and i.question_id=au.question_id)),
+    'ai_response_count',(select coalesce(sum(au.successful_response_count),0) from bioscope_private.teacher_practice_set_ai_usage au where au.practice_set_id=s.id and au.user_id=p.user_id and exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=s.id and i.question_id=au.question_id)),
+    'earned_points',(select coalesce(sum(a.earned_points),0) from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=s.id and a.user_id=p.user_id and exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=s.id and i.question_id=a.question_id)),
+    'possible_points',(select coalesce(sum(a.max_points),0) from bioscope_private.teacher_practice_set_first_attempts a where a.practice_set_id=s.id and a.user_id=p.user_id and exists(select 1 from public.teacher_practice_set_items i where i.practice_set_id=s.id and i.question_id=a.question_id)),
     'first_attempts',coalesce((
       select jsonb_agg(jsonb_build_object(
        'question_id',a.question_id,'answer',a.answer,'earned_points',a.earned_points,'max_points',a.max_points,
