@@ -560,3 +560,24 @@ Dit statusblok is leidend boven oudere aantallen en vermeldingen dat de contextl
 - Enige blokkade voor de vervolgstap is de externe productie-inrichting: de projecteigenaar moet GitHub Environment `production` voorzien van secret `SUPABASE_PRODUCTION_DB_URL` met de correcte Session Pooler-URI (poort 5432, projectgebonden gebruiker). Daarna handmatig de workflow vanaf branch `feature/practice-set-progress-reporting` uitvoeren met `mode=preview` en projectbevestiging `xhlkjruauimxrjyvqiac`. Alleen bij exact de drie verwachte migraties een afzonderlijke `mode=apply`-run starten.
 - Na apply opnieuw read-only controleren: migratiehistorie, nullable `question_snapshot`, behoud van alle bestaande oefensetgegevens, nieuwe rapportage-/voortgangstabellen en RPC's, en Supabase security/performance-advisors. Pas als die controles slagen mag PR #154 worden gemerged.
 - Productiepreview/apply, Pages-publicatie, AI-activatie en Worker-deployment zijn niet gestart.
+
+### Productiemigraties toegepast — verificatieparser hersteld — 23 december 2026, 19:20 CET
+
+- Productie-run 51404486668 (mode=apply, branch feature/practice-set-progress-reporting) heeft alle drie migraties uitgevoerd. De CLI meldt achtereenvolgens:
+  - Applying migration 20261221110000_bioscope_ai_assistance.sql...
+  - Applying migration 20261222190000_allow_published_practice_set_updates.sql...
+  - Applying migration 20261223120000_teacher_practice_set_progress_reporting.sql...
+  - Finished supabase db push.
+- De Actions-run eindigde rood in de daaropvolgende verificatiestap, niet in de migratiestap. De oorzaak is vastgesteld in de workflowcode: supabase migration list toont kolommen met ASCII |, terwijl de verifier uitsluitend Unicode │ splitste. Daardoor vond de parser ten onrechte geen remote versies, hoewel de logtabel alle drie versies in zowel de Local- als Remote-kolom toont.
+- Onafhankelijke read-only verificatie via de Supabase-connector bevestigt nu 18 geregistreerde migraties, waaronder alle drie nieuwe versies 20261221110000, 20261222190000 en 20261223120000.
+- Productieschema gecontroleerd:
+  - public.teacher_practice_set_items.question_snapshot is nu nullable (YES).
+  - De vijf verwachte tabellen in bioscope_private bestaan: learner_ai_question_usage, teacher_practice_set_ai_usage, teacher_practice_set_first_attempts, teacher_practice_set_participants en teacher_practice_set_progress.
+  - Alle vijf hebben RLS ingeschakeld; anon en authenticated hebben geen directe SELECT-rechten.
+  - De zes verwachte publieke RPC-functies voor gedeelde oefensets/voortgang/rapportage zijn aanwezig. De gecontroleerde rapportage-/attempt-RPC's zijn niet uitvoerbaar door anon.
+- Bestaande productiedata is behouden: 1 oefenset, 78 items en 78 niet-NULL snapshots. Er is geen bestaande oefenset of item verwijderd.
+- Supabase security/performance issues na de migratie bevatten nog waarschuwingen voor de bestaande docent-RPC's/RLS-configuratie en uitgeschakelde leaked-password protection. Dit zijn bekende baseline-waarschuwingen; geen nieuwe kritieke bevinding is uit deze controle naar voren gekomen.
+- Herstelcommit fa33691c85fc70a574184e4662052d90f67a230d wijzigt uitsluitend de geschiedenisparser: zowel ASCII-pipes als Unicode box-drawing separators worden ondersteund; alleen een geldige 14-cijferige versie uit de Remote-kolom telt mee. Een lokale test met de exacte CLI-tabel uit run 51404486668 herkent alle drie versies.
+- Laat de workflow na deze codefix nog eenmaal handmatig vanaf de featurebranch draaien met mode=apply. Omdat productie nu geen pending migraties meer heeft, hoort de preview No pending repository migrations were found te melden, wordt de Apply-stap overgeslagen en moet de geschiedeniscontrole groen worden. Dit is uitsluitend een no-op-hercontrole; er horen geen nieuwe DDL-wijzigingen plaats te vinden.
+- PR #154 blijft open en ongemerged totdat de gecorrigeerde verificatierun groen is en de code/teststatus op de nieuwe branch-head is gecontroleerd. De drie productiemigraties zijn echter al toegepast en onafhankelijk geverifieerd.
+- Geen Pages-publicatie, AI-activatie of Cloudflare Worker-deployment uitgevoerd.
