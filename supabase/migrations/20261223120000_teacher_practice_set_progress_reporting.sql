@@ -408,7 +408,7 @@ grant execute on function bioscope_private.record_bioscope_ai_assistance(uuid,te
 revoke all on function bioscope_private.record_bioscope_ai_assistance(uuid,text,uuid) from public,anon,authenticated,service_role;
 grant usage on schema bioscope_private to service_role;
 grant execute on function bioscope_private.record_bioscope_ai_assistance(uuid,text,uuid) to service_role;
-create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text,p_practice_set_id uuid default null)
+create or replace function public.record_bioscope_ai_assistance(p_user_id uuid,p_question_id text,p_practice_set_id uuid)
 returns boolean language sql volatile security invoker set search_path='' as $fn$
  select bioscope_private.record_bioscope_ai_assistance($1,$2,$3);
 $fn$;
