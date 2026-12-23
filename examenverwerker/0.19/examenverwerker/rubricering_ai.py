@@ -480,6 +480,12 @@ def _normalise_current(
                         f"Vraag {number}: het beheersingswerkwoord past niet bij het opgegeven niveau."
                     )
 
+        if requires_human_review and not human_review_reason:
+            human_review_reason = (
+                str(item.get("review_note") or "").strip()
+                or f"Vraag {number}: controleer de koppeling met {specification_ref or code} handmatig."
+            )
+
         clean.append({
             "code": code,
             "end": str(term.get("label") or ""),
