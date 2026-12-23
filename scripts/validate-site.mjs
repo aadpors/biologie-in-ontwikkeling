@@ -6,6 +6,7 @@ const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
 const sharedPracticePage = fs.readFileSync('gedeelde-oefenset.html', 'utf8');
+const practiceSetReportPage = fs.readFileSync('oefenset-rapportage.html', 'utf8');
 const adminPage = fs.readFileSync('beheer/index.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
 const examQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-mcq.json', 'utf8'));
@@ -546,7 +547,7 @@ assert.ok(!html.includes('<h2>Oefensets samenstellen</h2>'), 'De losse oefenset-
 const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
 assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist bibliotheekondersteuning');
 
-const inlineScripts = [html, examPage, assessmentPage, sharedPracticePage, adminPage]
+const inlineScripts = [html, examPage, assessmentPage, sharedPracticePage, practiceSetReportPage, adminPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
   .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', ''))
   .filter(source => source.trim());
@@ -558,7 +559,11 @@ for (const [index, source] of inlineScripts.entries()) {
 }
 
 assert.ok(assessmentPage.includes('create_teacher_practice_set') && assessmentPage.includes('publish_teacher_practice_set'), 'Docent moet formatieve oefensets via beveiligde RPCs kunnen opslaan en delen');
-assert.ok(sharedPracticePage.includes('get_public_teacher_practice_set') && sharedPracticePage.includes('Bekijk feedback'), 'Leerlingen moeten gedeelde oefensets in de aparte leerlingomgeving kunnen ophalen en feedback kunnen bekijken');
+assert.ok(sharedPracticePage.includes('examenoefenen.html?oefenen=') && sharedPracticePage.includes('location.replace'), 'Oude gedeelde oefenlinks moeten naar de normale oefenmodule doorsturen');
+assert.ok(examPage.includes('get_public_teacher_practice_set') && examPage.includes('renderQuestion(q,index)'), 'Gedeelde oefensets moeten in de normale oefenmodule worden opgehaald en weergegeven');
+assert.ok(examPage.includes('record_teacher_practice_set_progress') && examPage.includes('record_teacher_practice_set_first_attempt'), 'De normale oefenmodule moet voortgang en eerste pogingen per gedeelde set registreren');
+assert.ok(examPage.includes('Verlaat deze oefenset') && examPage.includes('practice-set-pending'), 'Setmodus moet een duidelijke uitgang en een vergrendelde starttoestand bieden');
+assert.ok(practiceSetReportPage.includes('get_teacher_practice_set_report') && practiceSetReportPage.includes('first_attempts') && practiceSetReportPage.includes('ai_used_before_attempt'), 'Docentrapportage moet eerste pogingen en AI-gebruik tonen');
 assert.ok(!assessmentPage.includes('get_public_teacher_practice_set') && !assessmentPage.includes('Bekijk feedback'), 'De docentbouwer mag geen gedeelde leerlingomgeving bevatten');
 assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Oefensetomgeving mag geen openbare docentregistratie toestaan');
 assert.ok(assessmentPage.includes('app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
