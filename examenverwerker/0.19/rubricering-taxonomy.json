@@ -809,6 +809,360 @@
             "systemConcept": "Evolutie"
           }
         ]
+      },
+      "2028": {
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf",
+        "endterms": [
+          {
+            "code": "A1",
+            "title": "Informatievaardigheden",
+            "label": "A1 · Informatievaardigheden",
+            "concepts": [
+              "Informatievaardigheden"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A1"
+            ]
+          },
+          {
+            "code": "A2",
+            "title": "Communiceren",
+            "label": "A2 · Communiceren",
+            "concepts": [
+              "Communiceren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A2"
+            ]
+          },
+          {
+            "code": "A3",
+            "title": "Reflecteren op leren",
+            "label": "A3 · Reflecteren op leren",
+            "concepts": [
+              "Reflecteren op leren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A3"
+            ]
+          },
+          {
+            "code": "A4",
+            "title": "Studie en beroep",
+            "label": "A4 · Studie en beroep",
+            "concepts": [
+              "Studie en beroep"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A4"
+            ]
+          },
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A5"
+            ]
+          },
+          {
+            "code": "A6",
+            "title": "Ontwerpen",
+            "label": "A6 · Ontwerpen",
+            "concepts": [
+              "Ontwerpen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A6"
+            ]
+          },
+          {
+            "code": "A7",
+            "title": "Modelvorming",
+            "label": "A7 · Modelvorming",
+            "concepts": [
+              "Modelvorming"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A7"
+            ]
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A8"
+            ]
+          },
+          {
+            "code": "A9",
+            "title": "Waarderen en oordelen",
+            "label": "A9 · Waarderen en oordelen",
+            "concepts": [
+              "Waarderen en oordelen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A9"
+            ]
+          },
+          {
+            "code": "A11",
+            "title": "Vorm-functie denken",
+            "label": "A11 · Vorm-functie denken",
+            "concepts": [
+              "Vorm-functie denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A11"
+            ]
+          },
+          {
+            "code": "A12",
+            "title": "Ecologisch denken",
+            "label": "A12 · Ecologisch denken",
+            "concepts": [
+              "Ecologisch denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A12"
+            ]
+          },
+          {
+            "code": "A13",
+            "title": "Evolutionair denken",
+            "label": "A13 · Evolutionair denken",
+            "concepts": [
+              "Evolutionair denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A13"
+            ]
+          },
+          {
+            "code": "A14",
+            "title": "Systeemdenken",
+            "label": "A14 · Systeemdenken",
+            "concepts": [
+              "Systeemdenken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A14"
+            ]
+          },
+          {
+            "code": "A15",
+            "title": "Contexten",
+            "label": "A15 · Contexten",
+            "concepts": [
+              "Contexten"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A15"
+            ]
+          },
+          {
+            "code": "A16",
+            "title": "Kennisontwikkeling en -toepassing",
+            "label": "A16 · Kennisontwikkeling en -toepassing",
+            "concepts": [
+              "Kennisontwikkeling en -toepassing"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A16"
+            ]
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "M2.1 Homeostase",
+              "M2.2 Transport",
+              "M2.3 Assimilatie en dissimilatie"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B2"
+            ]
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "M3.1 Genexpressie",
+              "M3.2 Celdifferentiatie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelforganisatie",
+            "official_codes": [
+              "C1"
+            ]
+          },
+          {
+            "code": "M7",
+            "title": "Erfelijke eigenschap",
+            "label": "M7 · Erfelijke eigenschap",
+            "concepts": [
+              "M7.1 Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": "Reproductie",
+            "official_codes": [
+              "E4"
+            ]
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "M8.1 DNA",
+              "M8.2 Mutatie",
+              "M8.3 Recombinatie",
+              "M8.4 Variatie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie",
+            "official_codes": [
+              "F1"
+            ]
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "O1.1 Orgaan",
+              "O1.2 Fotosynthese",
+              "O1.3 Ademhaling",
+              "O1.4 Vertering",
+              "O1.5 Uitscheiding",
+              "O1.6 Transport"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B3"
+            ]
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "O2.1 Homeostase",
+              "O2.2 Hormonale regulatie",
+              "O2.3 Neurale regulatie"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B4"
+            ]
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "O3.1 Afweer"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B5"
+            ]
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "P1.1 Energiestroom",
+              "P1.2 Kringloop",
+              "P1.3 Dynamiek en evenwicht"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B8"
+            ]
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "P3.1 Voedselrelatie",
+              "P3.2 Duurzame ontwikkeling"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Interactie",
+            "official_codes": [
+              "D4"
+            ]
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "P4.1 Populatie",
+              "P4.2 Variatie",
+              "P4.3 Selectie",
+              "P4.4 Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie",
+            "official_codes": [
+              "F2"
+            ]
+          }
+        ],
+        "source_url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf",
+        "version": "2",
+        "issued": "2026-04",
+        "scope": "CE"
       }
     },
     "vwo": {
@@ -1708,18 +2062,10 @@
             "systemConcept": "Evolutie"
           }
         ]
-      }
-    }
-  },
-  "programmeFrameworks": {
-    "havo": {
-      "current": {
-        "id": "havo-current-ce-2024",
-        "label": "Huidig examenprogramma havo (vanaf CE 2024)",
-        "status": "established",
-        "effective_from": "CE 2024",
-        "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
-        "source_url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf",
+      },
+      "2028": {
+        "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+        "url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf",
         "endterms": [
           {
             "code": "A1",
@@ -1729,7 +2075,10 @@
               "Informatievaardigheden"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A1"
+            ]
           },
           {
             "code": "A2",
@@ -1739,7 +2088,10 @@
               "Communiceren"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A2"
+            ]
           },
           {
             "code": "A3",
@@ -1749,7 +2101,10 @@
               "Reflecteren op leren"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A3"
+            ]
           },
           {
             "code": "A4",
@@ -1759,7 +2114,10 @@
               "Studie en beroep"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A4"
+            ]
           },
           {
             "code": "A5",
@@ -1769,7 +2127,10 @@
               "Onderzoeken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A5"
+            ]
           },
           {
             "code": "A6",
@@ -1779,7 +2140,10 @@
               "Ontwerpen"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A6"
+            ]
           },
           {
             "code": "A7",
@@ -1789,7 +2153,10 @@
               "Modelvorming"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A7"
+            ]
           },
           {
             "code": "A8",
@@ -1799,7 +2166,10 @@
               "Natuurwetenschappelijk instrumentarium"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A8"
+            ]
           },
           {
             "code": "A9",
@@ -1809,7 +2179,10 @@
               "Waarderen en oordelen"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A9"
+            ]
           },
           {
             "code": "A11",
@@ -1819,7 +2192,10 @@
               "Vorm-functie denken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A11"
+            ]
           },
           {
             "code": "A12",
@@ -1829,7 +2205,10 @@
               "Ecologisch denken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A12"
+            ]
           },
           {
             "code": "A13",
@@ -1839,7 +2218,10 @@
               "Evolutionair denken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A13"
+            ]
           },
           {
             "code": "A14",
@@ -1849,7 +2231,10 @@
               "Systeemdenken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A14"
+            ]
           },
           {
             "code": "A15",
@@ -1859,7 +2244,10 @@
               "Contexten"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A15"
+            ]
           },
           {
             "code": "A16",
@@ -1869,7 +2257,24 @@
               "Kennisontwikkeling en -toepassing"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A16"
+            ]
+          },
+          {
+            "code": "M1",
+            "title": "Eiwitsynthese",
+            "label": "M1 · Eiwitsynthese",
+            "concepts": [
+              "M1.1 DNA",
+              "M1.2 Eiwitsynthese"
+            ],
+            "suggestedTheme": "Erfelijkheid en cellen",
+            "systemConcept": "Reproductie",
+            "official_codes": [
+              "B1"
+            ]
           },
           {
             "code": "M2",
@@ -1881,7 +2286,10 @@
               "M2.3 Assimilatie en dissimilatie"
             ],
             "suggestedTheme": "Stofwisseling en energie",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B2"
+            ]
           },
           {
             "code": "M3",
@@ -1892,17 +2300,38 @@
               "M3.2 Celdifferentiatie"
             ],
             "suggestedTheme": "Cellen en celprocessen",
-            "systemConcept": "Zelforganisatie"
+            "systemConcept": "Zelforganisatie",
+            "official_codes": [
+              "C1"
+            ]
+          },
+          {
+            "code": "M4",
+            "title": "Moleculaire en cellulaire interactie",
+            "label": "M4 · Moleculaire en cellulaire interactie",
+            "concepts": [
+              "M4.1 Genregulatie",
+              "M4.2 Celcommunicatie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Interactie",
+            "official_codes": [
+              "D1",
+              "D2"
+            ]
           },
           {
             "code": "M7",
-            "title": "Erfelijke eigenschap",
-            "label": "M7 · Erfelijke eigenschap",
+            "title": "Reproductie van het organisme",
+            "label": "M7 · Reproductie van het organisme",
             "concepts": [
               "M7.1 Erfelijke eigenschap"
             ],
             "suggestedTheme": "Erfelijkheid en voortplanting",
-            "systemConcept": "Reproductie"
+            "systemConcept": "Reproductie",
+            "official_codes": [
+              "E3.2"
+            ]
           },
           {
             "code": "M8",
@@ -1912,10 +2341,13 @@
               "M8.1 DNA",
               "M8.2 Mutatie",
               "M8.3 Recombinatie",
-              "M8.4 Variatie"
+              "M8.4 Genetische variatie"
             ],
             "suggestedTheme": "Evolutie en erfelijkheid",
-            "systemConcept": "Evolutie"
+            "systemConcept": "Evolutie",
+            "official_codes": [
+              "F1"
+            ]
           },
           {
             "code": "O1",
@@ -1930,7 +2362,10 @@
               "O1.6 Transport"
             ],
             "suggestedTheme": "Stofwisseling en transport",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B3"
+            ]
           },
           {
             "code": "O2",
@@ -1942,7 +2377,10 @@
               "O2.3 Neurale regulatie"
             ],
             "suggestedTheme": "Regeling en homeostase",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B4"
+            ]
           },
           {
             "code": "O3",
@@ -1952,7 +2390,23 @@
               "O3.1 Afweer"
             ],
             "suggestedTheme": "Afweer en bescherming",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B5"
+            ]
+          },
+          {
+            "code": "O9",
+            "title": "Reproductie van het organisme",
+            "label": "O9 · Reproductie van het organisme",
+            "concepts": [
+              "O9.1 Voortplanting"
+            ],
+            "suggestedTheme": "Voortplanting en ontwikkeling",
+            "systemConcept": "Reproductie",
+            "official_codes": [
+              "E3.1"
+            ]
           },
           {
             "code": "P1",
@@ -1964,7 +2418,23 @@
               "P1.3 Dynamiek en evenwicht"
             ],
             "suggestedTheme": "Ecologie en ecosystemen",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B8"
+            ]
+          },
+          {
+            "code": "P2",
+            "title": "Zelforganisatie van ecosystemen",
+            "label": "P2 · Zelforganisatie van ecosystemen",
+            "concepts": [
+              "P2.1 Dynamiek en evenwicht"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelforganisatie",
+            "official_codes": [
+              "C3"
+            ]
           },
           {
             "code": "P3",
@@ -1975,7 +2445,10 @@
               "P3.2 Duurzame ontwikkeling"
             ],
             "suggestedTheme": "Ecologie en ecosystemen",
-            "systemConcept": "Interactie"
+            "systemConcept": "Interactie",
+            "official_codes": [
+              "D5"
+            ]
           },
           {
             "code": "P4",
@@ -1988,14 +2461,381 @@
               "P4.4 Soortvorming"
             ],
             "suggestedTheme": "Evolutie en erfelijkheid",
-            "systemConcept": "Evolutie"
+            "systemConcept": "Evolutie",
+            "official_codes": [
+              "F2"
+            ]
           }
-        ]
+        ],
+        "source_url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf",
+        "version": "2",
+        "issued": "2026-04",
+        "scope": "CE"
+      }
+    }
+  },
+  "programmeFrameworks": {
+    "havo": {
+      "current": {
+        "id": "havo-current-ce-2028",
+        "label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+        "status": "established",
+        "effective_from": "CE 2028",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "source_url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf",
+        "endterms": [
+          {
+            "code": "A1",
+            "title": "Informatievaardigheden",
+            "label": "A1 · Informatievaardigheden",
+            "concepts": [
+              "Informatievaardigheden"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A1"
+            ]
+          },
+          {
+            "code": "A2",
+            "title": "Communiceren",
+            "label": "A2 · Communiceren",
+            "concepts": [
+              "Communiceren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A2"
+            ]
+          },
+          {
+            "code": "A3",
+            "title": "Reflecteren op leren",
+            "label": "A3 · Reflecteren op leren",
+            "concepts": [
+              "Reflecteren op leren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A3"
+            ]
+          },
+          {
+            "code": "A4",
+            "title": "Studie en beroep",
+            "label": "A4 · Studie en beroep",
+            "concepts": [
+              "Studie en beroep"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A4"
+            ]
+          },
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A5"
+            ]
+          },
+          {
+            "code": "A6",
+            "title": "Ontwerpen",
+            "label": "A6 · Ontwerpen",
+            "concepts": [
+              "Ontwerpen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A6"
+            ]
+          },
+          {
+            "code": "A7",
+            "title": "Modelvorming",
+            "label": "A7 · Modelvorming",
+            "concepts": [
+              "Modelvorming"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A7"
+            ]
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A8"
+            ]
+          },
+          {
+            "code": "A9",
+            "title": "Waarderen en oordelen",
+            "label": "A9 · Waarderen en oordelen",
+            "concepts": [
+              "Waarderen en oordelen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A9"
+            ]
+          },
+          {
+            "code": "A11",
+            "title": "Vorm-functie denken",
+            "label": "A11 · Vorm-functie denken",
+            "concepts": [
+              "Vorm-functie denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A11"
+            ]
+          },
+          {
+            "code": "A12",
+            "title": "Ecologisch denken",
+            "label": "A12 · Ecologisch denken",
+            "concepts": [
+              "Ecologisch denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A12"
+            ]
+          },
+          {
+            "code": "A13",
+            "title": "Evolutionair denken",
+            "label": "A13 · Evolutionair denken",
+            "concepts": [
+              "Evolutionair denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A13"
+            ]
+          },
+          {
+            "code": "A14",
+            "title": "Systeemdenken",
+            "label": "A14 · Systeemdenken",
+            "concepts": [
+              "Systeemdenken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A14"
+            ]
+          },
+          {
+            "code": "A15",
+            "title": "Contexten",
+            "label": "A15 · Contexten",
+            "concepts": [
+              "Contexten"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A15"
+            ]
+          },
+          {
+            "code": "A16",
+            "title": "Kennisontwikkeling en -toepassing",
+            "label": "A16 · Kennisontwikkeling en -toepassing",
+            "concepts": [
+              "Kennisontwikkeling en -toepassing"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A16"
+            ]
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "M2.1 Homeostase",
+              "M2.2 Transport",
+              "M2.3 Assimilatie en dissimilatie"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B2"
+            ]
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "M3.1 Genexpressie",
+              "M3.2 Celdifferentiatie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelforganisatie",
+            "official_codes": [
+              "C1"
+            ]
+          },
+          {
+            "code": "M7",
+            "title": "Erfelijke eigenschap",
+            "label": "M7 · Erfelijke eigenschap",
+            "concepts": [
+              "M7.1 Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": "Reproductie",
+            "official_codes": [
+              "E4"
+            ]
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "M8.1 DNA",
+              "M8.2 Mutatie",
+              "M8.3 Recombinatie",
+              "M8.4 Variatie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie",
+            "official_codes": [
+              "F1"
+            ]
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "O1.1 Orgaan",
+              "O1.2 Fotosynthese",
+              "O1.3 Ademhaling",
+              "O1.4 Vertering",
+              "O1.5 Uitscheiding",
+              "O1.6 Transport"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B3"
+            ]
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "O2.1 Homeostase",
+              "O2.2 Hormonale regulatie",
+              "O2.3 Neurale regulatie"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B4"
+            ]
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "O3.1 Afweer"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B5"
+            ]
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "P1.1 Energiestroom",
+              "P1.2 Kringloop",
+              "P1.3 Dynamiek en evenwicht"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B8"
+            ]
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "P3.1 Voedselrelatie",
+              "P3.2 Duurzame ontwikkeling"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Interactie",
+            "official_codes": [
+              "D4"
+            ]
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "P4.1 Populatie",
+              "P4.2 Variatie",
+              "P4.3 Selectie",
+              "P4.4 Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie",
+            "official_codes": [
+              "F2"
+            ]
+          }
+        ],
+        "scope": "CE",
+        "syllabus_version": "2"
       },
       "from2029": {
         "id": "slo-havo-concept-v2-2029",
         "label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
-        "status": "concept",
+        "status": "deferred",
         "intended_effective_from": "na vaststelling door OCW; invoeringsdatum nog niet vastgesteld",
         "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
         "source_url": "https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf",
@@ -2361,17 +3201,19 @@
             "title": "De leerling doet ervaring op met samenwerken om een groepsresultaat te bereiken.",
             "label": "ET45 · De leerling doet ervaring op met samenwerken om een groepsresultaat te bereiken. (F · Zelfontwikkeling)"
           }
-        ]
+        ],
+        "active": false,
+        "deferred_note": "Buiten actieve rubricering; niet gebruiken totdat de overgang naar het nieuwe examenprogramma opnieuw expliciet wordt voorbereid."
       }
     },
     "vwo": {
       "current": {
-        "id": "vwo-current-ce-2027",
-        "label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+        "id": "vwo-current-ce-2028",
+        "label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
         "status": "established",
-        "effective_from": "CE 2027",
-        "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
-        "source_url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf",
+        "effective_from": "CE 2028",
+        "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+        "source_url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf",
         "endterms": [
           {
             "code": "A1",
@@ -2381,7 +3223,10 @@
               "Informatievaardigheden"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A1"
+            ]
           },
           {
             "code": "A2",
@@ -2391,7 +3236,10 @@
               "Communiceren"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A2"
+            ]
           },
           {
             "code": "A3",
@@ -2401,7 +3249,10 @@
               "Reflecteren op leren"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A3"
+            ]
           },
           {
             "code": "A4",
@@ -2411,7 +3262,10 @@
               "Studie en beroep"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A4"
+            ]
           },
           {
             "code": "A5",
@@ -2421,7 +3275,10 @@
               "Onderzoeken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A5"
+            ]
           },
           {
             "code": "A6",
@@ -2431,7 +3288,10 @@
               "Ontwerpen"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A6"
+            ]
           },
           {
             "code": "A7",
@@ -2441,7 +3301,10 @@
               "Modelvorming"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A7"
+            ]
           },
           {
             "code": "A8",
@@ -2451,7 +3314,10 @@
               "Natuurwetenschappelijk instrumentarium"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A8"
+            ]
           },
           {
             "code": "A9",
@@ -2461,7 +3327,10 @@
               "Waarderen en oordelen"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A9"
+            ]
           },
           {
             "code": "A11",
@@ -2471,7 +3340,10 @@
               "Vorm-functie denken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A11"
+            ]
           },
           {
             "code": "A12",
@@ -2481,7 +3353,10 @@
               "Ecologisch denken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A12"
+            ]
           },
           {
             "code": "A13",
@@ -2491,7 +3366,10 @@
               "Evolutionair denken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A13"
+            ]
           },
           {
             "code": "A14",
@@ -2501,7 +3379,10 @@
               "Systeemdenken"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A14"
+            ]
           },
           {
             "code": "A15",
@@ -2511,7 +3392,10 @@
               "Contexten"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A15"
+            ]
           },
           {
             "code": "A16",
@@ -2521,7 +3405,10 @@
               "Kennisontwikkeling en -toepassing"
             ],
             "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
+            "systemConcept": "Vaardigheden",
+            "official_codes": [
+              "A16"
+            ]
           },
           {
             "code": "M1",
@@ -2532,7 +3419,10 @@
               "M1.2 Eiwitsynthese"
             ],
             "suggestedTheme": "Erfelijkheid en cellen",
-            "systemConcept": "Reproductie"
+            "systemConcept": "Reproductie",
+            "official_codes": [
+              "B1"
+            ]
           },
           {
             "code": "M2",
@@ -2544,7 +3434,10 @@
               "M2.3 Assimilatie en dissimilatie"
             ],
             "suggestedTheme": "Stofwisseling en energie",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B2"
+            ]
           },
           {
             "code": "M3",
@@ -2555,7 +3448,10 @@
               "M3.2 Celdifferentiatie"
             ],
             "suggestedTheme": "Cellen en celprocessen",
-            "systemConcept": "Zelforganisatie"
+            "systemConcept": "Zelforganisatie",
+            "official_codes": [
+              "C1"
+            ]
           },
           {
             "code": "M4",
@@ -2566,7 +3462,11 @@
               "M4.2 Celcommunicatie"
             ],
             "suggestedTheme": "Cellen en celprocessen",
-            "systemConcept": "Interactie"
+            "systemConcept": "Interactie",
+            "official_codes": [
+              "D1",
+              "D2"
+            ]
           },
           {
             "code": "M7",
@@ -2576,7 +3476,10 @@
               "M7.1 Erfelijke eigenschap"
             ],
             "suggestedTheme": "Erfelijkheid en voortplanting",
-            "systemConcept": "Reproductie"
+            "systemConcept": "Reproductie",
+            "official_codes": [
+              "E3.2"
+            ]
           },
           {
             "code": "M8",
@@ -2589,7 +3492,10 @@
               "M8.4 Genetische variatie"
             ],
             "suggestedTheme": "Evolutie en erfelijkheid",
-            "systemConcept": "Evolutie"
+            "systemConcept": "Evolutie",
+            "official_codes": [
+              "F1"
+            ]
           },
           {
             "code": "O1",
@@ -2604,7 +3510,10 @@
               "O1.6 Transport"
             ],
             "suggestedTheme": "Stofwisseling en transport",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B3"
+            ]
           },
           {
             "code": "O2",
@@ -2616,7 +3525,10 @@
               "O2.3 Neurale regulatie"
             ],
             "suggestedTheme": "Regeling en homeostase",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B4"
+            ]
           },
           {
             "code": "O3",
@@ -2626,7 +3538,10 @@
               "O3.1 Afweer"
             ],
             "suggestedTheme": "Afweer en bescherming",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B5"
+            ]
           },
           {
             "code": "O9",
@@ -2636,7 +3551,10 @@
               "O9.1 Voortplanting"
             ],
             "suggestedTheme": "Voortplanting en ontwikkeling",
-            "systemConcept": "Reproductie"
+            "systemConcept": "Reproductie",
+            "official_codes": [
+              "E3.1"
+            ]
           },
           {
             "code": "P1",
@@ -2648,7 +3566,10 @@
               "P1.3 Dynamiek en evenwicht"
             ],
             "suggestedTheme": "Ecologie en ecosystemen",
-            "systemConcept": "Zelfregulatie"
+            "systemConcept": "Zelfregulatie",
+            "official_codes": [
+              "B8"
+            ]
           },
           {
             "code": "P2",
@@ -2658,7 +3579,10 @@
               "P2.1 Dynamiek en evenwicht"
             ],
             "suggestedTheme": "Ecologie en ecosystemen",
-            "systemConcept": "Zelforganisatie"
+            "systemConcept": "Zelforganisatie",
+            "official_codes": [
+              "C3"
+            ]
           },
           {
             "code": "P3",
@@ -2669,7 +3593,10 @@
               "P3.2 Duurzame ontwikkeling"
             ],
             "suggestedTheme": "Ecologie en ecosystemen",
-            "systemConcept": "Interactie"
+            "systemConcept": "Interactie",
+            "official_codes": [
+              "D5"
+            ]
           },
           {
             "code": "P4",
@@ -2682,14 +3609,19 @@
               "P4.4 Soortvorming"
             ],
             "suggestedTheme": "Evolutie en erfelijkheid",
-            "systemConcept": "Evolutie"
+            "systemConcept": "Evolutie",
+            "official_codes": [
+              "F2"
+            ]
           }
-        ]
+        ],
+        "scope": "CE",
+        "syllabus_version": "2"
       },
       "from2029": {
         "id": "slo-vwo-concept-v2",
         "label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
-        "status": "concept",
+        "status": "deferred",
         "intended_effective_from": "na vaststelling door OCW; invoeringsdatum nog niet vastgesteld",
         "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
         "source_url": "https://www.slo.nl/publish/pages/22463/conceptexamenprogramma-biologie-vwo-versie-2.pdf",
@@ -3055,8 +3987,72 @@
             "title": "De leerling doet ervaring op met samenwerken om een groepsresultaat te bereiken.",
             "label": "ET45 · De leerling doet ervaring op met samenwerken om een groepsresultaat te bereiken. (F · Zelfontwikkeling)"
           }
-        ]
+        ],
+        "active": false,
+        "deferred_note": "Buiten actieve rubricering; niet gebruiken totdat de overgang naar het nieuwe examenprogramma opnieuw expliciet wordt voorbereid."
       }
     }
+  },
+  "rubriceringGuidance2028": {
+    "source": "CvTE-syllabi biologie havo en vwo 2028, versie 2 (april 2026)",
+    "contextAreas": [
+      "Energie",
+      "Gezondheid of gezondheidszorg",
+      "Duurzaamheid",
+      "Voeding",
+      "Voedselproductie",
+      "Sport",
+      "Wereldbeeld",
+      "Veiligheid"
+    ],
+    "masteryLevels": {
+      "benoemen": [
+        "Benoemen",
+        "Beschrijven",
+        "Herkennen",
+        "Identificeren",
+        "Selecteren"
+      ],
+      "verklaren": [
+        "Bepalen",
+        "Onderscheiden",
+        "Specificeren",
+        "Toelichten",
+        "Toepassen",
+        "Uitleggen",
+        "Verklaren",
+        "Verrichten",
+        "Verwerken",
+        "Voorstel doen"
+      ],
+      "beargumenteren": [
+        "Analyseren",
+        "(Be)argumenteren",
+        "Beoordelen",
+        "Beredeneren",
+        "Conclusie trekken",
+        "Hypothese opstellen",
+        "Keuze maken",
+        "Realiseren",
+        "Redeneringen hanteren",
+        "Relaties/verbanden leggen",
+        "Vereenvoudigen",
+        "Evalueren"
+      ]
+    },
+    "classificationRules": [
+      "Gebruik de CE-eindtermen en specificaties voor het juiste schoolniveau; gebruik SE-only subdomeinen niet als CE-doel.",
+      "Bewaar de officiële B-F-code naast de M/O/P-nummering uit de syllabus; de officiële subdomeinnamen en -nummers zijn niet gewijzigd.",
+      "Kies het specifieke deelconcept dat aantoonbaar door de vraag wordt getoetst; gebruik de lijst deelconcepten als niveau- en detailaanduiding, niet als verplichte of uitputtende woordenlijst.",
+      "Baseer de rubricering op de feitelijke leerlinghandeling en gebruik vraag, context, antwoordmodel en beoordelingscriteria samen.",
+      "Onderscheid het beheersingsniveau uit de specificatie van het examenwerkwoord in de vraag; deze hoeven niet overeen te komen.",
+      "Ken een contextgebied alleen toe als de inhoudelijke context dit ondersteunt; een contextvermelding is op zichzelf geen inhoudelijke eindtermkoppeling.",
+      "Een vaardigheid uit domein A wordt alleen gekoppeld als die vaardigheid daadwerkelijk wordt getoetst, niet automatisch omdat de vraag een grafiek, tabel of afbeelding bevat.",
+      "Koppel één primaire eindterm en alleen aanvullende eindtermen wanneer zelfstandige, rechtstreeks getoetste leerlinghandelingen aantoonbaar zijn; forceer geen match.",
+      "Leg bij iedere koppeling concreet bewijs uit vraag, context of correctievoorschrift en een korte inhoudelijke motivering vast.",
+      "Wanneer de vraag buiten de expliciete CE-specificaties valt of de bron ambigu is, markeer haar voor controle in plaats van een passende code te verzinnen."
+    ],
+    "deferredFramework": "SLO-nieuw-examenprogramma-vanaf-2029",
+    "deferredFrameworkActive": false
   }
 }
