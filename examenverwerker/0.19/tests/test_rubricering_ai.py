@@ -603,18 +603,15 @@ class RubriceringAITests(unittest.TestCase):
         self.assertEqual(payload["context_areas"], config["guidance"]["contextAreas"])
         self.assertEqual(payload["mastery_levels_and_verbs"], config["guidance"]["masteryLevels"])
         self.assertEqual(
-            payload["curriculum_specification_source"]["candidate_action_specifications_and_endterms"],
-            config["guidance"]["specificationText"]["mop_content"],
-        )
-        self.assertEqual(
             payload["curriculum_specification_source"]["source_sha256"],
             config["guidance"]["specificationText"]["source_sha256"],
         )
-        self.assertEqual(
-            payload["curriculum_specification_index"],
-            config["guidance"]["specificationIndex"],
-        )
-        self.assertIn("A6, specificatie 4", json.dumps(payload["curriculum_specification_index"]))
+        prompt_index = payload["curriculum_specification_index"]
+        self.assertEqual(prompt_index["mop"]["M2.1"][3]["number"], 4)
+        self.assertIn("herkennen dat cellen zichzelf reguleren", prompt_index["mop"]["M2.1"][3]["candidate_action"])
+        self.assertIn("A6, specificatie 4", json.dumps(prompt_index))
+        self.assertTrue(prompt_index["domain_a"]["A6"]["manual_review_required"] is False)
+        self.assertNotIn("pdf_page", json.dumps(prompt_index))
         self.assertTrue(any("vanaf 2029" in rule for rule in payload["rules"]))
         self.assertNotIn("future_programme", payload)
         self.assertNotIn("future_matches", payload["required_json"]["questions"][0])
