@@ -2303,3 +2303,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden en grafieken niet visueel geïnspecteerd; figuurafhankelijke interpretaties blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zeven voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 245 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 810 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2024 tijdvak 1 Q01–16.
+
+
+### Batch vwo 2024 tijdvak 1 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: nicotine tijdens vroege embryonale ontwikkeling, Spitsbergenrendieren en hun veranderende dieet, en koolmezen na bestrijding van de buxusmot. Onderwerpen: homeostase; nicotine, acetylcholinereceptoren en dopamine; chemische afweer van planten; klassieke veredeling; stamceldifferentiatie; onderzoeksopzet; erfelijkheid; wet van Fick en gaswisseling; beperkingen van embryoïdonderzoek; oppervlakte-inhoudsverhouding en warmteverlies; natuurlijke selectie; voedselconcurrentie; nutriëntenkringloop tussen zee en toendra; bestrijdingsmiddelen in voedselketens.
+- Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; MC-vragen zijn conceptueel toegelicht en exacte optie-redeneringen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 229 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 826 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2024 tijdvak 1 Q17–32.
