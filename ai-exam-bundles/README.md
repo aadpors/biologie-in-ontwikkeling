@@ -64,3 +64,16 @@ Bij succes wordt uitsluitend `ai-exam-bundles/reviewed-question-ids.json` atomai
 
 De actieve redactionele overrides bevatten alleen actuele CvTE-koppelingen. Eerdere SLO-koppelingen vanaf 2029 zijn apart bewaard in \`editorial-overrides-2029-archive.json\`; dit archief wordt niet door de bundelbouwer geladen.
 
+
+## Doorlopende BiNaS-koppeling en voortgang — 24 december 2026
+
+De voortgang is losgekoppeld van de bundelgoedkeuring: een inhoudelijk onderzochte BiNaS-verwijzing is niet automatisch een goedgekeurde AI-bronbundel.
+
+- `scripts/build-binas-reference-index.mjs` bouwt `binas-reference-index.json` en `binas-review-progress.json` vanuit de actuele manifest- en overridebestanden.
+- Het register groepeert tabelverwijzingen per editie/tabel en toont de BioScope-vraag-ID's die eraan gekoppeld zijn. Titels worden bewust niet ingevuld zolang ze niet in het eigen BiNaS-exemplaar gecontroleerd zijn.
+- De voortgangsregistratie bevat alle 1.189 manifestvragen. Een bestaande tabelverwijzing krijgt `existing_reference_needs_verification`; een vraag zonder bestaande verwijzing krijgt `not_started`. De 31 bestaande vragen met verwijzingen en de 46 vragen met hints worden dus niet als inhoudelijk geverifieerd voorgesteld.
+- Reviewstatussen zijn `reference_verified`, `no_binas_needed`, `hints_drafted` en `validated`. Vul `reviewer`, `lastReviewedAt` en een korte controle-aantekening pas in na de feitelijke controle.
+- Bij opnieuw uitvoeren bewaart de generator de bestaande status, datum, reviewer en notities. Nieuwe vragen worden automatisch aan de queue toegevoegd. Verwijderde manifestvragen verdwijnen uit de gegenereerde queue; controleer de diff bij wijzigingen in de dataset.
+- Voer vanuit de repository-root uit met `node scripts/build-binas-reference-index.mjs`. Bekijk de diff van beide JSON-bestanden en commit de index/voortgang apart van eventuele inhoudelijke bundelgoedkeuring.
+- Gebruik voor verificatie het eigen, rechtmatig verkregen BiNaS 7-exemplaar. De repository en deze bestanden bevatten alleen eigen metadata, tabel-ID's, vraag-ID's en hints; geen BiNaS-PDF, afbeeldingen, tabeltekst of overgenomen waarden.
+- Verwerk inhoud in kleine, afgeronde batches: analyse van vraag/context/CV → tabel identificeren → tabel en relevantie controleren → eigen hintstappen opstellen → CV-puntstappen nalopen → status op gevalideerd zetten. Stop na een batch; de voortgangsfile is het hervatpunt.
