@@ -235,6 +235,9 @@ jobs:
           node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs tests/ai-source-review-page.test.mjs tests/apply-ai-source-review.test.mjs
           node --check scripts/create-review-batch.mjs
           node --test tests/create-review-batch.test.mjs
+          node scripts/create-review-batch.mjs --lane syllabus --limit 8 --out "$RUNNER_TEMP/bioscope-syllabus-batch.json"
+          node scripts/create-review-batch.mjs --lane binas --limit 8 --out "$RUNNER_TEMP/bioscope-binas-batch.json"
+          node -e "const fs=require('node:fs'); for (const name of ['bioscope-syllabus-batch.json','bioscope-binas-batch.json']) { const batch=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+name,'utf8')); if (batch.purpose !== 'fingerprint_bound_review_candidate_not_approval' || batch.selectedQuestionCount < 1 || !batch.sourceSnapshot.sourceCommit) throw new Error('Invalid real-data batch: '+name); console.log(name+': '+batch.selectedQuestionCount+' questions, '+batch.remainingCandidateCount+' remaining'); }"
       - name: Test isolated Cloudflare AI helper and usage limits
         working-directory: cloudflare/ai-exam-coach
         run: |
