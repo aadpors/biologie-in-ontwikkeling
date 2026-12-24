@@ -110,8 +110,8 @@ export function validateSyllabusResult(result, { question, taxonomy, specificati
     if (endterm && !endterm.concepts.includes(current.concept_code)) errors.push("unknown_concept_for_endterm");
     if (endterm && endterm.label !== current.endterm_label) errors.push("endterm_label_mismatch");
     if (endterm && ["A15", "A16"].includes(endterm.code) && level === "vwo") errors.push("vwo_a15_a16_source_inconsistency");
-    if (!String(current.rationale || "").trim() || !String(current.evidence || "").trim()) {
-      errors.push("missing_mapping_rationale_or_evidence");
+    if (String(current.rationale || "").trim().length < 20 || String(current.evidence || "").trim().length < 20) {
+      errors.push("mapping_rationale_or_evidence_too_short");
     }
     const validateSpecificationAndMastery = (assignment, term, label) => {
       const specificationRef = String(assignment.specification_ref || "").trim();
@@ -136,8 +136,8 @@ export function validateSyllabusResult(result, { question, taxonomy, specificati
       if (!String(specificationText || "").toLowerCase().includes(specificationRef.toLowerCase())) {
         errors.push(label + "_specification_ref_not_found_in_official_syllabus_text");
       }
-      if (!String(assignment.rationale || "").trim() || !String(assignment.evidence || "").trim()) {
-        errors.push(label + "_missing_rationale_or_evidence");
+      if (String(assignment.rationale || "").trim().length < 20 || String(assignment.evidence || "").trim().length < 20) {
+        errors.push(label + "_rationale_or_evidence_too_short");
       }
     };
     if (endterm) validateSpecificationAndMastery(current, endterm, "primary");
@@ -173,7 +173,7 @@ export function validateBinasResult(result, { question, binasIndex }) {
   const known = new Set((binasIndex?.tables || []).map(item => item.table));
   for (const reference of result?.referenceTables || []) {
     if (!known.has(reference.table)) errors.push("unknown_binas_table_id");
-    if (!String(reference.rationale || "").trim()) errors.push("missing_table_rationale");
+    if (String(reference.rationale || "").trim().length < 20) errors.push("table_rationale_too_short");
   }
   if (!Array.isArray(result?.hints) || result.hints.length !== 2 ||
       result.hints.some((hint, index) => hint?.stage !== index + 1 || typeof hint.text !== "string" || !hint.text.trim())) {
