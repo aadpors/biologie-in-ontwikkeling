@@ -8212,9 +8212,15 @@
         "endterm_code": "A14",
         "endterm_label": "A14 · Systeemdenken",
         "concept_code": "Systeemdenken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het verbinden van organisatieniveaus en de relaties tussen onderdelen van biologische systemen. De vraag vraagt om 4 molecuulniveau 1 celniveau 2 orgaanniveau 3 organismeniveau   voor de juiste volgorde van de nummers 1 ; dat sluit aan bij Systeemdenken.",
+        "rationale": "De vraag toetst het ordenen van oorzaak en gevolg over verschillende organisatieniveaus: een moleculaire verandering in insulinereceptoren werkt door op celniveau, vervolgens op orgaanniveau (hypothalamus) en uiteindelijk op organismeniveau (meer drinken). Dit past specifiek bij systeemdenken over de invloed van onderliggende organisatieniveaus op de werking van hogere niveaus.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A14",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 21 vraagt vier veranderingen bij diabetes type 2 in oorzaak-gevolgvolgorde te zetten en bij elke verandering het organisatieniveau te noemen. Het correctievoorschrift geeft de volgorde 4 → 1 → 2 → 3 en de niveaus molecuul → cel → orgaan → organisme. Dit correspondeert met A14.2, de invloed van lagere organisatieniveaus op hogere.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8255,12 +8261,18 @@
       "question_number": 22,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.5 Uitscheiding",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart de verhoogde urineproductie doordat glucose in de voorurine de terugresorptie van water beïnvloedt; dit betreft nierfunctie en uitscheiding.",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag toetst de bijdrage van de nieren aan de waterhuishouding. Bij onbehandelde diabetes blijft meer glucose in de voorurine aanwezig; daardoor neemt de osmotische waarde van de voorurine toe en wordt minder water teruggeresorbeerd. Het gevolg is een grotere urineproductie. Dit is de rol van de nieren bij de homeostase.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 22 vraagt waardoor de urineproductie toeneemt bij onbehandelde diabetes type 2. Het officiële correctievoorschrift geeft A: de terugresorptie van water neemt af. Dit sluit aan bij de bijdrage van de nieren aan de homeostase (O2.1.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
