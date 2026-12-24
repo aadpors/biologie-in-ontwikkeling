@@ -12,7 +12,10 @@ import {
 } from "../scripts/cloudflare-content-review-utils.mjs";
 import {
   validateReviewRepositoryCommit,
-  validateSyllabusForApply
+  validateSyllabusForApply,
+  validateReviewEnvelope,
+  validatePrimaryStatus,
+  validateBundleBinding
 } from "../scripts/apply-cloudflare-content-review.mjs";
 import { responseNeurons } from "../scripts/run-cloudflare-content-review.mjs";
 
@@ -339,4 +342,40 @@ test("BiNaS candidate validation requires known table IDs and exactly two hint s
   const bad = structuredClone(result);
   bad.referenceTables[0].table = "999Z";
   assert.ok(validateBinasResult(bad, { question, binasIndex: index }).errors.includes("unknown_binas_table_id"));
+});
+
+
+
+test("apply rejects forged review envelopes and repository/model mismatches", () => {
+  const commit = "c".repeat(40);
+  const valid = {
+    schemaVersion: 1, lane: "syllabus", purpose: "machine_review_candidate_not_approval",
+    models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
+    repositoryCommit: commit, createdAt: "2026-12-24T22:00:00.000Z", results: []
+  };
+  assert.equal(validateReviewEnvelope(valid, commit), true);
+  assert.equal(validateReviewEnvelope({ ...valid, purpose: "approved" }, commit), false);
+  assert.equal(validateReviewEnvelope({ ...valid, models: { ...valid.models, verifier: "untrusted-model" } }, commit), false);
+  assert.equal(validateReviewEnvelope({ ...valid, repositoryCommit: "d".repeat(40) }, commit), false);
+  assert.equal(validateReviewEnvelope({ ...valid, createdAt: "not-a-date" }, commit), false);
+  assert.equal(validateReviewEnvelope({ ...valid, schemaVersion: 99 }, commit), false);
+});
+
+test("apply rejects primary results whose status conflicts with the review lane", () => {
+  assert.equal(validatePrimaryStatus("syllabus", "machine_verified", "ready"), true);
+  assert.equal(validatePrimaryStatus("syllabus", "control_required", "ready"), false);
+  assert.equal(validatePrimaryStatus("binas", "machine_verified_no_binas_needed", "no_binas_needed"), true);
+  assert.equal(validatePrimaryStatus("binas", "machine_verified_no_binas_needed", "ready"), false);
+  assert.equal(validatePrimaryStatus("binas", "candidate_requires_private_binas_page", "ready"), true);
+  assert.equal(validatePrimaryStatus("binas", "candidate_requires_private_binas_page", "no_binas_needed"), false);
+});
+
+test("apply binds each review to the exact manifest fingerprint, hash and safe bundle path", () => {
+  const item = { sourceFingerprint: "a".repeat(64), bundlePath: "questions/havo-2024-t1-q01.json", bundleSha256: "b".repeat(64) };
+  const manifest = { sourceFingerprint: item.sourceFingerprint, bundlePath: item.bundlePath, bundleSha256: item.bundleSha256 };
+  assert.equal(validateBundleBinding(item, manifest), true);
+  assert.equal(validateBundleBinding(item, { ...manifest, sourceFingerprint: "c".repeat(64) }), false);
+  assert.equal(validateBundleBinding(item, { ...manifest, bundleSha256: "d".repeat(64) }), false);
+  assert.equal(validateBundleBinding({ ...item, bundlePath: "../../scripts/exam-programme-rubricering.json" }, manifest), false);
+  assert.equal(validateBundleBinding({ ...item, sourceFingerprint: "short" }, manifest), false);
 });
