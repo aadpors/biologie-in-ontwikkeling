@@ -240,16 +240,16 @@ test("question bundles include all matching context fragments, question and offi
   assert.equal(approvedBundle.review.status,"approved");
   assert.notEqual(bundle.bundleVersion,undefined);
 
-  // Prepared hints are part of the source fingerprint and invalidate an earlier review.
+  // Generated hints are editorial output, not source material: they must not invalidate their own review fingerprint.
   const approvedFingerprint=second.questions["havo-2026-t1-q04"].sourceFingerprint;
   editorialOverrides.questions["havo-2026-t1-q04"].preparedHints[0].text =
     "Zoek eerst welke grootheid in de grafiek verandert.";
   fs.writeFileSync(editorialOverridesPath,JSON.stringify(editorialOverrides,null,2)+"\n");
   const changedHint=await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
-  assert.notEqual(changedHint.questions["havo-2026-t1-q04"].sourceFingerprint,approvedFingerprint);
-  assert.equal(changedHint.questions["havo-2026-t1-q04"].approved,false,
-    "Changing a prepared hint must invalidate the previous source review");
-  assert.equal(changedHint.questions["havo-2026-t1-q04"].available,false);
+  assert.equal(changedHint.questions["havo-2026-t1-q04"].sourceFingerprint,approvedFingerprint);
+  assert.equal(changedHint.questions["havo-2026-t1-q04"].approved,true,
+    "A generated hint change must not make a reviewed source look new");
+  assert.equal(changedHint.questions["havo-2026-t1-q04"].available,true);
 
   // A change to a chunked official source invalidates the previous content review.
   const hintFingerprint=changedHint.questions["havo-2026-t1-q04"].sourceFingerprint;
