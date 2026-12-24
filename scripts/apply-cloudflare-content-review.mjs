@@ -27,6 +27,23 @@ function requireHash(value, label) {
   if (typeof value !== "string" || !/^[a-f0-9]{64}$/i.test(value)) throw new Error("Ongeldige " + label + ".");
 }
 
+export function validateSyllabusForApply(primary, { question, questionId, sourceFingerprint, taxonomy }) {
+  if (!question || !["havo", "vwo"].includes(question.level) || !taxonomy) {
+    return { valid: false, errors: ["apply_time_syllabus_context_missing"] };
+  }
+  // The persisted rubric records do not carry the runtime identity fields used
+  // by validateSyllabusResult. Bind those from the fingerprint-checked review item.
+  const validationQuestion = { ...question, questionId, sourceFingerprint };
+  const specificationText = taxonomy.rubriceringGuidance2028
+    ?.specificationTextByLevel?.[question.level]?.content || "";
+  return validateSyllabusResult(primary, {
+    question: validationQuestion,
+    taxonomy,
+    specificationText,
+    level: question.level
+  });
+}
+
 function main() {
   const resultPath = process.argv[2];
   if (!resultPath) throw new Error("Gebruik: node scripts/apply-cloudflare-content-review.mjs <review-result.json>");
@@ -43,7 +60,6 @@ function main() {
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
   const ledgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
-  const usagePath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-usage.json");
   const ledger = fs.existsSync(ledgerPath)
     ? readJson(ledgerPath, "Cloudflare-reviewledger")
     : { schemaVersion: 1, purpose: "audit metadata only; not a learner approval register", questions: {} };
@@ -113,10 +129,8 @@ function main() {
         continue;
       }
       const validation = review.lane === "syllabus"
-        ? validateSyllabusResult(item.primary, {
-            question, taxonomy,
-            specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[question.level].content,
-            level: question.level
+        ? validateSyllabusForApply(item.primary, {
+            question, questionId, sourceFingerprint: item.sourceFingerprint, taxonomy
           })
         : validateBinasResult(item.primary, { question: { questionId, sourceFingerprint: item.sourceFingerprint }, binasIndex });
       if (!validation.valid) {
@@ -202,7 +216,10 @@ function main() {
       }
       question.detailed_2028_review = detail;
       if (item.status !== "machine_verified") {
-        question.current.revalidation_status = "detail_review_pending_control_required";
+        question.current = {
+          ...(question.current || {}),
+          revalidation_status: "detail_review_pending_control_required"
+        };
       }
       applied.push({ questionId, lane: review.lane, status: detail.status });
     } else {
