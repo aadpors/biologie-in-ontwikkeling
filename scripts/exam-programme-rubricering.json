@@ -9931,9 +9931,17 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De leerling verklaart hoe waterverzadiging en zuurstofgebrek de dissimilatie in wortelcellen verminderen. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie.",
+        "rationale": "Waterverzadiging van de bodem verdringt lucht uit bodemporiën, waardoor zuurstoftekort bij wortels ontstaat en de aerobe dissimilatie in wortelcellen afneemt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M2.3 Assimilatie en dissimilatie",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "verklaren",
+        "evidence": "CV Q9: het antwoord moet blijken dat zuurstoftekort ontstaat.",
+        "official_codes": [
+          "B2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9979,9 +9987,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag herkent de houtvaten die anorganische sapstromen in een plant vervoeren. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "rationale": "Herkennen van houtvaten/xyleem in wortel- en stengeldwarsdoorsneden als transportvaten voor anorganisch sap.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6 Transport",
+        "mastery_level": "toepassen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV Q10: antwoord D. Vraag vraagt welke aangeduide vaten anorganische sapstromen vervoeren.",
+        "official_codes": [
+          "B3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10028,9 +10044,17 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "De leerling redeneert of een resistentie-eigenschap via het zaad aan de volgende generatie wordt doorgegeven. Dit valt binnen M7 · Erfelijke eigenschap; het bijbehorende concept is M7.1 Erfelijke eigenschap.",
+        "rationale": "De uit een pit gegroeide plant erft de eigenschap niet van de resistente onderstam; erfelijke informatie komt via de bloemdragende, vatbare delen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M7.1 Erfelijke eigenschap",
+        "mastery_level": "toepassen",
+        "mastery_verb": "beredeneren",
+        "evidence": "CV Q11: nee; erfelijke eigenschappen worden bepaald door de bloemdragende delen die vatbaar zijn voor fytoftora, of alleen niet-resistente genen worden doorgegeven.",
+        "official_codes": [
+          "E4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10076,9 +10100,17 @@
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
         "concept_code": "M3.1 Genexpressie",
-        "rationale": "De vraag koppelt celdifferentiatie aan het aan- en uitzetten van genen voor een gespecialiseerde functie. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.1 Genexpressie.",
+        "rationale": "Differentiatie tot melkproducerende cel hangt samen met veranderde expressie van genen, niet met mutatie of verdwijnen van genen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M3.1 Genexpressie",
+        "mastery_level": "toepassen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV Q12: antwoord A — expressie van genen voor melkproductie verandert.",
+        "official_codes": [
+          "C1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10122,9 +10154,17 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De leerling verklaart hoe oxytocine via het bloed de melkafgifte regelt en hoe klierweefsel wordt ingedeeld. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "rationale": "Oxytocine wordt via het bloed naar de melkklieren vervoerd; melkklieren zijn exocrien. Dit is één geïntegreerde meerkeuzehandeling, geen aparte orgaan-koppeling.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.2 Hormonale regulatie",
+        "mastery_level": "toepassen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV Q13: antwoord B — oxytocine via bloed; melkklieren exocrien.",
+        "official_codes": [
+          "B4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10168,9 +10208,17 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De vraag herkent positieve en negatieve terugkoppeling bij de regulatie van melkproductie. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "rationale": "FIL-eiwit remt melkproductie en vormt negatieve terugkoppeling: het gaat om regulatie van de melkproductie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.2 Hormonale regulatie",
+        "mastery_level": "toepassen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV Q14: antwoord A — aanwezigheid van FIL-eiwit remt de aanmaak van moedermelk; negatieve terugkoppeling.",
+        "official_codes": [
+          "B4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10214,9 +10262,17 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling herkent antistoffen uit moedermelk als passieve natuurlijke immuniteit. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "Antistoffen uit moedermelk worden door de baby ontvangen zonder dat het eigen afweersysteem ze zelf produceert: passieve natuurlijke immuniteit.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O3.1 Afweer",
+        "mastery_level": "toepassen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV Q15: antwoord D — passieve natuurlijke immuniteit.",
+        "official_codes": [
+          "B5"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10261,9 +10317,17 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag toetst de rol van oligosachariden als voedingsbron voor gunstige darmbacteriën bij baby's. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "rationale": "Oligosachariden uit moedermelk bevoordelen bifidobacteriën die deze kunnen afbreken. De drie uitspraken vormen één geïntegreerde taak; geen zelfstandige tweede koppeling.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P3.1 Voedselrelatie",
+        "mastery_level": "toepassen",
+        "mastery_verb": "beoordelen",
+        "evidence": "CV Q16: 1 juist, 2 juist, 3 onjuist. Oligosachariden zijn voor de baby onverteerbaar maar worden door bifidobacteriën afgebroken.",
+        "official_codes": [
+          "D4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
