@@ -2279,3 +2279,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden en grafieken niet visueel geïnspecteerd; figuurafhankelijke interpretaties blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zeven voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 284 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 771 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2023 tijdvak 2 Q01–16.
+
+
+### Batch vwo 2023 tijdvak 2 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: kleurpatroon kleine monarchvlinder, medicijnen tegen ebola en Striga. Onderwerpen: allelen en fenotypen; taxonomie; reproductieve isolatie; gekoppelde genen en crossing-over; levensvatbaarheid van genotypen; RNA-virussen; antigeenpresentatie; bloedstolling; remdesivir en adenine; hybridomacellen; GP-oppervlakte-eiwit; passieve en actieve immunisatie; pioniersoorten; natuurlijke selectie op kiemingsrespons; mutualisme tussen sorghum en mycorrhiza.
+- Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; figuurafhankelijke interpretaties blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 268 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 787 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2023 tijdvak 2 Q17–32.
