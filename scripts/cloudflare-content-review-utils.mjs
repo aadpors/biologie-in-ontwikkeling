@@ -82,9 +82,9 @@ export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVI
   return Math.max(1, primary + verifier);
 }
 
-export function validateSyllabusResult(result, { question, taxonomy, specificationText }) {
+export function validateSyllabusResult(result, { question, taxonomy, specificationText, level: suppliedLevel }) {
   const errors = [];
-  const level = question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo";
+  const level = suppliedLevel || (question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo");
   const active = taxonomy?.levels?.[level]?.["2028"];
   if (!active || !Array.isArray(active.endterms)) errors.push("active_2028_taxonomy_missing");
   if (result?.questionId !== question?.questionId) errors.push("question_id_mismatch");
