@@ -2047,3 +2047,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. MC-vragen zijn conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 656 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 399 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2025 tijdvak 2 Q33–48.
+
+
+### Batch havo 2025 tijdvak 2 Q33–44 — voorlopige hints (24 december 2026)
+
+- Twaalf vragen, 24 hints. Contexten: Koeientoilet, Kameleon bekent kleur en Nierfalen bij katten. Onderwerpen: stikstofbeschikbaarheid en concurrentie tussen planten; biotische en abiotische overlevingsfactoren; soortvorming en reproductieve isolatie; populatiedynamiek; enzymactiviteit en temperatuur; snelle neurale kleurregeling; erfelijkheid; nierbouw en urinevorming; filtratie en terugresorptie; aminozuurtransport naar levercellen.
+- Q45–48 ontbreken in de huidige manifest; daarom zijn alleen de twaalf aanwezige vragen verwerkt. Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd; geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle twaalf voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 644 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 411 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2026 tijdvak 1 Q01–16.
