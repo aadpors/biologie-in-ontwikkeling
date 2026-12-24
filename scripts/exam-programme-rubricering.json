@@ -48713,11 +48713,11 @@
           "B3"
         ],
         "concept_code": "O1.6 Transport",
-        "specification_ref": "O1.6, specificaties 4 en 6",
+        "specification_ref": "O1.6, specificatie 6",
         "mastery_level": "benoemen",
         "mastery_verb": "beschrijven",
-        "rationale": "De vraag laat de kandidaat de route van opgenomen verteringsproducten herkennen via bloed- en lymfevaten. Dat sluit aan bij O1.6.4 (functie van bloedbestanddelen, bloedplasma, weefselvloeistof en lymfe) en O1.6.6 (verband tussen bloedvatenstelsel en lymfevatenstelsel).",
-        "evidence": "Het correctievoorschrift noemt Q het golgi-systeem, R een haarvat/bloedvat/(poort)ader en S een lymfevat/borstbuis. De bloed- en lymferoute is de centrale biologische handeling; het benoemen van het Golgi-systeem vraagt daarnaast afzonderlijke herkenning van een celonderdeel.",
+        "rationale": "De vraag laat de kandidaat de route van opgenomen verteringsproducten herkennen via bloed- en lymfevaten. De koppeling is specifiek O1.6.6: beschrijven wat het verband is tussen het bloedvatenstelsel en het lymfevatenstelsel. Het afzonderlijk benoemen van het Golgi-systeem is als aanvullende koppeling opgenomen.",
+        "evidence": "Het correctievoorschrift noemt Q het golgi-systeem, R een haarvat/bloedvat/(poort)ader en S een lymfevat/borstbuis. De gevraagde route van chylomicronen via bloed- en lymfevaten toetst rechtstreeks de relatie tussen beide transportstelsels.",
         "additional_matches": [
           {
             "endterm_code": "M2",
