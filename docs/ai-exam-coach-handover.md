@@ -1482,3 +1482,22 @@ De centrale records bevatten per vraag een onderbouwde rationale, bewijs uit opg
 
 Voortgang centrale detailherbeoordeling: **73 van 1.189 vragen voltooid; 1.116 nog open**. Dit omvat havo 2021 tijdvak 1 vragen 1–43 en havo 2021 tijdvak 2 vragen 1–30. De resterende vragen van havo 2021 tijdvak 2 (Q31–42) zijn nog niet herbeoordeeld. De detailreview van centrale rubricering is geen menselijke goedkeuring van de afzonderlijke AI-bronbundels.
 
+
+## BiNaS-verwerkingsstraat ingericht — 24 december 2026
+
+**Nieuwe bestanden en commits**
+- `scripts/build-binas-reference-index.mjs`: generator op basis van het actuele AI-bundelmanifest en `editorial-overrides.json` (commit `b4565a5ca53c387d7b58c8f8d9a5c50b5483a65c`).
+- `ai-exam-bundles/binas-reference-index.json`: eerste automatisch gegenereerde tabelindex (commit `bec66fbd8b74abc30863b5c9de8245bc599c7383`).
+- `ai-exam-bundles/binas-review-progress.json`: hervatbare statusregistratie voor alle 1.189 examenvragen (commit `bb8ffeb4fe10e87ba3b3525ce90e32e03e719e71`).
+- `ai-exam-bundles/README.md`: workflow, statusbetekenissen en privacy-/reviewafspraken gedocumenteerd (commit `d28630e959676a2b463074bc36ac41a531732412`).
+
+**Startinventaris**
+- 34 unieke BiNaS-tabel-ID's in het register, uit 31 bestaande examenvragen.
+- 46 vragen hebben al voorbereide hints; deze zijn gemarkeerd als `prepared_hints_need_review`, niet als geverifieerd.
+- 31 vragen met bestaande tabelverwijzingen staan op `existing_reference_needs_verification`.
+- 1.158 vragen zonder geregistreerde BiNaS-verwijzing staan op `not_started`.
+- 0 vraagverwijzingen zijn door deze automatisering als inhoudelijk geverifieerd of gevalideerd aangemerkt.
+- De index bevat geen BiNaS-tabelinhoud, afbeeldingen, PDF's of overgenomen waarden. Tabeltitels blijven leeg totdat ze aan het privé-exemplaar zijn gecontroleerd.
+
+**Werkwijze hervatten**
+Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` uit. Het script behoudt eerder ingevulde reviewstatus, datum, reviewer en notities, en voegt nieuwe manifestvragen toe. Controleer altijd de JSON-diff voordat deze wordt vastgelegd. De inhoudelijke volgende batch vereist toegang tot het eigen BiNaS 7-exemplaar en de relevante originele examenvraag/context/CV; zonder dat materiaal geen status `reference_verified` of `validated` toekennen.
