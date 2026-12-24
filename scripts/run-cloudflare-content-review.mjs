@@ -76,15 +76,16 @@ function responseNeurons(model, payload) {
   const usage = payload?.result?.usage || payload?.usage || {};
   const input = Number(usage.prompt_tokens ?? usage.input_tokens ?? 0);
   const output = Number(usage.completion_tokens ?? usage.output_tokens ?? 0);
-  const inputRate = model === CLOUDFLARE_MODELS.primary ? 9091 : 24545;
-  const outputRate = model === CLOUDFLARE_MODELS.primary ? 27273 : 77273;
+  const inputRate = model === CLOUDFLARE_MODELS.primary ? 9091 : 40909;
+  const outputRate = model === CLOUDFLARE_MODELS.primary ? 27273 : 290909;
   const calculated = Math.ceil(input * inputRate / 1_000_000 + output * outputRate / 1_000_000);
   return { inputTokens: input, outputTokens: output, estimatedNeurons: calculated };
 }
 
 async function callModel(model, system, prompt, images, token, accountId) {
-  const content = [{ type: "text", text: JSON.stringify(prompt) }];
+  const content = [];
   for (const image of images) content.push({ type: "image_url", image_url: { url: image.url } });
+  content.push({ type: "text", text: JSON.stringify(prompt) });
   const url = "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/" + model;
   let response;
   try {
@@ -102,6 +103,7 @@ async function callModel(model, system, prompt, images, token, accountId) {
       ],
       max_tokens: REVIEW_LIMITS.maxOutputTokens,
       temperature: 0.1,
+      ...(model === CLOUDFLARE_MODELS.verifier ? { reasoning_effort: "low" } : {}),
         response_format: { type: "json_object" }
       })
     });
