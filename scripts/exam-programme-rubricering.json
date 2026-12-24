@@ -48725,11 +48725,11 @@
               "B2"
             ],
             "concept_code": "M2.1 Homeostase",
-            "specification_ref": "M2.1, specificatie 3",
+            "specification_ref": "M2.1, specificatie 4",
             "mastery_level": "benoemen",
             "mastery_verb": "benoemen",
             "role": "aanvullende rechtstreekse koppeling",
-            "rationale": "Het correct benoemen van het Golgi-systeem vereist herkenning van een onderdeel van een eukaryote cel. M2.1.3 specificeert dat de kandidaat onderdelen van eukaryote cellen kan benoemen en hun functies kan beschrijven.",
+            "rationale": "M2.1.4 specificeert dat de kandidaat onderdelen van eukaryote cellen kan benoemen. Het correct benoemen van het Golgi-systeem is een zelfstandige celbiologische handeling.",
             "evidence": "Het correctievoorschrift benoemt Q expliciet als het Golgi-systeem; dit is een afzonderlijk celonderdeel naast de gevraagde bloed- en lymfevaten."
           }
         ],
@@ -48782,10 +48782,10 @@
           "B2"
         ],
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "specification_ref": "M2.3, specificaties 5 en 6",
-        "mastery_level": "benoemen",
-        "mastery_verb": "beschrijven",
-        "rationale": "De vraag toetst welke processen vetzuren in cellen kunnen ondersteunen. Vetzuren kunnen worden afgebroken tot acetyl-CoA voor de aerobe dissimilatie en kunnen worden gebruikt bij de opbouw van membranen. Daarmee worden zowel M2.3.6 (aerobe dissimilatie en energievoorziening) als M2.3.5 (assimilatie en vorming van bouwstoffen) geraakt.",
+        "specification_ref": "M2.3, specificaties 7 en 9",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "rationale": "De vraag toetst welke processen vetzuren in cellen kunnen ondersteunen. Vetzuren kunnen worden gebruikt bij de aanmaak van bouwstoffen, waaronder membraanlipiden (M2.3.7), en worden afgebroken via aerobe dissimilatie (M2.3.9).",
         "evidence": "Vraag 21 laat drie uitspraken over het gebruik van vetzuren beoordelen. Het officiële correctievoorschrift geeft 1 juist, 2 onjuist en 3 juist. Uitspraken 1 en 3 toetsen respectievelijk afbraak van vetzuren voor de energievoorziening en gebruik bij membraanopbouw; eiwitsynthese uit vetzuren is onjuist.",
         "additional_matches": [],
         "previous_framework_id": "vwo-current-ce-2027",
