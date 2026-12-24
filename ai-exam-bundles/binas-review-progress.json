@@ -2399,12 +2399,12 @@
       "questionId": "havo-2022-t2-q26",
       "bundleComplete": true,
       "sourceFingerprint": "618fb4617680496f51a72fc006450b28af792197fa74c7924711f37007d02f4f",
-      "status": "hints_drafted",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "drafted_need_review",
+      "hintsStatus": "validated",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Inhoudelijke beeldcontrole blijft vereist."
+      "notes": "Vraagbeeld en beide contextfragmenten visueel gecontroleerd; officiële beoordelingscriteria gecontroleerd in de actuele bundel. Antibiotica remmen/doden normale mondbacteriën, waardoor ziekteverwekkers minder concurrentie hebben en zich kunnen vestigen. Twee beoordelingspunten. Geen BiNaS-tabel nodig."
     },
     "havo-2022-t2-q27": {
       "questionId": "havo-2022-t2-q27",
