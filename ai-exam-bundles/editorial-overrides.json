@@ -1571,16 +1571,16 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Betrouwbaarheid gaat over de mate waarin herhaalde metingen vergelijkbare resultaten opleveren. Validiteit gaat over de vraag of je daadwerkelijk meet wat je wilt onderzoeken."
+          "text": "Denk bij uitspraak 1 na over de vraag of de gekozen bacteriesoort geschikt is om overdracht door de tongzoen te onderzoeken. Als deze bacteriën normaal nauwelijks in de mond voorkomen, kun je een gevonden toename dan beter aan de tongzoen koppelen?"
         },
         {
           "stage": 2,
-          "text": "Beoordeel de beschreven meetmethode afzonderlijk op spreiding/herhaalbaarheid en op geschiktheid om de onderzoeksvraag te beantwoorden. Een methode kan betrouwbaar zijn zonder valide te zijn."
+          "text": "Denk bij uitspraak 2 aan wat er gebeurt wanneer je het onderzoek met meerdere stelletjes uitvoert. Worden de uitkomsten daardoor bij herhaling consistenter, of meet je daardoor iets anders?"
         }
       ],
       "editorialNotes": [
-        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
-        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+        "Vraagtekst, context en officieel CV visueel gecontroleerd. De zeldzame aanwezigheid van de gebruikte melkzuurbacteriën in de mond beïnvloedt de validiteit: de meting is beter toe te schrijven aan overdracht. Onderzoek met meerdere stelletjes beïnvloedt de betrouwbaarheid doordat de uitkomst minder afhankelijk wordt van één enkel stel. Correct antwoord volgens CV: C.",
+        "Geen BiNaS-tabel nodig: de vraag toetst onderzoeksvaliditeit en -betrouwbaarheid."
       ]
     },
     "havo-2022-t2-q26": {
