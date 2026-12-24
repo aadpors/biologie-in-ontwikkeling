@@ -154,9 +154,11 @@ function main() {
         binasRecord.notes = "Twee modellen bevestigden dat geen directe BiNaS-tabel nodig is. Twee hintstappen zijn opgesteld en tegen vraag/context/CV gecontroleerd.";
         binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
         binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
+        const existingOverride = overrides.questions[questionId] || {};
         overrides.questions[questionId] = {
-          ...(overrides.questions[questionId] || {}),
-          referenceResources: [],
+          ...existingOverride,
+          referenceResources: (existingOverride.referenceResources || [])
+            .filter(resource => resource?.title !== "BiNaS"),
           preparedHints: item.primary.hints
         };
         record.status = "machine_verified_no_binas_needed";
@@ -182,15 +184,19 @@ function main() {
               : "Twee modellen hebben een tabel- en hintkandidaat opgesteld. De exacte BiNaS-pagina was niet beschikbaar; tabelkoppeling blijft onbevestigd.";
             binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
             binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
+            const existingOverride = overrides.questions[questionId] || {};
             overrides.questions[questionId] = {
-              ...(overrides.questions[questionId] || {}),
-              referenceResources: proposedRefs.map(ref => ({
+              ...existingOverride,
+              referenceResources: [
+                ...(existingOverride.referenceResources || []).filter(resource => resource?.title !== "BiNaS"),
+                ...proposedRefs.map(ref => ({
                 type: "licensed_reference",
                 title: "BiNaS",
                 edition: "7e editie",
                 table: ref.table,
-                availabilityPolicy: "Niet opgenomen in BioScope. Voorlopige tabelkandidaat; exacte tabelpagina nog niet gecontroleerd. Reproduceer geen tabelinhoud of afbeelding."
-              })),
+                  availabilityPolicy: "Niet opgenomen in BioScope. Voorlopige tabelkandidaat; exacte tabelpagina nog niet gecontroleerd. Reproduceer geen tabelinhoud of afbeelding."
+                }))
+              ],
               preparedHints: item.primary.hints
             };
             record.status = binasRecord.status === "validated" ? "machine_verified" : "candidate_requires_private_binas_page";
