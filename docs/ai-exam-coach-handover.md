@@ -2095,3 +2095,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. MC-vragen conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 569 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 486 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2026 tijdvak 2 Q33–48.
+
+
+### Batch havo 2026 tijdvak 2 Q33–46 — voorlopige hints (24 december 2026)
+
+- Veertien vragen, 28 hints. Contexten: Katten bekennen kleur en Paarden voeren zonder brokken. Onderwerpen: melaninesynthese (tyrosine/tyrosinase); RNA versus DNA; puntmutatie en stopcodon; allelen en pigmentvorming; denaturatie van eiwitten; overerving en vachtkleurpatronen; vertering van plantaardig voer; enzymactiviteit bij lage temperatuur; osmotische waarde en waterresorptie; onderzoeksconclusies; soortvorming.
+- Q47–48 ontbreken in de huidige manifest; daarom zijn alleen de veertien aanwezige vragen verwerkt. Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle veertien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 555 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 500 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: de resterende vwo-vragen vanaf vwo 2021 tijdvak 1.
