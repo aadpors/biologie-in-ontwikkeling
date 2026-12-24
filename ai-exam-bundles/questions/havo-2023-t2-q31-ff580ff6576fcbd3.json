@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2023-t2-q31",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "41bde228c5e53362f156b0770e41ac5e6d77c4918c51a0f22ee31d6b65e5450f",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7460367b61ceebaac46b-context-05",
+    "title": "Het gevaar van mestgassen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p14-q29",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 14
+      },
+      {
+        "id": "auto-context-before-p15-q31",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 16,
+        "pageNumber": 15
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t2-q31",
+    "number": 31,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "alleen bij zuurstofarme omstandigheden",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "alleen bij zuurstofrijke omstandigheden",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "bij beide",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M2",
+          "official_codes": [
+            "B2"
+          ],
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag gaat over dissimilatie en bacteriële omzetting van organische stoffen in de mestkelder.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-15.png",
+      "sha256": "172aa3d2e307b9e831fe9720bb2b4d7c16a3191cbb7121bcb142120834c9daf3",
+      "contentType": "image/png",
+      "sizeBytes": 95891,
+      "alt": "Contextfragment 15 bij Het gevaar van mestgassen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-16.png",
+      "sha256": "d59a0ecf0383eadec58c1fae257e59d30cd5d467a1f8ccd51530257a7404d0e0",
+      "contentType": "image/png",
+      "sizeBytes": 95495,
+      "alt": "Contextfragment 16 bij Het gevaar van mestgassen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-31-861f13d03453.png",
+      "sha256": "bc4f12ce40739d27d746c3ebd77b253d0cc180d2bdb1696cfd6f58244c00c946",
+      "contentType": "image/png",
+      "sizeBytes": 37112,
+      "alt": "Examenopgave 31"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t2-mcq-31.jpg?v=041b1ed46b2894b401c06f0f15925c6b9ab1c39ff0ff38ec5df8da16bff6cf14",
+      "sha256": "041b1ed46b2894b401c06f0f15925c6b9ab1c39ff0ff38ec5df8da16bff6cf14",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2553,
+      "alt": "Officieel correctievoorschrift bij vraag 31"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/ha-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/HA-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t2-q31",
+    "contextGroupId": "7460367b61ceebaac46b-context-05"
+  }
+}

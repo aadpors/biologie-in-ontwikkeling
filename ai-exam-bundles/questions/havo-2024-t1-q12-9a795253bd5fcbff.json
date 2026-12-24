@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2024-t1-q12",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0042293c3669c4d56c519e0adfafc0de913a2d32fa673de0c8c31dcaabf224ef",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "0f7289667395649db252-context-02",
+    "title": "Op jacht met SnailSnap",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q10",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "fragment-1796380448659-60",
+        "title": "Handmatig geselecteerde context",
+        "order": 6,
+        "pageNumber": 7
+      },
+      {
+        "id": "auto-context-between-p7-11-12",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 7,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t1-q12",
+    "number": 12,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "adaptatie       fitness",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "adaptatie     genenpool",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "selectiedruk    fitness",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "selectiedruk   genenpool",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.3 Selectie",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.3 Selectie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verbindt temperatuurverandering met selectie, aanpassing en fitness in een populatie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-05.png",
+      "sha256": "e25819d31a1062ecf5b1fecffb43632981d4908fa42d73686ef3ddc313a60f86",
+      "contentType": "image/png",
+      "sizeBytes": 159510,
+      "alt": "Contextfragment 5 bij Op jacht met SnailSnap"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-06.png",
+      "sha256": "3d890c7e05cd75ffc66bf053e6c05d72eac6ea73721e2641f7991360deecfd9c",
+      "contentType": "image/png",
+      "sizeBytes": 49049,
+      "alt": "Contextfragment 6 bij Op jacht met SnailSnap"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-07.png",
+      "sha256": "2d61491f8117bbdd6a6411218a416be0331a16b3cdf04014e904c073a47eb679",
+      "contentType": "image/png",
+      "sizeBytes": 27680,
+      "alt": "Contextfragment 7 bij Op jacht met SnailSnap"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/opgaven_fragments/selected-question-12-2d8929b0ccea.png",
+      "sha256": "a000c238a36676c69c6969b823c50644fe156e4d017eb85f582a3f1d3481c728",
+      "contentType": "image/png",
+      "sizeBytes": 46369,
+      "alt": "Examenopgave 12"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t1-mcq-12.jpg?v=a424194e21a1ad61e389d0512af1de22b6f9713cc9dbeb06bb7b07231e322e68",
+      "sha256": "a424194e21a1ad61e389d0512af1de22b6f9713cc9dbeb06bb7b07231e322e68",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2622,
+      "alt": "Officieel correctievoorschrift bij vraag 12"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t1-q12",
+    "contextGroupId": "0f7289667395649db252-context-02"
+  }
+}

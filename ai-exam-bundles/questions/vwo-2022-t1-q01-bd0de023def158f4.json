@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2022-t1-q01",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "f010d3646a070d6eb11ad1db0f926573511896c89e0c4182f0faf7ff8d0134b9",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "436031b0d5fff7fee7e3-context-01",
+    "title": "Gevaarlijk afslankmiddel",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Gevaarlijk afslankmiddel",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t1-q01",
+    "number": 1,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.5 Uitscheiding",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.5 Uitscheiding",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen nierfunctie, uitscheiding en regulering van water en opgeloste stoffen. De vraag vraagt om Uit het antwoord moet blijken dat   er (door zo’n middel) wel gewichtsafname is doordat je meer water ver; dat sluit aan bij O1.5 Uitscheiding.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   er (door zo’n middel) wel gewichtsafname is doordat je meer water\nverliest                                                          1\n•   (maar dat) er geen verlies is van lichaamsvet / geen verlies is van\norganische stoffen / op langere termijn weer water zal worden\nopgenomen                                                      1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png",
+      "sha256": "1ea7f4e68bed7e1a3047db1a2a0852c48e153217767d8f156fc183eab419079b",
+      "contentType": "image/png",
+      "sizeBytes": 54400,
+      "alt": "Contextfragment 1 bij Gevaarlijk afslankmiddel"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-01-5ea9d3213e7b.png",
+      "sha256": "e80ea853505a77a11c4c124dde004e95467037c5311c457ad7418b82289305ea",
+      "contentType": "image/png",
+      "sizeBytes": 18721,
+      "alt": "Examenopgave 1"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t1-open-1.jpg?v=2dd0259a35cf4de55f9edef13c91d3fb4ea663dae51254bfb6f3ef301a6e0646",
+      "sha256": "2dd0259a35cf4de55f9edef13c91d3fb4ea663dae51254bfb6f3ef301a6e0646",
+      "contentType": "image/jpeg",
+      "sizeBytes": 43556,
+      "alt": "Officieel correctievoorschrift bij vraag 1"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t1-q01",
+    "contextGroupId": "436031b0d5fff7fee7e3-context-01"
+  }
+}

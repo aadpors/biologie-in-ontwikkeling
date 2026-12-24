@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2021-t1-q01",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "bda881794bf4db6dc3d1e132dc18aafb2bfb0ae55b3e0ad9538d7211ad9c1781",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "f0a2f11e42b6c02f96bc-context-01",
+    "title": "Ledlampjes voorkomen hartritmestoornis",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Ledlampjes voorkomen hartritmestoornis",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t1-q01",
+    "number": 1,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag koppelt een stolsel in de linkerboezem aan een herseninfarct en richt zich op transport van bloed en de gevolgen van een verstopping.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending",
+          "endterms": [
+            {
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1",
+              "concept_label": "O1.1 · Orgaan",
+              "role": "primary",
+              "rationale": "De vraag gebruikt de bouw van de bloedsomloop, met name de linkerboezem, als anatomische basis voor het ontstaan van een stolsel."
+            },
+            {
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.6",
+              "concept_label": "O1.6 · Transport",
+              "role": "primary",
+              "rationale": "De vraag toetst hoe een stolsel met de bloedstroom kan worden vervoerd en een herseninfarct kan veroorzaken."
+            }
+          ]
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "84C1",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    },
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "84A1",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Gebruik BiNaS 7, tabel 84C1, om de linker- en rechterboezem in het hart te herkennen. Volg vanaf beide boezems de verbinding naar de bijbehorende kamer en let op de labels; baseer links en rechts niet alleen op de plaats op de afbeelding."
+    },
+    {
+      "stage": 2,
+      "text": "Volg daarna in tabel 84A1 de bloedstroom vanaf beide harthelften. Vergelijk welke route via de aorta naar het lichaam en het hoofd gaat en welke route eerst via de longslagader naar de longen loopt. Koppel die route aan de vraag waar een stolsel de hersenen kan bereiken."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift geeft antwoord A: alleen een stolsel in de linkerboezem kan via de linkerkamer en aorta in de grote bloedsomloop en richting de hersenen komen. Een stolsel uit de rechterboezem gaat eerst via de rechterkamer naar de longen. Gebruik de labels in 84C1 om verwarring over de kijkrichting van het hart te voorkomen."
+  ],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-01.png",
+      "sha256": "483bdc1605f38e299083096ea9a4de049aff56a8112e92e2f6412ba7624fd53b",
+      "contentType": "image/png",
+      "sizeBytes": 155584,
+      "alt": "Contextfragment 1 bij Ledlampjes voorkomen hartritmestoornis"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-01-231b2883500f.png",
+      "sha256": "2cc479ebc8a1445e586637a70d01270c769f7e197ffd590e71c1734e7a4f4601",
+      "contentType": "image/png",
+      "sizeBytes": 32559,
+      "alt": "Examenopgave 1"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t1-mcq-1.jpg?v=eb2d12715233f3b02875d1d95c353fa994fa3f902dde7155cea629b5fb62bcb9",
+      "sha256": "eb2d12715233f3b02875d1d95c353fa994fa3f902dde7155cea629b5fb62bcb9",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2368,
+      "alt": "Officieel correctievoorschrift bij vraag 1"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t1-q01",
+    "contextGroupId": "f0a2f11e42b6c02f96bc-context-01"
+  }
+}

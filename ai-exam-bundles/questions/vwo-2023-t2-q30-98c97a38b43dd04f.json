@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2023-t2-q30",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "29f1c6e22b358f821c092166fe4bed53838bf3471f45180e9826d2faae6ed2ba",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7f26bfa4f9c0d327c232-context-04",
+    "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p13-q25",
+        "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+        "order": 13,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t2-q30",
+    "number": 30,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "links                   meer",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "links                     minder",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "rechts                 meer",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "rechts                   minder",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De kandidaat voorspelt hoe een hogere zuurstofaffiniteit van hemoglobine de zuurstofdissociatiecurve en zuurstofafgifte beïnvloedt.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/derived/contexts/selected-context-13.png",
+      "sha256": "45033721084ebdb53fb4ac2bdf7dddebaec1c28e5335cdb0e83a13446744e379",
+      "contentType": "image/png",
+      "sizeBytes": 156544,
+      "alt": "Contextfragment 13 bij Nieuwe behandelmethodes voor sikkelcelanemie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/derived/opgaven_fragments/selected-question-30-dad62daf1cb0.png",
+      "sha256": "4833d62fa2aecc8e85da19c8dceca00180385683e3ef4c75cd05911f130db6b2",
+      "contentType": "image/png",
+      "sizeBytes": 42382,
+      "alt": "Examenopgave 30"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t2-mcq-30.jpg?v=40ecf918885705bcd7e808cf9dfd31b94f2ccbccb788d3567fb970c3557a3a96",
+      "sha256": "40ecf918885705bcd7e808cf9dfd31b94f2ccbccb788d3567fb970c3557a3a96",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2707,
+      "alt": "Officieel correctievoorschrift bij vraag 30"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/sources/VW-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/sources/VW-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t2-q30",
+    "contextGroupId": "7f26bfa4f9c0d327c232-context-04"
+  }
+}

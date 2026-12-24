@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2025-t2-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "6323144bb82c182ad29163b3d8655faf4e4337a976a008c95a7e2071c34ab3eb",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "f525a72f519f8e8d725a-context-06",
+    "title": "Dwergolifanten op Sicilië",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 21,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t2-q39",
+    "number": 39,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.4 Soortvorming",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.4 Soortvorming",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag onderscheidt allopatrische en sympatrische soortvorming bij eilandpopulaties die geografisch van het vasteland geïsoleerd zijn.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "allopatrische soortvorming, met een toelichting waaruit blijkt dat er\n(geografische) isolatie is / dat de soortvorming geografisch gescheiden\nplaatsvindt",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/contexts/selected-context-21.png",
+      "sha256": "9ccb10aa9bdd5130adf39a80970e6fc02272a94f764010077c7cc461d60b5798",
+      "contentType": "image/png",
+      "sizeBytes": 104620,
+      "alt": "Contextfragment 21 bij Dwergolifanten op Sicilië"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/opgaven_fragments/selected-question-39-0dfba3fde934.png",
+      "sha256": "0a4e9dc5192eba3513764a3ba86f5fe2f0d1a6b8093ff0a386a27457133f6185",
+      "contentType": "image/png",
+      "sizeBytes": 24467,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t2-open-39.jpg?v=fd52a1ab3975f57ae360dee7589d6d6e5049b27e074e44abee545ecf69282e35",
+      "sha256": "fd52a1ab3975f57ae360dee7589d6d6e5049b27e074e44abee545ecf69282e35",
+      "contentType": "image/jpeg",
+      "sizeBytes": 30029,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2025-t2-q39",
+    "contextGroupId": "f525a72f519f8e8d725a-context-06"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2026-t1-q09",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "2bccf7a635cf5337f467f2ee2c0a81a99cec19897b1618c105711f031651d3b7",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "564b6b3a936efeb7cc0b-context-01",
+    "title": "Bloedplaatjes belaagd",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-1",
+        "title": "Automatisch contextvoorstel — zichtbare inhoud vóór de eerste vragen",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "fragment-1796048835594-68",
+        "title": "Handmatig geselecteerde context",
+        "order": 3,
+        "pageNumber": 4
+      },
+      {
+        "id": "auto-context-between-7-8",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 5,
+        "pageNumber": 5
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t1-q09",
+    "number": 9,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "2,6%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "4,0%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "16%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "27%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "71%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "F",
+        "text": "84%",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E3.2"
+          ],
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling berekent de frequentie van personen zonder HPA-1a met Hardy-Weinberg op basis van allelfrequenties; de kern is de kans op een erfelijk genotype.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-01.png",
+      "sha256": "a4e345bf69a589cd98383f3cfea64fd6c839f7da01873131af31b7f574baf5dd",
+      "contentType": "image/png",
+      "sizeBytes": 60827,
+      "alt": "Contextfragment 1 bij Bloedplaatjes belaagd"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-03.png",
+      "sha256": "bde477fd9a88ea08fa2351d03e25827c98c8c02e6fb88d927482b0145cf77be5",
+      "contentType": "image/png",
+      "sizeBytes": 56861,
+      "alt": "Contextfragment 3 bij Bloedplaatjes belaagd"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-05.png",
+      "sha256": "05cdce10ef4952b9ff8e11108c378a1176d69b6eeeba3cef7279bf752ccf9abd",
+      "contentType": "image/png",
+      "sizeBytes": 14793,
+      "alt": "Contextfragment 5 bij Bloedplaatjes belaagd"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/opgaven_fragments/selected-question-09.png",
+      "sha256": "5d7641a3359006bee1eee4eeb0f26b381a232619e765e29898ff3fcf59a03744",
+      "contentType": "image/png",
+      "sizeBytes": 46035,
+      "alt": "Examenopgave 9"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t1-mcq-9.jpg?v=14b3ccb39e4a1109b80047a75c6d4f4a69e96a5304710c8cf2de4beae7e60a6e",
+      "sha256": "14b3ccb39e4a1109b80047a75c6d4f4a69e96a5304710c8cf2de4beae7e60a6e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 7656,
+      "alt": "Officieel correctievoorschrift bij vraag 9"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t1-q09",
+    "contextGroupId": "564b6b3a936efeb7cc0b-context-01"
+  }
+}

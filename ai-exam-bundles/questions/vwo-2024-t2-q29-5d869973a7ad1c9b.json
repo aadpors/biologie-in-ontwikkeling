@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2024-t2-q29",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "fef53c1692b58446edeb378c2cea14f9e9ffea7793a1ce205042946fa32f6cbc",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-04",
+    "title": "Slaap herstelt DNA",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p15-q29",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 15
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q29",
+    "number": 29,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "endocrien          geremd",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "endocrien           gestimuleerd",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "exocrien           geremd",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "exocrien            gestimuleerd",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.2 Hormonale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.2 Hormonale regulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst de endocriene functie van de epifyse en lichtafhankelijke melatonineproductie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-15.png",
+      "sha256": "84bff382edc5b603a60de2a013ab8885c90f38c3abac41c473155909d99cdade",
+      "contentType": "image/png",
+      "sizeBytes": 52788,
+      "alt": "Contextfragment 15 bij Slaap herstelt DNA"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-29-e6cc5be2cf30.png",
+      "sha256": "7adf0c48ea76bbb45f3fa89f29b66115a135cb91687d790f932af5757067ce44",
+      "contentType": "image/png",
+      "sizeBytes": 24705,
+      "alt": "Examenopgave 29"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-mcq-29.jpg?v=a1138d187d4278e00f25ae797a8845d63bd018b27fbbbb5aa84822ef03d6a668",
+      "sha256": "a1138d187d4278e00f25ae797a8845d63bd018b27fbbbb5aa84822ef03d6a668",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2742,
+      "alt": "Officieel correctievoorschrift bij vraag 29"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q29",
+    "contextGroupId": "7bb76280054b93554797-context-04"
+  }
+}

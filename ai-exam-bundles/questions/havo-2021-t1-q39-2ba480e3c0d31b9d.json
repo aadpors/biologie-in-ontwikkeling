@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t1-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0619177c8a0506217ac1a08ce8eb037dda9050aa20906f534f3c77bd649572c0",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-08",
+    "title": "Vleermuizen bedreigd!",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p20-q37",
+        "title": "Vleermuizen bedreigd!",
+        "order": 21,
+        "pageNumber": 20
+      },
+      {
+        "id": "fragment-1797340786856-67",
+        "title": "Vleermuizen bedreigd!",
+        "order": 22,
+        "pageNumber": 21
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q39",
+    "number": 39,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A5",
+          "official_codes": [
+            "A5"
+          ],
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "specification_ref": "A5",
+          "mastery_level": "vaardigheid",
+          "mastery_verb": "n.v.t.",
+          "rationale": "A5, specificatie 5, is rechtstreeks getoetst: de kandidaat herkent de samenstelling van de controlegroep in een experimenteel onderzoeksontwerp. De controlegroep krijgt dezelfde fysiologische zoutoplossing zonder de onderzochte schimmel, zodat het effect van de schimmel kan worden vergeleken.",
+          "evidence": "De context beschrijft drie groepen vleermuizen: een groep geïnjecteerd met NAPd in fysiologische zoutoplossing, een groep met EUPd in fysiologische zoutoplossing en een controlegroep. De vraag vraagt wat de injectievloeistof van groep 3 bevatte. Het officiële correctievoorschrift geeft fysiologische zoutoplossing zonder schimmel.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "fysiologische zoutoplossing (zonder schimmel)",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+      "sha256": "10d0e9b54dcfaf6cf3b207baab32d5005bd0f7917cecc1d174613dc19e65b396",
+      "contentType": "image/png",
+      "sizeBytes": 180780,
+      "alt": "Contextfragment 21 bij Vleermuizen bedreigd!"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+      "sha256": "e68c33bcb62d63954dc4f4f3551e0de61df852943088ac71ee7e9c5486a38941",
+      "contentType": "image/png",
+      "sizeBytes": 82222,
+      "alt": "Contextfragment 22 bij Vleermuizen bedreigd!"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-39-7c9207e3eddf.png",
+      "sha256": "beb88158a34e52889c339bd0ca87510ba8a38155308443279bbcc500f374fda6",
+      "contentType": "image/png",
+      "sizeBytes": 12100,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-open-39.jpg?v=e7e8773e22813fdabe7b5fcd7f6db171bedab1379387b1263250d77bd1b2a3fe",
+      "sha256": "e7e8773e22813fdabe7b5fcd7f6db171bedab1379387b1263250d77bd1b2a3fe",
+      "contentType": "image/jpeg",
+      "sizeBytes": 13118,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q39",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-08"
+  }
+}

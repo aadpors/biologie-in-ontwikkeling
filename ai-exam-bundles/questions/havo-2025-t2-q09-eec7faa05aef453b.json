@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2025-t2-q09",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "5b50ba1bc53a5e3014c455c4ddaacf8ac2afae706ef0e41ee6be0db7c19318a6",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "6c725b2b6305bb4deb8d-context-02",
+    "title": "Zwarte kip",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p4-q5",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 3,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t2-q09",
+    "number": 9,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Erfelijke eigenschap",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E4"
+          ],
+          "endterm": "M7 · Erfelijke eigenschap",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst M7.1 Erfelijke eigenschap binnen het thema erfelijkheid en voortplanting. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat (bij inteelt) de kans groot is dat beide ouders hetzelfde (recessieve) afwijkende allel hebben. / dat beide ouders drager zijn van een (.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat (bij inteelt) de kans groot is dat beide\nouders hetzelfde (recessieve) afwijkende allel hebben. / dat beide ouders\ndrager zijn van een (recessief) afwijkend allel.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-03.png",
+      "sha256": "4426daff952d01d88e8465926e57c96fa2f6d04224f052c85716c810bdb4b204",
+      "contentType": "image/png",
+      "sizeBytes": 163833,
+      "alt": "Contextfragment 3 bij Zwarte kip"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-09-d557a8ea04b7.png",
+      "sha256": "ef934a7198b03a834892bbe9d44c5ca6c7aa738f615cb35af1217f5a80c5a63c",
+      "contentType": "image/png",
+      "sizeBytes": 22476,
+      "alt": "Examenopgave 9"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t2-open-9.jpg?v=2d62484aebe4126726fd5c65084f3bb7c3dd19e080b21d9be7c69cf270a43dca",
+      "sha256": "2d62484aebe4126726fd5c65084f3bb7c3dd19e080b21d9be7c69cf270a43dca",
+      "contentType": "image/jpeg",
+      "sizeBytes": 35548,
+      "alt": "Officieel correctievoorschrift bij vraag 9"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t2-q09",
+    "contextGroupId": "6c725b2b6305bb4deb8d-context-02"
+  }
+}

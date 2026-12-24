@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2023-t1-q24",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "be3776ab11aa23a3372db466e9b70d110cfc353c2034fee1c78132fd1f513ac8",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "02bc2c7b77e88f1a4a02-context-04",
+    "title": "Planten 'horen' bij vliegen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p12-q24",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 11,
+        "pageNumber": 12
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t1-q24",
+    "number": 24,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De kandidaat benoemt bastvaten als transportvaten voor suikers naar nectarproducerende klieren.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "(via) bastvaten",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/contexts/selected-context-11.png",
+      "sha256": "dbb74cf920bade41c9e6199c47bba631b673a7fb76f81dd0ede90fb868097015",
+      "contentType": "image/png",
+      "sizeBytes": 102654,
+      "alt": "Contextfragment 11 bij Planten 'horen' bij vliegen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-24-7b747a10c600.png",
+      "sha256": "4e16f0d0efd927a32086367163ae5bfd7ed99d2ad0c4d231f8ebc0aeb9c0ee4e",
+      "contentType": "image/png",
+      "sizeBytes": 16066,
+      "alt": "Examenopgave 24"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t1-open-24.jpg?v=af91050bc639a8270d374376713cacdece5f2fedc1fc2fe6b5e501d6b0ee7c16",
+      "sha256": "af91050bc639a8270d374376713cacdece5f2fedc1fc2fe6b5e501d6b0ee7c16",
+      "contentType": "image/jpeg",
+      "sizeBytes": 7737,
+      "alt": "Officieel correctievoorschrift bij vraag 24"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-1-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "7bb5183064388954e4a6378a40e1927099f361467d30878f8a444fae876e171e",
+      "sizeBytes": 6993862,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0001",
+          "sha256": "15619ad8b9598735a95f137f92ccdbefceb977b6889bc7f90355f0171dd09315",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0002",
+          "sha256": "6b557cce71516277a7d0543723fb527b97d6f10a2bac6d3bab0e9ef33b7860be",
+          "sizeBytes": 702406
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/HA-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t1-q24",
+    "contextGroupId": "02bc2c7b77e88f1a4a02-context-04"
+  }
+}

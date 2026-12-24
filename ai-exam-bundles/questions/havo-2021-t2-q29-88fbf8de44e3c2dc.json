@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t2-q29",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "6d1b623033ea553d3a6324a67ef797e4c3a8c6f1e6da484646cde22e8908b60d",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "6adaf2182fe55f7c55d6-context-05",
+    "title": "Klimaat en hommel-evolutie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p14-q23",
+        "title": "Klimaat en hommel-evolutie",
+        "order": 11,
+        "pageNumber": 14
+      },
+      {
+        "id": "auto-context-before-p15-q25",
+        "title": "Klimaat en hommel-evolutie",
+        "order": 12,
+        "pageNumber": 15
+      },
+      {
+        "id": "fragment-1797861634111-58",
+        "title": "Zwemmersjeuk",
+        "order": 13,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t2-q29",
+    "number": 29,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.4 Vertering",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.4 Vertering",
+          "specification_ref": "O1.4, specificatie 4",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "O1.4, specificatie 4 is de primaire koppeling: de kandidaat beschrijft waar en op welke wijze voedingsstoffen worden opgenomen en welke factoren dit beïnvloeden. Beschadiging van het darmweefsel kan de opname van bouwstoffen verminderen. Een aanvullend rechtstreeks getoetste uitlegroute is M2.3, specificatie 5: herstel van beschadigd darmepitheel vraagt om voedingsstoffen/bouwstoffen die voor assimilatie worden gebruikt.",
+          "evidence": "Het officiële correctievoorschrift accepteert onder meer verminderde opname van bouwstoffen door beschadigd darmweefsel en het verbruik van voedingsstoffen voor herstel van darmepitheel. Het noemt ook een grotere kans op infectie waardoor meer energie nodig is voor afweer. De primaire koppeling is de verminderde darmopname; de aanvullende koppeling betreft herstel van het darmepitheel.",
+          "additional_matches": [
+            {
+              "status": "mapped",
+              "framework_id": "havo-current-ce-2028",
+              "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+              "endterm_code": "M2",
+              "official_codes": [
+                "B2"
+              ],
+              "endterm": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.3 Assimilatie en dissimilatie",
+              "specification_ref": "M2.3, specificatie 5",
+              "mastery_level": "benoemen",
+              "mastery_verb": "beschrijven",
+              "role": "aanvullende rechtstreekse uitlegroute: voedingsstoffen zijn nodig voor herstel en opbouw van darmepitheel",
+              "rationale": "M2.3, specificatie 5 wordt rechtstreeks getoetst als de kandidaat verklaart dat herstel van beschadigd darmepitheel voedingsstoffen vraagt. Assimilatieprocessen in dieren leveren onder meer bouwstoffen en enzymen voor de opbouw en het herstel van weefsel.",
+              "evidence": "Het officiële correctievoorschrift accepteert expliciet dat voor herstel van beschadigd darmepitheel voedingsstoffen nodig zijn.",
+              "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+              "reviewed": true
+            }
+          ],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "voorbeelden van juiste verklaringen:\n  De opname van bouwstoffen in de darm is verminderd (door de\nbeschadiging van het darmweefsel).\n  Voor herstel van beschadigd darmepitheel zijn voedingsstoffen nodig.\n  De kans op infectie is groter, waardoor meer energie nodig is voor de\nafweer.\nper juiste verklaring                                                  1\nOpmerking\nAls de kandidaat in beide verklaringen verminderde opname van bepaalde\nbouwstoffen noemt (bijvoorbeeld: 1. minder opname van vetten en 2.\nminder opname van eiwitten), hiervoor in totaal 1 scorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-11.png",
+      "sha256": "8dc2c7475b60e50e0d26ba4c5a648f6417edf5dc57caed6989463a8493a36362",
+      "contentType": "image/png",
+      "sizeBytes": 90061,
+      "alt": "Contextfragment 11 bij Klimaat en hommel-evolutie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-12.png",
+      "sha256": "67b5e3914ae04d0258715168916d7b97b60e2c7df358c9bfbf94b67dbb678520",
+      "contentType": "image/png",
+      "sizeBytes": 39484,
+      "alt": "Contextfragment 12 bij Klimaat en hommel-evolutie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-13.png",
+      "sha256": "a721bd4234b4137e4e4797d6ab2667ec60ebcfae4181da36d769dd67d5cb98f6",
+      "contentType": "image/png",
+      "sizeBytes": 142420,
+      "alt": "Contextfragment 13 bij Klimaat en hommel-evolutie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/opgaven_fragments/selected-question-29-b216d1e6e8e2.png",
+      "sha256": "16e4296feb9b40b9ee0cea01bc36b9f728e05753ce697227fcf67c6cce20f3cf",
+      "contentType": "image/png",
+      "sizeBytes": 26073,
+      "alt": "Examenopgave 29"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t2-open-29.jpg?v=69740dc2e6858b16e06b157cf3dc3f747bec788aa9f734dbdfb581fb43340853",
+      "sha256": "69740dc2e6858b16e06b157cf3dc3f747bec788aa9f734dbdfb581fb43340853",
+      "contentType": "image/jpeg",
+      "sizeBytes": 89260,
+      "alt": "Officieel correctievoorschrift bij vraag 29"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-21-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t2-q29",
+    "contextGroupId": "6adaf2182fe55f7c55d6-context-05"
+  }
+}

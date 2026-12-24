@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2026-t2-q08",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0c84916472b54e44b29c6f57c1a0fb33488e22064a5717e76d12a2fa49ba4361",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "6ff10e6da5b33b42cac2-context-01",
+    "title": "Schrik voor een prik",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p4-q6",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 2,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t2-q08",
+    "number": 8,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "antigenen van de pneumokokbacterie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "antistoffen tegen de pneumokokbacterie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "cytotoxische T-cellen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "geheugencellen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "plasmacellen",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag herkent antigenen van pneumokokken als bestanddeel van een vaccin en toetst de specifieke afweerreactie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-01.png",
+      "sha256": "43d7041fcc336ce209a613d4cdbfac5464ff05351a05c10303e1e268504ebf13",
+      "contentType": "image/png",
+      "sizeBytes": 106687,
+      "alt": "Contextfragment 1 bij Schrik voor een prik"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-02.png",
+      "sha256": "469a0f18cc41b78a8b557226cd775e9c027b0c0ee097eda68ec94a0332d1a8aa",
+      "contentType": "image/png",
+      "sizeBytes": 85640,
+      "alt": "Contextfragment 2 bij Schrik voor een prik"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-08-8dd13e6b4458.png",
+      "sha256": "054a06eadc70998b388f03102de9f5747ad67eb614c78676e376bd0827e3dfa9",
+      "contentType": "image/png",
+      "sizeBytes": 31160,
+      "alt": "Examenopgave 8"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t2-mcq-8.jpg?v=92b925fd644623a2e4eb1292b09cc9608621af7186b75d9c4defae68ae2e5f5c",
+      "sha256": "92b925fd644623a2e4eb1292b09cc9608621af7186b75d9c4defae68ae2e5f5c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2365,
+      "alt": "Officieel correctievoorschrift bij vraag 8"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "effedf44e2681a919d2f5fef703a7c20148075de9bb0c014d60881a5aa0388e9",
+      "sizeBytes": 6818994,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0001",
+          "sha256": "431b50a97dd50656451867532df9e36b6e82c6f95a2e2001cd0fde2daf3e665f",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0002",
+          "sha256": "c7bd536d79da272b178586740a46ab3ae27a5da23538684a74ff8fd8036c6e47",
+          "sizeBytes": 527538
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t2-q08",
+    "contextGroupId": "6ff10e6da5b33b42cac2-context-01"
+  }
+}

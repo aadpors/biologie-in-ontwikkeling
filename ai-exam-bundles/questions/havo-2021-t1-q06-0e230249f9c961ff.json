@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t1-q06",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "1c63fd492d131764597da62cae2d2e8e5a4e199dc15a272bf994bf1ad14496fa",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-01",
+    "title": "Pas op voor tekenbeten!",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Pas op voor tekenbeten!",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-between-p3-3-4",
+        "title": "Pas op voor tekenbeten!",
+        "order": 2,
+        "pageNumber": 3
+      },
+      {
+        "id": "auto-context-before-p4-q5",
+        "title": "Pas op voor tekenbeten!",
+        "order": 3,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q06",
+    "number": 6,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.2 Mutatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.2 Mutatie",
+          "specification_ref": "M8.2, specificatie 3",
+          "mastery_level": "verklaren",
+          "mastery_verb": "uitleggen",
+          "rationale": "M8.2, specificatie 3 is rechtstreeks getoetst: de kandidaat legt uit hoe een mutatie het fenotype kan beïnvloeden. De verandering van oppervlakte-eiwitten verandert de herkenbare antigenen van Borrelia.",
+          "evidence": "De vraag vermeldt dat mutaties de oppervlakte-eiwitten veranderen en vraagt waarom daardoor geen directe specifieke afweerreactie optreedt; het correctievoorschrift vereist dat de veranderde eiwitten niet meer door aanwezige geheugencellen/antistoffen worden herkend.",
+          "additional_matches": [
+            {
+              "status": "mapped",
+              "framework_id": "havo-current-ce-2028",
+              "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+              "endterm_code": "O3",
+              "official_codes": [
+                "B5"
+              ],
+              "endterm": "O3 · Afweer van het organisme",
+              "concept_code": "O3.1 Afweer",
+              "specification_ref": "O3.1, specificatie 3",
+              "mastery_level": "benoemen",
+              "mastery_verb": "beschrijven",
+              "role": "aanvullende rechtstreekse koppeling",
+              "rationale": "Ook O3.1, specificatie 3 wordt rechtstreeks getoetst: de vraag vereist kennis van de verworven, specifieke afweer en de herkenning van antigenen door antistoffen en geheugencellen.",
+              "evidence": "De officiële beoordelingssleutel noemt expliciet de aanwezige geheugencellen/antistoffen en het niet meer herkennen van de veranderde oppervlakte-eiwitten.",
+              "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+              "reviewed": true
+            }
+          ],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat veranderde eiwitten niet herkend worden\ndoor de (aanwezige) geheugencellen/antistoffen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+      "sha256": "fd8c245a0b5185f145a82fd86f9b84244a6e34af3ec1f03852ff5b5c18a703de",
+      "contentType": "image/png",
+      "sizeBytes": 137433,
+      "alt": "Contextfragment 1 bij Pas op voor tekenbeten!"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+      "sha256": "65c7aba66318b6adc5a255be371d8a665fbcd5d661325539f9dd6717e61f8302",
+      "contentType": "image/png",
+      "sizeBytes": 24872,
+      "alt": "Contextfragment 2 bij Pas op voor tekenbeten!"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-03.png",
+      "sha256": "ca18b5a481dc49160cc6844fb2769c7707ea19c6711a49b4894ab9b0cc8f26dc",
+      "contentType": "image/png",
+      "sizeBytes": 17873,
+      "alt": "Contextfragment 3 bij Pas op voor tekenbeten!"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-06-18f1fdf2f39c.png",
+      "sha256": "71fa90cb1bb3754f079097514f83b4e0b31509cc22dc614c90e16a13ae8450dd",
+      "contentType": "image/png",
+      "sizeBytes": 31688,
+      "alt": "Examenopgave 6"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-open-6.jpg?v=38c42402746ce3e4914ba27915a8e9cb67970bd2b66ae485d33dfeebf999d4cb",
+      "sha256": "38c42402746ce3e4914ba27915a8e9cb67970bd2b66ae485d33dfeebf999d4cb",
+      "contentType": "image/jpeg",
+      "sizeBytes": 25082,
+      "alt": "Officieel correctievoorschrift bij vraag 6"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q06",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-01"
+  }
+}

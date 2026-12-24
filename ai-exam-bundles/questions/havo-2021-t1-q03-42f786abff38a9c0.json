@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t1-q03",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0c636f44811681c4fdfad0785ce9041d4e726c5f01b307cef319ed6762f6e76c",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-01",
+    "title": "Pas op voor tekenbeten!",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Pas op voor tekenbeten!",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q03",
+    "number": 3,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Vorm-functie denken",
+      "end": "A11 · Vorm-functie denken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A11",
+          "official_codes": [
+            "A11"
+          ],
+          "endterm": "A11 · Vorm-functie denken",
+          "concept_code": "Vorm-functie denken",
+          "specification_ref": "A11",
+          "mastery_level": "vaardigheid",
+          "mastery_verb": "n.v.t.",
+          "rationale": "A11.3 is rechtstreeks getoetst: de kandidaat verbindt de bouw en ligging van huidlagen en bloedvaten met de functie van de verdovende en bloedstollingsremmende stoffen in het tekenspeeksel.",
+          "evidence": "De vraag vraagt welke huidlaag minimaal bereikt moet worden; de context noemt verdoving en remming van bloedstolling, en de officiële antwoordkey is C (lederhuid), waar de bloedvaten bereikbaar zijn.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "editorialNotes": [
+    "Voor deze vraag over de huidlaag die een teek moet bereiken is in BiNaS 7 geen directe, bruikbare huiddoorsnede gevonden die epidermis, dermis en de ligging van bloedvaten samen toont. De weefseloverzichten 80B en 80C tonen algemene weefseltypen, maar zijn geen rechtstreekse afbeelding van de menselijke huid. Verwijs daarom niet naar een van die tabellen alsof het antwoord daar rechtstreeks uit af te leiden is; verzin geen tabelnummer."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+      "sha256": "fd8c245a0b5185f145a82fd86f9b84244a6e34af3ec1f03852ff5b5c18a703de",
+      "contentType": "image/png",
+      "sizeBytes": 137433,
+      "alt": "Contextfragment 1 bij Pas op voor tekenbeten!"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-03-7eea4102a36a.png",
+      "sha256": "7d4134b79851a0251f7ca85aef57cfba7249760fda7c4f6a69a1a882e8a1a463",
+      "contentType": "image/png",
+      "sizeBytes": 45774,
+      "alt": "Examenopgave 3"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-mcq-3.jpg?v=43a9719d91f5e9d755b509bcc333ed0b85802c21751ab0a6da9d2c4691603ded",
+      "sha256": "43a9719d91f5e9d755b509bcc333ed0b85802c21751ab0a6da9d2c4691603ded",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2291,
+      "alt": "Officieel correctievoorschrift bij vraag 3"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q03",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-01"
+  }
+}
