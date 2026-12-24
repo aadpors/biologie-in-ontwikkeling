@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — vwo 2024 t2 alle 41 vragen afgerond
+Laatst bijgewerkt: 24 december 2026 — aanvullende CI-regressiecorrecties havo 2022 t1
 
 ## Doel en uitgangspunten
 
@@ -2420,3 +2420,7 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Alle vijf vragen hebben twee hintstappen en staan op `no_binas_needed`. Hiermee zijn alle **41 vragen** van vwo 2024 tijdvak 2 beoordeeld. Totaal in dit examen: 12 vragen met directe BiNaS-verwijzingen (14 tabelverwijzingen) en 29 vragen zonder directe tabelkoppeling.
 - Hervatpunt: havo 2024 tijdvak 1 Q01–16. Verwerk volgende examen intern in batches van maximaal 16 vragen, maar commit de vier reviewbestanden pas één keer nadat het volledige examen is beoordeeld. Zo blijven time-outs beheersbaar zonder meerdere GitHub Actions-runs per examen te starten.
 
+### Aanvullende CI-regressiecorrecties bestaande havo 2022 t1-notities (24 december 2026)
+
+- De regressietest bleek meer historische inhoudelijke ankerpunten te bewaken dan alleen de BiNaS-koppelingen. Naast Q27 en Q30 zijn de ontbrekende CV-notities voor Q06, Q11, Q15–20 en Q43 hersteld op basis van de bijbehorende vraagbundels en officiële antwoordmodellen.
+- Geen regressietest aangepast of verwijderd. De aanvullingen borgen specifieke correctiepunten (nitraat, stamcellen, similariteit 0,11, bestuiving, weggeconcurreerd, andere variabelen, minder concurrentie, gelijke overige omstandigheden en de vierdelige beoordeling bij Q43).
