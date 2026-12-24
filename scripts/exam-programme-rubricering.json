@@ -7478,9 +7478,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. De vraag vraagt om C; dat sluit aan bij M2.3 Assimilatie en dissimilatie.",
+        "rationale": "De vraag toetst hoe de beschikbaarheid van stikstof de assimilatieproducten van de alg beïnvloedt. Aminozuren bevatten stikstof; vetzuren niet of nauwelijks. Bij een hoge C/N-verhouding is relatief weinig stikstof beschikbaar voor de aanmaak van stikstofhoudende organische stoffen, waardoor de alg relatief meer vetzuren kan produceren. Dit valt onder assimilatieprocessen die leiden tot de vorming van bouwstoffen en reservestoffen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 5",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 7 vergelijkt het stikstofgehalte van vetzuren met dat van aminozuren en vraagt bij welke C/N-verhouding meer vetzuren ontstaan. Het correctievoorschrift geeft C: vetzuren bevatten minder stikstof en er ontstaan meer vetzuren bij een hoge C/N-verhouding. Dit past bij M2.3.5, de vorming van organische stoffen door assimilatie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7525,9 +7531,15 @@
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
         "concept_code": "M8.1 DNA",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen DNA als drager van erfelijke informatie en de interpretatie van DNA-gegevens. De vraag vraagt om In het antwoord moet zijn beschreven dat deze genen (die zouttolerantie bij N. oleoabundans veroorzaken) ; dat sluit aan bij M8.1 DNA.",
+        "rationale": "De vraag toetst de toepassing van het gegeven dat genetische informatie in verschillende organismen kan worden gebruikt. De genen die zouttolerantie veroorzaken in N. oleoabundans kunnen in het genoom van S. obliquus worden ingebracht, zodat die alg de eigenschap kan verkrijgen. Het gaat om overdracht van genetische informatie tussen soorten, niet om het benoemen van voor- en nadelen of argumenten voor genetische modificatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M8.1, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 8 vraagt hoe met kennis over de genen voor zouttolerantie in N. oleoabundans een zouttolerante S. obliquus kan worden ontwikkeld. Het correctievoorschrift vereist dat de genen in het genoom/DNA van S. obliquus worden gebracht, bijvoorbeeld via genetische modificatie. Dit sluit aan bij M8.1.2: dezelfde genetische informatie kan in verschillende organismen voorkomen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
