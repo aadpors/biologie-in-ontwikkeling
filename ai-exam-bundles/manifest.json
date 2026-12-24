@@ -1781,9 +1781,9 @@
       "available": false,
       "reason": "awaiting_content_review",
       "reviewStatus": "pending",
-      "sourceFingerprint": "6e24cc82a84d49b210da0e54b0c77fe2ceaed1561470f2babb75ba9b8f6bba02",
-      "bundlePath": "questions/havo-2022-t2-q05-d26f54946e9fb060.json",
-      "bundleSha256": "d26f54946e9fb060551c5e7ed6dd910eed91961285f6a7ded69b378ce3402feb"
+      "sourceFingerprint": "07d1b8a1eef72ad77073ff1afc8dd2dd2001c940a58d1c07a92afed37c14d9ab",
+      "bundlePath": "questions/havo-2022-t2-q05-c7d2beae4366fa2a.json",
+      "bundleSha256": "c7d2beae4366fa2ac665d5a6accb5c578c030916b02745445e027db90db94dc7"
     },
     "havo-2022-t2-q06": {
       "complete": true,
@@ -1791,9 +1791,9 @@
       "available": false,
       "reason": "awaiting_content_review",
       "reviewStatus": "pending",
-      "sourceFingerprint": "2deba23026e19baaa3807f908dc5bfcf9b1c53f9e9d0e95a55b996a8e7a2f3ee",
-      "bundlePath": "questions/havo-2022-t2-q06-431977e987bd1f5f.json",
-      "bundleSha256": "431977e987bd1f5f0ecfa7773b7e01241c925eb0e5a6a6a12ea278c46c42d648"
+      "sourceFingerprint": "c9dedc42a8e51798363bd6beca90c19aa49213448fd41f5605e3ea1cd946c220",
+      "bundlePath": "questions/havo-2022-t2-q06-45bc7110d2b114c5.json",
+      "bundleSha256": "45bc7110d2b114c557286036572a17b62e845a976ca526c48ec9bcffa12cd5c7"
     },
     "havo-2022-t2-q07": {
       "complete": true,
