@@ -1,0 +1,303 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { buildReviewBatch } from "./create-review-batch.mjs";
+import {
+  CLOUDFLARE_MODELS,
+  REVIEW_LIMITS,
+  collectQuestionImages,
+  estimateNeuronReserve,
+  parseJsonResponse,
+  reviewPrompts,
+  sha256,
+  validateBinasResult,
+  validateSyllabusResult
+} from "./cloudflare-content-review-utils.mjs";
+
+const ROOT = process.cwd();
+const DEFAULTS = {
+  lane: null,
+  limit: 4,
+  out: ".bioscope-review/cloudflare-review-result.json",
+  usage: "ai-exam-bundles/cloudflare-ai-usage.json"
+};
+
+function readJson(filename, label) {
+  try {
+    return JSON.parse(fs.readFileSync(filename, "utf8"));
+  } catch (error) {
+    throw new Error(label + " kon niet worden gelezen: " + error.message);
+  }
+}
+
+function parseArgs(argv) {
+  const options = { ...DEFAULTS };
+  for (let i = 2; i < argv.length; i += 1) {
+    const key = argv[i];
+    const value = argv[i + 1];
+    if (!value) throw new Error("Ontbrekende waarde bij " + key);
+    if (key === "--lane") options.lane = value;
+    else if (key === "--limit") options.limit = Number(value);
+    else if (key === "--out") options.out = value;
+    else if (key === "--usage") options.usage = value;
+    else throw new Error("Onbekende optie: " + key);
+    i += 1;
+  }
+  if (!["syllabus", "binas"].includes(options.lane)) throw new Error("Gebruik --lane syllabus of --lane binas.");
+  if (!Number.isInteger(options.limit) || options.limit < 1 || options.limit > REVIEW_LIMITS.maxQuestionsPerRun) {
+    throw new Error("Limit moet tussen 1 en " + REVIEW_LIMITS.maxQuestionsPerRun + " liggen.");
+  }
+  return options;
+}
+
+function utcDay() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function readUsage(filename) {
+  if (!fs.existsSync(filename)) {
+    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null };
+  }
+  const value = readJson(filename, "Cloudflare-verbruiksregister");
+  if (value.schemaVersion !== 1) throw new Error("Onbekende versie van het Cloudflare-verbruiksregister.");
+  if (value.dayUtc !== utcDay()) {
+    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null };
+  }
+  return value;
+}
+
+function responseNeurons(model, payload) {
+  const usage = payload?.result?.usage || payload?.usage || {};
+  const input = Number(usage.prompt_tokens ?? usage.input_tokens ?? 0);
+  const output = Number(usage.completion_tokens ?? usage.output_tokens ?? 0);
+  const inputRate = model === CLOUDFLARE_MODELS.primary ? 9091 : 24545;
+  const outputRate = model === CLOUDFLARE_MODELS.primary ? 27273 : 77273;
+  const calculated = Math.ceil(input * inputRate / 1_000_000 + output * outputRate / 1_000_000);
+  return { inputTokens: input, outputTokens: output, estimatedNeurons: calculated };
+}
+
+async function callModel(model, system, prompt, images, token, accountId) {
+  const content = [{ type: "text", text: JSON.stringify(prompt) }];
+  for (const image of images) content.push({ type: "image_url", image_url: { url: image.url } });
+  const urlModel = model.replaceAll("/", "/").replace(/^@/, "%40");
+  const url = "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/" + urlModel;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content }
+      ],
+      max_tokens: REVIEW_LIMITS.maxOutputTokens,
+      temperature: 0.1,
+      response_format: { type: "json_object" }
+    })
+  });
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("Cloudflare gaf geen JSON-response terug (HTTP " + response.status + ").");
+  }
+  if (!response.ok || payload?.success === false) {
+    const codes = (payload?.errors || []).map(item => item.code).filter(Number.isFinite);
+    const messages = (payload?.errors || []).map(item => item.message).filter(Boolean);
+    const quota = response.status === 429 || codes.some(code => [3036, 3040].includes(code));
+    const paidOnly = response.status === 403 || codes.includes(5035);
+    const error = new Error(
+      (quota ? "CLOUDFLARE_QUOTA_OR_CAPACITY: " : paidOnly ? "CLOUDFLARE_PAID_MODEL_BLOCKED: " : "CLOUDFLARE_API_ERROR: ") +
+      (messages.join("; ") || ("HTTP " + response.status))
+    );
+    error.quota = quota;
+    error.paidOnly = paidOnly;
+    error.status = response.status;
+    throw error;
+  }
+  return { payload, usage: responseNeurons(model, payload) };
+}
+
+function getTaxonomyCodes(taxonomy, level) {
+  return taxonomy?.levels?.[level]?.["2028"]?.endterms || [];
+}
+
+function reviewerResultMatches(verifier, question) {
+  return verifier?.questionId === question.questionId &&
+    verifier?.sourceFingerprint === question.sourceFingerprint &&
+    verifier?.verdict === "pass" &&
+    Array.isArray(verifier.issues) &&
+    verifier.issues.length === 0;
+}
+
+async function main() {
+  const options = parseArgs(process.argv);
+  const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  if (!apiToken || !accountId) throw new Error("CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID zijn verplicht.");
+  if (process.env.BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED !== "true") {
+    throw new Error("Modelaanroep geblokkeerd: bevestig eerst dat Workers Free actief is.");
+  }
+
+  const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
+  const binasProgress = readJson(path.join(ROOT, "ai-exam-bundles/binas-review-progress.json"), "BiNaS-voortgang");
+  const rubric = readJson(path.join(ROOT, "scripts/exam-programme-rubricering.json"), "CE-rubricering");
+  const taxonomy = readJson(path.join(ROOT, "examenverwerker/0.19/rubricering-taxonomy.json"), "CvTE-taxonomie");
+  const binasIndex = readJson(path.join(ROOT, "ai-exam-bundles/binas-reference-index.json"), "BiNaS-index");
+
+  const batch = buildReviewBatch({
+    lane: options.lane,
+    limit: options.limit,
+    manifest,
+    binasProgress,
+    rubric,
+    bundleDirectory: path.join(ROOT, "ai-exam-bundles"),
+    bundleReader(directory, relativePath) {
+      const file = path.resolve(directory, relativePath);
+      if (!file.startsWith(path.resolve(directory) + path.sep)) throw new Error("Ongeldig bundelpad.");
+      return fs.readFileSync(file, "utf8");
+    }
+  });
+
+  const usagePath = path.join(ROOT, options.usage);
+  const usage = readUsage(usagePath);
+  const output = {
+    schemaVersion: 1,
+    purpose: "machine_review_candidate_not_approval",
+    lane: options.lane,
+    createdAt: new Date().toISOString(),
+    models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
+    sourceSnapshot: batch.sourceSnapshot,
+    selectedQuestionCount: batch.selectedQuestionCount,
+    remainingCandidateCount: batch.remainingCandidateCount,
+    estimatedNeuronsReservedAtStart: usage.estimatedNeuronsReserved,
+    results: [],
+    stoppedReason: null
+  };
+
+  for (const group of batch.groups) {
+    for (const question of group.questions) {
+      const images = collectQuestionImages(group, question);
+      if (!images.valid) {
+        output.results.push({
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          status: "control_required",
+          errors: [images.reason],
+          reviewer: null
+        });
+        continue;
+      }
+
+      const prompts = reviewPrompts({ lane: options.lane, question, group, taxonomy, binasIndex });
+      const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
+      const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
+      if (usage.estimatedNeuronsReserved + reserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
+        output.stoppedReason = "internal_daily_neuron_budget";
+        break;
+      }
+
+      const resultRecord = {
+        questionId: question.questionId,
+        sourceFingerprint: question.sourceFingerprint,
+        bundlePath: question.bundlePath,
+        bundleSha256: question.bundleSha256,
+        reservedNeurons: reserve,
+        imageCount: images.images.length,
+        primary: null,
+        reviewer: null,
+        status: "control_required",
+        errors: []
+      };
+
+      try {
+        const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, images.images, apiToken, accountId);
+        usage.estimatedNeuronsReserved += Math.max(reserve, first.usage.estimatedNeurons);
+        usage.calls += 1;
+        usage.lastUpdatedAt = new Date().toISOString();
+        resultRecord.primary = parseJsonResponse(first.payload);
+        resultRecord.primaryUsage = first.usage;
+
+        const validation = options.lane === "syllabus"
+          ? validateSyllabusResult(resultRecord.primary, {
+              question,
+              taxonomy,
+              specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content
+            })
+          : validateBinasResult(resultRecord.primary, { question, binasIndex });
+        if (!validation.valid) {
+          resultRecord.errors.push(...validation.errors);
+          output.results.push(resultRecord);
+          continue;
+        }
+        if (resultRecord.primary.status === "control_required") {
+          resultRecord.errors.push("primary_model_requested_control");
+          output.results.push(resultRecord);
+          continue;
+        }
+
+        const secondPrompt = prompts.reviewer(resultRecord.primary);
+        const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, images.images, apiToken, accountId);
+        usage.estimatedNeuronsReserved += Math.max(1, second.usage.estimatedNeurons);
+        usage.calls += 1;
+        usage.lastUpdatedAt = new Date().toISOString();
+        resultRecord.reviewer = parseJsonResponse(second.payload);
+        resultRecord.reviewerUsage = second.usage;
+
+        if (!reviewerResultMatches(resultRecord.reviewer, question)) {
+          resultRecord.errors.push("independent_model_review_failed_or_disagreed");
+          resultRecord.status = "control_required";
+        } else if (options.lane === "syllabus") {
+          resultRecord.status = "machine_verified";
+        } else if (resultRecord.primary.status === "no_binas_needed") {
+          resultRecord.status = "machine_verified_no_binas_needed";
+        } else {
+          // No exact BiNaS page was supplied to this worker; never call this fully validated.
+          resultRecord.status = "candidate_requires_private_binas_page";
+        }
+      } catch (error) {
+        resultRecord.errors.push(String(error.message || error));
+        output.stoppedReason = error.quota
+          ? "cloudflare_free_quota_or_capacity"
+          : error.paidOnly
+            ? "model_requires_paid_plan_or_plan_not_confirmed"
+            : "cloudflare_request_failed";
+        output.results.push(resultRecord);
+        if (error.quota || error.paidOnly) break;
+      }
+
+      output.results.push(resultRecord);
+      if (output.stoppedReason) break;
+    }
+    if (output.stoppedReason) break;
+  }
+
+  output.estimatedNeuronsReservedAtEnd = usage.estimatedNeuronsReserved;
+  fs.mkdirSync(path.dirname(usagePath), { recursive: true });
+  fs.writeFileSync(usagePath, JSON.stringify(usage, null, 2) + "\n");
+  const outPath = path.join(ROOT, options.out);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n");
+  console.log(JSON.stringify({
+    lane: output.lane,
+    selected: output.selectedQuestionCount,
+    results: output.results.length,
+    machineVerified: output.results.filter(item => item.status === "machine_verified").length,
+    noBinasNeeded: output.results.filter(item => item.status === "machine_verified_no_binas_needed").length,
+    needsPrivateBinasPage: output.results.filter(item => item.status === "candidate_requires_private_binas_page").length,
+    controlRequired: output.results.filter(item => item.status === "control_required").length,
+    stoppedReason: output.stoppedReason,
+    estimatedNeuronsReserved: usage.estimatedNeuronsReserved
+  }, null, 2));
+}
+
+const invoked = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (invoked) {
+  main().catch(error => {
+    console.error(error.message || error);
+    process.exitCode = 1;
+  });
+}
