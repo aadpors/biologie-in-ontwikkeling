@@ -1336,3 +1336,15 @@ PR [#179](https://github.com/aadpors/biologie-in-ontwikkeling/pull/179) blijft o
 Op head `a962d72fd3e19ce5e7fb11335d0c486c39ba01ab` was de reguliere `validate`-job geslaagd, inclusief syntaxcontroles en tests van de batchplanner en Cloudflare-reviewhelpers. De homepage-, beheer- en leerlingaccount-browserjobs waren eveneens geslaagd. De oefenmodulebrowserproef en enkele overige browserjobs liepen nog; beoordeel de uiteindelijke CI opnieuw op de nieuwste branchhead na deze aanvullende wijzigingen.
 
 De automatische reviewworkflow blijft uitgeschakeld. Er zijn in deze vervolgstappen geen examenvragen door een AI-model verwerkt, geen R2-acties uitgevoerd, geen Worker gedeployed en geen betaalde resources geactiveerd. De volledige BiNaS-PDF blijft privé.
+
+
+## Actuele controle na retry-aanpassing — 24 december 2026, 22:30 UTC
+
+Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gemerged).
+
+- De aanpassing aan `ai-exam-bundles/review.html` laat de browsermatige SHA-256-controle van reviewbronafbeeldingen maximaal drie keer proberen bij tijdelijke netwerk-/serverfouten. Permanente HTTP-fouten en hashverschillen blijven blokkeren.
+- De actuele Validate website-run `51678390457` is afgerond met conclusie `failure`. De `validate`-job, AI-bronreviewbrowser, homepagebrowser, beheerbrowser, leerlingaccountbrowser en praktijksetbrowser slaagden. De afzonderlijke `browser-practical`-job faalde.
+- De fout zit niet in de AI-reviewwerkbank en is niet aangetoond als een GitHub-raw 503. De bestaande oefenmodulebrowserproef vond in een complexe contextgroep vier afbeeldingen die niet geladen waren (`naturalWidth: 0`); de assertion faalde in `tests/examenoefenen-browser-test.cjs` rond regel 349. De retry-aanpassing in `review.html` lost dit niet op, omdat het om de reguliere oefenmodule gaat. Dit moet apart worden onderzocht aan de hand van de betreffende afbeeldings-URL's en bronbestanden; de test mag niet worden afgezwakt om een echte ontbrekende afbeelding te maskeren.
+- De apply-time validatie is statisch gecontroleerd op aansluiting van de validatorargumenten: `validateSyllabusResult` ontvangt de vraagidentiteit, taxonomie, syllabus-specificatietekst en niveau; `validateBinasResult` ontvangt vraagidentiteit en BiNaS-index. Er zijn nog geen afzonderlijke gerichte tests voor het apply-script zelf. Die blijven een open punt vóór samenvoegen.
+- De Cloudflare AI-workflow blijft fail-closed. Geen examenvragen verwerkt, geen modelaanroepen, geen R2-acties, geen deployments en geen betaalde resources.
+- De browser-practical-fout is dus een bestaande oefenmodule-/bronbeeldregressie die nader onderzoek vereist; de PR is niet klaar om te mergen.
