@@ -5920,6 +5920,246 @@
           "text": "Noem twee factoren uit het kader, bijvoorbeeld temperatuur, licht of CO2-concentratie. Ook druk en zuurstofconcentratie zijn geaccepteerd."
         }
       ]
+    },
+    "havo-2021-t3-q17": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Glucose in de voorurine verhoogt de concentratie opgeloste stoffen. Denk na over de osmotische waarde en de terugresorptie van water."
+        },
+        {
+          "stage": 2,
+          "text": "De osmotische waarde van de voorurine wordt hoger; daardoor wordt relatief minder water teruggeresorbeerd en neemt de urinehoeveelheid toe."
+        }
+      ]
+    },
+    "havo-2021-t3-q18": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg in het nefron waar voorurine stroomt en waar bloed langs het nierbuisje loopt. P en Q verwijzen naar twee verschillende structuren."
+        },
+        {
+          "stage": 2,
+          "text": "P is het gekronkelde nierbuisje en Q het haarvat; het passende model voor Sarah is model 3. Controleer de exacte posities aan de oorspronkelijke afbeelding."
+        }
+      ]
+    },
+    "havo-2021-t3-q19": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij diabetes type 1 worden de insulineproducerende cellen door een afweerreactie vernietigd. Welke afweercellen herkennen lichaamscellen als vreemd?"
+        },
+        {
+          "stage": 2,
+          "text": "T-lymfocyten herkennen membraaneiwitten van de eilandjes van Langerhans als niet-lichaamseigen; CV C."
+        }
+      ]
+    },
+    "havo-2021-t3-q20": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Stamcellen zijn bruikbaar omdat ze nog niet volledig gespecialiseerd zijn en meerdere ontwikkelingsmogelijkheden hebben."
+        },
+        {
+          "stage": 2,
+          "text": "Ze kunnen uitgroeien tot verschillende celtypen en/of zich nog delen. Dat maakt het mogelijk om er insulineproducerende cellen van te maken."
+        }
+      ]
+    },
+    "havo-2021-t3-q21": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De lever ontvangt bloed uit de darmen en speelt een rol in het reguleren van de bloedglucoseconcentratie."
+        },
+        {
+          "stage": 2,
+          "text": "De lever ontvangt glucose-rijk bloed uit de darmen en reageert op insuline door glucose op te nemen en op te slaan."
+        }
+      ]
+    },
+    "havo-2021-t3-q22": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Insuline verlaagt de glucoseconcentratie in het bloed doordat lichaamscellen glucose opnemen en de lever glucose opslaat."
+        },
+        {
+          "stage": 2,
+          "text": "De toegediende stof was insuline en de gemeten bloedglucoseconcentratie was laag; CV D."
+        }
+      ]
+    },
+    "havo-2021-t3-q23": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij mutualisme hebben beide soorten voordeel van de interactie. Denk aan de uitwisseling tussen koraalpoliep en zoöxanthellen."
+        },
+        {
+          "stage": 2,
+          "text": "Zoöxanthellen leveren door fotosynthese organische stoffen aan de poliep; de poliep levert onder meer CO2 en voedingsstoffen. Dit is mutualisme; CV B."
+        }
+      ]
+    },
+    "havo-2021-t3-q24": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Onderscheid stoffen die nodig zijn voor fotosynthese van stoffen die de alg zelf produceert."
+        },
+        {
+          "stage": 2,
+          "text": "Zoöxanthellen nemen CO2 en water op, maar geen chlorofyl of glucose uit het cytoplasma van de poliep: niet, niet, wel, wel."
+        }
+      ]
+    },
+    "havo-2021-t3-q25": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Fotosynthese legt CO2 vast in organische stoffen. Zoek welk van de beschreven processen die assimilatie uitvoert."
+        },
+        {
+          "stage": 2,
+          "text": "Proces 2 is voortgezette assimilatie door de zoöxanthellen en verlaagt daarmee de CO2-concentratie in de atmosfeer; CV C."
+        }
+      ]
+    },
+    "havo-2021-t3-q26": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Verschillende algensoorten kunnen verschillen in hun tolerantie voor hoge temperaturen. Koppel die variatie aan de overlevingskans van de poliep."
+        },
+        {
+          "stage": 2,
+          "text": "Als een poliep meerdere algensoorten opneemt, is de kans groter dat er een soort bij zit die hogere temperaturen verdraagt en fotosynthese kan blijven uitvoeren."
+        }
+      ]
+    },
+    "havo-2021-t3-q27": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de bloedstroom door beide bypasses en vergelijk de plekken waar de oorspronkelijke vaten vernauwd zijn."
+        },
+        {
+          "stage": 2,
+          "text": "De vernauwde plaatsen zijn P en R; de juiste stroomrichtingen zijn 1 en 3. Controleer deze labels en pijlen aan het originele schema."
+        }
+      ]
+    },
+    "havo-2021-t3-q28": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een donorvat heeft andere celoppervlakte-eiwitten dan het lichaam van de patiënt. Denk aan herkenning door het immuunsysteem."
+        },
+        {
+          "stage": 2,
+          "text": "Een eigen bloedvat wordt als lichaamseigen herkend, waardoor geen of een kleinere kans op een afweer-/afstotingsreactie bestaat."
+        }
+      ]
+    },
+    "havo-2021-t3-q29": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een bypass moet de bloeddruk in de slagaderlijke circulatie kunnen verdragen. Vergelijk de wandbouw van slagaders en aders."
+        },
+        {
+          "stage": 2,
+          "text": "Slagaders hebben een dikkere, stevigere wand en kunnen de hogere bloeddruk weerstaan; CV B."
+        }
+      ]
+    },
+    "havo-2021-t3-q30": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Het hart ligt diep in de borstkas en wordt omgeven door beschermende structuren en kwetsbare organen."
+        },
+        {
+          "stage": 2,
+          "text": "Het hart ligt achter het borstbeen en tussen de longen. De chirurg moet daarom bot openen en loopt risico kwetsbaar weefsel te beschadigen."
+        }
+      ]
+    },
+    "havo-2021-t3-q31": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een genmutatie kan de werking van zenuwcellen veranderen. Bepaal of de eerste symptomen ontstaan door verwerking van signalen in de hersenen of door aansturing van spieren."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV noemt schakelzenuwcellen in de grote hersenen; antwoord C. De precieze symptomen moeten bij visuele controle van de vraagtekst worden betrokken."
+        }
+      ]
+    },
+    "havo-2021-t3-q32": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een recessief allel komt pas tot uiting wanneer er geen dominant allel aanwezig is. Vergelijk de genotypen van beschermde en niet-beschermde personen."
+        },
+        {
+          "stage": 2,
+          "text": "Omdat alleen homozygoten voor allel 2 beschermd zijn, is allel 2 recessief; CV C."
+        }
+      ]
     }
   }
 }
