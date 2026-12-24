@@ -398,8 +398,29 @@
       return;
     }
     try {
-      const response = await fetch(safe, { cache: "force-cache" });
-      if (!response.ok) throw new Error("HTTP " + response.status);
+      let response = null;
+      let lastError = null;
+      // GitHub raw content can briefly return 429/5xx. Retry only transient
+      // transport/server failures; never retry integrity or permanent HTTP errors.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          response = await fetch(safe, { cache: "no-store" });
+          if (response.status === 429 || response.status >= 500) {
+            lastError = new Error("HTTP " + response.status);
+            response = null;
+          } else if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          } else {
+            break;
+          }
+        } catch (error) {
+          if (/^HTTP 4(?!29)/.test(error.message || "")) throw error;
+          lastError = error;
+          response = null;
+        }
+        if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+      }
+      if (!response) throw lastError || new Error("Bronafbeelding tijdelijk niet bereikbaar");
       const bytes = await response.arrayBuffer();
       if (!bytes.byteLength || bytes.byteLength > 1_000_000) throw new Error("Afbeelding leeg of te groot");
       const digest = await sha256(bytes);
