@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1125,
+    "notStarted": 1117,
     "referenceVerified": 2,
-    "noBinasNeeded": 2,
-    "hintsDrafted": 79,
-    "validated": 5
+    "noBinasNeeded": 7,
+    "hintsDrafted": 87,
+    "validated": 8
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -2510,89 +2510,95 @@
       "questionId": "havo-2022-t2-q37",
       "bundleComplete": true,
       "sourceFingerprint": "0e2879c285d2f39f1286520adf76909daa9e0d40a576b1e563cd67ffafb69606",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "88C2"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: R. BiNaS 7 tabel 88C2 (Schorsvelden) visueel gecontroleerd; de tabel benoemt primaire en secundaire visuele schors. De vraag vraagt het gebied dat sensorische informatie van het gezicht verwerkt; de plaatsbepaling gebeurt door de afbeelding in de opgave met BiNaS te vergelijken."
     },
     "havo-2022-t2-q38": {
       "questionId": "havo-2022-t2-q38",
       "bundleComplete": true,
       "sourceFingerprint": "4051e66e2f997b6ee1cfdc08437cadd0aeafccaf66fe0118dc09fe58488bc9c9",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "88B"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: A (motorische zenuwcellen; animale zenuwstelsel). BiNaS 7 tabel 88B (Indeling zenuwstelsel) visueel gecontroleerd; de tabel bevat zowel de functionele indeling autonoom/animale als de indeling sensorisch/motorisch."
     },
     "havo-2022-t2-q39": {
       "questionId": "havo-2022-t2-q39",
       "bundleComplete": true,
       "sourceFingerprint": "377575e01e37bc6f4eff9dc75833000970447818822ac48ccb26606b30a5a32e",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "88C2"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: (primaire/secundaire) visuele schors / velden voor zien. BiNaS 7 tabel 88C2 visueel gecontroleerd; de tabel labelt beide visuele schorsvelden."
     },
     "havo-2022-t2-q40": {
       "questionId": "havo-2022-t2-q40",
       "bundleComplete": true,
       "sourceFingerprint": "c51a35a383e7f8d0faf18ac75aa3b2a99f3ad5580f0fca00ced3cc083d92f192",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: 1 abiotisch, 2 abiotisch, 3 biotisch, 4 abiotisch; score 2 bij vier correct, 1 bij drie correct. Geen specifieke BiNaS-tabel nodig: het betreft de begripsmatige indeling van vier omgevingsfactoren."
     },
     "havo-2022-t2-q41": {
       "questionId": "havo-2022-t2-q41",
       "bundleComplete": true,
       "sourceFingerprint": "6eaff1b19d126767e9c87340b491c44e74b2b0f695f525ec4f9be0e2b318ab56",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: relatie larve–waterslak = predatie; volwassen bloedzuiger–zoogdier = parasitisme. Geen directe BiNaS-tabel nodig; het gaat om toepassing van de begrippen voedselrelatie op de context."
     },
     "havo-2022-t2-q42": {
       "questionId": "havo-2022-t2-q42",
       "bundleComplete": true,
       "sourceFingerprint": "de3ac3fe9f657f2a69c0fe48b42dce17d04db672d5628731280b2ac388b8a2ca",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV verlangt twee schakels: door verdoving wordt de bloedzuiger minder opgemerkt en kan hij langer/meer bloed zuigen; daardoor neemt overlevingskans, voortplantingskans of fitness toe. Geen specifieke BiNaS-tabel nodig; dit is een toepassing van natuurlijke selectie en fitness."
     },
     "havo-2022-t2-q43": {
       "questionId": "havo-2022-t2-q43",
       "bundleComplete": true,
       "sourceFingerprint": "0fc306958b0c6744515b7ce2fd5e8e8a14bb540600e57929f8d31ab705abbdc2",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV-volgorde: 1 fibrinogeen, 2 hirudine, 3 trombine, 4 fibrine. Geen directe BiNaS-tabel gevonden die de remming door hirudine en de omzetting van fibrinogeen naar fibrine als proces weergeeft. Tabel 84H bevat fibrinogeen als plasma-eiwit, maar beschrijft de gevraagde enzymatische omzetting niet; daarom geen geforceerde verwijzing."
     },
     "havo-2022-t2-q44": {
       "questionId": "havo-2022-t2-q44",
       "bundleComplete": true,
       "sourceFingerprint": "d7aa759d9b07322cc9060dc5132cd3fba577e7034c4c3cc4280b47226a74c76e",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: onafhankelijke variabele = wel/geen lieslaarzen of blote benen; afhankelijke variabele = aantal gevangen bloedzuigers. Bij verwisseling van beide variabelen wordt maximaal één punt toegekend. Geen BiNaS-tabel nodig; dit is onderzoeksvaardigheid."
     },
     "havo-2022-t3-q01": {
       "questionId": "havo-2022-t3-q01",
