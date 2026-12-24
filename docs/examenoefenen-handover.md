@@ -1007,3 +1007,30 @@ De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang op deze branch:** 136 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.053 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De productie-oefendataset wordt na de afronding van de vorige publicatieworkflow bijgewerkt; deze rubricering keurt AI-bronbundels niet automatisch goed.
 
 **Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 9–12, context “BerkelBike”**.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 9–13
+
+De tweede contextgroep van havo 2022 tijdvak 1, **“BerkelBike” (Q9–13)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 9 | O2.3 Neurale regulatie | O2.3 specificatie 3 | verklaren / uitleggen |
+| 10 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+| 11 | M3.2 Celdifferentiatie | M3.2 specificatie 4 | benoemen / benoemen |
+| 12 | M3.2 Celdifferentiatie | M3.2 specificatie 3 | benoemen / beschrijven |
+| 13 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q9:** de kniepeesreflex loopt via een reflexboog in het ruggenmerg en heeft geen verbinding met de hersenen nodig. Omdat het relevante ruggenmergdeel intact is, blijft de reflex behouden (O2.3.3).
+- **Q10:** de elektrodes activeren motorische zenuwcellen van het animale zenuwstelsel om de beenspieren aan te sturen (O2.3.1). Correctievoorschrift: A.
+- **Q11:** ongedifferentieerde cellen die kunnen uitgroeien tot zenuwcellen zijn stamcellen (M3.2.4).
+- **Q12:** zenuwcellen en stamcellen hebben hetzelfde genoom, maar verschillen in de genen die tot expressie komen; dit is een mechanisme van celdifferentiatie (M3.2.3). Correctievoorschrift: D.
+- **Q13:** Schwann-cellen omhullen axonen en bevinden zich in het perifere zenuwstelsel. Zij produceren groeistimulerende eiwitten bij beschadiging (O2.3.1). Correctievoorschrift: B.
+
+De vijf centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rationale en correctievoorschriftbewijs. Alle vijf hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 141 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.048 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De productie-oefendataset is na de vorige batch bijgewerkt naar 128 afgeronde beoordelingen; deze nieuwe vijf vragen worden pas gepubliceerd na samenvoeging en de nieuwe publicatievalidatie. Rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 14–17, context “Aantrekkingskracht van Portugese zonnedauw”**.
