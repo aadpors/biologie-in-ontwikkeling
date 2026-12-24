@@ -2255,3 +2255,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; schema-/MC-koppelingen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle acht voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 323 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 732 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2023 tijdvak 1 Q01–16.
+
+
+### Batch vwo 2023 tijdvak 1 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Elfstedentocht en duurtraining, kip als draagmoeder en koorts. Onderwerpen: orgaanaanpassingen door training; wet van Fick; type-I-spiervezels; aerobe/anaerobe dissimilatie; vertering van vetten en zetmeel; animale zenuwstelsel; filtratie in haarvaten; kiemlijncellen en erfelijkheid; transcriptiefactoren en transcriptie; RNA-splicing; reportergenen en resistentiemarkers; gelelektroforese; Z-gebonden overerving; transgene PGC's; genetische variatie in cryobanken; ontstekingssignaalroute en PGE2.
+- Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; schema-/MC-koppelingen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 307 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 748 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2023 tijdvak 1 Q17–32.
