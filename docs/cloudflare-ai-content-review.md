@@ -56,6 +56,8 @@ De tweede variabele is een bewuste bevestiging dat het account op Workers Free s
 - Geen automatische retry bij quota-, betaalplan-, capaciteits- of onbekende API-fouten.
 - HTTP 429 / quota exhausted / 403 paid-only: run stopt zonder statusgoedkeuring; de volgende geplande run probeert na de reset opnieuw.
 - Elke succesvolle vraaguitkomst wordt fingerprint-gebonden opgeslagen voordat de volgende vraag wordt gestart.
+- Afbeeldingen worden alleen toegelaten via onveranderlijke Git-commit-URL's van de eigen repository en vereisen SHA-256-metadata; veranderlijke branch-URL's worden geweigerd.
+- Ontbrekende token-usage metadata wordt niet als nulverbruik geïnterpreteerd, maar blokkeert de run.
 - Concurrency lock voorkomt dubbele runs.
 - Ongewijzigde fingerprints worden overgeslagen; gewijzigde examenbronnen gaan opnieuw door de queue.
 
