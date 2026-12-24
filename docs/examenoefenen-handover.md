@@ -1265,6 +1265,27 @@ Veertiende kleine batch van havo 2022 tijdvak 1, in de context **“GloFish”**
 
 De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
 
-**Centrale voortgang op deze branch:** 156 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.033 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+**Centrale voortgang op deze branch:** 158 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.031 blijven open. Er zijn 4 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 29–30**, als afzonderlijke batch van twee vragen.
+Q29–30 zijn inmiddels centraal detailbeoordeeld: Q29 is een gemotiveerde `no_direct_match`; Q30 is gekoppeld aan P4.3.1.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 31–32
+
+Vijftiende kleine batch van havo 2022 tijdvak 1: **“Vaccinatie tegen mazelen” (Q31)** en **“Niesreflex” (Q32)**. De originele opgaven, context en officiële correctievoorschriftfragmenten zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 31 | O3.1 Afweer | O3.1 specificatie 3 | benoemen / beschrijven |
+| 32 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q31:** een vaccin met virusfragmenten of verzwakte virussen stimuleert het eigen verworven afweersysteem; beide vaccinaties leveren dus actieve immunisatie op. Het correctievoorschrift geeft A. Dit toetst de werking van de verworven (specifieke) afweer (O3.1.3).
+- **Q32:** de niesreflex wordt via de hersenstam verwerkt. Het correctievoorschrift geeft B. De leerling herkent de bouw en werking van een onderdeel van het centrale zenuwstelsel (O2.3.1); de vraag vraagt niet om de werking van een volledige neurale regelkring te verklaren.
+
+De twee centrale records zijn bijgewerkt met de exacte specificatie, rationale, bewijs en syllabusbeheersingsniveau. Beide hebben een directe koppeling; de SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 160 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.029 blijven open. Er zijn 4 gemotiveerde `no_direct_match`-beslissingen. De telling omvat de eerdere detailbeoordelingen in havo 2021 t2 en t3 en de tot nu toe verwerkte vragen van havo 2022 t1. De gepubliceerde oefendataset is nog niet gelijkgetrokken met alle centrale bronwijzigingen; de publicatieworkflow moet deze na samenvoeging opnieuw opbouwen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 33–34**, als volgende afzonderlijke batch van twee vragen.
