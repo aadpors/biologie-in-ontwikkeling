@@ -844,7 +844,7 @@ De zes centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rat
 
 **Centrale voortgang op deze branch:** 107 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.082 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; deze rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 23–26, context “Koraalriffen”**.
+De koraalrifgroep is vastgelegd in de aanvulling hieronder.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 23–26
@@ -869,7 +869,7 @@ De vier centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 111 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.078 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 27–30, context “Dubbele bypass”**.
+De volgende contextgroep is vastgelegd in de aanvulling hieronder.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 27–30
