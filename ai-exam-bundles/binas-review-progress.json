@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T19:00:00.000Z",
+  "generatedAt": "2026-12-24T19:05:00.000Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -2321,13 +2321,13 @@
     "havo-2022-t2-q19": {
       "questionId": "havo-2022-t2-q19",
       "bundleComplete": true,
-      "sourceFingerprint": "306beba28d95d99430ab66874007797f31fd5380afa353de5515d1dab981d4f6",
+      "sourceFingerprint": "40cff74deee328c556086f55df3c6fca65db16049075e783e652846eb674bcee",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted_need_review",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
+      "notes": "Hints aangescherpt op basis van actuele bundel en CV: herken omgevingsfactoren als selectiefactoren en verbind zuurstofbeschikbaarheid en prooidiepte met leefomstandigheden/voedselbereikbaarheid en overlevingskans. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-tabel noodzakelijk aangetoond. Progress-fingerprint gelijkgetrokken met actuele bundel."
     },
     "havo-2022-t2-q20": {
       "questionId": "havo-2022-t2-q20",
