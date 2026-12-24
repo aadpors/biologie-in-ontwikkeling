@@ -163,7 +163,7 @@ export function createClient() {
       }
       if (name === "get_bioscope_learner_stats") return { data: [{ total_attempts: 0, total_points: 0, possible_points: 0, completed_questions: 0, ai_helped_questions: 0 }], error: null };
       if (name === "create_teacher_practice_set") {
-        const id = "preview-set-" + (state.sets.length + 1);
+        const id = crypto.randomUUID();
         state.sets.push({ id, title: args.p_title, instructions: args.p_instructions, settings: args.p_settings, status: "draft", access_code: null, items: args.p_items || [] });
         saveState(); return { data: { id, status: "draft" }, error: null };
       }
