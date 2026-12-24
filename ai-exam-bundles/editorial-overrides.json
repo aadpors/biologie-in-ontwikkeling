@@ -1237,6 +1237,30 @@
       "editorialNotes": [
         "De vraag toetst de relatie tussen elasticiteit van bloedvatwanden en functie van bloedvaten. De beschikbare BiNaS 7 tabellen over bloeddruk in het bloedvatenstelsel (84E1) tonen drukverloop en bloedvattypen, maar geven geen directe vergelijking van elasticiteit van vaatwanden. Daarom geen BiNaS-tabel als rechtstreekse bron in de hints gezet. Hints moeten vóór validatie aan het exacte vraagbeeld worden getoetst."
       ]
+    },
+    "havo-2022-t2-q09": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar tabel 68A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 68A, om na te gaan welke rol zuurstof heeft bij de aerobe dissimilatie van glucose. Bedenk wat er met de energievoorziening van wortelcellen gebeurt als er onvoldoende zuurstof beschikbaar is."
+        },
+        {
+          "stage": 2,
+          "text": "Koppel de waterverzadiging van de bodem aan de gaswisseling rond de wortels. In met water gevulde poriën wordt zuurstof minder goed aangevoerd; redeneer vervolgens waarom de wortelcellen daardoor zuurstoftekort krijgen."
+        }
+      ],
+      "editorialNotes": [
+        "Het correctievoorschrift verlangt dat uit het antwoord blijkt dat zuurstoftekort ontstaat. De hints zijn voorbereid op basis van de vraagmetadata en CV-samenvatting; de exacte vraagafbeelding en context zijn in deze sessie nog niet inhoudelijk gelezen. Daarom blijven de hints conceptueel en is de tabelkoppeling niet als volledig gevalideerd aangemerkt."
+      ]
     }
   }
 }
