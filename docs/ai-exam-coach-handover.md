@@ -2191,3 +2191,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 413 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 642 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2022 tijdvak 1 Q33–48.
+
+
+### Batch vwo 2022 tijdvak 1 Q33–39 — voorlopige hints (24 december 2026)
+
+- Zeven vragen, veertien hints. Context: Lachgas, geen onschuldige partydrug. Onderwerpen: neurale signaaloverdracht; myeline en saltatoire impulsgeleiding; auto-immuunreactie tegen Schwann-cellen; antistoffen en macrofagen; vitamine B12-opname via haptocorrine en intrinsieke factor; orale versus geïnjecteerde B12-toediening.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zeven voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 406 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 649 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: volgende onbewerkte vwo-vragen in manifestvolgorde.
