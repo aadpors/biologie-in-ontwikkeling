@@ -138,6 +138,30 @@ function renderCv(q){
  if(amendment)root.append(makeCard("Aanvulling op het correctievoorschrift",questionLabel(q),path.replace(/\.jpg(\?.*)?$/,"-amendment.jpg$1"),"Aanvulling op het correctievoorschrift"));
  $("thread-cv-section").hidden=false;
 }}
+function renderSource(q){
+ const root=$("thread-source");root.replaceChildren();
+ const group=(dataset?.contextGroups||[]).find(item=>(item.questionIds||[]).includes(q.id));
+ if(group){
+  for(const [index,fragment] of (group.fragments||[]).entries()){
+   const url=fragment.imageUrl||fragment.url||fragment.image||"";
+   const title=group.title||"Context bij de examenvraag";
+   const page=fragment.pageNumber?" · examenpagina "+fragment.pageNumber:"";
+   root.append(makeCard("Context · "+title+(group.fragments.length>1?" · fragment "+(index+1):""),page,url,"Context bij "+title));
+  }
+ }
+ const questionImages=Array.isArray(q.questionImages)?q.questionImages:[];
+ for(const [index,item] of questionImages.entries()){
+  const url=typeof item==="string"?item:item?.url||item?.imageUrl||"";
+  if(!url)continue;
+  root.append(makeCard("Examenopgave · "+questionLabel(q)+(questionImages.length>1?" · fragment "+(index+1):""),"",url,"Examenopgave bij "+questionLabel(q)));
+ }
+ if(!root.children.length){
+  const card=document.createElement("article");card.className="thread-source-card";
+  const heading=document.createElement("h3");heading.textContent="Examenopgave · "+questionLabel(q);
+  const description=document.createElement("p");description.textContent=q.questionText||q.text||q.prompt||"Het originele examenfragment is voor deze vraag niet als afbeelding beschikbaar.";
+  card.append(heading,description);root.append(card);
+ }
+}
 function renderMessages(messages){
  const root=$("thread-messages");root.replaceChildren();
  if(!messages.length){const empty=document.createElement("div");empty.className="thread-empty";empty.textContent="Er is nog geen bericht geplaatst. Stel hieronder je vraag.";root.append(empty);return;}
