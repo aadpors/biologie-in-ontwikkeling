@@ -2505,3 +2505,20 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Geen 2029 SLO-koppelingen geactiveerd of aangepast.
 - **Voortgang detailcontrole:** 221 van 1.189 vragen herbeoordeeld; 968 wachten nog.
 - Volgende batch: havo 2022 tijdvak 2 Q25–32.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch havo 2022 tijdvak 2 Q25–32 (24 december 2026)
+
+- Q25: **A5 Onderzoeken, specificatie 9** — validiteit en betrouwbaarheid onderscheiden als verschillende kwaliteitscriteria bij evaluatie van onderzoek. CV antwoord C: validiteit bij uitspraak 1, betrouwbaarheid bij uitspraak 2.
+- Q26: **P1.3 Dynamiek en evenwicht, specificatie 3 (B8.3)** — antibiotica verminderen de aanwezige mondbacteriën; ziekteverwekkers krijgen daardoor minder concurrentie en kunnen zich vestigen. De oude koppeling P3.1 Voedselrelatie is vervangen: de toetskern is concurrentie tussen populaties, niet een voedselrelatie.
+- Q27: **O3.1 Afweer, specificaties 2 en 3 (B5.1)** — lysozymen en zoutzuur behoren tot aangeboren afweer; antistoffen tot verworven afweer. De CV-score berust op de drie classificaties.
+- Q28: **O1.4 Vertering, specificatie 3 (B3.4)** — perforatie van de darmwand kan dodelijk zijn door vertering van weefsels door enzymen, infectie door darmbacteriën of beschadiging door hoge pH. Eén geïntegreerde verklaringsvraag; geen extra koppeling voor alternatieve CV-redeneringen.
+- Q29: **O1.4 Vertering, specificatie 3 (B3.4)** — Cry-eiwit is voor mensen niet schadelijk door de lagere pH, afbraak door menselijke verteringsenzymen of het ontbreken van receptoren.
+- Q30: **P4.3 Selectie, specificatie 1 (F2.3)** — uitspraken over resistentie, selectiedruk en fitness beoordelen. CV: 1 onjuist, 2 onjuist, 3 juist.
+- Q31: **P4.3 Selectie, specificatie 1 (F2.3)** — refugia laten niet-resistente rupsen overleven; kruising met resistente rupsen levert veel niet-resistente/heterozygote nakomelingen en houdt het resistente aandeel laag. Beide causale stappen zijn afzonderlijke CV-scorecriteria.
+- Q32: **M8.2 Mutatie, specificatie 1 (F1.2)** — puntmutatie als verandering van één nucleotide en het oorspronkelijke RNA-codon bepalen. CV antwoord C.
+- Vraagbeelden en gedeelde contexten zijn gecontroleerd. Het officiële correctievoorschrift HA-1018-a-22-2-c is rechtstreeks geraadpleegd, beoordelingsmodel Q25–32 op pagina's 8–9. Bron: https://www2.cito.nl/vo/ex2022/HA-1018-a-22-2-c.pdf
+- De syllabus havo 2028 versie 2 is rechtstreeks gecontroleerd op A5, M8, O1, O3, P1 en P4: https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf
+- Geen 2029 SLO-koppelingen geactiveerd of aangepast.
+- **Voortgang detailcontrole:** 229 van 1.189 vragen herbeoordeeld; 960 wachten nog.
+- Volgende batch: havo 2022 tijdvak 2 Q33–40.
