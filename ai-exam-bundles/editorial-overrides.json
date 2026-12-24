@@ -3283,6 +3283,150 @@
       "editorialNotes": [
         "Opgave, contextfragment 11 en officieel CV visueel gecontroleerd. CV: via bastvaten. BiNaS 7 tabel 81E (Transportweefsel in planten) is eerder visueel gecontroleerd en toont floëem/bastvaten en xyleem/houtvaten."
       ]
+    },
+    "havo-2023-t1-q25": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Kruisbestuiving brengt stuifmeel van een andere plant samen met de eicel. Daardoor ontstaan nakomelingen met andere combinaties van allelen dan bij zelfbestuiving."
+        },
+        {
+          "stage": 2,
+          "text": "Meer genetische variatie betekent dat bij een ziekte of andere verandering in het milieu sommige nakomelingen beter aangepast kunnen zijn en meer kans hebben om te overleven en zich voort te planten."
+        }
+      ],
+      "editorialNotes": [
+        "Exacte opgave, contextfragment 11 en officieel CV visueel gecontroleerd. CV verlangt eerst grotere genetische variatie door kruisbestuiving dan bij zelfbestuiving, daarna grotere overlevingskansen bij een milieuverandering of gunstige allelcombinaties. Geen directe BiNaS-koppeling: het gaat om het evolutionaire voordeel van kruisbestuiving, niet om een specifieke meiosefiguur."
+      ]
+    },
+    "havo-2023-t1-q26": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een hypothese is de voorspelling of veronderstelling die de onderzoekers met hun onderzoek willen toetsen; herken de formulering die de onderzoeksvraag beantwoordt."
+        },
+        {
+          "stage": 2,
+          "text": "De hypothese begint in regel 3, dus antwoord B. Let op het verschil met de onderzoeksvraag in regel 2 en de methode/uitvoering die later wordt beschreven."
+        }
+      ],
+      "editorialNotes": [
+        "Exacte opgave, contextfragmenten 11–12 en officieel CV visueel gecontroleerd. CV: B, regel 3. Geen BiNaS nodig; herkennen van hypothese in een onderzoeksartikel."
+      ]
+    },
+    "havo-2023-t1-q27": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Het werkplan beschrijft wat de onderzoekers daadwerkelijk uitvoeren: welke planten of groepen worden gebruikt, welke behandeling volgt en wat ze meten."
+        },
+        {
+          "stage": 2,
+          "text": "De beschrijving van het werkplan begint in regel 7; antwoord C. De hypothese staat eerder, de methode/uitvoering volgt daarna."
+        }
+      ],
+      "editorialNotes": [
+        "Exacte opgave, contextfragmenten 11–12 en officieel CV visueel gecontroleerd. CV: C, regel 7. Geen BiNaS nodig; herkennen van de methode/het werkplan in een onderzoeksartikel."
+      ]
+    },
+    "havo-2023-t1-q28": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De bij kan een verschil in suikerconcentratie waarnemen als de verandering groter is dan 3% ten opzichte van de uitgangswaarde. Lees 16,5 als uitgangswaarde en 19,1 als nieuwe waarde."
+        },
+        {
+          "stage": 2,
+          "text": "Bereken de procentuele toename: (19,1 − 16,5) / 16,5 × 100% ≈ 15,8%. Dat is groter dan 3%, dus de verandering is waarneembaar. Alternatief: 3% van 16,5 is 0,495; de grens is 16,995, lager dan 19,1."
+        }
+      ],
+      "editorialNotes": [
+        "Exacte opgave, contextfragmenten 11 en 13 en officieel CV visueel gecontroleerd. CV accepteert juiste gegevens (16,5 ± 0,1 en 19,1 ± 0,1) plus een juiste berekening en passende conclusie; de procentuele stijging is ongeveer 15,7–15,8%, ruim boven de waarnemingsdrempel van 3%. Geen BiNaS nodig."
+      ]
+    },
+    "havo-2023-t1-q29": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Teunisbloemen reageren op het geluid van passende bestuivers, maar niet of nauwelijks op hogere frequenties. De plant maakt dus niet bij elk geluid extra nectar aan."
+        },
+        {
+          "stage": 2,
+          "text": "Door alleen bij een passend bestuiversignaal nectar te produceren, verspilt de plant minder energie en suiker en lokt hij gericht bestuivers in plaats van andere dieren."
+        }
+      ],
+      "editorialNotes": [
+        "Exacte opgave, contextfragmenten 11 en 13 en officieel CV visueel gecontroleerd. CV accepteert energiebesparing, geen onnodige suikerproductie of alleen passende bestuivers aantrekken. Geen BiNaS nodig; verklaring van voordeel van gerichte nectarproductie."
+      ]
+    },
+    "havo-2023-t1-q30": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "80A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Stamcellen ontwikkelen zich tot cellen met een gespecialiseerde bouw en functie, zoals rode bloedcellen. Het gaat om het proces waarbij cellen verschillende typen worden."
+        },
+        {
+          "stage": 2,
+          "text": "Dat proces heet celdifferentiatie; antwoord B. BiNaS 7 tabel 80A (Stamcellen) toont de relatie tussen stamcellen en gespecialiseerde celtypen."
+        }
+      ],
+      "editorialNotes": [
+        "Exacte opgave, contextfragment 14 en officieel CV visueel gecontroleerd. CV: B, differentiatie. BiNaS 7 tabel 80A (Stamcellen) is eerder visueel gecontroleerd en ondersteunt de ontwikkeling van stamcellen tot gespecialiseerde cellen."
+      ]
+    },
+    "havo-2023-t1-q31": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84I1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Reticulocyten zijn jonge rode bloedcellen die nog kenmerken van hun ontwikkeling vertonen. Bij verhoogde aanmaak van rode bloedcellen komen relatief meer reticulocyten in het bloed."
+        },
+        {
+          "stage": 2,
+          "text": "Ryan heeft bloedbeeld 2 en relatief veel reticulocyten: antwoord C. Zijn beenmerg maakt extra rode bloedcellen aan als compensatie voor de snelle afbraak; BiNaS 7 tabel 84I1 (Bloedcellen: ontwikkeling) ondersteunt de ontwikkeling van reticulocyten tot erytrocyten."
+        }
+      ],
+      "editorialNotes": [
+        "Exacte opgave, contextfragmenten 14–15 en officieel CV visueel gecontroleerd. CV: C — bloedbeeld 2, relatief veel reticulocyten. BiNaS 7 tabel 84I1 (Bloedcellen: ontwikkeling) eerder visueel gecontroleerd en direct relevant voor de overgang van reticulocyt naar erytrocyt en de bloedcelontwikkeling."
+      ]
+    },
+    "havo-2023-t1-q32": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Rode bloedcellen bevatten hemoglobine en vervoeren zuurstof. Bij bèta-thalassemie zijn er minder rode bloedcellen, dus kan minder zuurstof per tijdseenheid worden vervoerd."
+        },
+        {
+          "stage": 2,
+          "text": "Om de zuurstofvoorziening van organen op peil te houden, moet het hart meer bloed per tijdseenheid rondpompen. Dat kan door een hogere hartfrequentie; benoem zowel minder zuurstoftransport als de compensatie door het hart."
+        }
+      ],
+      "editorialNotes": [
+        "Exacte opgave, contextfragmenten 14–15 en officieel CV visueel gecontroleerd. CV verlangt minder rode bloedcellen → minder zuurstoftransport → hart moet meer bloed per tijdseenheid rondpompen/het bloed sneller rondpompen. Geen directe BiNaS-koppeling toegevoegd; de vraag vraagt om een fysiologische gevolgketen vanuit de context."
+      ]
     }
   }
 }
