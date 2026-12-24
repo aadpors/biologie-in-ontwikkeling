@@ -9,7 +9,7 @@
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
     "uniqueTableReferences": 47,
-    "questionsWithBiNaSReference": 66
+    "questionsWithBiNaSReference": 70
   },
   "tables": [
     {
@@ -221,7 +221,8 @@
       "table": "81E",
       "questionIds": [
         "havo-2022-t1-q14",
-        "havo-2022-t3-q42"
+        "havo-2022-t3-q42",
+        "havo-2023-t1-q24"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 81E (transportweefsel in planten: houtvaten en bastvaten/zeefvaten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
@@ -535,10 +536,12 @@
       "edition": "7e editie",
       "table": "87C1",
       "questionIds": [
-        "havo-2022-t3-q19"
+        "havo-2022-t3-q19",
+        "havo-2023-t1-q23"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87C1 (Oog met oogspieren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87C1 (Oog met oogspieren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87C1 (oog met oogspieren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Oog met oogspieren",
       "titleStatus": "checked_against_private_binas_7",
@@ -551,13 +554,15 @@
         "havo-2022-t1-q09",
         "havo-2022-t1-q10",
         "havo-2022-t1-q13",
-        "havo-2022-t2-q34"
+        "havo-2022-t2-q34",
+        "havo-2023-t1-q20"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (zenuwcellen en de verbinding tussen sensorische zenuwcel, schakelneuron en motorische zenuwcel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont algemene zenuwceltypen en verbindingen, maar beeldt de kniepeesreflex niet specifiek af.",
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (motorische zenuwcellen en hun verbinding met spiervezels) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (Schwann-cellen en myelineschede rond axonen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (zenuwcellen, Schwanncellen en myelineschede) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (zenuwcellen, Schwanncellen en myelineschede) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (zenuwcellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Zenuwcellen",
       "titleStatus": "checked_against_private_binas_7",
@@ -571,7 +576,8 @@
         "havo-2022-t1-q10",
         "havo-2022-t1-q13",
         "havo-2022-t2-q38",
-        "havo-2022-t3-q38"
+        "havo-2022-t3-q38",
+        "havo-2023-t1-q18"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (anatomische indeling van het zenuwstelsel in hersenen, ruggenmerg en perifere zenuwen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont de plaats van het ruggenmerg binnen het centrale zenuwstelsel; de reflexboog zelf moet uit de examenvraag en kennis van reflexen worden beredeneerd.",
