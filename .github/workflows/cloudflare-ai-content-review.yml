@@ -8,6 +8,7 @@ on:
       - completed
     branches:
       - main
+      - data/examenverwerker-sync
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
