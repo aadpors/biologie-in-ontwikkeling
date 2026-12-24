@@ -50,7 +50,7 @@ test("image selection only allows the repository's raw GitHub images and dedupli
   assert.equal(safe.images.length, 1);
   const external = collectQuestionImages({ contextImages: [{ ...item, url: "https://example.com/image.png" }] }, { questionImages: [] });
   assert.equal(external.valid, false);
-  assert.equal(external.reason, "no_accessible_source_images");
+  assert.equal(external.reason, "inaccessible_source_image");
 });
 
 test("text-only exam items remain eligible for AI review", () => {
@@ -101,9 +101,9 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
       mastery_level: "verklaren",
       mastery_verb: "Uitleggen",
       evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
-      additional_matches: [],
-      uncertainties: []
-    }
+      additional_matches: []
+    },
+    uncertainties: []
   };
   assert.equal(validateSyllabusResult(result, {
     question, taxonomy, level: "havo", specificationText: "P3.2, specificatie 1 — Duurzame ontwikkeling"
@@ -134,7 +134,8 @@ test("vwo A15/A16 mappings are rejected for automatic review", () => {
       endterm_code: "A15", endterm_label: "A15 · Contexten", concept_code: "Contexten",
       rationale: "r", specification_ref: "A15", mastery_level: "vaardigheid", mastery_verb: "n.v.t.",
       evidence: "e", additional_matches: []
-    }
+    },
+    uncertainties: []
   };
   assert.ok(validateSyllabusResult(result, {
     question: vwoQuestion, taxonomy: vwoTaxonomy, level: "vwo", specificationText: "A15 Contexten"
