@@ -1486,16 +1486,16 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "ADH beïnvloedt hoeveel water in de nieren wordt teruggeresorbeerd. Denk na over het effect van meer of minder ADH op de hoeveelheid en concentratie van urine."
+          "text": "ADH regelt de terugresorptie van water in de nieren. Meer ADH betekent dat meer water teruggaat naar het bloed; minder ADH betekent dat minder water wordt teruggeresorbeerd. Wat gebeurt daardoor met het volume en de concentratie van de urine?"
         },
         {
           "stage": 2,
-          "text": "Vergelijk de waterbalans van een dier in zoet water met die van een dier in zout water. Bepaal in welke situatie water het lichaam binnenkomt of juist verlaat en welke hormonale reactie daarbij past."
+          "text": "Vergelijk de osmotische omstandigheden in zoet en zout water. Bij welk dier stroomt water door osmose vooral het lichaam in, en bij welk dier dreigt juist waterverlies? Koppel die waterbalans aan de benodigde ADH-afgifte en de urine die het dier produceert."
         }
       ],
       "editorialNotes": [
-        "Conceptuele hint opgesteld op basis van de vraagmetadata, classificatierationale en beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn in deze reviewronde niet visueel uitgelezen; controleer de formulering en aansluiting op alle deelstellingen voordat deze hint als definitief wordt gebruikt.",
-        "Er is bewust geen BiNaS-tabelnummer toegevoegd: zonder inhoudelijke controle van de exacte vraagafbeelding en de relevante tabel is een directe koppeling niet voldoende onderbouwd."
+        "Hints aangescherpt op basis van de actuele bundel en officiële antwoordregistratie. De kern is de richting van de waterverplaatsing door osmose bij dieren in zoet versus zout water, gekoppeld aan ADH-afgifte, terugresorptie van water in de nieren en urinevolume/-concentratie.",
+        "De vraag- en contextafbeeldingen zijn niet visueel geïnspecteerd. Geen BiNaS-tabel toegevoegd: de redenering berust op osmose en hormonale waterregulatie; een specifieke BiNaS-verwijzing is niet noodzakelijk aangetoond."
       ]
     },
     "havo-2022-t2-q21": {
