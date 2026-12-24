@@ -8105,12 +8105,18 @@
       "question_number": 19,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om Uit het antwoord moet blijken dat   door het antibioticum bacteriën (van de ontvanger) worden gedood 1   ; dat sluit aan bij P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag toetst de rol van concurrentie tussen bacteriepopulaties bij de vestiging van een getransplanteerde bacteriesoort. De antibioticabehandeling doodt een deel van de al aanwezige bacteriën van de ontvanger, waardoor de getransplanteerde Corynebacterium minder concurrentie om ruimte en voedingsstoffen ondervindt. Dit valt onder de rol van competitie tussen populaties bij de dynamiek van een levensgemeenschap.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 19 vraagt hoe antibiotica de transplantatie van Corynebacterium bevorderen. Het officiële correctievoorschrift vereist dat het antibioticum bacteriën van de ontvanger doodt, waardoor minder concurrentie bestaat voor de bacteriën die worden getransplanteerd. Dit is competitie tussen populaties (P1.3.3).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8154,9 +8160,15 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeeld van een juist antwoord: Je maakt twee groepen kleding (van mensen) met Corynebacterium. Je bepa; dat sluit aan bij Onderzoeken.",
+        "rationale": "De vraag toetst het ontwerpen van een vergelijkend experiment en het verzamelen van meetgegevens. De kandidaat moet kledingstukken met Corynebacterium verdelen over twee groepen, wassen met en zonder wasmiddel onder verder gelijke omstandigheden, en de hoeveelheid of activiteit van bacteriën vóór en na het wassen bepalen. Dit zijn de onderzoeksvaardigheden van een werkplan maken en meetgegevens verzamelen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 20 vraagt een onderzoeksopzet om het effect van wasmiddel op het overleven van Corynebacterium te testen en welke meting moet worden uitgevoerd. Het officiële correctievoorschrift kent punten toe voor twee groepen kledingstukken met de bacterie, wassen met en zonder wasmiddel bij verder gelijke omstandigheden, en het meten van aanwezigheid/activiteit van bacteriën vóór en na het wassen. Dit correspondeert met A5.5 en A5.6.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
