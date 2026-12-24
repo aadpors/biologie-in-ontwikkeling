@@ -2473,3 +2473,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Geen 2029 SLO-koppelingen geactiveerd of aangepast.
 - **Voortgang detailcontrole:** 205 van 1.189 vragen herbeoordeeld; 984 wachten nog.
 - Volgende batch: havo 2022 tijdvak 2 Q9–16.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch havo 2022 tijdvak 2 Q9–16 (24 december 2026)
+
+- Q9: **M2.3 Assimilatie en dissimilatie (B2)** — waterverzadiging veroorzaakt zuurstoftekort bij wortels, waardoor de aerobe dissimilatie/stofwisseling afneemt. CV-criterium: zuurstoftekort.
+- Q10: **O1.6 Transport (B3)** — herkennen van houtvaten/xyleem in wortel- en stengeldwarsdoorsneden als transportvaten voor anorganisch sap; CV antwoord D.
+- Q11: **M7.1 Erfelijke eigenschap (E4)** — de uit een pit gegroeide plant erft de eigenschap niet van de resistente onderstam; erfelijke informatie komt via de bloemdragende, vatbare delen. CV accepteert ook: alleen niet-resistente genen worden doorgegeven.
+- Q12: **M3.1 Genexpressie (C1)** — differentiatie tot melkproducerende cel door veranderde genexpressie; CV antwoord A.
+- Q13: **O2.2 Hormonale regulatie (B4)** — oxytocine wordt via het bloed vervoerd; melkklieren zijn exocrien; CV antwoord B. Geen aparte O1.1-koppeling: dit is één geïntegreerde meerkeuzehandeling.
+- Q14: **O2.2 Hormonale regulatie (B4)** — FIL-eiwit remt melkproductie en vormt negatieve terugkoppeling; CV antwoord A.
+- Q15: **O3.1 Afweer (B5)** — antistoffen uit moedermelk geven passieve natuurlijke immuniteit; CV antwoord D.
+- Q16: **P3.1 Voedselrelatie (D4)** — oligosachariden uit moedermelk bevoordelen bifidobacteriën die deze kunnen afbreken; CV: 1 juist, 2 juist, 3 onjuist. Geen tweede koppeling: één geïntegreerde taak zonder zelfstandige aparte scorecriteria.
+- Vraagbeelden en gedeelde contexten zijn gecontroleerd. Het officiële correctievoorschrift HA-1018-a-22-2-c is gecontroleerd, beoordelingsmodel pagina's 5–7, inclusief Q9–16. Bron: https://www.examenblad.nl/2022/havo/documenten/cse-2/ha-1018-a-22-2-c
+- Geen 2029 SLO-koppelingen geactiveerd of aangepast.
+- **Voortgang detailcontrole:** 213 van 1.189 vragen herbeoordeeld; 976 wachten nog.
+- Volgende batch: havo 2022 tijdvak 2 Q17–24.
