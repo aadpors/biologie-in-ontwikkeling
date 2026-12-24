@@ -4337,12 +4337,11 @@
       "question_number": 33,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P4",
-        "endterm_label": "P4 · Soortvorming",
-        "concept_code": "P4.2 Variatie",
-        "rationale": "De vraag verbindt genetische variatie binnen een populatie met de kans op vestiging onder wisselende omstandigheden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.2 Variatie.",
+        "rationale": "De kandidaat legt uit waarom uiteenlopende erfelijke eigenschappen de kans vergroten dat sommige individuen onder de Nederlandse omstandigheden kunnen overleven. De CE-specificaties bevatten hiervoor geen rechtstreeks passende genummerde specificatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "De vraag toetst het ecologische voordeel van reeds aanwezige genetische variatie bij introductie in een nieuw gebied. De expliciete specificatie P4.2.1 gaat alleen over het ontstaan van genetische variatie door willekeurige mutatie; A13.1 verwijst naar diezelfde inhoud. Geen van beide beschrijft het hier gevraagde effect van variatie op overleving onder uiteenlopende omstandigheden. Een inhoudelijk plausibele maar niet-exacte code zou de syllabus-specificiteit overschrijden; daarom geen directe koppeling."
       },
       "from2029": {
         "status": "mapped",
