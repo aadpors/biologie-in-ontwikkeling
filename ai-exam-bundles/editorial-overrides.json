@@ -5680,6 +5680,246 @@
           "text": "De gegevens van staaf Q horen bij behandelgroep 3. Controleer bij de visuele review hoe de staafwaarden precies aansluiten op de tabel."
         }
       ]
+    },
+    "havo-2021-t3-q01": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bekijk wat de vissen eten: algen zijn producenten, terwijl kreeftenlarven consumenten zijn. Ook soortgenoten zijn voedsel bij schaarste."
+        },
+        {
+          "stage": 2,
+          "text": "Omdat Garra rufa zowel producenten als consumenten eet, kan hij consument van de eerste én hogere orde zijn; CV C."
+        }
+      ]
+    },
+    "havo-2021-t3-q02": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de temperatuur waarbij beide populaties het beste overleven en let op de breedte van de tolerantiecurven."
+        },
+        {
+          "stage": 2,
+          "text": "De warmwaterbronpopulatie is aangepast aan hogere temperaturen; in het CV hoort Garra rufa bij curve 2 in diagram R (antwoord F). De exacte curvevorm moet visueel worden nagezien."
+        }
+      ]
+    },
+    "havo-2021-t3-q03": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een populatie wordt pas een aparte soort wanneer voortplanting met de oorspronkelijke soort niet meer tot vruchtbare nakomelingen leidt."
+        },
+        {
+          "stage": 2,
+          "text": "Noem voortplantingsisolatie: individuen kunnen niet meer onderling voortplanten, of zulke kruisingen leveren geen vruchtbare nakomelingen op."
+        }
+      ]
+    },
+    "havo-2021-t3-q04": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een evolutionaire verklaring bevat drie stappen: bestaande variatie, isolatie van populaties en selectie op een erfelijke eigenschap."
+        },
+        {
+          "stage": 2,
+          "text": "Er is variatie in voedselgedrag/vertering; warmwaterbronnen zijn geografisch geïsoleerd; vissen die huidcellen beter kunnen verteren krijgen meer nakomelingen en hebben hogere fitness."
+        }
+      ]
+    },
+    "havo-2021-t3-q05": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een specifieke afweerreactie binden antistoffen aan antigenen. Het aantal reagerende witte bloedcellen kan toenemen."
+        },
+        {
+          "stage": 2,
+          "text": "Alleen uitspraak 1 is juist: het aantal specifieke witte bloedcellen neemt toe; de bindende stoffen zijn antistoffen, niet antigenen. CV B."
+        }
+      ]
+    },
+    "havo-2021-t3-q06": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Allergenen zijn stoffen die door het immuunsysteem worden herkend. Welke grote biomoleculen kunnen zulke specifieke herkenningsplaatsen dragen?"
+        },
+        {
+          "stage": 2,
+          "text": "Het allergeen uit appels is een eiwit; CV B."
+        }
+      ]
+    },
+    "havo-2021-t3-q07": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Klassieke veredeling combineert eigenschappen van twee ouderplanten en selecteert vervolgens de gewenste nakomelingen."
+        },
+        {
+          "stage": 2,
+          "text": "Elstar en Priscilla zijn gekruist; daarna zijn nakomelingen met de beste eigenschappen geselecteerd en verder gekruist."
+        }
+      ]
+    },
+    "havo-2021-t3-q08": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk bij elk paar primaire en secundaire allergenen de biologische herkomst. Zoek een patroon dat voor de paren geldt."
+        },
+        {
+          "stage": 2,
+          "text": "De veroorzakers van primaire en bijbehorende secundaire allergieën behoren tot hetzelfde rijk: beide plantaardig of beide dierlijk. Alleen één voorbeeld noemen is onvoldoende."
+        }
+      ]
+    },
+    "havo-2021-t3-q09": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Actief transport kost ATP. Bedenk welk proces in wortelcellen ATP levert en welke grondstof daarvoor nodig is."
+        },
+        {
+          "stage": 2,
+          "text": "Beluchting verhoogt de zuurstofbeschikbaarheid, waardoor aerobe dissimilatie meer ATP oplevert voor actief transport."
+        }
+      ]
+    },
+    "havo-2021-t3-q10": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Actief transport vereist energie en verloopt tegen een concentratiegradiënt in. Water en CO2 bewegen doorgaans passief."
+        },
+        {
+          "stage": 2,
+          "text": "CO2: niet actief; water: niet actief; nitraat: wel actief, omdat wortelcellen nitraationen met energie kunnen opnemen."
+        }
+      ]
+    },
+    "havo-2021-t3-q11": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Schimmels en bacteriën zijn reducenten. Wat doen zij met organisch materiaal uit mest en compost?"
+        },
+        {
+          "stage": 2,
+          "text": "Reducenten zetten organische stoffen om in anorganische mineralen. Planten nemen die anorganische stoffen op; zo komen voedingsstoffen opnieuw beschikbaar."
+        }
+      ]
+    },
+    "havo-2021-t3-q12": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij symbiose kunnen beide partners stoffen uitwisselen. Onderscheid de anorganische stoffen die een plant nodig heeft van organische stoffen die zij maakt."
+        },
+        {
+          "stage": 2,
+          "text": "De bacterie levert anorganische stoffen aan klaver; de klaver levert organische stoffen aan de bacterie. CV C."
+        }
+      ]
+    },
+    "havo-2021-t3-q13": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk aan de richting waarin voedingsstoffen de wijngaard verlaten bij de oogst."
+        },
+        {
+          "stage": 2,
+          "text": "Stikstof zit in de druiven en wordt met de oogst afgevoerd; daardoor verdwijnt stikstof uit de kringloop van de wijngaard."
+        }
+      ]
+    },
+    "havo-2021-t3-q14": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De intacte druivenschil vormt een barrière. Wat verandert er aan vocht en voedingsstoffen wanneer de schil beschadigd raakt?"
+        },
+        {
+          "stage": 2,
+          "text": "Op de beschadigde plek kunnen schimmelsporen gemakkelijker groeien door vocht en vrijgekomen suikerrijk sap; de beschermende schil is doorbroken."
+        }
+      ]
+    },
+    "havo-2021-t3-q15": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gistcellen zetten suikers om en produceren daarbij CO2. Bedenk of dit proces zuurstof nodig heeft."
+        },
+        {
+          "stage": 2,
+          "text": "De grote hoeveelheid CO2 ontstaat bij anaerobe dissimilatie door gistcellen; CV C."
+        }
+      ]
+    },
+    "havo-2021-t3-q16": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Abiotische factoren zijn niet-levende omgevingsfactoren die de groei van gist en het verloop van de wijnbereiding beïnvloeden."
+        },
+        {
+          "stage": 2,
+          "text": "Noem twee factoren uit het kader, bijvoorbeeld temperatuur, licht of CO2-concentratie. Ook druk en zuurstofconcentratie zijn geaccepteerd."
+        }
+      ]
     }
   }
 }
