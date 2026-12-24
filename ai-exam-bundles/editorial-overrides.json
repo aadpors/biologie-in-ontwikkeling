@@ -1103,6 +1103,37 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift kent drie punten toe: (1) twee groepen kledingstukken/lapjes met Corynebacterium; (2) één groep wassen met wasmiddel en één zonder wasmiddel, met overige omstandigheden gelijk; (3) aanwezigheid/activiteit van bacteriën (voor en) na het wassen meten. Alleen beschrijven dat één shirt wordt gewassen is geen vergelijkend experiment."
       ]
+    },
+    "havo-2022-t2-q01": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "83E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83E (transport van gassen in het bloed) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A (overzicht dissimilatie van glucose) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 83E, hoe hemoglobine in rode bloedcellen zuurstof bindt en deze bij de weefsels weer afgeeft. Koppel dit aan het verlaagde hemoglobinegehalte in de vraag: er zijn dan minder bindingsplaatsen beschikbaar om zuurstof te vervoeren, zodat minder zuurstof bij de spieren aankomt."
+        },
+        {
+          "stage": 2,
+          "text": "Bekijk vervolgens tabel 68A. Volg de aerobe dissimilatie van glucose in de mitochondriën en let op de rol van zuurstof bij de oxidatieve fosforylering. Redeneer wat een lagere zuurstofbeschikbaarheid betekent voor de hoeveelheid aerobe dissimilatie en de ATP/energie die de spieren kunnen leveren."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift kent 1 punt toe voor de stap dat door het verlaagde hemoglobinegehalte minder zuurstof wordt vervoerd/beschikbaar is, en 1 punt voor het gevolg dat daardoor minder aerobe dissimilatie/verbranding mogelijk is en minder energie in de spieren beschikbaar komt. Voor de volledige score moeten beide schakels uit de redenering blijken; alleen 'minder energie' of alleen 'minder zuurstof' is onvoldoende."
+      ]
     }
   }
 }
