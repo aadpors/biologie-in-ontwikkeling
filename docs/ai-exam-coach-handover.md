@@ -1927,3 +1927,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Tabellen/grafieken en vraag/contextbeelden zijn niet visueel geïnspecteerd; bij Q37 en Q42 zijn de hints bewust op de CV-uitkomst gericht en is de exacte grafiekinterpretatie nog te controleren. Geen BiNaS-koppelingen of validatie toegekend.
 - Alle tien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 892 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 163 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Manifest bevat geen havo 2021 tijdvak 2 Q43–48. Volgende batch: volgende examengroep met nog niet behandelde vragen.
+
+
+### Batch havo 2021 tijdvak 3 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Onderwerpen: trofisch niveau en temperatuurtolerantie van Garra rufa; soortvorming en natuurlijke selectie; specifieke afweer en eiwitallergenen; klassieke veredeling en verwantschap van allergenen; zuurstof, aerobe dissimilatie en actief transport; stikstofkringloop en symbiose in wijngaarden; stikstofafvoer door oogst; schimmelgroei op beschadigde druiven; anaerobe gistdissimilatie en abiotische factoren bij wijnbereiding.
+- Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden en grafieken niet visueel geïnspecteerd; bij Q02 en Q08 is de exacte grafiek-/tabelinterpretatie dus nog te controleren. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 876 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 179 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2021 tijdvak 3 Q17–32, indien aanwezig in manifest.
