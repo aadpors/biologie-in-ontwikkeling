@@ -12,11 +12,11 @@
   },
   "totals": {
     "questionCount": 1189,
-    "existingReferences": 32,
-    "notStarted": 1153,
+    "existingReferences": 31,
+    "notStarted": 1141,
     "referenceVerified": 1,
     "noBinasNeeded": 0,
-    "hintsDrafted": 51,
+    "hintsDrafted": 16,
     "validated": 0
   },
   "questions": {
@@ -2233,89 +2233,89 @@
       "questionId": "havo-2022-t2-q13",
       "bundleComplete": true,
       "sourceFingerprint": "d22ba6ed518a0b68118d9dd13758da5da5234e692c2848fe9a4adab47e1f6967",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
     },
     "havo-2022-t2-q14": {
       "questionId": "havo-2022-t2-q14",
       "bundleComplete": true,
       "sourceFingerprint": "9379bdadef52e62feaca1609f6464d172118c1e7af136b3b8645afa365859990",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
     },
     "havo-2022-t2-q15": {
       "questionId": "havo-2022-t2-q15",
       "bundleComplete": true,
       "sourceFingerprint": "ad7e0d81a05cc16f1f9b049ff893f69f7df921990857d8de8439ecf5150a2260",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
     },
     "havo-2022-t2-q16": {
       "questionId": "havo-2022-t2-q16",
       "bundleComplete": true,
       "sourceFingerprint": "230e24cfd3b4d3bb06c89e8a99c7302db5710f6f73185b345f94a3b84aa7626c",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
     },
     "havo-2022-t2-q17": {
       "questionId": "havo-2022-t2-q17",
       "bundleComplete": true,
       "sourceFingerprint": "d1730c3adf75a6d0dcef395df190042a6e1e67c704a8e77638cef5e51ba1d733",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
     },
     "havo-2022-t2-q18": {
       "questionId": "havo-2022-t2-q18",
       "bundleComplete": true,
       "sourceFingerprint": "849d3872e276e024bc44d07044cd9bfa3e02062f3f98f3bf548d01c2276d0597",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
     },
     "havo-2022-t2-q19": {
       "questionId": "havo-2022-t2-q19",
       "bundleComplete": true,
       "sourceFingerprint": "40cff74deee328c556086f55df3c6fca65db16049075e783e652846eb674bcee",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
     },
     "havo-2022-t2-q20": {
       "questionId": "havo-2022-t2-q20",
       "bundleComplete": true,
       "sourceFingerprint": "2ab3f30766bc32fe6b81f44ac87a59c184124ee8be0411196c449112f83f257d",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
     },
     "havo-2022-t2-q21": {
       "questionId": "havo-2022-t2-q21",
