@@ -331,7 +331,8 @@
         }
       ],
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Er is bewust geen directe BiNaS-tabelverwijzing toegevoegd: de beschikbare tabellen ondersteunen de specifieke immunisatiestellingen niet rechtstreeks; verzin daarom geen tabelnummer."
       ]
     },
     "havo-2022-t1-q32": {
@@ -15745,6 +15746,214 @@
       ],
       "editorialNotes": [
         "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. Tabellen 71G en 71H zijn op pp. 186–187 gecontroleerd: genetische code met redundantie en de relatie tussen exonen, mRNA en translatie. Geen koppeling met 71I gemaakt, omdat die tabel DNA-reparatie behandelt en niet de gevraagde gevolgen voor het leesraam."
+      ]
+    },
+    "vwo-2024-t1-q33": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71F",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71F in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik tabel 71F om te bekijken hoe transcriptie kan worden afgeremd door een repressoreiwit dat aan een silencer bindt. Wat gebeurt er met genexpressie als een gen wordt uitgeschakeld?"
+        },
+        {
+          "stage": 2,
+          "text": "Epigenetica verandert de genexpressie zonder de DNA-basenvolgorde te veranderen. Bij X-inactivatie wordt één X-chromosoom uitgeschakeld; het allel blijft aanwezig, maar wordt minder of niet afgelezen."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde contextfragmenten Bonenziekte en officieel CV visueel gecontroleerd. BiNaS 7 tabel 71F geeft ondersteunende voorbeelden van transcriptieregulatie en uitschakeling door repressie; de tabel toont niet specifiek X-inactivatie of epigenetische merking. De kernredenering volgt uit de vraag en het CV."
+      ]
+    },
+    "vwo-2024-t1-q34": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de overdracht van het X-chromosoom via Francesca → S → Stella → het ongeboren jongetje. Een zoon krijgt zijn X-chromosoom van zijn moeder."
+        },
+        {
+          "stage": 2,
+          "text": "Vermenigvuldig de drie onafhankelijke kansen op overdracht van het gemuteerde allel: 1/2 × 1/2 × 1/2 = 1/8. Het CV geeft antwoord C."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde context/stamboom en officieel CV visueel gecontroleerd. Dit is een kansberekening op basis van een X-gebonden stamboom; BiNaS 7 bevat geen directe tabel die deze overdrachtskansen uit de getoonde stamboom berekent. Geen verwijzing geforceerd."
+      ]
+    },
+    "vwo-2024-t1-q35": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93D",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik tabel 93D: p + q = 1 en p² + 2pq + q² = 1. Bedenk welke genotypefrequentie een vrouw met twee X-chromosomen nodig heeft en welke kans een man met één X heeft."
+        },
+        {
+          "stage": 2,
+          "text": "Bij q = 0,20 geldt voor vrouwen q² = 0,04 (4%); voor mannen met één X is de kans q = 0,20 (20%)."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context Bonenziekte en officieel CV visueel gecontroleerd. BiNaS 7 tabel 93D toont de Hardy-Weinbergrelaties p + q = 1 en p² + 2pq + q² = 1 en ondersteunt rechtstreeks de berekening van de genotypefrequenties. De aparte berekening voor mannen met één X volgt uit de vraagcontext."
+      ]
+    },
+    "vwo-2024-t1-q36": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk overlevings- en voortplantingskansen van dragers en niet-dragers in een malariaomgeving. Welke groep heeft voordeel?"
+        },
+        {
+          "stage": 2,
+          "text": "Een heterozygoot G6PD-allel kan bescherming tegen ernstige malaria geven; dragers krijgen daardoor gemiddeld meer nakomelingen in die omgeving. Dat is natuurlijke selectie (optie E)."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context Bonenziekte en officieel CV visueel gecontroleerd. Dit is toepassing van natuurlijke selectie op de context van malaria en G6PD. De populatie-/Hardy-Weinberg-tabellen verklaren dit selectiemechanisme niet rechtstreeks; geen BiNaS-verwijzing toegevoegd."
+      ]
+    },
+    "vwo-2024-t1-q37": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84M",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84M in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Tabel 84M laat zien welke stappen bij een allergische reactie horen. Vergelijk dat mechanisme met een erfelijke enzymmutatie in G6PD."
+        },
+        {
+          "stage": 2,
+          "text": "Een allergie is een immuunreactie met onder meer IgE en mediator-/histaminevrijmaking. Bij bonenziekte gaat het om een enzymdefect; geen allergische afweerreactie. Het CV noemt onder meer dat geen histamine of antistoffen betrokken zijn en het afweersysteem niet wordt geactiveerd."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context Bonenziekte en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84M toont IgE-gemedieerde allergische reacties, mestcelactivatie en mediator-/histaminevrijmaking; dit ondersteunt het onderscheid dat de vraag vraagt."
+      ]
+    },
+    "vwo-2024-t1-q38": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "95A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 95A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Tabel 95A geeft ADI als dagelijkse inname per kilogram lichaamsgewicht. De vraag gaat niet om lichaamsgrootte of vetpercentage maar om langdurige blootstelling."
+        },
+        {
+          "stage": 2,
+          "text": "Mensen leven gemiddeld langer dan proefdieren zoals ratten; een veilige dagdosis voor langdurige blootstelling is daarom lager. Het CV geeft optie C."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context PFAS in groentetuintjes en officieel CV visueel gecontroleerd. BiNaS 7 tabel 95A vermeldt ADI (aanvaardbare dagelijkse inname) per kilogram lichaamsgewicht en contaminanten; de tabel onderbouwt het ADI-begrip, niet zelfstandig de extrapolatie van ratten naar mensen. De verklaring via langere levensduur volgt uit de vraag en het CV."
+      ]
+    },
+    "vwo-2024-t1-q39": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "85B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk in tabel 85B de samenstelling van bloedplasma en voorurine. Welke stoffen komen bij ultrafiltratie niet of nauwelijks in de voorurine?"
+        },
+        {
+          "stage": 2,
+          "text": "PFOA dat aan plasma-eiwitten gebonden is, blijft met die grote eiwitten in het bloed en komt niet of nauwelijks in de voorurine of urine."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde contextfragmenten PFAS en officieel CV visueel gecontroleerd. BiNaS 7 tabel 85B vergelijkt bloedplasma en urine en laat zien dat plasma-eiwitten niet in de voorurine terechtkomen; de vraag past de filtratiebarrière toe op aan eiwitten gebonden PFOA."
+      ]
+    },
+    "vwo-2024-t1-q40": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk aan genen die de celcyclus afremmen, genen die celdeling stimuleren en genen die geprogrammeerde celdood mogelijk maken."
+        },
+        {
+          "stage": 2,
+          "text": "Een mutatie kan een tumorsuppressorgen uitschakelen, een proto-oncogen activeren of een apoptosegen uitschakelen. Noem bijvoorbeeld één van deze typen."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context PFAS en officieel CV visueel gecontroleerd. Het CV vraagt een voorbeeld van een type gen waarvan mutatie de kans op tumoren kan verhogen: tumorsuppressor-, proto-oncogen of apoptosegen. Geen directe BiNaS-tabel gevonden; geen algemene DNA- of celtabel geforceerd."
+      ]
+    },
+    "vwo-2024-t1-q41": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84L",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik tabel 84L: lichaamsvreemde antigenen die in een cel ontstaan worden op MHC-I getoond. Volg wat cytotoxische T-cellen daarna doen."
+        },
+        {
+          "stage": 2,
+          "text": "Kankercellen presenteren antigenen via MHC-I; cytotoxische T-cellen doden doelcellen door lysis. Dat is optie B."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context PFAS en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84L beschrijft MHC-I-antigeenpresentatie en herkenning/lysis door cytotoxische T-cellen; dit sluit rechtstreeks aan op beide onderdelen van de vraag."
+      ]
+    },
+    "vwo-2024-t1-q42": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Welke vergelijking is nodig om vast te stellen of de PFAS-blootstelling bij het chemiebedrijf hoger is dan de achtergrond in andere gebieden?"
+        },
+        {
+          "stage": 2,
+          "text": "Groenten uit Bilthoven vormen een controlegroep buiten de directe invloedssfeer. Daarmee kan de achtergrond of een vergelijkbare niet direct blootgestelde locatie worden vergeleken met Dordrecht."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, PFAS-context inclusief grafiek en officieel CV visueel gecontroleerd. De vraag toetst de functie van een controlegebied bij onderzoek naar mogelijke verspreiding van PFOA; dit is onderzoeksvaardigheid en vraagt geen BiNaS-tabel."
       ]
     }
   }

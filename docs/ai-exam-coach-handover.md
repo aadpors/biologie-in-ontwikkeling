@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — BiNaS-reviewbatch vwo 2024 tijdvak 1 Q17–32 en workflowverbetering
+Laatst bijgewerkt: 24 december 2026 — BiNaS-review vwo 2024 tijdvak 1 Q33–42 en CI-correctie
 
 ## Doel en uitgangspunten
 
@@ -2331,3 +2331,23 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Alle zestien vragen hebben twee voorbereidende hintstappen. De acht directe BiNaS-koppelingen zijn als `reference_verified` geregistreerd; de acht vragen zonder directe tabel als `no_binas_needed`. Hints blijven op `drafted`; geen bundel is hierdoor goedgekeurd of vrijgegeven.
 - **Workflowverbetering:** contextfragmenten worden per gedeelde contextgroep één keer gecontroleerd en daarna per vraag gekoppeld. De hoofdwijziging is één broncommit per batch; de publicatieworkflow bouwt eerst de AI-bundels en vernieuwt daarna automatisch index en voortgang vanaf het nieuwe manifest. Daardoor worden bronfingerprints in de voortgang niet meer op een verouderde manifestversie gebaseerd. De index vermeldt voortaan ook welke vraagkoppelingen inhoudelijk zijn geverifieerd.
 - Hervatpunt: vwo 2024 tijdvak 1 Q33–42 (tien resterende vragen).
+
+
+### Batch vwo 2024 tijdvak 1 Q33–42 — BiNaS-koppelingen en hints (24 december 2026)
+
+- Tien vraagbeelden en de gedeelde contextfragmenten van Bonenziekte en PFAS in groentetuintjes visueel gecontroleerd; contextfragmenten per contextgroep één keer beoordeeld.
+- **BiNaS-koppelingen gecontroleerd in het privé-exemplaar BiNaS 7:**
+  - Q33 → 71F als ondersteunend voorbeeld van transcriptieregulatie/uitschakeling; de tabel toont niet specifiek X-inactivatie of epigenetische merking.
+  - Q35 → 93D (Hardy-Weinbergrelaties en genotypefrequenties).
+  - Q37 → 84M (IgE-gemedieerde allergische reactie en histaminevrijmaking).
+  - Q38 → 95A (ADI per kilogram lichaamsgewicht; de tabel verklaart niet zelfstandig de extrapolatie van rat naar mens).
+  - Q39 → 85B (eiwitten blijven bij ultrafiltratie in het bloed).
+  - Q41 → 84L (MHC-I-antigeenpresentatie en lysis door cytotoxische T-cellen).
+- Geen directe BiNaS-koppeling toegevoegd aan Q34 (X-gebonden stamboomkans), Q36 (natuurlijke selectie bij malaria), Q40 (typen genen die tumorrisico beïnvloeden) of Q42 (controlegebied in onderzoeksopzet).
+- Alle tien vragen hebben twee hintstappen. Zes vragen staan op `reference_verified`, vier op `no_binas_needed`; hints blijven `drafted`. De vraagbundels zijn niet goedgekeurd of vrijgegeven.
+- Dit voltooit de eerste vraag-voor-vraag BiNaS-ronde voor vwo 2024 tijdvak 1 (Q01–42), met expliciet onderscheid tussen een directe tabelkoppeling en een bewuste keuze om geen tabel te noemen.
+
+### CI-correctie na batch Q17–32 — 24 december 2026
+
+- De BiNaS-index- en voortgangsstap slaagde. De daaropvolgende bestaande bundeltest faalde uitsluitend omdat de bestaande immunisatievraag havo 2022 tijdvak 1 Q31 een verplichte redactionele waarschuwing miste (`verzin daarom geen tabelnummer`). De bronnotitie is hersteld; de test is niet afgezwakt of verwijderd.
+- Hervat na controle van de nieuwe workflow-run bij vwo 2024 tijdvak 2 Q01–16.

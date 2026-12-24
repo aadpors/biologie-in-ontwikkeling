@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T16:43:20.423Z",
+  "generatedAt": "2026-12-24T16:49:01.441Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -13,9 +13,9 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 213,
-    "referenceVerified": 10,
-    "noBinasNeeded": 71,
+    "notStarted": 203,
+    "referenceVerified": 16,
+    "noBinasNeeded": 75,
     "hintsDrafted": 826,
     "validated": 38
   },
@@ -11121,111 +11121,141 @@
       "questionId": "vwo-2024-t1-q33",
       "bundleComplete": true,
       "sourceFingerprint": "b9dea9c8521b3e7677be4e07843796e0068db5a67ccfdcebcecffdf3440bb717",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "71F"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde contextfragmenten Bonenziekte en officieel CV visueel gecontroleerd. BiNaS 7 tabel 71F geeft ondersteunende voorbeelden van transcriptieregulatie en uitschakeling door repressie; de tabel toont niet specifiek X-inactivatie of epigenetische merking. De kernredenering volgt uit de vraag en het CV."
     },
     "vwo-2024-t1-q34": {
       "questionId": "vwo-2024-t1-q34",
       "bundleComplete": true,
       "sourceFingerprint": "240cab0fb87604d6b931259ae9be744e53714d40aac42b994117ac904ab50ecd",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde context/stamboom en officieel CV visueel gecontroleerd. Dit is een kansberekening op basis van een X-gebonden stamboom; BiNaS 7 bevat geen directe tabel die deze overdrachtskansen uit de getoonde stamboom berekent. Geen verwijzing geforceerd."
     },
     "vwo-2024-t1-q35": {
       "questionId": "vwo-2024-t1-q35",
       "bundleComplete": true,
       "sourceFingerprint": "f7e17b59e54715d5d0b6ee0936589f413ea5948871916457e109db9969047487",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "93D"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context Bonenziekte en officieel CV visueel gecontroleerd. BiNaS 7 tabel 93D toont de Hardy-Weinbergrelaties p + q = 1 en p² + 2pq + q² = 1 en ondersteunt rechtstreeks de berekening van de genotypefrequenties. De aparte berekening voor mannen met één X volgt uit de vraagcontext."
     },
     "vwo-2024-t1-q36": {
       "questionId": "vwo-2024-t1-q36",
       "bundleComplete": true,
       "sourceFingerprint": "de9b94d0218521d07fd74e793122bfd975d719487a3432a24ce8124fd98bce9a",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context Bonenziekte en officieel CV visueel gecontroleerd. Dit is toepassing van natuurlijke selectie op de context van malaria en G6PD. De populatie-/Hardy-Weinberg-tabellen verklaren dit selectiemechanisme niet rechtstreeks; geen BiNaS-verwijzing toegevoegd."
     },
     "vwo-2024-t1-q37": {
       "questionId": "vwo-2024-t1-q37",
       "bundleComplete": true,
       "sourceFingerprint": "da1a35f886b94930d6e469e3eba611dbb4aadf774031f5452b32b63008014780",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "84M"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context Bonenziekte en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84M toont IgE-gemedieerde allergische reacties, mestcelactivatie en mediator-/histaminevrijmaking; dit ondersteunt het onderscheid dat de vraag vraagt."
     },
     "vwo-2024-t1-q38": {
       "questionId": "vwo-2024-t1-q38",
       "bundleComplete": true,
       "sourceFingerprint": "ca878cf0bd6c4fd3ef3618d3626b36d8b138b320991337d4a0cf5fac8120e117",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "95A"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context PFAS in groentetuintjes en officieel CV visueel gecontroleerd. BiNaS 7 tabel 95A vermeldt ADI (aanvaardbare dagelijkse inname) per kilogram lichaamsgewicht en contaminanten; de tabel onderbouwt het ADI-begrip, niet zelfstandig de extrapolatie van ratten naar mensen. De verklaring via langere levensduur volgt uit de vraag en het CV."
     },
     "vwo-2024-t1-q39": {
       "questionId": "vwo-2024-t1-q39",
       "bundleComplete": true,
       "sourceFingerprint": "81d8c41f8328771e0f4cdafd77aee229097c1194106cda436924621a24bc57e1",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "85B"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde contextfragmenten PFAS en officieel CV visueel gecontroleerd. BiNaS 7 tabel 85B vergelijkt bloedplasma en urine en laat zien dat plasma-eiwitten niet in de voorurine terechtkomen; de vraag past de filtratiebarrière toe op aan eiwitten gebonden PFOA."
     },
     "vwo-2024-t1-q40": {
       "questionId": "vwo-2024-t1-q40",
       "bundleComplete": true,
       "sourceFingerprint": "02308c9cd2a1a6648cb2f9ef2e3705cf6e3ad83ba4b4a4ab0a890d9c52b93837",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context PFAS en officieel CV visueel gecontroleerd. Het CV vraagt een voorbeeld van een type gen waarvan mutatie de kans op tumoren kan verhogen: tumorsuppressor-, proto-oncogen of apoptosegen. Geen directe BiNaS-tabel gevonden; geen algemene DNA- of celtabel geforceerd."
     },
     "vwo-2024-t1-q41": {
       "questionId": "vwo-2024-t1-q41",
       "bundleComplete": true,
       "sourceFingerprint": "c01f00fcac72e35c5c1a729bd4d76c2aa2b904d112bd89ffd0c4cb330ef04c57",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "84L"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context PFAS en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84L beschrijft MHC-I-antigeenpresentatie en herkenning/lysis door cytotoxische T-cellen; dit sluit rechtstreeks aan op beide onderdelen van de vraag."
     },
     "vwo-2024-t1-q42": {
       "questionId": "vwo-2024-t1-q42",
       "bundleComplete": true,
       "sourceFingerprint": "8f29d9f9a70161261b518c1efd9b3e19d5270b3cceec486aebc96bedd309d2b8",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, PFAS-context inclusief grafiek en officieel CV visueel gecontroleerd. De vraag toetst de functie van een controlegebied bij onderzoek naar mogelijke verspreiding van PFOA; dit is onderzoeksvaardigheid en vraagt geen BiNaS-tabel."
     },
     "vwo-2024-t2-q01": {
       "questionId": "vwo-2024-t2-q01",

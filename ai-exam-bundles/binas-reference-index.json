@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T16:43:20.427Z",
+  "generatedAt": "2026-12-24T16:49:01.442Z",
   "source": {
     "manifest": "ai-exam-bundles/manifest.json",
     "editorialOverrides": "ai-exam-bundles/editorial-overrides.json",
@@ -8,8 +8,8 @@
   },
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
-    "uniqueTableReferences": 51,
-    "questionsWithBiNaSReference": 83
+    "uniqueTableReferences": 55,
+    "questionsWithBiNaSReference": 89
   },
   "tables": [
     {
@@ -141,16 +141,20 @@
       "table": "71F",
       "questionIds": [
         "havo-2022-t1-q12",
-        "havo-2022-t2-q12"
+        "havo-2022-t2-q12",
+        "vwo-2024-t1-q33"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71F (schema regeling transcriptie en genexpressie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71F (regeling van transcriptie en genexpressie) in een eigen, rechtmatig verkregen exemplaar; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71F (regeling van transcriptie en genexpressie) in een eigen, rechtmatig verkregen exemplaar; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71F in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "verifiedQuestionIds": [],
+      "verifiedQuestionIds": [
+        "vwo-2024-t1-q33"
+      ],
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "verificationStatus": "partially_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -594,6 +598,22 @@
     },
     {
       "edition": "7e editie",
+      "table": "84L",
+      "questionIds": [
+        "vwo-2024-t1-q41"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t1-q41"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
       "table": "84L2",
       "questionIds": [
         "havo-2022-t1-q38",
@@ -609,6 +629,22 @@
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
       "verificationStatus": "partially_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "84M",
+      "questionIds": [
+        "vwo-2024-t1-q37"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84M in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t1-q37"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -628,15 +664,19 @@
       "edition": "7e editie",
       "table": "85B",
       "questionIds": [
-        "havo-2022-t1-q22"
+        "havo-2022-t1-q22",
+        "vwo-2024-t1-q39"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "verifiedQuestionIds": [],
+      "verifiedQuestionIds": [
+        "vwo-2024-t1-q39"
+      ],
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "verificationStatus": "partially_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -882,6 +922,22 @@
     },
     {
       "edition": "7e editie",
+      "table": "93D",
+      "questionIds": [
+        "vwo-2024-t1-q35"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t1-q35"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
       "table": "93G",
       "questionIds": [
         "havo-2022-t3-q14",
@@ -895,6 +951,22 @@
         "havo-2022-t3-q14",
         "havo-2023-t1-q08",
         "havo-2023-t1-q09"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "95A",
+      "questionIds": [
+        "vwo-2024-t1-q38"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 95A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t1-q38"
       ],
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
