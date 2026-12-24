@@ -1967,3 +1967,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Voor letterantwoorden en schema-/afbeeldingsvragen zijn de hints bewust conceptueel gehouden en is de exacte koppeling nog te controleren. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle achttien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 813 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 242 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2024 tijdvak 1 Q17–32.
+
+
+### Batch havo 2024 tijdvak 1 Q17–32 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Onderwerpen: denaturatie van eiwitten; biodiversiteit en natuurlijke vijanden van eikenprocessierups; vraat, fotosynthese en eikelvorming; mutualisme; duurzaamheid; chromosomen bij syndroom van Swyer; negatieve terugkoppeling van oestradiol/FSH; voortplantingsanatomie en routeschema's; nieruitscheiding; lever en gal; tweelingen en genetische versus omgevingsinvloeden.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. De letter-/nummerkoppelingen in Q24, Q26 en Q27 zijn daarom expliciet voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 797 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 258 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2024 tijdvak 1 Q33–48, indien aanwezig in manifest.
