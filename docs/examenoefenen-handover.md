@@ -1013,4 +1013,27 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 132 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.057 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 5–6**, als volgende afzonderlijke batch van twee vragen.
+De Q5–6-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 5–6
+
+Derde kleine batch van havo 2022 tijdvak 1: Q5–6 in de context van de algenkweek in een bioreactor. De originele opgaven, grafiek en officiële correctievoorschriftfragmenten zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 5 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 10 | benoemen / beschrijven |
+| 6 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 6 aanvullend | A5 Onderzoeken | A5.8 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q5:** de eencellige alg wordt zonder licht in een bioreactor gekweekt met glucose als organische voedingsbron. Het correctievoorschrift geeft C: alleen een heterotrofe levenswijze. Dit is een voorbeeld van het inzetten van het metabolisme van een micro-organisme in de biotechnologie (M2.3.10), niet alleen een algemene vraag over assimilatie.
+- **Q6:** nitraat is de beperkende factor. De grafiek laat zien dat de nitraatconcentratie rond dag 4 nul bereikt en de populatiedichtheid vanaf dat moment stabiliseert, terwijl glucose nog aanwezig blijft. Dit past bij de rol van een abiotische factor in de populatiedynamiek (P1.3.2).
+- **Q6 aanvullend:** het tweede scoreonderdeel vraagt expliciet uit welk grafiekgegeven de conclusie volgt. Dat is zelfstandig het trekken van een conclusie uit onderzoeksgegevens (A5.8). De aanvullende A5-koppeling is daarom beperkt tot dit afzonderlijke deel van de vraag.
+
+De twee centrale records zijn bijgewerkt met exacte specificaties, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 134 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.055 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 7–8**, opnieuw als afzonderlijke batch van twee vragen.
