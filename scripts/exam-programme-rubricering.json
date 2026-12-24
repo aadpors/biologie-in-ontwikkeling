@@ -49909,12 +49909,20 @@
       "question_number": 41,
       "current": {
         "framework_id": "vwo-current-ce-2028",
-        "endterm_code": "P4",
-        "endterm_label": "P4 · Soortvorming",
-        "concept_code": "P4.4 Soortvorming",
-        "rationale": "De vraag toetst P4.4 Soortvorming binnen het thema evolutie en erfelijkheid. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • (planten met kortere stengels) minder licht opvangen, / minder aan fotosynthese doen, / meer last hebben van lichtconcurrentie, 1 • (w.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De kandidaat verklaart hoe lichtconcurrentie tussen plantensoorten de groei en fotosynthese van witte klaver beïnvloedt en daardoor de beschikbaarheid van organische voedingsstoffen voor de symbiotische knolletjesbacteriën vermindert. De syllabusmatch is de rol van concurrentie binnen en tussen populaties bij de dynamiek van een ecosysteem.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P1.3, specificatie 4",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 41 vraagt waarom een kortere stengel van witte klaver nadelig is voor knolletjesbacteriën als andere plantensoorten aanwezig zijn. Het CV kent punten toe voor minder lichtopvang/fotosynthese of grotere lichtconcurrentie en vervolgens minder organische stoffen voor de bacteriën. De gevraagde causale keten is ecologische concurrentie en effect op symbiose; P4.4 soortvorming is niet aan de orde.",
+        "official_codes": [
+          "B8.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
