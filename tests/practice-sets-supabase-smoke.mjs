@@ -57,7 +57,7 @@ const createdSet = await expectOk("/rest/v1/rpc/create_teacher_practice_set", {
   body: {
     p_title: "Supabase integratietest",
     p_instructions: "Formatief oefenen",
-    p_settings: { shuffle: false },
+    p_settings: { shuffle: false, allow_teacher_questions: true },
     p_items: [{ question_id: "havo-2026-t1-q01" }, { question_id: "havo-2026-t1-q02" }]
   }
 }, "Create practice set through PostgREST");
@@ -130,7 +130,7 @@ const updatedPublished = await expectOk("/rest/v1/rpc/update_teacher_practice_se
     p_practice_set_id: createdSet.id,
     p_title: "Supabase integratietest bijgewerkt",
     p_instructions: "Nieuwe instructie",
-    p_settings: { shuffle: true },
+    p_settings: { shuffle: true, allow_teacher_questions: true },
     p_items: [{ question_id: "havo-2026-t1-q01" }, { question_id: "havo-2026-t1-q02" }]
   }
 }, "Update published practice set");
@@ -250,8 +250,84 @@ assert(report.participants[0].ai_uses?.length === 2, "Teacher report should iden
 const reportAttempts = report.participants[0].first_attempts;
 assert(reportAttempts.find(item => item.question_id === "havo-2026-t1-q01")?.ai_used_before_attempt === false,
   "AI used after an attempt must not retroactively mark it as AI-assisted.");
+
 assert(reportAttempts.find(item => item.question_id === "havo-2026-t1-q02")?.ai_used_before_attempt === true,
   "AI used before an attempt must be visible in the report.");
+
+// A learner and teacher can exchange multiple messages in one question-bound conversation.
+const firstMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: null, p_body: "Ik begrijp de eerste stap niet." }
+}, "Learner starts a question conversation");
+assert(firstMessage.conversation_id && firstMessage.message_id, "The first learner message did not create a conversation.");
+const secondMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Kun je nog een aanwijzing geven?" }
+}, "Learner sends a follow-up message");
+assert(secondMessage.conversation_id === firstMessage.conversation_id, "A follow-up should reuse the same conversation.");
+const learnerConversations = await expectOk("/rest/v1/rpc/get_my_teacher_practice_set_conversations", {
+  token: learnerLogin.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Learner reads own conversation notifications");
+assert(learnerConversations.length === 1 && learnerConversations[0].unread_for_learner_count === 0,
+  "A learner must not see their own messages as unread.");
+const teacherConversations = await expectOk("/rest/v1/rpc/get_teacher_practice_set_conversation_report", {
+  token: login.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Teacher reads conversation icons for the report");
+assert(teacherConversations.length === 1 &&
+  teacherConversations[0].learner_code === learnerCode &&
+  teacherConversations[0].question_id === "havo-2026-t1-q01" &&
+  teacherConversations[0].unread_for_teacher_count === 2,
+  "Teacher report must show the correct learner, question and unread message count.");
+const teacherOpenedThread = await expectOk("/rest/v1/rpc/get_teacher_practice_set_thread", {
+  token: login.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: null, p_conversation_id: firstMessage.conversation_id }
+}, "Teacher opens the question conversation");
+assert(teacherOpenedThread.messages?.length === 2 && teacherOpenedThread.question_id === "havo-2026-t1-q01",
+  "Teacher thread did not return the full message history and question.");
+const teacherConversationsAfterRead = await expectOk("/rest/v1/rpc/get_teacher_practice_set_conversation_report", {
+  token: login.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Teacher reads conversation after opening it");
+assert(teacherConversationsAfterRead[0].unread_for_teacher_count === 0,
+  "Opening a conversation must mark incoming learner messages as read.");
+const teacherReply = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: login.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Kijk eerst naar de gegevens in de context." }
+}, "Teacher replies in the conversation");
+assert(teacherReply.sender_role === "teacher", "The reply must be stored as a teacher message.");
+const learnerOpenedThread = await expectOk("/rest/v1/rpc/get_teacher_practice_set_thread", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id }
+}, "Learner opens the teacher reply");
+assert(learnerOpenedThread.messages?.length === 3 && learnerOpenedThread.messages[2].sender_role === "teacher",
+  "The learner must see the full conversation and the teacher reply.");
+const learnerConversationsAfterRead = await expectOk("/rest/v1/rpc/get_my_teacher_practice_set_conversations", {
+  token: learnerLogin.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Learner reads conversation notifications after opening reply");
+assert(learnerConversationsAfterRead[0].unread_for_learner_count === 0,
+  "Opening the teacher reply must mark it as read.");
+
+// Turning the option off blocks new conversations but leaves existing conversations available.
+await expectOk("/rest/v1/rpc/update_teacher_practice_set", {
+  token: login.access_token, method: "POST",
+  body: {
+    p_practice_set_id: createdSet.id,
+    p_title: "Vragenfunctie tijdelijk uit",
+    p_instructions: "Instellingstest",
+    p_settings: { shuffle: false, allow_teacher_questions: false },
+    p_items: [{ question_id: "havo-2026-t1-q01" }, { question_id: "havo-2026-t1-q02" }]
+  }
+}, "Disable new teacher questions");
+const disabledNewConversation = await request("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q02", p_conversation_id: null, p_body: "Deze nieuwe vraag hoort niet toegestaan te zijn." }
+});
+assert(!disabledNewConversation.response.ok, "A learner could start a conversation while the set option was disabled.");
+const existingConversationStillWorks = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Bedankt, dat helpt." }
+}, "Continue a conversation after the option is disabled");
+assert(existingConversationStillWorks.conversation_id === firstMessage.conversation_id,
+  "An existing conversation must remain available after the set option is disabled.");
 
 // Metadata edits keep reporting intact after a learner has started; changing the
 // ordered question list is rejected so historical attempts cannot be orphaned.
