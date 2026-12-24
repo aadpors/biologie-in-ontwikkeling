@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T19:05:00.000Z",
+  "generatedAt": "2026-12-24T19:10:00.000Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -2338,7 +2338,7 @@
       "hintsStatus": "drafted_need_review",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
+      "notes": "Hints aangescherpt: osmose/waterbalans in zoet versus zout water gekoppeld aan ADH, waterterugresorptie in nieren en urinevolume/-concentratie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-tabel noodzakelijk aangetoond."
     },
     "havo-2022-t2-q21": {
       "questionId": "havo-2022-t2-q21",
