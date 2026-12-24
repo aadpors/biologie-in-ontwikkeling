@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1039,
+    "notStarted": 1031,
     "referenceVerified": 2,
     "noBinasNeeded": 55,
-    "hintsDrafted": 165,
+    "hintsDrafted": 173,
     "validated": 38
   },
   "questions": {
@@ -3523,89 +3523,89 @@
       "questionId": "havo-2023-t1-q33",
       "bundleComplete": true,
       "sourceFingerprint": "11531f26b246f00bdd3d35e1f965a6c5a638d076bdda285ceb8b59d342dc1b96",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial draft",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelantwoord/CV; opgave-, context- en CV-beeld nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatie."
     },
     "havo-2023-t1-q34": {
       "questionId": "havo-2023-t1-q34",
       "bundleComplete": true,
       "sourceFingerprint": "f56390e0aa61b1b0f224f96b4887ebad862e9e7725a8ebca6379ddaaf54d53f4",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial draft",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelantwoord/CV; opgave-, context- en CV-beeld nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatie."
     },
     "havo-2023-t1-q35": {
       "questionId": "havo-2023-t1-q35",
       "bundleComplete": true,
       "sourceFingerprint": "05f48125488710abf5de9f127a86dcea01023806f5d5ffd9bcfd4975280e5d23",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial draft",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelantwoord/CV; opgave-, context- en CV-beeld nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatie."
     },
     "havo-2023-t1-q36": {
       "questionId": "havo-2023-t1-q36",
       "bundleComplete": true,
       "sourceFingerprint": "a5d5d9a7e4a745229ed68bc0a5bfb4f772de63f74b59b1083bee44982bf39c7b",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial draft",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelantwoord/CV; opgave-, context- en CV-beeld nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatie."
     },
     "havo-2023-t1-q37": {
       "questionId": "havo-2023-t1-q37",
       "bundleComplete": true,
       "sourceFingerprint": "63b8738617f3ddcbdf111b191f9cfa5a176ff6bad46615a5a1bcf518c5cc4282",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial draft",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelantwoord/CV; opgave-, context- en CV-beeld nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatie."
     },
     "havo-2023-t1-q38": {
       "questionId": "havo-2023-t1-q38",
       "bundleComplete": true,
       "sourceFingerprint": "dbecb004892236341748d1e861d9dfc1d3b1c05259703f912404f10d6fee458c",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial draft",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelantwoord/CV; opgave-, context- en CV-beeld nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatie."
     },
     "havo-2023-t1-q39": {
       "questionId": "havo-2023-t1-q39",
       "bundleComplete": true,
       "sourceFingerprint": "68888d738dc3f79d4f0ee8023b1128c3761426fe7187cbdbbc78fc2f0de0a099",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial draft",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelantwoord/CV; opgave-, context- en CV-beeld nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatie."
     },
     "havo-2023-t1-q40": {
       "questionId": "havo-2023-t1-q40",
       "bundleComplete": true,
       "sourceFingerprint": "a19a3376e385481535c720e64372164d58969534befc5e237d01e47cfabca6cc",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial draft",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelantwoord/CV; opgave-, context- en CV-beeld nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatie."
     },
     "havo-2023-t1-q41": {
       "questionId": "havo-2023-t1-q41",
