@@ -1791,3 +1791,15 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Q33–40 hebben al voorlopige hintdrafts in `editorial-overrides.json`; deze zijn niet visueel gevalideerd. Voor Q41–44 kan ik geen inhoudelijke hints opstellen zonder vraag/context/CV-bron.
 - Geen voortgangsstatus of inhoudelijke validatie gewijzigd; geen BiNaS-koppeling toegevoegd. De huidige totals blijven 1.189 vragen, 1.031 not_started, 2 reference_verified, 55 no_binas_needed, 173 hintsDrafted en 38 validated.
 - Eerst herstellen/controleerbaar maken van de manifest-bundelbestandspaden of bronbestanden is noodzakelijk. Daarna Q41–44 exact controleren en batch verwerken.
+
+
+### Batch havo 2023 tijdvak 1 Q41–44 — bundel-fetch opgelost en inhoudelijk verwerkt (24 december 2026)
+
+- De eerdere 404 bleek geen ontbrekende data: manifest bundlePath is relatief aan ai-exam-bundles/. De fetch vroeg ten onrechte het pad zonder die prefix op; ophalen via raw GitHub met het volledige pad werkt. Vraag/contextbeelden staan op broncommit af572c753057da60c3102a87dc7cceb444f14e02.
+- Vraagfragmenten, contextfragmenten 19–20 en officiële CV-afbeeldingen voor Q41–44 visueel gecontroleerd.
+- Q41 — CV B: lactose → melkzuur door anaerobe dissimilatie; geen directe BiNaS-tabel.
+- Q42 — CV noemt verlies van allelen door selectie, weinig fokdieren en inteelt/homozygotie als verklaringen voor afnemende genetische variatie; hints dekken de geaccepteerde oorzaken; geen directe BiNaS-tabel.
+- Q43 — CV: onjuist/juist/juist; onderscheid populatie, soort en geslacht; geen directe BiNaS-tabel.
+- Q44 — CV: onjuist/onjuist/onjuist; evolutionaire verwantschap uit gemeenschappelijke voorouders en vertakkingen; geen directe BiNaS-tabel.
+- Voor elk zijn twee hints vastgelegd en status no_binas_needed gezet na inhoudelijke controle. Voortgang: 1.027 not_started, 59 no_binas_needed, 181 hintsDrafted, 38 validated; 1.189 vragen totaal.
+- Geen BiNaS-inhoud of -afbeelding opgeslagen in GitHub of Cloudflare.
