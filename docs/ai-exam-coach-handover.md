@@ -1501,3 +1501,13 @@ Voortgang centrale detailherbeoordeling: **73 van 1.189 vragen voltooid; 1.116 n
 
 **Werkwijze hervatten**
 Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` uit. Het script behoudt eerder ingevulde reviewstatus, datum, reviewer en notities, en voegt nieuwe manifestvragen toe. Controleer altijd de JSON-diff voordat deze wordt vastgelegd. De inhoudelijke volgende batch vereist toegang tot het eigen BiNaS 7-exemplaar en de relevante originele examenvraag/context/CV; zonder dat materiaal geen status `reference_verified` of `validated` toekennen.
+
+
+### BiNaS-batch vervolg — havo 2022 tijdvak 2, vragen 2–3 (24 december 2026)
+
+- De private BiNaS 7-PDF is vanuit de bibliotheek opgehaald; het bestand blijft uitsluitend in de privéwerkomgeving en is niet naar GitHub of Cloudflare gekopieerd.
+- `havo-2022-t2-q02` (bloedwaarden bij ijzertekort): twee vraaggerichte hints voorbereid rond het interpreteren van erytrocyten, hemoglobine en ferritine. De contextgegevens zijn de directe bron; geen passende BiNaS-tabel gevonden die deze specifieke combinatie van meetwaarden rechtstreeks ondersteunt.
+- `havo-2022-t2-q03` (genexpressie Dmt1/ferroportine): twee hints voorbereid over de functie van beide transporteiwitten en het redeneren vanuit ijzerregulatie. Algemene BiNaS-informatie over genexpressie is geen directe tabelbron voor deze specifieke regulatie; daarom geen tabelnummer toegevoegd.
+- De hints en voorlopige tabelbeslissingen zijn opgeslagen in `editorial-overrides.json` (commit `5520f3b918b59a37dc0ea5c02a52f71e635e6779`). De hervatbare statusregistratie is bijgewerkt (commit `12d79f864329e7dfed670daa35325ed5cede3a93`): beide vragen staan op `hints_drafted`, nog niet gevalideerd of goedgekeurd voor leerlingpublicatie.
+- Q4 uit de contextgroep `Avocado` is de volgende kandidaat. De correctiecriteria noemen natriumionen, osmotische waarde, waterretentie en vaatverwijding; een mogelijke tabelkoppeling met water-/zoutregulatie moet eerst visueel in BiNaS 7 worden bevestigd.
+- De BiNaS-PDF, scans en tabelinhoud zijn niet opgenomen in de repository. De bestaande automatische index/statusgenerator is niet opnieuw uitgevoerd; controleer de JSON-diff voordat een volgende gegenereerde indexupdate wordt vastgelegd.
