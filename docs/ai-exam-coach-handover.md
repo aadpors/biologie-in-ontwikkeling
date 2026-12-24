@@ -2031,3 +2031,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. De schema-/MC-koppelingen zijn waar nodig conceptueel toegelicht en blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 688 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 367 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2025 tijdvak 2 Q01–16.
+
+
+### Batch havo 2025 tijdvak 2 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: tetralogie van Fallot, zwarte kip/fibromelanose, groene energie en ademtherapie bij long covid. Onderwerpen: hartspier en drukverhoudingen; zuurstoftransport en aerobe dissimilatie; genetische overerving en complexe mutaties; inteelt; enzymatische afbraak van polysachariden; alcoholgisting; aerobe dissimilatie; duurzame landbouw/energie; bio-ethanol- en CO2-berekening; korte koolstofkringloop; genetische factoren bij long covid.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. MC-vragen zijn conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 672 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 383 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2025 tijdvak 2 Q17–32.
