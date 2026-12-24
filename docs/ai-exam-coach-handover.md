@@ -1702,3 +1702,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 12 hints toegevoegd. Vragen 42, 43 en 46 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 41, 44 en 45 als no_binas_needed. Alle zes hints zijn aan de exacte opgave, context en CV getoetst.
 - Voortgang na deze batch: 1.071 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 33 vragen zonder BiNaS-koppeling; 133 vragen met hints; 28 vragen gevalideerd.
 - havo 2022 tijdvak 3 eindigt in de manifest bij vraag 46. Volgende batch: havo 2023 tijdvak 1, vragen 1–8 (controleer de manifest voor de exacte set).
+
+
+### Zestiende inhoudelijke batch — havo 2023 tijdvak 1, vragen 1–8 (24 december 2026)
+
+- Alle acht vraaguitsneden, de contextfragmenten 1–4 en de acht officiële CV-fragmenten zijn visueel gecontroleerd. De twee relevante BiNaS-tabellen zijn eerder in het privé-exemplaar visueel gecontroleerd. De volledige BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd.
+- Vraag 1 — bouwkenmerken van de rivierdonderpad en hun functie bij leven op de bodem; CV accepteert twee kenmerken met passende functionele uitleg. Twee hints; geen BiNaS nodig.
+- Vraag 2 — ecologisch begrip voor de leefomgeving van een soort; CV: B, habitat. Twee hints; geen BiNaS nodig.
+- Vraag 3 — biotische en abiotische factoren voor de rivierdonderpad; CV accepteert predatoren/prooidieren/concurrentie en zuurstof/CO₂/licht/watertemperatuur/stroming. Twee hints; geen BiNaS nodig.
+- Vraag 4 — risico's van introductie van een predator uit een ander leefgebied; CV accepteert predatie op rivierdonderpadden, verdwijnen van andere soorten, plaagvorming of ziekteverwekkers. Twee hints; geen BiNaS nodig.
+- Vraag 5 — kwetsbaarheid van monocultuur voor plagen; CV accepteert gelijke gevoeligheid, weinig predatoren, veel voedsel of gemakkelijke verspreiding. Alleen genetische identiteit is onvoldoende. Twee hints; geen BiNaS nodig.
+- Vraag 6 — zuurstofopname door wortels en gebruik bij dissimilatie; CV: C (zuurstof, dissimilatie). Twee hints; BiNaS 7 tabel 68A ondersteunt aerobe dissimilatie.
+- Vraag 7 — schimmel en plant profiteren wederzijds; CV: mutualisme. Twee hints; geen BiNaS nodig.
+- Vraag 8 — omzetting organische stikstof naar nitraat; CV: 4–3–2 (rottingsbacteriën, nitrietbacteriën, nitraatbacteriën). Twee hints; BiNaS 7 tabel 93G (Stikstofkringloop) ondersteunt de volgorde.
+- In totaal zijn 16 hints toegevoegd. Vragen 6 en 8 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 1–5 en 7 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
+- Voortgang na deze batch: 1.063 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 39 vragen zonder BiNaS-koppeling; 141 vragen met hints; 30 vragen gevalideerd.
+- Volgende batch: havo 2023 tijdvak 1, vragen 9–16.
