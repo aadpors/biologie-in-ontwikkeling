@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2022-t1-q14",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "2c6ecdb3297f5058a20ab26381c8385c06b679772be35101179233786beb8e79",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-03",
+    "title": "Aantrekkingskracht van Portugese zonnedauw",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q14",
+        "title": "Aantrekkingskracht van Portugese zonnedauw",
+        "order": 7,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q14",
+    "number": 14,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen transport van water, mineralen of assimilaten in planten. De vraag vraagt om bastvaten/zeefvaten; dat sluit aan bij O1.6 Transport.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "81E",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 81E (transportweefsel in planten: houtvaten en bastvaten/zeefvaten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Zoek in BiNaS 7, tabel 81E, de twee typen transportvaten in planten. Vergelijk wat door houtvaten wordt vervoerd met wat door bastvaten/zeefvaten wordt vervoerd."
+    },
+    {
+      "stage": 2,
+      "text": "Aminozuren zijn organische voedingsstoffen die vanuit de verterende bladcellen naar andere delen van de plant worden vervoerd. Dat past bij het transport van assimilaten via het floëem: de bastvaten/zeefvaten, niet de houtvaten die vooral water en mineralen vervoeren."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift geeft als antwoord bastvaten/zeefvaten. De vraag vraagt om het transport van aminozuren vanuit bladcellen naar andere delen van de plant. BiNaS 81E toont de rol van floëem/bastvaten in het transport van organische stoffen; verwar dit niet met xyleem/houtvaten."
+  ],
+  "officialAssessment": {
+    "answerText": "bastvaten/zeefvaten",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-07.png",
+      "sha256": "17dd7be43e0448dfe03b5796efb86e51f0fa271511a8d6e4acafc346f6e9ad86",
+      "contentType": "image/png",
+      "sizeBytes": 117354,
+      "alt": "Contextfragment 7 bij Aantrekkingskracht van Portugese zonnedauw"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-14-e28387995f11.png",
+      "sha256": "b61994411570041463e27d25df6e70b5ea3c3dcb8edafabd43845a34c524346d",
+      "contentType": "image/png",
+      "sizeBytes": 22644,
+      "alt": "Examenopgave 14"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-open-14.jpg?v=8d1cdd15f440e897655fc8f83c48f6507bb9cee9946745221e788bd76823efd9",
+      "sha256": "8d1cdd15f440e897655fc8f83c48f6507bb9cee9946745221e788bd76823efd9",
+      "contentType": "image/jpeg",
+      "sizeBytes": 8406,
+      "alt": "Officieel correctievoorschrift bij vraag 14"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q14",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-03"
+  }
+}
