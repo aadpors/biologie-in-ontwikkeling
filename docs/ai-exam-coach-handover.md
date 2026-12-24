@@ -1861,3 +1861,12 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Manifest/contextgroep bevat vragen 37–46; Q47–48 zijn niet aanwezig in deze examengroep.
 - Progress-totalen opnieuw berekend op basis van de records. Bestaande referenties in verificatie blijven een aparte categorie.
 - Volgende batch: controleer de actuele manifest op de volgende examengroep met nog niet behandelde vragen.
+
+
+### Batch havo 2021 tijdvak 1 Q01–16 — voorlopige hints (24 december 2026)
+
+- Voor Q01–16 zijn 32 hints toegevoegd (twee per vraag) aan `editorial-overrides.json`. Onderwerpen: teek en monddelen/afweer (Q01–07), onderzoeksopzet met bonenplanten en Marsgrond (Q08), assimilatie/dissimilatie en stikstofkringloop (Q09–12), galstenen en anatomische plaatsbepaling (Q13–14), gal en vetvertering (Q15), procesroute in een schema (Q16).
+- De hints zijn voorlopig opgesteld op basis van beschikbare bundelgegevens en CV-informatie. De vraag- en contextbeelden zijn niet visueel geïnspecteerd. Met name de letterverwijzingen bij Q13–14 en de nummerroute bij Q16 moeten nog aan de oorspronkelijke schema-afbeeldingen worden getoetst.
+- Er zijn geen BiNaS-tabellen gekoppeld en geen vragen gevalideerd. Alle zestien voortgangsrecords zijn bijgewerkt naar `hints_drafted` met de actuele manifestfingerprints.
+- Progress-totalen zijn opnieuw uit de records berekend: 1189 vragen; 961 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 94 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen wachten apart op verificatie.
+- Volgende batch: havo 2021 tijdvak 1 Q17–32.
