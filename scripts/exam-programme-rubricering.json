@@ -4861,9 +4861,15 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag plaatst de vis in een voedselketen en laat het trofische niveau bepalen vanuit zijn voedselbron. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "rationale": "De vraag laat de kandidaat de plaats van Garra rufa in de voedselketen bepalen aan de hand van de organismen die de vis eet. Het onderscheid tussen consument van de eerste orde (algen) en hogere orde (kreeftenlarven en bij schaarste soortgenoten) toetst welke voedselrelaties en trofische posities in een voedselketen voorkomen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P3.1, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 1 vraagt tot welk trofisch niveau Garra rufa in kreekjes en meren behoort. De context vermeldt dat de vissen algen en kreeftenlarven eten en bij voedselschaarste soortgenoten. Het correctievoorschrift geeft C: consumenten van de eerste en hogere orde.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -4904,12 +4910,18 @@
       "question_number": 2,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A1",
-        "endterm_label": "A1 · Informatievaardigheden",
-        "concept_code": "Informatievaardigheden",
-        "rationale": "De leerling interpreteert tolerantiecurven en vergelijkt overlevingskansen van populaties bij verschillende watertemperaturen. Dit valt binnen A1 · Informatievaardigheden; het bijbehorende concept is Informatievaardigheden.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag toetst hoe de abiotische factor watertemperatuur de overlevingskansen van twee organismen begrenst. De kandidaat moet de verschillende temperatuurtoleranties van Garra rufa en de kreeftjes relateren aan de overleving van organismen in hun leefomgeving; dit valt onder de rol van abiotische factoren bij de dynamiek van ecosystemen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 2 vraagt welk diagram de overlevingskansen van Garra rufa en de kreeftjes bij verschillende watertemperaturen weergeeft. Het correctievoorschrift geeft F: diagram R, met Garra rufa bij curve 2. De brede, naar hogere temperaturen verschoven curve past bij de populatie in de warmwaterbronnen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -4953,9 +4965,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.4 Soortvorming",
-        "rationale": "De leerling past het biologische soortbegrip toe en herkent reproductieve isolatie als criterium voor soortvorming. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.4 Soortvorming.",
+        "rationale": "De vraag toetst het biologische soortcriterium bij soortvorming: een populatie geldt als een nieuwe soort wanneer reproductieve isolatie is ontstaan ten opzichte van de oorspronkelijke soort.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.4, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 3 vraagt wanneer de vissenpopulatie in de warmwaterbronnen als nieuwe soort kan worden gerekend. Het correctievoorschrift accepteert dat individuen niet meer met de oorspronkelijke populatie kunnen voortplanten, of dat uit die paringen geen vruchtbare nakomelingen meer ontstaan.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5000,9 +5018,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De leerling verbindt variatie, isolatie en natuurlijke selectie aan evolutionaire verandering en soortvorming. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "Van de drie gevraagde evolutionaire aspecten toetst de beoordeelde natuurlijke-selectiestap rechtstreeks hoe een aanpassing van een populatie door selectie van organismen tot stand komt: vissen die huidcellen beter kunnen eten of verteren hebben een groter voortplantingssucces. De genoemde variatie in voedselgedrag/vertering wordt niet als ontstaan door willekeurige mutatie uitgewerkt; de isolatie in het correctievoorschrift is geografische scheiding en niet de reproductieve isolatie uit P4.4.1. Daarom worden P4.2.1 en P4.4.1 niet geforceerd toegevoegd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 4 vraagt variatie, isolatie en natuurlijke selectie. Het correctievoorschrift geeft afzonderlijke scorepunten voor variatie in voedselgedrag/vertering, het geografisch gescheiden raken van de warmwaterbronnen en de grotere kans op nakomelingen voor vissen die huidcellen kunnen verteren. Alleen de laatste leerlinghandeling sluit rechtstreeks aan op P4.3.1.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5046,9 +5070,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling herkent een immuunreactie op pollen als een reactie van het afweersysteem. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De vraag toetst de activering van de verworven, specifieke afweer door berkenpollen. De toename van witte bloedcellen die specifiek op het allergeen reageren past bij de werking van de specifieke afweer; antigenen worden niet door het lichaam geproduceerd om aan het allergeen te binden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 5 bevat twee uitspraken over de activering van het immuunsysteem. Het correctievoorschrift geeft B: alleen uitspraak 1 is juist. Het aantal specifieke reagerende witte bloedcellen neemt toe; de bindende stoffen zijn antistoffen en niet antigenen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5092,9 +5122,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De vraag koppelt een allergeen uit voedsel aan de specifieke afweerreactie van het lichaam. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De vraag vraagt welk type lichaamsvreemde stof uit appel als allergeen de allergische reactie oproept. Dit betreft de reactie van het afweersysteem op lichaamsvreemde stoffen; het relevante allergeen is een eiwit.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 6 vraagt welk type stof uit appels de allergische reactie in de mond veroorzaakt. De context verbindt de allergene eigenschappen aan genproducten van appelrassen; het correctievoorschrift geeft B: eiwit.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5139,9 +5175,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De leerling verklaart hoe kruising en selectie worden gebruikt om een gewenste erfelijke eigenschap in een plantenras te verkrijgen. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "De vraag toetst kunstmatige selectie bij klassieke veredeling: twee rassen met verschillende gewenste eigenschappen worden gekruist en uit de nakomelingen worden planten met de beste combinatie geselecteerd voor verdere kruising.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.3, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 7 vraagt hoe de Santana uit Elstar en Priscilla is ontwikkeld. Het correctievoorschrift kent één punt toe voor het kruisen van Elstar en Priscilla en één punt voor het selecteren van nakomelingen met de beste eigenschappen, waarmee verder werd gekruist.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5183,12 +5225,18 @@
       "question_number": 8,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling verklaart de verwantschap tussen primaire en secundaire allergenen en de kruisreactie van het afweersysteem. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De vraag toetst het afleiden van een gemeenschappelijk patroon uit een tabel: de veroorzaker van de primaire allergie en die van de secundaire allergie behoren tot hetzelfde rijk (beide plantaardig of beide dierlijk). Dit is de vaardigheid om verbanden te leggen op basis van tabelgegevens. De vraag vraagt niet naar evolutionaire verwantschap of afstamming zoals bedoeld bij P4.4.2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 8 vraagt welke verwantschap blijkt uit tabel 1 met secundaire en primaire allergieën. Het correctievoorschrift accepteert dat beide veroorzakers tot hetzelfde rijk behoren, of allebei plantaardig dan wel dierlijk zijn. De tabel moet dus als geheel worden vergeleken om het patroon te herkennen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
