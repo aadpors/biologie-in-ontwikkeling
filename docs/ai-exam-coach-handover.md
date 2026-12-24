@@ -1878,3 +1878,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Drafts gebaseerd op bundelgegevens en CV-tekst. Vraag- en contextbeelden zijn niet visueel gecontroleerd; bij Q20 en Q21 zijn de hints daarom bewust algemeen gehouden. Geen BiNaS-tabellen gekoppeld en geen validatie toegekend.
 - Progress-totalen herberekend uit de records: 1189 vragen; 953 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 102 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen wachten apart op verificatie.
 - Volgende batch: havo 2021 tijdvak 1 Q25–32.
+
+
+### Batch havo 2021 tijdvak 1 Q25–32 — voorlopige hints (24 december 2026)
+
+- Acht vragen, zestien hints toegevoegd. Q25 DNA en erfelijke informatie; Q26 codons en nucleotiden (17 aminozuren = 51 nucleotiden); Q27 herkenning van Conus-soorten; Q28 volgorde van neurale regulatie; Q29 fotosynthese en voedingsstoffen voor fytoplasma's; Q30 transport in bastvaten; Q31 mutualisme tussen dwergcicade en fytoplasma; Q32 onderzoeksvoorspelling over aantallen dwergcicaden op besmette planten.
+- Drafts gebaseerd op bundelgegevens en CV-tekst. Vraag- en contextbeelden zijn niet visueel gecontroleerd; met name Q25, Q27 en Q28 vragen nog controle van de exacte sequentie/soortkenmerken/schema-afbeelding. Geen BiNaS-tabellen gekoppeld en geen validatie toegekend.
+- Progress-totalen herberekend uit de records: 1189 vragen; 945 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 110 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen wachten apart op verificatie.
+- Volgende batch: havo 2021 tijdvak 1 Q33–40.
