@@ -9,7 +9,7 @@
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
     "uniqueTableReferences": 47,
-    "questionsWithBiNaSReference": 59
+    "questionsWithBiNaSReference": 62
   },
   "tables": [
     {
@@ -174,28 +174,32 @@
       "table": "76B",
       "questionIds": [
         "havo-2022-t1-q28",
-        "havo-2022-t1-q29"
+        "havo-2022-t1-q29",
+        "havo-2022-t3-q46"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B (mitose en meiose, vorming van haploïde geslachtscellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B (meiose en verdeling van homologe chromosomen over geslachtscellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B (meiose en verdeling van homologe chromosomen over geslachtscellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B (meiose I, met crossing-over) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Meiose I, met crossing-over",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
       "table": "78",
       "questionIds": [
-        "havo-2022-t1-q03"
+        "havo-2022-t1-q03",
+        "havo-2022-t3-q43"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 78 (de vier rijken: celkern, celwand en overige celkenmerken) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 78 (de vier rijken: celkern, celwand en overige celkenmerken) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 78 (de vier rijken) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "De vier rijken",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -214,14 +218,16 @@
       "edition": "7e editie",
       "table": "81E",
       "questionIds": [
-        "havo-2022-t1-q14"
+        "havo-2022-t1-q14",
+        "havo-2022-t3-q42"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 81E (transportweefsel in planten: houtvaten en bastvaten/zeefvaten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 81E (transportweefsel in planten: houtvaten en bastvaten/zeefvaten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 81E (transportweefsel in planten: houtvaten en bastvaten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Transportweefsel in planten: houtvaten en bastvaten",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
