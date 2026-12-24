@@ -1099,4 +1099,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 140 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.049 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 13–14**, als afzonderlijke batch van twee vragen.
+De Q13–14-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 13–14
+
+Zevende kleine batch van havo 2022 tijdvak 1: Q13 uit **“BerkelBike”** en Q14 uit de nieuwe context **“Aantrekkingskracht van Portugese zonnedauw”**. De originele opgaven en officiële correctievoorschriften zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 13 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+| 14 | A11 Vorm-functie-denken | A11 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q13:** de groeistimulerende eiwitten worden geproduceerd door cellen van Schwann, die bij het perifere zenuwstelsel horen. Dit toetst de bouw en werking van het zenuwstelsel (O2.3.1).
+- **Q14:** aminozuren worden vanuit bladcellen naar andere delen van de plant vervoerd via bastvaten/zeefvaten. De vraag geeft de transportfunctie en vraagt de bijbehorende vaatstructuur; dat is vorm-functie-denken (A11). De eerdere globale O1.6-classificatie is niet passend, omdat O1.6 in de havo-CE-syllabus de menselijke bloedsomloop en bloedvaten behandelt, niet het transport in planten.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 142 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.047 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 15–16**, als afzonderlijke batch van twee vragen.
