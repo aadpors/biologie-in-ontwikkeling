@@ -1932,6 +1932,197 @@
       "editorialNotes": [
         "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: onafhankelijke variabele = wel/geen lieslaarzen of blote benen; afhankelijke variabele = aantal gevangen bloedzuigers. Bij verwisseling van beide variabelen wordt maximaal één punt toegekend. Geen BiNaS-tabel nodig; dit is onderzoeksvaardigheid."
       ]
+    },
+    "havo-2022-t3-q01": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "82C",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82C (verteringsorganen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de route die de meetpil door het verteringsstelsel aflegt. Gebruik BiNaS 7, tabel 82C, om de ligging en namen van de verteringsorganen te controleren."
+        },
+        {
+          "stage": 2,
+          "text": "De meetpil gaat via de slokdarm naar de maag, daarna door de dunne darm en de dikke darm en verlaat het lichaam via de endeldarm. Zet de bijbehorende nummers in die volgorde."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en CV visueel gecontroleerd. CV: 7–6–3–2–4. BiNaS 7 tabel 82C (Verteringsorganen) visueel gecontroleerd; toont de ligging van slokdarm, maag, dunne darm, dikke darm en endeldarm."
+      ]
+    },
+    "havo-2022-t3-q02": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Kijk naar de grootheid die op de verticale as is uitgezet. De waarden liggen rond 150–180 en beschrijven een aantal gebeurtenissen per tijdseenheid."
+        },
+        {
+          "stage": 2,
+          "text": "De grafiek hoort bij de hartslagmetingen tijdens het hardlopen. Noteer de grootheid als hartslagfrequentie en de eenheid als slagen per minuut (bpm)."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en CV visueel gecontroleerd. CV kent één punt toe voor de grootheid hartslag(frequentie) en één voor de eenheid (aantal slagen) per minuut/BPM. Bij verwisseling van grootheid en eenheid maximaal één punt; temperatuur en graden Celsius krijgt ook één punt. Geen BiNaS-tabel nodig: dit is het benoemen van een grootheid en eenheid in een grafiek."
+      ]
+    },
+    "havo-2022-t3-q03": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A (overzicht dissimilatie van glucose) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij langdurig hardlopen hebben spiercellen voortdurend energie nodig. Denk aan het proces waarmee glucose met zuurstof wordt afgebroken en waarbij ATP beschikbaar komt."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik BiNaS 7, tabel 68A, om de aerobe afbraak van glucose te herkennen. De gevraagde naam is (aerobe) dissimilatie, ook wel verbranding."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en CV visueel gecontroleerd. CV: (aerobe) dissimilatie/verbranding; ATP-omzetting bij spiercontractie wordt ook goed gerekend. BiNaS 7 tabel 68A (Overzicht dissimilatie van glucose) visueel gecontroleerd; toont glycolyse, citroenzuurcyclus en oxidatieve fosforylering."
+      ]
+    },
+    "havo-2022-t3-q04": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "87B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B (warmteregulatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een stijgende lichaamstemperatuur wordt de norm voor de temperatuurregeling overschreden. Zoek in BiNaS 7, tabel 87B, hoe bloedvaten in de huid reageren om meer warmte af te geven."
+        },
+        {
+          "stage": 2,
+          "text": "Meer doorbloeding van de huid door verwijding van huidbloedvaten vergroot de warmteafgifte. De grotere diameter van de slagadertjes verlaagt de perifere weerstand en daarmee de bloeddruk."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en CV visueel gecontroleerd. CV: 1 wordt overschreden, 2 groter, 3 daalt. BiNaS 7 tabel 87B (Warmteregulatie) visueel gecontroleerd; toont de temperatuurregeling en de rol van bloedvaten in de huid."
+      ]
+    },
+    "havo-2022-t3-q05": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84D2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D2 (prikkelgeleiding van het hart) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag zoekt de cellen die zelf het elektrische signaal voor de hartslag opwekken. Bekijk BiNaS 7, tabel 84D2, en volg waar de prikkel in het hart begint."
+        },
+        {
+          "stage": 2,
+          "text": "De prikkel ontstaat in de sinusknoop. Dit zijn gespecialiseerde hartspiercellen die als natuurlijke pacemaker werken; verwar ze niet met cellen van het autonome zenuwstelsel."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en CV visueel gecontroleerd. CV: sinusknoop/(natuurlijke) pacemaker(cellen); cellen van het autonome zenuwstelsel worden expliciet afgekeurd. BiNaS 7 tabel 84D2 (Prikkelgeleiding van het hart) visueel gecontroleerd; labelt de sinusknoop als pacemaker."
+      ]
+    },
+    "havo-2022-t3-q06": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84D1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D1 (hartcyclus) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84D3",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D3 (relatie tussen bloeddruk, stroomsterkte, ECG en harttonen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 84D1, om de hartcyclus te bekijken. Bij boezemfibrilleren trekken de boezems niet meer effectief samen, waardoor de kamers minder goed worden gevuld."
+        },
+        {
+          "stage": 2,
+          "text": "Koppel de kleinere vulling aan het slagvolume: per hartslag wordt minder bloed uitgepompt. Tabel 84D3 helpt de relatie tussen hartwerking, bloeddruk en bloedstroom te bekijken."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en CV visueel gecontroleerd. CV vereist twee schakels: minder effectieve boezemsamentrekking → minder vulling van de kamers; daardoor minder bloed per samentrekking naar de slagaders/aorta en lagere bloeddruk. BiNaS 7 tabellen 84D1 (Hartcyclus) en 84D3 (Relatie bloeddruk, stroomsterkte, ECG en harttonen) visueel gecontroleerd."
+      ]
+    },
+    "havo-2022-t3-q07": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84D3",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D3 (relatie tussen bloeddruk, stroomsterkte, ECG en harttonen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij boezemfibrilleren is de elektrische activiteit van de boezems chaotisch. Vergelijk in de antwoordopties de regelmatige QRS-complexen van de kamers met het onregelmatige signaal van de boezems."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik BiNaS 7, tabel 84D3, om de P-top (depolarisatie van de boezems) en het QRS-complex (depolarisatie van de kamers) te herkennen. Kies het ECG waarbij de normale P-toppen ontbreken en de boezemactiviteit onregelmatig is."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en CV visueel gecontroleerd. CV: B. BiNaS 7 tabel 84D3 visueel gecontroleerd; beschrijft P-top als depolarisatie van de boezemspier en QRS-complex als depolarisatie van de kamerspier. De opgave vraagt om boezemfibrilleren; de herkenning van de chaotische boezemactiviteit is de relevante hint."
+      ]
+    },
+    "havo-2022-t3-q08": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84D1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D1 (hartcyclus) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 84D1, om de fasen van de hartcyclus te bekijken. Een langere diastole betekent dat de kamers langer ontspannen zijn en gevuld kunnen worden."
+        },
+        {
+          "stage": 2,
+          "text": "Beoordeel elke bewering afzonderlijk: een langere diastole hangt samen met een lagere hartfrequentie in rust; de slagaderkleppen zijn tijdens de diastole juist gesloten; de kransslagaders vullen vooral tijdens de diastole, waardoor de hartspier zuurstof krijgt."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld en officiële CV-afbeelding visueel gecontroleerd; de vraag is terecht als zelfstandige vraag zonder context geregistreerd. CV-volgorde: juist, onjuist, juist; score 0/0/1/2 bij respectievelijk 0/1/2/3 correcte uitspraken. BiNaS 7 tabel 84D1 (Hartcyclus) visueel gecontroleerd; toont boezemsystole, kamersystole en boezem-/kamerd diastole."
+      ]
     }
   }
 }
