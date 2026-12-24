@@ -155,6 +155,8 @@ export function validateSyllabusResult(result, { question, taxonomy, specificati
     }
   }
   if (result?.status !== "ready") errors.push("model_did_not_return_ready_status");
+  if (!Array.isArray(result?.uncertainties)) errors.push("syllabus_uncertainties_missing");
+  else if (result.uncertainties.length > 0) errors.push("model_reported_syllabus_uncertainty");
   return { valid: errors.length === 0, errors };
 }
 export function validateBinasResult(result, { question, binasIndex }) {
@@ -177,6 +179,8 @@ export function validateBinasResult(result, { question, binasIndex }) {
   if (result?.status === "no_binas_needed" && (result.referenceTables || []).length) {
     errors.push("no_binas_status_with_table_references");
   }
+  if (!Array.isArray(result?.uncertainties)) errors.push("binas_uncertainties_missing");
+  else if (result.uncertainties.length > 0) errors.push("model_reported_binas_uncertainty");
   return { valid: errors.length === 0, errors };
 }
 
