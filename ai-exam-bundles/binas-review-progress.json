@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:03:52.429Z",
+  "generatedAt": "2026-12-24T18:19:28.666Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 155,
+    "notStarted": 147,
     "referenceVerified": 63,
     "noBinasNeeded": 122,
-    "hintsDrafted": 788,
+    "hintsDrafted": 796,
     "validated": 38
   },
   "questions": {
@@ -12163,89 +12163,89 @@
       "questionId": "vwo-2025-t1-q09",
       "bundleComplete": true,
       "sourceFingerprint": "b5f3ecaa1af80e2c6a6efbc4cfcfc842e6aed31d8b415df57a83827ef56095f3",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelmetadata en officiële CV-informatie; vraag/contextbeelden niet visueel gecontroleerd, daarom geen BiNaS-tabelreferentie toegevoegd."
     },
     "vwo-2025-t1-q10": {
       "questionId": "vwo-2025-t1-q10",
       "bundleComplete": true,
       "sourceFingerprint": "82df308fe4c3f14425941e96ecc15a86300c13a939158e1159d71fb7b33d0885",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelmetadata en officiële CV-informatie; vraag/contextbeelden niet visueel gecontroleerd, daarom geen BiNaS-tabelreferentie toegevoegd."
     },
     "vwo-2025-t1-q11": {
       "questionId": "vwo-2025-t1-q11",
       "bundleComplete": true,
       "sourceFingerprint": "f33bf229a2a677e99f17059bc904f5df0636414a85034f4e7d2fa11d194b2132",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelmetadata en officiële CV-informatie; vraag/contextbeelden niet visueel gecontroleerd, daarom geen BiNaS-tabelreferentie toegevoegd."
     },
     "vwo-2025-t1-q12": {
       "questionId": "vwo-2025-t1-q12",
       "bundleComplete": true,
       "sourceFingerprint": "f92864c81a7575083c4777c92e8f8c37f5f46b8a60f5be5b9a543a89a254a9e6",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelmetadata en officiële CV-informatie; vraag/contextbeelden niet visueel gecontroleerd, daarom geen BiNaS-tabelreferentie toegevoegd."
     },
     "vwo-2025-t1-q13": {
       "questionId": "vwo-2025-t1-q13",
       "bundleComplete": true,
       "sourceFingerprint": "750c59f2c5a38fc7dc82bf08dfc2d166eeca59caef8dfcc1c1b18794aedf76ca",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelmetadata en officiële CV-informatie; vraag/contextbeelden niet visueel gecontroleerd, daarom geen BiNaS-tabelreferentie toegevoegd."
     },
     "vwo-2025-t1-q14": {
       "questionId": "vwo-2025-t1-q14",
       "bundleComplete": true,
       "sourceFingerprint": "c8b847a67789d391c3619dce03fc17098ef4fe82665c5a503a735ae9411cd4a9",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelmetadata en officiële CV-informatie; vraag/contextbeelden niet visueel gecontroleerd, daarom geen BiNaS-tabelreferentie toegevoegd."
     },
     "vwo-2025-t1-q15": {
       "questionId": "vwo-2025-t1-q15",
       "bundleComplete": true,
       "sourceFingerprint": "8ab825da666201f3c26578b613cd947cf5820c95e9c472b6763d79d240adee13",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelmetadata en officiële CV-informatie; vraag/contextbeelden niet visueel gecontroleerd, daarom geen BiNaS-tabelreferentie toegevoegd."
     },
     "vwo-2025-t1-q16": {
       "questionId": "vwo-2025-t1-q16",
       "bundleComplete": true,
       "sourceFingerprint": "4b9ce946141e03ad4f05f39c02e943ae1c67747f27131cf4d14d84044703fffe",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelmetadata en officiële CV-informatie; vraag/contextbeelden niet visueel gecontroleerd, daarom geen BiNaS-tabelreferentie toegevoegd."
     },
     "vwo-2025-t1-q17": {
       "questionId": "vwo-2025-t1-q17",

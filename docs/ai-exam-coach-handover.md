@@ -2441,3 +2441,12 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Regressietests zijn ongewijzigd gebleven. De bestaande CV-ankerpunten in havo 2022 t1 zijn aangevuld op basis van de testlogs.
 - Hervatpunt na CI-validatie: volgend examen in manifestvolgorde; interne batches maximaal 16 vragen, één commit per volledig examen.
 
+
+
+### Batch vwo 2025 tijdvak 1 Q09–16 — hints voorbereid (24 december 2026)
+
+- Acht vragen uit twee contextgroepen verwerkt: Q09–13 (Hoe planten overstroming overleven) en Q14–16 (De nijlpaarden van Pablo Escobar).
+- Per vraag twee hintstappen opgesteld op basis van de beschikbare bundelmetadata en het officiële correctievoorschrift. Inhoudelijke accenten: zuurstoftekort en ATP/actief transport/wateropname (Q09), huidmondjes (Q10), richtingen van verandering (Q11), erfelijkheid versus omgevingsinvloed (Q12), oorzaakfactoren (Q13), populatiedynamiek (Q14–15) en stichtereffect versus bottleneck (Q16).
+- **Geen BiNaS-tabelreferenties toegevoegd.** Vraag- en contextbeelden zijn in deze batch niet visueel geïnspecteerd; de hintdrafts zijn dus voorlopig en niet inhoudelijk gevalideerd. Geen vraag is goedgekeurd of vrijgegeven.
+- Status bijgewerkt: 8 vragen van `not_started` naar `hints_drafted`; totaal `hintsDrafted` 796 en `notStarted` 147. De index van BiNaS-tabelreferenties is ongewijzigd omdat geen tabelkoppeling is toegevoegd.
+- Hervatpunt: vwo 2025 tijdvak 1 Q17–32. Houd de beeldcontrole en inhoudelijke validatie apart van de voorlopige hintdrafts.
