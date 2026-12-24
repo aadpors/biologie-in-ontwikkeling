@@ -1358,3 +1358,13 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - De runnerlogs waren tijdens de lopende stap nog niet via de GitHub-logendpoint beschikbaar. Niet concluderen dat de run geslaagd of vastgelopen is zolang de job nog `in_progress` meldt.
 - De handover wordt na de uiteindelijke CI-uitkomst opnieuw aangevuld. De apply-scripttests blijven open; de huidige tests controleren wel commitbinding en syllabus-herbeoordeling, maar nog niet het volledige bestandssysteem-/ledgerpad van de toepasstap.
 - Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployments en geen betaalde resources. De AI-workflow blijft uitgeschakeld zolang Free-modeltoegang niet expliciet bevestigd is.
+
+
+## Apply-validatie uitgebreid — 24 december 2026, 22:53 UTC
+
+- De eerdere publicatierun `51681188778` werd uiteindelijk geannuleerd tijdens het renderen van CV-fragmenten. De eerder afgeronde stappen (broncheckout/chunkherstel, fingerprintdetectie, CE-rubriceringsdekking en datasetbouw) waren succesvol; de AI-bundelbuild, sitevalidatie en browserproef zijn daardoor niet uitgevoerd. Het artifact met reviewkandidaten is wel aangemaakt, maar is uitsluitend een CI-artifact en is niet naar de live site gepubliceerd.
+- Het opnieuw uitvoeren van de geannuleerde job werd eveneens geannuleerd tijdens checkout. Er is nu een nieuwe PR-check aangemaakt voor de actuele branchhead; run `51681553235`, job `159757974336`, stond om 22:53 UTC op `queued`. Wacht op deze check en controleer de volledige jobuitkomst.
+- `scripts/apply-cloudflare-content-review.mjs` heeft nu afzonderlijk testbare checks voor de review-envelope (schema, doel, exacte modellen, commitbinding en tijdstempel), compatibiliteit van lane-/modelstatussen en manifestbinding inclusief veilig relatief bundelpad en SHA-256-vorm. De toepasstap gebruikt deze helpers.
+- Drie gerichte tests zijn toegevoegd voor vervalste reviewmetadata, conflicterende statuscombinaties en onjuiste fingerprint/hash/pad-binding. De PR-pathfilter van `publish-examenoefenen.yml` is uitgebreid zodat wijzigingen aan de AI-reviewutils, runner, apply-script en bijbehorende tests daadwerkelijk de PR-validatie starten.
+- Deze wijzigingen zijn nog niet CI-bevestigd; controleer de check op commit `0fb40cc28f2945c15b70ff9072798d56f91dddbf`. Geen merge zolang tests niet slagen.
+- De AI-reviewworkflow blijft uitgeschakeld. Geen Cloudflare-modelcalls, geen R2, geen Worker-deployment en geen betaalde resources.
