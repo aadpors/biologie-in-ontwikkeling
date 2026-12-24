@@ -45,13 +45,22 @@ test("model response parser accepts raw and fenced JSON", () => {
 });
 
 test("image selection only allows the repository's raw GitHub images and deduplicates", () => {
-  const item = { kind: "context", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/a.png", sha256: "b".repeat(64) };
+  const item = { kind: "context", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/a.png", sha256: "b".repeat(64) };
   const safe = collectQuestionImages({ contextImages: [item, item] }, { questionImages: [] });
   assert.equal(safe.valid, true);
   assert.equal(safe.images.length, 1);
   const external = collectQuestionImages({ contextImages: [{ ...item, url: "https://example.com/image.png" }] }, { questionImages: [] });
   assert.equal(external.valid, false);
-  assert.equal(external.reason, "inaccessible_source_image");
+  assert.equal(external.reason, "inaccessible_or_unfingerprinted_source_image");
+});
+
+test("mutable branch image URLs are rejected even when hosted in the repository", () => {
+  const result = collectQuestionImages(
+    { contextImages: [{ kind: "context", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/context.png", sha256: "b".repeat(64) }] },
+    { questionImages: [] }
+  );
+  assert.equal(result.valid, false);
+  assert.equal(result.reason, "inaccessible_or_unfingerprinted_source_image");
 });
 
 test("text-only exam items remain eligible for AI review", () => {
@@ -72,10 +81,10 @@ test("a declared but inaccessible image blocks review instead of being silently 
 test("image selection fails closed when the group exceeds the image cap", () => {
   const contextImages = Array.from({ length: 8 }, (_, i) => ({
     kind: "context",
-    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/" + i + ".png"
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/" + i + ".png"
   }));
   const result = collectQuestionImages({ contextImages }, {
-    questionImages: [{ kind: "question", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/q.png" }]
+    questionImages: [{ kind: "question", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/q.png" }]
   });
   assert.equal(result.valid, false);
   assert.equal(result.reason, "too_many_source_images");
