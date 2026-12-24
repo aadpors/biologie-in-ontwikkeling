@@ -2103,3 +2103,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Q47–48 ontbreken in de huidige manifest; daarom zijn alleen de veertien aanwezige vragen verwerkt. Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle veertien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 555 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 500 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: de resterende vwo-vragen vanaf vwo 2021 tijdvak 1.
+
+
+### Batch vwo 2021 tijdvak 1 Q02, Q04–18 — voorlopige hints (24 december 2026)
+
+- Zestien aanwezige vragen, 32 hints. Contexten: Ledlampjes voorkomen hartritmestoornis, Een vismigratierivier en Yoghurt zonder klonten. Q03 ontbreekt in de manifest en is niet ingevuld. Onderwerpen: bloedsomloop; transgenen en genregulatie; homeostase; defibrillator versus pacemaker; visgroei en predatie; modelvorming; uitscheiding en osmoregulatie; ionentransport in kieuwcellen (Cl−, Na+, K+, Na-K-pomp en ATP); microvilli; acclimatisatie aan zout/zoet water; enzymatische eiwitafbraak en yoghurtfermentatie; DNA.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en modellen niet visueel geïnspecteerd. MC-vragen conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 539 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 516 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: de resterende vwo 2021 tijdvak 1-vragen in manifestvolgorde.
