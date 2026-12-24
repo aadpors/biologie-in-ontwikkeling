@@ -61,18 +61,24 @@ export function collectQuestionImages(group, question, maxImages = REVIEW_LIMITS
     ...(needsAssessmentImage ? (question?.answerModelImages || []) : []),
     ...(needsAssessmentImage ? (question?.supplementImages || []) : [])
   ];
+  // A text-only exam item is valid input. If the source bundle declares images,
+  // however, every declared image must be reachable from the approved repository
+  // origin; silently dropping a missing context/question image would corrupt review.
+  if (candidates.length === 0) return { images: [], valid: true, reason: null };
+
   const seen = new Set();
   const images = [];
   for (const item of candidates) {
     const url = getAllowedImageUrl(item?.url);
-    if (!url || seen.has(url)) continue;
+    if (!url) return { images: [], valid: false, reason: "inaccessible_source_image" };
+    if (seen.has(url)) continue;
     seen.add(url);
     images.push({ url, kind: item.kind || "source_image", sha256: item.sha256 || null });
     if (images.length > maxImages) {
       return { images: [], valid: false, reason: "too_many_source_images" };
     }
   }
-  return { images, valid: images.length > 0, reason: images.length ? null : "no_accessible_source_images" };
+  return { images, valid: true, reason: null };
 }
 
 export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVIEW_LIMITS.maxOutputTokens } = {}) {
