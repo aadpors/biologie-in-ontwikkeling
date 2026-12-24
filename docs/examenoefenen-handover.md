@@ -1204,4 +1204,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 150 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.039 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 23–24**, als afzonderlijke batch van twee vragen.
+De Q23–24-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 23–24
+
+Twaalfde kleine batch van havo 2022 tijdvak 1, in de context **“Obesitas en diabetes type 2”**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 23 | O2.2 Hormonale regulatie | O2.2 specificatie 1 | verklaren / uitleggen |
+| 24 | O2.2 Hormonale regulatie | O2.2 specificatie 2 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q23:** de uitspraak dat insulinetoediening de glucoseconcentratie verhoogt is onjuist; de uitspraak dat het dieet invloed heeft op de regulatie van de glucoseconcentratie is juist. Dit toetst de principes van hormonale regulatie (O2.2.1).
+- **Q24:** na insuline-injectie daalt de glucoseconcentratie bij normaal gevoede ratten, maar bij VRD-ratten nauwelijks. Dit toont verminderde gevoeligheid van doelcellen voor insuline, passend bij diabetes type 2 (O2.2.2).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 152 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.037 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 25–26**, als afzonderlijke batch van twee vragen.
