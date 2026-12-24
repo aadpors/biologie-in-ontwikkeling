@@ -6255,9 +6255,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De leerling volgt de bloedstroom door kransslagaders en bypasses en koppelt dat aan de functie van bloedvaten. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "rationale": "De vraag toetst de anatomie van de kransslagaders rond het hart en de richting van de bloedstroom in de bypasses. Dit valt onder de bouw en functie van de bloedsomloop met hart en bloedvaten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.6, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 27 vraagt de twee plaatsen van vernauwing en de juiste stroomrichtingen van het bloed in de bypasses. Het correctievoorschrift geeft P en R als vernauwde plaatsen en stroomrichtingen 1 en 3.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6301,9 +6307,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling verklaart waarom lichaamseigen weefsel minder snel een afweer- of afstotingsreactie oproept. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De vraag toetst waarom een bloedvat van de patiënt zelf geschikter is dan een donorvat: lichaamseigen cellen leiden minder snel tot een afweer- of afstotingsreactie. Dit is de reactie van het immuunsysteem op lichaamseigen en lichaamsvreemde cellen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 28 vraagt waarom een bloedvat van de patiënt zelf geschikter is dan een bloedvat van een donor. Het correctievoorschrift accepteert dat geen afweer-/afstotingsreactie tegen het bloedvat optreedt of dat de kans daarop kleiner is.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6347,9 +6359,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag vergelijkt de eigenschappen en functie van slagaders en aders in de bloedsomloop. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "rationale": "De vraag toetst de relatie tussen de bouw en functie van slagaders: de wand van een slagader kan de hoge bloeddruk van het bloed weerstaan. Dit is een directe vorm-functierelatie binnen de bloedsomloop.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.6, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "herkennen",
+        "evidence": "Vraag 29 vraagt waarom een slagader de voorkeur heeft boven een ader voor een bypass. Het correctievoorschrift geeft B: slagaders kunnen een hoge bloeddruk weerstaan.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6392,10 +6410,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De leerling koppelt de ligging en bouw van het hart aan de bereikbaarheid bij een operatie. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan.",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De vraag toetst de ligging van het hart in de borstkas als onderdeel van de anatomische bouw van de bloedsomloop. De nabijheid van het borstbeen en de longen verklaart waarom het hart bij een operatie moeilijker bereikbaar is.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.6, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 30 vraagt waarom de ligging van het hart de chirurg meer moeite kost om het hart te bereiken. Het correctievoorschrift accepteert dat het hart achter het borstbeen ligt, zodat bot moet worden doorgezaagd, of tussen de longen ligt, waardoor kwetsbare weefsels beschadigd kunnen raken.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
