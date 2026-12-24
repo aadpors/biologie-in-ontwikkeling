@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1093,
+    "notStarted": 1085,
     "referenceVerified": 2,
-    "noBinasNeeded": 18,
-    "hintsDrafted": 111,
+    "noBinasNeeded": 26,
+    "hintsDrafted": 119,
     "validated": 21
   },
   "questions": {
@@ -2895,89 +2895,89 @@
       "questionId": "havo-2022-t3-q25",
       "bundleComplete": true,
       "sourceFingerprint": "af7f1883fd28453bf8c68e97710010a0d96b8ac17ba6b61e619431ec613f51c9",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, gedeelde contextfragmenten 8–11 en officieel CV visueel gecontroleerd. CV: 1 juist, 2 onjuist, 3 juist. Geen specifieke BiNaS-tabel nodig: het gaat om allelen, (co)dominantie en gekoppelde overerving van HLA-genen."
     },
     "havo-2022-t3-q26": {
       "questionId": "havo-2022-t3-q26",
       "bundleComplete": true,
       "sourceFingerprint": "8d8cb8c903a324ecb7210b2dfb0e0cb83dfcba71e95d2462a7329bad7e5df41f",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. CV: C, 12 allelen. Geen BiNaS nodig: de berekening volgt rechtstreeks uit zes genen met elk twee allelen."
     },
     "havo-2022-t3-q27": {
       "questionId": "havo-2022-t3-q27",
       "bundleComplete": true,
       "sourceFingerprint": "fec60faaef680858b90661b422b78681f4a665e65c58e6c69840a35e5eb3cd29",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, contextfragmenten 8–11 en officieel CV visueel gecontroleerd. CV: 1 Q (bloed transporteert minder zuurstof), 2 P (verlaagde aerobe dissimilatie met verminderde ATP-productie), 3 S (verstoorde impulsgeleiding), 4 R (verstoorde communicatie tussen hersengebieden). Geen directe BiNaS-tabel: het gaat om het ordenen van een causale keten over organisatieniveaus."
     },
     "havo-2022-t3-q28": {
       "questionId": "havo-2022-t3-q28",
       "bundleComplete": true,
       "sourceFingerprint": "6522e59a8dc65c7ea9210eff8611b06cfef97e2851695b5bee56b023244ecdb9",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en officieel CV visueel gecontroleerd. CV: B (hormonen). Geen specifieke BiNaS-tabel nodig: de vraag toetst de functie/indeling van G-CSF als signaalstof."
     },
     "havo-2022-t3-q29": {
       "questionId": "havo-2022-t3-q29",
       "bundleComplete": true,
       "sourceFingerprint": "1c83e63ccdbacee64e14860acde89215a5bb2f41af4870e85731df6b595393e8",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, contextfragmenten 12–14 en officieel CV visueel gecontroleerd. CV: P zijn de detritivoren; stalmest bevat meer grof plantaardig materiaal/meer voedsel voor detritivoren. Geen BiNaS nodig: de vraag vraagt om grafiekinterpretatie in combinatie met de contextdefinitie van de ecologische groepen."
     },
     "havo-2022-t3-q30": {
       "questionId": "havo-2022-t3-q30",
       "bundleComplete": true,
       "sourceFingerprint": "c6767652611344dd2186fb263a5d2f607982a5cbf213d6839852c65dca4c6ec5",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en officieel CV visueel gecontroleerd. CV: C. Gebruik van de kar verhoogt de validiteit; meerdere stroken per grasland verhogen de betrouwbaarheid. Geen BiNaS nodig: dit betreft onderzoeksvaardigheden."
     },
     "havo-2022-t3-q31": {
       "questionId": "havo-2022-t3-q31",
       "bundleComplete": true,
       "sourceFingerprint": "ca7bb6bb00c4070cdef59e5f497a47673c108b0e27cf6b7ea3781a2b5be99404",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, tabel in contextfragment 14 en officieel CV visueel gecontroleerd. CV: 1 onjuist, 2 juist, 3 onjuist. De hints richten op het correct vergelijken van beide onderzoeken en het onderscheid tussen totale aantallen en zichtbare/beschikbare wormen. Geen BiNaS nodig."
     },
     "havo-2022-t3-q32": {
       "questionId": "havo-2022-t3-q32",
       "bundleComplete": true,
       "sourceFingerprint": "688998313b1e71379a5548ffa6a3370ad14791b2947f262ce8a53224192191f5",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, tabel in contextfragment 14 en officieel CV visueel gecontroleerd. CV: berekening 10.000 × 0,44 = 4.400 wormen; 4.400 / 555 = 7,9 kieviten. Tweede punt vereist een passende verklaring voor een hogere werkelijke draagkracht, bijvoorbeeld nieuwe wormen aan de oppervlakte, andere prooien, momentopname, beter zicht van kieviten of jonge dieren. 'Kieviten foerageren ook op andere plaatsen' levert expliciet geen scorepunt op. Geen BiNaS nodig: rekenvaardigheid en interpretatie van meetgegevens."
     },
     "havo-2022-t3-q33": {
       "questionId": "havo-2022-t3-q33",
