@@ -50,16 +50,21 @@ function toQuestionId(question) {
   return level + "-" + year + "-t" + period + "-q" + String(number).padStart(2, "0");
 }
 
-function isSyllabusReviewComplete(question) {
-  const status = question?.current?.revalidation_status;
+function isSyllabusReviewComplete(question, manifestEntry) {
   const detail = question?.detailed_2028_review;
+  if (detail && typeof detail === "object" && detail.sourceFingerprint) {
+    return detail.sourceFingerprint === manifestEntry?.sourceFingerprint &&
+      ["complete", "control_required"].includes(detail.status);
+  }
+  const status = question?.current?.revalidation_status;
   return status === "reviewed_against_ce_2028_specifications" ||
     detail === "complete" ||
     detail?.status === "complete";
 }
 
-function isBinasReviewComplete(record) {
-  return record?.status === "validated" || record?.status === "no_binas_needed";
+function isBinasReviewComplete(record, sourceFingerprint) {
+  if (sourceFingerprint && record?.sourceFingerprint !== sourceFingerprint) return false;
+  return ["validated", "no_binas_needed", "machine_hints_drafted", "control_required"].includes(record?.status);
 }
 
 function readBundle(bundleDirectory, manifestEntry, bundleReader) {
