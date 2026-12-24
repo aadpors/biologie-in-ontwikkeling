@@ -1943,3 +1943,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Schema's/diagrammen niet visueel geïnspecteerd; bij Q18 en Q27 zijn de CV-labels expliciet als nog te controleren aangemerkt. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 860 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 195 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2021 tijdvak 3 Q33–48, indien aanwezig in manifest.
+
+
+### Batch havo 2021 tijdvak 3 Q33–43 — voorlopige hints (24 december 2026)
+
+- Elf vragen, 22 hints. Onderwerpen: genexpressie bij kwiekerouder; onderzoeksopzet rond mutatie; methaanvorming en verbranding; koolstofkringloop en broeikaseffect; voerefficiëntie en milieuwinst; UV-schade aan het netvlies; erfelijkheid en zon/hitte; berekening blootstellingsduur uit zonkracht; thermoregulatie; hormonale regelkring.
+- Hints zijn voorlopig opgesteld op basis van bundelmetadata en het officiële CV. De originele vraag- en contextbeelden zijn niet visueel gecontroleerd. Met name de MC-redeneringen bij Q33–36, Q40 en Q42 zijn daarom bewust algemeen gehouden. Geen BiNaS-koppelingen of validatiestatus toegekend.
+- Alle elf voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 849 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 206 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Geen Q44–48 in deze examengroep. Volgende nog onbehandelde manifestitems zijn de resterende vragen uit havo 2022 tijdvak 1.
