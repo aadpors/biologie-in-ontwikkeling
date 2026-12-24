@@ -138,6 +138,30 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   }).errors.includes("unknown_ce_2028_endterm_code"));
 });
 
+test("syllabus mapping with weak rationale or evidence is rejected", () => {
+  const result = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      rationale: "Te kort.",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "verklaren",
+      mastery_verb: "Uitleggen",
+      evidence: "Ook te kort.",
+      additional_matches: []
+    },
+    uncertainties: []
+  };
+  const validation = validateSyllabusResult(result, {
+    question, taxonomy, level: "havo", specificationText: "P3.2, specificatie 1 — Duurzame ontwikkeling"
+  });
+  assert.ok(validation.errors.includes("mapping_rationale_or_evidence_too_short"));
+});
+
 test("vwo A15/A16 mappings are rejected for automatic review", () => {
   const vwoQuestion = {
     ...question,
@@ -162,6 +186,20 @@ test("vwo A15/A16 mappings are rejected for automatic review", () => {
   assert.ok(validateSyllabusResult(result, {
     question: vwoQuestion, taxonomy: vwoTaxonomy, level: "vwo", specificationText: "A15 Contexten"
   }).errors.includes("vwo_a15_a16_source_inconsistency"));
+});
+
+test("BiNaS hints and table rationales must contain useful detail", () => {
+  const result = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    referenceTables: [{ table: "84C1", rationale: "Kort." }],
+    hints: [{ stage: 1, text: "Zoek." }, { stage: 2, text: "Koppel." }],
+    uncertainties: []
+  };
+  const validation = validateBinasResult(result, { question, binasIndex: { tables: [{ table: "84C1" }] } });
+  assert.ok(validation.errors.includes("table_rationale_too_short"));
+  assert.ok(validation.errors.includes("exactly_two_ordered_hint_stages_required"));
 });
 
 test("BiNaS candidate validation requires known table IDs and exactly two hint stages", () => {
