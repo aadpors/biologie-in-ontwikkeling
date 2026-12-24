@@ -9168,9 +9168,17 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.2 Kringloop",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt producenten, consumenten en reducenten in een stoffenkringloop; de rol van aaseters en bacteriën in de kringloop staat centraal.",
+        "rationale": "De vraag laat de kandidaat de rollen van bacteriën en gieren in een vereenvoudigde stoffenkringloop classificeren: bacteriën als reducenten (vak 3) en gieren als consumenten (vak 2). Dit is direct gericht op kringloop en de organismen die stoffen omzetten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P1.2",
+        "mastery_level": "toepassen",
+        "mastery_verb": "classificeren",
+        "evidence": "Opgave toont een stoffenkringloop met organische en anorganische stoffen; CV: bacteriën vak 3, gieren vak 2. Aanvulling accepteert ook bacteriën = reducenten en gieren = consumenten (samen 1 punt).",
+        "official_codes": [
+          "B8.2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9214,9 +9222,17 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de relatie tussen biologische bouwkenmerken en de functie daarvan. De vraag vraagt om voorbeelden van een juist antwoord:   Bij een gier met een kop met veren blijft bloed tussen de veren kle; dat sluit aan bij Vorm-functie denken.",
+        "rationale": "De kandidaat redeneert waarom een kale kop bij een aaseter functioneel voordeel kan bieden en verbindt dat voordeel aan een gevolg voor de overlevingskans. Het CV accepteert infectierisico door veren, tijd besteed aan poetsen of makkelijker voedsel bemachtigen, mits gevolg voor overleving passend is.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A11",
+        "mastery_level": "toepassen",
+        "mastery_verb": "beredeneren",
+        "evidence": "Vraag: beredeneer hoe een kale kop de overlevingskans vergroot. CV vraagt één juist voordeel/nadeel en een passend gevolg voor overlevingskans; diverse geaccepteerde redeneringen zijn opgenomen.",
+        "official_codes": [
+          "A11"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9260,9 +9276,17 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.1 Homeostase",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het handhaven van een stabiel inwendig milieu en de oorzaken van regulatieveranderingen. De vraag vraagt om Uit het antwoord moet blijken dat   de warmte (van de romp) met het bloed wordt getransporteerd naar de (; dat sluit aan bij O2.1 Homeostase.",
+        "rationale": "De vraag toetst thermoregulatie: warmte uit de romp wordt met het bloed naar de huid van de kop vervoerd en door geringe isolatie/afwezigheid van veren daar afgegeven. Transport door bloed is een noodzakelijke mechanistische schakel; de doelstelling is temperatuurregulatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.1; aanvullend O1.6",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "beschrijven",
+        "evidence": "CV kent twee punten toe: warmte (van romp) met bloed naar huid kop transporteren; door afwezigheid van veren daar grote warmteafgifte/weinig isolatie. O2.1 homeostase is hoofdmatch; O1.6 transport is afzonderlijke biologische schakel.",
+        "official_codes": [
+          "B4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9306,9 +9330,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van verteringsorganen en de passage of opname van stoffen. De vraag vraagt om Uit het antwoord moet blijken dat   gieren veel schadelijke/ziekteverwekkende bacteriën binnenkrijgen 1  ; dat sluit aan bij O1.4 Vertering.",
+        "rationale": "De vraag vraagt de functie van extreem lage pH in maagzuur binnen de voedingswijze van gieren. Het CV accepteert het doden van binnengekomen schadelijke bacteriën of het oplossen van bot/kalk waardoor voedingsstoffen beschikbaar komen. Dit valt primair onder vertering; de antibacteriële werking is onderdeel van de context, geen aparte afweervraag.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.4",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag noemt maagzuur met extreem lage pH. CV-antwoordroutes: (1) schadelijke/ziekteverwekkende bacteriën binnenkrijgen en lage pH doodt ze; of (2) bot/kalk lost op in maagzuur, waardoor voedingsstoffen verteerd/opgenomen kunnen worden of energie/bouwstoffen beschikbaar komen.",
+        "official_codes": [
+          "B3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9352,9 +9384,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.5 Uitscheiding",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beoordeelt welke routes van een persistent gif in het lichaam kunnen bijdragen aan ophoping; dit betreft verwerking, uitscheiding en opslag van stoffen.",
+        "rationale": "De kandidaat beoordeelt of persistent gif via bloed, gal, voorurine of levercellen kan bijdragen aan ophoping. De vraag draait om verwerking, opslag en uitscheidingsroutes van stoffen in het organisme, met uitscheiding als centrale syllabusmatch.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.5",
+        "mastery_level": "toepassen",
+        "mastery_verb": "beoordelen",
+        "evidence": "Gesloten vraag met officiële reeks: 1 wel, 2 niet, 3 niet, 4 wel. Opgave expliciet vraagt welke processen/routes kunnen bijdragen aan ophoping van persistent gif.",
+        "official_codes": [
+          "B3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9398,9 +9438,17 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om voorbeelden van een juist antwoord:   Er eten meer individuen van het kadaver, waardoor de bacteriën bij ; dat sluit aan bij P3.1 Voedselrelatie.",
+        "rationale": "De kandidaat leest veranderingen in drie grafieken bij afwezigheid van gieren af en verklaart hoe meer aaseters, langere verblijfsduur of langzamere afbraak het contact met ziekteverwekkende bacteriën en daarmee infectieverspreiding vergroten. De ecologische interactie rond kadavers en aaseters staat centraal; de grafiekinterpretatie is ondersteunend.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P3.1",
+        "mastery_level": "toepassen",
+        "mastery_verb": "verklaren",
+        "evidence": "Grafieken vergelijken met/zonder gieren: gemiddeld aantal zoogdieren bij kadaver, verblijfsduur en afbraaksnelheid. CV vraagt relevante verandering uit afbeelding 3 plus passende verklaring voor toename infectieziekten; meerdere juiste verklaringen genoemd.",
+        "official_codes": [
+          "D4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
