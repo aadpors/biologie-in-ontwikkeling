@@ -523,6 +523,8 @@ async function installMock(page) {
     assert.equal(await reportPage.locator("#report-set-title").innerText(), "Oefenen: tekenbeten");
     assert.equal(await reportPage.locator("#report-participants").innerText(), "1");
     assert.match(await reportPage.locator("#report-participant-rows").innerText(), /ABCDEF1234/);
+    assert.ok(await reportPage.locator("#report-participant-rows .report-conversation-link").count() > 0, "De rapportagetabel moet per gesprek een klikbaar vraagicoon tonen");
+    assert.ok(await reportPage.locator("#report-learner-details .report-conversation-link").count() > 0, "Ook in de leerlingdetails moet een gesprek rechtstreeks open kunnen");
     assert.match(await reportPage.locator("#report-participant-rows").innerText(), /2 \/ 2/, "De rapportage moet zelfstandige punten apart van het totaal tonen");
     assert.match(await reportPage.locator("#report-content").innerText(), /Punten totaal/);
     assert.match(await reportPage.locator("#report-content").innerText(), /Zelfstandig/);
