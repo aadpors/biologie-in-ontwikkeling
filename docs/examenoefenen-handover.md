@@ -1078,4 +1078,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 138 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.051 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 11–12**, als afzonderlijke batch van twee vragen.
+De Q11–12-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 11–12
+
+Zesde kleine batch van havo 2022 tijdvak 1: Q11–12 in de context **“BerkelBike”** en herstel van zenuwweefsel.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 11 | M3.2 Celdifferentiatie | M3.2 specificatie 4 | benoemen / beschrijven |
+| 12 | M3.2 Celdifferentiatie | M3.2 specificatie 3 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q11:** ongedifferentieerde cellen die kunnen uitgroeien tot gespecialiseerde zenuwcellen zijn stamcellen. De vraag sluit aan bij de eigenschappen van stamcellen (M3.2.4).
+- **Q12:** zenuwcellen verschillen van ongedifferentieerde cellen door een ander patroon van genexpressie. Celdifferentiatie ontstaat door expressie van specifieke genen (M3.2.3). Er is geen aparte koppeling aan M3.1 toegevoegd, omdat de vraag niet zelfstandig de algemene relatie DNA–RNA–eiwit toetst.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 140 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.049 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 13–14**, als afzonderlijke batch van twee vragen.
