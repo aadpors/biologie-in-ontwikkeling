@@ -55,31 +55,27 @@ Gebruik één lane per run. Voor syllabusreview is de uitgangsbasis uitsluitend 
 
 Voor BiNaS reviewt de worker eerst bestaande concepten en verwijzingen. Alleen een rechtstreeks relevante tabel mag worden behouden of toegevoegd. Bij twijfel, onduidelijke bronweergave of onzekere koppeling is de uitkomst control_required, niet een gok.
 
-## Gemini Notebook en privé-BiNaS
+## Privé-BiNaS als Google Drive-resource
 
-De gebruiker heeft expliciet toestemming gegeven om de BiNaS 7-PDF in zijn eigen Gemini-bestandsomgeving te gebruiken. De praktische route is een eigen Gemini Notebook waarin de gebruiker zelf de PDF als bron toevoegt, mits de gebruiksrechten van het eigen exemplaar deze cloudkopie en verwerking toestaan.
+De gebruiker heeft toestemming gegeven om de BiNaS 7-PDF in zijn eigen Google-omgeving te gebruiken. De huidige voorkeursroute is om de PDF door de gebruiker zelf in een privé Google Drive-map te bewaren en die Drive-file rechtstreeks als resource aan een Antigravity Remote Agent-project te koppelen. De agent kan een gekoppeld Drive-bestand op aanvraag lezen. De volledige PDF blijft buiten GitHub, BioScope en openbare opslag.
 
-Google beschrijft Gemini Notebook als een vaste werkruimte waarin PDF's als bron kunnen worden toegevoegd en waarin bronbestanden en eerdere gesprekken bij het notebook kunnen blijven. Dit is een privé-accountomgeving, geen openbare BioScope-bron. Het uploaden en verwerken gebeurt door de gebruiker in zijn eigen Google-account; deze repository heeft geen toegang tot dat account en uploadt het bestand niet.
+Upload of koppel de PDF alleen als de gebruiksrechten van het eigen exemplaar cloudopslag en verwerking toestaan. De toestemming van de gebruiker bewijst op zichzelf niet dat de licentie dit toestaat. Deel geen leerlingnamen, leerling-ID's of leerlingantwoorden. Behandel Drive-toegang als expliciet verleende projecttoegang, niet als een publieke bron.
 
-Belangrijke technische beperking: een PDF die als bron in Gemini Notebook staat, wordt niet automatisch zichtbaar voor een lokale Antigravity CLI-run. De batchplanner koppelt dus niet zelf aan Gemini Notebook. Voor handmatige review kan de gebruiker de batchinhoud in het eigen Notebook aanbieden. Voor een volledig geplande lokale CLI-run moet de worker afzonderlijk toegang hebben tot een lokale, privé gehouden kopie van BiNaS 7 of tot een door Google ondersteunde, expliciete bronkoppeling. Een algemene Gemini-API-sleutel of een betaalde API-route wordt niet gebruikt.
+Gemini Notebook kan optioneel handmatig in de browser worden gebruikt voor naslag. De Gemini Notebook API/MCP is geen automatische Q&A-verbinding: de gepubliceerde MCP-toolset biedt notebook- en bronbeheer, maar geen tool om inhoudelijke vragen aan notebookbronnen te stellen of notebookantwoorden terug te halen.
 
-**Auteursrecht en privacy blijven voorwaarden.** De toestemming van de gebruiker is geen bewijs dat de licentie van het BiNaS-exemplaar een volledige upload naar een cloudomgeving toestaat. Upload de PDF alleen als die gebruiksrechten dat toelaten. Als dat niet duidelijk is, gebruik dan geen volledige cloudkopie; beperk de verwerking tot materiaal dat aantoonbaar rechtmatig mag worden gebruikt.
+## Antigravity Remote Agents — voorkeursroute
 
-Google vermeldt dat Notebook-bronbestanden niet rechtstreeks worden gebruikt om generatieve AI-modellen te trainen. Dat is niet hetzelfde als een garantie dat gesprekken met die bron nooit door mensen kunnen worden bekeken: Notebook-interacties vallen onder het privacybeleid van Gemini Apps en kunnen volgens Google voor serviceverbetering worden beoordeeld en bewaard. Controleer daarom de actuele accountinstellingen voordat je BiNaS-inhoud verwerkt. Deel nooit leerlinggegevens of leerlingantwoorden.
+Gebruik een Remote Agent-project met zowel de BioScope GitHub-repository als de privé BiNaS-PDF uit Google Drive als resources. De agent draait in Google's cloud en kan blijven werken wanneer de eigen pc slaapt of de browser sluit. De gratis persoonlijke accountlaag biedt Remote Agents met een wekelijkse quota; Google One Basic verhoogt die AI-quota niet.
 
-## Antigravity CLI: gratis lokale orkestratie, nog niet geactiveerd
+Terugkerende cloudautomatiseringen die op vaste tijden draaien terwijl de gebruiker offline is, vereisen Google AI Pro/Ultra of een geschikt zakelijk plan. Die mogelijkheid gebruiken we niet. Start een Remote Agent-sessie handmatig en laat hem één afgebakend doel uitvoeren met de /goal-opdracht. Hervat wanneer de gratis quota of een veilige controlegrens wordt bereikt. Geen belofte van onbeperkt, permanent of volledig zelfstandig nachtelijk werk.
 
-Google heeft Gemini CLI voor persoonlijke accounts vervangen door Antigravity CLI. De individuele Antigravity-optie kost €0 per maand, kent een beperkte wekelijkse modelquota en is geen onbeperkte achtergrondservice. De gratis route voor herhaalde batches is een lokaal commando dat via Windows Taakplanner wordt gestart terwijl de pc aanstaat.
-
-Voor een latere worker:
-1. Gebruik alleen de ingebouwde persoonlijke Antigravity-login en de normale gratis quota.
-2. Maak geen API-key aan; zet geen API-billing of betaalde AI-credits aan.
-3. Zet in Antigravity Enable Telemetry uit en laat Use AI Credits uit.
-4. Houd de agent in sandboxmodus; gebruik geen dangerously-skip-permissions.
-5. Laat de worker alleen een kandidaatbestand in .bioscope-review maken. Geen automatische commit, push, merge, goedkeuring, Worker-deployment of productieactie.
-6. Laat de taak stoppen bij quota-uitputting, ontbrekende bronbeelden, een fingerprintverschil, een geweigerde actie of een ongeldige JSON-uitvoer. De bronstatus blijft dan ongewijzigd.
-
-Antigravity CLI en Gemini Notebook zijn twee verschillende routes. De CLI kan niet worden verondersteld Notebook-bronnen te kunnen lezen. Een lokale private BiNaS-kopie is nodig voor een volledig geautomatiseerde CLI-review; de gebruiker kan dezelfde eigen bron desgewenst ook in het Gemini Notebook houden.
+Beveiliging:
+1. Kies voor de Remote Agent expliciet **Request Review**; laat de ruimere Turbo/Always proceed-instelling niet ongemerkt actief.
+2. Geef de agent uitsluitend rechten die nodig zijn voor een aparte branch en draft-PR.
+3. Geen push naar main, geen merge, geen productiepublicatie, geen Worker-deployment en geen wijziging van AI-bronvrijgave.
+4. Geen API-key of betaalde AI-credits gebruiken; betaalde overages blijven uit.
+5. De batchplanner blijft vóór iedere inhoudelijke beoordeling verplicht: vraag-ID's, sourceFingerprints en volledige bundelhashes moeten overeenkomen.
+6. Bij quota-uitputting, ontbrekende bron, afwijkende fingerprint of ongeldige JSON stopt de agent zonder statuswijziging.
 
 ## Reviewresultaat en statusregels
 
