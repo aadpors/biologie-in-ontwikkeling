@@ -2167,3 +2167,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 449 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 606 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2021 tijdvak 3 Q33–48.
+
+
+### Batch vwo 2021 tijdvak 3 Q33–36 — voorlopige hints (24 december 2026)
+
+- Vier vragen, acht hints. Context: Gemodificeerde zweepwormen tegen de ziekte van Crohn. Onderwerpen: IL-10 en hormonale/cytokine-regulatie; TGFβ, genregulatie en celdeling; mutaties en darmkankerrisico; onderscheid symptoombestrijding en genezing.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle vier voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 445 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 610 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: volgende onbewerkte vwo-vragen in manifestvolgorde.
