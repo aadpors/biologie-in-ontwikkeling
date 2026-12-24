@@ -1894,3 +1894,12 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, actuele syllabusclassificatie en officieel CV. Vraag- en contextbeelden zijn niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle elf voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen opnieuw berekend uit de records: 1189 vragen; 936 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 119 `hints_drafted`, 38 `validated`. De 31 bestaande verwijzingen blijven een afzonderlijke verificatiecategorie.
 - Volgende batch: havo 2021 tijdvak 2, eerste nog onbehandelde vragen volgens manifest.
+
+
+### Aanvulling batch havo 2021 tijdvak 1 Q42–43 (24 december 2026)
+
+- Q42: onderscheid aangeboren/niet-specifieke afweer (fagocytose door macrofagen) en specifieke afweer (B-celdeling en antistofproductie); CV-volgorde niet–wel–niet.
+- Q43: verworven immuniteit verandert het genotype niet en wordt niet aan nakomelingen doorgegeven.
+- Twee hints per vraag toegevoegd. Ook deze hints zijn voorlopig: vraag/contextbeelden niet visueel geïnspecteerd, geen BiNaS-koppeling of validatie.
+- Voortgangsrecords Q42–43 bijgewerkt; actuele tellingen: 1189 vragen; 934 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 121 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen wachten apart op verificatie.
+- Volgende batch: havo 2021 tijdvak 2, eerste nog onbehandelde vragen volgens manifest.
