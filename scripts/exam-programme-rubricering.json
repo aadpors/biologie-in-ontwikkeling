@@ -49467,9 +49467,17 @@
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
         "concept_code": "M8.2 Mutatie",
-        "rationale": "De vraag analyseert het effect van inserties en deleties op het leesraam en de eiwitlengte.",
+        "rationale": "De kandidaat beoordeelt uitspraken over inserties en deleties als mutaties en hun mogelijke gevolgen voor de eiwitproductie. De syllabusmatch is het beschrijven van typen mutaties; de vraag toetst niet rechtstreeks het effect op fenotype.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M8.2, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beoordelen",
+        "evidence": "De vraag geeft twee uitspraken: een insertie kan tot een leesraamverschuiving leiden en een deletie kan de synthese van een langer eiwit veroorzaken. CV: D, beide juist.",
+        "official_codes": [
+          "F1.2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -49511,12 +49519,20 @@
       "question_number": 34,
       "current": {
         "framework_id": "vwo-current-ce-2028",
-        "endterm_code": "A5",
-        "endterm_label": "A5 · Onderzoeken",
-        "concept_code": "Onderzoeken",
-        "rationale": "De vraag toetst Onderzoeken binnen het thema biologische vaardigheden. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat de (reparatie-)enzymen het DNA (in de chromatinedraad) beter kunnen bereiken. Opmerking Als de kandidaat in een juist antwoord een voorb.",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.1 Genregulatie en interactie met (a)biotische factoren",
+        "rationale": "De vraag verklaart hoe vermindering van chromatine-spiralisatie de toegankelijkheid van DNA voor reparatie-enzymen vergroot. De koppeling is genregulatie/chromatineorganisatie; niet A5 onderzoek, want de leerling verklaart een biologisch mechanisme en ontwerpt of analyseert geen onderzoek.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M4.1, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "verklaren",
+        "evidence": "CV eist dat reparatie-enzymen het DNA in de chromatinedraad beter kunnen bereiken bij afgenomen spiralisatie. Dit is een mechanistische verklaring van DNA-toegankelijkheid.",
+        "official_codes": [
+          "D1.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -49563,9 +49579,17 @@
         "endterm_code": "M1",
         "endterm_label": "M1 · Eiwitsynthese",
         "concept_code": "M1.1 DNA",
-        "rationale": "De vraag interpreteert een marker voor DNA-schade en dubbelstrengsbreuken tijdens chromosoomdynamiek.",
+        "rationale": "De kandidaat interpreteert een γH2AX-marker voor DNA-schade/dubbelstrengsbreuken in relatie tot chromatinedynamiek gedurende licht en donker. De syllabus behandelt de relatie tussen molecuulstructuur en functie van DNA; de vraag richt zich op DNA-schade en reparatie-indicatoren.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M1.1, specificatie 4",
+        "mastery_level": "verklaren",
+        "mastery_verb": "interpreteren",
+        "evidence": "Grafiek toont aantal γH2AX-plaatsen per celkern en chromosoomdynamiek gedurende 25 uur; leerling koppelt de lijn die DNA-schade markeert aan dag/nacht. CV: B.",
+        "official_codes": [
+          "B1.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -49612,9 +49636,17 @@
         "endterm_code": "A7",
         "endterm_label": "A7 · Modelvorming",
         "concept_code": "Modelvorming",
-        "rationale": "De vraag vergelijkt causale modellen voor slaap en chromosoomdynamiek met experimentele gegevens.",
+        "rationale": "De kandidaat kiest welk causaal model door experimentele gegevens wordt ondersteund: melatonine bevordert slaap en hangt samen met grotere chromosoomdynamiek. De gegevens worden gebruikt om de geschiktheid van een model te beoordelen en een verschijnsel te verklaren.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A7, specificatie 4 en 7",
+        "mastery_level": "beargumenteren",
+        "mastery_verb": "beoordelen",
+        "evidence": "Experiment vergelijkt melatonine met controle en meet slaapduur en chromosoomdynamiek; CV: model C, slaap bevordert chromosoomdynamiek. De vraag vraagt expliciet welk model de resultaten ondersteunen.",
+        "official_codes": [
+          "A7"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -49657,12 +49689,20 @@
       "question_number": 37,
       "current": {
         "framework_id": "vwo-current-ce-2028",
-        "endterm_code": "P1",
-        "endterm_label": "P1 · Regulatie van ecosystemen",
-        "concept_code": "P1.3 Dynamiek en evenwicht",
-        "rationale": "De vraag toetst P1.3 Dynamiek en evenwicht binnen het thema ecologie en ecosystemen. Het correctievoorschrift vraagt om: voorbeelden van een juist antwoord:  Het kiemingssucces in aanwezigheid van filters met tabak is 57% en 57 van de controle 72%. Het relatieve kiemingssucces is dus = 79%.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De kandidaat leest kiemingspercentages af en berekent het relatieve kiemingssucces ten opzichte van de controle. Dit is het gebruiken van gegevens uit experimentele resultaten en rekenen met percentages; het biologisch effect van tabaksfilters is niet zelfstandig de gevraagde kennis.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A8, specificatie 1 en 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "berekenen",
+        "evidence": "CV verlangt waarden rond 56–58% en 71–73%, plus juiste berekening en uitkomst van circa 78–79%. De toetsing is gegevens aflezen en relatief succes berekenen.",
+        "official_codes": [
+          "A8"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -49703,12 +49743,20 @@
       "question_number": 38,
       "current": {
         "framework_id": "vwo-current-ce-2028",
-        "endterm_code": "P1",
-        "endterm_label": "P1 · Regulatie van ecosystemen",
-        "concept_code": "P1.3 Dynamiek en evenwicht",
-        "rationale": "De vraag toetst P1.3 Dynamiek en evenwicht binnen het thema ecologie en ecosystemen. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • (door een kleiner wortelstelsel) er minder mineralen/water/voedingsstoffen kunnen worden opgenomen, 1 • (waardoor) er minder assimilat.",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.2 Fotosynthese",
+        "rationale": "De kandidaat legt een causale keten uit van kleiner wortelstelsel naar verminderde opname van water/mineralen/voedingsstoffen en vervolgens minder assimilatie/groei. Dit koppelt wortelopname aan fotosynthese en voortgezette assimilatie op organismeniveau.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.2, specificatie 3",
+        "mastery_level": "beargumenteren",
+        "mastery_verb": "beredeneren",
+        "evidence": "CV vereist de keten kleiner wortelstelsel → minder opname van mineralen/water/voedingsstoffen → minder assimilatie/groei. De vraag vraagt expliciet waarom een kleine procentuele wortelgewichtverandering een groot effect kan hebben.",
+        "official_codes": [
+          "B3.2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -49750,12 +49798,20 @@
       "question_number": 39,
       "current": {
         "framework_id": "vwo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.2 Fotosynthese",
-        "rationale": "De vraag koppelt chlorofyl b aan de werking van fotosystemen en fotosynthese.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De kandidaat koppelt een afname van chlorofyl b aan de werking van lichtabsorptie en fotosystemen tijdens fotosynthese. De meest directe specificatie is het beschrijven van fotosynthese in cellen met chloroplasten.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M2.3, specificatie 5",
+        "mastery_level": "verklaren",
+        "mastery_verb": "herkennen",
+        "evidence": "De antwoordopties verbinden chlorofyl b met excitatie bij 450/700 nm en de bijdragen van fotosysteem I en II aan NADPH- en ATP-productie. CV: A.",
+        "official_codes": [
+          "B2.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -49797,12 +49853,20 @@
       "question_number": 40,
       "current": {
         "framework_id": "vwo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag toetst P3.1 Voedselrelatie binnen het thema ecologie en ecosystemen. Het correctievoorschrift vraagt om: C.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "De vraag vergelijkt witte klaver met en zonder symbiose met knolletjesbacteriën en vraagt onder welke bodemconditie het voordeel van symbiose ontstaat. Stikstofbinding en beschikbaarheid van nitraat horen bij de kringloop van elementen, niet bij voedselrelaties.",
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P1.2, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "herkennen",
+        "evidence": "CV: C, nitraatarme bodems. Knolletjesbacteriën leveren stikstofverbindingen waardoor klaver op stikstofarme bodem voordeel heeft; de oude P3.1 voedselrelatie-koppeling is niet passend.",
+        "official_codes": [
+          "C3.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
