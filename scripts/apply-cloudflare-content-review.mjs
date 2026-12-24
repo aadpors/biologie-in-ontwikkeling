@@ -42,6 +42,9 @@ function main() {
   const overridesPath = path.join(ROOT, "ai-exam-bundles/editorial-overrides.json");
   const progressPath = path.join(ROOT, "ai-exam-bundles/binas-review-progress.json");
   const rubric = review.lane === "syllabus" ? readJson(rubricPath, "CE-rubricering") : null;
+  const taxonomy = review.lane === "syllabus"
+    ? readJson(path.join(ROOT, "examenverwerker/0.19/rubricering-taxonomy.json"), "CvTE-taxonomie")
+    : null;
   const overrides = review.lane === "binas" ? readJson(overridesPath, "AI-redactionele overrides") : null;
   const progress = review.lane === "binas" ? readJson(progressPath, "BiNaS-reviewstatus") : null;
   const questionById = new Map((rubric?.questions || []).map(question => {
@@ -51,6 +54,10 @@ function main() {
 
   for (const item of review.results) {
     const questionId = item.questionId;
+    if (item.status === "deferred") {
+      skipped.push({ questionId, reason: "temporary_cloudflare_or_network_failure" });
+      continue;
+    }
     const manifestEntry = manifest.questions?.[questionId];
     if (!manifestEntry || manifestEntry.sourceFingerprint !== item.sourceFingerprint ||
         manifestEntry.bundlePath !== item.bundlePath || manifestEntry.bundleSha256 !== item.bundleSha256) {
@@ -108,10 +115,13 @@ function main() {
           status: "mapped",
           previous_framework_id: previousFrameworkId,
           revalidation_status: "reviewed_against_ce_2028_specifications",
-          source: item.primary.source || question.current?.source || ""
+          source: taxonomy.levels[question.level]["2028"].source,
+          official_codes: taxonomy.levels[question.level]["2028"].endterms
+            .find(term => term.code === item.primary.current.endterm_code)?.official_codes || []
         };
         detail.status = "complete";
-        question.review_status = "machine_double_reviewed";
+        // Keep the repository's existing review-status vocabulary; the independent machine method is explicit in detailed_2028_review.
+        question.review_status = "ai_reviewed";
       }
       question.detailed_2028_review = detail;
       applied.push({ questionId, lane: review.lane, status: detail.status });
