@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 32,
-    "notStarted": 1154,
+    "notStarted": 1153,
     "referenceVerified": 1,
     "noBinasNeeded": 0,
-    "hintsDrafted": 50,
+    "hintsDrafted": 51,
     "validated": 0
   },
   "questions": {
@@ -2155,12 +2155,12 @@
       "questionId": "havo-2022-t2-q06",
       "bundleComplete": true,
       "sourceFingerprint": "2deba23026e19baaa3807f908dc5bfcf9b1c53f9e9d0e95a55b996a8e7a2f3ee",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee hints voorbereid over elasticiteit en functies van bloedvaten. Geen directe BiNaS-tabel gevonden die elasticiteit van vaatwanden vergelijkt; 84E1 toont bloeddrukverloop maar niet de gevraagde elasticiteitsvergelijking. Exacte vraagbeeldcontrole nog nodig."
     },
     "havo-2022-t2-q07": {
       "questionId": "havo-2022-t2-q07",
