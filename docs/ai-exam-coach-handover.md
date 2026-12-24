@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — CI-correctie havo 2022 t1 Q27
+Laatst bijgewerkt: 24 december 2026 — vwo 2024 t2 alle 41 vragen afgerond
 
 ## Doel en uitgangspunten
 
@@ -2411,3 +2411,12 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 
 - De bestaande regressietest vereiste de expliciete beoordelingsnotitie `1 onjuist, 2 onjuist, 3 juist`. De vraaguitsnede en het officiële CV zijn gecontroleerd; de notitie en de twee hints zijn inhoudelijk aangescherpt.
 - De regressietest blijft ongewijzigd. Controleer de nieuwe Validate website-run na deze broncorrectie.
+
+
+### Afronding vwo 2024 tijdvak 2 Q37–41 (24 december 2026)
+
+- De vijf resterende vragen en de gedeelde contextgroep Schadelijke peuken (drie contextfragmenten met grafieken en tabel) zijn visueel gecontroleerd.
+- Geen directe BiNaS-koppeling toegevoegd. Q37 is een relatieve kiemingssuccesberekening; Q38 een causale redenering over wortelgroei en opname; Q39 betreft de absorptie van chlorofyl b waarvoor de geraadpleegde fotosynthesetabellen geen directe absorptiespectra leveren; Q40 stikstofbindende symbiose op nitraatarme bodem; Q41 lichtconcurrentie, fotosynthese en toevoer van organische stoffen aan knolletjesbacteriën.
+- Alle vijf vragen hebben twee hintstappen en staan op `no_binas_needed`. Hiermee zijn alle **41 vragen** van vwo 2024 tijdvak 2 beoordeeld. Totaal in dit examen: 12 vragen met directe BiNaS-verwijzingen (14 tabelverwijzingen) en 29 vragen zonder directe tabelkoppeling.
+- Hervatpunt: havo 2024 tijdvak 1 Q01–16. Verwerk volgende examen intern in batches van maximaal 16 vragen, maar commit de vier reviewbestanden pas één keer nadat het volledige examen is beoordeeld. Zo blijven time-outs beheersbaar zonder meerdere GitHub Actions-runs per examen te starten.
+

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T17:37:20.979Z",
+  "generatedAt": "2026-12-24T17:40:36.779Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -13,9 +13,9 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 168,
+    "notStarted": 163,
     "referenceVerified": 28,
-    "noBinasNeeded": 99,
+    "noBinasNeeded": 104,
     "hintsDrafted": 825,
     "validated": 38
   },
@@ -11725,56 +11725,56 @@
       "questionId": "vwo-2024-t2-q37",
       "bundleComplete": true,
       "sourceFingerprint": "58b8202ecaa68d2eef0e22585fe9de8519897c252fa67f1299fb766c62df6cb0",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde context Schadelijke peuken en officieel CV visueel gecontroleerd. De vraag vraagt om een relatieve berekening op basis van de grafiek; BiNaS biedt hiervoor geen specifieke tabel."
     },
     "vwo-2024-t2-q38": {
       "questionId": "vwo-2024-t2-q38",
       "bundleComplete": true,
       "sourceFingerprint": "d528aa677d5040bc8120872203f8860e17f39730c886ebfe2f053b58c637ff31",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context inclusief tabel en officieel CV visueel gecontroleerd. De vraag vraagt om een causale verklaring van een versterkend effect tussen wortelgroei, opname van water/mineralen en assimilatie. Geen directe BiNaS-tabel die dit specifieke terugkoppelingsmechanisme ondersteunt."
     },
     "vwo-2024-t2-q39": {
       "questionId": "vwo-2024-t2-q39",
       "bundleComplete": true,
       "sourceFingerprint": "ff4b4d159da05b247e38a88b12e3e79b51a27df322f05373f1a2d470f55af2e8",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde context en officieel CV visueel gecontroleerd. De vraag toetst de invloed van chlorofyl b op lichtabsorptie rond 450 nm versus 700 nm. De geraadpleegde BiNaS-overzichtstabellen van fotosynthese tonen fotosystemen en lichtreacties, maar geen voldoende directe absorptiespectra van chlorofyl b; geen tabelkoppeling geforceerd."
     },
     "vwo-2024-t2-q40": {
       "questionId": "vwo-2024-t2-q40",
       "bundleComplete": true,
       "sourceFingerprint": "d27d0490ecc1b9b76ac41882d5402e1710f9b66f4b00e775586ea1d3d45de023",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context en officieel CV visueel gecontroleerd. De vraag vraagt naar het ecologische voordeel van stikstofbindende knolletjesbacteriën op nitraatarme bodem. Geen specifieke BiNaS-tabel nodig om dit uit de symbiose te verklaren."
     },
     "vwo-2024-t2-q41": {
       "questionId": "vwo-2024-t2-q41",
       "bundleComplete": true,
       "sourceFingerprint": "6a5f5f355abd76af91fad5475ee5cd0e90eaf8a988616934ba7bfc9ecf4a6d75",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context en officieel CV visueel gecontroleerd. Het CV vraagt de indirecte relatie tussen stengellengte, lichtconcurrentie, fotosynthese en de toevoer van organische stoffen aan symbiotische knolletjesbacteriën. Geen directe BiNaS-tabel voor deze contextspecifieke relatie."
     },
     "vwo-2025-t1-q01": {
       "questionId": "vwo-2025-t1-q01",

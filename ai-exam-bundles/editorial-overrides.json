@@ -16627,6 +16627,86 @@
       "editorialNotes": [
         "Vraagbeeld met beide grafieken, context en officieel CV visueel gecontroleerd. De vraag toetst modelkeuze op basis van experimentele resultaten; geen BiNaS-tabel nodig."
       ]
+    },
+    "vwo-2024-t2-q37": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bereken eerst het relatieve kiemingssucces van witte klaver: deel het percentage bij filters met tabak door het percentage op de controlebodem."
+        },
+        {
+          "stage": 2,
+          "text": "Bij witte klaver is dat ongeveer 57/72 × 100% = 79% (of met de toegestane afleesmarges ongeveer 78–80%)."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde context Schadelijke peuken en officieel CV visueel gecontroleerd. De vraag vraagt om een relatieve berekening op basis van de grafiek; BiNaS biedt hiervoor geen specifieke tabel."
+      ]
+    },
+    "vwo-2024-t2-q38": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een kleiner wortelstelsel neemt minder water en mineralen uit de bodem op. Welke gevolgen heeft dat voor de groei van de plant?"
+        },
+        {
+          "stage": 2,
+          "text": "Minder opname beperkt de assimilatie en groei. Daardoor blijft het wortelstelsel klein, wat de opname verder beperkt: een zichzelf versterkend effect."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context inclusief tabel en officieel CV visueel gecontroleerd. De vraag vraagt om een causale verklaring van een versterkend effect tussen wortelgroei, opname van water/mineralen en assimilatie. Geen directe BiNaS-tabel die dit specifieke terugkoppelingsmechanisme ondersteunt."
+      ]
+    },
+    "vwo-2024-t2-q39": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Chlorofyl b is een hulppigment dat licht met bepaalde golflengten absorbeert en de energie overdraagt aan het fotosysteem. Welke golflengte wordt minder goed benut als chlorofyl b afneemt?"
+        },
+        {
+          "stage": 2,
+          "text": "De afname van chlorofyl b vermindert de absorptie van blauw licht rond 450 nm. Dat leidt tot minder aangeslagen elektronen bij 450 nm; antwoord A."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde context en officieel CV visueel gecontroleerd. De vraag toetst de invloed van chlorofyl b op lichtabsorptie rond 450 nm versus 700 nm. De geraadpleegde BiNaS-overzichtstabellen van fotosynthese tonen fotosystemen en lichtreacties, maar geen voldoende directe absorptiespectra van chlorofyl b; geen tabelkoppeling geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q40": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Knolletjesbacteriën binden stikstof uit de lucht en leveren stikstofverbindingen aan de vlinderbloemige plant. Daardoor heeft witte klaver vooral voordeel als de bodem weinig beschikbare stikstof bevat."
+        },
+        {
+          "stage": 2,
+          "text": "Het voordeel ten opzichte van niet-vlinderbloemigen is het grootst op nitraatarme bodems; antwoord C."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. De vraag vraagt naar het ecologische voordeel van stikstofbindende knolletjesbacteriën op nitraatarme bodem. Geen specifieke BiNaS-tabel nodig om dit uit de symbiose te verklaren."
+      ]
+    },
+    "vwo-2024-t2-q41": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een kortere stengel vangt minder licht op wanneer er andere planten omheen groeien. Wat betekent minder licht voor de fotosynthese van de witte klaver?"
+        },
+        {
+          "stage": 2,
+          "text": "Minder fotosynthese levert minder organische voedingsstoffen op. De knolletjesbacteriën ontvangen daardoor minder voedingsstoffen van de plant en groeien minder goed."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. Het CV vraagt de indirecte relatie tussen stengellengte, lichtconcurrentie, fotosynthese en de toevoer van organische stoffen aan symbiotische knolletjesbacteriën. Geen directe BiNaS-tabel voor deze contextspecifieke relatie."
+      ]
     }
   }
 }
