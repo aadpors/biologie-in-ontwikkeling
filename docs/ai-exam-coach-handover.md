@@ -1983,3 +1983,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. De MC- en labelvragen zijn daarom conceptueel geformuleerd; exacte optie-/labelkoppeling blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle dertien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 784 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 271 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Geen Q46–48 in deze examengroep. Volgende batch: havo 2024 tijdvak 2 Q01–16.
+
+
+### Batch havo 2024 tijdvak 2 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Onderwerpen: mestkringloop en mestkevers; bodemstructuur en voedingsstoffen; darmvlokken en opname; voedselweb en prooien van egels; onderzoeksopzet met runderen en nematoden; huid/littekenweefsel en pigment; hartminuutvolume; adrenaline; sinusknoop; ecologische effecten en gifstoffen bij gifkikkers; accumulatie; genetische variatie, gifresistentie en natuurlijke selectie.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. De MC-opties en labels zijn waar nodig conceptueel toegelicht; exacte visuele koppeling blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 768 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 287 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2024 tijdvak 2 Q17–32.
