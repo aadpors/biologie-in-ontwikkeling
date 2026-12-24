@@ -2388,3 +2388,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - **Efficiëntere werkwijze:** contextmateriaal per contextgroep één keer beoordelen en delen met alle vragen in die groep; daarna per vraag alleen de vraaguitsnede en het officiële CV controleren. Eén commit per batch voor de centrale rubricering en handover, geen wijzigingen aan de Examenverwerker of leerlingproductie.
 - Volgende batch: vwo 2024 tijdvak 2 Q25–32, dezelfde contextgroep als Q19–24.
 
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch vwo 2024 tijdvak 2 Q25–32 (24 december 2026)
+
+- Acht bestaande koppelingen inhoudelijk opnieuw beoordeeld tegen de vwo-syllabus 2028 versie 2, de vraaguitsneden/contexten en het officiële correctievoorschrift. Specificaties en onderbouwing zijn nu vastgelegd in de centrale JSON.
+- Q25: **O3.1 Afweer, spec. 5 (B7)** — afweerreactie tegen de virale vector remmen.
+- Q26: **M8.4 Genetische variatie, specs. 2 en 3 (B6)** — genetisch gemodificeerde DNA-constructie en herkenning van de techniek; oude M7.1-koppeling vervangen.
+- Q27: **A5 Onderzoeken, spec. 5 (A5)** — gecontroleerd experiment met behandelde en controle groep en passende uitkomstmaat. CV-meetvariabele opgenomen in bewijs, geen extra spec zonder zelfstandige toetsing.
+- Q28: **P4.2 Variatie, spec. 3 (B6)** — Hardy-Weinberg-q² berekening en extrapolatie naar populatie; oude P4.4 soortvorming-koppeling vervangen.
+- Q29: **O2.2 Hormonale regulatie, spec. 3 (B4)** — epifyse, melatonine en lichtremming.
+- Q30: **M4.2 Celcommunicatie, specs. 1, 2 en 4 (B2)** — hormoonsignaal, receptor/second messenger en cytoplasmatische versus genexpressierespons; oude M7.1-koppeling vervangen.
+- Q31: **M2.3 Assimilatie en dissimilatie, spec. 9 (B2)** — zuurstof als eindacceptor bij oxidatieve fosforylering.
+- Q32: **M2.2 Transport, spec. 1 (B2)** — actief ionentransport door Na-K-pomp en ATP-verbruik; neurale context niet apart gekoppeld zonder zelfstandige syllabus-eis.
+- De historische SLO-mapping vanaf 2029 is niet gewijzigd en blijft inactief. Deze batch betreft uitsluitend de huidige CE-syllabus.
+- **Voortgang detailcontrole:** 174 van 1.189 vragen expliciet herbeoordeeld; 1.015 wachten nog. Alle bestaande rubriceringsrecords blijven bestaan; dit is inhoudelijke detailcontrole, geen totaal-aantal ontbrekende records.
+- Batch 2 is opgeslagen op dezelfde werkbranch als batch 1. Volgende batch: vwo 2024 tijdvak 2 Q33–40. Contextgroep “Slaap herstelt DNA” is gedeeld met Q29–32; bij Q33–40 eerst de vraaguitsneden en CV-punten afzonderlijk controleren.
