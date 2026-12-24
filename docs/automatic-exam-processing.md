@@ -28,7 +28,7 @@ De workflow gebruikt GitHub Actions als scheduler en wachtrij. Workers AI wordt 
 - Iedere kandidaat wordt gecontroleerd op sourceFingerprint, volledige SHA-256-bundelhash en overeenkomst tussen manifest en bronbundel.
 - Gedeelde contextgroepen blijven bijeen; er worden maximaal acht vragen per interne run geselecteerd, zonder groepen te splitsen.
 - Tekstuele vragen zonder afbeeldingen mogen gewoon worden beoordeeld. Als een bundel wel afbeeldingen declareert maar die niet veilig bereikbaar zijn vanaf de goedgekeurde GitHub-bron, wordt de vraag control_required; ontbrekend beeldbewijs wordt niet stilzwijgend genegeerd.
-- De primaire modeluitvoer wordt deterministisch gevalideerd tegen de actieve syllabus-taxonomie of BiNaS-tabelindex.
+- De primaire modeluitvoer wordt deterministisch gevalideerd tegen de actieve syllabus-taxonomie of BiNaS-tabelindex. Rationale, bewijs, tabelmotivering en hintstappen moeten aan minimale inhoudelijke lengtes voldoen; ontbrekende Cloudflare usage metadata blokkeert de run.
 - Een tweede model controleert de uitkomst onafhankelijk. Een ontbrekende reviewer-rationale, gemelde onzekerheid, afwijkende vraag-ID/fingerprint of inhoudelijk bezwaar blokkeert automatische verificatie.
 - Alleen machine_verified syllabusresultaten en expliciete machine_verified_no_binas_needed-beslissingen kunnen automatisch worden verwerkt. Nieuwe BiNaS-tabelkeuzes blijven kandidaten totdat de exacte privé-BiNaS-pagina afzonderlijk is gecontroleerd.
 - Uitzonderingen worden als control_required vastgelegd. Een time-out, quota- of API-fout stopt of stelt de run uit; de bron wordt niet als geslaagd gemarkeerd.
