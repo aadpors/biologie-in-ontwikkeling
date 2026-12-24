@@ -2198,35 +2198,36 @@
     "havo-2022-t2-q10": {
       "questionId": "havo-2022-t2-q10",
       "bundleComplete": true,
-      "sourceFingerprint": "9aa0c83180426a26057e43a758b75fd5cd8224ae303e90baea28958397f208b8",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "hints_drafted",
+      "referenceTables": [
+        "81E"
+      ],
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Hints drafted for xylem/phloem identification based on classification and CV metadata. Exact question/context image not visually reviewed; table reference is provisional."
     },
     "havo-2022-t2-q11": {
       "questionId": "havo-2022-t2-q11",
       "bundleComplete": true,
-      "sourceFingerprint": "376ecdc8820cdf4a9ea126a965f968c772ca622dec70c574f76b28d2dfd00e4e",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Hints drafted from CV core about inheritance of resistance via seed/flowering plant parts. No direct BiNaS table assigned; exact question/context image not visually reviewed."
     },
     "havo-2022-t2-q12": {
       "questionId": "havo-2022-t2-q12",
       "bundleComplete": true,
-      "sourceFingerprint": "8d1115a1e2ab25b303bc316da9d6d3da9e11b861d73b3d50c9cdcdb80485dc90",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "hints_drafted",
+      "referenceTables": [
+        "71F"
+      ],
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Hints drafted about differential gene expression and cell differentiation. Table 71F is provisional based on existing index; exact question/context image not visually reviewed."
     },
     "havo-2022-t2-q13": {
       "questionId": "havo-2022-t2-q13",
