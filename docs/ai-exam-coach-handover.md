@@ -1528,3 +1528,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Het officiële antwoordmodel bevat drie wel/niet-posities (`wel, wel, niet`), maximaal 2 punten. De precieze drie beweringen zijn nog niet uit het vraagbeeld uitgelezen; daarom zijn geen hints of BiNaS-tabelnummers toegevoegd.
 - Voorlopig geen directe BiNaS-koppeling bekend. Dit is nog geen inhoudelijk afgeronde beoordeling en geen `no_binas_needed`-status. De vraag blijft `not_started` met expliciete notitie dat eerst de exacte vraagtekst moet worden gecontroleerd.
 - De vraag- en CV-afbeeldingen blijven op hun bestaande repositorylocatie; er is geen BiNaS-materiaal gekopieerd of gepubliceerd.
+
+
+### BiNaS-batch vervolg — havo 2022 tijdvak 2, vragen 8–9 (24 december 2026)
+
+- Q8 (*Avocado*, Phytophthora): de bundel koppelt de vraag aan A16 en het classificeren van Phytophthora als heterotrofe eukaryoot. Het CV bevat drie juist/onjuist-posities (onjuist, onjuist, juist; maximaal 2 punten). De exacte vraag- en contextafbeeldingen zijn niet inhoudelijk gelezen. Er is daarom geen BiNaS-tabel of hint toegevoegd; de vraag blijft `not_started`.
+- Q9 (*Avocado*): de classificatie en CV-samenvatting gaan over zuurstoftekort bij waterverzadiging en verminderde dissimilatie in wortelcellen. Twee conceptuele hints zijn als concept toegevoegd, met een voorlopige verwijzing naar BiNaS 7 tabel 68A (dissimilatie van glucose). De exacte vraag- en contextafbeeldingen zijn nog niet inhoudelijk gelezen; daarom staat de vraag op `hints_drafted` / `drafted_need_review` en is de tabelkoppeling niet gevalideerd.
+- Overrides commit: `e2677571dccaa61bb1ae667a22ef89b04a2149f2`; voortgangscommit: `28a41d0c081573d671c81138f6f493c615204e48`.
+- BiNaS 7-PDF, scans en tabelinhoud zijn niet naar GitHub of Cloudflare gekopieerd. Volgende stap: Q9 pas definitief beoordelen na controle van de originele vraag/context; daarna Q10.
