@@ -346,7 +346,7 @@ grant execute on function bioscope_private.get_practice_set_message_notification
 create or replace function public.get_teacher_practice_set_thread(
  p_practice_set_id uuid,p_question_id text default null,p_conversation_id uuid default null
 )
-returns jsonb language sql stable security invoker set search_path='' as $fn$
+returns jsonb language sql volatile security invoker set search_path='' as $fn$
  select bioscope_private.get_teacher_practice_set_thread($1,$2,$3);
 $fn$;
 revoke all on function public.get_teacher_practice_set_thread(uuid,text,uuid) from public,anon;
