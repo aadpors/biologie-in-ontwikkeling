@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1055,
+    "notStarted": 1047,
     "referenceVerified": 2,
-    "noBinasNeeded": 45,
-    "hintsDrafted": 149,
-    "validated": 32
+    "noBinasNeeded": 49,
+    "hintsDrafted": 157,
+    "validated": 36
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -3335,89 +3335,97 @@
       "questionId": "havo-2023-t1-q17",
       "bundleComplete": true,
       "sourceFingerprint": "9e3ce96df9545c36ae884c7369dee0741191541a112bfaf293eccc3705d379ef",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 6–7 en officieel CV visueel gecontroleerd. CV: 2 weeën per 10 minuten. Geen BiNaS nodig; grafiek aflezen en frequentie bepalen."
     },
     "havo-2023-t1-q18": {
       "questionId": "havo-2023-t1-q18",
       "bundleComplete": true,
       "sourceFingerprint": "3ed1659ba943c148e4130b7c10fa0cb28385af9a0a03393eef3919c120596bff",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "88B"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 6–8 en officieel CV visueel gecontroleerd. CV: 1 Q, 2 R, 3 P. BiNaS 7 tabel 88B (Indeling zenuwstelsel) is eerder visueel gecontroleerd en ondersteunt de autonome indeling, waaronder de parasympathische tak."
     },
     "havo-2023-t1-q19": {
       "questionId": "havo-2023-t1-q19",
       "bundleComplete": true,
       "sourceFingerprint": "59635eaa36c76dfe7e256cd0c6cfdcbcc0ca0d5bffb060991e874b97eceb9651",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 6, 7 en 9 en officieel CV visueel gecontroleerd. CV verlangt verminderde gaswisseling, waardoor zowel hoge CO₂-concentratie als zuurstofgebrek ontstaat. Het CV accepteert ook dat de placenta niet goed werkt of dat navelstrengvaten worden afgekneld; 'door verbranding is alle zuurstof omgezet in CO₂' is expliciet fout. Geen directe BiNaS-koppeling."
     },
     "havo-2023-t1-q20": {
       "questionId": "havo-2023-t1-q20",
       "bundleComplete": true,
       "sourceFingerprint": "ec980964cd07bfed73268bceceacc2e314bd392faa63f58fdead20d9b9fdb4a5",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "88A"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 6–10 en officieel CV visueel gecontroleerd. CV: B, gevoelszenuwcellen. BiNaS 7 tabel 88A (Zenuwcellen) is eerder visueel gecontroleerd; toont sensorische, schakel- en motorische zenuwcellen."
     },
     "havo-2023-t1-q21": {
       "questionId": "havo-2023-t1-q21",
       "bundleComplete": true,
       "sourceFingerprint": "f35b35ced870cbea8bbd4696fa53265cb8a126900e8ba429b730afe8484a6a5e",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 6 en 10 en officieel CV visueel gecontroleerd. CV-volgorde: huid, laag vet- en bindweefsel, buikspierweefsel, blaas. De classificatie heeft geen directe syllabusmatch, en er is geen BiNaS-koppeling nodig."
     },
     "havo-2023-t1-q22": {
       "questionId": "havo-2023-t1-q22",
       "bundleComplete": true,
       "sourceFingerprint": "d61d041d9329eb282c29d6cfbf79e5041c01dfb3db14f0c7d19cb4eea17b3562",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 6 en officieel CV visueel gecontroleerd. CV: oxytocine/ocytocine. Geen specifieke BiNaS-tabel nodig; herkenning van een hormoon en zijn functie."
     },
     "havo-2023-t1-q23": {
       "questionId": "havo-2023-t1-q23",
       "bundleComplete": true,
       "sourceFingerprint": "539ad58172f576ec7dda216ef0826b537343559c93240464d1405ad4a5bf5439",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "87C1"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 6 en officieel CV visueel gecontroleerd. CV: C — licht in het oog schijnen; kringspieren. BiNaS 7 tabel 87C1 (Oog met oogspieren) is eerder visueel gecontroleerd en toont iris, pupil en de betrokken spieren."
     },
     "havo-2023-t1-q24": {
       "questionId": "havo-2023-t1-q24",
       "bundleComplete": true,
       "sourceFingerprint": "be3776ab11aa23a3372db466e9b70d110cfc353c2034fee1c78132fd1f513ac8",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "81E"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 11 en officieel CV visueel gecontroleerd. CV: via bastvaten. BiNaS 7 tabel 81E (Transportweefsel in planten) is eerder visueel gecontroleerd en toont floëem/bastvaten en xyleem/houtvaten."
     },
     "havo-2023-t1-q25": {
       "questionId": "havo-2023-t1-q25",
