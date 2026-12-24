@@ -51,7 +51,7 @@ function fixture() {
         questionNumbers: index < 2 ? [1, 2] : [3],
         fragments: [{ id: "fragment-1", order: 1, pageNumber: 1 }]
       },
-      question: { id, number: index + 1, interactionType: "open" },
+      question: { id, number: index + 1, interactionType: "open", classification: { programmes: { current: { endterm_code: "O1" }, from2029: { endterm_id: "ET25" } } } },
       officialAssessment: { answerText: "CV " + (index + 1), maxPoints: 1 },
       sources: [{ type: "correctievoorschrift", label: "CV", url: "https://example.test/cv.pdf" }],
       images: [
@@ -115,6 +115,7 @@ test("syllabus queue keeps a shared context group together even when that exceed
   assert.equal(result.groups[0].contextImages.length, 1);
   assert.equal(result.groups[0].questions[0].rubric.current.revalidation_status, "pending");
   assert.equal(result.groups[0].questions[0].rubric.from2029, undefined);
+  assert.equal(result.groups[0].questions[0].question.classification.programmes.from2029, undefined);
 });
 
 test("BiNaS queue selects unresolved hint drafts but skips validated and no-BiNaS decisions", () => {
