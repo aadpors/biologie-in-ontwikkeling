@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1117,
+    "notStarted": 1109,
     "referenceVerified": 2,
-    "noBinasNeeded": 7,
-    "hintsDrafted": 87,
-    "validated": 8
+    "noBinasNeeded": 8,
+    "hintsDrafted": 95,
+    "validated": 15
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -2604,89 +2604,104 @@
       "questionId": "havo-2022-t3-q01",
       "bundleComplete": true,
       "sourceFingerprint": "3341ee4027c1051a1ed92f550a3f22874d54c3fa30d0975bed387cfff47b11f5",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "82C"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en CV visueel gecontroleerd. CV: 7–6–3–2–4. BiNaS 7 tabel 82C (Verteringsorganen) visueel gecontroleerd; toont de ligging van slokdarm, maag, dunne darm, dikke darm en endeldarm."
     },
     "havo-2022-t3-q02": {
       "questionId": "havo-2022-t3-q02",
       "bundleComplete": true,
       "sourceFingerprint": "27b12260db19d5941f818a590266175e76ad4d6c91899bb2644a8ce5a9ae58e0",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en CV visueel gecontroleerd. CV kent één punt toe voor de grootheid hartslag(frequentie) en één voor de eenheid (aantal slagen) per minuut/BPM. Bij verwisseling van grootheid en eenheid maximaal één punt; temperatuur en graden Celsius krijgt ook één punt. Geen BiNaS-tabel nodig: dit is het benoemen van een grootheid en eenheid in een grafiek."
     },
     "havo-2022-t3-q03": {
       "questionId": "havo-2022-t3-q03",
       "bundleComplete": true,
       "sourceFingerprint": "f2897d2bd99f3c46713137501a663376084f50008672a55ede10f583021a462d",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "68A"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en CV visueel gecontroleerd. CV: (aerobe) dissimilatie/verbranding; ATP-omzetting bij spiercontractie wordt ook goed gerekend. BiNaS 7 tabel 68A (Overzicht dissimilatie van glucose) visueel gecontroleerd; toont glycolyse, citroenzuurcyclus en oxidatieve fosforylering."
     },
     "havo-2022-t3-q04": {
       "questionId": "havo-2022-t3-q04",
       "bundleComplete": true,
       "sourceFingerprint": "042b89ef552733cd7c1489d2b4cf1bec4752a66effc4f3e324046d566c2e3f0f",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "87B"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en CV visueel gecontroleerd. CV: 1 wordt overschreden, 2 groter, 3 daalt. BiNaS 7 tabel 87B (Warmteregulatie) visueel gecontroleerd; toont de temperatuurregeling en de rol van bloedvaten in de huid."
     },
     "havo-2022-t3-q05": {
       "questionId": "havo-2022-t3-q05",
       "bundleComplete": true,
       "sourceFingerprint": "47572d754db25753e2e03f12f7695b8a173a7444922d39c1363450393e88d1dc",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84D2"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en CV visueel gecontroleerd. CV: sinusknoop/(natuurlijke) pacemaker(cellen); cellen van het autonome zenuwstelsel worden expliciet afgekeurd. BiNaS 7 tabel 84D2 (Prikkelgeleiding van het hart) visueel gecontroleerd; labelt de sinusknoop als pacemaker."
     },
     "havo-2022-t3-q06": {
       "questionId": "havo-2022-t3-q06",
       "bundleComplete": true,
       "sourceFingerprint": "65c5d824dee32eb59083d5104031001747fa8da1a5e5a218c4a849e00c51d5f8",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84D1",
+        "84D3"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en CV visueel gecontroleerd. CV vereist twee schakels: minder effectieve boezemsamentrekking → minder vulling van de kamers; daardoor minder bloed per samentrekking naar de slagaders/aorta en lagere bloeddruk. BiNaS 7 tabellen 84D1 (Hartcyclus) en 84D3 (Relatie bloeddruk, stroomsterkte, ECG en harttonen) visueel gecontroleerd."
     },
     "havo-2022-t3-q07": {
       "questionId": "havo-2022-t3-q07",
       "bundleComplete": true,
       "sourceFingerprint": "e9742c78ba59264a9dc29aa8ad8909f3840882cce4f77c285ae5e5c044bc0fd8",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84D3"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en CV visueel gecontroleerd. CV: B. BiNaS 7 tabel 84D3 visueel gecontroleerd; beschrijft P-top als depolarisatie van de boezemspier en QRS-complex als depolarisatie van de kamerspier. De opgave vraagt om boezemfibrilleren; de herkenning van de chaotische boezemactiviteit is de relevante hint."
     },
     "havo-2022-t3-q08": {
       "questionId": "havo-2022-t3-q08",
       "bundleComplete": true,
       "sourceFingerprint": "54dfbf07ce59251f2b29b3027c281c2c778369bb3dc6e5b4a0bad3400f2d4839",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84D1"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgavebeeld en officiële CV-afbeelding visueel gecontroleerd; de vraag is terecht als zelfstandige vraag zonder context geregistreerd. CV-volgorde: juist, onjuist, juist; score 0/0/1/2 bij respectievelijk 0/1/2/3 correcte uitspraken. BiNaS 7 tabel 84D1 (Hartcyclus) visueel gecontroleerd; toont boezemsystole, kamersystole en boezem-/kamerd diastole."
     },
     "havo-2022-t3-q09": {
       "questionId": "havo-2022-t3-q09",
