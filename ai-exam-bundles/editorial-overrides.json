@@ -3803,6 +3803,126 @@
       "editorialNotes": [
         "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
       ]
+    },
+    "havo-2023-t2-q09": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Antigeen is een herkenbaar molecuul van de ziekteverwekker; antistoffen zijn eiwitten die specifiek binden aan antigenen. Bedenk wat een zwelling bij een afweerreactie kan veroorzaken."
+        },
+        {
+          "stage": 2,
+          "text": "Kies tussen antigeen of antistof op basis van wat het lichaam herkent en tussen zwelling of geen zwelling op basis van lokale ontstekingsreactie. CV A."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q10": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lysosomen bevatten verteringsenzymen en ontstaan door verwerking van blaasjes uit het Golgi-systeem."
+        },
+        {
+          "stage": 2,
+          "text": "Vraag waar de enzymen worden verpakt en waar ze uiteindelijk in een afbraakcompartiment terechtkomen. CV D."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q11": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lysozym is een enzym; enzymactiviteit hangt onder andere af van de zuurgraad van de omgeving."
+        },
+        {
+          "stage": 2,
+          "text": "Leg uit dat een verandering van pH de werking/activiteit van lysozym kan beïnvloeden. Het CV vraagt expliciet om de pH-invloed op enzymwerking."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q12": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij antigeenpresentatie wordt materiaal van een ziekteverwekker verwerkt en een herkenbaar fragment aan het celoppervlak getoond."
+        },
+        {
+          "stage": 2,
+          "text": "Kies welke bewering past bij de beschreven bacterie: lichaamseigen antigenen, afbraak in lysosoom of niet presenteren. CV C: antigenen worden niet gepresenteerd."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q13": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De eerste fysieke en chemische bescherming tegen ingeademde ziekteverwekkers zit in de bovenste luchtwegen."
+        },
+        {
+          "stage": 2,
+          "text": "Noem de structuur die slijm maakt en ziekteverwekkers opvangt en die ze met trilharen richting keel afvoert: neus-slijmvlies/trilhaarepitheel."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q14": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vul eerst de organismen of processen in de juiste posities van het schema in; kijk daarna naar de richting van de veranderingen."
+        },
+        {
+          "stage": 2,
+          "text": "De plusjes geven een toename/positief effect aan. Controleer alle drie de posities en alle drie de tekens afzonderlijk; CV kent één punt voor nummers en één voor plussen."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q15": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een gedifferentieerde spiercel heeft doorgaans hetzelfde DNA/genoom als andere lichaamscellen, maar gebruikt niet alle genen."
+        },
+        {
+          "stage": 2,
+          "text": "Onderscheid genen aanwezig in het DNA van genen die daadwerkelijk tot expressie komen. CV A: elke lichaamscel bevat het complete genoom."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q16": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een organisme waarin een gen uit een andere soort is ingebracht, is genetisch veranderd door gentechniek."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik de biologische term voor een organisme met ingebracht vreemd DNA: transgeen organisme, GGO of GMO."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
+      ]
     }
   }
 }
