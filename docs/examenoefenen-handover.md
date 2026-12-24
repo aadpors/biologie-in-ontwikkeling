@@ -895,3 +895,28 @@ De vier centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang op deze branch:** 115 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.074 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
 **Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 31–34, context “Kwieker ouder door genmutatie”**.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 31–34
+
+De zevende contextgroep, **“Kwieker ouder door genmutatie” (Q31–34)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 31 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+| 32 | M7.1 Erfelijke eigenschap | M7.1 specificatie 1 | verklaren / toelichten |
+| 33 | M3.1 Genexpressie | M3.1 specificatie 1 | benoemen / benoemen |
+| 34 | A5 Onderzoeken | A5.8 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q31:** de eerste Alzheimer-symptomen (geheugenproblemen) worden gekoppeld aan schakelzenuwcellen in de grote hersenen. Dit toetst de bouw en werking van het zenuwstelsel (O2.3.1).
+- **Q32:** alleen homozygoten voor allel 2 vertonen het gunstige effect; het allel werkt dus recessief. Dit toetst de relatie tussen genotype en fenotype (M7.1.1), niet de berekening van kansen uit een kruisingsschema (M7.1.4).
+- **Q33:** de vraag vraagt welke mRNA-nucleotideverandering leidt tot de vervanging van isoleucine door valine. Dit toetst de relatie DNA–RNA–eiwit (M3.1.1); de algemene vermelding van een puntmutatie is niet voldoende reden om een tweede, bredere mutatiekoppeling toe te voegen.
+- **Q34:** de klinische onderzoeksgegevens laten zien dat torcetrapib de bloeddruk ongunstig verhoogt, terwijl de LDL/HDL-verhouding wel gunstiger wordt. Alleen de bijwerking verklaart het stoppen. Dit is een conclusie uit onderzoeksresultaten (A5.8); de vraag vraagt niet om een zelfstandig normatief oordeel.
+
+De vier centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rationale en correctievoorschriftbewijs. Alle vier hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 119 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.070 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 35–36, context “Methaan uit koeienwinden: broeikaseffect of duurzame energie?”**.
