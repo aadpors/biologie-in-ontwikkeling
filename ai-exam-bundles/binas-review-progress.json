@@ -2188,12 +2188,12 @@
       "questionId": "havo-2022-t2-q09",
       "bundleComplete": true,
       "sourceFingerprint": "3074a3c4e69605c2fd1e91c98e6b7f73d448e9ae14f546eb9884ba434cd4d7a2",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Conceptuele hints voorbereid op basis van classificatie M2.3 en CV-samenvatting (zuurstoftekort). Tabel 68A als mogelijke ondersteunende bron opgenomen in editorial override, maar exacte vraag/contextafbeeldingen zijn nog niet inhoudelijk gelezen; tabelkoppeling en hints moeten nog op de volledige vraag worden gecontroleerd. Niet gevalideerd."
     },
     "havo-2022-t2-q10": {
       "questionId": "havo-2022-t2-q10",
