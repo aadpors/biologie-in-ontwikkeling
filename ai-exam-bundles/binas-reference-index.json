@@ -8,8 +8,8 @@
   },
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
-    "uniqueTableReferences": 44,
-    "questionsWithBiNaSReference": 52
+    "uniqueTableReferences": 47,
+    "questionsWithBiNaSReference": 55
   },
   "tables": [
     {
@@ -197,6 +197,19 @@
     },
     {
       "edition": "7e editie",
+      "table": "80A",
+      "questionIds": [
+        "havo-2022-t3-q23"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A (Stamcellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Stamcellen",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
       "table": "81E",
       "questionIds": [
         "havo-2022-t1-q14"
@@ -359,6 +372,19 @@
     },
     {
       "edition": "7e editie",
+      "table": "84I1",
+      "questionIds": [
+        "havo-2022-t3-q22"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I1 (Bloedcellen: ontwikkeling) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Bloedcellen: ontwikkeling",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
       "table": "84J2",
       "questionIds": [
         "havo-2022-t1-q36"
@@ -488,6 +514,19 @@
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B (warmteregulatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Warmteregulatie",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
+      "table": "87C1",
+      "questionIds": [
+        "havo-2022-t3-q19"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87C1 (Oog met oogspieren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Oog met oogspieren",
       "titleStatus": "checked_against_private_binas_7",
       "verificationStatus": "question_and_table_visually_checked"
     },
