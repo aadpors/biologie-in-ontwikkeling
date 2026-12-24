@@ -140,12 +140,28 @@ function renderReport(data){
   const empty=document.createElement("div");empty.className="report-empty";empty.textContent="Er zijn nog geen leerlingen gestart met deze oefenset.";details.append(empty);
  }else{
   for(const participant of participants){
-   const section=document.createElement("details");section.className="report-learner";
+   const section=document.createElement("details");section.className="report-learner";section.id="learner-"+String(participant.learner_code||"").replace(/[^a-zA-Z0-9_-]/g,"");
    const summary=document.createElement("summary");
    const code=document.createElement("span");code.className="report-code";code.textContent=participant.learner_code||"Onbekende code";
    const meta=document.createElement("span");meta.className="report-learner-meta";meta.textContent=Number(participant.scored_count||0)+" eerste pogingen · "+Number(participant.earned_points||0)+" / "+Number(participant.possible_points||0)+" punten totaal · zelfstandig "+Number(participant.independent_earned_points||0)+" / "+Number(participant.independent_possible_points||0);
    summary.append(code,meta);section.append(summary);
    const inner=document.createElement("div");inner.className="report-learner-content";
+   const learnerConversations=conversationsByLearner.get(participant.learner_code||"")||[];
+   if(learnerConversations.length){
+    const chatHeading=document.createElement("h3");chatHeading.className="report-attempt";chatHeading.textContent="Gesprekken over examenvragen";inner.append(chatHeading);
+    for(const conversation of learnerConversations){
+     const card=document.createElement("article");card.className="report-attempt";
+     const row=document.createElement("div");row.className="report-conversation-links";
+     const link=document.createElement("a");link.className="report-conversation-link"+(Number(conversation.unread_for_teacher_count||0)>0?" unread":"");
+     link.href="./oefenset-gesprek.html?conversation="+encodeURIComponent(conversation.conversation_id)+"&set="+encodeURIComponent(set.id);
+     link.textContent="◉ Open gesprek";
+     const title=document.createElement("strong");title.textContent=questionLabel(conversation.question_id);
+     row.append(link,title);card.append(row);
+     const note=document.createElement("p");note.className="report-conversation-note";
+     note.textContent=Number(conversation.message_count||0)+" berichten · "+(Number(conversation.unread_for_teacher_count||0)>0?Number(conversation.unread_for_teacher_count)+" ongelezen bericht(en) van leerling":conversation.last_sender_role==="learner"?"Laatste bericht van leerling":"Laatste bericht van docent")+" · "+time(conversation.last_message_at);
+     card.append(note);inner.append(card);
+    }
+   }
    const attempts=Array.isArray(participant.first_attempts)?participant.first_attempts:[];
    if(!attempts.length){const empty=document.createElement("p");empty.className="report-muted";empty.textContent="Er zijn nog geen eerste beoordeelde pogingen opgeslagen.";inner.append(empty);}
    for(const attempt of attempts){
