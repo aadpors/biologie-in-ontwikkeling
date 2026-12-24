@@ -213,14 +213,24 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
           sourceFingerprint: question.sourceFingerprint,
           current: {
             endterm_code: "exacte code uit validEndterms",
-            endterm_label: "exacte label uit validEndterms",
-            concept_code: "exact deelconcept uit endterms[].concepts",
-            rationale: "korte inhoudelijke onderbouwing",
-            specification_ref: "letterlijke specificatiereferentie uit officiële syllabus",
-            mastery_level: "vaardigheid of exact sleutelwoord uit masteryLevels",
-            mastery_verb: "n.v.t. voor domein A, anders exact werkwoord uit masteryLevels",
-            evidence: "specifiek bewijs uit vraag/context/CV",
-            additional_matches: []
+            endterm_label: "exact label uit validEndterms",
+            concept_code: "exact concept uit deze eindterm",
+            rationale: "minstens 20 tekens; inhoudelijke reden",
+            specification_ref: "domein A: A-code; anders bijvoorbeeld O1.2, specificatie 1",
+            mastery_level: "vaardigheid of exacte sleutel uit masteryLevels",
+            mastery_verb: "n.v.t. voor domein A; anders exact toegestaan werkwoord",
+            evidence: "minstens 3 tekens; concreet bewijs uit vraag/context/CV",
+            additional_matches: [{
+              endterm_code: "optionele tweede rechtstreeks getoetste eindterm",
+              endterm_label: "exact label",
+              concept_code: "exact concept",
+              rationale: "minstens 20 tekens",
+              specification_ref: "exacte specificatie",
+              mastery_level: "exact niveau",
+              mastery_verb: "exact toegestaan werkwoord",
+              evidence: "minstens 3 tekens",
+              role: "waarom dit een zelfstandige tweede match is"
+            }]
           },
           uncertainties: []
         }
