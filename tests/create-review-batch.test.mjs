@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { buildReviewBatch } from "../scripts/create-review-batch.mjs";
 
 const hash = value => String(value).padStart(64, "0").slice(-64);
+const digest = value => createHash("sha256").update(value).digest("hex");
 
 function fixture() {
   const ids = [
@@ -24,7 +26,7 @@ function fixture() {
       reviewStatus: "pending",
       sourceFingerprint: fingerprint,
       bundlePath,
-      bundleSha256: hash("b" + index)
+      bundleSha256: null
     };
     binasQuestions[id] = {
       questionId: id,
@@ -61,6 +63,7 @@ function fixture() {
       preparedHints: index === 0 ? [{ stage: 1, text: "Controleer deze concept-hint." }] : [],
       editorialNotes: []
     };
+    entries[id].bundleSha256 = digest(JSON.stringify(bundles[bundlePath], null, 2) + "\n");
   });
 
   return {
@@ -132,9 +135,17 @@ test("all three registers must match by question ID and source fingerprint befor
   assert.throws(() => build(data, "syllabus"), /verschillende sourceFingerprints/);
 });
 
+test("planner refuses a bundle whose bytes no longer match the manifest SHA-256", () => {
+  const data = fixture();
+  data.bundles["questions/q1.json"].question.number = 99;
+  assert.throws(() => build(data, "binas"), /SHA-256 in het manifest/);
+});
+
 test("planner refuses incomplete bundles and unsupported lanes", () => {
   const data = fixture();
   data.bundles["questions/q1.json"].complete = false;
+  data.manifest.questions["havo-2022-t1-q01"].bundleSha256 =
+    digest(JSON.stringify(data.bundles["questions/q1.json"], null, 2) + "\n");
   assert.throws(() => build(data, "binas"), /komen niet exact overeen/);
   assert.throws(() => build(data, "all"), /Kies precies één lane/);
 });
