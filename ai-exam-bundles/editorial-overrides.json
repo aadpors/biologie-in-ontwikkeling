@@ -2715,6 +2715,126 @@
       "editorialNotes": [
         "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV-volgorde: rillen wel, zweten niet, warm hebben niet. De lichaamstemperatuur van 38 °C ligt onder de verhoogde normwaarde van 40 °C. BiNaS 7 tabel 87B (Warmteregulatie) is visueel gecontroleerd; toont hypothalamische thermoreceptoren en het regelcentrum, maar de koortsgerelateerde verhoging van het normniveau komt uit de examcontext."
       ]
+    },
+    "havo-2022-t3-q41": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De schimmel groeit in het transportweefsel van de es en kan daardoor de aanvoer van water naar bladeren belemmeren."
+        },
+        {
+          "stage": 2,
+          "text": "Als bladcellen minder water opnemen, neemt de druk van de celinhoud tegen de celwand af. De cellen verliezen turgor en worden slap; daardoor verwelken de bladeren. Het juiste antwoord is C."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: C, verlies van turgor. Schimmelgroei in het transportweefsel belemmert de watervoorziening; daardoor verliezen bladcellen turgor. Geen directe BiNaS-koppeling toegevoegd: de tabellen over plantenweefsels tonen weefselbouw, maar niet het gevraagde gevolg van watertekort voor de turgor."
+      ]
+    },
+    "havo-2022-t3-q42": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "81E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 81E in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in de dwarsdoorsnede naar de twee transportweefsels: houtvaten (xyleem) vervoeren water en mineralen; bastvaten (floëem) vervoeren assimilatieproducten."
+        },
+        {
+          "stage": 2,
+          "text": "BiNaS 7, tabel 81E, toont de bouw van houtvaten en bastvaten. In deze afbeelding hoort Q bij het bastweefsel; R en S wijzen naar houtvaten. Als bastvaten en houtvaten zijn verwisseld, kent het CV maximaal 1 punt toe."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: bastvaten alleen Q; houtvaten R en S. Bij verwisseling van de twee weefsels maximaal 1 punt. BiNaS 7 tabel 81E (Transportweefsel) is in het privé-exemplaar visueel gecontroleerd; toont dwars- en lengtedoorsneden van xyleem en floëem."
+      ]
+    },
+    "havo-2022-t3-q43": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "78",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 78 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een celkern wijst op een eukaryote cel. Zowel schimmels als planten hebben een celwand; dieren hebben die niet."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik de tabel met de vier rijken in BiNaS 7, tabel 78: schimmelcellen en plantencellen hebben een celkern en celwand, dierlijke cellen hebben wel een celkern maar geen celwand. De volgorde is: schimmel wel, es wel, bladluis niet."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: schimmel wel, es wel, bladluis niet; 3 juiste antwoorden = 2 punten, 2 = 1 punt. BiNaS 7 tabel 78 (De vier rijken) is in het privé-exemplaar visueel gecontroleerd; de tabel vergelijkt celkern en celwand bij planten, dieren, schimmels en bacteriën."
+      ]
+    },
+    "havo-2022-t3-q44": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een schimmel maakt geen organische stoffen uit CO₂ zoals een autotroof organisme. Hij neemt organische stoffen op uit het beschadigde plantenweefsel en is dus heterotroof."
+        },
+        {
+          "stage": 2,
+          "text": "Die opgenomen organische stoffen kunnen twee functies hebben: afbraak levert energie via dissimilatie; bouwstoffen kunnen worden gebruikt om eigen schimmelstoffen en celmateriaal te maken via voortgezette assimilatie. Het juiste antwoord is F."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: F — heterotroof en organische stoffen voor beide processen. Geen directe BiNaS-koppeling toegevoegd: een tabel over dissimilatie alleen zou de gevraagde combinatie met voortgezette assimilatie en de heterotrofe levenswijze slechts gedeeltelijk onderbouwen."
+      ]
+    },
+    "havo-2022-t3-q45": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De ziekte veroorzaakt sterfte bij essen. Dat verandert de overlevingskansen van bomen met verschillende erfelijke eigenschappen; de ziekte werkt daarmee als selectiefactor."
+        },
+        {
+          "stage": 2,
+          "text": "Bomen die resistent zijn tegen de schimmel hebben een grotere kans te overleven en zich voort te planten. Het gaat om selectiedruk en een populatie die resistent is tegen de ziekte: antwoord D."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: D — selectiedruk; resistent is tegen. Geen specifieke BiNaS-tabel nodig: de vraag toetst natuurlijke selectie door ziekte als selectiefactor."
+      ]
+    },
+    "havo-2022-t3-q46": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "76B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Methode 2 gebruikt zaden van veel verschillende bomen die de infectie hebben overleefd. Bij geslachtelijke voortplanting ontstaan door recombinatie nieuwe combinaties van allelen; dat vergroot de genetische diversiteit."
+        },
+        {
+          "stage": 2,
+          "text": "Een genetisch diverse populatie heeft een grotere kans dat sommige bomen ook bestand zijn tegen een gemuteerde schimmel of veranderde omstandigheden. Het CV vraagt zowel om grotere genetische diversiteit als om een grotere overlevingskans. BiNaS 7, tabel 76B, toont meiose en crossing-over."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: methode 2 leidt door recombinatie tot grotere genetische diversiteit; daardoor heeft de resistente populatie een grotere kans op overleven bij schimmelmutatie of veranderende milieuomstandigheden. BiNaS 7 tabel 76B (Meiose I, met crossing-over) is in het privé-exemplaar visueel gecontroleerd; toont crossing-over tijdens meiose I."
+      ]
     }
   }
 }
