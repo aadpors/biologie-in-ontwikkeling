@@ -160,7 +160,7 @@ export function buildReviewBatch({
     rubricById.set(id, question);
   }
 
-  const sameSet = (left, right) => left.length === right.length &&
+  const sameSet = (left, right) => left.length === right.size &&
     left.every(id => right.has(id));
   const manifestSet = new Set(manifestIds);
   if (!sameSet(manifestIds, new Set(binasIds)) || !sameSet(manifestIds, new Set(rubricById.keys()))) {
