@@ -2295,3 +2295,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; schema-/MC-koppelingen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 252 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 803 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2023 tijdvak 2 Q33–48.
+
+
+### Batch vwo 2023 tijdvak 2 Q33–39 — voorlopige hints (24 december 2026)
+
+- Zeven vragen, 14 hints. Contexten: sikkelcelanemie en doping in rioolwater. Onderwerpen: CRISPR-Cas-knock-out; onderzoeksopzet en controlegroep in rioolwatermetingen; interpretatie van meetgegevens; adrenerge receptoren en DMAA; ontkoppeling van oxidatieve fosforylering door DNP; compensatoire vetverbranding; moleculaire schade door hoge temperatuur.
+- Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden en grafieken niet visueel geïnspecteerd; figuurafhankelijke interpretaties blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zeven voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 245 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 810 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2024 tijdvak 1 Q01–16.
