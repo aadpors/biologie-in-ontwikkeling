@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1077,
+    "notStarted": 1071,
     "referenceVerified": 2,
-    "noBinasNeeded": 30,
-    "hintsDrafted": 127,
-    "validated": 25
+    "noBinasNeeded": 33,
+    "hintsDrafted": 133,
+    "validated": 28
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -3079,67 +3079,73 @@
       "questionId": "havo-2022-t3-q41",
       "bundleComplete": true,
       "sourceFingerprint": "7c194de800dab869c7feb9b3b7b851b3ef147efbbf99d85b96e93bbfd3f58c5c",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: C, verlies van turgor. Schimmelgroei in het transportweefsel belemmert de watervoorziening; daardoor verliezen bladcellen turgor. Geen directe BiNaS-koppeling toegevoegd: de tabellen over plantenweefsels tonen weefselbouw, maar niet het gevraagde gevolg van watertekort voor de turgor."
     },
     "havo-2022-t3-q42": {
       "questionId": "havo-2022-t3-q42",
       "bundleComplete": true,
       "sourceFingerprint": "2b8664d5fd29e7dc624d6fd67358561d1452ad811d3de03e8df1e30e3ea4545d",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "81E"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: bastvaten alleen Q; houtvaten R en S. Bij verwisseling van de twee weefsels maximaal 1 punt. BiNaS 7 tabel 81E (Transportweefsel) is in het privé-exemplaar visueel gecontroleerd; toont dwars- en lengtedoorsneden van xyleem en floëem."
     },
     "havo-2022-t3-q43": {
       "questionId": "havo-2022-t3-q43",
       "bundleComplete": true,
       "sourceFingerprint": "dd0238415a1536a8fc748948d9048af8cbfbca9c5634076e00e0fbcfd3062970",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "78"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: schimmel wel, es wel, bladluis niet; 3 juiste antwoorden = 2 punten, 2 = 1 punt. BiNaS 7 tabel 78 (De vier rijken) is in het privé-exemplaar visueel gecontroleerd; de tabel vergelijkt celkern en celwand bij planten, dieren, schimmels en bacteriën."
     },
     "havo-2022-t3-q44": {
       "questionId": "havo-2022-t3-q44",
       "bundleComplete": true,
       "sourceFingerprint": "49a03363ddec6dfe9552bfd43bbc780581297252883be89d5cb568dd7583bc26",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: F — heterotroof en organische stoffen voor beide processen. Geen directe BiNaS-koppeling toegevoegd: een tabel over dissimilatie alleen zou de gevraagde combinatie met voortgezette assimilatie en de heterotrofe levenswijze slechts gedeeltelijk onderbouwen."
     },
     "havo-2022-t3-q45": {
       "questionId": "havo-2022-t3-q45",
       "bundleComplete": true,
       "sourceFingerprint": "92a16b3c37805840f30e5ab9912eb2c3ce5de3152cf9e6096223e3c942742e24",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: D — selectiedruk; resistent is tegen. Geen specifieke BiNaS-tabel nodig: de vraag toetst natuurlijke selectie door ziekte als selectiefactor."
     },
     "havo-2022-t3-q46": {
       "questionId": "havo-2022-t3-q46",
       "bundleComplete": true,
       "sourceFingerprint": "df7199f2f769a66ccf4b166be987dd454b50cf6bf7d7aa4e67875a47b768d343",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "76B"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: methode 2 leidt door recombinatie tot grotere genetische diversiteit; daardoor heeft de resistente populatie een grotere kans op overleven bij schimmelmutatie of veranderende milieuomstandigheden. BiNaS 7 tabel 76B (Meiose I, met crossing-over) is in het privé-exemplaar visueel gecontroleerd; toont crossing-over tijdens meiose I."
     },
     "havo-2023-t1-q01": {
       "questionId": "havo-2023-t1-q01",
