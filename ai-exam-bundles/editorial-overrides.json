@@ -1103,6 +1103,36 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift kent drie punten toe: (1) twee groepen kledingstukken/lapjes met Corynebacterium; (2) één groep wassen met wasmiddel en één zonder wasmiddel, met overige omstandigheden gelijk; (3) aanwezigheid/activiteit van bacteriën (voor en) na het wassen meten. Alleen beschrijven dat één shirt wordt gewassen is geen vergelijkend experiment."
       ]
+    },
+    "havo-2022-t1-q21": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de veranderingen van oorzaak naar gevolg. Begin bij wat er aan de insulinereceptor verandert; kijk daarna wat cellen met glucose uit het bloed doen. Bedenk vervolgens wat er met de osmotische waarde van het bloed gebeurt en hoe de patiënt daarop reageert."
+        },
+        {
+          "stage": 2,
+          "text": "De causale volgorde is: minder gevoelige insulinereceptoren (4) → cellen nemen minder glucose op uit het bloed (1) → de osmotische waarde van het bloed stijgt (2) → de patiënt gaat meer drinken (3). Koppel daarna elk onderdeel aan zijn organisatieniveau: molecuulniveau, celniveau, orgaanniveau en organismeniveau."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft de volgorde 4–1–2–3. De niveaus zijn respectievelijk: 4 molecuulniveau, 1 celniveau, 2 orgaanniveau, 3 organismeniveau. Er zijn twee scorepunten: één voor de juiste causale volgorde en één voor het juiste organisatieniveau bij elk nummer. De hints mogen deze twee onderdelen niet door elkaar halen."
+      ]
+    },
+    "havo-2022-t1-q26": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de onderzoeksopzet: de vaderratten kregen verschillende diëten, terwijl de vrouwtjes waarmee ze werden gekruist een normaal dieet kregen. De nakomelingen verschillen dus terwijl de moederlijke omstandigheden gelijk zijn. Denk aan een verandering die via de geslachtscel van de vader kan worden doorgegeven."
+        },
+        {
+          "stage": 2,
+          "text": "Maak onderscheid tussen een verandering in de DNA-volgorde en een verandering in de regulatie/activiteit van genen. Bij een epigenetische verandering blijft de DNA-code zelf gelijk, maar kunnen genen meer of minder tot expressie komen. Dat past bij de afwijkende genexpressie in de eilandjes van Langerhans en de veranderde glucoseregulatie bij nakomelingen."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft antwoord B: een epigenetische verandering. De maternale omstandigheden zijn in de opzet gelijk gehouden; er wordt geen DNA-sequentiemutatie aangetoond. De hint moet het onderscheid tussen epigenetische regulatie en een mutatie in het DNA expliciet houden en niet een niet-vermelde specifieke moleculaire markering als feit presenteren."
+      ]
     }
   }
 }
