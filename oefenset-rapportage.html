@@ -108,16 +108,31 @@ function renderReport(data){
  const rows=$("report-participant-rows");rows.replaceChildren();
  for(const participant of participants){
   const tr=document.createElement("tr");
+  const learnerCode=participant.learner_code||"Onbekende code";
+  const learnerConversations=conversationsByLearner.get(learnerCode)||[];
   const values=[
-   participant.learner_code||"Onbekende code",
+   learnerCode,
    Number(participant.answered_count||0)+" / "+Number(set.question_count||0),
    Number(participant.scored_count||0),
    Number(participant.earned_points||0)+" / "+Number(participant.possible_points||0),
    Number(participant.independent_earned_points||0)+" / "+Number(participant.independent_possible_points||0),
-   Number(participant.ai_used_question_count||0)+" vragen · "+Number(participant.ai_response_count||0)+" keer",
-   time(participant.last_active_at)
+   Number(participant.ai_used_question_count||0)+" vragen · "+Number(participant.ai_response_count||0)+" keer"
   ];
-  values.forEach((value,index)=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td);});
+  values.forEach(value=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td);});
+  const conversationCell=document.createElement("td");conversationCell.className="report-conversation-links";
+  if(!learnerConversations.length)conversationCell.textContent="—";
+  for(const conversation of learnerConversations){
+   const link=document.createElement("a");
+   link.className="report-conversation-link"+(Number(conversation.unread_for_teacher_count||0)>0?" unread":"");
+   link.href="./oefenset-gesprek.html?conversation="+encodeURIComponent(conversation.conversation_id)+"&set="+encodeURIComponent(set.id);
+   link.title="Open gesprek over "+questionLabel(conversation.question_id);
+   link.setAttribute("aria-label","Open gesprek over "+questionLabel(conversation.question_id));
+   const match=/q(\\d+)$/i.exec(conversation.question_id||"");
+   link.textContent="◉ "+String(match?.[1]||"?");
+   conversationCell.append(link);
+  }
+  tr.append(conversationCell);
+  const lastActive=document.createElement("td");lastActive.textContent=time(participant.last_active_at);tr.append(lastActive);
   rows.append(tr);
  }
  const details=$("report-learner-details");details.replaceChildren();
