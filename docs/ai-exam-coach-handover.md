@@ -1656,3 +1656,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 16 hints toegevoegd. Vragen 19, 22 en 23 zijn gevalideerd met passende BiNaS-verwijzing; vragen 17, 18, 20, 21 en 24 zijn als `no_binas_needed` vastgelegd. Alle acht hints zijn aan de exacte opgave, context en het CV getoetst.
 - De privé-BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd. Alleen tabelnummers, eigen hints en notities zijn gepubliceerd.
 - Volgende batch: havo 2022 tijdvak 3, vragen 25–32.
+
+
+### Achtste inhoudelijke batch — havo 2022 tijdvak 3, vragen 25–32 (24 december 2026)
+
+- Alle acht opgavenbeelden, de gedeelde contextfragmenten 8–14 en de acht officiële CV-fragmenten zijn visueel gecontroleerd. Vragen 25–28 horen bij 'Stamceldonatie'; vragen 29–32 bij 'Regenwormen voor vogels en planten'.
+- Vraag 25 — HLA-allelen, dominantie en gekoppelde overerving: twee hints. CV: juist, onjuist, juist. Geen specifieke BiNaS-tabel nodig.
+- Vraag 26 — aantal allelen bij een ideale HLA-match: twee hints. CV: C (12 allelen: zes genen × twee allelen). Geen BiNaS nodig.
+- Vraag 27 — causale keten van beenmergfunctie naar duizeligheid over organisatieniveaus: twee hints. CV: 1 Q, 2 P, 3 S, 4 R. Geen directe BiNaS-tabel; systeemdenken en causale redenering.
+- Vraag 28 — G-CSF als signaalstof: twee hints. CV: B (hormonen). Geen specifieke BiNaS-tabel nodig.
+- Vraag 29 — detritivoren in grafiek: twee hints. CV: P, gekoppeld aan meer grof plantaardig materiaal/voedsel in stalmest. Geen BiNaS nodig.
+- Vraag 30 — validiteit en betrouwbaarheid van onderzoeksmethoden: twee hints. CV: C; kar verhoogt validiteit, meerdere stroken verhogen betrouwbaarheid. Geen BiNaS nodig.
+- Vraag 31 — uitspraken toetsen aan aantallen en verhouding zichtbare wormen: twee hints. CV: onjuist, juist, onjuist. Geen BiNaS nodig.
+- Vraag 32 — draagkrachtberekening en verklaring: twee hints. CV: 10.000 × 0,44 = 4.400 wormen; 4.400 / 555 = 7,9 kieviten. Een verklaring als 'kieviten foerageren ook op andere plaatsen' levert expliciet geen scorepunt op. Geen BiNaS nodig.
+- In totaal zijn 16 hints toegevoegd. Alle acht vragen zijn op basis van de opgave, context en officiële CV inhoudelijk gecontroleerd; geen specifieke BiNaS-tabel levert voor deze vragen een noodzakelijke directe ondersteuning op. De acht vragen zijn daarom als `no_binas_needed` geregistreerd.
+- De privé-BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd. Alleen eigen hints en redactionele notities zijn gepubliceerd.
+- Volgende batch: havo 2022 tijdvak 3, vragen 33–40.
