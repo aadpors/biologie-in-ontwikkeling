@@ -88,7 +88,7 @@ export function collectQuestionImages(
   // A text-only exam item is valid input. If the source bundle declares images,
   // however, every declared image must be reachable from the approved repository
   // origin; silently dropping a missing context/question image would corrupt review.
-  if (candidates.length === 0) return { images: [], valid: true, reason: null };
+  if (candidates.length === 0) return { images: [], valid: true, reason: null, declaredImageCount: 0 };
 
   const seen = new Map();
   const images = [];
@@ -96,11 +96,11 @@ export function collectQuestionImages(
     const expectedSha256 = String(item?.sha256 || "").toLowerCase();
     const url = getAllowedImageUrl(item?.url, { sourceCommit, expectedSha256 });
     if (!url || !/^[a-f0-9]{64}$/i.test(expectedSha256)) {
-      return { images: [], valid: false, reason: "inaccessible_or_unfingerprinted_source_image" };
+      return { images: [], valid: false, reason: "inaccessible_or_unfingerprinted_source_image", declaredImageCount: candidates.length };
     }
     if (seen.has(url)) {
       if (seen.get(url) !== expectedSha256) {
-        return { images: [], valid: false, reason: "duplicate_image_sha256_conflict" };
+        return { images: [], valid: false, reason: "duplicate_image_sha256_conflict", declaredImageCount: candidates.length };
       }
       continue;
     }
@@ -110,22 +110,33 @@ export function collectQuestionImages(
       kind: item.kind || "source_image",
       sha256: expectedSha256,
       contentType: item.contentType || null,
-      sizeBytes: Number.isInteger(Number(item.sizeBytes)) ? Number(item.sizeBytes) : null
+      sizeBytes: item.sizeBytes !== null && item.sizeBytes !== undefined && Number.isInteger(Number(item.sizeBytes))
+        ? Number(item.sizeBytes)
+        : null
     });
     if (images.length > maxImages) {
-      return { images: [], valid: false, reason: "too_many_source_images" };
+      return { images: [], valid: false, reason: "too_many_source_images", declaredImageCount: candidates.length };
     }
   }
-  return { images, valid: true, reason: null };
+  return { images, valid: true, reason: null, declaredImageCount: candidates.length };
 }
 
-export async function verifyQuestionImages(images, fetchImpl = globalThis.fetch) {
-  if (!Array.isArray(images) || typeof fetchImpl !== "function") {
+export async function verifyQuestionImages(images, fetchImpl = globalThis.fetch, verifiedCache = new Map()) {
+  if (!Array.isArray(images) || typeof fetchImpl !== "function" || !(verifiedCache instanceof Map)) {
     return { valid: false, retryable: false, reason: "invalid_image_verification_input" };
   }
   for (const image of images) {
     if (!/^[a-f0-9]{64}$/i.test(image?.sha256 || "")) {
       return { valid: false, retryable: false, reason: "source_image_missing_sha256" };
+    }
+    const cached = verifiedCache.get(image.url);
+    if (cached) {
+      if (cached.sha256 !== image.sha256.toLowerCase() ||
+          (image.contentType && cached.contentType !== image.contentType) ||
+          (image.sizeBytes !== null && image.sizeBytes !== cached.sizeBytes)) {
+        return { valid: false, retryable: false, reason: "duplicate_image_metadata_conflict" };
+      }
+      continue;
     }
     let response;
     try {
@@ -172,6 +183,11 @@ export async function verifyQuestionImages(images, fetchImpl = globalThis.fetch)
     if (sha256(bytes) !== image.sha256.toLowerCase()) {
       return { valid: false, retryable: false, reason: "source_image_sha256_mismatch" };
     }
+    verifiedCache.set(image.url, {
+      sha256: image.sha256.toLowerCase(),
+      contentType,
+      sizeBytes: bytes.length
+    });
   }
   return { valid: true, retryable: false, reason: null };
 }
