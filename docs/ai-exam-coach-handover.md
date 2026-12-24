@@ -1672,3 +1672,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 16 hints toegevoegd. Alle acht vragen zijn op basis van de opgave, context en officiële CV inhoudelijk gecontroleerd; geen specifieke BiNaS-tabel levert voor deze vragen een noodzakelijke directe ondersteuning op. De acht vragen zijn daarom als `no_binas_needed` geregistreerd.
 - De privé-BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd. Alleen eigen hints en redactionele notities zijn gepubliceerd.
 - Volgende batch: havo 2022 tijdvak 3, vragen 33–40.
+
+
+### Veertiende inhoudelijke batch — havo 2022 tijdvak 3, vragen 33–40 (24 december 2026)
+
+- Alle acht vraaguitsneden, de gedeelde contextfragmenten 12–13 (vragen 33–34) en 15–17 (vragen 35–40), en de acht officiële CV-fragmenten zijn visueel gecontroleerd. De relevante BiNaS-tabellen zijn waar nodig in het privé-exemplaar gecontroleerd. De volledige BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd.
+- Vraag 33 — fosfor in ATP, DNA, eiwitten en fosfolipiden; CV: wel, wel, geen, wel. Twee hints; geen BiNaS-koppeling toegevoegd omdat geen enkele tabel de vier stofklassen samen voldoende behandelt.
+- Vraag 34 — effect van regenwormen/bodemverbetering op plantengroei en CO₂-vastlegging; CV vraagt toename plantengroei en daardoor meer CO₂-opname/vastlegging. Twee hints; BiNaS 7 tabel 69A (fotosynthese en koolstofassimilatie) ondersteunt de CO₂-assimilatiestap.
+- Vraag 35 — ander orgaan voor afbraak van oude rode bloedcellen; CV accepteert lever of (rood) beenmerg, ook bot/botten. Twee hints; geen directe BiNaS-koppeling. Tabel 84I1 betreft ontwikkeling van bloedcellen, niet de afbraak van oude cellen.
+- Vraag 36 — bloedbestanddeel dat bij verhoogde stollingsneiging na verwijdering van de milt betrokken is; CV: bloedplaatjes. Twee hints; geen directe BiNaS-koppeling toegevoegd.
+- Vraag 37 — oude rode bloedcellen blijven door hun stugheid achter in de rode pulpa en komen niet door de spleetjes in de sinuswand. Twee hints; geen directe BiNaS-tabel voor deze mechanische selectie in de milt.
+- Vraag 38 — zenuwstelsel dat bij inspanning de afgifte van bloed uit de milt regelt; CV: B, orthosympathisch zenuwstelsel. Twee hints; BiNaS 7 tabel 88B (Indeling zenuwstelsel) ondersteunt de functionele indeling.
+- Vraag 39 — vaccinatie, antistoffen en fagocytose; CV: D (antistoffen; bacterie wordt gefagocyteerd). Twee hints; BiNaS 7 tabel 84L2 (Humorale en cellulaire immuniteit) is in het privé-exemplaar visueel gecontroleerd en ondersteunt B-celactivatie, antistofvorming en fagocytose.
+- Vraag 40 — symptomen bij koorts met lichaamstemperatuur 38 °C en verhoogde normwaarde 40 °C; CV: rillen wel, zweten niet, warm hebben niet. Twee hints; BiNaS 7 tabel 87B (Warmteregulatie) ondersteunt hypothalamische temperatuurregeling; de verhoogde normwaarde zelf volgt uit de examcontext.
+- In totaal zijn 16 hints toegevoegd. Vragen 34, 38, 39 en 40 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 33, 35, 36 en 37 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
+- Voortgang na deze batch: 1.077 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 30 vragen zonder BiNaS-koppeling; 127 vragen met hints; 25 vragen gevalideerd.
+- Volgende batch: havo 2022 tijdvak 3, vragen 41–48 (controleer eerst in de manifest of deze bundels bestaan).
