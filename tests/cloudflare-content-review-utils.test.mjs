@@ -81,10 +81,11 @@ test("a declared but inaccessible image blocks review instead of being silently 
 test("image selection fails closed when the group exceeds the image cap", () => {
   const contextImages = Array.from({ length: 8 }, (_, i) => ({
     kind: "context",
-    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/" + i + ".png"
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/" + i + ".png",
+    sha256: String(i).padStart(64, "0")
   }));
   const result = collectQuestionImages({ contextImages }, {
-    questionImages: [{ kind: "question", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/q.png" }]
+    questionImages: [{ kind: "question", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/q.png", sha256: "c".repeat(64) }]
   });
   assert.equal(result.valid, false);
   assert.equal(result.reason, "too_many_source_images");
