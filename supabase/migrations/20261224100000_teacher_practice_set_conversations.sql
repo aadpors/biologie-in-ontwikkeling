@@ -46,7 +46,7 @@ create or replace function bioscope_private.get_teacher_practice_set_thread(
 )
 returns jsonb
 language plpgsql
-stable
+volatile
 security definer
 set search_path=''
 as $fn$
@@ -328,7 +328,7 @@ begin
   'question_id',c.question_id,
   'message_body',m.body,
   'message_created_at',m.created_at,
-  'conversation_id',c.id
+  'conversation_id',c.id,'practice_set_id',c.practice_set_id
  ) into v_result
  from bioscope_private.teacher_practice_set_conversations c
  join bioscope_private.teacher_practice_set_messages m on m.conversation_id=c.id
