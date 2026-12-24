@@ -175,7 +175,15 @@ jobs:
             if printf '%s\n' "$CHANGED_PATHS" | grep -Fxq 'scripts/render-published-cv-snippets.py'; then
               SNIPPETS_CHANGED=true
             fi
-            if printf '%s\n' "$CHANGED_PATHS" | grep -Eq '^(examenoefenen.html|scripts/build-examenoefenen-data.mjs|scripts/exam-context-group-utils.mjs|scripts/exam-context-group-utils.test.mjs|scripts/exam-context-titles.json|scripts/exam-context-group-overrides.json|scripts/exam-source-document-utils.mjs|scripts/exam-source-document-overrides.json|scripts/exam-interaction-type-utils.mjs|scripts/exam-publish-content.mjs|scripts/exam-erratum-utils.mjs|scripts/exam-score-override-utils.mjs|scripts/exam-correct-answer-utils.mjs|scripts/exam-closed-answer-utils.mjs|scripts/legacy-binary-answer-keys.json|scripts/closed-answer-score-overrides.json|tests/examenoefenen-browser-test.cjs)
+            if printf '%s\n' "$CHANGED_PATHS" | grep -Eq "^(examenoefenen.html|scripts/build-examenoefenen-data.mjs|scripts/exam-context-group-utils.mjs|scripts/exam-context-group-utils.test.mjs|scripts/exam-context-titles.json|scripts/exam-context-group-overrides.json|scripts/exam-source-document-utils.mjs|scripts/exam-source-document-overrides.json|scripts/exam-interaction-type-utils.mjs|scripts/exam-publish-content.mjs|scripts/exam-erratum-utils.mjs|scripts/exam-score-override-utils.mjs|scripts/exam-correct-answer-utils.mjs|scripts/exam-closed-answer-utils.mjs|scripts/legacy-binary-answer-keys.json|scripts/closed-answer-score-overrides.json|tests/examenoefenen-browser-test.cjs)$"; then
+              BROWSER_CHANGED=true
+            fi
+          fi
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          echo "dataset_changed=$DATASET_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "snippets_changed=$SNIPPETS_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "browser_changed=$BROWSER_CHANGED" >> "$GITHUB_OUTPUT"
+          if [ "$DATASET_CHANGED" = "true" ] || [ "$CODE_CHANGED" = "true" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "Nieuwe examendata of gewijzigde antwoordmodelweergave gevonden."
           else
