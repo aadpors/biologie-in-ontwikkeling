@@ -2343,13 +2343,13 @@
     "havo-2022-t2-q21": {
       "questionId": "havo-2022-t2-q21",
       "bundleComplete": true,
-      "sourceFingerprint": "131293d84b9e58ef696d05fd163516a7e3d1608af5eb46665f0d252686e713f2",
+      "sourceFingerprint": "c7c477f0d077c2502b3b22fb73768ccad192fc4087b2b6534e3944203e0e3146",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted_need_review",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Inhoudelijke beeldcontrole blijft vereist."
+      "notes": "Bestaande twee hints sluiten aan op de CV-beoordelingsaspecten: beperkte genetische variatie vermindert aanpassingsmogelijkheden bij veranderende omstandigheden; inteelt vergroot de kans op homozygote schadelijke recessieve allelen. Geen BiNaS-koppeling onderbouwd. Exacte vraag/contextbeelden niet visueel gecontroleerd; definitieve controle blijft nodig."
     },
     "havo-2022-t2-q22": {
       "questionId": "havo-2022-t2-q22",
