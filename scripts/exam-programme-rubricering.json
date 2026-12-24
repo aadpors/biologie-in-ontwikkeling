@@ -6671,12 +6671,18 @@
       "question_number": 35,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.4 Vertering",
-        "rationale": "De leerling herkent cellulase als enzym dat cellulose afbreekt tijdens de vertering. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De vraag toetst dat cellulase een eiwit is dat als enzym cellulose afbreekt. Dit valt binnen de enzymfunctie en enzymatische katalyse bij de stofwisseling van cellen; de vraag vraagt specifiek naar de chemische groep van een enzym.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 8",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 35 vermeldt dat cellulase cellulose uit grascelwanden afbreekt in de pens van een koe en vraagt tot welke scheikundige groep cellulase behoort. Het correctievoorschrift geeft B: eiwitten.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6717,12 +6723,18 @@
       "question_number": 36,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "M3",
-        "endterm_label": "M3 · Zelforganisatie van cellen",
-        "concept_code": "M3.2 Celdifferentiatie",
-        "rationale": "De leerling gebruikt celkenmerken om bacteriën te onderscheiden van dierlijke en plantaardige cellen. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.2 Celdifferentiatie.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.1 Homeostase",
+        "rationale": "De vraag toetst een onderscheidend kenmerk van bacteriën als prokaryote organismen: zij hebben geen kernmembraan. De aanwezigheid van een celmembraan of celwand is niet onderscheidend en ook het ontbreken van plastiden is niet het kenmerk dat hier bacteriën identificeert.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Vraag 36 vraagt welk kenmerk met zekerheid vaststelt dat een waargenomen cel een bacterie is. Het correctievoorschrift geeft C: de afwezigheid van een kernmembraan.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6766,9 +6778,15 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.2 Kringloop",
-        "rationale": "De vraag verbindt methaanverbranding aan de koolstofkringloop en het broeikaseffect. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop.",
+        "rationale": "De vraag toetst hoe een menselijke maatregel (methaan uit koeienmagen opvangen en verbranden in plaats van fossiel aardgas te gebruiken) de koolstofkringloop en het versterkte broeikaseffect beïnvloedt. Bij koeienmethaan komt bij verbranding CO2 vrij die kort tevoren uit de atmosfeer is vastgelegd; fossiel gas brengt koolstof terug die miljoenen jaren buiten de atmosfeer was opgeslagen. Ook is methaan een sterker broeikasgas dan CO2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.2, specificatie 3",
+        "mastery_level": "beargumenteren",
+        "mastery_verb": "(Be)argumenteren",
+        "evidence": "Vraag 37 vraagt te beredeneren waarom verbranden van methaan uit koeienmagen in plaats van aardgas het versterkte broeikaseffect afremt. Het correctievoorschrift vereist het verschil tussen recent uit de atmosfeer opgenomen koolstof en fossiele koolstof die miljoenen jaren geleden is vastgelegd, of het voorkomen van methaanuitstoot en het grotere broeikaseffect van methaan ten opzichte van CO2.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6812,9 +6830,15 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.2 Duurzame ontwikkeling",
-        "rationale": "De leerling koppelt een hogere voerefficiëntie aan minder landgebruik en een lagere milieubelasting. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.2 Duurzame ontwikkeling.",
+        "rationale": "De vraag toetst een milieuwinst van efficiëntere voedselproductie: bij meer melk per kilogram voer is minder veevoer nodig per hoeveelheid melk, waardoor bijvoorbeeld minder landbouwgrond, bestrijdingsmiddelen, transport of mestproductie nodig is. Dit is duurzame ontwikkeling bij voedselproductie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P3.2, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 38 vraagt een ander milieuvoordeel van een hoge voerefficiëntie naast minder methaanuitstoot. Het correctievoorschrift accepteert onder meer minder landgebruik voor veevoer, minder bestrijdingsmiddelen, minder transportuitstoot of minder mestproductie, gekoppeld aan een hoge voerefficiëntie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
