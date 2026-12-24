@@ -2151,3 +2151,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zes voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 481 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 574 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: volgende onbewerkte vwo-vragen in manifestvolgorde.
+
+
+### Batch vwo 2021 tijdvak 3 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Koraalverbleking en Antivrieseiwitten. Onderwerpen: symbiose tussen koralen en algen; lichtafhankelijkheid en fotosynthese; isotopenlabel 13C en voedselroutes via detritus; kringlopen; lichtreactie/donkerreactie; endocytose/exocytose van symbionten; selectie en evolutie bij koralen; homeostase; transport en membraanprocessen; hydrofiele/hydrofobe zijden van antivrieseiwitten; leesraamverschuiving en codons; eiwitsynthese; trypsine versus AFGP; homologie en soortvorming.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 465 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 590 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2021 tijdvak 3 Q17–32.
