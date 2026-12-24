@@ -98,7 +98,7 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
   assert.ok(activeImmunization.editorialNotes?.some(note => note.includes("verzin daarom geen tabelnummer")));
   assert.ok(!active.questions["havo-2022-t1-q33"],
     "Vraag 33 blijft ongemapt omdat de normale respiratiegrafiek de niesreflex/buikspieren niet rechtstreeks onderbouwt.");
-  for (const id of ["havo-2022-t1-q40", "havo-2022-t1-q43", "havo-2022-t1-q44", "havo-2022-t1-q27", "havo-2022-t1-q30", "havo-2022-t1-q01", "havo-2022-t1-q06", "havo-2022-t1-q11", "havo-2022-t1-q15", "havo-2022-t1-q16", "havo-2022-t1-q17", "havo-2022-t1-q18", "havo-2022-t1-q19", "havo-2022-t1-q20"]) {
+  for (const id of ["havo-2022-t1-q40", "havo-2022-t1-q43", "havo-2022-t1-q44", "havo-2022-t1-q27", "havo-2022-t1-q30", "havo-2022-t1-q01", "havo-2022-t1-q06", "havo-2022-t1-q11", "havo-2022-t1-q15", "havo-2022-t1-q16", "havo-2022-t1-q17", "havo-2022-t1-q18", "havo-2022-t1-q19", "havo-2022-t1-q20", "havo-2022-t1-q21", "havo-2022-t1-q26"]) {
     assert.equal(active.questions[id]?.referenceResources, undefined,
       id + ": er mag geen niet-onderbouwde BiNaS-verwijzing worden toegevoegd.");
     assert.deepEqual(active.questions[id]?.preparedHints?.map(hint => hint.stage), [1, 2]);
@@ -127,6 +127,8 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
   assert.ok(active.questions["havo-2022-t1-q18"].editorialNotes.some(note => note.includes("andere variabelen")));
   assert.ok(active.questions["havo-2022-t1-q19"].editorialNotes.some(note => note.includes("minder concurrentie")));
   assert.ok(active.questions["havo-2022-t1-q20"].editorialNotes.some(note => note.includes("overige omstandigheden gelijk")));
+  assert.ok(active.questions["havo-2022-t1-q21"].editorialNotes.some(note => note.includes("4–1–2–3")));
+  assert.ok(active.questions["havo-2022-t1-q26"].editorialNotes.some(note => note.includes("epigenetische verandering")));
   assert.ok(active.questions["havo-2022-t1-q43"].editorialNotes.some(note => note.includes("1 wel, 2 niet, 3 niet, 4 wel")));
 });
 
