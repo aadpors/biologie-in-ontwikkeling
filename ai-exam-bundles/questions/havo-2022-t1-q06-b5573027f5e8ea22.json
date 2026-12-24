@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2022-t1-q06",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "820103a4920e4c44b9362038c652b82030b6bb055052bfa1c571ab3c1de2a389",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-01",
+    "title": "Alg doet oliepalm na",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Alg doet oliepalm na",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-between-p3-3-4",
+        "title": "Alg doet oliepalm na",
+        "order": 3,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q06",
+    "number": 6,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "specification_ref": "P1.3, specificatie 2",
+          "mastery_level": "verklaren",
+          "mastery_verb": "uitleggen",
+          "rationale": "De vraag toetst de rol van een abiotische factor (beschikbaar nitraat) bij de dynamiek van een populatie in een kweekomgeving. De algpopulatie stabiliseert wanneer nitraat uit de kweekvloeistof is verdwenen, terwijl glucose nog aanwezig is. Nitraat is daarom de beperkende factor voor verdere toename van de populatie.",
+          "evidence": "Vraag 6 vraagt welke stof de toename van de algpopulatie in de bioreactor beperkt en uit welk grafiekgegeven dit blijkt. Het correctievoorschrift geeft D: nitraat en het stabiliseren van de populatiedichtheid. In de grafiek daalt de nitraatconcentratie tot nul rond dag 4, terwijl de populatiedichtheid vanaf dat moment stabiliseert en glucose nog aanwezig blijft.",
+          "additional_matches": [
+            {
+              "status": "mapped",
+              "framework_id": "havo-current-ce-2028",
+              "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+              "endterm_code": "A5",
+              "official_codes": [
+                "A5"
+              ],
+              "endterm": "A5 · Onderzoeken",
+              "concept_code": "Onderzoeken",
+              "specification_ref": "A5",
+              "mastery_level": "vaardigheid",
+              "mastery_verb": "n.v.t.",
+              "role": "afzonderlijk toetsonderdeel: uit de meetgegevens in de grafiek de conclusie over de beperkende factor trekken",
+              "rationale": "De leerling moet niet alleen de biologische beperkende factor benoemen, maar ook expliciet aangeven welk onderzoeksgegeven die conclusie ondersteunt. Dat is het trekken van een conclusie uit gegevens van een uitgevoerd onderzoek.",
+              "evidence": "Het tweede deel van vraag 6 vraagt uit welk gegeven in de grafiek de beperkende factor is af te leiden. De populatiedichtheid stabiliseert wanneer de nitraatconcentratie nul bereikt, terwijl glucose in de kweekvloeistof aanwezig blijft. Dit is een conclusie op grond van onderzoeksgegevens (A5.8).",
+              "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+              "reviewed": true
+            }
+          ],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij een onderzoeksopzet moet je controleren of de meting de onderzoeksvraag daadwerkelijk beantwoordt en of er een goede vergelijking is."
+    },
+    {
+      "stage": 2,
+      "text": "Controleer welke variabele wordt veranderd, wat gemeten wordt en of overige omstandigheden gelijk blijven. Het officiële antwoord is D; toets de specifieke keuze nog aan de oorspronkelijke vraag."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+    "Bij de interpretatie van de onderzoeksgegevens is nitraat de beperkende voedingsstof; de antwoordkeuze volgt uit vergelijking van populatiedichtheid, biomassa en nutriëntenconcentraties."
+  ],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-01.png",
+      "sha256": "15d95365644f254f4d4cdc40ecd7a56859f732951113839dd7aa1cbb2611bfae",
+      "contentType": "image/png",
+      "sizeBytes": 86359,
+      "alt": "Contextfragment 1 bij Alg doet oliepalm na"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-03.png",
+      "sha256": "3126106f6246aa8bd3d7e4c52df151caf2e1a90df900bfd7d7d60cdf98ac1149",
+      "contentType": "image/png",
+      "sizeBytes": 44751,
+      "alt": "Contextfragment 3 bij Alg doet oliepalm na"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-06-2969660d8839.png",
+      "sha256": "d4d1f71c8b141cb2205abaa5da149e7ed11fabce31cc1fd4a7eb198bfb100c2e",
+      "contentType": "image/png",
+      "sizeBytes": 32550,
+      "alt": "Examenopgave 6"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-mcq-6.jpg?v=fcff60fe0b20368374ef1a28dd25304cdba01c459bf73f1be0f97d15b2acdc07",
+      "sha256": "fcff60fe0b20368374ef1a28dd25304cdba01c459bf73f1be0f97d15b2acdc07",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2439,
+      "alt": "Officieel correctievoorschrift bij vraag 6"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q06",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-01"
+  }
+}

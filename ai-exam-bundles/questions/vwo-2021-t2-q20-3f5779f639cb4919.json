@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2021-t2-q20",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0f370e727750943b7e944f5374c393e05a17108a833bf6207a71c580bbc65859",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "d1d5775d212505481244-context-04",
+    "title": "Huidmondjes in de middeleeuwen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p12-q20",
+        "title": "Huidmondjes in de middeleeuwen",
+        "order": 14,
+        "pageNumber": 12
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t2-q20",
+    "number": 20,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.2 Kringloop",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.2 Kringloop",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart waarom plantenresten in de bodem bewaard blijven wanneer afbraak en omzetting van organisch materiaal worden geremd.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Plantenresten kunnen langdurig bewaard blijven als de omstandigheden afbraak door reducenten beperken."
+    },
+    {
+      "stage": 2,
+      "text": "De resten werden afgesloten van zuurstof, waardoor aerobe reducenten ze niet of nauwelijks konden afbreken."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   de plantenresten werden afgesloten van zuurstof                      1\n•   (waardoor) reducenten ze niet of nauwelijks konden afbreken / er geen\naerobe dissimilatie kon optreden                                    1\nOpmerkingen\n   Als de kandidaat alleen aangeeft dat plantenresten niet afgebroken\nwerden, het tweede scorepunt niet toekennen.\n   Als de kandidaat aangeeft dat er geen of minder rotting kon optreden,\nhet tweede scorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-14.png",
+      "sha256": "41c035be6cc41cea4d3bb99452bd455c7a6b12410833a627041b8272491f496f",
+      "contentType": "image/png",
+      "sizeBytes": 141287,
+      "alt": "Contextfragment 14 bij Huidmondjes in de middeleeuwen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-20-1757de4e3cba.png",
+      "sha256": "98febeea74f5df51cf4447347e3d93d1ea3642ecb6b221177092c19812e1d81c",
+      "contentType": "image/png",
+      "sizeBytes": 18611,
+      "alt": "Examenopgave 20"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-open-20.jpg?v=6961a68d41b25a1f7d1c1baf6a247404ba6e5ce110605160aa51468dd40821ce",
+      "sha256": "6961a68d41b25a1f7d1c1baf6a247404ba6e5ce110605160aa51468dd40821ce",
+      "contentType": "image/jpeg",
+      "sizeBytes": 74383,
+      "alt": "Officieel correctievoorschrift bij vraag 20"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t2-q20",
+    "contextGroupId": "d1d5775d212505481244-context-04"
+  }
+}

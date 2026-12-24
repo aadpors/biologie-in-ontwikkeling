@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2021-t1-q24",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b88082deaf7895c29f25fb563ca5e3f0a8b58b9beab8c46638907fedcb60eb6d",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "f0a2f11e42b6c02f96bc-context-04",
+    "title": "Aardappels veredelen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797535525981-56",
+        "title": "Aardappels veredelen",
+        "order": 16,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t1-q24",
+    "number": 24,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E3.2"
+          ],
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart de genetische gelijkheid van aardappelen uit pootaardappels en benoemt milieu-invloeden of mutaties als oorzaak van verschillen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Pootaardappels ontstaan door ongeslachtelijke voortplanting en zijn in principe klonen."
+    },
+    {
+      "stage": 2,
+      "text": "Ze hebben hetzelfde genotype, maar kunnen toch verschillen door lokale milieuomstandigheden of door mutaties."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   pootaardappels door ongeslachtelijke voortplanting ontstaan / klonen\nzijn / genotypisch gelijk zijn / dezelfde erfelijke eigenschappen hebben    1\n•   (de aardappels toch kunnen verschillen door) lokale milieufactoren (of\neen voorbeeld daarvan) / mutaties                                   1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png",
+      "sha256": "7e26bb9316e7639855349720c065070bbf844d7f80294aa32cfd3e37d3d63831",
+      "contentType": "image/png",
+      "sizeBytes": 133079,
+      "alt": "Contextfragment 16 bij Aardappels veredelen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-24-bfbdeb45dc9a.png",
+      "sha256": "e38644407aef0fbf0a95da47139d110a0271c31ab8fc39fc4f65d62ddf1e2e70",
+      "contentType": "image/png",
+      "sizeBytes": 26608,
+      "alt": "Examenopgave 24"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t1-open-24.jpg?v=a2586ab1282f00d40294843fa3d3087543a7b53ddd4ad99193fffb54ad6a4b91",
+      "sha256": "a2586ab1282f00d40294843fa3d3087543a7b53ddd4ad99193fffb54ad6a4b91",
+      "contentType": "image/jpeg",
+      "sizeBytes": 49041,
+      "alt": "Officieel correctievoorschrift bij vraag 24"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t1-q24",
+    "contextGroupId": "f0a2f11e42b6c02f96bc-context-04"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2024-t1-q18",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "da84a22ca7301bf4b54b3af25495e4e7f3c22aa860d7b665d95fd2019c4cae45",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "0f7289667395649db252-context-03",
+    "title": "Last van de eikenprocessierups",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p9-q14",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 8,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t1-q18",
+    "number": 18,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst P1.3 Dynamiek en evenwicht binnen het thema ecologie en ecosystemen. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat (door afname van de biodiversiteit) er minder (natuurlijke) vijanden/concurrenten van de eikenprocessierupsen zijn (waardoor het aantal .",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "93E1",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93E1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Biodiversiteit omvat ook soorten die eikenprocessierupsen eten of ermee concurreren. Wat gebeurt er als die soorten verdwijnen?"
+    },
+    {
+      "stage": 2,
+      "text": "Minder natuurlijke vijanden/concurrenten kunnen leiden tot meer rupsen. 93E1 toont voedselrelaties in een voedselweb."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+    "Vraag en CV gecontroleerd; 93E1 toont voedselweb en voedselrelaties."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat (door afname van de biodiversiteit) er\nminder (natuurlijke) vijanden/concurrenten van de eikenprocessierupsen\nzijn (waardoor het aantal rupsen kan toenemen).\nOpmerking\nAls de kandidaat antwoordt dat als er minder diversiteit is in bossen, er\nmeer eiken zijn, waardoor er meer voedsel is voor de rupsen, het\nscorepunt toekennen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-08.png",
+      "sha256": "8ee69417a1e509ab7287b15ad49917faa7438a3043231c8936cb42c46a2dc0d7",
+      "contentType": "image/png",
+      "sizeBytes": 193299,
+      "alt": "Contextfragment 8 bij Last van de eikenprocessierups"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/opgaven_fragments/selected-question-18-ade3195e599c.png",
+      "sha256": "89dbf1f2e788391b36967e55fcb83d2d1003603b5e1c4c88fd8eba23b9f17cc8",
+      "contentType": "image/png",
+      "sizeBytes": 18633,
+      "alt": "Examenopgave 18"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t1-open-18.jpg?v=b4413a0410a519abdecec0cc08fdcb3a3d49310dc22dfce560b4173d66d03b32",
+      "sha256": "b4413a0410a519abdecec0cc08fdcb3a3d49310dc22dfce560b4173d66d03b32",
+      "contentType": "image/jpeg",
+      "sizeBytes": 63933,
+      "alt": "Officieel correctievoorschrift bij vraag 18"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t1-q18",
+    "contextGroupId": "0f7289667395649db252-context-03"
+  }
+}

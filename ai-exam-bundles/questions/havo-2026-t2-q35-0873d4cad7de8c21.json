@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2026-t2-q35",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d476df0dfb224ac7d736e6f264aee0780653475c63e6ae22273c949529232c49",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "6ff10e6da5b33b42cac2-context-06",
+    "title": "Katten bekennen kleur",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q33",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 12,
+        "pageNumber": 16
+      },
+      {
+        "id": "fragment-1796071033794-65",
+        "title": "Handmatig geselecteerde context",
+        "order": 13,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t2-q35",
+    "number": 35,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.2 Mutatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.2 Mutatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart dat een mutatie een stopcodon veroorzaakt en daardoor een korter tyrosinase-eiwit ontstaat.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een puntmutatie kan een codon veranderen in een codon dat geen aminozuur codeert maar de translatie beëindigt."
+    },
+    {
+      "stage": 2,
+      "text": "Door de mutatie in de laatste base van codon 3 ontstaat een stopcodon (codon 12), waardoor de eiwitketen voortijdig stopt."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat door de mutatie (van de laatste base van\ncodon 3) er een stopcodon ontstaat (codon 12).",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-12.png",
+      "sha256": "92e835b7340855e7fdfefce595e8737c2168662c79cb9957c1969e85ebe3c06b",
+      "contentType": "image/png",
+      "sizeBytes": 108807,
+      "alt": "Contextfragment 12 bij Katten bekennen kleur"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-13.png",
+      "sha256": "565c3b5e12074822bfb236a0f774e5d10b4630437687afed2032715dc90c6b12",
+      "contentType": "image/png",
+      "sizeBytes": 46166,
+      "alt": "Contextfragment 13 bij Katten bekennen kleur"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-35-b053fe5720fc.png",
+      "sha256": "636d6c72e1a84e16b6a281530123a7398b77505c7e61ce01b1c20d2ec3eeb707",
+      "contentType": "image/png",
+      "sizeBytes": 13158,
+      "alt": "Examenopgave 35"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t2-open-35.jpg?v=ce7171ff7b865dbcf1b116849afef1e6a1948c980a6b9e7e2d78e7f1b1d009cb",
+      "sha256": "ce7171ff7b865dbcf1b116849afef1e6a1948c980a6b9e7e2d78e7f1b1d009cb",
+      "contentType": "image/jpeg",
+      "sizeBytes": 24758,
+      "alt": "Officieel correctievoorschrift bij vraag 35"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "effedf44e2681a919d2f5fef703a7c20148075de9bb0c014d60881a5aa0388e9",
+      "sizeBytes": 6818994,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0001",
+          "sha256": "431b50a97dd50656451867532df9e36b6e82c6f95a2e2001cd0fde2daf3e665f",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0002",
+          "sha256": "c7bd536d79da272b178586740a46ab3ae27a5da23538684a74ff8fd8036c6e47",
+          "sizeBytes": 527538
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t2-q35",
+    "contextGroupId": "6ff10e6da5b33b42cac2-context-06"
+  }
+}

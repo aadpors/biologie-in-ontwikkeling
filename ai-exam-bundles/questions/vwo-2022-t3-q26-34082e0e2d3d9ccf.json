@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2022-t3-q26",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "c858e7c3099e8385aefe733644bb5a8eadf0030d2d6a516ef57fbaf9d5e57d91",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "4c161da4556ff0632f6d-context-04",
+    "title": "Domesticatiesyndroom",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p15-q24",
+        "title": "Domesticatiesyndroom",
+        "order": 15,
+        "pageNumber": 14
+      },
+      {
+        "id": "auto-context-between-p15-24-25",
+        "title": "Domesticatiesyndroom",
+        "order": 16,
+        "pageNumber": 15
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t3-q26",
+    "number": 26,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E3.2"
+          ],
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling gebruikt dominant/recessief gedrag van allelen om een genetische verklaring voor het domesticatiesyndroom te beoordelen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij een kruising moet je nagaan welke genotypen bij de nakomelingen kunnen ontstaan en welk fenotype daarbij zichtbaar wordt."
+    },
+    {
+      "stage": 2,
+      "text": "Verklaring 2 is het meest aannemelijk: de kruising levert heterozygote nakomelingen op waarbij het domesticatiesyndroom tot uiting komt."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat verklaring 2 het meest aannemelijk is,\nomdat deze kruising (heterozygote) nakomelingen oplevert waarbij het\ndomesticatiesyndroom tot uiting komt / omdat in de heterozygote\nnakomelingen (met het domesticatiesyndroom) recessieve allelen niet tot\nuiting komen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-15.png",
+      "sha256": "b9212b6949a4142e0f878449e96a900c5dcf06ab221cacc58cf6a2eb4ef90980",
+      "contentType": "image/png",
+      "sizeBytes": 135790,
+      "alt": "Contextfragment 15 bij Domesticatiesyndroom"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-16.png",
+      "sha256": "eea045abc8b3644f7c3a6a45b948c2606dba48a09edeb8b12828d74287589e85",
+      "contentType": "image/png",
+      "sizeBytes": 64245,
+      "alt": "Contextfragment 16 bij Domesticatiesyndroom"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/opgaven_fragments/selected-question-26-10859a28a578.png",
+      "sha256": "1139bcdcafd02759f7393988953735c73dc516b2cefab257f53b68b9e7354587",
+      "contentType": "image/png",
+      "sizeBytes": 25952,
+      "alt": "Examenopgave 26"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t3-open-26.jpg?v=5131be2f5c77ffe44836cae4ae602d66505a7c9b56f90ccc9c3ea8266c943ffc",
+      "sha256": "5131be2f5c77ffe44836cae4ae602d66505a7c9b56f90ccc9c3ea8266c943ffc",
+      "contentType": "image/jpeg",
+      "sizeBytes": 51803,
+      "alt": "Officieel correctievoorschrift bij vraag 26"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t3-q26",
+    "contextGroupId": "4c161da4556ff0632f6d-context-04"
+  }
+}

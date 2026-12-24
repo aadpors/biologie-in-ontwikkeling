@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2025-t2-q03",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "51648a9c5d37ea3d414f42d83dfa6e88a13aff5fb8025bd4c683fa68f19d8378",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "6c725b2b6305bb4deb8d-context-01",
+    "title": "De tetralogie van Fallot",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-vraag-2-2",
+        "title": "Automatisch voorstel — begrensd door witregel/kader",
+        "order": 2,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t2-q03",
+    "number": 3,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst O1.6 Transport binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • (door menging van zuurstofrijk en zuurstofarm bloed) het bloed minder zuurstof bevat 1 • (waardoor) er minder (aerobe) dissimilatie ka.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Als zuurstofrijk en zuurstofarm bloed mengen, daalt het zuurstofgehalte van het bloed dat naar de weefsels gaat."
+    },
+    {
+      "stage": 2,
+      "text": "Daardoor kan minder aerobe dissimilatie plaatsvinden en wordt minder ATP gevormd."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (door menging van zuurstofrijk en zuurstofarm bloed) het bloed minder\nzuurstof bevat                                                    1\n•   (waardoor) er minder (aerobe) dissimilatie kan plaatsvinden. / er\nminder verbranding kan plaatsvinden. / er minder ATP gevormd kan\nworden.                                                         1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-01.png",
+      "sha256": "9ef44a17b1744372da77f04d3574a8741bcfcaae64e03c714464734e6ce0bbfa",
+      "contentType": "image/png",
+      "sizeBytes": 68263,
+      "alt": "Contextfragment 1 bij De tetralogie van Fallot"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-02.png",
+      "sha256": "357590b5f61dbe3fb19f207abbd1613e756bff7cbdd1b1576a4d58dbba4c20cc",
+      "contentType": "image/png",
+      "sizeBytes": 89133,
+      "alt": "Contextfragment 2 bij De tetralogie van Fallot"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-03-5d374fc1a54a.png",
+      "sha256": "25a6c1d5634f8415f5ed2c799ba7311460e12a4d1479d273fc160b1ce7441abb",
+      "contentType": "image/png",
+      "sizeBytes": 34864,
+      "alt": "Examenopgave 3"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t2-open-3.jpg?v=4c5ac8f284489c46123a5804bc278cfb736866e77b0035dc20d3962b5a8d18cf",
+      "sha256": "4c5ac8f284489c46123a5804bc278cfb736866e77b0035dc20d3962b5a8d18cf",
+      "contentType": "image/jpeg",
+      "sizeBytes": 45454,
+      "alt": "Officieel correctievoorschrift bij vraag 3"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t2-q03",
+    "contextGroupId": "6c725b2b6305bb4deb8d-context-01"
+  }
+}

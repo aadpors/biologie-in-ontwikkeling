@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2022-t2-q07",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "84fb8c029197a4aee5b30232c47e46763d7cf3022cb2b15cf0c85e8e24e221a0",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-02",
+    "title": "Avocado",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p4-q4",
+        "title": "Avocado",
+        "order": 4,
+        "pageNumber": 4
+      },
+      {
+        "id": "auto-context-before-p5-q7",
+        "title": "Avocado",
+        "order": 5,
+        "pageNumber": 5
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q07",
+    "number": 7,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M2",
+          "official_codes": [
+            "B2"
+          ],
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling beoordeelt welke omgevingsfactoren de kieming en groei van een avocadopit beperken. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij de stofwisseling van een avocado spelen zowel opbouw als afbraak van stoffen een rol. Beoordeel de drie processen afzonderlijk."
+    },
+    {
+      "stage": 2,
+      "text": "Volgens het correctievoorschrift: 1 wel, 2 wel, 3 niet. Koppel elk oordeel aan assimilatie of dissimilatie en controleer de precieze procesnamen in de vraag."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "1. wel\n2. wel\n3. niet",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "wel / niet",
+    "closedAnswerCorrectOptions": [
+      "wel",
+      "wel",
+      "niet"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-04.png",
+      "sha256": "df483da036b46ac3db92a8452b80e344a2a6435ee9af309109ea691da9aeec1f",
+      "contentType": "image/png",
+      "sizeBytes": 34866,
+      "alt": "Contextfragment 4 bij Avocado"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-05.png",
+      "sha256": "adbd84324e1114be2f265a6b59a3e66a46be340442c91d42ac5bd3afa3e403df",
+      "contentType": "image/png",
+      "sizeBytes": 40440,
+      "alt": "Contextfragment 5 bij Avocado"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-07-84cbefb6c4c8.png",
+      "sha256": "6a395ecf645a6244433fb218158b6253f62224be137f34f073e96a3bba5bfe50",
+      "contentType": "image/png",
+      "sizeBytes": 45755,
+      "alt": "Examenopgave 7"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-closed-7.jpg?v=5550d8ae1afdf467727aa93c98fec57a8bdcbcb0ae53d7a9ae0a99511cdb274a",
+      "sha256": "5550d8ae1afdf467727aa93c98fec57a8bdcbcb0ae53d7a9ae0a99511cdb274a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 25072,
+      "alt": "Officieel correctievoorschrift bij vraag 7"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q07",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-02"
+  }
+}

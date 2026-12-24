@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2021-t2-q07",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "879d4b8101e74317b4ca25ba81af43929e521e379ab07e8a16cc3accb4def6a7",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "d1d5775d212505481244-context-01",
+    "title": "Alternatieven voor ‘de pil’",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Alternatieven voor ‘de pil’",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p3-q3",
+        "title": "Alternatieven voor ‘de pil’",
+        "order": 2,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p4-q6",
+        "title": "Alternatieven voor ‘de pil’",
+        "order": 5,
+        "pageNumber": 4
+      },
+      {
+        "id": "auto-context-before-p5-q7",
+        "title": "Alternatieven voor ‘de pil’",
+        "order": 6,
+        "pageNumber": 5
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t2-q07",
+    "number": 7,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.2 Hormonale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.2 Hormonale regulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag interpreteert onderzoeksgegevens over de duur en dosis van BMS en het herstel van de vruchtbaarheid.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Hormonale regulatie werkt via terugkoppeling tussen hypothalamus, hypofyse en geslachtsorganen."
+    },
+    {
+      "stage": 2,
+      "text": "Volgens het CV zijn uitspraken 1, 2 en 3 alle niet juist."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "1. niet\n2. niet\n3. niet",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "wel / niet",
+    "closedAnswerCorrectOptions": [
+      "niet",
+      "niet",
+      "niet"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-01.png",
+      "sha256": "2f0c649e331c6a4e631f8df0014f60565d2388bde57e7f9a408e5e25e3c772e1",
+      "contentType": "image/png",
+      "sizeBytes": 17664,
+      "alt": "Contextfragment 1 bij Alternatieven voor ‘de pil’"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-02.png",
+      "sha256": "54133946c06b87941de65bdea8e1396ad6d86b395318e41208964e882371da79",
+      "contentType": "image/png",
+      "sizeBytes": 38411,
+      "alt": "Contextfragment 2 bij Alternatieven voor ‘de pil’"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-05.png",
+      "sha256": "ab0bc407c919818e1d110586684c56afefeca1debd007c158cc6487e9990ea01",
+      "contentType": "image/png",
+      "sizeBytes": 21851,
+      "alt": "Contextfragment 5 bij Alternatieven voor ‘de pil’"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-06.png",
+      "sha256": "af30a0c29d5bdda555371b1f21eb785e10bf42e3fcf3f88cbe87513c23f93a72",
+      "contentType": "image/png",
+      "sizeBytes": 83321,
+      "alt": "Contextfragment 6 bij Alternatieven voor ‘de pil’"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-07-7c19268e8c83.png",
+      "sha256": "4e4a97b4d7e87c86a6ebaf92bba8b56545c402e39ce858450a5c56b6a60d14c1",
+      "contentType": "image/png",
+      "sizeBytes": 46866,
+      "alt": "Examenopgave 7"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-closed-7.jpg?v=cacca22dff0cbd32cc1dac406a3781a9b6196fe18fda530235eb38b07baec78f",
+      "sha256": "cacca22dff0cbd32cc1dac406a3781a9b6196fe18fda530235eb38b07baec78f",
+      "contentType": "image/jpeg",
+      "sizeBytes": 25193,
+      "alt": "Officieel correctievoorschrift bij vraag 7"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t2-q07",
+    "contextGroupId": "d1d5775d212505481244-context-01"
+  }
+}

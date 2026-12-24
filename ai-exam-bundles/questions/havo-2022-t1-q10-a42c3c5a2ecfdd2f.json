@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2022-t1-q10",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0b97a9a63fbb3d5b85ba8b6d1b039ec513da56e3c367d899601ec10a41b88880",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-02",
+    "title": "BerkelBike",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q9",
+        "title": "BerkelBike",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p7-q11",
+        "title": "BerkelBike",
+        "order": 6,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q10",
+    "number": 10,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "specification_ref": "O2.3, specificatie 1",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De vraag toetst welk type zenuwcellen de elektrische impulsen naar de beenspieren geleiden. Motorische zenuwcellen van het animale zenuwstelsel sturen skeletspieren aan; sensorische zenuwcellen voeren juist informatie van zintuigen naar het centrale zenuwstelsel.",
+          "evidence": "Vraag 10 vraagt in welk type zenuwcellen de door de elektrodes opgewekte impulsen moeten lopen om Tobias te laten fietsen. Het correctievoorschrift geeft A: motorische zenuwcellen van het animale zenuwstelsel. Dit toetst de bouw en werking van het zenuwstelsel.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "88A",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (motorische zenuwcellen en hun verbinding met spiervezels) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    },
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "88B",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (functionele indeling van het zenuwstelsel: autonoom versus dierlijk/animale zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Gebruik BiNaS 7, tabel 88A, en volg de motorische zenuwcel tot aan de spiervezels. Een motorische zenuwcel voert impulsen van het centrale zenuwstelsel naar een spier; een sensorische zenuwcel voert informatie juist naar het centrale zenuwstelsel."
+    },
+    {
+      "stage": 2,
+      "text": "Bekijk tabel 88B voor het onderscheid tussen het autonome en het animale zenuwstelsel. De beenspieren waarmee Tobias bewust fietst behoren tot het animale (somatische) zenuwstelsel. Combineer dus het type zenuwcel met het juiste deel van het zenuwstelsel."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift geeft antwoord A: motorische zenuwcellen van het animale zenuwstelsel. De vraag gaat om het stimuleren van de zenuwen die skeletspieren aansturen, niet om sensorische zenuwcellen of het autonome zenuwstelsel."
+  ],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-05.png",
+      "sha256": "29af661cb4b0391dd0dc765f4d915cd65654243d5d5d22d4fde3b99d0898b00b",
+      "contentType": "image/png",
+      "sizeBytes": 151829,
+      "alt": "Contextfragment 5 bij BerkelBike"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-06.png",
+      "sha256": "25c68ce7b8f2e0b3e55964db3f0300acb35ccb2322ec4edb7a0691199cbc4a38",
+      "contentType": "image/png",
+      "sizeBytes": 28344,
+      "alt": "Contextfragment 6 bij BerkelBike"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-10-e94ec99d1b6b.png",
+      "sha256": "3f4af082efe5b49dcfad77c01a5f943e22378eb110d394e2386a6a5ed268dcf4",
+      "contentType": "image/png",
+      "sizeBytes": 50111,
+      "alt": "Examenopgave 10"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-mcq-10.jpg?v=572faa34752c3eb5e3f8325d8822c908e037479bd1be78aa314dfca6ce168f7d",
+      "sha256": "572faa34752c3eb5e3f8325d8822c908e037479bd1be78aa314dfca6ce168f7d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2618,
+      "alt": "Officieel correctievoorschrift bij vraag 10"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q10",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-02"
+  }
+}

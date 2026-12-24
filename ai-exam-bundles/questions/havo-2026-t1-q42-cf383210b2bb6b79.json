@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2026-t1-q42",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "61b397fde12378ba1765e888e5a7c01b438a7d40ec30ad9b5d126342ea195cce",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "b2fdee7aa9f3e3a51f34-context-07",
+    "title": "Mastitis bestrijden zonder antibiotica",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-35-36",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 16,
+        "pageNumber": null
+      },
+      {
+        "id": "auto-context-between-37-38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 17,
+        "pageNumber": null
+      },
+      {
+        "id": "fragment-1795729287040-60",
+        "title": "Handmatig geselecteerde context",
+        "order": 18,
+        "pageNumber": null
+      },
+      {
+        "id": "fragment-1795729303825-61",
+        "title": "Handmatig geselecteerde context",
+        "order": 19,
+        "pageNumber": null
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t1-q42",
+    "number": 42,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "de celkern",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "een lysosoom",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "een mitochondrium",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "een ribosoom",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "het endoplasmatisch reticulum",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag herkent een lysosoom als organel met verteringsenzymen waarmee opgenomen bacteriën na fagocytose worden afgebroken.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij bestrijding van bacteriën moet je onderscheid maken tussen antibiotica en lichaamseigen afweermechanismen."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft B. Bepaal welk mechanisme in de antwoordopties wordt beschreven; exacte optie-redenering nog visueel controleren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-16.png",
+      "sha256": "50b1522e513cb3237abbb43fb756f733378abf5944157ee039cf77d56cfa7b60",
+      "contentType": "image/png",
+      "sizeBytes": 160356,
+      "alt": "Contextfragment 16 bij Mastitis bestrijden zonder antibiotica"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-17.png",
+      "sha256": "45df5122ac68d7127968bdf141487e9f4aac0905622d35801182650c025240b9",
+      "contentType": "image/png",
+      "sizeBytes": 22520,
+      "alt": "Contextfragment 17 bij Mastitis bestrijden zonder antibiotica"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-18.png",
+      "sha256": "b0f8dda44d542ccc70a4e69914391bb284f41efa38d14b26d87ebeb89001736b",
+      "contentType": "image/png",
+      "sizeBytes": 60808,
+      "alt": "Contextfragment 18 bij Mastitis bestrijden zonder antibiotica"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-19.png",
+      "sha256": "6cecd427a97d2b151aee3fa5f34ba2e11b8f6fbf5f7585477b5bc719b74018dd",
+      "contentType": "image/png",
+      "sizeBytes": 10030,
+      "alt": "Contextfragment 19 bij Mastitis bestrijden zonder antibiotica"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/opgaven_fragments/selected-question-42.png",
+      "sha256": "759753f106b57ebe3e87424859d59225abe297dda59bcdbe62939e32ecc83aa8",
+      "contentType": "image/png",
+      "sizeBytes": 20414,
+      "alt": "Examenopgave 42"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t1-mcq-42.jpg?v=dca5d1cee81281a5b46a1ec51448a9ffba4c236d05beb7668d01f615225c7b18",
+      "sha256": "dca5d1cee81281a5b46a1ec51448a9ffba4c236d05beb7668d01f615225c7b18",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2632,
+      "alt": "Officieel correctievoorschrift bij vraag 42"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c-a1_0.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c-a1_0.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t1-q42",
+    "contextGroupId": "b2fdee7aa9f3e3a51f34-context-07"
+  }
+}

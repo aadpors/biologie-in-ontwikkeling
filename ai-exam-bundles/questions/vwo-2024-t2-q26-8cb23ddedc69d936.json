@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2024-t2-q26",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d31d07ffe69be78f031de0dcb1c6b43d81bc7a1ec59f8db89376db57a16b4b16",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-03",
+    "title": "Gentherapie nagemaakt",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p10-q19",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 9,
+        "pageNumber": 10
+      },
+      {
+        "id": "auto-context-before-p11-q21",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 10,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-before-p13-q24",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 12,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-between-p13-25-26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 13,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q26",
+    "number": 26,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E3.2"
+          ],
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst M7.1 Erfelijke eigenschap binnen het thema erfelijkheid en voortplanting. Het correctievoorschrift vraagt om: 1. wel 2. niet 3. wel 4. niet.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "71M",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71M in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een plasmide moet in bacteriën kunnen worden vermeerderd en het therapeutische gen tot expressie laten komen. Bekijk per onderdeel of het past bij een bacteriële gastheercel."
+    },
+    {
+      "stage": 2,
+      "text": "Het LPL-gen, een antibioticumresistentiegen en een promotor kunnen in het plasmide aanwezig zijn. Een bindingsplaats voor prokaryotisch DNA-polymerase is geen apart plasmideonderdeel. Tabel 71M behandelt plasmiden en genetische modificatie."
+    }
+  ],
+  "editorialNotes": [
+    "Vraagbeeld, plasmideschema/context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 71M behandelt plasmiden en genetische modificatie en ondersteunt de rol van plasmideonderdelen bij het inbrengen en tot expressie brengen van een gen. De beoordeling van de vier specifieke onderdelen volgt uit het schema en de vraag."
+  ],
+  "officialAssessment": {
+    "answerText": "1. wel\n2. niet\n3. wel\n4. niet",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "wel / niet",
+    "closedAnswerCorrectOptions": [
+      "wel",
+      "niet",
+      "wel",
+      "niet"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 0
+      },
+      {
+        "correctCount": 3,
+        "points": 1
+      },
+      {
+        "correctCount": 4,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 4,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-09.png",
+      "sha256": "6643ceea06d7ccc0fd4ce2e3434e79deb4700fcd4de9eaffcadf6f0a5b430bf2",
+      "contentType": "image/png",
+      "sizeBytes": 121839,
+      "alt": "Contextfragment 9 bij Gentherapie nagemaakt"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-10.png",
+      "sha256": "de89c41d7a7ed40ee0bb074da45b4bdfaf01142c965072e3fd7bef61c5687f69",
+      "contentType": "image/png",
+      "sizeBytes": 124742,
+      "alt": "Contextfragment 10 bij Gentherapie nagemaakt"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-12.png",
+      "sha256": "c21b0e9d4b26acd0a6f143b9524c80c1eb3567c2ceaa5212266e6a43341fed73",
+      "contentType": "image/png",
+      "sizeBytes": 32347,
+      "alt": "Contextfragment 12 bij Gentherapie nagemaakt"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-13.png",
+      "sha256": "cd3fc032fd6644d301087e0d7333bd92bcf1c1fc1a1da4afe02ec21157c2df21",
+      "contentType": "image/png",
+      "sizeBytes": 96083,
+      "alt": "Contextfragment 13 bij Gentherapie nagemaakt"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-26-31f93fae90b9.png",
+      "sha256": "313f5a319a0dab5ccc498473be2063462155f67f82a1603fe8429b99dcdd0196",
+      "contentType": "image/png",
+      "sizeBytes": 29181,
+      "alt": "Examenopgave 26"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-closed-26.jpg?v=f7f89b384899a70675bdf106f18c8ac35ba9b8b2ddbbf0c68aee28a36db1b570",
+      "sha256": "f7f89b384899a70675bdf106f18c8ac35ba9b8b2ddbbf0c68aee28a36db1b570",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26362,
+      "alt": "Officieel correctievoorschrift bij vraag 26"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q26",
+    "contextGroupId": "7bb76280054b93554797-context-03"
+  }
+}

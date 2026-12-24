@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2024-t2-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d1bfb3b567919e3775e28c4537fa0caa1d397e49ca2d4b88ac7407a034f9e0d7",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-05",
+    "title": "Schadelijke peuken",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p19-q37",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 20,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-before-p20-q38",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 21,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q39",
+    "number": 39,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Er worden minder elektronen aangeslagen bij licht met een golflengte van 450 nm.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "Er worden minder elektronen aangeslagen bij licht met een golflengte van 700 nm.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "Fotosysteem II draagt meer bij aan de NADPH-productie dan fotosysteem I.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "Fotosysteem II draagt meer bij aan de ATP-productie dan fotosysteem I.",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.2 Fotosynthese",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.2 Fotosynthese",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag koppelt chlorofyl b aan de werking van fotosystemen en fotosynthese.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Chlorofyl b is een hulppigment dat licht met bepaalde golflengten absorbeert en de energie overdraagt aan het fotosysteem. Welke golflengte wordt minder goed benut als chlorofyl b afneemt?"
+    },
+    {
+      "stage": 2,
+      "text": "De afname van chlorofyl b vermindert de absorptie van blauw licht rond 450 nm. Dat leidt tot minder aangeslagen elektronen bij 450 nm; antwoord A."
+    }
+  ],
+  "editorialNotes": [
+    "Vraagbeeld, gedeelde context en officieel CV visueel gecontroleerd. De vraag toetst de invloed van chlorofyl b op lichtabsorptie rond 450 nm versus 700 nm. De geraadpleegde BiNaS-overzichtstabellen van fotosynthese tonen fotosystemen en lichtreacties, maar geen voldoende directe absorptiespectra van chlorofyl b; geen tabelkoppeling geforceerd."
+  ],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-20.png",
+      "sha256": "b1b2767bd5131396db486ebd9b55b67d5afcad8114efd96f692262531e8a2823",
+      "contentType": "image/png",
+      "sizeBytes": 112864,
+      "alt": "Contextfragment 20 bij Schadelijke peuken"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-21.png",
+      "sha256": "acfaada52d50a36bddbfc2f024dc60701583b2fa93d887bd4824c1fd51aec4d8",
+      "contentType": "image/png",
+      "sizeBytes": 46106,
+      "alt": "Contextfragment 21 bij Schadelijke peuken"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-39-0ea94f82469f.png",
+      "sha256": "8c0a47444db7f32ebc6f250714d441c898c54916ed58a307f3ca7dd7f32abf00",
+      "contentType": "image/png",
+      "sizeBytes": 42012,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-mcq-39.jpg?v=4bd4fcf00db40de2a6edc060fcb1368e762b7d77e27ca28735f5154c39e61e8c",
+      "sha256": "4bd4fcf00db40de2a6edc060fcb1368e762b7d77e27ca28735f5154c39e61e8c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2704,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q39",
+    "contextGroupId": "7bb76280054b93554797-context-05"
+  }
+}

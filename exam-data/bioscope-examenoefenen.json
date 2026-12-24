@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "f8295ae0cbdc79097b2ca02a8af00aeb1297441966851dcba501dd120ab2a1e4",
+    "publishedFingerprint": "6b087640510e267fc37ae61f529cd88a35cf39276493fc4f565131c5fb1d4bf9",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "7d7eef1c4f55a2be1733729e249c9239f1b91c88",
+    "programmeRubricSha": "83b2268f95a0b89961d280b37eb217a55f4b0a44",
     "contextTitlesPath": "scripts/exam-context-titles.json",
     "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
     "contextGroupOverridesPath": "scripts/exam-context-group-overrides.json",
@@ -60,8 +60,8 @@
     "contextFragmentCount": 596,
     "contextGroupCount": 177,
     "questionImageCount": 1189,
-    "classifiedQuestionCount": 1186,
-    "noDirectMatchQuestionCount": 3,
+    "classifiedQuestionCount": 1185,
+    "noDirectMatchQuestionCount": 4,
     "unclassifiedQuestionCount": 0,
     "programmeRubricQuestionCount": 1189,
     "questionTypeMismatchCount": 19
@@ -73,7 +73,7 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 1186,
+    "themeRubricExactMatches": 1185,
     "unclassified2023Questions": 1,
     "answerTypeConflictsPreserved": true,
     "automaticGradingForExplicitAcceptedAnswerLetters": true,
@@ -25589,18 +25589,19 @@
             ],
             "endterm": "P3 · Interactie in ecosystemen",
             "concept_code": "P3.2 Duurzame ontwikkeling",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de ecologische gevolgen van productie, landgebruik en duurzame alternatieven. De vraag vraagt om voorbeelden van een juist antwoord:   Op oliepalmplantages worden veel bestrijdingsmiddelen gebruikt.   D; dat sluit aan bij P3.2 Duurzame ontwikkeling.",
+            "specification_ref": "P3.2, specificatie 3",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "De vraag vraagt om een aanvullend argument waarom olie uit in Nederland geproduceerde algen duurzamer kan zijn dan palmolie uit Zuidoost-Azië. Dit betreft de afweging van milieueffecten binnen voedselproductie, waaronder bestrijdingsmiddelengebruik, CO2-uitstoot bij verwerking, ontbossing en transport. De rechtstreeks passende CE-specificatie is duurzame ontwikkeling bij voedselproductie.",
+            "evidence": "Vraag 1 vraagt één ander argument dan het verlies van leefgebied voor planten en dieren. Het correctievoorschrift accepteert onder meer dat op oliepalmplantages veel bestrijdingsmiddelen worden gebruikt, dat de verwerking van palmolie CO2-uitstoot veroorzaakt, dat gekapte bossen CO2 niet meer vastleggen of dat productie van algenolie in Nederland transportenergie bespaart.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -25671,18 +25672,19 @@
             ],
             "endterm": "M2 · Stofwisseling van de cel",
             "concept_code": "M2.3 Assimilatie en dissimilatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. De vraag vraagt om D; dat sluit aan bij M2.3 Assimilatie en dissimilatie.",
+            "specification_ref": "M2.3, specificatie 5",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst het assimilatieproces waarmee een alg uit monosachariden vetzuren vormt. Vetzuren zijn organische bouwstoffen/reservestoffen die door assimilatie worden opgebouwd. Dit is specifieker dan de brede indeling onder stofwisseling en energieomzetting.",
+            "evidence": "Vraag 2 vraagt hoe het proces heet waarbij de alg vetzuren uit monosachariden maakt. Het correctievoorschrift geeft D: voortgezette assimilatie. Dit valt onder M2.3.5: assimilatieprocessen leiden tot de aanmaak van bouwstoffen, brandstoffen en reservestoffen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -25739,33 +25741,34 @@
       ],
       "classification": {
         "status": "classified",
-        "theme": "Biologische vaardigheden",
-        "concept": "Vorm-functie denken",
-        "end": "A11 · Vorm-functie denken",
+        "theme": "Stofwisseling en energie",
+        "concept": "M2.1 Homeostase",
+        "end": "M2 · Stofwisseling van de cel",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "A11",
+            "endterm_code": "M2",
             "official_codes": [
-              "A11"
+              "B2"
             ],
-            "endterm": "A11 · Vorm-functie denken",
-            "concept_code": "Vorm-functie denken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de relatie tussen celbouw of weefselbouw en de functie ervan. De vraag vraagt om B; dat sluit aan bij Vorm-functie denken.",
+            "endterm": "M2 · Stofwisseling van de cel",
+            "concept_code": "M2.1 Homeostase",
+            "specification_ref": "M2.1, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "benoemen",
+            "rationale": "De vraag toetst het herkennen van een structureel kenmerk van eukaryote cellen: dierlijke cellen hebben geen celwand, terwijl schimmelcellen die wel hebben. Dit is een onderdeel van de bouw van eukaryote cellen. De vraag vraagt niet naar het onderscheid tussen prokaryoten en eukaryoten; daarom past de specificatie over kenmerken van bacteriën niet.",
+            "evidence": "Vraag 3 vraagt welk kenmerk vaststelt dat het eencellige organisme tot de dieren behoort en niet tot de schimmels. Het correctievoorschrift geeft B: er is geen celwand. De celwand is een structureel onderdeel dat schimmelcellen wel en dierlijke cellen niet hebben.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -25822,7 +25825,7 @@
       "classification": {
         "status": "classified",
         "theme": "Stofwisseling en energie",
-        "concept": "M2.1 Homeostase",
+        "concept": "M2.2 Transport",
         "end": "M2 · Stofwisseling van de cel",
         "source": "current-programme-ai-reviewed",
         "programmes": {
@@ -25835,19 +25838,20 @@
               "B2"
             ],
             "endterm": "M2 · Stofwisseling van de cel",
-            "concept_code": "M2.1 Homeostase",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen osmose en de uitwisseling van water en opgeloste stoffen tussen cellen en hun omgeving. De vraag vraagt om A; dat sluit aan bij M2.1 Homeostase.",
+            "concept_code": "M2.2 Transport",
+            "specification_ref": "M2.2, specificatie 2",
+            "mastery_level": "verklaren",
+            "mastery_verb": "toelichten",
+            "rationale": "De vraag toetst de relatie tussen de osmotische waarde van de kweekvloeistof buiten de algencellen en die binnen de cellen. De zoutoplossing is hypertoon ten opzichte van het celinterieur; daardoor verplaatst water zich uit de cellen en krimpen deze. De vraag gaat om de verhouding tussen de osmotische waarden, niet om de stevigheid/turgor van plantencellen.",
+            "evidence": "Vraag 4 vermeldt dat de zoute kweekvloeistof meer zouten bevat dan de oorspronkelijke vloeistof en vraagt of deze hypertoon of hypotoon is ten opzichte van de cellen en of de cellen krimpen of zwellen. Het correctievoorschrift geeft A: hypertoon en krimpen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -25920,18 +25924,19 @@
             ],
             "endterm": "M2 · Stofwisseling van de cel",
             "concept_code": "M2.3 Assimilatie en dissimilatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag stelt vast dat de alg zonder licht glucose gebruikt; dat toetst het onderscheid tussen autotrofe en heterotrofe stofwisseling en de benutting van organische stoffen.",
+            "specification_ref": "M2.3, specificatie 10",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst hoe de stofwisseling van een eencellige alg wordt benut in een biotechnologisch productieproces. De alg groeit in een bioreactor zonder licht, met glucose als organische voedingsbron, en gebruikt daarmee een heterotrofe levenswijze. De leerling moet de manier herkennen waarop het metabolisme van een micro-organisme voor productie wordt ingezet.",
+            "evidence": "Vraag 5 beschrijft dat N. oleoabundans zonder licht in een bioreactor wordt gekweekt en dat glucose aan de kweekvloeistof wordt toegevoegd. Het correctievoorschrift geeft C: alleen een heterotrofe levenswijze. Dit is het gebruik van het metabolisme van een micro-organisme in de biotechnologie (M2.3.10).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -25987,33 +25992,54 @@
       ],
       "classification": {
         "status": "classified",
-        "theme": "Biologische vaardigheden",
-        "concept": "Onderzoeken",
-        "end": "A5 · Onderzoeken",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "P1.3 Dynamiek en evenwicht",
+        "end": "P1 · Regulatie van ecosystemen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "A5",
+            "endterm_code": "P1",
             "official_codes": [
-              "A5"
+              "B8"
             ],
-            "endterm": "A5 · Onderzoeken",
-            "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De leerling bepaalt uit populatiedichtheid, biomassa en nutriëntenconcentraties welke stof de populatiegroei begrenst; dit is het interpreteren van onderzoeksgegevens.",
-            "additional_matches": [],
+            "endterm": "P1 · Regulatie van ecosystemen",
+            "concept_code": "P1.3 Dynamiek en evenwicht",
+            "specification_ref": "P1.3, specificatie 2",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "De vraag toetst de rol van een abiotische factor (beschikbaar nitraat) bij de dynamiek van een populatie in een kweekomgeving. De algpopulatie stabiliseert wanneer nitraat uit de kweekvloeistof is verdwenen, terwijl glucose nog aanwezig is. Nitraat is daarom de beperkende factor voor verdere toename van de populatie.",
+            "evidence": "Vraag 6 vraagt welke stof de toename van de algpopulatie in de bioreactor beperkt en uit welk grafiekgegeven dit blijkt. Het correctievoorschrift geeft D: nitraat en het stabiliseren van de populatiedichtheid. In de grafiek daalt de nitraatconcentratie tot nul rond dag 4, terwijl de populatiedichtheid vanaf dat moment stabiliseert en glucose nog aanwezig blijft.",
+            "additional_matches": [
+              {
+                "status": "mapped",
+                "framework_id": "havo-current-ce-2028",
+                "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+                "endterm_code": "A5",
+                "official_codes": [
+                  "A5"
+                ],
+                "endterm": "A5 · Onderzoeken",
+                "concept_code": "Onderzoeken",
+                "specification_ref": "A5",
+                "mastery_level": "vaardigheid",
+                "mastery_verb": "n.v.t.",
+                "role": "afzonderlijk toetsonderdeel: uit de meetgegevens in de grafiek de conclusie over de beperkende factor trekken",
+                "rationale": "De leerling moet niet alleen de biologische beperkende factor benoemen, maar ook expliciet aangeven welk onderzoeksgegeven die conclusie ondersteunt. Dat is het trekken van een conclusie uit gegevens van een uitgevoerd onderzoek.",
+                "evidence": "Het tweede deel van vraag 6 vraagt uit welk gegeven in de grafiek de beperkende factor is af te leiden. De populatiedichtheid stabiliseert wanneer de nitraatconcentratie nul bereikt, terwijl glucose in de kweekvloeistof aanwezig blijft. Dit is een conclusie op grond van onderzoeksgegevens (A5.8).",
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+                "reviewed": true
+              }
+            ],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26084,18 +26110,19 @@
             ],
             "endterm": "M2 · Stofwisseling van de cel",
             "concept_code": "M2.3 Assimilatie en dissimilatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. De vraag vraagt om C; dat sluit aan bij M2.3 Assimilatie en dissimilatie.",
+            "specification_ref": "M2.3, specificatie 5",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst hoe de beschikbaarheid van stikstof de assimilatieproducten van de alg beïnvloedt. Aminozuren bevatten stikstof; vetzuren niet of nauwelijks. Bij een hoge C/N-verhouding is relatief weinig stikstof beschikbaar voor de aanmaak van stikstofhoudende organische stoffen, waardoor de alg relatief meer vetzuren kan produceren. Dit valt onder assimilatieprocessen die leiden tot de vorming van bouwstoffen en reservestoffen.",
+            "evidence": "Vraag 7 vergelijkt het stikstofgehalte van vetzuren met dat van aminozuren en vraagt bij welke C/N-verhouding meer vetzuren ontstaan. Het correctievoorschrift geeft C: vetzuren bevatten minder stikstof en er ontstaan meer vetzuren bij een hoge C/N-verhouding. Dit past bij M2.3.5, de vorming van organische stoffen door assimilatie.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26150,18 +26177,19 @@
             ],
             "endterm": "M8 · Selectie",
             "concept_code": "M8.1 DNA",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen DNA als drager van erfelijke informatie en de interpretatie van DNA-gegevens. De vraag vraagt om In het antwoord moet zijn beschreven dat deze genen (die zouttolerantie bij N. oleoabundans veroorzaken) ; dat sluit aan bij M8.1 DNA.",
+            "specification_ref": "M8.1, specificatie 2",
+            "mastery_level": "verklaren",
+            "mastery_verb": "toelichten",
+            "rationale": "De vraag toetst de toepassing van het gegeven dat genetische informatie in verschillende organismen kan worden gebruikt. De genen die zouttolerantie veroorzaken in N. oleoabundans kunnen in het genoom van S. obliquus worden ingebracht, zodat die alg de eigenschap kan verkrijgen. Het gaat om overdracht van genetische informatie tussen soorten, niet om het benoemen van voor- en nadelen of argumenten voor genetische modificatie.",
+            "evidence": "Vraag 8 vraagt hoe met kennis over de genen voor zouttolerantie in N. oleoabundans een zouttolerante S. obliquus kan worden ontwikkeld. Het correctievoorschrift vereist dat de genen in het genoom/DNA van S. obliquus worden gebracht, bijvoorbeeld via genetische modificatie. Dit sluit aan bij M8.1.2: dezelfde genetische informatie kan in verschillende organismen voorkomen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26217,18 +26245,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.3 Neurale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om Uit het antwoord moet blijken dat (voor de kniepeesreflex) geen verbinding met de hersenen nodig is / dat; dat sluit aan bij O2.3 Neurale regulatie.",
+            "specification_ref": "O2.3, specificatie 3",
+            "mastery_level": "verklaren",
+            "mastery_verb": "toelichten",
+            "rationale": "De vraag toetst hoe de kniepeesreflex via een reflexboog in het ruggenmerg verloopt. Voor de reflex is geen verbinding met de hersenen nodig; het ruggenmerg kan de reflexreactie afhandelen. Dit is de werking van een regelkring in het zenuwstelsel.",
+            "evidence": "Vraag 9 vraagt waarom een dwarslaesie geen effect heeft op de kniepeesreflex. Het correctievoorschrift vereist dat voor de kniepeesreflex geen verbinding met de hersenen nodig is, of dat alleen een deel van de zenuwcellen in het ruggenmerg betrokken is en de reflexboog intact blijft.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26299,18 +26328,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.3 Neurale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om A; dat sluit aan bij O2.3 Neurale regulatie.",
+            "specification_ref": "O2.3, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst welk type zenuwcellen de elektrische impulsen naar de beenspieren geleiden. Motorische zenuwcellen van het animale zenuwstelsel sturen skeletspieren aan; sensorische zenuwcellen voeren juist informatie van zintuigen naar het centrale zenuwstelsel.",
+            "evidence": "Vraag 10 vraagt in welk type zenuwcellen de door de elektrodes opgewekte impulsen moeten lopen om Tobias te laten fietsen. Het correctievoorschrift geeft A: motorische zenuwcellen van het animale zenuwstelsel. Dit toetst de bouw en werking van het zenuwstelsel.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26366,18 +26396,19 @@
             ],
             "endterm": "M3 · Zelforganisatie van cellen",
             "concept_code": "M3.2 Celdifferentiatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stamcellen, celdifferentiatie en de vorming van gespecialiseerde cellen. De vraag vraagt om stamcellen; dat sluit aan bij M3.2 Celdifferentiatie.",
+            "specification_ref": "M3.2, specificatie 4",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag vraagt naar de naam van ongedifferentieerde cellen die kunnen uitgroeien tot gespecialiseerde zenuwcellen. Dit zijn stamcellen; de vraag sluit daarmee aan bij de eigenschappen van stamcellen.",
+            "evidence": "Vraag 11 vraagt de naam van ongedifferentieerde cellen. Het officiële correctievoorschrift geeft 'stamcellen'. Dit past bij M3.2.4, waarin eigenschappen van stamcellen worden beschreven.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26434,7 +26465,7 @@
       "classification": {
         "status": "classified",
         "theme": "Cellen en celprocessen",
-        "concept": "M3.1 Genexpressie",
+        "concept": "M3.2 Celdifferentiatie",
         "end": "M3 · Zelforganisatie van cellen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
@@ -26447,19 +26478,20 @@
               "C1"
             ],
             "endterm": "M3 · Zelforganisatie van cellen",
-            "concept_code": "M3.1 Genexpressie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt genexpressie van verschillen in genoom, genotype en karyotype bij zenuwcellen en ongedifferentieerde cellen.",
+            "concept_code": "M3.2 Celdifferentiatie",
+            "specification_ref": "M3.2, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst dat zenuwcellen en ongedifferentieerde cellen een ander patroon van genexpressie hebben. Tijdens celdifferentiatie worden specifieke genen tot expressie gebracht, waardoor cellen verschillende eigenschappen en functies krijgen. De vraag vraagt niet naar een verschil in genoom, genotype of karyotype.",
+            "evidence": "Vraag 12 vraagt waarin zenuwcellen verschillen van ongedifferentieerde cellen. Het correctievoorschrift geeft D: een andere genexpressie. Dit sluit direct aan bij M3.2.3: celdifferentiatie ontstaat door expressie van specifieke genen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26530,18 +26562,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.3 Neurale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om B; dat sluit aan bij O2.3 Neurale regulatie.",
+            "specification_ref": "O2.3, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst de cellen die axonen in het perifere zenuwstelsel omgeven en herstel van beschadigde axonen ondersteunen. Dit zijn cellen van Schwann. De vraag vraagt zowel naar het celtype als naar de ligging in het perifere zenuwstelsel; dit betreft de bouw en werking van het zenuwstelsel.",
+            "evidence": "Vraag 13 vraagt hoe de cellen die groeistimulerende eiwitten maken heten en of zij in het centrale of perifere zenuwstelsel voorkomen. Het correctievoorschrift geeft B: cellen van Schwann, perifeer zenuwstelsel. Dit valt onder de bouw en werking van het zenuwstelsel.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26582,33 +26615,34 @@
       "correctAnswerLetter": null,
       "classification": {
         "status": "classified",
-        "theme": "Stofwisseling en transport",
-        "concept": "O1.6 Transport",
-        "end": "O1 · Stofwisseling van het organisme",
+        "theme": "Biologische vaardigheden",
+        "concept": "Vorm-functie denken",
+        "end": "A11 · Vorm-functie denken",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "O1",
+            "endterm_code": "A11",
             "official_codes": [
-              "B3"
+              "A11"
             ],
-            "endterm": "O1 · Stofwisseling van het organisme",
-            "concept_code": "O1.6 Transport",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen transport van water, mineralen of assimilaten in planten. De vraag vraagt om bastvaten/zeefvaten; dat sluit aan bij O1.6 Transport.",
+            "endterm": "A11 · Vorm-functie denken",
+            "concept_code": "Vorm-functie denken",
+            "specification_ref": "A11",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag geeft de transportfunctie (vervoer van aminozuren van bladcellen naar andere delen van de plant) en vraagt de bijbehorende vaatstructuur. De kandidaat moet de vorm/het type onderdeel afleiden vanuit de gegeven biologische functie. Dit is vorm-functie-denken; O1.6 is hier niet passend omdat die CE-specificaties betrekking hebben op de menselijke bloedsomloop en bloedvaten.",
+            "evidence": "Vraag 14 vraagt via welk type vaten aminozuren vanuit bladcellen naar andere delen van de plant worden vervoerd. Het officiële correctievoorschrift geeft bastvaten/zeefvaten. De vraag laat de kandidaat de vaatstructuur koppelen aan de transportfunctie.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26650,32 +26684,33 @@
       "classification": {
         "status": "classified",
         "theme": "Biologische vaardigheden",
-        "concept": "Onderzoeken",
-        "end": "A5 · Onderzoeken",
+        "concept": "Natuurwetenschappelijk instrumentarium",
+        "end": "A8 · Natuurwetenschappelijk instrumentarium",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "A5",
+            "endterm_code": "A8",
             "official_codes": [
-              "A5"
+              "A8"
             ],
-            "endterm": "A5 · Onderzoeken",
-            "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het interpreteren, verwerken of kwantitatief analyseren van onderzoeksgegevens. De vraag vraagt om a = 3, b = 9, c = 15 similariteit = 3 / (3 + 9 + 15) = 0,11 of 3 / 27 = 0,11   voor a, b en c juist 1   v; dat sluit aan bij Onderzoeken.",
+            "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag toetst twee samenhangende kwantitatieve onderzoeksvaardigheden: waarden uit een tabel selecteren en ordenen voor a, b en c, en vervolgens een gegeven formule gebruiken om een similariteitsindex te berekenen. Dit valt onder A8: gegevens uit tabellen halen en verhoudingen toepassen bij natuurwetenschappelijke problemen. De berekening zelf is de doorslaggevende vaardigheid; er wordt geen afzonderlijke biologische inhoudelijke eindterm getoetst.",
+            "evidence": "Vraag 15 vraagt uit tabel 1 de aantallen a, b en c te bepalen en daarna de similariteit tussen prooien en bestuivers te berekenen. Het correctievoorschrift geeft a = 3, b = 9, c = 15 en similariteit = 3 / (3 + 9 + 15) = 0,11. Dit vereist gegevens uit een tabel selecteren en een verhouding berekenen (A8.1 en A8.6; het leggen van verbanden op basis van tabelgegevens valt tevens binnen A8.7).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26730,18 +26765,19 @@
             ],
             "endterm": "P3 · Interactie in ecosystemen",
             "concept_code": "P3.1 Voedselrelatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om Uit het antwoord moet blijken dat als de zonnedauw de bestuivers ‘eet’ er een kleinere kans is op bestuiv; dat sluit aan bij P3.1 Voedselrelatie.",
+            "specification_ref": "P3.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst een ecologische interactie tussen de Portugese zonnedauw en insecten. De insecten kunnen zowel prooi als bestuiver zijn; wanneer de plant bestuivers vangt, neemt de kans op bestuiving en daarmee op bevruchting en voortplanting af. Dit is een rechtstreeks gevolg van de interactie tussen organismen en past bij de voedselrelaties tussen organismen.",
+            "evidence": "Vraag 16 vraagt waarom het voor de zonnedauw nadelig is wanneer een insectensoort zowel bestuiver als prooi is. Het correctievoorschrift vereist dat daardoor minder bestuiving/bevruchting/voortplanting plaatsvindt. Dit sluit aan bij de beschrijving van relaties tussen organismen (P3.1.1).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26783,32 +26819,33 @@
       "classification": {
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
-        "concept": "P3.2 Duurzame ontwikkeling",
-        "end": "P3 · Interactie in ecosystemen",
+        "concept": "P1.3 Dynamiek en evenwicht",
+        "end": "P1 · Regulatie van ecosystemen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P3",
+            "endterm_code": "P1",
             "official_codes": [
-              "D4"
+              "B8"
             ],
-            "endterm": "P3 · Interactie in ecosystemen",
-            "concept_code": "P3.2 Duurzame ontwikkeling",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de gevolgen van soorten en menselijke activiteiten voor biodiversiteit en natuur. De vraag vraagt om voorbeelden van een juist antwoord:   Inheemse planten worden weggeconcurreerd.   Bestuivers van inheemse; dat sluit aan bij P3.2 Duurzame ontwikkeling.",
+            "endterm": "P1 · Regulatie van ecosystemen",
+            "concept_code": "P1.3 Dynamiek en evenwicht",
+            "specification_ref": "P1.3, specificatie 2",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "De vraag toetst mogelijke gevolgen van de introductie van een exoot voor inheemse soorten. Het officiële correctievoorschrift accepteert concurrentie met inheemse planten, het wegvangen van hun bestuivers of ziekteoverdracht naar inheemse planten. Dit zijn gevolgen van biotische interacties voor de dynamiek van populaties en het ecosysteem.",
+            "evidence": "Vraag 17 vraagt één risico voor inheemse planten als de Portugese zonnedauw in Nederland wordt geïntroduceerd. Het correctievoorschrift accepteert dat inheemse planten worden weggeconcurreerd, dat bestuivers van inheemse planten worden weggevangen of dat de zonnedauw een ziekte bij zich kan dragen. Dit betreft de rol van biotische factoren in ecosysteemdynamiek (P1.3.2).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26864,18 +26901,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeelden van een juist antwoord:   Als je aan een wattenschijfje ruikt, ruik je alleen de okselgeur (e; dat sluit aan bij Onderzoeken.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag toetst de validiteit van een onderzoeksopzet. Door het geurpanel aan wattenschijfjes te laten ruiken in plaats van rechtstreeks aan de oksels, wordt voorkomen dat uiterlijk, andere lichaamsgeuren of andere contextuele signalen de beoordeling beïnvloeden. De beoordeling richt zich daardoor op de bedoelde variabele: de okselgeur.",
+            "evidence": "Vraag 18 vraagt waarom geurbeoordeling via wattenschijfjes meer valide is dan ruiken aan de oksels zelf. Het officiële correctievoorschrift accepteert dat alleen de okselgeur wordt geroken en niet andere lichaamsgeuren, dat uiterlijk het oordeel niet kan beïnvloeden of dat de geur van proefpersonen zonder andere beïnvloedende variabelen wordt beoordeeld. Dit is het evalueren van de validiteit van de onderzoeksuitvoering (A5.9).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26917,32 +26955,33 @@
       "classification": {
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
-        "concept": "P3.1 Voedselrelatie",
-        "end": "P3 · Interactie in ecosystemen",
+        "concept": "P1.3 Dynamiek en evenwicht",
+        "end": "P1 · Regulatie van ecosystemen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P3",
+            "endterm_code": "P1",
             "official_codes": [
-              "D4"
+              "B8"
             ],
-            "endterm": "P3 · Interactie in ecosystemen",
-            "concept_code": "P3.1 Voedselrelatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om Uit het antwoord moet blijken dat   door het antibioticum bacteriën (van de ontvanger) worden gedood 1   ; dat sluit aan bij P3.1 Voedselrelatie.",
+            "endterm": "P1 · Regulatie van ecosystemen",
+            "concept_code": "P1.3 Dynamiek en evenwicht",
+            "specification_ref": "P1.3, specificatie 3",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "De vraag toetst de rol van concurrentie tussen bacteriepopulaties bij de vestiging van een getransplanteerde bacteriesoort. De antibioticabehandeling doodt een deel van de al aanwezige bacteriën van de ontvanger, waardoor de getransplanteerde Corynebacterium minder concurrentie om ruimte en voedingsstoffen ondervindt. Dit valt onder de rol van competitie tussen populaties bij de dynamiek van een levensgemeenschap.",
+            "evidence": "Vraag 19 vraagt hoe antibiotica de transplantatie van Corynebacterium bevorderen. Het officiële correctievoorschrift vereist dat het antibioticum bacteriën van de ontvanger doodt, waardoor minder concurrentie bestaat voor de bacteriën die worden getransplanteerd. Dit is competitie tussen populaties (P1.3.3).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -26997,18 +27036,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeeld van een juist antwoord: Je maakt twee groepen kleding (van mensen) met Corynebacterium. Je bepa; dat sluit aan bij Onderzoeken.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag toetst het ontwerpen van een vergelijkend experiment en het verzamelen van meetgegevens. De kandidaat moet kledingstukken met Corynebacterium verdelen over twee groepen, wassen met en zonder wasmiddel onder verder gelijke omstandigheden, en de hoeveelheid of activiteit van bacteriën vóór en na het wassen bepalen. Dit zijn de onderzoeksvaardigheden van een werkplan maken en meetgegevens verzamelen.",
+            "evidence": "Vraag 20 vraagt een onderzoeksopzet om het effect van wasmiddel op het overleven van Corynebacterium te testen en welke meting moet worden uitgevoerd. Het officiële correctievoorschrift kent punten toe voor twee groepen kledingstukken met de bacterie, wassen met en zonder wasmiddel bij verder gelijke omstandigheden, en het meten van aanwezigheid/activiteit van bacteriën vóór en na het wassen. Dit correspondeert met A5.5 en A5.6.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27064,18 +27104,19 @@
             ],
             "endterm": "A14 · Systeemdenken",
             "concept_code": "Systeemdenken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het verbinden van organisatieniveaus en de relaties tussen onderdelen van biologische systemen. De vraag vraagt om 4 molecuulniveau 1 celniveau 2 orgaanniveau 3 organismeniveau   voor de juiste volgorde van de nummers 1 ; dat sluit aan bij Systeemdenken.",
+            "specification_ref": "A14",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag toetst het ordenen van oorzaak en gevolg over verschillende organisatieniveaus: een moleculaire verandering in insulinereceptoren werkt door op celniveau, vervolgens op orgaanniveau (hypothalamus) en uiteindelijk op organismeniveau (meer drinken). Dit past specifiek bij systeemdenken over de invloed van onderliggende organisatieniveaus op de werking van hogere niveaus.",
+            "evidence": "Vraag 21 vraagt vier veranderingen bij diabetes type 2 in oorzaak-gevolgvolgorde te zetten en bij elke verandering het organisatieniveau te noemen. Het correctievoorschrift geeft de volgorde 4 → 1 → 2 → 3 en de niveaus molecuul → cel → orgaan → organisme. Dit correspondeert met A14.2, de invloed van lagere organisatieniveaus op hogere.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27131,33 +27172,34 @@
       ],
       "classification": {
         "status": "classified",
-        "theme": "Stofwisseling en transport",
-        "concept": "O1.5 Uitscheiding",
-        "end": "O1 · Stofwisseling van het organisme",
+        "theme": "Regeling en homeostase",
+        "concept": "O2.1 Homeostase",
+        "end": "O2 · Zelfregulatie van het organisme",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "O1",
+            "endterm_code": "O2",
             "official_codes": [
-              "B3"
+              "B4"
             ],
-            "endterm": "O1 · Stofwisseling van het organisme",
-            "concept_code": "O1.5 Uitscheiding",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verklaart de verhoogde urineproductie doordat glucose in de voorurine de terugresorptie van water beïnvloedt; dit betreft nierfunctie en uitscheiding.",
+            "endterm": "O2 · Zelfregulatie van het organisme",
+            "concept_code": "O2.1 Homeostase",
+            "specification_ref": "O2.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst de bijdrage van de nieren aan de waterhuishouding. Bij onbehandelde diabetes blijft meer glucose in de voorurine aanwezig; daardoor neemt de osmotische waarde van de voorurine toe en wordt minder water teruggeresorbeerd. Het gevolg is een grotere urineproductie. Dit is de rol van de nieren bij de homeostase.",
+            "evidence": "Vraag 22 vraagt waardoor de urineproductie toeneemt bij onbehandelde diabetes type 2. Het officiële correctievoorschrift geeft A: de terugresorptie van water neemt af. Dit sluit aan bij de bijdrage van de nieren aan de homeostase (O2.1.1).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27229,18 +27271,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.2 Hormonale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen hormonale regeling en de invloed daarvan op de werking van organen. De vraag vraagt om C; dat sluit aan bij O2.2 Hormonale regulatie.",
+            "specification_ref": "O2.2, specificatie 1",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "De vraag toetst dat de glucoseregulatie via insuline wordt beïnvloed door voedingsomstandigheden. Uit de vergelijking van ratten met normale voeding en een vetrijk dieet blijkt dat het dieet invloed heeft op de hormonale regeling van de bloedglucose. De vraag gaat over de werking van de hormonale regelkring.",
+            "evidence": "Vraag 23 beoordeelt twee uitspraken: dat insulinetoediening de glucoseconcentratie verhoogt (onjuist) en dat het dieet invloed heeft op de regulatie van de glucoseconcentratie (juist). Het correctievoorschrift geeft C: alleen uitspraak 2. Dit toetst de principes van hormonale regulatie (O2.2.1).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27296,18 +27339,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.2 Hormonale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen hormonale regeling en de invloed daarvan op de werking van organen. De vraag vraagt om Uit het antwoord moet blijken dat   (na inspuiting van insuline) bij VRD-ratten de glucoseconcentratie mi; dat sluit aan bij O2.2 Hormonale regulatie.",
+            "specification_ref": "O2.2, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst de reactie van doelcellen op insuline. Na inspuiting daalt de glucoseconcentratie bij normaal gevoede ratten, maar bij VRD-ratten blijft deze vrijwel gelijk. De lichaamscellen van de VRD-ratten reageren daardoor onvoldoende op insuline en nemen minder glucose op; dit past bij verminderde insulinegevoeligheid bij diabetes type 2.",
+            "evidence": "Vraag 24 vraagt uit afbeelding 2 af te leiden waarom VRD-ratten diabetes type 2 hebben. Het correctievoorschrift vereist dat na insuline-injectie de glucoseconcentratie bij VRD-ratten minder snel afneemt of vrijwel gelijk blijft, waaruit blijkt dat de cellen minder gevoelig zijn voor insuline en minder glucose opnemen. Dit toetst de reactie van doelorganen op hormonen (O2.2.2).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27378,18 +27422,19 @@
             ],
             "endterm": "M3 · Zelforganisatie van cellen",
             "concept_code": "M3.1 Genexpressie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag koppelt verschillen in genexpressie aan de concentratie van de geproduceerde organische stoffen; daarbij wordt de eiwitproductie als uiting van genexpressie onderzocht.",
+            "specification_ref": "M3.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "benoemen",
+            "rationale": "De vraag verbindt genexpressie aan de gevormde eiwitproducten. Eiwitten ontstaan door expressie van genetische informatie en hun concentratie kan daarom worden gebruikt om verschillen in genexpressie te onderzoeken. De vraag vraagt niet naar de functies van eiwitten, maar naar het type stof dat als product van genexpressie is gemeten.",
+            "evidence": "Vraag 25 vermeldt dat onderzoekers verschillen in genexpressie aantoonden via de hoeveelheid van bepaalde organische stoffen en vraagt welk type stoffen is gemeten. Het officiële correctievoorschrift geeft C: eiwitten. Dit sluit aan bij de relatie DNA–RNA–eiwit (M3.1.1).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27460,18 +27505,19 @@
             ],
             "endterm": "M7 · Erfelijke eigenschap",
             "concept_code": "M7.1 Erfelijke eigenschap",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt een epigenetische verandering die via de vader samenhangt met een veranderd kenmerk bij nakomelingen; dit betreft erfelijke overdracht en eigenschapsvorming.",
+            "specification_ref": "M7.1, specificatie 1",
+            "mastery_level": "verklaren",
+            "mastery_verb": "toelichten",
+            "rationale": "De vraag toetst dat een omgevingsfactor (het vetrijke dieet van de vader) via een epigenetische verandering kan doorwerken in eigenschappen van nakomelingen. De nauwste CE-koppeling is M7.1.1: fenotypische eigenschappen ontstaan onder invloed van genotype en milieufactoren. De syllabus specificeert epigenetische overerving niet afzonderlijk; daarom wordt dit niet gepresenteerd als een expliciete syllabusbeschrijving van het mechanisme, maar als de passende koppeling voor de invloed van de omgevingsfactor op het fenotype.",
+            "evidence": "Vraag 26 vergelijkt nakomelingen van vaderdieren die een vetrijk dieet of een normaal dieet kregen. Het officiële correctievoorschrift geeft B: een epigenetische verandering. Het verschil volgt dus niet uit een genoom- of puntmutatie, maar uit een omgevingsinvloed die via epigenetische regulatie kan doorwerken in de fenotypische eigenschappen van nakomelingen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27544,18 +27590,19 @@
             ],
             "endterm": "A11 · Vorm-functie denken",
             "concept_code": "Vorm-functie denken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beoordeelt of verschillen in weefseldikte de zichtbaarheid van fluorescerend eiwit kunnen verklaren; de relatie tussen weefselbouw en waarneembare functie staat centraal.",
+            "specification_ref": "A11",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag laat de kandidaat beoordelen of de dikte van huidweefsel ten opzichte van spierweefsel de zichtbaarheid/sterkte van fluorescerend eiwit kan beïnvloeden. Het gaat om de relatie tussen een eigenschap van de weefselbouw en de waarneembare functie van het fluorescerende eiwit. Dit past bij vorm-functie-denken.",
+            "evidence": "Vraag 27 vraagt drie uitspraken over fluorescentie in huid- en spiercellen als juist of onjuist te beoordelen. Het officiële correctievoorschrift geeft: uitspraak 1 onjuist, 2 onjuist, 3 juist. De juiste uitspraak koppelt de geringere fluorescentie aan de geringere dikte van huidweefsel ten opzichte van spierweefsel; dit is een vorm-functieredenering (A11).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27611,18 +27658,19 @@
             ],
             "endterm": "M7 · Erfelijke eigenschap",
             "concept_code": "M7.1 Erfelijke eigenschap",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de overerving en tot uiting komen van erfelijke eigenschappen. De vraag vraagt om voorbeelden van een juist antwoord:   Je kruist een (homozygoot) rood mannetje met een grijs vrouwtje. Al; dat sluit aan bij M7.1 Erfelijke eigenschap.",
+            "specification_ref": "M7.1, specificatie 4",
+            "mastery_level": "verklaren",
+            "mastery_verb": "bepalen",
+            "rationale": "De vraag toetst het voorspellen van de fenotypen bij een monohybride kruising om vast te stellen of één kopie van het transgen voldoende is voor rode fluorescentie. Een homozygote rode transgene vis wordt gekruist met een niet-transgene grijze vis; als de hypothese klopt, zijn alle nakomelingen rood. Dit sluit aan bij het bepalen van fenotype-uitkomsten aan de hand van een monohybride kruising.",
+            "evidence": "Vraag 28 vraagt welke kruising het meest geschikt is om te testen of één transgen voor rood fluorescent eiwit voldoende is en welk fenotype de nakomelingen dan hebben. Het officiële correctievoorschrift accepteert een homozygoot rood mannetje gekruist met een grijs vrouwtje; als één transgen volstaat, zijn alle nakomelingen rood. Dit toetst het bepalen van fenotype-uitkomsten met een monohybride kruising (M7.1.4).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27677,34 +27725,25 @@
         "C"
       ],
       "classification": {
-        "status": "classified",
-        "theme": "Evolutie en erfelijkheid",
-        "concept": "P4.3 Selectie",
-        "end": "P4 · Soortvorming",
+        "status": "no_direct_match",
+        "theme": null,
+        "concept": null,
+        "end": null,
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
-            "status": "mapped",
+            "status": "no_direct_match",
+            "reason": "De vraag vraagt de chromosoomcombinaties van twee ouderdieren bij een kruising waarbij twee afzonderlijke transgenen (rood en geel fluorescerend eiwit) op verschillende chromosomen liggen. De kandidaat moet dus de ouderlijke chromosoomcombinaties bij een kruising met twee loci afleiden. M7.1.4 specificeert uitsluitend het bepalen van kansen bij monohybride kruisingen; M7.1.2 gaat over de verdeling van genen over autosomen en geslachtschromosomen; M8.3.1 gaat over recombinatie tijdens geslachtelijke voortplanting. Geen van deze specificaties dekt rechtstreeks deze twee-locus-chromosoomcombinatie. Een geforceerde koppeling aan M7.1.4 of M8.3.1 zou de syllabusinhoud overschrijden.",
+            "rationale": "De leerling gebruikt de gegeven ligging van het rode en gele transgen op verschillende chromosomen om de chromosoomcombinaties van de rode mannelijke en gele vrouwelijke ouder te bepalen. Dit is een twee-locus-overervingssituatie. De havo-CE-syllabus specificeert hiervoor geen rechtstreekse detailrij; daarom blijft de vraag gemotiveerd zonder directe CE-specificatiekoppeling.",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P4",
-            "official_codes": [
-              "F2"
-            ],
-            "endterm": "P4 · Soortvorming",
-            "concept_code": "P4.3 Selectie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen selectiedruk, verschillen in overleving en veranderingen in populaties. De vraag vraagt om C; dat sluit aan bij P4.3 Selectie.",
-            "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -27760,18 +27799,19 @@
             ],
             "endterm": "P4 · Soortvorming",
             "concept_code": "P4.3 Selectie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen selectiedruk, verschillen in overleving en veranderingen in populaties. De vraag vraagt om voorbeelden van een juist antwoord bij natuurlijke selectie:   De GloFish® valt meer op voor predatoren. ; dat sluit aan bij P4.3 Selectie.",
+            "specification_ref": "P4.3, specificatie 1",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "De vraag toetst hoe natuurlijke selectie en seksuele selectie de vestiging van een fluorescerende zebravispopulatie kunnen tegengaan. Natuurlijke selectie kan optreden doordat opvallend fluorescerende vissen vaker door predatoren worden gevangen of doordat de productie van fluorescerend eiwit energie kost. Seksuele selectie kan optreden doordat niet-transgene zebravissen niet met GloFish willen paren of een gewone zebravis als partner verkiezen. Beide mechanismen beïnvloeden het voortplantingssucces van de fluorescerende vissen.",
+            "evidence": "Vraag 30 vraagt één voorbeeld van natuurlijke selectie en één van seksuele selectie waardoor geen populatie fluorescerende zebravissen ontstaat. Het officiële correctievoorschrift accepteert voor natuurlijke selectie onder meer meer predatie of energieverlies door het fluorescerende eiwit, en voor seksuele selectie dat gewone zebravissen niet met GloFish willen paren of liever met gewone zebravissen paren. Dit past bij adaptaties en selectiesignalen die het voortplantingssucces van organismen beïnvloeden (P4.3.1).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,

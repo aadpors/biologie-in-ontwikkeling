@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T17:55:47.030Z",
+  "generatedAt": "2026-12-24T18:03:52.429Z",
   "source": {
     "manifest": "ai-exam-bundles/manifest.json",
     "editorialOverrides": "ai-exam-bundles/editorial-overrides.json",
@@ -49,9 +49,9 @@
         "vwo-2021-t2-q30"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 in een eigen, rechtmatig verkregen exemplaar van de leerling of school; reproduceer geen tabelinhoud.",
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 (structuurformules van aminozuren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 in een eigen, rechtmatig verkregen exemplaar van de leerling of school; reproduceer geen tabelinhoud."
       ],
       "verifiedQuestionIds": [
         "havo-2024-t1-q38"
@@ -174,8 +174,8 @@
         "vwo-2021-t1-q20"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Transcriptie en translatie' (71E) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding of tabelinhoud.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71E (transcriptie en translatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71E (transcriptie en translatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Transcriptie en translatie' (71E) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding of tabelinhoud."
       ],
       "verifiedQuestionIds": [],
       "title": null,
@@ -538,8 +538,8 @@
         "vwo-2021-t1-q01"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84C1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84C1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "verifiedQuestionIds": [
         "havo-2024-t1-q01",
@@ -578,8 +578,8 @@
         "vwo-2021-t1-q03"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Prikkelgeleiding van het hart' (84D2) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D2 (prikkelgeleiding van het hart) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D2 (prikkelgeleiding van het hart) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Prikkelgeleiding van het hart' (84D2) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding."
       ],
       "verifiedQuestionIds": [
         "havo-2022-t3-q05"
