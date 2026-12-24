@@ -1,79 +1,70 @@
-# Automatische examenvakverwerking — gewenste eindwerking
+# Automatische examenvakverwerking — gewenste en geïmplementeerde route
 
 De gebruiker hoeft nooit zelf batches te maken of aan te leveren. Batches zijn uitsluitend een interne technische maatregel.
 
-## 1. Bestaande oefenvragen automatisch verwerken
+## 1. Huidige dataset en doelen
 
-Een initiële backfill verwerkt alle vragen die al in de huidige BioScope-oefenmodule staan:
-- toets iedere vraag aan de actieve CvTE-syllabi biologie havo/vwo 2028 versie 2;
-- controleer bestaande en ontbrekende BiNaS 7-verwijzingen;
-- maak waar relevant vraaggerichte hints en registreer waar BiNaS niet nodig is;
-- controleer context, vraagbeeld, correctievoorschrift en officiële aanvulling samen;
-- verwerk intern in kleine contextgroepen, zonder dat de gebruiker die ooit kiest.
+De initiële backfill betreft de 1.189 examenvragen die in de oefenmodule zijn opgenomen. De verwerking moet:
+- iedere vraag rubriceren aan de hand van de actuele CvTE-syllabi biologie havo/vwo 2028 versie 2 voor CE;
+- bestaande BiNaS 7-verwijzingen en hintstappen controleren en ontbrekende relevante hints opstellen;
+- vraag, gedeelde context, afbeeldingen, officieel correctievoorschrift en aanvullingen als één bron beoordelen;
+- volledige contextgroepen bijeenhouden;
+- uitsluitend nieuwe of gewijzigde bronnen opnieuw verwerken op basis van vraag-ID, sourceFingerprint en bundelhash.
 
-## 2. Nieuwe Examenverwerker-vragen automatisch verwerken
+De gebruiker bedient geen batches. De workflow selecteert en hervat ze zelfstandig.
 
-Bij iedere nieuwe of gewijzigde synchronisatie naar `data/examenverwerker-sync`:
-1. de bestaande publicatieworkflow bouwt en valideert de nieuwste oefendataset en AI-bronbundels;
-2. de reviewwachtrij vergelijkt vraag-ID's en sourceFingerprints met de laatst verwerkte versie;
-3. alleen nieuwe of gewijzigde bronnen worden opnieuw beoordeeld;
-4. de interne worker verwerkt automatisch volledige gedeelde contextgroepen;
-5. onafhankelijke inhoudscontrole en deterministische tests valideren de uitkomsten;
-6. machine-verified resultaten komen automatisch in de volgende oefenmodulebuild; uitzonderingen worden apart vastgelegd als `control_required`.
+## 2. Automatische triggers
 
-Geen terugkerende opdracht of batchaanlevering door de gebruiker.
+De draft-implementatie staat in .github/workflows/cloudflare-ai-content-review.yml:
+- na een succesvolle Publish reviewed exams to BioScope-run op main of data/examenverwerker-sync;
+- periodiek iedere zes uur om resterende items te hervatten;
+- handmatig via workflow_dispatch voor beheer/herstel.
 
-## 3. Interne status per vraag
+De workflow gebruikt GitHub Actions als scheduler en wachtrij. Workers AI wordt uitsluitend gebruikt voor interne inhoudsreview; er is geen aparte leerling-Worker nodig.
 
-- `pending`: wacht op verwerking.
-- `claimed`: tijdelijk opgepakt met lease/timeout, zodat een gecrashte run kan worden hervat.
-- `review_candidate`: modeluitvoer gereed, nog niet gevalideerd.
-- `machine_verified`: onafhankelijke reviewer en deterministische controles geslaagd.
-- `control_required`: bronnen onleesbaar, inhoudelijke onenigheid of onzekere koppeling.
-- `published`: machine-verified inhoud zit in de actuele oefenmodule.
+## 3. Verwerking en kwaliteitscontrole
 
-Elke beoordeling wordt gebonden aan de sourceFingerprint, bundelhash, broncommit, model- en promptversie. Bij een time-out of quota-fout blijft de vraag open. Alleen gewijzigde vragen worden opnieuw verwerkt. Een model mag nooit op basis van zijn eigen antwoord direct `machine_verified` toekennen.
+- scripts/create-review-batch.mjs controleert de identieke vraag-ID-verzamelingen in manifest, rubricering en BiNaS-register.
+- Iedere kandidaat wordt gecontroleerd op sourceFingerprint, volledige SHA-256-bundelhash en overeenkomst tussen manifest en bronbundel.
+- Gedeelde contextgroepen blijven bijeen; er worden maximaal acht vragen per interne run geselecteerd, zonder groepen te splitsen.
+- Tekstuele vragen zonder afbeeldingen mogen gewoon worden beoordeeld. Als een bundel wel afbeeldingen declareert maar die niet veilig bereikbaar zijn vanaf de goedgekeurde GitHub-bron, wordt de vraag control_required; ontbrekend beeldbewijs wordt niet stilzwijgend genegeerd.
+- De primaire modeluitvoer wordt deterministisch gevalideerd tegen de actieve syllabus-taxonomie of BiNaS-tabelindex.
+- Een tweede model controleert de uitkomst onafhankelijk. Een ontbrekende reviewer-rationale, gemelde onzekerheid, afwijkende vraag-ID/fingerprint of inhoudelijk bezwaar blokkeert automatische verificatie.
+- Alleen machine_verified syllabusresultaten en expliciete machine_verified_no_binas_needed-beslissingen kunnen automatisch worden verwerkt. Nieuwe BiNaS-tabelkeuzes blijven kandidaten totdat de exacte privé-BiNaS-pagina afzonderlijk is gecontroleerd.
+- Uitzonderingen worden als control_required vastgelegd. Een time-out, quota- of API-fout stopt of stelt de run uit; de bron wordt niet als geslaagd gemarkeerd.
 
-## 4. Aansluiting op huidige GitHub-workflow
+## 4. Publicatie en hervatten
 
-`.github/workflows/publish-examenoefenen.yml` start al bij pushes naar `data/examenverwerker-sync` en controleert iedere 15 minuten of publicatie nodig is. Deze workflow bouwt en publiceert de oefendataset en AI-bronbundels, maar voert nu nog geen inhoudelijke AI-rubricering of BiNaS-review uit.
+Na een geslaagde review past scripts/apply-cloudflare-content-review.mjs de fingerprint-gebonden registers aan. De workflow commit uitsluitend:
+- scripts/exam-programme-rubricering.json;
+- ai-exam-bundles/editorial-overrides.json;
+- ai-exam-bundles/binas-review-progress.json;
+- ai-exam-bundles/cloudflare-ai-review-ledger.json;
+- ai-exam-bundles/cloudflare-ai-usage.json.
 
-De nieuwe verwerking moet direct achter deze workflow komen:
-- één initiële backfill van de bestaande 1.189 vragen;
-- automatisch starten na iedere geslaagde Examenverwerker-sync/publicatie;
-- openstaande items periodiek hervatten;
-- contextgroepen bijeenhouden, concurrency-locks toepassen en dubbel werk voorkomen;
-- uitsluitend machine-verified resultaten publiceren; uitzonderingen blijven buiten de leerlingomgeving.
+Als rubricering of hintinhoud verandert, start de publicatieworkflow opnieuw. Als alleen reviewmetadata verandert, hervat de interne wachtrij. De workflow gebruikt een concurrency-lock om gelijktijdige runs te voorkomen. Alleen dezelfde actuele fingerprint kan opnieuw worden overgeslagen; gewijzigde broninhoud wordt opnieuw beoordeeld.
 
-GitHub Actions standard runners zijn voor deze openbare repository gratis. GitHub Actions kan dus de scheduler/queue-orkestrator zijn, maar bevat zelf geen inhoudelijk AI-model.
+## 5. Cloudflare Workers AI en harde kostenbegrenzing
 
-## 5. Google: bruikbaar voor inhoud, niet volledig automatisch op Basic
+De gebruiker heeft bevestigd dat zijn Cloudflare-account Workers Free gebruikt en toestemming gegeven voor interne Workers AI-contentreview. De officiële documentatie vermeldt 10.000 neurons per account per UTC-dag. Op Workers Free worden verdere inferenceverzoeken na de limiet geweigerd; er is geen betaalde overloop. Het tegoed is accountbreed.
 
-Antigravity Remote Agents zijn op persoonlijke accounts ook gratis beschikbaar en kunnen GitHub en Google Drive als resources koppelen. Ze zijn geschikt voor een omvangrijke backfill terwijl de eigen pc uit staat.
+De code gebruikt Gemma 4 26B A4B als primaire multimodale reviewer en Qwen 3.8 27B als onafhankelijke multimodale controle. Cloudflare noemt Gemma expliciet als beschikbaar op Workers Free. De Qwen-modelpagina vermeldt geen vereiste upgrade naar Workers Paid; de eerste echte modeltoegang moet desondanks fail-closed worden behandeld: bij 401/403, betaalplan- of onbekende toegangsfout stopt de workflow zonder fallback of retry naar een ander model.
 
-De actuele Remote Agents-documentatie vermeldt echter dat terugkerende cloudautomatiseringen (scheduled automations) Google AI Pro/Ultra of een geschikt zakelijk plan vereisen; ze zijn niet inbegrepen bij Free of Google AI Plus. De gratis Antigravity-route kan dus wel helpen met een gestart langlopend werk, maar levert niet de gewenste gratis automatische GitHub-sync-trigger.
+De interne reservering is maximaal 7.000 geschatte neurons per UTC-dag. Dit is een aanvullende veiligheidsmarge, geen exacte meter en geen factuurbeveiliging. De harde bescherming is het account op Workers Free houden. Nooit upgraden, betaalde overages activeren, AI Gateway-credits kopen of een model kiezen waarvoor Workers Paid vereist is. Bij quota- of capaciteitsfouten wordt gewacht tot de volgende UTC-dag.
 
-De Gemini Developer API heeft een gratis gebruiksniveau, maar Google verbiedt gebruik van de API als onderdeel van een website/app/service die gericht is op of waarschijnlijk wordt gebruikt door minderjarigen. Omdat BioScope door leerlingen onder 18 kan worden gebruikt, gebruiken we deze API niet zonder expliciete bevestiging dat een strikt interne contentvoorbereidingsroute buiten die beperking valt.
+## 6. BiNaS en gegevensgrenzen
 
-## 6. Afgebakende gratis AI-kandidaat: Cloudflare Workers AI
+De volledige BiNaS 7-PDF blijft privé en wordt niet naar GitHub, Cloudflare, R2 of een publieke URL gekopieerd. Deze eerste AI-reviewroute ontvangt geen BiNaS-pagina's. Ze gebruikt alleen eigen tabel-ID-metadata, bestaande BioScope-notities en vraag-/examensources. Een nieuw voorgesteld tabelnummer blijft candidate_requires_private_binas_page; het mag niet als inhoudelijk gevalideerd worden gepubliceerd. no_binas_needed kan wel automatisch worden vastgelegd als beide modellen dat onderbouwen en de deterministische checks slagen.
 
-De gebruiker heeft bevestigd dat zijn Cloudflare-account Workers Free gebruikt en toestemming gegeven om Workers AI voor de interne contentreview te gebruiken. De actuele prijspagina vermeldt 10.000 neurons per account per UTC-dag. Op Workers Free worden verdere inferenceverzoeken na het bereiken van de limiet geweigerd; er is geen betaalde overloop. Het tegoed is accountbreed, dus ander Workers AI-gebruik telt mee. Het model `@cf/google/gemma-4-26b-a4b-it` ondersteunt tekst en beeld.
+Geen leerlingnamen, leerling-ID's, leerlingantwoorden of andere leerlingpersoonsgegevens gaan naar de contentreview.
 
-Een aparte backoffice-reviewworkflow gebruikt GitHub Actions voor events en planning, met Workers AI alleen voor inhoudelijke beoordeling. Geen leerling-Worker-deployment of leerlingverkeer. Een interne reserveringslimiet van 7.000 neurons is een extra voorzichtigheidsmarge, geen exacte garantie voor werkelijk verbruik. De harde kostenbeveiliging is dat het account Workers Free blijft en Cloudflare verdere verzoeken na de gratis limiet weigert. Nooit upgraden, betaalde overages activeren of betaalde modellen gebruiken. Stop bij quota-, betaalplan- of onbekende API-fouten en hervat pas na de UTC-reset.
+R2 wordt volledig niet gebruikt: geen bucket, object, listing, upload, download, binding, public URL of abonnement.
 
-De gebruiker heeft expliciet verzocht zeer voorzichtig met R2 te zijn. Deze route gebruikt R2 niet.
+## 7. Vrijgave- en activeringsstatus
 
-## 7. BiNaS en kwaliteitsgrenzen
+De implementatie staat in draft-PR #179 (https://github.com/aadpors/biologie-in-ontwikkeling/pull/179) en is nog niet samengevoegd naar main. De workflow is standaard geblokkeerd en vereist alle drie:
+- repository variable BIOSCOPE_CLOUDFLARE_AI_ENABLED=true;
+- repository variable BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED=true;
+- secret CLOUDFLARE_API_TOKEN met uitsluitend Workers AI-toegang, plus CLOUDFLARE_ACCOUNT_ID.
 
-- De BiNaS 7-PDF blijft uitsluitend in privé-opslag. Een worker haalt alleen de voor de actieve vraag benodigde pagina-/tekstfragmenten op; geen volledige PDF of scan in GitHub of modeloutput.
-- De actieve syllabusbron is CvTE havo/vwo 2028 versie 2 voor CE; geen uitgestelde SLO-programma-indeling vanaf 2029.
-- Geen geforceerde BiNaS-tabel bij vragen waar die niet rechtstreeks helpt.
-- Modeluitvoer wordt tegen vraagbeeld, gedeelde context, CV, aanvullingen, syllabusindex en BiNaS-bron gecontroleerd.
-- Een onleesbare bron, afwijkende fingerprint of inhoudelijke onenigheid leidt tot `control_required`; de rest van de wachtrij gaat door.
-- De leerling-AI blijft losstaan van deze interne contentreview en blijft uitgeschakeld totdat een afzonderlijke vrijgaveprocedure dit toestaat.
-
-## 8. Beslispunt voor volledig automatisch draaien
-
-Google Antigravity Free biedt niet de vereiste gratis cloudplanning. De Gemini API is niet zonder voorwaardenbevestiging geschikt vanwege de minderjarigenrestrictie. De technisch passende kandidaat voor automatisch verwerken op GitHub-sync-events zonder abonnement is daarom een afzonderlijke Workers AI-backofficeworker met een harde gratis daglimiet.
-
-Deze kandidaat wordt niet stilzwijgend aangezet: de gebruiker heeft eerder gevraagd Cloudflare minimaal te belasten.
+Geen modelaanroep, productie-deployment of R2-actie is door deze PR uitgevoerd. Eerst moeten de laatste CI-runs en de volledige publicatie-/toegangslogica slagen. De leerling-AI blijft losstaan en buiten deze vrijgave.
