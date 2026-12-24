@@ -82,7 +82,7 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
       endterm_label: "P3 · Interactie in ecosystemen",
       concept_code: "P3.2 Duurzame ontwikkeling",
       rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
-      specification_ref: "P3.2",
+      specification_ref: "P3.2, specificatie 1",
       mastery_level: "verklaren",
       mastery_verb: "Uitleggen",
       evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
@@ -90,7 +90,7 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
     }
   };
   assert.equal(validateSyllabusResult(result, {
-    question, taxonomy, level: "havo", specificationText: "P3.2 Duurzame ontwikkeling"
+    question, taxonomy, level: "havo", specificationText: "P3.2, specificatie 1 — Duurzame ontwikkeling"
   }).valid, true);
 
   const invalid = structuredClone(result);
