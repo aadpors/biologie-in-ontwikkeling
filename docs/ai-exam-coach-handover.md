@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — BiNaS-review vwo 2024 t2 Q33–36 afgerond
+Laatst bijgewerkt: 24 december 2026 — CI-correctie havo 2022 t1 Q27
 
 ## Doel en uitgangspunten
 
@@ -2407,3 +2407,7 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Alle vier vragen hebben twee hintstappen; alle vier staan op `no_binas_needed`. Daarmee is de BiNaS-review van vwo 2024 tijdvak 2 Q01–36 afgerond (21 vragen zonder directe tabelkoppeling en 15 vragen met een of meer directe koppelingen in dit examen).
 - Correctie op de Q17–32-batchnotitie: de zeven gekoppelde vragen bevatten **negen** tabelverwijzingen, niet tien.
 
+### CI-correctie havo 2022 tijdvak 1 Q27 (24 december 2026)
+
+- De bestaande regressietest vereiste de expliciete beoordelingsnotitie `1 onjuist, 2 onjuist, 3 juist`. De vraaguitsnede en het officiële CV zijn gecontroleerd; de notitie en de twee hints zijn inhoudelijk aangescherpt.
+- De regressietest blijft ongewijzigd. Controleer de nieuwe Validate website-run na deze broncorrectie.

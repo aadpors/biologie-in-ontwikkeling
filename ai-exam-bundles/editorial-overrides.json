@@ -628,15 +628,16 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een GloFish is genetisch gemodificeerd. Beoordeel per uitspraak of het kenmerk rechtstreeks volgt uit de beschreven genetische verandering."
+          "text": "Het transgen komt alleen tot expressie in spiercellen. Beoordeel daarom of uitspraken over huidcellen werkelijk iets zeggen over de aanwezigheid van het fluorescerende eiwit."
         },
         {
           "stage": 2,
-          "text": "Volgens het correctievoorschrift zijn uitspraken 1 en 2 onjuist en uitspraak 3 juist. Koppel elk oordeel aan het mechanisme, niet alleen aan het feit dat het een GGO is."
+          "text": "Uitspraken 1 en 2 zijn onjuist: de fluorescentie wordt bepaald door de aanwezigheid van het fluorescerende eiwit, niet door andere aminozuren in huidcellen of het vaker delen daarvan. Uitspraak 3 is juist: door de geringere weefseldikte kan de fluorescentie minder sterk lijken."
         }
       ],
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Correcte gesloten beoordeling: 1 onjuist, 2 onjuist, 3 juist. Uitspraken 1 en 2 verwarren expressie van het transgen in spiercellen met eigenschappen van huidcellen; uitspraak 3 is juist omdat de geringere dikte van huidweefsel de fluorescentie minder sterk kan laten lijken."
       ]
     },
     "havo-2022-t1-q28": {
