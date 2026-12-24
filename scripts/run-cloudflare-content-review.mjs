@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { buildReviewBatch } from "./create-review-batch.mjs";
 import {
@@ -12,7 +13,8 @@ import {
   reviewPrompts,
   sha256,
   validateBinasResult,
-  validateSyllabusResult
+  validateSyllabusResult,
+  verifyQuestionImages
 } from "./cloudflare-content-review-utils.mjs";
 
 const ROOT = process.cwd();
@@ -183,6 +185,13 @@ async function main() {
   if (process.env.BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED !== "true") {
     throw new Error("Modelaanroep geblokkeerd: bevestig eerst dat Workers Free actief is.");
   }
+  const repositoryCommit = execFileSync("git", ["rev-parse", "HEAD"], {
+    cwd: ROOT,
+    encoding: "utf8"
+  }).trim();
+  if (!/^[a-f0-9]{40}$/i.test(repositoryCommit)) {
+    throw new Error("De exacte BioScope-publicatiecommit kan niet worden vastgesteld; geen afbeeldings- of modelaanroepen uitgevoerd.");
+  }
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
   const binasProgress = readJson(path.join(ROOT, "ai-exam-bundles/binas-review-progress.json"), "BiNaS-voortgang");
@@ -222,6 +231,7 @@ async function main() {
     lane: selectedLane,
     createdAt: new Date().toISOString(),
     models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
+    repositoryCommit,
     sourceSnapshot: batch.sourceSnapshot,
     selectedQuestionCount: batch.selectedQuestionCount,
     remainingCandidateCount: batch.remainingCandidateCount,
@@ -238,7 +248,7 @@ async function main() {
 
   for (const group of output.stoppedReason ? [] : batch.groups) {
     for (const question of group.questions) {
-      const images = collectQuestionImages(group, question);
+      const images = collectQuestionImages(group, question, REVIEW_LIMITS.maxImagesPerQuestion, { sourceCommit: repositoryCommit });
       if (!images.valid) {
         output.results.push({
           questionId: question.questionId,
@@ -246,9 +256,31 @@ async function main() {
           bundlePath: question.bundlePath,
           bundleSha256: question.bundleSha256,
           status: "control_required",
+          imageCount: 0,
+          imageIntegrity: "not_verified",
           errors: [images.reason],
           reviewer: null
         });
+        continue;
+      }
+
+      const imageIntegrity = await verifyQuestionImages(images.images);
+      if (!imageIntegrity.valid) {
+        output.results.push({
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          bundlePath: question.bundlePath,
+          bundleSha256: question.bundleSha256,
+          status: imageIntegrity.retryable ? "deferred" : "control_required",
+          imageCount: images.images.length,
+          imageIntegrity: "not_verified",
+          errors: [imageIntegrity.reason, ...(imageIntegrity.details ? [imageIntegrity.details] : [])],
+          reviewer: null
+        });
+        if (imageIntegrity.retryable) {
+          output.stoppedReason = "source_image_integrity_check_temporary_failure";
+          break;
+        }
         continue;
       }
 
@@ -272,6 +304,7 @@ async function main() {
         bundleSha256: question.bundleSha256,
         reservedNeurons: reserve,
         imageCount: images.images.length,
+        imageIntegrity: images.images.length ? "verified_sha256" : "not_required",
         primary: null,
         reviewer: null,
         status: "control_required",
