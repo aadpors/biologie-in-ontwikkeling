@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T19:00:22.855Z",
+  "generatedAt": "2026-12-24T19:04:52.511Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -15,8 +15,8 @@
     "existingReferences": 31,
     "notStarted": 147,
     "referenceVerified": 63,
-    "noBinasNeeded": 122,
-    "hintsDrafted": 788,
+    "noBinasNeeded": 124,
+    "hintsDrafted": 786,
     "validated": 38
   },
   "questions": {
@@ -2398,7 +2398,7 @@
     "havo-2022-t2-q26": {
       "questionId": "havo-2022-t2-q26",
       "bundleComplete": true,
-      "sourceFingerprint": "618fb4617680496f51a72fc006450b28af792197fa74c7924711f37007d02f4f",
+      "sourceFingerprint": "41baada7b492ab86b6064d96e24592926b8cc4f50b7a5f54e48d671eb5ff65fd",
       "status": "no_binas_needed",
       "referenceTables": [],
       "hintsStatus": "validated",
@@ -2409,7 +2409,7 @@
     "havo-2022-t2-q27": {
       "questionId": "havo-2022-t2-q27",
       "bundleComplete": true,
-      "sourceFingerprint": "61cad5928bc8e0ea492c8cc6993e172dcb280d0e9f4e38b392c240d8f0640430",
+      "sourceFingerprint": "ac3e96024f2ec9cc0ecfaa491d7a864597e55087aeae9585dd31d96688c10041",
       "status": "no_binas_needed",
       "referenceTables": [],
       "hintsStatus": "validated",
