@@ -2365,13 +2365,13 @@
     "havo-2022-t2-q23": {
       "questionId": "havo-2022-t2-q23",
       "bundleComplete": true,
-      "sourceFingerprint": "ec3ea73182cb9fe0558b824101cbfbee96dff0449820c1c040a2c9cd681171f3",
+      "sourceFingerprint": "a70e8ef9ced71d10626fcb5c356f31e836a1f0752ec4fb7f95c5fde03d9a101d",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted_need_review",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Inhoudelijke beeldcontrole blijft vereist."
+      "notes": "Twee hints voor grafiekselectie: assen en onafhankelijke/afhankelijke variabele identificeren; daarna controleren welke grafiek de onderzochte relatie correct weergeeft. CV geeft antwoord D. Exacte grafiekopties/context niet visueel geïnspecteerd; geen BiNaS-koppeling nodig."
     },
     "havo-2022-t2-q24": {
       "questionId": "havo-2022-t2-q24",
