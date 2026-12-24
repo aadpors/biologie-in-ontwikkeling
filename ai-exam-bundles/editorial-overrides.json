@@ -8763,11 +8763,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Bij een infectie maakt het afweersysteem antistoffen tegen antigenen. Die antistoffen kunnen ziekteverwekkers of virusdeeltjes herkennen."
+          "text": "Bij long covid kunnen veranderingen in de bloedsomloop of zuurstofvoorziening bijdragen aan klachten. Kijk naar het transport van zuurstof door het bloed."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft B. Kijk welke transport- of afweercomponent in de antwoordopties de beschreven functie vervult; de exacte optie-redenering blijft voorlopig zonder beeldcontrole."
+          "text": "Het CV geeft B. Volg de route van zuurstof vanuit de longen naar de weefsels en beoordeel welke transportstap in de antwoordopties wordt beschreven."
         }
       ]
     },
@@ -8778,11 +8778,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "B-cellen kunnen na herkenning van een antigeen differentiëren tot cellen die grote hoeveelheden antistoffen produceren."
+          "text": "B-cellen worden na activatie onderdeel van de specifieke afweerreactie tegen een antigeen."
         },
         {
           "stage": 2,
-          "text": "Dat zijn plasmacellen; ook geactiveerde B-cellen wordt volgens het CV goedgekeurd."
+          "text": "Plasmacellen zijn geactiveerde B-cellen die grote hoeveelheden antistoffen produceren."
         }
       ]
     },
@@ -8793,11 +8793,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Niet alle T-cellen maken antistoffen. Sommige T-cellen schakelen geïnfecteerde lichaamscellen uit."
+          "text": "Niet alle T-cellen maken antistoffen. Sommige herkennen geïnfecteerde lichaamscellen en schakelen die uit."
         },
         {
           "stage": 2,
-          "text": "De gevraagde cellen zijn cytotoxische T-cellen (Tc-cellen), niet alleen T-cellen in het algemeen."
+          "text": "De gevraagde cellen zijn cytotoxische T-cellen (Tc-cellen), niet alleen algemeen aangeduide T-cellen."
         }
       ]
     },
@@ -8812,7 +8812,7 @@
         },
         {
           "stage": 2,
-          "text": "Daardoor past het antigeen mogelijk niet meer op de antistof of receptor van afweercellen/Tc-cellen, zodat binding en herkenning uitblijven."
+          "text": "Als het antigeen van vorm verandert, passen bestaande antistoffen of receptoren van afweercellen mogelijk niet meer en treedt geen goede binding op."
         }
       ]
     },
@@ -8823,7 +8823,7 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een controlegroep moet de onderzochte aandoening of blootstelling niet hebben, zodat het effect daarvan kan worden vergeleken."
+          "text": "Een controlegroep moet de relevante ziekte of blootstelling niet hebben, zodat je het effect van de onderzochte factor kunt vergelijken."
         },
         {
           "stage": 2,
@@ -8838,11 +8838,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Long covid kan samenhangen met veranderingen in de ademhaling en de gaswisseling. Denk aan de route van lucht en de diffusie van zuurstof."
+          "text": "Bij ademhaling wisselen zuurstof en koolstofdioxide uit tussen longblaasjes en bloed."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft A. Koppel de beschreven klacht aan de relevante onderdelen van het ademhalingsstelsel; exacte optie-redenering nog visueel controleren."
+          "text": "Het CV geeft A. Denk aan diffusie langs een concentratieverschil en aan het grote uitwisselingsoppervlak van de longblaasjes."
         }
       ]
     },
@@ -8853,11 +8853,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Ademhaling wordt automatisch bijgestuurd door het zenuwstelsel op basis van informatie over bloedgassen."
+          "text": "Ademhaling wordt automatisch geregeld door het ademhalingscentrum, dat reageert op veranderingen in bloedgassen."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft C. Let op de rol van chemoreceptoren en het ademhalingscentrum; exacte optie-redenering blijft voorlopig."
+          "text": "Het CV geeft C. Kijk vooral naar de invloed van CO2 en de regeling van ademfrequentie en -diepte."
         }
       ]
     },
@@ -8868,11 +8868,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een energiestroom in een ecosysteem loopt van producenten via consumenten en gaat bij elke stap deels verloren als warmte."
+          "text": "Een ecosysteemproject kan de beschikbaarheid van voedsel voor jonge patrijzen beïnvloeden."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft F. Bepaal de trofische niveaus en volg de richting van de energieoverdracht; exacte optie-redenering nog visueel controleren."
+          "text": "Het CV geeft F. Let op de energiestroom via producenten en consumenten en de rol van insecten als voedsel voor kuikens."
         }
       ]
     },
@@ -8883,7 +8883,7 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Jonge patrijzen groeien snel en hebben daarom voldoende bouwstoffen nodig."
+          "text": "Jonge patrijzen groeien snel en hebben daarvoor voldoende bouwstoffen nodig."
         },
         {
           "stage": 2,
@@ -8898,11 +8898,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een voedselrelatie beschrijft wie door wie wordt gegeten of welke soort van een andere soort afhankelijk is."
+          "text": "Een voedselrelatie beschrijft wie door wie wordt gegeten of wie van welke voedselbron afhankelijk is."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft C. Bepaal de richting van de voedselrelatie in de context van patrijzen en hun voedsel; exacte optie-redenering nog visueel controleren."
+          "text": "Het CV geeft C. Lees de pijlrichting in het voedselweb zorgvuldig: een pijl loopt van voedsel naar consument."
         }
       ]
     },
@@ -8913,11 +8913,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "De onderzoekers moeten meten in de periode waarin patrijskuikens daadwerkelijk aanwezig zijn en insecten eten."
+          "text": "De onderzoekers willen de beschikbaarheid van insecten meten op het moment dat patrijskuikens ervan afhankelijk zijn."
         },
         {
           "stage": 2,
-          "text": "Dat is (eind) mei, juni en eventueel juli; koppel de meetperiode aan het broedseizoen en de voedselbehoefte van kuikens."
+          "text": "Dat is vooral eind mei, juni en eventueel juli, wanneer de kuikens aanwezig zijn en insecten eten."
         }
       ]
     },
@@ -8928,11 +8928,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Koeien scheiden urine en ontlasting niet altijd op dezelfde plaats uit. Ook kunnen stikstofverbindingen in de bodem veranderen."
+          "text": "Urine en ontlasting komen in een weiland niet noodzakelijk op dezelfde plaats terecht. Ook veranderen stikstofverbindingen in de bodem."
         },
         {
           "stage": 2,
-          "text": "Een verklaring is dat mest en urine in de wei ruimtelijk gescheiden terechtkomen, of dat ammonium in de bodem wordt omgezet in nitraat."
+          "text": "Denk aan afzonderlijke plekken voor mest en urine en aan omzetting van ammonium in nitraat door bacteriën."
         }
       ]
     },
@@ -8943,11 +8943,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Homeostase houdt het inwendige milieu binnen bepaalde grenzen. Beoordeel de drie uitspraken afzonderlijk op de beschreven regelkring."
+          "text": "Homeostase is het handhaven van een relatief constant inwendig milieu door regelmechanismen."
         },
         {
           "stage": 2,
-          "text": "De CV-volgorde is 1 onjuist, 2 juist, 3 onjuist."
+          "text": "Volgens het CV zijn uitspraak 1 onjuist, 2 juist en 3 onjuist. Beoordeel of de beschreven reactie een afwijking tegengaat of juist versterkt."
         }
       ]
     },
@@ -8958,11 +8958,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Zonnedauw vangt insecten, maar is geen plant die volledig afhankelijk is van dierlijke voeding."
+          "text": "Zonnedauw vangt insecten, maar dat maakt de plant niet volledig afhankelijk van dierlijk voedsel."
         },
         {
           "stage": 2,
-          "text": "Zonnedauw bevat bladgroen en doet aan fotosynthese; het is autotroof en maakt zelf organische stoffen uit anorganische stoffen."
+          "text": "Zonnedauw bevat bladgroen en doet aan fotosynthese; de plant is autotroof en maakt zelf organische stoffen."
         }
       ]
     },
@@ -8973,11 +8973,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een populatie bestaat uit individuen van dezelfde soort in een bepaald gebied. Populatiegrootte verandert door geboorte, sterfte, immigratie en emigratie."
+          "text": "Populatiegrootte verandert door geboorte, sterfte, immigratie en emigratie."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft C. Kijk welke factor in de antwoordopties de populatie van de onderzochte soort beïnvloedt; exacte optie-redenering nog visueel controleren."
+          "text": "Het CV geeft C. Beoordeel welke factor de populatieomvang beïnvloedt en onderscheid die van veranderingen in individuele organismen."
         }
       ]
     },
@@ -8988,11 +8988,11 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Dynamiek in een ecosysteem hangt af van biotische en abiotische factoren en de relaties tussen soorten."
+          "text": "Beoordeel de drie uitspraken over het koeientoilet en de gevolgen voor de omgeving afzonderlijk."
         },
         {
           "stage": 2,
-          "text": "Volgens het CV zijn uitspraken 1, 2 en 3 alle niet juist. Controleer of elke uitspraak de ecologische relaties en populatieveranderingen correct weergeeft."
+          "text": "Volgens het CV zijn uitspraken 1, 2 en 3 alle niet juist. Controleer bij elke uitspraak de feitelijke stikstofroute en de werking van het systeem."
         }
       ]
     },
