@@ -2,6 +2,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import {
+  CLOUDFLARE_MODELS,
+  sha256,
+  validateBinasResult,
+  validateSyllabusResult
+} from "./cloudflare-content-review-utils.mjs";
 
 const ROOT = process.cwd();
 
@@ -28,6 +34,12 @@ function main() {
   if (review.schemaVersion !== 1 || !["syllabus", "binas"].includes(review.lane) || !Array.isArray(review.results)) {
     throw new Error("Onbekend reviewresultaatschema.");
   }
+  if (review.purpose !== "machine_review_candidate_not_approval" ||
+      review.models?.primary !== CLOUDFLARE_MODELS.primary ||
+      review.models?.verifier !== CLOUDFLARE_MODELS.verifier ||
+      !Number.isFinite(Date.parse(review.createdAt))) {
+    throw new Error("Reviewherkomst, modelidentiteit of tijdstempel is ongeldig; niets toegepast.");
+  }
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
   const ledgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
@@ -41,6 +53,9 @@ function main() {
   const rubricPath = path.join(ROOT, "scripts/exam-programme-rubricering.json");
   const overridesPath = path.join(ROOT, "ai-exam-bundles/editorial-overrides.json");
   const progressPath = path.join(ROOT, "ai-exam-bundles/binas-review-progress.json");
+  const binasIndex = review.lane === "binas"
+    ? readJson(path.join(ROOT, "ai-exam-bundles/binas-reference-index.json"), "BiNaS-index")
+    : null;
   const rubric = review.lane === "syllabus" ? readJson(rubricPath, "CE-rubricering") : null;
   const taxonomy = review.lane === "syllabus"
     ? readJson(path.join(ROOT, "examenverwerker/0.19/rubricering-taxonomy.json"), "CvTE-taxonomie")
@@ -66,6 +81,54 @@ function main() {
     }
     requireHash(item.sourceFingerprint, "sourceFingerprint");
     requireHash(item.bundleSha256, "bundleSha256");
+    const bundleFile = path.resolve(ROOT, "ai-exam-bundles", item.bundlePath);
+    if (!bundleFile.startsWith(path.resolve(ROOT, "ai-exam-bundles") + path.sep) ||
+        !fs.existsSync(bundleFile) || sha256(fs.readFileSync(bundleFile)) !== item.bundleSha256) {
+      skipped.push({ questionId, reason: "current_bundle_hash_mismatch" });
+      continue;
+    }
+
+    const question = review.lane === "syllabus" ? questionById.get(questionId) : null;
+    if (review.lane === "syllabus" && !question) {
+      skipped.push({ questionId, reason: "rubric_record_missing" });
+      continue;
+    }
+    const verifierPass = item.reviewer?.questionId === questionId &&
+      item.reviewer?.sourceFingerprint === item.sourceFingerprint &&
+      item.reviewer?.verdict === "pass" && Array.isArray(item.reviewer?.issues) &&
+      item.reviewer.issues.length === 0 && typeof item.reviewer.rationale === "string" &&
+      item.reviewer.rationale.trim().length >= 20;
+    if (item.status === "machine_verified" || item.status === "machine_verified_no_binas_needed" ||
+        item.status === "candidate_requires_private_binas_page") {
+      if (!verifierPass || !item.primary ||
+          item.primary.questionId !== questionId || item.primary.sourceFingerprint !== item.sourceFingerprint) {
+        skipped.push({ questionId, reason: "primary_or_independent_reviewer_attestation_invalid" });
+        continue;
+      }
+      const validation = review.lane === "syllabus"
+        ? validateSyllabusResult(item.primary, {
+            question, taxonomy,
+            specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[question.level].content,
+            level: question.level
+          })
+        : validateBinasResult(item.primary, { question: { questionId, sourceFingerprint: item.sourceFingerprint }, binasIndex });
+      if (!validation.valid) {
+        skipped.push({ questionId, reason: "apply_time_primary_revalidation_failed", errors: validation.errors });
+        continue;
+      }
+      if (review.lane === "syllabus" && item.status !== "machine_verified") {
+        skipped.push({ questionId, reason: "syllabus_status_mismatch" });
+        continue;
+      }
+      if (review.lane === "binas" && item.status === "machine_verified_no_binas_needed" && item.primary.status !== "no_binas_needed") {
+        skipped.push({ questionId, reason: "no_binas_status_mismatch" });
+        continue;
+      }
+      if (review.lane === "binas" && item.status === "candidate_requires_private_binas_page" && item.primary.status !== "ready") {
+        skipped.push({ questionId, reason: "binas_candidate_status_mismatch" });
+        continue;
+      }
+    }
 
     const prior = ledger.questions?.[questionId]?.[review.lane];
     if (prior?.sourceFingerprint === item.sourceFingerprint &&
