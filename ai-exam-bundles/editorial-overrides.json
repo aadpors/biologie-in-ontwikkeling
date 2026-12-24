@@ -3683,6 +3683,126 @@
       "editorialNotes": [
         "Opgave, contextfragmenten 21–23, tabel 1 en officieel CV visueel gecontroleerd. CV C: alleen uitspraak 2. Totale percentages per grootte zijn 45%, 40%, 50%, dus geen dalende trend met grotere stenen; per positie 67%, 40%, 29%, dus hoger betekent groter aandeel uitgeplast. Geen BiNaS nodig; de tabel in de examenvraag is de databron."
       ]
+    },
+    "havo-2023-t2-q01": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Maak een kruisingstabel met de allelen van beide ouderdieren. Bepaal welk genotype bij haarloosheid hoort."
+        },
+        {
+          "stage": 2,
+          "text": "Tel de nakomelingen met dat genotype en deel door alle mogelijke uitkomsten. Noteer de kruising én de kans."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+      ]
+    },
+    "havo-2023-t2-q02": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een enkele haarloze nakomeling bewijst niet automatisch dat een eigenschap autosomaal overerft."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik de gegevens over ouders en nest: is er een waarneming die één overervingswijze uitsluit? CV: C, nog niet te bepalen."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+      ]
+    },
+    "havo-2023-t2-q03": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Koppel het ontbreken van een vacht aan warmte-isolatie: welke kat verliest bij dezelfde temperatuur meer warmte?"
+        },
+        {
+          "stage": 2,
+          "text": "Verbind het extra warmteverlies met energieverbruik: benoem dat de kat meer brandstof/energie moet verbruiken om haar temperatuur op peil te houden."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+      ]
+    },
+    "havo-2023-t2-q04": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bepaal met de kruisingstabel of familiegegevens hoeveel nakomelingen het gevraagde genotype kunnen hebben."
+        },
+        {
+          "stage": 2,
+          "text": "Deel het aantal passende uitkomsten door alle mogelijke uitkomsten en zet om naar een percentage. CV: D (67%)."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+      ]
+    },
+    "havo-2023-t2-q05": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Kies een nadeel dat rechtstreeks voortkomt uit een kenmerk van de designerkat; maak de oorzaak-gevolgrelatie duidelijk."
+        },
+        {
+          "stage": 2,
+          "text": "Denk aan kale huid en zonbeschadiging, sneller afkoelen, korte poten en beperkt springen, of ontbrekende snorharen en minder tastwaarneming."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+      ]
+    },
+    "havo-2023-t2-q06": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik de anatomische oriëntatie: het hart ligt niet precies in het midden en de linkerlong is kleiner."
+        },
+        {
+          "stage": 2,
+          "text": "Bepaal daarmee aan welke kant de aangeduide lymfeknoop ligt en noem zowel de zijde als het anatomische bewijs."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+      ]
+    },
+    "havo-2023-t2-q07": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk per aangeduid nummer de omvang van het orgaan vóór en na de beschreven situatie."
+        },
+        {
+          "stage": 2,
+          "text": "Vul per nummer groter, kleiner of gelijk in. CV: 1 kleiner, 2 kleiner, 3 gelijk gebleven; alle drie correct leveren 2 punten."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+      ]
+    },
+    "havo-2023-t2-q08": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag vraagt naar de ethische reden voor het ontbreken van een onbehandelde controlegroep, niet naar de werking van het medicijn."
+        },
+        {
+          "stage": 2,
+          "text": "Leg uit dat het om een mogelijk dodelijke infectieziekte gaat en dat patiënten daarom geen noodzakelijke behandeling bewust onthouden mag worden."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+      ]
     }
   }
 }
