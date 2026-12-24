@@ -7688,9 +7688,15 @@
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
         "concept_code": "M3.2 Celdifferentiatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stamcellen, celdifferentiatie en de vorming van gespecialiseerde cellen. De vraag vraagt om stamcellen; dat sluit aan bij M3.2 Celdifferentiatie.",
+        "rationale": "De vraag vraagt naar de naam van ongedifferentieerde cellen die kunnen uitgroeien tot gespecialiseerde zenuwcellen. Dit zijn stamcellen; de vraag sluit daarmee aan bij de eigenschappen van stamcellen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M3.2, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 11 vraagt de naam van ongedifferentieerde cellen. Het officiële correctievoorschrift geeft 'stamcellen'. Dit past bij M3.2.4, waarin eigenschappen van stamcellen worden beschreven.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7734,10 +7740,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
-        "concept_code": "M3.1 Genexpressie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt genexpressie van verschillen in genoom, genotype en karyotype bij zenuwcellen en ongedifferentieerde cellen.",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "De vraag toetst dat zenuwcellen en ongedifferentieerde cellen een ander patroon van genexpressie hebben. Tijdens celdifferentiatie worden specifieke genen tot expressie gebracht, waardoor cellen verschillende eigenschappen en functies krijgen. De vraag vraagt niet naar een verschil in genoom, genotype of karyotype.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M3.2, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 12 vraagt waarin zenuwcellen verschillen van ongedifferentieerde cellen. Het correctievoorschrift geeft D: een andere genexpressie. Dit sluit direct aan bij M3.2.3: celdifferentiatie ontstaat door expressie van specifieke genen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
