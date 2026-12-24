@@ -1823,3 +1823,12 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - De hints zijn uitsluitend op bundeltekst en CV-antwoordtekst gebaseerd. Vraag-, context- en CV-afbeeldingen moeten nog visueel worden gecontroleerd. Daarom staan de acht vragen op `hints_drafted`; geen BiNaS-tabel, `no_binas_needed` of `validated` toegekend.
 - Voortgang: 1.015 not_started; 2 reference_verified; 63 no_binas_needed; 197 hintsDrafted; 38 validated.
 - Volgende batch: havo 2023 tijdvak 2 Q09–16, na visuele controle van deze draftbatch.
+
+
+### havo 2023 tijdvak 2 Q09–16 — voorlopige hintdrafts (24 december 2026)
+
+- Q09–13 behandelen tuberculose/afweer: antigeen versus antistof en zwelling (CV A), Golgi en lysosoom (CV D), pH en lysozymwerking, antigeenpresentatie (CV C), en neus-slijmvlies/trilhaarepitheel.
+- Q14–16 behandelen mammoetsteppe/ecologie en genetische modificatie: schema met drie posities en plusjes, volledig genoom versus genexpressie (CV A), en term transgeen/GGO/GMO.
+- Per vraag twee voorlopige hints toegevoegd. Afbeeldingen konden in deze run niet worden geïnspecteerd; daarom status `hints_drafted`, geen `validated` of BiNaS-tabelclaims.
+- Voortgang nu: 1.007 not_started; 2 reference_verified; 63 no_binas_needed; 205 hintsDrafted; 38 validated.
+- Volgende batch Q17–24 van havo 2023 tijdvak 2; visuele controle blijft noodzakelijk.
