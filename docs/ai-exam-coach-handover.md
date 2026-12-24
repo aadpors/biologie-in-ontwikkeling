@@ -1959,3 +1959,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Voor MC-vragen waarvan de antwoordopties niet in de bundeltekst zijn opgenomen, zijn de hints bewust op het onderliggende concept gericht en blijft de exacte optie-redenering voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle achttien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 831 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 224 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende open items volgens manifest: havo 2022 tijdvak 2 Q07–08, daarna havo 2024 tijdvak 1.
+
+
+### Batch havo 2022 tijdvak 2 Q07–08 + havo 2024 tijdvak 1 Q01–16 — voorlopige hints (24 december 2026)
+
+- Achttien vragen, 36 hints. Havo 2022 t2: stofwisseling en contextgegevens bij avocado's. Havo 2024 t1: anatomie/functie hartklep, bloedstroom en hartcyclus, bloedstolling, afweer, stamceldifferentiatie, assimilatie/dissimilatie, overerving bij slakken, homeostase, natuurlijke selectie, onderzoeksopzet bij stedelijke versus landelijke slakken, taxonomische indeling en schaalberekening van een brandhaar.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Voor letterantwoorden en schema-/afbeeldingsvragen zijn de hints bewust conceptueel gehouden en is de exacte koppeling nog te controleren. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle achttien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 813 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 242 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2024 tijdvak 1 Q17–32.
