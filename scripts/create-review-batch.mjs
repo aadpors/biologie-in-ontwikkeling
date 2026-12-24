@@ -67,12 +67,15 @@ function readBundle(bundleDirectory, manifestEntry, bundleReader) {
       !/^questions\/[a-z0-9][a-z0-9._-]*\.json$/i.test(manifestEntry.bundlePath)) {
     fail("Onveilig of ongeldig bundelpad in manifest.");
   }
-  const bundle = bundleReader(bundleDirectory, manifestEntry.bundlePath);
-  const parsed = typeof bundle === "string" ? JSON.parse(bundle) : bundle;
+  const bundleSource = bundleReader(bundleDirectory, manifestEntry.bundlePath);
+  const sourceText = typeof bundleSource === "string"
+    ? bundleSource
+    : JSON.stringify(bundleSource, null, 2) + "\n";
+  const parsed = JSON.parse(sourceText);
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     fail("Bronbundel is geen JSON-object: " + manifestEntry.bundlePath);
   }
-  return parsed;
+  return { bundle: parsed, bundleSha256: sha256(sourceText) };
 }
 
 function safeImageList(images, kind) {
@@ -114,11 +117,7 @@ function addContextImages(group, bundle) {
 }
 
 function sortGroups(groups) {
-  return groups.sort((a, b) => {
-    const left = a.questions[0];
-    const right = b.questions[0];
-    return left.order - right.order;
-  });
+  return groups.sort((a, b) => a.order - b.order);
 }
 
 /**
@@ -176,7 +175,6 @@ export function buildReviewBatch({
   let syllabusCandidates = 0;
   let binasCandidates = 0;
   const orderedRubric = rubricQuestions;
-  const candidateRecords = [];
 
   for (let index = 0; index < orderedRubric.length; index += 1) {
     const rubricQuestion = orderedRubric[index];
@@ -197,7 +195,11 @@ export function buildReviewBatch({
       : !isBinasReviewComplete(binasRecord);
     if (!candidate) continue;
 
-    const bundle = readBundle(bundleDirectory, manifestEntry, bundleReader);
+    const { bundle, bundleSha256 } = readBundle(bundleDirectory, manifestEntry, bundleReader);
+    if (typeof manifestEntry.bundleSha256 === "string" &&
+        bundleSha256 !== manifestEntry.bundleSha256) {
+      fail(id + ": bronbundel wijkt af van de SHA-256 in het manifest.");
+    }
     if (bundle.questionId !== id ||
         bundle.sourceFingerprint !== manifestEntry.sourceFingerprint ||
         bundle.complete !== true ||
@@ -284,7 +286,6 @@ export function buildReviewBatch({
     if (selectedCount >= limit) break;
   }
 
-  const selectedIds = new Set(selectedGroups.flatMap(group => group.questions.map(question => question.questionId)));
   const remainingCandidateCount = (lane === "syllabus" ? syllabusCandidates : binasCandidates) - selectedCount;
 
   return {
