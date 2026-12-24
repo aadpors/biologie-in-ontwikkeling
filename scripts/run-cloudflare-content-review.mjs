@@ -44,7 +44,7 @@ function parseArgs(argv) {
     else throw new Error("Onbekende optie: " + key);
     i += 1;
   }
-  if (!["syllabus", "binas"].includes(options.lane)) throw new Error("Gebruik --lane syllabus of --lane binas.");
+  if (!["auto", "syllabus", "binas"].includes(options.lane)) throw new Error("Gebruik --lane auto, syllabus of binas.");
   if (!Number.isInteger(options.limit) || options.limit < 1 || options.limit > REVIEW_LIMITS.maxQuestionsPerRun) {
     throw new Error("Limit moet tussen 1 en " + REVIEW_LIMITS.maxQuestionsPerRun + " liggen.");
   }
@@ -148,8 +148,8 @@ async function main() {
   const taxonomy = readJson(path.join(ROOT, "examenverwerker/0.19/rubricering-taxonomy.json"), "CvTE-taxonomie");
   const binasIndex = readJson(path.join(ROOT, "ai-exam-bundles/binas-reference-index.json"), "BiNaS-index");
 
-  const batch = buildReviewBatch({
-    lane: options.lane,
+  const buildBatch = lane => buildReviewBatch({
+    lane,
     limit: options.limit,
     manifest,
     binasProgress,
@@ -162,12 +162,22 @@ async function main() {
     }
   });
 
+  let selectedLane = options.lane;
+  let batch;
+  if (selectedLane === "auto") {
+    const syllabusQueue = buildBatch("syllabus");
+    selectedLane = syllabusQueue.queueCounts.syllabusPending > 0 ? "syllabus" : "binas";
+    batch = selectedLane === "syllabus" ? syllabusQueue : buildBatch("binas");
+  } else {
+    batch = buildBatch(selectedLane);
+  }
+
   const usagePath = path.join(ROOT, options.usage);
   const usage = readUsage(usagePath);
   const output = {
     schemaVersion: 1,
     purpose: "machine_review_candidate_not_approval",
-    lane: options.lane,
+    lane: selectedLane,
     createdAt: new Date().toISOString(),
     models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
     sourceSnapshot: batch.sourceSnapshot,
@@ -194,7 +204,7 @@ async function main() {
         continue;
       }
 
-      const prompts = reviewPrompts({ lane: options.lane, question, group, taxonomy, binasIndex });
+      const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
       if (usage.estimatedNeuronsReserved + reserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
@@ -225,7 +235,7 @@ async function main() {
         resultRecord.primary = parseJsonResponse(first.payload);
         resultRecord.primaryUsage = first.usage;
 
-        const validation = options.lane === "syllabus"
+        const validation = selectedLane === "syllabus"
           ? validateSyllabusResult(resultRecord.primary, {
               question,
               taxonomy,
@@ -254,7 +264,7 @@ async function main() {
         if (!reviewerResultMatches(resultRecord.reviewer, question)) {
           resultRecord.errors.push("independent_model_review_failed_or_disagreed");
           resultRecord.status = "control_required";
-        } else if (options.lane === "syllabus") {
+        } else if (selectedLane === "syllabus") {
           resultRecord.status = "machine_verified";
         } else if (resultRecord.primary.status === "no_binas_needed") {
           resultRecord.status = "machine_verified_no_binas_needed";
