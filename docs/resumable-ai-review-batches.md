@@ -163,3 +163,7 @@ Voer één pilot uit met één contextgroep van maximaal 8 vragen:
 - laat de agent uitsluitend een draft-PR openen; geen merge.
 
 Pas na een geslaagde pilot schalen we op naar grotere contextgroepen en de syllabuslane. De PDF blijft in de privé Drive-resource en wordt niet naar de repository gekopieerd.
+
+## Gewenste eindwerking — gebruiker levert geen batches aan
+
+De batchplanner is uitsluitend een intern onderdeel van een automatische verwerkingsstraat. De gebruiker hoeft geen vraagnummers, contextgroepen, batchgroottes of vervolgopdrachten aan te leveren. De bestaande achterstand wordt via een eenmalige backfill afgewerkt; daarna start verwerking vanzelf na iedere nieuwe of gewijzigde Examenverwerker-sync. De bestaande publicatieworkflow detecteert syncs en bouwt nu al de dataset, maar voert nog geen inhoudelijke AI-rubricering of BiNaS-review uit. De volledige gewenste keten, inclusief statusmodel, publicatiegrenzen en de beperking van de gratis Google-route, staat in `docs/automatic-exam-processing.md`.
