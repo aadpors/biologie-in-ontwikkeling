@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1063,
+    "notStarted": 1055,
     "referenceVerified": 2,
-    "noBinasNeeded": 39,
-    "hintsDrafted": 141,
-    "validated": 30
+    "noBinasNeeded": 45,
+    "hintsDrafted": 149,
+    "validated": 32
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -3243,89 +3243,93 @@
       "questionId": "havo-2023-t1-q09",
       "bundleComplete": true,
       "sourceFingerprint": "76e64225467abb974ba674842768e0f744709867d2982e3c0b6c2b98540b2f3f",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "93G"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV: 1 stikstoffixatie, 2 NH₃, 3 stikstofassimilatie, 4 aminozuur. BiNaS 7 tabel 93G (Stikstofkringloop) is eerder visueel gecontroleerd en ondersteunt de stikstoffixatie en omzetting van anorganische stikstof naar organische verbindingen."
     },
     "havo-2023-t1-q10": {
       "questionId": "havo-2023-t1-q10",
       "bundleComplete": true,
       "sourceFingerprint": "ed157602c78f1723b1bde50702a148eecca6b4da4f00b5e9ac2f6d5dafb01173",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 3 en 5 en officieel CV visueel gecontroleerd. CV: B, bij daslook ligt de minimumwaarde lager. Geen BiNaS nodig; grafiekinterpretatie."
     },
     "havo-2023-t1-q11": {
       "questionId": "havo-2023-t1-q11",
       "bundleComplete": true,
       "sourceFingerprint": "31ae5300b75f956120bda120569cbe9d32f92ee35a1947e75ef366c9775ef483",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 3 en 5 en officieel CV visueel gecontroleerd. CV: grote bladeren vangen meer licht op; schaduwplanten lopen minder gevaar uit te drogen. Een dikke cuticula is in de schaduw niet nodig en zou energie kosten. Geen directe BiNaS-koppeling."
     },
     "havo-2023-t1-q12": {
       "questionId": "havo-2023-t1-q12",
       "bundleComplete": true,
       "sourceFingerprint": "0b38cd3b4fee2319f230fb60051141be5951ea5b70ff92934954c7d6c8c3ee6c",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV: (invasieve) exoot / invasieve soort. Geen BiNaS nodig; definitie van een invasieve exoot."
     },
     "havo-2023-t1-q13": {
       "questionId": "havo-2023-t1-q13",
       "bundleComplete": true,
       "sourceFingerprint": "75d588d4679398594bb36cb400bf322a589f2d856e7a5307eced3076a8c76a2a",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV: bij maisteelt komt CO₂ sneller vrij; in het voedselbos wordt opgenomen CO₂ langduriger vastgelegd, onder meer in hout. Geen directe BiNaS-koppeling toegevoegd: de vraag draait om de opslagduur van koolstof in de twee teeltsystemen."
     },
     "havo-2023-t1-q14": {
       "questionId": "havo-2023-t1-q14",
       "bundleComplete": true,
       "sourceFingerprint": "9da9c4ad827cfd3b4f91bbcc23abdedf1c02be6bba37456841abc7e41c1cd389",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84A"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 6 en officieel CV visueel gecontroleerd. CV: 5–2–1–4 (ader van de baarmoeder, longslagader, longader, nierslagader). BiNaS 7 tabel 84A (Bloedsomloop volwassene) is in het privé-exemplaar visueel gecontroleerd; ondersteunt de route door longen en naar de nieren, maar toont de baarmoedervaten niet."
     },
     "havo-2023-t1-q15": {
       "questionId": "havo-2023-t1-q15",
       "bundleComplete": true,
       "sourceFingerprint": "88daf4814f333206631143f610279fc7807561a8aaee791aa738a327a52bd6d2",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 6 en officieel CV visueel gecontroleerd. CV: D — bovendruk neemt toe en onderdruk neemt toe. Geen directe BiNaS-koppeling toegevoegd: de vraag toetst het gevolg van vaatvernauwing voor perifere weerstand en bloeddruk."
     },
     "havo-2023-t1-q16": {
       "questionId": "havo-2023-t1-q16",
       "bundleComplete": true,
       "sourceFingerprint": "07b18ed5a331fdbdbf0c6ec9b80d3c0e57bcfe7aef2bb6311478952c40002b36",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 6 en officieel CV visueel gecontroleerd. CV: bij buikademhaling trekken buikspieren/middenrif(spieren) samen, waardoor extra druk op de baarmoeder ontstaat. Geen directe BiNaS-koppeling toegevoegd; de vraag vraagt om een mechanische verklaring van spiercontractie en buikholtedruk."
     },
     "havo-2023-t1-q17": {
       "questionId": "havo-2023-t1-q17",
