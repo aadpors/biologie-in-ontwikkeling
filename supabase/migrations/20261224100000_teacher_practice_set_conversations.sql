@@ -75,7 +75,7 @@ begin
   if not found then raise exception 'Gesprek niet gevonden'; end if;
   if p_question_id is not null and p_question_id<>v_question_id then raise exception 'De vraag komt niet overeen met het gesprek'; end if;
  else
-  if v_set.status<>'published'
+  if (v_set.status<>'published' and p_conversation_id is null)
     or coalesce((auth.jwt()->>'is_anonymous')::boolean,true)
     or coalesce(auth.jwt()->'app_metadata'->>'role','') in ('admin','teacher')
     or not exists(select 1 from public.bioscope_learner_profiles p where p.user_id=v_user) then
@@ -114,7 +114,7 @@ begin
 
  select jsonb_build_object(
   'set',jsonb_build_object('id',v_set.id,'title',v_set.title,'instructions',v_set.instructions,
-    'settings',v_set.settings,'owner_id',v_set.owner_id),
+    'settings',v_set.settings),
   'conversation_id',v_conversation_id,
   'question_id',v_question_id,
   'learner_code',upper(split_part(u.email,'@',1)),
@@ -184,7 +184,7 @@ begin
   if not found then raise exception 'Gesprek niet gevonden'; end if;
   v_role:='teacher';
  else
-  if v_set.status<>'published'
+  if (v_set.status<>'published' and v_conversation_id is null)
     or coalesce((auth.jwt()->>'is_anonymous')::boolean,true)
     or coalesce(auth.jwt()->'app_metadata'->>'role','') in ('admin','teacher')
     or not exists(select 1 from public.bioscope_learner_profiles p where p.user_id=v_user) then
