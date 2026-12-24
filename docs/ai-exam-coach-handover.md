@@ -2475,3 +2475,53 @@ De nieuwe read-only batchplanner staat in draft-PR [#179](https://github.com/aad
 De gebruiker heeft toestemming gegeven om de BiNaS 7-PDF in zijn eigen Gemini-bestandsomgeving te gebruiken. Upload naar een eigen Gemini Notebook moet door de gebruiker zelf gebeuren en alleen wanneer de gebruiksrechten van het eigen exemplaar deze cloudkopie en verwerking toestaan. De repository heeft geen toegang tot het Google-account. Notebook-bronnen worden niet automatisch toegankelijk voor Antigravity CLI; de CLI-worker is daarom nog niet gekoppeld of geactiveerd. Houd leerlinggegevens en leerlingantwoorden volledig buiten deze verwerking. Bekijk ook de actuele Gemini-privacyvoorwaarden; privé gebruik betekent niet dat gesprekken nooit voor serviceverbetering kunnen worden beoordeeld.
 
 De BiNaS-PDF, scans en tabelinhoud blijven buiten GitHub, BioScope en de AI-bronbundels. Alleen eigen vraaggerichte hints, tabel-ID's en noodzakelijke metadata worden vastgelegd. De bestaande Cloudflare R2-PR #159 blijft ongebruikt/open totdat de gekozen privébronroute definitief is.
+
+## Voorkeursroute herzien — Antigravity Remote Agents + Drive + GitHub (24 december 2026)
+
+De actuele voorkeursroute voor de inhoudelijke batchverwerking is gewijzigd na verificatie van de Google-documentatie. Gebruik niet langer de aanname dat een lokale Antigravity CLI-runner op zichzelf de beste route is.
+
+### Waarom deze route beter past
+
+Google Antigravity Remote Agents draaien in een door Google beheerde cloudomgeving. Een lopende agenttaak kan doorgaan wanneer de browser wordt gesloten of de eigen pc slaapt. Een Remote Agent-project kan drie soorten bronnen koppelen:
+- de BioScope GitHub-repository (voor de bronbundels, scripts, tests en review-PR's);
+- een bestand of map uit de eigen Google Drive (voor de privé BiNaS 7-PDF);
+- aanvullende projectinstructies en scripts.
+
+De agent leest gekoppelde Drive-bestanden op aanvraag. Gebruik daarom voor de BiNaS-PDF een privé Drive-bestand als projectresource, niet een publieke URL, GitHub-bestand of openbare R2-bucket. De upload naar Google Drive en de toegang voor het Remote Agent-project moeten door de gebruiker zelf worden ingesteld. Verifieer vóór cloudverwerking dat de gebruiksrechten van het eigen BiNaS-exemplaar dit toestaan.
+
+### Wat het gratis account wel en niet biedt
+
+- Remote Agents zijn beschikbaar voor persoonlijke Google-accounts, ook op het gratis niveau. Er is een beperkte agentquota die wekelijks wordt vernieuwd.
+- Google One Basic is geen Google AI Pro-abonnement en verhoogt deze agentquota niet.
+- De terugkerende cloudautomatiseringen (scheduled automations die doorlopen als de gebruiker offline is) vereisen Google AI Pro/Ultra of een daarvoor geschikt zakelijk plan. Die route gebruiken we dus niet.
+- De gratis werkwijze is: één Remote Agent-sessie starten, deze een afgebakend doel geven met het commando /goal, batches laten verwerken en de sessie hervatten wanneer de quota of een veilige controlegrens wordt bereikt. Geen belofte van onbeperkt of volledig zelfstandig nachtelijk werk.
+- Geen API-key of AI-credits gebruiken. Zet betaalde overages uit en controleer de account-/quotaweergave vóór grotere runs.
+
+### Beveiligde uitvoeringsinstellingen
+
+1. Maak in Antigravity een Remote Project aan en koppel de BioScope-repository via de persoonlijke GitHub-koppeling.
+2. Voeg de BiNaS-PDF vanuit Google Drive als privé Resource toe. Upload niet naar een openbare repo of publieke opslag.
+3. Kies voor Remote Agents expliciet de permission preset Request Review. De standaardinstelling kan ruimer zijn (Turbo/Always proceed); laat die niet ongemerkt actief voor dit project.
+4. Geef de agent alleen de taak om kandidaatresultaten in een aparte branch of PR te maken. Geen wijzigingen op main, geen merge, geen productiepublicatie, geen Worker-deployment en geen wijziging van AI-bronvrijgave.
+5. Houd de reeds gebouwde batchplanner als eerste stap: vraag-ID's, bronfingerprints en volledige bundelhashes moeten kloppen voordat inhoudelijke beoordeling start.
+6. Laat de agent per contextgroep werken, resultaten als JSON-kandidaat opslaan en daarna een aparte verifier draaien. Als een vraagbeeld, correctievoorschrift, aanvulling of BiNaS-pagina niet aantoonbaar is gecontroleerd, is de status control_required.
+7. Stop zonder statuswijziging bij quota-uitputting, ontbrekende bron, afwijkende fingerprint of ongeldige uitvoer. Geen automatische goedkeuring, ook niet wanneer de AI-verifier akkoord geeft.
+
+### Gemini Notebook API: aanvullende functie, geen primaire reviewworker
+
+De Gemini Notebook API is sinds november 2026 in Early Access Public Preview en kan gratis notebooks en bronnen beheren. De MCP-server biedt acht tools voor notebookbeheer, toevoegen/uploaden van bronnen en het lezen van bronmetadata. Deze API/MCP-interface biedt op dit moment geen tool om inhoudelijke vragen aan de notebook te stellen of notebookantwoorden op te halen. Hij is daarom géén directe vervanging voor de reviewworker.
+
+Gemini Notebook kan desgewenst door de gebruiker in de browser worden gebruikt voor handmatige bronraadpleging. Voor batchautomatisering gebruiken we liever de BiNaS-PDF als privé Google Drive-resource in Antigravity Remote Agents, zodat dezelfde agent zowel repository als naslagbron kan zien. De Notebook API kan later nog nuttig zijn voor bronbeheer, maar is nu geen vereiste.
+
+De API-preview kent aparte project- en gebruikerslimieten en accountlimieten voor aantal notebooks en bronnen. De limieten die Google publiceert noemen Free/Plus/Pro/Ultra; ga er niet vanuit dat Google One Basic extra notebook- of AI-capaciteit geeft. Gebruik de API dus niet tenzij daar een concrete noodzaak voor ontstaat.
+
+### Eerstvolgende test
+
+Voer één pilot uit met één contextgroep van maximaal 8 vragen:
+- koppel de repository en BiNaS-PDF als Remote Project-resources;
+- laat de agent eerst uitsluitend bronbeschikbaarheid en het lezen van één relevante BiNaS-pagina testen;
+- voer daarna één BiNaS-reviewbatch uit in kandidaatmodus;
+- controleer vraagbeeld, context, CV, tabelrelevantie, hints, sourceFingerprint en bundelhash;
+- laat de agent uitsluitend een draft-PR openen; geen merge.
+
+Pas na een geslaagde pilot schalen we op naar grotere contextgroepen en de syllabuslane. De PDF blijft in de privé Drive-resource en wordt niet naar de repository gekopieerd.
