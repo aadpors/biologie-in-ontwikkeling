@@ -1975,3 +1975,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. De letter-/nummerkoppelingen in Q24, Q26 en Q27 zijn daarom expliciet voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 797 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 258 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2024 tijdvak 1 Q33–48, indien aanwezig in manifest.
+
+
+### Batch havo 2024 tijdvak 1 Q33–45 — voorlopige hints (24 december 2026)
+
+- Dertien vragen, 26 hints. Onderwerpen: auto-immuunreactie en neurale signaaloverdracht; afweerlabels; energiestroom in voedselketens; essentiële aminozuren; kringloop van stoffen; volgorde van ecologische processen; trofische niveaus; eutrofiëring; osmose bij zout grondwater; celdifferentiatie; melkzuurgisting/anaerobe dissimilatie.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. De MC- en labelvragen zijn daarom conceptueel geformuleerd; exacte optie-/labelkoppeling blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle dertien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 784 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 271 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Geen Q46–48 in deze examengroep. Volgende batch: havo 2024 tijdvak 2 Q01–16.
