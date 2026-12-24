@@ -131,6 +131,9 @@ function main() {
         question.review_status = "ai_reviewed";
       }
       question.detailed_2028_review = detail;
+      if (item.status !== "machine_verified") {
+        question.current.revalidation_status = "detail_review_pending_control_required";
+      }
       applied.push({ questionId, lane: review.lane, status: detail.status });
     } else {
       const binasRecord = progress.questions?.[questionId];
@@ -230,7 +233,12 @@ function main() {
     writeJson(ledgerPath, ledger);
   }
 
-  console.log(JSON.stringify({ lane: review.lane, applied, skipped, stoppedReason: review.stoppedReason || null }, null, 2));
+  const summary = { lane: review.lane, applied, skipped, stoppedReason: review.stoppedReason || null };
+  if (process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, "applied_count=" + applied.length + "\\n");
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, "lane=" + review.lane + "\\n");
+  }
+  console.log(JSON.stringify(summary, null, 2));
 }
 
 const invoked = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
