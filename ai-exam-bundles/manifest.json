@@ -1831,9 +1831,9 @@
       "available": false,
       "reason": "awaiting_content_review",
       "reviewStatus": "pending",
-      "sourceFingerprint": "9aa0c83180426a26057e43a758b75fd5cd8224ae303e90baea28958397f208b8",
-      "bundlePath": "questions/havo-2022-t2-q10-d95a7af9080652b2.json",
-      "bundleSha256": "d95a7af9080652b25e1618776aec71b4af2895849e72fc3f7e74052c1c29c5b0"
+      "sourceFingerprint": "6be0e2c6032e8d84774c12fce4431ad464e015f5648f9309a02fff95c38f4a91",
+      "bundlePath": "questions/havo-2022-t2-q10-9c9ba444e0d9587d.json",
+      "bundleSha256": "9c9ba444e0d9587dbf3c671464b52569b55c5d62f3417df32413c8cf9fad0988"
     },
     "havo-2022-t2-q11": {
       "complete": true,
@@ -1841,9 +1841,9 @@
       "available": false,
       "reason": "awaiting_content_review",
       "reviewStatus": "pending",
-      "sourceFingerprint": "376ecdc8820cdf4a9ea126a965f968c772ca622dec70c574f76b28d2dfd00e4e",
-      "bundlePath": "questions/havo-2022-t2-q11-8c3aabfb66280530.json",
-      "bundleSha256": "8c3aabfb662805309c910a84e824d6c627f3dfe9534afcc9d92fc621c3d56711"
+      "sourceFingerprint": "601af2ef78491a29badeefd1cc9b7ee6e6cf71b28ae7e824607abf2cc4f0389a",
+      "bundlePath": "questions/havo-2022-t2-q11-145791a6662ada0d.json",
+      "bundleSha256": "145791a6662ada0d0d4dcca5f559c3528004d3863eab9c7c5f75004f9b6e594a"
     },
     "havo-2022-t2-q12": {
       "complete": true,
@@ -1851,9 +1851,9 @@
       "available": false,
       "reason": "awaiting_content_review",
       "reviewStatus": "pending",
-      "sourceFingerprint": "8d1115a1e2ab25b303bc316da9d6d3da9e11b861d73b3d50c9cdcdb80485dc90",
-      "bundlePath": "questions/havo-2022-t2-q12-79be678e47b57e89.json",
-      "bundleSha256": "79be678e47b57e8938a219ccbfb9363abc04ef37d4e231ffc3abb7029ea8d30e"
+      "sourceFingerprint": "6af02601182b37d9ef3d2156fcb3453ccb68a5b6b80e3116fd9333c104008a92",
+      "bundlePath": "questions/havo-2022-t2-q12-070a3b912dfda493.json",
+      "bundleSha256": "070a3b912dfda493cb968b8652df861d0e72bcfe9cbe8c818404cd614004572e"
     },
     "havo-2022-t2-q13": {
       "complete": true,
