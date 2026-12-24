@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t1-q26",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "5ed1bb9893630a3e054be80e23db1e707c87ebbfd2657c353d8c58a075bd9cd7",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-05",
+    "title": "Zeeslak maakt pijnstiller",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      26,
+      27,
+      28
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p14-q26",
+        "title": "Zeeslak maakt pijnstiller",
+        "order": 14,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q26",
+    "number": 26,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M3.1 Genexpressie",
+      "end": "M3 · Zelforganisatie van cellen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M3",
+          "official_codes": [
+            "C1"
+          ],
+          "endterm": "M3 · Zelforganisatie van cellen",
+          "concept_code": "M3.1 Genexpressie",
+          "specification_ref": "M3.1, specificatie 1",
+          "mastery_level": "benoemen",
+          "mastery_verb": "benoemen",
+          "rationale": "M3.1, specificatie 1, is rechtstreeks getoetst: de kandidaat gebruikt de relatie tussen RNA en eiwit om het aantal nucleotiden te berekenen dat codeert voor een polypeptide van 17 aminozuren. Elk aminozuur wordt door een codon van drie nucleotiden gecodeerd.",
+          "evidence": "De vraag zegt dat de kleinste gifstoffen uit 17 aminozuren bestaan en dat deze eiwitten worden gemaakt op basis van de code in een RNA-keten. Zij vraagt hoeveel nucleotiden dat coderende deel bevat. Het officiële correctievoorschrift geeft (17 × 3 =) 51 nucleotiden.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een aminozuur wordt gecodeerd door een codon van drie nucleotiden."
+    },
+    {
+      "stage": 2,
+      "text": "Vermenigvuldig het aantal aminozuren met drie: 17 × 3. Vermeld de uitkomst als aantal nucleotiden, niet als aantal aminozuren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "(uit 17 x 3 =) 51 (nucleotiden)",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-14.png",
+      "sha256": "1c51771aff4c1741705d6a0db6e47dbfef804ba79d98795cbc1df5eb7cf9add5",
+      "contentType": "image/png",
+      "sizeBytes": 118243,
+      "alt": "Contextfragment 14 bij Zeeslak maakt pijnstiller"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-26-47fa4ea38d23.png",
+      "sha256": "0a39f34f21921b4a4dab91a100b8cac1d77ccd7c69a3222aea00f63e4b25bf94",
+      "contentType": "image/png",
+      "sizeBytes": 32737,
+      "alt": "Examenopgave 26"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-open-26.jpg?v=bdc95b7ed4c36e715fc5f5e22d73a2ab77e40bdf885e557536259ffe219b099c",
+      "sha256": "bdc95b7ed4c36e715fc5f5e22d73a2ab77e40bdf885e557536259ffe219b099c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 9854,
+      "alt": "Officieel correctievoorschrift bij vraag 26"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q26",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-05"
+  }
+}
