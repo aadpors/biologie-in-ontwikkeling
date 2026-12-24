@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — BiNaS-review vwo 2024 t2 Q01–16 en CI-selectiecorrectie
+Laatst bijgewerkt: 24 december 2026 — BiNaS-review vwo 2024 t2 Q17–32
 
 ## Doel en uitgangspunten
 
@@ -2372,3 +2372,30 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Bronbestanden per reviewbatch worden atomair vastgelegd; de workflow hoort pas daarna manifestfingerprints, index en voortgang als gegenereerde output vast te leggen.
 - De twee runs na Q17–42 stopten bij de bestaande bundeltest; de indexstap zelf slaagde. De eerste ontbrekende waarschuwing bij havo 2022 Q31 is hersteld; de tweede testbevinding leidde tot verwijdering van de onjuiste havo 2022 Q33-override. Controleer de nieuwe run voordat gegenereerde fingerprints als bijgewerkt worden beschouwd.
 - Hervatpunt na deze batch: vwo 2024 tijdvak 2 Q17–32.
+
+
+### Batch vwo 2024 tijdvak 2 Q17–32 — BiNaS-koppelingen en hints (24 december 2026)
+
+- Zestien vraaguitsneden, drie gedeelde contextgroepen (Ambrosia, gentherapie en slaap/DNA) en de officiële correctievoorschriften gecontroleerd. Iedere contextgroep is één keer inhoudelijk beoordeeld; daarna zijn de vraagonderdelen per vraag gekoppeld.
+- **Directe BiNaS 7-koppelingen:**
+  - Q20 → 79D (Golgi-systeem) en 82C (darmvlok, haarvat en centraal lymfevat).
+  - Q21 → 68E (vetzuren naar acetyl-CoA en mitochondriale dissimilatie).
+  - Q22 → 82C (lymfeafvoer vanuit de darmvlok; ondersteunend voor chylomicronentransport).
+  - Q26 → 71M (plasmiden en genetische modificatie).
+  - Q28 → 93D (Hardy-Weinbergrelaties).
+  - Q31 → 68A (zuurstofverbruik bij oxidatieve fosforylering).
+  - Q32 → 88E (Na⁺/K⁺-pomp) en 88G (synaptische overdracht).
+- Geen directe tabelkoppeling voor Q17–19, Q23–25 en Q27, Q29–30. De verleidelijke alternatieven zijn bewust niet geforceerd: soortspecifieke tolerantiecurven, biotische factoren, emulgering, benoemen van pancreasproducten, systemische verspreiding van LPL, immunosuppressie bij virale gentherapie, onderzoeksopzet, lichtregulatie van melatonine en de specifieke melatoninesignaalroute.
+- Zeven vragen hebben samen tien tabelverwijzingen; negen vragen staan op `no_binas_needed`. Alle zestien hebben twee hintstappen. Hints blijven drafts; er is geen bundel goedgekeurd of vrijgegeven.
+- Contexthergebruik voorkomt herhaalde analyse van dezelfde achtergrond. De review is per 16 vragen afgebakend, met één broncommit voor overrides, voortgang, index en handover. De broncontrole en de CI-validatie zijn gescheiden: pas na de workflow-run worden gegenereerde fingerprints als bijgewerkt beschouwd.
+
+### Workflow-efficiëntie — vervolgafspraken (24 december 2026)
+
+1. **Batchgrens:** maximaal 16 vragen per broncommit; als één contextgroep uitzonderlijk veel vragen bevat, mag die groep als geheel worden afgerond maar niet opnieuw per vraag worden gelezen.
+2. **Eerst manifest, dan beeld:** haal alle bundelmetadata en correctievoorschriften voor de batch in één leesronde op. Maak daarna één lijst met unieke context-ID's en lees elk contextbeeld één keer; lees alleen de afzonderlijke vraagfragmenten per vraag.
+3. **Gerichte BiNaS-selectie:** begin bij de concepten uit de vraag en controleer alleen relevante BiNaS-pagina's. Voeg een tabel alleen toe als die de benodigde stap werkelijk ondersteunt; een algemene hoofdstuktitel is geen inhoudelijke koppeling.
+4. **Twee hintstappen:** hint 1 stuurt op de benodigde bron/biologische redenering; hint 2 maakt de denkstap concreet zonder het antwoord onnodig te verhullen. Bij gesloten vragen blijft de tweede hint verklarend.
+5. **Eén atomische commit:** overrides, voortgang, index en handover samen wijzigen; totalen, verplichte regressienotities en ontbrekende bundels vooraf controleren.
+6. **CI eerst controleren:** na elke commit de exacte workflow-run controleren. Bij falen de fout uit de joblogs oplossen; nooit regressietests verwijderen of verzwakken. Een timeout is geen reden om de batchinhoud opnieuw te analyseren.
+7. **Hervatpunt:** vwo 2024 tijdvak 2 Q33–36 (laatste vier vragen van dit examen); daarna volgend examen volgens de manifestvolgorde.
+

@@ -16236,6 +16236,332 @@
       "editorialNotes": [
         "Vraagbeeld, context over O. communa en officieel CV visueel gecontroleerd. Het CV vraagt specifiek om toename van natuurlijke vijanden na extra uitzetten van bladhaantjes. Een algemeen voedselweb in BiNaS toont geen relatie voor deze soort of deze biologische bestrijdingssituatie; geen tabel geforceerd."
       ]
+    },
+    "vwo-2024-t2-q17": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de tolerantiecurven van ambrosia en O. communa bij de laagste temperatuur. Welke soort heeft daar de grootste tolerantie?"
+        },
+        {
+          "stage": 2,
+          "text": "De uitspraak over de minimumtemperatuur is niet juist; vergelijk daarna de maximale neerslagwaarden. Alleen uitspraak 2 is juist: antwoord B."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde Ambrosia-context en officieel CV visueel gecontroleerd. De vraag vraagt om aflezen en vergelijken van soortspecifieke tolerantiecurven; BiNaS bevat geen curve voor deze twee soorten. Geen tabel geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q18": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Biotische factoren zijn invloeden die door levende organismen worden veroorzaakt. Denk aan interacties tussen ambrosia en andere soorten."
+        },
+        {
+          "stage": 2,
+          "text": "Voorbeelden zijn predatie door insecten, ziekteverwekkers, concurrentie met andere planten en de beschikbaarheid van voedsel voor herbivoren. Noem twee factoren die de overlevingskans kunnen beïnvloeden."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde Ambrosia-context en officieel CV gecontroleerd. De vraag vraagt om twee concrete biotische factoren die de overlevingskans van O. communa beïnvloeden. Een algemeen voedselweb zou geen specifieke factor voor deze soort toevoegen; geen BiNaS-tabel geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q19": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Proces P zorgt ervoor dat grote vetdruppels in kleinere druppeltjes worden verdeeld, zodat het oppervlak voor lipase groter wordt. Welk proces is dat?"
+        },
+        {
+          "stage": 2,
+          "text": "Dit is emulgeren. De gal die hiervoor nodig is, wordt geproduceerd door de lever (en opgeslagen in de galblaas)."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde context Gentherapie nagemaakt en officieel CV gecontroleerd. Het antwoord is emulgeren en lever. BiNaS 82C lokaliseert lever en galblaas, maar toont niet het emulgeren als proces; de tabel is daarom niet als inhoudelijke bronkoppeling opgenomen."
+      ]
+    },
+    "vwo-2024-t2-q20": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "79D",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 79D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "82C",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82C in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de route van vetverteringsproducten in de darmepitheelcel. Q is een organel dat eiwitten en lipiden bewerkt en verpakt; R en S zijn transportvaten."
+        },
+        {
+          "stage": 2,
+          "text": "Q is het Golgi-systeem (79D). De meeste vetten verlaten de darmvlok via het lymfevat (S); de bloedvaten (R) vervoeren onder meer wateroplosbare stoffen (82C)."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, schema en officieel CV visueel gecontroleerd. BiNaS 7 tabel 79D toont het Golgi-systeem en de intracellulaire route van stoffen; tabel 82C toont in een darmvlok het haarvat en centrale lymfevat. Beide koppelingen ondersteunen de labels Q, R en S."
+      ]
+    },
+    "vwo-2024-t2-q21": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68E in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de bestemming van vetzuren in de cel. Ze kunnen worden afgebroken voor energie, ingebouwd in celstructuren of niet rechtstreeks worden gebruikt om eiwitten te maken."
+        },
+        {
+          "stage": 2,
+          "text": "Uit vetzuren kan acetyl-CoA ontstaan dat de mitochondriale dissimilatie ingaat; vetzuren zijn ook bouwstenen van membranen. Eiwitsynthese gebruikt aminozuren. Dus: 1 juist, 2 onjuist, 3 juist."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 68E toont dat vetzuren via acetyl-CoA de mitochondriale dissimilatie ingaan; dit ondersteunt uitspraak 1. De andere uitspraken volgen uit de bouwstoffen van eiwitten en membranen."
+      ]
+    },
+    "vwo-2024-t2-q22": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "82C",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82C in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Chylomicronen worden in darmepitheelcellen gevormd en via de lymfe afgevoerd. Rode en witte bloedcellen blijven in de cellulaire bloedfractie."
+        },
+        {
+          "stage": 2,
+          "text": "P bevat bloedplasma en chylomicronen; Q bevat rode en witte bloedcellen. Chylomicronen bevinden zich dus in fractie P. Tabel 82C laat het centrale lymfevat in een darmvlok zien."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 82C toont het centrale lymfevat in de darmvlok en ondersteunt de route van chylomicronen vanuit de darm. De precieze centrifugefracties worden door de vraagopzet gegeven; de tabel is een ondersteunende routekoppeling."
+      ]
+    },
+    "vwo-2024-t2-q23": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Herken de twee functies van de alvleesklier: vertering in de darm en hormonale regeling van de bloedsuikerspiegel."
+        },
+        {
+          "stage": 2,
+          "text": "Stof 1 is lipase, een verteringsenzym. Stof 2 is insuline, een hormoon dat de glucoseconcentratie in het bloed verlaagt."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde context en officieel CV visueel gecontroleerd. Het antwoord vraagt de namen van twee stoffen die de alvleesklier produceert: lipase en insuline. BiNaS 82C toont de alvleesklier als orgaan, maar ondersteunt niet de gevraagde specifieke stoffen; geen directe tabelkoppeling toegevoegd."
+      ]
+    },
+    "vwo-2024-t2-q24": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Het ingebrachte gen zorgt ervoor dat spiercellen LPL produceren. De vraag is waarom behandeling van één spiergroep effect kan hebben op andere delen van het lichaam."
+        },
+        {
+          "stage": 2,
+          "text": "Het spierweefsel geeft LPL af aan het bloed. LPL wordt vervolgens via de bloedsomloop naar andere weefsels vervoerd en bindt daar aan het endotheel van haarvaten."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. Het CV vraagt om de systemische verspreiding van LPL vanuit spierweefsel via het bloed en binding aan endotheel in andere weefsels. Een algemene tabel over haarvaten of bloeddruk zou deze specifieke route niet rechtstreeks onderbouwen; geen BiNaS-koppeling geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q25": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Glybera gebruikt een virus als vector om een gen in cellen af te leveren. Het afweersysteem kan deze virusdeeltjes als lichaamsvreemd herkennen."
+        },
+        {
+          "stage": 2,
+          "text": "B- en T-cellen moeten worden geremd om te voorkomen dat een afweerreactie de vector opruimt voordat het therapeutische gen voldoende cellen bereikt."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. Het CV vraagt waarom de activiteit van B- en T-cellen tijdens gentherapie moet worden geremd: om een afweerreactie tegen het virus/vector te voorkomen. Geen tabel in BiNaS 7 is voldoende specifiek voor deze klinische toepassing; geen verwijzing toegevoegd."
+      ]
+    },
+    "vwo-2024-t2-q26": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71M",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71M in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een plasmide moet in bacteriën kunnen worden vermeerderd en het therapeutische gen tot expressie laten komen. Bekijk per onderdeel of het past bij een bacteriële gastheercel."
+        },
+        {
+          "stage": 2,
+          "text": "Het LPL-gen, een antibioticumresistentiegen en een promotor kunnen in het plasmide aanwezig zijn. Een bindingsplaats voor prokaryotisch DNA-polymerase is geen apart plasmideonderdeel. Tabel 71M behandelt plasmiden en genetische modificatie."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, plasmideschema/context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 71M behandelt plasmiden en genetische modificatie en ondersteunt de rol van plasmideonderdelen bij het inbrengen en tot expressie brengen van een gen. De beoordeling van de vier specifieke onderdelen volgt uit het schema en de vraag."
+      ]
+    },
+    "vwo-2024-t2-q27": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een goed experiment vergelijkt muizen die het LPL-gen krijgen met een controlegroep die dezelfde behandeling krijgt zonder het werkzame gen."
+        },
+        {
+          "stage": 2,
+          "text": "Houd overige omstandigheden gelijk en meet na verloop van tijd een uitkomst die bij LPL-deficiëntie hoort, zoals triglyceriden/chylomicronen in het bloed of LPL-activiteit."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. De vraag toetst experimenteel ontwerp met een behandel- en controlegroep en een meetbare uitkomst. Geen BiNaS-tabel nodig."
+      ]
+    },
+    "vwo-2024-t2-q28": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93D",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik de Hardy-Weinbergrelatie uit tabel 93D. Bij een recessieve aandoening is het aandeel aangedane homozygoten q², niet q."
+        },
+        {
+          "stage": 2,
+          "text": "q = 0,001, dus q² = 0,000001. Vermenigvuldig dit met 18.000.000 inwoners: 18 mensen."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 93D geeft de Hardy-Weinbergrelaties p + q = 1 en p² + 2pq + q² = 1; dit is de directe basis voor q² en de berekening van het aantal homozygoot recessieve personen."
+      ]
+    },
+    "vwo-2024-t2-q29": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De epifyse (pijnappelklier) geeft melatonine af aan het bloed. Een klier die hormonen aan het bloed afgeeft, is endocrien."
+        },
+        {
+          "stage": 2,
+          "text": "De productie van melatonine wordt door licht geremd. Dus: endocrien en geremd; antwoord A."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. De vraag vraagt om de endocriene/exocriene indeling van de epifyse en lichtregulatie van melatonine. Er is geen specifieke BiNaS 7-tabel gevonden die beide onderdelen rechtstreeks ondersteunt; geen verwijzing geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q30": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Onderscheid transport door het celmembraan, signaaloverdracht via een second messenger en transcriptiefactoren die aan DNA binden."
+        },
+        {
+          "stage": 2,
+          "text": "Melatonine kan een receptor activeren waarna een second-messengerroute volgt. Het hormoon zelf is geen transcriptiefactor en hoeft niet eerst de celkern binnen te diffunderen. Dus: onjuist, juist, onjuist."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. De vraag toetst specifieke celbiologische effecten van melatonine: receptor/second messenger en het onderscheid tussen hormoon en transcriptiefactor. De relevante signaalroute is niet rechtstreeks als melatonineroute in BiNaS 7 weergegeven; geen tabelkoppeling toegevoegd."
+      ]
+    },
+    "vwo-2024-t2-q31": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zuurstof wordt bij aerobe dissimilatie aan het einde van de elektronentransportketen gebruikt als elektronenacceptor."
+        },
+        {
+          "stage": 2,
+          "text": "Dat gebeurt bij de oxidatieve fosforylering in de mitochondriën. Het juiste antwoord is D; tabel 68A geeft het volledige overzicht van dissimilatie van glucose."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 68A toont de glycolyse, citroenzuurcyclus en oxidatieve fosforylering en markeert expliciet het verbruik van O₂ bij oxidatieve fosforylering; dit ondersteunt rechtstreeks het antwoord."
+      ]
+    },
+    "vwo-2024-t2-q32": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88E in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "ATP wordt in actieve neuronen gebruikt om ionenverdelingen te herstellen na impulsgeleiding, of voor processen rond de overdracht van signalen tussen neuronen."
+        },
+        {
+          "stage": 2,
+          "text": "De Na⁺/K⁺-pomp gebruikt ATP om Na⁺ naar buiten en K⁺ naar binnen te transporteren (88E). Bij impulsoverdracht worden neurotransmitters in synaptische blaasjes afgegeven (88G); het CV accepteert beide routes met de juiste toelichting."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 88E toont de ATP-afhankelijke Na⁺/K⁺-pomp en tabel 88G toont synaptische blaasjes, afgifte van neurotransmitters en postsynaptische ionkanalen. Beide tabellen ondersteunen de twee alternatieve verklaringen in het officiële CV."
+      ]
     }
   }
 }

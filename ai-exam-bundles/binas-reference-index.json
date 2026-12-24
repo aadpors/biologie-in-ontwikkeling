@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T16:56:59.110Z",
+  "generatedAt": "2026-12-24T17:36:15.410Z",
   "source": {
     "manifest": "ai-exam-bundles/manifest.json",
     "editorialOverrides": "ai-exam-bundles/editorial-overrides.json",
@@ -8,8 +8,8 @@
   },
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
-    "uniqueTableReferences": 57,
-    "questionsWithBiNaSReference": 94
+    "uniqueTableReferences": 62,
+    "questionsWithBiNaSReference": 101
   },
   "tables": [
     {
@@ -82,7 +82,8 @@
         "havo-2022-t2-q09",
         "havo-2022-t3-q03",
         "havo-2022-t3-q10",
-        "havo-2023-t1-q06"
+        "havo-2023-t1-q06",
+        "vwo-2024-t2-q31"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A (overzicht dissimilatie van glucose) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
@@ -92,11 +93,28 @@
       "verifiedQuestionIds": [
         "havo-2022-t3-q03",
         "havo-2022-t3-q10",
-        "havo-2023-t1-q06"
+        "havo-2023-t1-q06",
+        "vwo-2024-t2-q31"
       ],
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
       "verificationStatus": "partially_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "68E",
+      "questionIds": [
+        "vwo-2024-t2-q21"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68E in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t2-q21"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -193,6 +211,22 @@
     },
     {
       "edition": "7e editie",
+      "table": "71M",
+      "questionIds": [
+        "vwo-2024-t2-q26"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71M in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t2-q26"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
       "table": "71M1",
       "questionIds": [
         "havo-2022-t1-q08",
@@ -265,6 +299,22 @@
     },
     {
       "edition": "7e editie",
+      "table": "79D",
+      "questionIds": [
+        "vwo-2024-t2-q20"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 79D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t2-q20"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
       "table": "80A",
       "questionIds": [
         "havo-2022-t3-q23",
@@ -309,7 +359,9 @@
       "table": "82C",
       "questionIds": [
         "havo-2022-t3-q01",
-        "vwo-2024-t1-q19"
+        "vwo-2024-t1-q19",
+        "vwo-2024-t2-q20",
+        "vwo-2024-t2-q22"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82C (verteringsorganen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
@@ -317,7 +369,9 @@
       ],
       "verifiedQuestionIds": [
         "havo-2022-t3-q01",
-        "vwo-2024-t1-q19"
+        "vwo-2024-t1-q19",
+        "vwo-2024-t2-q20",
+        "vwo-2024-t2-q22"
       ],
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
@@ -878,6 +932,22 @@
     },
     {
       "edition": "7e editie",
+      "table": "88E",
+      "questionIds": [
+        "vwo-2024-t2-q32"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88E in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t2-q32"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
       "table": "88F",
       "questionIds": [
         "havo-2022-t2-q36"
@@ -887,6 +957,22 @@
       ],
       "verifiedQuestionIds": [
         "havo-2022-t2-q36"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "88G",
+      "questionIds": [
+        "vwo-2024-t2-q32"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2024-t2-q32"
       ],
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
@@ -964,13 +1050,15 @@
       "edition": "7e editie",
       "table": "93D",
       "questionIds": [
-        "vwo-2024-t1-q35"
+        "vwo-2024-t1-q35",
+        "vwo-2024-t2-q28"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "verifiedQuestionIds": [
-        "vwo-2024-t1-q35"
+        "vwo-2024-t1-q35",
+        "vwo-2024-t2-q28"
       ],
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
