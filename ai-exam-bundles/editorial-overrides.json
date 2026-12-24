@@ -2979,6 +2979,150 @@
       "editorialNotes": [
         "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV-volgorde: 4–3–2 (rottingsbacteriën, nitrietbacteriën, nitraatbacteriën). BiNaS 7 tabel 93G (Stikstofkringloop) is eerder visueel gecontroleerd en ondersteunt de opeenvolgende omzettingen."
       ]
+    },
+    "havo-2023-t1-q09": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De bacterie neemt stikstofgas (N₂) uit de lucht op en zet dit om in ammoniak (NH₃). Dat proces heet stikstoffixatie."
+        },
+        {
+          "stage": 2,
+          "text": "De olijfwilg kan de gevormde NH₃ gebruiken om organische stikstofverbindingen te maken. Het inbouwen van anorganische stikstof in organische stoffen heet stikstofassimilatie; daarbij kan een aminozuur ontstaan. De volgorde is: 1 stikstoffixatie, 2 NH₃, 3 stikstofassimilatie, 4 aminozuur."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV: 1 stikstoffixatie, 2 NH₃, 3 stikstofassimilatie, 4 aminozuur. BiNaS 7 tabel 93G (Stikstofkringloop) is eerder visueel gecontroleerd en ondersteunt de stikstoffixatie en omzetting van anorganische stikstof naar organische verbindingen."
+      ]
+    },
+    "havo-2023-t1-q10": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees de grafieken op de x-as: die geeft de lichtintensiteit weer. Het minimum is de laagste lichtintensiteit waarbij de plant nog groeit; het optimum is de lichtintensiteit waarbij de groei het grootst is."
+        },
+        {
+          "stage": 2,
+          "text": "Daslook groeit als schaduwplant bij lagere lichtintensiteit. De grafiek laat zien dat de minimumwaarde voor licht lager ligt; het juiste antwoord is B. Vergelijk niet het maximum of het optimum."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 3 en 5 en officieel CV visueel gecontroleerd. CV: B, bij daslook ligt de minimumwaarde lager. Geen BiNaS nodig; grafiekinterpretatie."
+      ]
+    },
+    "havo-2023-t1-q11": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een groter bladoppervlak vangt meer licht op. Dat is gunstig op een plek waar weinig licht beschikbaar is."
+        },
+        {
+          "stage": 2,
+          "text": "Op een schaduwrijke, vochtige plek is de kans op uitdroging kleiner dan op een zonnige open plek. Een dunne cuticula is daar voldoende; een dikke cuticula zou extra materiaal en energie kosten. Het CV accepteert ook die energiebesparing als uitleg."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 3 en 5 en officieel CV visueel gecontroleerd. CV: grote bladeren vangen meer licht op; schaduwplanten lopen minder gevaar uit te drogen. Een dikke cuticula is in de schaduw niet nodig en zou energie kosten. Geen directe BiNaS-koppeling."
+      ]
+    },
+    "havo-2023-t1-q12": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De soort komt van nature niet in Nederland voor, maar is door menselijk handelen hier terechtgekomen."
+        },
+        {
+          "stage": 2,
+          "text": "Als de soort zich vervolgens in het nieuwe gebied vestigt, is de juiste term een invasieve exoot of invasieve soort."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV: (invasieve) exoot / invasieve soort. Geen BiNaS nodig; definitie van een invasieve exoot."
+      ]
+    },
+    "havo-2023-t1-q13": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de levensduur van de planten en de bestemming van hun biomassa. Mais wordt jaarlijks geoogst; bomen en struiken in het voedselbos kunnen jarenlang hout en andere biomassa opbouwen."
+        },
+        {
+          "stage": 2,
+          "text": "In hout wordt koolstof langduriger vastgelegd. Bij de eenjarige maisteelt komt de opgenomen CO₂ na oogst en afbraak/verbranding sneller weer vrij in de atmosfeer. Het CV vraagt om dat verschil in opslagduur."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV: bij maisteelt komt CO₂ sneller vrij; in het voedselbos wordt opgenomen CO₂ langduriger vastgelegd, onder meer in hout. Geen directe BiNaS-koppeling toegevoegd: de vraag draait om de opslagduur van koolstof in de twee teeltsystemen."
+      ]
+    },
+    "havo-2023-t1-q14": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Begin bij de placenta: HCG komt in het bloed van de moeder terecht en gaat via een ader van de baarmoeder naar de rechterharthelft. Volg daarna de kleine bloedsomloop door de longen."
+        },
+        {
+          "stage": 2,
+          "text": "Na de longen stroomt het bloed via de longader naar de linkerharthelft en vervolgens via de aorta naar de nierslagader. De kortste route is 5–2–1–4. BiNaS 7, tabel 84A, helpt de grote en kleine bloedsomloop en de nierslagader te volgen; de baarmoedervaten staan niet in die tabel."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 6 en officieel CV visueel gecontroleerd. CV: 5–2–1–4 (ader van de baarmoeder, longslagader, longader, nierslagader). BiNaS 7 tabel 84A (Bloedsomloop volwassene) is in het privé-exemplaar visueel gecontroleerd; ondersteunt de route door longen en naar de nieren, maar toont de baarmoedervaten niet."
+      ]
+    },
+    "havo-2023-t1-q15": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vaatvernauwing maakt de doorgang voor bloed kleiner. Daardoor neemt de weerstand in de bloedvaten toe."
+        },
+        {
+          "stage": 2,
+          "text": "Het hart moet tegen een grotere weerstand in pompen. Daardoor stijgt de bloeddruk; zowel de bovendruk als de onderdruk neemt toe. Het juiste antwoord is D."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 6 en officieel CV visueel gecontroleerd. CV: D — bovendruk neemt toe en onderdruk neemt toe. Geen directe BiNaS-koppeling toegevoegd: de vraag toetst het gevolg van vaatvernauwing voor perifere weerstand en bloeddruk."
+      ]
+    },
+    "havo-2023-t1-q16": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij buikademhaling werken het middenrif en de buikspieren mee. Let op de samentrekking van de spieren, niet alleen op de beweging van de borstkas."
+        },
+        {
+          "stage": 2,
+          "text": "Door samentrekking van de buikspieren en middenrifspieren neemt de druk in de buikholte toe. Die extra druk wordt ook op de baarmoeder uitgeoefend."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 6 en officieel CV visueel gecontroleerd. CV: bij buikademhaling trekken buikspieren/middenrif(spieren) samen, waardoor extra druk op de baarmoeder ontstaat. Geen directe BiNaS-koppeling toegevoegd; de vraag vraagt om een mechanische verklaring van spiercontractie en buikholtedruk."
+      ]
     }
   }
 }
