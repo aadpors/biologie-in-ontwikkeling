@@ -207,8 +207,8 @@ export function buildReviewBatch({
     }
 
     const candidate = lane === "syllabus"
-      ? !isSyllabusReviewComplete(rubricQuestion)
-      : !isBinasReviewComplete(binasRecord);
+      ? !isSyllabusReviewComplete(rubricQuestion, manifestEntry)
+      : !isBinasReviewComplete(binasRecord, manifestEntry.sourceFingerprint);
     if (!candidate) continue;
 
     const { bundle, bundleSha256 } = readBundle(bundleDirectory, manifestEntry, bundleReader);
@@ -313,8 +313,10 @@ export function buildReviewBatch({
     remainingCandidateCount,
     queueCounts: {
       totalQuestions: manifestIds.length,
-      syllabusPending: rubricQuestions.filter(question => !isSyllabusReviewComplete(question)).length,
-      binasPending: Object.values(binasQuestions).filter(record => !isBinasReviewComplete(record)).length,
+      syllabusPending: rubricQuestions.filter(question =>
+        !isSyllabusReviewComplete(question, manifestQuestions[toQuestionId(question)])).length,
+      binasPending: Object.entries(binasQuestions).filter(([id, record]) =>
+        !isBinasReviewComplete(record, manifestQuestions[id]?.sourceFingerprint)).length,
       binasStatuses: Object.entries(binasProgress.totals || {}).reduce((result, [key, value]) => {
         if (typeof value === "number") result[key] = value;
         return result;
