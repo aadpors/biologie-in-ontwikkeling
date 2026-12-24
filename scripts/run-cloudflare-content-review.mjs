@@ -246,6 +246,7 @@ async function main() {
     output.stoppedReason = "cloudflare_quota_cooldown";
   }
 
+  const verifiedImageCache = new Map();
   for (const group of output.stoppedReason ? [] : batch.groups) {
     for (const question of group.questions) {
       const images = collectQuestionImages(group, question, REVIEW_LIMITS.maxImagesPerQuestion, { sourceCommit: repositoryCommit });
@@ -256,7 +257,7 @@ async function main() {
           bundlePath: question.bundlePath,
           bundleSha256: question.bundleSha256,
           status: "control_required",
-          imageCount: 0,
+          imageCount: images.declaredImageCount ?? 0,
           imageIntegrity: "not_verified",
           errors: [images.reason],
           reviewer: null
@@ -264,7 +265,7 @@ async function main() {
         continue;
       }
 
-      const imageIntegrity = await verifyQuestionImages(images.images);
+      const imageIntegrity = await verifyQuestionImages(images.images, globalThis.fetch, verifiedImageCache);
       if (!imageIntegrity.valid) {
         output.results.push({
           questionId: question.questionId,
