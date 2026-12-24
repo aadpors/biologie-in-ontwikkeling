@@ -127,34 +127,17 @@ function answerText(value){
 function answerSnippetPath(q){
  const level=q.level==="havo"?"ha":"vw",year=String(q.year).slice(-2);
  const kind={open:"open",meerkeuze:"mcq",gesloten:"closed"}[q.interactionType];
+ if(!kind)throw new Error("Geen correctievoorschrift beschikbaar voor "+q.id);
  return "./exam-snippets/cv-"+level+year+"t"+q.period+"-"+kind+"-"+Number(q.number)+".jpg?v=2026-12-20-2";
-}
-function renderSource(q){
- const group=(dataset.contextGroups||[]).find(item=>item.id===q.contextGroupId);
- const root=$("thread-source");root.replaceChildren();
- const fragments=Array.isArray(group?.fragments)?group.fragments.slice().sort((a,b)=>Number(a.order||0)-Number(b.order||0)):[];
- const matching=fragments.filter(fragment=>(fragment.questionNumbers||[]).map(Number).includes(Number(q.number)));
- const contextItems=matching.length?matching:fragments;
- contextItems.forEach((fragment,index)=>{
-  const title=fragment.title||"Contextfragment "+(index+1);
-  root.append(makeCard("Context · "+title,group?.title||"",fragment.imageUrl||fragment.url,"Context bij "+questionLabel(q)));
- });
- (q.questionImages||[]).forEach((item,index)=>{
-  root.append(makeCard("Examenvraag · fragment "+(index+1),questionLabel(q),item.url||item.imageUrl,"Examenvraag "+questionLabel(q)));
- });
- if(!contextItems.length&&!(q.questionImages||[]).length){
-  const empty=document.createElement("div");empty.className="thread-empty";empty.textContent="Er zijn geen losse context- of vraagafbeeldingen beschikbaar in de examendatabase.";root.append(empty);
- }
 }
 function renderCv(q){
  const root=$("thread-cv");root.replaceChildren();
  const path=answerSnippetPath(q);
  root.append(makeCard("Officieel correctievoorschrift",questionLabel(q),path,"Officieel correctievoorschrift bij "+questionLabel(q)));
- const amendment=/\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(q.answerText||"")&&
-  (q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
+ const amendment=/\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(q.answerText||"")&&(q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
  if(amendment)root.append(makeCard("Aanvulling op het correctievoorschrift",questionLabel(q),path.replace(/\.jpg(\?.*)?$/,"-amendment.jpg$1"),"Aanvulling op het correctievoorschrift"));
  $("thread-cv-section").hidden=false;
-}
+}}
 function renderMessages(messages){
  const root=$("thread-messages");root.replaceChildren();
  if(!messages.length){const empty=document.createElement("div");empty.className="thread-empty";empty.textContent="Er is nog geen bericht geplaatst. Stel hieronder je vraag.";root.append(empty);return;}
