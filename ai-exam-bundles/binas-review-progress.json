@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:21:37.357Z",
+  "generatedAt": "2026-12-24T18:34:42.549Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -2191,7 +2191,7 @@
       "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
+      "notes": "Hints inhoudelijk aangescherpt: onderscheid avocado en Phytophthora, toets uitspraken aan kenmerken van heterotrofe eukaryoot; CV-volgorde onjuist–onjuist–juist. Geen directe BiNaS-tabel als noodzakelijke bron vastgesteld. Vraag/contextbeeld niet visueel gecontroleerd; blijft hints_drafted, niet gevalideerd."
     },
     "havo-2022-t2-q09": {
       "questionId": "havo-2022-t2-q09",
