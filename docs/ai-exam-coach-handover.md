@@ -1766,3 +1766,20 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 16 hints toegevoegd. Vragen 30 en 31 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 25–29 en 32 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
 - Voortgang na deze batch: 1.039 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 55 vragen zonder BiNaS-koppeling; 165 vragen met hints; 38 vragen gevalideerd.
 - Volgende batch: havo 2023 tijdvak 1, vragen 33–40.
+
+
+### Twintigste inhoudelijke batch — havo 2023 tijdvak 1, vragen 33–40 (24 december 2026)
+
+- Manifest en acht volledige JSON-bundels opgehaald; contexten 14–18 bij ‘Bèta-thalassemie genezen met stamceltransplantatie’ (vragen 33–39) en context 19 bij ‘Mens temde het paard al in de oertijd’ (vraag 40) vastgesteld.
+- Voor alle acht vragen zijn twee voorlopige hints opgesteld op basis van de bundelmetadata en officiële CV-antwoordtekst.
+- Vraag 33 — erytropoëtine/EPO stimuleert de aanmaak van rode bloedcellen.
+- Vraag 34 — infuus/bloedsomloop en bloedvat identificeren; CV: C. Hint moet nog aan de afbeelding gekoppeld worden.
+- Vraag 35 — alle stamcellen van Ryan bezitten dezelfde DNA-mutatie; ‘stamcellen werken niet goed’ is volgens CV onvoldoende.
+- Vraag 36 — drie afweeruitspraken; CV: juist, juist, onjuist. De precieze stellingen nog visueel controleren.
+- Vraag 37 — labels Ryan = P en moeder = Q; exacte afbeelding/kenmerkbetekenis nog controleren.
+- Vraag 38 — kansberekening bij autosomaal recessieve aandoening; CV: C (2/3). De specifieke voorwaardelijke kans nog aan de opgave koppelen.
+- Vraag 39 — volgorde CV: Q–S–R–P; proceslabels en causale hints nog aan de afbeelding/tekst koppelen.
+- Vraag 40 — C14-datering van organisch materiaal; CV accepteert paardenbot en houten kom.
+- Beperking: de GitHub-bestandsfunctie gaf voor de beeldbestanden 404, en de raw-image viewer was niet toegankelijk. Daarom zijn vraag-, context- en CV-afbeeldingen niet visueel geïnspecteerd. De acht records zijn bewust alleen hints_drafted; er is geen BiNaS-ref, no_binas_needed of validated status toegekend. Deze batch moet bij beeldtoegang inhoudelijk worden herzien.
+- Voortgang: 1.031 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 55 vragen zonder BiNaS-koppeling; 173 vragen met hints; 38 gevalideerd.
+- Volgende batch: havo 2023 tijdvak 1, vragen 41–44 (manifestcontrole vereist).
