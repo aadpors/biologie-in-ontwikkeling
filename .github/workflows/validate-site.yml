@@ -26,6 +26,10 @@ on:
       - 'tests/ai-source-review-browser-test.cjs'
       - 'scripts/apply-ai-source-review.mjs'
       - 'tests/apply-ai-source-review.test.mjs'
+      - 'scripts/create-review-batch.mjs'
+      - 'tests/create-review-batch.test.mjs'
+      - 'docs/resumable-ai-review-batches.md'
+      - 'docs/gemini-binas-notebook-instructions.md'
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -229,6 +233,8 @@ jobs:
           node --check scripts/review-ai-model-evaluation.mjs
           node --check scripts/apply-ai-source-review.mjs
           node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs tests/ai-source-review-page.test.mjs tests/apply-ai-source-review.test.mjs
+          node --check scripts/create-review-batch.mjs
+          node --test tests/create-review-batch.test.mjs
       - name: Test isolated Cloudflare AI helper and usage limits
         working-directory: cloudflare/ai-exam-coach
         run: |
