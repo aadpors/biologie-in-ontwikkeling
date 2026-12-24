@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t3-q25",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "bb7452c72360a424f2e91cf430cca9d22fb996366061ec716dd68ab34d95bfc9",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "dd8c5bd626a4cf5f14e7-context-05",
+    "title": "Koraalriffen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p11-q23",
+        "title": "Koraalriffen",
+        "order": 11,
+        "pageNumber": 11
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t3-q25",
+    "number": 25,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M2",
+          "official_codes": [
+            "B2"
+          ],
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "specification_ref": "M2.3, specificatie 4",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De vraag laat de kandidaat herkennen welk proces atmosferisch CO2 vastlegt. De continue assimilatie door de fotosynthetische zoöxanthellen neemt koolstofdioxide op en draagt daardoor bij aan een daling van de CO2-concentratie in de atmosfeer.",
+          "evidence": "Vraag 25 noemt vier processen bij een gezond koraalrif en vraagt welke bijdraagt aan een daling van de CO2-concentratie in de atmosfeer. Het correctievoorschrift geeft C: proces 2, de voortgezette assimilatie in de poliepen (door de symbiotische zoöxanthellen).",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Fotosynthese legt CO2 vast in organische stoffen. Zoek welk van de beschreven processen die assimilatie uitvoert."
+    },
+    {
+      "stage": 2,
+      "text": "Proces 2 is voortgezette assimilatie door de zoöxanthellen en verlaagt daarmee de CO2-concentratie in de atmosfeer; CV C."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-11.png",
+      "sha256": "09c48a5753caa6b27c67ba50d289eb34c792e4a1d92b631d44fe476ca78d9035",
+      "contentType": "image/png",
+      "sizeBytes": 129535,
+      "alt": "Contextfragment 11 bij Koraalriffen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-25-4961d1bdbcc8.png",
+      "sha256": "e3a3f4cb4024393bd267c38f041e18f5d3ec5f01c8ee2fcb01cdd291c62cf9c6",
+      "contentType": "image/png",
+      "sizeBytes": 42037,
+      "alt": "Examenopgave 25"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t3-mcq-25.jpg?v=f1cb2c508ffefde2ea4f6d1f2e5a461b5f8c601b402684901026d3000a39df85",
+      "sha256": "f1cb2c508ffefde2ea4f6d1f2e5a461b5f8c601b402684901026d3000a39df85",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2738,
+      "alt": "Officieel correctievoorschrift bij vraag 25"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t3-q25",
+    "contextGroupId": "dd8c5bd626a4cf5f14e7-context-05"
+  }
+}

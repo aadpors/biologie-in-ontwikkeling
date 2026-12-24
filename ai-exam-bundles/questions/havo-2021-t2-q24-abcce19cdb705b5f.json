@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t2-q24",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "f18b17ddc3f7c5fac7d59b5d135185333cdbb8730e5c64d945a3a73581c70975",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "6adaf2182fe55f7c55d6-context-05",
+    "title": "Klimaat en hommel-evolutie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p14-q23",
+        "title": "Klimaat en hommel-evolutie",
+        "order": 11,
+        "pageNumber": 14
+      },
+      {
+        "id": "auto-context-before-p15-q25",
+        "title": "Klimaat en hommel-evolutie",
+        "order": 12,
+        "pageNumber": 15
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t2-q24",
+    "number": 24,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Vorm-functie denken",
+      "end": "A11 · Vorm-functie denken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A11",
+          "official_codes": [
+            "A11"
+          ],
+          "endterm": "A11 · Vorm-functie denken",
+          "concept_code": "Vorm-functie denken",
+          "specification_ref": "A11",
+          "mastery_level": "vaardigheid",
+          "mastery_verb": "n.v.t.",
+          "rationale": "Domein A11 Vorm-functie-denken is rechtstreeks getoetst, in het bijzonder specificatie A11.1: vanuit een gegeven vorm van een biologisch object naar de bijbehorende functie redeneren. De grotere en dikkere lichaamsbouw van de hommel leidt tot een kleinere oppervlakte-volume-verhouding, waardoor relatief minder warmte verloren gaat.",
+          "evidence": "De vraag vraagt te verklaren hoe het verschil in grootte ervoor zorgt dat een hommel warmte beter vasthoudt dan een honingbij. Het officiële correctievoorschrift vereist dat het relatief kleine lichaamsoppervlak ten opzichte van het volume wordt genoemd.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Warmteverlies hangt samen met het lichaamsoppervlak, terwijl warmteproductie samenhangt met het volume."
+    },
+    {
+      "stage": 2,
+      "text": "Een grotere hommel heeft relatief minder lichaamsoppervlak per volume-eenheid en verliest daardoor minder warmte; dit verklaart waarom hij warmte beter vasthoudt."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat de hommel (door zijn grotere lichaam)\neen relatief klein (lichaams-)oppervlak heeft / een kleine oppervlakte heeft\nten opzichte van zijn volume.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-11.png",
+      "sha256": "8dc2c7475b60e50e0d26ba4c5a648f6417edf5dc57caed6989463a8493a36362",
+      "contentType": "image/png",
+      "sizeBytes": 90061,
+      "alt": "Contextfragment 11 bij Klimaat en hommel-evolutie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-12.png",
+      "sha256": "67b5e3914ae04d0258715168916d7b97b60e2c7df358c9bfbf94b67dbb678520",
+      "contentType": "image/png",
+      "sizeBytes": 39484,
+      "alt": "Contextfragment 12 bij Klimaat en hommel-evolutie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/opgaven_fragments/selected-question-24-50d48cf8bd98.png",
+      "sha256": "88281e3340849d54f364fd19015b38514c796c635602f6965bdd6055bc4366ac",
+      "contentType": "image/png",
+      "sizeBytes": 18935,
+      "alt": "Examenopgave 24"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t2-open-24.jpg?v=315b9f6cda83ce0f4892d8338dd83061ba5e44c12842ffaceecd6e5400a22b89",
+      "sha256": "315b9f6cda83ce0f4892d8338dd83061ba5e44c12842ffaceecd6e5400a22b89",
+      "contentType": "image/jpeg",
+      "sizeBytes": 33654,
+      "alt": "Officieel correctievoorschrift bij vraag 24"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-21-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t2-q24",
+    "contextGroupId": "6adaf2182fe55f7c55d6-context-05"
+  }
+}
