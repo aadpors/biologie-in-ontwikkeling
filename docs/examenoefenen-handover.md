@@ -972,3 +972,10 @@ De vijf centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang op deze branch:** 128 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.061 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. Daarmee zijn alle **43 vragen van havo 2021 tijdvak 3** op detailniveau herbeoordeeld. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
 **Vervolg:** havo 2021 tijdvak 3 is afgerond. Ga hierna verder met havo 2022 tijdvak 1, vraag 1, nadat de huidige PR is gevalideerd en samengevoegd.
+
+
+### Verificatie in kleine pakketten — Q39–43, 24 december 2026
+
+De bestaande vijf detailrecords zijn opnieuw gecontroleerd in drie afzonderlijke batches: Q39–40, Q41–42 en Q43. De originele opgaven en bijbehorende CV-fragmenten zijn visueel gecontroleerd. De huidige koppelingen blijven ongewijzigd: Q39 O2.3.3, Q40 M7.1.1, Q41 A8.6 (opgeslagen als domein-A-code A8), Q42 O2.1.1 en Q43 O2.2.1. Alle vijf records bevatten al een rationale, correctievoorschriftbewijs, geldige specificatieverwijzing en passend syllabusbeheersingsniveau/-werkwoord. Voor Q41 is de berekening bevestigd als 100 / 10 × 30 = 300 minuten; voor Q43 zijn de tekens bevestigd als 1 + (stimulerend), 2 − (verlagend), 3 − (remmend). Omdat deze records al als detailbeoordeeld geregistreerd stonden, is de centrale rubricering niet opnieuw gewijzigd en telt deze verificatie niet als vijf nieuwe koppelingen.
+
+Na de volledige havo 2021 tijdvak 3-reeks blijft de centrale telling **128 van 1.189 detailbeoordeeld**, met **1061 open** en **3 gemotiveerde `no_direct_match`-beslissingen**. De eerstvolgende onbeoordeelde reeks is havo 2022 tijdvak 1; vervolg in kleine pakketten van twee vragen per keer.
