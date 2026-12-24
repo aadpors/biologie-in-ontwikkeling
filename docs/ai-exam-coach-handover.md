@@ -2223,3 +2223,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle elf voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 363 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 692 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: volgende onbewerkte vwo-vragen in manifestvolgorde.
+
+
+### Batch vwo 2022 tijdvak 3 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Meldonium, Zwart door springend gen en Fosfietbemesting in strijd tegen onkruid. Onderwerpen: Na+-cotransport en Na-K-pomp; ATP-opbrengst bij vetzuuroxidatie en citroenzuurcyclus; zuurstof- en energievoorziening; genregulatie; natuurlijke selectie bij berkenspanners; Hardy-Weinberg en dominante/recessieve fenotypen; selectie versus mutatie; springende genen; genetische variatie; pioniersoorten; fotosynthese en aminozuren als bouwstenen van enzymen.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en grafieken niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 347 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 708 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2022 tijdvak 3 Q17–32.
