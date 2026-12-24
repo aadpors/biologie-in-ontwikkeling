@@ -5020,6 +5020,36 @@
           "text": "EUPd komt niet voor in Noord-Amerika en is daarom geen aannemelijke oorzaak van de massale sterfte daar. NAPd komt er wel voor en veroorzaakte sterfte in het experiment, dus kan wel verantwoordelijk zijn."
         }
       ]
+    },
+    "havo-2021-t1-q42": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De drie processen behoren niet allemaal tot hetzelfde type afweer. Maak onderscheid tussen aangeboren, niet-specifieke afweer en verworven, specifieke afweer."
+        },
+        {
+          "stage": 2,
+          "text": "Fagocytose door macrofagen is niet-specifiek en blijft actief. B-celdeling en antistofproductie horen bij de specifieke afweer en zijn tijdens de winterslaap niet actief: niet – wel – niet."
+        }
+      ]
+    },
+    "havo-2021-t1-q43": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Immuniteit die een vleermuis tijdens zijn leven opbouwt, is een verworven kenmerk. Vraag je af of zo'n verandering het DNA in de geslachtscellen verandert."
+        },
+        {
+          "stage": 2,
+          "text": "Verworven immuniteit wordt niet via het genotype aan nakomelingen doorgegeven. De nakomelingen erven dus niet de tijdens het leven opgebouwde bescherming."
+        }
+      ]
     }
   }
 }
