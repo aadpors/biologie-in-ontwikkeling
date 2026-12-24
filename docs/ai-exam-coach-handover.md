@@ -1688,3 +1688,17 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 16 hints toegevoegd. Vragen 34, 38, 39 en 40 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 33, 35, 36 en 37 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
 - Voortgang na deze batch: 1.077 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 30 vragen zonder BiNaS-koppeling; 127 vragen met hints; 25 vragen gevalideerd.
 - Volgende batch: havo 2022 tijdvak 3, vragen 41–48 (controleer eerst in de manifest of deze bundels bestaan).
+
+
+### Vijftiende inhoudelijke batch — havo 2022 tijdvak 3, vragen 41–46 (24 december 2026)
+
+- Alle zes vraaguitsneden, de gedeelde contextfragmenten 18 en de zes officiële CV-fragmenten zijn visueel gecontroleerd. De drie relevante BiNaS-tabellen zijn in het privé-exemplaar visueel gecontroleerd. De volledige BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd.
+- Vraag 41 — verwelking door verlies van turgor bij bladcellen als gevolg van belemmerd watertransport; CV: C. Twee hints; geen directe BiNaS-koppeling.
+- Vraag 42 — identificeren van bastvaten en houtvaten in een takdoorsnede; CV: bastvaten Q, houtvaten R en S. Twee hints; BiNaS 7 tabel 81E (Transportweefsel) visueel gecontroleerd.
+- Vraag 43 — celkern en celwand bij schimmel, es en bladluis; CV: wel, wel, niet. Twee hints; BiNaS 7 tabel 78 (De vier rijken) visueel gecontroleerd.
+- Vraag 44 — heterotrofe schimmel gebruikt opgenomen organische stoffen voor dissimilatie én voortgezette assimilatie; CV: F. Twee hints; geen directe BiNaS-koppeling, omdat een losse tabel over dissimilatie de volledige combinatie niet onderbouwt.
+- Vraag 45 — essentaksterfte als selectiedruk en selectie van resistente essen; CV: D. Twee hints; geen specifieke BiNaS-tabel nodig.
+- Vraag 46 — zaden van veel overlevende essen, recombinatie en genetische diversiteit; CV verlangt grotere genetische diversiteit en grotere overlevingskans bij schimmelmutatie of veranderende omstandigheden. Twee hints; BiNaS 7 tabel 76B (Meiose I, met crossing-over) visueel gecontroleerd.
+- In totaal zijn 12 hints toegevoegd. Vragen 42, 43 en 46 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 41, 44 en 45 als no_binas_needed. Alle zes hints zijn aan de exacte opgave, context en CV getoetst.
+- Voortgang na deze batch: 1.071 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 33 vragen zonder BiNaS-koppeling; 133 vragen met hints; 28 vragen gevalideerd.
+- havo 2022 tijdvak 3 eindigt in de manifest bij vraag 46. Volgende batch: havo 2023 tijdvak 1, vragen 1–8 (controleer de manifest voor de exacte set).
