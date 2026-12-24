@@ -193,7 +193,21 @@
             "rationale": "De vraag toetst X-gebonden overerving van G6PD-varianten en het beredeneren welke allelen de genoemde personen via hun moeder kunnen hebben gekregen."
           }
         }
-      }
+      },
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Het G6PD-gen ligt op het X-chromosoom. Welke ouder geeft een zoon zijn X-chromosoom? Gebruik dat om de mogelijke allelen van de personen in de stamboom te beoordelen."
+        },
+        {
+          "stage": 2,
+          "text": "Het hoofdantwoord van het CV is Q met een toelichting dat Q het G6PD-allel alleen van zijn moeder kan hebben gekregen. Let op de officiële aanvulling: ook R met de juiste toelichting wordt geaccepteerd, maar levert in totaal één scorepunt op."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Bonenziekte-stamboom, context en officieel CV inclusief officiële aanvulling visueel gecontroleerd. De beoordeling is een stamboomredenering over X-gebonden overerving; er is geen specifieke BiNaS-tabel die deze stamboom oplost."
+      ]
     },
     "havo-2022-t1-q22": {
       "referenceResources": [
@@ -15399,6 +15413,338 @@
           "stage": 2,
           "text": "Een beperking is dat leefstijl en omgevingsfactoren van de moeder niet worden meegenomen of dat de omstandigheden in de baarmoeder niet goed worden nagebootst."
         }
+      ]
+    },
+    "vwo-2024-t1-q17": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag benadrukt dat de stof nauwelijks wordt afgebroken en daardoor lang in het milieu aanwezig blijft. Welke vakterm beschrijft die eigenschap?"
+        },
+        {
+          "stage": 2,
+          "text": "De gezochte term is persistent; je kunt dus spreken van een persistente gifstof."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. De vraag vraagt om de term persistent(e gifstof). Tabel 95A geeft ADI-waarden van onder meer DDT en andere contaminanten, maar definieert persistentie niet; daarom geen BiNaS-verwijzing geforceerd."
+      ]
+    },
+    "vwo-2024-t1-q18": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de contactroutes uit de context. Kijk niet alleen naar voedsel: de jonge koolmezen komen ook in aanraking met materiaal waarmee het nest is bekleed."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV accepteert overdracht via plantaardig nestmateriaal en ophoping via de voedselketen. Alleen zeggen dat de jongen het herbicide via plantaardig voedsel binnenkrijgen, levert volgens het CV geen punt op."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. Tabel 93E toont een voedselweb en productiviteitspiramide, maar geen overdracht/ophoping van contaminanten of blootstelling via nestmateriaal. Daarom geen directe BiNaS-koppeling."
+      ]
+    },
+    "vwo-2024-t1-q19": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "82C",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82C in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de bouw van de dunne darm met die van de huid. Gebruik tabel 82C om de plooien, darmvlokken, microvilli en de bloedvoorziening te bekijken."
+        },
+        {
+          "stage": 2,
+          "text": "Geef één eigenschap op orgaanniveau (bijvoorbeeld groot oppervlak door darmvlokken of goede doorbloeding) en één op celniveau (bijvoorbeeld microvilli of membraaneiwitten/actief transport)."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. BiNaS 7 tabel 82C is op p. 210 gecontroleerd: darmplooien, darmvlokken, microvilli en haarvaten ondersteunen precies het onderscheid tussen orgaan- en celniveau."
+      ]
+    },
+    "vwo-2024-t1-q20": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een onderzoeksresultaat bij 41 nesten met dode jongen bewijst nog niet waardoor de jongen zijn gestorven. Welke alternatieve verklaringen of ontbrekende gegevens zijn er?"
+        },
+        {
+          "stage": 2,
+          "text": "Let op mogelijke andere gifstoffen, onbekende concentraties en doodsoorzaken, de selectie van alleen nesten met dode jongen en het ontbreken van een totaal aantal onderzochte nesten. Daarmee is de krantenkop geen gerechtvaardigde conclusie."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. Dit is een beoordeling van onderzoeksopzet en causaliteit; er is geen specifieke BiNaS-tabel die de gevraagde bewijsbeperking ondersteunt."
+      ]
+    },
+    "vwo-2024-t1-q21": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik tabel 84A om de route van bloed uit de darm naar de lever te volgen. Let bij uitspraak 1 op het woord 'alleen': een juiste route betekent niet automatisch dat er geen andere route mogelijk is."
+        },
+        {
+          "stage": 2,
+          "text": "Bij enterohepatische kringloop kan een stof via de gal in de darm komen en daarna opnieuw worden opgenomen; dat vertraagt de verwijdering. Een langere verblijftijd in de darm verlaagt de opname niet vanzelf. Het CV geeft achtereenvolgens onjuist, juist, onjuist."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, contextfragment Drop en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84A is op p. 218 gecontroleerd en toont de poortader tussen darmgebied en lever. De beoordeling van enterohepatische kringloop en de absolute formulering volgt uit de context en het CV."
+      ]
+    },
+    "vwo-2024-t1-q22": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De geactiveerde mineralocorticoïdreceptor verplaatst zich naar de kern en beïnvloedt daar de transcriptie. Welke rol heeft een factor die de transcriptie van een gen stimuleert?"
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk de begrippen activator, enhancer en promotor: de receptor is zelf de factor die de transcriptie bevordert. Het CV geeft optie A."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, contextfragmenten bij Drop en officieel CV visueel gecontroleerd. BiNaS 7 tabel 89B is op p. 259 gecontroleerd: het steroïdhormoon-receptorcomplex beïnvloedt DNA-transcriptie in de doelcel."
+      ]
+    },
+    "vwo-2024-t1-q23": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "85C",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85C in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "GA remt het enzym 11β-HSD2, dat normaal cortisol omzet in cortison. Bedenk wat daardoor met de hoeveelheid cortisol gebeurt die aan de mineralocorticoïdreceptor kan binden."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik 89B voor de receptorwerking en genexpressie, 89A als voorbeeld van de zout- en waterretinerende werking van een mineralocorticoïd, en 85C om te volgen waar Na⁺ in het nefron wordt teruggeresorbeerd. Koppel zo meer Na⁺-kanalen aan meer Na⁺-terugresorptie."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en alle gedeelde Drop-contextfragmenten plus officieel CV visueel gecontroleerd. Tabellen 89A en 89B zijn op p. 259 gecontroleerd; tabel 85C op p. 236 toont Na⁺-transport/terugresorptie in het nefron. De combinatie dekt hormoonwerking én het gevraagde niertransport."
+      ]
+    },
+    "vwo-2024-t1-q24": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Kijk in tabel 84G naar het verschil tussen bloeddruk (hydrostatische druk) en colloïd-osmotische druk langs een haarvat. Waar overheerst filtratie en waar resorptie?"
+        },
+        {
+          "stage": 2,
+          "text": "Een hogere bloeddruk vergroot de hydrostatische druk in de haarvaten. Daardoor wordt meer vocht naar het weefsel gefiltreerd en neemt de terugresorptie af; vochtophoping in het interstitium veroorzaakt oedeem."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Drop-context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84G is op p. 224 gecontroleerd: de figuur toont hydrostatische/colloïd-osmotische druk, filtratie, resorptie en lymfeafvoer."
+      ]
+    },
+    "vwo-2024-t1-q25": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bereken eerst de normale daghoeveelheid GA met 2,0 mg per kg lichaamsgewicht. Pas daarna de veiligheidsmarge voor iemand met hoge bloeddruk toe: deel de uitkomst door 10."
+        },
+        {
+          "stage": 2,
+          "text": "Reken het GA-gehalte om naar milligram per dropje van 5 gram. Deel de toegestane daghoeveelheid door die hoeveelheid per dropje en rond naar beneden af op een heel aantal."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Drop-context en officieel CV visueel gecontroleerd. Alle benodigde getallen en de veiligheidsmarge staan in de opgave; dit is een eenheden- en verhoudingberekening waarvoor geen directe BiNaS-tabel nodig is."
+      ]
+    },
+    "vwo-2024-t1-q26": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg in de context wat er met NADP⁺ gebeurt wanneer in de pentosefosfaatroute NADPH wordt gevormd. Wordt de elektronenacceptor gereduceerd of geoxideerd?"
+        },
+        {
+          "stage": 2,
+          "text": "De vorming van NADPH betekent dat NADP⁺ elektronen heeft opgenomen. NADPH kan die energierijke elektronen vervolgens afstaan bij opbouwprocessen (assimilatie); het CV geeft optie A."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. De vraag gaat specifiek over de pentosefosfaatroute en NADPH; de gecontroleerde BiNaS-tabellen geven hiervoor geen directe procesweergave. Geen algemene stofwisselingstabel geforceerd."
+      ]
+    },
+    "vwo-2024-t1-q27": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De pentosefosfaatroute levert NADPH. Denk na waarvoor NADPH nodig is bij de vorming van vetzuren."
+        },
+        {
+          "stage": 2,
+          "text": "Bij minder G6PD-activiteit verloopt de route minder sterk en is minder NADPH beschikbaar voor de opbouw van vetzuren. De vetzuurproductie neemt dus af; het CV geeft optie B."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. De specifieke koppeling tussen G6PD, NADPH en vetzuursynthese wordt niet rechtstreeks in BiNaS 7 weergegeven; geen indirecte tabel als antwoordbron toegevoegd."
+      ]
+    },
+    "vwo-2024-t1-q28": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84I",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg in tabel 84I de ontwikkeling van voorlopercel naar rijpe rode bloedcel. Welke celstructuur verdwijnt tijdens die differentiatie?"
+        },
+        {
+          "stage": 2,
+          "text": "Een rijpe rode bloedcel heeft geen celkern en dus geen DNA om het G6PD-gen af te lezen. Ze mist ook de translatiemachinerie om nieuw G6PD-eiwit te maken; extra aanmaak kan daarom niet plaatsvinden."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84I is op p. 226 gecontroleerd en laat de rijping naar een rode bloedcel zonder kern zien. De afwezigheid van DNA/ribosomen en het gevolg voor eiwitsynthese volgen uit de vraag en het CV; de tabel is geen volledige weergave van die moleculaire verklaring."
+      ]
+    },
+    "vwo-2024-t1-q29": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "67H2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H2 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84H",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84H in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Begin bij hemoglobine in rode bloedcellen. Tabel 67H2 laat de quaternaire structuur van hemoglobine zien; tabel 84H vermeldt bilirubine als stof in het bloedplasma."
+        },
+        {
+          "stage": 2,
+          "text": "Bij hemolyse komen rode-bloedcelbestanddelen vrij. Afbraak van hemoglobine leidt tot bilirubine; ophoping daarvan in bloed en weefsels veroorzaakt de gele verkleuring van huid en oogwit. De omzettingsstappen zelf staan in context en CV, niet als volledig schema in BiNaS."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. Tabel 67H2 (p. 169) toont hemoglobine als eiwit; tabel 84H (p. 225) vermeldt bilirubine in plasma. De biologische afbraakroute is gebaseerd op context/CV en wordt niet als volledig proces in deze tabellen getoond."
+      ]
+    },
+    "vwo-2024-t1-q30": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Door hemolyse zijn er minder goed functionerende rode bloedcellen en kan minder zuurstof worden vervoerd. Welke aanpassingen helpen het lichaam om toch voldoende zuurstof bij de weefsels te krijgen?"
+        },
+        {
+          "stage": 2,
+          "text": "Een compensatiereactie is sneller ventileren en sneller bloed rondpompen. Zowel de ademhalingsfrequentie als de hartslag neemt toe; het CV geeft optie A."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. De vraag vraagt naar de compensatiereactie bij verminderde zuurstoftransportcapaciteit. Tabel 83D beschrijft zuurstofverzadiging van hemoglobine en 84D de werking van het hart, maar geen van beide behandelt deze gecombineerde regulatiereactie; daarom geen indirecte verwijzing."
+      ]
+    },
+    "vwo-2024-t1-q31": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71H",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71H in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk drie niveaus: de leesrichting van het coderende DNA, de betekenis van codons en het uiteindelijke eiwit. Tabel 71G laat zien dat verschillende codons hetzelfde aminozuur kunnen coderen; 71H toont de route van exon via mRNA naar eiwit."
+        },
+        {
+          "stage": 2,
+          "text": "Een deletie van één base kan het leesraam verschuiven. Een puntmutatie hoeft het aminozuur niet te veranderen (synoniem codon), maar kan ook een stopcodon veroorzaken en zo de eiwitproductie verhinderen. Het CV geeft: juist, onjuist, juist."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. Tabellen 71G en 71H zijn op pp. 186–187 gecontroleerd: genetische code met redundantie en de relatie tussen exonen, mRNA en translatie. Geen koppeling met 71I gemaakt, omdat die tabel DNA-reparatie behandelt en niet de gevraagde gevolgen voor het leesraam."
       ]
     }
   }

@@ -23,6 +23,12 @@ const questions = manifest.questions || {};
 const overrideQuestions = overrides.questions || {};
 const tableMap = new Map();
 const questionRecords = {};
+const manuallyVerifiedQuestionIds = new Set(
+  Object.values(existingProgress.questions || {})
+    .filter(record => ["reference_verified", "validated"].includes(record.status))
+    .map(record => record.questionId)
+    .filter(Boolean)
+);
 
 for (const [questionId, manifestRecord] of Object.entries(questions)) {
   const override = overrideQuestions[questionId] || {};
@@ -54,7 +60,7 @@ for (const [questionId, manifestRecord] of Object.entries(questions)) {
     sourceFingerprint: manifestRecord.sourceFingerprint || null,
     status: old.status || (hasRefs ? "existing_reference_needs_verification" : "not_started"),
     referenceTables: uniqueRefs.map(ref => ({ edition: ref.edition, table: ref.table })),
-    hintsStatus: old.hintsStatus || (hasHints ? "prepared_hints_need_review" : "not_written"),
+    hintsStatus: old.hintsStatus || (hasHints ? "drafted" : "not_written"),
     lastReviewedAt: old.lastReviewedAt || null,
     reviewer: old.reviewer || null,
     notes: old.notes || ""
@@ -62,13 +68,23 @@ for (const [questionId, manifestRecord] of Object.entries(questions)) {
 }
 
 const tables = [...tableMap.values()]
-  .map(entry => ({
-    ...entry,
-    questionIds: [...new Set(entry.questionIds)].sort(),
-    title: null,
-    titleStatus: "not_checked_against_private_binas_7",
-    verificationStatus: "reference_only_not_content_verified"
-  }))
+  .map(entry => {
+    const questionIds = [...new Set(entry.questionIds)].sort();
+    const verifiedQuestionIds = questionIds.filter(questionId => manuallyVerifiedQuestionIds.has(questionId));
+    const verificationStatus = verifiedQuestionIds.length === 0
+      ? "reference_only_not_content_verified"
+      : verifiedQuestionIds.length === questionIds.length
+        ? "all_question_references_verified"
+        : "partially_question_references_verified";
+    return {
+      ...entry,
+      questionIds,
+      verifiedQuestionIds,
+      title: null,
+      titleStatus: "not_checked_against_private_binas_7",
+      verificationStatus
+    };
+  })
   .sort((a, b) => a.edition.localeCompare(b.edition, "nl") || a.table.localeCompare(b.table, "nl"));
 
 const index = {
@@ -102,7 +118,7 @@ const progress = {
     notStarted: Object.values(questionRecords).filter(q => q.status === "not_started").length,
     referenceVerified: Object.values(questionRecords).filter(q => q.status === "reference_verified").length,
     noBinasNeeded: Object.values(questionRecords).filter(q => q.status === "no_binas_needed").length,
-    hintsDrafted: Object.values(questionRecords).filter(q => q.hintsStatus === "prepared_hints_need_review").length,
+    hintsDrafted: Object.values(questionRecords).filter(q => q.status === "hints_drafted").length,
     validated: Object.values(questionRecords).filter(q => q.status === "validated").length
   },
   questions: questionRecords

@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — na BiNaS-reviewbatch havo 2022 tijdvak 3, vragen 1–8
+Laatst bijgewerkt: 24 december 2026 — BiNaS-reviewbatch vwo 2024 tijdvak 1 Q17–32 en workflowverbetering
 
 ## Doel en uitgangspunten
 
@@ -2311,3 +2311,23 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; MC-vragen zijn conceptueel toegelicht en exacte optie-redeneringen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 229 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 826 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2024 tijdvak 1 Q17–32.
+
+
+### Batch vwo 2024 tijdvak 1 Q17–32 — BiNaS-koppelingen en hints (24 december 2026)
+
+- Zestien vraagbeelden, de drie gedeelde contextgroepen en de officiële correctievoorschriften visueel gecontroleerd. De contextfragmenten zijn per contextgroep één keer beoordeeld; de vraaguitsnede en het CV zijn per vraag afzonderlijk gecontroleerd.
+- **BiNaS-koppelingen gecontroleerd in het privé-exemplaar BiNaS 7:**
+  - Q19 → 82C (darmplooien, darmvlokken, microvilli en doorbloeding).
+  - Q21 → 84A (poortader en bloedsomloop naar de lever).
+  - Q22 → 89B (werking van steroïdhormoon-receptorcomplex op transcriptie).
+  - Q23 → 89A, 89B en 85C (mineralocorticoïde werking, receptor/gentranscriptie en Na⁺-transport in het nefron).
+  - Q24 → 84G (hydrostatische/colloïd-osmotische druk, filtratie en resorptie in haarvaten).
+  - Q28 → 84I (rijping van rode bloedcellen en verlies van de celkern).
+  - Q29 → 67H2 en 84H (hemoglobinestructuur en bilirubine in bloedplasma).
+  - Q31 → 71G en 71H (genetische code, exonen, mRNA en translatie).
+- Twaalf vraag-tabelverwijzingen naar elf unieke tabellen. De vraagrelevantie is in de betreffende BiNaS-pagina's gecontroleerd. De AI-hints zijn **drafts**, niet als volledig gevalideerd aangemerkt.
+- Bewust geen BiNaS-koppeling toegevoegd aan Q17, Q18, Q20, Q25, Q26, Q27, Q30 en Q32. De voor de hand liggende alternatieven waren niet direct genoeg: 95A geeft ADI-waarden maar definieert persistentie niet; 93E toont een voedselweb maar geen contaminantenoverdracht of nestmateriaal; de overige vragen betreffen onderzoeksbeperkingen, een berekening, de specifieke pentosefosfaatroute/vetzuursynthese, fysiologische compensatie of stamboomredenering. Er is geen tabelnummer geforceerd.
+- Q32 bevat de officiële aanvulling op het CV: het hoofdantwoord is Q met toelichting; R met de voorgeschreven toelichting wordt ook geaccepteerd, maar levert in totaal één scorepunt op.
+- Alle zestien vragen hebben twee voorbereidende hintstappen. De acht directe BiNaS-koppelingen zijn als `reference_verified` geregistreerd; de acht vragen zonder directe tabel als `no_binas_needed`. Hints blijven op `drafted`; geen bundel is hierdoor goedgekeurd of vrijgegeven.
+- **Workflowverbetering:** contextfragmenten worden per gedeelde contextgroep één keer gecontroleerd en daarna per vraag gekoppeld. De hoofdwijziging is één broncommit per batch; de publicatieworkflow bouwt eerst de AI-bundels en vernieuwt daarna automatisch index en voortgang vanaf het nieuwe manifest. Daardoor worden bronfingerprints in de voortgang niet meer op een verouderde manifestversie gebaseerd. De index vermeldt voortaan ook welke vraagkoppelingen inhoudelijk zijn geverifieerd.
+- Hervatpunt: vwo 2024 tijdvak 1 Q33–42 (tien resterende vragen).

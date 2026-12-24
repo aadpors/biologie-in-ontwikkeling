@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-24T16:43:20.423Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -13,9 +13,9 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 229,
-    "referenceVerified": 2,
-    "noBinasNeeded": 63,
+    "notStarted": 213,
+    "referenceVerified": 10,
+    "noBinasNeeded": 71,
     "hintsDrafted": 826,
     "validated": 38
   },
@@ -10889,177 +10889,233 @@
       "questionId": "vwo-2024-t1-q17",
       "bundleComplete": true,
       "sourceFingerprint": "a36dac27659520ae12d1375ee9e43fdd060f70258ad272993392bab38abb5192",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. De vraag vraagt om de term persistent(e gifstof). Tabel 95A geeft ADI-waarden van onder meer DDT en andere contaminanten, maar definieert persistentie niet; daarom geen BiNaS-verwijzing geforceerd."
     },
     "vwo-2024-t1-q18": {
       "questionId": "vwo-2024-t1-q18",
       "bundleComplete": true,
       "sourceFingerprint": "09760ca75cc6ea3d983890d9087de24d3d56b7245da89d73bca2398d565395b6",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. Tabel 93E toont een voedselweb en productiviteitspiramide, maar geen overdracht/ophoping van contaminanten of blootstelling via nestmateriaal. Daarom geen directe BiNaS-koppeling."
     },
     "vwo-2024-t1-q19": {
       "questionId": "vwo-2024-t1-q19",
       "bundleComplete": true,
       "sourceFingerprint": "d38b8137c222c9c58f9e25c67a2d43f4ce9fb962afe5590eb74d57863c616501",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "82C"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. BiNaS 7 tabel 82C is op p. 210 gecontroleerd: darmplooien, darmvlokken, microvilli en haarvaten ondersteunen precies het onderscheid tussen orgaan- en celniveau."
     },
     "vwo-2024-t1-q20": {
       "questionId": "vwo-2024-t1-q20",
       "bundleComplete": true,
       "sourceFingerprint": "a583828be01169f9090a0914a8043166df94448042eb9688fc77fefcf259753c",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. Dit is een beoordeling van onderzoeksopzet en causaliteit; er is geen specifieke BiNaS-tabel die de gevraagde bewijsbeperking ondersteunt."
     },
     "vwo-2024-t1-q21": {
       "questionId": "vwo-2024-t1-q21",
       "bundleComplete": true,
       "sourceFingerprint": "e745c09f729570d440b6f16c3aa2637e6e32bdd99e5967b23cb1a267bfc26684",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "84A"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, contextfragment Drop en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84A is op p. 218 gecontroleerd en toont de poortader tussen darmgebied en lever. De beoordeling van enterohepatische kringloop en de absolute formulering volgt uit de context en het CV."
     },
     "vwo-2024-t1-q22": {
       "questionId": "vwo-2024-t1-q22",
       "bundleComplete": true,
       "sourceFingerprint": "74b5dc4e0abed155e181c7e024e4aab33737300a949ae2fd97e2493522318907",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "89B"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, contextfragmenten bij Drop en officieel CV visueel gecontroleerd. BiNaS 7 tabel 89B is op p. 259 gecontroleerd: het steroïdhormoon-receptorcomplex beïnvloedt DNA-transcriptie in de doelcel."
     },
     "vwo-2024-t1-q23": {
       "questionId": "vwo-2024-t1-q23",
       "bundleComplete": true,
       "sourceFingerprint": "cdd3b518188e3a568465334f84b716ed35eeaacb02bfb6c2ea647f562b945dce",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "89A"
+        },
+        {
+          "edition": "7e editie",
+          "table": "89B"
+        },
+        {
+          "edition": "7e editie",
+          "table": "85C"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en alle gedeelde Drop-contextfragmenten plus officieel CV visueel gecontroleerd. Tabellen 89A en 89B zijn op p. 259 gecontroleerd; tabel 85C op p. 236 toont Na⁺-transport/terugresorptie in het nefron. De combinatie dekt hormoonwerking én het gevraagde niertransport."
     },
     "vwo-2024-t1-q24": {
       "questionId": "vwo-2024-t1-q24",
       "bundleComplete": true,
       "sourceFingerprint": "d5a339cb9fbea2ab02cdf385fa14d90a5f0640b5d22430da54cfefff13066bc1",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "84G"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Drop-context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84G is op p. 224 gecontroleerd: de figuur toont hydrostatische/colloïd-osmotische druk, filtratie, resorptie en lymfeafvoer."
     },
     "vwo-2024-t1-q25": {
       "questionId": "vwo-2024-t1-q25",
       "bundleComplete": true,
       "sourceFingerprint": "e4e5a349c8d747a68662d4504e718c3c8754e64870bad05601c9925889761dac",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Drop-context en officieel CV visueel gecontroleerd. Alle benodigde getallen en de veiligheidsmarge staan in de opgave; dit is een eenheden- en verhoudingberekening waarvoor geen directe BiNaS-tabel nodig is."
     },
     "vwo-2024-t1-q26": {
       "questionId": "vwo-2024-t1-q26",
       "bundleComplete": true,
       "sourceFingerprint": "e3f1463318de34827d86c46e277bf96bd776a5eb106de5a043f68f890a43e9af",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. De vraag gaat specifiek over de pentosefosfaatroute en NADPH; de gecontroleerde BiNaS-tabellen geven hiervoor geen directe procesweergave. Geen algemene stofwisselingstabel geforceerd."
     },
     "vwo-2024-t1-q27": {
       "questionId": "vwo-2024-t1-q27",
       "bundleComplete": true,
       "sourceFingerprint": "f5fec6d74fc5139735c310be413bfed71becf646c6371e6402be586e12329581",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. De specifieke koppeling tussen G6PD, NADPH en vetzuursynthese wordt niet rechtstreeks in BiNaS 7 weergegeven; geen indirecte tabel als antwoordbron toegevoegd."
     },
     "vwo-2024-t1-q28": {
       "questionId": "vwo-2024-t1-q28",
       "bundleComplete": true,
       "sourceFingerprint": "c78ede67975f325c53bc57c25839a6bc53482399595d09808f6cc9a235f98750",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "84I"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84I is op p. 226 gecontroleerd en laat de rijping naar een rode bloedcel zonder kern zien. De afwezigheid van DNA/ribosomen en het gevolg voor eiwitsynthese volgen uit de vraag en het CV; de tabel is geen volledige weergave van die moleculaire verklaring."
     },
     "vwo-2024-t1-q29": {
       "questionId": "vwo-2024-t1-q29",
       "bundleComplete": true,
       "sourceFingerprint": "cce10bb906c5418174bedd1cf0c41b04ae837b2096fcc9d1fb10551e46e988db",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "67H2"
+        },
+        {
+          "edition": "7e editie",
+          "table": "84H"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. Tabel 67H2 (p. 169) toont hemoglobine als eiwit; tabel 84H (p. 225) vermeldt bilirubine in plasma. De biologische afbraakroute is gebaseerd op context/CV en wordt niet als volledig proces in deze tabellen getoond."
     },
     "vwo-2024-t1-q30": {
       "questionId": "vwo-2024-t1-q30",
       "bundleComplete": true,
       "sourceFingerprint": "835048eee5f2523f9a412a7e68f53d7b1f73574f1d6fbe253c73934f6a1eb122",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. De vraag vraagt naar de compensatiereactie bij verminderde zuurstoftransportcapaciteit. Tabel 83D beschrijft zuurstofverzadiging van hemoglobine en 84D de werking van het hart, maar geen van beide behandelt deze gecombineerde regulatiereactie; daarom geen indirecte verwijzing."
     },
     "vwo-2024-t1-q31": {
       "questionId": "vwo-2024-t1-q31",
       "bundleComplete": true,
       "sourceFingerprint": "36c47af3dd81e398f6b6e252124bc87f84ba1e159cea28cc014c9a34315d6a01",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "71G"
+        },
+        {
+          "edition": "7e editie",
+          "table": "71H"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. Tabellen 71G en 71H zijn op pp. 186–187 gecontroleerd: genetische code met redundantie en de relatie tussen exonen, mRNA en translatie. Geen koppeling met 71I gemaakt, omdat die tabel DNA-reparatie behandelt en niet de gevraagde gevolgen voor het leesraam."
     },
     "vwo-2024-t1-q32": {
       "questionId": "vwo-2024-t1-q32",
       "bundleComplete": true,
       "sourceFingerprint": "24bd5e90c05e7bb4cbace5ae3c79e514ba70f6bbc3dc738e4c9d9b6e38132e69",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Bonenziekte-stamboom, context en officieel CV inclusief officiële aanvulling visueel gecontroleerd. De beoordeling is een stamboomredenering over X-gebonden overerving; er is geen specifieke BiNaS-tabel die deze stamboom oplost."
     },
     "vwo-2024-t1-q33": {
       "questionId": "vwo-2024-t1-q33",

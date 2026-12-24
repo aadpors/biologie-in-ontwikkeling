@@ -36,6 +36,7 @@ on:
       - 'tests/exam-programme-rubricering-test.mjs'
       - 'tests/examenverwerker-chunks.test.mjs'
       - 'scripts/build-ai-exam-bundles.mjs'
+      - 'scripts/build-binas-reference-index.mjs'
       - 'ai-exam-bundles/reviewed-question-ids.json'
       - 'ai-exam-bundles/editorial-overrides.json'
       - 'ai-exam-bundles/model-evaluation-cases.json'
@@ -66,6 +67,7 @@ on:
       - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'scripts/build-ai-exam-bundles.mjs'
+      - 'scripts/build-binas-reference-index.mjs'
       - 'ai-exam-bundles/reviewed-question-ids.json'
       - 'ai-exam-bundles/editorial-overrides.json'
       - 'ai-exam-bundles/model-evaluation-cases.json'
@@ -209,6 +211,11 @@ jobs:
         working-directory: website
         run: node scripts/build-ai-exam-bundles.mjs exam-data/bioscope-examenoefenen.json ../examenverwerker-source/examenverwerker/0.19/synced-data ai-exam-bundles
 
+      - name: Refresh BiNaS reference index and review progress
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: node scripts/build-binas-reference-index.mjs
+
       - name: Upload generated AI source bundles for content review
         if: always() && steps.detect.outputs.changed == 'true' && hashFiles('website/ai-exam-bundles/manifest.json') != ''
         uses: actions/upload-artifact@v4
@@ -230,6 +237,7 @@ jobs:
           node --check scripts/exam-source-document-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
           node --check scripts/build-ai-exam-bundles.mjs
+          node --check scripts/build-binas-reference-index.mjs
           node --test tests/exam-source-document-utils.test.mjs tests/exam-publish-fingerprint.test.mjs
           node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
           node --check tests/exam-programme-rubricering-test.mjs
