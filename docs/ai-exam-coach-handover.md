@@ -2457,3 +2457,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Alle zes vraaguitsneden en het officiële CV zijn in de leerdataset gecontroleerd. De huidige CE-syllabus 2028 versie 2 is als kader gebruikt; de historische SLO-mapping vanaf 2029 is niet gewijzigd of geactiveerd.
 - **Voortgang detailcontrole:** 197 van 1.189 vragen herbeoordeeld; 992 wachten nog.
 - Volgende batch: kies het eerstvolgende examen met nog openstaande koppelingen uit de centrale JSON en controleer de vraagbeelden/CV voordat mappings worden aangepast.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch havo 2022 tijdvak 2 Q1–8 (24 december 2026)
+
+- Q1: **O1.6 Transport, spec. 3 (B3.6) + M2.3 Assimilatie en dissimilatie, spec. 1 (B2.3)** — lager hemoglobinegehalte → minder zuurstoftransport → minder aerobe dissimilatie/energie in spieren. Beide CV-criteria zijn zelfstandig gescoord.
+- Q2: **O1.6 Transport, spec. 3 (B3.6)** — interpreteren van hematocriet, hemoglobine en ferritine en beoordelen van drie uitspraken; CV: 1 juist, 2 onjuist, 3 juist. Berekening met de ferritineformule is ondersteunend.
+- Q3: **M3.1 Genexpressie, spec. 2 (C1.1)** — voorspellen van de veranderde expressie van Dmt1 en ferroportine bij lage ijzerconcentratie; CV-combinatie A (Dmt1 hoger, ferroportine lager).
+- Q4: **O2.1 Homeostase, spec. 1 (B4.1)** — natriuminname verhoogt osmotische waarde en waterretentie, waardoor bloeddruk stijgt; vaatverwijding verlaagt vaatweerstand en bloeddruk.
+- Q5: **O1.5 Uitscheiding, spec. 3 (B3.5)** — natriumreabsorptie in de nierbuisjes; CV antwoord B.
+- Q6: **O1.6 Transport, spec. 2 (B3.6)** — bouw-functierelatie van bloedvaten; CV antwoord C: elastischer, slagaders.
+- Q7: **P1.3 Dynamiek en evenwicht, spec. 2 (B8.3)** — beoordelen van temperatuur, water en zuurstof als abiotische/beperkende factoren voor plantengroei; CV: 1 wel, 2 wel, 3 niet. De eerdere koppeling aan M2.3 was niet passend bij de feitelijke vraaghandeling.
+- Q8: **A16 Kennisontwikkeling en -toepassing** — classificeren van Phytophthora als geen bacterie, geen producent en wel heterotrofe eukaryoot; CV: onjuist, onjuist, juist.
+- Alle acht vraaguitsneden en gedeelde contexten zijn gecontroleerd. Het officiële correctievoorschrift is gecontroleerd via het volledige beoordelingsmodel; voor Q1–8 staan de criteria en antwoordreeksen op CV-pagina's 5–6. De bestaande leerdataset heeft voor dit examen nog geen verwerkte CV-fragmenten, daarom is het correctievoorschrift afzonderlijk geraadpleegd.
+- Geen 2029 SLO-koppelingen geactiveerd of aangepast.
+- **Voortgang detailcontrole:** 205 van 1.189 vragen herbeoordeeld; 984 wachten nog.
+- Volgende batch: havo 2022 tijdvak 2 Q9–16.
