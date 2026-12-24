@@ -1246,4 +1246,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 154 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.035 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 27–28**, als afzonderlijke batch van twee vragen.
+De Q27–28-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 27–28
+
+Veertiende kleine batch van havo 2022 tijdvak 1, in de context **“GloFish”**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 27 | A11 Vorm-functie-denken | A11 | vaardigheid / n.v.t. |
+| 28 | M7.1 Erfelijke eigenschap | M7.1 specificatie 4 | verklaren / bepalen |
+
+**Inhoudelijke afbakening**
+
+- **Q27:** alleen uitspraak 3 is juist. De geringere dikte van huidweefsel ten opzichte van spierweefsel beïnvloedt hoe sterk het fluorescerende eiwit zichtbaar is. De vraag vraagt een redenering over de relatie tussen weefselbouw en de waarneembare functie; dit is A11 Vorm-functie-denken.
+- **Q28:** om te testen of één kopie van het transgen voldoende is voor rode fluorescentie, wordt een homozygote rode transgene vis gekruist met een niet-transgene grijze vis. Als de hypothese klopt, zijn alle nakomelingen rood. Dit toetst de voorspelling van fenotypen bij een monohybride kruising (M7.1.4).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 156 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.033 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 29–30**, als afzonderlijke batch van twee vragen.
