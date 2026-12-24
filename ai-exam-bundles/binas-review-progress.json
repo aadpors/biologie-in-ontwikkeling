@@ -2410,12 +2410,12 @@
       "questionId": "havo-2022-t2-q27",
       "bundleComplete": true,
       "sourceFingerprint": "61cad5928bc8e0ea492c8cc6993e172dcb280d0e9f4e38b392c240d8f0640430",
-      "status": "hints_drafted",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "drafted_need_review",
+      "hintsStatus": "validated",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Inhoudelijke beeldcontrole blijft vereist."
+      "notes": "Vraagbeeld visueel gecontroleerd; contextfragmenten van de vraaggroep gecontroleerd. CV: lysozymen en zoutzuur = aangeboren/niet-specifieke afweer; antistoffen = verworven/specifieke afweer. Twee punten bij drie juiste indelingen, één punt bij twee. Geen BiNaS nodig."
     },
     "havo-2022-t2-q28": {
       "questionId": "havo-2022-t2-q28",
