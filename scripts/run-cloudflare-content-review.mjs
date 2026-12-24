@@ -57,7 +57,7 @@ function utcDay() {
 
 function persistUsage(filename, usage) {
   fs.mkdirSync(path.dirname(filename), { recursive: true });
-  fs.writeFileSync(filename, JSON.stringify(usage, null, 2) + "\\n");
+  fs.writeFileSync(filename, JSON.stringify(usage, null, 2) + "\n");
 }
 
 function readUsage(filename) {
@@ -155,6 +155,9 @@ async function main() {
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
   if (!apiToken || !accountId) throw new Error("CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID zijn verplicht.");
+  if (process.env.BIOSCOPE_CLOUDFLARE_AI_ENABLED !== "true") {
+    throw new Error("Modelaanroep geblokkeerd: AI-verwerking staat niet expliciet aan.");
+  }
   if (process.env.BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED !== "true") {
     throw new Error("Modelaanroep geblokkeerd: bevestig eerst dat Workers Free actief is.");
   }
