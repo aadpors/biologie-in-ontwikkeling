@@ -8,8 +8,8 @@
   },
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
-    "uniqueTableReferences": 40,
-    "questionsWithBiNaSReference": 42
+    "uniqueTableReferences": 43,
+    "questionsWithBiNaSReference": 49
   },
   "tables": [
     {
@@ -70,14 +70,15 @@
       "edition": "7e editie",
       "table": "68A",
       "questionIds": [
-        "havo-2022-t2-q01"
+        "havo-2022-t2-q01",
+        "havo-2022-t3-q03"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A (overzicht dissimilatie van glucose) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Overzicht dissimilatie van glucose",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -206,6 +207,19 @@
     },
     {
       "edition": "7e editie",
+      "table": "82C",
+      "questionIds": [
+        "havo-2022-t3-q01"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82C (verteringsorganen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Verteringsorganen",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
       "table": "82E",
       "questionIds": [
         "havo-2022-t2-q29"
@@ -299,16 +313,46 @@
     },
     {
       "edition": "7e editie",
-      "table": "84D2",
+      "table": "84D1",
       "questionIds": [
-        "vwo-2021-t1-q03"
+        "havo-2022-t3-q06",
+        "havo-2022-t3-q08"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Prikkelgeleiding van het hart' (84D2) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D1 (hartcyclus) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Hartcyclus",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
+      "table": "84D2",
+      "questionIds": [
+        "vwo-2021-t1-q03",
+        "havo-2022-t3-q05"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Prikkelgeleiding van het hart' (84D2) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D2 (prikkelgeleiding van het hart) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Prikkelgeleiding van het hart",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
+      "table": "84D3",
+      "questionIds": [
+        "havo-2022-t3-q06",
+        "havo-2022-t3-q07"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D3 (relatie tussen bloeddruk, stroomsterkte, ECG en harttonen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Relatie tussen bloeddruk, stroomsterkte, ECG en harttonen",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -433,14 +477,16 @@
       "edition": "7e editie",
       "table": "87B",
       "questionIds": [
-        "havo-2022-t1-q41"
+        "havo-2022-t1-q41",
+        "havo-2022-t3-q04"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B (warmteregulatie en warmteafgifte) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B (warmteregulatie en warmteafgifte) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B (warmteregulatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Warmteregulatie",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
