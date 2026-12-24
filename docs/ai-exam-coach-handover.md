@@ -2199,3 +2199,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zeven voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 406 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 649 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: volgende onbewerkte vwo-vragen in manifestvolgorde.
+
+
+### Batch vwo 2022 tijdvak 2 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: NIPT, De fipronilcrisis in de pluimveesector en Bruinvis werd rivierbewoner. Onderwerpen: herkomst van moederlijk en foetaal DNA; PCR; geslachtschromosomen; echografie; bloedverlies door vogelmijten; neurale regulatie; berekening van blootstelling en normvergelijking; accumulatie; natuurlijke selectie op resistentie; DNA-fragmenten en repeterende sequenties; soortvorming.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en tabellen niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 390 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 665 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2022 tijdvak 2 Q17–32.
