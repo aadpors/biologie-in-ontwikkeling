@@ -72,7 +72,8 @@ body.report-page{font-family:'DM Sans',Arial,sans-serif}
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Docentrapportage · Formatief oefenen</span><span>Leerlingcodes zijn pseudoniem; deel geen rapportages buiten de bevoegde docentomgeving.</span></div></footer>
 <script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+const localPreview = (() => { try { return localStorage.getItem("bioscope-local-preview") === "1"; } catch { return false; } })();
+const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm"));
 "use strict";
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
