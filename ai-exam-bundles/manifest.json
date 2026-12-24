@@ -1771,9 +1771,9 @@
       "available": false,
       "reason": "awaiting_content_review",
       "reviewStatus": "pending",
-      "sourceFingerprint": "5f45b27a2664b2e74737fe30210f81fda427571c80957a481e3ce00a32319485",
-      "bundlePath": "questions/havo-2022-t2-q04-7e206790ed9a5e74.json",
-      "bundleSha256": "7e206790ed9a5e741d06a458c87bf64011d09e755ec4a5bae14c443f2933dbf3"
+      "sourceFingerprint": "86252157aa77e1b3ea5b7b948fcd41fbc08deb76a393296b675e35d330301961",
+      "bundlePath": "questions/havo-2022-t2-q04-48f8b4d21bb5749d.json",
+      "bundleSha256": "48f8b4d21bb5749dff7a4b9e8d97b137ed79d18140f7e14097123c45aeb54779"
     },
     "havo-2022-t2-q05": {
       "complete": true,
