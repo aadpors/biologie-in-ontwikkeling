@@ -1401,16 +1401,16 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Antistoffen uit moedermelk zijn door de moeder gemaakt en komen bij het kind terecht. Vraag je af of het kind deze afweerstoffen zelf heeft gevormd."
+          "text": "Bepaal van wie de antistoffen afkomstig zijn en wie ze ontvangt. Vraag je daarna af of het kind deze specifieke antistoffen zelf heeft gemaakt of kant-en-klaar heeft gekregen."
         },
         {
           "stage": 2,
-          "text": "Maak onderscheid tussen actieve immuniteit (zelf antistoffen maken na contact met een antigeen) en passieve immuniteit (kant-en-klare antistoffen ontvangen). Bepaal daarna of de overdracht natuurlijk of kunstmatig plaatsvindt."
+          "text": "Maak onderscheid tussen actieve en passieve immuniteit en tussen natuurlijke en kunstmatige verkrijging. Combineer de herkomst van de antistoffen met de manier waarop ze bij het kind terechtkomen."
         }
       ],
       "editorialNotes": [
-        "Conceptuele hint opgesteld op basis van de vraagmetadata, classificatierationale en beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn in deze reviewronde niet visueel uitgelezen; controleer de formulering en aansluiting op alle deelstellingen voordat deze hint als definitief wordt gebruikt.",
-        "Er is bewust geen BiNaS-tabelnummer toegevoegd: zonder inhoudelijke controle van de exacte vraagafbeelding en de relevante tabel is een directe koppeling niet voldoende onderbouwd."
+        "De actuele bundel koppelt de vraag aan O3.1 Afweer; de officiële antwoordregistratie vermeldt D (2 punten). De hints sturen op de twee onafhankelijke onderscheidingen: zelf antistoffen maken versus antistoffen ontvangen, en natuurlijke versus kunstmatige verkrijging.",
+        "Vraag- en contextbeelden zijn in deze reviewronde niet visueel geïnspecteerd. Geen BiNaS-tabel toegevoegd: voor de classificatie van passieve natuurlijke immuniteit is geen specifieke BiNaS-tabel noodzakelijk aangetoond."
       ]
     },
     "havo-2022-t2-q16": {
