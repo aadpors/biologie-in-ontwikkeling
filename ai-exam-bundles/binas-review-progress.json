@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1071,
+    "notStarted": 1063,
     "referenceVerified": 2,
-    "noBinasNeeded": 33,
-    "hintsDrafted": 133,
-    "validated": 28
+    "noBinasNeeded": 39,
+    "hintsDrafted": 141,
+    "validated": 30
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -3151,89 +3151,93 @@
       "questionId": "havo-2023-t1-q01",
       "bundleComplete": true,
       "sourceFingerprint": "9ac3e190edae5a3d690bd5851e2166b257a9e77d6e2969b35308a69fd89e662f",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 1 en officieel CV visueel gecontroleerd. CV accepteert onder meer ogen boven op de kop voor waarnemen van predatoren, zijwaartse borstvinnen/afgeplatte buik om op de bodem te liggen, omhooggerichte bek om prooien te eten en gevlekte kleur om minder op te vallen. Geen directe BiNaS-koppeling: vorm-functie-redenering op basis van de afbeelding."
     },
     "havo-2023-t1-q02": {
       "questionId": "havo-2023-t1-q02",
       "bundleComplete": true,
       "sourceFingerprint": "c6dbafe47225a6fe1f0baee21b1b5816786c4989187df755b4f6ca397554baff",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 1 en officieel CV visueel gecontroleerd. CV: B, habitat. Geen specifieke BiNaS-tabel nodig; het gaat om de definitie van een ecologisch basisbegrip."
     },
     "havo-2023-t1-q03": {
       "questionId": "havo-2023-t1-q03",
       "bundleComplete": true,
       "sourceFingerprint": "f0bc71cefb869bf9d61055c15623b2275f683520671bc825fec47b3a09dfac35",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, beide contextfragmenten en officieel CV visueel gecontroleerd. CV accepteert als biotische factoren predatoren, prooidieren of concurrentie; als abiotische factoren zuurstof, CO₂, licht, watertemperatuur of stroming. Geen BiNaS nodig; onderscheid levende en niet-levende omgevingsfactoren."
     },
     "havo-2023-t1-q04": {
       "questionId": "havo-2023-t1-q04",
       "bundleComplete": true,
       "sourceFingerprint": "d460030b139b67306ab019a681a0876c65e6772513188959fc26f64c6a94c5dc",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 1–2 en officieel CV visueel gecontroleerd. CV accepteert predatie op rivierdonderpadden, verdwijnen van andere soorten, een plaag van de geïntroduceerde predator of introductie van ziekteverwekkers. Geen specifieke BiNaS-tabel nodig."
     },
     "havo-2023-t1-q05": {
       "questionId": "havo-2023-t1-q05",
       "bundleComplete": true,
       "sourceFingerprint": "a375656ba27e77348ed70d7411833a845cbdcfb327f1d933cef175dd03378b00",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV accepteert gelijke gevoeligheid, weinig predatoren, veel beschikbaar voedsel voor plaagdieren of gemakkelijke verspreiding. Alleen genetische identiteit is expliciet onvoldoende. Geen directe BiNaS-koppeling."
     },
     "havo-2023-t1-q06": {
       "questionId": "havo-2023-t1-q06",
       "bundleComplete": true,
       "sourceFingerprint": "29dd83aad76a82336cefeac5a5541c44226d026702e3715bbf71796499ec35d7",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "68A"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 3–4 en officieel CV visueel gecontroleerd. CV: C — zuurstof en dissimilatie. BiNaS 7 tabel 68A (Overzicht dissimilatie van glucose) is eerder visueel gecontroleerd en ondersteunt de rol van zuurstof bij aerobe dissimilatie."
     },
     "havo-2023-t1-q07": {
       "questionId": "havo-2023-t1-q07",
       "bundleComplete": true,
       "sourceFingerprint": "ff3422aeb01297a1698030da3d6837a1936d59483717aec311f7a3b9aaad6c50",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 3–4 en officieel CV visueel gecontroleerd. CV: mutualisme. Geen specifieke BiNaS-tabel nodig; het gevraagde begrip volgt rechtstreeks uit het voordeel voor beide partners."
     },
     "havo-2023-t1-q08": {
       "questionId": "havo-2023-t1-q08",
       "bundleComplete": true,
       "sourceFingerprint": "61b0119efd9d823491c420f7eaa64db0091c711eaa4ddb16276984022ae8a317",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "93G"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV-volgorde: 4–3–2 (rottingsbacteriën, nitrietbacteriën, nitraatbacteriën). BiNaS 7 tabel 93G (Stikstofkringloop) is eerder visueel gecontroleerd en ondersteunt de opeenvolgende omzettingen."
     },
     "havo-2023-t1-q09": {
       "questionId": "havo-2023-t1-q09",
