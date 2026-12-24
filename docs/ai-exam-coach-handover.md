@@ -2231,3 +2231,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en grafieken niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 347 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 708 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2022 tijdvak 3 Q17–32.
+
+
+### Batch vwo 2022 tijdvak 3 Q17–32 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Fosfietbemesting in strijd tegen onkruid, Domesticatiesyndroom en Planten maken nieuw poliovaccin. Onderwerpen: persistentie van bestrijdingsmiddelen; onafhankelijk ontstaan van resistentie; assimilatie/dissimilatie; overerving van het ptxD-transgen; fosfiet versus fosfaat als voedingsbron; bemesting en groenbemesters; nutriënten in oppervlaktewater; validiteit en betrouwbaarheid; mutaties; kruisingen en fenotypen; celdifferentiatie en migratie van pigmentcelvoorlopers; sympathische regulatie; CRH/ACTH-hormoonroute; motorische neuronen en herstel van spieraansturing.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 331 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 724 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2022 tijdvak 3 Q33–48.
