@@ -8628,12 +8628,12 @@
       "question_number": 29,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P4",
-        "endterm_label": "P4 · Soortvorming",
-        "concept_code": "P4.3 Selectie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen selectiedruk, verschillen in overleving en veranderingen in populaties. De vraag vraagt om C; dat sluit aan bij P4.3 Selectie.",
+        "rationale": "De leerling gebruikt de gegeven ligging van het rode en gele transgen op verschillende chromosomen om de chromosoomcombinaties van de rode mannelijke en gele vrouwelijke ouder te bepalen. Dit is een twee-locus-overervingssituatie. De havo-CE-syllabus specificeert hiervoor geen rechtstreekse detailrij; daarom blijft de vraag gemotiveerd zonder directe CE-specificatiekoppeling.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "De vraag vraagt de chromosoomcombinaties van twee ouderdieren bij een kruising waarbij twee afzonderlijke transgenen (rood en geel fluorescerend eiwit) op verschillende chromosomen liggen. De kandidaat moet dus de ouderlijke chromosoomcombinaties bij een kruising met twee loci afleiden. M7.1.4 specificeert uitsluitend het bepalen van kansen bij monohybride kruisingen; M7.1.2 gaat over de verdeling van genen over autosomen en geslachtschromosomen; M8.3.1 gaat over recombinatie tijdens geslachtelijke voortplanting. Geen van deze specificaties dekt rechtstreeks deze twee-locus-chromosoomcombinatie. Een geforceerde koppeling aan M7.1.4 of M8.3.1 zou de syllabusinhoud overschrijden.",
+        "evidence": "Vraag 29 vraagt welke chromosoomcombinaties de ouders moeten hebben om de hypothese over oranje nakomelingen te toetsen. Het officiële correctievoorschrift geeft C: rood mannetje QQRR en geel vrouwtje PPSS. In de context staat dat het rode transgen op chromosoom Q en het gele transgen op chromosoom S ligt. De vraag vraagt om de ouderlijke combinaties voor twee loci, niet om een monohybride kansberekening."
       },
       "from2029": {
         "status": "mapped",
@@ -8677,9 +8677,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen selectiedruk, verschillen in overleving en veranderingen in populaties. De vraag vraagt om voorbeelden van een juist antwoord bij natuurlijke selectie:   De GloFish® valt meer op voor predatoren. ; dat sluit aan bij P4.3 Selectie.",
+        "rationale": "De vraag toetst hoe natuurlijke selectie en seksuele selectie de vestiging van een fluorescerende zebravispopulatie kunnen tegengaan. Natuurlijke selectie kan optreden doordat opvallend fluorescerende vissen vaker door predatoren worden gevangen of doordat de productie van fluorescerend eiwit energie kost. Seksuele selectie kan optreden doordat niet-transgene zebravissen niet met GloFish willen paren of een gewone zebravis als partner verkiezen. Beide mechanismen beïnvloeden het voortplantingssucces van de fluorescerende vissen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 30 vraagt één voorbeeld van natuurlijke selectie en één van seksuele selectie waardoor geen populatie fluorescerende zebravissen ontstaat. Het officiële correctievoorschrift accepteert voor natuurlijke selectie onder meer meer predatie of energieverlies door het fluorescerende eiwit, en voor seksuele selectie dat gewone zebravissen niet met GloFish willen paren of liever met gewone zebravissen paren. Dit past bij adaptaties en selectiesignalen die het voortplantingssucces van organismen beïnvloeden (P4.3.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
