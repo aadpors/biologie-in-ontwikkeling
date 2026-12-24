@@ -2015,3 +2015,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. MC-vragen zijn conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 720 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 335 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2025 tijdvak 1 Q17–32.
+
+
+### Batch havo 2025 tijdvak 1 Q17–32 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Fanconi-anemie, eendenkroos en de Bajau. Onderwerpen: stamceldifferentiatie; fotosynthese; geslachtelijke en ongeslachtelijke voortplanting; procesvolgorde; assimilatie en dissimilatie; onderzoeksvariabelen bij plantenteelt; energieverlies als warmte; essentiële aminozuren; duurzaamheid van verticale landbouw; ademhalingsregulatie bij duiken; milt en rode bloedcellen; hemoglobine; DNA in lichaamscellen; onderzoeksopzet rond miltgrootte.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Schema's en MC-vragen zijn conceptueel toegelicht; exacte visuele koppeling blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 704 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 351 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2025 tijdvak 1 Q33–48, indien aanwezig.
