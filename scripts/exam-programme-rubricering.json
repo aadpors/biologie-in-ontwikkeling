@@ -5281,9 +5281,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De leerling verbindt zuurstoftoevoer aan aerobe dissimilatie en ATP-productie in wortelcellen. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie.",
+        "rationale": "De vraag toetst de rol van zuurstof bij aerobe dissimilatie in wortelcellen. Aerobe dissimilatie levert ATP; die energie is nodig om stoffen actief door membranen te transporteren. De rechtstreeks getoetste syllabusinhoud is de bijdrage van aerobe dissimilatie aan de energievoorziening.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 6",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 9 vraagt waarom beluchting van de bodem belangrijk is voor actief transport door wortelcellen. Het correctievoorschrift verdeelt de drie scorepunten over beschikbaarheid van zuurstof, meer aerobe dissimilatie en ATP/energie voor het actieve transport.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5327,9 +5333,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.2 Transport",
-        "rationale": "De vraag onderscheidt actief en passief transport van stoffen door celmembranen. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.2 Transport.",
+        "rationale": "De vraag toetst expliciet het onderscheid tussen actief en passief transport door celmembranen. De kandidaat moet bepalen welke van drie stoffen zonder actief transport door het membraan van een wortelcel worden vervoerd en welke stof actief wordt getransporteerd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.2, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 10 vraagt per stof (CO2, water en nitraat) aan te geven of deze actief door de membraan van wortelcellen wordt getransporteerd. Het correctievoorschrift: CO2 niet actief, water niet actief, nitraat wel actief.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5373,9 +5385,15 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.2 Kringloop",
-        "rationale": "De leerling verklaart hoe reducenten organische stoffen uit mest en compost omzetten in mineralen die planten opnemen. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop.",
+        "rationale": "De vraag toetst de rol van reducenten bij de omzetting van organische stoffen uit mest en compost in anorganische mineralen en de opname van die mineralen door planten. Dit beschrijft een proces in de kringloop van elementen en een proces dat die kringloop beïnvloedt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.2, specificatie 1; P1.2, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 11 vraagt waarom schimmels en bacteriën in de wijngaard belangrijk zijn voor een hoge opbrengst. Het correctievoorschrift vereist dat reducenten organische stoffen uit mest en compost omzetten in anorganische stoffen en dat planten alleen anorganische stoffen/mineralen kunnen opnemen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5419,9 +5437,15 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag toetst de wederzijdse voordelen van de symbiose tussen klaver en stikstofbindende bacteriën. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "rationale": "De vraag toetst de wederzijdse stofuitwisseling in de symbiose tussen klaver en stikstofbindende bacteriën. De twee organismen hebben een onderlinge relatie waarbij de bacterie anorganische stoffen aan de plant levert en de plant organische stoffen aan de bacterie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 12 vraagt welke bewering over de symbiose juist is. Het correctievoorschrift geeft C: de bacterie levert anorganische stoffen aan de klaver en de klaver levert organische stoffen aan de bacterie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5465,9 +5489,15 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.2 Kringloop",
-        "rationale": "De leerling verklaart hoe stikstof uit een ecosysteem verdwijnt wanneer druiven worden geoogst. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop.",
+        "rationale": "De vraag toetst hoe een menselijke maatregel, het oogsten en afvoeren van druiven, de stikstofkringloop in de wijngaard beïnvloedt. De verwijderde druiven voeren stikstof uit het systeem af; dit sluit rechtstreeks aan bij de syllabus-specificatie over het beargumenteren van de invloed van menselijke maatregelen op elementkringlopen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.2, specificatie 3",
+        "mastery_level": "beargumenteren",
+        "mastery_verb": "(Be)argumenteren",
+        "evidence": "Vraag 13 vraagt waarom stikstof door de wijnproductie uit de kringloop van de wijngaard verdwijnt. Het correctievoorschrift noemt als volledig antwoord dat door het oogsten van de druiven stikstof uit de wijngaard verdwijnt.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5508,12 +5538,18 @@
       "question_number": 14,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De leerling verbindt beschadiging van druiven aan infectie en voedselbeschikbaarheid voor schimmels. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag toetst hoe omgevingsfactoren de groei van schimmel op druiven beïnvloeden. De geaccepteerde verklaringen betreffen vocht als abiotische factor, de beschermende werking van de intacte druivenschil en de voedingsstoffen in sap dat bij beschadiging vrijkomt. Dit past bij de rol van biotische en abiotische factoren in de dynamiek van organismen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 14 vraagt waarom beschimmelen beschadigde druiven sneller dan niet-beschadigde. Het correctievoorschrift accepteert dat de beschadigde plek vochtiger is en gunstig is voor schimmelsporen, dat de druivenschil tegen schimmel beschermt of dat vrijgekomen sap voedingsstoffen voor schimmel bevat.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5557,9 +5593,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De leerling koppelt alcoholische gisting en CO2-vorming aan dissimilatie door gistcellen. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie.",
+        "rationale": "De vraag toetst de herkenning van anaerobe dissimilatie door gistcellen als proces dat bij wijnbereiding veel CO2 oplevert. Dit is rechtstreeks de syllabusinhoud over de bijdrage van anaerobe dissimilatie aan de energievoorziening.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 6",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 15 vraagt bij welk proces de grote hoeveelheid CO2 tijdens wijnbereiding ontstaat. Het correctievoorschrift geeft C: anaerobe dissimilatie door de gistcellen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5601,12 +5643,18 @@
       "question_number": 16,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A16",
-        "endterm_label": "A16 · Kennisontwikkeling en -toepassing",
-        "concept_code": "Kennisontwikkeling en -toepassing",
-        "rationale": "De vraag vraagt om relevante abiotische omstandigheden voor een voedselproductieproces te herkennen. Dit valt binnen A16 · Kennisontwikkeling en -toepassing; het bijbehorende concept is Kennisontwikkeling en -toepassing.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De vraag vraagt welke omgevingscondities tijdens wijnbereiding worden ingesteld om de gistfermentatie te laten verlopen. Het gaat om de gecontroleerde toepassing van het metabolisme van micro-organismen in een biotechnologisch productieproces. De oude brede A16-koppeling is niet passend: de leerling analyseert hier niet hoe wetenschappelijke kennis wordt ontwikkeld of toegepast.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 10",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 16 vraagt twee abiotische factoren uit het kader die van invloed zijn op de wijnproductie. Het correctievoorschrift accepteert temperatuur, licht en CO2-concentratie; ook druk en zuurstofconcentratie tellen, evenals passende reactoromschrijvingen zoals ongeveer 20 °C, donker of gasvorming.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
