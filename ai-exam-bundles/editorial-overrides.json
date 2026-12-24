@@ -3619,6 +3619,70 @@
       "editorialNotes": [
         "Opgave met stamboom en officieel CV visueel gecontroleerd. CV 1 onjuist, 2 onjuist, 3 onjuist. Een evolutionaire stamboom toont verwantschap via gemeenschappelijke voorouders; geen directe BiNaS-tabel nodig."
       ]
+    },
+    "havo-2023-t1-q45": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de calcium-ionroute vanuit het bloed door het nierfilter en daarna door de urinewegen. De glomerulus filtert bloed; het nierbuisje en de verzamelbuis voeren de gevormde urine verder af."
+        },
+        {
+          "stage": 2,
+          "text": "De volgorde volgens het CV is 2–3–6–5–1–4: glomerulus, nierbuisje, verzamelbuis, urineleider, blaas, urinebuis. Denk aan de route vanaf de nierfilter tot het uitplassen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 21 en officieel CV visueel gecontroleerd. CV-volgorde 2–3–6–5–1–4. De vraag geeft de onderdelen en vraagt de urinewegroute; geen directe BiNaS-tabel nodig."
+      ]
+    },
+    "havo-2023-t1-q46": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik het niermodel in contextfragment 22: P ligt hoog in het model en Q in het niergebied bij de urine-afvoer. Vergelijk de zwarte stippen en de anatomische positie met de onderdelen van de nier."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft A: P ligt in het niermerg en Q in het nierbekken. Kijk naar de positie van de stenen in het model en let op de centrale urineverzamelruimte."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, niermodel in contextfragment 22 en officieel CV visueel gecontroleerd. CV A: P niermerg, Q nierbekken. Geen BiNaS-tabel toegevoegd; de opgave gebruikt een specifiek siliconenmodel en de bijbehorende locaties."
+      ]
+    },
+    "havo-2023-t1-q47": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De afhankelijke variabele is wat de onderzoekers meten als uitkomst van het experiment. De positie en grootte van de nierstenen zijn kenmerken waarmee de onderzoekers groepen vergelijken."
+        },
+        {
+          "stage": 2,
+          "text": "De onderzoekers meten welk deel van de stenen na de rit is uitgeplast: het aandeel uitgeplaste nierstenen. Dat is antwoord C en de afhankelijke variabele."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 21–23 en officieel CV visueel gecontroleerd. CV C: aandeel uitgeplaste nierstenen. Positie en grootte zijn verklarende/independent variabelen, niet de gemeten uitkomst. Geen BiNaS nodig."
+      ]
+    },
+    "havo-2023-t1-q48": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees tabel 1 per rij en per grootteklasse. Vergelijk de percentages uitgeplaste stenen: bij hoog 67%, midden 40% en laag 29%; voor de verschillende groottes zijn de totalen 45%, 40% en 50%."
+        },
+        {
+          "stage": 2,
+          "text": "Uitspraak 1 is niet juist: grotere stenen hebben niet consequent een kleinere uitplas-kans (65 mm³ heeft juist 50%, tegenover 45% en 40%). Uitspraak 2 is wel juist: hoger gelegen stenen worden vaker uitgeplast. Kies C, alleen 2."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 21–23, tabel 1 en officieel CV visueel gecontroleerd. CV C: alleen uitspraak 2. Totale percentages per grootte zijn 45%, 40%, 50%, dus geen dalende trend met grotere stenen; per positie 67%, 40%, 29%, dus hoger betekent groter aandeel uitgeplast. Geen BiNaS nodig; de tabel in de examenvraag is de databron."
+      ]
     }
   }
 }
