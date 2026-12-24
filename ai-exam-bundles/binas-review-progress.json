@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 555,
+    "notStarted": 539,
     "referenceVerified": 2,
     "noBinasNeeded": 63,
-    "hintsDrafted": 500,
+    "hintsDrafted": 516,
     "validated": 38
   },
   "questions": {
@@ -7255,12 +7255,12 @@
       "questionId": "vwo-2021-t1-q02",
       "bundleComplete": true,
       "sourceFingerprint": "4400abb1d98bf76390761602645d04612fa18db33b3df8c47f9261e10bdde5fb",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q03": {
       "questionId": "vwo-2021-t1-q03",
@@ -7282,166 +7282,166 @@
       "questionId": "vwo-2021-t1-q04",
       "bundleComplete": true,
       "sourceFingerprint": "37d21f143046340c1511337ab492a4dbd134c46b3818e7225b32c0a7c88362a1",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q05": {
       "questionId": "vwo-2021-t1-q05",
       "bundleComplete": true,
       "sourceFingerprint": "b24dec174889d7a69e8d633269c117fc537e80d045ccedcb60a6689726299a46",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q06": {
       "questionId": "vwo-2021-t1-q06",
       "bundleComplete": true,
       "sourceFingerprint": "1a290e20dd96ed301ab889a81206df7869676b6641ae2cc004e5dc58fff1e60a",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q07": {
       "questionId": "vwo-2021-t1-q07",
       "bundleComplete": true,
       "sourceFingerprint": "5b5e515b6a9de682100caa77b3ac686d2b72bfe32d097671d6d08b88bf7c7da3",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q08": {
       "questionId": "vwo-2021-t1-q08",
       "bundleComplete": true,
       "sourceFingerprint": "d17c2f412e58d63146e0990ae3242fadb9755048abb5f69c71cafcdb487e3723",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q09": {
       "questionId": "vwo-2021-t1-q09",
       "bundleComplete": true,
       "sourceFingerprint": "1c8f02de4b1b226540295cce24208bd5466e0b3bb72259b4f8a5e0e80f2ed82b",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q10": {
       "questionId": "vwo-2021-t1-q10",
       "bundleComplete": true,
       "sourceFingerprint": "ff9a8aaeb0cc958dc634a51f6e8bd14a385f1e5254fe2bfc9e90869c2c248c76",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q11": {
       "questionId": "vwo-2021-t1-q11",
       "bundleComplete": true,
       "sourceFingerprint": "dfc61a8d3158cbf00a69a5a303753541074a3a3b2322b20eaf39cf46fdae30c4",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q12": {
       "questionId": "vwo-2021-t1-q12",
       "bundleComplete": true,
       "sourceFingerprint": "bef9652ccc5fcc9d3325fcec84d96614c47dde4a80d775fd6e64b785a4cfeebd",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q13": {
       "questionId": "vwo-2021-t1-q13",
       "bundleComplete": true,
       "sourceFingerprint": "3ae1db1bc920b003a9baac25f0d6571ce6885e086fabe531d48c80315df825f1",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q14": {
       "questionId": "vwo-2021-t1-q14",
       "bundleComplete": true,
       "sourceFingerprint": "f03af72c862158c4bbc35e3ce3ff4d10bd7f178b02d0e48bb0876c615e59217d",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q15": {
       "questionId": "vwo-2021-t1-q15",
       "bundleComplete": true,
       "sourceFingerprint": "8356776b046182b9d3e5d5faa4f164ee62ded3386619956dcfb65323ec7fc2fe",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q16": {
       "questionId": "vwo-2021-t1-q16",
       "bundleComplete": true,
       "sourceFingerprint": "b6faf67392938d4fa577f9ccc6b4766d76bb857b07b3d2c2727bfa238a7ad627",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q17": {
       "questionId": "vwo-2021-t1-q17",
       "bundleComplete": true,
       "sourceFingerprint": "f6a842f92f1b884953ef6392a6423f19fab759ded2ae2e8859b94b0ac42e30e5",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q18": {
       "questionId": "vwo-2021-t1-q18",
       "bundleComplete": true,
       "sourceFingerprint": "ade9ea1e15b501f81df560f8cf9c451cb2a8f334641032eb67a5e850cc84df62",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "vwo-2021-t1-q19": {
       "questionId": "vwo-2021-t1-q19",
