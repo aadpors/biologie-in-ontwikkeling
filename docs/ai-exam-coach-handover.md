@@ -2540,3 +2540,17 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Geen SLO-programma 2029 gebruikt.
 - **Voortgang detailcontrole:** 237 van 1.189 vragen herbeoordeeld; 952 wachten nog.
 - Volgende batch: havo 2022 tijdvak 2 Q41–44.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch havo 2022 tijdvak 2 Q41–44 (24 december 2026)
+
+- Q41: **P3.1 Voedselrelatie, specificaties 1 en 2 (D4.1)** — larve bloedzuiger/waterslak: predatie; volwassen bloedzuiger/zoogdier: parasitisme. Beide afzonderlijke relaties zijn scorepunten.
+- Q42: **P4.3 Selectie, specificatie 1 (F2.3)** — verdoving zorgt dat de bloedzuiger niet wordt opgemerkt en langer/meer bloed kan zuigen; daardoor neemt overlevings-/voortplantingskans (fitness) toe. Twee causale CV-criteria.
+- Q43: **O1.6 Transport, specificatie 3 (B3.6)** — bloedstollingseiwitten koppelen: 1 fibrinogeen, 2 hirudine, 3 trombine, 4 fibrine. De koppeling is aan functie van bloedplasma/bloedstolling, niet aan enzymwerking als afzonderlijke stofwisselingsleer.
+- Q44: **A5 Onderzoeken, specificatie 5** — onafhankelijke variabele: wel/geen lieslaarzen (of blote benen); afhankelijke variabele: aantal gevangen bloedzuigers. Beide variabelen leveren afzonderlijk een punt op; bij verwisseling kent het CV maximaal één punt toe.
+- Vraagbeelden en contextgroep 'Op zoek naar de grootste bloedzuiger van Nederland' gecontroleerd.
+- Officieel correctievoorschrift HA-1018-a-22-2-c, beoordelingsmodel Q41–44, pagina's 10–11: https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf
+- CvTE-syllabus havo 2028 versie 2 geraadpleegd; O1.6 specificatie 3 omvat bloedstolling; P3.1 omvat predatie en parasitisme; P4.3 omvat selectie/fitness; A5 specificatie 5 omvat werkplan maken: https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf
+- Geen SLO-programma 2029 gebruikt.
+- **Voortgang detailcontrole:** 241 van 1.189 vragen herbeoordeeld; 948 wachten nog.
+- Havo 2022 tijdvak 2 is met Q44 afgerond. Volgende batch: havo 2022 tijdvak 1 Q1–8.
