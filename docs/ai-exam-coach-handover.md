@@ -2159,3 +2159,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 465 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 590 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2021 tijdvak 3 Q17–32.
+
+
+### Batch vwo 2021 tijdvak 3 Q17–32 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Baby met drie ouders, Het C4-rijstproject en Gemodificeerde zweepwormen tegen de ziekte van Crohn. Onderwerpen: mitochondriale overerving en energieproductie; ATP-tekort en celdifferentiatie; maternale overdracht van mitochondriaal DNA; teeltmaatregelen; C4-fotosynthese en fotorespiratie; onderzoeksconclusies; fotosysteem II; genregulatie; duurzaamheid; vertering en glucoseopname; T-suppressorcellen; afweer en microbioom bij Crohn.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 449 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 606 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2021 tijdvak 3 Q33–48.
