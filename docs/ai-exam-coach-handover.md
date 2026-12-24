@@ -2055,3 +2055,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Q45–48 ontbreken in de huidige manifest; daarom zijn alleen de twaalf aanwezige vragen verwerkt. Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd; geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle twaalf voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 644 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 411 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2026 tijdvak 1 Q01–16.
+
+
+### Batch havo 2026 tijdvak 1 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Vanya in actie, Bedreigingen voor de beekprik en Razendsnelle adaptatie bij olifanten. Onderwerpen: ademhaling en gaswisseling; neurale regulatie; hartslagvolume en bloeddruk; assimilatie/dissimilatie; nutriënten in oppervlaktewater; licht, temperatuur en algengroei; gestroomlijnde visvorm; voedselweb; celdifferentiatie; onderzoeksvaardigheden en grafiekinterpretatie; vispassages en voortplanting; selectie op slagtandloosheid met berekeningen uit 1977 en 2000.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en grafieken niet visueel geïnspecteerd. MC-vragen en schema's zijn conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 628 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 427 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2026 tijdvak 1 Q17–32.
