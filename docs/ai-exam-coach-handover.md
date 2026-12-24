@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — na BiNaS-reviewbatch havo 2022 tijdvak 2, vragen 29–36
+Laatst bijgewerkt: 24 december 2026 — na BiNaS-reviewbatch havo 2022 tijdvak 2, vragen 37–44
 
 ## Doel en uitgangspunten
 
@@ -1593,3 +1593,18 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - `havo-2022-t2-q36` — Na+-kanalen en drempelwaarde; twee hints voorbereid. BiNaS 7 `88F` (ionuitwisseling bij actiepotentiaal) is visueel gecontroleerd. CV: B. Status: `validated`.
 - Voortgang na deze batch: 5 vragen gevalideerd, 2 beoordeeld als geen BiNaS-koppeling nodig, 1 BiNaS-verwijzing geverifieerd maar inhoudelijk nog niet gevalideerd wegens de mogelijke ambiguïteit van de opgave. Er zijn 8 vragen met voorbereide hints bijgekomen.
 - Volgende batch: havo 2022 tijdvak 2, vragen 37–44. De BiNaS-bron blijft privé; alleen tabelnummers, eigen hints en noodzakelijke redactionele notities worden in de publieke projectbestanden opgenomen.
+
+
+### Twaalfde inhoudelijke batch — havo 2022 tijdvak 2, vragen 37–44 (24 december 2026)
+
+- De vraagbeelden, bijbehorende contextfragmenten en officiële correctievoorschriften van alle acht vragen zijn gecontroleerd. De twee passende BiNaS-tabellen zijn in het privé-exemplaar visueel gecontroleerd. Er is geen BiNaS-PDF, scan, tabelafbeelding of gekopieerde tabelinhoud naar GitHub of Cloudflare overgebracht.
+- `havo-2022-t2-q37` — lokaliseren van de visuele schors; twee hints voorbereid. BiNaS 7 `88C2` (Schorsvelden) visueel gecontroleerd; toont primaire en secundaire visuele schors. CV: R. Status: `validated`.
+- `havo-2022-t2-q38` — motorische zenuwcellen en animale zenuwstelsel; twee hints voorbereid. BiNaS 7 `88B` (Indeling zenuwstelsel) visueel gecontroleerd; toont zowel functionele indeling als sensorisch/motorisch. CV: A. Status: `validated`.
+- `havo-2022-t2-q39` — hersengebied waar beeld wordt gevormd; twee hints voorbereid. BiNaS 7 `88C2` visueel gecontroleerd. CV: (primaire/secundaire) visuele schors / velden voor zien. Status: `validated`.
+- `havo-2022-t2-q40` — abiotische en biotische factoren; twee hints voorbereid. CV: abiotisch, abiotisch, biotisch, abiotisch. Geen specifieke BiNaS-tabel nodig. Status: `no_binas_needed`.
+- `havo-2022-t2-q41` — predatie en parasitisme; twee hints voorbereid. CV: larve–waterslak = predatie; volwassen bloedzuiger–zoogdier = parasitisme. Geen directe BiNaS-tabel nodig. Status: `no_binas_needed`.
+- `havo-2022-t2-q42` — evolutionair voordeel van verdoving en fitness; twee hints voorbereid. CV vraagt de causale keten van minder opgemerkt worden/langer bloed zuigen naar grotere overlevings- of voortplantingskans. Geen specifieke BiNaS-tabel nodig. Status: `no_binas_needed`.
+- `havo-2022-t2-q43` — bloedstolling en remming door hirudine; twee hints voorbereid. CV-volgorde: fibrinogeen, hirudine, trombine, fibrine. Tabel 84H vermeldt fibrinogeen in plasma, maar toont niet het gevraagde stollingsproces of de remming door hirudine; daarom geen BiNaS-koppeling toegevoegd. Status: `no_binas_needed`.
+- `havo-2022-t2-q44` — onafhankelijke en afhankelijke variabele; twee hints voorbereid. CV: wel/geen lieslaarzen of blote benen; aantal gevangen bloedzuigers. Geen BiNaS-tabel nodig. Status: `no_binas_needed`.
+- Voortgang na deze batch: 3 vragen gevalideerd met een BiNaS-koppeling en 5 vragen zonder BiNaS-koppeling. Acht vragen hebben nu hints die aan opgave, context en CV zijn getoetst.
+- Volgende batch: havo 2022 tijdvak 2, vragen 45–52. De BiNaS-bron blijft privé; alleen tabelnummers, eigen hints en noodzakelijke redactionele notities worden in de publieke projectbestanden opgenomen.
