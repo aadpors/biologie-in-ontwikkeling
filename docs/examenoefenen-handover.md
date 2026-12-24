@@ -781,3 +781,36 @@ De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang:** 93 van de 1.189 vraagkoppelingen zijn nu op detailniveau herbeoordeeld; 1.096 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De herpublicatie na het samenvoegen van PR #171 en de publicatieworkflow voor deze nieuwe batch moeten de gegenereerde oefendataset en AI-bronbundels bijwerken; de bronrubricering is leidend, niet een handmatige aanpassing van de gegenereerde JSON.
 
 **Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 9–16, context “Biologische wijn”**. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 9–16
+
+De derde contextgroep van havo 2021 tijdvak 3, **“Biologische wijn” (Q9–16)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 9 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 6 | benoemen / beschrijven |
+| 10 | M2.2 Transport | M2.2 specificatie 1 | verklaren / uitleggen |
+| 11 | P1.2 Kringloop | P1.2 specificaties 1 en 2 | benoemen / beschrijven |
+| 12 | P3.1 Voedselrelatie | P3.1 specificatie 1 | benoemen / beschrijven |
+| 13 | P1.2 Kringloop | P1.2 specificatie 3 | beargumenteren / (Be)argumenteren |
+| 14 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 15 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 6 | benoemen / beschrijven |
+| 16 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 10 | benoemen / beschrijven |
+
+**Belangrijke inhoudelijke afbakening**
+
+- **Q9:** de drie scorepunten beschrijven de keten zuurstof → aerobe dissimilatie → ATP → energie voor actief transport. De primaire koppeling is M2.3.6: bijdrage van aerobe dissimilatie aan de energievoorziening. Het actieve transport is de biologische toepassing van die energie, niet een afzonderlijke toets van de transportmechaniek.
+- **Q10:** de vraag toetst wél rechtstreeks het onderscheid tussen actief en passief transport door membranen (M2.2.1): CO2 en water niet actief, nitraat wel actief.
+- **Q11:** reducenten zetten organische stoffen uit mest en compost om in anorganische mineralen; planten nemen die mineralen op. Dit is een proces in en een beïnvloeder van de kringloop van elementen (P1.2.1 en P1.2.2).
+- **Q12:** de symbiose tussen klaver en stikstofbindende bacteriën is een onderlinge relatie met uitwisseling van anorganische en organische stoffen (P3.1.1).
+- **Q13:** het afvoeren van druiven bij de oogst verwijdert stikstof uit de wijngaard. Dit is de invloed van een menselijke maatregel op een elementkringloop (P1.2.3); het syllabusniveau is daarom beargumenteren, niet het examenwerkwoord “verklaar”.
+- **Q14:** de snellere schimmelgroei op beschadigde druiven wordt verklaard vanuit vocht, de beschermende werking van de schil of voedingsstoffen in het vrijgekomen sap. Dit zijn omgevingsfactoren die de dynamiek van organismen beïnvloeden (P1.3.2).
+- **Q15:** het correctievoorschrift wijst anaerobe dissimilatie door gistcellen aan als bron van de grote hoeveelheid CO2 (M2.3.6).
+- **Q16:** de vraag naar temperatuur, licht en CO2-concentratie (met druk en zuurstofconcentratie als geaccepteerde alternatieven) betreft de condities waaronder het gistmetabolisme in de wijnbereiding wordt benut. Daarom is M2.3.10 de passende specifieke koppeling. De oude A16-classificatie is verwijderd: de vraag toetst niet hoe kennisontwikkeling plaatsvindt of wordt geanalyseerd.
+
+De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale, bewijs en syllabusbeheersingsniveau. Alle acht hebben een directe koppeling; er is geen nieuwe `no_direct_match` toegevoegd. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 101 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.088 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De herpublicatie van de gegenereerde oefendataset en AI-bronbundels volgt pas na samenvoeging en de volledige publicatievalidatie. Deze rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 17–22, context “Stamcellen als behandeling voor diabetes”**.
