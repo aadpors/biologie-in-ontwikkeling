@@ -237,6 +237,8 @@ async function installMock(page) {
     assert.match(await teacher.locator("#my-sets").innerText(), /Je hebt nog geen oefensets opgeslagen/);
     await teacher.locator("#my-sets .my-sets-empty button").click();
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "De lege lijst moet direct naar Nieuwe oefenset kunnen navigeren");
+    assert.equal(await teacher.locator("#allowTeacherQuestions").isChecked(), false, "Vragen stellen aan de docent moet standaard uit staan");
+    await teacher.locator("#allowTeacherQuestions").check();
     await teacher.locator("#set-title").fill("Hersteltest oefenset");
     await teacher.locator("#autosave-status").getByText(/Herstelkopie lokaal bijgewerkt/).waitFor();
     await teacher.reload({ waitUntil: "networkidle" });
@@ -244,6 +246,7 @@ async function installMock(page) {
     await teacher.locator("#restore-recovery").click();
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "Herstellen moet het bewerkvenster opnieuw openen");
     assert.equal(await teacher.locator("#set-title").inputValue(), "Hersteltest oefenset", "Een tussentijds lokaal opgeslagen naam moet na herladen herstelbaar zijn");
+    assert.equal(await teacher.locator("#allowTeacherQuestions").isChecked(), true, "De vraagfunctie moet in de lokale herstelkopie behouden blijven");
     assert.equal(await teacher.locator("#tab-new-set").getAttribute("aria-selected"), "true", "Nieuw tabblad moet als geselecteerd worden gemarkeerd");
     const openFilter = async filter => {
       if (!(await filter.locator("details").evaluate(details => details.open))) await filter.locator("summary").click();
@@ -487,12 +490,14 @@ async function installMock(page) {
     await openFilter(typeFilter);
     await typeFilter.locator(".multi-filter-all input").check();
     await teacher.locator("#question-groups .qrow input").first().check();
+    await teacher.locator("#allowTeacherQuestions").check();
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
     await teacher.locator("#autosave-status").getByText(/Concept automatisch opgeslagen om/).waitFor();
     assert.equal((await teacher.evaluate(() => window.__practiceCreateArgs)).p_title, "Oefenset voor leerlingen", "Een nieuwe set moet na naam en eerste vraag automatisch als concept op de server worden opgeslagen");
     await teacher.locator("#publish-set").evaluate(button => button.click());
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
     assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
+    assert.equal((await teacher.evaluate(() => window.__practiceCreateArgs)).p_settings.allow_teacher_questions, true, "De docentinstelling moet bij opslaan en publiceren in de oefenset worden bewaard");
     assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
     assert.ok((await teacher.locator("#share-result a").getAttribute("href")).includes("/examenoefenen.html?oefenen="), "Publiceren moet de leerlinglink direct naar de normale oefenmodule laten wijzen");
     await teacher.locator("#tab-my-sets").click();
@@ -504,6 +509,7 @@ async function installMock(page) {
     await publishedRow.getByRole("button", { name: "Oefenset bewerken" }).click();
     assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset bewerken", "Een gepubliceerde set moet als bestaande set in de bewerkmodus openen");
     assert.equal(await teacher.locator("#save-draft").innerText(), "Wijzigingen opslaan", "Gepubliceerde sets krijgen een expliciete wijzigingsknop");
+    assert.equal(await teacher.locator("#allowTeacherQuestions").isChecked(), true, "Bij bewerken moet de ingestelde vraagfunctie worden teruggezet");
     assert.equal(await teacher.locator("#publish-set").isVisible(), false, "Een al gedeelde set mag niet opnieuw worden gepubliceerd");
     await teacher.locator("#set-title").fill("Gedeelde oefenset aangepast");
     await teacher.locator("#autosave-status").getByText(/Herstelkopie lokaal bijgewerkt/).waitFor();
