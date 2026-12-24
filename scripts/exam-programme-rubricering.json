@@ -8316,9 +8316,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen hormonale regeling en de invloed daarvan op de werking van organen. De vraag vraagt om C; dat sluit aan bij O2.2 Hormonale regulatie.",
+        "rationale": "De vraag toetst dat de glucoseregulatie via insuline wordt beïnvloed door voedingsomstandigheden. Uit de vergelijking van ratten met normale voeding en een vetrijk dieet blijkt dat het dieet invloed heeft op de hormonale regeling van de bloedglucose. De vraag gaat over de werking van de hormonale regelkring.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.2, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 23 beoordeelt twee uitspraken: dat insulinetoediening de glucoseconcentratie verhoogt (onjuist) en dat het dieet invloed heeft op de regulatie van de glucoseconcentratie (juist). Het correctievoorschrift geeft C: alleen uitspraak 2. Dit toetst de principes van hormonale regulatie (O2.2.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8363,9 +8369,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen hormonale regeling en de invloed daarvan op de werking van organen. De vraag vraagt om Uit het antwoord moet blijken dat   (na inspuiting van insuline) bij VRD-ratten de glucoseconcentratie mi; dat sluit aan bij O2.2 Hormonale regulatie.",
+        "rationale": "De vraag toetst de reactie van doelcellen op insuline. Na inspuiting daalt de glucoseconcentratie bij normaal gevoede ratten, maar bij VRD-ratten blijft deze vrijwel gelijk. De lichaamscellen van de VRD-ratten reageren daardoor onvoldoende op insuline en nemen minder glucose op; dit past bij verminderde insulinegevoeligheid bij diabetes type 2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.2, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 24 vraagt uit afbeelding 2 af te leiden waarom VRD-ratten diabetes type 2 hebben. Het correctievoorschrift vereist dat na insuline-injectie de glucoseconcentratie bij VRD-ratten minder snel afneemt of vrijwel gelijk blijft, waaruit blijkt dat de cellen minder gevoelig zijn voor insuline en minder glucose opnemen. Dit toetst de reactie van doelorganen op hormonen (O2.2.2).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
