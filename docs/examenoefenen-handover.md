@@ -971,7 +971,7 @@ De vijf centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 128 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.061 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. Daarmee zijn alle **43 vragen van havo 2021 tijdvak 3** op detailniveau herbeoordeeld. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** havo 2021 tijdvak 3 is afgerond. Ga hierna verder met havo 2022 tijdvak 1, vraag 1, nadat de huidige PR is gevalideerd en samengevoegd.
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in de onderstaande batch.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 1–8
