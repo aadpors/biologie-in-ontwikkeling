@@ -4283,6 +4283,102 @@
       "editorialNotes": [
         "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
       ]
+    },
+    "havo-2023-t2-q41": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk aan concrete gevolgen van een nieuwe soort voor soorten die al in het gebied leven: ziekteoverdracht, concurrentie of predatie."
+        },
+        {
+          "stage": 2,
+          "text": "Noem één biologisch effect. Alleen zeggen dat de brulkikker hier niet thuishoort of het ecosysteem verstoort, levert volgens het CV geen punt op."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2023-t2-q42": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een verschil tussen proefgroepen is pas overtuigend als andere factoren of toevallige effecten het niet kunnen verklaren."
+        },
+        {
+          "stage": 2,
+          "text": "Leg uit hoe de proefopzet andere factoren uitsluit of noem een concrete factor die anders het resultaat zou beïnvloeden."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2023-t2-q43": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk eerst de aantallen padden in het donkere deel met de verlichte delen en beschrijf wat je ziet."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV noemt meer vangst in het donker en minder in de verlichte gedeeltes; daaruit volgt dat padden licht lijken te mijden."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2023-t2-q44": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de uitkomst bij rood licht met die bij geen licht en met de overige kleuren."
+        },
+        {
+          "stage": 2,
+          "text": "Het resultaat bij rood licht lijkt het meest op geen licht, maar er worden juist veel padden gevonden. Benoem die opvallende uitkomst."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2023-t2-q45": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij weinig licht zijn staafjes gevoeliger dan kegeltjes. Kijk welke eigenschap van het licht in de antwoordcombinaties staat."
+        },
+        {
+          "stage": 2,
+          "text": "De CV-sleutel is C: staafjes en golflengte. Gebruik de rol van staafjes bij weinig licht om de receptor te herkennen."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2023-t2-q46": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Combineer de gegevens over welke lichtkleur padden minder lijkt te hinderen met de eisen aan zichtbaarheid voor automobilisten."
+        },
+        {
+          "stage": 2,
+          "text": "Maak een keuze die zowel de onderzoeksresultaten als verkeersveiligheid meeweegt. De officiële sleutel is C."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
     }
   }
 }
