@@ -1832,3 +1832,13 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Per vraag twee voorlopige hints toegevoegd. Afbeeldingen konden in deze run niet worden geïnspecteerd; daarom status `hints_drafted`, geen `validated` of BiNaS-tabelclaims.
 - Voortgang nu: 1.007 not_started; 2 reference_verified; 63 no_binas_needed; 205 hintsDrafted; 38 validated.
 - Volgende batch Q17–24 van havo 2023 tijdvak 2; visuele controle blijft noodzakelijk.
+
+
+### Volgende batch — havo 2023 tijdvak 2, context mammoetsteppe en witte haai, vragen 17–24 (24 december 2026)
+
+- Voor alle acht vragen zijn twee opeenvolgende, voorlopige hints toegevoegd aan `editorial-overrides.json`; de hints zijn gebaseerd op de beschikbare vraagmetadata en officiële CV-tekst.
+- Onderwerpen: hemoglobine-eiwit en aminozuurvolgorde (Q17), mutatie en selectievoordeel bij koude (Q18), populatiegrootte/genetische variatie/inteelt/genetic drift (Q19), voedselweb en correcte pijlrichting (Q20), orgaanfuncties en drie CV-oordelen (Q21), berekening van energievoorraad en dagen (Q22), vettransport via lymfe en bloed (Q23), fitness bij tonische immobiliteit (Q24).
+- Er zijn geen BiNaS-tabellen toegevoegd: deze batch is nog niet visueel gecontroleerd en voor de vragen is geen concrete BiNaS-tabel noodzakelijk of voldoende onderbouwd uit de beschikbare bundelgegevens.
+- De progressierecords zijn bijgewerkt met de actuele manifestfingerprints en status `hints_drafted`. Vraag/contextbeelden zijn niet visueel gecontroleerd; deze batch is dus niet gevalideerd.
+- GitHub-updates: overrides commit `8d016aff7e8fef94160f0c72141c9e25c1558a87`; progress commit `aa3476711c16c814c15365d588f4dc4d413a7704`. De progress-tellingen zijn opnieuw berekend uit de records in het bestand (1.189 vragen; 999 not_started, 2 reference_verified, 63 no_binas_needed, 56 hints_drafted, 38 validated). Dit wijkt af van eerder gerapporteerde aggregaten; de aantallen records/statussen moeten later als afzonderlijke datakwaliteitscontrole worden reconciled.
+- Volgende batch: havo 2023 tijdvak 2, vragen 25–32.
