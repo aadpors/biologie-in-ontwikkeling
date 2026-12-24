@@ -54,8 +54,9 @@ function main() {
   if (review.purpose !== "machine_review_candidate_not_approval" ||
       review.models?.primary !== CLOUDFLARE_MODELS.primary ||
       review.models?.verifier !== CLOUDFLARE_MODELS.verifier ||
+      !/^[a-f0-9]{40}$/i.test(review.repositoryCommit || "") ||
       !Number.isFinite(Date.parse(review.createdAt))) {
-    throw new Error("Reviewherkomst, modelidentiteit of tijdstempel is ongeldig; niets toegepast.");
+    throw new Error("Reviewherkomst, modelidentiteit, repositorycommit of tijdstempel is ongeldig; niets toegepast.");
   }
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
@@ -94,6 +95,14 @@ function main() {
     }
     if (item.status === "deferred") {
       skipped.push({ questionId, reason: "temporary_cloudflare_or_network_failure" });
+      continue;
+    }
+    if (!Number.isInteger(item.imageCount) || item.imageCount < 0 ||
+        !["verified_sha256", "not_required", "not_verified"].includes(item.imageIntegrity) ||
+        (item.status.startsWith("machine_verified") || item.status === "candidate_requires_private_binas_page") &&
+          ((item.imageCount > 0 && item.imageIntegrity !== "verified_sha256") ||
+           (item.imageCount === 0 && item.imageIntegrity !== "not_required"))) {
+      skipped.push({ questionId, reason: "image_integrity_attestation_missing_or_invalid" });
       continue;
     }
     const manifestEntry = manifest.questions?.[questionId];
@@ -165,6 +174,8 @@ function main() {
       bundleSha256: item.bundleSha256,
       status: item.status || "control_required",
       models: review.models,
+      reviewedRepositoryCommit: review.repositoryCommit,
+      imageIntegrity: item.imageIntegrity,
       reviewedAt: review.createdAt,
       reservedNeurons: item.reservedNeurons || 0,
       imageCount: item.imageCount || 0,
