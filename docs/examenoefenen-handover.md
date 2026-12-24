@@ -747,7 +747,7 @@ De twaalf centrale vraagrecords zijn bijgewerkt met de nieuwe specificatierefere
 
 **Voortgang:** de centrale bronrubricering komt hiermee op **85 van 1.189** volledig op detailniveau beoordeelde vragen; **1.104** blijven open. Na herbouw van de oefendataset is de verwachte verdeling 85 `complete` en 1.104 `pending`; het aantal gemotiveerde `no_direct_match`-vragen wordt dan 3. De gepubliceerde dataset is in deze wijzigingsbranch nog niet herbouwd en blijft dus op de eerder gepubliceerde telling staan totdat de wijziging is samengevoegd en de publicatieworkflow opnieuw is uitgevoerd.
 
-**Vervolg:** begin bij havo 2021 tijdvak 3, vraag 1. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in een latere handover-aanvulling.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 1–8
@@ -813,7 +813,7 @@ De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 101 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.088 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De herpublicatie van de gegenereerde oefendataset en AI-bronbundels volgt pas na samenvoeging en de volledige publicatievalidatie. Deze rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 17–22, context “Stamcellen als behandeling voor diabetes”**.
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in een latere handover-aanvulling.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 17–22
@@ -894,7 +894,7 @@ De vier centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 115 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.074 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 31–34, context “Kwieker ouder door genmutatie”**.
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in een latere handover-aanvulling.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 31–34
@@ -944,7 +944,7 @@ De vier centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, ra
 
 **Centrale voortgang op deze branch:** 123 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.066 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 39–43, context “Zon en hitte”**.
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in een latere handover-aanvulling.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 39–43
