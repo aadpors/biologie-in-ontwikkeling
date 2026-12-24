@@ -1750,3 +1750,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 16 hints toegevoegd. Vragen 18, 20, 23 en 24 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 17, 19, 21 en 22 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
 - Voortgang na deze batch: 1.047 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 49 vragen zonder BiNaS-koppeling; 157 vragen met hints; 36 vragen gevalideerd.
 - Volgende batch: havo 2023 tijdvak 1, vragen 25–32.
+
+
+### Negentiende inhoudelijke batch — havo 2023 tijdvak 1, vragen 25–32 (24 december 2026)
+
+- Alle acht vraaguitsneden, de contextfragmenten 11–15 en de officiële CV-fragmenten zijn visueel gecontroleerd. BiNaS 7 tabellen 80A en 84I1 zijn eerder in het privé-exemplaar visueel gecontroleerd. Geen BiNaS-inhoud of afbeeldingen zijn naar GitHub of Cloudflare gekopieerd.
+- Vraag 25 — evolutionair voordeel van kruisbestuiving; CV verlangt meer genetische variatie en daardoor grotere overlevingskansen bij milieuverandering/gunstige allelcombinaties. Twee hints; geen directe BiNaS-koppeling.
+- Vraag 26 — herkennen van de hypothese in het artikel; CV: B, regel 3. Twee hints; geen BiNaS nodig.
+- Vraag 27 — herkennen van het werkplan/de methode; CV: C, regel 7. Twee hints; geen BiNaS nodig.
+- Vraag 28 — bij neemt verandering in Brix-waarde waar bij meer dan 3%; 16,5 naar 19,1 is circa 15,8% stijging. CV verlangt juiste waarden, berekening en conclusie. Twee hints; geen BiNaS nodig.
+- Vraag 29 — voordeel van gericht nectar produceren na passend bestuiversignaal; CV accepteert energiebesparing, geen onnodige suikerproductie of alleen passende bestuivers aantrekken. Twee hints; geen BiNaS nodig.
+- Vraag 30 — ontwikkeling stamcellen tot rode bloedcellen; CV: B, differentiatie. Twee hints; BiNaS 7 tabel 80A (Stamcellen) ondersteunt het begrip.
+- Vraag 31 — bloedbeeld van Ryan en reticulocyten; CV: C, bloedbeeld 2 en relatief veel reticulocyten. Twee hints; BiNaS 7 tabel 84I1 (Bloedcellen: ontwikkeling) ondersteunt de ontwikkeling van reticulocyten tot erytrocyten.
+- Vraag 32 — minder rode bloedcellen leidt tot minder zuurstoftransport en compensatie door hogere bloeddoorstroming/hartfrequentie. Twee hints; geen directe BiNaS-koppeling.
+- In totaal zijn 16 hints toegevoegd. Vragen 30 en 31 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 25–29 en 32 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
+- Voortgang na deze batch: 1.039 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 55 vragen zonder BiNaS-koppeling; 165 vragen met hints; 38 vragen gevalideerd.
+- Volgende batch: havo 2023 tijdvak 1, vragen 33–40.
