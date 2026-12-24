@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1007,
+    "notStarted": 999,
     "referenceVerified": 2,
     "noBinasNeeded": 63,
-    "hintsDrafted": 205,
+    "hintsDrafted": 56,
     "validated": 38
   },
   "questions": {
@@ -3891,89 +3891,89 @@
       "questionId": "havo-2023-t2-q17",
       "bundleComplete": true,
       "sourceFingerprint": "f76aaa9c06e7bbc0f93afb24b663ab131f94d32957bd3a9a29643051806c77e1",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Voorlopige hints op basis van bundelmetadata en CV-tekst; visuele vraag/contextcontrole ontbreekt, geen BiNaS-verificatie."
     },
     "havo-2023-t2-q18": {
       "questionId": "havo-2023-t2-q18",
       "bundleComplete": true,
       "sourceFingerprint": "e8692925a404d525fb99941344e9a29fbc7dc43597ca321087ae339123ec1c3f",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Voorlopige hints op basis van bundelmetadata en CV-tekst; visuele vraag/contextcontrole ontbreekt, geen BiNaS-verificatie."
     },
     "havo-2023-t2-q19": {
       "questionId": "havo-2023-t2-q19",
       "bundleComplete": true,
       "sourceFingerprint": "6d5d77793db05465c5c774308d52335a29b6fd7bdbabc8bcf126a2aa18f9431b",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Voorlopige hints op basis van bundelmetadata en CV-tekst; visuele vraag/contextcontrole ontbreekt, geen BiNaS-verificatie."
     },
     "havo-2023-t2-q20": {
       "questionId": "havo-2023-t2-q20",
       "bundleComplete": true,
       "sourceFingerprint": "d41ec2944a304ba62cb73b0eadb6c852370c5515d8535e24fed528176ddfc8a5",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Voorlopige hints op basis van bundelmetadata en CV-tekst; visuele vraag/contextcontrole ontbreekt, geen BiNaS-verificatie."
     },
     "havo-2023-t2-q21": {
       "questionId": "havo-2023-t2-q21",
       "bundleComplete": true,
       "sourceFingerprint": "0aed788cb427c0f116382332829ad5c685fe0d24707fa112c186b56068a41b71",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Voorlopige hints op basis van bundelmetadata en CV-tekst; visuele vraag/contextcontrole ontbreekt, geen BiNaS-verificatie."
     },
     "havo-2023-t2-q22": {
       "questionId": "havo-2023-t2-q22",
       "bundleComplete": true,
       "sourceFingerprint": "d4e4c503153334692dd0e83d364e6717ca02b2e635b86b41cb0fdfd2cb9e2ecb",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Voorlopige hints op basis van bundelmetadata en CV-tekst; visuele vraag/contextcontrole ontbreekt, geen BiNaS-verificatie."
     },
     "havo-2023-t2-q23": {
       "questionId": "havo-2023-t2-q23",
       "bundleComplete": true,
       "sourceFingerprint": "50513198a5e18015bc79a039acadac0bc12eaa2b9b2119ac369e2fb82ecb3879",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Voorlopige hints op basis van bundelmetadata en CV-tekst; visuele vraag/contextcontrole ontbreekt, geen BiNaS-verificatie."
     },
     "havo-2023-t2-q24": {
       "questionId": "havo-2023-t2-q24",
       "bundleComplete": true,
       "sourceFingerprint": "72b6e5cf3ebaa1b9b7be435c67d616c9839fd1fbb0cc165ffd6a5364269b2012",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Voorlopige hints op basis van bundelmetadata en CV-tekst; visuele vraag/contextcontrole ontbreekt, geen BiNaS-verificatie."
     },
     "havo-2023-t2-q25": {
       "questionId": "havo-2023-t2-q25",
