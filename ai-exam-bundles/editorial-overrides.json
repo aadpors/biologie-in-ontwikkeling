@@ -1554,16 +1554,16 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een controlemeting laat zien wat er zonder de onderzochte behandeling of overdracht al aanwezig was. Vergelijk die beginsituatie met de meting na de tongzoen."
+          "text": "Kijk naar meting 1: die vindt plaats bij de ontvanger vóór de donor het yoghurt-drankje drinkt en vóór de tongzoen. Wat vertelt deze meting over de melkzuurbacteriën die de ontvanger al van nature in de mond heeft?"
         },
         {
           "stage": 2,
-          "text": "Als melkzuurbacteriën al van nature in het speeksel van de ontvanger voorkomen, kun je ze na de zoen niet zonder meer aan overdracht toeschrijven. De controlemeting helpt die alternatieve verklaring uit te sluiten."
+          "text": "Vergelijk de uitgangssituatie met de meting na de tongzoen. Waarom moet je eerst weten hoeveel melkzuurbacteriën al aanwezig waren, voordat je een toename aan overdracht via de tongzoen kunt toeschrijven?"
         }
       ],
       "editorialNotes": [
-        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
-        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+        "Vraagtekst, contextfragment met het experiment en het officiële correctievoorschrift visueel gecontroleerd. De controlemeting bij de ontvanger vóór de tongzoen bepaalt of melkzuurbacteriën al van nature aanwezig zijn; daarmee kan een latere toename aan overdracht worden toegeschreven. Het CV accepteert alleen inhoudelijke uitleg; alleen het woord 'controlemeting' levert geen punt op.",
+        "Geen BiNaS-tabel nodig: dit is een onderzoeksopzet/controlemeting, geen vraag die een BiNaS-gegeven vereist."
       ]
     },
     "havo-2022-t2-q25": {
