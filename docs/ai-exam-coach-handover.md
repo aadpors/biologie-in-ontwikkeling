@@ -119,6 +119,13 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
   - `havo-2022-t1-q20` — gecontroleerd vergelijkend wasexperiment: twee groepen kleding/lapjes met Corynebacterium, wassen met en zonder wasmiddel onder gelijke omstandigheden, bacteriën vóór en na meten. Het CV onderscheidt drie beoordelingscriteria.
 - De vragen toetsen onderzoeksopzet, variabelenbeheersing en microbiële concurrentie; er is geen specifieke BiNaS-tabel die de gevraagde proefopzetten rechtstreeks ondersteunt.
 
+### Tiende inhoudelijke batch — havo 2022 tijdvak 1, aanvullingen diabetescontext (24 december 2026)
+
+- De eerder bewust niet gekoppelde vragen uit de diabetescontext hebben nu twee stapsgewijze hints, zonder geforceerde BiNaS-verwijzing:
+  - `havo-2022-t1-q21` — causale volgorde van minder gevoelige insulinereceptoren naar verminderde glucoseopname, stijgende osmotische waarde van het bloed en meer drinken. De CV-volgorde is `4–1–2–3`; de organisatieniveaus zijn molecuul, cel, orgaan en organisme.
+  - `havo-2022-t1-q26` — de vaders kregen verschillende diëten terwijl de moeders een normaal dieet kregen; de hints onderscheiden epigenetische regulatie van een wijziging in de DNA-volgorde. CV-antwoord B.
+- Voor geen van beide vragen is een directe BiNaS-tabel vastgesteld; de context en het officiële CV zijn de passende bronnen.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
