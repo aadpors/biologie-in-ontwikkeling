@@ -2287,3 +2287,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; figuurafhankelijke interpretaties blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 268 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 787 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2023 tijdvak 2 Q17–32.
+
+
+### Batch vwo 2023 tijdvak 2 Q17–32 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Striga en behandelmethodes voor sikkelcelanemie. Onderwerpen: dissimilatie bij parasitaire planten; verdamping en transport van water/mineralen; xyleem; ABA-signaalroute; bestrijding van Striga; stikstofbinding door vlinderbloemigen; veldexperiment en droge-stofproductie; duurzame beheersstrategieën; β-globine-mutaties; longcirculatie; gal en vetvertering; bloedtransfusie; hydroxycarbamide en foetaal hemoglobine; zuurstofaffiniteit; cytotoxische T-cellen en MHC-I; regulatie van BCL11A.
+- Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; schema-/MC-koppelingen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 252 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 803 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2023 tijdvak 2 Q33–48.
