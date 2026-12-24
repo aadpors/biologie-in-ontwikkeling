@@ -2522,3 +2522,21 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Geen 2029 SLO-koppelingen geactiveerd of aangepast.
 - **Voortgang detailcontrole:** 229 van 1.189 vragen herbeoordeeld; 960 wachten nog.
 - Volgende batch: havo 2022 tijdvak 2 Q33–40.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch havo 2022 tijdvak 2 Q33–40 (24 december 2026)
+
+- Q33: **M8.4 Variatie, specificatie 2 (F1.4)** — toepassen van genetische modificatie om naast het Cry-gen een gen voor een ander insectendodend toxine in te bouwen, zodat resistentieontwikkeling wordt tegengegaan. De bestaande M8.1 DNA-koppeling is vervangen door de specifiekere koppeling aan genetische modificatie.
+- Q34: **O2.3 Neurale regulatie, specificatie 1 (B4.3)** — Schwanncellen vormen de myelineschede; deze isoleert de uitloper en versnelt/sprongsgewijze impulsgeleiding. CV twee punten.
+- Q35: **O3.1 Afweer, specificatie 1 (B5.1)** — macrofagen ruimen celresten op; CV antwoord B.
+- Q36: **O2.3 Neurale regulatie, specificaties 1 en 2 (B4.3)** — Na+-kanalen openen en de drempelwaarde is verlaagd; CV antwoord B. Beide kenmerken zijn onderdelen van één geïntegreerde MC-vraag.
+- Q37: **O2.3 Neurale regulatie, specificatie 1 (B4.3)** — visuele schors lokaliseren; CV antwoord R.
+- Q38: **O2.3 Neurale regulatie, specificaties 1 en 4 (B4.3)** — motorische zenuwcellen en animale zenuwstelsel; CV antwoord A.
+- Q39: **O2.3 Neurale regulatie, specificaties 1 en 2 (B4.3)** — visuele schors benoemen als gebied waar het beeld wordt gevormd; CV noemt primaire/secundaire visuele schors (velden voor zien).
+- Q40: **P1.3 Dynamiek en evenwicht, specificatie 2 (B8.3)** — waterdiepte, pH en zandige oever zijn abiotische factoren; waterslakjes zijn biotisch. Geen extra P3.1-koppeling: het gaat om classificeren van factoren, niet om een voedselrelatie.
+- Vraagbeelden en gedeelde contexten gecontroleerd, inclusief contextgroep 'Fantoompijn bestrijden met virtual reality' en context 'Op zoek naar de grootste bloedzuiger van Nederland'.
+- Officieel correctievoorschrift HA-1018-a-22-2-c, beoordelingsmodel Q33–40 (pagina's 9–10): https://www2.cito.nl/vo/ex2022/HA-1018-a-22-2-c.pdf
+- CvTE-syllabus havo 2028 versie 2, domeinen M8, O2, O3 en P1: https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf
+- Geen SLO-programma 2029 gebruikt.
+- **Voortgang detailcontrole:** 237 van 1.189 vragen herbeoordeeld; 952 wachten nog.
+- Volgende batch: havo 2022 tijdvak 2 Q41–44.
