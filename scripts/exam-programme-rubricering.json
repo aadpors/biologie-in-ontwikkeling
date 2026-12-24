@@ -10373,9 +10373,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "De leerling verklaart hoe een verkorte verblijfsduur van voedsel in de darm de waterresorptie vermindert. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering.",
+        "rationale": "De vraag legt de relatie tussen darmperistaltiek, verblijfsduur van de voedselbrij in de dikke darm en waterresorptie. Het correctievoorschrift vereist expliciet een verkorte verblijfsduur waardoor effectieve waterresorptie niet mogelijk is. Dit is een functie van het verteringsstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.4",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "verklaren",
+        "evidence": "CV Q17 (1 punt): verblijfsduur in de dikke darm verkort / voedselbrij verlaat de darm te snel, waardoor effectieve waterresorptie niet mogelijk is.",
+        "official_codes": [
+          "B3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10421,9 +10429,17 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.4 Soortvorming",
-        "rationale": "De leerling beoordeelt waarom geografische isolatie alleen niet voldoende bewijs is voor het ontstaan van een nieuwe soort. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.4 Soortvorming.",
+        "rationale": "Geografische isolatie en het ontbreken van voortplanting tussen twee populaties bewijzen op zichzelf niet dat twee soorten zijn ontstaan. Het CV accepteert dat bij paring mogelijk vruchtbare nakomelingen ontstaan, dat er weinig genetische verschillen zijn of dat de scheiding te kort heeft geduurd. Dit gaat rechtstreeks over soortvorming en soortafbakening.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.4",
+        "mastery_level": "toepassen",
+        "mastery_verb": "beredeneren",
+        "evidence": "CV Q18 (1 punt): mogelijke vruchtbare nakomelingen bij paring; weinig genetische verschillen, dus mogelijk dezelfde soort; of de scheiding kan te kort zijn om genetische verschillen te veroorzaken.",
+        "official_codes": [
+          "F2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10467,9 +10483,17 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De vraag herkent zuurstofgehalte en prooidiepte als selectiefactoren die de overleving van bruinvissen beïnvloeden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "De vraag toetst welke twee omgevingsfactoren als selectiefactoren hebben gewerkt bij de genetische verschillen tussen de Yangtze- en zoutwatervariant: zuurstofconcentratie van het water en diepte waarop prooien voorkomen. Het gaat om selectie, niet om soortvorming als einduitkomst.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.3",
+        "mastery_level": "toepassen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV Q19: antwoord C (zuurstofconcentratie ja; diepte waarop prooidieren voorkomen nee).",
+        "official_codes": [
+          "F2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10514,9 +10538,17 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De leerling vergelijkt ADH-afgifte en urineconcentratie bij dieren in zoet en zout water. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "rationale": "De vraag vergelijkt ADH-afgifte en de osmotische waarde van urine bij Yangtze- en zoutwaterbruinvissen. ADH is de hormonale regelaar van waterresorptie; de urine-osmolariteit is de gereguleerde uitkomst van de waterbalans. Beide onderdelen zijn expliciet in de antwoordcombinatie opgenomen, maar vormen één geïntegreerde meerkeuzevraag.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.2; O2.1",
+        "mastery_level": "toepassen",
+        "mastery_verb": "vergelijken",
+        "evidence": "CV Q20: antwoord D (ADH-afgifte lager; osmotische waarde urine lager). Context verbindt verschillen in osmotische waarde van leefwater aan ADH-afgifte en urineconcentratie.",
+        "official_codes": [
+          "B4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10562,9 +10594,17 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.2 Variatie",
-        "rationale": "De leerling verklaart hoe een kleine populatie door beperkte genetische variatie en inteelt een verhoogde uitstervingskans heeft. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.2 Variatie.",
+        "rationale": "De vraag vraagt waarom een kleine populatie gemakkelijk uitsterft. Het CV noemt twee causale routes: minder genetische variatie maakt de populatie kwetsbaar bij veranderende omstandigheden, of inteelt leidt tot recessieve afwijkingen en sterfte. De genetische variatie is de hoofdinhoud; populatiegrootte is de contextvoorwaarde.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.2; P4.1",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "uitleggen",
+        "evidence": "CV Q21 (2 punten): één punt voor een juist genetisch aspect bij een kleine populatie (minder variatie of inteelt) en één punt voor het gevolg voor overleving (kwetsbaarheid bij verandering of sterfte door recessieve afwijkingen).",
+        "official_codes": [
+          "F2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10607,12 +10647,20 @@
       "question_number": 22,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag verbindt de samenstelling van het mondmicrobioom aan bacteriële overdracht en leefomstandigheden. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "Het correctievoorschrift koppelt dezelfde tandpasta aan meer overeenkomstige abiotische omstandigheden in de mond, waardoor het speekselmicrobioom meer op elkaar gaat lijken. De vraag betreft de invloed van abiotische omstandigheden op de samenstelling van een microbiële gemeenschap.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P1.3",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "verklaren",
+        "evidence": "CV Q22 (1 punt): dezelfde soort tandpasta maakt de abiotische omstandigheden in de mond meer gelijk, wat leidt tot een meer overeenkomstig speekselmicrobioom.",
+        "official_codes": [
+          "B8"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10656,9 +10704,17 @@
         "endterm_code": "A1",
         "endterm_label": "A1 · Informatievaardigheden",
         "concept_code": "Informatievaardigheden",
-        "rationale": "De leerling kiest de juiste grafiek voor de relatie tussen zoengedrag en verschillen in het speekselmicrobioom. Dit valt binnen A1 · Informatievaardigheden; het bijbehorende concept is Informatievaardigheden.",
+        "rationale": "De kandidaat selecteert uit vier grafieken de juiste weergave van de hypothese: meer zoenen per week hangt samen met een kleiner verschil in speekselmicrobioom. De juiste grafiek heeft het aantal zoenen op de x-as en het verschil in microbioom op de y-as met een negatieve relatie. Dit is informatie uit grafieken interpreteren en representeren.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A1",
+        "mastery_level": "toepassen",
+        "mastery_verb": "selecteren",
+        "evidence": "CV Q23: antwoord D (diagram 4). Hypothese en onderzoeksopzet vereisen negatieve relatie tussen zoenfrequentie en verschil in speekselmicrobioom.",
+        "official_codes": [
+          "A1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10703,9 +10759,17 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De leerling verklaart waarom een controlemeting noodzakelijk is om alternatieve verklaringen uit te sluiten. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "De kandidaat licht de functie van een voormeting bij de ontvanger toe: vaststellen hoeveel melkzuurbacteriën al aanwezig zijn, zodat de latere toename na de tongzoen aan overdracht kan worden toegeschreven. Het CV wijst expliciet af dat alleen het label controlemeting voldoende is; de inhoudelijke functie van de controle moet worden uitgelegd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "toelichten",
+        "evidence": "CV Q24 (1 punt): meting 1 toont aan dat bacteriën na de tongzoen daadwerkelijk via de tongzoen zijn overgedragen en niet van nature aanwezig waren; of bepaalt de uitgangshoeveelheid zodat de toename kan worden vastgesteld. Alleen zeggen 'controlemeting' levert geen punt op.",
+        "official_codes": [
+          "A5"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
