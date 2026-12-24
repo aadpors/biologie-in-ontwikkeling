@@ -11530,6 +11530,96 @@
           "text": "Een overmaat aan andere grote neutrale aminozuren remt de opname van fenylalanine in de hersenen door competitie om transport."
         }
       ]
+    },
+    "vwo-2021-t2-q34": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een recessieve aandoening als PKU heeft een aangedane persoon twee recessieve allelen; ouders kunnen zelf gezond zijn en toch drager zijn."
+        },
+        {
+          "stage": 2,
+          "text": "De ouders van Tom zijn heterozygoot. Omdat Tom zelf geen PKU heeft, is de kans dat hij drager is 2/3."
+        }
+      ]
+    },
+    "vwo-2021-t2-q35": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik bij een recessieve aandoening de Hardy-Weinberg-relatie: q² is de frequentie van aangedane homozygoten."
+        },
+        {
+          "stage": 2,
+          "text": "Uit q² = 1/18.000 volgt q ≈ 0,0075 en p ≈ 0,9925. De dragerfrequentie onder niet-aangedane personen is ongeveer 2pq/(p²+2pq) = 1,5%."
+        }
+      ]
+    },
+    "vwo-2021-t2-q36": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een onderzoeksopzet bij veroudering moet onderscheid maken tussen correlatie en een oorzakelijk effect."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft D. Controleer of de groepen vergelijkbaar zijn en of de gemeten variabele de onderzoeksvraag daadwerkelijk toetst."
+        }
+      ]
+    },
+    "vwo-2021-t2-q37": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Mutaties kunnen bijdragen aan veroudering doordat DNA-schade of veranderingen in genen en eiwitten zich ophopen."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft B. Bepaal welk type mutatie of DNA-schade in de opties wordt beschreven; exacte optie-redenering nog visueel controleren."
+        }
+      ]
+    },
+    "vwo-2021-t2-q38": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Het afweersysteem verandert met de leeftijd, maar niet iedere afweerfunctie neemt op dezelfde manier toe of af."
+        },
+        {
+          "stage": 2,
+          "text": "De CV-volgorde is 1 wel, 2 wel, 3 niet."
+        }
+      ]
+    },
+    "vwo-2021-t2-q39": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Genregulatie bepaalt welke genen actief zijn en welke eiwitten een cel produceert."
+        },
+        {
+          "stage": 2,
+          "text": "De CV-volgorde is 1 juist, 2 onjuist, 3 juist. Beoordeel of de uitspraken over genexpressie en veroudering correct zijn."
+        }
+      ]
     }
   }
 }
