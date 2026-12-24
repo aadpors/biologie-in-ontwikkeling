@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+/**
+ * Build a privacy-safe BiNaS reference index and resumable review queue.
+ * This script reads only the public exam bundle manifest and editorial overrides.
+ * It never reads, copies, embeds, or uploads a BiNaS PDF or table content.
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const overridePath = path.join(root, "ai-exam-bundles", "editorial-overrides.json");
+const manifestPath = path.join(root, "ai-exam-bundles", "manifest.json");
+const indexPath = path.join(root, "ai-exam-bundles", "binas-reference-index.json");
+const progressPath = path.join(root, "ai-exam-bundles", "binas-review-progress.json");
+
+const overrides = JSON.parse(fs.readFileSync(overridePath, "utf8"));
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+const existingProgress = fs.existsSync(progressPath)
+  ? JSON.parse(fs.readFileSync(progressPath, "utf8"))
+  : { schemaVersion: 1, questions: {} };
+
+const questions = manifest.questions || {};
+const overrideQuestions = overrides.questions || {};
+const tableMap = new Map();
+const questionRecords = {};
+
+for (const [questionId, manifestRecord] of Object.entries(questions)) {
+  const override = overrideQuestions[questionId] || {};
+  const refs = (override.referenceResources || [])
+    .filter(resource => resource && resource.title === "BiNaS")
+    .map(resource => ({
+      edition: resource.edition || "onbekend",
+      table: String(resource.table || "").trim(),
+      availabilityPolicy: resource.availabilityPolicy || ""
+    }));
+  const uniqueRefs = refs.filter((ref, index) =>
+    ref.table && refs.findIndex(other => other.edition === ref.edition && other.table === ref.table) === index
+  );
+
+  for (const ref of uniqueRefs) {
+    const key = ref.edition + "|" + ref.table;
+    if (!tableMap.has(key)) tableMap.set(key, { edition: ref.edition, table: ref.table, questionIds: [], policies: [] });
+    const entry = tableMap.get(key);
+    entry.questionIds.push(questionId);
+    if (ref.availabilityPolicy && !entry.policies.includes(ref.availabilityPolicy)) entry.policies.push(ref.availabilityPolicy);
+  }
+
+  const old = existingProgress.questions?.[questionId] || {};
+  const hasRefs = uniqueRefs.length > 0;
+  const hasHints = Array.isArray(override.preparedHints) && override.preparedHints.length > 0;
+  questionRecords[questionId] = {
+    questionId,
+    bundleComplete: manifestRecord.complete === true,
+    sourceFingerprint: manifestRecord.sourceFingerprint || null,
+    status: old.status || (hasRefs ? "existing_reference_needs_verification" : "not_started"),
+    referenceTables: uniqueRefs.map(ref => ({ edition: ref.edition, table: ref.table })),
+    hintsStatus: old.hintsStatus || (hasHints ? "prepared_hints_need_review" : "not_written"),
+    lastReviewedAt: old.lastReviewedAt || null,
+    reviewer: old.reviewer || null,
+    notes: old.notes || ""
+  };
+}
+
+const tables = [...tableMap.values()]
+  .map(entry => ({
+    ...entry,
+    questionIds: [...new Set(entry.questionIds)].sort(),
+    title: null,
+    titleStatus: "not_checked_against_private_binas_7",
+    verificationStatus: "reference_only_not_content_verified"
+  }))
+  .sort((a, b) => a.edition.localeCompare(b.edition, "nl") || a.table.localeCompare(b.table, "nl"));
+
+const index = {
+  schemaVersion: 1,
+  generatedAt: new Date().toISOString(),
+  source: {
+    manifest: "ai-exam-bundles/manifest.json",
+    editorialOverrides: "ai-exam-bundles/editorial-overrides.json",
+    questionCount: Object.keys(questions).length
+  },
+  rightsAndPrivacy: "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
+  totals: { uniqueTableReferences: tables.length, questionsWithBiNaSReference: Object.values(questionRecords).filter(q => q.referenceTables.length).length },
+  tables
+};
+
+const progress = {
+  schemaVersion: 1,
+  generatedAt: new Date().toISOString(),
+  purpose: "Resumable editorial workflow status; not a content approval or public deployment signal.",
+  statuses: {
+    not_started: "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
+    existing_reference_needs_verification: "Er staat al een tabelverwijzing; tabel en relevantie nog controleren in eigen BiNaS 7.",
+    reference_verified: "Tabelidentiteit en relevantie bij deze vraag handmatig gecontroleerd.",
+    no_binas_needed: "Vraag beoordeeld; geen BiNaS-koppeling nodig.",
+    hints_drafted: "Vraaggerichte hints opgesteld; inhoudelijke controle nog nodig.",
+    validated: "Verwijzing, hints en aansluiting op correctievoorschrift gecontroleerd."
+  },
+  totals: {
+    questionCount: Object.keys(questionRecords).length,
+    existingReferences: Object.values(questionRecords).filter(q => q.status === "existing_reference_needs_verification").length,
+    notStarted: Object.values(questionRecords).filter(q => q.status === "not_started").length,
+    referenceVerified: Object.values(questionRecords).filter(q => q.status === "reference_verified").length,
+    noBinasNeeded: Object.values(questionRecords).filter(q => q.status === "no_binas_needed").length,
+    hintsDrafted: Object.values(questionRecords).filter(q => q.hintsStatus === "prepared_hints_need_review").length,
+    validated: Object.values(questionRecords).filter(q => q.status === "validated").length
+  },
+  questions: questionRecords
+};
+
+fs.writeFileSync(indexPath, JSON.stringify(index, null, 2) + "\n");
+fs.writeFileSync(progressPath, JSON.stringify(progress, null, 2) + "\n");
+console.log(JSON.stringify({ indexPath, progressPath, ...index.totals, progressTotals: progress.totals }, null, 2));
