@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1085,
+    "notStarted": 1077,
     "referenceVerified": 2,
-    "noBinasNeeded": 26,
-    "hintsDrafted": 119,
-    "validated": 21
+    "noBinasNeeded": 30,
+    "hintsDrafted": 127,
+    "validated": 25
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -2983,89 +2983,97 @@
       "questionId": "havo-2022-t3-q33",
       "bundleComplete": true,
       "sourceFingerprint": "ec782bfb55a0ceec17ffef1f43e3212a9f8f2ee6838fe47bc4662f251d545122",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 12–13 en officieel CV visueel gecontroleerd. CV: ATP wel, DNA wel, eiwit geen, fosfolipiden wel; 3 juiste antwoorden = 1 punt, 4 = 2 punten. Geen directe BiNaS-koppeling toegevoegd: de vraag vraagt om herkenning van fosfaat in meerdere verschillende molecuulklassen; een verwijzing naar alleen fosfolipiden zou onvolledig zijn."
     },
     "havo-2022-t3-q34": {
       "questionId": "havo-2022-t3-q34",
       "bundleComplete": true,
       "sourceFingerprint": "f6618f83abbb00fe50f27bba7b9e2297f0dec073101b570d452b1b1b881a96ca",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "69A"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 12–13 en officieel CV visueel gecontroleerd. CV vraagt twee schakels: door bodemverbetering neemt plantengroei toe; daardoor wordt meer CO₂ opgenomen/vastgelegd. Alternatief: minder fosfaatbemesting leidt tot minder fossiele brandstoffen voor productie en/of transport. BiNaS 7 tabel 69A (Overzicht fotosynthese, koolstofassimilatie) is eerder visueel gecontroleerd en ondersteunt de CO₂-assimilatiestap, niet de bodemverbetering zelf."
     },
     "havo-2022-t3-q35": {
       "questionId": "havo-2022-t3-q35",
       "bundleComplete": true,
       "sourceFingerprint": "0cba745ce3aab7b17fa411aa0297ab47753da0553667b82d177d3a2e1f94d499",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV accepteert lever of (rood) beenmerg; 'bot' of 'botten' ook. Geen directe BiNaS-tabel toegevoegd: de beschikbare tabel 84I1 gaat over ontwikkeling van bloedcellen en beantwoordt niet waar oude rode bloedcellen worden afgebroken."
     },
     "havo-2022-t3-q36": {
       "questionId": "havo-2022-t3-q36",
       "bundleComplete": true,
       "sourceFingerprint": "4cffc483c8c9385688053cefefd10ebc1cedc8e9c247172ed0a0143904e51380",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV: bloedplaatjes. De vraag vraagt om herkenning van het bloedbestanddeel dat bij verhoogde stollingsneiging na splenectomie betrokken is; geen BiNaS-tabel toegevoegd omdat de relevante tabelverwijzing niet noodzakelijk is voor deze identificatie."
     },
     "havo-2022-t3-q37": {
       "questionId": "havo-2022-t3-q37",
       "bundleComplete": true,
       "sourceFingerprint": "0db0afb4891e85c7765af5ca791191e7090425e1d6913c54b1cb5577ab86e6a2",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV: oude rode bloedcellen worden stugger en blijven daardoor in de rode pulpa/het weefsel achter; zij komen niet via de spleetjes in de wand in de sinus. Geen directe BiNaS-tabel gevonden die deze mechanische selectie in de milt afbeeldt."
     },
     "havo-2022-t3-q38": {
       "questionId": "havo-2022-t3-q38",
       "bundleComplete": true,
       "sourceFingerprint": "115ea7dd8c5ba2c374586dae35e4f83b113de93b2ab961fc332228d03f0bea28",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "88B"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV: B, het orthosympathische zenuwstelsel. BiNaS 7 tabel 88B (Indeling zenuwstelsel) is eerder visueel gecontroleerd; de tabel ondersteunt het onderscheid tussen animale en autonome en de sympathische/parasympathische indeling."
     },
     "havo-2022-t3-q39": {
       "questionId": "havo-2022-t3-q39",
       "bundleComplete": true,
       "sourceFingerprint": "4f307d733d422c7983aa697a9dfaad22d00167689ebd428242fbcb15e4292874",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84L2"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV: D — antistoffen; de bacterie wordt gefagocyteerd. BiNaS 7 tabel 84L2 (Humorale en cellulaire immuniteit) is in het privé-exemplaar visueel gecontroleerd; de afbeelding toont antigeenherkenning, B-celactivatie, plasmacellen/antistoffen en fagocytose."
     },
     "havo-2022-t3-q40": {
       "questionId": "havo-2022-t3-q40",
       "bundleComplete": true,
       "sourceFingerprint": "e78a4a4d95aac78e231b37ac14f81354da443cce8aa61763fdce71b1e7b73558",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "87B"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV-volgorde: rillen wel, zweten niet, warm hebben niet. De lichaamstemperatuur van 38 °C ligt onder de verhoogde normwaarde van 40 °C. BiNaS 7 tabel 87B (Warmteregulatie) is visueel gecontroleerd; toont hypothalamische thermoreceptoren en het regelcentrum, maar de koortsgerelateerde verhoging van het normniveau komt uit de examcontext."
     },
     "havo-2022-t3-q41": {
       "questionId": "havo-2022-t3-q41",
