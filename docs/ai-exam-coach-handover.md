@@ -1562,3 +1562,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - De hints zijn uitsluitend conceptueel voorbereid op basis van de classificatierationale en beschikbare CV-tekst. De exacte vraag- en contextafbeeldingen zijn in deze ronde niet visueel uitgelezen. Daarom blijven alle acht op `hints_drafted` / `drafted_need_review` en is geen vraag als gevalideerd gemarkeerd.
 - Er zijn bewust geen BiNaS-tabellen toegevoegd: de exacte vraagformulering moet eerst tegen de relevante BiNaS-tabellen worden gecontroleerd. De volledige BiNaS en eventuele scans zijn niet naar GitHub of Cloudflare gekopieerd.
 - De volgende reviewronde moet eerst de beeldcontrole van deze acht vragen afronden; daarna kan worden doorgegaan met vraag 21 en verder.
+
+
+### Volgende inhoudelijke batch — havo 2022 tijdvak 2, vragen 21–28 (24 december 2026)
+
+- Acht vragen uit drie contextgroepen zijn voorzien van twee conceptuele hints per vraag (16 hints totaal):
+  - `havo-2022-t2-q21` — kleine populatie, beperkte genetische variatie, inteelt en recessieve afwijkingen; CV 2 punten.
+  - `havo-2022-t2-q22` — overeenkomstige abiotische omstandigheden in de mond en samenstelling van het speekselmicrobioom; CV 1 punt.
+  - `havo-2022-t2-q23` — grafiekkeuze en informatievaardigheden; CV antwoord D.
+  - `havo-2022-t2-q24` — controlemeting om natuurlijke aanwezigheid van melkzuurbacteriën uit te sluiten; CV 1 punt.
+  - `havo-2022-t2-q25` — onderscheid betrouwbaarheid en validiteit; CV antwoord C, 2 punten.
+  - `havo-2022-t2-q26` — antibiotica, verstoring mondmicrobioom en verminderde concurrentie; CV 2 punten.
+  - `havo-2022-t2-q27` — aangeboren/niet-specifieke tegenover verworven/specifieke afweer (lysozym, antistoffen, zoutzuur); CV 2 punten.
+  - `havo-2022-t2-q28` — beschadiging darmweefsel, verteringsenzymen en infectierisico; CV 1 punt.
+- Alle acht blijven `hints_drafted` / `drafted_need_review`: exacte opgave- en contextafbeeldingen zijn in deze sessie niet visueel uitgelezen. Er is geen definitieve BiNaS-koppeling gemaakt. De beschikbare CV-tekst is wel gebruikt om inhoudelijke valkuilen te bewaken (bij Q28 bijvoorbeeld niet suggereren dat verminderde voedingsstoffenopname het gevraagde antwoord is).
+- Geen BiNaS-inhoud, afbeeldingen of PDF naar GitHub of Cloudflare gekopieerd.
+- Volgende stap: eerst beeldcontrole en eventuele BiNaS-verwijzingen van Q21–Q28; daarna doorgaan met Q29–Q36.
