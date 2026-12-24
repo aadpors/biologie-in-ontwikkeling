@@ -10,7 +10,10 @@ import {
   validateBinasResult,
   validateSyllabusResult
 } from "../scripts/cloudflare-content-review-utils.mjs";
-import { validateSyllabusForApply } from "../scripts/apply-cloudflare-content-review.mjs";
+import {
+  validateReviewRepositoryCommit,
+  validateSyllabusForApply
+} from "../scripts/apply-cloudflare-content-review.mjs";
 import { responseNeurons } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
@@ -264,6 +267,14 @@ test("vwo A15/A16 mappings are rejected for automatic review", () => {
   assert.ok(validateSyllabusResult(result, {
     question: vwoQuestion, taxonomy: vwoTaxonomy, level: "vwo", specificationText: "A15 Contexten"
   }).errors.includes("vwo_a15_a16_source_inconsistency"));
+});
+
+test("apply rejects review results created against a different repository commit", () => {
+  const current = "a".repeat(40);
+  assert.equal(validateReviewRepositoryCommit(current, current), true);
+  assert.equal(validateReviewRepositoryCommit("b".repeat(40), current), false);
+  assert.equal(validateReviewRepositoryCommit("not-a-commit", current), false);
+  assert.equal(validateReviewRepositoryCommit(current, null), false);
 });
 
 test("apply-time syllabus revalidation binds the fingerprint-checked question identity", () => {
