@@ -384,6 +384,7 @@ jobs:
           done
           curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null
           node tests/examenoefenen-browser-test.cjs
+          node tests/practice-sets-browser-test.cjs
       - name: Check out the current Examenverwerker synchronization snapshot
         uses: actions/checkout@v4
         with:
