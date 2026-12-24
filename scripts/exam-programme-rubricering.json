@@ -8729,9 +8729,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt actieve en passieve immunisatie bij vaccinatie; dit toetst de verworven afweer en de manier waarop immuniteit ontstaat.",
+        "rationale": "De vraag onderscheidt actieve en passieve immunisatie. Vaccinatie met verzwakte virussen activeert het eigen verworven afweersysteem, dat zelf een specifieke afweerreactie en geheugencellen opbouwt. Dit valt onder de werking van de verworven (specifieke) afweer.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 31 vermeldt dat het poliovaccin virusfragmenten bevat en het mazelenvaccin verzwakte virussen. Het officiële correctievoorschrift geeft A: zowel polio- als mazelenvaccinatie is actieve immunisatie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8775,9 +8781,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag vraagt via welk deel van het zenuwstelsel de niesreflex verloopt; dit betreft neurale reflexregulatie.",
+        "rationale": "De vraag toetst de bouw en werking van het centrale zenuwstelsel door de plaats van een reflexcentrum te herkennen. De niesreflex wordt via de hersenstam verwerkt; de vraag vraagt niet om de stappen van een neurale regelkring uit te leggen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 32 vraagt via welk deel van het zenuwstelsel de niesreflex verloopt. Het officiële correctievoorschrift geeft B: via de hersenstam.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
