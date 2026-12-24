@@ -109,3 +109,13 @@ De toepasstap is aangescherpt in PR #179 (commit `fcdb886452c19cd670797ec37b7772
 Hiermee wordt een gemanipuleerd, verouderd of verkeerd gekoppeld reviewresultaat niet automatisch toegepast alleen omdat het een statusveld `machine_verified` bevat. Dit is een aanvullende deterministische controle, geen garantie dat modelinhoud inhoudelijk foutloos is.
 
 De verifier `@cf/qwen/qwen3.8-27b` is nog niet bevestigd als Workers-Free-toegankelijk. Daarom blijft AI-verwerking uitgeschakeld; geen modelaanroep totdat die toegang is bevestigd.
+
+## Aanvullende bronintegriteit en apply-binding — 24 december 2026
+
+De reviewrunner controleert nu vóór iedere modelaanroep alle geselecteerde examenafbeeldingen tegen de SHA-256, grootte en MIME-type uit de fingerprint-gebonden bronbundel. De bytes worden opgehaald via een onveranderlijke repositorycommit-URL. De gegenereerde correctievoorschriftfragmenten hebben in de bundel een content-hash in hun `main?v=...`-URL; de runner accepteert die alleen wanneer de hash overeenkomt en zet de URL om naar de exacte `main`-commit die bij deze run is uitgecheckt. De gecontroleerde afbeeldingen worden binnen de batch gecachet, zodat gedeelde contextfragmenten niet opnieuw worden gedownload.
+
+Een tijdelijke downloadfout stopt de batch als `deferred`; een hash-, grootte- of MIME-afwijking gaat naar `control_required`. In beide gevallen wordt voor die vraag geen modelaanroep uitgevoerd. De toepasstap eist voor ieder machine-resultaat een passende afbeelding-attestatie. Daarnaast moet de in het reviewbestand vastgelegde repositorycommit exact overeenkomen met de checkout waarin de review wordt toegepast. Een reviewresultaat van een andere code-/datacommit wordt geweigerd.
+
+De nieuwe tests dekken de commit-pinning, SHA-256-controle, tijdelijke downloadfouten, cachehergebruik, metadata-conflicten en weigering van een review uit een andere repositorycommit.
+
+De verifier blijft fail-closed: Qwen wordt niet als bewezen gratis beschikbaar beschouwd. Er wordt geen examendata door modellen verwerkt zolang de expliciete activatievoorwaarden niet zijn ingesteld. Er is in deze vervolgstappen geen modelaanroep, Worker-deployment of R2-actie uitgevoerd.
