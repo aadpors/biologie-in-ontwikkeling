@@ -94,3 +94,18 @@ R2 blijft volledig buiten deze eerste implementatie. Geen bucket, geen object, g
 ## Volgende veiligheidsstap
 
 De gebruiker heeft Workers Free bevestigd. De workflow blijft uitgeschakeld totdat de gebruiker de expliciete activatievariabelen en een token met uitsluitend Workers AI-rechten instelt. Er is geen onafhankelijke billingcontrole beschikbaar via de huidige connector. De workflow mag geen betaalde fallback of upgrade uitvoeren. R2 blijft volledig buiten gebruik; er is geen Worker-deployment nodig.
+
+
+## Aanvullende apply-time beveiliging — 24 december 2026
+
+De toepasstap is aangescherpt in PR #179 (commit `fcdb886452c19cd670797ec37b7772b70f01cb93`). Een reviewbestand wordt niet langer alleen op zijn schema en manifestfingerprint vertrouwd. Voor iedere kandidaat controleert de toepasstap opnieuw:
+- exacte modelidentiteiten en het verwachte reviewdoel;
+- geldige tijdstempel, vraag-ID en sourceFingerprint;
+- actuele SHA-256 van het bronbundelbestand op schijf;
+- primaire modeluitvoer met de bestaande syllabus- of BiNaS-validator;
+- onafhankelijke reviewerattestatie met dezelfde vraag-ID/fingerprint, verdict `pass`, lege issues en inhoudelijke rationale;
+- lane-specifieke statusconsistentie; onbekende statussen worden geweigerd.
+
+Hiermee wordt een gemanipuleerd, verouderd of verkeerd gekoppeld reviewresultaat niet automatisch toegepast alleen omdat het een statusveld `machine_verified` bevat. Dit is een aanvullende deterministische controle, geen garantie dat modelinhoud inhoudelijk foutloos is.
+
+De verifier `@cf/qwen/qwen3.8-27b` is nog niet bevestigd als Workers-Free-toegankelijk. Daarom blijft AI-verwerking uitgeschakeld; geen modelaanroep totdat die toegang is bevestigd.
