@@ -201,9 +201,13 @@ function renderReport(data){
 }
 async function loadReport(user){
  if(!["admin","teacher"].includes(user?.app_metadata?.role)){$("report-denied").hidden=false;return;}
- const result=await supabase.rpc("get_teacher_practice_set_report",{p_practice_set_id:setId});
+ const [result,conversationResult]=await Promise.all([
+  supabase.rpc("get_teacher_practice_set_report",{p_practice_set_id:setId}),
+  supabase.rpc("get_teacher_practice_set_conversation_report",{p_practice_set_id:setId})
+ ]);
  if(result.error||!result.data){showError("Je hebt geen toegang tot deze rapportage of de gedeelde oefenset bestaat niet meer.");return;}
- renderReport(result.data);
+ if(conversationResult.error){showError("De gespreksgegevens konden niet veilig worden opgehaald: "+conversationResult.error.message);return;}
+ renderReport({...result.data,conversations:Array.isArray(conversationResult.data)?conversationResult.data:[]});
 }
 async function init(){
  if(!uuidPattern.test(setId)){showError("De rapportagelink bevat geen geldige oefenset-ID.");return;}
