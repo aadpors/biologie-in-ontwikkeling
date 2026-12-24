@@ -1268,3 +1268,19 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang op deze branch:** 156 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.033 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
 **Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 29–30**, als afzonderlijke batch van twee vragen.
+
+## Reconciliatie detailrubricering en hervatbare batches — 24 december 2026
+
+De vorige aanvulling in dit document eindigt bij 156 detailherbeoordeelde vragen. Dat is niet langer de actuele stand op `main`. Het centrale, actuele bronbestand `scripts/exam-programme-rubricering.json` is leidend:
+
+- **158/1.189** vragen zijn op detailniveau herbeoordeeld volgens de CvTE-syllabi biologie havo/vwo 2028 versie 2.
+- **1.031/1.189** vragen wachten nog op detailherbeoordeling.
+- Havo: **158 beoordeeld, 472 open**. Vwo: **0 beoordeeld, 559 open**.
+- De centrale lijst omvat inmiddels ook havo 2022 tijdvak 1 Q29 en Q30. De gedetailleerde records, niet de laatste kop in deze handover, bepalen de telling.
+- Open PR's met latere batches zijn niet meegeteld. Controleer hun actuele diff, bronfingerprints en tests voordat zij worden samengevoegd; gebruik geen verwachte aantallen uit oudere PR-beschrijvingen als actuele main-status.
+
+De afzonderlijke AI-bronbundels blijven een andere vrijgavestap: het manifest op `main` bevat 1.189 complete bundels, maar 1.189 staan nog op `pending`; 0 zijn formeel goedgekeurd of beschikbaar. Een syllabusdetailreview maakt geen AI-bronbundel goedgekeurd.
+
+Voor het hervatten van inhoudelijke batches is de lokale, read-only planner toegevoegd in draft-PR [#179](https://github.com/aadpors/biologie-in-ontwikkeling/pull/179). Deze controleert vraag-ID's, sourceFingerprints en volledige bundelhashes, houdt gedeelde contextgroepen bijeen en schrijft alleen kandidaatbatchbestanden. Zie `docs/resumable-ai-review-batches.md`. De PR is nog niet samengevoegd; gebruik de planner pas na het ophalen van de gemergde code.
+
+De validatiejob van run [#51652358131](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51652358131) is geslaagd, inclusief de nieuwe integratietest die op de echte repositorydata een syllabusbatch van 8 en een BiNaS-batch van 7 vragen kon samenstellen. De overige PR-browsercontroles liepen bij deze handoverupdate nog.
