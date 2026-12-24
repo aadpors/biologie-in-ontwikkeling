@@ -1597,6 +1597,189 @@
         "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
         "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
       ]
+    },
+    "havo-2022-t2-q29": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "82E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82E (verteringsenzymen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "82F",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82F (samenstelling van verteringssappen, met onder meer pH-waarden) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de omstandigheden in de darm van het insect met die in het menselijke spijsverteringsstelsel. Gebruik BiNaS 7, tabel 82F, om de pH van verschillende verteringssappen te bekijken. Denk na over de invloed daarvan op het Cry-eiwit."
+        },
+        {
+          "stage": 2,
+          "text": "Bekijk in tabel 82E waar eiwitsplitsende verteringsenzymen actief zijn. Een eiwit kan in het spijsverteringsstelsel worden afgebroken. Een andere mogelijke verklaring heeft te maken met de aanwezigheid van een passende receptor op darmcellen; kies één verklaring die bij de mens anders is dan bij het insect."
+        }
+      ],
+      "editorialNotes": [
+        "De exacte vraag-, context- en CV-beelden zijn visueel gecontroleerd. Het officiële CV accepteert één van drie verklaringen: lagere pH waardoor kristallen niet oplossen, afbraak door verteringsenzymen of afwezigheid van receptoren. Tabellen 82E (Verteringsenzymen) en 82F (Samenstelling verteringssappen) zijn in de privé-BiNaS visueel gecontroleerd. De hint geeft geen volledige antwoordformulering weg en laat de leerling één mechanisme kiezen."
+      ]
+    },
+    "havo-2022-t2-q30": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Maak onderscheid tussen een verandering van de leefomgeving, het gedrag van individuele rupsen en verschillen in overleving of voortplanting. Een groter aandeel resistente dieren hoeft niet te betekenen dat de omgeving zelf elk jaar verandert."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik fitness in de evolutionaire betekenis: het relatieve succes waarmee dieren overleven en nakomelingen krijgen. Vergelijk resistente en niet-resistente rupsen op een gewas dat Cry-eiwit produceert; let erop of de verklaring selectie beschrijft of een doelbewuste keuze van de rups."
+        }
+      ],
+      "editorialNotes": [
+        "De exacte vraag- en contextbeelden en het officiële CV zijn gecontroleerd. De CV-volgorde is onjuist, onjuist, juist. Er is geen directe BiNaS-tabel gevonden die deze selectie voor Cry-resistentie bij katoendaguiltjes uitlegt. BiNaS 94D behandelt antibiotica en resistentiemechanismen; dat is geen directe bron voor de drie beweringen in deze vraag. Daarom bewust geen tabelnummer toegevoegd."
+      ]
+    },
+    "havo-2022-t2-q31": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bedenk welke rupsen op niet-genetisch-gemodificeerde stroken kunnen overleven. Daar ontbreekt de selectiedruk van het Cry-eiwit, zodat ook niet-resistente dieren zich kunnen voortplanten."
+        },
+        {
+          "stage": 2,
+          "text": "Koppel dit aan de recessieve overerving uit de context. Denk na over de nakomelingen van een resistente homozygote rups en een niet-resistente rups: welke genotypecombinaties ontstaan en welk deel is daardoor niet-resistent?"
+        }
+      ],
+      "editorialNotes": [
+        "De exacte vraag- en contextbeelden en het officiële CV zijn gecontroleerd. Het CV kent één punt toe voor overleving van niet-resistente dieren op de niet-GM-stroken en één punt voor kruising met resistente dieren waardoor veel niet-resistente/heterozygote nakomelingen ontstaan. Er is geen directe BiNaS-tabel gevonden die dit refugiumprincipe en de gevraagde populatiegenetische redenering behandelt; geen tabelnummer geforceerd."
+      ]
+    },
+    "havo-2022-t2-q32": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71G (genetische code) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 71G, om de mRNA-codons voor leucine en serine op te zoeken. Let erop dat de tabel RNA-codons met U weergeeft en dat de vraag naar het codon vóór de mutatie vraagt."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk de codons in de antwoordopties letter voor letter met de mogelijke serinecodons. Controleer of de beschreven aminozuurverandering door precies één nucleotideverandering kan ontstaan. Als meer dan één optie aan die voorwaarde voldoet, is de vraagstelling onvoldoende onderscheidend."
+        }
+      ],
+      "editorialNotes": [
+        "De opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt C. Tabel 71G (Genetische code) is visueel gecontroleerd. Redactioneel probleem: de context vermeldt alleen dat door één puntmutatie serine wordt ingebouwd in plaats van leucine. De drie antwoordopties bevatten leucinecodons; volgens tabel 71G kan elk van deze codons met één nucleotideverandering in een serinecodon veranderen. De gegeven informatie lijkt daarom onvoldoende om uitsluitend C te rechtvaardigen. Status blijft reference_verified en niet validated; laat de opgave/CV-relatie eerst inhoudelijk herbeoordelen."
+      ]
+    },
+    "havo-2022-t2-q33": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71M1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71M1 (gebruik van plasmiden bij genetische modificatie en het inbrengen van een gen in planten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag gaat over een nieuwe genetische modificatie van de katoenplant. Bekijk in BiNaS 7, tabel 71M1, hoe een gewenst gen in een plant kan worden ingebracht."
+        },
+        {
+          "stage": 2,
+          "text": "Kijk vervolgens naar het resistentiemechanisme in de context: het bestaande Cry-eiwit werkt niet meer goed doordat de receptor is veranderd. Een extra kopie van hetzelfde Cry-gen verandert dat werkingsmechanisme niet; redeneer wat een ander toxine kan toevoegen."
+        }
+      ],
+      "editorialNotes": [
+        "De exacte opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt A. Tabel 71M1 (DNA-techniek, gebruik van plasmiden en geninbouw in planten) is visueel gecontroleerd en ondersteunt de techniek van geninbouw. De verklaring waarom een ander toxine de bestaande resistentie kan omzeilen volgt uit de examcontext, niet uit de BiNaS-tabel. Deze beperking moet in de hintcontext behouden blijven."
+      ]
+    },
+    "havo-2022-t2-q34": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (zenuwcellen, Schwanncellen en myelineschede) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bekijk BiNaS 7, tabel 88A. Zoek de Schwanncel en de myelineschede rond het axon; let ook op de insnoeringen van Ranvier."
+        },
+        {
+          "stage": 2,
+          "text": "De myelineschede isoleert de uitloper. Daardoor kan de impuls sprongsgewijs van insnoering naar insnoering worden voortgeleid. Koppel dit aan de functie die het correctievoorschrift vraagt."
+        }
+      ],
+      "editorialNotes": [
+        "De exacte opgave-, context- en CV-beelden zijn gecontroleerd. Het CV verlangt de Schwanncellen als bouwende cellen en versnelling/sprongsgewijze voortgeleiding of isolatie als functie. Tabel 88A (Zenuwcellen) is visueel gecontroleerd; de afbeelding toont Schwanncellen, myelineschede en insnoeringen van Ranvier."
+      ]
+    },
+    "havo-2022-t2-q35": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84J4",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84J4 (ontstekingsreactie en fagocyten/macrofagen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 84J4, bij de ontstekingsreactie. Zoek welke cellen beschadigd weefsel opruimen door celresten en ziekteverwekkers op te nemen."
+        },
+        {
+          "stage": 2,
+          "text": "Dit opruimen gebeurt door fagocytose. Maak onderscheid tussen fagocyten die materiaal opnemen en lymfocyten die betrokken zijn bij de specifieke afweer of antistofproductie."
+        }
+      ],
+      "editorialNotes": [
+        "De exacte opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt antwoord B. Tabel 84J4 (Ontstekingsreactie) is visueel gecontroleerd en sluit aan bij de rol van macrofagen/fagocyten bij het opruimen van celresten."
+      ]
+    },
+    "havo-2022-t2-q36": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88F",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88F (uitwisseling van K+ en Na+ door het celmembraan bij een actiepotentiaal) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bekijk BiNaS 7, tabel 88F, en volg de fasen van een actiepotentiaal. Let op wat er bij het bereiken van de drempelwaarde met de Na+-poorten gebeurt."
+        },
+        {
+          "stage": 2,
+          "text": "Bij depolarisatie gaan Na+-poorten open en stroomt Na+ de cel in. Als een actiepotentiaal in de zenuwcellen van het neuroma gemakkelijker ontstaat, redeneer dan wat er met de drempelwaarde moet zijn veranderd."
+        }
+      ],
+      "editorialNotes": [
+        "De exacte opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt B. Tabel 88F (Uitwisseling K+ en Na+ door het celmembraan bij actiepotentiaal) is visueel gecontroleerd en toont het openen van Na+-poorten bij de drempelwaarde en de daaropvolgende depolarisatie."
+      ]
     }
   }
 }
