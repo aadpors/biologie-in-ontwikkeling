@@ -2263,3 +2263,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; schema-/MC-koppelingen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 307 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 748 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2023 tijdvak 1 Q17–32.
+
+
+### Batch vwo 2023 tijdvak 1 Q17–32 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: koorts en ziek zijn, sorghum als alternatief voor mais, en pijlgifkikkers. Onderwerpen: koortsfasen en homeostase; aangeboren versus verworven afweer; temperatuurschade aan eiwitten; terugkoppeling en RNA-interferentie; natuurlijke verspreiding versus exoot; mechanische afweer; mutualisme; droge-stofopbrengst; energiestromen bij runderen; methaan en klimaat; fermentatie in de pens; acetylcholinereceptoren; epibatidine; convergente evolutie; mutaties en aminozuurvervanging.
+- Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; schema-/MC-koppelingen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 291 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 764 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2023 tijdvak 1 Q33–48.
