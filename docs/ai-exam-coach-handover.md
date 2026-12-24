@@ -2079,3 +2079,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Q44–48 ontbreken in de huidige manifest; daarom zijn alleen de elf aanwezige vragen verwerkt. Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; MC-opties conceptueel toegelicht maar niet visueel gecontroleerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle elf voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 601 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 454 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2026 tijdvak 2 Q01–16.
+
+
+### Batch havo 2026 tijdvak 2 Q01–16 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Schrik voor een prik en Bon bini na Boneiru. Onderwerpen: vaccinatie en specifieke afweer; voedselrelaties; virusbeschadiging van luchtwegepitheel en bacteriële infecties; bloedtransport; neurale/autonome schrikreactie; aangeboren en specifieke afweer; reducenten en zuurstofverbruik bij afbraak; assimilatie/dissimilatie; nieruitscheiding; exoten; eutrofiëring en concurrentie tussen zeegrassen; abiotische onderzoeksfactoren; onderbouwde conclusies; effecten van klimaatverandering op ecosystemen.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. MC-vragen conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 585 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 470 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2026 tijdvak 2 Q17–32.
