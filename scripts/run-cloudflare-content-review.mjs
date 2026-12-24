@@ -185,6 +185,8 @@ async function main() {
         output.results.push({
           questionId: question.questionId,
           sourceFingerprint: question.sourceFingerprint,
+          bundlePath: question.bundlePath,
+          bundleSha256: question.bundleSha256,
           status: "control_required",
           errors: [images.reason],
           reviewer: null
@@ -262,12 +264,15 @@ async function main() {
         }
       } catch (error) {
         resultRecord.errors.push(String(error.message || error));
+        resultRecord.status = (error.quota || error.paidOnly || error.status)
+          ? "deferred"
+          : "control_required";
         output.stoppedReason = error.quota
           ? "cloudflare_free_quota_or_capacity"
           : error.paidOnly
             ? "model_requires_paid_plan_or_plan_not_confirmed"
             : "cloudflare_request_failed";
-        if (error.quota || error.paidOnly) break;
+        if (error.quota || error.paidOnly || error.status) break;
       }
 
       output.results.push(resultRecord);
