@@ -7315,6 +7315,246 @@
           "text": "Een hartslag duurt 0,7 s: 60/0,7 = 85,7 slagen per minuut. Bij 0,07 L per slag is het hartminuutvolume 85,7 × 0,07 = 6,0 L/min."
         }
       ]
+    },
+    "havo-2024-t2-q17": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beoordeel de drie uitspraken over gifkikkers en hun fysiologie afzonderlijk; maak onderscheid tussen waarneming, oorzaak en gevolg."
+        },
+        {
+          "stage": 2,
+          "text": "De CV-volgorde is 1 juist, 2 onjuist, 3 juist. Koppel elk oordeel aan de beschreven homeostatische reactie."
+        }
+      ]
+    },
+    "havo-2024-t2-q18": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een mutatie verandert het DNA. Denk aan het ontstaan van een nieuw allel en het effect daarvan op een eiwit."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft C. Beoordeel de opties op het onderscheid tussen genmutatie, chromosoommutatie en verandering in genexpressie."
+        }
+      ]
+    },
+    "havo-2024-t2-q19": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De gifkikkers in het terrarium krijgen een gecontroleerd dieet. Welke voedselbron ontbreekt daar ten opzichte van hun natuurlijke leefomgeving?"
+        },
+        {
+          "stage": 2,
+          "text": "Ze eten in het terrarium geen giftige prooien of giftige planten; daarom kunnen ze hun gif niet op dezelfde manier uit het voedsel opnemen."
+        }
+      ]
+    },
+    "havo-2024-t2-q20": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Als een populatie weinig genetische variatie heeft, kunnen individuen sterk op elkaar lijken in hun gevoeligheid voor een ziekte."
+        },
+        {
+          "stage": 2,
+          "text": "De bomen hebben weinig genetische variatie en vrijwel hetzelfde genotype. Daardoor zijn ze allemaal ongeveer even vatbaar voor dezelfde ziekte."
+        }
+      ]
+    },
+    "havo-2024-t2-q21": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Het enzym en de bacteriële effector moeten in de juiste volgorde worden geplaatst: actief enzym, remmende factor en geïnactiveerd enzym."
+        },
+        {
+          "stage": 2,
+          "text": "De volgorde is 1 werkzaam PLCP-enzym, 2 SDE1, 3 geïnactiveerd PLCP-enzym."
+        }
+      ]
+    },
+    "havo-2024-t2-q22": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergeling van bladeren wijst op minder chlorofyl. Wat betekent dat voor fotosynthese en de aanmaak van organische stoffen?"
+        },
+        {
+          "stage": 2,
+          "text": "Met minder bladgroen is minder fotosynthese mogelijk. Daardoor worden minder bouwstoffen gevormd voor de groei van vruchten."
+        }
+      ]
+    },
+    "havo-2024-t2-q23": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een DNA-analyse kan genetisch materiaal van een ziekteverwekker aantonen, ook als je de bacterie niet rechtstreeks ziet."
+        },
+        {
+          "stage": 2,
+          "text": "Met de DNA-analyse kan DNA van de bacterie in het blad worden aangetoond."
+        }
+      ]
+    },
+    "havo-2024-t2-q24": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een goede hondentest moet reageren op de geur van een zieke boom en niet op de locatie waar eerder een beloning lag."
+        },
+        {
+          "stage": 2,
+          "text": "Verander of randomiseer de plaats van de bomen, zodat de hond niet simpelweg een plek onthoudt of naar een eerder beloond punt loopt."
+        }
+      ]
+    },
+    "havo-2024-t2-q25": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de relatie tussen boom, ziekteverwekker en hond: welke soort of factor beïnvloedt de andere?"
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft C. Gebruik de voedsel-/relatiepijlen en de context van detectie van zieke bomen om de optie te beoordelen."
+        }
+      ]
+    },
+    "havo-2024-t2-q26": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een levertransplantatie kunnen lichaamsvreemde antigenen van de donor een afweerreactie oproepen."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft D. Gebruik herkenning van HLA-/membraaneiwitten en afstoting om de juiste optie te kiezen."
+        }
+      ]
+    },
+    "havo-2024-t2-q27": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De lever verwerkt afvalstoffen en speelt een rol bij de omzetting en uitscheiding van stoffen."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft D. Controleer welke optie past bij de leverfunctie en de afvoer van afbraakproducten."
+        }
+      ]
+    },
+    "havo-2024-t2-q28": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij erfelijkheid moet je uitspraken over genotypen en fenotypen afzonderlijk toetsen aan de gegeven familiegegevens."
+        },
+        {
+          "stage": 2,
+          "text": "De CV-volgorde is 1 juist, 2 juist, 3 onjuist. Controleer per uitspraak of het genotype of het waarneembare kenmerk wordt bedoeld."
+        }
+      ]
+    },
+    "havo-2024-t2-q29": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Als spiercellen tijdelijk onvoldoende zuurstof krijgen, kunnen ze glucose toch afbreken om ATP te blijven maken."
+        },
+        {
+          "stage": 2,
+          "text": "Dat gebeurt via anaerobe dissimilatie, ook wel melkzuurgisting."
+        }
+      ]
+    },
+    "havo-2024-t2-q30": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De meeste ATP bij aerobe dissimilatie wordt gevormd in een organel dat gespecialiseerd is in energieproductie."
+        },
+        {
+          "stage": 2,
+          "text": "Dat organel is het mitochondrium; de energiedrager die wordt gevormd is ATP."
+        }
+      ]
+    },
+    "havo-2024-t2-q31": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij hogere temperatuur bewegen moleculen sneller. Daardoor botsen enzym en substraat vaker en verlopen reacties sneller, tot het optimum."
+        },
+        {
+          "stage": 2,
+          "text": "De enzymen werken sneller/beter en moleculen bewegen sneller of botsen vaker, waardoor reacties sneller verlopen."
+        }
+      ]
+    },
+    "havo-2024-t2-q32": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Enzymen zijn eiwitten met een specifiek actief centrum. Verandering van temperatuur of pH kan hun werking beïnvloeden."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft B. Gebruik de relatie tussen enzymstructuur, actief centrum en reactiesnelheid om de juiste optie te kiezen."
+        }
+      ]
     }
   }
 }
