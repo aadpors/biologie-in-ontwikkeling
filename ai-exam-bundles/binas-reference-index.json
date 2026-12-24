@@ -9,7 +9,7 @@
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
     "uniqueTableReferences": 47,
-    "questionsWithBiNaSReference": 62
+    "questionsWithBiNaSReference": 64
   },
   "tables": [
     {
@@ -72,10 +72,12 @@
       "questionIds": [
         "havo-2022-t2-q01",
         "havo-2022-t3-q03",
-        "havo-2022-t3-q10"
+        "havo-2022-t3-q10",
+        "havo-2023-t1-q06"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A (overzicht dissimilatie van glucose) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A (overzicht dissimilatie van glucose) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Overzicht dissimilatie van glucose",
       "titleStatus": "checked_against_private_binas_7",
@@ -664,10 +666,12 @@
       "edition": "7e editie",
       "table": "93G",
       "questionIds": [
-        "havo-2022-t3-q14"
+        "havo-2022-t3-q14",
+        "havo-2023-t1-q08"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G (stikstofkringloop) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G (stikstofkringloop) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Stikstofkringloop",
       "titleStatus": "checked_against_private_binas_7",
