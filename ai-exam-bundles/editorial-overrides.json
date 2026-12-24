@@ -17045,6 +17045,211 @@
       "editorialNotes": [
         "Vraagbeeld, context en officieel CV visueel gecontroleerd. Het CV vraagt de indirecte relatie tussen stengellengte, lichtconcurrentie, fotosynthese en de toevoer van organische stoffen aan symbiotische knolletjesbacteriën. Geen directe BiNaS-tabel voor deze contextspecifieke relatie."
       ]
+    },
+    "vwo-2025-t1-q01": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "79D",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beoordeel elke uitspraak afzonderlijk: kijk naar de functie van de gifklier, de energievoorziening van de spiercellen en het weefsel waaruit het afvoerbuisje bestaat."
+        },
+        {
+          "stage": 2,
+          "text": "Een gifklier is een klierorgaan; mitochondriën leveren ATP en het afvoerbuisje is bekleed met epitheel. Zet de drie uitspraken in de juiste volgorde van juist/onjuist."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Relevante tabelverwijzingen: 79D."
+      ]
+    },
+    "vwo-2025-t1-q02": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "79D",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71J",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Ribosomen maken eiwitten; het Golgi-systeem bewerkt, sorteert en verpakt eiwitten voor transport of uitscheiding. Koppel elk organel aan zijn eigen taak."
+        },
+        {
+          "stage": 2,
+          "text": "De ribosomen synthetiseren de gif-eiwitten. Het Golgi-systeem past ze verder aan en sorteert/verpakt ze in blaasjes voor secretie; BiNaS 79D geeft de organellen en 71E/71J de eiwitsynthese."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Relevante tabelverwijzingen: 79D, 71E, 71J."
+      ]
+    },
+    "vwo-2025-t1-q03": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84L2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Antistoffen zijn onderdeel van de specifieke, humorale afweer. Welke cel ontstaat uit geactiveerde B-lymfocyten en maakt antistoffen?"
+        },
+        {
+          "stage": 2,
+          "text": "Plasmacellen zijn gedifferentieerde B-cellen die antistoffen produceren. Zoek in BiNaS 84L2 het schema van humorale en cellulaire immuniteit."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Relevante tabelverwijzingen: 84L2."
+      ]
+    },
+    "vwo-2025-t1-q04": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84K",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een antiserum bevat antistoffen. Denk aan de manier waarop een antistof een antigeen herkent en bindt."
+        },
+        {
+          "stage": 2,
+          "text": "Antistoffen hebben specifieke bindingsplaatsen waarvan de vorm en eigenschappen passen bij één bepaald antigeen; daarom werkt het antiserum niet zomaar tegen elk slangengif. BiNaS 84K toont de antistofstructuur en antigeenbinding."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Relevante tabelverwijzingen: 84K."
+      ]
+    },
+    "vwo-2025-t1-q05": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "80A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Stamcellen kunnen zich delen en differentiëren tot gespecialiseerde celtypen. Zoek in de tekst naar een aanwijzing dat de losse cellen nog niet volledig gespecialiseerd waren."
+        },
+        {
+          "stage": 2,
+          "text": "De cellen konden zich ontwikkelen tot verschillende gespecialiseerde celtypen/organoïden. Dat vermogen tot differentiatie wijst op stamcellen; BiNaS 80A behandelt stamcellen."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Relevante tabelverwijzingen: 80A."
+      ]
+    },
+    "vwo-2025-t1-q06": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71J",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "mRNA weerspiegelt welke genen in een cel actief zijn. Vergelijk daarom de verwachte eiwitproductie van gifkliercellen met die van alvleeskliercellen."
+        },
+        {
+          "stage": 2,
+          "text": "De organoïden zijn minigifklierweefsel: hun mRNA-profiel/genexpressie hoort overeen te komen met gifproducerende gifkliercellen en niet met alvleeskliercellen. BiNaS 71E/71J ondersteunt de relatie tussen mRNA en eiwitsynthese."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Relevante tabelverwijzingen: 71E, 71J."
+      ]
+    },
+    "vwo-2025-t1-q07": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beoordeel de voordelen vanuit het doel van een biobank: materiaal bewaren om later onderzoek of productie te kunnen doen, zonder dieren telkens opnieuw te gebruiken."
+        },
+        {
+          "stage": 2,
+          "text": "Minder gemolken gifslangen nodig is een voordeel; een antiserum is niet direct beschikbaar alleen doordat organoïden bevroren zijn. Toets elk statement aan het verschil tussen opgeslagen weefsel en een klaar product."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Geen specifieke BiNaS-tabel nodig; de context en biologische redenering volstaan."
+      ]
+    },
+    "vwo-2025-t1-q08": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "83A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De wet van Fick koppelt diffusiesnelheid aan diffusieoppervlak, concentratieverschil en diffusieafstand. Welke van deze factoren verandert als wortels onder water minder zuurstof opnemen?"
+        },
+        {
+          "stage": 2,
+          "text": "In water is de zuurstofbeschikbaarheid en daarmee de concentratiegradiënt naar de wortel kleiner dan in lucht; de diffusie van zuurstof naar de wortels neemt af. BiNaS 83A geeft de wet van Fick."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Relevante tabelverwijzingen: 83A."
+      ]
     }
   }
 }

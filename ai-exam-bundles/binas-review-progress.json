@@ -14,10 +14,10 @@
     "questionCount": 1189,
     "existingReferences": 31,
     "notStarted": 163,
-    "referenceVerified": 56,
-    "noBinasNeeded": 121,
-    "hintsDrafted": 780,
-    "validated": 38
+    "referenceVerified": 63,
+    "noBinasNeeded": 122,
+    "hintsDrafted": 876,
+    "validated": 93
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -12058,89 +12058,106 @@
       "questionId": "vwo-2025-t1-q01",
       "bundleComplete": true,
       "sourceFingerprint": "504bf0c9ceae559310b29c8568d6d9740e42ff68d6a0367dddbf19cd9146459e",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "79D"
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. Twee hints opgesteld. BiNaS-referenties gekoppeld (79D); tabelinhoud niet in BioScope opgenomen."
     },
     "vwo-2025-t1-q02": {
       "questionId": "vwo-2025-t1-q02",
       "bundleComplete": true,
       "sourceFingerprint": "bcd46680ff4f6d0cbfb70ef797eae38c26aa205b2e220d0f3dedd902b4207095",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "79D",
+        "71E",
+        "71J"
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. Twee hints opgesteld. BiNaS-referenties gekoppeld (79D, 71E, 71J); tabelinhoud niet in BioScope opgenomen."
     },
     "vwo-2025-t1-q03": {
       "questionId": "vwo-2025-t1-q03",
       "bundleComplete": true,
       "sourceFingerprint": "78053c936b680d39175f62eb7ff0627a441940a96bf4299f8c735b27c3aa2895",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "84L2"
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. Twee hints opgesteld. BiNaS-referenties gekoppeld (84L2); tabelinhoud niet in BioScope opgenomen."
     },
     "vwo-2025-t1-q04": {
       "questionId": "vwo-2025-t1-q04",
       "bundleComplete": true,
       "sourceFingerprint": "cf1f5afd4716e95bb8807489a7f8fb93e73117b8fa98d7b6ae87b790217cec83",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "84K"
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. Twee hints opgesteld. BiNaS-referenties gekoppeld (84K); tabelinhoud niet in BioScope opgenomen."
     },
     "vwo-2025-t1-q05": {
       "questionId": "vwo-2025-t1-q05",
       "bundleComplete": true,
       "sourceFingerprint": "f55002b8480a3887d11d3c0919ee3e75d34628cfa1bd31fbb047de0b36f4c36d",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "80A"
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. Twee hints opgesteld. BiNaS-referenties gekoppeld (80A); tabelinhoud niet in BioScope opgenomen."
     },
     "vwo-2025-t1-q06": {
       "questionId": "vwo-2025-t1-q06",
       "bundleComplete": true,
       "sourceFingerprint": "11c689674479e763fd173f7aabf5b04d974fde81074bae54df5d72ea58e47e51",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "71E",
+        "71J"
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. Twee hints opgesteld. BiNaS-referenties gekoppeld (71E, 71J); tabelinhoud niet in BioScope opgenomen."
     },
     "vwo-2025-t1-q07": {
       "questionId": "vwo-2025-t1-q07",
       "bundleComplete": true,
       "sourceFingerprint": "e2e06b6460d0f6575c4336b4ead91eb1a91b9320292283eccd9625e5850195a9",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. Twee hints opgesteld. Geen directe BiNaS-tabel nodig."
     },
     "vwo-2025-t1-q08": {
       "questionId": "vwo-2025-t1-q08",
       "bundleComplete": true,
       "sourceFingerprint": "096720a474506f228c385ca571de4fdfc1af7b7f9c76620c8dc6769b09ab8fdd",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "83A"
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. Twee hints opgesteld. BiNaS-referenties gekoppeld (83A); tabelinhoud niet in BioScope opgenomen."
     },
     "vwo-2025-t1-q09": {
       "questionId": "vwo-2025-t1-q09",

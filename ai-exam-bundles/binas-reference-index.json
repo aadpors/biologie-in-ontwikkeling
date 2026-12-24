@@ -8,8 +8,8 @@
   },
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
-    "uniqueTableReferences": 69,
-    "questionsWithBiNaSReference": 129
+    "uniqueTableReferences": 70,
+    "questionsWithBiNaSReference": 136
   },
   "tables": [
     {
@@ -171,16 +171,22 @@
       "table": "71E",
       "questionIds": [
         "havo-2022-t1-q25",
-        "vwo-2021-t1-q20"
+        "vwo-2021-t1-q20",
+        "vwo-2025-t1-q02",
+        "vwo-2025-t1-q06"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71E (transcriptie en translatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Transcriptie en translatie' (71E) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding of tabelinhoud."
+        "Niet opgenomen in BioScope. Verwijs uitsluitend naar het schema 'Transcriptie en translatie' (71E) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen afbeelding of tabelinhoud.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "verifiedQuestionIds": [],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "verifiedQuestionIds": [
+        "vwo-2025-t1-q02",
+        "vwo-2025-t1-q06"
+      ],
+      "title": "Transcriptie en translatie",
+      "titleStatus": "question_reference_checked",
+      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
     },
     {
       "edition": "7e editie",
@@ -332,18 +338,23 @@
       "table": "79D",
       "questionIds": [
         "havo-2024-t1-q09",
-        "vwo-2024-t2-q20"
+        "vwo-2024-t2-q20",
+        "vwo-2025-t1-q01",
+        "vwo-2025-t1-q02"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 79D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 79D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "verifiedQuestionIds": [
         "havo-2024-t1-q09",
-        "vwo-2024-t2-q20"
+        "vwo-2024-t2-q20",
+        "vwo-2025-t1-q01",
+        "vwo-2025-t1-q02"
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "all_question_references_verified"
+      "title": "Enkele organellen van de cel",
+      "titleStatus": "question_reference_checked",
+      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
     },
     {
       "edition": "7e editie",
@@ -351,20 +362,23 @@
       "questionIds": [
         "havo-2022-t3-q23",
         "havo-2023-t1-q30",
-        "havo-2024-t1-q08"
+        "havo-2024-t1-q08",
+        "vwo-2025-t1-q05"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A (Stamcellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "verifiedQuestionIds": [
         "havo-2022-t3-q23",
         "havo-2023-t1-q30",
-        "havo-2024-t1-q08"
+        "havo-2024-t1-q08",
+        "vwo-2025-t1-q05"
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "all_question_references_verified"
+      "title": "Stamcellen",
+      "titleStatus": "question_reference_checked",
+      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
     },
     {
       "edition": "7e editie",
@@ -450,18 +464,21 @@
       "table": "83A",
       "questionIds": [
         "havo-2022-t1-q37",
-        "vwo-2024-t2-q13"
+        "vwo-2024-t2-q13",
+        "vwo-2025-t1-q08"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83A (longen en vertakkingen van de luchtwegen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "verifiedQuestionIds": [
-        "vwo-2024-t2-q13"
+        "vwo-2024-t2-q13",
+        "vwo-2025-t1-q08"
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "partially_question_references_verified"
+      "title": "Ademhaling; wet van Fick",
+      "titleStatus": "question_reference_checked",
+      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
     },
     {
       "edition": "7e editie",
@@ -726,17 +743,20 @@
       "edition": "7e editie",
       "table": "84K",
       "questionIds": [
-        "havo-2024-t1-q35"
+        "havo-2024-t1-q35",
+        "vwo-2025-t1-q04"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84K in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84K in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "verifiedQuestionIds": [
-        "havo-2024-t1-q35"
+        "havo-2024-t1-q35",
+        "vwo-2025-t1-q04"
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "all_question_references_verified"
+      "title": "Antistoffen",
+      "titleStatus": "question_reference_checked",
+      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
     },
     {
       "edition": "7e editie",
@@ -759,18 +779,21 @@
       "table": "84L2",
       "questionIds": [
         "havo-2022-t1-q38",
-        "havo-2022-t3-q39"
+        "havo-2022-t3-q39",
+        "vwo-2025-t1-q03"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L2 (humorale en cellulaire immuniteit) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L2 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L2 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "verifiedQuestionIds": [
-        "havo-2022-t3-q39"
+        "havo-2022-t3-q39",
+        "vwo-2025-t1-q03"
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "partially_question_references_verified"
+      "title": "Humorale en cellulaire immuniteit",
+      "titleStatus": "question_reference_checked",
+      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
     },
     {
       "edition": "7e editie",
@@ -1265,6 +1288,24 @@
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
       "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "71J",
+      "questionIds": [
+        "vwo-2025-t1-q02",
+        "vwo-2025-t1-q06"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2025-t1-q02",
+        "vwo-2025-t1-q06"
+      ],
+      "title": "Schema translatie, eiwitsynthese",
+      "titleStatus": "question_reference_checked",
+      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
     }
   ]
 }
