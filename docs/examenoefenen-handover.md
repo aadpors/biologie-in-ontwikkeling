@@ -919,4 +919,29 @@ De vier centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, ra
 
 **Centrale voortgang op deze branch:** 119 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.070 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 35–36, context “Methaan uit koeienwinden: broeikaseffect of duurzame energie?”**.
+De methaancontext is inmiddels volledig verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 35–38
+
+De achtste contextgroep, **“Methaan uit koeienwinden: broeikaseffect of duurzame energie?” (Q35–38)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 35 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 8 | benoemen / beschrijven |
+| 36 | M2.1 Homeostase | M2.1 specificatie 1 | benoemen / benoemen |
+| 37 | P1.2 Kringloop | P1.2 specificatie 3 | beargumenteren / (Be)argumenteren |
+| 38 | P3.2 Duurzame ontwikkeling | P3.2 specificatie 3 | verklaren / uitleggen |
+
+**Inhoudelijke afbakening**
+
+- **Q35:** cellulase is een eiwit dat als enzym cellulose afbreekt. De vraag vraagt naar de chemische aard van het enzym; de relevante CE-koppeling is de rol en werking van enzymen bij de stofwisseling (M2.3.8).
+- **Q36:** het onderscheidende kenmerk van bacteriën is de afwezigheid van een kernmembraan (M2.1.1). Een celmembraan of celwand is niet onderscheidend.
+- **Q37:** methaan uit koeienmagen bevat koolstof die recent uit de atmosfeer is vastgelegd; fossiel aardgas brengt koolstof terug die miljoenen jaren opgeslagen was. Het opvangen en verbranden van methaan kan daarom de uitstoot van een sterker broeikasgas voorkomen en beïnvloedt de koolstofkringloop (P1.2.3).
+- **Q38:** een hogere voerefficiëntie kan de benodigde hoeveelheid veevoer verminderen en daarmee landgebruik, bestrijdingsmiddelen, transportuitstoot of mestproductie terugdringen. Dit is duurzame ontwikkeling bij voedselproductie (P3.2.3).
+
+De vier centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rationale en correctievoorschriftbewijs. Alle vier hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 123 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.066 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 39–43, context “Zon en hitte”**.
