@@ -7584,9 +7584,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om Uit het antwoord moet blijken dat (voor de kniepeesreflex) geen verbinding met de hersenen nodig is / dat; dat sluit aan bij O2.3 Neurale regulatie.",
+        "rationale": "De vraag toetst hoe de kniepeesreflex via een reflexboog in het ruggenmerg verloopt. Voor de reflex is geen verbinding met de hersenen nodig; het ruggenmerg kan de reflexreactie afhandelen. Dit is de werking van een regelkring in het zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 9 vraagt waarom een dwarslaesie geen effect heeft op de kniepeesreflex. Het correctievoorschrift vereist dat voor de kniepeesreflex geen verbinding met de hersenen nodig is, of dat alleen een deel van de zenuwcellen in het ruggenmerg betrokken is en de reflexboog intact blijft.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7630,9 +7636,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om A; dat sluit aan bij O2.3 Neurale regulatie.",
+        "rationale": "De vraag toetst welk type zenuwcellen de elektrische impulsen naar de beenspieren geleiden. Motorische zenuwcellen van het animale zenuwstelsel sturen skeletspieren aan; sensorische zenuwcellen voeren juist informatie van zintuigen naar het centrale zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 10 vraagt in welk type zenuwcellen de door de elektrodes opgewekte impulsen moeten lopen om Tobias te laten fietsen. Het correctievoorschrift geeft A: motorische zenuwcellen van het animale zenuwstelsel. Dit toetst de bouw en werking van het zenuwstelsel.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
