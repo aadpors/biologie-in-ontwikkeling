@@ -2111,3 +2111,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en modellen niet visueel geïnspecteerd. MC-vragen conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 539 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 516 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: de resterende vwo 2021 tijdvak 1-vragen in manifestvolgorde.
+
+
+### Batch vwo 2021 tijdvak 1 Q19, Q21–35 — voorlopige hints (24 december 2026)
+
+- Zestien aanwezige vragen, 32 hints. Q20 ontbreekt in de manifest en is niet ingevuld. Contexten: Yoghurt zonder klonten, Aardappels veredelen en Teken en de ziekte van Lyme. Onderwerpen: bacteriële afweer tegen bacteriofagen (CRISPR-Cas), co-evolutie en selectiedruk; recombinatie; klonale aardappelteelt en omgevingsinvloed; solanineberekening; kruisingstabellen, genotypekansen en PVS-resistentie; kruisbestuiving en genetische diversiteit; zaadvermeerdering; productiviteit versus opbrengst; energieverlies in voedselketens; besmettingskans door tekenstadia; sekseverschillen in bloedmaaltijden; afweer.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 523 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 532 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: de resterende vwo 2021 tijdvak 1-vragen in manifestvolgorde.
