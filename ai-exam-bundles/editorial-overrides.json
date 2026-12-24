@@ -1780,6 +1780,158 @@
       "editorialNotes": [
         "De exacte opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt B. Tabel 88F (Uitwisseling K+ en Na+ door het celmembraan bij actiepotentiaal) is visueel gecontroleerd en toont het openen van Na+-poorten bij de drempelwaarde en de daaropvolgende depolarisatie."
       ]
+    },
+    "havo-2022-t2-q37": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88C2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88C2 (schorsvelden, waaronder primaire en secundaire visuele schors) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 88C2, het gebied van de hersenschors dat visuele informatie verwerkt. Let op het verschil tussen de primaire en secundaire visuele schors."
+        },
+        {
+          "stage": 2,
+          "text": "Volg de positie van de primaire visuele schors in de afbeelding van de hersenen. Vergelijk die positie met de letters in afbeelding 2 van de examenvraag."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: R. BiNaS 7 tabel 88C2 (Schorsvelden) visueel gecontroleerd; de tabel benoemt primaire en secundaire visuele schors. De vraag vraagt het gebied dat sensorische informatie van het gezicht verwerkt; de plaatsbepaling gebeurt door de afbeelding in de opgave met BiNaS te vergelijken."
+      ]
+    },
+    "havo-2022-t2-q38": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (anatomische en functionele indeling van het zenuwstelsel, waaronder animale en autonome zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 88B, om de functionele indeling van het zenuwstelsel te vergelijken. Let op het onderscheid tussen het animale en het autonome zenuwstelsel."
+        },
+        {
+          "stage": 2,
+          "text": "De signalen waarmee iemand bewust een virtuele arm beweegt, sturen skeletspieren aan. Bepaal welk type zenuwcel signalen naar spieren voert en koppel dit aan de juiste tak van het zenuwstelsel."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: A (motorische zenuwcellen; animale zenuwstelsel). BiNaS 7 tabel 88B (Indeling zenuwstelsel) visueel gecontroleerd; de tabel bevat zowel de functionele indeling autonoom/animale als de indeling sensorisch/motorisch."
+      ]
+    },
+    "havo-2022-t2-q39": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88C2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88C2 (schorsvelden, waaronder primaire en secundaire visuele schors) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 88C2, waar de primaire en secundaire visuele schors liggen. De vraag vraagt naar het gebied waar het beeld wordt gevormd, niet naar het gebied dat de spieren aanstuurt."
+        },
+        {
+          "stage": 2,
+          "text": "Maak onderscheid tussen de visuele schors achter in de grote hersenen en de motorische schors. Gebruik de plaats van de primaire visuele schors om de gevraagde naam te bepalen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: (primaire/secundaire) visuele schors / velden voor zien. BiNaS 7 tabel 88C2 visueel gecontroleerd; de tabel labelt beide visuele schorsvelden."
+      ]
+    },
+    "havo-2022-t2-q40": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een abiotische factor is een niet-levende omgevingsfactor; een biotische factor heeft te maken met organismen. Beoordeel elk genoemd kenmerk afzonderlijk."
+        },
+        {
+          "stage": 2,
+          "text": "Waterdiepte, zuurgraad en bodemtype zijn eigenschappen van de niet-levende omgeving. Waterslakjes zijn organismen en vormen daarom een biotische factor."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: 1 abiotisch, 2 abiotisch, 3 biotisch, 4 abiotisch; score 2 bij vier correct, 1 bij drie correct. Geen specifieke BiNaS-tabel nodig: het betreft de begripsmatige indeling van vier omgevingsfactoren."
+      ]
+    },
+    "havo-2022-t2-q41": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bepaal per relatie welk organisme voordeel heeft en wat het andere organisme eraan overhoudt. Let vooral op de vraag of de bloedzuiger de gastheer doodt of juist langere tijd gebruikt."
+        },
+        {
+          "stage": 2,
+          "text": "Een larve die een waterslak als voedselbron gebruikt, heeft een andere relatie met die slak dan een volwassen bloedzuiger die bloed zuigt bij een zoogdier. Vergelijk de definities van predatie en parasitisme."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: relatie larve–waterslak = predatie; volwassen bloedzuiger–zoogdier = parasitisme. Geen directe BiNaS-tabel nodig; het gaat om toepassing van de begrippen voedselrelatie op de context."
+      ]
+    },
+    "havo-2022-t2-q42": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Kijk naar het voordeel van de verdovende stof voor een bloedzuiger tijdens het bloed zuigen. Denk na over de kans dat het dier wordt opgemerkt of verwijderd voordat het voldoende bloed heeft opgenomen."
+        },
+        {
+          "stage": 2,
+          "text": "Koppel het voordeel aan fitness: een grotere kans om te overleven en/of meer nakomelingen te krijgen. Leg de causale keten uit van eigenschap naar voordeel en vervolgens naar evolutionair succes."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV verlangt twee schakels: door verdoving wordt de bloedzuiger minder opgemerkt en kan hij langer/meer bloed zuigen; daardoor neemt overlevingskans, voortplantingskans of fitness toe. Geen specifieke BiNaS-tabel nodig; dit is een toepassing van natuurlijke selectie en fitness."
+      ]
+    },
+    "havo-2022-t2-q43": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de normale bloedstolling in de context: een oplosbaar plasma-eiwit wordt omgezet in onoplosbare eiwitdraden. Hirudine remt één van de betrokken enzymen; bepaal welk eiwit het enzym is en welk eiwit het substraat vormt."
+        },
+        {
+          "stage": 2,
+          "text": "Maak onderscheid tussen het enzym trombine, de remmer hirudine en de eiwitten fibrinogeen en fibrine. Fibrinogeen is de oplosbare uitgangsstof; fibrine vormt de draden van het stolsel."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV-volgorde: 1 fibrinogeen, 2 hirudine, 3 trombine, 4 fibrine. Geen directe BiNaS-tabel gevonden die de remming door hirudine en de omzetting van fibrinogeen naar fibrine als proces weergeeft. Tabel 84H bevat fibrinogeen als plasma-eiwit, maar beschrijft de gevraagde enzymatische omzetting niet; daarom geen geforceerde verwijzing."
+      ]
+    },
+    "havo-2022-t2-q44": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De onderzoekers vergelijken twee omstandigheden: wel of geen lieslaarzen (of blote benen). Bepaal welke factor zij zelf veranderen en welke uitkomst zij vervolgens tellen."
+        },
+        {
+          "stage": 2,
+          "text": "De onafhankelijke variabele is de omstandigheid die de onderzoekers instellen. De afhankelijke variabele is de gemeten uitkomst: hoeveel bloedzuigers worden gevangen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: onafhankelijke variabele = wel/geen lieslaarzen of blote benen; afhankelijke variabele = aantal gevangen bloedzuigers. Bij verwisseling van beide variabelen wordt maximaal één punt toegekend. Geen BiNaS-tabel nodig; dit is onderzoeksvaardigheid."
+      ]
     }
   }
 }
