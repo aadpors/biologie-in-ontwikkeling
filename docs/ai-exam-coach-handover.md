@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 23 december 2026 — na bronreviewronde 2 en publicatie op main
+Laatst bijgewerkt: 24 december 2026 — na BiNaS-reviewbatch havo 2022 tijdvak 2, vragen 29–36
 
 ## Doel en uitgangspunten
 
@@ -1578,3 +1578,18 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Alle acht blijven `hints_drafted` / `drafted_need_review`: exacte opgave- en contextafbeeldingen zijn in deze sessie niet visueel uitgelezen. Er is geen definitieve BiNaS-koppeling gemaakt. De beschikbare CV-tekst is wel gebruikt om inhoudelijke valkuilen te bewaken (bij Q28 bijvoorbeeld niet suggereren dat verminderde voedingsstoffenopname het gevraagde antwoord is).
 - Geen BiNaS-inhoud, afbeeldingen of PDF naar GitHub of Cloudflare gekopieerd.
 - Volgende stap: eerst beeldcontrole en eventuele BiNaS-verwijzingen van Q21–Q28; daarna doorgaan met Q29–Q36.
+
+
+### Elfde inhoudelijke batch — havo 2022 tijdvak 2, vragen 29–36 (24 december 2026)
+
+- De exacte vraagbeelden, bijbehorende contextfragmenten en de CV-informatie van alle acht vragen zijn gecontroleerd. De relevante BiNaS-tabellen zijn waar van toepassing in het privé-exemplaar visueel gecontroleerd. Geen BiNaS-PDF, scan, tabelafbeelding of tabelinhoud is naar GitHub of Cloudflare gekopieerd.
+- `havo-2022-t2-q29` — Cry-eiwit is niet schadelijk voor mensen; twee hints voorbereid. BiNaS 7 `82E` (verteringsenzymen) en `82F` (samenstelling verteringssappen/pH) zijn visueel gecontroleerd. Het CV accepteert één van drie mogelijke verklaringen; de hints sturen niet naar één exclusief antwoord. Status: `validated`.
+- `havo-2022-t2-q30` — drie uitspraken over stijgende Cry-resistentie; twee hints voorbereid. CV-volgorde: onjuist, onjuist, juist. Geen directe BiNaS-tabel gevonden; tabel 94D behandelt antibioticaresistentie en is geen directe bron voor deze vraag. Status: `no_binas_needed`.
+- `havo-2022-t2-q31` — niet-GM-stroken als refugia; twee hints voorbereid over overleving van niet-resistente dieren, kruising en recessieve overerving. Geen directe BiNaS-tabel gevonden die het gevraagde refugiumprincipe behandelt. Status: `no_binas_needed`.
+- `havo-2022-t2-q32` — puntmutatie en codon; twee hints voorbereid met BiNaS 7 `71G` (genetische code), visueel gecontroleerd. Het CV vermeldt antwoord C. **Redactioneel aandachtspunt:** de gegeven aminozuurverandering leucine → serine lijkt met een één-baseverandering bij alle drie de aangeboden codonparen mogelijk. Daarom is alleen de BiNaS-verwijzing geverifieerd; de vraag/CV-relatie blijft open en de status is `reference_verified`, niet `validated`.
+- `havo-2022-t2-q33` — genetische modificatie om resistentie te beperken; twee hints voorbereid. BiNaS 7 `71M1` (gebruik van plasmiden/geninbouw in planten) is visueel gecontroleerd als ondersteuning voor de techniek. De reden waarom een ander toxine de bestaande resistentie kan omzeilen komt uit de examcontext, niet uit de tabel. CV: A. Status: `validated`.
+- `havo-2022-t2-q34` — Schwanncellen en myelineschede; twee hints voorbereid. BiNaS 7 `88A` (zenuwcellen) is visueel gecontroleerd; het schema toont Schwanncellen, myelineschede en insnoeringen van Ranvier. CV: Schwanncellen en versnelling/sprongsgewijze voortgeleiding of isolatie. Status: `validated`.
+- `havo-2022-t2-q35` — opruimen van celresten; twee hints voorbereid. BiNaS 7 `84J4` (ontstekingsreactie) is visueel gecontroleerd en sluit aan bij macrofagen/fagocytose. CV: B. Status: `validated`.
+- `havo-2022-t2-q36` — Na+-kanalen en drempelwaarde; twee hints voorbereid. BiNaS 7 `88F` (ionuitwisseling bij actiepotentiaal) is visueel gecontroleerd. CV: B. Status: `validated`.
+- Voortgang na deze batch: 5 vragen gevalideerd, 2 beoordeeld als geen BiNaS-koppeling nodig, 1 BiNaS-verwijzing geverifieerd maar inhoudelijk nog niet gevalideerd wegens de mogelijke ambiguïteit van de opgave. Er zijn 8 vragen met voorbereide hints bijgekomen.
+- Volgende batch: havo 2022 tijdvak 2, vragen 37–44. De BiNaS-bron blijft privé; alleen tabelnummers, eigen hints en noodzakelijke redactionele notities worden in de publieke projectbestanden opgenomen.
