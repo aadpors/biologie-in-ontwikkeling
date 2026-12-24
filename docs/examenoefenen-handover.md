@@ -1284,3 +1284,22 @@ De afzonderlijke AI-bronbundels blijven een andere vrijgavestap: het manifest op
 Voor het hervatten van inhoudelijke batches is de lokale, read-only planner toegevoegd in draft-PR [#179](https://github.com/aadpors/biologie-in-ontwikkeling/pull/179). Deze controleert vraag-ID's, sourceFingerprints en volledige bundelhashes, houdt gedeelde contextgroepen bijeen en schrijft alleen kandidaatbatchbestanden. Zie `docs/resumable-ai-review-batches.md`. De PR is nog niet samengevoegd; gebruik de planner pas na het ophalen van de gemergde code.
 
 De validatiejob van run [#51652358131](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51652358131) is geslaagd, inclusief de nieuwe integratietest die op de echte repositorydata een syllabusbatch van 8 en een BiNaS-batch van 7 vragen kon samenstellen. De overige PR-browsercontroles liepen bij deze handoverupdate nog.
+
+## Automatische reviewroute — audit en vervolg (24 december 2026, 21:xx UTC)
+
+PR #179 is nog draft en niet gemerged. De branch bevat inmiddels de hervatbare fingerprintplanner en de aparte Cloudflare Workers AI-reviewworkflow. De actuele branchhead moet steeds opnieuw worden opgehaald; laatste gecontroleerde SHA bij deze aanvulling: d08b194cf61d3b19e5d2a7ca18c776b16c3a1af6.
+
+Belangrijke auditbevindingen en aanpassingen:
+- De oorspronkelijke afbeeldingscontrole blokkeerde tekstuele examenvragen zonder afbeeldingen. Dit is gecorrigeerd: een vraag zonder gedeclareerde afbeeldingen mag door; als een bundel wel afbeeldingen declareert maar die niet via de toegestane GitHub-bron bereikbaar zijn, volgt control_required.
+- De syllabus- en BiNaS-validators eisen nu expliciet een lege uncertainties-lijst. Elke gemelde onzekerheid of ontbrekende lijst blokkeert automatische verificatie.
+- De onafhankelijke reviewer moet naast een pass en een lege issues-lijst ook een inhoudelijke rationale van minimaal 20 tekens teruggeven.
+- De workflow schrijft na activering alleen naar de reviewregisters en het interne verbruiks-/auditregister. Bij inhoudelijke rubricering of hintwijziging wordt de oefenmodule opnieuw gepubliceerd; bij alleen statusmetadata wordt de interne wachtrij hervat.
+- De workflow is nog niet geactiveerd. Geen Cloudflare-modelaanroepen, deployments of R2-acties uitgevoerd. Workers Free blijft de harde kostenrandvoorwaarde; de interne 7.000-neuronreserve is slechts een marge.
+- De volledige BiNaS-PDF blijft privé en wordt niet naar GitHub of Cloudflare gekopieerd. Nieuwe tabelkoppelingen blijven kandidaten zolang de exacte pagina niet afzonderlijk is gecontroleerd.
+
+CI:
+- Op de eerdere head 524c94b62bba39f19bc0213da0d822de82fd767e slaagde de publish-validatie-run 51664981356.
+- Op head 0208507ffa826c8e92d02613ae92def0abc733c2 waren nieuwe tekst-only tests toegevoegd; de uitgebreide browser-/publishchecks zijn gestart maar moeten voor de uiteindelijke branchhead opnieuw worden gecontroleerd.
+- De latere codeaanpassingen en documentatiecommits hebben de branchhead gewijzigd. Controleer de Actions-run op de actuele head voordat PR #179 wordt vrijgegeven of gemerged.
+
+De automatische verwerking blijft standaard fail-closed totdat de feature-variabele, Workers-Free-bevestiging, account-ID en uitsluitend voor Workers AI gescopeerde token zijn ingesteld. De gebruiker hoeft geen batches te selecteren of aan te leveren.
