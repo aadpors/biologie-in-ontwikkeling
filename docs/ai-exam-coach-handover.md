@@ -1852,3 +1852,12 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Overrides commit `a161df4beb8c48497baa3d21c9909aa56cb4e2ae`; progress commit `974f208b5ebbfd5810b95e819e05eeacdddd0d1a`.
 - Progressrecord-tellingen herberekend: 1.189 vragen; 983 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 72 `hints_drafted`, 38 `validated`, 31 bestaande referenties die nog verificatie nodig hebben (deze categorie staat los van de bovenstaande status-totalen).
 - Volgende batch: havo 2023 tijdvak 2 Q41–48.
+
+
+### Batch havo 2023 tijdvak 2 Q41–46 — voorlopige hints (24 december 2026)
+
+- Q41–46 (context Paddentrek): zes vragen, twaalf hints toegevoegd. Q41 ecologische gevolgen invasieve brulkikker; Q42 onderzoek en uitsluiten van andere factoren; Q43–44 licht/donker en roodlichtresultaten; Q45 staafjes/kegeltjes; Q46 lichtkleurkeuze en verkeersveiligheid.
+- Drafts gebaseerd op bundelmetadata en CV-tekst; beelden niet visueel gecontroleerd. Geen BiNaS-koppelingen en geen validatie toegekend.
+- Manifest/contextgroep bevat vragen 37–46; Q47–48 zijn niet aanwezig in deze examengroep.
+- Progress-totalen opnieuw berekend op basis van de records. Bestaande referenties in verificatie blijven een aparte categorie.
+- Volgende batch: controleer de actuele manifest op de volgende examengroep met nog niet behandelde vragen.
