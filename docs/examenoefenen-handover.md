@@ -1183,4 +1183,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 148 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.041 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 21–22**, als afzonderlijke batch van twee vragen.
+De Q21–22-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 21–22
+
+Elfde kleine batch van havo 2022 tijdvak 1: Q21–22 in de context **“Obesitas en diabetes type 2”**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 21 | A14 Systeemdenken | A14.2 | vaardigheid / n.v.t. |
+| 22 | O2.1 Homeostase | O2.1 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q21:** de volgorde van de veranderingen is 4 → 1 → 2 → 3: minder gevoelige insulinereceptoren (molecuulniveau), minder glucoseopname door cellen (celniveau), registratie van een hoge osmotische waarde door de hypothalamus (orgaanniveau) en meer drinken (organismeniveau). Dit toetst de invloed van onderliggende organisatieniveaus op hogere niveaus (A14.2).
+- **Q22:** glucose in de voorurine verhoogt de osmotische waarde daarvan, waardoor minder water wordt teruggeresorbeerd en de urineproductie toeneemt. Dit is de rol van de nieren in de homeostase (O2.1.1).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 150 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.039 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 23–24**, als afzonderlijke batch van twee vragen.
