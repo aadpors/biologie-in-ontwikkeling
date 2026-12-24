@@ -1312,3 +1312,14 @@ Aanvullende auditstappen (24 december 2026):
 - Minimumlengtes zijn aangescherpt voor syllabusbewijs, BiNaS-tabelmotivering en hintstappen.
 - De Cloudflare-documentatie is gecorrigeerd: de gebruiker heeft Workers Free bevestigd; de connector kan billing niet onafhankelijk uitlezen. Er was eerder één minimale synthetische 11-token modelaanroep, maar geen examendata of BiNaS-inhoud is daarmee verstuurd.
 - De nieuwste volledige Validate website-run voor de uiteindelijke branchhead is nog niet afgerond. Een eerdere browser-practical-run bleef lang bezig met het renderen van CV-fragmenten; beoordeel de nieuwe run op zijn eigen SHA en status.
+
+
+## Apply-time validatie en actuele CI — 24 december 2026
+
+De Cloudflare-toepasstap is in PR #179 verder fail-closed gemaakt (actuele gecontroleerde branchhead: `fcdb886452c19cd670797ec37b7772b70f01cb93`). Naast de runner-validatie controleert de toepasstap opnieuw de exacte modellen, het reviewdoel, de tijdstempel, de vraag-ID, de sourceFingerprint, de actuele SHA-256 van het bronbundelbestand, de primaire inhoud via dezelfde deterministische syllabus-/BiNaS-validator en een afzonderlijke reviewerattestatie. Lane-statussen die niet bij de primaire uitvoer passen en onbekende statussen worden geweigerd.
+
+De syntaxfout in de neuronreserveringstest is hersteld in commit `93e3902ec343ddbdaa2e27caac25675eabf4cb0f`. De daaropvolgende PR-validatierun `51671936978` is gestart op de latere head `fcdb886452c19cd670797ec37b7772b70f01cb93`; bij deze handoverupdate staat de job nog op `in_progress`, zonder afgeronde conclusie. De PR blijft draft en is niet gemerged.
+
+De automatische reviewworkflow draait niet op de PR-branch: de `workflow_run`-trigger is beperkt tot succesvolle publicatieruns op `main` of `data/examenverwerker-sync`; geplande en handmatige runs checken `main` uit. De publicatieworkflow sluit de commit/push-stap expliciet uit voor `pull_request`. Er is dus geen examendataset door deze PR-run naar `main` gepubliceerd.
+
+Geen AI-modelaanroepen, R2-acties, Worker-deployments of betaalde resources zijn uitgevoerd. Qwen-Free-toegang blijft onbevestigd; de AI-gates blijven dicht.
