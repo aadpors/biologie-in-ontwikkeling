@@ -1605,16 +1605,16 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Maak onderscheid tussen aangeboren, niet-specifieke afweer en verworven, specifieke afweer. De eerste is vanaf de geboorte aanwezig en reageert niet op één specifiek antigeen."
+          "text": "Kijk per stof of de werking afhankelijk is van herkenning van één bepaald antigeen. Of werkt de stof als een algemene bescherming tegen verschillende soorten bacteriën?"
         },
         {
           "stage": 2,
-          "text": "Lysozym en zoutzuur werken als algemene barrières/afweermechanismen. Antistoffen herkennen juist specifieke antigenen; gebruik dat verschil om de drie voorbeelden in te delen."
+          "text": "Antistoffen binden aan specifieke antigenen. Lysozymen beschadigen bacteriën enzymatisch en zoutzuur werkt als een algemene chemische barrière. Gebruik het verschil tussen specifieke herkenning en algemene afweer om alle drie in te delen."
         }
       ],
       "editorialNotes": [
-        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
-        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+        "Vraagbeeld en officiële beoordelingscriteria gecontroleerd; contextfragmenten bij deze vraaggroep eerder visueel gecontroleerd. De vraag vraagt om drie indelingen: lysozymen en zoutzuur behoren tot de aangeboren/niet-specifieke afweer; antistoffen tot de verworven/specifieke afweer. Het CV kent 2 punten toe bij drie juiste indelingen en 1 punt bij twee juiste indelingen.",
+        "Geen BiNaS-tabel nodig: de vraag toetst het onderscheid tussen algemene aangeboren afweer en antigeenspecifieke verworven afweer."
       ]
     },
     "havo-2022-t2-q28": {
