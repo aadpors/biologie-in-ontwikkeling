@@ -10,7 +10,7 @@ De gebruiker levert geen batches aan en hoeft geen terugkerende opdrachten te st
 2. Een aparte content-reviewworkflow start na een succesvolle publicatie en periodiek om resterende items te hervatten.
 3. `scripts/create-review-batch.mjs` kiest intern de volgende volledige contextgroepen en controleert manifest, fingerprint en bundelhash.
 4. Workers AI Gemma 4 maakt een rubricering of BiNaS-kandidaat.
-5. Een tweede model, Llama 4 Scout, controleert de inhoudelijke redenering, brontrouw, ongeldige codes, hints en uitzonderingen.
+5. Een tweede model, Qwen 3.8, controleert de inhoudelijke redenering, brontrouw, ongeldige codes, hints en uitzonderingen.
 6. Een lokale validator controleert de vraag-ID, fingerprint, exacte CE-2028-codes, specificatiereferenties, JSON-schema, tabel-ID's en de aanwezigheid van precies twee hintstappen.
 7. Alleen een resultaat dat door beide modelstappen en alle deterministische tests komt, mag naar de volgende verwerkingsstatus. Onenigheid, bronproblemen, twijfel en ontbrekende informatie gaan naar `control_required`. De rest van de wachtrij loopt door.
 
@@ -19,7 +19,7 @@ Modellen mogen nooit zelf hun eigen uitkomst als onafhankelijk gecontroleerd aan
 ## Modellen en gratis quota
 
 Primaire kandidaat: `@cf/google/gemma-4-26b-a4b-it` (tekst, beeld, Nederlands, structured JSON).
-Onafhankelijke controle: `@cf/meta/llama-4-scout-17b-16e-instruct` (tekst en beeld, function calling, zero-data-retention).
+Onafhankelijke controle: `@cf/qwen/qwen3.8-27b` (tekst en beeld, function calling, zero-data-retention).
 
 De Cloudflare-prijsdocumentatie van 23 december 2026 vermeldt 10.000 gratis Workers AI-neurons per dag. Op Workers Free worden nieuwe verzoeken na het bereiken van dat tegoed geweigerd. Op Workers Paid wordt het gebruik boven het tegoed afgerekend. Het dagelijkse tegoed is accountbreed, niet per model of Worker. De workflow moet daarom een conservatief intern budget van maximaal 7.000 geschatte neurons hanteren en nooit billing activeren of upgraden. Cloudflare blijft de uiteindelijke harde quota-grens.
 
@@ -77,3 +77,4 @@ De tweede variabele is een bewuste bevestiging dat het account op Workers Free s
 - R2-bucketlijst was leeg; geen R2-mutaties uitgevoerd.
 - Billingstatus kon via de huidige Cloudflare-koppeling niet worden uitgelezen.
 - De content-reviewworkflow, machine-reviewstatussen en automatische toepassing op de registers zijn nog niet geïmplementeerd of geactiveerd.
+\n\n### Modelkeuze en EU-voorwaarden\n\nLlama 4 multimodale modelrechten zijn volgens Meta beperkt voor ontwikkelaars die in de Europese Unie gevestigd zijn. Daarom wordt Llama 4 Scout niet gebruikt. De onafhankelijke vision-verifier is Qwen 3.8 (`@cf/qwen/qwen3.8-27b`), waarvan Cloudflare vision en zero-data-retention vermeldt. De interne beeldtokenreserve is 8.192 tokens per afbeelding; de echte tokens/neuron-usage wordt na iedere modelaanroep uit de API-response vastgelegd. De officiële Cloudflare-prijspagina noemt voor Qwen 3.8 40.909 neurons per miljoen inputtokens en 290.909 per miljoen outputtokens.\n
