@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 983,
+    "notStarted": 977,
     "referenceVerified": 2,
     "noBinasNeeded": 63,
-    "hintsDrafted": 72,
+    "hintsDrafted": 78,
     "validated": 38
   },
   "questions": {
@@ -4155,67 +4155,67 @@
       "questionId": "havo-2023-t2-q41",
       "bundleComplete": true,
       "sourceFingerprint": "a4509d8e222e9657e4e0e0f9dba681e815e15c8b6c3eb88e367d96be0ad2cd80",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints uit bundelmetadata en CV-tekst; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2023-t2-q42": {
       "questionId": "havo-2023-t2-q42",
       "bundleComplete": true,
       "sourceFingerprint": "b1b3680ccf096623b9b6e03ba89370b1ce770c742340698b63b5855ff2a87796",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints uit bundelmetadata en CV-tekst; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2023-t2-q43": {
       "questionId": "havo-2023-t2-q43",
       "bundleComplete": true,
       "sourceFingerprint": "c33c4064cc3d7fe40663f01146f9738585c4f4ba8897d482c414932d1a0b2ed2",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints uit bundelmetadata en CV-tekst; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2023-t2-q44": {
       "questionId": "havo-2023-t2-q44",
       "bundleComplete": true,
       "sourceFingerprint": "443d7f0da0215027b2c034d4567cc2b658f79cf7d79434497ffae983f254a13c",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints uit bundelmetadata en CV-tekst; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2023-t2-q45": {
       "questionId": "havo-2023-t2-q45",
       "bundleComplete": true,
       "sourceFingerprint": "d0e99a533a8fdd736152a6344bc0bb3f9e9b9844eda66a1f1d85760a8eaacb97",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints uit bundelmetadata en CV-tekst; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2023-t2-q46": {
       "questionId": "havo-2023-t2-q46",
       "bundleComplete": true,
       "sourceFingerprint": "8a58550bfbcba7708b5d645e8b7ee574661c5a20bc60133fea4056904acdbe3e",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints uit bundelmetadata en CV-tekst; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q01": {
       "questionId": "havo-2024-t1-q01",
