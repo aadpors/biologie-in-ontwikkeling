@@ -989,6 +989,75 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift geeft antwoord B: cellen van Schwann in het perifere zenuwstelsel. De tabel 88A benoemt de Schwanncel; tabel 88B helpt de plaats van het perifere zenuwstelsel te herkennen. Verwar Schwanncellen niet met de gliacellen die myeline in het centrale zenuwstelsel vormen."
       ]
+    },
+    "havo-2022-t1-q14": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "81E",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 81E (transportweefsel in planten: houtvaten en bastvaten/zeefvaten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 81E, de twee typen transportvaten in planten. Vergelijk wat door houtvaten wordt vervoerd met wat door bastvaten/zeefvaten wordt vervoerd."
+        },
+        {
+          "stage": 2,
+          "text": "Aminozuren zijn organische voedingsstoffen die vanuit de verterende bladcellen naar andere delen van de plant worden vervoerd. Dat past bij het transport van assimilaten via het floëem: de bastvaten/zeefvaten, niet de houtvaten die vooral water en mineralen vervoeren."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft als antwoord bastvaten/zeefvaten. De vraag vraagt om het transport van aminozuren vanuit bladcellen naar andere delen van de plant. BiNaS 81E toont de rol van floëem/bastvaten in het transport van organische stoffen; verwar dit niet met xyleem/houtvaten."
+      ]
+    },
+    "havo-2022-t1-q15": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik de formule uit de context: similariteit = a / (a + b + c). Lees de tabel regel voor regel en tel alleen soorten die in dezelfde rij als één soort worden weergegeven. Bepaal eerst a: soorten die zowel als bestuiver als prooi zijn waargenomen."
+        },
+        {
+          "stage": 2,
+          "text": "Tel vervolgens b (alleen bestuiver) en c (alleen prooi). Volgens de tabel en het correctievoorschrift zijn a = 3, b = 9 en c = 15. Vul die waarden in: 3 / (3 + 9 + 15) = 3 / 27 = 0,11. Rond af op twee decimalen."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft a = 3, b = 9, c = 15 en similariteit 0,11 (of 3/27). De twee punten zijn opgesplitst: 1 punt voor a, b en c juist; 1 punt voor het juist toepassen van de formule en een passend antwoord in twee decimalen. De formule en gegevens staan in de context/opgave; er is geen aanvullende BiNaS-tabel nodig."
+      ]
+    },
+    "havo-2022-t1-q16": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Maak onderscheid tussen de twee rollen van insecten in de context: sommige insectensoorten bestuiven de bloemen, terwijl de plant andere insecten als prooi vangt. Een insect kan ook beide rollen hebben."
+        },
+        {
+          "stage": 2,
+          "text": "Redeneer wat er gebeurt als de zonnedauw een insect vangt dat anders een bloem zou bestuiven. Dat insect kan dan geen stuifmeel meer overbrengen; daardoor neemt de kans op bestuiving en vervolgens bevruchting/voortplanting van de plant af."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift verlangt dat blijkt dat het vangen/opeten van bestuivers leidt tot een kleinere kans op bestuiving, bevruchting of voortplanting. Het antwoord moet de negatieve invloed op de bestuiving noemen, niet alleen dat er minder insecten zijn."
+      ]
+    },
+    "havo-2022-t1-q17": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk vanuit het perspectief van de inheemse soorten in Nederland. Welke relaties met planten, bestuivers of ziekteverwekkers kunnen veranderen als een nieuwe, exotische vleesetende plant wordt geïntroduceerd?"
+        },
+        {
+          "stage": 2,
+          "text": "Noem één concreet risico: de Portugese zonnedauw kan inheemse planten wegconcurreren, bestuivers van inheemse planten wegvangen of een ziekteverwekker meebrengen. Licht kort toe welk effect dat op de inheemse soorten of het ecosysteem kan hebben."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift accepteert onder meer: inheemse planten worden weggeconcurreerd; bestuivers van inheemse planten worden weggevangen; of de Portugese zonnedauw kan een ziekte bij zich dragen. Eén concreet risico volstaat. Er is geen specifieke BiNaS-tabel voor de gevolgen van introductie van deze exotische soort."
+      ]
     }
   }
 }

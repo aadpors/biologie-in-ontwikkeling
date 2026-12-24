@@ -80,7 +80,8 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
     "havo-2022-t1-q09": ["88A", "88B"],
     "havo-2022-t1-q10": ["88A", "88B"],
     "havo-2022-t1-q12": ["71F"],
-    "havo-2022-t1-q13": ["88A", "88B"]
+    "havo-2022-t1-q13": ["88A", "88B"],
+    "havo-2022-t1-q14": ["81E"]
   };
   for (const [questionId, tables] of Object.entries(expected)) {
     const override = active.questions[questionId];
@@ -97,7 +98,7 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
   assert.ok(activeImmunization.editorialNotes?.some(note => note.includes("verzin daarom geen tabelnummer")));
   assert.ok(!active.questions["havo-2022-t1-q33"],
     "Vraag 33 blijft ongemapt omdat de normale respiratiegrafiek de niesreflex/buikspieren niet rechtstreeks onderbouwt.");
-  for (const id of ["havo-2022-t1-q40", "havo-2022-t1-q43", "havo-2022-t1-q44", "havo-2022-t1-q27", "havo-2022-t1-q30", "havo-2022-t1-q01", "havo-2022-t1-q06", "havo-2022-t1-q11"]) {
+  for (const id of ["havo-2022-t1-q40", "havo-2022-t1-q43", "havo-2022-t1-q44", "havo-2022-t1-q27", "havo-2022-t1-q30", "havo-2022-t1-q01", "havo-2022-t1-q06", "havo-2022-t1-q11", "havo-2022-t1-q15", "havo-2022-t1-q16", "havo-2022-t1-q17"]) {
     assert.equal(active.questions[id]?.referenceResources, undefined,
       id + ": er mag geen niet-onderbouwde BiNaS-verwijzing worden toegevoegd.");
     assert.deepEqual(active.questions[id]?.preparedHints?.map(hint => hint.stage), [1, 2]);
@@ -119,6 +120,10 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
   assert.ok(active.questions["havo-2022-t1-q11"].editorialNotes.some(note => note.includes("stamcellen")));
   assert.ok(active.questions["havo-2022-t1-q12"].editorialNotes.some(note => note.includes("genexpressie")));
   assert.ok(active.questions["havo-2022-t1-q13"].editorialNotes.some(note => note.includes("Schwann")) || active.questions["havo-2022-t1-q13"].editorialNotes.some(note => note.includes("Schwanncellen")));
+  assert.ok(active.questions["havo-2022-t1-q14"].editorialNotes.some(note => note.includes("zeefvaten")));
+  assert.ok(active.questions["havo-2022-t1-q15"].editorialNotes.some(note => note.includes("0,11")));
+  assert.ok(active.questions["havo-2022-t1-q16"].editorialNotes.some(note => note.includes("bestuiving")));
+  assert.ok(active.questions["havo-2022-t1-q17"].editorialNotes.some(note => note.includes("weggeconcurreerd")));
   assert.ok(active.questions["havo-2022-t1-q43"].editorialNotes.some(note => note.includes("1 wel, 2 niet, 3 niet, 4 wel")));
 });
 
