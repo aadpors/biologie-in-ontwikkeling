@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2022-t3-q46",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "623323467b38c2fe813191d534a580b4a2a1a71e5f22f7546b8dd09194d0ec6f",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "b39d2ee16167688dc068-context-07",
+    "title": "Essentaksterfte",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p21-q41",
+        "title": "Essentaksterfte",
+        "order": 18,
+        "pageNumber": 21
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t3-q46",
+    "number": 46,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.3 Recombinatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.3 Recombinatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen genetische recombinatie en het ontstaan van genetische diversiteit. De vraag vraagt om Uit het antwoord moet blijken dat   (met methode 2 door recombinatie) een populatie ontstaat met een grot; dat sluit aan bij M8.3 Recombinatie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "76B",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Methode 2 gebruikt zaden van veel verschillende bomen die de infectie hebben overleefd. Bij geslachtelijke voortplanting ontstaan door recombinatie nieuwe combinaties van allelen; dat vergroot de genetische diversiteit."
+    },
+    {
+      "stage": 2,
+      "text": "Een genetisch diverse populatie heeft een grotere kans dat sommige bomen ook bestand zijn tegen een gemuteerde schimmel of veranderde omstandigheden. Het CV vraagt zowel om grotere genetische diversiteit als om een grotere overlevingskans. BiNaS 7, tabel 76B, toont meiose en crossing-over."
+    }
+  ],
+  "editorialNotes": [
+    "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: methode 2 leidt door recombinatie tot grotere genetische diversiteit; daardoor heeft de resistente populatie een grotere kans op overleven bij schimmelmutatie of veranderende milieuomstandigheden. BiNaS 7 tabel 76B (Meiose I, met crossing-over) is in het privé-exemplaar visueel gecontroleerd; toont crossing-over tijdens meiose I."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (met methode 2 door recombinatie) een populatie ontstaat met een\ngrote(re) genetische diversiteit                                      1\n•   deze (resistente) populatie een grotere kans op overleven heeft als de\nschimmel muteert / bij verandering van de milieuomstandigheden         1\nOpmerkingen\n  Aan een uitleg waarom methode 1 minder geschikt is, punten\ntoekennen naar analogie van het correctievoorschrift.\n  Aan een antwoord aan de hand van een relevant voorbeeld van een\nverandering in milieuomstandigheden, het tweede scorepunt\ntoekennen.\n  Aan een antwoord als: “Dan is de kans op individuen met een gunstige\ncombinatie van genen groter”, het tweede scorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png",
+      "sha256": "5df04623529ff7af8855ad64b8c24549726755c927782f343c88a1bb2ac5d48b",
+      "contentType": "image/png",
+      "sizeBytes": 159802,
+      "alt": "Contextfragment 18 bij Essentaksterfte"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-46-c074c76c2047.png",
+      "sha256": "8b53a8250130a97e8d437644aed343a4a16aabb49e62e89f3cd0709d62e2b45a",
+      "contentType": "image/png",
+      "sizeBytes": 34873,
+      "alt": "Examenopgave 46"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t3-open-46.jpg?v=07e4e051dbd5066206b1d37fee3d1710ad298288313c5e5b24c291ec5c1e252a",
+      "sha256": "07e4e051dbd5066206b1d37fee3d1710ad298288313c5e5b24c291ec5c1e252a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 113311,
+      "alt": "Officieel correctievoorschrift bij vraag 46"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-3-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "898233abb9c6f2f24433fc59842ded79b7a43e44550006148610452725bf4503",
+      "sizeBytes": 6800340,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0001",
+          "sha256": "0dec836414a19df4d35851c1472c97f5bc20433fcad59d777a480af650315c39",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0002",
+          "sha256": "5f441c0436f6deda86daa017a76c4527c0d73c1fa82062a144dbf04b7142bdbd",
+          "sizeBytes": 508884
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-22-3-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t3-q46",
+    "contextGroupId": "b39d2ee16167688dc068-context-07"
+  }
+}
