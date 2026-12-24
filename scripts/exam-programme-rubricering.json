@@ -48540,10 +48540,19 @@
         "framework_id": "vwo-current-ce-2028",
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
+        "official_codes": [
+          "B8"
+        ],
         "concept_code": "P1.3 Dynamiek en evenwicht",
-        "rationale": "De vraag vergelijkt tolerantiecurven en de effecten van stikstofdepositie op plantensoorten.",
+        "specification_ref": "P1.3, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "rationale": "De vraag laat de kandidaat uitspraken beoordelen over tolerantiecurven en de gevolgen van stikstofdepositie voor Ambrosia en O. communa. Dit toetst hoe abiotische factoren de dynamiek binnen een ecosysteem beïnvloeden, zoals uitgewerkt in P1.3.3.",
+        "evidence": "De vraag vergelijkt de minimumtemperatuur waarbij Ambrosia kan overleven en de maximum-tolerantiewaarden voor jaarlijkse hoeveelheid neerslag van Ambrosia en O. communa. Het officiële correctievoorschrift geeft antwoord B. De leerling moet tolerantiewaarden interpreteren in relatie tot abiotische omstandigheden en daarmee de dynamiek van soorten in het ecosysteem.",
+        "additional_matches": [],
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -48586,12 +48595,21 @@
       "question_number": 18,
       "current": {
         "framework_id": "vwo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag toetst P3.1 Voedselrelatie binnen het thema ecologie en ecosystemen. Het correctievoorschrift vraagt om: voorbeelden van juiste biotische factoren:  predatie  ziekteverwekkers  concurrentie  aanwezigheid voedsel indien twee juiste biotische factoren 1 indien minder dan t.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "official_codes": [
+          "B8"
+        ],
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "specification_ref": "P1.3, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "rationale": "De kandidaat benoemt twee biotische factoren die de overlevingskans van O. communa beïnvloeden. Dit sluit rechtstreeks aan bij P1.3.3: uitleggen welke rol biotische en abiotische factoren spelen bij de dynamiek binnen een ecosysteem. P3.1 is niet de beste primaire koppeling: de vraag beperkt zich niet tot voedselrelaties, maar vraagt breed naar biotische invloeden.",
+        "evidence": "Het correctievoorschrift accepteert predatie, ziekteverwekkers, concurrentie en aanwezigheid van voedsel. Dit zijn biotische factoren die de overlevingskans en daarmee de dynamiek van de populatie beïnvloeden.",
+        "additional_matches": [],
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -48636,10 +48654,19 @@
         "framework_id": "vwo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De vraag toetst O1.1 Orgaan binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: • (proces P:) emulgeren (van vet waardoor vetdruppeltjes ontstaan) 1 • (de) lever 1.",
+        "official_codes": [
+          "B3"
+        ],
+        "concept_code": "O1.4 Vertering",
+        "specification_ref": "O1.4, specificaties 1 en 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "rationale": "De vraag toetst de werking van een verteringsorgaan en de wijze waarop vetten worden verwerkt. Het benoemen van emulgeren en de lever sluit aan bij O1.4.1 (bouw, werking en functie van verteringsorganen) en O1.4.3 (waar en op welke wijze voedingsstoffen worden verteerd).",
+        "evidence": "Vraag 19 vraagt het proces waarbij vetdruppeltjes ontstaan en het orgaan dat de betrokken stoffen produceert. Het correctievoorschrift kent punten toe voor emulgeren en de lever. Dit is rechtstreeks gekoppeld aan galproductie door de lever en de emulgerende rol van gal bij de vetvertering.",
+        "additional_matches": [],
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -48682,10 +48709,33 @@
         "framework_id": "vwo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
+        "official_codes": [
+          "B3"
+        ],
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag toetst O1.6 Transport binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: Q: golgi-systeem R: haarvat/bloedvat/(poort)ader S: lymfevat/borstbuis indien drie letters correct 2 indien twee letters correct 1 indien minder dan twee letters correct .",
+        "specification_ref": "O1.6, specificaties 4 en 6",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "rationale": "De vraag laat de kandidaat de route van opgenomen verteringsproducten herkennen via bloed- en lymfevaten. Dat sluit aan bij O1.6.4 (functie van bloedbestanddelen, bloedplasma, weefselvloeistof en lymfe) en O1.6.6 (verband tussen bloedvatenstelsel en lymfevatenstelsel).",
+        "evidence": "Het correctievoorschrift noemt Q het golgi-systeem, R een haarvat/bloedvat/(poort)ader en S een lymfevat/borstbuis. De bloed- en lymferoute is de centrale biologische handeling; het benoemen van het Golgi-systeem vraagt daarnaast afzonderlijke herkenning van een celonderdeel.",
+        "additional_matches": [
+          {
+            "endterm_code": "M2",
+            "official_codes": [
+              "B2"
+            ],
+            "concept_code": "M2.1 Homeostase",
+            "specification_ref": "M2.1, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "benoemen",
+            "role": "aanvullende rechtstreekse koppeling",
+            "rationale": "Het correct benoemen van het Golgi-systeem vereist herkenning van een onderdeel van een eukaryote cel. M2.1.3 specificeert dat de kandidaat onderdelen van eukaryote cellen kan benoemen en hun functies kan beschrijven.",
+            "evidence": "Het correctievoorschrift benoemt Q expliciet als het Golgi-systeem; dit is een afzonderlijk celonderdeel naast de gevraagde bloed- en lymfevaten."
+          }
+        ],
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -48726,12 +48776,21 @@
       "question_number": 21,
       "current": {
         "framework_id": "vwo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De vraag toetst O1.1 Orgaan binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: 1. juist 2. onjuist 3. juist.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "official_codes": [
+          "B2"
+        ],
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "specification_ref": "M2.3, specificaties 5 en 6",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "rationale": "De vraag toetst welke processen vetzuren in cellen kunnen ondersteunen. Vetzuren kunnen worden afgebroken tot acetyl-CoA voor de aerobe dissimilatie en kunnen worden gebruikt bij de opbouw van membranen. Daarmee worden zowel M2.3.6 (aerobe dissimilatie en energievoorziening) als M2.3.5 (assimilatie en vorming van bouwstoffen) geraakt.",
+        "evidence": "Vraag 21 laat drie uitspraken over het gebruik van vetzuren beoordelen. Het officiële correctievoorschrift geeft 1 juist, 2 onjuist en 3 juist. Uitspraken 1 en 3 toetsen respectievelijk afbraak van vetzuren voor de energievoorziening en gebruik bij membraanopbouw; eiwitsynthese uit vetzuren is onjuist.",
+        "additional_matches": [],
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -48775,10 +48834,19 @@
         "framework_id": "vwo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
+        "official_codes": [
+          "B3"
+        ],
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag toetst O1.6 Transport binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: P (bloed)plasma en chylomicronen Q witte bloedcellen en rode bloedcellen • de juiste bloedbestanddelen bij de fracties 1 • chylomicronen alleen bij dezelfde fractie als b.",
+        "specification_ref": "O1.6, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "rationale": "De vraag toetst het onderscheiden van bloedbestanddelen in fracties en de plaats van chylomicronen. Dit valt rechtstreeks onder O1.6.4, waarin de functie van bloedbestanddelen en bloedplasma wordt gespecificeerd.",
+        "evidence": "Het correctievoorschrift koppelt bloedplasma en chylomicronen aan dezelfde fractie en witte en rode bloedcellen aan de andere fractie. De leerling moet de samenstelling van bloed en de transportfunctie van plasma herkennen.",
+        "additional_matches": [],
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -48823,10 +48891,33 @@
         "framework_id": "vwo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De vraag toetst O1.1 Orgaan binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: • 1 lipase 1 • 2 insuline 1.",
+        "official_codes": [
+          "B3"
+        ],
+        "concept_code": "O1.4 Vertering",
+        "specification_ref": "O1.4, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "rationale": "De primaire koppeling is O1.4.3: de vraag toetst de rol van lipase bij de vertering van vetten. De tweede score-eis betreft insuline en is een zelfstandige hormonale handeling; die wordt daarom als aanvullende koppeling aan O2.2 geregistreerd.",
+        "evidence": "Het correctievoorschrift vraagt bij 1 om lipase en bij 2 om insuline. Lipase katalyseert vetvertering; insuline is een hormoon van de alvleesklier dat de bloedglucoseconcentratie reguleert.",
+        "additional_matches": [
+          {
+            "endterm_code": "O2",
+            "official_codes": [
+              "B4"
+            ],
+            "concept_code": "O2.2 Hormonale regulatie",
+            "specification_ref": "O2.2, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "aanvullende rechtstreekse koppeling",
+            "rationale": "De tweede zelfstandige antwoordcomponent betreft insuline, een specifiek hormoon van de alvleesklier. Dit sluit aan bij O2.2.3: beschrijven hoe hormoonklieren en hun specifieke hormonen werken.",
+            "evidence": "Het correctievoorschrift kent een afzonderlijk punt toe voor insuline als stof die de alvleesklier minder produceert."
+          }
+        ],
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -48871,10 +48962,19 @@
         "framework_id": "vwo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
+        "official_codes": [
+          "B3"
+        ],
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag toetst O1.6 Transport binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • het spierweefsel dan LPL (maakt op basis van het ingebrachte gen en dit) afgeeft aan het bloed. 1 • (het LPL meereist met het bloed, w.",
+        "specification_ref": "O1.6, specificaties 1 en 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "rationale": "De vraag toetst waarom lokaal in spierweefsel geproduceerd LPL via het bloed naar andere weefsels kan worden verspreid en daar aan het endotheel kan hechten. Dit vereist kennis van de werking van de bloedsomloop en de functie van bloedvaten, passend bij O1.6.1 en O1.6.2.",
+        "evidence": "Het correctievoorschrift vereist dat spierweefsel LPL afgeeft aan het bloed en dat het LPL met het bloed meereist en zich in andere weefsels aan het endotheel hecht. Beide onderdelen zijn rechtstreeks gericht op transport via de bloedsomloop.",
+        "additional_matches": [],
         "previous_framework_id": "vwo-current-ce-2027",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
