@@ -1814,3 +1814,12 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Q48 — CV C, alleen uitspraak 2 juist. Resultaten tonen geen dalende uitplas-kans bij grotere stenen (45%, 40%, 50%); hogere positie correspondeert wel met hoger uitplaspercentage (67%, 40%, 29%). De tabel in de examenvraag is de bron.
 - Per vraag twee hints toegevoegd; voortgang nu 1.023 not_started, 63 no_binas_needed, 189 hintsDrafted, 38 validated; 1.189 vragen totaal.
 - Geen BiNaS-inhoud of -afbeelding opgeslagen in GitHub of Cloudflare.
+
+
+### Volgende hintdraftbatch — havo 2023 tijdvak 2 Q01–08 (24 december 2026)
+
+- Acht vragen uit de contexten Designerkatten (Q1–5) en Tuberculose-bacterie speelt verstoppertje (Q6–8) zijn met twee voorlopige hints voorzien.
+- Q1: kruisingstabel en kans haarloos genotype; Q2: overervingswijze niet vast te stellen op basis van één nakomeling (CV C); Q3: warmteverlies zonder vacht en hogere energiebehoefte; Q4: genotypekans 67% (CV D); Q5: nadelen rechtstreeks koppelen aan kenmerken; Q6: links/rechts oriënteren met hart en kleinere linkerlong; Q7: orgaanomvang 1 kleiner, 2 kleiner, 3 gelijk; Q8: ethische reden voor geen onbehandelde controlegroep bij mogelijk dodelijke infectie.
+- De hints zijn uitsluitend op bundeltekst en CV-antwoordtekst gebaseerd. Vraag-, context- en CV-afbeeldingen moeten nog visueel worden gecontroleerd. Daarom staan de acht vragen op `hints_drafted`; geen BiNaS-tabel, `no_binas_needed` of `validated` toegekend.
+- Voortgang: 1.015 not_started; 2 reference_verified; 63 no_binas_needed; 197 hintsDrafted; 38 validated.
+- Volgende batch: havo 2023 tijdvak 2 Q09–16, na visuele controle van deze draftbatch.
