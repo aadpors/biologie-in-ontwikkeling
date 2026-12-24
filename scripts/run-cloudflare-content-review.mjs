@@ -62,7 +62,7 @@ function readUsage(filename) {
   const value = readJson(filename, "Cloudflare-verbruiksregister");
   if (value.schemaVersion !== 1) throw new Error("Onbekende versie van het Cloudflare-verbruiksregister.");
   if (value.dayUtc !== utcDay()) {
-    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null };
+    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null, quotaBlockedUntil: null };
   }
   return value;
 }
@@ -188,7 +188,11 @@ async function main() {
     stoppedReason: null
   };
 
-  for (const group of batch.groups) {
+  if (usage.quotaBlockedUntil && Date.now() < Date.parse(usage.quotaBlockedUntil)) {
+    output.stoppedReason = "cloudflare_quota_cooldown";
+  }
+
+  for (const group of output.stoppedReason ? [] : batch.groups) {
     for (const question of group.questions) {
       const images = collectQuestionImages(group, question);
       if (!images.valid) {
@@ -282,6 +286,11 @@ async function main() {
           : error.paidOnly
             ? "model_requires_paid_plan_or_plan_not_confirmed"
             : "cloudflare_request_failed";
+        if (error.quota) {
+          const now = new Date();
+          const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+          usage.quotaBlockedUntil = new Date(nextUtcDay).toISOString();
+        }
         if (error.quota || error.paidOnly || error.status) break;
       }
 
