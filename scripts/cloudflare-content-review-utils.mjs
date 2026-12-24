@@ -8,7 +8,7 @@ export const REVIEW_LIMITS = Object.freeze({
   maxQuestionsPerRun: 8,
   maxImagesPerQuestion: 8,
   maxOutputTokens: 1400,
-  imageTokenReserve: 12000
+  imageTokenReserve: 100000
 });
 
 export function sha256(value) {
@@ -77,7 +77,7 @@ export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVI
   const inputTokens = Math.ceil(String(text || "").length / 3) +
     Math.max(0, Math.ceil(Number(imageCount || 0))) * REVIEW_LIMITS.imageTokenReserve;
   const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + maxOutputTokens * 27273 / 1_000_000);
-  const verifier = Math.ceil(inputTokens * 24545 / 1_000_000 + 900 * 77273 / 1_000_000);
+  const verifier = Math.ceil(inputTokens * 24545 / 1_000_000 + maxOutputTokens * 77273 / 1_000_000);
   // Reserve using the higher rate for both sequential model calls.
   return Math.max(1, primary + verifier);
 }
