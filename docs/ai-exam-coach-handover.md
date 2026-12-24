@@ -1870,3 +1870,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Er zijn geen BiNaS-tabellen gekoppeld en geen vragen gevalideerd. Alle zestien voortgangsrecords zijn bijgewerkt naar `hints_drafted` met de actuele manifestfingerprints.
 - Progress-totalen zijn opnieuw uit de records berekend: 1189 vragen; 961 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 94 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen wachten apart op verificatie.
 - Volgende batch: havo 2021 tijdvak 1 Q17–32.
+
+
+### Batch havo 2021 tijdvak 1 Q17–24 — voorlopige hints (24 december 2026)
+
+- Acht vragen, zestien hints toegevoegd. Q17 ultrafiltratie in de nieren; Q18 galemulgering en vetvertering; Q19 isolatie bij klassieke veredeling; Q20 mutatie; Q21 celdifferentiatie; Q22 erfelijke kenmerken van chrysantenrassen; Q23 controle van omgevingsfactoren in onderzoek; Q24 DNA-fingerprint en nucleotidenvolgorde.
+- Drafts gebaseerd op bundelgegevens en CV-tekst. Vraag- en contextbeelden zijn niet visueel gecontroleerd; bij Q20 en Q21 zijn de hints daarom bewust algemeen gehouden. Geen BiNaS-tabellen gekoppeld en geen validatie toegekend.
+- Progress-totalen herberekend uit de records: 1189 vragen; 953 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 102 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen wachten apart op verificatie.
+- Volgende batch: havo 2021 tijdvak 1 Q25–32.
