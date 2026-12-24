@@ -309,7 +309,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
 
     assert.equal(await firstQuestionImage.locator("xpath=..").getAttribute("href"), questionImageState.src);
     assert.equal(await firstGroup.locator(".question-fragment").first().locator("figcaption a").getAttribute("href"), questionImageState.src);
-    await firstGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
+    await firstGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => new Promise(resolve => {
+      img.loading = "eager";
+      if (img.complete) return resolve();
+      const finish = () => resolve();
+      img.addEventListener("load", finish, { once: true });
+      img.addEventListener("error", finish, { once: true });
+    }))));
     await page.screenshot({ path: "artifacts/examenoefenen-desktop.png", fullPage: true });
     // Capture the untouched initial state on a narrow phone viewport before interaction tests.
     await page.setViewportSize({ width: 390, height: 844 });
@@ -328,7 +334,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const complexGroup = page.locator(".context-group");
     assert.equal(await complexGroup.locator(".context-fragment").count(), complexGroupMeta.contextFragmentCount);
     assert.equal(await complexGroup.locator(".question-item").count(), complexGroupMeta.questionIds.length);
-    await complexGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
+    await complexGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => new Promise(resolve => {
+      img.loading = "eager";
+      if (img.complete) return resolve();
+      const finish = () => resolve();
+      img.addEventListener("load", finish, { once: true });
+      img.addEventListener("error", finish, { once: true });
+    }))));
     const complexImageAudit = await complexGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => images.map(img => ({
       naturalWidth: img.naturalWidth, renderedWidth: img.getBoundingClientRect().width,
       loaded: img.complete && img.naturalWidth > 0
@@ -357,7 +369,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const compactGroup = page.locator(".context-group");
     assert.equal(await compactGroup.locator(".context-fragment").count(), 2);
     assert.equal(await compactGroup.locator(".question-item").count(), compactGroupMeta.questionIds.length);
-    await compactGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
+    await compactGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => new Promise(resolve => {
+      img.loading = "eager";
+      if (img.complete) return resolve();
+      const finish = () => resolve();
+      img.addEventListener("load", finish, { once: true });
+      img.addEventListener("error", finish, { once: true });
+    }))));
     const compactImageAudit = await compactGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => images.map(img => ({
       naturalWidth: img.naturalWidth, renderedWidth: img.getBoundingClientRect().width,
       loaded: img.complete && img.naturalWidth > 0
