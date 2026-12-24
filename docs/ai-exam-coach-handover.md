@@ -1734,3 +1734,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 16 hints toegevoegd. Vragen 9 en 14 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 10–13 en 15–16 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
 - Voortgang na deze batch: 1.055 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 45 vragen zonder BiNaS-koppeling; 149 vragen met hints; 32 vragen gevalideerd.
 - Volgende batch: havo 2023 tijdvak 1, vragen 17–24.
+
+
+### Achttiende inhoudelijke batch — havo 2023 tijdvak 1, vragen 17–24 (24 december 2026)
+
+- Alle acht vraaguitsneden, de gedeelde contextfragmenten 6–11 en de acht officiële CV-fragmenten zijn visueel gecontroleerd. De vier relevante BiNaS-tabellen zijn eerder in het privé-exemplaar visueel gecontroleerd. De volledige BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd.
+- Vraag 17 — gemiddelde frequentie van weeën uit CTG; CV: 2 per 10 minuten. Twee hints; geen BiNaS nodig.
+- Vraag 18 — drie CTG-situaties koppelen aan fysiologische reacties; CV: 1 Q, 2 R, 3 P. Twee hints; BiNaS 7 tabel 88B (Indeling zenuwstelsel) ondersteunt de parasympathische regulatie.
+- Vraag 19 — hoge CO₂ en zuurstoftekort bij de baby; CV: verminderde gaswisseling via placenta, waardoor beide verschijnselen ontstaan. Twee hints; geen directe BiNaS-koppeling.
+- Vraag 20 — lokaal verdovend middel blokkeert impulsgeleiding in gevoelszenuwcellen; CV: B. Twee hints; BiNaS 7 tabel 88A (Zenuwcellen) ondersteunt het onderscheid tussen sensorische, schakel- en motorische zenuwcellen.
+- Vraag 21 — volgorde van weefsellagen bij keizersnede; CV: huid, vet- en bindweefsel, buikspierweefsel, blaas. Twee hints; geen BiNaS nodig.
+- Vraag 22 — hormoon dat weeën stimuleert en de baarmoeder laat samentrekken; CV: oxytocine/ocytocine. Twee hints; geen BiNaS nodig.
+- Vraag 23 — pupilreflex; CV: licht in het oog en kringspieren (C). Twee hints; BiNaS 7 tabel 87C1 (Oog met oogspieren) ondersteunt de betrokken iris- en pupilspieren.
+- Vraag 24 — transport van suikers naar nectarproducerende klieren; CV: via bastvaten. Twee hints; BiNaS 7 tabel 81E (Transportweefsel in planten) ondersteunt het onderscheid tussen bastvaten en houtvaten.
+- In totaal zijn 16 hints toegevoegd. Vragen 18, 20, 23 en 24 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 17, 19, 21 en 22 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
+- Voortgang na deze batch: 1.047 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 49 vragen zonder BiNaS-koppeling; 157 vragen met hints; 36 vragen gevalideerd.
+- Volgende batch: havo 2023 tijdvak 1, vragen 25–32.
