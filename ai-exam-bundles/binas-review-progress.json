@@ -2169,9 +2169,9 @@
       "status": "not_started",
       "referenceTables": [],
       "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Eerste metadata/CV-scan: vraag gaat volgens classificatierationale over omgevingsfactoren die kieming en groei van een avocadopit beperken (M2.3 assimilatie en dissimilatie). CV-antwoordmodel bevat drie wel/niet-posities (wel, wel, niet), maar de exacte beweringen in het vraagbeeld zijn nog niet visueel uitgelezen. Daarom nog geen hints of BiNaS-verwijzing toegevoegd; vraagbeeldcontrole vereist voor inhoudelijke review."
     },
     "havo-2022-t2-q08": {
       "questionId": "havo-2022-t2-q08",
