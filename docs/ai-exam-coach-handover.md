@@ -2429,3 +2429,18 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Dit is de laatste vraag van het examen vwo 2024 tijdvak 2 in de huidige leerdataset; Q41 afgerond, geen Q42–48 aanwezig in dit examenbestand.
 - **Voortgang detailcontrole:** 183 van 1.189 vragen herbeoordeeld; 1.006 wachten nog.
 - Volgende batch: kies het volgende examen met nog openstaande bestaande koppelingen op basis van de centrale rubriceringsdata; niet aannemen dat er Q42–48 is.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch havo 2022 tijdvak 1 Q31–38 (24 december 2026)
+
+- Q31: **O3.1 Afweer, spec. 3 (B5.1)** — actieve/passieve immunisatie en verworven afweer.
+- Q32: **O2.3 Neurale regulatie, specs. 1 en 2 (B4.3)** — hersenstam en neurale verwerking van de niesreflex.
+- Q33: **O1.3 Ademhaling, spec. 3 (B3.3)** — spierwerking bij krachtige uitademing/longventilatie.
+- Q34: **M1.2 Eiwitsynthese, spec. 4 (B1.2)** — membraanreceptor herkennen als eiwit.
+- Q35: **O1.6 Transport, specs. 1 en 5 (B3.6)** — bloedvatenroute en verbinding tussen bloedvaten- en lymfevatenstelsel; CV-route 2–4–3–1–6.
+- Q36: **O3.1 Afweer, spec. 2 (B5.1)** — aangeboren afweer via beschermende eigenschappen van luchtwegdekweefsel.
+- Q37: **O1.3 Ademhaling, spec. 1 (B3.3)** — bronchiolus in anatomisch schema aanwijzen.
+- Q38: **O3.1 Afweer, spec. 3 (B5.1)** — B- en T-geheugencellen als verworven afweer.
+- Vraagbeelden en officieel correctievoorschrift uit de leerdataset gecontroleerd; rubricering specifieker gemaakt waar nodig. Geen 2029 SLO-koppelingen gewijzigd.
+- **Voortgang detailcontrole:** 191 van 1.189 vragen herbeoordeeld; 998 wachten nog.
+- Volgende batch: havo 2022 tijdvak 1 Q39–46, controleer eerst dat deze vragen in de data aanwezig zijn.
