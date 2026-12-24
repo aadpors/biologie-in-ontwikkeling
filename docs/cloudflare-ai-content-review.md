@@ -72,10 +72,10 @@ De tweede variabele is een bewuste bevestiging dat het account op Workers Free s
 ## Actuele implementatiestatus (24 december 2026)
 
 - GitHub-reviewbatchplanner in draft PR #179 aanwezig; unit- en integratievalidatie op eerdere head geslaagd.
-- Workers AI API is bereikbaar getest met uitsluitend een korte synthetische prompt van 11 tokens. Geen examendata en geen afbeeldingen verstuurd.
+- In een eerdere voorbereidende controle is één minimale synthetische modelaanroep van 11 tokens uitgevoerd. Daarbij zijn geen examendata, BiNaS-inhoud, afbeeldingen of leerlinggegevens verstuurd. De huidige PR-codewijzigingen hebben geen modelaanroepen uitgevoerd.
 - De huidige account heeft nog geen Workers-script en geen workers.dev-subdomein; voor de geplande rechtstreekse REST-aanroep is geen Worker-deployment nodig.
 - R2 is niet aangeroepen door deze workflow: geen bucket aangemaakt, geen bucket- of objectlijst opgevraagd, geen object gelezen of geschreven, geen binding toegevoegd en geen publieke URL gemaakt.
-- Billing-/abonnementsstatus kon via de huidige Cloudflare-koppeling niet worden uitgelezen. Daarom is niet bewezen dat het account Workers Free gebruikt; de AI-workflow blijft geblokkeerd.
+- De gebruiker heeft expliciet bevestigd dat het account Workers Free gebruikt en toestemming gegeven voor Workers AI binnen die gratis limiet. De Cloudflare-koppeling kan de abonnementsstatus niet onafhankelijk uitlezen; de workflow blijft daarom achter expliciete repository-gates en mag nooit een upgrade of betaalde overloop activeren.
 - De reviewworkflow en runner staan in de PR, maar zijn nog niet op `main` geactiveerd. Geen examenvragen zijn door deze worker beoordeeld en geen reviewregister is door deze workflow gewijzigd.
 
 ## Modelkeuze en actuele gratis beschikbaarheid
@@ -83,7 +83,7 @@ De tweede variabele is een bewuste bevestiging dat het account op Workers Free s
 - `@cf/google/gemma-4-26b-a4b-it` staat in Cloudflare's actuele documentatie bij de modellen die op Workers Free beschikbaar blijven.
 - `@cf/qwen/qwen3.8-27b` is een visionmodel met zero-data-retention. De modelpagina toont beeldinvoer en prijzen, maar de modelbeschikbaarheid en accountlimieten moeten vóór activatie opnieuw worden gecontroleerd.
 - De totale gratis Workers AI-toewijzing is 10.000 neurons per account per UTC-dag, gedeeld door alle Workers AI-aanroepen in het account. Op Workers Free worden verdere verzoeken na uitputting geweigerd. Op Workers Paid wordt extra gebruik afgerekend. De interne begroting van 7.000 neurons is alleen een aanvullende voorzorg en geen factuurbeveiliging: ander accountgebruik en afwijkende tokeninschattingen kunnen die begroting omzeilen.
-- Daarom mag de workflow alleen worden ingeschakeld nadat de accountstatus aantoonbaar Workers Free is. Een GitHub-variabele die dit alleen verklaart, is geen onafhankelijke verificatie.
+- De gebruiker heeft bevestigd dat Workers Free actief is. De GitHub-variabele registreert die expliciete bevestiging, maar is geen onafhankelijke billingcontrole. Als het account ooit naar Workers Paid wordt omgezet, moeten de AI-gates uit blijven; de workflow mag nooit automatisch upgraden.
 
 ## R2-beleid
 
@@ -91,4 +91,4 @@ R2 blijft volledig buiten deze eerste implementatie. Geen bucket, geen object, g
 
 ## Volgende veiligheidsstap
 
-De workflow mag pas AI-verzoeken uitvoeren wanneer Workers Free onafhankelijk is bevestigd. De huidige Cloudflare-connector mist `billing:read`-rechten; zonder die rechten kan deze controle niet worden uitgevoerd. Tot dat moment worden alleen GitHub-codechecks gedraaid. Geen modelverzoeken, geen R2-acties, geen deployments en geen betaalde abonnementen.
+De gebruiker heeft Workers Free bevestigd. De workflow blijft uitgeschakeld totdat de gebruiker de expliciete activatievariabelen en een token met uitsluitend Workers AI-rechten instelt. Er is geen onafhankelijke billingcontrole beschikbaar via de huidige connector. De workflow mag geen betaalde fallback of upgrade uitvoeren. R2 blijft volledig buiten gebruik; er is geen Worker-deployment nodig.
