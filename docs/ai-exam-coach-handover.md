@@ -2215,3 +2215,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Bij Q22 is het correctievoorschrift aangevuld: zowel A als B wordt goedgekeurd. Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 374 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 681 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2022 tijdvak 2 Q33–48.
+
+
+### Batch vwo 2022 tijdvak 2 Q33–43 — voorlopige hints (24 december 2026)
+
+- Elf vragen, 22 hints. Contexten: Gene drive voor malariabestrijding en Mosselen voorkomen vissterfte. Onderwerpen: gene drive en voortplanting; bilirubine en leveruitscheiding; eiwitsynthese; selectie van gemodificeerde organismen; overerving en populatie-effecten; primaire productie en koolstofvastlegging; chlorofyl-a als maat voor fytoplankton; watermenging, nutriënten en fotosynthese; reducenten, zuurstofverbruik en de ecologische rol van mosselen.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle elf voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 363 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 692 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: volgende onbewerkte vwo-vragen in manifestvolgorde.
