@@ -55,6 +55,11 @@ function utcDay() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function persistUsage(filename, usage) {
+  fs.mkdirSync(path.dirname(filename), { recursive: true });
+  fs.writeFileSync(filename, JSON.stringify(usage, null, 2) + "\\n");
+}
+
 function readUsage(filename) {
   if (!fs.existsSync(filename)) {
     return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null };
@@ -80,24 +85,30 @@ function responseNeurons(model, payload) {
 async function callModel(model, system, prompt, images, token, accountId) {
   const content = [{ type: "text", text: JSON.stringify(prompt) }];
   for (const image of images) content.push({ type: "image_url", image_url: { url: image.url } });
-  const urlModel = model.replaceAll("/", "/").replace(/^@/, "%40");
-  const url = "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/" + urlModel;
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + token,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
+  const url = "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/" + model;
+  let response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      signal: AbortSignal.timeout(90_000),
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
       messages: [
         { role: "system", content: system },
         { role: "user", content }
       ],
       max_tokens: REVIEW_LIMITS.maxOutputTokens,
       temperature: 0.1,
-      response_format: { type: "json_object" }
-    })
-  });
+        response_format: { type: "json_object" }
+      })
+    });
+  } catch (error) {
+    error.transient = true;
+    throw error;
+  }
   let payload;
   try {
     payload = await response.json();
@@ -116,6 +127,12 @@ async function callModel(model, system, prompt, images, token, accountId) {
     error.quota = quota;
     error.paidOnly = paidOnly;
     error.status = response.status;
+    throw error;
+  }
+  if (response.status >= 500) {
+    const error = new Error("Cloudflare tijdelijke serverfout (HTTP " + response.status + ").");
+    error.status = response.status;
+    error.transient = true;
     throw error;
   }
   return { payload, usage: responseNeurons(model, payload) };
@@ -218,6 +235,8 @@ async function main() {
 
       // Reserve the complete primary+reviewer pair before the first request. A lost response must not trigger an unbudgeted retry.
       usage.estimatedNeuronsReserved += reserve;
+      usage.lastUpdatedAt = new Date().toISOString();
+      persistUsage(usagePath, usage);
 
       const resultRecord = {
         questionId: question.questionId,
@@ -236,6 +255,16 @@ async function main() {
         const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, images.images, apiToken, accountId);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
+        if (first.usage.estimatedNeurons > reserve) {
+          usage.estimatedNeuronsReserved += first.usage.estimatedNeurons - reserve;
+          resultRecord.status = "deferred";
+          resultRecord.errors.push("measured_primary_usage_exceeded_full_pair_reserve");
+          output.stoppedReason = "internal_neuron_estimate_exceeded";
+          persistUsage(usagePath, usage);
+          output.results.push(resultRecord);
+          break;
+        }
+        persistUsage(usagePath, usage);
         resultRecord.primary = parseJsonResponse(first.payload);
         resultRecord.primaryUsage = first.usage;
 
@@ -262,6 +291,9 @@ async function main() {
         const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, images.images, apiToken, accountId);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
+        const measuredPair = first.usage.estimatedNeurons + second.usage.estimatedNeurons;
+        if (measuredPair > reserve) usage.estimatedNeuronsReserved += measuredPair - reserve;
+        persistUsage(usagePath, usage);
         resultRecord.reviewer = parseJsonResponse(second.payload);
         resultRecord.reviewerUsage = second.usage;
 
@@ -278,7 +310,7 @@ async function main() {
         }
       } catch (error) {
         resultRecord.errors.push(String(error.message || error));
-        resultRecord.status = (error.quota || error.paidOnly || error.status)
+        resultRecord.status = (error.quota || error.paidOnly || error.status || error.transient)
           ? "deferred"
           : "control_required";
         output.stoppedReason = error.quota
@@ -291,7 +323,8 @@ async function main() {
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
           usage.quotaBlockedUntil = new Date(nextUtcDay).toISOString();
         }
-        if (error.quota || error.paidOnly || error.status) break;
+        persistUsage(usagePath, usage);
+        if (error.quota || error.paidOnly || error.status || error.transient) break;
       }
 
       output.results.push(resultRecord);
