@@ -1919,3 +1919,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata, actuele syllabusclassificatie en officieel CV. Beeldschema's zijn niet visueel gecontroleerd; bij Q17 en Q21 zijn daarom expliciete aanwijzingen opgenomen om de ingevulde posities aan het originele schema te toetsen. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 902 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 153 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2021 tijdvak 2 Q33–48, indien aanwezig in manifest.
+
+
+### Batch havo 2021 tijdvak 2 Q33–42 — voorlopige hints (24 december 2026)
+
+- Tien vragen, twintig hints. Onderwerpen: genetische variatie en overleving; hout- en bastvaten; hergroei van Amerikaanse vogelkers; nadelen van schapenbegrazing; tabelinterpretatie van bestuivings-/voorkeursgegevens; voedselrelatie en selectie bij struikhaantjes; adrenaline en bronchiën; opbouw van specifieke afweer; voorlopercellen van IgE-producerende cellen en eosinofiele granulocyten; koppeling van grafiekstaaf aan behandelgroep.
+- Hints gebaseerd op bundelmetadata en officieel CV. Tabellen/grafieken en vraag/contextbeelden zijn niet visueel geïnspecteerd; bij Q37 en Q42 zijn de hints bewust op de CV-uitkomst gericht en is de exacte grafiekinterpretatie nog te controleren. Geen BiNaS-koppelingen of validatie toegekend.
+- Alle tien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 892 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 163 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Manifest bevat geen havo 2021 tijdvak 2 Q43–48. Volgende batch: volgende examengroep met nog niet behandelde vragen.
