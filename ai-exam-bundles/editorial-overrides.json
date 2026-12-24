@@ -10750,6 +10750,246 @@
           "text": "Het CV geeft C. Denk aan de relatie tussen DNA, genexpressie en de beschreven bacteriële eigenschap; exacte optie-redenering nog visueel controleren."
         }
       ]
+    },
+    "vwo-2021-t1-q19": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij bacteriën kunnen bacteriofagen infecties veroorzaken. Bacteriën beschikken over afweermechanismen om eerder herkende fagen te herkennen."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft D. Denk aan de rol van CRISPR-Cas en verworven afweer bij bacteriën; exacte optie-redenering nog visueel controleren."
+        }
+      ]
+    },
+    "vwo-2021-t1-q21": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "In een co-evolutie tussen bacteriën en fagen ontstaat selectiedruk aan beide kanten."
+        },
+        {
+          "stage": 2,
+          "text": "Bacteriën met spacers of andere resistentie tegen fagen overleven; fagen met mutaties waardoor ze niet worden herkend kunnen die bacteriën weer infecteren."
+        }
+      ]
+    },
+    "vwo-2021-t1-q22": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "CRISPR-systemen slaan stukjes faag-DNA op als spacers in het bacteriële DNA."
+        },
+        {
+          "stage": 2,
+          "text": "De labels zijn 1 CRISPR-locus/spacers, 2 bacterieel DNA/chromosoom, 3 donor-spacers/CRISPR-genen, 4 plasmide."
+        }
+      ]
+    },
+    "vwo-2021-t1-q23": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Recombinatie kan nieuwe combinaties van allelen opleveren, ook als de allelen zelf niet veranderen."
+        },
+        {
+          "stage": 2,
+          "text": "De CV-volgorde is 1 wel, 2 wel, 3 wel. Beoordeel of de beschreven processen nieuwe combinaties van erfelijk materiaal opleveren."
+        }
+      ]
+    },
+    "vwo-2021-t1-q24": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Pootaardappels ontstaan door ongeslachtelijke voortplanting en zijn in principe klonen."
+        },
+        {
+          "stage": 2,
+          "text": "Ze hebben hetzelfde genotype, maar kunnen toch verschillen door lokale milieuomstandigheden of door mutaties."
+        }
+      ]
+    },
+    "vwo-2021-t1-q25": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bereken eerst de maximale giftige dosis solanine voor iemand met het gegeven lichaamsgewicht."
+        },
+        {
+          "stage": 2,
+          "text": "Bij 80 kg is 80 × 2,5 = 200 mg solanine. Vergelijk dit met de hoeveelheid solanine per 100 g aardappel om te berekenen hoeveel aardappels nodig zouden zijn."
+        }
+      ]
+    },
+    "vwo-2021-t1-q26": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een kruising van aardappelplanten moet worden uitgewerkt met de allelen van beide ouders."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft D. Gebruik een kruisingstabel en onderscheid genotypeverhoudingen van fenotypeverhoudingen; exacte optie-redenering nog visueel controleren."
+        }
+      ]
+    },
+    "vwo-2021-t1-q27": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bereken eerst de kans op genotype rr bij de ouderkruising en gebruik die kans vervolgens voor de nakomelingen."
+        },
+        {
+          "stage": 2,
+          "text": "De genotypeverhouding RR:Rr:rr is 1:4:1; de kans op rrrr is 1/6 × 1/6 = 1/36, ongeveer 2,8%."
+        }
+      ]
+    },
+    "vwo-2021-t1-q28": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Kruisbestuiving combineert erfelijk materiaal van verschillende planten; zelfbestuiving levert doorgaans minder nieuwe combinaties op."
+        },
+        {
+          "stage": 2,
+          "text": "Kruisbestuiving vergroot de genetische diversiteit en daarmee de kans dat sommige nakomelingen voordeel hebben bij veranderende omstandigheden."
+        }
+      ]
+    },
+    "vwo-2021-t1-q29": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Maak voor zowel de F1 als de F2 een kruisingstabel en geef aan welke genotypen zelfbestuiving kunnen uitvoeren."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik de allelen van de ouders, bepaal de genotypeverhoudingen in beide generaties en markeer in elke tabel het deel dat zelfbestuivend is."
+        }
+      ]
+    },
+    "vwo-2021-t1-q30": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zaden kunnen voordelen hebben bij opslag, transport en vermeerdering ten opzichte van pootaardappels."
+        },
+        {
+          "stage": 2,
+          "text": "Noem een voordeel en leg het gevolg uit: zaden zijn kleiner en makkelijker te vervoeren, eenvoudiger te zaaien of minder gevoelig voor schimmels bij bewaren."
+        }
+      ]
+    },
+    "vwo-2021-t1-q31": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Opbrengst in kilogram per hectare is niet automatisch hetzelfde als biologische productiviteit."
+        },
+        {
+          "stage": 2,
+          "text": "De oogst is natgewicht, terwijl productiviteit over vastgelegde energie gaat; bovendien kan de opbrengst per hectare in 2015 lager zijn dan in 2010."
+        }
+      ]
+    },
+    "vwo-2021-t1-q32": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij elke schakel in een voedselketen gaat energie verloren, onder andere door dissimilatie en warmteafgifte."
+        },
+        {
+          "stage": 2,
+          "text": "Plantaardige eiwitten vragen daardoor minder grondstoffen en landbouwgrond dan dezelfde hoeveelheid dierlijke eiwitten."
+        }
+      ]
+    },
+    "vwo-2021-t1-q33": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Nimfen en volwassen teken verschillen in aantallen en in de kans dat ze de bacterie al bij zich dragen."
+        },
+        {
+          "stage": 2,
+          "text": "Larven zijn doorgaans niet besmet; nimfen hebben een grotere besmettingskans en komen veel vaker voor dan adulten, waardoor een beet door een nimf waarschijnlijker is."
+        }
+      ]
+    },
+    "vwo-2021-t1-q34": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij teken hebben mannetjes en vrouwtjes verschillende voortplantingsrollen."
+        },
+        {
+          "stage": 2,
+          "text": "Vrouwtjes leggen eieren en hebben daarvoor bloed nodig; mannetjes leggen geen eieren en hebben daarom niet op dezelfde manier een bloedmaaltijd nodig."
+        }
+      ]
+    },
+    "vwo-2021-t1-q35": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een afweerreactie hangt af van de herkenning van lichaamsvreemde antigenen en de betrokken afweercellen."
+        },
+        {
+          "stage": 2,
+          "text": "Volgens het CV zijn uitspraken 1 en 2 niet juist en uitspraak 3 wel. Controleer per uitspraak of de beschreven afweerreactie klopt."
+        }
+      ]
     }
   }
 }
