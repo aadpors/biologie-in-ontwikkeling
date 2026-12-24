@@ -1285,7 +1285,7 @@ Voor het hervatten van inhoudelijke batches is de lokale, read-only planner toeg
 
 De validatiejob van run [#51652358131](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51652358131) is geslaagd, inclusief de nieuwe integratietest die op de echte repositorydata een syllabusbatch van 8 en een BiNaS-batch van 7 vragen kon samenstellen. De overige PR-browsercontroles liepen bij deze handoverupdate nog.
 
-## Automatische reviewroute — audit en vervolg (24 december 2026, 21:xx UTC)
+## Automatische reviewroute — audit en vervolg (24 december 2026)
 
 PR #179 is nog draft en niet gemerged. De branch bevat inmiddels de hervatbare fingerprintplanner en de aparte Cloudflare Workers AI-reviewworkflow. De actuele branchhead moet steeds opnieuw worden opgehaald; laatste gecontroleerde SHA bij deze aanvulling: d08b194cf61d3b19e5d2a7ca18c776b16c3a1af6.
 
