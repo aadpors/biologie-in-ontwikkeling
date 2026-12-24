@@ -7146,9 +7146,15 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.2 Duurzame ontwikkeling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de ecologische gevolgen van productie, landgebruik en duurzame alternatieven. De vraag vraagt om voorbeelden van een juist antwoord:   Op oliepalmplantages worden veel bestrijdingsmiddelen gebruikt.   D; dat sluit aan bij P3.2 Duurzame ontwikkeling.",
+        "rationale": "De vraag toetst de ecologische duurzaamheid van de productie van palmolie tegenover lokaal geproduceerde algenolie. De context vermeldt dat palmolie als ingrediënt in voedingsmiddelen wordt gebruikt; geaccepteerde argumenten betreffen onder meer bestrijdingsmiddelen op plantages, CO2-uitstoot bij verwerking, verlies van bos als koolstofopslag en transportenergie. Dit sluit het best aan bij duurzame ontwikkeling bij voedselproductie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P3.2, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 1 vraagt één aanvullend ecologisch argument waarom olie van oliepalmplantages in Zuidoost-Azië minder duurzaam is dan in Nederland geproduceerde algenolie. Het correctievoorschrift accepteert onder meer veel bestrijdingsmiddelen, CO2-uitstoot bij verwerking, verlies van bos als CO2-opslag en minder transportenergie voor lokaal geproduceerde olie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7192,9 +7198,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. De vraag vraagt om D; dat sluit aan bij M2.3 Assimilatie en dissimilatie.",
+        "rationale": "De vraag vraagt de naam van het assimilatieproces waarbij monosachariden worden omgezet in vetzuren. Vetzuren zijn organische bouw-/reservestoffen die bij voortgezette assimilatie uit kleinere organische stoffen worden gevormd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 5",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 2 vraagt hoe het proces heet waarbij de alg vetzuren maakt uit monosachariden. Het correctievoorschrift geeft D: voortgezette assimilatie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7236,12 +7248,18 @@
       "question_number": 3,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A11",
-        "endterm_label": "A11 · Vorm-functie denken",
-        "concept_code": "Vorm-functie denken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de relatie tussen celbouw of weefselbouw en de functie ervan. De vraag vraagt om B; dat sluit aan bij Vorm-functie denken.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.1 Homeostase",
+        "rationale": "De vraag toetst een verschil in celbouw tussen dieren en schimmels: dierlijke cellen hebben geen celwand, terwijl schimmelcellen wel een celwand hebben. Dit is een kenmerk van eukaryote cellen en hun onderdelen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 3 vraagt aan welk kenmerk een eencellig organisme als dier en niet als schimmel kan worden herkend. Het correctievoorschrift geeft B: er is geen celwand.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7284,10 +7302,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
-        "concept_code": "M2.1 Homeostase",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen osmose en de uitwisseling van water en opgeloste stoffen tussen cellen en hun omgeving. De vraag vraagt om A; dat sluit aan bij M2.1 Homeostase.",
+        "concept_code": "M2.2 Transport",
+        "rationale": "De vraag toetst zowel de osmotische relatie tussen de zoute kweekvloeistof en de algencellen als het gevolg voor de cel. De kweekvloeistof is hypertoon; water verplaatst zich naar buiten, waardoor de cellen krimpen. Dit combineert de relatie tussen osmotische waarden met het effect daarvan op celstevigheid.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.2, specificatie 2; M2.2, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 4 vraagt of de zoute kweekvloeistof hypertoon of hypotoon is ten opzichte van de cellen van S. obliquus en of die cellen krimpen of zwellen. Het correctievoorschrift geeft A: hypertoon, krimpen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7332,9 +7356,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag stelt vast dat de alg zonder licht glucose gebruikt; dat toetst het onderscheid tussen autotrofe en heterotrofe stofwisseling en de benutting van organische stoffen.",
+        "rationale": "De alg wordt zonder licht gekweekt met glucose als organische koolstofbron. Zij maakt in deze omstandigheden geen eigen organische stoffen uit anorganische stoffen via fotosynthese, maar benut opgenomen organische stoffen; de levenswijze is daarom heterotroof.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 5",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 5 vraagt of de algen tijdens de proef een autotrofe en/of heterotrofe levenswijze hebben. Het correctievoorschrift geeft C: alleen heterotroof.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7380,9 +7410,29 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De leerling bepaalt uit populatiedichtheid, biomassa en nutriëntenconcentraties welke stof de populatiegroei begrenst; dit is het interpreteren van onderzoeksgegevens.",
+        "rationale": "De vraag toetst het trekken van een conclusie uit gegevens van een uitgevoerd kweekexperiment: nitraat is de beperkende factor voor verdere toename van de algenpopulatie. De conclusie moet worden onderbouwd met de gemeten populatiedichtheid, biomassa en nutriëntenconcentraties.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 6 vraagt welke stof de toename van de algenpopulatie begrenst en uit welk gegeven in de grafiek dat blijkt. Het correctievoorschrift geeft D: nitraat, af te leiden uit het stabiliseren van de populatiedichtheid.",
+        "additional_matches": [
+          {
+            "endterm_code": "A8",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "role": "aanvullende rechtstreeks getoetste vaardigheid: verbanden leggen op basis van grafiekgegevens",
+            "rationale": "Naast de onderzoeksconclusie vraagt de opgave expliciet om het grafiekgegeven waarmee deze conclusie wordt onderbouwd. De kandidaat moet het stabiliseren van de populatiedichtheid relateren aan de afname tot nul van de nitraatconcentratie, terwijl glucose aanwezig blijft.",
+            "evidence": "In afbeelding 2 stabiliseert de populatiedichtheid vanaf ongeveer dag 4, terwijl de nitraatconcentratie tot nul daalt en glucose aanwezig blijft. De vraag vraagt expliciet welk grafiekgegeven de beperkende factor aantoont.",
+            "official_codes": [
+              "A8"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -7427,9 +7477,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. De vraag vraagt om C; dat sluit aan bij M2.3 Assimilatie en dissimilatie.",
+        "rationale": "De vraag toetst hoe de samenstelling van vetzuren en aminozuren samenhangt met de stikstofbeschikbaarheid in het kweekmedium. Vetzuren bevatten minder stikstof dan aminozuren; bij een hoge C/N-verhouding is relatief meer koolstof en minder stikstof beschikbaar, waardoor de alg relatief meer vetzuren produceert.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 5",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 7 vraagt of vetzuren meer of minder stikstof bevatten dan aminozuren en of bij een hoge of lage C/N-verhouding meer vetzuren ontstaan. Het correctievoorschrift geeft C: minder stikstof en meer vetzuren bij een hoge C/N-verhouding.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7473,10 +7529,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
-        "concept_code": "M8.1 DNA",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen DNA als drager van erfelijke informatie en de interpretatie van DNA-gegevens. De vraag vraagt om In het antwoord moet zijn beschreven dat deze genen (die zouttolerantie bij N. oleoabundans veroorzaken) ; dat sluit aan bij M8.1 DNA.",
+        "concept_code": "M8.4 Variatie",
+        "rationale": "De vraag vraagt hoe kennis van de zouttolerantiegenen van N. oleoabundans kan worden gebruikt om S. obliquus zouttolerant te maken. Dit is genetische modificatie door de gewenste genencombinatie in het genoom van de andere alg te brengen; M8.4.2 noemt dit expliciet.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M8.4, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 8 vraagt hoe met kennis over de genen die zouttolerantie veroorzaken in N. oleoabundans een zouttolerante S. obliquus kan worden ontwikkeld. Het correctievoorschrift vereist dat deze genen in het genoom/DNA van S. obliquus worden gebracht, bijvoorbeeld via genetische modificatie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
