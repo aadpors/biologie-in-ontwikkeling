@@ -971,4 +971,66 @@ De vijf centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 128 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.061 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. Daarmee zijn alle **43 vragen van havo 2021 tijdvak 3** op detailniveau herbeoordeeld. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** havo 2021 tijdvak 3 is afgerond. Ga hierna verder met havo 2022 tijdvak 1, vraag 1, nadat de huidige PR is gevalideerd en samengevoegd.
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in de onderstaande batch.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 1–8
+
+De eerste contextgroep van havo 2022 tijdvak 1, **“Alg doet oliepalm na” (Q1–8)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 1 | P3.2 Duurzame ontwikkeling | P3.2 specificatie 3 | verklaren / uitleggen |
+| 2 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 5 | benoemen / beschrijven |
+| 3 | M2.1 Homeostase | M2.1 specificatie 3 | benoemen / beschrijven |
+| 4 | M2.2 Transport | M2.2 specificaties 2 en 3 | verklaren / uitleggen |
+| 5 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 5 | benoemen / beschrijven |
+| 6 | A5 Onderzoeken | A5.8 | vaardigheid / n.v.t. |
+| 7 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 5 | verklaren / uitleggen |
+| 8 | M8.4 Variatie | M8.4 specificatie 2 | benoemen / beschrijven |
+
+**Aanvullende rechtstreekse koppeling:** Q6 heeft daarnaast A8 (A8.7) voor het expliciet relateren van de gemeten grafiekgegevens. De primaire koppeling A5 betreft de onderzoeksconclusie; de aanvullende koppeling A8 betreft de afzonderlijk gevraagde onderbouwing met het grafiekgegeven.
+
+**Inhoudelijke afbakening**
+
+- **Q1:** de vraag vraagt een ecologisch argument waarom palmolie van plantages minder duurzaam is dan lokaal geproduceerde algenolie. Het correctievoorschrift accepteert onder meer bestrijdingsmiddelen, CO2-uitstoot bij verwerking, verlies van bos als koolstofopslag en minder transportenergie. Dit betreft duurzame ontwikkeling bij voedselproductie (P3.2.3).
+- **Q2:** de vorming van vetzuren uit monosachariden is voortgezette assimilatie (M2.3.5). Correctievoorschrift: D.
+- **Q3:** dierlijke cellen hebben geen celwand; schimmelcellen wel. Het onderscheidende celkenmerk valt onder de onderdelen en kenmerken van eukaryote cellen (M2.1.3). Correctievoorschrift: B.
+- **Q4:** de zoute kweekvloeistof is hypertoon ten opzichte van de algencellen, die daardoor water verliezen en krimpen. De vraag toetst zowel de osmotische relatie als het gevolg daarvan voor de cel (M2.2.2 en M2.2.3). Correctievoorschrift: A.
+- **Q5:** zonder licht en met toegevoegde glucose gebruikt de alg een organische koolstofbron en is de levenswijze heterotroof (M2.3.5). Correctievoorschrift: C.
+- **Q6:** nitraat is beperkend omdat de populatiedichtheid stabiliseert wanneer de nitraatconcentratie tot nul daalt, terwijl glucose aanwezig blijft. Het trekken van de onderzoeksconclusie is A5.8; het gevraagde grafiekbewijs koppelt daarnaast aan A8.7. Correctievoorschrift: D.
+- **Q7:** vetzuren bevatten minder stikstof dan aminozuren; bij een hoge C/N-verhouding ontstaan meer vetzuren. Dit betreft de assimilatieve productie van bouw- en reservestoffen (M2.3.5). Correctievoorschrift: C.
+- **Q8:** de genen voor zouttolerantie uit N. oleoabundans worden in het genoom van S. obliquus gebracht via genetische modificatie. Dit valt rechtstreeks onder M8.4.2, niet alleen onder de algemene functie van DNA.
+
+De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. Alle acht hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 136 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.053 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De productie-oefendataset wordt na de afronding van de vorige publicatieworkflow bijgewerkt; deze rubricering keurt AI-bronbundels niet automatisch goed.
+
+De contextgroep “BerkelBike” (Q9–13) is inmiddels volledig verwerkt in de volgende handover-aanvulling.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 9–13
+
+De tweede contextgroep van havo 2022 tijdvak 1, **“BerkelBike” (Q9–13)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 9 | O2.3 Neurale regulatie | O2.3 specificatie 3 | verklaren / uitleggen |
+| 10 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+| 11 | M3.2 Celdifferentiatie | M3.2 specificatie 4 | benoemen / benoemen |
+| 12 | M3.2 Celdifferentiatie | M3.2 specificatie 3 | benoemen / beschrijven |
+| 13 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q9:** de kniepeesreflex loopt via een reflexboog in het ruggenmerg en heeft geen verbinding met de hersenen nodig. Omdat het relevante ruggenmergdeel intact is, blijft de reflex behouden (O2.3.3).
+- **Q10:** de elektrodes activeren motorische zenuwcellen van het animale zenuwstelsel om de beenspieren aan te sturen (O2.3.1). Correctievoorschrift: A.
+- **Q11:** ongedifferentieerde cellen die kunnen uitgroeien tot zenuwcellen zijn stamcellen (M3.2.4).
+- **Q12:** zenuwcellen en stamcellen hebben hetzelfde genoom, maar verschillen in de genen die tot expressie komen; dit is een mechanisme van celdifferentiatie (M3.2.3). Correctievoorschrift: D.
+- **Q13:** Schwann-cellen omhullen axonen en bevinden zich in het perifere zenuwstelsel. Zij produceren groeistimulerende eiwitten bij beschadiging (O2.3.1). Correctievoorschrift: B.
+
+De vijf centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rationale en correctievoorschriftbewijs. Alle vijf hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 141 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.048 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De productie-oefendataset is na de vorige batch bijgewerkt naar 128 afgeronde beoordelingen; deze nieuwe vijf vragen worden pas gepubliceerd na samenvoeging en de nieuwe publicatievalidatie. Rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 14–17, context “Aantrekkingskracht van Portugese zonnedauw”**.
