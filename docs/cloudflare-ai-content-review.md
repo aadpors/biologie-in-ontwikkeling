@@ -74,7 +74,21 @@ De tweede variabele is een bewuste bevestiging dat het account op Workers Free s
 - GitHub-reviewbatchplanner in draft PR #179 aanwezig; unit- en integratievalidatie op eerdere head geslaagd.
 - Workers AI API is bereikbaar getest met uitsluitend een korte synthetische prompt van 11 tokens. Geen examendata en geen afbeeldingen verstuurd.
 - De huidige account heeft nog geen Workers-script en geen workers.dev-subdomein; voor de geplande rechtstreekse REST-aanroep is geen Worker-deployment nodig.
-- R2-bucketlijst was leeg; geen R2-mutaties uitgevoerd.
-- Billingstatus kon via de huidige Cloudflare-koppeling niet worden uitgelezen.
-- De content-reviewworkflow, machine-reviewstatussen en automatische toepassing op de registers zijn nog niet geïmplementeerd of geactiveerd.
-\n\n### Modelkeuze en EU-voorwaarden\n\nLlama 4 multimodale modelrechten zijn volgens Meta beperkt voor ontwikkelaars die in de Europese Unie gevestigd zijn. Daarom wordt Llama 4 Scout niet gebruikt. De onafhankelijke vision-verifier is Qwen 3.8 (`@cf/qwen/qwen3.8-27b`), waarvan Cloudflare vision en zero-data-retention vermeldt. De interne beeldtokenreserve is 8.192 tokens per afbeelding; de echte tokens/neuron-usage wordt na iedere modelaanroep uit de API-response vastgelegd. De officiële Cloudflare-prijspagina noemt voor Qwen 3.8 40.909 neurons per miljoen inputtokens en 290.909 per miljoen outputtokens.\n
+- R2 is niet aangeroepen door deze workflow: geen bucket aangemaakt, geen bucket- of objectlijst opgevraagd, geen object gelezen of geschreven, geen binding toegevoegd en geen publieke URL gemaakt.
+- Billing-/abonnementsstatus kon via de huidige Cloudflare-koppeling niet worden uitgelezen. Daarom is niet bewezen dat het account Workers Free gebruikt; de AI-workflow blijft geblokkeerd.
+- De reviewworkflow en runner staan in de PR, maar zijn nog niet op `main` geactiveerd. Geen examenvragen zijn door deze worker beoordeeld en geen reviewregister is door deze workflow gewijzigd.
+
+## Modelkeuze en actuele gratis beschikbaarheid
+
+- `@cf/google/gemma-4-26b-a4b-it` staat in Cloudflare's actuele documentatie bij de modellen die op Workers Free beschikbaar blijven.
+- `@cf/qwen/qwen3.8-27b` is een visionmodel met zero-data-retention. De modelpagina toont beeldinvoer en prijzen, maar de modelbeschikbaarheid en accountlimieten moeten vóór activatie opnieuw worden gecontroleerd.
+- De totale gratis Workers AI-toewijzing is 10.000 neurons per account per UTC-dag, gedeeld door alle Workers AI-aanroepen in het account. Op Workers Free worden verdere verzoeken na uitputting geweigerd. Op Workers Paid wordt extra gebruik afgerekend. De interne begroting van 7.000 neurons is alleen een aanvullende voorzorg en geen factuurbeveiliging: ander accountgebruik en afwijkende tokeninschattingen kunnen die begroting omzeilen.
+- Daarom mag de workflow alleen worden ingeschakeld nadat de accountstatus aantoonbaar Workers Free is. Een GitHub-variabele die dit alleen verklaart, is geen onafhankelijke verificatie.
+
+## R2-beleid
+
+R2 blijft volledig buiten deze eerste implementatie. Geen bucket, geen object, geen upload, geen download, geen listing, geen binding, geen custom domain, geen `r2.dev` en geen lifecycle-configuratie. Er wordt geen R2-abonnement geactiveerd. De BiNaS-PDF blijft in de bestaande privé-opslag; zonder een expliciet toegestane en kostenbegrensde privébron voor de exacte BiNaS-pagina blijft een nieuwe tabelkoppeling een kandidaat en geen gevalideerde verwijzing.
+
+## Volgende veiligheidsstap
+
+De workflow mag pas AI-verzoeken uitvoeren wanneer Workers Free onafhankelijk is bevestigd. De huidige Cloudflare-connector mist `billing:read`-rechten; zonder die rechten kan deze controle niet worden uitgevoerd. Tot dat moment worden alleen GitHub-codechecks gedraaid. Geen modelverzoeken, geen R2-acties, geen deployments en geen betaalde abonnementen.
