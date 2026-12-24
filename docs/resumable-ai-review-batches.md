@@ -1,0 +1,119 @@
+# Hervatbare AI-reviewbatches — BioScope
+
+Laatst gecontroleerd: 24 december 2026  
+Status: eerste lokale batchplanner toegevoegd; nog geen modelautomatisering of vrijgave ingeschakeld.
+
+## Doel
+
+De inhoudelijke beoordeling van de 1.189 examenbundels moet kunnen doorgaan zonder dat een lange chatsessie de voortgang vasthoudt. Elke batch moet zelfstandig hervatbaar zijn, aan een vaste bronfingerprint hangen en bij een fout niets gedeeltelijk als afgerond markeren.
+
+De planner in **scripts/create-review-batch.mjs** is daarvoor de eerste bouwsteen. Hij leest de drie centrale registers, controleert dat alle 1.189 vraag-ID's overeenkomen, controleert iedere BiNaS-fingerprint tegen het manifest en leest de benodigde bestaande vraagbundels. Daarna maakt hij een batch met gedeelde contextfragmenten één keer opgenomen. Hij wijzigt geen bronbestand, rubricering, voortgang of goedkeuring en doet geen modelaanroep.
+
+## Actuele uitgangspositie op main
+
+Bron: **main**, manifestbundelversie **2026-12-24-af572c7**, BiNaS-voortgang gegenereerd op 24 december 2026 om 19:04 UTC.
+
+| Proces | Status | Aantal |
+|---|---|---:|
+| CE 2028-detailrubricering | Volledig op specificatieniveau herbeoordeeld | 158 |
+| CE 2028-detailrubricering | Nog te herbeoordelen | 1.031 |
+| BiNaS | Gevalideerd: tabel, hints en aansluiting CV gecontroleerd | 38 |
+| BiNaS | Geen BiNaS nodig, inhoudelijk beoordeeld | 124 |
+| BiNaS | Tabelverwijzing en relevantie gecontroleerd | 63 |
+| BiNaS | Concept-hints, nog inhoudelijk te controleren | 786 |
+| BiNaS | Bestaande verwijzing moet nog worden geverifieerd | 31 |
+| BiNaS | Nog niet gestart | 147 |
+| AI-bronbundels | Technisch compleet | 1.189 |
+| AI-bronbundels | Menselijk goedgekeurd en beschikbaar | 0 |
+
+De BiNaS-queue telt daarmee 1.027 nog niet afgeronde records. De 786 concept-hints zijn geen 786 gevalideerde hints. De 63 gecontroleerde tabelverwijzingen zijn evenmin automatisch een validatie van de bijbehorende hinttekst. De 124 no_binas_needed-beslissingen zijn inhoudelijke beoordelingen en mogen niet opnieuw als open werk worden ingepland.
+
+De manifest-, BiNaS- en syllabusregisters bevatten op dit meetmoment dezelfde 1.189 vraag-ID's. Voor de BiNaS-records is de sourceFingerprint vergeleken met het manifest; er zijn geen verschillen gevonden.
+
+**Vrijgave blijft apart:** alle 1.189 AI-bronbundels in manifest.json staan nog op pending; 0 zijn goedgekeurd of beschikbaar. Een syllabusreview of BiNaS-review is geen menselijke bronvrijgave.
+
+## Batchplanner lokaal gebruiken
+
+Voer dit uit vanuit de repository-root in PowerShell. De planner groepeert vragen per examen en gedeelde context. Een contextgroep wordt nooit over twee batches geknipt; de batch kan daardoor iets groter zijn dan de ingestelde limiet.
+
+~~~powershell
+$stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+node scripts/create-review-batch.mjs --lane syllabus --limit 8 --out ".bioscope-review/syllabus-$stamp.json"
+node scripts/create-review-batch.mjs --lane binas --limit 8 --out ".bioscope-review/binas-$stamp.json"
+~~~
+
+De map .bioscope-review is lokaal en wordt genegeerd door Git. Het resultaat is een kandidaatbatch met:
+- vraag-ID's en exacte sourceFingerprints;
+- de huidige rubricering en/of bestaande BiNaS-status;
+- vraagbeelden, gedeelde contextbeelden en officiële CV-/aanvullingsbeelden als bron-URL's met hashes;
+- al aanwezige hints, tabelverwijzingen en redactionele notities;
+- de broncommit en hash van de gebruikte registers.
+
+De batchplanner weigert te werken als een register een vraag mist, fingerprints verschillen, een bronbundel ontbreekt of de bronbundel bij een andere datasetversie hoort. Het uitvoerbestand wordt met exclusieve aanmaak geschreven en overschrijft dus nooit een eerdere batch.
+
+Gebruik één lane per run. Voor syllabusreview is de uitgangsbasis uitsluitend CvTE-syllabus biologie havo/vwo 2028 versie 2, voor het centraal examen. Het uitgestelde SLO-programma vanaf 2029 is geen actieve rubriceringsbasis.
+
+Voor BiNaS reviewt de worker eerst bestaande concepten en verwijzingen. Alleen een rechtstreeks relevante tabel mag worden behouden of toegevoegd. Bij twijfel, onduidelijke bronweergave of onzekere koppeling is de uitkomst control_required, niet een gok.
+
+## Gemini Notebook en privé-BiNaS
+
+De gebruiker heeft expliciet toestemming gegeven om de BiNaS 7-PDF in zijn eigen Gemini-bestandsomgeving te gebruiken. De praktische route is een eigen Gemini Notebook waarin de gebruiker zelf de PDF als bron toevoegt, mits de gebruiksrechten van het eigen exemplaar deze cloudkopie en verwerking toestaan.
+
+Google beschrijft Gemini Notebook als een vaste werkruimte waarin PDF's als bron kunnen worden toegevoegd en waarin bronbestanden en eerdere gesprekken bij het notebook kunnen blijven. Dit is een privé-accountomgeving, geen openbare BioScope-bron. Het uploaden en verwerken gebeurt door de gebruiker in zijn eigen Google-account; deze repository heeft geen toegang tot dat account en uploadt het bestand niet.
+
+Belangrijke technische beperking: een PDF die als bron in Gemini Notebook staat, wordt niet automatisch zichtbaar voor een lokale Antigravity CLI-run. De batchplanner koppelt dus niet zelf aan Gemini Notebook. Voor handmatige review kan de gebruiker de batchinhoud in het eigen Notebook aanbieden. Voor een volledig geplande lokale CLI-run moet de worker afzonderlijk toegang hebben tot een lokale, privé gehouden kopie van BiNaS 7 of tot een door Google ondersteunde, expliciete bronkoppeling. Een algemene Gemini-API-sleutel of een betaalde API-route wordt niet gebruikt.
+
+**Auteursrecht en privacy blijven voorwaarden.** De toestemming van de gebruiker is geen bewijs dat de licentie van het BiNaS-exemplaar een volledige upload naar een cloudomgeving toestaat. Upload de PDF alleen als die gebruiksrechten dat toelaten. Als dat niet duidelijk is, gebruik dan geen volledige cloudkopie; beperk de verwerking tot materiaal dat aantoonbaar rechtmatig mag worden gebruikt.
+
+Google vermeldt dat Notebook-bronbestanden niet rechtstreeks worden gebruikt om generatieve AI-modellen te trainen. Dat is niet hetzelfde als een garantie dat gesprekken met die bron nooit door mensen kunnen worden bekeken: Notebook-interacties vallen onder het privacybeleid van Gemini Apps en kunnen volgens Google voor serviceverbetering worden beoordeeld en bewaard. Controleer daarom de actuele accountinstellingen voordat je BiNaS-inhoud verwerkt. Deel nooit leerlinggegevens of leerlingantwoorden.
+
+## Antigravity CLI: gratis lokale orkestratie, nog niet geactiveerd
+
+Google heeft Gemini CLI voor persoonlijke accounts vervangen door Antigravity CLI. De individuele Antigravity-optie kost €0 per maand, kent een beperkte wekelijkse modelquota en is geen onbeperkte achtergrondservice. De gratis route voor herhaalde batches is een lokaal commando dat via Windows Taakplanner wordt gestart terwijl de pc aanstaat.
+
+Voor een latere worker:
+1. Gebruik alleen de ingebouwde persoonlijke Antigravity-login en de normale gratis quota.
+2. Maak geen API-key aan; zet geen API-billing of betaalde AI-credits aan.
+3. Zet in Antigravity Enable Telemetry uit en laat Use AI Credits uit.
+4. Houd de agent in sandboxmodus; gebruik geen dangerously-skip-permissions.
+5. Laat de worker alleen een kandidaatbestand in .bioscope-review maken. Geen automatische commit, push, merge, goedkeuring, Worker-deployment of productieactie.
+6. Laat de taak stoppen bij quota-uitputting, ontbrekende bronbeelden, een fingerprintverschil, een geweigerde actie of een ongeldige JSON-uitvoer. De bronstatus blijft dan ongewijzigd.
+
+Antigravity CLI en Gemini Notebook zijn twee verschillende routes. De CLI kan niet worden verondersteld Notebook-bronnen te kunnen lezen. Een lokale private BiNaS-kopie is nodig voor een volledig geautomatiseerde CLI-review; de gebruiker kan dezelfde eigen bron desgewenst ook in het Gemini Notebook houden.
+
+## Reviewresultaat en statusregels
+
+Een model levert uitsluitend een kandidaatresultaat op. Het mag:
+- een bestaande tabelverwijzing als direct, indirect of niet-relevant beoordelen;
+- twee eigen hintstappen voorstellen of een concept aanpassen;
+- uitleggen waarom geen BiNaS-tabel nodig is;
+- ontbrekende visuele broncontrole of een onduidelijke CV-nuance markeren als control_required.
+
+Een model mag niet:
+- validated, approved of available toekennen;
+- een bronfingerprint aanpassen of een andere fingerprint accepteren;
+- een ontbrekende BiNaS-tabel invullen op basis van alleen algemene kennis;
+- BiNaS-tekst, tabellen, waarden, afbeeldingen of scans in de kandidaatuitvoer opnemen;
+- de Examenverwerker-stap of de bronvrijgaveprocedure automatisch als afgerond markeren.
+
+Een afzonderlijke import-/validatiestap moet later de kandidaatbatch toetsen op vraag-ID, fingerprint, tabelcodes, hintstructuur, CV-aansluiting en verplichte controles. Daarna volgt inhoudelijke controle. De bestaande expliciete menselijke review en scripts/apply-ai-source-review.mjs blijven de enige route voor formele brongoedkeuring.
+
+## Openstaande wijzigingen die vóór inhoudelijke samenvoeging moeten worden gereconcilieerd
+
+Op 24 december 2026 stonden onder meer deze relevante PR's nog open:
+- #160: exacte CvTE CE 2028-specificatie-index en hardere validatie. Eerst inhoudelijk/technisch controleren; toekomstige rubricering moet deze strengere validatie gebruiken.
+- #177: havo 2022 tijdvak 1 Q31–34; de PR verwacht 162 detailbeoordelingen na samenvoeging.
+- #178: vwo 2024 tijdvak 2 Q17–24.
+- #175: oudere havo 2022 tijdvak 1 Q1–13-PR met een inmiddels achterhaalde verwachte totaaltelling; niet zonder diff-/fingerprintcontrole samenvoegen.
+- #167, #170 en #174: afzonderlijke BiNaS-/hintwijzigingen in editorial overrides en tests.
+- #159: private BiNaS-opslag via Cloudflare R2. Deze is nog niet samengevoegd of gedeployed. De Gemini Notebook-route kan de noodzaak van die opslag veranderen; laat deze PR daarom open totdat de gekozen privébronroute definitief is.
+
+Deze batchplanner verandert geen van die PR's. Verwerk overlappende wijzigingen eerst door de actuele diffs te vergelijken; merge geen verouderde reviewbatch alleen op basis van de PR-beschrijving.
+
+## Hervatstrategie
+
+- Syllabuslane: één gedeelde contextgroep per batch; begin met 8 vragen als richtwaarde, maar splits een contextgroep nooit.
+- BiNaSlane: controleer bestaande concept-hints en tabelverwijzingen per contextgroep. Grotere contextgroepen mogen als geheel worden verwerkt.
+- Per batch: bronfingerprints controleren → context één keer inspecteren → vraag en CV per vraag nalopen → BiNaS alleen bij directe relevantie controleren → conceptresultaat genereren → deterministic validation → menselijke controle.
+- Alleen een volledig gevalideerde batch mag in een afzonderlijke bron-PR worden vastgelegd. Houd de statusgenerator en manifestbouw als afzonderlijke laatste stap.
+- Een time-out of lege/quota-geweigerde modeluitvoer betekent: batch opnieuw plannen vanaf het onveranderde register; nooit een halve batch als gereed tellen.
