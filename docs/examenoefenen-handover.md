@@ -1036,4 +1036,25 @@ De twee centrale records zijn bijgewerkt met exacte specificaties, rationale en 
 
 **Centrale voortgang op deze branch:** 134 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.055 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 7–8**, opnieuw als afzonderlijke batch van twee vragen.
+De Q7–8-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 7–8
+
+Vierde kleine batch van havo 2022 tijdvak 1: Q7–8 in de context van de algenkweek in een bioreactor. De originele opgaven en het officiële correctievoorschrift zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 7 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 5 | benoemen / beschrijven |
+| 8 | M8.1 DNA | M8.1 specificatie 2 | verklaren / toelichten |
+
+**Inhoudelijke afbakening**
+
+- **Q7:** vetzuren bevatten minder stikstof dan aminozuren; bij een hoge C/N-verhouding ontstaan meer vetzuren. Relatief weinig stikstof is beschikbaar voor de vorming van stikstofhoudende organische stoffen, waardoor de alg meer vetzuren kan produceren. Dit gaat over de vorming van organische bouwstoffen en reservestoffen door assimilatie (M2.3.5).
+- **Q8:** de genen die zouttolerantie veroorzaken bij N. oleoabundans worden in het genoom van S. obliquus ingebracht. Dit benut dat dezelfde genetische informatie in verschillende organismen kan voorkomen (M8.1.2). M7.1.5 is niet toegevoegd: de vraag vraagt niet om biologische of ethische argumenten over ingrijpen in erfelijkheid, maar om de concrete genetische aanpak.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 136 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.053 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 9–10**, opnieuw als afzonderlijke batch van twee vragen.
