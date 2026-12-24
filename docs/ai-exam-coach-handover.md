@@ -2135,3 +2135,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. MC-vragen conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 503 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 552 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2021 tijdvak 2 Q17–32.
+
+
+### Batch vwo 2021 tijdvak 2 Q17–29, Q31–33 — voorlopige hints (24 december 2026)
+
+- Zestien aanwezige vragen, 32 hints. Q30 ontbreekt in de manifest en is niet ingevuld. Contexten: Slim gemodificeerd eiwit tegen koolmonoxidevergiftiging, Huidmondjes in de middeleeuwen en De hielprik en PKU. Onderwerpen: ATP-afhankelijke ionenpompen en impulsgeleiding; DNA-tripletmutaties en glutamine; transportschema; conservering van plantenresten door zuurstofuitsluiting; epigenetische genexpressie; natuurlijke selectie op huidmondjesdichtheid; plantentransport, fotosynthese en gaswisseling; CO2 en broeikaseffect; landgebruik en koolstofvastlegging; fenylalanine/tyrosine bij PKU; BH4, dopamine en prolactine; aminozuurtransport naar de hersenen.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 487 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 568 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: volgende onbewerkte vwo 2021 tijdvak 2-vragen in manifestvolgorde.
