@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2023-t2-q01",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "6f559995e31d830838d04571f4f30301565f6ffe4e4bdedd53b58538468373bb",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7460367b61ceebaac46b-context-01",
+    "title": "Designerkatten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t2-q01",
+    "number": 1,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Erfelijke eigenschap",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E4"
+          ],
+          "endterm": "M7 · Erfelijke eigenschap",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst M7.1 Erfelijke eigenschap binnen het thema erfelijkheid en voortplanting. Het correctievoorschrift vraagt om: voorbeelden van een juist antwoord:  H h h Hh hh h Hh hh De kans op een haarloze kitten is ½.  h H Hh h hh 50% = haarloos • voor een juiste kruisingstabel en een kans v.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Maak een kruisingstabel met de allelen van beide ouderdieren. Bepaal welk genotype bij haarloosheid hoort."
+    },
+    {
+      "stage": 2,
+      "text": "Tel de nakomelingen met dat genotype en deel door alle mogelijke uitkomsten. Noteer de kruising én de kans."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundeltekst en officieel CV; vraag-, context- en CV-afbeeldingen nog niet visueel gecontroleerd. Geen BiNaS-koppeling of validatiestatus toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n\nH     h\nh      Hh    hh\nh      Hh    hh\nDe kans op een haarloze kitten is ½.\n\nh\nH      Hh\nh        hh\n50% = haarloos\n•   voor een juiste kruisingstabel en een kans van 50% / ½                 1\n•   voor genotype hh omcirkeld                                        1\nOpmerking\nAls de kandidaat in een tabel zoals in het bovenste voorbeeld slechts\neenmaal hh omcirkelt, het tweede scorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-01.png",
+      "sha256": "e91361f1c2935a25ce1546515bacf68819d34f719537831731ae0be11675f3c4",
+      "contentType": "image/png",
+      "sizeBytes": 109511,
+      "alt": "Contextfragment 1 bij Designerkatten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-01-d4018906c36d.png",
+      "sha256": "451ff9d5baad6475d6e6249c8f2ce57bcf1cb3e1f5c00eebe093cdfe6c1b040e",
+      "contentType": "image/png",
+      "sizeBytes": 17157,
+      "alt": "Examenopgave 1"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t2-open-1.jpg?v=ec76b60bd485701bfe8b6cb70daedf7bec23ca3d84edcd2546517c77b8b7293e",
+      "sha256": "ec76b60bd485701bfe8b6cb70daedf7bec23ca3d84edcd2546517c77b8b7293e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 72718,
+      "alt": "Officieel correctievoorschrift bij vraag 1"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/ha-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/HA-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t2-q01",
+    "contextGroupId": "7460367b61ceebaac46b-context-01"
+  }
+}
