@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2022-t1-q18",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "038d4720963c12b5b725fb2cc9616a4c1acdca39c8ef4f8920b7a9920db10fc0",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-04",
+    "title": "Okselfris",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      18,
+      19,
+      20
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p11-q18",
+        "title": "Okselfris",
+        "order": 9,
+        "pageNumber": 11
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q18",
+    "number": 18,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A5",
+          "official_codes": [
+            "A5"
+          ],
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeelden van een juist antwoord:   Als je aan een wattenschijfje ruikt, ruik je alleen de okselgeur (e; dat sluit aan bij Onderzoeken.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bepaal eerst wat de onderzoekers precies willen meten: de geur die uit de oksel afkomstig is. Als de beoordelaars de persoon zelf ruiken of zien, kunnen geuren van andere lichaamsdelen en het uiterlijk van de proefpersoon de beoordeling beïnvloeden."
+    },
+    {
+      "stage": 2,
+      "text": "Een wattenschijfje dat alleen onder de oksel heeft gezeten, neemt vooral de okselgeur op. De beoordelaars ruiken het schijfje zonder de persoon te zien; zo beïnvloedt aantrekkelijkheid of uiterlijk het oordeel niet en wordt de meting specifieker."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift accepteert onder meer dat bij het ruiken aan wattenschijfjes alleen de okselgeur wordt beoordeeld (geen geur van andere lichaamsdelen) en dat het uiterlijk/aantrekkelijkheid van proefpersonen het oordeel niet kan beïnvloeden. Er moet blijken dat andere variabelen geen rol spelen; alleen zeggen dat de geur beter te ruiken is, is onvoldoende."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n   Als je aan een wattenschijfje ruikt, ruik je alleen de okselgeur (en niet\nde geur van andere lichaamsdelen).\n   Als er aan de oksel geroken wordt kan het uiterlijk van de proefpersoon\nhet oordeel over de geur beïnvloeden.\n  De okselgeur van aantrekkelijk gevonden proefpersonen wordt\nwaarschijnlijk positiever beoordeeld.\nOpmerking\nUit het antwoord moet blijken dat er bij het gebruik van wattenschijfjes\nandere variabelen geen rol spelen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-09.png",
+      "sha256": "8f893e60409745c36462f846bd7d65aea17b922b1bf9bb6ecc80ae3515f87424",
+      "contentType": "image/png",
+      "sizeBytes": 189292,
+      "alt": "Contextfragment 9 bij Okselfris"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-18-79687ee9364a.png",
+      "sha256": "ef96aa07431dff0bc0e367c7d26281c7973d95cc2ed04a9b681b49399a9cbfd7",
+      "contentType": "image/png",
+      "sizeBytes": 10268,
+      "alt": "Examenopgave 18"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-open-18.jpg?v=bc601c8da5291b1fd28a657f9f08ec60e2a7b18b1aa2c01a7be2ed511d9f4df5",
+      "sha256": "bc601c8da5291b1fd28a657f9f08ec60e2a7b18b1aa2c01a7be2ed511d9f4df5",
+      "contentType": "image/jpeg",
+      "sizeBytes": 81115,
+      "alt": "Officieel correctievoorschrift bij vraag 18"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q18",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-04"
+  }
+}
