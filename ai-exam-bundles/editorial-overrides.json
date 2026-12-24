@@ -1058,6 +1058,51 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift accepteert onder meer: inheemse planten worden weggeconcurreerd; bestuivers van inheemse planten worden weggevangen; of de Portugese zonnedauw kan een ziekte bij zich dragen. Eén concreet risico volstaat. Er is geen specifieke BiNaS-tabel voor de gevolgen van introductie van deze exotische soort."
       ]
+    },
+    "havo-2022-t1-q18": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bepaal eerst wat de onderzoekers precies willen meten: de geur die uit de oksel afkomstig is. Als de beoordelaars de persoon zelf ruiken of zien, kunnen geuren van andere lichaamsdelen en het uiterlijk van de proefpersoon de beoordeling beïnvloeden."
+        },
+        {
+          "stage": 2,
+          "text": "Een wattenschijfje dat alleen onder de oksel heeft gezeten, neemt vooral de okselgeur op. De beoordelaars ruiken het schijfje zonder de persoon te zien; zo beïnvloedt aantrekkelijkheid of uiterlijk het oordeel niet en wordt de meting specifieker."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift accepteert onder meer dat bij het ruiken aan wattenschijfjes alleen de okselgeur wordt beoordeeld (geen geur van andere lichaamsdelen) en dat het uiterlijk/aantrekkelijkheid van proefpersonen het oordeel niet kan beïnvloeden. Er moet blijken dat andere variabelen geen rol spelen; alleen zeggen dat de geur beter te ruiken is, is onvoldoende."
+      ]
+    },
+    "havo-2022-t1-q19": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk na over de bacteriën die al op de huid/oksels van de ontvanger aanwezig zijn. De getransplanteerde Corynebacterium moet daar kunnen overleven en zich vestigen; andere bacteriën kunnen om dezelfde ruimte en voedingsstoffen concurreren."
+        },
+        {
+          "stage": 2,
+          "text": "Het antibioticum doodt een deel van de al aanwezige bacteriën van de ontvanger. Daardoor is er minder concurrentie voor de getransplanteerde Corynebacterium, die zich vervolgens makkelijker kan vestigen. Benoem dus zowel het effect van het antibioticum als het gevolg voor de transplantatie."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift vereist twee onderdelen: (1) door het antibioticum worden bacteriën van de ontvanger gedood; (2) daardoor is er minder concurrentie voor de getransplanteerde bacteriën. Alleen zeggen dat het antibioticum bacteriën doodt is onvoldoende voor het tweede scorepunt."
+      ]
+    },
+    "havo-2022-t1-q20": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bepaal de onafhankelijke variabele: het gebruik van wasmiddel. Maak twee vergelijkbare groepen kledingstukken of lapjes waarop Corynebacterium aanwezig is. Behandel de ene groep met wasmiddel en de andere zonder wasmiddel; houd het wasprogramma en overige omstandigheden gelijk."
+        },
+        {
+          "stage": 2,
+          "text": "Bepaal daarna wat je meet: de aanwezigheid of hoeveelheid/activiteit van Corynebacterium. Meet bij beide groepen vóór en na het wassen hoeveel bacteriën aanwezig zijn. Zo kun je het verschil tussen wassen met en zonder wasmiddel vergelijken."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift kent drie punten toe: (1) twee groepen kledingstukken/lapjes met Corynebacterium; (2) één groep wassen met wasmiddel en één zonder wasmiddel, met overige omstandigheden gelijk; (3) aanwezigheid/activiteit van bacteriën (voor en) na het wassen meten. Alleen beschrijven dat één shirt wordt gewassen is geen vergelijkend experiment."
+      ]
     }
   }
 }
