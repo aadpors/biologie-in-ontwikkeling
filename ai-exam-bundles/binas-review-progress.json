@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:34:42.549Z",
+  "generatedAt": "2026-12-24T18:35:05.197Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -2207,7 +2207,7 @@
       "hintsStatus": "drafted_need_review",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Conceptuele hints voorbereid op basis van classificatie M2.3 en CV-samenvatting (zuurstoftekort). Tabel 68A als mogelijke ondersteunende bron opgenomen in editorial override, maar exacte vraag/contextafbeeldingen zijn nog niet inhoudelijk gelezen; tabelkoppeling en hints moeten nog op de volledige vraag worden gecontroleerd. Niet gevalideerd."
+      "notes": "CV vraagt om verklaring van zuurstoftekort bij waterverzadigde bodem. Tabel 68A (overzicht dissimilatie van glucose) is inhoudelijk plausibel als ondersteuning; nog niet rechtstreeks in BiNaS 7 geverifieerd. Hints aangescherpt op waterverzadiging, beperkte zuurstofaanvoer en voortgaande zuurstofconsumptie door wortelcellen. Vraag/contextbeeld niet visueel gecontroleerd; blijft hints_drafted."
     },
     "havo-2022-t2-q10": {
       "questionId": "havo-2022-t2-q10",
