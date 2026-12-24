@@ -2390,10 +2390,10 @@
       "sourceFingerprint": "f3215c39897ed1cedcd505274c0ef68593346088c7c32e38be663d779de63468",
       "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "drafted_need_review",
+      "hintsStatus": "validated",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Inhoudelijke beeldcontrole blijft vereist."
+      "notes": "Vraagtekst, context en officieel CV visueel gecontroleerd. Zeldzame aanwezigheid van gebruikte melkzuurbacteriën verbetert de validiteit/toeschrijving; meerdere stelletjes verbeteren betrouwbaarheid/herhaalbaarheid. CV-antwoord C. Geen BiNaS nodig."
     },
     "havo-2022-t2-q26": {
       "questionId": "havo-2022-t2-q26",
