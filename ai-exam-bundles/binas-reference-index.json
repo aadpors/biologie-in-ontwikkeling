@@ -9,7 +9,7 @@
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
     "uniqueTableReferences": 47,
-    "questionsWithBiNaSReference": 70
+    "questionsWithBiNaSReference": 72
   },
   "tables": [
     {
@@ -207,10 +207,12 @@
       "edition": "7e editie",
       "table": "80A",
       "questionIds": [
-        "havo-2022-t3-q23"
+        "havo-2022-t3-q23",
+        "havo-2023-t1-q30"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A (Stamcellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A (Stamcellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A (stamcellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Stamcellen",
       "titleStatus": "checked_against_private_binas_7",
@@ -387,10 +389,12 @@
       "edition": "7e editie",
       "table": "84I1",
       "questionIds": [
-        "havo-2022-t3-q22"
+        "havo-2022-t3-q22",
+        "havo-2023-t1-q31"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I1 (Bloedcellen: ontwikkeling) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I1 (Bloedcellen: ontwikkeling) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I1 (bloedcellen: ontwikkeling) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Bloedcellen: ontwikkeling",
       "titleStatus": "checked_against_private_binas_7",
