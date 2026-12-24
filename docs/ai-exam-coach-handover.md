@@ -111,6 +111,14 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
   - `havo-2022-t1-q17` — geen BiNaS-tabel: de CV accepteert als risico's dat inheemse planten worden weggeconcurreerd, bestuivers van inheemse planten worden weggevangen of een ziekte wordt geïntroduceerd.
 - BiNaS 81E is visueel gecontroleerd op de pagina over hout- en bastvaten. Er is geen tabelinhoud of afbeelding gekopieerd.
 
+### Negende inhoudelijke batch — havo 2022 tijdvak 1, context Okselfris (24 december 2026)
+
+- Drie vragen uit de contextgroep `Okselfris` zijn van twee stapsgewijze hints voorzien; geen ervan heeft een directe BiNaS-tabelverwijzing:
+  - `havo-2022-t1-q18` — de wattenschijfjes isoleren de okselgeur van geuren van andere lichaamsdelen en voorkomen dat uiterlijk/aantrekkelijkheid de beoordeling beïnvloedt. De hint benoemt het beheersen van verstorende variabelen.
+  - `havo-2022-t1-q19` — het antibioticum doodt aanwezige bacteriën van de ontvanger en vermindert daarmee de concurrentie voor de getransplanteerde Corynebacterium. Het CV heeft twee afzonderlijke scorepunten.
+  - `havo-2022-t1-q20` — gecontroleerd vergelijkend wasexperiment: twee groepen kleding/lapjes met Corynebacterium, wassen met en zonder wasmiddel onder gelijke omstandigheden, bacteriën vóór en na meten. Het CV onderscheidt drie beoordelingscriteria.
+- De vragen toetsen onderzoeksopzet, variabelenbeheersing en microbiële concurrentie; er is geen specifieke BiNaS-tabel die de gevraagde proefopzetten rechtstreeks ondersteunt.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
