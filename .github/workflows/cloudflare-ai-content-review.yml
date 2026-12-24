@@ -67,6 +67,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          BIOSCOPE_CLOUDFLARE_AI_ENABLED: ${{ vars.BIOSCOPE_CLOUDFLARE_AI_ENABLED }}
           BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED: ${{ vars.BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED }}
         run: |
           node scripts/run-cloudflare-content-review.mjs \
