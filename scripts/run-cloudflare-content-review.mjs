@@ -81,10 +81,19 @@ function readUsage(filename) {
   return value;
 }
 
-function responseNeurons(model, payload) {
-  const usage = payload?.result?.usage || payload?.usage || {};
-  const input = Number(usage.prompt_tokens ?? usage.input_tokens ?? 0);
-  const output = Number(usage.completion_tokens ?? usage.output_tokens ?? 0);
+export function responseNeurons(model, payload) {
+  const usage = payload?.result?.usage || payload?.usage;
+  const inputRaw = usage?.prompt_tokens ?? usage?.input_tokens;
+  const outputRaw = usage?.completion_tokens ?? usage?.output_tokens;
+  const input = Number(inputRaw);
+  const output = Number(outputRaw);
+  if (inputRaw === undefined || outputRaw === undefined ||
+      !Number.isFinite(input) || !Number.isFinite(output) ||
+      input < 0 || output < 0 || input + output === 0) {
+    const error = new Error("Cloudflare usage-metadata ontbreekt of is ongeldig; neurons kunnen niet veilig worden begrensd.");
+    error.transient = true;
+    throw error;
+  }
   const inputRate = model === CLOUDFLARE_MODELS.primary ? 9091 : 40909;
   const outputRate = model === CLOUDFLARE_MODELS.primary ? 27273 : 290909;
   const calculated = Math.ceil(input * inputRate / 1_000_000 + output * outputRate / 1_000_000);
