@@ -101,7 +101,8 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
       mastery_level: "verklaren",
       mastery_verb: "Uitleggen",
       evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
-      additional_matches: []
+      additional_matches: [],
+      uncertainties: []
     }
   };
   assert.equal(validateSyllabusResult(result, {
@@ -147,7 +148,8 @@ test("BiNaS candidate validation requires known table IDs and exactly two hint s
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
     referenceTables: [{ table: "84C1", rationale: "De vraag vraagt om hartanatomie." }],
-    hints: [{ stage: 1, text: "Zoek de relevante structuur." }, { stage: 2, text: "Koppel de structuur aan de functie." }]
+    hints: [{ stage: 1, text: "Zoek de relevante structuur." }, { stage: 2, text: "Koppel de structuur aan de functie." }],
+    uncertainties: []
   };
   assert.equal(validateBinasResult(result, { question, binasIndex: index }).valid, true);
   const bad = structuredClone(result);
