@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1133,
-    "referenceVerified": 1,
-    "noBinasNeeded": 0,
-    "hintsDrafted": 71,
-    "validated": 0
+    "notStarted": 1125,
+    "referenceVerified": 2,
+    "noBinasNeeded": 2,
+    "hintsDrafted": 79,
+    "validated": 5
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -2409,89 +2409,102 @@
       "questionId": "havo-2022-t2-q29",
       "bundleComplete": true,
       "sourceFingerprint": "b473f133e52334b25b345a373f9058fc3a371aebdfd5787561fdfff944cdfbb4",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "82E",
+        "82F"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "De exacte vraag-, context- en CV-beelden zijn visueel gecontroleerd. Het officiële CV accepteert één van drie verklaringen: lagere pH waardoor kristallen niet oplossen, afbraak door verteringsenzymen of afwezigheid van receptoren. Tabellen 82E (Verteringsenzymen) en 82F (Samenstelling verteringssappen) zijn in de privé-BiNaS visueel gecontroleerd. De hint geeft geen volledige antwoordformulering weg en laat de leerling één mechanisme kiezen."
     },
     "havo-2022-t2-q30": {
       "questionId": "havo-2022-t2-q30",
       "bundleComplete": true,
       "sourceFingerprint": "54bdc6164402412323c7c46e07c05b81a49ecf219aad33065492da7e7ce8574b",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "De exacte vraag- en contextbeelden en het officiële CV zijn gecontroleerd. De CV-volgorde is onjuist, onjuist, juist. Er is geen directe BiNaS-tabel gevonden die deze selectie voor Cry-resistentie bij katoendaguiltjes uitlegt. BiNaS 94D behandelt antibiotica en resistentiemechanismen; dat is geen directe bron voor de drie beweringen in deze vraag. Daarom bewust geen tabelnummer toegevoegd."
     },
     "havo-2022-t2-q31": {
       "questionId": "havo-2022-t2-q31",
       "bundleComplete": true,
       "sourceFingerprint": "e05e8286f2eb5cf077753dd09c14db42f96ee3ba931011bbb20881a27cef42c2",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "De exacte vraag- en contextbeelden en het officiële CV zijn gecontroleerd. Het CV kent één punt toe voor overleving van niet-resistente dieren op de niet-GM-stroken en één punt voor kruising met resistente dieren waardoor veel niet-resistente/heterozygote nakomelingen ontstaan. Er is geen directe BiNaS-tabel gevonden die dit refugiumprincipe en de gevraagde populatiegenetische redenering behandelt; geen tabelnummer geforceerd."
     },
     "havo-2022-t2-q32": {
       "questionId": "havo-2022-t2-q32",
       "bundleComplete": true,
       "sourceFingerprint": "a96d7025d2702b040fcc5be6f40e686355942bba96e642dcd847b32fe10df822",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "71G"
+      ],
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "De opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt C. Tabel 71G (Genetische code) is visueel gecontroleerd. Redactioneel probleem: de context vermeldt alleen dat door één puntmutatie serine wordt ingebouwd in plaats van leucine. De drie antwoordopties bevatten leucinecodons; volgens tabel 71G kan elk van deze codons met één nucleotideverandering in een serinecodon veranderen. De gegeven informatie lijkt daarom onvoldoende om uitsluitend C te rechtvaardigen. Status blijft reference_verified en niet validated; laat de opgave/CV-relatie eerst inhoudelijk herbeoordelen."
     },
     "havo-2022-t2-q33": {
       "questionId": "havo-2022-t2-q33",
       "bundleComplete": true,
       "sourceFingerprint": "bdd78d4e42d5d2b30bc26ac642bcec67497374ed3f784950055fd292a50841a1",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "71M1"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "De exacte opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt A. Tabel 71M1 (DNA-techniek, gebruik van plasmiden en geninbouw in planten) is visueel gecontroleerd en ondersteunt de techniek van geninbouw. De verklaring waarom een ander toxine de bestaande resistentie kan omzeilen volgt uit de examcontext, niet uit de BiNaS-tabel. Deze beperking moet in de hintcontext behouden blijven."
     },
     "havo-2022-t2-q34": {
       "questionId": "havo-2022-t2-q34",
       "bundleComplete": true,
       "sourceFingerprint": "9ef127ae5234ee6d24294b185acb9ac3f7c62c183fc780b918a1865f140637a2",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "88A"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "De exacte opgave-, context- en CV-beelden zijn gecontroleerd. Het CV verlangt de Schwanncellen als bouwende cellen en versnelling/sprongsgewijze voortgeleiding of isolatie als functie. Tabel 88A (Zenuwcellen) is visueel gecontroleerd; de afbeelding toont Schwanncellen, myelineschede en insnoeringen van Ranvier."
     },
     "havo-2022-t2-q35": {
       "questionId": "havo-2022-t2-q35",
       "bundleComplete": true,
       "sourceFingerprint": "682ceeded5053a464de522b3c86424f5e8c69b25a13e528d497d9e47d8e36e37",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84J4"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "De exacte opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt antwoord B. Tabel 84J4 (Ontstekingsreactie) is visueel gecontroleerd en sluit aan bij de rol van macrofagen/fagocyten bij het opruimen van celresten."
     },
     "havo-2022-t2-q36": {
       "questionId": "havo-2022-t2-q36",
       "bundleComplete": true,
       "sourceFingerprint": "3a7144fde96dbe2b1455fdb5e98d1b4558cd2ffa8ff1be2329d1ee0ced87ae24",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "88F"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "De exacte opgave-, context- en CV-beelden zijn gecontroleerd; het officiële CV vermeldt B. Tabel 88F (Uitwisseling K+ en Na+ door het celmembraan bij actiepotentiaal) is visueel gecontroleerd en toont het openen van Na+-poorten bij de drempelwaarde en de daaropvolgende depolarisatie."
     },
     "havo-2022-t2-q37": {
       "questionId": "havo-2022-t2-q37",
