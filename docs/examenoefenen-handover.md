@@ -714,3 +714,37 @@ De zeven centrale records zijn opgeslagen met rationale, bewijs, specificatieref
 Havo 2021 tijdvak 2 vragen 1–30 zijn inhoudelijk herbeoordeeld aan de hand van de havo-syllabus CE 2028 versie 2, originele contexten, opgaven en correctievoorschrift. De zes contextgroepen in deze batch zijn Bionisch oog (Q1–6), Zilte landbouw (Q7–13), De Mont Blanc: adembenemend (Q14–18), Modificatie van malariamuggen (Q19–22), Klimaat en hommel-evolutie (Q23–27) en Zwemmerseuk (Q28–30). De centrale records bevatten de concrete specificatierij, rationale, bewijs en beheersingsmetadata. Zie docs/ai-exam-coach-handover.md voor de volledige uitwerking.
 
 Centrale voortgang: 73/1.189 vragen volledig op detailniveau beoordeeld; 1.116 vragen staan nog open. Havo 2021 tijdvak 2 Q31–42 moet nog worden behandeld. De dataset wordt na deze wijzigingen opnieuw door de publicatieworkflow gevalideerd; deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 2, vragen 31–42
+
+De tweede contextgroep van havo 2021 tijdvak 2 is nu inhoudelijk herbeoordeeld aan de hand van de originele examenopgaven, het correctievoorschrift en de CvTE-syllabus havo CE 2028 versie 2. Het betreft **Amerikaanse vogelkers (Q31–38)** en **Boerderijstof beschermt tegen astma (Q39–42)**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Niveau / syllabuswerkwoord |
+|---|---|---|---|
+| 31 | P3.1 Voedselrelatie | P3.1 specificatie 1 | benoemen / beschrijven |
+| 32 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 33 | Geen directe koppeling | gemotiveerde `no_direct_match` | — |
+| 34 | A11 Vorm-functie-denken | A11.3 | vaardigheid / n.v.t. |
+| 35 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 4 | beargumenteren / (Be)argumenteren |
+| 36 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 4 | beargumenteren / (Be)argumenteren |
+| 37 | A8 Natuurwetenschappelijk instrumentarium | A8.7 | vaardigheid / n.v.t. |
+| 38 | P4.3 Selectie | P4.3 specificatie 1 | verklaren / uitleggen |
+| 39 | O2.2 Hormonale regulatie | O2.2 specificatie 3 | benoemen / beschrijven |
+| 40 | O3.1 Afweer | O3.1 specificatie 3 | benoemen / beschrijven |
+| 41 | O3.1 Afweer | O3.1 specificatie 1 | benoemen / beschrijven |
+| 42 | A8 Natuurwetenschappelijk instrumentarium | A8.7 | vaardigheid / n.v.t. |
+
+**Belangrijke inhoudelijke correcties en afbakeningen**
+
+- **Q33:** geen geforceerde koppeling aan P4.2 of A13. De vraag toetst het ecologische voordeel van reeds aanwezige genetische variatie bij introductie in een nieuw gebied. P4.2.1 en A13.1 gaan over het ontstaan van genetische variatie door willekeurige mutatie; dat is niet wat hier wordt gevraagd. Er is geen rechtstreeks passende genummerde CE-specificatie. De oude globale P4.2-classificatie blijft niet als directe detailkoppeling staan.
+- **Q34:** de eerdere koppeling aan O1.6 Transport is niet juist. Die specificatie gaat hier over de menselijke bloedsomloop en bloedbestanddelen. De vraag toetst de relatie tussen bouw en werking van hout- en bastvaten en hun transportfunctie in een plant; dat valt onder A11.3 Vorm-functie-denken.
+- **Q35–36:** de eerdere koppeling van Q36 aan P3.2 Duurzame ontwikkeling is vervangen. Beide vragen staan in de context van een exoot en natuurbeheer en toetsen de invloed van menselijke beheermaatregelen op de zelfregulatie van ecosystemen: P1.3.4. Q35 toetst het terugkomen van planten uit zaden of wortelresten; Q36 de ecologische neveneffecten van schapenbegrazing.
+- **Q37 en Q42:** A8 is alleen gekoppeld omdat het verwerken en interpreteren van tabel-/grafiekgegevens de feitelijke leerlinghandeling is. Het gaat dus niet om een automatische vaardigheidskoppeling alleen omdat een tabel of diagram in de opgave staat.
+- **Q38–41:** de specifieke koppelingen volgen de feitelijk getoetste selectie-, hormonale-regulatie- en afweerinhoud. Het correctievoorschrift ondersteunt de koppelingen: Q38 selectievoordeel, Q39 adrenaline/noradrenaline, Q40 vorming van antistoffen bij specifieke afweer en Q41 de voorlopercellen van IgE-producerende cellen en eosinofiele granulocyten.
+
+De twaalf centrale vraagrecords zijn bijgewerkt met de nieuwe specificatiereferentie, motivering, concreet bewijs en beheersingsmetadata. Elf vragen hebben een directe CE-koppeling; Q33 is bewust en gemotiveerd als `no_direct_match` vastgelegd. De afzonderlijke SLO-koppelingen vanaf 2029 zijn niet gewijzigd.
+
+**Voortgang:** de centrale bronrubricering komt hiermee op **85 van 1.189** volledig op detailniveau beoordeelde vragen; **1.104** blijven open. Na herbouw van de oefendataset is de verwachte verdeling 85 `complete` en 1.104 `pending`; het aantal gemotiveerde `no_direct_match`-vragen wordt dan 3. De gepubliceerde dataset is in deze wijzigingsbranch nog niet herbouwd en blijft dus op de eerder gepubliceerde telling staan totdat de wijziging is samengevoegd en de publicatieworkflow opnieuw is uitgevoerd.
+
+**Vervolg:** begin bij havo 2021 tijdvak 3, vraag 1. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
