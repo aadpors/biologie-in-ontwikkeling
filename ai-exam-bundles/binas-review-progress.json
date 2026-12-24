@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 163,
+    "notStarted": 155,
     "referenceVerified": 63,
     "noBinasNeeded": 122,
-    "hintsDrafted": 876,
-    "validated": 93
+    "hintsDrafted": 788,
+    "validated": 38
   },
   "questions": {
     "havo-2021-t1-q01": {
