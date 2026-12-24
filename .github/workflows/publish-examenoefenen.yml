@@ -162,8 +162,174 @@ jobs:
           elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ] || [ "$STORED_SOURCE_BRANCH" != "$CURRENT_SOURCE_BRANCH" ]; then
             DATASET_CHANGED=true
           fi
+          # Separate generated CV snippets and UI/browser checks from AI-only review edits.
+          # The exam source fingerprint controls data rebuilds; path-specific code changes
+          # control only the validation stages they can actually affect.
+          SNIPPETS_CHANGED="$DATASET_CHANGED"
+          BROWSER_CHANGED="$DATASET_CHANGED"
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            SNIPPETS_CHANGED=true
+            BROWSER_CHANGED=true
+          else
+            CHANGED_PATHS="$(git diff --name-only HEAD^ HEAD || true)"
+            if printf '%s\n' "$CHANGED_PATHS" | grep -Fxq 'scripts/render-published-cv-snippets.py'; then
+              SNIPPETS_CHANGED=true
+            fi
+            if printf '%s\n' "$CHANGED_PATHS" | grep -Eq '^(examenoefenen.html|scripts/build-examenoefenen-data.mjs|scripts/exam-context-group-utils.mjs|scripts/exam-context-group-utils.test.mjs|scripts/exam-context-titles.json|scripts/exam-context-group-overrides.json|scripts/exam-source-document-utils.mjs|scripts/exam-source-document-overrides.json|scripts/exam-interaction-type-utils.mjs|scripts/exam-publish-content.mjs|scripts/exam-erratum-utils.mjs|scripts/exam-score-override-utils.mjs|scripts/exam-correct-answer-utils.mjs|scripts/exam-closed-answer-utils.mjs|scripts/legacy-binary-answer-keys.json|scripts/closed-answer-score-overrides.json|tests/examenoefenen-browser-test.cjs)
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Nieuwe examendata of gewijzigde antwoordmodelweergave gevonden."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
+          fi
+
+      - name: Validate current CE rubric coverage before publishing new exam data
+        if: steps.detect.outputs.dataset_changed == 'true'
+        working-directory: website
+        run: node tests/exam-programme-rubricering-test.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
+
+      - name: Build the normalized exam practice dataset
+        if: steps.detect.outputs.dataset_changed == 'true'
+        working-directory: website
+        env:
+          EXAM_DATA_SOURCE_BRANCH: data/examenverwerker-sync
+        run: |
+          node scripts/build-examenoefenen-data.mjs \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data \
+            "${{ steps.detect.outputs.source_sha }}" \
+            exam-data/bioscope-examenoefenen.json
+
+      - name: Set up Python for official answer-model snippets
+        if: steps.detect.outputs.snippets_changed == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the official PDF snippet renderer
+        if: steps.detect.outputs.snippets_changed == 'true'
+        run: pip install PyMuPDF
+
+      - name: Render answer-model snippets for eligible open questions
+        if: steps.detect.outputs.snippets_changed == 'true'
+        working-directory: website
+        run: |
+          python scripts/render-published-cv-snippets.py \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data \
+            exam-data/bioscope-examenoefenen.json
+
+      - name: Build independently reviewed AI exam-source bundles
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: node scripts/build-ai-exam-bundles.mjs exam-data/bioscope-examenoefenen.json ../examenverwerker-source/examenverwerker/0.19/synced-data ai-exam-bundles
+
+      - name: Refresh BiNaS reference index and review progress
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: node scripts/build-binas-reference-index.mjs
+
+      - name: Upload generated AI source bundles for content review
+        if: always() && steps.detect.outputs.changed == 'true' && hashFiles('website/ai-exam-bundles/manifest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-ai-exam-bundle-review-candidates
+          path: website/ai-exam-bundles/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Validate the complete website and exam dataset
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: |
+          node --check scripts/build-examenoefenen-data.mjs
+          node --check scripts/exam-context-group-utils.mjs
+          node --check tests/exam-context-group-utils.test.mjs
+          node --test tests/exam-context-group-utils.test.mjs
+          node --check scripts/exam-closed-answer-utils.mjs
+          node --check scripts/exam-source-document-utils.mjs
+          node --check scripts/exam-publish-fingerprint.mjs
+          node --check scripts/build-ai-exam-bundles.mjs
+          node --check scripts/build-binas-reference-index.mjs
+          node --test tests/exam-source-document-utils.test.mjs tests/exam-publish-fingerprint.test.mjs
+          node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs
+          node --check tests/exam-programme-rubricering-test.mjs
+          node scripts/validate-site.mjs
+
+      - name: Install Chromium browser test dependencies
+        if: steps.detect.outputs.browser_changed == 'true'
+        working-directory: website
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start the website for browser validation
+        if: steps.detect.outputs.browser_changed == 'true'
+        working-directory: website
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/bioscope-site.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/bioscope-site.log"
+          exit 1
+
+      - name: Exercise all published questions and context groups
+        if: steps.detect.outputs.browser_changed == 'true'
+        working-directory: website
+        run: node tests/examenoefenen-browser-test.cjs
+
+      - name: Upload browser review screenshots
+        if: always() && steps.detect.outputs.browser_changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-exam-publication-browser-review
+          path: website/artifacts/examenoefenen-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Commit and publish the validated exam dataset to main
+        if: steps.detect.outputs.changed == 'true' && github.event_name != 'pull_request'
+        working-directory: website
+        env:
+          SOURCE_SHA: ${{ steps.detect.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exam-data/bioscope-examenoefenen.json exam-snippets/ ai-exam-bundles/
+          if git diff --cached --quiet; then
+            echo "Dataset is al actueel; geen commit nodig."
+            exit 0
+          fi
+          git commit -m "Publish reviewed biology exams from Examenverwerker"
+          # Main can receive unrelated commits while the browser checks run.
+          # Rebase this generated-data commit onto the latest main before pushing.
+          # Never force-push: abort on a real content conflict.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "The publication commit conflicts with a newer main commit; no push was attempted." >&2
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Validated exam dataset and answer-model snippets published to main."
+              exit 0
+            fi
+            echo "main advanced during publication attempt $attempt; retrying with the latest main."
+          done
+          echo "Could not publish after three safe fast-forward attempts." >&2
+          exit 1
+; then
+              BROWSER_CHANGED=true
+            fi
+          fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
           echo "dataset_changed=$DATASET_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "snippets_changed=$SNIPPETS_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "browser_changed=$BROWSER_CHANGED" >> "$GITHUB_OUTPUT"
           if [ "$DATASET_CHANGED" = "true" ] || [ "$CODE_CHANGED" = "true" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "Nieuwe examendata of gewijzigde antwoordmodelweergave gevonden."
