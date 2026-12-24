@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — na BiNaS-reviewbatch havo 2022 tijdvak 2, vragen 37–44
+Laatst bijgewerkt: 24 december 2026 — na BiNaS-reviewbatch havo 2022 tijdvak 3, vragen 1–8
 
 ## Doel en uitgangspunten
 
@@ -1607,4 +1607,20 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - `havo-2022-t2-q43` — bloedstolling en remming door hirudine; twee hints voorbereid. CV-volgorde: fibrinogeen, hirudine, trombine, fibrine. Tabel 84H vermeldt fibrinogeen in plasma, maar toont niet het gevraagde stollingsproces of de remming door hirudine; daarom geen BiNaS-koppeling toegevoegd. Status: `no_binas_needed`.
 - `havo-2022-t2-q44` — onafhankelijke en afhankelijke variabele; twee hints voorbereid. CV: wel/geen lieslaarzen of blote benen; aantal gevangen bloedzuigers. Geen BiNaS-tabel nodig. Status: `no_binas_needed`.
 - Voortgang na deze batch: 3 vragen gevalideerd met een BiNaS-koppeling en 5 vragen zonder BiNaS-koppeling. Acht vragen hebben nu hints die aan opgave, context en CV zijn getoetst.
-- Volgende batch: havo 2022 tijdvak 2, vragen 45–52. De BiNaS-bron blijft privé; alleen tabelnummers, eigen hints en noodzakelijke redactionele notities worden in de publieke projectbestanden opgenomen.
+- havo 2022 tijdvak 2 bevat in de manifest 44 vragen en is met vraag 44 afgerond. De volgende batch is gestart in havo 2022 tijdvak 3. De BiNaS-bron blijft privé; alleen tabelnummers, eigen hints en noodzakelijke redactionele notities worden in de publieke projectbestanden opgenomen.
+
+
+### Dertiende inhoudelijke batch — havo 2022 tijdvak 3, vragen 1–8 (24 december 2026)
+
+- Correctie op de vorige vooruitblik: havo 2022 tijdvak 2 bevat volgens de manifest 44 vragen; er bestaan geen bundels voor vragen 45–52. De volgende chronologische set is daarom havo 2022 tijdvak 3.
+- De opgavebeelden, bijbehorende contextfragmenten en officiële correctievoorschriften van vragen 1–8 zijn visueel gecontroleerd. De relevante BiNaS-tabellen zijn gecontroleerd in het privé-exemplaar. De volledige BiNaS-PDF en afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd.
+- `havo-2022-t3-q01` — route van de meetpil door het verteringsstelsel; CV: 7–6–3–2–4. BiNaS 7 `82C` (Verteringsorganen) visueel gecontroleerd. Status: `validated`.
+- `havo-2022-t3-q02` — grootheid en eenheid bij grafiek; CV: hartslagfrequentie, slagen per minuut/BPM. Geen BiNaS nodig. Status: `no_binas_needed`.
+- `havo-2022-t3-q03` — warmteproductie bij inspanning; CV: (aerobe) dissimilatie/verbranding. BiNaS 7 `68A` (Overzicht dissimilatie van glucose) visueel gecontroleerd. Status: `validated`.
+- `havo-2022-t3-q04` — temperatuurregeling en bloeddruk; CV: wordt overschreden, groter, daalt. BiNaS 7 `87B` (Warmteregulatie) visueel gecontroleerd. Status: `validated`.
+- `havo-2022-t3-q05` — pacemakercellen; CV: sinusknoop/(natuurlijke) pacemaker(cellen). BiNaS 7 `84D2` (Prikkelgeleiding van het hart) visueel gecontroleerd. Status: `validated`.
+- `havo-2022-t3-q06` — boezemfibrilleren en bloeddruk; CV vraagt de causale keten van minder effectieve boezemcontractie naar minder vulling van de kamers en minder bloed per slag. BiNaS 7 `84D1` (Hartcyclus) en `84D3` (Relatie bloeddruk, stroomsterkte, ECG en harttonen) visueel gecontroleerd. Status: `validated`.
+- `havo-2022-t3-q07` — ECG bij boezemfibrilleren; CV: B. BiNaS 7 `84D3` visueel gecontroleerd. Status: `validated`.
+- `havo-2022-t3-q08` — gevolgen van langere kamerd diastole; CV: juist, onjuist, juist. BiNaS 7 `84D1` (Hartcyclus) visueel gecontroleerd. De vraag is een zelfstandige vraag zonder context; dit is gecontroleerd aan de hand van de vraaguitsnede. Status: `validated`.
+- Voortgang na deze batch: 7 vragen gevalideerd met passende BiNaS-verwijzing; 1 vraag als geen BiNaS nodig gemarkeerd. Acht vragen hebben hints die aan opgave, context en CV zijn getoetst.
+- Volgende batch: havo 2022 tijdvak 3, vragen 9–16.
