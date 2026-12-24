@@ -8,8 +8,8 @@
   },
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
-    "uniqueTableReferences": 43,
-    "questionsWithBiNaSReference": 49
+    "uniqueTableReferences": 44,
+    "questionsWithBiNaSReference": 52
   },
   "tables": [
     {
@@ -71,7 +71,8 @@
       "table": "68A",
       "questionIds": [
         "havo-2022-t2-q01",
-        "havo-2022-t3-q03"
+        "havo-2022-t3-q03",
+        "havo-2022-t3-q10"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A (overzicht dissimilatie van glucose) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
@@ -85,15 +86,17 @@
       "table": "69A",
       "questionIds": [
         "havo-2022-t1-q02",
-        "havo-2022-t1-q05"
+        "havo-2022-t1-q05",
+        "havo-2022-t3-q11"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese en koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont dat C3-suiker kan worden gebruikt voor de vorming van onder meer vetzuren; de tabel beschrijft niet alle tussenstappen van de vetzuursynthese.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese en koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel ondersteunt de rol van licht en CO₂ bij autotrofe koolstofassimilatie; de heterotrofe opname van glucose volgt uit de examenomstandigheden."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese en koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel ondersteunt de rol van licht en CO₂ bij autotrofe koolstofassimilatie; de heterotrofe opname van glucose volgt uit de examenomstandigheden.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese, koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Overzicht fotosynthese, koolstofassimilatie",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -605,6 +608,19 @@
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
       "verificationStatus": "reference_only_not_content_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "93G",
+      "questionIds": [
+        "havo-2022-t3-q14"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G (stikstofkringloop) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Stikstofkringloop",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     }
   ]
 }
