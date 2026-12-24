@@ -1803,3 +1803,14 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Q44 — CV: onjuist/onjuist/onjuist; evolutionaire verwantschap uit gemeenschappelijke voorouders en vertakkingen; geen directe BiNaS-tabel.
 - Voor elk zijn twee hints vastgelegd en status no_binas_needed gezet na inhoudelijke controle. Voortgang: 1.027 not_started, 59 no_binas_needed, 181 hintsDrafted, 38 validated; 1.189 vragen totaal.
 - Geen BiNaS-inhoud of -afbeelding opgeslagen in GitHub of Cloudflare.
+
+
+### Batch havo 2023 tijdvak 1 Q45–48 — context Nierstenen in de bocht (24 december 2026)
+
+- Vraagfragmenten Q45–48, contextfragmenten 21–23 (niersteenonderzoek, siliconen niermodel en resultatenmatrix) en officiële CV-afbeeldingen visueel gecontroleerd.
+- Q45 — CV volgorde 2–3–6–5–1–4: glomerulus, nierbuisje, verzamelbuis, urineleider, blaas, urinebuis; hints over urinevorming en route. Geen directe BiNaS-koppeling.
+- Q46 — CV A: P niermerg, Q nierbekken; modelposities gebruikt; geen directe BiNaS-koppeling.
+- Q47 — CV C: afhankelijke variabele is aandeel uitgeplaste nierstenen; geen BiNaS nodig.
+- Q48 — CV C, alleen uitspraak 2 juist. Resultaten tonen geen dalende uitplas-kans bij grotere stenen (45%, 40%, 50%); hogere positie correspondeert wel met hoger uitplaspercentage (67%, 40%, 29%). De tabel in de examenvraag is de bron.
+- Per vraag twee hints toegevoegd; voortgang nu 1.023 not_started, 63 no_binas_needed, 189 hintsDrafted, 38 validated; 1.189 vragen totaal.
+- Geen BiNaS-inhoud of -afbeelding opgeslagen in GitHub of Cloudflare.
