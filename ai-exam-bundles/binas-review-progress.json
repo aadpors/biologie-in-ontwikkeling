@@ -16,7 +16,7 @@
     "notStarted": 1158,
     "referenceVerified": 0,
     "noBinasNeeded": 0,
-    "hintsDrafted": 46,
+    "hintsDrafted": 48,
     "validated": 0
   },
   "questions": {
@@ -2106,23 +2106,23 @@
       "questionId": "havo-2022-t2-q02",
       "bundleComplete": true,
       "sourceFingerprint": "3a5e3005e5c99be03e9b2dc8e2ba0eace2466712be865ee8e0556e273773365f",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
+      "hintsStatus": "drafted_need_review",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee vraaggerichte hints voorbereid; voorlopige BiNaS-beoordeling: geen directe tabel gevonden voor de specifieke vraag. Context/CV-bewijs en hints nog inhoudelijk valideren; niet goedgekeurd voor leerlingpublicatie."
     },
     "havo-2022-t2-q03": {
       "questionId": "havo-2022-t2-q03",
       "bundleComplete": true,
       "sourceFingerprint": "a5733e3de0196a5e9597bce32cbd59e6fc8122fecbc61fb3e85f1bbd8394bb58",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
+      "hintsStatus": "drafted_need_review",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee vraaggerichte hints voorbereid; voorlopige BiNaS-beoordeling: geen directe tabel gevonden voor de specifieke vraag. Context/CV-bewijs en hints nog inhoudelijk valideren; niet goedgekeurd voor leerlingpublicatie."
     },
     "havo-2022-t2-q04": {
       "questionId": "havo-2022-t2-q04",
