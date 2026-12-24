@@ -780,7 +780,7 @@ De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang:** 93 van de 1.189 vraagkoppelingen zijn nu op detailniveau herbeoordeeld; 1.096 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De herpublicatie na het samenvoegen van PR #171 en de publicatieworkflow voor deze nieuwe batch moeten de gegenereerde oefendataset en AI-bronbundels bijwerken; de bronrubricering is leidend, niet een handmatige aanpassing van de gegenereerde JSON.
 
-**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 9–16, context “Biologische wijn”**. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
+De eerstvolgende contextgroep in dit examen is inmiddels verwerkt in de aanvulling hieronder. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 9–16
