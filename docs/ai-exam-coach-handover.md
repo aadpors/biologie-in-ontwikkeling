@@ -2525,3 +2525,7 @@ Voer één pilot uit met één contextgroep van maximaal 8 vragen:
 - laat de agent uitsluitend een draft-PR openen; geen merge.
 
 Pas na een geslaagde pilot schalen we op naar grotere contextgroepen en de syllabuslane. De PDF blijft in de privé Drive-resource en wordt niet naar de repository gekopieerd.
+
+## Gewenste eindwerking — automatische inhoudsverwerking
+
+De gebruiker wil geen handmatige batches of terugkerende `ga door`-opdrachten. De bestaande examenvragen worden via één initiële backfill verwerkt; iedere nieuwe of gewijzigde Examenverwerker-sync triggert daarna automatisch dezelfde syllabus- en BiNaS-reviewstraat. De complete gewenste keten en de actuele beperkingen van Google Antigravity Free staan in `docs/automatic-exam-processing.md`. De huidige publicatieworkflow bouwt en valideert wel de bundels, maar voert nog geen inhoudelijke AI-review uit.
