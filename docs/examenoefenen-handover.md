@@ -972,3 +972,24 @@ De vijf centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang op deze branch:** 128 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.061 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. Daarmee zijn alle **43 vragen van havo 2021 tijdvak 3** op detailniveau herbeoordeeld. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
 **Vervolg:** havo 2021 tijdvak 3 is afgerond. Ga hierna verder met havo 2022 tijdvak 1, vraag 1, nadat de huidige PR is gevalideerd en samengevoegd.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 1–2
+
+Eerste kleine batch van havo 2022 tijdvak 1: **“Alg doet oliepalm na” (Q1–2)**. De originele opgaven, context en officiële correctievoorschriftfragmenten zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 1 | P3.2 Duurzame ontwikkeling | P3.2 specificatie 3 | verklaren / uitleggen |
+| 2 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 5 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q1:** het antwoord moet een milieuvoordeel van Nederlandse algenolie ten opzichte van palmolie uit Zuidoost-Azië noemen, anders dan het verlies van leefgebied. Het correctievoorschrift accepteert onder meer minder bestrijdingsmiddelen, minder CO2-uitstoot bij verwerking, behoud van bos als CO2-opslag of minder transportenergie. Dit is duurzame ontwikkeling bij voedselproductie (P3.2.3).
+- **Q2:** de alg bouwt vetzuren op uit monosachariden door voortgezette assimilatie. Het correctievoorschrift geeft D. Dit is de vorming van organische bouwstoffen/reservestoffen door assimilatie (M2.3.5).
+
+De twee centrale records zijn bijgewerkt met de exacte specificatie, rationale, bewijs en syllabusbeheersingsniveau. Beide hebben een directe koppeling; de SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 130 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.059 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 3–4**, opnieuw als afzonderlijke kleine batch.
