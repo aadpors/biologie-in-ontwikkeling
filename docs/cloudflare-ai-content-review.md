@@ -21,7 +21,7 @@ Modellen mogen nooit zelf hun eigen uitkomst als onafhankelijk gecontroleerd aan
 Primaire kandidaat: `@cf/google/gemma-4-26b-a4b-it` (tekst, beeld, Nederlands, structured JSON).
 Onafhankelijke controle: `@cf/qwen/qwen3.8-27b` (tekst en beeld, function calling, zero-data-retention).
 
-De Cloudflare-prijsdocumentatie van 23 december 2026 vermeldt 10.000 gratis Workers AI-neurons per dag. Op Workers Free worden nieuwe verzoeken na het bereiken van dat tegoed geweigerd. Op Workers Paid wordt het gebruik boven het tegoed afgerekend. Het dagelijkse tegoed is accountbreed, niet per model of Worker. De workflow moet daarom een conservatief intern budget van maximaal 7.000 geschatte neurons hanteren en nooit billing activeren of upgraden. Cloudflare blijft de uiteindelijke harde quota-grens.
+De gebruiker heeft bevestigd dat het account Workers Free gebruikt en toestemming gegeven voor Workers AI binnen dat gratis plan. De actuele Cloudflare-prijsdocumentatie vermeldt 10.000 neurons per account per UTC-dag. Op Workers Free worden verdere verzoeken na het bereiken van de limiet geweigerd; er is geen betaalde overloop. Op Workers Paid wordt extra gebruik wel afgerekend. Het tegoed is accountbreed, niet per model of Worker. De workflow reserveert intern maximaal 7.000 geschatte neurons per UTC-dag als extra marge. Deze schatting is geen exacte meter voor Cloudflare-verbruik; de harde kostenbeveiliging blijft het Workers Free-plan. De workflow mag nooit upgraden, betaalde overages activeren of een betaald model selecteren.
 
 De gratis modelcatalogus is gewijzigd in 2026. De gekozen modellen staan niet in de actuele lijst van modellen die expliciet een Workers Paid-plan vereisen. Controleer hun beschikbaarheid opnieuw vóór activering.
 
