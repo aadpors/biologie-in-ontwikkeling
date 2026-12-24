@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:52:00.000Z",
+  "generatedAt": "2026-12-24T18:55:00.000Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -2299,13 +2299,13 @@
     "havo-2022-t2-q17": {
       "questionId": "havo-2022-t2-q17",
       "bundleComplete": true,
-      "sourceFingerprint": "d39b4b4f51c1326dee518ff028b7c5c7e6547533e928f1eeefa9c50fddb1f26b",
+      "sourceFingerprint": "d1730c3adf75a6d0dcef395df190042a6e1e67c704a8e77638cef5e51ba1d733",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted_need_review",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
+      "notes": "Voorlopige hint op basis van actuele bundelmetadata, classificatierationale en officiële beoordelingsmaatstaf. Kern: verkorte verblijfsduur van voedselbrij in (met name) de dikke darm vermindert de gelegenheid tot waterresorptie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-tabel noodzakelijk aangetoond."
     },
     "havo-2022-t2-q18": {
       "questionId": "havo-2022-t2-q18",
