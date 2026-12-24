@@ -2404,3 +2404,18 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - De historische SLO-mapping vanaf 2029 is niet gewijzigd en blijft inactief. Deze batch betreft uitsluitend de huidige CE-syllabus.
 - **Voortgang detailcontrole:** 174 van 1.189 vragen expliciet herbeoordeeld; 1.015 wachten nog. Alle bestaande rubriceringsrecords blijven bestaan; dit is inhoudelijke detailcontrole, geen totaal-aantal ontbrekende records.
 - Batch 2 is opgeslagen op dezelfde werkbranch als batch 1. Volgende batch: vwo 2024 tijdvak 2 Q33–40. Contextgroep “Slaap herstelt DNA” is gedeeld met Q29–32; bij Q33–40 eerst de vraaguitsneden en CV-punten afzonderlijk controleren.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch vwo 2024 tijdvak 2 Q33–40 (24 december 2026)
+
+- Q33: **M8.2 Mutatie, spec. 1 (F1.2)** — typen mutaties, insertie en deletie; de vraag beoordeelt uitspraken hierover.
+- Q34: **M4.1 Genregulatie, spec. 1 (D1.1)** — minder chromatine-spiralisatie maakt DNA toegankelijker voor reparatie-enzymen; A5 Onderzoeken was geen passende koppeling.
+- Q35: **M1.1 DNA, spec. 4 (B1.1)** — interpretatie van γH2AX als DNA-schade-indicator in relatie tot chromosoomdynamiek.
+- Q36: **A7 Modelvorming, specs. 4 en 7 (A7)** — experimentele resultaten beoordelen en gebruiken om een causaal model te ondersteunen.
+- Q37: **A8 Natuurwetenschappelijk instrumentarium, specs. 1 en 3 (A8)** — grafiekgegevens aflezen en relatieve kiemingssucces berekenen; biologische context is geen extra eindterm op zichzelf.
+- Q38: **O1.2 Fotosynthese, spec. 3 (B3.2)** — wortelopname van water/mineralen en gevolgen voor assimilatie/groei; oude ecologische P1.3-koppeling versmald/vervangen.
+- Q39: **M2.3 Assimilatie en dissimilatie, spec. 5 (B2.3)** — chlorofyl b, lichtabsorptie en fotosynthese in chloroplasten.
+- Q40: **P1.2 Kringloop, spec. 1 (C3.1)** — symbiose met knolletjesbacteriën en voordeel op nitraatarme bodem; oude P3.1 voedselrelatie-koppeling vervangen.
+- Alle acht records zijn opnieuw beoordeeld tegen de huidige CE-syllabus 2028 versie 2, vraagbeelden en officiële CV. Geen 2029 SLO-koppelingen geactiveerd.
+- **Voortgang detailcontrole:** 182 van 1.189 vragen herbeoordeeld; 1.007 wachten nog.
+- Batch 3 vastgelegd. Volgende batch: vwo 2024 tijdvak 2 Q41–48.
