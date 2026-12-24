@@ -9,7 +9,7 @@
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
     "uniqueTableReferences": 47,
-    "questionsWithBiNaSReference": 55
+    "questionsWithBiNaSReference": 59
   },
   "tables": [
     {
@@ -87,12 +87,14 @@
       "questionIds": [
         "havo-2022-t1-q02",
         "havo-2022-t1-q05",
-        "havo-2022-t3-q11"
+        "havo-2022-t3-q11",
+        "havo-2022-t3-q34"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese en koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont dat C3-suiker kan worden gebruikt voor de vorming van onder meer vetzuren; de tabel beschrijft niet alle tussenstappen van de vetzuursynthese.",
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese en koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel ondersteunt de rol van licht en CO₂ bij autotrofe koolstofassimilatie; de heterotrofe opname van glucose volgt uit de examenomstandigheden.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese, koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese, koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A (overzicht fotosynthese en koolstofassimilatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Overzicht fotosynthese, koolstofassimilatie",
       "titleStatus": "checked_against_private_binas_7",
@@ -426,14 +428,15 @@
       "edition": "7e editie",
       "table": "84L2",
       "questionIds": [
-        "havo-2022-t1-q38"
+        "havo-2022-t1-q38",
+        "havo-2022-t3-q39"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L2 (humorale en cellulaire immuniteit) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Humorale en cellulaire immuniteit",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -507,7 +510,8 @@
       "table": "87B",
       "questionIds": [
         "havo-2022-t1-q41",
-        "havo-2022-t3-q04"
+        "havo-2022-t3-q04",
+        "havo-2022-t3-q40"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B (warmteregulatie en warmteafgifte) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
@@ -556,13 +560,15 @@
         "havo-2022-t1-q09",
         "havo-2022-t1-q10",
         "havo-2022-t1-q13",
-        "havo-2022-t2-q38"
+        "havo-2022-t2-q38",
+        "havo-2022-t3-q38"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (anatomische indeling van het zenuwstelsel in hersenen, ruggenmerg en perifere zenuwen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont de plaats van het ruggenmerg binnen het centrale zenuwstelsel; de reflexboog zelf moet uit de examenvraag en kennis van reflexen worden beredeneerd.",
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (functionele indeling van het zenuwstelsel: autonoom versus dierlijk/animale zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (anatomische indeling in centraal en perifeer zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (anatomische en functionele indeling van het zenuwstelsel, waaronder animale en autonome zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (anatomische en functionele indeling van het zenuwstelsel, waaronder animale en autonome zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B (indeling zenuwstelsel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
       "title": "Indeling zenuwstelsel",
       "titleStatus": "checked_against_private_binas_7",
