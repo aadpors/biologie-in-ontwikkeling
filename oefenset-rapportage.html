@@ -95,7 +95,7 @@ const answerText=value=>{
 };
 function showError(message){$("report-error").hidden=false;$("report-error-message").textContent=message||"Er ging iets mis bij het ophalen van de rapportage.";}
 function renderReport(data){
- const set=data.set||{},participants=Array.isArray(data.participants)?data.participants:[];
+ const set=data.set||{},participants=Array.isArray(data.participants)?data.participants:[],conversations=Array.isArray(data.conversations)?data.conversations:[];
  $("report-set-title").textContent=set.title||"Oefenset";
  $("report-set-instructions").textContent=set.instructions||"";
  $("report-meta").textContent=Number(set.question_count||0)+" vragen · "+participants.length+" deelnemende leerlingen";
@@ -103,6 +103,8 @@ function renderReport(data){
  $("report-answered").textContent=participants.reduce((sum,item)=>sum+Number(item.answered_count||0),0);
  $("report-first-attempts").textContent=participants.reduce((sum,item)=>sum+Number(item.scored_count||0),0);
  $("report-ai-usage").textContent=participants.filter(item=>Number(item.ai_used_question_count||0)>0).length;
+ const conversationsByLearner=new Map();
+ for(const conversation of conversations){const key=String(conversation.learner_code||"");if(!conversationsByLearner.has(key))conversationsByLearner.set(key,[]);conversationsByLearner.get(key).push(conversation);}
  const rows=$("report-participant-rows");rows.replaceChildren();
  for(const participant of participants){
   const tr=document.createElement("tr");
