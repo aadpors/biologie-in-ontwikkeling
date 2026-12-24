@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t2-q16",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d010e2128217b7e75c024e48a9ab48a200249d6205264187bc1e4f5070ed497f",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "6adaf2182fe55f7c55d6-context-03",
+    "title": "De Mont Blanc: adembenemend",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p9-q14",
+        "title": "De Mont Blanc: adembenemend",
+        "order": 7,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t2-q16",
+    "number": 16,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Natuurwetenschappelijk instrumentarium",
+      "end": "A8 · Natuurwetenschappelijk instrumentarium",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A8",
+          "official_codes": [
+            "A8"
+          ],
+          "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+          "concept_code": "Natuurwetenschappelijk instrumentarium",
+          "specification_ref": "A8",
+          "mastery_level": "vaardigheid",
+          "mastery_verb": "n.v.t.",
+          "rationale": "Domein A8 Natuurwetenschappelijk instrumentarium is rechtstreeks getoetst, in het bijzonder specificatie A8.8: toelichten wat de invloed van een variabele in een gegeven formule is op het beschreven biologische proces. De kandidaat moet de diffusieafstand x in de formule voor diffusiesnelheid interpreteren.",
+          "evidence": "De formule is V = D · A · (c2 − c1) / x. Bij longoedeem wordt de diffusieafstand groter; daardoor wordt de diffusiesnelheid kleiner. Het officiële correctievoorschrift geeft B: diffusieafstand groter, diffusiesnelheid kleiner. De koppeling betreft de invloed van een formulevariabele en niet alleen het lezen van de formule.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bekijk in de diffusieformule welke variabele verandert bij longoedeem. Een grotere afstand tussen de gasconcentraties betekent een langere diffusieroute."
+    },
+    {
+      "stage": 2,
+      "text": "Bij longoedeem wordt de diffusieafstand groter. Omdat diffusiesnelheid omgekeerd evenredig is met die afstand, wordt de diffusiesnelheid kleiner; CV B."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-07.png",
+      "sha256": "f6bd245d83a86cffc9295f8b0d8b4cfbfb14a3f368e52fa32f99d70ffcbb0a64",
+      "contentType": "image/png",
+      "sizeBytes": 107225,
+      "alt": "Contextfragment 7 bij De Mont Blanc: adembenemend"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/opgaven_fragments/selected-question-16-c7e480503ee6.png",
+      "sha256": "87f52f044870f025fc9fb96e4b4b90925f171246c671c808f2aff4ce236e541f",
+      "contentType": "image/png",
+      "sizeBytes": 79970,
+      "alt": "Examenopgave 16"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t2-mcq-16.jpg?v=d2d6dfb2958146c3e4758ed13ad7a6be7a0a412817e228c888130fc79a4b91f9",
+      "sha256": "d2d6dfb2958146c3e4758ed13ad7a6be7a0a412817e228c888130fc79a4b91f9",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2609,
+      "alt": "Officieel correctievoorschrift bij vraag 16"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-21-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t2-q16",
+    "contextGroupId": "6adaf2182fe55f7c55d6-context-03"
+  }
+}

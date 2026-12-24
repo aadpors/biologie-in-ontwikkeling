@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t2-q04",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "1ec0ea41b9f2e942c1d9042533df6440cca51a5c156d982476cf358aacbccd70",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "6adaf2182fe55f7c55d6-context-01",
+    "title": "Bionisch oog",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Bionisch oog",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p3-q3",
+        "title": "Bionisch oog",
+        "order": 2,
+        "pageNumber": 3
+      },
+      {
+        "id": "auto-context-between-p3-3-4",
+        "title": "Bionisch oog",
+        "order": 3,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t2-q04",
+    "number": 4,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "specification_ref": "O2.3, specificatie 1; O2.3, specificatie 2",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "O2.3, specificaties 1 en 2 zijn rechtstreeks getoetst. De kandidaat beoordeelt zowel de functie van fotoreceptoren en de plaats van de gele vlek in het visuele systeem (specificatie 1) als de omzetting van een elektrisch signaal van de elektrode in impulsen in zenuwcellen (specificatie 2).",
+          "evidence": "De drie uitspraken gaan over de drempelwaarde van lichtdetectors ten opzichte van kegeltjes, het ontstaan van impulsen in zenuwcellen na stimulatie door de elektrode en de beste beeldvorming bij plaatsing van de chip op de gele vlek. Het officiële correctievoorschrift geeft achtereenvolgens: onjuist, juist, juist.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Vergelijk de drempelwaarde van staafjes en kegeltjes en bedenk wat er gebeurt wanneer een elektrode een zenuwcel rechtstreeks stimuleert."
+    },
+    {
+      "stage": 2,
+      "text": "De drie oordelen zijn onjuist, juist, juist: staafjes reageren op lagere lichtintensiteit; een geactiveerde zenuwcel kan impulsen vormen; plaatsing op de gele vlek geeft de beste beeldscherpte."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. juist\n3. juist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "juist",
+      "juist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-01.png",
+      "sha256": "d36c2c3d6ac8bfdf2cdf73bc3e39b9365b6e7da2d189affae618a1177ef89075",
+      "contentType": "image/png",
+      "sizeBytes": 42760,
+      "alt": "Contextfragment 1 bij Bionisch oog"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-02.png",
+      "sha256": "752ba51b25aa5dcb469ffe0f43528b17a503320f1c2141605996b483ae7252bd",
+      "contentType": "image/png",
+      "sizeBytes": 72092,
+      "alt": "Contextfragment 2 bij Bionisch oog"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-03.png",
+      "sha256": "aeef7f1471e46389e0d8af1d9834dd6a94127a177abfd7cdbd1bc236fef47ab9",
+      "contentType": "image/png",
+      "sizeBytes": 19709,
+      "alt": "Contextfragment 3 bij Bionisch oog"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/opgaven_fragments/selected-question-04-da02b90bf29c.png",
+      "sha256": "970b6b44a8ac155621903452edb04d527d90b028f125fc68ae7693e659045f3a",
+      "contentType": "image/png",
+      "sizeBytes": 46663,
+      "alt": "Examenopgave 4"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t2-closed-4.jpg?v=1d5876142b40813cc929bbd3216e3fe71fe4093b4d0f1f63506dba0f86c94222",
+      "sha256": "1d5876142b40813cc929bbd3216e3fe71fe4093b4d0f1f63506dba0f86c94222",
+      "contentType": "image/jpeg",
+      "sizeBytes": 25945,
+      "alt": "Officieel correctievoorschrift bij vraag 4"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-21-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t2-q04",
+    "contextGroupId": "6adaf2182fe55f7c55d6-context-01"
+  }
+}
