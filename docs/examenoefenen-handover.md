@@ -1006,7 +1006,7 @@ De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 136 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.053 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De productie-oefendataset wordt na de afronding van de vorige publicatieworkflow bijgewerkt; deze rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 9–12, context “BerkelBike”**.
+De contextgroep “BerkelBike” (Q9–13) is inmiddels volledig verwerkt in de volgende handover-aanvulling.
 
 
 ## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 9–13
