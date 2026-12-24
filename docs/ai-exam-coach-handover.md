@@ -1842,3 +1842,13 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - De progressierecords zijn bijgewerkt met de actuele manifestfingerprints en status `hints_drafted`. Vraag/contextbeelden zijn niet visueel gecontroleerd; deze batch is dus niet gevalideerd.
 - GitHub-updates: overrides commit `8d016aff7e8fef94160f0c72141c9e25c1558a87`; progress commit `aa3476711c16c814c15365d588f4dc4d413a7704`. De progress-tellingen zijn opnieuw berekend uit de records in het bestand (1.189 vragen; 999 not_started, 2 reference_verified, 63 no_binas_needed, 56 hints_drafted, 38 validated). Dit wijkt af van eerder gerapporteerde aggregaten; de aantallen records/statussen moeten later als afzonderlijke datakwaliteitscontrole worden reconciled.
 - Volgende batch: havo 2023 tijdvak 2, vragen 25–32.
+
+
+### Batch havo 2023 tijdvak 2 Q25–40 (24 december 2026)
+
+- Grotere batch van 16 vragen verwerkt; voor elk zijn twee hints toegevoegd (32 hints totaal) in `editorial-overrides.json`.
+- Thema's: zuurstofopname/kieuwgaswisseling en hersenen (Q25), adrenaline/stressreactie (Q26–27), voedselrelaties (Q28), stikstofverwijdering uit mest (Q29), eutrofiëring en tolerantie (Q30), dissimilatie (Q31, Q33), ammonificatie (Q32), reuk en veiligheidsgrens blauwzuurgas (Q34), biologische organisatieniveaus (Q35), homeostase/letterdiagram (Q36), enzymactiviteit en temperatuur bij padden (Q37), gaswisseling (Q38), bescherming van paddeneieren (Q39), interpretatie van drie uitspraken (Q40).
+- Hints zijn voorlopig opgesteld vanuit bundelmetadata en CV-tekst. De vraag/contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-tabellen of validatiestatus toegekend. Bij Q36 is expliciet vermeld dat de letterverwijzing alleen met het diagram bevestigd kan worden.
+- Overrides commit `a161df4beb8c48497baa3d21c9909aa56cb4e2ae`; progress commit `974f208b5ebbfd5810b95e819e05eeacdddd0d1a`.
+- Progressrecord-tellingen herberekend: 1.189 vragen; 983 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 72 `hints_drafted`, 38 `validated`, 31 bestaande referenties die nog verificatie nodig hebben (deze categorie staat los van de bovenstaande status-totalen).
+- Volgende batch: havo 2023 tijdvak 2 Q41–48.
