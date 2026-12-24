@@ -7146,9 +7146,15 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.2 Duurzame ontwikkeling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de ecologische gevolgen van productie, landgebruik en duurzame alternatieven. De vraag vraagt om voorbeelden van een juist antwoord:   Op oliepalmplantages worden veel bestrijdingsmiddelen gebruikt.   D; dat sluit aan bij P3.2 Duurzame ontwikkeling.",
+        "rationale": "De vraag vraagt om een aanvullend argument waarom olie uit in Nederland geproduceerde algen duurzamer kan zijn dan palmolie uit Zuidoost-Azië. Dit betreft de afweging van milieueffecten binnen voedselproductie, waaronder bestrijdingsmiddelengebruik, CO2-uitstoot bij verwerking, ontbossing en transport. De rechtstreeks passende CE-specificatie is duurzame ontwikkeling bij voedselproductie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P3.2, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 1 vraagt één ander argument dan het verlies van leefgebied voor planten en dieren. Het correctievoorschrift accepteert onder meer dat op oliepalmplantages veel bestrijdingsmiddelen worden gebruikt, dat de verwerking van palmolie CO2-uitstoot veroorzaakt, dat gekapte bossen CO2 niet meer vastleggen of dat productie van algenolie in Nederland transportenergie bespaart.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7192,9 +7198,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. De vraag vraagt om D; dat sluit aan bij M2.3 Assimilatie en dissimilatie.",
+        "rationale": "De vraag toetst het assimilatieproces waarmee een alg uit monosachariden vetzuren vormt. Vetzuren zijn organische bouwstoffen/reservestoffen die door assimilatie worden opgebouwd. Dit is specifieker dan de brede indeling onder stofwisseling en energieomzetting.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 5",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 2 vraagt hoe het proces heet waarbij de alg vetzuren uit monosachariden maakt. Het correctievoorschrift geeft D: voortgezette assimilatie. Dit valt onder M2.3.5: assimilatieprocessen leiden tot de aanmaak van bouwstoffen, brandstoffen en reservestoffen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
