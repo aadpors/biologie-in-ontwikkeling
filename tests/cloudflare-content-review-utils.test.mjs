@@ -106,7 +106,8 @@ test("neuron reservation grows with text and image inputs", () => {
   const small = estimateNeuronReserve({ text: "question", imageCount: 0 });
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
   assert.ok(small > 0);
-  assert.ok(large > small);\n  assert.ok(large < 7000, "Een normale vraag met vier afbeeldingen moet binnen de interne dagreserve kunnen vallen.");
+  assert.ok(large > small);
+  assert.ok(large < 7000, "Een normale vraag met vier afbeeldingen moet binnen de interne dagreserve kunnen vallen.");
 });
 
 test("syllabus result is accepted only with exact 2028 code, concept and specific reference", () => {
