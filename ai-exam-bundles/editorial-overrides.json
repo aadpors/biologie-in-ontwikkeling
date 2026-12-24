@@ -12640,6 +12640,111 @@
           "text": "Het CV geeft D. Bepaal welk deel van de signaaloverdracht door lachgas wordt beïnvloed; exacte optie-redenering nog visueel controleren."
         }
       ]
+    },
+    "vwo-2022-t1-q33": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lachgas beïnvloedt het zenuwstelsel door de signaaloverdracht tussen neuronen te verstoren."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft C. Denk aan de werking van neurotransmitters en receptoren in de synaps; exacte optie-redenering nog visueel controleren."
+        }
+      ]
+    },
+    "vwo-2022-t1-q34": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Myeline isoleert axonen en maakt snelle saltatoire impulsgeleiding mogelijk."
+        },
+        {
+          "stage": 2,
+          "text": "Bij beschadiging van myeline worden de sprongen tussen de knopen van Ranvier minder effectief en vertraagt de impulsgeleiding."
+        }
+      ]
+    },
+    "vwo-2022-t1-q35": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een auto-immuunreactie kunnen antistoffen zich richten tegen lichaamseigen structuren, zoals Schwann-cellen."
+        },
+        {
+          "stage": 2,
+          "text": "Antistoffen binden aan antigenen op Schwann-cellen; macrofagen herkennen de gebonden antistoffen via receptoren en fagocyteren de cellen."
+        }
+      ]
+    },
+    "vwo-2022-t1-q36": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Afweer tegen lichaamseigen structuren kan via antistoffen en fagocyten verlopen."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft C. Bepaal welke afweercel of welk mechanisme de beschadigde Schwann-cellen herkent en opruimt."
+        }
+      ]
+    },
+    "vwo-2022-t1-q37": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vitamine B12 wordt in het spijsverteringskanaal aan verschillende eiwitten gebonden om opname mogelijk te maken."
+        },
+        {
+          "stage": 2,
+          "text": "De labels zijn 1 haptocorrine, 2 dierlijk eiwit en 3 intrinsieke factor."
+        }
+      ]
+    },
+    "vwo-2022-t1-q38": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vitamine B12 moet in de darm aan intrinsieke factor binden om efficiënt opgenomen te worden."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft A. Volg de route van B12 door maag en darm en let op de rol van haptocorrine en intrinsieke factor."
+        }
+      ]
+    },
+    "vwo-2022-t1-q39": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een tekort aan intrinsieke factor wordt vitamine B12 uit een tablet onvoldoende via de darm opgenomen."
+        },
+        {
+          "stage": 2,
+          "text": "Bij injectie komt B12 direct in het bloed; bij orale inname kan een groot deel verloren gaan of niet worden opgenomen."
+        }
+      ]
     }
   }
 }
