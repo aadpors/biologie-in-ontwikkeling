@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "2699ac9bbfa3b7afc692c8faa752c3b726873eab252fe3bf3e7224e5744d79dd",
+    "publishedFingerprint": "5f4f3d0794767408911f3951d4f5905ba022c2eccecdda576439c4afac9284a3",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "cd5dd5d3f516ffcf396ac74f9526416ba4562954",
+    "programmeRubricSha": "253fb45e94de39c2ca7a91c833d3799819646cb8",
     "contextTitlesPath": "scripts/exam-context-titles.json",
     "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
     "contextGroupOverridesPath": "scripts/exam-context-group-overrides.json",
@@ -60,8 +60,8 @@
     "contextFragmentCount": 596,
     "contextGroupCount": 177,
     "questionImageCount": 1189,
-    "classifiedQuestionCount": 1187,
-    "noDirectMatchQuestionCount": 2,
+    "classifiedQuestionCount": 1186,
+    "noDirectMatchQuestionCount": 3,
     "unclassifiedQuestionCount": 0,
     "programmeRubricQuestionCount": 1189,
     "questionTypeMismatchCount": 19
@@ -73,7 +73,7 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 1187,
+    "themeRubricExactMatches": 1186,
     "unclassified2023Questions": 1,
     "answerTypeConflictsPreserved": true,
     "automaticGradingForExplicitAcceptedAnswerLetters": true,
@@ -21432,18 +21432,19 @@
             ],
             "endterm": "P3 · Interactie in ecosystemen",
             "concept_code": "P3.1 Voedselrelatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling verklaart hoe predatie in een voedselweb doorwerkt op de aantallen van andere organismen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+            "specification_ref": "P3.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag vraagt om een verklaring vanuit de voedselrelaties in het voedselweb. Het correctievoorschrift noemt predatie op de blankvoorn door de baars, of indirecte effecten doordat blankvoorns organismen eten die algen en waterplanten consumeren. De rechtstreeks getoetste CE-inhoud is de voedselrelatie, waaronder predatie.",
+            "evidence": "Vraag 31 en correctievoorschrift: extra blankvoorns kunnen zelf door baarzen worden gegeten; daarnaast eten blankvoorns organismen die algen of waterplanten eten. Daardoor neemt het aantal slakken niet noodzakelijk af.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -21499,18 +21500,19 @@
             ],
             "endterm": "P1 · Regulatie van ecosystemen",
             "concept_code": "P1.3 Dynamiek en evenwicht",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling benoemt abiotische factoren die de verspreiding van een plantensoort in een gebied begrenzen. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.3 Dynamiek en evenwicht.",
+            "specification_ref": "P1.3, specificatie 2",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "De vraag toetst het herkennen van bodemfactoren die het voorkomen en de groei van een soort begrenzen. Dit valt onder de rol van abiotische factoren, beperkende factoren en tolerantie bij de dynamiek van ecosystemen.",
+            "evidence": "Vraag 32 vraagt twee abiotische bodemfactoren waarvoor de Amerikaanse vogelkers een breed tolerantiegebied heeft. Het correctievoorschrift accepteert onder meer pH, voedselrijkdom/mineralen, bodemvochtigheid, zoutgehalte en temperatuur.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -21549,34 +21551,25 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "classified",
-        "theme": "Evolutie en erfelijkheid",
-        "concept": "P4.2 Variatie",
-        "end": "P4 · Soortvorming",
+        "status": "no_direct_match",
+        "theme": null,
+        "concept": null,
+        "end": null,
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
-            "status": "mapped",
+            "status": "no_direct_match",
+            "reason": "De vraag toetst het ecologische voordeel van reeds aanwezige genetische variatie bij introductie in een nieuw gebied. De expliciete specificatie P4.2.1 gaat alleen over het ontstaan van genetische variatie door willekeurige mutatie; A13.1 verwijst naar diezelfde inhoud. Geen van beide beschrijft het hier gevraagde effect van variatie op overleving onder uiteenlopende omstandigheden. Een inhoudelijk plausibele maar niet-exacte code zou de syllabus-specificiteit overschrijden; daarom geen directe koppeling.",
+            "rationale": "De kandidaat legt uit waarom uiteenlopende erfelijke eigenschappen de kans vergroten dat sommige individuen onder de Nederlandse omstandigheden kunnen overleven. De CE-specificaties bevatten hiervoor geen rechtstreeks passende genummerde specificatie.",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P4",
-            "official_codes": [
-              "F2"
-            ],
-            "endterm": "P4 · Soortvorming",
-            "concept_code": "P4.2 Variatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag verbindt genetische variatie binnen een populatie met de kans op vestiging onder wisselende omstandigheden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.2 Variatie.",
-            "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -21632,33 +21625,34 @@
       ],
       "classification": {
         "status": "classified",
-        "theme": "Stofwisseling en transport",
-        "concept": "O1.6 Transport",
-        "end": "O1 · Stofwisseling van het organisme",
+        "theme": "Biologische vaardigheden",
+        "concept": "Vorm-functie denken",
+        "end": "A11 · Vorm-functie denken",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "O1",
+            "endterm_code": "A11",
             "official_codes": [
-              "B3"
+              "A11"
             ],
-            "endterm": "O1 · Stofwisseling van het organisme",
-            "concept_code": "O1.6 Transport",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling herkent de vaten die water, mineralen en organische stoffen in planten vervoeren. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+            "endterm": "A11 · Vorm-functie denken",
+            "concept_code": "Vorm-functie denken",
+            "specification_ref": "A11",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag laat de kandidaat de relatie herkennen tussen de bouw en werking van hout- en bastvaten en hun transportfunctie in een plant. Dit is vorm-functie-denken volgens A11.3. O1.6 is geen passende specificatie: die behandelt hier de menselijke bloedsomloop en bloedbestanddelen.",
+            "evidence": "Vraag 34 onderscheidt houtvaten (anorganische sapstroom naar bladeren) en bastvaten (transport van organische stoffen); het correctievoorschrift geeft antwoord D. De getoetste handeling is de relatie tussen vaatbouw, transportwerking en functie herkennen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -21698,33 +21692,34 @@
       "correctAnswerLetter": null,
       "classification": {
         "status": "classified",
-        "theme": "Evolutie en erfelijkheid",
-        "concept": "P4.1 Populatie",
-        "end": "P4 · Soortvorming",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "P1.3 Dynamiek en evenwicht",
+        "end": "P1 · Regulatie van ecosystemen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P4",
+            "endterm_code": "P1",
             "official_codes": [
-              "F2"
+              "B8"
             ],
-            "endterm": "P4 · Soortvorming",
-            "concept_code": "P4.1 Populatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling verklaart hoe een zaadbank en kieming na verwijdering van volwassen planten een populatie in stand houden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.1 Populatie.",
+            "endterm": "P1 · Regulatie van ecosystemen",
+            "concept_code": "P1.3 Dynamiek en evenwicht",
+            "specification_ref": "P1.3, specificatie 4",
+            "mastery_level": "beargumenteren",
+            "mastery_verb": "(Be)argumenteren",
+            "rationale": "De vraag staat in de context van het beheer van een gebied met een exoot en vraagt waarom een verwijderingsmaatregel de soort niet uitroeit. Daarmee wordt de invloed van menselijk natuurbeheer op de zelfregulatie van het ecosysteem getoetst.",
+            "evidence": "Vraag 35 vraagt waarom doden of verwijderen niet volstaat. Het correctievoorschrift noemt nieuwe planten uit zaden in de bodem, zaden van planten in de omgeving of achtergebleven wortelresten.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -21766,32 +21761,33 @@
       "classification": {
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
-        "concept": "P3.2 Duurzame ontwikkeling",
-        "end": "P3 · Interactie in ecosystemen",
+        "concept": "P1.3 Dynamiek en evenwicht",
+        "end": "P1 · Regulatie van ecosystemen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "P3",
+            "endterm_code": "P1",
             "official_codes": [
-              "D4"
+              "B8"
             ],
-            "endterm": "P3 · Interactie in ecosystemen",
-            "concept_code": "P3.2 Duurzame ontwikkeling",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling beoordeelt een ecologisch nadeel van begrazing als beheersmaatregel in natuurgebieden. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.2 Duurzame ontwikkeling.",
+            "endterm": "P1 · Regulatie van ecosystemen",
+            "concept_code": "P1.3 Dynamiek en evenwicht",
+            "specification_ref": "P1.3, specificatie 4",
+            "mastery_level": "beargumenteren",
+            "mastery_verb": "(Be)argumenteren",
+            "rationale": "De vraag beoordeelt een ecologisch gevolg van begrazing als menselijke beheermaatregel bij de bestrijding van een exoot. De syllabus koppelt de invloed van natuurbeheer op de zelfregulatie van ecosystemen aan P1.3.4; P3.2 duurzame ontwikkeling is hier niet de getoetste inhoud.",
+            "evidence": "Vraag 36 vraagt een ecologisch nadeel van schapenbegrazing. Het correctievoorschrift accepteert onder meer vraat aan niet te bestrijden planten, mest die de bodem verrijkt of het opeten van voedsel van wilde dieren.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -21849,32 +21845,33 @@
       "classification": {
         "status": "classified",
         "theme": "Biologische vaardigheden",
-        "concept": "Informatievaardigheden",
-        "end": "A1 · Informatievaardigheden",
+        "concept": "Natuurwetenschappelijk instrumentarium",
+        "end": "A8 · Natuurwetenschappelijk instrumentarium",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "A1",
+            "endterm_code": "A8",
             "official_codes": [
-              "A1"
+              "A8"
             ],
-            "endterm": "A1 · Informatievaardigheden",
-            "concept_code": "Informatievaardigheden",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling interpreteert gegevens uit een keuze-experiment over voorkeuren van insectenlarven voor verschillende waardplanten. Dit valt binnen A1 · Informatievaardigheden; het bijbehorende concept is Informatievaardigheden.",
+            "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag toetst het leggen van verbanden tussen de uitkomsten van een keuze-experiment en een tabel met percentages. Het gaat hier daadwerkelijk om het verwerken en interpreteren van tabelgegevens, niet alleen om het feit dat een tabel in de context staat.",
+            "evidence": "Vraag 37 vraagt welke vier percentages in tabel 1 passen bij de getrokken conclusies over voorkeur en het ontbreken van een duidelijke voorkeur. Het correctievoorschrift geeft antwoord C; dit vereist het leggen van verbanden op basis van tabelgegevens (A8.7).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -21929,18 +21926,19 @@
             ],
             "endterm": "P4 · Soortvorming",
             "concept_code": "P4.3 Selectie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling verklaart hoe natuurlijke selectie en waardplantkeuze de evolutionaire aanpassing van insecten kunnen beïnvloeden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+            "specification_ref": "P4.3, specificatie 1",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "rationale": "De vraag toetst hoe verandering van de selectiedruk de adaptatie van een populatie kan vertragen. Het verwijderen van de Amerikaanse vogelkers vermindert het voordeel voor struikhaantjes die deze plant als voedsel gebruiken; dit valt rechtstreeks onder selectie en adaptatie.",
+            "evidence": "Vraag 38 en correctievoorschrift: door minder Amerikaanse vogelkers is er minder voedsel voor struikhaantjes die deze plant eten; daardoor hebben deze dieren minder selectievoordeel en verloopt aanpassing aan de Amerikaanse vogelkers trager.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -21996,18 +21994,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.2 Hormonale regulatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling benoemt adrenaline en noradrenaline als hormonen die lichamelijke reacties reguleren. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+            "specification_ref": "O2.2, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag vraagt de naam van het hormoon dat de bronchiën verwijdt. Adrenaline staat expliciet bij de deelconcepten van O2.2.3, de werking van hormoonklieren en hun specifieke hormonen.",
+            "evidence": "Vraag 39 vraagt het hormoon dat de bronchiën verwijdt. Het correctievoorschrift accepteert adrenaline of noradrenaline; adrenaline is expliciet opgenomen bij O2.2.3.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -22078,18 +22077,19 @@
             ],
             "endterm": "O3 · Afweer van het organisme",
             "concept_code": "O3.1 Afweer",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De vraag toetst de rol van antistoffen en de specifieke afweer bij allergische reacties. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+            "specification_ref": "O3.1, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst waarom na sensibilisering tijd nodig is voordat een specifieke afweerreactie antistoffen heeft gevormd. Dit betreft de werking van de verworven (specifieke) afweer.",
+            "evidence": "Vraag 40 vraagt waarom een week wordt gewacht na de eerste blootstelling aan huisstof. Het correctievoorschrift geeft antwoord C: bij een specifieke afweerreactie duurt het enkele dagen voordat antistoffen zijn gevormd.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -22161,18 +22161,19 @@
             ],
             "endterm": "O3 · Afweer van het organisme",
             "concept_code": "O3.1 Afweer",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling herkent de betrokken afweercellen en koppelt hun functie aan allergische ontstekingsreacties. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+            "specification_ref": "O3.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "rationale": "De vraag toetst de cellulaire oorsprong van IgE-producerende cellen en eosinofiele granulocyten. Beide typen cellen vallen onder de organen en cellen die betrokken zijn bij de afweer van de mens.",
+            "evidence": "Vraag 41 vraagt uit welke voorlopercellen de IgE-producerende cellen en eosinofiele granulocyten ontstaan. Het correctievoorschrift geeft antwoord B: pre-B-cel en myeloblast.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -22212,33 +22213,34 @@
       "correctAnswerLetter": null,
       "classification": {
         "status": "classified",
-        "theme": "Afweer en bescherming",
-        "concept": "O3.1 Afweer",
-        "end": "O3 · Afweer van het organisme",
+        "theme": "Biologische vaardigheden",
+        "concept": "Natuurwetenschappelijk instrumentarium",
+        "end": "A8 · Natuurwetenschappelijk instrumentarium",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "O3",
+            "endterm_code": "A8",
             "official_codes": [
-              "B5"
+              "A8"
             ],
-            "endterm": "O3 · Afweer van het organisme",
-            "concept_code": "O3.1 Afweer",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling interpreteert bloed- en afweerreactiegegevens om een experimenteel effect op allergie te beoordelen. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+            "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag toetst het koppelen van de gegevens uit een diagram aan de behandelingsgroepen in een tabel. De allergische reactie is in de context al gedefinieerd met de gemeten indicatoren; de beslissende leerlinghandeling is verbanden leggen tussen grafiek- en tabelgegevens.",
+            "evidence": "Vraag 42 vraagt bij welke behandelgroep de resultaten van staaf Q horen. Het correctievoorschrift geeft groep 3. Hiervoor moeten de grafiekgegevens van IgE en eosinofiele granulocyten aan de behandelingen in tabel 1 worden gekoppeld (A8.7).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
