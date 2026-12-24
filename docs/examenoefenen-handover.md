@@ -870,3 +870,28 @@ De vier centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang op deze branch:** 111 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.078 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
 **Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 27–30, context “Dubbele bypass”**.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 27–30
+
+De zesde contextgroep, **“Dubbele bypass” (Q27–30)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 27 | O1.6 Transport | O1.6 specificatie 1 | benoemen / beschrijven |
+| 28 | O3.1 Afweer | O3.1 specificatie 4 | benoemen / beschrijven |
+| 29 | O1.6 Transport | O1.6 specificatie 2 | benoemen / herkennen |
+| 30 | O1.6 Transport | O1.6 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q27:** de kandidaat identificeert de vernauwde kransslagaders (P en R) en de stroomrichtingen (1 en 3) in de bypasses. Dit toetst de anatomische bouw en functie van de bloedsomloop (O1.6.1).
+- **Q28:** een eigen bloedvat leidt minder snel tot een afweer- of afstotingsreactie dan een donorvat. Dit is de reactie op lichaamseigen en lichaamsvreemde cellen (O3.1.4).
+- **Q29:** slagaders kunnen een hoge bloeddruk weerstaan. De vraag toetst de relatie tussen de bouw en functie van slagaders (O1.6.2).
+- **Q30:** de ligging van het hart achter het borstbeen en tussen de longen verklaart waarom het bij een operatie moeilijker bereikbaar is. Dit is anatomische kennis over de bouw van de bloedsomloop (O1.6.1).
+
+De vier centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en bewijs uit het correctievoorschrift. Alle vier hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 115 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.074 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 31–34, context “Kwieker ouder door genmutatie”**.
