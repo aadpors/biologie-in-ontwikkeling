@@ -73,7 +73,7 @@ jobs:
         run: |
           node scripts/run-cloudflare-content-review.mjs \
             --lane auto \
-            --limit 4 \
+            --limit 8 \
             --out .bioscope-review/cloudflare-review-result.json
 
       - name: Apply fingerprint-bound review results
