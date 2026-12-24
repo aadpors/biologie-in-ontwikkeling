@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-23-af572c7",
+  "questionId": "havo-2022-t1-q07",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "7fea60158e7cfe929796265493899e14c1f3b9f605bdf75c17909095b3024574",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-01",
+    "title": "Alg doet oliepalm na",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Alg doet oliepalm na",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-between-p3-3-4",
+        "title": "Alg doet oliepalm na",
+        "order": 3,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q07",
+    "number": 7,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M2",
+          "official_codes": [
+            "B2"
+          ],
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen stofwisselingsprocessen en de omzetting van stoffen en energie in cellen. De vraag vraagt om C; dat sluit aan bij M2.3 Assimilatie en dissimilatie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "67G2",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67G2 (structuurformules van verzadigde en onverzadigde vetzuren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    },
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "67H1",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 (structuurformules van aminozuren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Vergelijk in BiNaS 7, tabel 67G2, de structuur van een vetzuur met de aminozuren in tabel 67H1. Let op welke atoomsoorten in beide structuren voorkomen en zoek bij aminozuren de aminogroep."
+    },
+    {
+      "stage": 2,
+      "text": "Een vetzuur bevat in de getoonde structuur C, H en O, maar geen N; een aminozuur bevat wel stikstof in de aminogroep. Een hoge C/N-verhouding van de kweekvloeistof betekent relatief veel koolstof en weinig stikstof. Daardoor is stikstof beperkter beschikbaar voor aminozuurvorming en kan relatief meer koolstof naar vetzuurvorming gaan."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift geeft antwoord C: vetzuren bevatten minder stikstof dan aminozuren en er ontstaan meer vetzuren bij een hoge C/N-verhouding. Tabel 67G2 toont de vetzuurstructuren; tabel 67H1 toont de aminogroep met stikstof bij aminozuren. De relatie tussen hoge C/N-verhouding en de opbrengst volgt uit de proefcontext/CV, niet uit de tabel alleen."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-01.png",
+      "sha256": "15d95365644f254f4d4cdc40ecd7a56859f732951113839dd7aa1cbb2611bfae",
+      "contentType": "image/png",
+      "sizeBytes": 86359,
+      "alt": "Contextfragment 1 bij Alg doet oliepalm na"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-03.png",
+      "sha256": "3126106f6246aa8bd3d7e4c52df151caf2e1a90df900bfd7d7d60cdf98ac1149",
+      "contentType": "image/png",
+      "sizeBytes": 44751,
+      "alt": "Contextfragment 3 bij Alg doet oliepalm na"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-07-618b8efc8705.png",
+      "sha256": "77157714479d66b858dd4c2b6f5f11ddf0633da67c5e8f23e8a229ec4eb02392",
+      "contentType": "image/png",
+      "sizeBytes": 59384,
+      "alt": "Examenopgave 7"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-mcq-7.jpg?v=d14d1f0b4bb811e2d238cb201d23bcf48e810c7bcaaf535506e6f97bf06c413e",
+      "sha256": "d14d1f0b4bb811e2d238cb201d23bcf48e810c7bcaaf535506e6f97bf06c413e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2465,
+      "alt": "Officieel correctievoorschrift bij vraag 7"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-23-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q07",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-01"
+  }
+}
