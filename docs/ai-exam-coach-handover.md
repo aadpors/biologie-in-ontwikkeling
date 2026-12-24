@@ -2143,3 +2143,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 487 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 568 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: volgende onbewerkte vwo 2021 tijdvak 2-vragen in manifestvolgorde.
+
+
+### Batch vwo 2021 tijdvak 2 Q34–39 — voorlopige hints (24 december 2026)
+
+- Zes vragen, twaalf hints. Contexten: De hielprik en PKU en Veroudering en verjonging. Onderwerpen: recessieve overerving en dragerschap; Hardy-Weinberg-berekening van dragerfrequentie; onderzoeksvaardigheden; mutaties en veroudering; veranderingen in afweer met leeftijd; genregulatie.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zes voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 481 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 574 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: volgende onbewerkte vwo-vragen in manifestvolgorde.
