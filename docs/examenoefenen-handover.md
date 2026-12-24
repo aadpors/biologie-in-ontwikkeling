@@ -945,3 +945,30 @@ De vier centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, ra
 **Centrale voortgang op deze branch:** 123 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.066 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
 **Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 39–43, context “Zon en hitte”**.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 39–43
+
+De negende en laatste contextgroep, **“Zon en hitte” (Q39–43)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 39 | O2.3 Neurale regulatie | O2.3 specificatie 3 | verklaren / toelichten |
+| 40 | M7.1 Erfelijke eigenschap | M7.1 specificatie 1 | verklaren / toelichten |
+| 41 | A8 Natuurwetenschappelijk instrumentarium | A8.6 (domein-A-verwijzing: A8) | vaardigheid / n.v.t. |
+| 42 | O2.1 Homeostase | O2.1 specificatie 1 | benoemen / beschrijven |
+| 43 | O2.2 Hormonale regulatie | O2.2 specificatie 1 | verklaren / uitleggen |
+
+**Inhoudelijke afbakening**
+
+- **Q39:** zonder UV-filter worden de pupillen achter de zonnebril wijder en knijpen de oogleden minder samen. Daardoor valt meer UV op het netvlies en kunnen staafjes en kegeltjes beschadigen. De pupilreflex is de regelreactie van het zenuwstelsel (O2.3.3).
+- **Q40:** bij huidtype 3 tegenover huidtype 2 zijn volgens het correctievoorschrift zowel genotype als fenotype verschillend (M7.1.1).
+- **Q41:** de maximale onbeschermde blootstellingsduur voor Julia is 100 minuten bij zonkracht 1, gedeeld door zonkracht 10 en vermenigvuldigd met factor 30: **300 minuten**. Dit is een verhoudingsberekening (A8.6).
+- **Q42:** bij een ijskoude douche vernauwen de bloedvaatjes in de huid, waardoor de warmteafgifte vermindert. Het correctievoorschrift geeft A. De rol van de huid in de temperatuurhomeostase is O2.1.1.
+- **Q43:** de correcte terugkoppelingstekens in de waterbalansregeling zijn **1 + (stimulerend), 2 − (verlagend), 3 − (remmend)**. De vraag toetst de hormonale regelkring met ADH (O2.2.1).
+
+De vijf centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. Alle vijf hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 128 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.061 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. Daarmee zijn alle **43 vragen van havo 2021 tijdvak 3** op detailniveau herbeoordeeld. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** havo 2021 tijdvak 3 is afgerond. Ga hierna verder met havo 2022 tijdvak 1, vraag 1, nadat de huidige PR is gevalideerd en samengevoegd.
