@@ -81,7 +81,8 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
     "havo-2022-t1-q10": ["88A", "88B"],
     "havo-2022-t1-q12": ["71F"],
     "havo-2022-t1-q13": ["88A", "88B"],
-    "havo-2022-t1-q14": ["81E"]
+    "havo-2022-t1-q14": ["81E"],
+    "havo-2022-t2-q01": ["83E", "68A"]
   };
   for (const [questionId, tables] of Object.entries(expected)) {
     const override = active.questions[questionId];
@@ -128,6 +129,9 @@ test("verified BiNaS hint batches contain explicit tables and two ordered steps"
   assert.ok(active.questions["havo-2022-t1-q19"].editorialNotes.some(note => note.includes("minder concurrentie")));
   assert.ok(active.questions["havo-2022-t1-q20"].editorialNotes.some(note => note.includes("overige omstandigheden gelijk")));
   assert.ok(active.questions["havo-2022-t1-q43"].editorialNotes.some(note => note.includes("1 wel, 2 niet, 3 niet, 4 wel")));
+  assert.match(active.questions["havo-2022-t2-q01"].preparedHints[0].text, /hemoglobine.*zuurstof/s);
+  assert.match(active.questions["havo-2022-t2-q01"].preparedHints[1].text, /68A.*aerobe dissimilatie/s);
+  assert.ok(active.questions["havo-2022-t2-q01"].editorialNotes[0].includes("beide schakels"));
 });
 
 test("active AI source-review overrides contain no deferred 2029 programme links", () => {

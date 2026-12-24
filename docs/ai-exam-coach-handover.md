@@ -1471,5 +1471,14 @@ Detailrubricering:
 
 De centrale records bevatten per vraag een onderbouwde rationale, bewijs uit opgaven/context en correctievoorschrift, specificatieverwijzing, beheersingsniveau en handelingswerkwoord. Voor domein-A-koppelingen blijft de vaste notatie gelden: A-code, mastery_level=vaardigheid, mastery_verb=n.v.t. Bij Q10, Q16 en Q23 wordt domein A gekoppeld omdat het selecteren van de juiste modelweergave, het werken met gegevens of het interpreteren van een formulevariabele zelf wordt getoetst; bij Q13 is A5.8 de passende onderzoeksvaardigheid.
 
+### Tiende inhoudelijke batch — havo 2022 tijdvak 2, context IJzertekort in de topsport (24 december 2026)
+
+- Eerste gecontroleerde vraag van het volgende examen: `havo-2022-t2-q01`.
+- BiNaS `83E` (transport van gassen in het bloed): de tabel toont de binding van zuurstof aan hemoglobine in rode bloedcellen en de afgifte van zuurstof in de weefsels.
+- BiNaS `68A` (overzicht dissimilatie van glucose): de tabel laat zien dat zuurstof nodig is bij de aerobe dissimilatie/oxidatieve fosforylering in mitochondriën.
+- Twee hints volgen de vereiste redeneerstappen: (1) minder hemoglobine betekent minder zuurstoftransport naar de spieren; (2) minder zuurstof beperkt de aerobe dissimilatie en de energie/ATP-productie.
+- De beoordelingsnotitie bewaakt de twee afzonderlijke scorepunten uit het CV. De ferritineformule uit de context is niet als aparte tabelverwijzing opgenomen, omdat vraag 1 specifiek het effect van een verlaagd hemoglobinegehalte laat verklaren.
+- De BiNaS-PDF, scans en tabelinhoud zijn niet naar GitHub of Cloudflare gekopieerd.
+
 Voortgang centrale detailherbeoordeling: **73 van 1.189 vragen voltooid; 1.116 nog open**. Dit omvat havo 2021 tijdvak 1 vragen 1–43 en havo 2021 tijdvak 2 vragen 1–30. De resterende vragen van havo 2021 tijdvak 2 (Q31–42) zijn nog niet herbeoordeeld. De detailreview van centrale rubricering is geen menselijke goedkeuring van de afzonderlijke AI-bronbundels.
 
