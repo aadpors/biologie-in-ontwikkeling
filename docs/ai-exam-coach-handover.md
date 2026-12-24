@@ -1951,3 +1951,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints zijn voorlopig opgesteld op basis van bundelmetadata en het officiële CV. De originele vraag- en contextbeelden zijn niet visueel gecontroleerd. Met name de MC-redeneringen bij Q33–36, Q40 en Q42 zijn daarom bewust algemeen gehouden. Geen BiNaS-koppelingen of validatiestatus toegekend.
 - Alle elf voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 849 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 206 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Geen Q44–48 in deze examengroep. Volgende nog onbehandelde manifestitems zijn de resterende vragen uit havo 2022 tijdvak 1.
+
+
+### Batch havo 2022 tijdvak 1 — resterende vraagkoppelingen (Q01, Q06, Q11, Q15–21, Q26–27, Q30–31, Q33, Q40, Q43–44) — voorlopige hints (24 december 2026)
+
+- Achttien vragen, 36 hints toegevoegd. Onderwerpen: duurzame palmolie; onderzoeksvaardigheden; stamcellen; similariteit en biodiversiteit; bestuiving door zonnedauw; ecologische effecten van exoten; gecontroleerde geurproeven; bacteriële transplantatie en antibioticum; experimenteel ontwerp met wasmiddel; organisatieniveaus; erfelijkheid; genetische modificatie en natuurlijke/seksuele selectie; vaccinatie; gaswisseling; functionele betekenis van kale gierenkoppen; nieruitscheiding; verspreiding van infectieziekten rond kadavers.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. Voor MC-vragen waarvan de antwoordopties niet in de bundeltekst zijn opgenomen, zijn de hints bewust op het onderliggende concept gericht en blijft de exacte optie-redenering voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle achttien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 831 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 224 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende open items volgens manifest: havo 2022 tijdvak 2 Q07–08, daarna havo 2024 tijdvak 1.
