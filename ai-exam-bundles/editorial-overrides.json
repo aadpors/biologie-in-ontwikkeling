@@ -2427,6 +2427,134 @@
       "editorialNotes": [
         "Opgave, contextfragmenten en officieel CV visueel gecontroleerd. CV verlangt dat wangslijmvliescellen/alle lichaamscellen hetzelfde DNA of dezelfde erfelijke informatie bevatten als beenmergcellen; alleen zeggen dat wangslijmvliescellen DNA bevatten is onvoldoende. Geen specifieke BiNaS-tabel nodig."
       ]
+    },
+    "havo-2022-t3-q25": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beoordeel elke uitspraak apart. Een gen kan meerdere allelen in de populatie hebben; dat betekent niet dat één allel bij ieder individu dominant is. Let bij HLA-genen ook op het verschil tussen dominantie en codominantie."
+        },
+        {
+          "stage": 2,
+          "text": "De HLA-genen liggen dicht bij elkaar op chromosoom 6. Genen die dicht bij elkaar op hetzelfde chromosoom liggen, worden vaak samen overgeërfd: dat heet gekoppelde overerving. Het CV geeft daarom: juist, onjuist, juist."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, gedeelde contextfragmenten 8–11 en officieel CV visueel gecontroleerd. CV: 1 juist, 2 onjuist, 3 juist. Geen specifieke BiNaS-tabel nodig: het gaat om allelen, (co)dominantie en gekoppelde overerving van HLA-genen."
+      ]
+    },
+    "havo-2022-t3-q26": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De context noemt zes HLA-genen. Voor elk gen heeft een lichaamscel twee allelen: één afkomstig van de moeder en één van de vader."
+        },
+        {
+          "stage": 2,
+          "text": "Bereken dus het totale aantal allelen bij een ideale match: aantal HLA-genen × twee allelen per gen. Maak onderscheid tussen zes genen en het aantal allelen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. CV: C, 12 allelen. Geen BiNaS nodig: de berekening volgt rechtstreeks uit zes genen met elk twee allelen."
+      ]
+    },
+    "havo-2022-t3-q27": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de pijlen van het weefselniveau naar het organisme. Minder celdelingen in het beenmerg leiden tot minder rode bloedcellen; daardoor wordt minder zuurstof door het bloed vervoerd. Koppel elk genummerd vak aan het proces op het niveau waar het vak staat."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik de causale keten: minder zuurstof kan leiden tot minder aerobe dissimilatie en ATP-productie; een tekort aan ATP kan impulsgeleiding verstoren, waarna communicatie tussen hersengebieden minder goed verloopt. Het CV geeft achtereenvolgens Q, P, S en R."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 8–11 en officieel CV visueel gecontroleerd. CV: 1 Q (bloed transporteert minder zuurstof), 2 P (verlaagde aerobe dissimilatie met verminderde ATP-productie), 3 S (verstoorde impulsgeleiding), 4 R (verstoorde communicatie tussen hersengebieden). Geen directe BiNaS-tabel: het gaat om het ordenen van een causale keten over organisatieniveaus."
+      ]
+    },
+    "havo-2022-t3-q28": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "G-CSF stimuleert stamcellen om te delen en stimuleert hun verplaatsing naar het bloed. Het is dus een signaalstof die op cellen inwerkt, niet een stof die een chemische reactie afbreekt of zelf een receptor is."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk de antwoordgroepen op hun functie: enzymen katalyseren reacties, neurotransmitters geven signalen tussen zenuwcellen en receptoren binden signaalstoffen. G-CSF past bij de groep hormonen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV: B (hormonen). Geen specifieke BiNaS-tabel nodig: de vraag toetst de functie/indeling van G-CSF als signaalstof."
+      ]
+    },
+    "havo-2022-t3-q29": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de hoeveelheid regenwormen bij drijfmest en stalmest. Stalmest bevat meer grof plantaardig materiaal; dat vormt voedsel voor detritivoren. Zoek welke letter in de grafiek bij de hogere aantallen hoort."
+        },
+        {
+          "stage": 2,
+          "text": "Het correctievoorschrift koppelt detritivoren aan P. Onderbouw de keuze met het verschil in grof plantaardig materiaal of de grotere hoeveelheid voedsel voor detritivoren bij stalmest."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 12–14 en officieel CV visueel gecontroleerd. CV: P zijn de detritivoren; stalmest bevat meer grof plantaardig materiaal/meer voedsel voor detritivoren. Geen BiNaS nodig: de vraag vraagt om grafiekinterpretatie in combinatie met de contextdefinitie van de ecologische groepen."
+      ]
+    },
+    "havo-2022-t3-q30": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Betrouwbaarheid gaat over de mate waarin een meting bij herhaling vergelijkbare resultaten oplevert. Validiteit gaat over de vraag of de methode daadwerkelijk meet wat je wilt weten."
+        },
+        {
+          "stage": 2,
+          "text": "Het gebruik van de kar maakt het tellen vanaf de kar geschikter om de beschikbaarheid van regenwormen voor kieviten te onderzoeken: dat verhoogt de validiteit. Meerdere stroken per grasland leveren herhaalde metingen op en verhogen de betrouwbaarheid. Het CV geeft C."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV: C. Gebruik van de kar verhoogt de validiteit; meerdere stroken per grasland verhogen de betrouwbaarheid. Geen BiNaS nodig: dit betreft onderzoeksvaardigheden."
+      ]
+    },
+    "havo-2022-t3-q31": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik voor uitspraak 1 de aantallen uit onderzoek 1: vergelijk soortenrijk met monocultuur binnen kleigrond en binnen veengrond. Controleer beide bodemtypen afzonderlijk voordat je een algemene uitspraak doet."
+        },
+        {
+          "stage": 2,
+          "text": "Voor uitspraak 2 vergelijk je het aandeel zichtbare wormen (onderzoek 2 gedeeld door onderzoek 1) tussen soortenrijk kleigrasland en soortenrijk veengrasland. Voor uitspraak 3 bedenk je dat het totale aantal wormen per m² niet hetzelfde is als het aantal wormen dat voor kieviten beschikbaar/zichtbaar is. Het CV geeft onjuist, juist, onjuist."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, tabel in contextfragment 14 en officieel CV visueel gecontroleerd. CV: 1 onjuist, 2 juist, 3 onjuist. De hints richten op het correct vergelijken van beide onderzoeken en het onderscheid tussen totale aantallen en zichtbare/beschikbare wormen. Geen BiNaS nodig."
+      ]
+    },
+    "havo-2022-t3-q32": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Begin met de hoeveelheid zichtbare regenwormen per m² in soortenrijk veengrasland: 0,44. Vermenigvuldig dit met 10.000 m² en deel het resultaat door 555 regenwormen per kievit per dag. Je krijgt ongeveer 7,9 kieviten."
+        },
+        {
+          "stage": 2,
+          "text": "Leg bij de verklaring uit waarom de telling een onderschatting van de werkelijk beschikbare hoeveelheid kan zijn. Het CV accepteert bijvoorbeeld dat er steeds nieuwe wormen aan de oppervlakte komen, dat kieviten ook andere dieren eten of dat de telling een momentopname is. Alleen zeggen dat kieviten elders foerageren levert geen punt op."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, tabel in contextfragment 14 en officieel CV visueel gecontroleerd. CV: berekening 10.000 × 0,44 = 4.400 wormen; 4.400 / 555 = 7,9 kieviten. Tweede punt vereist een passende verklaring voor een hogere werkelijke draagkracht, bijvoorbeeld nieuwe wormen aan de oppervlakte, andere prooien, momentopname, beter zicht van kieviten of jonge dieren. 'Kieviten foerageren ook op andere plaatsen' levert expliciet geen scorepunt op. Geen BiNaS nodig: rekenvaardigheid en interpretatie van meetgegevens."
+      ]
     }
   }
 }
