@@ -2444,3 +2444,16 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Vraagbeelden en officieel correctievoorschrift uit de leerdataset gecontroleerd; rubricering specifieker gemaakt waar nodig. Geen 2029 SLO-koppelingen gewijzigd.
 - **Voortgang detailcontrole:** 191 van 1.189 vragen herbeoordeeld; 998 wachten nog.
 - Volgende batch: havo 2022 tijdvak 1 Q39–46, controleer eerst dat deze vragen in de data aanwezig zijn.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch havo 2022 tijdvak 1 Q39–44 (24 december 2026)
+
+- Q39: **P1.2 Kringloop (B8.2)** — classificeren van bacteriën als reducenten (vak 3) en gieren als consumenten (vak 2) in de stoffenkringloop; officiële aanvulling accepteert ook deze rolbenamingen samen voor 1 punt.
+- Q40: **A11 Vorm-functie denken** — redeneren hoe een kale kop voordeel geeft voor overleving. Het CV accepteert infectierisico door veren, tijdverlies door poetsen of makkelijker voedsel bemachtigen, mits gekoppeld aan overlevingskans.
+- Q41: **O2.1 Homeostase (B4), aanvullend O1.6 Transport (B3.6)** — warmte wordt met bloed naar de huid van de kop vervoerd en daar door geringe isolatie afgegeven. Beide CV-criteria zijn inhoudelijk zichtbaar; homeostase is de hoofdmatch.
+- Q42: **O1.4 Vertering (B3.4)** — de lage pH van maagzuur doodt schadelijke bacteriën of lost bot/kalk op zodat voedingsstoffen beschikbaar komen. Geen aparte O3.1-afweerkoppeling: het gaat om de functie van maagzuur binnen de vertering.
+- Q43: **O1.5 Uitscheiding (B3.5)** — beoordeling van routes/processen die kunnen bijdragen aan ophoping van persistent gif; CV-reeks: 1 wel, 2 niet, 3 niet, 4 wel.
+- Q44: **P3.1 Voedselrelatie (D4.1)** — grafiekgegevens over aaseters, verblijfsduur en afbraaksnelheid gebruiken om toename van contact met ziekteverwekkende bacteriën en infectieverspreiding te verklaren. Grafiekinterpretatie is ondersteunend, geen extra A8-koppeling.
+- Alle zes vraaguitsneden en het officiële CV zijn in de leerdataset gecontroleerd. De huidige CE-syllabus 2028 versie 2 is als kader gebruikt; de historische SLO-mapping vanaf 2029 is niet gewijzigd of geactiveerd.
+- **Voortgang detailcontrole:** 197 van 1.189 vragen herbeoordeeld; 992 wachten nog.
+- Volgende batch: kies het eerstvolgende examen met nog openstaande koppelingen uit de centrale JSON en controleer de vraagbeelden/CV voordat mappings worden aangepast.
