@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1047,
+    "notStarted": 1039,
     "referenceVerified": 2,
-    "noBinasNeeded": 49,
-    "hintsDrafted": 157,
-    "validated": 36
+    "noBinasNeeded": 55,
+    "hintsDrafted": 165,
+    "validated": 38
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -3431,89 +3431,93 @@
       "questionId": "havo-2023-t1-q25",
       "bundleComplete": true,
       "sourceFingerprint": "729f4f4f27ceda0ba144f9e2d30458e329273edaac0d80de54a53cdc08a6dd1a",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Exacte opgave, contextfragment 11 en officieel CV visueel gecontroleerd. CV verlangt eerst grotere genetische variatie door kruisbestuiving dan bij zelfbestuiving, daarna grotere overlevingskansen bij een milieuverandering of gunstige allelcombinaties. Geen directe BiNaS-koppeling: het gaat om het evolutionaire voordeel van kruisbestuiving, niet om een specifieke meiosefiguur."
     },
     "havo-2023-t1-q26": {
       "questionId": "havo-2023-t1-q26",
       "bundleComplete": true,
       "sourceFingerprint": "a93a95b280ae7c558421722d09dd4404175443af42e13ed46cd6dce244f6aab4",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Exacte opgave, contextfragmenten 11–12 en officieel CV visueel gecontroleerd. CV: B, regel 3. Geen BiNaS nodig; herkennen van hypothese in een onderzoeksartikel."
     },
     "havo-2023-t1-q27": {
       "questionId": "havo-2023-t1-q27",
       "bundleComplete": true,
       "sourceFingerprint": "dbedfe503acde77f248bf1179736bc268fd4c59cc810de644d969afe17a184af",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Exacte opgave, contextfragmenten 11–12 en officieel CV visueel gecontroleerd. CV: C, regel 7. Geen BiNaS nodig; herkennen van de methode/het werkplan in een onderzoeksartikel."
     },
     "havo-2023-t1-q28": {
       "questionId": "havo-2023-t1-q28",
       "bundleComplete": true,
       "sourceFingerprint": "0bf80791f7facc72e33096ef79bb366a528a761d27bf344e9dd4d6f8d54d7ef2",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Exacte opgave, contextfragmenten 11 en 13 en officieel CV visueel gecontroleerd. CV accepteert juiste gegevens (16,5 ± 0,1 en 19,1 ± 0,1) plus een juiste berekening en passende conclusie; de procentuele stijging is ongeveer 15,7–15,8%, ruim boven de waarnemingsdrempel van 3%. Geen BiNaS nodig."
     },
     "havo-2023-t1-q29": {
       "questionId": "havo-2023-t1-q29",
       "bundleComplete": true,
       "sourceFingerprint": "655ec63a67b37ff8fdde23eb03b58ef6822dd31968838463d2287698a462bbe3",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Exacte opgave, contextfragmenten 11 en 13 en officieel CV visueel gecontroleerd. CV accepteert energiebesparing, geen onnodige suikerproductie of alleen passende bestuivers aantrekken. Geen BiNaS nodig; verklaring van voordeel van gerichte nectarproductie."
     },
     "havo-2023-t1-q30": {
       "questionId": "havo-2023-t1-q30",
       "bundleComplete": true,
       "sourceFingerprint": "cb3c78c3a5a7e9679fd75661965a090381cb5694c533303babb56dc72792c6e6",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "80A"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Exacte opgave, contextfragment 14 en officieel CV visueel gecontroleerd. CV: B, differentiatie. BiNaS 7 tabel 80A (Stamcellen) is eerder visueel gecontroleerd en ondersteunt de ontwikkeling van stamcellen tot gespecialiseerde cellen."
     },
     "havo-2023-t1-q31": {
       "questionId": "havo-2023-t1-q31",
       "bundleComplete": true,
       "sourceFingerprint": "19df80bf77c93b9ce6b5d83fb50750755b9a5e59b8ba9ef19db6ab541ec0049f",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84I1"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Exacte opgave, contextfragmenten 14–15 en officieel CV visueel gecontroleerd. CV: C — bloedbeeld 2, relatief veel reticulocyten. BiNaS 7 tabel 84I1 (Bloedcellen: ontwikkeling) eerder visueel gecontroleerd en direct relevant voor de overgang van reticulocyt naar erytrocyt en de bloedcelontwikkeling."
     },
     "havo-2023-t1-q32": {
       "questionId": "havo-2023-t1-q32",
       "bundleComplete": true,
       "sourceFingerprint": "e7e64ab3f769a5393ad879ba383422abc6eed8b9b2be42198e1ef668d929679d",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "BioScope editorial review",
+      "notes": "Exacte opgave, contextfragmenten 14–15 en officieel CV visueel gecontroleerd. CV verlangt minder rode bloedcellen → minder zuurstoftransport → hart moet meer bloed per tijdseenheid rondpompen/het bloed sneller rondpompen. Geen directe BiNaS-koppeling toegevoegd; de vraag vraagt om een fysiologische gevolgketen vanuit de context."
     },
     "havo-2023-t1-q33": {
       "questionId": "havo-2023-t1-q33",
