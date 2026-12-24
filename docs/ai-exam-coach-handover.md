@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — BiNaS-review vwo 2024 tijdvak 1 Q33–42 en CI-correctie
+Laatst bijgewerkt: 24 december 2026 — BiNaS-review vwo 2024 t2 Q01–16 en CI-selectiecorrectie
 
 ## Doel en uitgangspunten
 
@@ -2351,3 +2351,24 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 
 - De BiNaS-index- en voortgangsstap slaagde. De daaropvolgende bestaande bundeltest faalde uitsluitend omdat de bestaande immunisatievraag havo 2022 tijdvak 1 Q31 een verplichte redactionele waarschuwing miste (`verzin daarom geen tabelnummer`). De bronnotitie is hersteld; de test is niet afgezwakt of verwijderd.
 - Hervat na controle van de nieuwe workflow-run bij vwo 2024 tijdvak 2 Q01–16.
+
+
+### Batch vwo 2024 tijdvak 2 Q01–16 — BiNaS-koppelingen en hints (24 december 2026)
+
+- Zestien vraagbeelden en de drie gedeelde contextgroepen visueel gecontroleerd. De contextfragmenten voor het przewalskipaard en Ambrosia zijn per groep één keer beoordeeld; opgave en CV zijn per vraag nagelopen.
+- **BiNaS-koppelingen gecontroleerd in het privé-exemplaar BiNaS 7:**
+  - Q07 → 76B (meiose en haploïde versus diploïde cellen).
+  - Q12 → 84M (IgE-gemedieerde allergische reactie, mediatorvrijmaking, bloedvaten en slijmproductie).
+  - Q13 → 83A (longblaasjes en wet van Fick).
+  - Q14 → 88L (autonoom zenuwstelsel en samentrekking/ontspanning van bronchiën).
+  - Q15 → 83B (spirometrische volumes en longcapaciteiten).
+- Geen directe tabel toegevoegd aan Q01–06, Q08–11 of Q16: soortbegrip/naamgeving, cladogramredenering, bottleneckeffect, inteelt, habitat/niche/successie, sequencing, mitochondriale overerving, klimaat/zaadrijping, pioniersoort, controle-opzet of biologische bestrijding worden niet rechtstreeks door een tabel uit BiNaS 7 ondersteund.
+- Alle zestien vragen hebben twee hintstappen. Vijf vragen staan op `reference_verified`, elf op `no_binas_needed`; hints blijven `drafted`. Geen vraagbundel is hierdoor goedgekeurd of vrijgegeven.
+- **Kwaliteitscorrectie:** de oude voorlopige override voor havo 2022 tijdvak 1 Q33 is verwijderd. De eerdere generieke respiratiehint sloot niet aan op de niesreflex/buikspieren en bleef in strijd met de bestaande regressietest. De voortgang is teruggezet op `not_started`/`not_written`; de test is niet aangepast.
+
+### Workflowstand per 24 december 2026
+
+- De BiNaS-index- en voortgangsgenerator draait na de AI-bundelbouw in dezelfde GitHub Actions-run.
+- Bronbestanden per reviewbatch worden atomair vastgelegd; de workflow hoort pas daarna manifestfingerprints, index en voortgang als gegenereerde output vast te leggen.
+- De twee runs na Q17–42 stopten bij de bestaande bundeltest; de indexstap zelf slaagde. De eerste ontbrekende waarschuwing bij havo 2022 Q31 is hersteld; de tweede testbevinding leidde tot verwijdering van de onjuiste havo 2022 Q33-override. Controleer de nieuwe run voordat gegenereerde fingerprints als bijgewerkt worden beschouwd.
+- Hervatpunt na deze batch: vwo 2024 tijdvak 2 Q17–32.

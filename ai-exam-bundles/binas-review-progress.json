@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T16:49:01.441Z",
+  "generatedAt": "2026-12-24T16:56:59.108Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 203,
-    "referenceVerified": 16,
-    "noBinasNeeded": 75,
-    "hintsDrafted": 826,
+    "notStarted": 188,
+    "referenceVerified": 21,
+    "noBinasNeeded": 86,
+    "hintsDrafted": 825,
     "validated": 38
   },
   "questions": {
@@ -1898,12 +1898,12 @@
       "questionId": "havo-2022-t1-q33",
       "bundleComplete": true,
       "sourceFingerprint": "cad188297c0dc1aa5cb35570757df02818dcbfb842486647d1c0ab58403d7c33",
-      "status": "hints_drafted",
+      "status": "not_started",
       "referenceTables": [],
-      "hintsStatus": "drafted",
+      "hintsStatus": "not_written",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
+      "notes": "Uitgesloten uit de actieve hintreview: de aanwezige voorlopige ademhalingshint was te algemeen en de normale respiratiegrafiek onderbouwt de niesreflex/buikspieren niet rechtstreeks. Geen BiNaS-tabel of hint behouden."
     },
     "havo-2022-t1-q34": {
       "questionId": "havo-2022-t1-q34",
@@ -11261,177 +11261,202 @@
       "questionId": "vwo-2024-t2-q01",
       "bundleComplete": true,
       "sourceFingerprint": "38d5abddf428a19441c3c28db296981835162a6bad609b5c109f5954cf8c32fb",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. De vraag vraagt om een beargumenteerde keuze tussen twee taxonomische naamgevingen op basis van chromosoomaantal of vruchtbare kruisingen. Geen BiNaS-tabel geeft het soortbegrip of deze naamkeuze rechtstreeks."
     },
     "vwo-2024-t2-q02": {
       "questionId": "vwo-2024-t2-q02",
       "bundleComplete": true,
       "sourceFingerprint": "d559f1b5ea8e46856b35c4a899da4c9426e9f7a791b629ea3c8bc943e9eda405",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld met cladogram, gedeelde context en officieel CV visueel gecontroleerd. De opgave bevat zelf het afstammingsschema dat nodig is; BiNaS 92A toont een algemene evolutionaire verwantschapsboom maar voegt geen noodzakelijke informatie toe voor deze uitspraken. Geen tabel geforceerd."
     },
     "vwo-2024-t2-q03": {
       "questionId": "vwo-2024-t2-q03",
       "bundleComplete": true,
       "sourceFingerprint": "0369f4ac1a834a6695f32b3224fc7580f237aca4bad3aa05f81d19726c906230",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context over de twaalf dieren die succesvol voortplantten en officieel CV visueel gecontroleerd. Dit is herkenning van genetische drift na sterke populatiekrimp; tabel 93D toont populatie- en Hardy-Weinbergrelaties, maar behandelt het flessenhalseffect niet rechtstreeks."
     },
     "vwo-2024-t2-q04": {
       "questionId": "vwo-2024-t2-q04",
       "bundleComplete": true,
       "sourceFingerprint": "66604eef65c14fccf35ac61d08830a9391423b8ff85e5d12b14a1bc847c8dab2",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld en officieel CV visueel gecontroleerd. De vraag gaat om de gevolgen van inteelt, vooral toenemende homozygotie en mogelijke expressie van schadelijke recessieve allelen. BiNaS 93D geeft Hardy-Weinbergfrequenties maar beschrijft inteelt niet direct; daarom geen verwijzing."
     },
     "vwo-2024-t2-q05": {
       "questionId": "vwo-2024-t2-q05",
       "bundleComplete": true,
       "sourceFingerprint": "af3376f20b53106a5e37d87bca9a523dd89aa041209281e3f17fffc7230a9d7e",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context over de herintroductie en officieel CV visueel gecontroleerd. De vraag toetst habitat/niche en het effect van begrazing op successie. De gecontroleerde tabellen 93B en 93E tonen ecosystemen/voedselwebben en stabiliteit/verandering, maar definiëren deze begrippen of het successie-effect niet rechtstreeks."
     },
     "vwo-2024-t2-q06": {
       "questionId": "vwo-2024-t2-q06",
       "bundleComplete": true,
       "sourceFingerprint": "fe56e307ccbe86ec7e9a726b497451888e1d210fdc2f4054891ca0b715ea2a78",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context en officieel CV visueel gecontroleerd. BiNaS 71M behandelt plasmiden en CRISPR, niet het bepalen of vergelijken van DNA-sequenties. De tabellen 71A–C tonen de bouwstenen/structuur van DNA maar geen sequencingmethode; daarom geen BiNaS-verwijzing."
     },
     "vwo-2024-t2-q07": {
       "questionId": "vwo-2024-t2-q07",
       "bundleComplete": true,
       "sourceFingerprint": "2190a306cf3a289f32c779833beabcc66e6493a0f56b79e551f7b0d7ad802ec4",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "76B"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld met kerntransfer/cloningschema en officieel CV visueel gecontroleerd. BiNaS 7 tabel 76B (p. 195) toont de reductie van diploïd naar haploïd tijdens meiose en de haploïde eindcellen; dit ondersteunt het onderscheid tussen huidcel, eicel en de gereconstrueerde diploïde cel."
     },
     "vwo-2024-t2-q08": {
       "questionId": "vwo-2024-t2-q08",
       "bundleComplete": true,
       "sourceFingerprint": "af2fa4ab383df8292cdc16933316c8d20654b22bfe8462f5e2389628bcf49f02",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, cloningschema/context en officieel CV visueel gecontroleerd. De vraag gaat over maternale overerving van mitochondriaal DNA; een BiNaS-tabel toont wel mitochondriën als celorganel, maar niet deze overervingsroute. Geen tabel geforceerd."
     },
     "vwo-2024-t2-q09": {
       "questionId": "vwo-2024-t2-q09",
       "bundleComplete": true,
       "sourceFingerprint": "9c0a33de4752a5636eb18f693434d8e6b7a965350877f937783ecdfdc47b5cd3",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, gedeelde context Ambrosia en officieel CV visueel gecontroleerd. De gevraagde verklaring is de relatie tussen warmere zomers/klimaatverandering en zaadrijping. Een algemene klimaattabel zou geen directe biologische onderbouwing voor de kiemkracht van deze soort geven."
     },
     "vwo-2024-t2-q10": {
       "questionId": "vwo-2024-t2-q10",
       "bundleComplete": true,
       "sourceFingerprint": "1182117a84537a19b21bb1d1871176ae61efb58a75f6a0c9b38b8c044e635715",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, Ambrosia-context en officieel CV visueel gecontroleerd. De tabel 93E bevat onder meer voedselwebben en bodembiologie, maar geeft geen directe definitie/kenmerken van een pioniersoort. Geen verwijzing geforceerd."
     },
     "vwo-2024-t2-q11": {
       "questionId": "vwo-2024-t2-q11",
       "bundleComplete": true,
       "sourceFingerprint": "91faebe75b93f107985caf09eb14188d4f3894829ad001fcb470c085fe908cea",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context en officieel CV visueel gecontroleerd. De vraag toetst de functie van positieve en negatieve controles in een huidtest; tabel 84M legt het allergiemechanisme uit maar niet het onderzoeksdoel van de controles. Daarom geen BiNaS-koppeling."
     },
     "vwo-2024-t2-q12": {
       "questionId": "vwo-2024-t2-q12",
       "bundleComplete": true,
       "sourceFingerprint": "b7abe5c219dea8bfd034739c9d7354f99cc0ee543d3d822dff58c02ee2a0771a",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "84M"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, contextfragmenten en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84M (p. 232) toont IgE-gemedieerde mestcelactivatie, mediatorvrijmaking, verwijding/lekkage van kleine bloedvaten en verhoogde slijmproductie; dit ondersteunt de drie onjuist-beoordelingen."
     },
     "vwo-2024-t2-q13": {
       "questionId": "vwo-2024-t2-q13",
       "bundleComplete": true,
       "sourceFingerprint": "8555a46b473759d60b033cfa76aeb93210ea6fa038d5eebe1612f2f5025e64fa",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "83A"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context over bronchoconstrictie/slijm en officieel CV visueel gecontroleerd. BiNaS 7 tabel 83A (p. 214) toont longblaasjes en haarvaten en geeft de wet van Fick met D, A en Δc/Δx; deze tabel ondersteunt beide gevraagde veranderingen."
     },
     "vwo-2024-t2-q14": {
       "questionId": "vwo-2024-t2-q14",
       "bundleComplete": true,
       "sourceFingerprint": "565c0f9b9fc6262ffa874b8bd455553c799837ee87488614340e8cb194ea79e8",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "88L"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context over astma-aanval en officieel CV visueel gecontroleerd. BiNaS 7 tabel 88L (p. 257) vermeldt expliciet dat het parasympathische zenuwstelsel de samentrekking van de spieren in de bronchiën stimuleert; het orthosympathische deel ontspant deze spieren."
     },
     "vwo-2024-t2-q15": {
       "questionId": "vwo-2024-t2-q15",
       "bundleComplete": true,
       "sourceFingerprint": "ecefd054fe5af5e1a6c3606a0681eed5b7f7395906aa0ff2b9b993e43b6eecd3",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        {
+          "edition": "7e editie",
+          "table": "83B"
+        }
+      ],
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld met beide spirometriegrafieken, context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 83B (p. 215) toont spirometrische volumes, waaronder vitale capaciteit, restvolume en totale longcapaciteit; dit ondersteunt de beoordeling van de drie uitspraken."
     },
     "vwo-2024-t2-q16": {
       "questionId": "vwo-2024-t2-q16",
       "bundleComplete": true,
       "sourceFingerprint": "a35bb7dcb0c869761efadba2b2cffad2ea70b3e83a7f7d50377ccf96c5db70d8",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Vraagbeeld, context over O. communa en officieel CV visueel gecontroleerd. Het CV vraagt specifiek om toename van natuurlijke vijanden na extra uitzetten van bladhaantjes. Een algemeen voedselweb in BiNaS toont geen relatie voor deze soort of deze biologische bestrijdingssituatie; geen tabel geforceerd."
     },
     "vwo-2024-t2-q17": {
       "questionId": "vwo-2024-t2-q17",

@@ -6371,21 +6371,6 @@
         }
       ]
     },
-    "havo-2022-t1-q33": {
-      "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
-      ],
-      "preparedHints": [
-        {
-          "stage": 1,
-          "text": "Bij ademhaling moet zuurstof vanuit de lucht via het longoppervlak naar het bloed diffunderen."
-        },
-        {
-          "stage": 2,
-          "text": "Het officiële antwoord is B. Kijk in de antwoordopties welke eigenschap de diffusie bevordert: groot oppervlak, dunne wand en een concentratieverschil door ventilatie en doorbloeding."
-        }
-      ]
-    },
     "havo-2022-t2-q07": {
       "editorialNotes": [
         "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
@@ -15954,6 +15939,302 @@
       ],
       "editorialNotes": [
         "Vraagbeeld, PFAS-context inclusief grafiek en officieel CV visueel gecontroleerd. De vraag toetst de functie van een controlegebied bij onderzoek naar mogelijke verspreiding van PFOA; dit is onderzoeksvaardigheid en vraagt geen BiNaS-tabel."
+      ]
+    },
+    "vwo-2024-t2-q01": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik het biologische soortbegrip: kunnen individuen van twee populaties samen vruchtbare nakomelingen voortbrengen? Ook het verschil in chromosoomaantal kan als argument worden gebruikt."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV accepteert beide naamgevingen bij een passende onderbouwing: Equus przewalskii als je het verschil in chromosoomaantal gebruikt, of Equus ferus przewalskii als je vruchtbare nakomelingen als doorslaggevend argument neemt."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. De vraag vraagt om een beargumenteerde keuze tussen twee taxonomische naamgevingen op basis van chromosoomaantal of vruchtbare kruisingen. Geen BiNaS-tabel geeft het soortbegrip of deze naamkeuze rechtstreeks."
+      ]
+    },
+    "vwo-2024-t2-q02": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees het cladogram vanuit de vertakkingspunten: soorten met een recentere gemeenschappelijke voorouder zijn nauwer verwant. De plek op de pagina of de naam 'wild paard' bepaalt de verwantschap niet."
+        },
+        {
+          "stage": 2,
+          "text": "Volgens het CV zijn de uitspraken achtereenvolgens niet, niet en wel. Ezels zijn geen voorouders van de huidige przewalskipaarden; die zijn nauwer verwant aan huidige gedomesticeerde paarden dan aan prehistorische wilde paarden."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld met cladogram, gedeelde context en officieel CV visueel gecontroleerd. De opgave bevat zelf het afstammingsschema dat nodig is; BiNaS 92A toont een algemene evolutionaire verwantschapsboom maar voegt geen noodzakelijke informatie toe voor deze uitspraken. Geen tabel geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q03": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een populatie die door een sterke afname nog maar uit weinig individuen bestaat, neemt niet alle oorspronkelijke allelen mee naar de volgende generatie."
+        },
+        {
+          "stage": 2,
+          "text": "De toevallige verandering van de genenpool door een sterke populatiekrimp heet het flessenhalseffect (bottleneck effect), optie B."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context over de twaalf dieren die succesvol voortplantten en officieel CV visueel gecontroleerd. Dit is herkenning van genetische drift na sterke populatiekrimp; tabel 93D toont populatie- en Hardy-Weinbergrelaties, maar behandelt het flessenhalseffect niet rechtstreeks."
+      ]
+    },
+    "vwo-2024-t2-q04": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Inteelt verhoogt niet de mutatiefrequentie. Wel worden verwante individuen vaker drager van dezelfde recessieve allelen, waardoor homozygotie toeneemt."
+        },
+        {
+          "stage": 2,
+          "text": "De drie uitspraken zijn onjuist, juist, onjuist: de kans op schadelijke recessieve combinaties kan de fitness verlagen, terwijl het aandeel heterozygoten juist afneemt."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld en officieel CV visueel gecontroleerd. De vraag gaat om de gevolgen van inteelt, vooral toenemende homozygotie en mogelijke expressie van schadelijke recessieve allelen. BiNaS 93D geeft Hardy-Weinbergfrequenties maar beschrijft inteelt niet direct; daarom geen verwijzing."
+      ]
+    },
+    "vwo-2024-t2-q05": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Maak onderscheid tussen habitat (de plaats waar een organisme leeft) en niche (de rol en de manier waarop het de omgeving gebruikt). Kijk welke van die twee door de afwezigheid van andere paarden nog niet bezet was."
+        },
+        {
+          "stage": 2,
+          "text": "Volgens het CV gaat het om de niche en wordt de successie versneld of vertraagd? Het juiste antwoord is D: de niche, vertraagd. Begrazing door de paarden remt de vegetatieontwikkeling."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context over de herintroductie en officieel CV visueel gecontroleerd. De vraag toetst habitat/niche en het effect van begrazing op successie. De gecontroleerde tabellen 93B en 93E tonen ecosystemen/voedselwebben en stabiliteit/verandering, maar definiëren deze begrippen of het successie-effect niet rechtstreeks."
+      ]
+    },
+    "vwo-2024-t2-q06": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij sequencing wordt de volgorde van nucleotiden in het DNA bepaald. Zo kun je het erfelijke materiaal van verschillende hengsten onderling vergelijken."
+        },
+        {
+          "stage": 2,
+          "text": "Kies vervolgens de hengst waarvan de DNA-sequentie het meest afwijkt van de bestaande populatie; die is genetisch het minst verwant. Het CV kent één punt toe voor de sequentie en één voor de keuze op basis van grootste verschil."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. BiNaS 71M behandelt plasmiden en CRISPR, niet het bepalen of vergelijken van DNA-sequenties. De tabellen 71A–C tonen de bouwstenen/structuur van DNA maar geen sequencingmethode; daarom geen BiNaS-verwijzing."
+      ]
+    },
+    "vwo-2024-t2-q07": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "76B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bepaal eerst waar elke cel vandaan komt: huidcellen zijn lichaamscellen; de eicel is een gameet; de cel na inbrengen van de diploïde kern van de huidcel krijgt weer een diploïde kern."
+        },
+        {
+          "stage": 2,
+          "text": "P is diploïd, Q is haploïd en R is diploïd. Tabel 76B laat bij meiose zien waar haploïde cellen ontstaan en hoe de ploïdie verschilt van die van een lichaamscel."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld met kerntransfer/cloningschema en officieel CV visueel gecontroleerd. BiNaS 7 tabel 76B (p. 195) toont de reductie van diploïd naar haploïd tijdens meiose en de haploïde eindcellen; dit ondersteunt het onderscheid tussen huidcel, eicel en de gereconstrueerde diploïde cel."
+      ]
+    },
+    "vwo-2024-t2-q08": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Mitochondriën zitten in het cytoplasma van de eicel. Bij de bevruchting levert de eicel vrijwel al het cytoplasma van de zygote."
+        },
+        {
+          "stage": 2,
+          "text": "Het mitochondriaal DNA van het veulen is daarom afkomstig uit de eicel van de gedomesticeerde merrie, niet van de hengst. Het CV noemt expliciet de herkomst uit de eicel."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, cloningschema/context en officieel CV visueel gecontroleerd. De vraag gaat over maternale overerving van mitochondriaal DNA; een BiNaS-tabel toont wel mitochondriën als celorganel, maar niet deze overervingsroute. Geen tabel geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q09": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de omstandigheden waarin ambrosia nu groeit met die van vroeger. De context vermeldt dat de plant alleen in warme zomers kiemkrachtige zaden kan produceren."
+        },
+        {
+          "stage": 2,
+          "text": "Door warmere zomers als gevolg van klimaatverandering kan ambrosia nu de volledige levenscyclus voltooien en zich in Nederland vestigen."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, gedeelde context Ambrosia en officieel CV visueel gecontroleerd. De gevraagde verklaring is de relatie tussen warmere zomers/klimaatverandering en zaadrijping. Een algemene klimaattabel zou geen directe biologische onderbouwing voor de kiemkracht van deze soort geven."
+      ]
+    },
+    "vwo-2024-t2-q10": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een pioniersoort is een soort die als een van de eerste een verstoord of kaal terrein kan koloniseren. Kijk naar de groeiplaatsen en voortplantingskenmerken in de context."
+        },
+        {
+          "stage": 2,
+          "text": "Ambrosia groeit op verstoorde terreinen en produceert veel lang kiemkrachtige zaden; het is een eenjarige plant. Noem één passend kenmerk naast 'pioniersoort'."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, Ambrosia-context en officieel CV visueel gecontroleerd. De tabel 93E bevat onder meer voedselwebben en bodembiologie, maar geeft geen directe definitie/kenmerken van een pioniersoort. Geen verwijzing geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q11": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De positieve controle moet laten zien dat de huidtest een allergische reactie kan opleveren wanneer een bekende mediator wordt gebruikt."
+        },
+        {
+          "stage": 2,
+          "text": "De negatieve controle laat zien wat de reactie is op het oplosmiddel en de krasjes zonder pollen. Daarmee kun je een reactie door de pollen onderscheiden van een reactie op de testmethode zelf."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context en officieel CV visueel gecontroleerd. De vraag toetst de functie van positieve en negatieve controles in een huidtest; tabel 84M legt het allergiemechanisme uit maar niet het onderzoeksdoel van de controles. Daarom geen BiNaS-koppeling."
+      ]
+    },
+    "vwo-2024-t2-q12": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84M",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84M in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik tabel 84M om de mediatoren bij een allergische reactie te volgen. Let op het verschil tussen de specifieke herkenning via IgE en de niet-specifieke effecten op slijmvliezen en bloedvaten."
+        },
+        {
+          "stage": 2,
+          "text": "Alle drie de uitspraken zijn onjuist: slijmproductie is geen onderdeel van de verworven afweer zelf, mediatoren verwijden kleine bloedvaten in plaats van ze te vernauwen, en het lichaam maakt antistoffen tegen pollen-antigenen (niet extra antigenen)."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, contextfragmenten en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84M (p. 232) toont IgE-gemedieerde mestcelactivatie, mediatorvrijmaking, verwijding/lekkage van kleine bloedvaten en verhoogde slijmproductie; dit ondersteunt de drie onjuist-beoordelingen."
+      ]
+    },
+    "vwo-2024-t2-q13": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "83A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik in tabel 83A de wet van Fick: de diffusiesnelheid hangt af van diffusiecoëfficiënt, oppervlak, concentratiegradiënt en diffusieafstand."
+        },
+        {
+          "stage": 2,
+          "text": "Bij astma raken sommige longblaasjes afgesloten: het effectieve diffusie-oppervlak A wordt kleiner. Door minder verse lucht daalt ook het verschil in partiële gasdruk Δc."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context over bronchoconstrictie/slijm en officieel CV visueel gecontroleerd. BiNaS 7 tabel 83A (p. 214) toont longblaasjes en haarvaten en geeft de wet van Fick met D, A en Δc/Δx; deze tabel ondersteunt beide gevraagde veranderingen."
+      ]
+    },
+    "vwo-2024-t2-q14": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88L",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88L in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in tabel 88L de invloed van het autonome zenuwstelsel op de spieren van de bronchiën. Vergelijk de effecten van het orthosympathische en parasympathische deel."
+        },
+        {
+          "stage": 2,
+          "text": "Het parasympathische zenuwstelsel stimuleert de samentrekking van de spieren in de bronchiën. Het juiste antwoord is C."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context over astma-aanval en officieel CV visueel gecontroleerd. BiNaS 7 tabel 88L (p. 257) vermeldt expliciet dat het parasympathische zenuwstelsel de samentrekking van de spieren in de bronchiën stimuleert; het orthosympathische deel ontspant deze spieren."
+      ]
+    },
+    "vwo-2024-t2-q15": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "83B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik tabel 83B om de spirometrische volumes te onderscheiden. Let erop dat een spirometer het uitgeademde volume kan meten, maar het restvolume niet rechtstreeks."
+        },
+        {
+          "stage": 2,
+          "text": "De drie uitspraken zijn onjuist: de maximale uitademingssnelheid ligt aan het begin van de geforceerde uitademing, de maximale gemeten volume-uitstoot is niet de totale longcapaciteit (daarvoor is ook het restvolume nodig), en Nick heeft een kleinere vitale capaciteit dan de persoon zonder astma."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld met beide spirometriegrafieken, context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 83B (p. 215) toont spirometrische volumes, waaronder vitale capaciteit, restvolume en totale longcapaciteit; dit ondersteunt de beoordeling van de drie uitspraken."
+      ]
+    },
+    "vwo-2024-t2-q16": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De bladhaantjes worden zelf voedsel voor andere organismen. Bedenk wat er met de aantallen van hun natuurlijke vijanden gebeurt wanneer er extra kevers worden uitgezet."
+        },
+        {
+          "stage": 2,
+          "text": "Door het grotere voedselaanbod kunnen natuurlijke vijanden toenemen. Die natuurlijke vijanden beperken vervolgens de populatie bladhaantjes, waardoor het extra uitzetten in het oorspronkelijke leefgebied weinig effect heeft."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context over O. communa en officieel CV visueel gecontroleerd. Het CV vraagt specifiek om toename van natuurlijke vijanden na extra uitzetten van bladhaantjes. Een algemeen voedselweb in BiNaS toont geen relatie voor deze soort of deze biologische bestrijdingssituatie; geen tabel geforceerd."
       ]
     }
   }
