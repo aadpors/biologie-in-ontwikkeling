@@ -748,3 +748,36 @@ De twaalf centrale vraagrecords zijn bijgewerkt met de nieuwe specificatierefere
 **Voortgang:** de centrale bronrubricering komt hiermee op **85 van 1.189** volledig op detailniveau beoordeelde vragen; **1.104** blijven open. Na herbouw van de oefendataset is de verwachte verdeling 85 `complete` en 1.104 `pending`; het aantal gemotiveerde `no_direct_match`-vragen wordt dan 3. De gepubliceerde dataset is in deze wijzigingsbranch nog niet herbouwd en blijft dus op de eerder gepubliceerde telling staan totdat de wijziging is samengevoegd en de publicatieworkflow opnieuw is uitgevoerd.
 
 **Vervolg:** begin bij havo 2021 tijdvak 3, vraag 1. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 1–8
+
+De eerste twee contextgroepen van havo 2021 tijdvak 3 zijn inhoudelijk herbeoordeeld met de originele CvTE-opgaven en het officiële correctievoorschrift: **“Huidcellen als visvoer” (Q1–4)** en **“Voedsel-allergieën” (Q5–8)**. De beoordeling is gebaseerd op de concrete leerlinghandeling en de scorecriteria; de grafieken en tabellen zijn niet automatisch als domein-A-vaardigheid gekoppeld.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 1 | P3.1 Voedselrelatie | P3.1 specificatie 2 | verklaren / toelichten |
+| 2 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 3 | P4.4 Soortvorming | P4.4 specificatie 1 | verklaren / uitleggen |
+| 4 | P4.3 Selectie | P4.3 specificatie 1 | verklaren / uitleggen |
+| 5 | O3.1 Afweer | O3.1 specificatie 3 | benoemen / beschrijven |
+| 6 | O3.1 Afweer | O3.1 specificatie 4 | benoemen / beschrijven |
+| 7 | P4.3 Selectie | P4.3 specificatie 2 | benoemen / beschrijven |
+| 8 | A8 Natuurwetenschappelijk instrumentarium | A8.7 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q1:** het onderscheid tussen consumenten van de eerste en hogere orde is gekoppeld aan de relaties in een voedselketen (P3.1.2). De vis eet zowel algen als kreeftenlarven en kan bij voedselschaarste ook soortgenoten eten.
+- **Q2:** de temperatuurtolerantie van Garra rufa en de kreeftjes toetst de rol van een abiotische factor bij de overleving van organismen (P1.3.2). De grafiek is hier een middel voor de biologische redenering; er is daarom geen automatische extra A8-koppeling toegevoegd. Correctievoorschrift: F (diagram R, curve 2 voor Garra rufa).
+- **Q3:** het nieuwe-soortcriterium is reproductieve isolatie: geen voortplanting met de oorspronkelijke populatie of geen vruchtbare nakomelingen meer.
+- **Q4:** alleen de natuurlijke-selectiestap is direct aan P4.3.1 gekoppeld. Het correctievoorschrift noemt daarnaast variatie in voedselgedrag/vertering en geografische scheiding. Die laatste is niet hetzelfde als de reproductieve isolatie van P4.4.1; de variatie wordt niet als ontstaan door willekeurige mutatie uitgewerkt zoals P4.2.1 verlangt. Daarom zijn P4.2.1 en P4.4.1 niet geforceerd als aanvullende koppelingen toegevoegd.
+- **Q5:** het correctievoorschrift geeft B (alleen uitspraak 1). Bij specifieke afweer neemt het aantal specifiek reagerende witte bloedcellen toe; het lichaam maakt antistoffen, geen antigenen.
+- **Q6:** het allergeen uit appel is een eiwit; dit is gekoppeld aan de reactie op lichaamsvreemde stoffen (O3.1.4).
+- **Q7:** klassieke veredeling door kruising van Elstar en Priscilla, gevolgd door selectie van nakomelingen met de beste eigenschappen, is kunstmatige selectie (P4.3.2).
+- **Q8:** de tabel laat zien dat de veroorzakers van primaire en secundaire allergieën tot hetzelfde rijk behoren (beide plantaardig of beide dierlijk). Dit vraagt het leggen van verbanden op basis van tabelgegevens (A8.7). Het is geen vraag over afstamming of een evolutionaire stamboom; P4.4.2 is daarom niet toegevoegd.
+
+De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale, bewijs uit opgaven en correctievoorschrift en het beheersingsniveau dat hoort bij het handelingswerkwoord in de syllabus. Alle acht hebben een directe koppeling; er is geen nieuwe `no_direct_match` toegevoegd. De afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang:** 93 van de 1.189 vraagkoppelingen zijn nu op detailniveau herbeoordeeld; 1.096 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De herpublicatie na het samenvoegen van PR #171 en de publicatieworkflow voor deze nieuwe batch moeten de gegenereerde oefendataset en AI-bronbundels bijwerken; de bronrubricering is leidend, niet een handmatige aanpassing van de gegenereerde JSON.
+
+**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 9–16, context “Biologische wijn”**. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
