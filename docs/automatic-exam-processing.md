@@ -57,11 +57,11 @@ De Gemini Developer API heeft een gratis gebruiksniveau, maar Google verbiedt ge
 
 ## 6. Afgebakende gratis AI-kandidaat: Cloudflare Workers AI
 
-Workers AI heeft volgens de actuele prijspagina een gratis allocatie van 10.000 neurons per dag. Bij overschrijding stopt gratis uitvoering; er is geen reden om automatisch te upgraden. Het model `@cf/google/gemma-4-26b-a4b-it` ondersteunt tekst én beeldinvoer en is volgens de modelpagina als zero-data-retention gemarkeerd.
+De gebruiker heeft bevestigd dat zijn Cloudflare-account Workers Free gebruikt en toestemming gegeven om Workers AI voor de interne contentreview te gebruiken. De actuele prijspagina vermeldt 10.000 neurons per account per UTC-dag. Op Workers Free worden verdere inferenceverzoeken na het bereiken van de limiet geweigerd; er is geen betaalde overloop. Het tegoed is accountbreed, dus ander Workers AI-gebruik telt mee. Het model `@cf/google/gemma-4-26b-a4b-it` ondersteunt tekst en beeld.
 
-Een aparte backoffice-reviewworkflow kan GitHub Actions gebruiken voor events en planning, met Workers AI alleen voor inhoudelijke beoordeling. Dit hoeft geen leerlingverkeer door de bestaande AI-coach-Worker te sturen en vereist niet dat een nieuwe leerling-Worker wordt gedeployed. De dagelijkse gratis limiet kan hard worden afgedwongen: geen betaalde overage, stop bij quota, hervat na reset.
+Een aparte backoffice-reviewworkflow gebruikt GitHub Actions voor events en planning, met Workers AI alleen voor inhoudelijke beoordeling. Geen leerling-Worker-deployment of leerlingverkeer. Een interne reserveringslimiet van 7.000 neurons is een extra voorzichtigheidsmarge, geen exacte garantie voor werkelijk verbruik. De harde kostenbeveiliging is dat het account Workers Free blijft en Cloudflare verdere verzoeken na de gratis limiet weigert. Nooit upgraden, betaalde overages activeren of betaalde modellen gebruiken. Stop bij quota-, betaalplan- of onbekende API-fouten en hervat pas na de UTC-reset.
 
-Dit gebruikt wel Cloudflare-inferencecapaciteit. Omdat de gebruiker eerder aangaf Cloudflare zo weinig mogelijk te willen belasten, is deze route nog niet geactiveerd. De worker moet volledig apart staan van de leerlingruntime en een eigen dagelijks budget krijgen.
+De gebruiker heeft expliciet verzocht zeer voorzichtig met R2 te zijn. Deze route gebruikt R2 niet.
 
 ## 7. BiNaS en kwaliteitsgrenzen
 
