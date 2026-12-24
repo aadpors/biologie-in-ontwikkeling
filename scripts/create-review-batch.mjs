@@ -1,0 +1,406 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { pathToFileURL } from "node:url";
+
+const DEFAULTS = {
+  manifest: "ai-exam-bundles/manifest.json",
+  binasProgress: "ai-exam-bundles/binas-review-progress.json",
+  rubric: "scripts/exam-programme-rubricering.json",
+  bundleDirectory: "ai-exam-bundles",
+  limit: 8
+};
+
+function fail(message) {
+  throw new Error(message);
+}
+
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function readJson(filename, label) {
+  try {
+    return JSON.parse(fs.readFileSync(filename, "utf8"));
+  } catch (error) {
+    fail(label + " kon niet worden gelezen: " + error.message);
+  }
+}
+
+function normaliseRubricQuestions(rubric) {
+  if (Array.isArray(rubric?.questions)) return rubric.questions;
+  if (rubric?.questions && typeof rubric.questions === "object") {
+    return Object.values(rubric.questions);
+  }
+  fail("De CE-rubricering bevat geen herkenbare vragenlijst.");
+}
+
+function toQuestionId(question) {
+  const level = question?.level;
+  const year = Number(question?.year);
+  const period = Number(question?.period);
+  const number = Number(question?.question_number ?? question?.questionNumber);
+  if (!["havo", "vwo"].includes(level) ||
+      !Number.isInteger(year) || year < 2000 ||
+      !Number.isInteger(period) || period < 1 || period > 3 ||
+      !Number.isInteger(number) || number < 1) {
+    fail("Een rubriceringsrecord heeft geen geldige niveau/jaar/tijdvak/vraagnummer-combinatie: " +
+      JSON.stringify({ level, year, period, number }));
+  }
+  return level + "-" + year + "-t" + period + "-q" + String(number).padStart(2, "0");
+}
+
+function isSyllabusReviewComplete(question) {
+  const status = question?.current?.revalidation_status;
+  const detail = question?.detailed_2028_review;
+  return status === "reviewed_against_ce_2028_specifications" ||
+    detail === "complete" ||
+    detail?.status === "complete";
+}
+
+function isBinasReviewComplete(record) {
+  return record?.status === "validated" || record?.status === "no_binas_needed";
+}
+
+function readBundle(bundleDirectory, manifestEntry, bundleReader) {
+  if (typeof manifestEntry?.bundlePath !== "string" ||
+      !/^questions\/[a-z0-9][a-z0-9._-]*\.json$/i.test(manifestEntry.bundlePath)) {
+    fail("Onveilig of ongeldig bundelpad in manifest.");
+  }
+  const bundle = bundleReader(bundleDirectory, manifestEntry.bundlePath);
+  const parsed = typeof bundle === "string" ? JSON.parse(bundle) : bundle;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    fail("Bronbundel is geen JSON-object: " + manifestEntry.bundlePath);
+  }
+  return parsed;
+}
+
+function safeImageList(images, kind) {
+  return (Array.isArray(images) ? images : [])
+    .filter(image => image?.kind === kind && typeof image.url === "string")
+    .map(image => ({
+      kind: image.kind,
+      url: image.url,
+      sha256: image.sha256 || null,
+      contentType: image.contentType || null,
+      alt: image.alt || null
+    }));
+}
+
+function questionImageGroups(bundle) {
+  const images = Array.isArray(bundle.images) ? bundle.images : [];
+  return {
+    questionImages: safeImageList(images, "question"),
+    answerModelImages: safeImageList(images, "official_answer_model"),
+    supplementImages: safeImageList(images, "official_correction_supplement")
+  };
+}
+
+function groupKey(bundle) {
+  const exam = bundle.exam || {};
+  const contextId = bundle.context?.id || ("standalone-" + bundle.questionId);
+  return [exam.level, exam.year, exam.period, contextId].join("|");
+}
+
+function addContextImages(group, bundle) {
+  const existing = new Set(group.contextImages.map(image => image.sha256 || image.url));
+  for (const image of safeImageList(bundle.images, "context")) {
+    const key = image.sha256 || image.url;
+    if (!existing.has(key)) {
+      existing.add(key);
+      group.contextImages.push(image);
+    }
+  }
+}
+
+function sortGroups(groups) {
+  return groups.sort((a, b) => {
+    const left = a.questions[0];
+    const right = b.questions[0];
+    return left.order - right.order;
+  });
+}
+
+/**
+ * Build a read-only, fingerprint-bound batch for one review lane.
+ * The planner never changes a review register, manifest, bundle, or approval.
+ */
+export function buildReviewBatch({
+  lane,
+  limit = DEFAULTS.limit,
+  manifest,
+  binasProgress,
+  rubric,
+  bundleReader,
+  bundleDirectory = DEFAULTS.bundleDirectory,
+  createdAt = new Date().toISOString()
+}) {
+  if (!["syllabus", "binas"].includes(lane)) {
+    fail("Kies precies één lane: syllabus of binas.");
+  }
+  if (!Number.isInteger(limit) || limit < 1 || limit > 32) {
+    fail("Batchlimiet moet een geheel getal van 1 t/m 32 zijn.");
+  }
+  if (!manifest || manifest.schemaVersion !== 1 || !manifest.questions ||
+      !manifest.generatedFrom || !binasProgress?.questions) {
+    fail("Manifest of BiNaS-voortgangsregister heeft een onbekende structuur.");
+  }
+  if (typeof bundleReader !== "function") fail("Er is geen bundellezer opgegeven.");
+
+  const rubricQuestions = normaliseRubricQuestions(rubric);
+  const manifestQuestions = manifest.questions;
+  const binasQuestions = binasProgress.questions;
+  const manifestIds = Object.keys(manifestQuestions);
+  const binasIds = Object.keys(binasQuestions);
+  const rubricById = new Map();
+
+  for (const question of rubricQuestions) {
+    const id = toQuestionId(question);
+    if (rubricById.has(id)) fail("Dubbel rubriceringsrecord: " + id);
+    rubricById.set(id, question);
+  }
+
+  const sameSet = (left, right) => left.length === right.length &&
+    left.every(id => right.has(id));
+  const manifestSet = new Set(manifestIds);
+  if (!sameSet(manifestIds, new Set(binasIds)) || !sameSet(manifestIds, new Set(rubricById.keys()))) {
+    const missingRubric = manifestIds.filter(id => !rubricById.has(id)).slice(0, 10);
+    const missingBinas = manifestIds.filter(id => !binasQuestions[id]).slice(0, 10);
+    const extraRubric = [...rubricById.keys()].filter(id => !manifestSet.has(id)).slice(0, 10);
+    fail("De drie registers hebben geen identieke vraag-ID-verzameling. " +
+      JSON.stringify({ manifest: manifestIds.length, binas: binasIds.length, rubric: rubricById.size,
+        missingRubric, missingBinas, extraRubric }));
+  }
+
+  const groupsByKey = new Map();
+  let syllabusCandidates = 0;
+  let binasCandidates = 0;
+  const orderedRubric = rubricQuestions;
+  const candidateRecords = [];
+
+  for (let index = 0; index < orderedRubric.length; index += 1) {
+    const rubricQuestion = orderedRubric[index];
+    const id = toQuestionId(rubricQuestion);
+    const manifestEntry = manifestQuestions[id];
+    const binasRecord = binasQuestions[id];
+
+    if (!manifestEntry || manifestEntry.complete !== true ||
+        typeof manifestEntry.sourceFingerprint !== "string") {
+      fail(id + ": manifestbron ontbreekt, is onvolledig of mist de sourceFingerprint.");
+    }
+    if (binasRecord.sourceFingerprint !== manifestEntry.sourceFingerprint) {
+      fail(id + ": BiNaS-register en manifest hebben verschillende sourceFingerprints.");
+    }
+
+    const candidate = lane === "syllabus"
+      ? !isSyllabusReviewComplete(rubricQuestion)
+      : !isBinasReviewComplete(binasRecord);
+    if (!candidate) continue;
+
+    const bundle = readBundle(bundleDirectory, manifestEntry, bundleReader);
+    if (bundle.questionId !== id ||
+        bundle.sourceFingerprint !== manifestEntry.sourceFingerprint ||
+        bundle.complete !== true ||
+        bundle.bundleVersion !== manifest.bundleVersion) {
+      fail(id + ": bronbundel, manifest en fingerprint komen niet exact overeen.");
+    }
+
+    const key = groupKey(bundle);
+    if (!groupsByKey.has(key)) {
+      groupsByKey.set(key, {
+        exam: {
+          level: bundle.exam?.level || null,
+          year: bundle.exam?.year || null,
+          period: bundle.exam?.period || null
+        },
+        context: {
+          id: bundle.context?.id || null,
+          title: bundle.context?.title || "Zelfstandige vraag",
+          standalone: bundle.context?.standalone === true,
+          questionNumbers: bundle.context?.questionNumbers || [],
+          fragments: (bundle.context?.fragments || []).map(fragment => ({
+            id: fragment.id || null,
+            title: fragment.title || null,
+            order: fragment.order ?? null,
+            pageNumber: fragment.pageNumber ?? null
+          }))
+        },
+        contextImages: [],
+        questions: [],
+        order: index
+      });
+    }
+    const group = groupsByKey.get(key);
+    addContextImages(group, bundle);
+
+    group.questions.push({
+      questionId: id,
+      questionNumber: bundle.question?.number ?? rubricQuestion.question_number,
+      sourceFingerprint: manifestEntry.sourceFingerprint,
+      bundlePath: manifestEntry.bundlePath,
+      bundleSha256: manifestEntry.bundleSha256 || null,
+      rubric: {
+        current: rubricQuestion.current || null,
+        evidence: rubricQuestion.evidence || null,
+        detailed_2028_review: rubricQuestion.detailed_2028_review || null
+      },
+      question: bundle.question || null,
+      officialAssessment: bundle.officialAssessment || null,
+      sources: (bundle.sources || []).map(source => ({
+        type: source.type || null,
+        label: source.label || null,
+        url: source.url || null,
+        publisher: source.publisher || null
+      })),
+      ...questionImageGroups(bundle),
+      binasReview: {
+        status: binasRecord.status,
+        hintsStatus: binasRecord.hintsStatus || null,
+        referenceTables: Array.isArray(binasRecord.referenceTables) ? binasRecord.referenceTables : [],
+        notes: binasRecord.notes || ""
+      },
+      existingBiNaSResources: bundle.referenceResources || [],
+      preparedHints: bundle.preparedHints || [],
+      editorialNotes: bundle.editorialNotes || []
+    });
+
+    if (lane === "syllabus") syllabusCandidates += 1;
+    else binasCandidates += 1;
+  }
+
+  const allGroups = sortGroups([...groupsByKey.values()]);
+  for (const group of allGroups) {
+    group.questions.sort((a, b) => a.questionNumber - b.questionNumber);
+    delete group.order;
+  }
+
+  const selectedGroups = [];
+  let selectedCount = 0;
+  for (const group of allGroups) {
+    const count = group.questions.length;
+    if (selectedGroups.length > 0 && selectedCount + count > limit) break;
+    selectedGroups.push(group);
+    selectedCount += count;
+    if (selectedCount >= limit) break;
+  }
+
+  const selectedIds = new Set(selectedGroups.flatMap(group => group.questions.map(question => question.questionId)));
+  const remainingCandidateCount = (lane === "syllabus" ? syllabusCandidates : binasCandidates) - selectedCount;
+
+  return {
+    schemaVersion: 1,
+    purpose: "fingerprint_bound_review_candidate_not_approval",
+    createdAt,
+    lane,
+    requestedQuestionLimit: limit,
+    selectedQuestionCount: selectedCount,
+    remainingCandidateCount,
+    queueCounts: {
+      totalQuestions: manifestIds.length,
+      syllabusPending: rubricQuestions.filter(question => !isSyllabusReviewComplete(question)).length,
+      binasPending: Object.values(binasQuestions).filter(record => !isBinasReviewComplete(record)).length,
+      binasStatuses: Object.entries(binasProgress.totals || {}).reduce((result, [key, value]) => {
+        if (typeof value === "number") result[key] = value;
+        return result;
+      }, {})
+    },
+    sourceSnapshot: {
+      bundleVersion: manifest.bundleVersion,
+      sourceCommit: manifest.generatedFrom.sourceCommit,
+      questionCount: manifest.generatedFrom.questionCount,
+      manifestSha256: sha256(JSON.stringify(manifest)),
+      binasProgressSha256: sha256(JSON.stringify(binasProgress)),
+      rubricQuestionCount: rubricQuestions.length,
+      rubricQuestionIdsSha256: sha256([...rubricById.keys()].sort().join("\n"))
+    },
+    instructions: lane === "syllabus" ? [
+      "Gebruik uitsluitend de actuele CvTE-syllabi biologie havo/vwo 2028 versie 2 voor CE; geen SLO-indeling vanaf 2029.",
+      "Controleer vraag, gedeelde context, officiële antwoordmodel en eventuele aanvulling. Leid de exacte specificatie, beheersingsniveau en het handelingswerkwoord af uit de syllabus, niet uit de examenvraaginstructie.",
+      "Behoud alle werkelijk onafhankelijke aanvullende eindtermkoppelingen; forceer geen directe match. Vermeld twijfel als controle nodig.",
+      "Behandel de bestaande rubricering als kandidaat, niet als bewijs dat de detailreview al voltooid is.",
+      "Geef uitsluitend een conceptresultaat terug met questionId en sourceFingerprint. Wijzig geen bronbestanden en markeer niets als goedgekeurd."
+    ] : [
+      "Beoordeel iedere BiNaS-verwijzing tegen het vraagbeeld, alle contextfragmenten, het officiële correctievoorschrift en eventuele aanvulling.",
+      "Gebruik alleen een BiNaS 7-tabel als die de benodigde kennis of tussenstap rechtstreeks ondersteunt; verzin nooit tabelnummers en kies no_binas_needed wanneer geen directe koppeling bestaat.",
+      "Controleer bestaande hintdrafts op biologische juistheid, vraaggerichtheid, aansluiting op het officiële correctievoorschrift en volledigheid; herhaal geen correcte hints zonder reden.",
+      "Gebruik BiNaS uitsluitend als naslagverwijzing. Kopieer geen tabeltekst, afbeeldingen, waarden, volledige pagina's of andere beschermde inhoud naar de output.",
+      "De BiNaS-PDF wordt nooit in deze batch opgenomen. Een lokale Antigravity-worker kan de privébron alleen gebruiken wanneer die afzonderlijk en rechtmatig lokaal toegankelijk is; Gemini Notebook-bestanden worden niet automatisch aan de CLI gekoppeld.",
+      "Geef uitsluitend een conceptresultaat terug met questionId en sourceFingerprint. Wijzig geen bronbestanden en markeer niets als goedgekeurd of gevalideerd."
+    ],
+    groups: selectedGroups
+  };
+}
+
+function parseArgs(argv) {
+  const options = { ...DEFAULTS, lane: null, out: null };
+  for (let index = 2; index < argv.length; index += 1) {
+    const arg = argv[index];
+    const value = argv[index + 1];
+    if (["--lane", "--limit", "--manifest", "--binas-progress", "--rubric", "--bundle-dir", "--out"].includes(arg)) {
+      if (!value) fail("Ontbrekende waarde bij " + arg);
+      if (arg === "--lane") options.lane = value;
+      if (arg === "--limit") options.limit = Number(value);
+      if (arg === "--manifest") options.manifest = value;
+      if (arg === "--binas-progress") options.binasProgress = value;
+      if (arg === "--rubric") options.rubric = value;
+      if (arg === "--bundle-dir") options.bundleDirectory = value;
+      if (arg === "--out") options.out = value;
+      index += 1;
+    } else {
+      fail("Onbekende optie: " + arg);
+    }
+  }
+  if (!options.lane) fail("Gebruik --lane syllabus of --lane binas.");
+  return options;
+}
+
+function main() {
+  const options = parseArgs(process.argv);
+  const root = process.cwd();
+  const resolve = value => path.resolve(root, value);
+  const manifestPath = resolve(options.manifest);
+  const binasPath = resolve(options.binasProgress);
+  const rubricPath = resolve(options.rubric);
+  const bundleDirectory = resolve(options.bundleDirectory);
+
+  const manifest = readJson(manifestPath, "AI-bronmanifest");
+  const binasProgress = readJson(binasPath, "BiNaS-voortgang");
+  const rubric = readJson(rubricPath, "CE-rubricering");
+
+  const result = buildReviewBatch({
+    lane: options.lane,
+    limit: options.limit,
+    manifest,
+    binasProgress,
+    rubric,
+    bundleDirectory,
+    bundleReader(directory, relativePath) {
+      const filePath = path.resolve(directory, relativePath);
+      if (!filePath.startsWith(path.resolve(directory) + path.sep)) {
+        fail("Bronbundelpad valt buiten de AI-bronmap.");
+      }
+      return fs.readFileSync(filePath, "utf8");
+    }
+  });
+
+  const output = JSON.stringify(result, null, 2) + "\n";
+  if (options.out) {
+    const outputPath = resolve(options.out);
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    fs.writeFileSync(outputPath, output, { encoding: "utf8", flag: "wx", mode: 0o600 });
+    console.log("Reviewbatch aangemaakt: " + outputPath);
+  } else {
+    process.stdout.write(output);
+  }
+  console.error("Selectie: " + result.selectedQuestionCount + " vragen; resterend in deze lane: " +
+    result.remainingCandidateCount + ". Geen bronbestanden of reviewstatussen gewijzigd.");
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  try {
+    main();
+  } catch (error) {
+    console.error("Reviewbatch niet aangemaakt: " + error.message);
+    process.exitCode = 1;
+  }
+}
