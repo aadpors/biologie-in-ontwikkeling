@@ -1461,6 +1461,142 @@
         "Conceptuele hint opgesteld op basis van de vraagmetadata, classificatierationale en beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn in deze reviewronde niet visueel uitgelezen; controleer de formulering en aansluiting op alle deelstellingen voordat deze hint als definitief wordt gebruikt.",
         "Er is bewust geen BiNaS-tabelnummer toegevoegd: zonder inhoudelijke controle van de exacte vraagafbeelding en de relevante tabel is een directe koppeling niet voldoende onderbouwd."
       ]
+    },
+    "havo-2022-t2-q21": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een kleine populatie bevat meestal maar een deel van de genetische variatie van de oorspronkelijke populatie. Leg uit waarom daardoor minder verschillende erfelijke varianten beschikbaar zijn als de omstandigheden veranderen."
+        },
+        {
+          "stage": 2,
+          "text": "Bij inteelt krijgen verwante dieren vaker dezelfde allelen van beide ouders. Denk na over de kans dat schadelijke recessieve allelen dan in homozygote vorm tot uiting komen en wat dat betekent voor de overleving."
+        }
+      ],
+      "editorialNotes": [
+        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
+        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+      ]
+    },
+    "havo-2022-t2-q22": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de omstandigheden in de mond van mensen die dezelfde tandpasta gebruiken met die van mensen die verschillende tandpasta's gebruiken. Denk aan de invloed van de omgeving op welke micro-organismen goed kunnen groeien."
+        },
+        {
+          "stage": 2,
+          "text": "De vraag gaat niet alleen over overdracht van bacteriën door zoenen. Betrek ook de abiotische omstandigheden in de mond: overeenkomstige omstandigheden kunnen leiden tot een meer overeenkomstige samenstelling van het microbioom."
+        }
+      ],
+      "editorialNotes": [
+        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
+        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+      ]
+    },
+    "havo-2022-t2-q23": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees eerst wat op de horizontale en verticale as staat en bepaal welke variabele als verklarende variabele is weergegeven."
+        },
+        {
+          "stage": 2,
+          "text": "Kies de grafiek waarin de gegevens de onderzochte relatie correct weergeven. Let op de onafhankelijke variabele, de afhankelijke variabele en of de grafiek verschillen of een verband laat zien."
+        }
+      ],
+      "editorialNotes": [
+        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
+        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+      ]
+    },
+    "havo-2022-t2-q24": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een controlemeting laat zien wat er zonder de onderzochte behandeling of overdracht al aanwezig was. Vergelijk die beginsituatie met de meting na de tongzoen."
+        },
+        {
+          "stage": 2,
+          "text": "Als melkzuurbacteriën al van nature in het speeksel van de ontvanger voorkomen, kun je ze na de zoen niet zonder meer aan overdracht toeschrijven. De controlemeting helpt die alternatieve verklaring uit te sluiten."
+        }
+      ],
+      "editorialNotes": [
+        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
+        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+      ]
+    },
+    "havo-2022-t2-q25": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Betrouwbaarheid gaat over de mate waarin herhaalde metingen vergelijkbare resultaten opleveren. Validiteit gaat over de vraag of je daadwerkelijk meet wat je wilt onderzoeken."
+        },
+        {
+          "stage": 2,
+          "text": "Beoordeel de beschreven meetmethode afzonderlijk op spreiding/herhaalbaarheid en op geschiktheid om de onderzoeksvraag te beantwoorden. Een methode kan betrouwbaar zijn zonder valide te zijn."
+        }
+      ],
+      "editorialNotes": [
+        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
+        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+      ]
+    },
+    "havo-2022-t2-q26": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Antibiotica werken niet uitsluitend tegen ziekteverwekkers; ook bacteriën die normaal in het mondmicrobioom leven kunnen worden geremd of gedood."
+        },
+        {
+          "stage": 2,
+          "text": "Wanneer een deel van de normale bacteriepopulatie verdwijnt, verandert de concurrentie om ruimte en voedingsstoffen. Leg uit waarom een ziekteverwekkende bacterie zich dan gemakkelijker kan vestigen."
+        }
+      ],
+      "editorialNotes": [
+        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
+        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+      ]
+    },
+    "havo-2022-t2-q27": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Maak onderscheid tussen aangeboren, niet-specifieke afweer en verworven, specifieke afweer. De eerste is vanaf de geboorte aanwezig en reageert niet op één specifiek antigeen."
+        },
+        {
+          "stage": 2,
+          "text": "Lysozym en zoutzuur werken als algemene barrières/afweermechanismen. Antistoffen herkennen juist specifieke antigenen; gebruik dat verschil om de drie voorbeelden in te delen."
+        }
+      ],
+      "editorialNotes": [
+        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
+        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+      ]
+    },
+    "havo-2022-t2-q28": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beschadiging van de darmwand vermindert de fysieke barrière tussen de darminhoud en de weefsels van het insect. Bedenk wat daardoor gemakkelijker vanuit de darm kan binnendringen."
+        },
+        {
+          "stage": 2,
+          "text": "Betrek de stoffen in de darm bij de schade: verteringsenzymen kunnen weefseleiwitten afbreken en bacteriën kunnen via beschadigd weefsel een infectie veroorzaken. Richt je op weefselschade en infectierisico, niet op een verminderde opname van voedingsstoffen."
+        }
+      ],
+      "editorialNotes": [
+        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
+        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+      ]
     }
   }
 }
