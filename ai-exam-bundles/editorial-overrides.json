@@ -6399,16 +6399,16 @@
     },
     "havo-2022-t2-q08": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Vraag 8 gaat om het beoordelen van drie uitspraken over Phytophthora aan de hand van biologische kenmerken en contextinformatie. Geen directe BiNaS-tabel als noodzakelijke bron vastgesteld; de vraag vraagt vooral classificatie en toetsing van beweringen. Hints inhoudelijk aangescherpt op basis van vraagmetadata en CV (1 onjuist, 2 onjuist, 3 juist). Vraag/contextbeeld niet visueel gecontroleerd; status blijft hints_drafted, niet gevalideerd."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een bewering over avocado's moet je toetsen aan de biologische gegevens in de context, niet aan algemene aannames over fruit."
+          "text": "Houd de avocado en Phytophthora uit elkaar: bepaal bij welk organisme de beweringen horen en gebruik de biologische kenmerken uit de context."
         },
         {
           "stage": 2,
-          "text": "De CV-volgorde is 1 onjuist, 2 onjuist, 3 juist. Zoek per bewering welk gegeven de uitspraak wel of niet ondersteunt."
+          "text": "Toets de drie beweringen afzonderlijk aan de kenmerken van Phytophthora als heterotrofe eukaryoot. Het correctievoorschrift kent de volgorde onjuist–onjuist–juist; leid zelf af welke contextinformatie elke beoordeling ondersteunt."
         }
       ]
     },
