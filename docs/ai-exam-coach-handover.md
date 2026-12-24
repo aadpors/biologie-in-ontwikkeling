@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — aanvullende CI-regressiecorrecties havo 2022 t1
+Laatst bijgewerkt: 24 december 2026 — havo 2024 t1 Q01–45 volledig beoordeeld
 
 ## Doel en uitgangspunten
 
@@ -2424,3 +2424,20 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 
 - De regressietest bleek meer historische inhoudelijke ankerpunten te bewaken dan alleen de BiNaS-koppelingen. Naast Q27 en Q30 zijn de ontbrekende CV-notities voor Q06, Q11, Q15–20 en Q43 hersteld op basis van de bijbehorende vraagbundels en officiële antwoordmodellen.
 - Geen regressietest aangepast of verwijderd. De aanvullingen borgen specifieke correctiepunten (nitraat, stamcellen, similariteit 0,11, bestuiving, weggeconcurreerd, andere variabelen, minder concurrentie, gelijke overige omstandigheden en de vierdelige beoordeling bij Q43).
+
+
+### Batch havo 2024 tijdvak 1 Q01–45 — volledige BiNaS-review (24 december 2026)
+
+- Alle 45 vraagbeelden, officiële correctievoorschriften en zes contextgroepen gecontroleerd. Iedere gedeelde context is één keer inhoudelijk gelezen; vraagfragmenten zijn per vraag beoordeeld.
+- **28 vragen hebben samen 30 directe BiNaS 7-verwijzingen.** Kernkoppelingen: hart en bloed (84C1, 84D1, 84D3, 84O, 84A), dissimilatie (68A), macrofagen (84I), celdifferentiatie/genexpressie (80A, 71F), lysosomen (79D), zenuwstelsel en synaps (88B, 88C1, 88G), ecologie (93E1–3, 93G), fotosynthese (69A), karyogram (70B), hormonen (89A–B), nier/nefron (85A), antistoffen (84K) en essentiële aminozuren (67H1).
+- 17 vragen hebben bewust geen directe BiNaS-koppeling: specifieke kruisingen, data-interpretatie en onderzoeksopzetten, mutualisme, persistentie, genetisch/milieu-effect, specifieke uitscheiding via gal, eutrofiëring als begrip en de quinoa-osmose/tonoplastcontext.
+- Alle 45 vragen hebben twee hintstappen. Hints blijven drafts; geen bundel is goedgekeurd of vrijgegeven.
+- De index bevat uitsluitend tabelidentificaties, vraag-ID's en de gebruiksbeperking. De BiNaS-PDF blijft privé; er zijn geen BiNaS-teksten, afbeeldingen of scans in BioScope opgeslagen.
+
+### Workflowverbetering toegepast (24 december 2026)
+
+- De inhoudelijke review is in drie sessies uitgevoerd (Q01–16, Q17–32, Q33–45), maar de vier reviewbestanden zijn pas na het volledige examen in één commit bijgewerkt. Dit voorkomt vier Actions-workflows per tussenbatch.
+- Contextgroepen zijn gededupliceerd op context-ID; BiNaS-controle is beperkt tot tabellen die de redenering rechtstreeks ondersteunen.
+- Regressietests zijn ongewijzigd gebleven. De bestaande CV-ankerpunten in havo 2022 t1 zijn aangevuld op basis van de testlogs.
+- Hervatpunt na CI-validatie: volgend examen in manifestvolgorde; interne batches maximaal 16 vragen, één commit per volledig examen.
+

@@ -6414,676 +6414,1004 @@
     },
     "havo-2024-t1-q01": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraagbeeld en hartcontext gecontroleerd; 84C1 toont hartanatomie en longslagader."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Zoek in de afbeelding welk onderdeel als Q is aangegeven. Gebruik de anatomische ligging en functie van de hartklep."
+          "text": "Volg de bloedstroom vanuit de rechterkamer naar de longen. Welke klep in afbeelding 1 ligt in die uitstroomroute?"
         },
         {
           "stage": 2,
-          "text": "Het CV vraagt uitsluitend de letter Q. De koppeling van die letter aan een structuur moet nog aan de oorspronkelijke afbeelding worden gecontroleerd."
+          "text": "Q is de longslagaderklep/longslagaderuitgang. Tabel 84C1 toont de longslagader en de uitstroom uit de rechterkamer."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84C1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84C1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q02": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraagbeeld en CV gecontroleerd; 84C1 toont aortaklep en bloedstroom."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een hartklep zorgt ervoor dat bloed in de juiste richting stroomt. Denk na over wat er gebeurt als de klep niet goed sluit."
+          "text": "Een aortaklep moet tijdens de kamersystole opengaan en tijdens de diastole sluiten. Wat gebeurt er als openen of sluiten niet goed verloopt?"
         },
         {
           "stage": 2,
-          "text": "Het CV geeft D. Gebruik de antwoordopties om te bepalen welke stroomrichting of drukverandering bij de beschreven klep past; de exacte optie-redenering vraagt nog beeldcontrole."
+          "text": "Bij afwijking 1 opent de klep onvoldoende; bij afwijking 2 sluit hij onvoldoende en stroomt bloed terug. In beide gevallen neemt de effectieve aortastroom af: D."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84C1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84C1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q03": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "CV en vraag gecontroleerd; 68A toont glycolyse, citroenzuurcyclus en oxidatieve fosforylering."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Als weefsel minder bloed ontvangt, krijgt het ook minder zuurstof en brandstoffen aangevoerd."
+          "text": "Minder bloed naar organen betekent minder aanvoer van zuurstof en brandstoffen naar cellen. Welk proces levert dan minder energie?"
         },
         {
           "stage": 2,
-          "text": "Daardoor kan minder aerobe dissimilatie/verbranding plaatsvinden en komt minder energie beschikbaar."
+          "text": "Er is minder zuurstof/brandstof beschikbaar, waardoor minder dissimilatie en ATP-productie plaatsvinden. 68A toont de dissimilatieroutes."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q04": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 84O toont bloedplaatjes, stollingsfactoren en fibrinevorming."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Bij bloedstolling spelen verschillende bloedbestanddelen een rol. Welk klein celonderdeel hecht zich aan een beschadigde vaatwand?"
+          "text": "Welk vast bloedbestanddeel hecht aan een beschadigde vaatwand en helpt de stollingsreactie starten?"
         },
         {
           "stage": 2,
-          "text": "Dat zijn bloedplaatjes (trombocyten)."
+          "text": "Dat zijn bloedplaatjes (trombocyten). 84O toont hun rol bij de vorming van het stolsel."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84O",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84O in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q05": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en filmbeelden gecontroleerd; 84D1 toont de hartcyclus."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "De hartcyclus bestaat uit samentrekken van de boezems, samentrekken van de kamers en een hartpauze."
+          "text": "Gebruik de drie fasen van de hartcyclus: boezemsystole, kamersystole en hartpauze."
         },
         {
           "stage": 2,
-          "text": "P is samentrekken van de boezems, Q samentrekken van de kamers en R de hartpauze."
+          "text": "P = boezemsystole; Q = kamersystole; R = hartpauze. 84D1 toont deze volgorde."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84D1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q06": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 84D3 toont druk in aorta en longslagader."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Volg de bloedstroom door het hart en let op de functie van de kleppen bij het voorkomen van terugstromen."
+          "text": "Vergelijk de druk in de aorta met die in de longslagader. De linkerkamer pompt door de grote bloedsomloop."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft A. Koppel de juiste optie aan de richting van de bloedstroom en de drukverschillen tussen boezems, kamers en slagaders; exacte optie nog visueel controleren."
+          "text": "De aortadruk is hoger en het zuurstofgehalte in de aorta ook hoger: A. 84D3 vergelijkt de drukcurven."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84D3",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84D3 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q07": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 84I toont macrofaag als witte bloedcel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een hartklep die uit lichaamseigen cellen wordt opgebouwd, moet door het afweersysteem als lichaamseigen worden herkend."
+          "text": "De eerste witte bloedcellen die lichaamsvreemd materiaal binnendringen, behoren tot de aangeboren afweer en ruimen materiaal op door fagocytose."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft C. Gebruik het onderscheid tussen lichaamseigen en lichaamsvreemde antigenen om de optie te beoordelen."
+          "text": "Dat is een macrofaag. 84I toont de ontwikkeling van monocyten/macrofagen."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84I",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q08": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag, groeifasecontext en CV gecontroleerd; 80A beschrijft stamcelpotentie, 71F genexpressie."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Stamcellen kunnen zich delen en differentiëren. Niet iedere stamcel kan echter elk willekeurig celtype vormen."
+          "text": "Een stamcel kan delen en dochtercellen kunnen daarna een andere functie krijgen. Denk aan celdifferentiatie en genexpressie."
         },
         {
           "stage": 2,
-          "text": "De CV-volgorde is 1 onjuist, 2 juist, 3 juist. Beoordeel per uitspraak het differentiatievermogen en de ontwikkelingsmogelijkheden van de gebruikte cellen."
+          "text": "1 onjuist: mitose levert niet automatisch één endotheelcel en één bindweefselcel op. 2 en 3 juist: differentiatie hangt samen met verschillen in genexpressie. 80A toont stamcelpotentie, 71F genexpressie."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "80A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "71F",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71F in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q09": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 79D toont lysosoom."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Bij dissimilatie worden organische stoffen afgebroken en komt energie vrij; assimilatie bouwt stoffen op."
+          "text": "Het blaasje bevat opgenomen kunststofresten die binnen de cel moeten worden afgebroken. Welk organel bevat verteringsenzymen?"
         },
         {
           "stage": 2,
-          "text": "Het CV geeft A. Bepaal bij de antwoordopties welk proces energie oplevert en welke stoffen daarbij worden verbruikt of gevormd."
+          "text": "Een lysosoom. 79D toont het lysosoom in een dierlijke cel."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "79D",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 79D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q10": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag, context en CV gecontroleerd; specifieke allelkruising, geen directe BiNaS-tabel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Gebruik de allelen van beide ouders en bepaal welke geslachtscellen zij kunnen vormen. De gele nakomeling heeft genotype cgcg."
+          "text": "Beide ouders moeten een geel allel kunnen doorgeven, hoewel ze zelf bruin of roze zijn. Welke heterozygote genotypen zijn mogelijk?"
         },
         {
           "stage": 2,
-          "text": "De bruine ouder moet Cbcg zijn en de roze ouder Crcg. Maak de kruisingstabel en markeer cgcg als geel."
+          "text": "Bruine ouder Cᵇcᵍ, roze ouder Cʳcᵍ; nakomeling cᵍcᵍ is geel. Toon dit in een kruisingstabel."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q11": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Infographic en CV gecontroleerd; data-interpretatie, geen BiNaS-tabel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Homeostase houdt interne omstandigheden binnen grenzen. Beoordeel of elke beschreven reactie bijdraagt aan het herstellen van die omstandigheden."
+          "text": "Lees de infographic zorgvuldig en onderscheid absolute aantallen van aandelen en schaalverhoudingen."
         },
         {
           "stage": 2,
-          "text": "De CV-volgorde is 1 juist, 2 juist, 3 onjuist. Kijk per uitspraak of de reactie een afwijking tegengaat of juist versterkt."
+          "text": "Vergelijk de drie uitspraken met de grafiek. Beoordeling: 1 juist, 2 juist, 3 onjuist."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q12": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; contextspecifieke selectie, geen directe tabel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Natuurlijke selectie werkt via verschillen in overleving en voortplantingssucces die samenhangen met erfelijke eigenschappen."
+          "text": "Een temperatuurstijging verandert de omstandigheden waaronder gele en roze/bruine slakken overleven en zich voortplanten. Welke term beschrijft de omgevingsfactor?"
         },
         {
           "stage": 2,
-          "text": "Het CV geeft C. Gebruik de beschreven verschillen tussen slakken om te bepalen welke eigenschap een voordeel oplevert en daardoor vaker kan voorkomen."
+          "text": "De temperatuurstijging vormt selectiedruk en beïnvloedt de fitness van gele slakken: C."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q13": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; onderzoeksopzet, geen BiNaS-tabel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Vergelijk slakken uit stedelijke en landelijke gebieden met meerdere individuen per groep. Houd de meetmethode voor alle slakken gelijk."
+          "text": "Vergelijk meerdere slakken uit stedelijke en landelijke gebieden. Houd behandeling gelijk en meet bij iedere slak dezelfde tijd."
         },
         {
           "stage": 2,
-          "text": "Meet bij iedere slak de tijd vanaf terugtrekken in het huisje tot het weer naar buiten komen. De hypothese wordt ondersteund als stedelijke slakken gemiddeld sneller tevoorschijn komen."
+          "text": "Meet de tijd tussen terugtrekken en weer uit het huisje kruipen. Hypothese ondersteund als stedelijke slakken gemiddeld sneller verschijnen."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q14": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Taxonomische tabel en CV gecontroleerd; geen BiNaS-tabel nodig."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een geslacht is een groep verwante soorten. Meerdere soorten kunnen tot hetzelfde geslacht behoren."
+          "text": "In een wetenschappelijke naam geeft het eerste woord het genus aan. Verschillende soortnamen kunnen dus hetzelfde genus delen."
         },
         {
           "stage": 2,
-          "text": "In de gegeven indeling zijn er 3 soorten en 2 genera (geslachten)."
+          "text": "De tabel bevat drie soorten en twee genera: Thaumetopoea en Euproctis."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q15": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; vergrotingsberekening, geen BiNaS-tabel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Bij een vergroting van 500× is de werkelijke afmeting 500 keer kleiner dan de afmeting op de foto."
+          "text": "De werkelijke afmeting is de gemeten afmeting gedeeld door de vergrotingsfactor."
         },
         {
           "stage": 2,
-          "text": "Bij een gemeten dikte van 3 mm is de werkelijke dikte 3/500 = 0,006 mm. Dat is kleiner dan 0,1 mm; trek die conclusie expliciet."
+          "text": "3 mm / 500 = 0,006 mm. Dat is kleiner dan 0,1 mm en verklaart waarom de brandhaar niet met het blote oog zichtbaar is."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q16": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 88B toont anatomische en functionele indeling zenuwstelsel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een neurale reactie verloopt via zintuigcellen, zenuwcellen en eventueel spieren of klieren. Bepaal welke schakel in de beschreven reactie wordt bedoeld."
+          "text": "Een krabreflex wordt verwerkt via het centrale zenuwstelsel. Valt de reactie onder het animale of autonome zenuwstelsel?"
         },
         {
           "stage": 2,
-          "text": "Het CV geeft A. Volg de route van prikkel naar reactie en toets de optie aan de rol van de betrokken zenuwcellen; exacte afbeelding/opties nog visueel controleren."
+          "text": "De reflex verloopt via het centrale zenuwstelsel en de skeletspieren vallen onder het animale zenuwstelsel: A. 88B toont beide indelingen."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q17": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; geen directe tabel met temperatuurdrempel voor denaturatie."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "De brandharen van de eikenprocessierups bevatten eiwitten. Denk aan de invloed van temperatuur op de ruimtelijke structuur van eiwitten."
+          "text": "Eiwitten ontlenen hun werking aan hun ruimtelijke structuur. Welke invloed heeft 60 °C daarop?"
         },
         {
           "stage": 2,
-          "text": "Bij 60 °C denatureren eiwitten en verliezen ze hun vorm en werking; bij −20 °C gebeurt dat niet op dezelfde manier. Zeg niet dat eiwitten 'doodgaan'."
+          "text": "Bij 60 °C kunnen eiwitten denatureren: vorm en werking gaan verloren. Bij −20 °C treedt dit hier niet op."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q18": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 93E1 toont voedselweb en voedselrelaties."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Biodiversiteit omvat ook natuurlijke vijanden en concurrenten van een soort. Wat gebeurt er als die verdwijnen?"
+          "text": "Biodiversiteit omvat ook soorten die eikenprocessierupsen eten of ermee concurreren. Wat gebeurt er als die soorten verdwijnen?"
         },
         {
           "stage": 2,
-          "text": "Bij minder biodiversiteit kunnen er minder natuurlijke vijanden of concurrenten van de eikenprocessierups zijn, waardoor de rupsenpopulatie kan toenemen."
+          "text": "Minder natuurlijke vijanden/concurrenten kunnen leiden tot meer rupsen. 93E1 toont voedselrelaties in een voedselweb."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93E1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93E1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q19": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 69A behandelt fotosynthese en organische-stofvorming."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Rupsen eten bladeren. Minder bladoppervlak en bladgroen betekent minder fotosynthese door de eik."
+          "text": "Rupsen eten bladeren. Minder bladoppervlak en bladgroen betekent minder lichtopvang. Wat gebeurt er met fotosynthese?"
         },
         {
           "stage": 2,
-          "text": "Daardoor worden minder organische stoffen gevormd en zijn minder stoffen beschikbaar voor de groei van eikels."
+          "text": "Minder fotosynthese betekent minder vorming van organische stoffen, dus minder bouwstoffen voor eikels. 69A toont fotosynthese."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "69A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q20": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; geen directe tabel voor deze specifieke relatie."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Als beide soorten voordeel hebben van hun onderlinge relatie, gaat het om mutualisme."
+          "text": "De nematode en bacterie hebben beide voordeel: de bacterie krijgt een leefomgeving en de nematode hulp bij vertering."
         },
         {
           "stage": 2,
-          "text": "De relatie is mutualisme."
+          "text": "Een wederzijds voordelige relatie heet mutualisme."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q21": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; geen BiNaS-tabel nodig."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Beoordeel duurzaamheid op gevolgen voor biodiversiteit, bestrijdingsmiddelen en het ecosysteem; vermijd alleen een economische afweging."
+          "text": "Een persistent bestrijdingsmiddel blijft lang in het milieu aanwezig. Denk aan biologische afbreekbaarheid."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft C. Koppel de juiste optie aan het concrete effect op natuur en biodiversiteit; exacte optie-redenering nog visueel controleren."
+          "text": "Persistent betekent niet of slecht biologisch afbreekbaar: C."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q22": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Karyogram en CV gecontroleerd; 70B ondersteunt chromosoomtelling."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Het syndroom van Swyer hangt samen met een afwijking in de geslachtschromosomen. Gebruik de gegeven chromosoominformatie om het genotype te bepalen."
+          "text": "Tel de autosomen en bepaal de geslachtschromosomen in het karyogram."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft D. Vergelijk de beschreven chromosoomcombinatie met de normale XX- en XY-situatie; exacte optie nog aan de vraagafbeelding toetsen."
+          "text": "Emma heeft 44 autosomen en XY: 46,XY. 70B toont menselijke karyogrammen."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "70B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 70B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q23": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Schema en CV gecontroleerd; 89A toont FSH, oestradiol en terugkoppeling."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Oestradiol uit follikels remt via negatieve terugkoppeling de afgifte van FSH. Wat gebeurt er als die follikels ontbreken?"
+          "text": "De eierstokken/follikels ontbreken. Welke invloed heeft dat op oestradiol en de negatieve terugkoppeling op de hypofyse?"
         },
         {
           "stage": 2,
-          "text": "Bij Emma ontbreken eierstokken/follikels. Door de lage oestradiolconcentratie wordt de FSH-productie minder of niet geremd."
+          "text": "Door het ontbreken van follikels is oestradiol laag; er is minder remming van FSH-afgifte, dus FSH stijgt. 89A toont deze hormonen en effecten."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q24": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; organisatieniveaus zijn in de opgave gegeven."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "De labels in het schema moeten worden gekoppeld aan de onderdelen van het voortplantingssysteem. Volg de anatomische route en functie."
+          "text": "Koppel elk gevolg aan het organisatieniveau: molecuul, cel, orgaan of organisme."
         },
         {
           "stage": 2,
-          "text": "Volgens het CV is de volgorde 1 S, 2 R, 3 P, 4 Q. De koppeling van letters aan organen moet nog met het originele schema worden gecontroleerd."
+          "text": "1 onvruchtbaarheid = organisme S; 2 ontbreken bijballen/zaadleiders = orgaan R; 3 ontbreken testosteronproducerende cellen = cel P; 4 ontbreken SRY-eiwit = molecuul Q."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q25": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; geen directe tabel nodig."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Beoordeel de drie uitspraken over het syndroom afzonderlijk en onderscheid chromosomale informatie van hormonale of anatomische kenmerken."
+          "text": "Maak onderscheid tussen een genmutatie en een verandering in aantal of structuur van chromosomen. Bedenk wanneer mutaties erfelijk worden."
         },
         {
           "stage": 2,
-          "text": "De CV-volgorde is 1 juist, 2 onjuist, 3 onjuist. Controleer per uitspraak of deze rechtstreeks uit de beschreven chromosoomafwijking volgt."
+          "text": "1 juist (mutatie in zaadcel mogelijk); 2 onjuist (genmutatie, geen genoommutatie); 3 onjuist (niet-werkend SRY leidt niet tot mannelijke primaire geslachtskenmerken)."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q26": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 84A toont poortader en grote/kleine bloedsomloop."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Volg de route van een eicel of voortplantingscel door de betrokken organen en noteer alleen de nummers in de gevraagde volgorde."
+          "text": "Volg het oestradiolmolecuul vanuit de darm via poortader en lever naar het hart en de longen."
         },
         {
           "stage": 2,
-          "text": "De juiste reeks is 9–4–8–7–6–1. Controleer de route in de oorspronkelijke afbeelding voordat je de nummers aan anatomische structuren koppelt."
+          "text": "Kortste route: 9→4→8→7→6→1 (poortader, leverader, onderste holle ader, longslagader, longader, aorta). 84A toont de bloedsomloop."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q27": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Schema en CV gecontroleerd; 89B toont steroïdhormoonwerking en transcriptie."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Gebruik de labels in het schema en bepaal voor elk nummer welk onderdeel van de voortplantingsanatomie wordt aangewezen."
+          "text": "Oestradiol is een steroïdhormoon en kan door het celmembraan. Waar bindt het en wat gebeurt daarna?"
         },
         {
           "stage": 2,
-          "text": "De CV-reeks is 1 P, 2 R, 3 T, 4 S, 5 Q. De betekenis van de letters is nog visueel te controleren."
+          "text": "Het hormoon-receptorcomplex gaat naar de kern en beïnvloedt transcriptie; daarna volgen mRNA en eiwitsynthese. 89B toont dit mechanisme."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q28": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 85A toont nefron, kapsel van Bowman en nierbuisjes."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Uitscheiding door de nieren hangt samen met filtratie, terugresorptie en de samenstelling van de urine."
+          "text": "Primaire urine ontstaat door ultrafiltratie in het kapsel van Bowman. Waar liggen het nierlichaampje en het eerste gekronkelde nierbuisje?"
         },
         {
           "stage": 2,
-          "text": "Het CV geeft D. Kijk welke optie past bij de rol van de nieren in het verwijderen van afvalstoffen en het regelen van de water- en zouthuishouding."
+          "text": "Beide liggen in de nierschors: D. 85A toont het nefron en de ligging in de nier."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "85A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q29": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; geen tabel die deze hormoonroute direct toont."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een hormoon kan na afbraak of omzetting via de lever en gal in het spijsverteringskanaal terechtkomen."
+          "text": "Oestradiol dat in de lever wordt verwerkt, kan met gal in het darmkanaal terechtkomen. Hoe verlaat het daarna het lichaam?"
         },
         {
           "stage": 2,
-          "text": "Oestradiol wordt door de lever uitgescheiden of komt via de gal in de darm terecht."
+          "text": "Het wordt via de gal aan de darm afgegeven en verlaat het lichaam met de ontlasting."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q30": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 89A toont FSH, oestradiol en progesteron."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Hormonale terugkoppeling regelt de concentraties van hormonen. Denk aan de invloed van oestradiol op FSH."
+          "text": "Bij IVF wordt FSH gebruikt voor follikelrijping bij de eiceldonor. Welke hormonen bereiden Emma's baarmoeder voor op innesteling?"
         },
         {
           "stage": 2,
-          "text": "Het CV geeft B. Gebruik de negatieve terugkoppeling om te bepalen welke hormoonconcentratie stijgt of daalt; exacte optie nog visueel controleren."
+          "text": "De donor krijgt FSH; Emma oestradiol en progesteron: B. 89A vermeldt de werking van deze hormonen."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "89A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 89A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q31": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag, context en CV gecontroleerd; geen directe BiNaS-tabel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Eeneiige en twee-eiige tweelingen verschillen in hun genetische overeenkomst. Gebruik dat verschil bij een onderzoek naar erfelijke aanleg."
+          "text": "Eeneiige tweelingen ontstaan uit dezelfde bevruchte eicel en hebben vrijwel hetzelfde erfelijke materiaal."
         },
         {
           "stage": 2,
-          "text": "Eeneiige tweelingen komen genetisch meer overeen dan twee-eiige tweelingen; zij ontstaan uit dezelfde bevruchte eicel."
+          "text": "De grotere kans in situatie 5 past bij eeneiige tweelingen die genetisch sterker overeenkomen dan twee-eiige tweelingen."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q32": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag, context en CV gecontroleerd; onderzoeksgegevens, geen BiNaS-tabel."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Vergelijk de genetische overeenkomst tussen situaties 3 en 4 en kijk daarna naar de verschillen in omgeving."
+          "text": "Vergelijk situaties 3 en 4: de genetische overeenkomst is ongeveer gelijk, maar de omstandigheden verschillen."
         },
         {
           "stage": 2,
-          "text": "De genetische overeenkomst is in beide situaties ongeveer gelijk. De omstandigheden zijn bij situatie 3 meer verschillend geweest dan bij situatie 4, onder meer rond zwangerschap en geboorte."
+          "text": "De genetische bijdrage is vergelijkbaar; de grotere kans in situatie 3 wijst op meer verschillende milieuomstandigheden dan bij situatie 4."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q33": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag, context en CV gecontroleerd; 88C1 toont grote hersenen."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Bij psychose door een auto-immuunreactie kunnen antistoffen of afweercellen invloed hebben op zenuwcommunicatie. Denk aan de overdracht tussen neuronen."
+          "text": "Psychoses kunnen ontstaan door verstoorde waarneming en informatieverwerking. Welk hersendeel is betrokken bij bewuste waarneming en denken?"
         },
         {
           "stage": 2,
-          "text": "Het CV geeft A. Koppel de juiste optie aan de rol van neurotransmitters/receptoren in synaptische signaaloverdracht; exacte optie nog visueel controleren."
+          "text": "De grote hersenen: A. 88C1 toont de hersendelen."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88C1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88C1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q34": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Synapsschema en CV gecontroleerd; 88G toont receptoren op postsynaptisch membraan."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Het schema toont onderdelen van het afweersysteem. Zoek het label dat in het CV als S wordt aangeduid."
+          "text": "De antistof bindt aan de receptor voor de neurotransmitter op het postsynaptische membraan. Welk onderdeel is dat?"
         },
         {
           "stage": 2,
-          "text": "Het gevraagde antwoord is uitsluitend de letter S. De structuur achter deze letter moet nog aan de oorspronkelijke afbeelding worden gekoppeld."
+          "text": "S is de receptor op het postsynaptische membraan. 88G toont synaptische overdracht en receptoren."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q35": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 84K toont antistoffen en specifieke bindingsplaatsen."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een auto-immuunreactie ontstaat wanneer het afweersysteem lichaamseigen structuren als doelwit behandelt."
+          "text": "Om een auto-antistof aan te tonen moet de stof worden toegevoegd waaraan die antistof specifiek kan binden."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft C. Gebruik het onderscheid tussen lichaamseigen en lichaamsvreemde antigenen en de gevolgen voor weefsels om de juiste optie te kiezen."
+          "text": "Voeg de receptor voor de neurotransmitter toe. 84K toont antistofstructuur en antigeenbindingsplaats."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84K",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84K in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q36": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 93E2 toont producenten en consumenten per trofisch niveau."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "In een voedselketen wordt niet alle energie uit een trofisch niveau doorgegeven aan het volgende niveau."
+          "text": "Een veganist eet producenten. Iemand die plantaardige én dierlijke producten eet kan organismen uit meerdere trofische niveaus eten."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft C. Let op energieverlies via warmte, afval en niet-gegeten of niet-verteerde biomassa; daardoor neemt beschikbare energie per schakel af."
+          "text": "Veganist: consument 1e orde; omnivoor: consument 1e orde en hoger. 93E2 toont de productiviteitspiramide: C."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93E2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93E2 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q37": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 93E2 toont productiviteitspiramide."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Vergelijk de energie die een organisme opneemt met de energie die beschikbaar blijft voor het volgende trofische niveau."
+          "text": "Bij iedere overdracht naar een volgend trofisch niveau wordt niet alle opgenomen energie in biomassa vastgelegd."
         },
         {
           "stage": 2,
-          "text": "Bij elke volgende schakel gaat energie verloren, onder meer als warmte en via afval/dood organisch materiaal."
+          "text": "Energie gaat verloren als warmte en via afval/dood materiaal. Daarom is minder landbouwgrond nodig bij directe consumptie van planten. 93E2 toont afnemende productiviteit per niveau."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93E2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93E2 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q38": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 67H1 vermeldt essentiële aminozuren."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Niet alle aminozuren kunnen door het menselijk lichaam zelf worden gemaakt. Welke moeten dus via voeding binnenkomen?"
+          "text": "Niet alle aminozuren kunnen door mensen uit andere aminozuren worden gemaakt. Welke groep moet daarom in voeding aanwezig zijn?"
         },
         {
           "stage": 2,
-          "text": "Het gaat om essentiële aminozuren: aminozuren die de mens niet zelf kan maken en daarom in het voedsel aanwezig moeten zijn."
+          "text": "Essentiële aminozuren moeten via voeding worden opgenomen. 67H1 markeert de voor mensen essentiële aminozuren."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "67H1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 67H1 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q39": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 93G toont nitraatassimilatie, 69A fotosynthese."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "In een kringloop wordt materiaal hergebruikt, maar de snelheid waarmee stoffen beschikbaar komen kan veranderen door landbouw of bemesting."
+          "text": "Voor stikstof in eiwitten heeft een plant een anorganische stikstofbron nodig; voor koolstofskeletjes gebruikt de plant CO₂."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft D. Beoordeel de antwoordopties op de richting van de kringloop en de rol van producenten, consumenten en reducenten; exacte optie nog visueel controleren."
+          "text": "Quinoa neemt nitraat, CO₂ en H₂O op: D. 93G toont nitraatassimilatie; 69A toont CO₂ en water bij fotosynthese."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "69A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q40": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 93G toont de gevraagde stikstofprocessen."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een ecologisch proces moet in de juiste volgorde worden gezet. Zoek eerst de gebeurtenis die de keten op gang brengt en volg daarna de gevolgen."
+          "text": "Volg de omzetting van stikstof uit de lucht naar verbindingen die planten kunnen opnemen. Knolletjesbacteriën beginnen de route."
         },
         {
           "stage": 2,
-          "text": "De CV-volgorde is 4–3–1–2. Nummer 3 moet direct na 4 komen; controleer de precieze gebeurtenissen bij de afbeelding."
+          "text": "4→3→1→2: stikstoffixatie, stikstofassimilatie, ammonificatie, nitrificatie. 93G toont de stikstofkringloop."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q41": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 93E3 gebruikt biomassa van organismen per oppervlakte."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Een voedselketen beschrijft de overdracht van organische stof en energie tussen trofische niveaus."
+          "text": "Biomassa is niet hetzelfde als het aantal planten of alleen het eetbare deel. Denk aan de totale massa organische stof."
         },
         {
           "stage": 2,
-          "text": "Het CV geeft B. Bepaal welke organismen producenten, consumenten of reducenten zijn en volg de voedselrelaties in de context."
+          "text": "Biomassa is het gewicht aan organische stof: B. 93E3 gebruikt biomassa als massa van organismen per oppervlakte-eenheid."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93E3",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93E3 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
     "havo-2024-t1-q42": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; geen directe BiNaS-tabel voor het gevraagde begrip."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Wanneer te veel voedingsstoffen in water terechtkomen, kunnen algen sterk groeien en verandert het zuurstofgehalte."
+          "text": "Als veel voedingsstoffen vanuit landbouwgrond in oppervlaktewater terechtkomen, kunnen algen en waterplanten sterk groeien."
         },
         {
           "stage": 2,
-          "text": "De juiste term is eutrofiëring of vermesting. 'Overbemesting' is volgens het CV niet voldoende."
+          "text": "Een teveel aan voedingsstoffen in water heet eutrofiëring of vermesting."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q43": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; geen directe tabel voor deze specifieke wortelcelcontext."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Bij zout grondwater is de osmotische waarde van de omgeving hoger dan die van de plantencellen. In welke richting beweegt water dan?"
+          "text": "Zout grondwater heeft een hoge concentratie opgeloste stoffen. Vergelijk de osmotische waarde van de bodemoplossing met die van plantencellen."
         },
         {
           "stage": 2,
-          "text": "Water diffundeert door osmose uit de hypotone plantencellen naar het hypertone grondwater. Daardoor kan de plant minder water opnemen of verliest zij water."
+          "text": "De bodemoplossing is hypertoon; water verplaatst zich door osmose uit de cellen naar de zoute bodem, waardoor wateropname moeilijker wordt."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q44": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag, schema en CV gecontroleerd; geen directe tabel voor deze specifieke tonoplasttransportroute."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Beoordeel uitspraken over celdifferentiatie aan de hand van de mogelijkheden van plantencellen om verschillende celtypen te vormen."
+          "text": "Bij opslag van veel zoutionen wordt de vacuole sterker geconcentreerd. Denk na over osmose en de energiekosten van ionentransport."
         },
         {
           "stage": 2,
-          "text": "De CV-volgorde is 1 onjuist, 2 juist, 3 juist. Kijk per uitspraak of deze past bij differentiatie en de ontwikkelingsmogelijkheden van cellen."
+          "text": "1 onjuist: vacuole wordt hypertoon. 2 juist: ionen gaan via membraaneiwitten. 3 juist: actief transport kost ATP."
         }
-      ]
+      ],
+      "referenceResources": []
     },
     "havo-2024-t1-q45": {
       "editorialNotes": [
-        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+        "Vraag en CV gecontroleerd; 68A toont melkzuurgisting."
       ],
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Als gist zonder zuurstof glucose afbreekt, welk proces levert dan de producten van de beschreven fermentatie?"
+          "text": "Melkzuurbacteriën zetten suikers om zonder zuurstof. Welke vorm van dissimilatie levert melkzuur op?"
         },
         {
           "stage": 2,
-          "text": "Het proces is melkzuurgisting/anaerobe dissimilatie/fermentatie."
+          "text": "Melkzuurgisting, ook anaerobe dissimilatie/fermentatie. 68A toont deze route."
+        }
+      ],
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
         }
       ]
     },
