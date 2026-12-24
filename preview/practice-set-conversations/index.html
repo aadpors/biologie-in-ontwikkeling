@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioScope · lokale preview leerling-docentgesprekken</title>
+<style>
+:root{color-scheme:light;--green:#214c3a;--ink:#1f2925;--muted:#66736c;--line:#dce4dc;--soft:#f3f6f1}
+*{box-sizing:border-box}body{margin:0;background:#f7f9f6;color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+main{width:min(920px,calc(100% - 32px));margin:54px auto 80px}
+header{margin-bottom:26px}header small{display:block;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:8px 0;color:var(--green);font-size:clamp(28px,5vw,42px);line-height:1.12}
+.lead{max-width:760px;color:var(--muted);font-size:17px}
+.panel{padding:24px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+h2{margin:0 0 7px;color:var(--green);font-size:20px}.muted{margin:0;color:var(--muted);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+a.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+a.secondary,button.secondary{border-color:var(--line);background:#fff;color:var(--green)}
+ol{padding-left:22px;margin:14px 0 0}li{margin:7px 0}
+.note{padding:12px 14px;border-left:3px solid #a87b36;background:#fbf7ef;color:#58492f;font-size:13px}
+footer{margin-top:24px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<header><small>BioScope · testomgeving</small><h1>Leerling-docentgesprekken</h1><p class="lead">Lokale, interactieve preview van de nieuwe vraaggebonden gespreksfunctie. Je kunt de docent- en leerlingrol na elkaar gebruiken; berichten blijven lokaal bewaard zodat je de volledige route kunt testen.</p></header>
+<section class="panel">
+<h2>1. Test als leerling</h2>
+<p class="muted">Open de voorbeeld-oefenset. Bij HAVO 2023 tijdvak 1, vraag 23 kun je een gesprek starten en een bericht aan de docent sturen.</p>
+<div class="links"><a class="button" href="../../examenoefenen.html?oefenen=ABCDEF1234567890ABCD" data-role="learner">Open leerlingomgeving</a></div>
+</section>
+<section class="panel">
+<h2>2. Test als docent</h2>
+<p class="muted">Bekijk de oefenset, open de rapportage en reageer in het gesprek. Je kunt ook een nieuwe oefenset maken en de instelling voor leerlingvragen aan- of uitzetten.</p>
+<div class="links"><a class="button" href="../../toetsen.html?docent=1" data-role="teacher">Open docentomgeving</a><a class="button secondary" href="../../oefenset-rapportage.html?id=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3" data-role="teacher">Open voorbeeldrapportage</a></div>
+</section>
+<section class="panel">
+<h2>3. Open het gesprek rechtstreeks</h2>
+<p class="muted">Gebruik dit wanneer er al een bericht is verstuurd. Dezelfde voorbeeldvraag wordt aan beide rollen getoond.</p>
+<div class="links"><a class="button secondary" href="../../oefenset-gesprek.html?set=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3&amp;question=havo-2023-t1-q23" data-role="learner">Open gesprek als leerling</a><a class="button secondary" href="../../oefenset-gesprek.html?set=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3&amp;question=havo-2023-t1-q23" data-role="teacher">Open gesprek als docent</a></div>
+</section>
+<section class="panel">
+<h2>Zo test je de volledige uitwisseling</h2>
+<ol>
+<li>Kies eerst de leerlingomgeving en stuur een vraag aan de docent.</li>
+<li>Ga terug naar deze pagina en open de docentomgeving of voorbeeldrapportage.</li>
+<li>Open het gesprek en stuur een antwoord als docent.</li>
+<li>Ga opnieuw terug naar deze pagina en open het gesprek als leerling om het antwoord te lezen.</li>
+</ol>
+</section>
+<section class="panel">
+<h2>Demo opnieuw beginnen</h2>
+<p class="muted">Verwijdert alleen de fictieve gesprekken en oefensetgegevens van deze lokale preview in deze browser.</p>
+<div class="links"><button id="reset" class="secondary" type="button">Wis demo en begin opnieuw</button></div>
+</section>
+<p class="note"><strong>Belangrijk:</strong> dit is een simulatie met fictieve gegevens. Er wordt geen verbinding gemaakt met de BioScope-Supabase-database, er worden geen echte leerlinggegevens verwerkt en er worden geen e-mails verstuurd. De demo bewaart berichten uitsluitend in de lokale browseropslag. De echte opslagbeveiliging wordt afzonderlijk getest door de automatische lokale Supabase-integratietest.</p>
+<footer>BioScope · Lokale preview · Geen wijzigingen aan de live site</footer>
+</main>
+<script>
+const dataKey="bioscope-practice-conversation-preview-v1";
+const roleKey="bioscope-preview-role";
+localStorage.setItem("bioscope-local-preview","1");
+document.querySelectorAll("a[data-role]").forEach(link=>link.addEventListener("click",()=>localStorage.setItem(roleKey,link.dataset.role)));
+document.getElementById("reset").addEventListener("click",()=>{localStorage.removeItem(dataKey);localStorage.removeItem(roleKey);alert("De lokale demo-opslag is gewist. Kies nu opnieuw een testrol.");});
+</script>
+</body>
+</html>
