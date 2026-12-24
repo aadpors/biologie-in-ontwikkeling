@@ -1221,6 +1221,22 @@
       "editorialNotes": [
         "BiNaS 7 tabel 85C (Concentratieveranderingen in een niereenheid, nefron) en 85D (Osmoregulatie) visueel gecontroleerd op de beschikbare privépagina's. 85C toont nefrondelen en NaCl/H2O-transport; 85D toont aldosteron, Na+-reabsorptie, waterreabsorptie en osmoregulatie. De twee tabellen ondersteunen de inhoudelijke classificatie over nierfunctie, natriumuitscheiding en nefron. Vraagbeeld niet tekstueel uitgelezen in deze stap; hints zijn bewust algemeen geformuleerd en moeten vóór validatie aan de exacte vraagstelling worden getoetst."
       ]
+    },
+    "havo-2022-t2-q06": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de bouw en functie van de verschillende typen bloedvaten. Denk vooral aan het verschil tussen bloedvaten die bloed onder hoge druk van het hart af voeren en bloedvaten die bloed terug naar het hart brengen."
+        },
+        {
+          "stage": 2,
+          "text": "Koppel elasticiteit aan de verandering in diameter en volume bij een drukverandering. Welke bloedvaten moeten de drukgolven van het hart opvangen en helpen de bloedstroom tussen hartslagen in voortzetten? Kies de optie die past bij die functie."
+        }
+      ],
+      "editorialNotes": [
+        "De vraag toetst de relatie tussen elasticiteit van bloedvatwanden en functie van bloedvaten. De beschikbare BiNaS 7 tabellen over bloeddruk in het bloedvatenstelsel (84E1) tonen drukverloop en bloedvattypen, maar geven geen directe vergelijking van elasticiteit van vaatwanden. Daarom geen BiNaS-tabel als rechtstreekse bron in de hints gezet. Hints moeten vóór validatie aan het exacte vraagbeeld worden getoetst."
+      ]
     }
   }
 }
