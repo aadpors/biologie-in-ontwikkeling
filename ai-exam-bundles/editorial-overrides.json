@@ -1190,6 +1190,37 @@
       "editorialNotes": [
         "BiNaS 7 tabel 85D is visueel gecontroleerd. De tabel toont osmoregulatie, Na+-reabsorptie, waterreabsorptie, bloeddruk en de invloed van vernauwing van kleine slagadertjes; dit ondersteunt rechtstreeks de mechanismen in het correctievoorschrift. De vraag vraagt ook het effect van vaatverwijding: de tabel toont de omgekeerde richting van vernauwing, dus hint moet de redenering via lagere weerstand expliciet maken. Geen tabelinhoud of afbeelding kopiëren."
       ]
+    },
+    "havo-2022-t2-q05": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "85C",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        },
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "85D",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 85C, om het nefron en de verschillende delen van het nierbuisje te herkennen. Volg waar NaCl actief of passief wordt verplaatst en waar water wordt teruggeresorbeerd; let op dat niet elk deel dezelfde transportfunctie heeft."
+        },
+        {
+          "stage": 2,
+          "text": "Bekijk daarna tabel 85D voor de hormonale regeling van Na+-reabsorptie en waterretentie. Koppel de gevraagde regulatie aan het juiste deel van het nefron en kies de antwoordoptie die zowel de plaats als de functie correct weergeeft."
+        }
+      ],
+      "editorialNotes": [
+        "BiNaS 7 tabel 85C (Concentratieveranderingen in een niereenheid, nefron) en 85D (Osmoregulatie) visueel gecontroleerd op de beschikbare privépagina's. 85C toont nefrondelen en NaCl/H2O-transport; 85D toont aldosteron, Na+-reabsorptie, waterreabsorptie en osmoregulatie. De twee tabellen ondersteunen de inhoudelijke classificatie over nierfunctie, natriumuitscheiding en nefron. Vraagbeeld niet tekstueel uitgelezen in deze stap; hints zijn bewust algemeen geformuleerd en moeten vóór validatie aan de exacte vraagstelling worden getoetst."
+      ]
     }
   }
 }
