@@ -8,8 +8,8 @@
   },
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
-    "uniqueTableReferences": 34,
-    "questionsWithBiNaSReference": 31
+    "uniqueTableReferences": 35,
+    "questionsWithBiNaSReference": 32
   },
   "tables": [
     {
@@ -357,6 +357,19 @@
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
       "verificationStatus": "reference_only_not_content_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "85D",
+      "questionIds": [
+        "havo-2022-t2-q04"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 85D in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Osmoregulatie",
+      "titleStatus": "verified_against_private_binas_7",
+      "verificationStatus": "reference_verified"
     },
     {
       "edition": "7e editie",
