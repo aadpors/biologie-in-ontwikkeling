@@ -8,6 +8,7 @@ import {
   validateBinasResult,
   validateSyllabusResult
 } from "../scripts/cloudflare-content-review-utils.mjs";
+import { responseNeurons } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
   questionId: "havo-2024-t1-q01",
@@ -78,6 +79,17 @@ test("image selection fails closed when the group exceeds the image cap", () => 
   });
   assert.equal(result.valid, false);
   assert.equal(result.reason, "too_many_source_images");
+});
+
+test("measured usage must be present before the runner can continue", () => {
+  assert.throws(() => responseNeurons(CLOUDFLARE_MODELS.primary, { result: {} }), /usage-metadata ontbreekt/);
+  assert.throws(() => responseNeurons(CLOUDFLARE_MODELS.primary, { result: { usage: { prompt_tokens: 10 } } }), /usage-metadata ontbreekt/);
+  const measured = responseNeurons(CLOUDFLARE_MODELS.primary, {
+    result: { usage: { prompt_tokens: 1000, completion_tokens: 100 } }
+  });
+  assert.equal(measured.inputTokens, 1000);
+  assert.equal(measured.outputTokens, 100);
+  assert.ok(measured.estimatedNeurons > 0);
 });
 
 test("neuron reservation grows with text and image inputs", () => {
