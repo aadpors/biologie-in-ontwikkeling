@@ -53,6 +53,21 @@ test("image selection only allows the repository's raw GitHub images and dedupli
   assert.equal(external.reason, "no_accessible_source_images");
 });
 
+test("text-only exam items remain eligible for AI review", () => {
+  const result = collectQuestionImages({ contextImages: [] }, { questionImages: [] });
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.images, []);
+});
+
+test("a declared but inaccessible image blocks review instead of being silently omitted", () => {
+  const result = collectQuestionImages(
+    { contextImages: [{ kind: "context", url: "https://example.com/context.png" }] },
+    { questionImages: [] }
+  );
+  assert.equal(result.valid, false);
+  assert.equal(result.reason, "inaccessible_source_image");
+});
+
 test("image selection fails closed when the group exceeds the image cap", () => {
   const contextImages = Array.from({ length: 8 }, (_, i) => ({
     kind: "context",
