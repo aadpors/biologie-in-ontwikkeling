@@ -200,6 +200,9 @@ async function main() {
         break;
       }
 
+      // Reserve the complete primary+reviewer pair before the first request. A lost response must not trigger an unbudgeted retry.
+      usage.estimatedNeuronsReserved += reserve;
+
       const resultRecord = {
         questionId: question.questionId,
         sourceFingerprint: question.sourceFingerprint,
@@ -215,7 +218,6 @@ async function main() {
 
       try {
         const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, images.images, apiToken, accountId);
-        usage.estimatedNeuronsReserved += Math.max(reserve, first.usage.estimatedNeurons);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
         resultRecord.primary = parseJsonResponse(first.payload);
@@ -225,7 +227,8 @@ async function main() {
           ? validateSyllabusResult(resultRecord.primary, {
               question,
               taxonomy,
-              specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content
+              specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content,
+              level: group.exam.level
             })
           : validateBinasResult(resultRecord.primary, { question, binasIndex });
         if (!validation.valid) {
@@ -241,7 +244,6 @@ async function main() {
 
         const secondPrompt = prompts.reviewer(resultRecord.primary);
         const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, images.images, apiToken, accountId);
-        usage.estimatedNeuronsReserved += Math.max(1, second.usage.estimatedNeurons);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
         resultRecord.reviewer = parseJsonResponse(second.payload);
@@ -265,7 +267,6 @@ async function main() {
           : error.paidOnly
             ? "model_requires_paid_plan_or_plan_not_confirmed"
             : "cloudflare_request_failed";
-        output.results.push(resultRecord);
         if (error.quota || error.paidOnly) break;
       }
 
