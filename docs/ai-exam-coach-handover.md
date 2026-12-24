@@ -92,6 +92,16 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
   - `havo-2022-t1-q08` — BiNaS `71M1` (gebruik van plasmiden bij genetische modificatie). De tabel ondersteunt het algemene principe van het inbrengen van een gewenst gen; de concrete zouttolerantiegenen en algen komen uit de examenvraag. Het CV vereist dat die genen in het DNA/genoom van S. obliquus worden gebracht.
 - De geselecteerde BiNaS-pagina's 69A, 75, 78, 67G2, 67H1 en 71M1 zijn visueel gecontroleerd. De PDF of afbeeldingen zijn niet in GitHub of Cloudflare opgeslagen.
 
+### Zevende inhoudelijke batch — havo 2022 tijdvak 1, context BerkelBike (24 december 2026)
+
+- Vijf vragen uit de contextgroep `BerkelBike` zijn van twee stapsgewijze hints voorzien; vier krijgen een BiNaS-verwijzing:
+  - `havo-2022-t1-q09` — `88A` (zenuwceltypen) en `88B` (indeling zenuwstelsel). De tabellen helpen de leerling sensorische, schakel- en motorische zenuwcellen te herkennen en het ruggenmerg als deel van het centrale zenuwstelsel te plaatsen. Ze tonen niet specifiek de kniepeesreflex.
+  - `havo-2022-t1-q10` — `88A` (motorische zenuwcellen) en `88B` (autonoom versus dierlijk/animale zenuwstelsel). De juiste combinatie is motorische zenuwcellen van het animale zenuwstelsel; CV-antwoord A.
+  - `havo-2022-t1-q11` — geen tabel: de vraag vraagt naar de term stamcellen; het BiNaS bevat geen directe tabel voor deze specifieke toepassing.
+  - `havo-2022-t1-q12` — `71F` (regeling van transcriptie): zenuwcellen verschillen van ongedifferentieerde cellen door andere genexpressie; CV-antwoord D.
+  - `havo-2022-t1-q13` — `88A` (Schwanncellen en myelineschede) en `88B` (centraal/perifeer zenuwstelsel). Schwanncellen horen bij het perifere zenuwstelsel; CV-antwoord B.
+- Alle tabelnummers zijn visueel gecontroleerd op de betreffende BiNaS-pagina's. Er is geen tabelinhoud of afbeelding gekopieerd.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
