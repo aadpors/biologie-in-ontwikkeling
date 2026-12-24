@@ -13,11 +13,11 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1101,
+    "notStarted": 1093,
     "referenceVerified": 2,
-    "noBinasNeeded": 13,
-    "hintsDrafted": 103,
-    "validated": 18
+    "noBinasNeeded": 18,
+    "hintsDrafted": 111,
+    "validated": 21
   },
   "questions": {
     "havo-2021-t1-q01": {
@@ -2801,89 +2801,95 @@
       "questionId": "havo-2022-t3-q17",
       "bundleComplete": true,
       "sourceFingerprint": "8424d71a852fef01806da8a144d19d5d2a1364eb0b943ef6d96ce3ec24457a82",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, beide contextfragmenten en officieel CV visueel gecontroleerd. CV accepteert 'accommoderen' of 'accommodatie'. Geen specifieke BiNaS-tabel nodig: dit is de vakterm voor het aanpassen van de lens."
     },
     "havo-2022-t3-q18": {
       "questionId": "havo-2022-t3-q18",
       "bundleComplete": true,
       "sourceFingerprint": "60c15cf031c99b7fd9f508c204e5e976d501ab8ca92a8832bf0d75196c975f92",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en officieel CV visueel gecontroleerd. CV: D (minder energie; holle lenzen). Geen directe BiNaS-koppeling: de vraag past de correctie van bijziendheid en accommodatie toe; tabel 87C1 toont anatomie, niet de benodigde inspanning of lenscorrectie."
     },
     "havo-2022-t3-q19": {
       "questionId": "havo-2022-t3-q19",
       "bundleComplete": true,
       "sourceFingerprint": "68b30bc5920b63047bd748dc3fe26db8e692a5ee7638b7bcc49bed215f527f9f",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "87C1"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en officieel CV visueel gecontroleerd. CV: B (pupil groter, lens platter). BiNaS 7 tabel 87C1 (Oog met oogspieren) visueel gecontroleerd; toont de iris, pupil, lens en spieren van het straalvormig lichaam. De spierwerking en gevolgen voor lensvorm/pupil moeten uit de biologische kennis worden beredeneerd."
     },
     "havo-2022-t3-q20": {
       "questionId": "havo-2022-t3-q20",
       "bundleComplete": true,
       "sourceFingerprint": "1fd0bf9a4f9258035e1c78de1a5332d38f9df6abbfe7a326173d825ef7891490",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, contextgrafiek en officieel CV visueel gecontroleerd. CV accepteert vergelijking van 1b met 2a, 2b met 2a, of de gelijke afname van beide placebo-ogen; 'brilsterkte afgenomen' is toegestaan in een verder juist antwoord. Geen BiNaS nodig: grafiekinterpretatie en experimentele controle."
     },
     "havo-2022-t3-q21": {
       "questionId": "havo-2022-t3-q21",
       "bundleComplete": true,
       "sourceFingerprint": "dd05bfea5cf106352e1b17a8e1c9de404c4e5337513d40a0616f7bc4b9820477",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en officieel CV visueel gecontroleerd. CV: C (groep 2a: placebo, behandeld oog). Geen BiNaS nodig: dit is de herkenning van een controlegroep in een experiment."
     },
     "havo-2022-t3-q22": {
       "questionId": "havo-2022-t3-q22",
       "bundleComplete": true,
       "sourceFingerprint": "096c9181942677d254e8cf7fa1416a27ecfb5724fdd97b82484ae84a54b5e92b",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "84I1"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en officieel CV visueel gecontroleerd. CV verlangt dat het beenmerg wordt genoemd als de plaats waar witte bloedcellen/cellen van het afweersysteem worden geproduceerd. De opmerking sluit een antwoord dat alleen zegt dat er minder witte bloedcellen zijn uit. BiNaS 7 tabel 84I1 (Bloedcellen: ontwikkeling) visueel gecontroleerd; toont ontwikkeling vanuit stamcellen in het beenmerg."
     },
     "havo-2022-t3-q23": {
       "questionId": "havo-2022-t3-q23",
       "bundleComplete": true,
       "sourceFingerprint": "5257341b23c44f38200f6011c7c096b78a64891a5cc4735c93774d1a3c672a18",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "validated",
+      "referenceTables": [
+        "80A"
+      ],
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, context en officieel CV visueel gecontroleerd. CV: 1 wel, 2 wel, 3 wel; twee correcte posities leveren 1 punt en drie correcte posities 2 punten. BiNaS 7 tabel 80A (Stamcellen) visueel gecontroleerd; beschrijft de differentiatiemogelijkheden van verschillende stamceltypen. De tabel onderbouwt met name uitspraak 2; mitochondriën en eiwitproductie volgen uit algemene celbiologie."
     },
     "havo-2022-t3-q24": {
       "questionId": "havo-2022-t3-q24",
       "bundleComplete": true,
       "sourceFingerprint": "58de979be98d709a4dd7cc29a2469bca8feae5a859e46bab153b513ea57bfa87",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "validated",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Opgave, contextfragmenten en officieel CV visueel gecontroleerd. CV verlangt dat wangslijmvliescellen/alle lichaamscellen hetzelfde DNA of dezelfde erfelijke informatie bevatten als beenmergcellen; alleen zeggen dat wangslijmvliescellen DNA bevatten is onvoldoende. Geen specifieke BiNaS-tabel nodig."
     },
     "havo-2022-t3-q25": {
       "questionId": "havo-2022-t3-q25",
