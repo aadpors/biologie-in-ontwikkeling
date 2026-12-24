@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1031,
+    "notStarted": 1027,
     "referenceVerified": 2,
-    "noBinasNeeded": 55,
-    "hintsDrafted": 173,
+    "noBinasNeeded": 59,
+    "hintsDrafted": 181,
     "validated": 38
   },
   "questions": {
@@ -3611,45 +3611,41 @@
       "questionId": "havo-2023-t1-q41",
       "bundleComplete": true,
       "sourceFingerprint": "4b7372453469ff109b92dd3819ac7d752928348f4ea5e3d46c4035cb69b23500",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsDrafted": 2,
+      "validated": false,
+      "notes": "Exacte vraag, context en officieel CV visueel gecontroleerd; twee hints opgesteld. Geen directe BiNaS-tabel nodig."
     },
     "havo-2023-t1-q42": {
       "questionId": "havo-2023-t1-q42",
       "bundleComplete": true,
       "sourceFingerprint": "3511d5e160d794fb7e945a6dbae5b4a2b48619db77b501681966d61a28f33e17",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsDrafted": 2,
+      "validated": false,
+      "notes": "Exacte vraag, context en officieel CV visueel gecontroleerd; twee hints opgesteld. Geen directe BiNaS-tabel nodig."
     },
     "havo-2023-t1-q43": {
       "questionId": "havo-2023-t1-q43",
       "bundleComplete": true,
       "sourceFingerprint": "0243424f460aa05c1916ddf073921a2d65b1a1124863e758cc1623a7ab88a06d",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsDrafted": 2,
+      "validated": false,
+      "notes": "Exacte vraag, context en officieel CV visueel gecontroleerd; twee hints opgesteld. Geen directe BiNaS-tabel nodig."
     },
     "havo-2023-t1-q44": {
       "questionId": "havo-2023-t1-q44",
       "bundleComplete": true,
       "sourceFingerprint": "f65ad3b8904f30ff4cff7e2f32d30e7063e1d116603b386ac378121af9a64517",
-      "status": "not_started",
+      "status": "no_binas_needed",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsDrafted": 2,
+      "validated": false,
+      "notes": "Exacte vraag, context en officieel CV visueel gecontroleerd; twee hints opgesteld. Geen directe BiNaS-tabel nodig."
     },
     "havo-2023-t1-q45": {
       "questionId": "havo-2023-t1-q45",
