@@ -50,7 +50,8 @@
 <div class="layout"><section class="panel"><h2>Vraagbank</h2><p class="muted">Vragen zijn per examencontext gegroepeerd.</p><span id="visible-count" class="status question-bank-count"></span><div class="question-selection-actions"><button id="select-visible" class="btn secondary">Selecteer alles</button><button id="deselect-visible" class="btn secondary">Deselecteer alles</button></div><div id="question-groups"></div></section><section id="context-reader" class="panel reader-pane"><h2>Contextleesvenster</h2><p class="muted">Selecteer bij een contextgroep ‘Lees context’ om de bronafbeeldingen te bekijken.</p></section></div>
 </section></section></main>
 <script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+const localPreview = (() => { try { return localStorage.getItem("bioscope-local-preview") === "1"; } catch { return false; } })();
+const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm"));
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id),shareCode=(new URLSearchParams(location.search).get("oefenen")||"").trim().toUpperCase(),teacherMode=new URLSearchParams(location.search).get("docent")==="1",DATA_URL="./exam-data/bioscope-examenoefenen.json";
 let dataset=null,selected=new Set(),sets=[],editingId=null,editingPublished=false,currentTeacherId=null,recoveryKey=null,autosaveTimer=null,autosaveQueue=Promise.resolve(),editorSession=0,editorRevision=0,editorTouched=false,autosaveLastSignature="";
