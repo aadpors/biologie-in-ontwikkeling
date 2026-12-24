@@ -13,13 +13,13 @@ try {
 
 $python = Get-Command py -ErrorAction SilentlyContinue
 if ($python) {
-    $pythonArgs = @("-3", "-m", "http.server", "$port", "--bind", "127.0.0.1", "--directory", $repoRoot)
+    $pythonArgs = "-3 -m http.server $port --bind 127.0.0.1 --directory `"$repoRoot`""
 } else {
     $python = Get-Command python -ErrorAction SilentlyContinue
     if (-not $python) {
         throw "Python 3 is niet gevonden. Installeer Python 3 of start handmatig: python -m http.server $port --bind 127.0.0.1"
     }
-    $pythonArgs = @("-m", "http.server", "$port", "--bind", "127.0.0.1", "--directory", $repoRoot)
+    $pythonArgs = "-m http.server $port --bind 127.0.0.1 --directory `"$repoRoot`""
 }
 
 $server = Start-Process -FilePath $python.Source -ArgumentList $pythonArgs -PassThru -WindowStyle Hidden
