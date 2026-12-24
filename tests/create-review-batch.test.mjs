@@ -1,0 +1,140 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildReviewBatch } from "../scripts/create-review-batch.mjs";
+
+const hash = value => String(value).padStart(64, "0").slice(-64);
+
+function fixture() {
+  const ids = [
+    "havo-2022-t1-q01",
+    "havo-2022-t1-q02",
+    "havo-2022-t1-q03"
+  ];
+  const entries = {};
+  const binasQuestions = {};
+  const bundles = {};
+
+  ids.forEach((id, index) => {
+    const fingerprint = hash(String(index + 1));
+    const bundlePath = "questions/q" + (index + 1) + ".json";
+    entries[id] = {
+      complete: true,
+      approved: false,
+      available: false,
+      reviewStatus: "pending",
+      sourceFingerprint: fingerprint,
+      bundlePath,
+      bundleSha256: hash("b" + index)
+    };
+    binasQuestions[id] = {
+      questionId: id,
+      bundleComplete: true,
+      sourceFingerprint: fingerprint,
+      status: index === 0 ? "hints_drafted" : index === 1 ? "no_binas_needed" : "validated",
+      referenceTables: [],
+      hintsStatus: index === 0 ? "drafted" : index === 1 ? "not_needed" : "validated",
+      notes: ""
+    };
+    bundles[bundlePath] = {
+      schemaVersion: 1,
+      bundleVersion: "test-version",
+      questionId: id,
+      complete: true,
+      sourceFingerprint: fingerprint,
+      exam: { level: "havo", year: 2022, period: 1 },
+      context: {
+        id: index < 2 ? "shared-context" : "other-context",
+        title: index < 2 ? "Gedeelde context" : "Andere context",
+        standalone: false,
+        questionNumbers: index < 2 ? [1, 2] : [3],
+        fragments: [{ id: "fragment-1", order: 1, pageNumber: 1 }]
+      },
+      question: { id, number: index + 1, interactionType: "open" },
+      officialAssessment: { answerText: "CV " + (index + 1), maxPoints: 1 },
+      sources: [{ type: "correctievoorschrift", label: "CV", url: "https://example.test/cv.pdf" }],
+      images: [
+        { kind: "context", url: "https://example.test/context.png", sha256: hash("ctx"), contentType: "image/png" },
+        { kind: "question", url: "https://example.test/q" + (index + 1) + ".png", sha256: hash("q" + index) },
+        { kind: "official_answer_model", url: "https://example.test/cv" + (index + 1) + ".jpg", sha256: hash("cv" + index) }
+      ],
+      referenceResources: [],
+      preparedHints: index === 0 ? [{ stage: 1, text: "Controleer deze concept-hint." }] : [],
+      editorialNotes: []
+    };
+  });
+
+  return {
+    manifest: {
+      schemaVersion: 1,
+      bundleVersion: "test-version",
+      generatedFrom: { sourceCommit: "abc123", questionCount: 3 },
+      questions: entries
+    },
+    binasProgress: { schemaVersion: 1, totals: { questionCount: 3 }, questions: binasQuestions },
+    rubric: {
+      questions: [
+        { level: "havo", year: 2022, period: 1, question_number: 1, current: { revalidation_status: "pending" }, evidence: { question_image: "q1.png" } },
+        { level: "havo", year: 2022, period: 1, question_number: 2, current: { revalidation_status: "pending" }, evidence: { question_image: "q2.png" } },
+        { level: "havo", year: 2022, period: 1, question_number: 3, current: { revalidation_status: "reviewed_against_ce_2028_specifications" } }
+      ]
+    },
+    bundles
+  };
+}
+
+function build(data, lane, limit = 8) {
+  return buildReviewBatch({
+    lane,
+    limit,
+    manifest: data.manifest,
+    binasProgress: data.binasProgress,
+    rubric: data.rubric,
+    bundleDirectory: "ai-exam-bundles",
+    createdAt: "2026-12-24T12:00:00.000Z",
+    bundleReader(_directory, relativePath) {
+      return data.bundles[relativePath];
+    }
+  });
+}
+
+test("syllabus queue keeps a shared context group together even when that exceeds the requested question limit", () => {
+  const data = fixture();
+  const result = build(data, "syllabus", 1);
+
+  assert.equal(result.selectedQuestionCount, 2);
+  assert.equal(result.remainingCandidateCount, 0);
+  assert.equal(result.groups.length, 1);
+  assert.equal(result.groups[0].context.title, "Gedeelde context");
+  assert.deepEqual(
+    result.groups[0].questions.map(question => question.questionId),
+    ["havo-2022-t1-q01", "havo-2022-t1-q02"]
+  );
+  assert.equal(result.groups[0].contextImages.length, 1);
+  assert.equal(result.groups[0].questions[0].rubric.current.revalidation_status, "pending");
+  assert.equal(result.groups[0].questions[0].rubric.from2029, undefined);
+});
+
+test("BiNaS queue selects unresolved hint drafts but skips validated and no-BiNaS decisions", () => {
+  const data = fixture();
+  const result = build(data, "binas");
+
+  assert.equal(result.selectedQuestionCount, 1);
+  assert.equal(result.groups[0].questions[0].questionId, "havo-2022-t1-q01");
+  assert.equal(result.groups[0].questions[0].binasReview.status, "hints_drafted");
+  assert.equal(result.groups[0].questions[0].preparedHints[0].text, "Controleer deze concept-hint.");
+  assert.match(result.instructions.join(" "), /kopieer geen tabeltekst/i);
+  assert.equal(JSON.stringify(result).includes("binasPdfBytes"), false);
+});
+
+test("all three registers must match by question ID and source fingerprint before any batch is returned", () => {
+  const data = fixture();
+  data.binasProgress.questions["havo-2022-t1-q02"].sourceFingerprint = hash("wrong");
+  assert.throws(() => build(data, "syllabus"), /verschillende sourceFingerprints/);
+});
+
+test("planner refuses incomplete bundles and unsupported lanes", () => {
+  const data = fixture();
+  data.bundles["questions/q1.json"].complete = false;
+  assert.throws(() => build(data, "binas"), /komen niet exact overeen/);
+  assert.throws(() => build(data, "all"), /Kies precies één lane/);
+});
