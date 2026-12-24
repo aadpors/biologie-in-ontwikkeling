@@ -1225,4 +1225,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 152 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.037 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 25–26**, als afzonderlijke batch van twee vragen.
+De Q25–26-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 25–26
+
+Dertiende kleine batch van havo 2022 tijdvak 1, in de context **“Obesitas en diabetes type 2”**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 25 | M3.1 Genexpressie | M3.1 specificatie 1 | benoemen / benoemen |
+| 26 | M7.1 Erfelijke eigenschap | M7.1 specificatie 1 | verklaren / toelichten |
+
+**Inhoudelijke afbakening**
+
+- **Q25:** de gemeten organische stoffen zijn eiwitten. Eiwitten zijn producten van genexpressie; de vraag toetst de relatie DNA–RNA–eiwit (M3.1.1), niet de functies van eiwitten (M3.1.3).
+- **Q26:** de verschillen tussen nakomelingen van vaderdieren met een vetrijk dieet en een normaal dieet worden volgens het correctievoorschrift veroorzaakt door een epigenetische verandering. De nauwste CE-specificatie is M7.1.1, waarin het fenotype wordt verbonden aan genotype en milieufactoren. De syllabus beschrijft epigenetische overerving niet als aparte specificatie; de koppeling aan M7.1.1 is daarom expliciet een inhoudelijke aansluiting op de invloed van de omgevingsfactor op het fenotype, geen claim dat het epigenetische mechanisme letterlijk in de specificatie staat.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 154 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.035 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 27–28**, als afzonderlijke batch van twee vragen.
