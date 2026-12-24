@@ -7896,12 +7896,18 @@
       "question_number": 15,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A5",
-        "endterm_label": "A5 · Onderzoeken",
-        "concept_code": "Onderzoeken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het interpreteren, verwerken of kwantitatief analyseren van onderzoeksgegevens. De vraag vraagt om a = 3, b = 9, c = 15 similariteit = 3 / (3 + 9 + 15) = 0,11 of 3 / 27 = 0,11   voor a, b en c juist 1   v; dat sluit aan bij Onderzoeken.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De vraag toetst twee samenhangende kwantitatieve onderzoeksvaardigheden: waarden uit een tabel selecteren en ordenen voor a, b en c, en vervolgens een gegeven formule gebruiken om een similariteitsindex te berekenen. Dit valt onder A8: gegevens uit tabellen halen en verhoudingen toepassen bij natuurwetenschappelijke problemen. De berekening zelf is de doorslaggevende vaardigheid; er wordt geen afzonderlijke biologische inhoudelijke eindterm getoetst.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 15 vraagt uit tabel 1 de aantallen a, b en c te bepalen en daarna de similariteit tussen prooien en bestuivers te berekenen. Het correctievoorschrift geeft a = 3, b = 9, c = 15 en similariteit = 3 / (3 + 9 + 15) = 0,11. Dit vereist gegevens uit een tabel selecteren en een verhouding berekenen (A8.1 en A8.6; het leggen van verbanden op basis van tabelgegevens valt tevens binnen A8.7).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7946,9 +7952,15 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om Uit het antwoord moet blijken dat als de zonnedauw de bestuivers ‘eet’ er een kleinere kans is op bestuiv; dat sluit aan bij P3.1 Voedselrelatie.",
+        "rationale": "De vraag toetst een ecologische interactie tussen de Portugese zonnedauw en insecten. De insecten kunnen zowel prooi als bestuiver zijn; wanneer de plant bestuivers vangt, neemt de kans op bestuiving en daarmee op bevruchting en voortplanting af. Dit is een rechtstreeks gevolg van de interactie tussen organismen en past bij de voedselrelaties tussen organismen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 16 vraagt waarom het voor de zonnedauw nadelig is wanneer een insectensoort zowel bestuiver als prooi is. Het correctievoorschrift vereist dat daardoor minder bestuiving/bevruchting/voortplanting plaatsvindt. Dit sluit aan bij de beschrijving van relaties tussen organismen (P3.1.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
