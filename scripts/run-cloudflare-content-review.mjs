@@ -346,7 +346,7 @@ async function main() {
             ? "cloudflare_model_access_requires_manual_reset"
             : error.status >= 500 || error.transient
               ? "cloudflare_temporary_failure"
-              : "cloudflare_invalid_request_control_required";
+              : "cloudflare_unclassified_api_error_stop";
         if (error.quota) {
           const now = new Date();
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
