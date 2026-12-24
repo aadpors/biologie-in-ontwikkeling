@@ -3923,6 +3923,126 @@
       "editorialNotes": [
         "Voorlopige hintdraft op basis van vraagmetadata en CV-antwoordtekst. Vraag- en contextafbeeldingen konden niet worden geopend voor visuele controle; status hints_drafted, geen BiNaS-koppeling of validatie toegekend."
       ]
+    },
+    "havo-2023-t2-q17": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Kijk naar het verschil tussen de DNA-informatie en het uiteindelijke hemoglobine-eiwit. Welke verandering in de erfelijke informatie kan leiden tot een andere aminozuurvolgorde?"
+        },
+        {
+          "stage": 2,
+          "text": "Leg de stap uit: een verandering in het gen verandert een codon, waardoor bij de eiwitsynthese een ander aminozuur kan worden ingebouwd. Benoem dus het gevolg voor de aminozuurvolgorde van hemoglobine."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q18": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een mutatie levert een nieuwe variant van het hemoglobinegen op. Denk vervolgens na waarom die variant in een koude omgeving een voordeel kan geven."
+        },
+        {
+          "stage": 2,
+          "text": "Verbind de twee stappen: erfelijke variatie ontstaat door mutatie; natuurlijke selectie zorgt ervoor dat dragers met een voordeel bij koude relatief meer nakomelingen krijgen. Noem beide stappen."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q19": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk aan drie mogelijke voordelen van een grotere populatie: meer genetische variatie, minder inteelt en minder verlies van allelen door genetic drift. Kies een route die past bij de vraag."
+        },
+        {
+          "stage": 2,
+          "text": "Maak je redenering causaal: benoem eerst het verschil tussen grote en kleine populaties en leg daarna uit hoe dat verschil de kans op aanpassing, erfelijke aandoeningen of het behouden van gunstige allelen beïnvloedt."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q20": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zet de soorten/groepen uit de context in een voedselweb. Bedenk per verbinding wie door wie wordt gegeten en gebruik die relatie om de pijlrichting te bepalen."
+        },
+        {
+          "stage": 2,
+          "text": "Controleer het web systematisch: alle zeven genoemde groepen moeten afzonderlijk voorkomen en elke pijl moet lopen van voedsel/organisme dat gegeten wordt naar de consument."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q21": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees de drie uitspraken los van elkaar en toets ze aan de anatomie en functie van het genoemde orgaan. Maak onderscheid tussen een orgaan dat een stof opslaat, produceert of afvoert."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik het correctievoorschrift als controle van je redenering: uitspraak 1 is onjuist; uitspraken 2 en 3 zijn juist. Bedenk bij elk waarom het orgaan die functie wel of niet heeft."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q22": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bereken eerst hoeveel gram lever een haai heeft: deel de totale massa door de gegeven factor. Vermenigvuldig daarna de levermassa met de energie-inhoud per gram."
+        },
+        {
+          "stage": 2,
+          "text": "De energievoorraad is je tussenstap. Deel die uitkomst vervolgens door het dagelijkse energieverbruik; geef het aantal dagen in hele dagen of nauwkeuriger en gebruik je eigen tussenuitkomst consequent."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q23": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de route van opgenomen vetten: ze worden eerst via de darmlymfe vervoerd en komen daarna in de bloedcirculatie. Let op de route naar het hart en vervolgens naar lichaamsweefsel."
+        },
+        {
+          "stage": 2,
+          "text": "Teken de route stap voor stap en tel hoeveel keer de stof door de genoemde ader of poortader stroomt. Het officiële antwoord is C; redeneer dit vanuit de lymfe-afvoer en de bloedsomloop."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
+      ]
+    },
+    "havo-2023-t2-q24": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij tonische immobiliteit blijft een dier langdurig stil. Beoordeel elk genummerd voordeel afzonderlijk: levert het werkelijk een voordeel op voor overleving of voortplantingssucces?"
+        },
+        {
+          "stage": 2,
+          "text": "Natuurlijke selectie werkt via verschillen in fitness. Kies alleen de uitspraak die een direct evolutionair voordeel van deze gedragsstrategie beschrijft; het CV geeft B."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van vraagmetadata en officieel correctievoorschrift. Vraag- en contextafbeeldingen zijn niet visueel gecontroleerd; geen BiNaS-koppeling of validatie toegekend."
+      ]
     }
   }
 }
