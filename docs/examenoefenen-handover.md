@@ -814,3 +814,34 @@ De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang op deze branch:** 101 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.088 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De herpublicatie van de gegenereerde oefendataset en AI-bronbundels volgt pas na samenvoeging en de volledige publicatievalidatie. Deze rubricering keurt AI-bronbundels niet automatisch goed.
 
 **Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 17–22, context “Stamcellen als behandeling voor diabetes”**.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 17–22
+
+De vierde contextgroep, **“Stamcellen als behandeling voor diabetes” (Q17–22)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 17 | O2.1 Homeostase | O2.1 specificatie 1 | benoemen / beschrijven |
+| 18 | O1.5 Uitscheiding | O1.5 specificatie 1 | benoemen / beschrijven |
+| 19 | O3.1 Afweer | O3.1 specificatie 4 | benoemen / beschrijven |
+| 20 | M3.2 Celdifferentiatie | M3.2 specificatie 4 | benoemen / beschrijven |
+| 21 | O2.2 Hormonale regulatie | O2.2 specificatie 2 | benoemen / beschrijven |
+| 22 | O2.2 Hormonale regulatie | O2.2 specificatie 3 | benoemen / beschrijven |
+
+**Aanvullende rechtstreekse koppelingen:** Q18 heeft daarnaast M2.2.1 (actief transport van glucose door membranen); Q21 heeft daarnaast O1.6.1 (aanvoer van glucose-rijk bloed vanuit de darmen naar de lever). Dit zijn afzonderlijk beoordeelde onderdelen van de vragen en niet alleen contextverwijzingen.
+
+**Inhoudelijke afbakening**
+
+- **Q17:** een hogere osmotische waarde van de voorurine vermindert de terugresorptie van water, waardoor meer urine ontstaat. Dit is de bijdrage van de nieren aan de homeostase (O2.1.1).
+- **Q18:** de gekronkelde nierbuis (P) en het haarvat (Q) zijn onderdelen van het nefron; model 3 geeft de situatie bij Sarah weer. De modelkeuze toetst daarnaast rechtstreeks actief membraantransport (M2.2.1).
+- **Q19:** bij diabetes type 1 herkennen T-lymfocyten eiwitten op de insulineproducerende cellen als niet-lichaamseigen. Dit is een afweerreactie op lichaamseigen cellen (O3.1.4).
+- **Q20:** stamcellen zijn geschikt omdat ze zich kunnen delen en kunnen uitgroeien tot verschillende celtypen; dit valt onder eigenschappen van stamcellen (M3.2.4).
+- **Q21:** de lever ontvangt glucose-rijk bloed uit de darmen en reageert op insuline door glucose op te slaan. De eerste reden is aanvullend als bloedsomloopfunctie gekoppeld; de tweede is de doelorgaanrespons op een hormoon (O2.2.2).
+- **Q22:** het correctievoorschrift geeft D: insuline werd toegediend en de bloedglucoseconcentratie werd laag. Dit toetst de werking van een specifiek hormoon (O2.2.3).
+
+De zes centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rationale en correctievoorschriftbewijs. Alle zes hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 107 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.082 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; deze rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 23–26, context “Koraalriffen”**.
