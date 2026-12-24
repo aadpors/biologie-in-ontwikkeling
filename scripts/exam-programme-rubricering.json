@@ -8527,9 +8527,15 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beoordeelt of verschillen in weefseldikte de zichtbaarheid van fluorescerend eiwit kunnen verklaren; de relatie tussen weefselbouw en waarneembare functie staat centraal.",
+        "rationale": "De vraag laat de kandidaat beoordelen of de dikte van huidweefsel ten opzichte van spierweefsel de zichtbaarheid/sterkte van fluorescerend eiwit kan beïnvloeden. Het gaat om de relatie tussen een eigenschap van de weefselbouw en de waarneembare functie van het fluorescerende eiwit. Dit past bij vorm-functie-denken.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 27 vraagt drie uitspraken over fluorescentie in huid- en spiercellen als juist of onjuist te beoordelen. Het officiële correctievoorschrift geeft: uitspraak 1 onjuist, 2 onjuist, 3 juist. De juiste uitspraak koppelt de geringere fluorescentie aan de geringere dikte van huidweefsel ten opzichte van spierweefsel; dit is een vorm-functieredenering (A11).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8573,9 +8579,15 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de overerving en tot uiting komen van erfelijke eigenschappen. De vraag vraagt om voorbeelden van een juist antwoord:   Je kruist een (homozygoot) rood mannetje met een grijs vrouwtje. Al; dat sluit aan bij M7.1 Erfelijke eigenschap.",
+        "rationale": "De vraag toetst het voorspellen van de fenotypen bij een monohybride kruising om vast te stellen of één kopie van het transgen voldoende is voor rode fluorescentie. Een homozygote rode transgene vis wordt gekruist met een niet-transgene grijze vis; als de hypothese klopt, zijn alle nakomelingen rood. Dit sluit aan bij het bepalen van fenotype-uitkomsten aan de hand van een monohybride kruising.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M7.1, specificatie 4",
+        "mastery_level": "verklaren",
+        "mastery_verb": "bepalen",
+        "evidence": "Vraag 28 vraagt welke kruising het meest geschikt is om te testen of één transgen voor rood fluorescent eiwit voldoende is en welk fenotype de nakomelingen dan hebben. Het officiële correctievoorschrift accepteert een homozygoot rood mannetje gekruist met een grijs vrouwtje; als één transgen volstaat, zijn alle nakomelingen rood. Dit toetst het bepalen van fenotype-uitkomsten met een monohybride kruising (M7.1.4).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
