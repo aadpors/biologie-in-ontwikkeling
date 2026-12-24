@@ -1718,3 +1718,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 16 hints toegevoegd. Vragen 6 en 8 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 1–5 en 7 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
 - Voortgang na deze batch: 1.063 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 39 vragen zonder BiNaS-koppeling; 141 vragen met hints; 30 vragen gevalideerd.
 - Volgende batch: havo 2023 tijdvak 1, vragen 9–16.
+
+
+### Zeventiende inhoudelijke batch — havo 2023 tijdvak 1, vragen 9–16 (24 december 2026)
+
+- Alle acht vraaguitsneden, de relevante contextfragmenten 3, 5 en 6, en de acht officiële CV-fragmenten zijn visueel gecontroleerd. De twee relevante BiNaS-tabellen zijn in het privé-exemplaar visueel gecontroleerd. De volledige BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd.
+- Vraag 9 — stikstoffixatie door bacteriën in wortelknolletjes en stikstofassimilatie door de plant; CV: 1 stikstoffixatie, 2 NH₃, 3 stikstofassimilatie, 4 aminozuur. Twee hints; BiNaS 7 tabel 93G (Stikstofkringloop).
+- Vraag 10 — vergelijken van minimumwaarde en optimum voor lichtintensiteit bij daslook; CV: B, minimumwaarde lager. Twee hints; geen BiNaS nodig.
+- Vraag 11 — grotere bladeren en dunnere cuticula bij schaduwplanten; CV: meer licht opvangen en minder gevaar voor uitdroging. Twee hints; geen directe BiNaS-koppeling.
+- Vraag 12 — soort die door menselijk handelen buiten het oorspronkelijke verspreidingsgebied terechtkomt en zich vestigt; CV: (invasieve) exoot. Twee hints; geen BiNaS nodig.
+- Vraag 13 — koolstof langer vastleggen in hout in het voedselbos dan bij eenjarige maisteelt; CV: CO₂ komt bij mais sneller vrij, in voedselbos langduriger vastgelegd. Twee hints; geen directe BiNaS-koppeling.
+- Vraag 14 — kortste route van HCG vanaf placenta via maternale bloedsomloop naar urine; CV: 5–2–1–4. Twee hints; BiNaS 7 tabel 84A (Bloedsomloop volwassene) visueel gecontroleerd. De tabel ondersteunt de route via longen en nieren, maar toont de baarmoedervaten niet.
+- Vraag 15 — effect van vaatvernauwing op bovendruk en onderdruk; CV: beide nemen toe. Twee hints; geen directe BiNaS-koppeling.
+- Vraag 16 — buikademhaling en druk op de baarmoeder; CV: samentrekking van buikspieren/middenrifspieren verhoogt de buikholtedruk. Twee hints; geen directe BiNaS-koppeling.
+- In totaal zijn 16 hints toegevoegd. Vragen 9 en 14 zijn als validated geregistreerd met gecontroleerde BiNaS-verwijzing; vragen 10–13 en 15–16 als no_binas_needed. Alle acht hints zijn gecontroleerd aan de hand van de exacte opgave, context en CV.
+- Voortgang na deze batch: 1.055 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 45 vragen zonder BiNaS-koppeling; 149 vragen met hints; 32 vragen gevalideerd.
+- Volgende batch: havo 2023 tijdvak 1, vragen 17–24.
