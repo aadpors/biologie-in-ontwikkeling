@@ -4,6 +4,8 @@ import {
   CLOUDFLARE_MODELS,
   collectQuestionImages,
   estimateNeuronReserve,
+  sha256,
+  verifyQuestionImages,
   parseJsonResponse,
   validateBinasResult,
   validateSyllabusResult
@@ -62,6 +64,57 @@ test("mutable branch image URLs are rejected even when hosted in the repository"
   );
   assert.equal(result.valid, false);
   assert.equal(result.reason, "inaccessible_or_unfingerprinted_source_image");
+});
+
+test("answer-model images are pinned from main to the exact publication commit", () => {
+  const bytes = Buffer.from("official answer-model snippet bytes");
+  const digest = sha256(bytes);
+  const commit = "f".repeat(40);
+  const result = collectQuestionImages(
+    { contextImages: [] },
+    {
+      officialAssessment: { answerText: "" },
+      answerModelImages: [{
+        kind: "official_answer_model",
+        url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-havo-2023-t1-open-1.jpg?v=" + digest,
+        sha256: digest,
+        contentType: "image/jpeg",
+        sizeBytes: bytes.length
+      }]
+    },
+    undefined,
+    { sourceCommit: commit }
+  );
+  assert.equal(result.valid, true);
+  assert.equal(result.images.length, 1);
+  assert.ok(result.images[0].url.includes("/" + commit + "/"));
+  assert.equal(new URL(result.images[0].url).search, "");
+});
+
+test("source image bytes and content type are checked against the bundled SHA-256", async () => {
+  const bytes = Buffer.from("deterministic image fixture");
+  const image = {
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/" + "f".repeat(40) + "/fixture.png",
+    sha256: sha256(bytes),
+    contentType: "image/png",
+    sizeBytes: bytes.length
+  };
+  const fetchOk = async () => new Response(bytes, { status: 200, headers: { "content-type": "image/png" } });
+  assert.deepEqual(await verifyQuestionImages([image], fetchOk), {
+    valid: true, retryable: false, reason: null
+  });
+
+  const mismatch = await verifyQuestionImages([{ ...image, sha256: "a".repeat(64) }], fetchOk);
+  assert.equal(mismatch.valid, false);
+  assert.equal(mismatch.retryable, false);
+  assert.equal(mismatch.reason, "source_image_sha256_mismatch");
+
+  const temporary = await verifyQuestionImages([image], async () =>
+    new Response("temporarily unavailable", { status: 503 })
+  );
+  assert.equal(temporary.valid, false);
+  assert.equal(temporary.retryable, true);
+  assert.equal(temporary.reason, "source_image_fetch_temporary_failure");
 });
 
 test("text-only exam items remain eligible for AI review", () => {
