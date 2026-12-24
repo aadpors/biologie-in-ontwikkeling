@@ -8,6 +8,7 @@ import {
   validateBinasResult,
   validateSyllabusResult
 } from "../scripts/cloudflare-content-review-utils.mjs";
+import { validateSyllabusForApply } from "../scripts/apply-cloudflare-content-review.mjs";
 import { responseNeurons } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
@@ -75,7 +76,7 @@ test("a declared but inaccessible image blocks review instead of being silently 
     { questionImages: [] }
   );
   assert.equal(result.valid, false);
-  assert.equal(result.reason, "inaccessible_source_image");
+  assert.equal(result.reason, "inaccessible_or_unfingerprinted_source_image");
 });
 
 test("image selection fails closed when the group exceeds the image cap", () => {
@@ -189,6 +190,40 @@ test("vwo A15/A16 mappings are rejected for automatic review", () => {
   }).errors.includes("vwo_a15_a16_source_inconsistency"));
 });
 
+test("apply-time syllabus revalidation binds the fingerprint-checked question identity", () => {
+  const taxonomyForApply = {
+    ...taxonomy,
+    rubriceringGuidance2028: {
+      ...taxonomy.rubriceringGuidance2028,
+      specificationTextByLevel: { havo: { content: "P3.2, specificatie 1" } }
+    }
+  };
+  const primary = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      rationale: "De vraag toetst de invloed van duurzame voedselproductie op milieu en ecosystemen.",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "verklaren",
+      mastery_verb: "Uitleggen",
+      evidence: "Het correctievoorschrift koppelt het antwoord aan milieueffecten van voedselproductie.",
+      additional_matches: []
+    },
+    uncertainties: []
+  };
+  const validation = validateSyllabusForApply(primary, {
+    question: { level: "havo" },
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    taxonomy: taxonomyForApply
+  });
+  assert.equal(validation.valid, true, validation.errors.join(", "));
+});
+
 test("BiNaS hints and table rationales must contain useful detail", () => {
   const result = {
     status: "ready",
@@ -200,7 +235,7 @@ test("BiNaS hints and table rationales must contain useful detail", () => {
   };
   const validation = validateBinasResult(result, { question, binasIndex: { tables: [{ table: "84C1" }] } });
   assert.ok(validation.errors.includes("table_rationale_too_short"));
-  assert.ok(validation.errors.includes("exactly_two_ordered_hint_stages_required"));
+  assert.ok(validation.errors.includes("hint_stage_too_short"));
 });
 
 test("BiNaS candidate validation requires known table IDs and exactly two hint stages", () => {
