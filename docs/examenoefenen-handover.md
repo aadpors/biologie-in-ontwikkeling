@@ -1323,3 +1323,16 @@ De syntaxfout in de neuronreserveringstest is hersteld in commit `93e3902ec343dd
 De automatische reviewworkflow draait niet op de PR-branch: de `workflow_run`-trigger is beperkt tot succesvolle publicatieruns op `main` of `data/examenverwerker-sync`; geplande en handmatige runs checken `main` uit. De publicatieworkflow sluit de commit/push-stap expliciet uit voor `pull_request`. Er is dus geen examendataset door deze PR-run naar `main` gepubliceerd.
 
 Geen AI-modelaanroepen, R2-acties, Worker-deployments of betaalde resources zijn uitgevoerd. Qwen-Free-toegang blijft onbevestigd; de AI-gates blijven dicht.
+
+
+## Aanvullende Cloudflare-audit — 24 december 2026
+
+PR [#179](https://github.com/aadpors/biologie-in-ontwikkeling/pull/179) blijft open en draft; niets is naar `main` gemerged. De nieuwste wijzigingen in deze audit voegen drie extra waarborgen toe:
+
+- De uitvoerder pinnt gegenereerde correctievoorschriftbeelden uit een content-hash-URL op `main` aan de exacte repositorycommit die hij heeft uitgecheckt. Voor iedere afbeelding worden de feitelijke bytes vóór de AI-call gecontroleerd op SHA-256, grootte en MIME-type. Gedeelde contextbeelden worden binnen een batch slechts eenmaal opgehaald.
+- De toepasstap accepteert machine-resultaten met afbeeldingen alleen als de image-integriteitscontrole is vastgelegd. Het reviewbestand moet bovendien afkomstig zijn van exact dezelfde Git-commit als de checkout waarin de toepasstap draait.
+- Nieuwe regressietests controleren commit-pinning, image-hashes, tijdelijke downloadfouten, cachehergebruik, metadata-conflicten en het weigeren van reviewbestanden uit een andere repositorycommit.
+
+Op head `a962d72fd3e19ce5e7fb11335d0c486c39ba01ab` was de reguliere `validate`-job geslaagd, inclusief syntaxcontroles en tests van de batchplanner en Cloudflare-reviewhelpers. De homepage-, beheer- en leerlingaccount-browserjobs waren eveneens geslaagd. De oefenmodulebrowserproef en enkele overige browserjobs liepen nog; beoordeel de uiteindelijke CI opnieuw op de nieuwste branchhead na deze aanvullende wijzigingen.
+
+De automatische reviewworkflow blijft uitgeschakeld. Er zijn in deze vervolgstappen geen examenvragen door een AI-model verwerkt, geen R2-acties uitgevoerd, geen Worker gedeployed en geen betaalde resources geactiveerd. De volledige BiNaS-PDF blijft privé.
