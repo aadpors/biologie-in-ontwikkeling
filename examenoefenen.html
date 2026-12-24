@@ -12,7 +12,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .exam-page .exam-main{display:grid;gap:17px}
 .exam-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:17px 19px}
 .exam-intro strong{display:block;color:var(--bs-forest);font:750 15px Manrope,sans-serif}
-.exam-intro p{margin:5px 0 0;color:var(--bs-muted);font-size:13px;line-height:1.55}.practice-set-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px}.practice-set-intro h2{margin:0;color:var(--bs-forest);font:800 21px/1.2 Manrope,sans-serif}.practice-set-intro p{margin:6px 0 0;color:var(--bs-muted);font-size:13px}.practice-set-intro .practice-set-privacy{max-width:760px;font-size:11px;line-height:1.5}.practice-set-intro button{min-height:40px;padding:9px 14px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-weight:750;cursor:pointer}.practice-set-gate{padding:16px 18px;border:1px solid #d6e2d0;border-radius:10px;background:#f7faf4;color:var(--bs-forest)}.practice-set-gate strong{display:block;font:750 14px Manrope,sans-serif}.practice-set-gate p{margin:5px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status{margin:9px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status.error{color:#913b42}body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:none}body.practice-set-pending .exam-progress,body.practice-set-pending .context-navigation,body.practice-set-pending #contextStage,body.practice-set-pending #contextNavigation{display:none}@media(max-width:620px){.practice-set-intro{grid-template-columns:1fr}.practice-set-intro button{width:100%}}.exam-intro .practice-set-entry{display:inline-block;margin-top:8px;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.exam-intro p{margin:5px 0 0;color:var(--bs-muted);font-size:13px;line-height:1.55}.practice-set-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px}.practice-set-intro h2{margin:0;color:var(--bs-forest);font:800 21px/1.2 Manrope,sans-serif}.practice-set-intro p{margin:6px 0 0;color:var(--bs-muted);font-size:13px}.practice-set-intro .practice-set-privacy{max-width:760px;font-size:11px;line-height:1.5}.practice-set-intro button{min-height:40px;padding:9px 14px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-weight:750;cursor:pointer}.practice-set-gate{padding:16px 18px;border:1px solid #d6e2d0;border-radius:10px;background:#f7faf4;color:var(--bs-forest)}.practice-set-gate strong{display:block;font:750 14px Manrope,sans-serif}.practice-set-gate p{margin:5px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status{margin:9px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status.error{color:#913b42}.practice-set-conversation-notice{margin:10px 0 0;padding:10px 12px;border:1px solid #d5e5c4;border-radius:8px;background:#f4f8ef;color:#244b36;font-size:12px}.practice-set-conversation-notice a{color:inherit;font-weight:750;margin-left:6px}.teacher-question-conversation{margin-top:12px;padding-top:10px;border-top:1px solid var(--bs-line)}.teacher-question-conversation a{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:none}.teacher-question-conversation a:hover{text-decoration:underline}.teacher-question-conversation .conversation-unread{padding:2px 7px;border-radius:12px;background:#fff2dc;color:#805318;font-size:10px}body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:none}body.practice-set-pending .exam-progress,body.practice-set-pending .context-navigation,body.practice-set-pending #contextStage,body.practice-set-pending #contextNavigation{display:none}@media(max-width:620px){.practice-set-intro{grid-template-columns:1fr}.practice-set-intro button{width:100%}}.exam-intro .practice-set-entry{display:inline-block;margin-top:8px;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .dataset-stat{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .dataset-stat div{min-width:76px;text-align:center}
 .dataset-stat b{display:block;color:var(--bs-forest);font:800 25px/1 Manrope,sans-serif;letter-spacing:-.05em}
@@ -217,7 +217,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
    <p>Kies een niveau, jaar, tijdvak of thema. Je ziet steeds de context en de vragen die daarbij horen.</p><p><a class="practice-set-entry" href="./gedeelde-oefenset.html">Heb je een oefensetcode van je docent? Open hier je gedeelde oefenset →</a></p>
   </div>
  </section>
- <section class="practice-set-intro bs-panel" id="practiceSetIntro" hidden><div><div class="bs-kicker">Docentgestuurde oefenset</div><h2 id="practiceSetTitle">Oefenset laden…</h2><p id="practiceSetInstructions"></p><p class="practice-set-privacy">Je docent kan bij deze set je voortgang, eerste beoordeelde antwoorden, scores en eventueel AI-hulpgebruik bekijken. Deze oefenset levert geen cijfer op.</p><p id="practiceSetStatus" class="practice-set-status" role="status" aria-live="polite"></p></div><button id="leavePracticeSet" type="button">Verlaat deze oefenset</button></section>
+ <section class="practice-set-intro bs-panel" id="practiceSetIntro" hidden><div><div class="bs-kicker">Docentgestuurde oefenset</div><h2 id="practiceSetTitle">Oefenset laden…</h2><p id="practiceSetInstructions"></p><p class="practice-set-privacy">Je docent kan bij deze set je voortgang, eerste beoordeelde antwoorden, scores en eventueel AI-hulpgebruik bekijken. Deze oefenset levert geen cijfer op.</p><p id="practiceSetConversationNotice" class="practice-set-conversation-notice" role="status" aria-live="polite" hidden></p><p id="practiceSetStatus" class="practice-set-status" role="status" aria-live="polite"></p></div><button id="leavePracticeSet" type="button">Verlaat deze oefenset</button></section>
  <section class="learner-account bs-panel" id="learnerAccount" aria-labelledby="learnerAccountTitle">
   <div class="learner-account-copy"><strong id="learnerAccountTitle">Bewaar je voortgang</strong><p>Oefen zonder account, of maak een leerlingprofiel aan om je antwoorden en scores op verschillende apparaten terug te zien.</p><p>Bij een profiel bewaart BioScope je antwoorden, zelf scores en of je het antwoordmodel hebt bekeken, gekoppeld aan je leerlingcode. Je hoeft geen naam of e-mailadres op te geven. Je kunt je profiel en opgeslagen voortgang vanuit je profiel definitief verwijderen.</p></div>
   <div id="learnerAccountActions" class="learner-account-actions"><button type="button" class="learner-secondary" id="showCreateLearner">Profiel aanmaken</button><button type="button" class="learner-secondary" id="showLoginLearner">Inloggen met leerlingcode</button></div>
@@ -323,7 +323,7 @@ try{
 const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 const practiceSetCode=(new URLSearchParams(location.search).get("oefenen")||"").trim().toUpperCase();
 let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTimers=new Map(),practiceSetFirstAttemptSaved=new Set(),practiceSetMissingQuestionIds=[];
-let practiceSetPreparing=null;
+let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
@@ -695,6 +695,64 @@ function aiCoachMarkup(q){
  const openAnswerButtons=q.interactionType==="open"?'<button type="button" class="ai-coach-help-type" data-ai-help-type="formulate">Formuleren</button><button type="button" class="ai-coach-help-type" data-ai-help-type="review">Nakijken</button>':"";
  return '<section class="ai-coach-entry"><button type="button" class="ai-coach-trigger" data-ai-open aria-expanded="false">Vraag AI om hulp</button><div class="ai-coach-panel" data-ai-panel hidden><h4 class="ai-coach-heading">AI-hulp bij deze examenvraag</h4><div class="ai-coach-disclaimer" data-ai-disclaimer hidden><strong>Let op: externe AI-hulp en je prestatie-index</strong><p>Je examenvraag, de bijbehorende contextfragmenten en afbeeldingen en, waar beschikbaar, het officiële correctievoorschrift en een eventuele aanvulling worden naar een externe AI-dienst van Cloudflare gestuurd. Bij hulpvormen waarvoor je eigen antwoord nodig is, wordt ook dat antwoord meegestuurd. Bij een vervolgvraag wordt bovendien de eerdere gesprekscontext over deze examenvraag meegestuurd. Die gesprekscontext blijft alleen in het geheugen van de geopende pagina en wordt niet in je leerlingprofiel opgeslagen. Om je prestatie-index correct te houden, wordt wel vastgelegd dat je voor deze vraag AI-hulp hebt gebruikt. Deel nooit je naam, adres, e-mailadres of andere persoonlijke gegevens.</p><p>AI kan fouten maken. Het officiële correctievoorschrift blijft leidend. Gebruik je AI-hulp vóórdat je eerste antwoord is nagekeken, dan telt de latere score niet als zelfstandig behaalde punten voor je prestatie-index. Je behaalde score blijft wel zichtbaar bij je leerresultaten.</p><label class="ai-coach-consent"><input type="checkbox" data-ai-consent> Ik heb deze waarschuwing gelezen en begrijp dat ik geen persoonlijke gegevens moet delen.</label><button type="button" class="ai-coach-accept" data-ai-accept disabled>Begrepen, doorgaan</button></div><div class="ai-coach-workspace" data-ai-workspace hidden><div class="ai-coach-actions"><button type="button" class="ai-coach-help-type" data-ai-help-type="hint">Hint</button><button type="button" class="ai-coach-help-type" data-ai-help-type="approach">Aanpak</button><button type="button" class="ai-coach-help-type" data-ai-help-type="explain">Uitleg</button>'+openAnswerButtons+'</div><label class="exam-field"><span>Vervolgvraag (optioneel)</span><textarea class="ai-coach-message" data-ai-message maxlength="1000" placeholder="Stel een vervolgvraag over deze examenvraag…"></textarea></label><button type="button" class="ai-coach-send" data-ai-send disabled>Stuur vervolgvraag</button><p class="ai-coach-status" data-ai-status role="status" aria-live="polite"></p><div class="ai-coach-answer" data-ai-answer hidden></div></div></div></section>';
 }
+
+function practiceSetConversationUrl(questionId,conversationId=null){
+ const url=new URL("./oefenset-gesprek.html",location.href);
+ url.searchParams.set("set",activePracticeSet.id);
+ url.searchParams.set("question",questionId);
+ if(conversationId)url.searchParams.set("conversation",conversationId);
+ return url.href;
+}
+function teacherConversationSlotMarkup(q){
+ if(!activePracticeSet||!learnerSession)return "";
+ return '<div class="teacher-question-conversation" data-teacher-chat-slot="'+esc(q.id)+'"></div>';
+}
+function renderTeacherConversationSlot(slot,questionId){
+ const existing=practiceSetConversations.get(questionId);
+ if(!activePracticeSet||(!activePracticeSet.settings?.allow_teacher_questions&&!existing)){
+  slot.replaceChildren();return;
+ }
+ const link=document.createElement("a");
+ link.href=practiceSetConversationUrl(questionId,existing?.conversation_id||null);
+ const icon=document.createElement("span");icon.textContent="▤";icon.setAttribute("aria-hidden","true");
+ const label=document.createElement("span");label.textContent=existing?"Gesprek met docent":"Vraag stellen aan docent";
+ link.append(icon,label);
+ const unread=Number(existing?.unread_for_learner_count||0);
+ if(unread>0){
+  const badge=document.createElement("span");badge.className="conversation-unread";
+  badge.textContent=unread===1?"Nieuw antwoord":unread+" nieuwe antwoorden";
+  link.append(badge);
+ }
+ slot.replaceChildren(link);
+}
+async function refreshPracticeSetConversations(){
+ if(!activePracticeSet||!learnerSession||!learnerUserId||!practiceSetProgressReady)return;
+ const setId=activePracticeSet.id,userId=learnerUserId;
+ const result=await supabase.rpc("get_my_teacher_practice_set_conversations",{p_practice_set_id:setId});
+ if(result.error)throw result.error;
+ if(!learnerSession||learnerUserId!==userId||activePracticeSet?.id!==setId)return;
+ practiceSetConversations=new Map((Array.isArray(result.data)?result.data:[]).map(item=>[item.question_id,item]));
+ $("contextStage").querySelectorAll("[data-teacher-chat-slot]").forEach(slot=>{
+  renderTeacherConversationSlot(slot,slot.getAttribute("data-teacher-chat-slot"));
+ });
+ const unread=[...practiceSetConversations.values()].filter(item=>Number(item.unread_for_learner_count||0)>0);
+ const notice=$("practiceSetConversationNotice");
+ if(!unread.length){notice.hidden=true;notice.replaceChildren();return;}
+ notice.hidden=false;notice.replaceChildren();
+ const strong=document.createElement("strong");
+ strong.textContent=unread.length===1?"Je docent heeft een nieuw antwoord gestuurd.":"Je docent heeft nieuwe antwoorden gestuurd bij "+unread.length+" vragen.";
+ const link=document.createElement("a");
+ const item=unread[0];
+ link.href=practiceSetConversationUrl(item.question_id,item.conversation_id);
+ link.textContent=unread.length===1?"Open gesprek":"Bekijk een gesprek";
+ notice.append(strong,link);
+}
+function startPracticeSetConversationPolling(){
+ if(practiceSetConversationPoll)clearInterval(practiceSetConversationPoll);
+ if(!activePracticeSet?.settings?.allow_teacher_questions)return;
+ practiceSetConversationPoll=setInterval(()=>refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error)),30000);
+}
+
 function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
  let answerUI="";
@@ -744,7 +802,7 @@ function renderQuestion(q,index){
  return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
   tags+scoreRule+'<figure class="question-fragment">'+images+'<figcaption class="snippet-caption"><span class="snippet-caption-info">Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</span>'+snippetZoomControlMarkup()+'</figcaption></figure>'+
-  '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+aiCoachMarkup(q)+'</article>';
+  '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+aiCoachMarkup(q)+teacherConversationSlotMarkup(q)+'</article>';
 }
 function render(){
  renderDots();updateProgress();
@@ -1386,6 +1444,8 @@ async function activatePracticeSetForLearner(){
   document.body.classList.remove("practice-set-pending");
   practiceSetProgressReady=true;
   render();
+  await refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
+  startPracticeSetConversationPolling();
   await syncPendingPracticeSetFirstAttempts();
   return true;
  })().catch(error=>{
@@ -1474,6 +1534,9 @@ supabase.auth.onAuthStateChange((event)=>{
  resetAiCoachSession();
  learnerSession=false;
  learnerUserId=null;
+ practiceSetConversations.clear();
+ if(practiceSetConversationPoll){clearInterval(practiceSetConversationPoll);practiceSetConversationPoll=null;}
+ $("practiceSetConversationNotice").hidden=true;
  if(activePracticeSet){practiceSetProgressReady=false;document.body.classList.add("practice-set-pending");$("practiceSetGate").hidden=false;$("practiceSetGateMessage").textContent="Je bent uitgelogd. Log opnieuw in met je leerlingcode om verder te gaan met deze oefenset.";
  }
  clearLocalPracticeState();
@@ -1482,6 +1545,7 @@ supabase.auth.onAuthStateChange((event)=>{
  updateLearnerAccountUI();
  learnerStatus("Je leerlingaanmelding is beëindigd. Log opnieuw in om je voortgang te synchroniseren.",true);
 });
+window.addEventListener("focus",()=>{if(activePracticeSet?.settings?.allow_teacher_questions)refreshPracticeSetConversations().catch(()=>{});});
 async function startLearnerPractice(){await loadAiCoachAvailability();await loadPublicPracticeSet();await initializeLearnerAccount();await loadDataset();}
 startLearnerPractice();
 </script>
