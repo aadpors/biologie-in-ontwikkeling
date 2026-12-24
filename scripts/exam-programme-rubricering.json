@@ -8729,9 +8729,17 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt actieve en passieve immunisatie bij vaccinatie; dit toetst de verworven afweer en de manier waarop immuniteit ontstaat.",
+        "rationale": "De vraag onderscheidt actieve en passieve immunisatie bij poliovaccinatie en mazelenvaccinatie. De kern is de werking van verworven, specifieke afweer en het verkrijgen van immuniteit.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "onderscheiden",
+        "evidence": "CV-antwoord A: poliovaccinatie actief en mazelenvaccinatie passief. De vraag vraagt expliciet naar immunisatievormen; O3.1.3 beschrijft de werking van verworven afweer.",
+        "official_codes": [
+          "B5.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -8775,9 +8783,17 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag vraagt via welk deel van het zenuwstelsel de niesreflex verloopt; dit betreft neurale reflexregulatie.",
+        "rationale": "De kandidaat herkent via welk deel van het zenuwstelsel de niesreflex verloopt. De vraag gaat over de bouw en werking van het zenuwstelsel en neurale signaalverwerking, niet specifiek over het volledige regelkringprincipe.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.3, specificaties 1 en 2",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV-antwoord B: via de hersenstam. De niesreflex wordt centraal neuronaal verwerkt; dit valt onder O2.3.1 en .2.",
+        "official_codes": [
+          "B4.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -8822,9 +8838,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.3 Ademhaling",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt welke ademhalingsspieren bijdragen aan het krachtig uitstoten van lucht tijdens een nies; dit betreft de werking van het ademhalingsstelsel.",
+        "rationale": "De kandidaat herkent welke buik- en middenrifspieren bijdragen aan het krachtig uitstoten van lucht tijdens de nies. Dit is de werking van longventilatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.3, specificatie 3",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV-antwoord D: buikspieren en middenrifspieren. De vraag toetst de spierwerking bij krachtige uitademing; O1.3.3 behandelt hoe longventilatie tot stand komt.",
+        "official_codes": [
+          "B3.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -8866,12 +8890,20 @@
       "question_number": 34,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "M2",
-        "endterm_label": "M2 · Stofwisseling van de cel",
-        "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent een membraanreceptor als eiwit; dit toetst de chemische aard van een biologisch functioneel molecuul.",
+        "endterm_code": "M1",
+        "endterm_label": "M1 · Eiwitsynthese",
+        "concept_code": "M1.2 Eiwitsynthese",
+        "rationale": "De kandidaat herkent een membraanreceptor als eiwit. De vraag toetst de aard van een biologisch functioneel molecuul en de rol van eiwitten in biologische eenheden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M1.2, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV-antwoord A: tot de eiwitten. De vraag vraagt welk type organische stof een receptor is; M1.2.4 gaat over hoe eiwitten bouw en werking van biologische eenheden bepalen.",
+        "official_codes": [
+          "B1.2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -8916,9 +8948,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag reconstrueert de route van een geïnfecteerde lymfocyt vanuit de sleutelbeenader naar de milt; de bloedsomloop en het transport van cellen staan centraal.",
+        "rationale": "De kandidaat reconstrueert de kortste route van een lymfocyt vanuit de sleutelbeenader naar de milt aan de hand van de bloedvaten. De vraag gebruikt de bouw van de bloedsomloop en het verband tussen bloedvaten- en lymfevatenstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificaties 1 en 5",
+        "mastery_level": "toepassen",
+        "mastery_verb": "ordenen",
+        "evidence": "CV: 2–4–3–1–6. De route loopt via bovenste holle ader, longslagader, longader, aorta en miltslagader; de cel komt via de lymfe in de sleutelbeenader in de bloedsomloop. O1.6.1 en .5 dekken route en relatie tussen stelsels.",
+        "official_codes": [
+          "B3.6"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -8963,9 +9003,17 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beschrijft hoe het dekweefsel van de luchtwegen ziekteverwekkers tegenhoudt of afvoert; dit is een aangeboren beschermingsmechanisme.",
+        "rationale": "De kandidaat noemt een beschermende eigenschap van het dekweefsel van de luchtwegen en licht toe hoe deze een bacteriële infectie voorkomt. Dit betreft aangeboren, niet-specifieke afweer.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O3.1, specificatie 2",
+        "mastery_level": "toepassen",
+        "mastery_verb": "toelichten",
+        "evidence": "CV accepteert trilharen die slijm afvoeren, een aaneengesloten dekweefsellaag, slijm dat bacteriën vangt of lysozymen die bacteriën doden, met passende toelichting. O3.1.2 is de directe specificatie.",
+        "official_codes": [
+          "B5.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9010,9 +9058,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.3 Ademhaling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ademhaling, gaswisseling of de energievoorziening van cellen en organismen. De vraag vraagt om (letter) R; dat sluit aan bij O1.3 Ademhaling.",
+        "rationale": "De kandidaat wijst een bronchiolus aan in een schema van de luchtwegen. Dit toetst de bouw van het gaswisselingsorgaan.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "aanwijzen",
+        "evidence": "CV-antwoord R. De vraag is anatomische identificatie van een onderdeel van de luchtwegen; O1.3.1 behandelt bouw, werking en functie van gaswisselingsorganen.",
+        "official_codes": [
+          "B3.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9057,9 +9113,17 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert B- en T-geheugencellen en plaatst ze bij de verworven, specifieke afweer.",
+        "rationale": "De kandidaat herkent B- en T-geheugencellen als cellen van de verworven, specifieke afweer. Dit sluit rechtstreeks aan bij de werking van verworven afweer.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV-antwoord B: bepaalde B- en T-cellen, verworven afweer. O3.1.3 is de specifieke syllabusmatch.",
+        "official_codes": [
+          "B5.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
