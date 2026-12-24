@@ -10814,9 +10814,17 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De vraag onderscheidt betrouwbaarheid en validiteit als verschillende kwaliteitscriteria voor onderzoek. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "De kandidaat onderscheidt validiteit en betrouwbaarheid als verschillende kwaliteitscriteria van het onderzoek. De vraag toetst het evalueren van de uitvoering en uitkomsten van onderzoek (specificatie 9), niet het opstellen van een werkplan.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5, specificatie 9",
+        "mastery_level": "verklaren",
+        "mastery_verb": "onderscheiden",
+        "evidence": "CV antwoord C: bij 1 validiteit, bij 2 betrouwbaarheid. De yoghurtbacteriën die nauwelijks in de mond voorkomen beïnvloeden de validiteit; meerdere stelletjes onderzoeken beïnvloedt de betrouwbaarheid.",
+        "official_codes": [
+          "A5"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10858,12 +10866,20 @@
       "question_number": 26,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De leerling verklaart hoe antibioticagebruik de concurrentie in het mondmicrobioom verandert en infectie kan bevorderen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "Antibiotica verminderen de aanwezige mondbacteriën, waardoor ziekteverwekkende bacteriën minder concurrentie ondervinden en zich kunnen vestigen. De kern is de rol van concurrentie tussen populaties bij de dynamiek van een ecosysteem; P3.1 Voedselrelatie is niet passend.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P1.3, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "CV kent twee punten toe: antibiotica doden/remmen (mond)bacteriën (1p); daardoor hebben ziekmakende bacteriën minder concurrentie en kunnen zij zich vestigen (1p).",
+        "official_codes": [
+          "B8.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10907,9 +10923,17 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De vraag onderscheidt aangeboren en verworven afweer aan de hand van lysozym, antistoffen en maagzuur. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De kandidaat deelt lysozymen en zoutzuur in bij de aangeboren afweer en antistoffen bij de verworven afweer. Beide vormen van afweer worden expliciet onderscheiden en leveren gezamenlijk de score op.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O3.1, specificaties 2 en 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "onderscheiden",
+        "evidence": "CV: lysozymen aangeboren/niet-specifiek; antistoffen verworven/specifiek; zoutzuur aangeboren/niet-specifiek. Twee punten bij drie juiste indelingen, één punt bij twee.",
+        "official_codes": [
+          "B5.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10950,12 +10974,20 @@
       "question_number": 28,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling verbindt beschadiging van darmweefsel aan infectierisico en de werking van het afweersysteem. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "De vraag verklaart waarom een perforatie in de darmwand dodelijk kan zijn. Het correctievoorschrift accepteert onder meer vertering van weefsels door spijsverteringsenzymen, beschadiging door hoge pH of een infectie door darmbacteriën. Dit is één geïntegreerde verklaringsvraag; de alternatieve CV-redeneringen vormen geen afzonderlijke scorehandelingen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.4, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "verklaren",
+        "evidence": "CV maximumscore 1: eiwitsplitsende enzymen kunnen weefsels verteren, darmbacteriën kunnen infectie veroorzaken of de hoge pH beschadigt organen. Alleen verminderde opname van voedingsstoffen is expliciet onvoldoende.",
+        "official_codes": [
+          "B3.4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -10999,9 +11031,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "De leerling verklaart waarom een bacterieel toxine dat door insecten wordt geactiveerd onschadelijk kan zijn voor mensen. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering.",
+        "rationale": "De kandidaat verklaart waarom het Cry-eiwit voor mensen niet schadelijk is met kenmerken van het menselijke spijsverteringsstelsel: de pH is lager dan 11, menselijke verteringsenzymen breken het gif af of de benodigde receptoren ontbreken. De vraag toetst factoren die de werking van vertering beïnvloeden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.4, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "verklaren",
+        "evidence": "CV maximumscore 1: pH in menselijke spijsverteringsstelsel lager dan 11 waardoor kristallen niet oplossen, menselijke spijsverteringsenzymen breken gif af, of menselijke darm heeft geen receptoren voor Cry-eiwit.",
+        "official_codes": [
+          "B3.4"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -11045,9 +11085,17 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De vraag beoordeelt hoe genetische variatie, mutatie en fitness de ontwikkeling van resistentie in insectenpopulaties beïnvloeden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "De kandidaat beoordeelt uitspraken over de toename van resistente katoendaguiltjes in relatie tot selectiedruk en fitness. Het gaat om natuurlijke selectie in een populatie, niet om genetische modificatie van de insecten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "beoordelen",
+        "evidence": "CV: uitspraak 1 onjuist, 2 onjuist, 3 juist. Alleen de derde uitspraak (resistente rupsen hebben een hogere fitness dan niet-resistente rupsen) is juist.",
+        "official_codes": [
+          "F2.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -11092,9 +11140,17 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De leerling verklaart hoe niet-gemodificeerde stroken de selectie voor resistentie bij insecten kunnen afzwakken. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "De kandidaat legt uit hoe refugia-stroken niet-resistente insecten laten overleven en kruising met resistente insecten de frequentie van volledig resistente nakomelingen beperkt. Dit verklaart hoe selectie en fitness de ontwikkeling van resistentie in populaties beïnvloeden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "CV twee zelfstandige criteria: op niet-GM-stroken overleven ook niet-resistente rupsen/dominante allelen (1p); kruisingen tussen resistente en niet-resistente rupsen leveren veel niet-resistente/heterozygote nakomelingen op, waardoor het resistente aandeel laag blijft (1p).",
+        "official_codes": [
+          "F2.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -11139,9 +11195,17 @@
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
         "concept_code": "M8.2 Mutatie",
-        "rationale": "De leerling koppelt een puntmutatie aan de verandering van een nucleotide in het RNA. Dit valt binnen M8 · Selectie; het bijbehorende concept is M8.2 Mutatie.",
+        "rationale": "De kandidaat herkent een puntmutatie als verandering van één nucleotide en bepaalt welk oorspronkelijk RNA-codon door die basenverandering is gewijzigd. De relevante syllabus-specificatie is het beschrijven van typen mutaties; er is geen zelfstandige tweede koppeling nodig.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M8.2, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "bepalen",
+        "evidence": "CV antwoord C. De opgave vermeldt dat de puntmutatie één base in het mRNA verandert; het codon moet worden teruggeleid vanuit de gegeven aminozuurverandering leucine naar serine.",
+        "official_codes": [
+          "F1.2"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
