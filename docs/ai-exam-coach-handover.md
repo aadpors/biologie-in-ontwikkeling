@@ -2247,3 +2247,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. MC-vragen zijn conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 331 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 724 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: havo 2025 tijdvak 2 Q33–48, indien aanwezig.
+
+
+### Batch vwo 2022 tijdvak 3 Q33–40 — voorlopige hints (24 december 2026)
+
+- Acht vragen, 16 hints. Context: planten maken nieuw poliovaccin. Onderwerpen: autonome en animale zenuwstelsel; celtype-specifieke genexpressie van virusreceptoren; druk- en volumeveranderingen bij de ijzeren long; poliovirusreplicatie; asymptomatische infecties en verspreiding; Salk- versus Sabinvaccin en mucosale IgA; virusachtige deeltjes en kapsel-eiwitten; invloed van maagzuur en verteringsenzymen.
+- Hints gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; schema-/MC-koppelingen blijven voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle acht voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 323 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 732 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2023 tijdvak 1 Q01–16.
