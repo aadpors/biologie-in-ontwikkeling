@@ -1348,3 +1348,13 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - De apply-time validatie is statisch gecontroleerd op aansluiting van de validatorargumenten: `validateSyllabusResult` ontvangt de vraagidentiteit, taxonomie, syllabus-specificatietekst en niveau; `validateBinasResult` ontvangt vraagidentiteit en BiNaS-index. Er zijn nog geen afzonderlijke gerichte tests voor het apply-script zelf. Die blijven een open punt vóór samenvoegen.
 - De Cloudflare AI-workflow blijft fail-closed. Geen examenvragen verwerkt, geen modelaanroepen, geen R2-acties, geen deployments en geen betaalde resources.
 - De browser-practical-fout is dus een bestaande oefenmodule-/bronbeeldregressie die nader onderzoek vereist; de PR is niet klaar om te mergen.
+
+
+## Hervatte publicatiecontrole — 24 december 2026, 22:50 UTC
+
+- Branchhead bij start van deze controle: `ee6c619f4174153d2886ab19b5a8eaa661574902`; PR #179 blijft open, draft en niet gemerged.
+- De diagnostische browserassertion in `tests/examenoefenen-browser-test.cjs` registreert nu per afbeelding ook de volledige `currentSrc/src` en `alt`-tekst naast `naturalWidth`, gerenderde breedte en laadstatus. Daarmee kan een herhaalde fout worden herleid tot concrete bronbestanden in plaats van alleen vier mislukte afbeeldingen.
+- Nieuwe publicatie-/validatierun: `51681188778` (push-run op de publicatieworkflow). Op 22:50 UTC waren de broncheckout, chunkherstel, detectie van gewijzigde data, CE-rubriceringsdekking, datasetbouw en installatie van PyMuPDF geslaagd. Het renderen van correctievoorschriftfragmenten liep nog; de latere website- en browsercontroles waren nog niet gestart. Er is dus nog geen nieuwe uitkomst voor de vier afbeeldingen.
+- De runnerlogs waren tijdens de lopende stap nog niet via de GitHub-logendpoint beschikbaar. Niet concluderen dat de run geslaagd of vastgelopen is zolang de job nog `in_progress` meldt.
+- De handover wordt na de uiteindelijke CI-uitkomst opnieuw aangevuld. De apply-scripttests blijven open; de huidige tests controleren wel commitbinding en syllabus-herbeoordeling, maar nog niet het volledige bestandssysteem-/ledgerpad van de toepasstap.
+- Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployments en geen betaalde resources. De AI-workflow blijft uitgeschakeld zolang Free-modeltoegang niet expliciet bevestigd is.
