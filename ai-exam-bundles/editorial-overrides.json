@@ -1287,15 +1287,15 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Gebruik BiNaS 7, tabel 68A, om na te gaan welke rol zuurstof heeft bij de aerobe dissimilatie van glucose. Bedenk wat er met de energievoorziening van wortelcellen gebeurt als er onvoldoende zuurstof beschikbaar is."
+          "text": "Denk aan gaswisseling in de bodem: als poriën met water gevuld raken, wordt aanvulling van zuurstof uit de lucht sterk beperkt, terwijl wortelcellen zuurstof blijven gebruiken."
         },
         {
           "stage": 2,
-          "text": "Koppel de waterverzadiging van de bodem aan de gaswisseling rond de wortels. In met water gevulde poriën wordt zuurstof minder goed aangevoerd; redeneer vervolgens waarom de wortelcellen daardoor zuurstoftekort krijgen."
+          "text": "Koppel de waterverzadiging aan de dissimilatie in wortelcellen. BiNaS 7 tabel 68A kan helpen de rol van zuurstof bij de afbraak van glucose te vergelijken; formuleer het gevolg als een tekort aan zuurstof."
         }
       ],
       "editorialNotes": [
-        "Het correctievoorschrift verlangt dat uit het antwoord blijkt dat zuurstoftekort ontstaat. De hints zijn voorbereid op basis van de vraagmetadata en CV-samenvatting; de exacte vraagafbeelding en context zijn in deze sessie nog niet inhoudelijk gelezen. Daarom blijven de hints conceptueel en is de tabelkoppeling niet als volledig gevalideerd aangemerkt."
+        "Vraag en CV wijzen op zuurstoftekort bij wortels in waterverzadigde bodem. Tabel 68A (overzicht dissimilatie van glucose) is een inhoudelijk plausibele ondersteunende verwijzing, maar de exacte vraag/contextbeelden en de tabel zelf zijn niet visueel gecontroleerd. Hints inhoudelijk aangescherpt; status blijft hints_drafted en tabelverwijzing voorlopig."
       ]
     },
     "havo-2022-t2-q10": {
