@@ -91,7 +91,9 @@ function safeImageList(images, kind) {
       url: image.url,
       sha256: image.sha256 || null,
       contentType: image.contentType || null,
-      sizeBytes: Number.isInteger(Number(image.sizeBytes)) ? Number(image.sizeBytes) : null,
+      sizeBytes: image.sizeBytes !== null && image.sizeBytes !== undefined && Number.isInteger(Number(image.sizeBytes))
+        ? Number(image.sizeBytes)
+        : null,
       alt: image.alt || null
     }));
 }
