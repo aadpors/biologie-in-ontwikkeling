@@ -2239,3 +2239,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 331 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 724 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2022 tijdvak 3 Q33–48.
+
+
+### Batch havo 2025 tijdvak 2 Q17–32 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: ademtherapie bij long covid, Project Partridge en koeientoilet. Onderwerpen: zuurstoftransport; plasmacellen en cytotoxische T-cellen; virusmutaties en antigeenherkenning; controlegroepen; gaswisseling en neurale ademhalingsregulatie; energiestromen en voedselwebben; eiwitten als bouwstoffen voor kuikens; onderzoeksperiode voor insectenbeschikbaarheid; stikstof in weidebodems; homeostase; autotrofie en fotosynthese; populatiedynamiek.
+- Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd. MC-vragen zijn conceptueel toegelicht; exacte optie-redenering blijft voorlopig. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 331 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 724 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2025 tijdvak 2 Q33–48, indien aanwezig.
