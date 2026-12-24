@@ -3427,6 +3427,134 @@
       "editorialNotes": [
         "Exacte opgave, contextfragmenten 14–15 en officieel CV visueel gecontroleerd. CV verlangt minder rode bloedcellen → minder zuurstoftransport → hart moet meer bloed per tijdseenheid rondpompen/het bloed sneller rondpompen. Geen directe BiNaS-koppeling toegevoegd; de vraag vraagt om een fysiologische gevolgketen vanuit de context."
       ]
+    },
+    "havo-2023-t1-q33": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in de context naar de stof die de aanmaak van rode bloedcellen stimuleert. Het gaat om een hormoon dat bij zuurstoftekort de bloedcelproductie in het beenmerg verhoogt."
+        },
+        {
+          "stage": 2,
+          "text": "De naam van het hormoon is erytropoëtine; de afkorting EPO wordt ook goed gerekend. Koppel de werking aan het stimuleren van erytrocytenvorming."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
+      ]
+    },
+    "havo-2023-t1-q34": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de bloedstroom vanaf de plaats waar het infuus wordt ingebracht en bepaal welk type bloedvat bij de beschreven route past."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk de route van bloed door de bloedsomloop met de letters in de afbeelding. Het CV geeft C als juiste keuze; controleer de afbeelding bij de definitieve hinttekst."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
+      ]
+    },
+    "havo-2023-t1-q35": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een transplantatie verandert niet automatisch de erfelijke informatie in de cellen van de ontvanger. Denk na of de stamcellen van Ryan dezelfde DNA-mutatie kunnen hebben als zijn andere lichaamscellen."
+        },
+        {
+          "stage": 2,
+          "text": "Leg uit dat alle stamcellen van Ryan dezelfde erfelijke mutatie in hun DNA bezitten. Beschrijf niet alleen dat de cellen niet goed functioneren; dat levert volgens het CV geen punt op."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
+      ]
+    },
+    "havo-2023-t1-q36": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beoordeel elke uitspraak vanuit de herkenning van donorstamcellen als lichaamsvreemd en de afweerreactie die daaruit kan volgen. De juiste reeks is juist, juist, onjuist."
+        },
+        {
+          "stage": 2,
+          "text": "Maak onderscheid tussen de immuunreactie op lichaamsvreemde cellen en de gevolgen van een transplantatie; controleer vooral de derde bewering zorgvuldig tegen de opgave."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
+      ]
+    },
+    "havo-2023-t1-q37": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag vergelijkt de HLA-/erfelijke kenmerken van Ryan met die van zijn moeder. Gebruik de gegeven letters en de context over bèta-thalassemie; het CV koppelt Ryan aan P en zijn moeder aan Q."
+        },
+        {
+          "stage": 2,
+          "text": "Let op welk kenmerk in de stamboom/gegevens van de patiënt en welk bij de moeder hoort. Het CV verlangt de labels Ryan = P en moeder = Q; de precieze betekenis van P en Q moet nog met de opgaveafbeelding worden gecontroleerd."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
+      ]
+    },
+    "havo-2023-t1-q38": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een autosomaal recessieve aandoening is een drager heterozygoot en heeft die zelf doorgaans geen ziekteverschijnselen. Bepaal de kans door de mogelijke genotypen van de familieleden te combineren."
+        },
+        {
+          "stage": 2,
+          "text": "De antwoordopties zijn breuken; de juiste keuze volgens het CV is C = 2/3. Controleer bij de uitwerking welke voorwaardelijke kans in de vraag wordt gevraagd en vermijd de onvoorwaardelijke kans 1/2."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
+      ]
+    },
+    "havo-2023-t1-q39": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zet de vier stappen in de transplantatie-/afweerredenering in een logische oorzaak-gevolgvolgorde. Werk eerst uit wat er gebeurt met de donorstamcellen en verbind dat daarna met de passende reactie of maatregel."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft de volgorde 1 = Q, 2 = S, 3 = R, 4 = P. Gebruik de formuleringen van de opgave om te verklaren waarom elke stap de volgende veroorzaakt; de exacte proceslabels moeten nog visueel worden nagezien."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
+      ]
+    },
+    "havo-2023-t1-q40": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Voor C14-datering is materiaal nodig dat ooit koolstof heeft opgenomen en daardoor organische koolstof bevat. Denk aan bot en hout, niet aan anorganisch gesteente of metaal."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV accepteert paardenbot en een houten kom. Licht bij een ander voorwerp toe dat het van organisch materiaal afkomstig moet zijn en geschikt is voor koolstofdatering."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
+      ]
     }
   }
 }
