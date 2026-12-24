@@ -749,7 +749,7 @@ async function refreshPracticeSetConversations(){
 }
 function startPracticeSetConversationPolling(){
  if(practiceSetConversationPoll)clearInterval(practiceSetConversationPoll);
- if(!activePracticeSet?.settings?.allow_teacher_questions)return;
+ if(!activePracticeSet)return;
  practiceSetConversationPoll=setInterval(()=>refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error)),30000);
 }
 
@@ -1545,7 +1545,7 @@ supabase.auth.onAuthStateChange((event)=>{
  updateLearnerAccountUI();
  learnerStatus("Je leerlingaanmelding is beëindigd. Log opnieuw in om je voortgang te synchroniseren.",true);
 });
-window.addEventListener("focus",()=>{if(activePracticeSet?.settings?.allow_teacher_questions)refreshPracticeSetConversations().catch(()=>{});});
+window.addEventListener("focus",()=>{if(activePracticeSet)refreshPracticeSetConversations().catch(()=>{});});
 async function startLearnerPractice(){await loadAiCoachAvailability();await loadPublicPracticeSet();await initializeLearnerAccount();await loadDataset();}
 startLearnerPractice();
 </script>
