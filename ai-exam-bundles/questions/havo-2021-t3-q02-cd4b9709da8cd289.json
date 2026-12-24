@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t3-q02",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "f6f5da07b4b1fd6b3c24d21a230e61e0854920a43ce4fbc5efdd4e6c98dc5936",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "dd8c5bd626a4cf5f14e7-context-01",
+    "title": "Huidcellen als visvoer",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Huidcellen als visvoer",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t3-q02",
+    "number": 2,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      },
+      {
+        "letter": "E"
+      },
+      {
+        "letter": "F"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.3 Dynamiek en evenwicht",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.3 Dynamiek en evenwicht",
+          "specification_ref": "P1.3, specificatie 2",
+          "mastery_level": "verklaren",
+          "mastery_verb": "uitleggen",
+          "rationale": "De vraag toetst hoe de abiotische factor watertemperatuur de overlevingskansen van twee organismen begrenst. De kandidaat moet de verschillende temperatuurtoleranties van Garra rufa en de kreeftjes relateren aan de overleving van organismen in hun leefomgeving; dit valt onder de rol van abiotische factoren bij de dynamiek van ecosystemen.",
+          "evidence": "Vraag 2 vraagt welk diagram de overlevingskansen van Garra rufa en de kreeftjes bij verschillende watertemperaturen weergeeft. Het correctievoorschrift geeft F: diagram R, met Garra rufa bij curve 2. De brede, naar hogere temperaturen verschoven curve past bij de populatie in de warmwaterbronnen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "F",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "F"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-01.png",
+      "sha256": "0a212ecb2a0e6b275e863ab3e19ccb13d68e586eb6482929fa5a8edb000081b9",
+      "contentType": "image/png",
+      "sizeBytes": 122756,
+      "alt": "Contextfragment 1 bij Huidcellen als visvoer"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-02-815c320524d1.png",
+      "sha256": "1731445670bbb39ffd9150409b9b2356a7df1fc20299479d43f0f76c05e5318b",
+      "contentType": "image/png",
+      "sizeBytes": 65947,
+      "alt": "Examenopgave 2"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t3-mcq-2.jpg?v=5dc6b8a5d7f0bce80485a23c6e2b77c5ed398e371e17aed3808f5c74a962b085",
+      "sha256": "5dc6b8a5d7f0bce80485a23c6e2b77c5ed398e371e17aed3808f5c74a962b085",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2356,
+      "alt": "Officieel correctievoorschrift bij vraag 2"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t3-q02",
+    "contextGroupId": "dd8c5bd626a4cf5f14e7-context-01"
+  }
+}

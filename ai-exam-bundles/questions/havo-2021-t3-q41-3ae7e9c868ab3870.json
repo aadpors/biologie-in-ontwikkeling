@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t3-q41",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "f7c6af8957f3a25d77d6cbc4c7d75839e5564282ac5d67a40fe6c64185a669a3",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "dd8c5bd626a4cf5f14e7-context-09",
+    "title": "Zon en hitte",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q39",
+        "title": "Zon en hitte",
+        "order": 16,
+        "pageNumber": 18
+      },
+      {
+        "id": "fragment-1797892985278-61",
+        "title": "Zon en hitte",
+        "order": 17,
+        "pageNumber": 18
+      },
+      {
+        "id": "fragment-1797893002494-61",
+        "title": "Zon en hitte",
+        "order": 18,
+        "pageNumber": 19
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t3-q41",
+    "number": 41,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Natuurwetenschappelijk instrumentarium",
+      "end": "A8 · Natuurwetenschappelijk instrumentarium",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A8",
+          "official_codes": [
+            "A8"
+          ],
+          "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+          "concept_code": "Natuurwetenschappelijk instrumentarium",
+          "specification_ref": "A8",
+          "mastery_level": "vaardigheid",
+          "mastery_verb": "n.v.t.",
+          "rationale": "De vraag toetst het rekenkundig toepassen van een verhouding, de zonkracht en de beschermingsfactor om een maximale blootstellingsduur te berekenen. Dit is een natuurwetenschappelijke rekenvaardigheid uit A8.6; het is geen afzonderlijke biologische inhoudelijke eindterm.",
+          "evidence": "Vraag 41 vraagt de maximale tijd voor Julia (huidtype 2) bij zonkracht 10 met zonnebrandcrème factor 30. Het correctievoorschrift geeft de berekening 100 minuten / 10 × 30 = 300 minuten en kent het punt alleen toe bij een juiste berekening met juist antwoord.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "100 (minuten) / (zonkracht) 10 x (factor) 30 = 300 (minuten)\nOpmerking\nHet scorepunt alleen toekennen als een juiste berekening met het juiste\nantwoord is gegeven.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-16.png",
+      "sha256": "08e774521938bd51b35d97282d4c1dfcc96d8c8942799c992490f5d76afc62bb",
+      "contentType": "image/png",
+      "sizeBytes": 18065,
+      "alt": "Contextfragment 16 bij Zon en hitte"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-17.png",
+      "sha256": "cbc3b6566194373852a7ca71188c97abd6b6e692981e8caa928fad685e5e156a",
+      "contentType": "image/png",
+      "sizeBytes": 107756,
+      "alt": "Contextfragment 17 bij Zon en hitte"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-18.png",
+      "sha256": "3eedc15ae7c23e66c33d3f97cd554193a5b6e44db727490ea81860b148d65127",
+      "contentType": "image/png",
+      "sizeBytes": 4962,
+      "alt": "Contextfragment 18 bij Zon en hitte"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-41-0591e130978c.png",
+      "sha256": "bb8f7e65dbdf24e518917ac4489856dd3b716bd60b8dca9f77771f1d763f0c31",
+      "contentType": "image/png",
+      "sizeBytes": 23533,
+      "alt": "Examenopgave 41"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t3-open-41.jpg?v=53bef761335f2213ef7ba598ff159e5cc8da8a9ce18ac56309f433c56a531777",
+      "sha256": "53bef761335f2213ef7ba598ff159e5cc8da8a9ce18ac56309f433c56a531777",
+      "contentType": "image/jpeg",
+      "sizeBytes": 31467,
+      "alt": "Officieel correctievoorschrift bij vraag 41"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t3-q41",
+    "contextGroupId": "dd8c5bd626a4cf5f14e7-context-09"
+  }
+}

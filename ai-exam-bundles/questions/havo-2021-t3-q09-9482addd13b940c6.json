@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t3-q09",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0fde0b5bbf33b07b9d83810c2351c333d2eb543a7fe4626c1280f9f72ff2006b",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "dd8c5bd626a4cf5f14e7-context-03",
+    "title": "Biologische wijn",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q9",
+        "title": "Biologische wijn",
+        "order": 5,
+        "pageNumber": 6
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t3-q09",
+    "number": 9,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 3,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M2",
+          "official_codes": [
+            "B2"
+          ],
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "specification_ref": "M2.3, specificatie 6",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De vraag toetst de rol van zuurstof bij aerobe dissimilatie in wortelcellen. Aerobe dissimilatie levert ATP; die energie is nodig om stoffen actief door membranen te transporteren. De rechtstreeks getoetste syllabusinhoud is de bijdrage van aerobe dissimilatie aan de energievoorziening.",
+          "evidence": "Vraag 9 vraagt waarom beluchting van de bodem belangrijk is voor actief transport door wortelcellen. Het correctievoorschrift verdeelt de drie scorepunten over beschikbaarheid van zuurstof, meer aerobe dissimilatie en ATP/energie voor het actieve transport.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (door beluchting meer) zuurstof beschikbaar is                        1\n•   (waardoor meer) (aerobe) dissimilatie / verbranding kan plaatsvinden     1\n•   (waardoor meer) ATP/energie beschikbaar is (voor actief transport)       1",
+    "maxPoints": 3,
+    "cvMaxPoints": 3,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/contexts/selected-context-05.png",
+      "sha256": "2693cdfcf036a401b4605558410ad5324e7dfa69a0629537956feda1b8cb621b",
+      "contentType": "image/png",
+      "sizeBytes": 44775,
+      "alt": "Contextfragment 5 bij Biologische wijn"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/derived/opgaven_fragments/selected-question-09-225a64eb77e3.png",
+      "sha256": "bf6851bc2f2f182bd49e60a223f43ab523f62e7404ea779befcded012c3f96f7",
+      "contentType": "image/png",
+      "sizeBytes": 25491,
+      "alt": "Examenopgave 9"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t3-open-9.jpg?v=6bcb1eef4a4495cadae386548234caad68662c0569c0412fbc2556b22cce5659",
+      "sha256": "6bcb1eef4a4495cadae386548234caad68662c0569c0412fbc2556b22cce5659",
+      "contentType": "image/jpeg",
+      "sizeBytes": 40536,
+      "alt": "Officieel correctievoorschrift bij vraag 9"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dd8c5bd626a4cf5f14e7/sources/HA-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t3-q09",
+    "contextGroupId": "dd8c5bd626a4cf5f14e7-context-03"
+  }
+}
