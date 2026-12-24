@@ -8001,12 +8001,18 @@
       "question_number": 17,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.2 Duurzame ontwikkeling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de gevolgen van soorten en menselijke activiteiten voor biodiversiteit en natuur. De vraag vraagt om voorbeelden van een juist antwoord:   Inheemse planten worden weggeconcurreerd.   Bestuivers van inheemse; dat sluit aan bij P3.2 Duurzame ontwikkeling.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag toetst mogelijke gevolgen van de introductie van een exoot voor inheemse soorten. Het officiële correctievoorschrift accepteert concurrentie met inheemse planten, het wegvangen van hun bestuivers of ziekteoverdracht naar inheemse planten. Dit zijn gevolgen van biotische interacties voor de dynamiek van populaties en het ecosysteem.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 17 vraagt één risico voor inheemse planten als de Portugese zonnedauw in Nederland wordt geïntroduceerd. Het correctievoorschrift accepteert dat inheemse planten worden weggeconcurreerd, dat bestuivers van inheemse planten worden weggevangen of dat de zonnedauw een ziekte bij zich kan dragen. Dit betreft de rol van biotische factoren in ecosysteemdynamiek (P1.3.2).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8050,9 +8056,15 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeelden van een juist antwoord:   Als je aan een wattenschijfje ruikt, ruik je alleen de okselgeur (e; dat sluit aan bij Onderzoeken.",
+        "rationale": "De vraag toetst de validiteit van een onderzoeksopzet. Door het geurpanel aan wattenschijfjes te laten ruiken in plaats van rechtstreeks aan de oksels, wordt voorkomen dat uiterlijk, andere lichaamsgeuren of andere contextuele signalen de beoordeling beïnvloeden. De beoordeling richt zich daardoor op de bedoelde variabele: de okselgeur.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 18 vraagt waarom geurbeoordeling via wattenschijfjes meer valide is dan ruiken aan de oksels zelf. Het officiële correctievoorschrift accepteert dat alleen de okselgeur wordt geroken en niet andere lichaamsgeuren, dat uiterlijk het oordeel niet kan beïnvloeden of dat de geur van proefpersonen zonder andere beïnvloedende variabelen wordt beoordeeld. Dit is het evalueren van de validiteit van de onderzoeksuitvoering (A5.9).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
