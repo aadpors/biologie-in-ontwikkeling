@@ -235,8 +235,8 @@ function main() {
 
   const summary = { lane: review.lane, applied, skipped, stoppedReason: review.stoppedReason || null };
   if (process.env.GITHUB_OUTPUT) {
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, "applied_count=" + applied.length + "\\n");
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, "lane=" + review.lane + "\\n");
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, "applied_count=" + applied.length + "\n");
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, "lane=" + review.lane + "\n");
   }
   console.log(JSON.stringify(summary, null, 2));
 }
