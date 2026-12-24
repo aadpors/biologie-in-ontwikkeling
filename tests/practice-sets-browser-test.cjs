@@ -152,7 +152,7 @@ async function installMock(page) {
     await askTeacherLink.waitFor({ state: "visible" });
     assert.match(await askTeacherLink.innerText(), /Vraag stellen aan docent/);
     await askTeacherLink.click();
-    await student.waitForURL(/oefenset-gesprek\\.html\\?/);
+    await student.waitForURL(/oefenset-gesprek\.html\?/);
     await student.locator("#thread-content").waitFor({ state: "visible" });
     assert.match(await student.locator("#thread-title").innerText(), /Vraag 23/);
     assert.ok(await student.locator("#thread-source .thread-source-card").count() >= 2, "Leerlinggesprek moet de context en examenvraag tonen");
