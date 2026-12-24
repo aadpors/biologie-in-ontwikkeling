@@ -2450,3 +2450,28 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - **Geen BiNaS-tabelreferenties toegevoegd.** Vraag- en contextbeelden zijn in deze batch niet visueel geïnspecteerd; de hintdrafts zijn dus voorlopig en niet inhoudelijk gevalideerd. Geen vraag is goedgekeurd of vrijgegeven.
 - Status bijgewerkt: 8 vragen van `not_started` naar `hints_drafted`; totaal `hintsDrafted` 796 en `notStarted` 147. De index van BiNaS-tabelreferenties is ongewijzigd omdat geen tabelkoppeling is toegevoegd.
 - Hervatpunt: vwo 2025 tijdvak 1 Q17–32. Houd de beeldcontrole en inhoudelijke validatie apart van de voorlopige hintdrafts.
+
+## Centrale status en hervatbare BiNaS-review — 24 december 2026
+
+De leidende voortgangsregistratie is `ai-exam-bundles/binas-review-progress.json`, gegenereerd op 24 december 2026 om 19:04 UTC. De 1.189 vraagrecords zijn als volgt verdeeld:
+
+| Status | Aantal |
+|---|---:|
+| `validated` — tabel, hints en aansluiting op CV gecontroleerd | 38 |
+| `no_binas_needed` — inhoudelijk beoordeeld, directe BiNaS-tabel niet nodig | 124 |
+| `reference_verified` — tabelidentiteit en relevantie gecontroleerd | 63 |
+| `hints_drafted` — concept-hints, inhoudelijke controle nog nodig | 786 |
+| `existing_reference_needs_verification` — bestaande verwijzing nog controleren | 31 |
+| `not_started` | 147 |
+
+Daarmee zijn 1.027 records nog niet volledig afgerond. Let op de afzonderlijke betekenis van de statussen: 786 concept-hints zijn niet gevalideerd; de 63 `reference_verified`-records zeggen op zichzelf niet dat hun hinttekst al is gevalideerd. De 124 `no_binas_needed`-records zijn wél inhoudelijk beoordeeld en mogen niet opnieuw als open werk worden ingepland.
+
+Het manifest op `main` bevat 1.189 technisch complete AI-bronbundels. Alle 1.189 staan nog op `pending`; **0 zijn formeel goedgekeurd of beschikbaar**. De BiNaS-review en syllabusdetailreview zijn dus geen bronvrijgave. Alleen de bestaande afzonderlijke menselijke bronreviewprocedure kan die status veranderen.
+
+De nieuwe read-only batchplanner staat in draft-PR [#179](https://github.com/aadpors/biologie-in-ontwikkeling/pull/179). De integratievalidatie op echte repositorydata is geslaagd: een eerste syllabusbatch bevatte 8 vragen en een eerste BiNaS-batch 7 vragen, met contextgroepen intact. De planner controleert drie vraagregisters, bronfingerprints en volledige bundelhashes; hij schrijft geen bronstatussen of goedkeuringen. Zie `docs/resumable-ai-review-batches.md` en `docs/gemini-binas-notebook-instructions.md`.
+
+### Privé-BiNaS in de eigen Gemini-omgeving
+
+De gebruiker heeft toestemming gegeven om de BiNaS 7-PDF in zijn eigen Gemini-bestandsomgeving te gebruiken. Upload naar een eigen Gemini Notebook moet door de gebruiker zelf gebeuren en alleen wanneer de gebruiksrechten van het eigen exemplaar deze cloudkopie en verwerking toestaan. De repository heeft geen toegang tot het Google-account. Notebook-bronnen worden niet automatisch toegankelijk voor Antigravity CLI; de CLI-worker is daarom nog niet gekoppeld of geactiveerd. Houd leerlinggegevens en leerlingantwoorden volledig buiten deze verwerking. Bekijk ook de actuele Gemini-privacyvoorwaarden; privé gebruik betekent niet dat gesprekken nooit voor serviceverbetering kunnen worden beoordeeld.
+
+De BiNaS-PDF, scans en tabelinhoud blijven buiten GitHub, BioScope en de AI-bronbundels. Alleen eigen vraaggerichte hints, tabel-ID's en noodzakelijke metadata worden vastgelegd. De bestaande Cloudflare R2-PR #159 blijft ongebruikt/open totdat de gekozen privébronroute definitief is.
