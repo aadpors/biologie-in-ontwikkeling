@@ -1057,4 +1057,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 136 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.053 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 9–10**, opnieuw als afzonderlijke batch van twee vragen.
+De Q9–10-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 9–10
+
+Vijfde kleine batch van havo 2022 tijdvak 1: Q9–10 in de context **“BerkelBike”**. De originele opgaven, context en officiële correctievoorschriftfragmenten zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 9 | O2.3 Neurale regulatie | O2.3 specificatie 3 | verklaren / toelichten |
+| 10 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q9:** de kniepeesreflex verloopt via een reflexboog in het ruggenmerg en heeft geen verbinding met de hersenen nodig. De vraag toetst hoe een regelkring in het zenuwstelsel werkt (O2.3.3).
+- **Q10:** de elektrodes moeten motorische zenuwcellen van het animale zenuwstelsel activeren om de beenspieren aan te sturen. Dit toetst de bouw en werking van het zenuwstelsel (O2.3.1).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 138 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.051 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 11–12**, als afzonderlijke batch van twee vragen.
