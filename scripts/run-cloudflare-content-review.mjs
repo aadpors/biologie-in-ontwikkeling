@@ -357,7 +357,9 @@ async function main() {
           usage.modelAccessBlockReason = String(error.message || "Cloudflare model access denied");
         }
         persistUsage(usagePath, usage);
-        if (error.quota || error.paidOnly || error.status === 401 || error.status >= 500 || error.transient) break;
+        // Any thrown error in this block is an API, transport, or response-integrity
+        // failure. Do not spend more quota by trying the next question.
+        break;
       }
 
       output.results.push(resultRecord);
