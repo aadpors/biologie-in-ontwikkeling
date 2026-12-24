@@ -1624,3 +1624,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - `havo-2022-t3-q08` — gevolgen van langere kamerdiastole; CV: juist, onjuist, juist. BiNaS 7 `84D1` (Hartcyclus) visueel gecontroleerd. De vraag is een zelfstandige vraag zonder context; dit is gecontroleerd aan de hand van de vraaguitsnede. Status: `validated`.
 - Voortgang na deze batch: 7 vragen gevalideerd met passende BiNaS-verwijzing; 1 vraag als geen BiNaS nodig gemarkeerd. Acht vragen hebben hints die aan opgave, context en CV zijn getoetst.
 - Volgende batch: havo 2022 tijdvak 3, vragen 9–16.
+
+
+### Zesde inhoudelijke batch — havo 2022 tijdvak 3, context Mangrove in Arnhem, vragen 9–16 (24 december 2026)
+
+- Alle acht opgavenbeelden, de drie gedeelde contextfragmenten en de acht officiële CV-fragmenten zijn visueel gecontroleerd. De contextgroep omvat vragen 9–16; het relevante contextmateriaal is verdeeld over de fragmenten op pagina's 6, 8 en 9.
+- Vraag 9 — selectief ionentransport en toniciteit: twee hints. Geen BiNaS-koppeling; tabel 75 is bekeken, maar geeft geen waarden voor zeewater of mangrovewortelcellen en toont de selectieve opname niet.
+- Vraag 10 — zuurstof voor aerobe dissimilatie: twee hints; BiNaS 7 tabel 68A. CV: D (zuurstof).
+- Vraag 11 — minder licht door troebeler water, minder fotosynthese door de symbiotische algen en minder voedingsstoffen voor de kwal: twee hints; BiNaS 7 tabel 69A.
+- Vraag 12 — grafiek extrapoleren en beide concentratie-assen juist gebruiken: twee hints; geen BiNaS nodig. CV: op 15 mei nitraat 16–18 mg/L en fosfaat 4,0–5,0 mg/L; x-as-markering bij fosfaat 4,0 mg/L.
+- Vraag 13 — eutrofiëring/vermesting: twee hints; geen BiNaS nodig. Het CV accepteert deze twee termen; 'overbemesting' levert geen scorepunt op.
+- Vraag 14 — invloed van bacteriegroepen op nitraat: twee hints; BiNaS 7 tabel 93G (Stikstofkringloop). CV: denitrificerende bacteriën wel; nitraatbacteriën, rottingsbacteriën en stikstofbindende bacteriën niet.
+- Vraag 15 — selectie door predatie versus wegvangen met netten: twee hints; geen directe BiNaS-tabel. Het CV accepteert onder meer grootte, ontwikkelingssnelheid, snelheid en schutkleur met een passende verklaring.
+- Vraag 16 — mogelijk ecosysteemeffect van introductie van een predator: twee hints; geen specifieke BiNaS-tabel. De hints houden ruimte voor de meerdere voorbeelden die het CV accepteert.
+- In totaal zijn 16 hints toegevoegd. Vragen 10, 11 en 14 zijn als inhoudelijk gevalideerd vastgelegd na controle van opgave, context, CV en de relevante BiNaS-tabel. Vragen 9, 12, 13, 15 en 16 zijn als `no_binas_needed` vastgelegd, met gevalideerde hints en CV-controle.
+- De privé-PDF is niet naar GitHub of Cloudflare gekopieerd. Alleen tabelnummers, eigen hints en redactionele notities zijn gepubliceerd.
+- Volgende batch: havo 2022 tijdvak 3, vragen 17–24.
