@@ -971,4 +971,300 @@ De vijf centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 128 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.061 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. Daarmee zijn alle **43 vragen van havo 2021 tijdvak 3** op detailniveau herbeoordeeld. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
 
-**Vervolg:** havo 2021 tijdvak 3 is afgerond. Ga hierna verder met havo 2022 tijdvak 1, vraag 1, nadat de huidige PR is gevalideerd en samengevoegd.
+**Vervolg:** havo 2021 tijdvak 3 is afgerond. Havo 2022 tijdvak 1 Q1–2 is verwerkt in de aanvulling hieronder; ga na samenvoeging van de bijbehorende PR verder met Q3–4 in een afzonderlijke batch van twee vragen.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 1–2
+
+Eerste kleine batch van havo 2022 tijdvak 1: **“Alg doet oliepalm na” (Q1–2)**. De originele opgaven, context en officiële correctievoorschriftfragmenten zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 1 | P3.2 Duurzame ontwikkeling | P3.2 specificatie 3 | verklaren / uitleggen |
+| 2 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 5 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q1:** het antwoord moet een milieuvoordeel van Nederlandse algenolie ten opzichte van palmolie uit Zuidoost-Azië noemen, anders dan het verlies van leefgebied. Het correctievoorschrift accepteert onder meer minder bestrijdingsmiddelen, minder CO2-uitstoot bij verwerking, behoud van bos als CO2-opslag of minder transportenergie. Dit is duurzame ontwikkeling bij voedselproductie (P3.2.3).
+- **Q2:** de alg bouwt vetzuren op uit monosachariden door voortgezette assimilatie. Het correctievoorschrift geeft D. Dit is de vorming van organische bouwstoffen/reservestoffen door assimilatie (M2.3.5).
+
+De twee centrale records zijn bijgewerkt met de exacte specificatie, rationale, bewijs en syllabusbeheersingsniveau. Beide hebben een directe koppeling; de SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 130 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.059 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 3–4**, opnieuw als afzonderlijke kleine batch.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 3–4
+
+Tweede kleine batch van havo 2022 tijdvak 1, binnen de context **“Alg doet oliepalm na”**. De originele opgaven en het officiële correctievoorschrift zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 3 | M2.1 Homeostase | M2.1 specificatie 3 | benoemen / benoemen |
+| 4 | M2.2 Transport | M2.2 specificatie 2 | verklaren / toelichten |
+
+**Inhoudelijke afbakening**
+
+- **Q3:** het onderscheidende kenmerk is het ontbreken van een celwand bij dierlijke cellen; schimmelcellen hebben wel een celwand. Dit is een structureel onderdeel van eukaryote cellen (M2.1.3). De vraag gaat niet over kenmerken van bacteriën.
+- **Q4:** de zoute kweekvloeistof is hypertoon ten opzichte van de algencellen; water verplaatst zich naar buiten en de cellen krimpen. De vraag toetst de relatie tussen de osmotische waarde binnen en buiten de cel (M2.2.2). Er is geen extra koppeling aan M2.2.3 toegevoegd, omdat de vraag niet over celstevigheid of turgor gaat.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. Bij de schema-controle is het handelingswerkwoord van Q4 expliciet op het juiste niveau gezet: `toelichten` valt in de syllabusindeling onder **verklaren**, niet onder benoemen. Beide vragen hebben een directe koppeling; de SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 132 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.057 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q5–6-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 5–6
+
+Derde kleine batch van havo 2022 tijdvak 1: Q5–6 in de context van de algenkweek in een bioreactor. De originele opgaven, grafiek en officiële correctievoorschriftfragmenten zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 5 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 10 | benoemen / beschrijven |
+| 6 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 6 aanvullend | A5 Onderzoeken | A5.8 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q5:** de eencellige alg wordt zonder licht in een bioreactor gekweekt met glucose als organische voedingsbron. Het correctievoorschrift geeft C: alleen een heterotrofe levenswijze. Dit is een voorbeeld van het inzetten van het metabolisme van een micro-organisme in de biotechnologie (M2.3.10), niet alleen een algemene vraag over assimilatie.
+- **Q6:** nitraat is de beperkende factor. De grafiek laat zien dat de nitraatconcentratie rond dag 4 nul bereikt en de populatiedichtheid vanaf dat moment stabiliseert, terwijl glucose nog aanwezig blijft. Dit past bij de rol van een abiotische factor in de populatiedynamiek (P1.3.2).
+- **Q6 aanvullend:** het tweede scoreonderdeel vraagt expliciet uit welk grafiekgegeven de conclusie volgt. Dat is zelfstandig het trekken van een conclusie uit onderzoeksgegevens (A5.8). De aanvullende A5-koppeling is daarom beperkt tot dit afzonderlijke deel van de vraag.
+
+De twee centrale records zijn bijgewerkt met exacte specificaties, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 134 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.055 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q7–8-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 7–8
+
+Vierde kleine batch van havo 2022 tijdvak 1: Q7–8 in de context van de algenkweek in een bioreactor. De originele opgaven en het officiële correctievoorschrift zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 7 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 5 | benoemen / beschrijven |
+| 8 | M8.1 DNA | M8.1 specificatie 2 | verklaren / toelichten |
+
+**Inhoudelijke afbakening**
+
+- **Q7:** vetzuren bevatten minder stikstof dan aminozuren; bij een hoge C/N-verhouding ontstaan meer vetzuren. Relatief weinig stikstof is beschikbaar voor de vorming van stikstofhoudende organische stoffen, waardoor de alg meer vetzuren kan produceren. Dit gaat over de vorming van organische bouwstoffen en reservestoffen door assimilatie (M2.3.5).
+- **Q8:** de genen die zouttolerantie veroorzaken bij N. oleoabundans worden in het genoom van S. obliquus ingebracht. Dit benut dat dezelfde genetische informatie in verschillende organismen kan voorkomen (M8.1.2). M7.1.5 is niet toegevoegd: de vraag vraagt niet om biologische of ethische argumenten over ingrijpen in erfelijkheid, maar om de concrete genetische aanpak.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 136 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.053 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q9–10-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 9–10
+
+Vijfde kleine batch van havo 2022 tijdvak 1: Q9–10 in de context **“BerkelBike”**. De originele opgaven, context en officiële correctievoorschriftfragmenten zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 9 | O2.3 Neurale regulatie | O2.3 specificatie 3 | verklaren / toelichten |
+| 10 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q9:** de kniepeesreflex verloopt via een reflexboog in het ruggenmerg en heeft geen verbinding met de hersenen nodig. De vraag toetst hoe een regelkring in het zenuwstelsel werkt (O2.3.3).
+- **Q10:** de elektrodes moeten motorische zenuwcellen van het animale zenuwstelsel activeren om de beenspieren aan te sturen. Dit toetst de bouw en werking van het zenuwstelsel (O2.3.1).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 138 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.051 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q11–12-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 11–12
+
+Zesde kleine batch van havo 2022 tijdvak 1: Q11–12 in de context **“BerkelBike”** en herstel van zenuwweefsel.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 11 | M3.2 Celdifferentiatie | M3.2 specificatie 4 | benoemen / beschrijven |
+| 12 | M3.2 Celdifferentiatie | M3.2 specificatie 3 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q11:** ongedifferentieerde cellen die kunnen uitgroeien tot gespecialiseerde zenuwcellen zijn stamcellen. De vraag sluit aan bij de eigenschappen van stamcellen (M3.2.4).
+- **Q12:** zenuwcellen verschillen van ongedifferentieerde cellen door een ander patroon van genexpressie. Celdifferentiatie ontstaat door expressie van specifieke genen (M3.2.3). Er is geen aparte koppeling aan M3.1 toegevoegd, omdat de vraag niet zelfstandig de algemene relatie DNA–RNA–eiwit toetst.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 140 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.049 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q13–14-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 13–14
+
+Zevende kleine batch van havo 2022 tijdvak 1: Q13 uit **“BerkelBike”** en Q14 uit de nieuwe context **“Aantrekkingskracht van Portugese zonnedauw”**. De originele opgaven en officiële correctievoorschriften zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 13 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+| 14 | A11 Vorm-functie-denken | A11 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q13:** de groeistimulerende eiwitten worden geproduceerd door cellen van Schwann, die bij het perifere zenuwstelsel horen. Dit toetst de bouw en werking van het zenuwstelsel (O2.3.1).
+- **Q14:** aminozuren worden vanuit bladcellen naar andere delen van de plant vervoerd via bastvaten/zeefvaten. De vraag geeft de transportfunctie en vraagt de bijbehorende vaatstructuur; dat is vorm-functie-denken (A11). De eerdere globale O1.6-classificatie is niet passend, omdat O1.6 in de havo-CE-syllabus de menselijke bloedsomloop en bloedvaten behandelt, niet het transport in planten.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 142 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.047 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q15–16-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 15–16
+
+Achtste kleine batch van havo 2022 tijdvak 1: Q15–16 in de context **“Aantrekkingskracht van Portugese zonnedauw”**. De tabel, opgaven en officiële correctievoorschriften zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 15 | A8 Natuurwetenschappelijk instrumentarium | A8 | vaardigheid / n.v.t. |
+| 16 | P3.1 Voedselrelatie | P3.1 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q15:** de leerling bepaalt uit tabel 1 de aantallen a, b en c en berekent de similariteit met de gegeven formule. Het correctievoorschrift geeft a = 3, b = 9, c = 15 en 3 / (3 + 9 + 15) = 0,11. Dit toetst A8: gegevens uit tabellen halen, verhoudingen berekenen en verbanden leggen op basis van tabelgegevens (A8.1, A8.6 en A8.7). De berekening is als één samenhangende vaardigheidskoppeling opgeslagen.
+- **Q16:** de zonnedauw vangt insecten die ook als bestuiver kunnen optreden. Daardoor neemt de kans op bestuiving, bevruchting en voortplanting af. Dit is een gevolg van de interactie tussen organismen en past bij P3.1.1.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 144 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.045 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q17–18-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 17–18
+
+Negende kleine batch van havo 2022 tijdvak 1: Q17 uit **“Aantrekkingskracht van Portugese zonnedauw”** en Q18 uit **“Okselfris”**. De originele opgaven, context en officiële correctievoorschriften zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 17 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 18 | A5 Onderzoeken | A5.9 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q17:** een geïntroduceerde Portugese zonnedauw kan inheemse planten wegconcurreren, bestuivers van inheemse planten wegvangen of een ziekte overdragen. Dit zijn gevolgen van biotische factoren voor populaties en ecosysteemdynamiek (P1.3.2).
+- **Q18:** geur beoordelen via wattenschijfjes is meer valide omdat het panel dan de okselgeur beoordeelt zonder dat uiterlijk of andere lichaamsgeuren de uitkomst beïnvloeden. Dit is het evalueren van de validiteit van de onderzoeksuitvoering (A5.9).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 146 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.043 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q19–20-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 19–20
+
+Tiende kleine batch van havo 2022 tijdvak 1, in de context **“Okselfris”**. De opgaven, context en officiële correctievoorschriften zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 19 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 3 | verklaren / uitleggen |
+| 20 | A5 Onderzoeken | A5.5 en A5.6 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q19:** het antibioticum doodt een deel van de al aanwezige bacteriën van de ontvanger. Daardoor ondervinden de getransplanteerde Corynebacterium-bacteriën minder concurrentie om ruimte en voedingsstoffen. Dit is competitie tussen populaties (P1.3.3), niet een generieke voedselrelatie.
+- **Q20:** het experiment vraagt twee vergelijkbare groepen kledingstukken met Corynebacterium, wassen met en zonder wasmiddel bij verder gelijke omstandigheden, en de bacteriële aanwezigheid/activiteit vóór en na het wassen meten. Dit toetst een werkplan maken en meetgegevens verzamelen (A5.5 en A5.6).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 148 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.041 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q21–22-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 21–22
+
+Elfde kleine batch van havo 2022 tijdvak 1: Q21–22 in de context **“Obesitas en diabetes type 2”**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 21 | A14 Systeemdenken | A14.2 | vaardigheid / n.v.t. |
+| 22 | O2.1 Homeostase | O2.1 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q21:** de volgorde van de veranderingen is 4 → 1 → 2 → 3: minder gevoelige insulinereceptoren (molecuulniveau), minder glucoseopname door cellen (celniveau), registratie van een hoge osmotische waarde door de hypothalamus (orgaanniveau) en meer drinken (organismeniveau). Dit toetst de invloed van onderliggende organisatieniveaus op hogere niveaus (A14.2).
+- **Q22:** glucose in de voorurine verhoogt de osmotische waarde daarvan, waardoor minder water wordt teruggeresorbeerd en de urineproductie toeneemt. Dit is de rol van de nieren in de homeostase (O2.1.1).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 150 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.039 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q23–24-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 23–24
+
+Twaalfde kleine batch van havo 2022 tijdvak 1, in de context **“Obesitas en diabetes type 2”**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 23 | O2.2 Hormonale regulatie | O2.2 specificatie 1 | verklaren / uitleggen |
+| 24 | O2.2 Hormonale regulatie | O2.2 specificatie 2 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q23:** de uitspraak dat insulinetoediening de glucoseconcentratie verhoogt is onjuist; de uitspraak dat het dieet invloed heeft op de regulatie van de glucoseconcentratie is juist. Dit toetst de principes van hormonale regulatie (O2.2.1).
+- **Q24:** na insuline-injectie daalt de glucoseconcentratie bij normaal gevoede ratten, maar bij VRD-ratten nauwelijks. Dit toont verminderde gevoeligheid van doelcellen voor insuline, passend bij diabetes type 2 (O2.2.2).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 152 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.037 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q25–26-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 25–26
+
+Dertiende kleine batch van havo 2022 tijdvak 1, in de context **“Obesitas en diabetes type 2”**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 25 | M3.1 Genexpressie | M3.1 specificatie 1 | benoemen / benoemen |
+| 26 | M7.1 Erfelijke eigenschap | M7.1 specificatie 1 | verklaren / toelichten |
+
+**Inhoudelijke afbakening**
+
+- **Q25:** de gemeten organische stoffen zijn eiwitten. Eiwitten zijn producten van genexpressie; de vraag toetst de relatie DNA–RNA–eiwit (M3.1.1), niet de functies van eiwitten (M3.1.3).
+- **Q26:** de verschillen tussen nakomelingen van vaderdieren met een vetrijk dieet en een normaal dieet worden volgens het correctievoorschrift veroorzaakt door een epigenetische verandering. De nauwste CE-specificatie is M7.1.1, waarin het fenotype wordt verbonden aan genotype en milieufactoren. De syllabus beschrijft epigenetische overerving niet als aparte specificatie; de koppeling aan M7.1.1 is daarom expliciet een inhoudelijke aansluiting op de invloed van de omgevingsfactor op het fenotype, geen claim dat het epigenetische mechanisme letterlijk in de specificatie staat.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 154 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.035 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+De Q27–28-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 27–28
+
+Veertiende kleine batch van havo 2022 tijdvak 1, in de context **“GloFish”**.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 27 | A11 Vorm-functie-denken | A11 | vaardigheid / n.v.t. |
+| 28 | M7.1 Erfelijke eigenschap | M7.1 specificatie 4 | verklaren / bepalen |
+
+**Inhoudelijke afbakening**
+
+- **Q27:** alleen uitspraak 3 is juist. De geringere dikte van huidweefsel ten opzichte van spierweefsel beïnvloedt hoe sterk het fluorescerende eiwit zichtbaar is. De vraag vraagt een redenering over de relatie tussen weefselbouw en de waarneembare functie; dit is A11 Vorm-functie-denken.
+- **Q28:** om te testen of één kopie van het transgen voldoende is voor rode fluorescentie, wordt een homozygote rode transgene vis gekruist met een niet-transgene grijze vis. Als de hypothese klopt, zijn alle nakomelingen rood. Dit toetst de voorspelling van fenotypen bij een monohybride kruising (M7.1.4).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 156 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.033 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 29–30**, als afzonderlijke batch van twee vragen.
