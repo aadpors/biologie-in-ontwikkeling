@@ -1162,4 +1162,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 146 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.043 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 19–20**, als afzonderlijke batch van twee vragen.
+De Q19–20-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 19–20
+
+Tiende kleine batch van havo 2022 tijdvak 1, in de context **“Okselfris”**. De opgaven, context en officiële correctievoorschriften zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 19 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 3 | verklaren / uitleggen |
+| 20 | A5 Onderzoeken | A5.5 en A5.6 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q19:** het antibioticum doodt een deel van de al aanwezige bacteriën van de ontvanger. Daardoor ondervinden de getransplanteerde Corynebacterium-bacteriën minder concurrentie om ruimte en voedingsstoffen. Dit is competitie tussen populaties (P1.3.3), niet een generieke voedselrelatie.
+- **Q20:** het experiment vraagt twee vergelijkbare groepen kledingstukken met Corynebacterium, wassen met en zonder wasmiddel bij verder gelijke omstandigheden, en de bacteriële aanwezigheid/activiteit vóór en na het wassen meten. Dit toetst een werkplan maken en meetgegevens verzamelen (A5.5 en A5.6).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 148 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.041 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 21–22**, als afzonderlijke batch van twee vragen.
