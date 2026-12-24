@@ -55,7 +55,7 @@ for (const [questionId, manifestRecord] of Object.entries(questions)) {
   const old = existingProgress.questions?.[questionId] || {};
   const hasRefs = uniqueRefs.length > 0;
   const hasHints = Array.isArray(override.preparedHints) && override.preparedHints.length > 0;
-  const sameSource = old.sourceFingerprint === manifestRecord.sourceFingerprint;
+  const sameSource = old.sourceFingerprint === manifestRecord.sourceFingerprint ||\n    old.sourceFingerprint === manifestRecord.legacySourceFingerprint;
   questionRecords[questionId] = {
     questionId,
     bundleComplete: manifestRecord.complete === true,
