@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
 import {
   CLOUDFLARE_MODELS,
   sha256,
@@ -27,6 +28,12 @@ function requireHash(value, label) {
   if (typeof value !== "string" || !/^[a-f0-9]{64}$/i.test(value)) throw new Error("Ongeldige " + label + ".");
 }
 
+export function validateReviewRepositoryCommit(reviewCommit, currentRepositoryCommit) {
+  return /^[a-f0-9]{40}$/i.test(reviewCommit || "") &&
+    /^[a-f0-9]{40}$/i.test(currentRepositoryCommit || "") &&
+    reviewCommit.toLowerCase() === currentRepositoryCommit.toLowerCase();
+}
+
 export function validateSyllabusForApply(primary, { question, questionId, sourceFingerprint, taxonomy }) {
   if (!question || !["havo", "vwo"].includes(question.level) || !taxonomy) {
     return { valid: false, errors: ["apply_time_syllabus_context_missing"] };
@@ -48,15 +55,19 @@ function main() {
   const resultPath = process.argv[2];
   if (!resultPath) throw new Error("Gebruik: node scripts/apply-cloudflare-content-review.mjs <review-result.json>");
   const review = readJson(path.resolve(ROOT, resultPath), "AI-reviewresultaat");
+  const currentRepositoryCommit = execFileSync("git", ["rev-parse", "HEAD"], {
+    cwd: ROOT,
+    encoding: "utf8"
+  }).trim();
   if (review.schemaVersion !== 1 || !["syllabus", "binas"].includes(review.lane) || !Array.isArray(review.results)) {
     throw new Error("Onbekend reviewresultaatschema.");
   }
   if (review.purpose !== "machine_review_candidate_not_approval" ||
       review.models?.primary !== CLOUDFLARE_MODELS.primary ||
       review.models?.verifier !== CLOUDFLARE_MODELS.verifier ||
-      !/^[a-f0-9]{40}$/i.test(review.repositoryCommit || "") ||
+      !validateReviewRepositoryCommit(review.repositoryCommit, currentRepositoryCommit) ||
       !Number.isFinite(Date.parse(review.createdAt))) {
-    throw new Error("Reviewherkomst, modelidentiteit, repositorycommit of tijdstempel is ongeldig; niets toegepast.");
+    throw new Error("Reviewherkomst, modelidentiteit, repositorycommit of tijdstempel is ongeldig of wijkt af van de actuele checkout; niets toegepast.");
   }
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
