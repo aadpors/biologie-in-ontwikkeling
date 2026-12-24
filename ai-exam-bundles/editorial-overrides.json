@@ -14470,6 +14470,111 @@
           "text": "De gevraagde aminozuurvervangingen zijn serine naar cysteïne en tyrosine naar histidine; er zijn twee veranderingen nodig. Controleer de exacte nucleotideposities in de vraagafbeelding."
         }
       ]
+    },
+    "vwo-2023-t1-q33": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een concentratie-responscurve vergelijk je hoe sterk een receptorvariant reageert bij dezelfde concentratie van de stof."
+        },
+        {
+          "stage": 2,
+          "text": "Volgens het CV zijn uitspraak 1 onjuist en 2 en 3 juist. Let op de ligging van de curves en de concentratie waarbij een respons optreedt; zonder figuur blijft de precieze interpretatie voorlopig."
+        }
+      ]
+    },
+    "vwo-2023-t1-q34": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Fosfaat moet vanuit de wortels naar de plantencellen worden vervoerd en kan daarna in organische stoffen worden ingebouwd."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft D. Denk aan transport via houtvaten en vervolgens assimilatie; controleer de antwoordopties op de juiste route."
+        }
+      ]
+    },
+    "vwo-2023-t1-q35": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De lichtreacties van fotosynthese zetten lichtenergie om in chemische energie en reducerend vermogen."
+        },
+        {
+          "stage": 2,
+          "text": "De twee gevraagde producten zijn ATP en NADPH; beide worden in de Calvincyclus gebruikt."
+        }
+      ]
+    },
+    "vwo-2023-t1-q36": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De fosforbalans in Nederland wordt beïnvloed door de invoer van veevoer en de afvoer van fosfor uit landbouwgebieden."
+        },
+        {
+          "stage": 2,
+          "text": "Geïmporteerde soja/varkensvoer brengt extra organische fosfor binnen; fosfaat uit mest en urine kan vervolgens uitspoelen naar het oppervlaktewater."
+        }
+      ]
+    },
+    "vwo-2023-t1-q37": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Minder fosfaatbemesting kan het gevolg zijn van efficiënter gebruik of een kleinere behoefte aan extra fosfaat."
+        },
+        {
+          "stage": 2,
+          "text": "Voorbeelden: bemesting beter afstemmen op de groeiperiode, fosfaatrijke bodem, planten die fosfaat beter opnemen of minder uitspoeling."
+        }
+      ]
+    },
+    "vwo-2023-t1-q38": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Fosfaat kan in zoet water een beperkende voedingsstof zijn voor producenten zoals algen."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft B. Redeneer wat er met algengroei en kans op algenbloei gebeurt als de fosfaatconcentratie verandert."
+        }
+      ]
+    },
+    "vwo-2023-t1-q39": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Om het effect van waterplanten op fosfaat te onderzoeken, moet je alleen de hoeveelheid waterplanten variëren."
+        },
+        {
+          "stage": 2,
+          "text": "Geef alle vijvers dezelfde fosfaattoevoer en houd overige omstandigheden gelijk; varieer de hoeveelheid waterplanten en meet de fosfaatconcentratie in het water vooraf en tijdens/na de proef."
+        }
+      ]
     }
   }
 }
