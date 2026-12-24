@@ -1134,6 +1134,21 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift kent 1 punt toe voor de stap dat door het verlaagde hemoglobinegehalte minder zuurstof wordt vervoerd/beschikbaar is, en 1 punt voor het gevolg dat daardoor minder aerobe dissimilatie/verbranding mogelijk is en minder energie in de spieren beschikbaar komt. Voor de volledige score moeten beide schakels uit de redenering blijken; alleen 'minder energie' of alleen 'minder zuurstof' is onvoldoende."
       ]
+    },
+    "havo-2022-t2-q02": {
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beoordeel de drie uitspraken los van elkaar. Voor uitspraak 1 vergelijk je de hematocrietwaarden rechtstreeks: 41% bij Arthur tegenover 47% gemiddeld. Voor uitspraak 2 mag je de Hb-waarden per liter bloed niet rechtstreeks vergelijken, want het percentage rode bloedcellen verschilt. Deel daarom het Hb-gehalte door de hematocrietfractie: vergelijk 9,2/0,41 met 9,8/0,47. Wat zegt die verhouding over de hoeveelheid hemoglobine per volume rode bloedcellen?"
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik voor uitspraak 3 de formule uit de context: Y = 120 × m × FB. Bereken Y voor Arthur met 68 kg en 17 μg/L, en voor de gemiddelde man met 85 kg en 150 μg/L. Zet beide uitkomsten om van microgram naar gram en trek ze van elkaar af. Vergelijk het verschil met 1,4 gram."
+        }
+      ],
+      "editorialNotes": [
+        "Het officiële correctievoorschrift geeft het patroon 1 juist, 2 onjuist, 3 juist. De Hb-waarde per volume rode bloedcellen volgt uit normaliseren op het hematocriet: Arthur 9,2/0,41 ≈ 22,4; gemiddelde man 9,8/0,47 ≈ 20,9. Arthur heeft dus niet minder hemoglobine per rode bloedcel. Voor uitspraak 3 geeft Y = 120 × m × FB: Arthur 138.720 μg = 0,13872 g; gemiddelde man 1.530.000 μg = 1,53 g; verschil ≈ 1,39 g, afgerond 1,4 g. Het CV kent 2 punten toe als alle drie nummers correct zijn, 1 punt bij twee correcte nummers en 0 punten bij minder dan twee. Er is geen BiNaS-tabel toegevoegd: de waarden en formule staan in de examencontext zelf."
+      ]
     }
   }
 }
