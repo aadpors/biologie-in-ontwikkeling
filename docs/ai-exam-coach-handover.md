@@ -2207,3 +2207,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en tabellen niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
 - Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 390 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 665 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
 - Volgende batch: vwo 2022 tijdvak 2 Q17–32.
+
+
+### Batch vwo 2022 tijdvak 2 Q17–32 — voorlopige hints (24 december 2026)
+
+- Zestien vragen, 32 hints. Contexten: Bruinvis werd rivierbewoner, Warkruid verbindt planten en Gene drive voor malariabestrijding. Onderwerpen: hormonale waterregulatie; osmoregulatie; soortvorming door selectie en reproductieve isolatie; parasitaire planten en fotosynthese; RNA-interferentie en genexpressie; suikertransport tussen gastheer en parasiet; controle-experimenten voor signaaloverdracht; jasmijnzuur en afweer; co-evolutie; commensalisme en parasitisme; malaria-overdracht; bloedtransport; antigeenpresentatie via MHC-I en cytotoxische T-cellen.
+- Bij Q22 is het correctievoorschrift aangevuld: zowel A als B wordt goedgekeurd. Hints gebaseerd op bundelmetadata en officieel CV. Vraag/contextbeelden en schema's niet visueel geïnspecteerd. Geen BiNaS-tabellen gekoppeld en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 374 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 681 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: vwo 2022 tijdvak 2 Q33–48.
