@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:47:00.000Z",
+  "generatedAt": "2026-12-24T18:49:00.000Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -2283,7 +2283,7 @@
       "hintsStatus": "drafted_need_review",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
+      "notes": "Voorlopige hints op basis van actuele bundelmetadata, classificatierationale en officiële antwoordregistratie (D). De vraag toetst passieve natuurlijke immuniteit door overdracht van antistoffen via moedermelk. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-tabel toegevoegd omdat de kern met immunologische begrippen kan worden beredeneerd."
     },
     "havo-2022-t2-q16": {
       "questionId": "havo-2022-t2-q16",
