@@ -1287,7 +1287,7 @@ De validatiejob van run [#51652358131](https://github.com/aadpors/biologie-in-on
 
 ## Automatische reviewroute — audit en vervolg (24 december 2026)
 
-PR #179 is nog draft en niet gemerged. De branch bevat inmiddels de hervatbare fingerprintplanner en de aparte Cloudflare Workers AI-reviewworkflow. De actuele branchhead moet steeds opnieuw worden opgehaald; laatste gecontroleerde SHA bij deze aanvulling: d08b194cf61d3b19e5d2a7ca18c776b16c3a1af6.
+PR #179 is nog draft en niet gemerged. De branch bevat inmiddels de hervatbare fingerprintplanner en de aparte Cloudflare Workers AI-reviewworkflow. De actuele branchhead moet steeds opnieuw worden opgehaald; laatste gecontroleerde SHA na deze handoveraanvulling: 3606b8241291a426a8460ac1cca87e65423afb71.
 
 Belangrijke auditbevindingen en aanpassingen:
 - De oorspronkelijke afbeeldingscontrole blokkeerde tekstuele examenvragen zonder afbeeldingen. Dit is gecorrigeerd: een vraag zonder gedeclareerde afbeeldingen mag door; als een bundel wel afbeeldingen declareert maar die niet via de toegestane GitHub-bron bereikbaar zijn, volgt control_required.
