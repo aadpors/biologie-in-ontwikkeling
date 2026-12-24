@@ -112,12 +112,19 @@ function main() {
           ...(question.current || {}),
           ...item.primary.current,
           framework_id: question.level + "-current-ce-2028",
+          framework_label: taxonomy.programmeFrameworks[question.level].current.label,
           status: "mapped",
           previous_framework_id: previousFrameworkId,
           revalidation_status: "reviewed_against_ce_2028_specifications",
           source: taxonomy.levels[question.level]["2028"].source,
           official_codes: taxonomy.levels[question.level]["2028"].endterms
-            .find(term => term.code === item.primary.current.endterm_code)?.official_codes || []
+            .find(term => term.code === item.primary.current.endterm_code)?.official_codes || [],
+          additional_matches: (item.primary.current.additional_matches || []).map(match => ({
+            ...match,
+            official_codes: taxonomy.levels[question.level]["2028"].endterms
+              .find(term => term.code === match.endterm_code)?.official_codes || [],
+            role: match.role || "aanvullende rechtstreeks getoetste eindterm"
+          }))
         };
         detail.status = "complete";
         // Keep the repository's existing review-status vocabulary; the independent machine method is explicit in detailed_2028_review.
