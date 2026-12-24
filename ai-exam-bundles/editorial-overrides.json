@@ -1134,6 +1134,38 @@
       "editorialNotes": [
         "Het officiële correctievoorschrift kent 1 punt toe voor de stap dat door het verlaagde hemoglobinegehalte minder zuurstof wordt vervoerd/beschikbaar is, en 1 punt voor het gevolg dat daardoor minder aerobe dissimilatie/verbranding mogelijk is en minder energie in de spieren beschikbaar komt. Voor de volledige score moeten beide schakels uit de redenering blijken; alleen 'minder energie' of alleen 'minder zuurstof' is onvoldoende."
       ]
+    },
+    "havo-2022-t2-q02": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees de drie bloedwaarden afzonderlijk en vergelijk elke waarde met de referentie of de andere waarden in de context. Bepaal eerst welke maatstaven voor rode bloedcellen, hemoglobine en ijzervoorraad iets anders aangeven."
+        },
+        {
+          "stage": 2,
+          "text": "Koppel daarna de functie van hemoglobine aan zuurstoftransport en onderscheid een tekort aan ijzer/voorraad van het directe effect op het zuurstoftransport. Gebruik alleen de gegevens die de vraag aanbiedt."
+        }
+      ],
+      "editorialNotes": [
+        "De vraag toetst interpretatie van contextgegevens over erytrocyten, hemoglobine en ferritine. Geen BiNaS-tabel gevonden die deze specifieke combinatie van meetwaarden en de vraaginterpretatie rechtstreeks ondersteunt; de contextgegevens zijn de primaire bron. Geen geforceerde verwijzing toevoegen."
+      ]
+    },
+    "havo-2022-t2-q03": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bepaal eerst wat de lage ijzerconcentratie in de context betekent voor de beschikbaarheid van ijzer voor cellen. Kijk vervolgens welke functie de genoemde transporteiwitten Dmt1 en ferroportine hebben."
+        },
+        {
+          "stage": 2,
+          "text": "Redeneer per gen afzonderlijk vanuit de beschreven ijzerregulatie: welk eiwit helpt ijzer de cel in, welk eiwit helpt ijzer de cel uit, en welke verandering in genexpressie past bij de behoefte van de cel? Controleer daarna welke antwoordoptie beide voorspellingen combineert."
+        }
+      ],
+      "editorialNotes": [
+        "De vraag gaat specifiek over regulatie van de genexpressie van Dmt1 en ferroportine bij lage ijzerconcentratie. BiNaS 7 bevat algemene informatie over genexpressie, maar geen rechtstreeks passende tabel over deze specifieke ijzerregulatie. De context is de inhoudelijke bron; geen algemene transcriptietabel als directe verklaring presenteren."
+      ]
     }
   }
 }
