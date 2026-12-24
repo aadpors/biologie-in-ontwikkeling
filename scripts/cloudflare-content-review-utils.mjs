@@ -1,14 +1,14 @@
 export const CLOUDFLARE_MODELS = Object.freeze({
   primary: "@cf/google/gemma-4-26b-a4b-it",
-  verifier: "@cf/meta/llama-4-scout-17b-16e-instruct"
+  verifier: "@cf/qwen/qwen3.8-27b"
 });
 
 export const REVIEW_LIMITS = Object.freeze({
   dailyEstimatedNeurons: 7000,
   maxQuestionsPerRun: 8,
   maxImagesPerQuestion: 8,
-  maxOutputTokens: 1400,
-  imageTokenReserve: 100000
+  maxOutputTokens: 1000,
+  imageTokenReserve: 8192
 });
 
 export function sha256(value) {
@@ -53,11 +53,13 @@ export function getAllowedImageUrl(url) {
 }
 
 export function collectQuestionImages(group, question, maxImages = REVIEW_LIMITS.maxImagesPerQuestion) {
+  const officialAnswerText = String(question?.officialAssessment?.answerText || "").trim();
+  const needsAssessmentImage = officialAnswerText.length < 20;
   const candidates = [
     ...(group?.contextImages || []),
     ...(question?.questionImages || []),
-    ...(question?.answerModelImages || []),
-    ...(question?.supplementImages || [])
+    ...(needsAssessmentImage ? (question?.answerModelImages || []) : []),
+    ...(needsAssessmentImage ? (question?.supplementImages || []) : [])
   ];
   const seen = new Set();
   const images = [];
