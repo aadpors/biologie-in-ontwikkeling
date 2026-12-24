@@ -213,18 +213,14 @@ function main() {
     stoppedReason: review.stoppedReason || null
   };
 
-  if (review.lane === "syllabus") writeJson(rubricPath, rubric);
-  else {
-    progress.generatedAt = new Date().toISOString();
-    writeJson(progressPath, progress);
-    writeJson(overridesPath, overrides);
-  }
-  writeJson(ledgerPath, ledger);
-
-  if (fs.existsSync(usagePath)) {
-    const usage = readJson(usagePath, "Cloudflare-verbruiksregister");
-    usage.lastAppliedAt = new Date().toISOString();
-    writeJson(usagePath, usage);
+  if (applied.length > 0) {
+    if (review.lane === "syllabus") writeJson(rubricPath, rubric);
+    else {
+      progress.generatedAt = new Date().toISOString();
+      writeJson(progressPath, progress);
+      writeJson(overridesPath, overrides);
+    }
+    writeJson(ledgerPath, ledger);
   }
 
   console.log(JSON.stringify({ lane: review.lane, applied, skipped, stoppedReason: review.stoppedReason || null }, null, 2));
