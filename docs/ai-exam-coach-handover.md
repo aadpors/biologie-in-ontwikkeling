@@ -2378,7 +2378,7 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Acht bestaande programmarubriceringen opnieuw inhoudelijk beoordeeld en vastgelegd in `scripts/exam-programme-rubricering.json`. De bronbasis is de vwo-syllabus 2028 versie 2, met vraaguitsneden, bijbehorende contextbeelden en officiële CV-snippets.
 - Q17–18 (context Bestrijding van ambrosia): beide gekoppeld aan **P1.3 Dynamiek en evenwicht (B8)**, specificatie 3. Q17 toetst interpretatie van tolerantiecurven en abiotische factoren; Q18 vraagt naar biotische factoren die de overlevingskans beïnvloeden. Q18 is bewust niet als P3.1 voedselrelatie geclassificeerd, omdat het CV ook ziekteverwekkers en concurrentie accepteert en de vraag breder is dan voedselrelaties.
 - Q19: **O1.4 Vertering (B3)**, specificaties 1 en 3; emulgeren en de lever.
-- Q20: primair **O1.6 Transport (B3)**, specificaties 4 en 6; aanvullend **M2.1 Homeostase (B2)**, specificatie 4, voor het afzonderlijk benoemen van het Golgi-systeem.
+- Q20: primair **O1.6 Transport (B3)**, specificatie 6; aanvullend **M2.1 Homeostase (B2)**, specificatie 4, voor het afzonderlijk benoemen van het Golgi-systeem.
 - Q21: **M2.3 Assimilatie en dissimilatie (B2)**, specificaties 7 en 9; vetzuren als bouwstof voor membranen en als substraat voor aerobe dissimilatie. De beheersingshandeling is *toelichten* (niveau verklaren).
 - Q22: **O1.6 Transport (B3)**, specificatie 4; bloedfracties, plasma, bloedcellen en chylomicronen.
 - Q23: primair **O1.4 Vertering (B3)**, specificatie 3, voor lipase; aanvullend **O2.2 Hormonale regulatie (B4)**, specificatie 3, voor insuline. De twee afzonderlijke score-eisen rechtvaardigen twee zelfstandige koppelingen.
