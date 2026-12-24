@@ -127,7 +127,7 @@ function renderReport(data){
    link.href="./oefenset-gesprek.html?conversation="+encodeURIComponent(conversation.conversation_id)+"&set="+encodeURIComponent(set.id);
    link.title="Open gesprek over "+questionLabel(conversation.question_id);
    link.setAttribute("aria-label","Open gesprek over "+questionLabel(conversation.question_id));
-   const match=/q(\\d+)$/i.exec(conversation.question_id||"");
+   const match=/q(\d+)$/i.exec(conversation.question_id||"");
    link.textContent="◉ "+String(match?.[1]||"?");
    conversationCell.append(link);
   }
