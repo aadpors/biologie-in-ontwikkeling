@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — BiNaS-review vwo 2024 t2 Q17–32
+Laatst bijgewerkt: 24 december 2026 — BiNaS-review vwo 2024 t2 Q33–36 afgerond
 
 ## Doel en uitgangspunten
 
@@ -2386,7 +2386,7 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
   - Q31 → 68A (zuurstofverbruik bij oxidatieve fosforylering).
   - Q32 → 88E (Na⁺/K⁺-pomp) en 88G (synaptische overdracht).
 - Geen directe tabelkoppeling voor Q17–19, Q23–25 en Q27, Q29–30. De verleidelijke alternatieven zijn bewust niet geforceerd: soortspecifieke tolerantiecurven, biotische factoren, emulgering, benoemen van pancreasproducten, systemische verspreiding van LPL, immunosuppressie bij virale gentherapie, onderzoeksopzet, lichtregulatie van melatonine en de specifieke melatoninesignaalroute.
-- Zeven vragen hebben samen tien tabelverwijzingen; negen vragen staan op `no_binas_needed`. Alle zestien hebben twee hintstappen. Hints blijven drafts; er is geen bundel goedgekeurd of vrijgegeven.
+- Zeven vragen hebben samen negen tabelverwijzingen; negen vragen staan op `no_binas_needed`. Alle zestien hebben twee hintstappen. Hints blijven drafts; er is geen bundel goedgekeurd of vrijgegeven.
 - Contexthergebruik voorkomt herhaalde analyse van dezelfde achtergrond. De review is per 16 vragen afgebakend, met één broncommit voor overrides, voortgang, index en handover. De broncontrole en de CI-validatie zijn gescheiden: pas na de workflow-run worden gegenereerde fingerprints als bijgewerkt beschouwd.
 
 ### Workflow-efficiëntie — vervolgafspraken (24 december 2026)
@@ -2398,4 +2398,12 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 5. **Eén atomische commit:** overrides, voortgang, index en handover samen wijzigen; totalen, verplichte regressienotities en ontbrekende bundels vooraf controleren.
 6. **CI eerst controleren:** na elke commit de exacte workflow-run controleren. Bij falen de fout uit de joblogs oplossen; nooit regressietests verwijderen of verzwakken. Een timeout is geen reden om de batchinhoud opnieuw te analyseren.
 7. **Hervatpunt:** vwo 2024 tijdvak 2 Q33–36 (laatste vier vragen van dit examen); daarna volgend examen volgens de manifestvolgorde.
+
+
+### Afronding vwo 2024 tijdvak 2 Q33–36 (24 december 2026)
+
+- Vier resterende vragen en de gedeelde slaap/DNA-context gecontroleerd.
+- Geen directe BiNaS-koppeling toegevoegd: Q33 frameshiftmutaties, Q34 toegankelijkheid van DNA-reparatie-enzymen bij chromatine-ontvouwing, Q35 grafiekinterpretatie van γH2AX/chromosoomdynamiek en Q36 modelkeuze op basis van experimentele gegevens.
+- Alle vier vragen hebben twee hintstappen; alle vier staan op `no_binas_needed`. Daarmee is de BiNaS-review van vwo 2024 tijdvak 2 Q01–36 afgerond (21 vragen zonder directe tabelkoppeling en 15 vragen met een of meer directe koppelingen in dit examen).
+- Correctie op de Q17–32-batchnotitie: de zeven gekoppelde vragen bevatten **negen** tabelverwijzingen, niet tien.
 

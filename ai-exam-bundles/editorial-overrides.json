@@ -16562,6 +16562,70 @@
       "editorialNotes": [
         "Vraagbeeld, context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 88E toont de ATP-afhankelijke Na⁺/K⁺-pomp en tabel 88G toont synaptische blaasjes, afgifte van neurotransmitters en postsynaptische ionkanalen. Beide tabellen ondersteunen de twee alternatieve verklaringen in het officiële CV."
       ]
+    },
+    "vwo-2024-t2-q33": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een insertie of deletie verandert het aantal nucleotiden in een gen. Wat kan er gebeuren met de indeling in codons als het aantal niet een veelvoud van drie is?"
+        },
+        {
+          "stage": 2,
+          "text": "Een insertie kan het leesraam verschuiven. Een deletie kan ook het leesraam verschuiven; daardoor kan de aminozuurvolgorde veranderen en een korter óf langer eiwit ontstaan. Alleen uitspraak 1 is juist (B)."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context over dubbelstrengsbreuken en officieel CV visueel gecontroleerd. De vraag toetst frameshiftmutaties en gevolgen voor de lengte van het eiwit. De genetische-code-tabellen geven codons, maar tonen de frameshiftgevolgen niet rechtstreeks; geen BiNaS-verwijzing geforceerd."
+      ]
+    },
+    "vwo-2024-t2-q34": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij een dubbelstrengsbreuk moeten reparatie-eiwitten de beschadigde DNA-uiteinden herkennen en eraan kunnen binden."
+        },
+        {
+          "stage": 2,
+          "text": "Minder spira lisatie betekent dat het chromatine losser is verpakt. Daardoor zijn de DNA-uiteinden beter bereikbaar voor reparatie-enzymen."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld, context over chromatinedynamiek en officieel CV visueel gecontroleerd. Het CV vraagt waarom afgenomen spiralisatie het herstel van dubbelstrengsbreuken vergemakkelijkt: reparatie-enzymen kunnen het DNA beter bereiken. Geen directe BiNaS-tabel voor chromatine-toegankelijkheid bij DNA-reparatie."
+      ]
+    },
+    "vwo-2024-t2-q35": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "γH2AX ontstaat op plaatsen waar dubbelstrengsbreuken zijn opgetreden. Chromosoomdynamiek is in het onderzoek een maat voor DNA-herstel/ruimte rond chromosoomuiteinden."
+        },
+        {
+          "stage": 2,
+          "text": "De hoeveelheid γH2AX neemt overdag toe en daalt tijdens de slaap. De breuken ontstaan dus vooral overdag; lijn P geeft γH2AX weer. Antwoord A."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld met grafiek, context en officieel CV visueel gecontroleerd. De vraag toetst het interpreteren van twee y-assen en de relatie tussen γH2AX en chromosoomdynamiek; geen BiNaS-tabel nodig."
+      ]
+    },
+    "vwo-2024-t2-q36": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de resultaten van de controlegroep met de groep die melatonine kreeg. De melatoninegroep slaapt langer en heeft ook een grotere chromosoomdynamiek."
+        },
+        {
+          "stage": 2,
+          "text": "De resultaten ondersteunen dat slaap de chromosoomdynamiek positief beïnvloedt. Het juiste model is C."
+        }
+      ],
+      "editorialNotes": [
+        "Vraagbeeld met beide grafieken, context en officieel CV visueel gecontroleerd. De vraag toetst modelkeuze op basis van experimentele resultaten; geen BiNaS-tabel nodig."
+      ]
     }
   }
 }
