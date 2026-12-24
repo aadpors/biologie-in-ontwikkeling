@@ -115,7 +115,7 @@ Deno.serve(async req => {
     }
 
     const threadUrl = new URL(
-      "oefenset-gesprek.html?conversation=" + encodeURIComponent(conversationId),
+      "oefenset-gesprek.html?conversation=" + encodeURIComponent(conversationId) + "&set=" + encodeURIComponent(String(notification.practice_set_id || "")),
       siteUrl.endsWith("/") ? siteUrl : siteUrl + "/"
     ).toString();
     const learnerCode = String(notification.learner_code || "leerling");
