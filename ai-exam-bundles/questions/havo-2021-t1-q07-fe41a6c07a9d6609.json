@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "havo-2021-t1-q07",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "7dbff05d9e3ca18160d3797c2a225db07b6b3593aab6c5437214162ba6507b17",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-01",
+    "title": "Pas op voor tekenbeten!",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Pas op voor tekenbeten!",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-between-p3-3-4",
+        "title": "Pas op voor tekenbeten!",
+        "order": 2,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q07",
+    "number": 7,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.3 Selectie",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.3 Selectie",
+          "specification_ref": "P4.3, specificatie 1; P4.2, specificatie 1",
+          "mastery_level": "verklaren",
+          "mastery_verb": "uitleggen",
+          "rationale": "P4.3, specificatie 1 en P4.2, specificatie 1 worden beide rechtstreeks getoetst: de kandidaat legt uit hoe willekeurige mutatie genetische variatie in de populatie veroorzaakt en hoe selectiedruk door antibioticagebruik ervoor zorgt dat resistente bacteriën overleven en zich voortplanten.",
+          "evidence": "Het correctievoorschrift verdeelt de twee scorepunten expliciet: (1) variatie in resistentie door mutatie, waardoor resistente bacteriën kunnen ontstaan; (2) overleving en voortplanting van resistente bacteriën door selectievoordeel/hogere fitness.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Antibioticaresistentie berust op erfelijke verschillen tussen bacteriën; het antibioticum maakt bacteriën niet doelbewust resistent."
+    },
+    {
+      "stage": 2,
+      "text": "Beschrijf de selectie: resistente bacteriën overleven de behandeling vaker en krijgen daardoor meer nakomelingen. Gebruik niet het begrip afweer/immuniteit."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van de beschikbare bundelgegevens en officiële CV-informatie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   er variatie is in resistentie tegen het antibioticum / door mutatie\nresistente bacteriën kunnen ontstaan                            1\n•   resistente bacteriën in leven blijven en zich voortplanten / een\nselectievoordeel hebben / een hogere fitness hebben (waardoor een\nresistente bacteriestam kan ontstaan)                            1\nOpmerking\nAls de kandidaat immuniteit gebruikt in plaats van resistentie, 1 scorepunt\nin mindering brengen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+      "sha256": "fd8c245a0b5185f145a82fd86f9b84244a6e34af3ec1f03852ff5b5c18a703de",
+      "contentType": "image/png",
+      "sizeBytes": 137433,
+      "alt": "Contextfragment 1 bij Pas op voor tekenbeten!"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+      "sha256": "65c7aba66318b6adc5a255be371d8a665fbcd5d661325539f9dd6717e61f8302",
+      "contentType": "image/png",
+      "sizeBytes": 24872,
+      "alt": "Contextfragment 2 bij Pas op voor tekenbeten!"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-07-c9b000d2161c.png",
+      "sha256": "4967908051de9e45b8874a8e662d200eef106ee5d810483d8517c932363f6de3",
+      "contentType": "image/png",
+      "sizeBytes": 32846,
+      "alt": "Examenopgave 7"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-open-7.jpg?v=b9580b9e9b1dba985f157737ed4236d8e692963c2e74a26007ad1b4fbfa6f19d",
+      "sha256": "b9580b9e9b1dba985f157737ed4236d8e692963c2e74a26007ad1b4fbfa6f19d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 72513,
+      "alt": "Officieel correctievoorschrift bij vraag 7"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q07",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-01"
+  }
+}
