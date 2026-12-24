@@ -1120,4 +1120,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 142 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.047 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 15–16**, als afzonderlijke batch van twee vragen.
+De Q15–16-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 15–16
+
+Achtste kleine batch van havo 2022 tijdvak 1: Q15–16 in de context **“Aantrekkingskracht van Portugese zonnedauw”**. De tabel, opgaven en officiële correctievoorschriften zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 15 | A8 Natuurwetenschappelijk instrumentarium | A8 | vaardigheid / n.v.t. |
+| 16 | P3.1 Voedselrelatie | P3.1 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q15:** de leerling bepaalt uit tabel 1 de aantallen a, b en c en berekent de similariteit met de gegeven formule. Het correctievoorschrift geeft a = 3, b = 9, c = 15 en 3 / (3 + 9 + 15) = 0,11. Dit toetst A8: gegevens uit tabellen halen, verhoudingen berekenen en verbanden leggen op basis van tabelgegevens (A8.1, A8.6 en A8.7). De berekening is als één samenhangende vaardigheidskoppeling opgeslagen.
+- **Q16:** de zonnedauw vangt insecten die ook als bestuiver kunnen optreden. Daardoor neemt de kans op bestuiving, bevruchting en voortplanting af. Dit is een gevolg van de interactie tussen organismen en past bij P3.1.1.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 144 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.045 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 17–18**, als afzonderlijke batch van twee vragen.
