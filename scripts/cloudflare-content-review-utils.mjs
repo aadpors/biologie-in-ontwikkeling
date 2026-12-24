@@ -39,23 +39,44 @@ export function parseJsonResponse(payload) {
   }
 }
 
-export function getAllowedImageUrl(url) {
+export function getAllowedImageUrl(url, { sourceCommit = null, expectedSha256 = null } = {}) {
   if (typeof url !== "string") return null;
   try {
     const parsed = new URL(url);
-    if (parsed.protocol !== "https:" || parsed.hostname !== "raw.githubusercontent.com") return null;
+    if (parsed.protocol !== "https:" || parsed.hostname !== "raw.githubusercontent.com" ||
+        parsed.username || parsed.password || parsed.port || parsed.hash) return null;
     const segments = parsed.pathname.split("/");
     if (segments[1] !== "aadpors" || segments[2] !== "biologie-in-ontwikkeling") return null;
-    // Only immutable Git commit URLs are eligible. Branch URLs (including main)
-    // can change between fingerprinting and the model fetching the image.
-    if (!/^[a-f0-9]{40}$/i.test(segments[3] || "")) return null;
-    return url;
+    const expectedHash = /^[a-f0-9]{64}$/i.test(expectedSha256 || "") ? expectedSha256.toLowerCase() : null;
+    if (/^[a-f0-9]{40}$/i.test(segments[3] || "")) {
+      if (parsed.searchParams.size &&
+          (parsed.searchParams.size !== 1 || parsed.searchParams.get("v") !== expectedHash)) return null;
+    } else if (segments[3] === "main" &&
+        /^[a-f0-9]{40}$/i.test(sourceCommit || "") &&
+        expectedHash &&
+        parsed.searchParams.size === 1 &&
+        parsed.searchParams.get("v") === expectedHash) {
+      // Generated answer-model snippets are built in the publication job and
+      // referenced with a content-hash query. Pin them to the exact repository
+      // commit checked out by this review run before passing them to a model.
+      segments[3] = sourceCommit.toLowerCase();
+    } else {
+      return null;
+    }
+    parsed.pathname = segments.join("/");
+    parsed.search = "";
+    return parsed.toString();
   } catch {
     return null;
   }
 }
 
-export function collectQuestionImages(group, question, maxImages = REVIEW_LIMITS.maxImagesPerQuestion) {
+export function collectQuestionImages(
+  group,
+  question,
+  maxImages = REVIEW_LIMITS.maxImagesPerQuestion,
+  { sourceCommit = null } = {}
+) {
   const officialAnswerText = String(question?.officialAssessment?.answerText || "").trim();
   const needsAssessmentImage = officialAnswerText.length < 20;
   const candidates = [
@@ -69,21 +90,90 @@ export function collectQuestionImages(group, question, maxImages = REVIEW_LIMITS
   // origin; silently dropping a missing context/question image would corrupt review.
   if (candidates.length === 0) return { images: [], valid: true, reason: null };
 
-  const seen = new Set();
+  const seen = new Map();
   const images = [];
   for (const item of candidates) {
-    const url = getAllowedImageUrl(item?.url);
-    if (!url || !/^[a-f0-9]{64}$/i.test(item?.sha256 || "")) {
+    const expectedSha256 = String(item?.sha256 || "").toLowerCase();
+    const url = getAllowedImageUrl(item?.url, { sourceCommit, expectedSha256 });
+    if (!url || !/^[a-f0-9]{64}$/i.test(expectedSha256)) {
       return { images: [], valid: false, reason: "inaccessible_or_unfingerprinted_source_image" };
     }
-    if (seen.has(url)) continue;
-    seen.add(url);
-    images.push({ url, kind: item.kind || "source_image", sha256: item.sha256 || null });
+    if (seen.has(url)) {
+      if (seen.get(url) !== expectedSha256) {
+        return { images: [], valid: false, reason: "duplicate_image_sha256_conflict" };
+      }
+      continue;
+    }
+    seen.set(url, expectedSha256);
+    images.push({
+      url,
+      kind: item.kind || "source_image",
+      sha256: expectedSha256,
+      contentType: item.contentType || null,
+      sizeBytes: Number.isInteger(Number(item.sizeBytes)) ? Number(item.sizeBytes) : null
+    });
     if (images.length > maxImages) {
       return { images: [], valid: false, reason: "too_many_source_images" };
     }
   }
   return { images, valid: true, reason: null };
+}
+
+export async function verifyQuestionImages(images, fetchImpl = globalThis.fetch) {
+  if (!Array.isArray(images) || typeof fetchImpl !== "function") {
+    return { valid: false, retryable: false, reason: "invalid_image_verification_input" };
+  }
+  for (const image of images) {
+    if (!/^[a-f0-9]{64}$/i.test(image?.sha256 || "")) {
+      return { valid: false, retryable: false, reason: "source_image_missing_sha256" };
+    }
+    let response;
+    try {
+      response = await fetchImpl(image.url, {
+        method: "GET",
+        headers: { Accept: "image/png,image/jpeg" },
+        redirect: "follow",
+        signal: AbortSignal.timeout(20_000)
+      });
+    } catch (error) {
+      return {
+        valid: false,
+        retryable: true,
+        reason: "source_image_fetch_failed",
+        details: String(error?.message || error).slice(0, 240)
+      };
+    }
+    if (response.status === 429 || response.status >= 500) {
+      return { valid: false, retryable: true, reason: "source_image_fetch_temporary_failure" };
+    }
+    if (!response.ok) {
+      return { valid: false, retryable: false, reason: "source_image_http_error_" + response.status };
+    }
+    const contentType = String(response.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
+    if (!["image/png", "image/jpeg"].includes(contentType) ||
+        (image.contentType && contentType !== image.contentType)) {
+      return { valid: false, retryable: false, reason: "source_image_content_type_mismatch" };
+    }
+    let bytes;
+    try {
+      bytes = Buffer.from(await response.arrayBuffer());
+    } catch (error) {
+      return {
+        valid: false,
+        retryable: true,
+        reason: "source_image_body_read_failed",
+        details: String(error?.message || error).slice(0, 240)
+      };
+    }
+    if (!bytes.length || bytes.length > 1_000_000 ||
+        (image.sizeBytes !== null && image.sizeBytes !== bytes.length)) {
+      return { valid: false, retryable: false, reason: "source_image_size_mismatch" };
+    }
+    if (sha256(bytes) !== image.sha256.toLowerCase()) {
+      return { valid: false, retryable: false, reason: "source_image_sha256_mismatch" };
+    }
+  }
+  return { valid: true, retryable: false, reason: null };
 }
 
 export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVIEW_LIMITS.maxOutputTokens } = {}) {
