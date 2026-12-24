@@ -178,6 +178,8 @@ export function validateBinasResult(result, { question, binasIndex }) {
   if (!Array.isArray(result?.hints) || result.hints.length !== 2 ||
       result.hints.some((hint, index) => hint?.stage !== index + 1 || typeof hint.text !== "string" || !hint.text.trim())) {
     errors.push("exactly_two_ordered_hint_stages_required");
+  } else if (result.hints.some(hint => hint.text.trim().length < 30)) {
+    errors.push("hint_stage_too_short");
   }
   const combined = JSON.stringify(result || {}).toLowerCase();
   if (/(r2\.dev|workers\.dev|http)/i.test(combined)) errors.push("unexpected_url_in_binas_output");
