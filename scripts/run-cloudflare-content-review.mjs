@@ -62,12 +62,21 @@ function persistUsage(filename, usage) {
 
 function readUsage(filename) {
   if (!fs.existsSync(filename)) {
-    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null };
+    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null, modelAccessBlocked: false };
   }
   const value = readJson(filename, "Cloudflare-verbruiksregister");
   if (value.schemaVersion !== 1) throw new Error("Onbekende versie van het Cloudflare-verbruiksregister.");
   if (value.dayUtc !== utcDay()) {
-    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null, quotaBlockedUntil: null };
+    return {
+      schemaVersion: 1,
+      dayUtc: utcDay(),
+      estimatedNeuronsReserved: 0,
+      calls: 0,
+      lastUpdatedAt: null,
+      quotaBlockedUntil: null,
+      modelAccessBlocked: value.modelAccessBlocked === true,
+      modelAccessBlockReason: value.modelAccessBlockReason || null
+    };
   }
   return value;
 }
@@ -210,7 +219,9 @@ async function main() {
     stoppedReason: null
   };
 
-  if (usage.quotaBlockedUntil && Date.now() < Date.parse(usage.quotaBlockedUntil)) {
+  if (usage.modelAccessBlocked) {
+    output.stoppedReason = "cloudflare_model_access_requires_manual_reset";
+  } else if (usage.quotaBlockedUntil && Date.now() < Date.parse(usage.quotaBlockedUntil)) {
     output.stoppedReason = "cloudflare_quota_cooldown";
   }
 
@@ -315,21 +326,27 @@ async function main() {
         }
       } catch (error) {
         resultRecord.errors.push(String(error.message || error));
-        resultRecord.status = (error.quota || error.paidOnly || error.status || error.transient)
+        resultRecord.status = (error.quota || error.paidOnly || error.status === 401 || error.status >= 500 || error.transient)
           ? "deferred"
           : "control_required";
         output.stoppedReason = error.quota
           ? "cloudflare_free_quota_or_capacity"
-          : error.paidOnly
-            ? "model_requires_paid_plan_or_plan_not_confirmed"
-            : "cloudflare_request_failed";
+          : error.paidOnly || error.status === 401
+            ? "cloudflare_model_access_requires_manual_reset"
+            : error.status >= 500 || error.transient
+              ? "cloudflare_temporary_failure"
+              : "cloudflare_invalid_request_control_required";
         if (error.quota) {
           const now = new Date();
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
           usage.quotaBlockedUntil = new Date(nextUtcDay).toISOString();
         }
+        if (error.paidOnly || error.status === 401) {
+          usage.modelAccessBlocked = true;
+          usage.modelAccessBlockReason = String(error.message || "Cloudflare model access denied");
+        }
         persistUsage(usagePath, usage);
-        if (error.quota || error.paidOnly || error.status || error.transient) break;
+        if (error.quota || error.paidOnly || error.status === 401 || error.status >= 500 || error.transient) break;
       }
 
       output.results.push(resultRecord);
