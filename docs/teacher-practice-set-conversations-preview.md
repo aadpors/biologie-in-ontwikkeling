@@ -1,22 +1,21 @@
 # BioScope – vraaggebonden leerling-docentgesprekken
 
-Status: preview in pull request #180. Niet gemerged en niet uitgerold.
+Status: implementatie en lokale preview in pull request #180. Niet gemerged en niet uitgerold.
 
-## Functionele werking
+## Functionaliteit
 
-- De docent kan bij het samenstellen van iedere oefenset de instelling **Leerlingen mogen vragen stellen aan de docent** inschakelen. De standaardwaarde is uit.
+- De docent kan bij iedere oefenset **Leerlingen mogen vragen stellen aan de docent** inschakelen. De standaardwaarde is uit.
 - Een leerling met een permanent BioScope-leerlingprofiel en een actieve deelname kan per vraag één blijvend gesprek starten.
-- Het gesprek wordt uniek bepaald door oefenset, leerling en canoniek vraag-ID. De berichtgeschiedenis wordt niet overschreven.
-- Het uitschakelen van de instelling voorkomt nieuwe gesprekken, maar bestaande gesprekken blijven leesbaar en beantwoordbaar.
+- Het gesprek wordt uniek bepaald door oefenset, leerling en canoniek vraag-ID. De berichtgeschiedenis blijft bewaard.
+- Het uitschakelen van de instelling voorkomt nieuwe gesprekken. Bestaande gesprekken blijven leesbaar en beantwoordbaar.
 - De rapportage toont per leerling en vraag een link met ongelezenstatus.
-- De gedeelde pagina `oefenset-gesprek.html` wordt geopend vanuit de oefenmodule, de rapportage en de e-mail.
-- Leerlingen zien context/vraag en de berichten, maar niet het correctievoorschrift. De bevoegde eigenaar-docent ziet ook het CV en het opgeslagen leerlingantwoord.
+- De gesprekspagina toont de examenvraag en relevante contextfragmenten. Leerlingen zien geen correctievoorschrift; de bevoegde eigenaar-docent ziet ook het correctievoorschrift en het opgeslagen leerlingantwoord.
 - Ongelezen docentberichten worden in de oefenmodule gemeld. De oefenmodule ververst de gespreksstatus bij focus en iedere 30 seconden; de gesprekspagina ververst iedere 20 seconden.
-- De docent ontvangt bij ieder leerlingbericht een e-mail via Mailjet. Docentreacties sturen geen e-mail naar de docent zelf.
+- De Edge Function voor e-mailnotificaties is voorbereid, maar niet uitgerold en niet geconfigureerd. De lokale preview verstuurt nooit e-mail.
 
 ## Opslag en beveiliging
 
-De gesprekken staan in de private Supabase-schema's tabellen:
+De gesprekken staan in de private Supabase-schema-tabellen:
 
 - `bioscope_private.teacher_practice_set_conversations`
 - `bioscope_private.teacher_practice_set_messages`
@@ -30,27 +29,32 @@ De tabellen zijn niet direct toegankelijk via PostgREST. Alle toegang verloopt v
 - eigenaarschap van het gesprek bij leerlingtoegang;
 - maximum 3000 tekens per bericht en maximaal 12 berichten per afzender per vijf minuten.
 
-Er is geen leerling-e-mailadres nodig. De pseudonieme leerlingcode wordt uitsluitend voor de docentweergave opgehaald; e-mailadressen worden niet in de rapportage getoond.
+Er is geen leerling-e-mailadres nodig. De pseudonieme leerlingcode wordt uitsluitend voor de bevoegde docentweergave opgehaald; e-mailadressen worden niet in de rapportage getoond.
 
-## E-mailnotificaties
+## Kosteloze lokale preview
 
-De Supabase Edge Function `bioscope-practice-set-message-notification` verstuurt via Mailjet een bericht met leerlingcode, oefensettitel, vraagnummer en directe link naar het gesprek. Vereiste Edge Function secrets voor een afgescheiden previewomgeving:
+De lokale preview staat in `preview/practice-set-conversations/`. Op Windows kan deze gestart worden met `Start-BioScope-Preview.ps1`. De preview gebruikt Python 3 uit de standaardbibliotheek; er worden geen Node-, npm- of andere packages geïnstalleerd.
 
-- `MAILJET_API_KEY`
-- `MAILJET_SECRET_KEY`
-- `MAILJET_FROM_EMAIL`
-- optioneel `MAILJET_FROM_NAME`
-- optioneel `BIOSCOPE_SITE_URL` (standaard de GitHub Pages-site; voor een preview expliciet overschrijven)
+Wanneer de startpagina in de lokale browser wordt geopend, zet deze een lokale previewschakelaar. De pagina's voor oefensets, leerlingoefenen, rapportage en gesprekken gebruiken dan een lokale Supabase-mock. Berichten, oefensets en ongelezenstatus worden alleen in de lokale browseropslag bewaard. De demo gebruikt fictieve gegevens voor HAVO 2023 tijdvak 1, vraag 23.
 
-De functie vereist een geldige JWT van een leerling en haalt ontvangergegevens via een aparte service-role-only RPC op. Als Mailjet niet is geconfigureerd, wordt het bericht wel opgeslagen maar krijgt de afzender een melding dat de e-mail niet bevestigd kon worden.
+De preview gebruikt geen productie-Supabase, productieaccounts, Mailjet, Cloudflare AI of andere betaalde diensten. Er worden geen echte e-mails verstuurd.
 
-## Test- en deploymentgrenzen
+## Automatische controles
 
-Pull request #180 draait de volgende automatische controles:
+Pull request #180 bevat:
 
-- Browserflow met een gemockte Supabase-client (instelling, leerlinggesprek, interne melding, rapportage-iconen, docentweergave).
-- Supabase Auth/PostgREST-integratietest op een disposable lokale Supabase-stack, inclusief meerdere berichten, gelezen/ongelezenstatus, afwijzing van nieuwe gesprekken als de instelling uit staat en voortzetting van bestaande gesprekken.
+- Browserflows met een gemockte Supabase-client voor oefensetinstellingen, leerlinggesprekken, interne meldingen, rapportage en docentweergave.
+- Een Supabase Auth/PostgREST-integratietest op een disposable lokale Supabase-stack, inclusief meerdere berichten, gelezen/ongelezenstatus, afwijzing van nieuwe gesprekken als de instelling uit staat en voortzetting van bestaande gesprekken.
 
 De integratietest gebruikt geen productieproject en geen productiegegevens.
 
-**Nog niet gedaan:** geen productie-migratie uitgevoerd, geen Edge Function op productie uitgerold, geen Mailjet secrets toegevoegd en geen PR gemerged. Een echte interactieve preview vereist een afgescheiden Supabase-project plus Mailjet-configuratie voor die preview. De bestaande GitHub Pages-bron blijft main en de live site wordt niet aangepast.
+## Productiegrenzen
+
+Nog niet uitgevoerd:
+
+- geen migratie naar de productie-Supabase-database;
+- geen Edge Function op productie uitgerold;
+- geen Mailjet secrets toegevoegd of gewijzigd;
+- geen PR gemerged en geen productie-deploy uitgevoerd.
+
+Voor eventuele latere productie-invoering is een afzonderlijke, gecontroleerde wijziging aan het bestaande productieproject nodig. Er is geen nieuw Supabase-project, R2-bucket of betaalde stagingomgeving nodig of aangemaakt. De bestaande GitHub Pages-site blijft ongewijzigd.
