@@ -1783,3 +1783,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Beperking: de GitHub-bestandsfunctie gaf voor de beeldbestanden 404, en de raw-image viewer was niet toegankelijk. Daarom zijn vraag-, context- en CV-afbeeldingen niet visueel geïnspecteerd. De acht records zijn bewust alleen hints_drafted; er is geen BiNaS-ref, no_binas_needed of validated status toegekend. Deze batch moet bij beeldtoegang inhoudelijk worden herzien.
 - Voortgang: 1.031 nog niet gestart; 31 bestaande verwijzingen nog te verifiëren; 2 verwijzingen geverifieerd; 55 vragen zonder BiNaS-koppeling; 173 vragen met hints; 38 gevalideerd.
 - Volgende batch: havo 2023 tijdvak 1, vragen 41–44 (manifestcontrole vereist).
+
+
+### Werksessie 24 december 2026 — havo 2023 tijdvak 1 Q41–44: bundel-fetch geblokkeerd
+
+- Manifest bevat `havo-2023-t1-q41` t/m `q44` met `complete: true` en paden onder `ai-exam-bundles/questions/`, maar de GitHub `fetch_file`-functie retourneert voor de bundels Q33 en Q41–44 HTTP 404. De manifestmetadata zijn dus geen bewijs dat de bundelbestanden daadwerkelijk leesbaar/beschikbaar zijn.
+- Q33–40 hebben al voorlopige hintdrafts in `editorial-overrides.json`; deze zijn niet visueel gevalideerd. Voor Q41–44 kan ik geen inhoudelijke hints opstellen zonder vraag/context/CV-bron.
+- Geen voortgangsstatus of inhoudelijke validatie gewijzigd; geen BiNaS-koppeling toegevoegd. De huidige totals blijven 1.189 vragen, 1.031 not_started, 2 reference_verified, 55 no_binas_needed, 173 hintsDrafted en 38 validated.
+- Eerst herstellen/controleerbaar maken van de manifest-bundelbestandspaden of bronbestanden is noodzakelijk. Daarna Q41–44 exact controleren en batch verwerken.
