@@ -19,6 +19,7 @@ export function createClient() {
       getUser: async () => ({ data: { user: currentUser }, error: null }),
       signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
     },
+    functions: { invoke: async (name,args) => { window.__notificationInvoke = { name, args }; return { data: { sent: true }, error: null }; } },
     rpc: async (name, args) => {
       if (name === "create_teacher_practice_set") {
         window.__practiceCreateArgs = args;
@@ -43,15 +44,44 @@ export function createClient() {
       }
       if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF1234567890ABCD") return { data: {
         id: "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3",
-        title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { shuffle: false },
+        title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { shuffle: false, allow_teacher_questions: true },
         items: [
           { question_id: localStorage.getItem("mockMissingQuestion") ? "missing-question-id" : "havo-2023-t1-q23", position: 1 }
         ]
       }, error: null };
       if (name === "start_teacher_practice_set") { window.__practiceSetStarted = args; return { data: { started: true }, error: null }; }
       if (name === "get_my_teacher_practice_set_progress") return { data: [], error: null };
+      if (name === "get_my_teacher_practice_set_conversations") return { data: JSON.parse(localStorage.getItem("mockPracticeSetConversations") || "[]"), error: null };
+      if (name === "send_teacher_practice_set_message") {
+        const conversationId = args.p_conversation_id || "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+        const messageId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+        localStorage.setItem("mockConversationId", conversationId);
+        const messages = JSON.parse(localStorage.getItem("mockThreadMessages") || "[]");
+        messages.push({ id: messageId, sender_role: isTeacher ? "teacher" : "learner", body: args.p_body, created_at: new Date().toISOString(), is_mine: true });
+        localStorage.setItem("mockThreadMessages", JSON.stringify(messages));
+        localStorage.setItem("mockPracticeSetConversations", JSON.stringify([{
+          conversation_id: conversationId, question_id: args.p_question_id, message_count: messages.length,
+          last_sender_role: isTeacher ? "teacher" : "learner", unread_for_learner_count: isLearner ? 0 : 0,
+          unread_for_teacher_count: isTeacher ? 0 : 1, last_message_at: new Date().toISOString()
+        }]));
+        return { data: { conversation_id: conversationId, message_id: messageId, sender_role: isTeacher ? "teacher" : "learner" }, error: null };
+      }
+      if (name === "get_teacher_practice_set_thread") {
+        const conversationId = args.p_conversation_id || localStorage.getItem("mockConversationId") || null;
+        return { data: {
+          set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { allow_teacher_questions: true } },
+          conversation_id: conversationId, question_id: args.p_question_id || "havo-2023-t1-q23",
+          learner_code: "ABCDEF1234", learner_answer: { answer: { choice: "C" }, self_score: 2, answered: true },
+          can_send: true, messages: JSON.parse(localStorage.getItem("mockThreadMessages") || "[]")
+        }, error: null };
+      }
       if (name === "record_teacher_practice_set_progress") { window.__practiceSetProgress = (window.__practiceSetProgress || []).concat(args); const stored = JSON.parse(localStorage.getItem("mockPracticeSetProgress") || "[]"); stored.push(args); localStorage.setItem("mockPracticeSetProgress", JSON.stringify(stored)); return { data: true, error: null }; }
       if (name === "record_teacher_practice_set_first_attempt") { window.__practiceSetFirstAttempts = (window.__practiceSetFirstAttempts || []).concat(args); return { data: true, error: null }; }
+      if (name === "get_teacher_practice_set_conversation_report") return { data: [{
+        conversation_id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", learner_id: "practice-learner",
+        learner_code: "ABCDEF1234", question_id: "havo-2023-t1-q23", message_count: 2,
+        unread_for_teacher_count: 1, unread_for_learner_count: 0, last_sender_role: "learner", last_message_at: "2026-12-23T10:20:00Z"
+      }], error: null };
       if (name === "get_teacher_practice_set_report") return { data: {
         set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", question_count: 1 },
         participants: [{ learner_code: "ABCDEF1234", started_at: "2026-12-23T10:00:00Z", last_active_at: "2026-12-23T10:15:00Z", answered_count: 1, scored_count: 1, ai_used_question_count: 1, ai_response_count: 2, earned_points: 2, possible_points: 2, independent_earned_points: 2, independent_possible_points: 2, first_attempts: [{ question_id: "havo-2023-t1-q23", answer: { choice: "C" }, earned_points: 2, max_points: 2, attempted_at: "2026-12-23T10:10:00Z", ai_used: true, ai_used_before_attempt: false }], ai_uses: [{ question_id: "havo-2023-t1-q23", first_used_at: "2026-12-23T10:12:00Z", successful_response_count: 2, has_first_attempt: true, used_before_first_attempt: false }] }]
