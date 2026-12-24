@@ -1903,3 +1903,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Twee hints per vraag toegevoegd. Ook deze hints zijn voorlopig: vraag/contextbeelden niet visueel geïnspecteerd, geen BiNaS-koppeling of validatie.
 - Voortgangsrecords Q42–43 bijgewerkt; actuele tellingen: 1189 vragen; 934 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 121 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen wachten apart op verificatie.
 - Volgende batch: havo 2021 tijdvak 2, eerste nog onbehandelde vragen volgens manifest.
+
+
+### Batch havo 2021 tijdvak 2 Q01–16 — voorlopige hints (24 december 2026)
+
+- Batch van zestien vragen; 32 hints toegevoegd. Onderwerpen: retinitis pigmentosa en staafjes; stamboom en overervingspatroon; netvlieslagen en neurale verwerking; lichtdrempels en zenuwimpulsen; visuele schors; controlegroep bij bionisch oog; osmose bij zilte landbouw; bladkenmerken en verdamping; vacuole en zoutopslag; zouttolerantie en rekenkundige opbrengstgrens; stikstofkringloop; duurzaamheid van kunstmest; interpretatie van grafieken; ademhalingsspieren bij diepe inspiratie; ADH en waterresorptie; diffusie bij longoedeem.
+- Drafts gebaseerd op bundelmetadata, syllabusclassificatie en officieel CV. Vraag/contextbeelden niet visueel geïnspecteerd; bij Q03 is de letter S daarom niet aan een celtype gekoppeld zonder de afbeelding. Geen BiNaS-tabellen toegevoegd en geen validatiestatus toegekend.
+- Alle zestien voortgangsrecords bijgewerkt met actuele manifestfingerprints en status `hints_drafted`. Tellingen uit records: 1189 vragen; 918 `not_started`, 2 `reference_verified`, 63 `no_binas_needed`, 137 `hints_drafted`, 38 `validated`; 31 bestaande verwijzingen blijven apart wachten op verificatie.
+- Volgende batch: havo 2021 tijdvak 2 Q17–32, indien aanwezig in manifest.
