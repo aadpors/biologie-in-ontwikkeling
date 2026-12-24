@@ -28,6 +28,32 @@ function requireHash(value, label) {
   if (typeof value !== "string" || !/^[a-f0-9]{64}$/i.test(value)) throw new Error("Ongeldige " + label + ".");
 }
 
+export function validateReviewEnvelope(review, currentRepositoryCommit) {
+  if (review?.schemaVersion !== 1 || !["syllabus", "binas"].includes(review?.lane) || !Array.isArray(review?.results)) return false;
+  return review.purpose === "machine_review_candidate_not_approval" &&
+    review.models?.primary === CLOUDFLARE_MODELS.primary &&
+    review.models?.verifier === CLOUDFLARE_MODELS.verifier &&
+    validateReviewRepositoryCommit(review.repositoryCommit, currentRepositoryCommit) &&
+    Number.isFinite(Date.parse(review.createdAt));
+}
+
+export function validatePrimaryStatus(lane, itemStatus, primaryStatus) {
+  if (lane === "syllabus") return itemStatus === "machine_verified" && primaryStatus === "ready";
+  if (lane === "binas" && itemStatus === "machine_verified_no_binas_needed") return primaryStatus === "no_binas_needed";
+  if (lane === "binas" && itemStatus === "candidate_requires_private_binas_page") return primaryStatus === "ready";
+  return false;
+}
+
+export function validateBundleBinding(item, manifestEntry) {
+  if (!item || !manifestEntry || typeof item.bundlePath !== "string" ||
+      !/^questions\\/[a-z0-9][a-z0-9._-]*\\.json$/i.test(item.bundlePath)) return false;
+  return manifestEntry.sourceFingerprint === item.sourceFingerprint &&
+    manifestEntry.bundlePath === item.bundlePath &&
+    manifestEntry.bundleSha256 === item.bundleSha256 &&
+    /^[a-f0-9]{64}$/i.test(item.sourceFingerprint || "") &&
+    /^[a-f0-9]{64}$/i.test(item.bundleSha256 || "");
+}
+
 export function validateReviewRepositoryCommit(reviewCommit, currentRepositoryCommit) {
   return /^[a-f0-9]{40}$/i.test(reviewCommit || "") &&
     /^[a-f0-9]{40}$/i.test(currentRepositoryCommit || "") &&
@@ -59,15 +85,8 @@ function main() {
     cwd: ROOT,
     encoding: "utf8"
   }).trim();
-  if (review.schemaVersion !== 1 || !["syllabus", "binas"].includes(review.lane) || !Array.isArray(review.results)) {
-    throw new Error("Onbekend reviewresultaatschema.");
-  }
-  if (review.purpose !== "machine_review_candidate_not_approval" ||
-      review.models?.primary !== CLOUDFLARE_MODELS.primary ||
-      review.models?.verifier !== CLOUDFLARE_MODELS.verifier ||
-      !validateReviewRepositoryCommit(review.repositoryCommit, currentRepositoryCommit) ||
-      !Number.isFinite(Date.parse(review.createdAt))) {
-    throw new Error("Reviewherkomst, modelidentiteit, repositorycommit of tijdstempel is ongeldig of wijkt af van de actuele checkout; niets toegepast.");
+  if (!validateReviewEnvelope(review, currentRepositoryCommit)) {
+    throw new Error("Reviewherkomst, schema, modelidentiteit, repositorycommit of tijdstempel is ongeldig of wijkt af van de actuele checkout; niets toegepast.");
   }
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
@@ -117,9 +136,8 @@ function main() {
       continue;
     }
     const manifestEntry = manifest.questions?.[questionId];
-    if (!manifestEntry || manifestEntry.sourceFingerprint !== item.sourceFingerprint ||
-        manifestEntry.bundlePath !== item.bundlePath || manifestEntry.bundleSha256 !== item.bundleSha256) {
-      skipped.push({ questionId, reason: "manifest_or_source_fingerprint_changed" });
+    if (!validateBundleBinding(item, manifestEntry)) {
+      skipped.push({ questionId, reason: "manifest_or_source_fingerprint_changed_or_unsafe_bundle_path" });
       continue;
     }
     requireHash(item.sourceFingerprint, "sourceFingerprint");
@@ -157,16 +175,8 @@ function main() {
         skipped.push({ questionId, reason: "apply_time_primary_revalidation_failed", errors: validation.errors });
         continue;
       }
-      if (review.lane === "syllabus" && item.status !== "machine_verified") {
-        skipped.push({ questionId, reason: "syllabus_status_mismatch" });
-        continue;
-      }
-      if (review.lane === "binas" && item.status === "machine_verified_no_binas_needed" && item.primary.status !== "no_binas_needed") {
-        skipped.push({ questionId, reason: "no_binas_status_mismatch" });
-        continue;
-      }
-      if (review.lane === "binas" && item.status === "candidate_requires_private_binas_page" && item.primary.status !== "ready") {
-        skipped.push({ questionId, reason: "binas_candidate_status_mismatch" });
+      if (!validatePrimaryStatus(review.lane, item.status, item.primary.status)) {
+        skipped.push({ questionId, reason: "primary_review_status_mismatch" });
         continue;
       }
     }
