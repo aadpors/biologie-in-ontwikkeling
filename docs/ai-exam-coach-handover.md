@@ -1546,3 +1546,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Overrides commit: `8650c085a4903eff5e527e2fc91fdfa4defd58f8`; voortgangscommit: `c1c1ac7edbb6605550d3e999f2dd37e9616d595c`.
 - Alle drie staan op `hints_drafted` / `drafted_need_review`, niet gevalideerd. BiNaS 7-PDF, scans en tabelinhoud zijn niet naar GitHub of Cloudflare gekopieerd.
 - Volgende stap: Q13 en Q14. Bij herbeoordeling Q10/Q12 de volledige vraag en context naast de genoemde tabel leggen; Q11 controleren op mogelijke ondersteunende verwijzing zonder een tabel te forceren.
+
+
+### Tiende inhoudelijke batch — havo 2022 tijdvak 2, vragen 13–20 (24 december 2026)
+
+- Acht vragen uit twee contextgroepen zijn voorzien van twee opeenvolgende conceptuele hints per vraag (16 hints totaal):
+  - `havo-2022-t2-q13` — borstvoeding: oxytocine via het bloed en het onderscheid tussen endocriene en exocriene klierafgifte; officieel antwoord B.
+  - `havo-2022-t2-q14` — positieve en negatieve terugkoppeling bij melkafgifte; officieel antwoord A.
+  - `havo-2022-t2-q15` — passieve natuurlijke immuniteit door antistoffen uit moedermelk; officieel antwoord D.
+  - `havo-2022-t2-q16` — oligosachariden en darmmicro-organismen; CV-volgorde: juist, juist, onjuist.
+  - `havo-2022-t2-q17` — verkorte verblijfsduur in de dikke darm en verminderde waterresorptie; 1 punt.
+  - `havo-2022-t2-q18` — biologisch soortbegrip, vruchtbare nakomelingen en genetische verschillen; 1 punt.
+  - `havo-2022-t2-q19` — zuurstofgehalte en prooidiepte als selectiefactoren bij Yangtze-bruinvissen; officieel antwoord C.
+  - `havo-2022-t2-q20` — ADH, waterbalans en urineconcentratie bij dieren in zoet en zout water; officieel antwoord D.
+- De hints zijn uitsluitend conceptueel voorbereid op basis van de classificatierationale en beschikbare CV-tekst. De exacte vraag- en contextafbeeldingen zijn in deze ronde niet visueel uitgelezen. Daarom blijven alle acht op `hints_drafted` / `drafted_need_review` en is geen vraag als gevalideerd gemarkeerd.
+- Er zijn bewust geen BiNaS-tabellen toegevoegd: de exacte vraagformulering moet eerst tegen de relevante BiNaS-tabellen worden gecontroleerd. De volledige BiNaS en eventuele scans zijn niet naar GitHub of Cloudflare gekopieerd.
+- De volgende reviewronde moet eerst de beeldcontrole van deze acht vragen afronden; daarna kan worden doorgegaan met vraag 21 en verder.
