@@ -6879,12 +6879,18 @@
       "question_number": 39,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De vraag verklaart hoe UV-straling het oog en de zintuigcellen kan beschadigen. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan.",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "De vraag toetst de lichtreflex van de pupil: bij weinig licht worden de pupillen wijder en knijpen de oogleden minder samen, waardoor meer UV-licht het netvlies bereikt. Het netvlies bevat staafjes en kegeltjes; beschadiging van deze zintuigcellen kan het gezichtsvermogen verminderen. De regelreactie van de pupil wordt via het zenuwstelsel aangestuurd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 39 vraagt waarom Lisa met een zonnebril zonder UV-bescherming in felle zon meer kans heeft op verlies van gezichtsvermogen dan zonder zonnebril. Het correctievoorschrift vereist (1) wijdere pupillen/minder samengeknepen oogleden waardoor meer UV op het netvlies valt en (2) beschadiging van staafjes en kegeltjes door UV.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6928,9 +6934,15 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "De leerling onderscheidt genotype en fenotype en verklaart waarom eenzelfde genotype niet altijd dezelfde zichtbare eigenschap oplevert. Dit valt binnen M7 · Erfelijke eigenschap; het bijbehorende concept is M7.1 Erfelijke eigenschap.",
+        "rationale": "De vraag vergelijkt het genotype en fenotype voor huidskleur bij twee meisjes met verschillende erfelijk bepaalde huidtypen. Verschillende huidtypen geven hier zowel een verschillend genotype als een verschillend fenotype; het fenotype staat onder invloed van genotype en omgeving.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M7.1, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 40 geeft Jaimy huidtype 3 en Julia huidtype 2 en vraagt of hun genotype en fenotype voor huidskleur gelijk of verschillend zijn. Het officiële correctievoorschrift geeft D: genotype verschillend en fenotype verschillend.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6976,9 +6988,15 @@
         "endterm_code": "A8",
         "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
         "concept_code": "Natuurwetenschappelijk instrumentarium",
-        "rationale": "De leerling gebruikt een UV-index en een rekentabel om een veilige blootstellingsduur te berekenen. Dit valt binnen A8 · Natuurwetenschappelijk instrumentarium; het bijbehorende concept is Natuurwetenschappelijk instrumentarium.",
+        "rationale": "De vraag toetst het rekenkundig toepassen van een verhouding, de zonkracht en de beschermingsfactor om een maximale blootstellingsduur te berekenen. Dit is een natuurwetenschappelijke rekenvaardigheid uit A8.6; het is geen afzonderlijke biologische inhoudelijke eindterm.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 41 vraagt de maximale tijd voor Julia (huidtype 2) bij zonkracht 10 met zonnebrandcrème factor 30. Het correctievoorschrift geeft de berekening 100 minuten / 10 × 30 = 300 minuten en kent het punt alleen toe bij een juiste berekening met juist antwoord.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7024,9 +7042,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.1 Homeostase",
-        "rationale": "De vraag toetst hoe het lichaam bij warmte de temperatuur reguleert door veranderingen in huiddoorbloeding en zweten. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.1 Homeostase.",
+        "rationale": "De vraag toetst hoe de huid bijdraagt aan de temperatuurregeling. Een ijskoude douche veroorzaakt vernauwing van de bloedvaatjes in de huid, waardoor minder warmte aan de omgeving wordt afgegeven. Een lauwe douche voorkomt die sterke vasoconstrictie en laat warmteafgifte via de huid beter doorgaan.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 42 vraagt welk effect van een ijskoude douche verklaart waarom een lauwe douche beter helpt om warmte kwijt te raken. Het officiële correctievoorschrift geeft A: de bloedvaatjes in de huid vernauwen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7070,9 +7094,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De leerling interpreteert een regelschema van ADH en osmoregulatie en verklaart het effect van alcohol. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "rationale": "De vraag toetst de regelkring voor de waterhuishouding waarbij osmoreceptoren in de hypothalamus het dorstcentrum en de afgifte van ADH beïnvloeden. Drinken verlaagt de osmotische waarde van het bloed; alcohol remt de ADH-afgifte. Daarmee worden de terugkoppeling en hormonale regulatie van de waterbalans zichtbaar.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.2, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 43 vraagt de positieve en negatieve tekens in de regelkring aan te vullen. Het officiële correctievoorschrift geeft: positie 1 + (stimulerend), positie 2 − (verlagend), positie 3 − (remmend).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
