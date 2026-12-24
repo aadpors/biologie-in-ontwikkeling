@@ -99,6 +99,16 @@ function questionImageGroups(bundle) {
   };
 }
 
+function activeQuestionPayload(question) {
+  if (!question || typeof question !== "object") return null;
+  const result = structuredClone(question);
+  if (result.classification?.programmes &&
+      typeof result.classification.programmes === "object") {
+    delete result.classification.programmes.from2029;
+  }
+  return result;
+}
+
 function groupKey(bundle) {
   const exam = bundle.exam || {};
   const contextId = bundle.context?.id || ("standalone-" + bundle.questionId);
@@ -183,8 +193,9 @@ export function buildReviewBatch({
     const binasRecord = binasQuestions[id];
 
     if (!manifestEntry || manifestEntry.complete !== true ||
-        typeof manifestEntry.sourceFingerprint !== "string") {
-      fail(id + ": manifestbron ontbreekt, is onvolledig of mist de sourceFingerprint.");
+        !/^[a-f0-9]{64}$/i.test(manifestEntry.sourceFingerprint || "") ||
+        !/^[a-f0-9]{64}$/i.test(manifestEntry.bundleSha256 || "")) {
+      fail(id + ": manifestbron ontbreekt, is onvolledig of mist een geldige SHA-256-fingerprint/hash.");
     }
     if (binasRecord.sourceFingerprint !== manifestEntry.sourceFingerprint) {
       fail(id + ": BiNaS-register en manifest hebben verschillende sourceFingerprints.");
@@ -196,8 +207,7 @@ export function buildReviewBatch({
     if (!candidate) continue;
 
     const { bundle, bundleSha256 } = readBundle(bundleDirectory, manifestEntry, bundleReader);
-    if (typeof manifestEntry.bundleSha256 === "string" &&
-        bundleSha256 !== manifestEntry.bundleSha256) {
+    if (bundleSha256 !== manifestEntry.bundleSha256) {
       fail(id + ": bronbundel wijkt af van de SHA-256 in het manifest.");
     }
     if (bundle.questionId !== id ||
@@ -246,7 +256,7 @@ export function buildReviewBatch({
         evidence: rubricQuestion.evidence || null,
         detailed_2028_review: rubricQuestion.detailed_2028_review || null
       },
-      question: bundle.question || null,
+      question: activeQuestionPayload(bundle.question),
       officialAssessment: bundle.officialAssessment || null,
       sources: (bundle.sources || []).map(source => ({
         type: source.type || null,
