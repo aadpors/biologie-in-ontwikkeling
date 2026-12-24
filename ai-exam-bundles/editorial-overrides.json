@@ -4629,6 +4629,134 @@
       "editorialNotes": [
         "Voorlopige hintdraft op basis van de beschikbare bundelgegevens en officiële CV-informatie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
       ]
+    },
+    "havo-2021-t1-q17": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Koppel de kleurstof in het bloed aan de manier waarop stoffen vanuit het bloedplasma in de nierfilters terechtkomen."
+        },
+        {
+          "stage": 2,
+          "text": "De gevraagde stap is ultrafiltratie: kleine opgeloste stoffen gaan vanuit het bloed naar de voorurine. Het CV geeft C."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2021-t1-q18": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gal emulgeert vetten: het verdeelt grote vetdruppels in kleinere druppels."
+        },
+        {
+          "stage": 2,
+          "text": "Leg de twee stappen uit: door minder gal is er minder emulgering en dus een kleiner contactoppervlak, waardoor lipase uit de alvleesklier vet minder goed afbreekt."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2021-t1-q19": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij klassieke veredeling wil je alleen de geselecteerde planten met elkaar laten kruisen."
+        },
+        {
+          "stage": 2,
+          "text": "Isolatie voorkomt bestuiving door andere planten/rassen. Zo blijven de gewenste eigenschappen in de geselecteerde kruisingen centraal staan."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2021-t1-q20": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk bij mutaties aan veranderingen in het DNA die kunnen ontstaan zonder dat een organisme daar invloed op heeft."
+        },
+        {
+          "stage": 2,
+          "text": "Koppel de verandering aan het soort mutatie dat in de vraag wordt beschreven; het CV geeft antwoord C. Controleer de precieze DNA-weergave in de opgave-afbeelding."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2021-t1-q21": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij celdifferentiatie krijgen cellen verschillende functies doordat niet alle genen in elke cel actief zijn."
+        },
+        {
+          "stage": 2,
+          "text": "Een cel bevat in beginsel hetzelfde DNA als andere lichaamscellen, maar gebruikt een ander deel van de genen. Het CV geeft antwoord A."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2021-t1-q22": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beoordeel de drie uitspraken los van elkaar; een raskenmerk hoeft niet uitsluitend homozygoot of dominant te zijn."
+        },
+        {
+          "stage": 2,
+          "text": "Kijk of elke bewering logisch volgt uit de erfelijkheid van raskenmerken en de mogelijkheid tot kruising tussen rassen. Volgens het CV zijn alle drie onjuist."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2021-t1-q23": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De genetische achtergrond is de factor die je wilt vergelijken; omgevingsfactoren mogen het resultaat niet verklaren."
+        },
+        {
+          "stage": 2,
+          "text": "Houd de kweekomstandigheden gelijk zodat verschillen door genetische factoren kunnen komen. Ook het antwoord dat maar één variabele anders mag zijn, wordt goed gerekend."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
+    },
+    "havo-2021-t1-q24": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een DNA-fingerprint berust op verschillen in de volgorde van de bouwstenen van DNA."
+        },
+        {
+          "stage": 2,
+          "text": "Zoek naar de antwoordoptie die verschillen in de nucleotidenvolgorde noemt; het CV geeft A."
+        }
+      ],
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ]
     }
   }
 }
