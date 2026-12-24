@@ -1,0 +1,231 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const ROOT = process.cwd();
+
+function readJson(file, label) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (error) {
+    throw new Error(label + " kon niet worden gelezen: " + error.message);
+  }
+}
+
+function writeJson(file, value) {
+  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n");
+}
+
+function requireHash(value, label) {
+  if (typeof value !== "string" || !/^[a-f0-9]{64}$/i.test(value)) throw new Error("Ongeldige " + label + ".");
+}
+
+function main() {
+  const resultPath = process.argv[2];
+  if (!resultPath) throw new Error("Gebruik: node scripts/apply-cloudflare-content-review.mjs <review-result.json>");
+  const review = readJson(path.resolve(ROOT, resultPath), "AI-reviewresultaat");
+  if (review.schemaVersion !== 1 || !["syllabus", "binas"].includes(review.lane) || !Array.isArray(review.results)) {
+    throw new Error("Onbekend reviewresultaatschema.");
+  }
+
+  const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
+  const ledgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
+  const usagePath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-usage.json");
+  const ledger = fs.existsSync(ledgerPath)
+    ? readJson(ledgerPath, "Cloudflare-reviewledger")
+    : { schemaVersion: 1, purpose: "audit metadata only; not a learner approval register", questions: {} };
+
+  const applied = [];
+  const skipped = [];
+  const rubricPath = path.join(ROOT, "scripts/exam-programme-rubricering.json");
+  const overridesPath = path.join(ROOT, "ai-exam-bundles/editorial-overrides.json");
+  const progressPath = path.join(ROOT, "ai-exam-bundles/binas-review-progress.json");
+  const rubric = review.lane === "syllabus" ? readJson(rubricPath, "CE-rubricering") : null;
+  const overrides = review.lane === "binas" ? readJson(overridesPath, "AI-redactionele overrides") : null;
+  const progress = review.lane === "binas" ? readJson(progressPath, "BiNaS-reviewstatus") : null;
+  const questionById = new Map((rubric?.questions || []).map(question => {
+    const id = question.level + "-" + question.year + "-t" + question.period + "-q" + String(question.question_number).padStart(2, "0");
+    return [id, question];
+  }));
+
+  for (const item of review.results) {
+    const questionId = item.questionId;
+    const manifestEntry = manifest.questions?.[questionId];
+    if (!manifestEntry || manifestEntry.sourceFingerprint !== item.sourceFingerprint ||
+        manifestEntry.bundlePath !== item.bundlePath || manifestEntry.bundleSha256 !== item.bundleSha256) {
+      skipped.push({ questionId, reason: "manifest_or_source_fingerprint_changed" });
+      continue;
+    }
+    requireHash(item.sourceFingerprint, "sourceFingerprint");
+    requireHash(item.bundleSha256, "bundleSha256");
+
+    const prior = ledger.questions?.[questionId]?.[review.lane];
+    if (prior?.sourceFingerprint === item.sourceFingerprint &&
+        ["machine_verified", "machine_verified_no_binas_needed", "candidate_requires_private_binas_page", "control_required"].includes(prior.status)) {
+      skipped.push({ questionId, reason: "same_fingerprint_already_recorded" });
+      continue;
+    }
+
+    const record = {
+      lane: review.lane,
+      sourceFingerprint: item.sourceFingerprint,
+      bundlePath: item.bundlePath,
+      bundleSha256: item.bundleSha256,
+      status: item.status || "control_required",
+      models: review.models,
+      reviewedAt: review.createdAt,
+      reservedNeurons: item.reservedNeurons || 0,
+      imageCount: item.imageCount || 0,
+      errors: Array.isArray(item.errors) ? item.errors : [],
+      primaryUsage: item.primaryUsage || null,
+      reviewerUsage: item.reviewerUsage || null
+    };
+
+    if (review.lane === "syllabus") {
+      const question = questionById.get(questionId);
+      if (!question) {
+        skipped.push({ questionId, reason: "rubric_record_missing" });
+        continue;
+      }
+      const detail = {
+        status: item.status === "machine_verified" ? "complete" : "control_required",
+        method: "two_model_cloudflare_review",
+        sourceFingerprint: item.sourceFingerprint,
+        bundleSha256: item.bundleSha256,
+        models: review.models,
+        reviewedAt: review.createdAt,
+        verifierVerdict: item.reviewer?.verdict || null,
+        reviewerRationale: item.reviewer?.rationale || "",
+        issues: record.errors
+      };
+      if (item.status === "machine_verified" && item.primary?.current) {
+        const previousFrameworkId = question.current?.previous_framework_id || question.current?.framework_id || null;
+        question.current = {
+          ...(question.current || {}),
+          ...item.primary.current,
+          framework_id: question.level + "-current-ce-2028",
+          status: "mapped",
+          previous_framework_id: previousFrameworkId,
+          revalidation_status: "reviewed_against_ce_2028_specifications",
+          source: item.primary.source || question.current?.source || ""
+        };
+        detail.status = "complete";
+        question.review_status = "machine_double_reviewed";
+      }
+      question.detailed_2028_review = detail;
+      applied.push({ questionId, lane: review.lane, status: detail.status });
+    } else {
+      const binasRecord = progress.questions?.[questionId];
+      if (!binasRecord) {
+        skipped.push({ questionId, reason: "binas_record_missing" });
+        continue;
+      }
+      const existingRefs = Array.isArray(binasRecord.referenceTables) ? binasRecord.referenceTables : [];
+      const proposedRefs = Array.isArray(item.primary?.referenceTables) ? item.primary.referenceTables : [];
+      const proposedIds = proposedRefs.map(ref => ref.table).sort();
+      const existingIds = existingRefs.map(ref => ref.table).sort();
+      const sameExistingReference = JSON.stringify(proposedIds) === JSON.stringify(existingIds);
+
+      if (item.status === "machine_verified_no_binas_needed" && existingRefs.length === 0) {
+        binasRecord.status = "no_binas_needed";
+        binasRecord.referenceTables = [];
+        binasRecord.hintsStatus = "drafted";
+        binasRecord.notes = "Twee modellen bevestigden dat geen directe BiNaS-tabel nodig is. Twee hintstappen zijn opgesteld en tegen vraag/context/CV gecontroleerd.";
+        binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
+        binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
+        overrides.questions[questionId] = {
+          ...(overrides.questions[questionId] || {}),
+          referenceResources: [],
+          preparedHints: item.primary.hints
+        };
+        record.status = "machine_verified_no_binas_needed";
+      } else if (item.status === "candidate_requires_private_binas_page" && proposedRefs.length > 0) {
+        if (existingRefs.length > 0 && !sameExistingReference) {
+          record.status = "control_required";
+          record.errors.push("proposed_table_ids_differ_from_existing_reference");
+          binasRecord.status = "control_required";
+          binasRecord.notes = "Twee modellen stelden andere tabel-ID's voor dan de bestaande verwijzing; automatische wijziging geblokkeerd.";
+        } else {
+          const previouslyVerified = binasRecord.status === "reference_verified" || binasRecord.status === "validated";
+          if (previouslyVerified && !sameExistingReference) {
+            record.status = "control_required";
+            record.errors.push("verified_reference_would_change");
+            binasRecord.status = "control_required";
+            binasRecord.notes = "Een eerder handmatig geverifieerde tabelverwijzing zou veranderen; automatische wijziging geblokkeerd.";
+          } else {
+            binasRecord.status = previouslyVerified ? "validated" : "machine_hints_drafted";
+            binasRecord.referenceTables = proposedRefs.map(ref => ({ edition: "7e editie", table: ref.table }));
+            binasRecord.hintsStatus = previouslyVerified ? "validated" : "drafted";
+            binasRecord.notes = previouslyVerified
+              ? "Bestaande tabelverwijzing was eerder inhoudelijk gecontroleerd; beide modellen hebben de twee vraaggerichte hints en de aansluiting op het officiële CV opnieuw gecontroleerd."
+              : "Twee modellen hebben een tabel- en hintkandidaat opgesteld. De exacte BiNaS-pagina was niet beschikbaar; tabelkoppeling blijft onbevestigd.";
+            binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
+            binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
+            overrides.questions[questionId] = {
+              ...(overrides.questions[questionId] || {}),
+              referenceResources: proposedRefs.map(ref => ({
+                type: "licensed_reference",
+                title: "BiNaS",
+                edition: "7e editie",
+                table: ref.table,
+                availabilityPolicy: "Niet opgenomen in BioScope. Voorlopige tabelkandidaat; exacte tabelpagina nog niet gecontroleerd. Reproduceer geen tabelinhoud of afbeelding."
+              })),
+              preparedHints: item.primary.hints
+            };
+            record.status = binasRecord.status === "validated" ? "machine_verified" : "candidate_requires_private_binas_page";
+          }
+        }
+      } else {
+        record.status = "control_required";
+        binasRecord.status = "control_required";
+        binasRecord.notes = "Automatische beoordeling leverde geen voldoende zekere tabelkeuze of geen BiNaS-behoefte op; geen bronstatus gewijzigd.";
+        binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
+        binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
+      }
+      applied.push({ questionId, lane: review.lane, status: record.status });
+    }
+
+    ledger.questions[questionId] = ledger.questions[questionId] || {};
+    ledger.questions[questionId][review.lane] = record;
+  }
+
+  ledger.generatedAt = new Date().toISOString();
+  ledger.models = review.models;
+  ledger.lastSourceSnapshot = review.sourceSnapshot;
+  ledger.lastRun = {
+    lane: review.lane,
+    createdAt: review.createdAt,
+    selectedQuestionCount: review.selectedQuestionCount,
+    processedCount: review.results.length,
+    appliedCount: applied.length,
+    skippedCount: skipped.length,
+    stoppedReason: review.stoppedReason || null
+  };
+
+  if (review.lane === "syllabus") writeJson(rubricPath, rubric);
+  else {
+    progress.generatedAt = new Date().toISOString();
+    writeJson(progressPath, progress);
+    writeJson(overridesPath, overrides);
+  }
+  writeJson(ledgerPath, ledger);
+
+  if (fs.existsSync(usagePath)) {
+    const usage = readJson(usagePath, "Cloudflare-verbruiksregister");
+    usage.lastAppliedAt = new Date().toISOString();
+    writeJson(usagePath, usage);
+  }
+
+  console.log(JSON.stringify({ lane: review.lane, applied, skipped, stoppedReason: review.stoppedReason || null }, null, 2));
+}
+
+const invoked = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (invoked) {
+  try {
+    main();
+  } catch (error) {
+    console.error(error.message || error);
+    process.exitCode = 1;
+  }
+}
