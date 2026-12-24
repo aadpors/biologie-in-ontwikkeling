@@ -1141,4 +1141,25 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 
 **Centrale voortgang op deze branch:** 144 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.045 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
-**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 17–18**, als afzonderlijke batch van twee vragen.
+De Q17–18-batch is verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 17–18
+
+Negende kleine batch van havo 2022 tijdvak 1: Q17 uit **“Aantrekkingskracht van Portugese zonnedauw”** en Q18 uit **“Okselfris”**. De originele opgaven, context en officiële correctievoorschriften zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 17 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 18 | A5 Onderzoeken | A5.9 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q17:** een geïntroduceerde Portugese zonnedauw kan inheemse planten wegconcurreren, bestuivers van inheemse planten wegvangen of een ziekte overdragen. Dit zijn gevolgen van biotische factoren voor populaties en ecosysteemdynamiek (P1.3.2).
+- **Q18:** geur beoordelen via wattenschijfjes is meer valide omdat het panel dan de okselgeur beoordeelt zonder dat uiterlijk of andere lichaamsgeuren de uitkomst beïnvloeden. Dit is het evalueren van de validiteit van de onderzoeksuitvoering (A5.9).
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 146 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.043 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 19–20**, als afzonderlijke batch van twee vragen.
