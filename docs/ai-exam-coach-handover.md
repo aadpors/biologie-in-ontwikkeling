@@ -1520,3 +1520,11 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 
 - `havo-2022-t2-q06` (Avocado, elasticiteit bloedvatwanden): twee hints voorbereid over de relatie tussen elasticiteit, drukverandering en de functie van verschillende typen bloedvaten. Geen directe BiNaS 7-tabel gevonden die elasticiteit van vaatwanden vergelijkt. Tabel 84E1 toont bloeddrukverloop in het bloedvatenstelsel, maar is niet als directe bron gebruikt. Overrides commit `74ef837fca0b154763f789f99a2363bcb454a63a`; voortgang commit `5425d618c01e8c2a72ffe6d36bfc7b00ec5470bf`.
 - Voor Q5 en Q6 geldt: vraagbeelden niet tekstueel uitgelezen in deze stap; hints zijn op de classificatie en CV-informatie afgestemd maar exacte vraagformulering moet nog worden gecontroleerd. Beide staan als `hints_drafted`, niet gevalideerd.
+
+
+### Zevende inhoudelijke stap — havo 2022 tijdvak 2, context Avocado, vraag 7 (24 december 2026)
+
+- `havo-2022-t2-q07` is als volgende kandidaat opgehaald. Metadata-classificatie koppelt de vraag aan M2.3 (assimilatie en dissimilatie) en beschrijft het onderwerp als omgevingsfactoren die kieming en groei van een avocadopit beperken.
+- Het officiële antwoordmodel bevat drie wel/niet-posities (`wel, wel, niet`), maximaal 2 punten. De precieze drie beweringen zijn nog niet uit het vraagbeeld uitgelezen; daarom zijn geen hints of BiNaS-tabelnummers toegevoegd.
+- Voorlopig geen directe BiNaS-koppeling bekend. Dit is nog geen inhoudelijk afgeronde beoordeling en geen `no_binas_needed`-status. De vraag blijft `not_started` met expliciete notitie dat eerst de exacte vraagtekst moet worden gecontroleerd.
+- De vraag- en CV-afbeeldingen blijven op hun bestaande repositorylocatie; er is geen BiNaS-materiaal gekopieerd of gepubliceerd.
