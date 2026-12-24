@@ -2419,3 +2419,13 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Alle acht records zijn opnieuw beoordeeld tegen de huidige CE-syllabus 2028 versie 2, vraagbeelden en officiële CV. Geen 2029 SLO-koppelingen geactiveerd.
 - **Voortgang detailcontrole:** 182 van 1.189 vragen herbeoordeeld; 1.007 wachten nog.
 - Batch 3 vastgelegd. Volgende batch: vwo 2024 tijdvak 2 Q41–48.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch vwo 2024 tijdvak 2 Q41 (24 december 2026)
+
+- Q41: **P1.3 Dynamiek en evenwicht, spec. 4 (B8.3)** — lichtconcurrentie tussen plantensoorten beïnvloedt witte klaver en daardoor de organische voedingsstoffen die beschikbaar zijn voor symbiotische knolletjesbacteriën.
+- De vraag en het officiële CV toetsen de causale keten: kortere stengels vangen minder licht op / doen minder aan fotosynthese / ondervinden meer lichtconcurrentie → minder organische stoffen beschikbaar voor de bacteriën.
+- De bestaande **P4.4 Soortvorming**-koppeling is onjuist en vervangen. Er wordt geen soortvorming of reproductieve isolatie getoetst. Geen P3.1 extra koppeling: de vraag vraagt geen voedselrelatie.
+- Dit is de laatste vraag van het examen vwo 2024 tijdvak 2 in de huidige leerdataset; Q41 afgerond, geen Q42–48 aanwezig in dit examenbestand.
+- **Voortgang detailcontrole:** 183 van 1.189 vragen herbeoordeeld; 1.006 wachten nog.
+- Volgende batch: kies het volgende examen met nog openstaande bestaande koppelingen op basis van de centrale rubriceringsdata; niet aannemen dat er Q42–48 is.
