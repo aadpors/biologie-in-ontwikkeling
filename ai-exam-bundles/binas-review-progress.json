@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:37:37.523Z",
+  "generatedAt": "2026-12-24T18:45:00.000Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -2255,13 +2255,13 @@
     "havo-2022-t2-q13": {
       "questionId": "havo-2022-t2-q13",
       "bundleComplete": true,
-      "sourceFingerprint": "d7479e770486c419657e2568368016f2ec558e1fce17e9fbaa7a95a731341ac7",
+      "sourceFingerprint": "d22ba6ed518a0b68118d9dd13758da5da5234e692c2848fe9a4adab47e1f6967",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted_need_review",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Twee conceptuele hints opgesteld op basis van classificatierationale en CV-tekst. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen BiNaS-koppeling toegekend. Eerst beeldcontrole uitvoeren voordat gevalideerd."
+      "notes": "Hints herzien op basis van de actuele bundel, classificatierationale en officiële antwoordregistratie (B). Inhoudelijk gaat het om oxytocine als hormoon bij melkafgifte en het onderscheid tussen endocriene en exocriene klierafgifte. Geen BiNaS-tabel toegevoegd: zonder visuele controle van vraag/context en tabel is een gerichte tabelkoppeling niet verantwoord. Beeldcontrole nog nodig."
     },
     "havo-2022-t2-q14": {
       "questionId": "havo-2022-t2-q14",
