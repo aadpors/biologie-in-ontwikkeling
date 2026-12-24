@@ -9,7 +9,7 @@
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
     "uniqueTableReferences": 47,
-    "questionsWithBiNaSReference": 64
+    "questionsWithBiNaSReference": 66
   },
   "tables": [
     {
@@ -302,14 +302,16 @@
       "edition": "7e editie",
       "table": "84A",
       "questionIds": [
-        "havo-2022-t1-q35"
+        "havo-2022-t1-q35",
+        "havo-2023-t1-q14"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84A (bloedsomloop van een volwassene) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84A (bloedsomloop van een volwassene) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84A (bloedsomloop volwassene) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Bloedsomloop volwassene",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -667,7 +669,8 @@
       "table": "93G",
       "questionIds": [
         "havo-2022-t3-q14",
-        "havo-2023-t1-q08"
+        "havo-2023-t1-q08",
+        "havo-2023-t1-q09"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G (stikstofkringloop) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
