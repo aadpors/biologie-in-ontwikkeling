@@ -1290,16 +1290,25 @@ De validatiejob van run [#51652358131](https://github.com/aadpors/biologie-in-on
 PR #179 is nog draft en niet gemerged. De branch bevat inmiddels de hervatbare fingerprintplanner en de aparte Cloudflare Workers AI-reviewworkflow. De actuele branchhead moet steeds opnieuw worden opgehaald; laatste gecontroleerde SHA na deze handoveraanvulling: 3606b8241291a426a8460ac1cca87e65423afb71.
 
 Belangrijke auditbevindingen en aanpassingen:
-- De oorspronkelijke afbeeldingscontrole blokkeerde tekstuele examenvragen zonder afbeeldingen. Dit is gecorrigeerd: een vraag zonder gedeclareerde afbeeldingen mag door; als een bundel wel afbeeldingen declareert maar die niet via de toegestane GitHub-bron bereikbaar zijn, volgt control_required.
+- De afbeeldingscontrole laat tekstuele vragen zonder afbeeldingen toe. Voor vragen met afbeeldingen zijn alleen raw.githubusercontent.com-URL's met een onveranderlijke 40-tekens Git-commitref toegestaan; branch-URL's zoals main worden geweigerd. Elk beeld moet bovendien een SHA-256-metadatawaarde hebben. Ontbrekend of niet-toegankelijk beeldbewijs leidt tot control_required.
 - De syllabus- en BiNaS-validators eisen nu expliciet een lege uncertainties-lijst. Elke gemelde onzekerheid of ontbrekende lijst blokkeert automatische verificatie.
-- De onafhankelijke reviewer moet naast een pass en een lege issues-lijst ook een inhoudelijke rationale van minimaal 20 tekens teruggeven.
+- De onafhankelijke reviewer moet naast pass en een lege issues-lijst een inhoudelijke rationale van minimaal 20 tekens teruggeven. De syllabusvalidator eist ook substantiële rationale en bewijs; de BiNaS-validator eist voldoende onderbouwing van tabelkeuzes en twee inhoudelijk bruikbare hintstappen.
 - De workflow schrijft na activering alleen naar de reviewregisters en het interne verbruiks-/auditregister. Bij inhoudelijke rubricering of hintwijziging wordt de oefenmodule opnieuw gepubliceerd; bij alleen statusmetadata wordt de interne wachtrij hervat.
-- De workflow is nog niet geactiveerd. Geen Cloudflare-modelaanroepen, deployments of R2-acties uitgevoerd. Workers Free blijft de harde kostenrandvoorwaarde; de interne 7.000-neuronreserve is slechts een marge.
+- De workflow is nog niet geactiveerd voor examendata. In een eerdere voorbereidende controle is één minimale synthetische modelaanroep van 11 tokens uitgevoerd; geen examendata, BiNaS-inhoud, afbeeldingen of leerlinggegevens zijn verstuurd. De huidige PR-wijzigingen hebben geen modelaanroepen, deployments of R2-acties uitgevoerd. Workers Free blijft de harde kostenrandvoorwaarde; de interne 7.000-neuronreserve is slechts een marge.
 - De volledige BiNaS-PDF blijft privé en wordt niet naar GitHub of Cloudflare gekopieerd. Nieuwe tabelkoppelingen blijven kandidaten zolang de exacte pagina niet afzonderlijk is gecontroleerd.
 
 CI:
 - Op de eerdere head 524c94b62bba39f19bc0213da0d822de82fd767e slaagde de publish-validatie-run 51664981356.
 - Op head 0208507ffa826c8e92d02613ae92def0abc733c2 waren nieuwe tekst-only tests toegevoegd; de uitgebreide browser-/publishchecks zijn gestart maar moeten voor de uiteindelijke branchhead opnieuw worden gecontroleerd.
-- De latere codeaanpassingen en documentatiecommits hebben de branchhead gewijzigd. Controleer de Actions-run op de actuele head voordat PR #179 wordt vrijgegeven of gemerged.
+- De latere codeaanpassingen voegen nu ook de Cloudflare-reviewunit-tests toe aan de reguliere Validate website-job. De actuele tests op de laatste branchhead moeten nog volledig slagen voordat PR #179 wordt vrijgegeven of gemerged.
 
 De automatische verwerking blijft standaard fail-closed totdat de feature-variabele, Workers-Free-bevestiging, account-ID en uitsluitend voor Workers AI gescopeerde token zijn ingesteld. De gebruiker hoeft geen batches te selecteren of aan te leveren.
+
+
+Aanvullende auditstappen (24 december 2026):
+- De CI-validatie voert nu ook `node --check` uit op de Cloudflare-reviewrunner en apply-script, plus de tests voor de Cloudflare-validators en usage accounting. De eerdere versie testte de batchplanner wel, maar niet alle nieuwe modelreviewhelpers.
+- Ontbrekende of ongeldige Cloudflare token-usage metadata wordt nu fail-closed behandeld als tijdelijke fout; de runner mag geen nulverbruik aannemen en vervolgens verdergaan.
+- De afbeeldingscontrole weigert veranderlijke branch-URL's, ook wanneer ze naar de eigen repository wijzen. Alleen onveranderlijke commit-URL's met SHA-256-metadata zijn toegestaan.
+- Minimumlengtes zijn aangescherpt voor syllabusbewijs, BiNaS-tabelmotivering en hintstappen.
+- De Cloudflare-documentatie is gecorrigeerd: de gebruiker heeft Workers Free bevestigd; de connector kan billing niet onafhankelijk uitlezen. Er was eerder één minimale synthetische 11-token modelaanroep, maar geen examendata of BiNaS-inhoud is daarmee verstuurd.
+- De nieuwste volledige Validate website-run voor de uiteindelijke branchhead is nog niet afgerond. Een eerdere browser-practical-run bleef lang bezig met het renderen van CV-fragmenten; beoordeel de nieuwe run op zijn eigen SHA en status.
