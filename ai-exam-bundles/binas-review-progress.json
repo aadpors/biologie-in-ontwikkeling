@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 1015,
+    "notStarted": 1007,
     "referenceVerified": 2,
     "noBinasNeeded": 63,
-    "hintsDrafted": 197,
+    "hintsDrafted": 205,
     "validated": 38
   },
   "questions": {
@@ -3787,89 +3787,105 @@
       "questionId": "havo-2023-t2-q09",
       "bundleComplete": true,
       "sourceFingerprint": "0e665378ea22588119925fe618230dd1b5e731e995bbf2d8c4b90a405d74247e",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "not_written",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee voorlopige hints opgesteld op basis van bundelmetadata/CV-tekst; visuele controle vraag/context/CV nog nodig.",
+      "hintsDrafted": 2,
+      "validated": false
     },
     "havo-2023-t2-q10": {
       "questionId": "havo-2023-t2-q10",
       "bundleComplete": true,
       "sourceFingerprint": "b9329c35ad303a3aa99bd9c0d53190f808e19e280df65f2f51fa2ba9a83bf7ea",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "not_written",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee voorlopige hints opgesteld op basis van bundelmetadata/CV-tekst; visuele controle vraag/context/CV nog nodig.",
+      "hintsDrafted": 2,
+      "validated": false
     },
     "havo-2023-t2-q11": {
       "questionId": "havo-2023-t2-q11",
       "bundleComplete": true,
       "sourceFingerprint": "4f048451a3450107fce70c6f47f381ae454862c07dded00d67fe9286e99c19f4",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "not_written",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee voorlopige hints opgesteld op basis van bundelmetadata/CV-tekst; visuele controle vraag/context/CV nog nodig.",
+      "hintsDrafted": 2,
+      "validated": false
     },
     "havo-2023-t2-q12": {
       "questionId": "havo-2023-t2-q12",
       "bundleComplete": true,
       "sourceFingerprint": "ad0ae23a2bb1b57babf775893a437ab3010f3c02055fef922ee2b4745ecdcc74",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "not_written",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee voorlopige hints opgesteld op basis van bundelmetadata/CV-tekst; visuele controle vraag/context/CV nog nodig.",
+      "hintsDrafted": 2,
+      "validated": false
     },
     "havo-2023-t2-q13": {
       "questionId": "havo-2023-t2-q13",
       "bundleComplete": true,
       "sourceFingerprint": "a2fff2ef895e91bb03d38546e397736f6e0949dfdf1c89d84c8cffa5746b6ee2",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "not_written",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee voorlopige hints opgesteld op basis van bundelmetadata/CV-tekst; visuele controle vraag/context/CV nog nodig.",
+      "hintsDrafted": 2,
+      "validated": false
     },
     "havo-2023-t2-q14": {
       "questionId": "havo-2023-t2-q14",
       "bundleComplete": true,
       "sourceFingerprint": "30314644a5b525deeb041865e60d1edaa407221d240dcf7aa013be0fc7e3a4ce",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "not_written",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee voorlopige hints opgesteld op basis van bundelmetadata/CV-tekst; visuele controle vraag/context/CV nog nodig.",
+      "hintsDrafted": 2,
+      "validated": false
     },
     "havo-2023-t2-q15": {
       "questionId": "havo-2023-t2-q15",
       "bundleComplete": true,
       "sourceFingerprint": "21f4be26b3a4ef090f876b3047074f4a1b098463ae2d400e396b4c2c1f904c30",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "not_written",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee voorlopige hints opgesteld op basis van bundelmetadata/CV-tekst; visuele controle vraag/context/CV nog nodig.",
+      "hintsDrafted": 2,
+      "validated": false
     },
     "havo-2023-t2-q16": {
       "questionId": "havo-2023-t2-q16",
       "bundleComplete": true,
       "sourceFingerprint": "9f64dad7d16678dd2a9a67325a4728bc809aab12e1bca49e8972821e2d1e19d5",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "not_written",
       "lastReviewedAt": null,
       "reviewer": null,
-      "notes": ""
+      "notes": "Twee voorlopige hints opgesteld op basis van bundelmetadata/CV-tekst; visuele controle vraag/context/CV nog nodig.",
+      "hintsDrafted": 2,
+      "validated": false
     },
     "havo-2023-t2-q17": {
       "questionId": "havo-2023-t2-q17",
