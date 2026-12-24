@@ -7248,12 +7248,18 @@
       "question_number": 3,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A11",
-        "endterm_label": "A11 · Vorm-functie denken",
-        "concept_code": "Vorm-functie denken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de relatie tussen celbouw of weefselbouw en de functie ervan. De vraag vraagt om B; dat sluit aan bij Vorm-functie denken.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.1 Homeostase",
+        "rationale": "De vraag toetst het herkennen van een structureel kenmerk van eukaryote cellen: dierlijke cellen hebben geen celwand, terwijl schimmelcellen die wel hebben. Dit is een onderdeel van de bouw van eukaryote cellen. De vraag vraagt niet naar het onderscheid tussen prokaryoten en eukaryoten; daarom past de specificatie over kenmerken van bacteriën niet.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Vraag 3 vraagt welk kenmerk vaststelt dat het eencellige organisme tot de dieren behoort en niet tot de schimmels. Het correctievoorschrift geeft B: er is geen celwand. De celwand is een structureel onderdeel dat schimmelcellen wel en dierlijke cellen niet hebben.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7296,10 +7302,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
-        "concept_code": "M2.1 Homeostase",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen osmose en de uitwisseling van water en opgeloste stoffen tussen cellen en hun omgeving. De vraag vraagt om A; dat sluit aan bij M2.1 Homeostase.",
+        "concept_code": "M2.2 Transport",
+        "rationale": "De vraag toetst de relatie tussen de osmotische waarde van de kweekvloeistof buiten de algencellen en die binnen de cellen. De zoutoplossing is hypertoon ten opzichte van het celinterieur; daardoor verplaatst water zich uit de cellen en krimpen deze. De vraag gaat om de verhouding tussen de osmotische waarden, niet om de stevigheid/turgor van plantencellen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.2, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 4 vermeldt dat de zoute kweekvloeistof meer zouten bevat dan de oorspronkelijke vloeistof en vraagt of deze hypertoon of hypotoon is ten opzichte van de cellen en of de cellen krimpen of zwellen. Het correctievoorschrift geeft A: hypertoon en krimpen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
