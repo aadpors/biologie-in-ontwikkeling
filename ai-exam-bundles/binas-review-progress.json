@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:19:28.666Z",
+  "generatedAt": "2026-12-24T18:21:37.357Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
@@ -16,7 +16,7 @@
     "notStarted": 147,
     "referenceVerified": 63,
     "noBinasNeeded": 122,
-    "hintsDrafted": 796,
+    "hintsDrafted": 788,
     "validated": 38
   },
   "questions": {
@@ -12057,10 +12057,13 @@
     "vwo-2025-t1-q01": {
       "questionId": "vwo-2025-t1-q01",
       "bundleComplete": true,
-      "sourceFingerprint": "504bf0c9ceae559310b29c8568d6d9740e42ff68d6a0367dddbf19cd9146459e",
+      "sourceFingerprint": "a9013bb9d6b8f850b8239814544df02b95a5dee9e29859fa44382c370a1a157b",
       "status": "reference_verified",
       "referenceTables": [
-        "79D"
+        {
+          "edition": "7e editie",
+          "table": "79D"
+        }
       ],
       "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
@@ -12070,12 +12073,21 @@
     "vwo-2025-t1-q02": {
       "questionId": "vwo-2025-t1-q02",
       "bundleComplete": true,
-      "sourceFingerprint": "bcd46680ff4f6d0cbfb70ef797eae38c26aa205b2e220d0f3dedd902b4207095",
+      "sourceFingerprint": "ddd04ecfa9b4c36ae615ac9ed366b6ad52c8d5e87931e65a1b732878e0af6e8d",
       "status": "reference_verified",
       "referenceTables": [
-        "79D",
-        "71E",
-        "71J"
+        {
+          "edition": "7e editie",
+          "table": "79D"
+        },
+        {
+          "edition": "7e editie",
+          "table": "71E"
+        },
+        {
+          "edition": "7e editie",
+          "table": "71J"
+        }
       ],
       "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
@@ -12085,10 +12097,13 @@
     "vwo-2025-t1-q03": {
       "questionId": "vwo-2025-t1-q03",
       "bundleComplete": true,
-      "sourceFingerprint": "78053c936b680d39175f62eb7ff0627a441940a96bf4299f8c735b27c3aa2895",
+      "sourceFingerprint": "b1fb3c18476b2486c094bbf01a5d808b900ac8ce9e1b2e2fec67457b3ee1e042",
       "status": "reference_verified",
       "referenceTables": [
-        "84L2"
+        {
+          "edition": "7e editie",
+          "table": "84L2"
+        }
       ],
       "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
@@ -12098,10 +12113,13 @@
     "vwo-2025-t1-q04": {
       "questionId": "vwo-2025-t1-q04",
       "bundleComplete": true,
-      "sourceFingerprint": "cf1f5afd4716e95bb8807489a7f8fb93e73117b8fa98d7b6ae87b790217cec83",
+      "sourceFingerprint": "5f289106704b07b319f1f07cb6752dbba82b10e29a3aa63b65d54bc70ac21d6c",
       "status": "reference_verified",
       "referenceTables": [
-        "84K"
+        {
+          "edition": "7e editie",
+          "table": "84K"
+        }
       ],
       "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
@@ -12111,10 +12129,13 @@
     "vwo-2025-t1-q05": {
       "questionId": "vwo-2025-t1-q05",
       "bundleComplete": true,
-      "sourceFingerprint": "f55002b8480a3887d11d3c0919ee3e75d34628cfa1bd31fbb047de0b36f4c36d",
+      "sourceFingerprint": "92d21a0533c0db6c0b01c47342960983ef0ee75d8b40a28a78bc37b8cdb8c29a",
       "status": "reference_verified",
       "referenceTables": [
-        "80A"
+        {
+          "edition": "7e editie",
+          "table": "80A"
+        }
       ],
       "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
@@ -12124,11 +12145,17 @@
     "vwo-2025-t1-q06": {
       "questionId": "vwo-2025-t1-q06",
       "bundleComplete": true,
-      "sourceFingerprint": "11c689674479e763fd173f7aabf5b04d974fde81074bae54df5d72ea58e47e51",
+      "sourceFingerprint": "3057994be78f04baded3291dc1576f88a25a56da16f36ec621e7793d56ce9d49",
       "status": "reference_verified",
       "referenceTables": [
-        "71E",
-        "71J"
+        {
+          "edition": "7e editie",
+          "table": "71E"
+        },
+        {
+          "edition": "7e editie",
+          "table": "71J"
+        }
       ],
       "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
@@ -12138,7 +12165,7 @@
     "vwo-2025-t1-q07": {
       "questionId": "vwo-2025-t1-q07",
       "bundleComplete": true,
-      "sourceFingerprint": "e2e06b6460d0f6575c4336b4ead91eb1a91b9320292283eccd9625e5850195a9",
+      "sourceFingerprint": "adcb2e929e62a07d054b2d75f2b5fe30210b07a8d312fca89910e4d4b2f6168e",
       "status": "no_binas_needed",
       "referenceTables": [],
       "hintsStatus": "drafted",
@@ -12149,10 +12176,13 @@
     "vwo-2025-t1-q08": {
       "questionId": "vwo-2025-t1-q08",
       "bundleComplete": true,
-      "sourceFingerprint": "096720a474506f228c385ca571de4fdfc1af7b7f9c76620c8dc6769b09ab8fdd",
+      "sourceFingerprint": "b6a4b3b8dd4ce1fa30fde5622d25b238c6584427d68516a913e4803e7fbc68c2",
       "status": "reference_verified",
       "referenceTables": [
-        "83A"
+        {
+          "edition": "7e editie",
+          "table": "83A"
+        }
       ],
       "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
@@ -12162,7 +12192,7 @@
     "vwo-2025-t1-q09": {
       "questionId": "vwo-2025-t1-q09",
       "bundleComplete": true,
-      "sourceFingerprint": "b5f3ecaa1af80e2c6a6efbc4cfcfc842e6aed31d8b415df57a83827ef56095f3",
+      "sourceFingerprint": "a88bd6629e9781ee7e95068c234788ddc243a3562fb7a6c323e6c7da54d984b7",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted",
@@ -12173,7 +12203,7 @@
     "vwo-2025-t1-q10": {
       "questionId": "vwo-2025-t1-q10",
       "bundleComplete": true,
-      "sourceFingerprint": "82df308fe4c3f14425941e96ecc15a86300c13a939158e1159d71fb7b33d0885",
+      "sourceFingerprint": "d49f2fed399f33f9aa6ef05ee888bf6d53080f1f13ff6e9d54f8b5a1c47ec498",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted",
@@ -12184,7 +12214,7 @@
     "vwo-2025-t1-q11": {
       "questionId": "vwo-2025-t1-q11",
       "bundleComplete": true,
-      "sourceFingerprint": "f33bf229a2a677e99f17059bc904f5df0636414a85034f4e7d2fa11d194b2132",
+      "sourceFingerprint": "310d701afdead91f96dbd73d9d851ad8b513193869dfd0bd18f72a4908e0b890",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted",
@@ -12195,7 +12225,7 @@
     "vwo-2025-t1-q12": {
       "questionId": "vwo-2025-t1-q12",
       "bundleComplete": true,
-      "sourceFingerprint": "f92864c81a7575083c4777c92e8f8c37f5f46b8a60f5be5b9a543a89a254a9e6",
+      "sourceFingerprint": "0fff44ed4955ec854409c19bb84c2990b0d480d75b3e93f9bf3ddf1e3eb19307",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted",
@@ -12206,7 +12236,7 @@
     "vwo-2025-t1-q13": {
       "questionId": "vwo-2025-t1-q13",
       "bundleComplete": true,
-      "sourceFingerprint": "750c59f2c5a38fc7dc82bf08dfc2d166eeca59caef8dfcc1c1b18794aedf76ca",
+      "sourceFingerprint": "526019aba52525f213cd90750902d131f9c9a0ace854c59221357e188914c8b7",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted",
@@ -12217,7 +12247,7 @@
     "vwo-2025-t1-q14": {
       "questionId": "vwo-2025-t1-q14",
       "bundleComplete": true,
-      "sourceFingerprint": "c8b847a67789d391c3619dce03fc17098ef4fe82665c5a503a735ae9411cd4a9",
+      "sourceFingerprint": "c02bf2c5c087e65a07f1bfc6def131eac4558aebf528bf502799ac7986e92a26",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted",
@@ -12228,7 +12258,7 @@
     "vwo-2025-t1-q15": {
       "questionId": "vwo-2025-t1-q15",
       "bundleComplete": true,
-      "sourceFingerprint": "8ab825da666201f3c26578b613cd947cf5820c95e9c472b6763d79d240adee13",
+      "sourceFingerprint": "e3d6e22043ca1af19f620d50bdb59aa102118ff585a20aedd0ca6b77f1b404da",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted",
@@ -12239,7 +12269,7 @@
     "vwo-2025-t1-q16": {
       "questionId": "vwo-2025-t1-q16",
       "bundleComplete": true,
-      "sourceFingerprint": "4b9ce946141e03ad4f05f39c02e943ae1c67747f27131cf4d14d84044703fffe",
+      "sourceFingerprint": "11f7a8a7728f4809ffe31c428047e8cade35fa10180e2192949d09b1dea25cca",
       "status": "hints_drafted",
       "referenceTables": [],
       "hintsStatus": "drafted",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:03:52.429Z",
+  "generatedAt": "2026-12-24T18:21:37.357Z",
   "source": {
     "manifest": "ai-exam-bundles/manifest.json",
     "editorialOverrides": "ai-exam-bundles/editorial-overrides.json",
@@ -184,9 +184,9 @@
         "vwo-2025-t1-q02",
         "vwo-2025-t1-q06"
       ],
-      "title": "Transcriptie en translatie",
-      "titleStatus": "question_reference_checked",
-      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "partially_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -240,6 +240,24 @@
       ],
       "verifiedQuestionIds": [
         "vwo-2024-t1-q31"
+      ],
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "71J",
+      "questionIds": [
+        "vwo-2025-t1-q02",
+        "vwo-2025-t1-q06"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "verifiedQuestionIds": [
+        "vwo-2025-t1-q02",
+        "vwo-2025-t1-q06"
       ],
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
@@ -352,9 +370,9 @@
         "vwo-2025-t1-q01",
         "vwo-2025-t1-q02"
       ],
-      "title": "Enkele organellen van de cel",
-      "titleStatus": "question_reference_checked",
-      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -376,9 +394,9 @@
         "havo-2024-t1-q08",
         "vwo-2025-t1-q05"
       ],
-      "title": "Stamcellen",
-      "titleStatus": "question_reference_checked",
-      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -476,9 +494,9 @@
         "vwo-2024-t2-q13",
         "vwo-2025-t1-q08"
       ],
-      "title": "Ademhaling; wet van Fick",
-      "titleStatus": "question_reference_checked",
-      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "partially_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -754,9 +772,9 @@
         "havo-2024-t1-q35",
         "vwo-2025-t1-q04"
       ],
-      "title": "Antistoffen",
-      "titleStatus": "question_reference_checked",
-      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "all_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -791,9 +809,9 @@
         "havo-2022-t3-q39",
         "vwo-2025-t1-q03"
       ],
-      "title": "Humorale en cellulaire immuniteit",
-      "titleStatus": "question_reference_checked",
-      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
+      "title": null,
+      "titleStatus": "not_checked_against_private_binas_7",
+      "verificationStatus": "partially_question_references_verified"
     },
     {
       "edition": "7e editie",
@@ -1288,24 +1306,6 @@
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
       "verificationStatus": "all_question_references_verified"
-    },
-    {
-      "edition": "7e editie",
-      "table": "71J",
-      "questionIds": [
-        "vwo-2025-t1-q02",
-        "vwo-2025-t1-q06"
-      ],
-      "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
-      ],
-      "verifiedQuestionIds": [
-        "vwo-2025-t1-q02",
-        "vwo-2025-t1-q06"
-      ],
-      "title": "Schema translatie, eiwitsynthese",
-      "titleStatus": "question_reference_checked",
-      "verificationStatus": "question_reference_checked_not_table_content_reviewed"
     }
   ]
 }

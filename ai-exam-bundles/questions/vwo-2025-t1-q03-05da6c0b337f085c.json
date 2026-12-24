@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-24-af572c7",
+  "questionId": "vwo-2025-t1-q03",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b1fb3c18476b2486c094bbf01a5d808b900ac8ce9e1b2e2fec67457b3ee1e042",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "9ef3ccfcdb1a06722ecb-context-01",
+    "title": "Slangengifklieren uit het lab",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "fragment-1796139118889-54",
+        "title": "Handmatig geselecteerde context",
+        "order": 2,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t1-q03",
+    "number": 3,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "door macrofagen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "door ‘natural killer’-cellen (NK-cellen)",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "door plasmacellen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "door T-helpercellen",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag gaat over antistofproductie door plasmacellen en de fysiologische werking van histamine tijdens een afweerreactie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "84L2",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Antistoffen zijn onderdeel van de specifieke, humorale afweer. Welke cel ontstaat uit geactiveerde B-lymfocyten en maakt antistoffen?"
+    },
+    {
+      "stage": 2,
+      "text": "Plasmacellen zijn gedifferentieerde B-cellen die antistoffen produceren. Zoek in BiNaS 84L2 het schema van humorale en cellulaire immuniteit."
+    }
+  ],
+  "editorialNotes": [
+    "Vraagbeeld en officiële CV-/examengegevens gecontroleerd. De vraag is beoordeeld op directe BiNaS-ondersteuning; tabelkoppelingen zijn referentieverwijzingen, geen overgenomen tabelinhoud. Relevante tabelverwijzingen: 84L2."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-01.png",
+      "sha256": "5df9e64eab31eb56aeddf5fe1c22e52fafdac8159cc47cf5e3f089ca29aec586",
+      "contentType": "image/png",
+      "sizeBytes": 92563,
+      "alt": "Contextfragment 1 bij Slangengifklieren uit het lab"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-02.png",
+      "sha256": "dfa333d9872c06b9c968f0bd26d1af4f1c5500c5dd954a9490d1f523eba83cdf",
+      "contentType": "image/png",
+      "sizeBytes": 87605,
+      "alt": "Contextfragment 2 bij Slangengifklieren uit het lab"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/opgaven_fragments/selected-question-03-c327da802940.png",
+      "sha256": "3d819a1068fad1934c8bffd83f14a48d932875d1e3957c1fa60838fd3603bba6",
+      "contentType": "image/png",
+      "sizeBytes": 16692,
+      "alt": "Examenopgave 3"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t1-mcq-3.jpg?v=864a1ff06f42c1f38b287c0f14c61e4a3277e5073b5130f97b95b17c66afd363",
+      "sha256": "864a1ff06f42c1f38b287c0f14c61e4a3277e5073b5130f97b95b17c66afd363",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2378,
+      "alt": "Officieel correctievoorschrift bij vraag 3"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-24-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2025-t1-q03",
+    "contextGroupId": "9ef3ccfcdb1a06722ecb-context-01"
+  }
+}
