@@ -3555,6 +3555,70 @@
       "editorialNotes": [
         "Voorlopige hintdraft op basis van manifest/bundelmetadata en officiële CV-antwoordtekst. Vraag-, context- en CV-afbeeldingen konden in deze werksessie niet via GitHub worden opgehaald en visueel gecontroleerd; daarom geen BiNaS-verwijzing, no_binas_needed-status of inhoudelijke validatie toegekend. Hintdetails die afhankelijk zijn van beeld/labels expliciet nog controleren."
       ]
+    },
+    "havo-2023-t1-q41": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lactose wordt in de context omgezet in melkzuur. Bepaal of hierbij energie uit een organische stof wordt vrijgemaakt of dat een stof wordt opgebouwd; denk ook aan de aanwezigheid van zuurstof."
+        },
+        {
+          "stage": 2,
+          "text": "De omzetting van lactose in melkzuur is melkzuurgisting: anaerobe dissimilatie. Kies B. Hierbij wordt lactose afgebroken zonder zuurstof als eindacceptor."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 19 en 20 en officieel CV visueel gecontroleerd. CV B. Lactose wordt omgezet in melkzuur bij anaerobe dissimilatie. Geen directe BiNaS-tabel nodig voor deze specifieke fermentatiecontext."
+      ]
+    },
+    "havo-2023-t1-q42": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Fokken betekent dat mensen bewust dieren met bepaalde kenmerken laten voortplanten. Denk na hoe vaak dezelfde kenmerken/allelen in de volgende generatie terechtkomen en hoeveel verschillende dieren aan de voortplanting bijdragen."
+        },
+        {
+          "stage": 2,
+          "text": "Genetische variatie kan afnemen doordat bepaalde allelen door selectie verloren gaan, er maar weinig dieren worden gebruikt en inteelt steeds meer homozygoten oplevert. Het CV accepteert deze verklaringen; noem één oorzaak duidelijk."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 19 en 20 en officieel CV visueel gecontroleerd. CV accepteert selectie waarbij andere allelen verdwijnen, klein aantal fokdieren, inteelt/homozygotie of herhaald gebruik van dezelfde hengst. Geen directe BiNaS-tabel nodig; de verklaring volgt uit fokselectie en populatiegenetica."
+      ]
+    },
+    "havo-2023-t1-q43": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Maak onderscheid tussen een populatie (individuen van één soort in een gebied), een soort en een geslacht (genus). De context zegt dat de wilde Przewalskipaarden en tamme paarden verschillende huidige populaties zijn."
+        },
+        {
+          "stage": 2,
+          "text": "De uitspraken zijn: 1 onjuist, 2 juist, 3 juist. Wilde en tamme paarden behoren tot dezelfde soort, maar zijn niet één populatie; beide behoren tot hetzelfde geslacht Equus."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 19–20 en officieel CV visueel gecontroleerd. CV 1 onjuist, 2 juist, 3 juist. De context vermeldt Przewalskipaarden en tamme paarden; het gaat om onderscheid populatie/soort/geslacht. Geen directe BiNaS-tabel nodig."
+      ]
+    },
+    "havo-2023-t1-q44": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees een evolutionaire stamboom van de vertakkingen af, niet van de volgorde waarin namen boven of onder elkaar staan. Twee groepen zijn nauwer verwant als ze een recentere gezamenlijke voorouder delen."
+        },
+        {
+          "stage": 2,
+          "text": "Volgens het CV zijn alle drie uitspraken onjuist. De ezel is niet de voorouder van alle paardenrassen; de Przewalskipaard is niet het meest verwant aan de ezel en de Franse draver is niet het meest verwant aan de Amerikaanse draver. Gebruik de vertakkingen en gemeenschappelijke voorouders."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave met stamboom en officieel CV visueel gecontroleerd. CV 1 onjuist, 2 onjuist, 3 onjuist. Een evolutionaire stamboom toont verwantschap via gemeenschappelijke voorouders; geen directe BiNaS-tabel nodig."
+      ]
     }
   }
 }
