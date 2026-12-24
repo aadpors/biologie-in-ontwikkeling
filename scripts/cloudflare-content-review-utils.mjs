@@ -44,8 +44,11 @@ export function getAllowedImageUrl(url) {
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== "https:" || parsed.hostname !== "raw.githubusercontent.com") return null;
-    if (parsed.pathname.split("/")[1] !== "aadpors") return null;
-    if (parsed.pathname.split("/")[2] !== "biologie-in-ontwikkeling") return null;
+    const segments = parsed.pathname.split("/");
+    if (segments[1] !== "aadpors" || segments[2] !== "biologie-in-ontwikkeling") return null;
+    // Only immutable Git commit URLs are eligible. Branch URLs (including main)
+    // can change between fingerprinting and the model fetching the image.
+    if (!/^[a-f0-9]{40}$/i.test(segments[3] || "")) return null;
     return url;
   } catch {
     return null;
@@ -70,7 +73,9 @@ export function collectQuestionImages(group, question, maxImages = REVIEW_LIMITS
   const images = [];
   for (const item of candidates) {
     const url = getAllowedImageUrl(item?.url);
-    if (!url) return { images: [], valid: false, reason: "inaccessible_source_image" };
+    if (!url || !/^[a-f0-9]{64}$/i.test(item?.sha256 || "")) {
+      return { images: [], valid: false, reason: "inaccessible_or_unfingerprinted_source_image" };
+    }
     if (seen.has(url)) continue;
     seen.add(url);
     images.push({ url, kind: item.kind || "source_image", sha256: item.sha256 || null });
