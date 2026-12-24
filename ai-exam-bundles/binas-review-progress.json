@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 32,
-    "notStarted": 1155,
+    "notStarted": 1154,
     "referenceVerified": 1,
     "noBinasNeeded": 0,
-    "hintsDrafted": 49,
+    "hintsDrafted": 50,
     "validated": 0
   },
   "questions": {
@@ -2141,12 +2141,15 @@
       "questionId": "havo-2022-t2-q05",
       "bundleComplete": true,
       "sourceFingerprint": "6e24cc82a84d49b210da0e54b0c77fe2ceaed1561470f2babb75ba9b8f6bba02",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "hints_drafted",
+      "referenceTables": [
+        "85C",
+        "85D"
+      ],
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "BiNaS 7 tabellen 85C en 85D visueel gecontroleerd; beide ondersteunen nefrontransport en natrium-/waterregulatie. Vraagbeeld niet tekstueel uitgelezen in deze stap, dus exacte hint-aansluiting nog handmatig toetsen en daarna pas valideren."
     },
     "havo-2022-t2-q06": {
       "questionId": "havo-2022-t2-q06",
