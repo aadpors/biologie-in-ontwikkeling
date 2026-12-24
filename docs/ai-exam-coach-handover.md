@@ -2372,3 +2372,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Bronbestanden per reviewbatch worden atomair vastgelegd; de workflow hoort pas daarna manifestfingerprints, index en voortgang als gegenereerde output vast te leggen.
 - De twee runs na Q17–42 stopten bij de bestaande bundeltest; de indexstap zelf slaagde. De eerste ontbrekende waarschuwing bij havo 2022 Q31 is hersteld; de tweede testbevinding leidde tot verwijdering van de onjuiste havo 2022 Q33-override. Controleer de nieuwe run voordat gegenereerde fingerprints als bijgewerkt worden beschouwd.
 - Hervatpunt na deze batch: vwo 2024 tijdvak 2 Q17–32.
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch vwo 2024 tijdvak 2 Q17–24 (24 december 2026)
+
+- Acht bestaande programmarubriceringen opnieuw inhoudelijk beoordeeld en vastgelegd in `scripts/exam-programme-rubricering.json`. De bronbasis is de vwo-syllabus 2028 versie 2, met vraaguitsneden, bijbehorende contextbeelden en officiële CV-snippets.
+- Q17–18 (context Bestrijding van ambrosia): beide gekoppeld aan **P1.3 Dynamiek en evenwicht (B8)**, specificatie 3. Q17 toetst interpretatie van tolerantiecurven en abiotische factoren; Q18 vraagt naar biotische factoren die de overlevingskans beïnvloeden. Q18 is bewust niet als P3.1 voedselrelatie geclassificeerd, omdat het CV ook ziekteverwekkers en concurrentie accepteert en de vraag breder is dan voedselrelaties.
+- Q19: **O1.4 Vertering (B3)**, specificaties 1 en 3; emulgeren en de lever.
+- Q20: primair **O1.6 Transport (B3)**, specificaties 4 en 6; aanvullend **M2.1 Homeostase (B2)**, specificatie 3, voor het afzonderlijk benoemen van het Golgi-systeem.
+- Q21: **M2.3 Assimilatie en dissimilatie (B2)**, specificaties 5 en 6; vetzuren als bouwstof voor membranen en als substraat voor aerobe dissimilatie.
+- Q22: **O1.6 Transport (B3)**, specificatie 4; bloedfracties, plasma, bloedcellen en chylomicronen.
+- Q23: primair **O1.4 Vertering (B3)**, specificatie 3, voor lipase; aanvullend **O2.2 Hormonale regulatie (B4)**, specificatie 3, voor insuline. De twee afzonderlijke score-eisen rechtvaardigen twee zelfstandige koppelingen.
+- Q24: **O1.6 Transport (B3)**, specificaties 1 en 2; afgifte van LPL aan het bloed en verspreiding via de bloedsomloop naar andere weefsels.
+- De officiële B-codes zijn naast de M/O/P-codes behouden. De SLO-koppelingen vanaf 2029 zijn niet gewijzigd en blijven inactief. De batch is vastgelegd op werkbranch `work/syllabus-detail-review-vwo-2024-t2-q17-24`; nog niet samengevoegd naar `main`.
+- **Voortgang detailcontrole:** 166 van 1.189 vragen expliciet herbeoordeeld tegen syllabus 2028; 1.023 wachten nog op detailcontrole. Dit is een inhoudelijke herbeoordelingsstatus en staat los van de technische telling dat alle 1.189 vragen al een rubriceringsrecord hebben.
+- **Efficiëntere werkwijze:** contextmateriaal per contextgroep één keer beoordelen en delen met alle vragen in die groep; daarna per vraag alleen de vraaguitsnede en het officiële CV controleren. Eén commit per batch voor de centrale rubricering en handover, geen wijzigingen aan de Examenverwerker of leerlingproductie.
+- Volgende batch: vwo 2024 tijdvak 2 Q25–32, dezelfde contextgroep als Q19–24.
+
