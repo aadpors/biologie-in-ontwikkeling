@@ -6047,9 +6047,15 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De leerling herkent de wederzijds voordelige relatie tussen koraalpoliepen en zoöxanthellen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "rationale": "De vraag toetst de onderlinge voedselrelatie tussen koraalpoliepen en zoöxanthellen. De algen leveren organische stoffen aan de poliepen; de poliepen leveren afvalstoffen die de algen voor hun stofwisseling gebruiken. Dit is een wederzijds voordelige relatie (mutualisme).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 23 vraagt welke voedselrelatie tussen poliepen en zoöxanthellen bestaat. Het correctievoorschrift geeft B: mutualisme.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6090,12 +6096,18 @@
       "question_number": 24,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag toetst de uitwisseling van stoffen tussen koraalpoliepen en hun symbiotische algen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De vraag toetst welke stoffen de fotosynthetische zoöxanthellen uit het cytoplasma van de poliep opnemen. Koolstofdioxide en water zijn grondstoffen voor fotosynthese; glucose is een product en chlorofyl is een pigment in de algencellen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 24 vraagt per stof aan te geven of zoöxanthellen die uit het cytoplasma van de poliep opnemen. Het correctievoorschrift: chlorofyl niet, glucose niet, koolstofdioxide wel en water wel. Dit sluit aan bij de beschrijving van fotosynthese in cellen met bladgroenkorrels.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6136,12 +6148,18 @@
       "question_number": 25,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P1",
-        "endterm_label": "P1 · Regulatie van ecosystemen",
-        "concept_code": "P1.2 Kringloop",
-        "rationale": "De leerling verbindt processen in een koraalrif aan de opname en afgifte van koolstofdioxide. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.2 Kringloop.",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De vraag laat de kandidaat herkennen welk proces atmosferisch CO2 vastlegt. De continue assimilatie door de fotosynthetische zoöxanthellen neemt koolstofdioxide op en draagt daardoor bij aan een daling van de CO2-concentratie in de atmosfeer.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 25 noemt vier processen bij een gezond koraalrif en vraagt welke bijdraagt aan een daling van de CO2-concentratie in de atmosfeer. Het correctievoorschrift geeft C: proces 2, de voortgezette assimilatie in de poliepen (door de symbiotische zoöxanthellen).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -6185,9 +6203,15 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.3 Dynamiek en evenwicht",
-        "rationale": "De vraag verklaart hoe variatie in symbiotische algen het voortbestaan van koralen bij temperatuurverandering kan ondersteunen. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.3 Dynamiek en evenwicht.",
+        "rationale": "De vraag toetst de wisselwerking tussen een abiotische factor (zeewatertemperatuur) en biotische variatie in de symbiotische algen. Verschillende soorten zoöxanthellen hebben verschillende temperatuurtoleranties; een poliep die verschillende soorten kan opnemen, heeft daardoor een grotere kans een type te bevatten dat bij hogere temperatuur blijft functioneren.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 26 vraagt te beredeneren waarom het opnemen van verschillende soorten zoöxanthellen de overlevingskans van een poliep vergroot bij temperatuurstijging. Het correctievoorschrift kent punten toe voor verschillende temperatuurtoleranties van algensoorten en de grotere kans dat een poliep een soort bevat die hogere temperatuur verdraagt.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
