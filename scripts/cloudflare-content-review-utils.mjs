@@ -97,34 +97,58 @@ export function validateSyllabusResult(result, { question, taxonomy, specificati
     if (endterm && !endterm.concepts.includes(current.concept_code)) errors.push("unknown_concept_for_endterm");
     if (endterm && endterm.label !== current.endterm_label) errors.push("endterm_label_mismatch");
     if (endterm && ["A15", "A16"].includes(endterm.code) && level === "vwo") errors.push("vwo_a15_a16_source_inconsistency");
-    if (current.specification_ref === "F2.4" || current.specification_ref === "F2.4.1") errors.push("invalid_havo_p4_crosswalk");
-    if (typeof current.specification_ref !== "string" ||
-        !String(specificationText || "").toLowerCase().includes(current.specification_ref.toLowerCase())) {
-      errors.push("specification_ref_not_found_in_official_syllabus_text");
-    }
-    const isSkill = endterm?.code?.startsWith("A");
-    if (isSkill) {
-      if (current.mastery_level !== "vaardigheid" || current.mastery_verb !== "n.v.t.") errors.push("invalid_skill_mastery_fields");
-    } else {
-      const levels = taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {};
-      if (!Object.hasOwn(levels, current.mastery_level)) errors.push("invalid_mastery_level");
-      else if (!levels[current.mastery_level].includes(current.mastery_verb)) errors.push("mastery_verb_not_in_syllabus_taxonomy");
-    }
     if (!String(current.rationale || "").trim() || !String(current.evidence || "").trim()) {
       errors.push("missing_mapping_rationale_or_evidence");
     }
+    const validateSpecificationAndMastery = (assignment, term, label) => {
+      const specificationRef = String(assignment.specification_ref || "").trim();
+      if (term.code.startsWith("A")) {
+        if (specificationRef !== term.code) errors.push(label + "_invalid_skill_specification_ref");
+        if (assignment.mastery_level !== "vaardigheid" || assignment.mastery_verb !== "n.v.t.") {
+          errors.push(label + "_invalid_skill_mastery_fields");
+        }
+      } else {
+        const match = specificationRef.match(/^([MOP]\d+\.\d+), specificatie (\d+)$/i);
+        const conceptPrefix = String(assignment.concept_code || "").split(" ", 1)[0];
+        const allowedConceptPrefixes = new Set((term.concepts || []).map(value => String(value).split(" ", 1)[0]));
+        if (!match || !allowedConceptPrefixes.has(match?.[1]) || match?.[1] !== conceptPrefix) {
+          errors.push(label + "_invalid_syllabus_specification_ref");
+        }
+        const levels = taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {};
+        if (!Object.hasOwn(levels, assignment.mastery_level)) errors.push(label + "_invalid_mastery_level");
+        else if (!levels[assignment.mastery_level].some(verb =>
+          String(verb).toLowerCase() === String(assignment.mastery_verb || "").toLowerCase()
+        )) errors.push(label + "_mastery_verb_not_in_syllabus_taxonomy");
+      }
+      if (!String(specificationText || "").toLowerCase().includes(specificationRef.toLowerCase())) {
+        errors.push(label + "_specification_ref_not_found_in_official_syllabus_text");
+      }
+      if (!String(assignment.rationale || "").trim() || !String(assignment.evidence || "").trim()) {
+        errors.push(label + "_missing_rationale_or_evidence");
+      }
+    };
+    if (endterm) validateSpecificationAndMastery(current, endterm, "primary");
     if (!Array.isArray(current.additional_matches)) errors.push("additional_matches_not_array");
     else {
-      for (const match of current.additional_matches) {
+      if (current.additional_matches.length > 4) errors.push("too_many_additional_matches");
+      const seen = new Set([current.endterm_code]);
+      for (const [index, match] of current.additional_matches.entries()) {
         const extra = active.endterms.find(item => item.code === match.endterm_code);
-        if (!extra || !extra.concepts.includes(match.concept_code)) errors.push("invalid_additional_match");
+        if (!extra || !extra.concepts.includes(match.concept_code)) {
+          errors.push("invalid_additional_match");
+          continue;
+        }
+        if (seen.has(extra.code)) errors.push("duplicate_additional_endterm");
+        seen.add(extra.code);
+        if (extra.label !== match.endterm_label) errors.push("additional_endterm_label_mismatch");
+        if (level === "vwo" && ["A15", "A16"].includes(extra.code)) errors.push("vwo_a15_a16_source_inconsistency");
+        validateSpecificationAndMastery(match, extra, "additional_" + (index + 1));
       }
     }
   }
   if (result?.status !== "ready") errors.push("model_did_not_return_ready_status");
   return { valid: errors.length === 0, errors };
 }
-
 export function validateBinasResult(result, { question, binasIndex }) {
   const errors = [];
   if (result?.questionId !== question?.questionId) errors.push("question_id_mismatch");
