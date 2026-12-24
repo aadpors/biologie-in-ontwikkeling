@@ -150,3 +150,29 @@ test("planner refuses incomplete bundles and unsupported lanes", () => {
   assert.throws(() => build(data, "binas"), /komen niet exact overeen/);
   assert.throws(() => build(data, "all"), /Kies precies één lane/);
 });
+
+test("machine hint candidates and same-fingerprint control_required items are terminal in the automatic queue", () => {
+  const data = fixture();
+  for (const id of Object.keys(data.binasProgress.questions)) {
+    data.binasProgress.questions[id].status = "machine_hints_drafted";
+  }
+  const result = build(data, "binas");
+  assert.equal(result.selectedQuestionCount, 0);
+  assert.equal(result.remainingCandidateCount, 0);
+});
+
+test("a machine syllabus review is complete only for the exact source fingerprint", () => {
+  const data = fixture();
+  const id = "havo-2022-t1-q01";
+  data.rubric.questions[0].detailed_2028_review = {
+    status: "complete",
+    sourceFingerprint: data.manifest.questions[id].sourceFingerprint
+  };
+  const result = build(data, "syllabus");
+  assert.equal(result.selectedQuestionCount, 1);
+  assert.equal(result.groups[0].questions[0].questionId, "havo-2022-t1-q02");
+
+  data.rubric.questions[0].detailed_2028_review.sourceFingerprint = hash("stale");
+  const stale = build(data, "syllabus");
+  assert.equal(stale.selectedQuestionCount, 2);
+});
