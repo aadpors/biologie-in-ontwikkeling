@@ -1621,6 +1621,6 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - `havo-2022-t3-q05` — pacemakercellen; CV: sinusknoop/(natuurlijke) pacemaker(cellen). BiNaS 7 `84D2` (Prikkelgeleiding van het hart) visueel gecontroleerd. Status: `validated`.
 - `havo-2022-t3-q06` — boezemfibrilleren en bloeddruk; CV vraagt de causale keten van minder effectieve boezemcontractie naar minder vulling van de kamers en minder bloed per slag. BiNaS 7 `84D1` (Hartcyclus) en `84D3` (Relatie bloeddruk, stroomsterkte, ECG en harttonen) visueel gecontroleerd. Status: `validated`.
 - `havo-2022-t3-q07` — ECG bij boezemfibrilleren; CV: B. BiNaS 7 `84D3` visueel gecontroleerd. Status: `validated`.
-- `havo-2022-t3-q08` — gevolgen van langere kamerd diastole; CV: juist, onjuist, juist. BiNaS 7 `84D1` (Hartcyclus) visueel gecontroleerd. De vraag is een zelfstandige vraag zonder context; dit is gecontroleerd aan de hand van de vraaguitsnede. Status: `validated`.
+- `havo-2022-t3-q08` — gevolgen van langere kamerdiastole; CV: juist, onjuist, juist. BiNaS 7 `84D1` (Hartcyclus) visueel gecontroleerd. De vraag is een zelfstandige vraag zonder context; dit is gecontroleerd aan de hand van de vraaguitsnede. Status: `validated`.
 - Voortgang na deze batch: 7 vragen gevalideerd met passende BiNaS-verwijzing; 1 vraag als geen BiNaS nodig gemarkeerd. Acht vragen hebben hints die aan opgave, context en CV zijn getoetst.
 - Volgende batch: havo 2022 tijdvak 3, vragen 9–16.
