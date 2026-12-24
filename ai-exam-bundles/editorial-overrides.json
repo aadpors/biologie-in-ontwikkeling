@@ -1435,16 +1435,16 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Zoek de plaats waar in de dikke darm normaal veel water uit de darminhoud wordt terug opgenomen."
+          "text": "Denk na over de functie van de dikke darm. Welke stof wordt daar nog uit de voedselbrij opgenomen voordat de ontlasting het lichaam verlaat?"
         },
         {
           "stage": 2,
-          "text": "Als de darminhoud sneller passeert, is er minder tijd voor waterresorptie. Verbind de verkorte verblijfsduur met de hoeveelheid water die in de ontlasting achterblijft."
+          "text": "Leg een verband tussen tijd en opname: als de voedselbrij sneller door de darm gaat, is er minder tijd voor resorptie. Benoem vervolgens wat dat betekent voor de hoeveelheid water die in de ontlasting achterblijft."
         }
       ],
       "editorialNotes": [
-        "Conceptuele hint opgesteld op basis van de vraagmetadata, classificatierationale en beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn in deze reviewronde niet visueel uitgelezen; controleer de formulering en aansluiting op alle deelstellingen voordat deze hint als definitief wordt gebruikt.",
-        "Er is bewust geen BiNaS-tabelnummer toegevoegd: zonder inhoudelijke controle van de exacte vraagafbeelding en de relevante tabel is een directe koppeling niet voldoende onderbouwd."
+        "De actuele bundel koppelt de vraag aan O1.4 Vertering; de officiële beoordelingsmaatstaf vraagt om de verkorte verblijfsduur in de (dikke) darm en het daardoor onvoldoende kunnen plaatsvinden van waterresorptie. De hints leiden via de functie van de dikke darm naar de relatie tussen verblijfsduur en opname.",
+        "Vraag- en contextbeelden zijn in deze reviewronde niet visueel geïnspecteerd. Geen BiNaS-tabel toegevoegd: de verklaring berust op basiskennis over waterresorptie in de dikke darm; een specifieke tabel is niet noodzakelijk aangetoond."
       ]
     },
     "havo-2022-t2-q18": {
