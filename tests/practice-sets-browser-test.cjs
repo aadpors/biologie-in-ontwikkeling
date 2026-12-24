@@ -153,7 +153,7 @@ async function installMock(page) {
     assert.match(await askTeacherLink.innerText(), /Vraag stellen aan docent/);
     await askTeacherLink.click();
     await student.waitForURL(/oefenset-gesprek\.html\?/);
-    await Promise.race([student.locator("#thread-content").waitFor({ state: "visible" }), student.locator("#thread-error").waitFor({ state: "visible" })]);
+    await student.waitForFunction(() => { const content = document.querySelector("#thread-content"); const error = document.querySelector("#thread-error"); return Boolean((content && !content.hidden) || (error && !error.hidden)); });
     if (await student.locator("#thread-error").isVisible()) throw new Error("Leerlinggesprek kon niet worden geladen: " + await student.locator("#thread-error-message").innerText());
     assert.match(await student.locator("#thread-title").innerText(), /Vraag 23/);
     assert.ok(await student.locator("#thread-source .thread-source-card").count() >= 2, "Leerlinggesprek moet de context en examenvraag tonen");
@@ -544,7 +544,7 @@ async function installMock(page) {
     teacherThreadPage.on("pageerror", e => errors.push("teacher-thread: " + e.message));
     await installMock(teacherThreadPage);
     await teacherThreadPage.goto(new URL(conversationHref, "http://127.0.0.1:8000").href, { waitUntil: "domcontentloaded" });
-    await Promise.race([teacherThreadPage.locator("#thread-content").waitFor({ state: "visible" }), teacherThreadPage.locator("#thread-error").waitFor({ state: "visible" })]);
+    await teacherThreadPage.waitForFunction(() => { const content = document.querySelector("#thread-content"); const error = document.querySelector("#thread-error"); return Boolean((content && !content.hidden) || (error && !error.hidden)); });
     if (await teacherThreadPage.locator("#thread-error").isVisible()) throw new Error("Docentgesprek kon niet worden geladen: " + await teacherThreadPage.locator("#thread-error-message").innerText());
     assert.equal(await teacherThreadPage.locator("#thread-cv-section").isVisible(), true, "Docent moet het correctievoorschrift bij het gesprek kunnen bekijken");
     assert.equal(await teacherThreadPage.locator("#thread-learner-answer-section").isVisible(), true, "Docent moet het opgeslagen leerlingantwoord kunnen bekijken");
