@@ -10990,6 +10990,66 @@
           "text": "Volgens het CV zijn uitspraken 1 en 2 niet juist en uitspraak 3 wel. Controleer per uitspraak of de beschreven afweerreactie klopt."
         }
       ]
+    },
+    "vwo-2021-t1-q36": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De ziekte van Lyme wordt veroorzaakt door de bacterie Borrelia, die via een tekenbeet kan worden overgedragen."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft A. Koppel de beschreven afweerreactie aan het juiste mechanisme of celtype; exacte optie-redenering nog visueel controleren."
+        }
+      ]
+    },
+    "vwo-2021-t1-q37": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De afweer tegen Borrelia kan zowel aangeboren als specifiek zijn. Let op de rol van antistoffen en afweercellen."
+        },
+        {
+          "stage": 2,
+          "text": "Het CV geeft A. Bepaal welk afweeronderdeel de bacterie herkent of bestrijdt; exacte optie-redenering nog visueel controleren."
+        }
+      ]
+    },
+    "vwo-2021-t1-q38": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De nematode en de bacterie hebben allebei voordeel: de nematode gebruikt de bacterie als voedsel en de bacterie kan zich laten verspreiden."
+        },
+        {
+          "stage": 2,
+          "text": "Dit is een voedselrelatie en specifiek predatie (predator-prooi-relatie): de nematode eet de bacterie."
+        }
+      ]
+    },
+    "vwo-2021-t1-q39": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een lokschapenmethode werkt alleen als teken na het aantrekken niet opnieuw een gastheer kunnen besmetten."
+        },
+        {
+          "stage": 2,
+          "text": "Dood de teken met insecticide of verwijder ze dagelijks, zodat ze geen nieuwe gastheer in het gebied kunnen vinden."
+        }
+      ]
     }
   }
 }
