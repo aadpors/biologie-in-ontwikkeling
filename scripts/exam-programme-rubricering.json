@@ -5696,12 +5696,18 @@
       "question_number": 17,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.5 Uitscheiding",
-        "rationale": "De leerling verklaart hoe een verandering in voorurine leidt tot een verandering in urineproductie en waterresorptie. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.5 Uitscheiding.",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag toetst hoe de nieren bijdragen aan de waterhuishouding van het lichaam. Een verhoogde glucoseconcentratie verhoogt de osmotische waarde van de voorurine, waardoor minder water kan worden teruggeresorbeerd en het urinevolume toeneemt. Dit is een bijdrage van de nieren aan de homeostase.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 17 vraagt hoe een hoge glucoseconcentratie van de voorurine tot een grotere hoeveelheid urine leidt. Het correctievoorschrift kent punten toe voor (1) een hogere osmotische waarde van de voorurine en (2) daardoor minder terugresorptie van water.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5745,9 +5751,30 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.5 Uitscheiding",
-        "rationale": "De vraag laat onderdelen van een nefron en de route van stoffen tijdens urinevorming herkennen. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.5 Uitscheiding.",
+        "rationale": "De vraag laat de kandidaat delen van het nefron en de route van glucose tijdens terugresorptie identificeren. Het plaatsen van de gekronkelde nierbuis en het haarvat hoort bij bouw en functie van het uitscheidingsorgaan. Daarnaast toetst de modelkeuze expliciet actief transport door membranen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.5, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 18 vraagt welk nieronderdeel P en Q voorstellen en welk model past bij Sarah. Het correctievoorschrift geeft P: gekronkelde nierbuis, Q: haarvat en model 3.",
+        "additional_matches": [
+          {
+            "endterm_code": "M2",
+            "concept_code": "M2.2 Transport",
+            "specification_ref": "M2.2, specificatie 1",
+            "mastery_level": "verklaren",
+            "mastery_verb": "uitleggen",
+            "role": "aanvullende rechtstreeks getoetste kennis: actief transport van glucose door membranen",
+            "rationale": "De opgave introduceert het transportbandmodel expliciet als model voor actief transport van glucose door membranen. De kandidaat moet het juiste model kiezen bij de verhoogde glucoseconcentratie in de voorurine.",
+            "evidence": "In de tekst bij vraag 18 wordt het transportbandmodel expliciet gelijkgesteld aan actief transport van glucose door membranen. Het correctievoorschrift vereist keuze van model 3.",
+            "official_codes": [
+              "B2"
+            ],
+            "endterm": "M2.2 · Stofwisseling van de cel"
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -5792,9 +5819,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling verklaart hoe T-lymfocyten bij een auto-immuunreactie insulineproducerende cellen aantasten. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De vraag toetst de herkenning van lichaamseigen cellen als lichaamsvreemd bij een auto-immuunreactie. Het eigen afweersysteem valt de insulineproducerende cellen aan doordat T-lymfocyten eiwitten op hun celmembraan als niet-lichaamseigen herkennen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 19 vraagt waardoor de cellen van de eilandjes van Langerhans worden vernietigd bij diabetes type 1. Het correctievoorschrift geeft C: T-lymfocyten herkennen de eiwitten op de celmembraan als niet-lichaamseigen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5839,9 +5872,15 @@
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
         "concept_code": "M3.2 Celdifferentiatie",
-        "rationale": "De leerling benoemt een eigenschap van stamcellen die differentiatie tot gespecialiseerde cellen mogelijk maakt. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.2 Celdifferentiatie.",
+        "rationale": "De vraag vraagt een eigenschap waardoor stamcellen geschikt zijn voor transplantatieonderzoek. Het kunnen delen en uitgroeien tot verschillende gespecialiseerde celtypen zijn eigenschappen van stamcellen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M3.2, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 20 vraagt één eigenschap die stamcellen geschikt maakt voor het experiment. Het correctievoorschrift accepteert dat stamcellen kunnen uitgroeien tot verschillende typen cellen/nog niet gedifferentieerd zijn en/of zich nog kunnen delen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -5887,9 +5926,30 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De leerling verklaart hoe de lever op insuline reageert en de bloedglucoseconcentratie helpt reguleren. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "rationale": "De vraag toetst waarom de lever een geschikte plaats is voor de getransplanteerde eilandjes: levercellen reageren op insuline en kunnen glucose opslaan. Dit is een doelorgaanrespons op een hormoon.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.2, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 21 vraagt twee redenen waarom de lever een goede plaats is voor de eilandjes. Het correctievoorschrift noemt dat de lever glucose-rijk bloed uit de darmen ontvangt en dat de lever op insuline reageert en glucose opslaat.",
+        "additional_matches": [
+          {
+            "endterm_code": "O1",
+            "concept_code": "O1.6 Transport",
+            "specification_ref": "O1.6, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "aanvullend rechtstreeks getoetst aspect: aanvoer van glucose-rijk bloed vanuit de darm naar de lever",
+            "rationale": "Een afzonderlijk scorepunt betreft de aanvoer van glucose-rijk bloed uit de darmen naar de lever. Dit is een functie van de bloedsomloop en bloedvaten.",
+            "evidence": "Het correctievoorschrift accepteert als reden dat de lever glucose-rijk bloed uit de darmen ontvangt; dit beschrijft de aanvoer van bloed via de bloedsomloop.",
+            "official_codes": [
+              "B3"
+            ],
+            "endterm": "O1.6 · Stofwisseling van het organisme"
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -5935,9 +5995,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De vraag toetst hoe insulinebehoefte samenhangt met bloedglucose na een maaltijd. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "rationale": "De vraag toetst de werking van insuline als specifiek hormoon: toediening van insuline verlaagt de bloedglucoseconcentratie doordat doelorganen glucose opnemen en/of opslaan.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.2, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 22 vraagt welke stof werd toegediend en wat het resultaat van de meting was. Het correctievoorschrift geeft D: insuline was toegediend en de bloedglucoseconcentratie bleek laag.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
