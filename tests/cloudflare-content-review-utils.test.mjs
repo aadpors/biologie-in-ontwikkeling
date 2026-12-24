@@ -117,6 +117,29 @@ test("source image bytes and content type are checked against the bundled SHA-25
   assert.equal(temporary.reason, "source_image_fetch_temporary_failure");
 });
 
+test("image verification cache avoids duplicate fetches and enforces metadata consistency", async () => {
+  const bytes = Buffer.from("shared context image bytes");
+  const image = {
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/" + "f".repeat(40) + "/context.png",
+    sha256: sha256(bytes),
+    contentType: "image/png",
+    sizeBytes: bytes.length
+  };
+  const cache = new Map();
+  let requests = 0;
+  const fetchOnce = async () => {
+    requests += 1;
+    return new Response(bytes, { status: 200, headers: { "content-type": "image/png" } });
+  };
+  assert.equal((await verifyQuestionImages([image], fetchOnce, cache)).valid, true);
+  assert.equal((await verifyQuestionImages([image], fetchOnce, cache)).valid, true);
+  assert.equal(requests, 1);
+
+  const conflict = await verifyQuestionImages([{ ...image, sizeBytes: bytes.length + 1 }], fetchOnce, cache);
+  assert.equal(conflict.valid, false);
+  assert.equal(conflict.reason, "duplicate_image_metadata_conflict");
+});
+
 test("text-only exam items remain eligible for AI review", () => {
   const result = collectQuestionImages({ contextImages: [] }, { questionImages: [] });
   assert.equal(result.valid, true);
