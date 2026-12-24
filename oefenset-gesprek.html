@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gesprek over een examenvraag · BioScope</title>
+<link rel="stylesheet" href="./assets/css/bioscope-shell.css">
+<style>
+body.thread-page{font-family:'DM Sans',Arial,sans-serif}
+.thread-main{max-width:980px;margin:0 auto;padding:24px 20px 70px;display:grid;gap:16px}
+.thread-panel{background:#fff;border:1px solid var(--bs-line);border-radius:13px;padding:20px}
+.thread-panel h2{margin:0 0 8px;color:var(--bs-forest);font:750 19px Manrope,sans-serif}
+.thread-muted{color:var(--bs-muted);font-size:12px;line-height:1.55}
+.thread-question-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.thread-tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef3ec;color:#45634b;font-size:11px;font-weight:700}
+.thread-source-list{display:grid;gap:14px}
+.thread-source-card{border:1px solid var(--bs-line);border-radius:9px;padding:12px;background:#fbfcfa}
+.thread-source-card h3{margin:0 0 8px;color:var(--bs-forest);font:750 14px Manrope,sans-serif}
+.thread-source-card p{margin:0 0 8px;color:var(--bs-muted);font-size:12px}
+.thread-source-card img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;background:#fff}
+.thread-source-card a{display:block;margin-top:8px;color:var(--bs-forest);font-size:11px;font-weight:700}
+.thread-answer{padding:12px;border-radius:8px;background:#f5f7f3;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.thread-messages{display:flex;flex-direction:column;gap:12px}
+.thread-message{max-width:82%;padding:12px 14px;border:1px solid var(--bs-line);border-radius:12px;background:#f5f7f3;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55}
+.thread-message.mine{align-self:flex-end;background:#edf4e9;border-color:#d6e5ce}
+.thread-message.other{align-self:flex-start}
+.thread-message-meta{display:flex;gap:8px;justify-content:space-between;margin-bottom:6px;color:var(--bs-muted);font-size:10px;font-weight:700}
+.thread-compose{display:grid;gap:9px;margin-top:16px;padding-top:16px;border-top:1px solid var(--bs-line)}
+.thread-compose textarea{width:100%;min-height:105px;padding:11px;border:1px solid var(--bs-line);border-radius:8px;font:13px/1.5 'DM Sans',Arial,sans-serif;resize:vertical}
+.thread-compose button,.thread-login button,.thread-header a{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:9px 14px;border:0;border-radius:8px;background:var(--bs-forest);color:#fff;font-size:12px;font-weight:750;text-decoration:none;cursor:pointer}
+.thread-compose button:disabled,.thread-login button:disabled{opacity:.55;cursor:wait}
+.thread-status{min-height:18px;margin:0;color:var(--bs-muted);font-size:12px}
+.thread-status.error{color:#913b42}
+.thread-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.thread-header h1{margin:4px 0;color:var(--bs-forest);font:800 clamp(23px,4vw,32px)/1.15 Manrope,sans-serif}
+.thread-header a{background:#edf2eb;color:var(--bs-forest);border:1px solid var(--bs-line)}
+.thread-login{max-width:460px;margin:18px auto}
+.thread-login label{display:block;margin:10px 0 5px;color:var(--bs-muted);font-size:12px;font-weight:700}
+.thread-login input{width:100%;min-height:42px;padding:9px 10px;border:1px solid var(--bs-line);border-radius:8px}
+.thread-login button{margin-top:12px}
+.thread-empty{padding:18px;border:1px dashed var(--bs-line);border-radius:9px;color:var(--bs-muted);font-size:13px}
+@media(max-width:620px){.thread-main{padding:16px 14px 50px}.thread-panel{padding:15px}.thread-message{max-width:94%}}
+</style>
+</head>
+<body class="exam-page thread-page">
+<header class="bs-topbar"><div class="bs-topbar-inner">
+ <a class="bs-brand" href="./index.html" aria-label="BioScope startpagina"><span class="bs-brandmark">BS</span><span class="bs-brandname">BioScope<small>Kijk verder dan het boek.</small></span></a>
+ <nav class="bs-nav" aria-label="Hoofdnavigatie"><a href="./examenoefenen.html">Leerlingomgeving</a><a href="./toetsen.html?docent=1">Docentomgeving</a></nav>
+</div></header>
+<section class="bs-page-hero"><div class="bs-page-hero-inner"><div class="bs-kicker">BioScope · Gesprek over een examenvraag</div><h1>Vraag en antwoord bij de opgave</h1><p>Een gesprek tussen leerling en docent, gekoppeld aan één vraag uit de oefenset.</p></div></section>
+<main class="thread-main">
+ <section id="thread-login" class="thread-panel thread-login" hidden>
+  <h2>Docent aanmelden</h2><p class="thread-muted">Gebruik het bestaande BioScope-docentenaccount. Na aanmelding keer je terug naar dit gesprek.</p>
+  <form id="thread-login-form"><label for="thread-email">E-mailadres</label><input id="thread-email" type="email" autocomplete="email" required><button type="submit">Verstuur aanmeldlink</button></form>
+  <p id="thread-login-status" class="thread-status" role="status" aria-live="polite"></p>
+  <p class="thread-muted">Ben je leerling? Meld je dan eerst met je leerlingcode aan in de oefenmodule en open daarna het gesprek opnieuw.</p>
+ </section>
+ <section id="thread-error" class="thread-panel" hidden><h2>Gesprek niet beschikbaar</h2><p id="thread-error-message" class="thread-status error"></p></section>
+ <section id="thread-content" hidden>
+  <section class="thread-panel">
+   <div class="thread-header"><div><div class="bs-kicker" id="thread-set-label">Oefenset</div><h1 id="thread-title">Gesprek over examenvraag</h1><p class="thread-muted" id="thread-subtitle"></p></div><a id="thread-report-link" href="./toetsen.html?docent=1" hidden>Terug naar rapportage</a></div>
+   <div class="thread-question-meta" id="thread-question-meta"></div>
+  </section>
+  <section class="thread-panel">
+   <h2>Examenvraag en context</h2>
+   <div id="thread-source" class="thread-source-list"></div>
+   <section id="thread-cv-section" hidden style="margin-top:18px">
+    <h2>Correctievoorschrift (CV)</h2>
+    <div id="thread-cv" class="thread-source-list"></div>
+   </section>
+   <section id="thread-learner-answer-section" hidden style="margin-top:18px">
+    <h2>Antwoord van de leerling</h2>
+    <div id="thread-learner-answer" class="thread-answer"></div>
+   </section>
+  </section>
+  <section class="thread-panel">
+   <div class="thread-header"><div><h2>Gesprek</h2><p class="thread-muted" id="thread-description">Berichten blijven bij deze examenvraag bewaard.</p></div></div>
+   <div id="thread-messages" class="thread-messages" aria-live="polite"></div>
+   <form id="thread-compose" class="thread-compose">
+    <label for="thread-message"><strong id="thread-compose-label">Nieuw bericht</strong></label>
+    <textarea id="thread-message" maxlength="3000" placeholder="Typ je bericht..." required></textarea>
+    <div class="thread-header"><p class="thread-muted">Maximaal 3000 tekens. Deel geen persoonsgegevens.</p><button id="thread-send" type="submit">Bericht versturen</button></div>
+    <p id="thread-send-status" class="thread-status" role="status" aria-live="polite"></p>
+   </form>
+  </section>
+ </section>
+</main>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Gesprek bij een examenvraag</span><span>De gesprekken zijn alleen zichtbaar voor de leerling en de bevoegde docent.</span></div></footer>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+"use strict";
+const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const setId=(params.get("set")||"").trim();
+const questionId=(params.get("question")||"").trim();
+let conversationId=(params.get("conversation")||"").trim()||null;
+let role=null,threadData=null,dataset=null,refreshTimer=null,sending=false;
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const prettyTime=value=>{const date=new Date(value);return Number.isNaN(date.getTime())?"":date.toLocaleString("nl-NL",{dateStyle:"short",timeStyle:"short"});};
+function fail(message){$("thread-error").hidden=false;$("thread-error-message").textContent=message||"Het gesprek kon niet worden geladen.";}
+function makeCard(title,description,url,alt){
+ const card=document.createElement("article");card.className="thread-source-card";
+ const heading=document.createElement("h3");heading.textContent=title;card.append(heading);
+ if(description){const p=document.createElement("p");p.textContent=description;card.append(p);}
+ if(url){
+  const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open afbeelding op ware grootte ↗";
+  const image=document.createElement("img");image.src=url;image.alt=alt||title;image.loading="lazy";image.decoding="async";
+  card.append(image,link);
+ }
+ return card;
+}
+function questionLabel(q){return (q.level||"").toUpperCase()+" "+q.year+" · tijdvak "+q.period+" · vraag "+q.number;}
+function answerText(value){
+ if(value===null||value===undefined)return "Geen antwoord opgeslagen";
+ if(typeof value==="string")return value;
+ if(Array.isArray(value))return value.map(item=>String(item??"")).join(" · ");
+ if(typeof value==="object"){
+  if(value.choice)return "Gekozen antwoord: "+value.choice;
+  if(Array.isArray(value.response))return value.response.map((item,index)=>(index+1)+". "+String(item??"")).join("\n");
+  if(typeof value.response==="string")return value.response;
+  if(Object.keys(value).length===0)return "Geen antwoord opgeslagen";
+ }
+ return JSON.stringify(value);
+}
+function answerSnippetPath(q){
+ const level=q.level==="havo"?"ha":"vw",year=String(q.year).slice(-2);
+ const kind={open:"open",meerkeuze:"mcq",gesloten:"closed"}[q.interactionType];
+ return "./exam-snippets/cv-"+level+year+"t"+q.period+"-"+kind+"-"+Number(q.number)+".jpg?v=2026-12-20-2";
+}
+function renderSource(q){
+ const group=(dataset.contextGroups||[]).find(item=>item.id===q.contextGroupId);
+ const root=$("thread-source");root.replaceChildren();
+ const fragments=Array.isArray(group?.fragments)?group.fragments.slice().sort((a,b)=>Number(a.order||0)-Number(b.order||0)):[];
+ const matching=fragments.filter(fragment=>(fragment.questionNumbers||[]).map(Number).includes(Number(q.number)));
+ const contextItems=matching.length?matching:fragments;
+ contextItems.forEach((fragment,index)=>{
+  const title=fragment.title||"Contextfragment "+(index+1);
+  root.append(makeCard("Context · "+title,group?.title||"",fragment.imageUrl||fragment.url,"Context bij "+questionLabel(q)));
+ });
+ (q.questionImages||[]).forEach((item,index)=>{
+  root.append(makeCard("Examenvraag · fragment "+(index+1),questionLabel(q),item.url||item.imageUrl,"Examenvraag "+questionLabel(q)));
+ });
+ if(!contextItems.length&&!(q.questionImages||[]).length){
+  const empty=document.createElement("div");empty.className="thread-empty";empty.textContent="Er zijn geen losse context- of vraagafbeeldingen beschikbaar in de examendatabase.";root.append(empty);
+ }
+}
+function renderCv(q){
+ const root=$("thread-cv");root.replaceChildren();
+ const path=answerSnippetPath(q);
+ root.append(makeCard("Officieel correctievoorschrift",questionLabel(q),path,"Officieel correctievoorschrift bij "+questionLabel(q)));
+ const amendment=/\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(q.answerText||"")&&
+  (q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
+ if(amendment)root.append(makeCard("Aanvulling op het correctievoorschrift",questionLabel(q),path.replace(/\.jpg(\?.*)?$/,"-amendment.jpg$1"),"Aanvulling op het correctievoorschrift"));
+ $("thread-cv-section").hidden=false;
+}
+function renderMessages(messages){
+ const root=$("thread-messages");root.replaceChildren();
+ if(!messages.length){const empty=document.createElement("div");empty.className="thread-empty";empty.textContent="Er is nog geen bericht geplaatst. Stel hieronder je vraag.";root.append(empty);return;}
+ for(const message of messages){
+  const article=document.createElement("article");
+  article.className="thread-message "+(message.is_mine?"mine":"other");
+  const meta=document.createElement("div");meta.className="thread-message-meta";
+  const sender=document.createElement("span");sender.textContent=message.sender_role==="teacher"?"Docent":"Leerling";
+  const time=document.createElement("time");time.textContent=prettyTime(message.created_at);
+  meta.append(sender,time);
+  const body=document.createElement("div");body.textContent=message.body;
+  article.append(meta,body);root.append(article);
+ }
+ root.scrollTop=root.scrollHeight;
+}
+function applyThread(data,q){
+ threadData=data;conversationId=data.conversation_id||null;
+ $("thread-content").hidden=false;
+ $("thread-set-label").textContent=data.set?.title||"Oefenset";
+ $("thread-title").textContent="Vraag "+Number(q.number)+" · gesprek";
+ $("thread-subtitle").textContent=questionLabel(q)+(data.learner_code?" · Leerlingcode "+data.learner_code:"");
+ $("thread-question-meta").replaceChildren();
+ for(const label of [q.level?.toUpperCase(),String(q.year), "Tijdvak "+q.period, q.interactionType]){
+  const tag=document.createElement("span");tag.className="thread-tag";tag.textContent=label;$("thread-question-meta").append(tag);
+ }
+ renderSource(q);
+ if(role==="teacher"){
+  renderCv(q);
+  $("thread-report-link").hidden=false;
+  $("thread-report-link").href="./oefenset-rapportage.html?id="+encodeURIComponent(data.set.id);
+  $("thread-learner-answer-section").hidden=false;
+  const answer=data.learner_answer?.answer;
+  $("thread-learner-answer").textContent=answerText(answer);
+  $("thread-compose-label").textContent="Antwoord van de docent";
+  $("thread-message").placeholder="Typ je reactie aan de leerling...";
+ }else{
+  $("thread-cv-section").hidden=true;
+  $("thread-report-link").hidden=true;
+  $("thread-learner-answer-section").hidden=true;
+  $("thread-compose-label").textContent="Bericht aan je docent";
+  $("thread-message").placeholder="Stel je vraag of reageer op je docent...";
+ }
+ $("thread-compose").hidden=!data.can_send;
+ if(!data.can_send){
+  $("thread-send-status").textContent="Nieuwe vragen stellen is voor deze oefenset uitgeschakeld.";
+ }
+ renderMessages(Array.isArray(data.messages)?data.messages:[]);
+ if(conversationId){
+  const next=new URL(location.href);next.searchParams.set("conversation",conversationId);
+  if(!next.searchParams.get("set"))next.searchParams.set("set",data.set.id);
+  history.replaceState(null,"",next);
+ }
+}
+async function loadThread(){
+ if(!uuidPattern.test(setId))throw new Error("De oefensetverwijzing ontbreekt of is ongeldig.");
+ if(!conversationId&&!/^((havo|vwo)-\d{4}-t\d-q\d+)$/i.test(questionId))throw new Error("De examenvraagverwijzing ontbreekt of is ongeldig.");
+ const result=await supabase.rpc("get_teacher_practice_set_thread",{
+  p_practice_set_id:setId,p_question_id:questionId||null,p_conversation_id:conversationId
+ });
+ if(result.error||!result.data)throw result.error||new Error("Dit gesprek bestaat niet (meer).");
+ const q=(dataset.questions||[]).find(item=>item.id===result.data.question_id);
+ if(!q)throw new Error("De examenvraag hoort niet meer bij de actuele examendatabase.");
+ applyThread(result.data,q);
+}
+async function sendMessage(event){
+ event.preventDefault();
+ if(sending)return;
+ const body=$("thread-message").value.trim();
+ if(!body){$("thread-message").focus();return;}
+ sending=true;$("thread-send").disabled=true;$("thread-send-status").textContent="Bericht wordt verstuurd...";$("thread-send-status").classList.remove("error");
+ try{
+  const result=await supabase.rpc("send_teacher_practice_set_message",{
+   p_practice_set_id:setId,p_question_id:threadData.question_id,p_conversation_id:conversationId,p_body:body
+  });
+  if(result.error)throw result.error;
+  const data=result.data;
+  conversationId=data.conversation_id;
+  $("thread-message").value="";
+  const next=new URL(location.href);next.searchParams.set("conversation",conversationId);history.replaceState(null,"",next);
+  let notificationMessage="";
+  if(role==="learner"){
+   const notification=await supabase.functions.invoke("bioscope-practice-set-message-notification",{
+    body:{conversation_id:data.conversation_id,message_id:data.message_id}
+   });
+   if(notification.error||notification.data?.error){
+    notificationMessage=" Het bericht is opgeslagen, maar de e-mail aan je docent kon niet worden bevestigd.";
+   }
+  }
+  await loadThread();
+  $("thread-send-status").textContent="Bericht verzonden."+notificationMessage;
+ }catch(error){
+  $("thread-send-status").textContent=error.message||"Het bericht kon niet worden verstuurd.";
+  $("thread-send-status").classList.add("error");
+ }finally{
+  sending=false;$("thread-send").disabled=false;
+ }
+}
+async function init(){
+ const datasetResponse=await fetch("./exam-data/bioscope-examenoefenen.json",{cache:"no-store"});
+ if(!datasetResponse.ok)throw new Error("De examendatabase kon niet worden geladen.");
+ dataset=await datasetResponse.json();
+ const session=await supabase.auth.getSession();
+ if(session.error)throw session.error;
+ if(!session.data.session){
+  if(conversationId){
+   $("thread-login").hidden=false;
+   $("thread-login-form").addEventListener("submit",async event=>{
+    event.preventDefault();const button=$("thread-login-form").querySelector("button");button.disabled=true;
+    const result=await supabase.auth.signInWithOtp({email:$("thread-email").value.trim(),options:{emailRedirectTo:location.href,shouldCreateUser:false}});
+    $("thread-login-status").textContent=result.error?result.error.message:"Aanmeldlink verstuurd. Open de link in deze browser om het gesprek te bekijken.";
+    button.disabled=false;
+   });
+   return;
+  }
+  throw new Error("Meld je eerst met je leerlingcode aan in de BioScope-oefenmodule en open daarna deze vraag opnieuw.");
+ }
+ const current=await supabase.auth.getUser();
+ if(current.error||!current.data.user)throw new Error("De BioScope-aanmelding kon niet worden gecontroleerd.");
+ const user=current.data.user;
+ role=["admin","teacher"].includes(user.app_metadata?.role)?"teacher":
+  user.app_metadata?.bioscope_account_type==="learner"?"learner":null;
+ if(!role)throw new Error("Dit account heeft geen toegang tot gesprekken in BioScope.");
+ await loadThread();
+ $("thread-compose").addEventListener("submit",sendMessage);
+ refreshTimer=setInterval(()=>loadThread().catch(error=>console.warn("Gesprek verversen mislukt:",error)),20000);
+}
+init().catch(error=>fail(error.message||String(error)));
+</script>
+</body>
+</html>
