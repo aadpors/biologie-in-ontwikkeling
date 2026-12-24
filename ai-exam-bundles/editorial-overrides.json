@@ -2555,6 +2555,166 @@
       "editorialNotes": [
         "Opgave, tabel in contextfragment 14 en officieel CV visueel gecontroleerd. CV: berekening 10.000 × 0,44 = 4.400 wormen; 4.400 / 555 = 7,9 kieviten. Tweede punt vereist een passende verklaring voor een hogere werkelijke draagkracht, bijvoorbeeld nieuwe wormen aan de oppervlakte, andere prooien, momentopname, beter zicht van kieviten of jonge dieren. 'Kieviten foerageren ook op andere plaatsen' levert expliciet geen scorepunt op. Geen BiNaS nodig: rekenvaardigheid en interpretatie van meetgegevens."
       ]
+    },
+    "havo-2022-t3-q33": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek bij elk van de vier stoffen naar een fosfaatgroep. ATP bevat fosfaatgroepen; DNA heeft fosfaat in de suiker-fosfaatruggengraat; fosfolipiden bevatten een fosfaatgroep in de kop."
+        },
+        {
+          "stage": 2,
+          "text": "Een eiwit is opgebouwd uit aminozuren en bevat als stofklasse niet standaard fosfaat. De volgorde volgens het CV is: ATP wel, DNA wel, eiwit geen, fosfolipiden wel. Voor 3 van de 4 juiste keuzes is 1 punt voldoende."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 12–13 en officieel CV visueel gecontroleerd. CV: ATP wel, DNA wel, eiwit geen, fosfolipiden wel; 3 juiste antwoorden = 1 punt, 4 = 2 punten. Geen directe BiNaS-koppeling toegevoegd: de vraag vraagt om herkenning van fosfaat in meerdere verschillende molecuulklassen; een verwijzing naar alleen fosfolipiden zou onvolledig zijn."
+      ]
+    },
+    "havo-2022-t3-q34": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "69A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Verbind de verbetering van de bodem met de plant: een betere bodemstructuur en grotere beschikbaarheid van fosfaat kunnen de groei van planten bevorderen."
+        },
+        {
+          "stage": 2,
+          "text": "Meer plantengroei betekent meer fotosynthese en dus meer vastlegging van CO₂ in organische stoffen. BiNaS 7, tabel 69A, ondersteunt de stap van CO₂ naar koolstofassimilatie. Het CV accepteert ook de alternatieve keten: minder fosfaatbemesting → minder fossiele brandstoffen nodig voor productie en/of transport."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 12–13 en officieel CV visueel gecontroleerd. CV vraagt twee schakels: door bodemverbetering neemt plantengroei toe; daardoor wordt meer CO₂ opgenomen/vastgelegd. Alternatief: minder fosfaatbemesting leidt tot minder fossiele brandstoffen voor productie en/of transport. BiNaS 7 tabel 69A (Overzicht fotosynthese, koolstofassimilatie) is eerder visueel gecontroleerd en ondersteunt de CO₂-assimilatiestap, niet de bodemverbetering zelf."
+      ]
+    },
+    "havo-2022-t3-q35": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag gaat niet om de aanmaak van rode bloedcellen, maar om het opruimen van oude rode bloedcellen. De milt is niet het enige orgaan dat daarbij betrokken is."
+        },
+        {
+          "stage": 2,
+          "text": "Noem de lever of het (rode) beenmerg. Beide antwoorden worden volgens het correctievoorschrift goed gerekend; ook 'bot' of 'botten' levert het punt op."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV accepteert lever of (rood) beenmerg; 'bot' of 'botten' ook. Geen directe BiNaS-tabel toegevoegd: de beschikbare tabel 84I1 gaat over ontwikkeling van bloedcellen en beantwoordt niet waar oude rode bloedcellen worden afgebroken."
+      ]
+    },
+    "havo-2022-t3-q36": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Koppel het ontbreken van de milt aan de bloedbestanddelen die normaal mede door de milt uit de circulatie worden verwijderd. Denk bij bloedstolling niet aan rode bloedcellen."
+        },
+        {
+          "stage": 2,
+          "text": "Bloedplaatjes spelen een directe rol bij de vorming van een bloedprop. Het gezochte bestanddeel is dus bloedplaatjes (trombocyten), niet fibrine of rode bloedcellen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV: bloedplaatjes. De vraag vraagt om herkenning van het bloedbestanddeel dat bij verhoogde stollingsneiging na splenectomie betrokken is; geen BiNaS-tabel toegevoegd omdat de relevante tabelverwijzing niet noodzakelijk is voor deze identificatie."
+      ]
+    },
+    "havo-2022-t3-q37": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk jonge en oude rode bloedcellen op hun vervormbaarheid. Bij het ouder worden wordt het celmembraan stugger en kan de cel minder gemakkelijk van vorm veranderen."
+        },
+        {
+          "stage": 2,
+          "text": "De spleetvormige openingen in de wand van de sinussen laten vooral vervormbare rode bloedcellen door. Stuggere oude cellen blijven in de rode pulpa achter en komen niet in de sinussen terecht."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV: oude rode bloedcellen worden stugger en blijven daardoor in de rode pulpa/het weefsel achter; zij komen niet via de spleetjes in de wand in de sinus. Geen directe BiNaS-tabel gevonden die deze mechanische selectie in de milt afbeeldt."
+      ]
+    },
+    "havo-2022-t3-q38": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "88B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Het gaat om het zenuwstelsel dat de activiteit van organen onbewust aanpast aan inspanning. Kijk in BiNaS 7, tabel 88B, naar de functionele indeling van het zenuwstelsel."
+        },
+        {
+          "stage": 2,
+          "text": "Het vrijkomen van extra bloed uit de milt bij inspanning hoort bij de activerende, sympathische tak van het autonome zenuwstelsel: het orthosympathische zenuwstelsel. Het juiste antwoord is B."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV: B, het orthosympathische zenuwstelsel. BiNaS 7 tabel 88B (Indeling zenuwstelsel) is eerder visueel gecontroleerd; de tabel ondersteunt het onderscheid tussen animale en autonome en de sympathische/parasympathische indeling."
+      ]
+    },
+    "havo-2022-t3-q39": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84L2",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84L2 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een vaccinatie brengt antigenen in contact met het afweersysteem. B-cellen kunnen daardoor differentiëren tot plasmacellen die antistoffen maken; antigenen en antistoffen zijn dus niet hetzelfde."
+        },
+        {
+          "stage": 2,
+          "text": "Antistoffen binden specifiek aan antigenen op bacteriën. Een fagocyt kan vervolgens de bacterie of het antigeen-antistofcomplex opnemen. De juiste combinatie is antistoffen en de bacterie wordt gefagocyteerd (D). BiNaS 7, tabel 84L2, laat de humorale afweer en fagocytose zien."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV: D — antistoffen; de bacterie wordt gefagocyteerd. BiNaS 7 tabel 84L2 (Humorale en cellulaire immuniteit) is in het privé-exemplaar visueel gecontroleerd; de afbeelding toont antigeenherkenning, B-celactivatie, plasmacellen/antistoffen en fagocytose."
+      ]
+    },
+    "havo-2022-t3-q40": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "87B",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de werkelijke lichaamstemperatuur (38 °C) met het nieuwe regel- of normniveau (40 °C), niet met de normale lichaamstemperatuur. Het lichaam reageert alsof het te koud is."
+        },
+        {
+          "stage": 2,
+          "text": "Onder het verhoogde normniveau zal het lichaam warmte produceren en vasthouden: rillen treedt wel op. Zweten en het warm hebben passen bij een lichaamstemperatuur boven het normniveau en treden hier niet op. BiNaS 7, tabel 87B, ondersteunt de hypothalamische temperatuurregeling; de verhoging van het normniveau door koorts volgt uit de context."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 15–17 en officieel CV visueel gecontroleerd. CV-volgorde: rillen wel, zweten niet, warm hebben niet. De lichaamstemperatuur van 38 °C ligt onder de verhoogde normwaarde van 40 °C. BiNaS 7 tabel 87B (Warmteregulatie) is visueel gecontroleerd; toont hypothalamische thermoreceptoren en het regelcentrum, maar de koortsgerelateerde verhoging van het normniveau komt uit de examcontext."
+      ]
     }
   }
 }
