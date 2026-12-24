@@ -138,7 +138,7 @@ function renderCv(q){
  const amendment=/\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(q.answerText||"")&&(q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
  if(amendment)root.append(makeCard("Aanvulling op het correctievoorschrift",questionLabel(q),path.replace(/\.jpg(\?.*)?$/,"-amendment.jpg$1"),"Aanvulling op het correctievoorschrift"));
  $("thread-cv-section").hidden=false;
-}}
+}
 function renderSource(q){
  const root=$("thread-source");root.replaceChildren();
  const group=(dataset?.contextGroups||[]).find(item=>(item.questionIds||[]).includes(q.id));
