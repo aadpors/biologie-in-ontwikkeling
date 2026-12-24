@@ -14,9 +14,9 @@
     "questionCount": 1189,
     "existingReferences": 31,
     "notStarted": 1158,
-    "referenceVerified": 0,
+    "referenceVerified": 1,
     "noBinasNeeded": 0,
-    "hintsDrafted": 48,
+    "hintsDrafted": 49,
     "validated": 0
   },
   "questions": {
@@ -2128,12 +2128,14 @@
       "questionId": "havo-2022-t2-q04",
       "bundleComplete": true,
       "sourceFingerprint": "5f45b27a2664b2e74737fe30210f81fda427571c80957a481e3ce00a32319485",
-      "status": "not_started",
-      "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "status": "reference_verified",
+      "referenceTables": [
+        "85D"
+      ],
+      "hintsStatus": "drafted_need_review",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "BiNaS 7 tabel 85D visueel gecontroleerd; osmoregulatie, Na+-reabsorptie, waterreabsorptie en bloeddruk sluiten aan op de CV-mechanismen. Twee hints voorbereid; inhoudelijke volledige validatie en publicatiereview nog nodig."
     },
     "havo-2022-t2-q05": {
       "questionId": "havo-2022-t2-q05",
