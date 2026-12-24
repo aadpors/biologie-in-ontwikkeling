@@ -8,8 +8,8 @@
   },
   "rightsAndPrivacy": "BiNaS is a privately held reference only. This file contains table identifiers and BioScope question IDs; no BiNaS text, images, scans, or extracted table contents.",
   "totals": {
-    "uniqueTableReferences": 35,
-    "questionsWithBiNaSReference": 33
+    "uniqueTableReferences": 39,
+    "questionsWithBiNaSReference": 39
   },
   "tables": [
     {
@@ -124,16 +124,31 @@
     },
     {
       "edition": "7e editie",
-      "table": "71M1",
+      "table": "71G",
       "questionIds": [
-        "havo-2022-t1-q08"
+        "havo-2022-t2-q32"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71M1 (gebruik van plasmiden bij genetische modificatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De figuur toont een algemene methode voor het inbrengen en laten functioneren van een gewenst gen; zij beschrijft niet specifiek de zouttolerantiegenen van deze algensoorten."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71G (genetische code) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Genetische code",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
+      "table": "71M1",
+      "questionIds": [
+        "havo-2022-t1-q08",
+        "havo-2022-t2-q33"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71M1 (gebruik van plasmiden bij genetische modificatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De figuur toont een algemene methode voor het inbrengen en laten functioneren van een gewenst gen; zij beschrijft niet specifiek de zouttolerantiegenen van deze algensoorten.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71M1 (gebruik van plasmiden bij genetische modificatie en het inbrengen van een gen in planten) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Gebruik van plasmiden",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -191,16 +206,31 @@
     },
     {
       "edition": "7e editie",
-      "table": "82F",
+      "table": "82E",
       "questionIds": [
-        "havo-2022-t1-q42"
+        "havo-2022-t2-q29"
       ],
       "policies": [
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82F (samenstelling van verteringssappen, waaronder maagsap) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82E (verteringsenzymen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Verteringsenzymen",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
+      "table": "82F",
+      "questionIds": [
+        "havo-2022-t1-q42",
+        "havo-2022-t2-q29"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82F (samenstelling van verteringssappen, waaronder maagsap) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 82F (samenstelling van verteringssappen, met onder meer pH-waarden) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Samenstelling verteringssappen",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -308,6 +338,19 @@
     },
     {
       "edition": "7e editie",
+      "table": "84J4",
+      "questionIds": [
+        "havo-2022-t2-q35"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84J4 (ontstekingsreactie en fagocyten/macrofagen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Ontstekingsreactie",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
+    },
+    {
+      "edition": "7e editie",
       "table": "84L2",
       "questionIds": [
         "havo-2022-t1-q38"
@@ -405,16 +448,18 @@
       "questionIds": [
         "havo-2022-t1-q09",
         "havo-2022-t1-q10",
-        "havo-2022-t1-q13"
+        "havo-2022-t1-q13",
+        "havo-2022-t2-q34"
       ],
       "policies": [
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (zenuwcellen en de verbinding tussen sensorische zenuwcel, schakelneuron en motorische zenuwcel) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding. De tabel toont algemene zenuwceltypen en verbindingen, maar beeldt de kniepeesreflex niet specifiek af.",
         "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (motorische zenuwcellen en hun verbinding met spiervezels) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
-        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (Schwann-cellen en myelineschede rond axonen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (Schwann-cellen en myelineschede rond axonen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding.",
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88A (zenuwcellen, Schwanncellen en myelineschede) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
       ],
-      "title": null,
-      "titleStatus": "not_checked_against_private_binas_7",
-      "verificationStatus": "reference_only_not_content_verified"
+      "title": "Zenuwcellen",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
@@ -445,6 +490,19 @@
       "title": null,
       "titleStatus": "not_checked_against_private_binas_7",
       "verificationStatus": "reference_only_not_content_verified"
+    },
+    {
+      "edition": "7e editie",
+      "table": "88F",
+      "questionIds": [
+        "havo-2022-t2-q36"
+      ],
+      "policies": [
+        "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88F (uitwisseling van K+ en Na+ door het celmembraan bij een actiepotentiaal) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+      ],
+      "title": "Uitwisseling K+ en Na+ door celmembraan bij actiepotentiaal",
+      "titleStatus": "checked_against_private_binas_7",
+      "verificationStatus": "question_and_table_visually_checked"
     },
     {
       "edition": "7e editie",
