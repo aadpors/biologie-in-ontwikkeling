@@ -9492,9 +9492,18 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De leerling verbindt een laag hemoglobinegehalte aan verminderd zuurstoftransport en de gevolgen voor inspanning. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "rationale": "De kandidaat legt het verband tussen een lager hemoglobinegehalte, minder zuurstoftransport door het bloed en vervolgens minder aerobe dissimilatie/energievoorziening in spieren. De twee opeenvolgende CV-criteria toetsen zowel bloedtransport als dissimilatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificatie 3; M2.3, specificatie 1",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "uitleggen",
+        "evidence": "CV: minder zuurstoftransport/beschikbare zuurstof (1p), waardoor minder verbranding/aerobe dissimilatie en minder beschikbare energie in spieren (1p). O1.6 spec. 3 en M2.3 spec. 1 zijn beide inhoudelijk nodig.",
+        "official_codes": [
+          "B3.6",
+          "B2.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9538,9 +9547,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag interpreteert bloedwaarden van erytrocyten, hemoglobine en ferritine bij een ijzertekort. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "rationale": "De kandidaat interpreteert hematocriet, hemoglobinegehalte en ferritine in bloed bij een vermoeden van ijzertekort en beoordeelt drie uitspraken met een formule voor de totale hoeveelheid ferritinegebonden ijzer. De bloedbestanddelen en hemoglobine maken O1.6 de passende biologische koppeling; de berekening is ondersteunend.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificatie 3",
+        "mastery_level": "toepassen",
+        "mastery_verb": "beoordelen",
+        "evidence": "CV: uitspraak 1 juist, 2 onjuist, 3 juist. Opgave vergelijkt hematocriet, hemoglobine en ferritine met gemiddelden en geeft Y = 120 × m × FB. De centrale biologische inhoud is bloedbestanddelen/hemoglobine en ijzerstatus.",
+        "official_codes": [
+          "B3.6"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9586,9 +9603,17 @@
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
         "concept_code": "M3.1 Genexpressie",
-        "rationale": "De leerling voorspelt hoe de genexpressie van Dmt1 en ferroportine reageert op een lage ijzerconcentratie. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.1 Genexpressie.",
+        "rationale": "De kandidaat voorspelt hoe de genexpressie van twee transporteiwitten in darmcellen verandert bij een lage ijzerconcentratie in het bloed. De vraag toetst dat verschillende eiwitten verschillend gereguleerd/gemaakt kunnen worden in samenhang met de functie van ijzeropname en -afgifte.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "M3.1, specificatie 2",
+        "mastery_level": "toepassen",
+        "mastery_verb": "voorspellen",
+        "evidence": "Opgave toont Dmt1 voor Fe2+-opname vanuit de darmholte en ferroportine voor transport naar het bloed; bij lage bloedijzerconcentratie is de juiste combinatie hogere Dmt1- en lagere ferroportine-expressie (CV: A).",
+        "official_codes": [
+          "C1.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9633,9 +9658,17 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.1 Homeostase",
-        "rationale": "De leerling verklaart hoe natriuminname, vochtverschuiving en vaatverwijding de bloeddruk beïnvloeden. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.1 Homeostase.",
+        "rationale": "De vraag vraagt een causale uitleg van bloeddrukregulatie: natriuminname verhoogt de osmotische waarde van het bloed, waardoor meer water wordt vastgehouden en de bloeddruk stijgt; vaatverwijding verlaagt vervolgens de vaatweerstand en de bloeddruk. Dit is regulatie van een inwendige variabele.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.1, specificatie 1",
+        "mastery_level": "begrijpen",
+        "mastery_verb": "uitleggen",
+        "evidence": "CV drie zelfstandige criteria: hogere osmotische waarde/concentratie Na+ (1p), meer waterretentie en hogere bloeddruk (1p), vaatverwijding verlaagt weerstand/vergroot ruimte en verlaagt bloeddruk (1p).",
+        "official_codes": [
+          "B4.1"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9679,9 +9712,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.5 Uitscheiding",
-        "rationale": "De vraag herkent de nierfunctie die natriumuitscheiding regelt en lokaliseert het proces in het nefron. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.5 Uitscheiding.",
+        "rationale": "De kandidaat herkent reabsorptie/terugresorptie in de nierbuisjes als het proces waarmee de hoeveelheid natriumionen in de urine wordt geregeld. Dit is rechtstreeks de rol van de nieren bij uitscheidingsprocessen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.5, specificatie 3",
+        "mastery_level": "toepassen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV: antwoord B — reabsorptie (terugresorptie) in nierbuisjes.",
+        "official_codes": [
+          "B3.5"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9724,10 +9765,18 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De leerling koppelt de elasticiteit van bloedvatwanden aan de functie van verschillende typen bloedvaten. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan.",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De kandidaat koppelt elasticiteit van bloedvatwanden aan het type bloedvat waar druk- en volumeveranderingen relevant zijn. De juiste combinatie is elastischer en slagaders; dit betreft de relatie tussen bouw en functie van bloedvaten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificatie 2",
+        "mastery_level": "toepassen",
+        "mastery_verb": "herkennen",
+        "evidence": "CV: antwoord C — elastischer, slagaders. Opgave vraagt expliciet hoe de vaatwand verandert en in welk type bloedvat dit het belangrijkst is.",
+        "official_codes": [
+          "B3.6"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9768,12 +9817,20 @@
       "question_number": 7,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "M2",
-        "endterm_label": "M2 · Stofwisseling van de cel",
-        "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De leerling beoordeelt welke omgevingsfactoren de kieming en groei van een avocadopit beperken. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De kandidaat beoordeelt temperatuur, water en zuurstof als mogelijke beperkende abiotische factoren voor de groei van een plant in de gegeven omstandigheden. De vraag toetst het herkennen van de rol van abiotische factoren en beperkende factoren; de bestaande koppeling aan assimilatie/dissimilatie was te specifiek voor wat de vraag daadwerkelijk vraagt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "toepassen",
+        "mastery_verb": "beoordelen",
+        "evidence": "Opgave: gekiemde avocadopit staat bij 11 °C en krijgt weinig water; beoordeel temperatuur, water en zuurstof als beperkende factoren. CV: 1 wel, 2 wel, 3 niet. Hoofdkoppeling P1.3 spec. 2 (abiotische/beperkende factoren).",
+        "official_codes": [
+          "B8.3"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -9818,9 +9875,17 @@
         "endterm_code": "A16",
         "endterm_label": "A16 · Kennisontwikkeling en -toepassing",
         "concept_code": "Kennisontwikkeling en -toepassing",
-        "rationale": "De leerling gebruikt kenmerken van een organisme om Phytophthora als heterotrofe eukaryoot te classificeren. Dit valt binnen A16 · Kennisontwikkeling en -toepassing; het bijbehorende concept is Kennisontwikkeling en -toepassing.",
+        "rationale": "De kandidaat past biologische kennis over organismen toe om drie uitspraken over Phytophthora te beoordelen: geen bacterie, geen producent en wel een heterotrofe eukaryoot. De vraag is een classificatie-/kennisvraag en toetst geen zelfstandige ecologische interactie of plantenziektebestrijding.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A16",
+        "mastery_level": "toepassen",
+        "mastery_verb": "classificeren",
+        "evidence": "CV: 1 onjuist, 2 onjuist, 3 juist. Context beschrijft beweeglijke zoösporen en een meercellige zwamvlok; opgave vraagt indeling bacterie/producent/heterotrofe eukaryoot.",
+        "official_codes": [
+          "A16"
+        ],
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
