@@ -4885,6 +4885,141 @@
       "editorialNotes": [
         "Voorlopige hintdraft op basis van bundelgegevens en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
       ]
+    },
+    "havo-2021-t1-q33": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Denk onderscheidend over drie grootheden: het aantal verschillende genen, de hoeveelheid RNA die van die genen wordt gemaakt en de hoeveelheid eiwit die daaruit volgt."
+        },
+        {
+          "stage": 2,
+          "text": "Als de expressie van bloemgenen wordt geremd, verwacht je minder RNA en daardoor minder bijbehorend eiwit; het aantal verschillende genen hoeft niet te veranderen."
+        }
+      ]
+    },
+    "havo-2021-t1-q34": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees de chromosoomnotatie stap voor stap: 46 of 47 chromosomen, XX voor een meisje en de extra chromosoomafwijking apart."
+        },
+        {
+          "stage": 2,
+          "text": "Een extra isochromosoom i(18p) bevat twee korte armen van chromosoom 18. Tel dit als één extra chromosoom: 47, XX, +i(18p)."
+        }
+      ]
+    },
+    "havo-2021-t1-q35": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk eerst de druk in de linker- en rechterharthelft; bloed stroomt van hogere naar lagere druk."
+        },
+        {
+          "stage": 2,
+          "text": "Bij een opening tussen de boezems stroomt bloed van de linkerboezem naar de rechterboezem. Daardoor krijgt de longcirculatie extra bloed te verwerken en stijgt de druk in de longen."
+        }
+      ]
+    },
+    "havo-2021-t1-q36": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Speekselamylase werkt normaal in de mond. Denk na over wat er verandert zodra het voedsel in de maag terechtkomt."
+        },
+        {
+          "stage": 2,
+          "text": "De maag heeft een lage pH. Daardoor werkt amylase niet meer goed en kan het enzym bovendien worden afgebroken; zetmeel wordt daar dus niet verder door speekselamylase verteerd."
+        }
+      ]
+    },
+    "havo-2021-t1-q37": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een voedselweb bevat verschillende trofische niveaus. Als reducenten al genoemd zijn, zoek dan naar de basis van de energiestroom."
+        },
+        {
+          "stage": 2,
+          "text": "Het ontbrekende niveau bestaat uit producenten: autotrofe organismen die lichtenergie vastleggen. Alleen 'planten' is volgens het CV te beperkt; ook andere autotrofen vallen hieronder."
+        }
+      ]
+    },
+    "havo-2021-t1-q38": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Tijdens de winterslaap is de stofwisseling laag. Wat gebeurt er met activiteit, lichaamstemperatuur en energieverbruik als een vleermuis wakker wordt?"
+        },
+        {
+          "stage": 2,
+          "text": "Vaker ontwaken verhoogt activiteit en energieverbruik. Daardoor wordt meer vet gedissimileerd/verbrand en raken de vetreserves eerder op."
+        }
+      ]
+    },
+    "havo-2021-t1-q39": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een controlegroep moet verschillen van de experimentele groepen in precies de onderzochte factor, niet in de overige omstandigheden."
+        },
+        {
+          "stage": 2,
+          "text": "De controlegroep krijgt dezelfde fysiologische zoutoplossing, maar zonder schimmel. Zo kun je sterfte toeschrijven aan de aanwezigheid van de schimmel en niet aan de injectie zelf."
+        }
+      ]
+    },
+    "havo-2021-t1-q40": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Koppel het aantal ontwakingen aan de temperatuurregistratie: ieder ontwaken gaat samen met een tijdelijke stijging van de lichaamstemperatuur."
+        },
+        {
+          "stage": 2,
+          "text": "De EUPd-groep ontwaakt het vaakst. Kies daarom de grafiek met de meeste afzonderlijke temperatuurpieken; volgens het CV is dat diagram B."
+        }
+      ]
+    },
+    "havo-2021-t1-q41": {
+      "editorialNotes": [
+        "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Beoordeel EUPd en NAPd afzonderlijk en gebruik zowel de verspreidingsgegevens als de uitkomsten van het experiment."
+        },
+        {
+          "stage": 2,
+          "text": "EUPd komt niet voor in Noord-Amerika en is daarom geen aannemelijke oorzaak van de massale sterfte daar. NAPd komt er wel voor en veroorzaakte sterfte in het experiment, dus kan wel verantwoordelijk zijn."
+        }
+      ]
     }
   }
 }
