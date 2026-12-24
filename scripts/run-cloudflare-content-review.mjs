@@ -158,7 +158,9 @@ function reviewerResultMatches(verifier, question) {
     verifier?.sourceFingerprint === question.sourceFingerprint &&
     verifier?.verdict === "pass" &&
     Array.isArray(verifier.issues) &&
-    verifier.issues.length === 0;
+    verifier.issues.length === 0 &&
+    typeof verifier.rationale === "string" &&
+    verifier.rationale.trim().length >= 20;
 }
 
 async function main() {
