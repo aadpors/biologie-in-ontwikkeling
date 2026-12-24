@@ -1,0 +1,256 @@
+export const CLOUDFLARE_MODELS = Object.freeze({
+  primary: "@cf/google/gemma-4-26b-a4b-it",
+  verifier: "@cf/meta/llama-4-scout-17b-16e-instruct"
+});
+
+export const REVIEW_LIMITS = Object.freeze({
+  dailyEstimatedNeurons: 7000,
+  maxQuestionsPerRun: 8,
+  maxImagesPerQuestion: 8,
+  maxOutputTokens: 1400,
+  imageTokenReserve: 12000
+});
+
+export function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+import { createHash } from "node:crypto";
+
+export function extractResponseText(payload) {
+  const result = payload?.result;
+  if (typeof result?.response === "string") return result.response;
+  if (typeof result?.choices?.[0]?.message?.content === "string") return result.choices[0].message.content;
+  if (typeof payload?.choices?.[0]?.message?.content === "string") return payload.choices[0].message.content;
+  throw new Error("Cloudflare AI response bevat geen herkenbare tekstuitvoer.");
+}
+
+export function parseJsonResponse(payload) {
+  const raw = extractResponseText(payload).trim();
+  const cleaned = raw.startsWith("```")
+    ? raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "")
+    : raw;
+  try {
+    const value = JSON.parse(cleaned);
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("JSON is geen object.");
+    return value;
+  } catch (error) {
+    throw new Error("Modeluitvoer is geen geldig JSON-object: " + error.message);
+  }
+}
+
+export function getAllowedImageUrl(url) {
+  if (typeof url !== "string") return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" || parsed.hostname !== "raw.githubusercontent.com") return null;
+    if (parsed.pathname.split("/")[1] !== "aadpors") return null;
+    if (parsed.pathname.split("/")[2] !== "biologie-in-ontwikkeling") return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+export function collectQuestionImages(group, question, maxImages = REVIEW_LIMITS.maxImagesPerQuestion) {
+  const candidates = [
+    ...(group?.contextImages || []),
+    ...(question?.questionImages || []),
+    ...(question?.answerModelImages || []),
+    ...(question?.supplementImages || [])
+  ];
+  const seen = new Set();
+  const images = [];
+  for (const item of candidates) {
+    const url = getAllowedImageUrl(item?.url);
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    images.push({ url, kind: item.kind || "source_image", sha256: item.sha256 || null });
+    if (images.length > maxImages) {
+      return { images: [], valid: false, reason: "too_many_source_images" };
+    }
+  }
+  return { images, valid: images.length > 0, reason: images.length ? null : "no_accessible_source_images" };
+}
+
+export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVIEW_LIMITS.maxOutputTokens } = {}) {
+  const inputTokens = Math.ceil(String(text || "").length / 3) +
+    Math.max(0, Math.ceil(Number(imageCount || 0))) * REVIEW_LIMITS.imageTokenReserve;
+  const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + maxOutputTokens * 27273 / 1_000_000);
+  const verifier = Math.ceil(inputTokens * 24545 / 1_000_000 + 900 * 77273 / 1_000_000);
+  // Reserve using the higher rate for both sequential model calls.
+  return Math.max(1, primary + verifier);
+}
+
+export function validateSyllabusResult(result, { question, taxonomy, specificationText }) {
+  const errors = [];
+  const level = question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo";
+  const active = taxonomy?.levels?.[level]?.["2028"];
+  if (!active || !Array.isArray(active.endterms)) errors.push("active_2028_taxonomy_missing");
+  if (result?.questionId !== question?.questionId) errors.push("question_id_mismatch");
+  if (result?.sourceFingerprint !== question?.sourceFingerprint) errors.push("source_fingerprint_mismatch");
+  const current = result?.current;
+  if (!current || typeof current !== "object") errors.push("current_mapping_missing");
+  if (current && active) {
+    const endterm = active.endterms.find(item => item.code === current.endterm_code);
+    if (!endterm) errors.push("unknown_ce_2028_endterm_code");
+    if (endterm && !endterm.concepts.includes(current.concept_code)) errors.push("unknown_concept_for_endterm");
+    if (endterm && endterm.label !== current.endterm_label) errors.push("endterm_label_mismatch");
+    if (endterm && ["A15", "A16"].includes(endterm.code) && level === "vwo") errors.push("vwo_a15_a16_source_inconsistency");
+    if (current.specification_ref === "F2.4" || current.specification_ref === "F2.4.1") errors.push("invalid_havo_p4_crosswalk");
+    if (typeof current.specification_ref !== "string" ||
+        !String(specificationText || "").toLowerCase().includes(current.specification_ref.toLowerCase())) {
+      errors.push("specification_ref_not_found_in_official_syllabus_text");
+    }
+    const isSkill = endterm?.code?.startsWith("A");
+    if (isSkill) {
+      if (current.mastery_level !== "vaardigheid" || current.mastery_verb !== "n.v.t.") errors.push("invalid_skill_mastery_fields");
+    } else {
+      const levels = taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {};
+      if (!Object.hasOwn(levels, current.mastery_level)) errors.push("invalid_mastery_level");
+      else if (!levels[current.mastery_level].includes(current.mastery_verb)) errors.push("mastery_verb_not_in_syllabus_taxonomy");
+    }
+    if (!String(current.rationale || "").trim() || !String(current.evidence || "").trim()) {
+      errors.push("missing_mapping_rationale_or_evidence");
+    }
+    if (!Array.isArray(current.additional_matches)) errors.push("additional_matches_not_array");
+    else {
+      for (const match of current.additional_matches) {
+        const extra = active.endterms.find(item => item.code === match.endterm_code);
+        if (!extra || !extra.concepts.includes(match.concept_code)) errors.push("invalid_additional_match");
+      }
+    }
+  }
+  if (result?.status !== "ready") errors.push("model_did_not_return_ready_status");
+  return { valid: errors.length === 0, errors };
+}
+
+export function validateBinasResult(result, { question, binasIndex }) {
+  const errors = [];
+  if (result?.questionId !== question?.questionId) errors.push("question_id_mismatch");
+  if (result?.sourceFingerprint !== question?.sourceFingerprint) errors.push("source_fingerprint_mismatch");
+  if (!["ready", "no_binas_needed", "control_required"].includes(result?.status)) errors.push("invalid_binas_status");
+  if (!Array.isArray(result?.referenceTables)) errors.push("reference_tables_not_array");
+  const known = new Set((binasIndex?.tables || []).map(item => item.table));
+  for (const reference of result?.referenceTables || []) {
+    if (!known.has(reference.table)) errors.push("unknown_binas_table_id");
+    if (!String(reference.rationale || "").trim()) errors.push("missing_table_rationale");
+  }
+  if (!Array.isArray(result?.hints) || result.hints.length !== 2 ||
+      result.hints.some((hint, index) => hint?.stage !== index + 1 || typeof hint.text !== "string" || !hint.text.trim())) {
+    errors.push("exactly_two_ordered_hint_stages_required");
+  }
+  const combined = JSON.stringify(result || {}).toLowerCase();
+  if (/(r2\.dev|workers\.dev|http)/i.test(combined)) errors.push("unexpected_url_in_binas_output");
+  if (result?.status === "no_binas_needed" && (result.referenceTables || []).length) {
+    errors.push("no_binas_status_with_table_references");
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
+  const source = {
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    exam: group.exam,
+    context: group.context,
+    currentRubric: question.rubric?.current || null,
+    question: question.question,
+    officialAssessment: question.officialAssessment,
+    editorialNotes: question.editorialNotes,
+    existingBiNaSResources: question.existingBiNaSResources,
+    existingHints: question.preparedHints
+  };
+  if (lane === "syllabus") {
+    const level = group.exam.level;
+    const syllabus = taxonomy?.rubriceringGuidance2028?.specificationTextByLevel?.[level]?.content;
+    const validCodes = taxonomy?.levels?.[level]?.["2028"]?.endterms || [];
+    if (!syllabus || !validCodes.length) throw new Error("Actuele CvTE 2028-taxonomie ontbreekt voor " + level);
+    return {
+      system: [
+        "Je bent een onafhankelijke inhoudsredacteur voor de BioScope-examenrubricering.",
+        "Gebruik uitsluitend de meegeleverde CvTE-syllabus CE 2028 versie 2 voor het opgegeven niveau.",
+        "Lees vraag, contextbeelden, officieel correctievoorschrift en aanvullingen samen.",
+        "Kies exact één primaire eindterm en alleen aanvullende codes bij zelfstandige rechtstreeks getoetste handelingen.",
+        "Gebruik geen SLO-indeling vanaf 2029 en geen uitsluitend-SE-onderdelen.",
+        "Vwo A15/A16 heeft een broninconsistentie: wijs deze codes niet toe; geef control_required.",
+        "Havo P4.4 blijft P4.4 met officiële crosswalk F2. Bedenk geen F2.4.",
+        "Beheersingsniveau komt uit de specificatie, werkwoord uit de exacte kandidaat-specificatie, niet uit de vraagformulering.",
+        "Geef uitsluitend JSON volgens het gevraagde schema. Verzin geen details. Bij twijfel: control_required."
+      ].join("\n"),
+      primary: {
+        task: "Maak een detailrubricering aan de actieve CvTE-syllabus.",
+        source,
+        validEndterms: validCodes,
+        officialSyllabusSpecificationText: syllabus,
+        outputSchema: {
+          status: "ready|control_required",
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          current: {
+            endterm_code: "exacte code uit validEndterms",
+            endterm_label: "exacte label uit validEndterms",
+            concept_code: "exact deelconcept uit endterms[].concepts",
+            rationale: "korte inhoudelijke onderbouwing",
+            specification_ref: "letterlijke specificatiereferentie uit officiële syllabus",
+            mastery_level: "vaardigheid of exact sleutelwoord uit masteryLevels",
+            mastery_verb: "n.v.t. voor domein A, anders exact werkwoord uit masteryLevels",
+            evidence: "specifiek bewijs uit vraag/context/CV",
+            additional_matches: []
+          },
+          uncertainties: []
+        }
+      },
+      reviewer: (primary) => ({
+        task: "Controleer de concept-rubricering onafhankelijk en probeer fouten te vinden. Keur alleen goed als elke code en specificatie exact bestaat, de toetsing direct is, bewijs aansluit op CV en context, en geen CE/SE of havo/vwo-verwarring bestaat.",
+        source,
+        officialSyllabusSpecificationText: syllabus,
+        validEndterms: validCodes,
+        proposedReview: primary,
+        outputSchema: { verdict: "pass|reject", questionId: question.questionId, sourceFingerprint: question.sourceFingerprint, issues: [], rationale: "..." }
+      })
+    };
+  }
+  if (lane === "binas") {
+    const tables = (binasIndex?.tables || []).map(table => ({
+      table: table.table,
+      title: table.title,
+      policies: table.policies,
+      verifiedQuestionIds: table.verifiedQuestionIds,
+      verificationStatus: table.verificationStatus
+    }));
+    return {
+      system: [
+        "Je bent een inhoudsredacteur voor BiNaS 7-hints in BioScope.",
+        "De volledige BiNaS-PDF en de tabelpagina's zijn NIET beschikbaar in deze AI-run.",
+        "Gebruik uitsluitend de meegeleverde eigen BioScope-tabelindex en bestaande metadata. Verzin nooit tabelnummers.",
+        "Een nieuwe tabelkoppeling is altijd een kandidaat en niet inhoudelijk gevalideerd tegen de originele pagina.",
+        "Schrijf twee korte Nederlandse hintstappen in eigen woorden die aansluiten op de vraag, context en officiële beoordeling.",
+        "Kopieer geen BiNaS-tekst, waarden, afbeeldingen of andere beschermde tabelinhoud.",
+        "Kies no_binas_needed alleen als geen tabel rechtstreeks iets toevoegt. Bij twijfel control_required.",
+        "Geef uitsluitend JSON volgens het gevraagde schema."
+      ].join("\n"),
+      primary: {
+        task: "Beoordeel of BiNaS 7 rechtstreeks nodig is en schrijf twee stapsgewijze hints.",
+        source,
+        tableIndex: tables,
+        outputSchema: {
+          status: "ready|no_binas_needed|control_required",
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          referenceTables: [{ table: "bestaand tabel-ID", rationale: "eigen korte motivatie" }],
+          hints: [{ stage: 1, text: "..." }, { stage: 2, text: "..." }],
+          uncertainties: []
+        }
+      },
+      reviewer: (primary) => ({
+        task: "Controleer de inhoud en de bronbeperkingen. Verwerp een niet-bestaand tabel-ID, een tabel die de vraag niet rechtstreeks helpt, hints die het antwoord weggeven, hints die BiNaS-tabelinhoud kopiëren of een onbewezen claim dat de originele BiNaS-pagina is gecontroleerd. De originele BiNaS-pagina is niet beschikbaar; erken die beperking.",
+        source,
+        tableIndex: tables,
+        proposedReview: primary,
+        outputSchema: { verdict: "pass|reject", questionId: question.questionId, sourceFingerprint: question.sourceFingerprint, issues: [], rationale: "..." }
+      })
+    };
+  }
+  throw new Error("Onbekende review lane: " + lane);
+}
