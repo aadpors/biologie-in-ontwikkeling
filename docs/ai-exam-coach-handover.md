@@ -2489,3 +2489,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Geen 2029 SLO-koppelingen geactiveerd of aangepast.
 - **Voortgang detailcontrole:** 213 van 1.189 vragen herbeoordeeld; 976 wachten nog.
 - Volgende batch: havo 2022 tijdvak 2 Q17–24.
+
+
+### Rubricering detailcontrole CvTE-syllabus 2028 — batch havo 2022 tijdvak 2 Q17–24 (24 december 2026)
+
+- Q17: **O1.4 Vertering (B3)** — een kortere verblijfsduur van de voedselbrij in de dikke darm verhindert effectieve waterresorptie. CV: verblijfsduur verkort / voedselbrij verlaat darm te snel.
+- Q18: **P4.4 Soortvorming (F2)** — geografische isolatie en geen huidige voortplanting bewijzen niet dat twee soorten zijn ontstaan; mogelijk vruchtbare nakomelingen, weinig genetische verschillen of te korte scheiding. CV geeft drie aanvaardbare redeneringen.
+- Q19: **P4.3 Selectie (F2)** — selectiefactoren bij bruinvissen: zuurstofconcentratie van het water wel; diepte waarop prooidieren voorkomen niet. CV antwoord C.
+- Q20: **O2.2 Hormonale regulatie, met O2.1 Homeostase als inhoudelijk deelaspect (B4)** — vergelijken van ADH-afgifte en urine-osmotische waarde bij zoet- en zoutwaterbruinvissen; CV antwoord D (beide lager bij Yangtze-variant). Het betreft één geïntegreerde meerkeuzevraag, geen zelfstandige tweede scorehandeling.
+- Q21: **P4.2 Variatie (F2), contextueel P4.1 Populatie** — kleine populatie heeft minder genetische variatie en is kwetsbaarder bij verandering, of inteelt veroorzaakt recessieve afwijkingen en sterfte. CV kent één punt toe voor genetisch aspect en één voor gevolg voor populatieoverleving.
+- Q22: **P1.3 Dynamiek en evenwicht (B8)** — dezelfde tandpasta maakt abiotische omstandigheden in de mond meer gelijk, wat leidt tot een meer overeenkomstig speekselmicrobioom.
+- Q23: **A1 Informatievaardigheden** — juiste grafiek selecteren voor hypothese: meer zoenen per week hangt samen met een kleiner verschil in speekselmicrobioom; CV antwoord D (diagram 4).
+- Q24: **A5 Onderzoeken** — functie van voormeting uitleggen: uitgangsniveau van melkzuurbacteriën vaststellen om overdracht via tongzoen te kunnen aantonen. Alleen 'controlemeting' noemen is volgens het CV onvoldoende.
+- Vraaguitsneden en gedeelde contexten zijn gecontroleerd. Het officiële CvTE-correctievoorschrift HA-1018-a-22-2-c is rechtstreeks geraadpleegd; beoordelingsmodel Q17–24 staat op pagina's 6–7. De leerdataset markeert cv_fragments nog als pending; daarom is het officiële PDF zelf als bron gebruikt, niet een niet-bestaand verwerkt CV-fragment. Bron: https://www2.cito.nl/vo/ex2022/HA-1018-a-22-2-c.pdf
+- Geen 2029 SLO-koppelingen geactiveerd of aangepast.
+- **Voortgang detailcontrole:** 221 van 1.189 vragen herbeoordeeld; 968 wachten nog.
+- Volgende batch: havo 2022 tijdvak 2 Q25–32.
