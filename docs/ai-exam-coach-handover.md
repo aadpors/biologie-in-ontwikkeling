@@ -1480,5 +1480,14 @@ De centrale records bevatten per vraag een onderbouwde rationale, bewijs uit opg
 - De beoordelingsnotitie bewaakt de twee afzonderlijke scorepunten uit het CV. De ferritineformule uit de context is niet als aparte tabelverwijzing opgenomen, omdat vraag 1 specifiek het effect van een verlaagd hemoglobinegehalte laat verklaren.
 - De BiNaS-PDF, scans en tabelinhoud zijn niet naar GitHub of Cloudflare gekopieerd.
 
+### Elfde inhoudelijke batch — havo 2022 tijdvak 2, vraag 2 (24 december 2026)
+
+- `havo-2022-t2-q02` gaat over drie uitspraken bij hematocriet, hemoglobine en ferritinegebonden ijzer.
+- Er is bewust geen BiNaS-tabel gekoppeld: de meetwaarden én de formule `Y = 120 × m × FB` staan in de examencontext. Een algemene bloedtabel zou de concrete berekening niet vervangen.
+- Hint 1 laat de leerling hematocriet rechtstreeks vergelijken (41% tegenover 47%) en hemoglobine per volume rode bloedcellen normaliseren op hematocriet: `9,2/0,41` tegenover `9,8/0,47`. Arthur heeft daarmee niet minder hemoglobine per rode bloedcel.
+- Hint 2 laat de ferritineformule voor beide personen invullen en de eenheden omzetten: Arthur `0,13872 g`, gemiddelde man `1,53 g`, verschil circa `1,39 g` (afgerond `1,4 g`).
+- Het officiële CV-patroon is `1 juist, 2 onjuist, 3 juist`; de score is 2 punten bij drie juiste nummers, 1 punt bij twee en 0 punten bij minder dan twee.
+- Er zijn geen BiNaS-pagina's, scans of tabellen gekopieerd.
+
 Voortgang centrale detailherbeoordeling: **73 van 1.189 vragen voltooid; 1.116 nog open**. Dit omvat havo 2021 tijdvak 1 vragen 1–43 en havo 2021 tijdvak 2 vragen 1–30. De resterende vragen van havo 2021 tijdvak 2 (Q31–42) zijn nog niet herbeoordeeld. De detailreview van centrale rubricering is geen menselijke goedkeuring van de afzonderlijke AI-bronbundels.
 
