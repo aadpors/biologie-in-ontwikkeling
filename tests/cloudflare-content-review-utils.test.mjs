@@ -1,0 +1,141 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  CLOUDFLARE_MODELS,
+  collectQuestionImages,
+  estimateNeuronReserve,
+  parseJsonResponse,
+  validateBinasResult,
+  validateSyllabusResult
+} from "../scripts/cloudflare-content-review-utils.mjs";
+
+const question = {
+  questionId: "havo-2024-t1-q01",
+  sourceFingerprint: "a".repeat(64),
+  rubric: { current: { framework_id: "havo-current-ce-2028" } }
+};
+
+const taxonomy = {
+  levels: {
+    havo: {
+      "2028": {
+        endterms: [
+          { code: "P3", label: "P3 · Interactie in ecosystemen", concepts: ["P3.2 Duurzame ontwikkeling"] }
+        ]
+      }
+    }
+  },
+  rubriceringGuidance2028: {
+    masteryLevels: {
+      havo: { verklaren: ["Uitleggen", "Verklaren"] }
+    }
+  }
+};
+
+test("model configuration uses the selected two independent vision models", () => {
+  assert.equal(CLOUDFLARE_MODELS.primary, "@cf/google/gemma-4-26b-a4b-it");
+  assert.equal(CLOUDFLARE_MODELS.verifier, "@cf/meta/llama-4-scout-17b-16e-instruct");
+});
+
+test("model response parser accepts raw and fenced JSON", () => {
+  assert.deepEqual(parseJsonResponse({ result: { response: '{"ok":true}' } }), { ok: true });
+  assert.deepEqual(parseJsonResponse({ result: { response: '```json\n{"ok":true}\n```' } }), { ok: true });
+  assert.throws(() => parseJsonResponse({ result: { response: "not json" } }), /geen geldig JSON/);
+});
+
+test("image selection only allows the repository's raw GitHub images and deduplicates", () => {
+  const item = { kind: "context", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/a.png", sha256: "b".repeat(64) };
+  const safe = collectQuestionImages({ contextImages: [item, item] }, { questionImages: [] });
+  assert.equal(safe.valid, true);
+  assert.equal(safe.images.length, 1);
+  const external = collectQuestionImages({ contextImages: [{ ...item, url: "https://example.com/image.png" }] }, { questionImages: [] });
+  assert.equal(external.valid, false);
+  assert.equal(external.reason, "no_accessible_source_images");
+});
+
+test("image selection fails closed when the group exceeds the image cap", () => {
+  const contextImages = Array.from({ length: 8 }, (_, i) => ({
+    kind: "context",
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/" + i + ".png"
+  }));
+  const result = collectQuestionImages({ contextImages }, {
+    questionImages: [{ kind: "question", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/q.png" }]
+  });
+  assert.equal(result.valid, false);
+  assert.equal(result.reason, "too_many_source_images");
+});
+
+test("neuron reservation grows with text and image inputs", () => {
+  const small = estimateNeuronReserve({ text: "question", imageCount: 0 });
+  const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
+  assert.ok(small > 0);
+  assert.ok(large > small);
+});
+
+test("syllabus result is accepted only with exact 2028 code, concept and specific reference", () => {
+  const result = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
+      specification_ref: "P3.2",
+      mastery_level: "verklaren",
+      mastery_verb: "Uitleggen",
+      evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
+      additional_matches: []
+    }
+  };
+  assert.equal(validateSyllabusResult(result, {
+    question, taxonomy, level: "havo", specificationText: "P3.2 Duurzame ontwikkeling"
+  }).valid, true);
+
+  const invalid = structuredClone(result);
+  invalid.current.endterm_code = "P9";
+  assert.ok(validateSyllabusResult(invalid, {
+    question, taxonomy, level: "havo", specificationText: "P3.2 Duurzame ontwikkeling"
+  }).errors.includes("unknown_ce_2028_endterm_code"));
+});
+
+test("vwo A15/A16 mappings are rejected for automatic review", () => {
+  const vwoQuestion = {
+    ...question,
+    rubric: { current: { framework_id: "vwo-current-ce-2028" } },
+    questionId: "vwo-2024-t1-q01"
+  };
+  const vwoTaxonomy = {
+    levels: { vwo: { "2028": { endterms: [{ code: "A15", label: "A15 · Contexten", concepts: ["Contexten"] }] } } },
+    rubriceringGuidance2028: { masteryLevels: { vwo: {} } }
+  };
+  const result = {
+    status: "ready",
+    questionId: vwoQuestion.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "A15", endterm_label: "A15 · Contexten", concept_code: "Contexten",
+      rationale: "r", specification_ref: "A15", mastery_level: "vaardigheid", mastery_verb: "n.v.t.",
+      evidence: "e", additional_matches: []
+    }
+  };
+  assert.ok(validateSyllabusResult(result, {
+    question: vwoQuestion, taxonomy: vwoTaxonomy, level: "vwo", specificationText: "A15 Contexten"
+  }).errors.includes("vwo_a15_a16_source_inconsistency"));
+});
+
+test("BiNaS candidate validation requires known table IDs and exactly two hint stages", () => {
+  const index = { tables: [{ table: "84C1" }] };
+  const result = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    referenceTables: [{ table: "84C1", rationale: "De vraag vraagt om hartanatomie." }],
+    hints: [{ stage: 1, text: "Zoek de relevante structuur." }, { stage: 2, text: "Koppel de structuur aan de functie." }]
+  };
+  assert.equal(validateBinasResult(result, { question, binasIndex: index }).valid, true);
+  const bad = structuredClone(result);
+  bad.referenceTables[0].table = "999Z";
+  assert.ok(validateBinasResult(bad, { question, binasIndex: index }).errors.includes("unknown_binas_table_id"));
+});
