@@ -11688,9 +11688,17 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag onderscheidt predatie en parasitisme in de relaties van bloedzuigers met slakken en zoogdieren. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "rationale": "De kandidaat benoemt twee relaties tussen bloedzuigers en andere organismen: larve met waterslak is predatie; volwassen bloedzuiger met zoogdier is parasitisme. Beide relatievormen worden expliciet genoemd in P3.1; de twee deelvragen rechtvaardigen de specificaties 1 en 2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P3.1, specificaties 1 en 2",
+        "mastery_level": "toepassen",
+        "mastery_verb": "onderscheiden",
+        "official_codes": [
+          "D4.1"
+        ],
+        "evidence": "CV maximumscore 2: predatie bij waterslak (1p), parasitisme bij zoogdier (1p).",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -11734,9 +11742,17 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De leerling verklaart hoe een verdovende stof de fitness van bloedzuigers kan vergroten en zo door selectie is ontstaan. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "De kandidaat verklaart dat een verdovende stof bloedzuigers minder snel laat opmerken, waardoor ze langer of meer bloed kunnen zuigen en een grotere overlevings- of voortplantingskans (fitness) hebben. Dit is een selectief voordeel dat via natuurlijke selectie in de populatie kan toenemen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "official_codes": [
+          "F2.3"
+        ],
+        "evidence": "CV twee zelfstandige causale criteria: verdoving zorgt dat de bloedzuiger niet wordt opgemerkt/langer of meer bloed kan zuigen (1p); daardoor grotere overlevingskans, voortplantingskans of fitness (1p).",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -11781,9 +11797,17 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De vraag verbindt hirudine, trombine en fibrine aan de bloedstolling in de bloedsomloop. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "rationale": "De kandidaat koppelt de vier eiwitten aan de bloedstolling: fibrinogeen is het oplosbare plasma-eiwit, hirudine remt trombine, trombine zet fibrinogeen om in fibrine. Dit is de functie van een bestanddeel van bloedplasma binnen transport/bloedstolling.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O1.6, specificatie 3",
+        "mastery_level": "toepassen",
+        "mastery_verb": "ordenen",
+        "official_codes": [
+          "B3.6"
+        ],
+        "evidence": "CV volgorde: 1 fibrinogeen, 2 hirudine, 3 trombine, 4 fibrine. Vier correct 2 punten; twee of drie correct 1 punt.",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
@@ -11828,9 +11852,17 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De leerling benoemt de onafhankelijke en afhankelijke variabele in een vergelijkend veldonderzoek. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "De kandidaat identificeert de onafhankelijke variabele (wel/geen lieslaarzen of blote benen) en de afhankelijke variabele (aantal gevangen bloedzuigers) in een vergelijkend veldonderzoek. Het vaststellen van deze variabelen maakt deel uit van het opstellen van een uitvoerbaar werkplan.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5, specificatie 5",
+        "mastery_level": "toepassen",
+        "mastery_verb": "identificeren",
+        "official_codes": [
+          "A5"
+        ],
+        "evidence": "CV twee punten: onafhankelijke variabele wel/geen lieslaarzen of blote benen (1p); afhankelijke variabele aantal gevangen bloedzuigers (1p). Bij verwisseling in verder correct antwoord totaal 1 punt.",
+        "status": "mapped"
       },
       "from2029": {
         "status": "mapped",
