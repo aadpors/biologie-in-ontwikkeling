@@ -342,6 +342,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       img.addEventListener("error", finish, { once: true });
     }))));
     const complexImageAudit = await complexGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => images.map(img => ({
+      src: img.currentSrc || img.src, alt: img.alt || "",
       naturalWidth: img.naturalWidth, renderedWidth: img.getBoundingClientRect().width,
       loaded: img.complete && img.naturalWidth > 0
     })));
