@@ -7356,9 +7356,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag stelt vast dat de alg zonder licht glucose gebruikt; dat toetst het onderscheid tussen autotrofe en heterotrofe stofwisseling en de benutting van organische stoffen.",
+        "rationale": "De vraag toetst hoe de stofwisseling van een eencellige alg wordt benut in een biotechnologisch productieproces. De alg groeit in een bioreactor zonder licht, met glucose als organische voedingsbron, en gebruikt daarmee een heterotrofe levenswijze. De leerling moet de manier herkennen waarop het metabolisme van een micro-organisme voor productie wordt ingezet.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 10",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 5 beschrijft dat N. oleoabundans zonder licht in een bioreactor wordt gekweekt en dat glucose aan de kweekvloeistof wordt toegevoegd. Het correctievoorschrift geeft C: alleen een heterotrofe levenswijze. Dit is het gebruik van het metabolisme van een micro-organisme in de biotechnologie (M2.3.10).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7401,12 +7407,33 @@
       "question_number": 6,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A5",
-        "endterm_label": "A5 · Onderzoeken",
-        "concept_code": "Onderzoeken",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De leerling bepaalt uit populatiedichtheid, biomassa en nutriëntenconcentraties welke stof de populatiegroei begrenst; dit is het interpreteren van onderzoeksgegevens.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag toetst de rol van een abiotische factor (beschikbaar nitraat) bij de dynamiek van een populatie in een kweekomgeving. De algpopulatie stabiliseert wanneer nitraat uit de kweekvloeistof is verdwenen, terwijl glucose nog aanwezig is. Nitraat is daarom de beperkende factor voor verdere toename van de populatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 6 vraagt welke stof de toename van de algpopulatie in de bioreactor beperkt en uit welk grafiekgegeven dit blijkt. Het correctievoorschrift geeft D: nitraat en het stabiliseren van de populatiedichtheid. In de grafiek daalt de nitraatconcentratie tot nul rond dag 4, terwijl de populatiedichtheid vanaf dat moment stabiliseert en glucose nog aanwezig blijft.",
+        "additional_matches": [
+          {
+            "endterm_code": "A5",
+            "concept_code": "Onderzoeken",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "role": "afzonderlijk toetsonderdeel: uit de meetgegevens in de grafiek de conclusie over de beperkende factor trekken",
+            "rationale": "De leerling moet niet alleen de biologische beperkende factor benoemen, maar ook expliciet aangeven welk onderzoeksgegeven die conclusie ondersteunt. Dat is het trekken van een conclusie uit gegevens van een uitgevoerd onderzoek.",
+            "evidence": "Het tweede deel van vraag 6 vraagt uit welk gegeven in de grafiek de beperkende factor is af te leiden. De populatiedichtheid stabiliseert wanneer de nitraatconcentratie nul bereikt, terwijl glucose in de kweekvloeistof aanwezig blijft. Dit is een conclusie op grond van onderzoeksgegevens (A5.8).",
+            "official_codes": [
+              "A5"
+            ],
+            "endterm_label": "A5 · Onderzoeken"
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
