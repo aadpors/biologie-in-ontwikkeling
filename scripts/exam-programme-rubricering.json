@@ -8421,9 +8421,15 @@
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
         "concept_code": "M3.1 Genexpressie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag koppelt verschillen in genexpressie aan de concentratie van de geproduceerde organische stoffen; daarbij wordt de eiwitproductie als uiting van genexpressie onderzocht.",
+        "rationale": "De vraag verbindt genexpressie aan de gevormde eiwitproducten. Eiwitten ontstaan door expressie van genetische informatie en hun concentratie kan daarom worden gebruikt om verschillen in genexpressie te onderzoeken. De vraag vraagt niet naar de functies van eiwitten, maar naar het type stof dat als product van genexpressie is gemeten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Vraag 25 vermeldt dat onderzoekers verschillen in genexpressie aantoonden via de hoeveelheid van bepaalde organische stoffen en vraagt welk type stoffen is gemeten. Het officiële correctievoorschrift geeft C: eiwitten. Dit sluit aan bij de relatie DNA–RNA–eiwit (M3.1.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8468,9 +8474,15 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt een epigenetische verandering die via de vader samenhangt met een veranderd kenmerk bij nakomelingen; dit betreft erfelijke overdracht en eigenschapsvorming.",
+        "rationale": "De vraag toetst dat een omgevingsfactor (het vetrijke dieet van de vader) via een epigenetische verandering kan doorwerken in eigenschappen van nakomelingen. De nauwste CE-koppeling is M7.1.1: fenotypische eigenschappen ontstaan onder invloed van genotype en milieufactoren. De syllabus specificeert epigenetische overerving niet afzonderlijk; daarom wordt dit niet gepresenteerd als een expliciete syllabusbeschrijving van het mechanisme, maar als de passende koppeling voor de invloed van de omgevingsfactor op het fenotype.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M7.1, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 26 vergelijkt nakomelingen van vaderdieren die een vetrijk dieet of een normaal dieet kregen. Het officiële correctievoorschrift geeft B: een epigenetische verandering. Het verschil volgt dus niet uit een genoom- of puntmutatie, maar uit een omgevingsinvloed die via epigenetische regulatie kan doorwerken in de fenotypische eigenschappen van nakomelingen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
