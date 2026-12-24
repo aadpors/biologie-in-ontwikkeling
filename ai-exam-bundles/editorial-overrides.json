@@ -2835,6 +2835,150 @@
       "editorialNotes": [
         "Opgave, contextfragment 18 en officieel CV visueel gecontroleerd. CV: methode 2 leidt door recombinatie tot grotere genetische diversiteit; daardoor heeft de resistente populatie een grotere kans op overleven bij schimmelmutatie of veranderende milieuomstandigheden. BiNaS 7 tabel 76B (Meiose I, met crossing-over) is in het privé-exemplaar visueel gecontroleerd; toont crossing-over tijdens meiose I."
       ]
+    },
+    "havo-2023-t1-q01": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bekijk de bouw van de vis: de ogen zitten hoog, de bek wijst omhoog, de buik is afgeplat, de borstvinnen staan zijwaarts en de tekening is gevlekt. Kies twee kenmerken die je op de afbeelding kunt aanwijzen."
+        },
+        {
+          "stage": 2,
+          "text": "Leg per gekozen kenmerk uit welk voordeel het geeft op de bodem, bijvoorbeeld prooien of predatoren zien, stabiel op de bodem liggen of minder opvallen. Het CV geeft alleen een punt als het kenmerk én de functie kloppen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 1 en officieel CV visueel gecontroleerd. CV accepteert onder meer ogen boven op de kop voor waarnemen van predatoren, zijwaartse borstvinnen/afgeplatte buik om op de bodem te liggen, omhooggerichte bek om prooien te eten en gevlekte kleur om minder op te vallen. Geen directe BiNaS-koppeling: vorm-functie-redenering op basis van de afbeelding."
+      ]
+    },
+    "havo-2023-t1-q02": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een habitat is de leefomgeving van één bepaalde soort: de plek waar die soort leeft."
+        },
+        {
+          "stage": 2,
+          "text": "Onderscheid de vier begrippen: ecosysteem omvat organismen en hun abiotische omgeving; populatie is een groep soortgenoten in een gebied; voedselweb beschrijft voedselrelaties. De gevraagde leefomgeving heet habitat: B."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 1 en officieel CV visueel gecontroleerd. CV: B, habitat. Geen specifieke BiNaS-tabel nodig; het gaat om de definitie van een ecologisch basisbegrip."
+      ]
+    },
+    "havo-2023-t1-q03": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Biotische factoren komen van levende organismen of hun interacties; abiotische factoren zijn niet-levende omstandigheden van het water."
+        },
+        {
+          "stage": 2,
+          "text": "Kies bijvoorbeeld predatoren of prooidieren als biotische factor en zuurstofconcentratie, watertemperatuur of stroming als abiotische factor. Het CV accepteert ook concurrentie, CO₂, licht en andere genoemde abiotische omstandigheden."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, beide contextfragmenten en officieel CV visueel gecontroleerd. CV accepteert als biotische factoren predatoren, prooidieren of concurrentie; als abiotische factoren zuurstof, CO₂, licht, watertemperatuur of stroming. Geen BiNaS nodig; onderscheid levende en niet-levende omgevingsfactoren."
+      ]
+    },
+    "havo-2023-t1-q04": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De zwarte grondel komt uit een ander leefgebied en heeft dezelfde levenswijze. Denk na over wat een predator daar eet en welke gevolgen introductie in een nieuw ecosysteem kan hebben."
+        },
+        {
+          "stage": 2,
+          "text": "Een goed argument is dat de predator rivierdonderpadden of andere inheemse soorten kan eten, zelf een plaag kan worden of ziekteverwekkers kan meebrengen. Eén concreet risico volstaat volgens het CV."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 1–2 en officieel CV visueel gecontroleerd. CV accepteert predatie op rivierdonderpadden, verdwijnen van andere soorten, een plaag van de geïntroduceerde predator of introductie van ziekteverwekkers. Geen specifieke BiNaS-tabel nodig."
+      ]
+    },
+    "havo-2023-t1-q05": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk een akker met één gewas met een gevarieerd voedselbos. In een monocultuur is voor een plaag veel voedsel van hetzelfde type op één plek beschikbaar."
+        },
+        {
+          "stage": 2,
+          "text": "Leg uit waarom een plaag daardoor gemakkelijker kan toenemen of verspreiden. Het CV accepteert ook dat alle aardappelplanten even gevoelig zijn of dat er weinig predatoren van plaaginsecten zijn. Alleen 'planten zijn genetisch identiek' is onvoldoende."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV accepteert gelijke gevoeligheid, weinig predatoren, veel beschikbaar voedsel voor plaagdieren of gemakkelijke verspreiding. Alleen genetische identiteit is expliciet onvoldoende. Geen directe BiNaS-koppeling."
+      ]
+    },
+    "havo-2023-t1-q06": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Plantenwortels nemen zuurstof uit de lucht tussen bodemdeeltjes op; ze nemen voor dit proces geen zuurstofloos CO₂ op."
+        },
+        {
+          "stage": 2,
+          "text": "De wortels gebruiken zuurstof bij aerobe dissimilatie (celademhaling) om energie vrij te maken uit organische stoffen. Het juiste antwoord is C. BiNaS 7, tabel 68A, ondersteunt de rol van zuurstof bij aerobe dissimilatie."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 3–4 en officieel CV visueel gecontroleerd. CV: C — zuurstof en dissimilatie. BiNaS 7 tabel 68A (Overzicht dissimilatie van glucose) is eerder visueel gecontroleerd en ondersteunt de rol van zuurstof bij aerobe dissimilatie."
+      ]
+    },
+    "havo-2023-t1-q07": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De schimmel krijgt organische stoffen van de plant. De schimmeldraden nemen op hun beurt anorganische stoffen uit de bodem op die de plant kan gebruiken."
+        },
+        {
+          "stage": 2,
+          "text": "Beide soorten hebben voordeel van de samenleving: de schimmel krijgt organische voedingsstoffen en de plant krijgt mineralen. Een symbiose waarbij beide partners voordeel hebben heet mutualisme."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten 3–4 en officieel CV visueel gecontroleerd. CV: mutualisme. Geen specifieke BiNaS-tabel nodig; het gevraagde begrip volgt rechtstreeks uit het voordeel voor beide partners."
+      ]
+    },
+    "havo-2023-t1-q08": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Volg de omzetting van organische stikstof naar nitraat: eerst moeten organische stikstofverbindingen door rottingsbacteriën worden omgezet in ammonium."
+        },
+        {
+          "stage": 2,
+          "text": "Daarna zetten nitrietbacteriën ammonium om in nitriet en nitraatbacteriën nitriet in nitraat. De volgorde is dus 4–3–2. BiNaS 7, tabel 93G, toont de stikstofkringloop."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragment 3 en officieel CV visueel gecontroleerd. CV-volgorde: 4–3–2 (rottingsbacteriën, nitrietbacteriën, nitraatbacteriën). BiNaS 7 tabel 93G (Stikstofkringloop) is eerder visueel gecontroleerd en ondersteunt de opeenvolgende omzettingen."
+      ]
     }
   }
 }
