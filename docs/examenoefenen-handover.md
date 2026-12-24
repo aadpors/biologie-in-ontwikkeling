@@ -747,4 +747,228 @@ De twaalf centrale vraagrecords zijn bijgewerkt met de nieuwe specificatierefere
 
 **Voortgang:** de centrale bronrubricering komt hiermee op **85 van 1.189** volledig op detailniveau beoordeelde vragen; **1.104** blijven open. Na herbouw van de oefendataset is de verwachte verdeling 85 `complete` en 1.104 `pending`; het aantal gemotiveerde `no_direct_match`-vragen wordt dan 3. De gepubliceerde dataset is in deze wijzigingsbranch nog niet herbouwd en blijft dus op de eerder gepubliceerde telling staan totdat de wijziging is samengevoegd en de publicatieworkflow opnieuw is uitgevoerd.
 
-**Vervolg:** begin bij havo 2021 tijdvak 3, vraag 1. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in een latere handover-aanvulling.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 1–8
+
+De eerste twee contextgroepen van havo 2021 tijdvak 3 zijn inhoudelijk herbeoordeeld met de originele CvTE-opgaven en het officiële correctievoorschrift: **“Huidcellen als visvoer” (Q1–4)** en **“Voedsel-allergieën” (Q5–8)**. De beoordeling is gebaseerd op de concrete leerlinghandeling en de scorecriteria; de grafieken en tabellen zijn niet automatisch als domein-A-vaardigheid gekoppeld.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 1 | P3.1 Voedselrelatie | P3.1 specificatie 2 | verklaren / toelichten |
+| 2 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 3 | P4.4 Soortvorming | P4.4 specificatie 1 | verklaren / uitleggen |
+| 4 | P4.3 Selectie | P4.3 specificatie 1 | verklaren / uitleggen |
+| 5 | O3.1 Afweer | O3.1 specificatie 3 | benoemen / beschrijven |
+| 6 | O3.1 Afweer | O3.1 specificatie 4 | benoemen / beschrijven |
+| 7 | P4.3 Selectie | P4.3 specificatie 2 | benoemen / beschrijven |
+| 8 | A8 Natuurwetenschappelijk instrumentarium | A8.7 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q1:** het onderscheid tussen consumenten van de eerste en hogere orde is gekoppeld aan de relaties in een voedselketen (P3.1.2). De vis eet zowel algen als kreeftenlarven en kan bij voedselschaarste ook soortgenoten eten.
+- **Q2:** de temperatuurtolerantie van Garra rufa en de kreeftjes toetst de rol van een abiotische factor bij de overleving van organismen (P1.3.2). De grafiek is hier een middel voor de biologische redenering; er is daarom geen automatische extra A8-koppeling toegevoegd. Correctievoorschrift: F (diagram R, curve 2 voor Garra rufa).
+- **Q3:** het nieuwe-soortcriterium is reproductieve isolatie: geen voortplanting met de oorspronkelijke populatie of geen vruchtbare nakomelingen meer.
+- **Q4:** alleen de natuurlijke-selectiestap is direct aan P4.3.1 gekoppeld. Het correctievoorschrift noemt daarnaast variatie in voedselgedrag/vertering en geografische scheiding. Die laatste is niet hetzelfde als de reproductieve isolatie van P4.4.1; de variatie wordt niet als ontstaan door willekeurige mutatie uitgewerkt zoals P4.2.1 verlangt. Daarom zijn P4.2.1 en P4.4.1 niet geforceerd als aanvullende koppelingen toegevoegd.
+- **Q5:** het correctievoorschrift geeft B (alleen uitspraak 1). Bij specifieke afweer neemt het aantal specifiek reagerende witte bloedcellen toe; het lichaam maakt antistoffen, geen antigenen.
+- **Q6:** het allergeen uit appel is een eiwit; dit is gekoppeld aan de reactie op lichaamsvreemde stoffen (O3.1.4).
+- **Q7:** klassieke veredeling door kruising van Elstar en Priscilla, gevolgd door selectie van nakomelingen met de beste eigenschappen, is kunstmatige selectie (P4.3.2).
+- **Q8:** de tabel laat zien dat de veroorzakers van primaire en secundaire allergieën tot hetzelfde rijk behoren (beide plantaardig of beide dierlijk). Dit vraagt het leggen van verbanden op basis van tabelgegevens (A8.7). Het is geen vraag over afstamming of een evolutionaire stamboom; P4.4.2 is daarom niet toegevoegd.
+
+De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale, bewijs uit opgaven en correctievoorschrift en het beheersingsniveau dat hoort bij het handelingswerkwoord in de syllabus. Alle acht hebben een directe koppeling; er is geen nieuwe `no_direct_match` toegevoegd. De afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang:** 93 van de 1.189 vraagkoppelingen zijn nu op detailniveau herbeoordeeld; 1.096 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De herpublicatie na het samenvoegen van PR #171 en de publicatieworkflow voor deze nieuwe batch moeten de gegenereerde oefendataset en AI-bronbundels bijwerken; de bronrubricering is leidend, niet een handmatige aanpassing van de gegenereerde JSON.
+
+De eerstvolgende contextgroep in dit examen is inmiddels verwerkt in de aanvulling hieronder. Deze detailherbeoordeling keurt AI-bronbundels niet automatisch goed.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 9–16
+
+De derde contextgroep van havo 2021 tijdvak 3, **“Biologische wijn” (Q9–16)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 9 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 6 | benoemen / beschrijven |
+| 10 | M2.2 Transport | M2.2 specificatie 1 | verklaren / uitleggen |
+| 11 | P1.2 Kringloop | P1.2 specificaties 1 en 2 | benoemen / beschrijven |
+| 12 | P3.1 Voedselrelatie | P3.1 specificatie 1 | benoemen / beschrijven |
+| 13 | P1.2 Kringloop | P1.2 specificatie 3 | beargumenteren / (Be)argumenteren |
+| 14 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+| 15 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 6 | benoemen / beschrijven |
+| 16 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 10 | benoemen / beschrijven |
+
+**Belangrijke inhoudelijke afbakening**
+
+- **Q9:** de drie scorepunten beschrijven de keten zuurstof → aerobe dissimilatie → ATP → energie voor actief transport. De primaire koppeling is M2.3.6: bijdrage van aerobe dissimilatie aan de energievoorziening. Het actieve transport is de biologische toepassing van die energie, niet een afzonderlijke toets van de transportmechaniek.
+- **Q10:** de vraag toetst wél rechtstreeks het onderscheid tussen actief en passief transport door membranen (M2.2.1): CO2 en water niet actief, nitraat wel actief.
+- **Q11:** reducenten zetten organische stoffen uit mest en compost om in anorganische mineralen; planten nemen die mineralen op. Dit is een proces in en een beïnvloeder van de kringloop van elementen (P1.2.1 en P1.2.2).
+- **Q12:** de symbiose tussen klaver en stikstofbindende bacteriën is een onderlinge relatie met uitwisseling van anorganische en organische stoffen (P3.1.1).
+- **Q13:** het afvoeren van druiven bij de oogst verwijdert stikstof uit de wijngaard. Dit is de invloed van een menselijke maatregel op een elementkringloop (P1.2.3); het syllabusniveau is daarom beargumenteren, niet het examenwerkwoord “verklaar”.
+- **Q14:** de snellere schimmelgroei op beschadigde druiven wordt verklaard vanuit vocht, de beschermende werking van de schil of voedingsstoffen in het vrijgekomen sap. Dit zijn omgevingsfactoren die de dynamiek van organismen beïnvloeden (P1.3.2).
+- **Q15:** het correctievoorschrift wijst anaerobe dissimilatie door gistcellen aan als bron van de grote hoeveelheid CO2 (M2.3.6).
+- **Q16:** de vraag naar temperatuur, licht en CO2-concentratie (met druk en zuurstofconcentratie als geaccepteerde alternatieven) betreft de condities waaronder het gistmetabolisme in de wijnbereiding wordt benut. Daarom is M2.3.10 de passende specifieke koppeling. De oude A16-classificatie is verwijderd: de vraag toetst niet hoe kennisontwikkeling plaatsvindt of wordt geanalyseerd.
+
+De acht centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale, bewijs en syllabusbeheersingsniveau. Alle acht hebben een directe koppeling; er is geen nieuwe `no_direct_match` toegevoegd. De SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 101 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.088 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De herpublicatie van de gegenereerde oefendataset en AI-bronbundels volgt pas na samenvoeging en de volledige publicatievalidatie. Deze rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in een latere handover-aanvulling.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 17–22
+
+De vierde contextgroep, **“Stamcellen als behandeling voor diabetes” (Q17–22)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 17 | O2.1 Homeostase | O2.1 specificatie 1 | benoemen / beschrijven |
+| 18 | O1.5 Uitscheiding | O1.5 specificatie 1 | benoemen / beschrijven |
+| 19 | O3.1 Afweer | O3.1 specificatie 4 | benoemen / beschrijven |
+| 20 | M3.2 Celdifferentiatie | M3.2 specificatie 4 | benoemen / beschrijven |
+| 21 | O2.2 Hormonale regulatie | O2.2 specificatie 2 | benoemen / beschrijven |
+| 22 | O2.2 Hormonale regulatie | O2.2 specificatie 3 | benoemen / beschrijven |
+
+**Aanvullende rechtstreekse koppelingen:** Q18 heeft daarnaast M2.2.1 (actief transport van glucose door membranen); Q21 heeft daarnaast O1.6.1 (aanvoer van glucose-rijk bloed vanuit de darmen naar de lever). Dit zijn afzonderlijk beoordeelde onderdelen van de vragen en niet alleen contextverwijzingen.
+
+**Inhoudelijke afbakening**
+
+- **Q17:** een hogere osmotische waarde van de voorurine vermindert de terugresorptie van water, waardoor meer urine ontstaat. Dit is de bijdrage van de nieren aan de homeostase (O2.1.1).
+- **Q18:** de gekronkelde nierbuis (P) en het haarvat (Q) zijn onderdelen van het nefron; model 3 geeft de situatie bij Sarah weer. De modelkeuze toetst daarnaast rechtstreeks actief membraantransport (M2.2.1).
+- **Q19:** bij diabetes type 1 herkennen T-lymfocyten eiwitten op de insulineproducerende cellen als niet-lichaamseigen. Dit is een afweerreactie op lichaamseigen cellen (O3.1.4).
+- **Q20:** stamcellen zijn geschikt omdat ze zich kunnen delen en kunnen uitgroeien tot verschillende celtypen; dit valt onder eigenschappen van stamcellen (M3.2.4).
+- **Q21:** de lever ontvangt glucose-rijk bloed uit de darmen en reageert op insuline door glucose op te slaan. De eerste reden is aanvullend als bloedsomloopfunctie gekoppeld; de tweede is de doelorgaanrespons op een hormoon (O2.2.2).
+- **Q22:** het correctievoorschrift geeft D: insuline werd toegediend en de bloedglucoseconcentratie werd laag. Dit toetst de werking van een specifiek hormoon (O2.2.3).
+
+De zes centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rationale en correctievoorschriftbewijs. Alle zes hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 107 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.082 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; deze rubricering keurt AI-bronbundels niet automatisch goed.
+
+De koraalrifgroep is vastgelegd in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 23–26
+
+De vijfde contextgroep, **“Koraalriffen” (Q23–26)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 23 | P3.1 Voedselrelatie | P3.1 specificatie 1 | benoemen / beschrijven |
+| 24 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 4 | benoemen / beschrijven |
+| 25 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 4 | benoemen / beschrijven |
+| 26 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+
+**Inhoudelijke afbakening**
+
+- **Q23:** de relatie tussen koraalpoliepen en zoöxanthellen is mutualisme: de algen leveren organische stoffen aan de poliep en gebruiken afvalproducten van de poliep. Dit is een voedselrelatie tussen organismen (P3.1.1).
+- **Q24:** de zoöxanthellen nemen koolstofdioxide en water op uit het cytoplasma van de poliep; glucose en chlorofyl niet. De vraag toetst de grondstoffen voor fotosynthese (M2.3.4).
+- **Q25:** de voortgezette assimilatie door de zoöxanthellen neemt CO2 op en draagt daarmee bij aan een daling van de atmosferische CO2-concentratie. Dit is fotosynthese (M2.3.4), niet een generieke grafiek- of informatievaardigheid.
+- **Q26:** verschillende soorten zoöxanthellen hebben verschillende temperatuurtoleranties. De grotere kans dat ten minste één soort bij hogere zeewatertemperatuur blijft functioneren, ondersteunt de overleving van de poliep. Dit toetst de rol van biotische en abiotische factoren bij ecosysteemdynamiek (P1.3.2); er wordt geen mutatie- of selectiemechanisme gevraagd.
+
+De vier centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale, bewijs uit opgaven en correctievoorschrift en het syllabusbeheersingsniveau. Alle vier hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 111 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.078 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+De volgende contextgroep is vastgelegd in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 27–30
+
+De zesde contextgroep, **“Dubbele bypass” (Q27–30)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 27 | O1.6 Transport | O1.6 specificatie 1 | benoemen / beschrijven |
+| 28 | O3.1 Afweer | O3.1 specificatie 4 | benoemen / beschrijven |
+| 29 | O1.6 Transport | O1.6 specificatie 2 | benoemen / herkennen |
+| 30 | O1.6 Transport | O1.6 specificatie 1 | benoemen / beschrijven |
+
+**Inhoudelijke afbakening**
+
+- **Q27:** de kandidaat identificeert de vernauwde kransslagaders (P en R) en de stroomrichtingen (1 en 3) in de bypasses. Dit toetst de anatomische bouw en functie van de bloedsomloop (O1.6.1).
+- **Q28:** een eigen bloedvat leidt minder snel tot een afweer- of afstotingsreactie dan een donorvat. Dit is de reactie op lichaamseigen en lichaamsvreemde cellen (O3.1.4).
+- **Q29:** slagaders kunnen een hoge bloeddruk weerstaan. De vraag toetst de relatie tussen de bouw en functie van slagaders (O1.6.2).
+- **Q30:** de ligging van het hart achter het borstbeen en tussen de longen verklaart waarom het bij een operatie moeilijker bereikbaar is. Dit is anatomische kennis over de bouw van de bloedsomloop (O1.6.1).
+
+De vier centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en bewijs uit het correctievoorschrift. Alle vier hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 115 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.074 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in een latere handover-aanvulling.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 31–34
+
+De zevende contextgroep, **“Kwieker ouder door genmutatie” (Q31–34)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 31 | O2.3 Neurale regulatie | O2.3 specificatie 1 | benoemen / beschrijven |
+| 32 | M7.1 Erfelijke eigenschap | M7.1 specificatie 1 | verklaren / toelichten |
+| 33 | M3.1 Genexpressie | M3.1 specificatie 1 | benoemen / benoemen |
+| 34 | A5 Onderzoeken | A5.8 | vaardigheid / n.v.t. |
+
+**Inhoudelijke afbakening**
+
+- **Q31:** de eerste Alzheimer-symptomen (geheugenproblemen) worden gekoppeld aan schakelzenuwcellen in de grote hersenen. Dit toetst de bouw en werking van het zenuwstelsel (O2.3.1).
+- **Q32:** alleen homozygoten voor allel 2 vertonen het gunstige effect; het allel werkt dus recessief. Dit toetst de relatie tussen genotype en fenotype (M7.1.1), niet de berekening van kansen uit een kruisingsschema (M7.1.4).
+- **Q33:** de vraag vraagt welke mRNA-nucleotideverandering leidt tot de vervanging van isoleucine door valine. Dit toetst de relatie DNA–RNA–eiwit (M3.1.1); de algemene vermelding van een puntmutatie is niet voldoende reden om een tweede, bredere mutatiekoppeling toe te voegen.
+- **Q34:** de klinische onderzoeksgegevens laten zien dat torcetrapib de bloeddruk ongunstig verhoogt, terwijl de LDL/HDL-verhouding wel gunstiger wordt. Alleen de bijwerking verklaart het stoppen. Dit is een conclusie uit onderzoeksresultaten (A5.8); de vraag vraagt niet om een zelfstandig normatief oordeel.
+
+De vier centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rationale en correctievoorschriftbewijs. Alle vier hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 119 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.070 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+De methaancontext is inmiddels volledig verwerkt in de aanvulling hieronder.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 35–38
+
+De achtste contextgroep, **“Methaan uit koeienwinden: broeikaseffect of duurzame energie?” (Q35–38)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 35 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 8 | benoemen / beschrijven |
+| 36 | M2.1 Homeostase | M2.1 specificatie 1 | benoemen / benoemen |
+| 37 | P1.2 Kringloop | P1.2 specificatie 3 | beargumenteren / (Be)argumenteren |
+| 38 | P3.2 Duurzame ontwikkeling | P3.2 specificatie 3 | verklaren / uitleggen |
+
+**Inhoudelijke afbakening**
+
+- **Q35:** cellulase is een eiwit dat als enzym cellulose afbreekt. De vraag vraagt naar de chemische aard van het enzym; de relevante CE-koppeling is de rol en werking van enzymen bij de stofwisseling (M2.3.8).
+- **Q36:** het onderscheidende kenmerk van bacteriën is de afwezigheid van een kernmembraan (M2.1.1). Een celmembraan of celwand is niet onderscheidend.
+- **Q37:** methaan uit koeienmagen bevat koolstof die recent uit de atmosfeer is vastgelegd; fossiel aardgas brengt koolstof terug die miljoenen jaren opgeslagen was. Het opvangen en verbranden van methaan kan daarom de uitstoot van een sterker broeikasgas voorkomen en beïnvloedt de koolstofkringloop (P1.2.3).
+- **Q38:** een hogere voerefficiëntie kan de benodigde hoeveelheid veevoer verminderen en daarmee landgebruik, bestrijdingsmiddelen, transportuitstoot of mestproductie terugdringen. Dit is duurzame ontwikkeling bij voedselproductie (P3.2.3).
+
+De vier centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rationale en correctievoorschriftbewijs. Alle vier hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 123 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.066 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Status:** de vervolgpositie uit deze eerdere aanvulling is inmiddels verwerkt in een latere handover-aanvulling.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 39–43
+
+De negende en laatste contextgroep, **“Zon en hitte” (Q39–43)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 39 | O2.3 Neurale regulatie | O2.3 specificatie 3 | verklaren / toelichten |
+| 40 | M7.1 Erfelijke eigenschap | M7.1 specificatie 1 | verklaren / toelichten |
+| 41 | A8 Natuurwetenschappelijk instrumentarium | A8.6 (domein-A-verwijzing: A8) | vaardigheid / n.v.t. |
+| 42 | O2.1 Homeostase | O2.1 specificatie 1 | benoemen / beschrijven |
+| 43 | O2.2 Hormonale regulatie | O2.2 specificatie 1 | verklaren / uitleggen |
+
+**Inhoudelijke afbakening**
+
+- **Q39:** zonder UV-filter worden de pupillen achter de zonnebril wijder en knijpen de oogleden minder samen. Daardoor valt meer UV op het netvlies en kunnen staafjes en kegeltjes beschadigen. De pupilreflex is de regelreactie van het zenuwstelsel (O2.3.3).
+- **Q40:** bij huidtype 3 tegenover huidtype 2 zijn volgens het correctievoorschrift zowel genotype als fenotype verschillend (M7.1.1).
+- **Q41:** de maximale onbeschermde blootstellingsduur voor Julia is 100 minuten bij zonkracht 1, gedeeld door zonkracht 10 en vermenigvuldigd met factor 30: **300 minuten**. Dit is een verhoudingsberekening (A8.6).
+- **Q42:** bij een ijskoude douche vernauwen de bloedvaatjes in de huid, waardoor de warmteafgifte vermindert. Het correctievoorschrift geeft A. De rol van de huid in de temperatuurhomeostase is O2.1.1.
+- **Q43:** de correcte terugkoppelingstekens in de waterbalansregeling zijn **1 + (stimulerend), 2 − (verlagend), 3 − (remmend)**. De vraag toetst de hormonale regelkring met ADH (O2.2.1).
+
+De vijf centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. Alle vijf hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 128 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.061 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. Daarmee zijn alle **43 vragen van havo 2021 tijdvak 3** op detailniveau herbeoordeeld. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** havo 2021 tijdvak 3 is afgerond. Ga hierna verder met havo 2022 tijdvak 1, vraag 1, nadat de huidige PR is gevalideerd en samengevoegd.
