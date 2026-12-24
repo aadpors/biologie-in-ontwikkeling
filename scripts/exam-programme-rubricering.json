@@ -7794,9 +7794,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van zenuwen, reflexen of neurale regeling van lichaamsfuncties. De vraag vraagt om B; dat sluit aan bij O2.3 Neurale regulatie.",
+        "rationale": "De vraag toetst de cellen die axonen in het perifere zenuwstelsel omgeven en herstel van beschadigde axonen ondersteunen. Dit zijn cellen van Schwann. De vraag vraagt zowel naar het celtype als naar de ligging in het perifere zenuwstelsel; dit betreft de bouw en werking van het zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 13 vraagt hoe de cellen die groeistimulerende eiwitten maken heten en of zij in het centrale of perifere zenuwstelsel voorkomen. Het correctievoorschrift geeft B: cellen van Schwann, perifeer zenuwstelsel. Dit valt onder de bouw en werking van het zenuwstelsel.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -7838,12 +7844,18 @@
       "question_number": 14,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.6 Transport",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen transport van water, mineralen of assimilaten in planten. De vraag vraagt om bastvaten/zeefvaten; dat sluit aan bij O1.6 Transport.",
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "De vraag geeft de transportfunctie (vervoer van aminozuren van bladcellen naar andere delen van de plant) en vraagt de bijbehorende vaatstructuur. De kandidaat moet de vorm/het type onderdeel afleiden vanuit de gegeven biologische functie. Dit is vorm-functie-denken; O1.6 is hier niet passend omdat die CE-specificaties betrekking hebben op de menselijke bloedsomloop en bloedvaten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 14 vraagt via welk type vaten aminozuren vanuit bladcellen naar andere delen van de plant worden vervoerd. Het officiële correctievoorschrift geeft bastvaten/zeefvaten. De vraag laat de kandidaat de vaatstructuur koppelen aan de transportfunctie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
