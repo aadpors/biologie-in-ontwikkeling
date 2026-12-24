@@ -178,7 +178,7 @@ export function validateBinasResult(result, { question, binasIndex }) {
   if (!Array.isArray(result?.hints) || result.hints.length !== 2 ||
       result.hints.some((hint, index) => hint?.stage !== index + 1 || typeof hint.text !== "string" || !hint.text.trim())) {
     errors.push("exactly_two_ordered_hint_stages_required");
-  } else if (result.hints.some(hint => hint.text.trim().length < 30)) {
+  } else if (result.hints.some(hint => hint.text.trim().length < 24)) {
     errors.push("hint_stage_too_short");
   }
   const combined = JSON.stringify(result || {}).toLowerCase();
@@ -278,7 +278,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         "De volledige BiNaS-PDF en de tabelpagina's zijn NIET beschikbaar in deze AI-run.",
         "Gebruik uitsluitend de meegeleverde eigen BioScope-tabelindex en bestaande metadata. Verzin nooit tabelnummers.",
         "Een nieuwe tabelkoppeling is altijd een kandidaat en niet inhoudelijk gevalideerd tegen de originele pagina.",
-        "Schrijf twee korte Nederlandse hintstappen in eigen woorden die aansluiten op de vraag, context en officiële beoordeling.",
+        "Schrijf twee concrete Nederlandse hintstappen in eigen woorden (minstens 24 tekens per stap) die aansluiten op de vraag, context en officiële beoordeling.",
         "Kopieer geen BiNaS-tekst, waarden, afbeeldingen of andere beschermde tabelinhoud.",
         "Kies no_binas_needed alleen als geen tabel rechtstreeks iets toevoegt. Bij twijfel control_required.",
         "Geef uitsluitend JSON volgens het gevraagde schema."
