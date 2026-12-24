@@ -116,7 +116,7 @@ function main() {
           status: "mapped",
           previous_framework_id: previousFrameworkId,
           revalidation_status: "reviewed_against_ce_2028_specifications",
-          source: taxonomy.levels[question.level]["2028"].source,
+          source: taxonomy.programmeFrameworks[question.level].current.source,
           official_codes: taxonomy.levels[question.level]["2028"].endterms
             .find(term => term.code === item.primary.current.endterm_code)?.official_codes || [],
           additional_matches: (item.primary.current.additional_matches || []).map(match => ({
