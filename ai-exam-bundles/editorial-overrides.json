@@ -2275,6 +2275,158 @@
       "editorialNotes": [
         "Het CV geeft A: selectief transport via manier 1 en zeewater hypertoon. BiNaS 7 tabel 75 (Osmotische waarden) is bekeken, maar geeft geen waarde voor zeewater of mangrovewortelcellen en toont de selectieve opname via wortelmembranen niet. Daarom geen geforceerde BiNaS-koppeling."
       ]
+    },
+    "havo-2022-t3-q17": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag beschrijft dat de ooglens van vorm verandert om een scherp beeld op het netvlies te krijgen. Zoek de biologische vakterm voor dit aanpassen van de lens; maak onderscheid tussen het proces en de onderdelen van het oog."
+        },
+        {
+          "stage": 2,
+          "text": "De verandering van de lenssterkte om op verschillende afstanden scherp te zien heet accommodatie. Gebruik de zelfstandige naamwoordsvorm of het werkwoord dat het correctievoorschrift accepteert."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, beide contextfragmenten en officieel CV visueel gecontroleerd. CV accepteert 'accommoderen' of 'accommodatie'. Geen specifieke BiNaS-tabel nodig: dit is de vakterm voor het aanpassen van de lens."
+      ]
+    },
+    "havo-2022-t3-q18": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bijziendheid betekent dat het oog zonder correctie beelden van veraf niet scherp op het netvlies projecteert. Een bril met holle (negatieve/concave) lenzen corrigeert dit door de lichtstralen vóór het oog sterker uiteen te laten lopen."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk hoeveel de ooglens zelf nog moet accommoderen wanneer de bril het beeld al corrigeert. Gebruik de antwoordopties om de combinatie van benodigde inspanning en type brillenglas te bepalen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV: D (minder energie; holle lenzen). Geen directe BiNaS-koppeling: de vraag past de correctie van bijziendheid en accommodatie toe; tabel 87C1 toont anatomie, niet de benodigde inspanning of lenscorrectie."
+      ]
+    },
+    "havo-2022-t3-q19": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "87C1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87C1 (Oog met oogspieren) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 87C1 (Oog met oogspieren), waar de iris, pupil, lens en spieren van het straalvormig lichaam liggen. Gebruik de afbeelding om de betrokken onderdelen uit elkaar te houden."
+        },
+        {
+          "stage": 2,
+          "text": "De kringspier van de iris ontspant en de spier in het straalvormig lichaam ontspant. Redeneer afzonderlijk wat dat doet met de opening van de pupil en met de spanning op de lensophangbandjes; koppel dat aan de vorm van de lens."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV: B (pupil groter, lens platter). BiNaS 7 tabel 87C1 (Oog met oogspieren) visueel gecontroleerd; toont de iris, pupil, lens en spieren van het straalvormig lichaam. De spierwerking en gevolgen voor lensvorm/pupil moeten uit de biologische kennis worden beredeneerd."
+      ]
+    },
+    "havo-2022-t3-q20": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een placebo-effect betekent dat iemand verbetering ervaart door de verwachting of behandeling zelf, niet door de werkzame stof. Vergelijk daarom de ontwikkeling van de behandelde ogen in de placebogroep met de ontwikkeling van de niet-behandelde ogen in dezelfde groep."
+        },
+        {
+          "stage": 2,
+          "text": "Lees de lijnen in de legenda goed af en vergelijk de verandering in brilsterkte tussen de meting vóór behandeling en de meting na twee jaar. Als beide placebo-ogen ongeveer even sterk veranderen, is er geen verschil dat op een placebo-effect wijst."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextgrafiek en officieel CV visueel gecontroleerd. CV accepteert vergelijking van 1b met 2a, 2b met 2a, of de gelijke afname van beide placebo-ogen; 'brilsterkte afgenomen' is toegestaan in een verder juist antwoord. Geen BiNaS nodig: grafiekinterpretatie en experimentele controle."
+      ]
+    },
+    "havo-2022-t3-q21": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Een controlegroep krijgt niet de werkzame stof atropine, maar wel een vergelijkbare behandeling zodat het effect van de werkzame stof kan worden onderscheiden van andere invloeden."
+        },
+        {
+          "stage": 2,
+          "text": "Zoek in de legenda de groep waarin het oog met een placebo is behandeld. Het onbehandelde oog is niet de behandelde controlegroep; kies het placebo-behandelde oog."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV: C (groep 2a: placebo, behandeld oog). Geen BiNaS nodig: dit is de herkenning van een controlegroep in een experiment."
+      ]
+    },
+    "havo-2022-t3-q22": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "84I1",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I1 (Bloedcellen: ontwikkeling) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Gebruik BiNaS 7, tabel 84I1 (Bloedcellen: ontwikkeling), om te zien waar bloedcellen en verschillende witte bloedcellen ontstaan. Zoek specifiek de stamcellen in het beenmerg."
+        },
+        {
+          "stage": 2,
+          "text": "De vraag vraagt waarom het afweersysteem niet goed werkt nadat de beenmergcellen zijn gedood. Benoem de functie van het beenmerg als productieplaats van witte bloedcellen/afweercellen; zeg niet alleen dat er minder witte bloedcellen over zijn."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV verlangt dat het beenmerg wordt genoemd als de plaats waar witte bloedcellen/cellen van het afweersysteem worden geproduceerd. De opmerking sluit een antwoord dat alleen zegt dat er minder witte bloedcellen zijn uit. BiNaS 7 tabel 84I1 (Bloedcellen: ontwikkeling) visueel gecontroleerd; toont ontwikkeling vanuit stamcellen in het beenmerg."
+      ]
+    },
+    "havo-2022-t3-q23": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "80A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 80A (Stamcellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 80A (Stamcellen), de verschillende typen stamcellen en hun differentiatiemogelijkheden. Gebruik dit om te beoordelen of een stamcel zich kan ontwikkelen tot gespecialiseerde celtypen."
+        },
+        {
+          "stage": 2,
+          "text": "Beoordeel de drie uitspraken afzonderlijk: een cel kan mitochondriën bevatten, een stamcel kan differentiëren en een levende cel kan eiwitten produceren. De vraag vraagt naar de eigenschappen die een stamcel daadwerkelijk kan hebben, niet naar eigenschappen die alleen stamcellen onderscheiden."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV: 1 wel, 2 wel, 3 wel; twee correcte posities leveren 1 punt en drie correcte posities 2 punten. BiNaS 7 tabel 80A (Stamcellen) visueel gecontroleerd; beschrijft de differentiatiemogelijkheden van verschillende stamceltypen. De tabel onderbouwt met name uitspraak 2; mitochondriën en eiwitproductie volgen uit algemene celbiologie."
+      ]
+    },
+    "havo-2022-t3-q24": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bij DNA-onderzoek wordt wangslijmvlies gebruikt omdat de cellen daar genetisch materiaal bevatten dat overeenkomt met dat van andere lichaamscellen van dezelfde persoon."
+        },
+        {
+          "stage": 2,
+          "text": "Het correctievoorschrift vraagt om meer dan alleen zeggen dat wangslijmvliescellen DNA bevatten. Leg uit dat wangslijmvliescellen en beenmergcellen dezelfde erfelijke informatie/genoom bevatten, ook al hebben ze een verschillende functie."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextfragmenten en officieel CV visueel gecontroleerd. CV verlangt dat wangslijmvliescellen/alle lichaamscellen hetzelfde DNA of dezelfde erfelijke informatie bevatten als beenmergcellen; alleen zeggen dat wangslijmvliescellen DNA bevatten is onvoldoende. Geen specifieke BiNaS-tabel nodig."
+      ]
     }
   }
 }
