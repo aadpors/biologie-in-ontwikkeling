@@ -1536,3 +1536,13 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - Q9 (*Avocado*): de classificatie en CV-samenvatting gaan over zuurstoftekort bij waterverzadiging en verminderde dissimilatie in wortelcellen. Twee conceptuele hints zijn als concept toegevoegd, met een voorlopige verwijzing naar BiNaS 7 tabel 68A (dissimilatie van glucose). De exacte vraag- en contextafbeeldingen zijn nog niet inhoudelijk gelezen; daarom staat de vraag op `hints_drafted` / `drafted_need_review` en is de tabelkoppeling niet gevalideerd.
 - Overrides commit: `e2677571dccaa61bb1ae667a22ef89b04a2149f2`; voortgangscommit: `28a41d0c081573d671c81138f6f493c615204e48`.
 - BiNaS 7-PDF, scans en tabelinhoud zijn niet naar GitHub of Cloudflare gekopieerd. Volgende stap: Q9 pas definitief beoordelen na controle van de originele vraag/context; daarna Q10.
+
+
+### BiNaS-batch — havo 2022 tijdvak 2, vragen 10–12 (24 december 2026)
+
+- Q10 (*Avocado*, transport in planten): conceptuele hints opgesteld voor onderscheid tussen houtvaten en bastvaten. Voorlopige BiNaS-verwijzing 81E, aansluitend bij bestaande indexomschrijving transportweefsel in planten. CV: antwoord D, 2 punten. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd; geen definitieve validatie.
+- Q11 (*Avocado*, erfelijke resistentie): twee redeneerstappen opgesteld rond de herkomst van erfelijke informatie in zaad en de vatbaarheid van de bloemdragende plantendelen. Geen directe BiNaS-tabel geforceerd. CV-kern: nee; de erfelijke eigenschappen worden bepaald door delen met bloemen die vatbaar zijn, dan wel alleen niet-resistente genen worden doorgegeven. Exacte vraag/contextafbeelding niet visueel gecontroleerd.
+- Q12 (*Borstvoeding*, celdifferentiatie/genexpressie): conceptuele hints opgesteld over differentiële genexpressie. Voorlopige BiNaS-verwijzing 71F op basis van bestaande indexomschrijving regeling van transcriptie/genexpressie. CV: antwoord A, 1 punt. Exacte vraag/contextafbeeldingen niet visueel gecontroleerd.
+- Overrides commit: `8650c085a4903eff5e527e2fc91fdfa4defd58f8`; voortgangscommit: `c1c1ac7edbb6605550d3e999f2dd37e9616d595c`.
+- Alle drie staan op `hints_drafted` / `drafted_need_review`, niet gevalideerd. BiNaS 7-PDF, scans en tabelinhoud zijn niet naar GitHub of Cloudflare gekopieerd.
+- Volgende stap: Q13 en Q14. Bij herbeoordeling Q10/Q12 de volledige vraag en context naast de genoemde tabel leggen; Q11 controleren op mogelijke ondersteunende verwijzing zonder een tabel te forceren.
