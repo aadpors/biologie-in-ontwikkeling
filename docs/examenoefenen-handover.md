@@ -993,3 +993,24 @@ De twee centrale records zijn bijgewerkt met de exacte specificatie, rationale, 
 **Centrale voortgang op deze branch:** 130 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.059 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
 **Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 3–4**, opnieuw als afzonderlijke kleine batch.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2022 tijdvak 1, vragen 3–4
+
+Tweede kleine batch van havo 2022 tijdvak 1, binnen de context **“Alg doet oliepalm na”**. De originele opgaven en het officiële correctievoorschrift zijn gecontroleerd.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 3 | M2.1 Homeostase | M2.1 specificatie 3 | benoemen / benoemen |
+| 4 | M2.2 Transport | M2.2 specificatie 2 | verklaren / toelichten |
+
+**Inhoudelijke afbakening**
+
+- **Q3:** het onderscheidende kenmerk is het ontbreken van een celwand bij dierlijke cellen; schimmelcellen hebben wel een celwand. Dit is een structureel onderdeel van eukaryote cellen (M2.1.3). De vraag gaat niet over kenmerken van bacteriën.
+- **Q4:** de zoute kweekvloeistof is hypertoon ten opzichte van de algencellen; water verplaatst zich naar buiten en de cellen krimpen. De vraag toetst de relatie tussen de osmotische waarde binnen en buiten de cel (M2.2.2). Er is geen extra koppeling aan M2.2.3 toegevoegd, omdat de vraag niet over celstevigheid of turgor gaat.
+
+De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale en correctievoorschriftbewijs. Bij de schema-controle is het handelingswerkwoord van Q4 expliciet op het juiste niveau gezet: `toelichten` valt in de syllabusindeling onder **verklaren**, niet onder benoemen. Beide vragen hebben een directe koppeling; de SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 132 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.057 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
+
+**Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 5–6**, als volgende afzonderlijke batch van twee vragen.
