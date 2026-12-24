@@ -1640,3 +1640,19 @@ Voer vanuit de repository-root `node scripts/build-binas-reference-index.mjs` ui
 - In totaal zijn 16 hints toegevoegd. Vragen 10, 11 en 14 zijn als inhoudelijk gevalideerd vastgelegd na controle van opgave, context, CV en de relevante BiNaS-tabel. Vragen 9, 12, 13, 15 en 16 zijn als `no_binas_needed` vastgelegd, met gevalideerde hints en CV-controle.
 - De privé-PDF is niet naar GitHub of Cloudflare gekopieerd. Alleen tabelnummers, eigen hints en redactionele notities zijn gepubliceerd.
 - Volgende batch: havo 2022 tijdvak 3, vragen 17–24.
+
+
+### Zevende inhoudelijke batch — havo 2022 tijdvak 3, vragen 17–24 (24 december 2026)
+
+- Alle acht opgavenbeelden, de gedeelde contextfragmenten 6–10 en de acht officiële CV-fragmenten zijn visueel gecontroleerd. De contexten zijn 'Bijziendheid, een groeiend probleem' (vragen 17–21) en 'Stamceldonatie' (vragen 22–24).
+- Vraag 17 — vakterm accommodatie/accommoderen: twee hints; geen BiNaS nodig. CV accepteert beide formuleringen.
+- Vraag 18 — bijziendheid, accommodatie en brillenglazen: twee hints; geen directe BiNaS-koppeling. CV: D (minder energie, holle lenzen).
+- Vraag 19 — ontspanning van kringspier iris en spier straalvormig lichaam: twee hints; BiNaS 7 tabel 87C1 (Oog met oogspieren) visueel gecontroleerd. CV: B (pupil groter, lens platter). De tabel ondersteunt de anatomische oriëntatie, niet zelfstandig de fysiologische redenering.
+- Vraag 20 — placebo-effect beoordelen met een grafiek: twee hints; geen BiNaS nodig. Het CV accepteert verschillende vergelijkingen tussen placebo-behandelde en onbehandelde ogen.
+- Vraag 21 — controlegroep in atropineonderzoek: twee hints; geen BiNaS nodig. CV: C, groep 2a (placebo-behandeld oog).
+- Vraag 22 — functie beenmerg bij afweer: twee hints; BiNaS 7 tabel 84I1 (Bloedcellen: ontwikkeling) visueel gecontroleerd. CV verlangt het beenmerg als productieplaats van witte bloedcellen/afweercellen; alleen 'minder witte bloedcellen' is onvoldoende.
+- Vraag 23 — eigenschappen van stamcellen: twee hints; BiNaS 7 tabel 80A (Stamcellen) visueel gecontroleerd. CV: wel, wel, wel. Tabel 80A onderbouwt vooral differentiatie; de overige eigenschappen volgen uit algemene celbiologie.
+- Vraag 24 — DNA van wangslijmvlies- en beenmergcellen: twee hints; geen specifieke BiNaS-tabel nodig. CV verlangt dezelfde erfelijke informatie, niet alleen de constatering dat wangslijmvliescellen DNA bevatten.
+- In totaal zijn 16 hints toegevoegd. Vragen 19, 22 en 23 zijn gevalideerd met passende BiNaS-verwijzing; vragen 17, 18, 20, 21 en 24 zijn als `no_binas_needed` vastgelegd. Alle acht hints zijn aan de exacte opgave, context en het CV getoetst.
+- De privé-BiNaS-PDF en pagina-afbeeldingen zijn niet naar GitHub of Cloudflare gekopieerd. Alleen tabelnummers, eigen hints en notities zijn gepubliceerd.
+- Volgende batch: havo 2022 tijdvak 3, vragen 25–32.
