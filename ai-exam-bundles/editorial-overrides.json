@@ -2123,6 +2123,158 @@
       "editorialNotes": [
         "Opgavebeeld en officiële CV-afbeelding visueel gecontroleerd; de vraag is terecht als zelfstandige vraag zonder context geregistreerd. CV-volgorde: juist, onjuist, juist; score 0/0/1/2 bij respectievelijk 0/1/2/3 correcte uitspraken. BiNaS 7 tabel 84D1 (Hartcyclus) visueel gecontroleerd; toont boezemsystole, kamersystole en boezem-/kamerdiastole."
       ]
+    },
+    "havo-2022-t3-q10": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "68A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 68A, het overzicht van de dissimilatie van glucose. Bepaal welk type dissimilatie zuurstof gebruikt en waar in de cel dit proces plaatsvindt."
+        },
+        {
+          "stage": 2,
+          "text": "Koppel dat proces aan de ondergrondse delen van de mangroveboom: die hebben voor aerobe dissimilatie zuurstof nodig. Kies het gas dat daarbij als reactant wordt gebruikt."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. CV: D (zuurstof). BiNaS 7 tabel 68A (Overzicht dissimilatie van glucose) eerder visueel gecontroleerd; het schema toont aerobe dissimilatie, waaronder oxidatieve fosforylering."
+      ]
+    },
+    "havo-2022-t3-q11": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "69A",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 69A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees in het contextfragment waarom het water minder helder wordt. Bepaal welk abiotisch onderdeel van de omgeving daardoor minder beschikbaar wordt voor de algen in de mangrovekwal."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik BiNaS 7, tabel 69A, om de rol van licht bij fotosynthese te volgen. Redeneer vervolgens wat minder licht betekent voor de productie van organische stoffen door de algen en voor de voedingsstoffen die de kwal ontvangt."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, gedeelde contextfragmenten en officieel CV visueel gecontroleerd. CV vraagt om licht/zonlicht/lichtintensiteit en een uitleg dat minder licht leidt tot minder fotosynthese en minder productie van organische stoffen/glucose in de symbiotische algen, waardoor de kwal minder voedingsstoffen krijgt. BiNaS 7 tabel 69A (Overzicht fotosynthese, koolstofassimilatie) visueel gecontroleerd; de tabel toont de lichtreactie en koolstofassimilatie."
+      ]
+    },
+    "havo-2022-t3-q12": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Lees eerst beide verticale assen en de legenda zorgvuldig: de doorgetrokken lijn hoort bij nitraat en de stippellijn bij fosfaat. Gebruik voor elke lijn de bijbehorende concentratie-as."
+        },
+        {
+          "stage": 2,
+          "text": "Trek de bestaande trend vanaf december door zoals de vraag voorschrijft. Lees voor 15 mei de concentraties af en zoek bij fosfaat het snijpunt met 4,0 mg/L; projecteer dat punt naar de datum-as."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, contextgrafiek en officieel CV visueel gecontroleerd. CV: doortrekken tot 15 mei geeft nitraat tussen 16 en 18 mg/L en fosfaat tussen 4,0 en 5,0 mg/L; het x-as-punt hoort bij een fosfaatconcentratie van 4,0 mg/L. Geen BiNaS-tabel nodig: dit is grafiekinterpretatie en extrapolatie."
+      ]
+    },
+    "havo-2022-t3-q13": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "De vraag beschrijft dat de concentraties van nitraat en fosfaat toenemen en dat daardoor algengroei kan ontstaan. Zoek de biologische term voor voedselrijker worden van water door een overmaat aan voedingsstoffen."
+        },
+        {
+          "stage": 2,
+          "text": "Maak onderscheid tussen de term voor het proces in een ecosysteem en een alledaagse omschrijving van te veel bemesten. Gebruik de vakterm die bij waterkwaliteit en algengroei hoort."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV accepteert 'eutrofiëring' of 'vermesting'; 'overbemesting' levert volgens de officiële opmerking geen scorepunt op. Geen specifieke BiNaS-tabel nodig: het betreft de vakterm voor voedselverrijking van oppervlaktewater."
+      ]
+    },
+    "havo-2022-t3-q14": {
+      "referenceResources": [
+        {
+          "type": "licensed_reference",
+          "title": "BiNaS",
+          "edition": "7e editie",
+          "table": "93G",
+          "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93G in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+        }
+      ],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Zoek in BiNaS 7, tabel 93G (Stikstofkringloop), de pijlen bij nitrificatie en denitrificatie. Volg specifiek wat er met nitraat (NO₃⁻) gebeurt en welke bacteriën bij die omzettingen betrokken zijn."
+        },
+        {
+          "stage": 2,
+          "text": "Vergelijk daarna de andere twee bacteriegroepen met de kringloop: rottingsbacteriën zetten organische stikstof om bij ammonificatie; stikstofbindende bacteriën leggen atmosferische stikstof vast. Bepaal of deze processen nitraat rechtstreeks uit het water verwijderen."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV: 1 denitrificerende bacteriën wel; 2 nitraatbacteriën niet; 3 rottingsbacteriën niet; 4 stikstofbindende bacteriën niet. BiNaS 7 tabel 93G (Stikstofkringloop) visueel gecontroleerd; toont denitrificatie van nitraat naar N₂, nitrificatie naar nitraat en ammonificatie/stikstoffixatie als andere omzettingen."
+      ]
+    },
+    "havo-2022-t3-q15": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk de selectiedruk van beide methoden. Een net vangt vooral vissen met bepaalde afmetingen; een predator kan juist andere eigenschappen bevoordelen, zoals snelheid of een minder opvallende schutkleur."
+        },
+        {
+          "stage": 2,
+          "text": "Kies één erfelijke eigenschap die de overlevings- of voortplantingskans beïnvloedt. Leg uit hoe vissen met die eigenschap vaker nakomelingen krijgen, waardoor de eigenschap in de populatie over generaties vaker voorkomt."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV accepteert onder meer grootte, ontwikkelingssnelheid, snelheid en schutkleur, telkens gekoppeld aan een passende verklaring. Geen directe BiNaS-tabel nodig: de vraag vraagt om toepassing van natuurlijke selectie op de specifieke selectiedruk van netten versus predatie."
+      ]
+    },
+    "havo-2022-t3-q16": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Bekijk welke rol de geïntroduceerde predator in het voedselweb krijgt. Denk na welke soorten hij eet en wat er gebeurt als een prooisoort sterk afneemt of verdwijnt."
+        },
+        {
+          "stage": 2,
+          "text": "Een ecologisch probleem kan ook indirect ontstaan: de predator kan andere soorten beïnvloeden, ziekten introduceren of een soort verwijderen die algengroei beperkt. Beschrijf één concrete verandering en het gevolg daarvan voor het ecosysteem."
+        }
+      ],
+      "editorialNotes": [
+        "Opgave, context en officieel CV visueel gecontroleerd. CV accepteert meerdere gevolgen, waaronder het verdwijnen van andere soorten, introductie van ziekten, sterke afname/verdwijning van cichliden, ontbreken van regulatie van de predatorpopulatie en troebeler water door verlies van algeneters. Geen specifieke BiNaS-tabel nodig; de vraag vraagt om een plausibel ecosysteemeffect in deze context."
+      ]
+    },
+    "havo-2022-t3-q09": {
+      "referenceResources": [],
+      "preparedHints": [
+        {
+          "stage": 1,
+          "text": "Vergelijk eerst de twee routes uit de opgave. Bij route 1 gaan ionen door wortelcellen en moeten ze celmembranen passeren; bij route 2 kunnen stoffen tussen de cellen door bewegen. Bedenk bij welke route de plant de opname via membranen kan reguleren."
+        },
+        {
+          "stage": 2,
+          "text": "Gebruik het begrip osmose voor de vergelijking met zeewater: een oplossing is hypertoon als de osmotische waarde hoger is dan die van de celinhoud. Kijk naar het hoge zoutgehalte van zeewater en vergelijk dat met de wortelcellen."
+        }
+      ],
+      "editorialNotes": [
+        "Het CV geeft A: selectief transport via manier 1 en zeewater hypertoon. BiNaS 7 tabel 75 (Osmotische waarden) is bekeken, maar geeft geen waarde voor zeewater of mangrovewortelcellen en toont de selectieve opname via wortelmembranen niet. Daarom geen geforceerde BiNaS-koppeling."
+      ]
     }
   }
 }
