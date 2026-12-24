@@ -845,3 +845,28 @@ De zes centrale records zijn bijgewerkt met specifieke syllabusverwijzingen, rat
 **Centrale voortgang op deze branch:** 107 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.082 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; deze rubricering keurt AI-bronbundels niet automatisch goed.
 
 **Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 23–26, context “Koraalriffen”**.
+
+
+## Aanvulling 24 december 2026 — detailherbeoordeling havo 2021 tijdvak 3, vragen 23–26
+
+De vijfde contextgroep, **“Koraalriffen” (Q23–26)**, is inhoudelijk herbeoordeeld met de originele opgaven en het officiële correctievoorschrift.
+
+| Vraag | Primaire koppeling | Exacte syllabusverwijzing | Beheersingsniveau / handelingswerkwoord |
+|---|---|---|---|
+| 23 | P3.1 Voedselrelatie | P3.1 specificatie 1 | benoemen / beschrijven |
+| 24 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 4 | benoemen / beschrijven |
+| 25 | M2.3 Assimilatie en dissimilatie | M2.3 specificatie 4 | benoemen / beschrijven |
+| 26 | P1.3 Dynamiek en evenwicht | P1.3 specificatie 2 | verklaren / uitleggen |
+
+**Inhoudelijke afbakening**
+
+- **Q23:** de relatie tussen koraalpoliepen en zoöxanthellen is mutualisme: de algen leveren organische stoffen aan de poliep en gebruiken afvalproducten van de poliep. Dit is een voedselrelatie tussen organismen (P3.1.1).
+- **Q24:** de zoöxanthellen nemen koolstofdioxide en water op uit het cytoplasma van de poliep; glucose en chlorofyl niet. De vraag toetst de grondstoffen voor fotosynthese (M2.3.4).
+- **Q25:** de voortgezette assimilatie door de zoöxanthellen neemt CO2 op en draagt daarmee bij aan een daling van de atmosferische CO2-concentratie. Dit is fotosynthese (M2.3.4), niet een generieke grafiek- of informatievaardigheid.
+- **Q26:** verschillende soorten zoöxanthellen hebben verschillende temperatuurtoleranties. De grotere kans dat ten minste één soort bij hogere zeewatertemperatuur blijft functioneren, ondersteunt de overleving van de poliep. Dit toetst de rol van biotische en abiotische factoren bij ecosysteemdynamiek (P1.3.2); er wordt geen mutatie- of selectiemechanisme gevraagd.
+
+De vier centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, rationale, bewijs uit opgaven en correctievoorschrift en het syllabusbeheersingsniveau. Alle vier hebben een directe koppeling; de afzonderlijke SLO-koppelingen vanaf 2029 zijn ongewijzigd.
+
+**Centrale voortgang op deze branch:** 111 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.078 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen. De gegenereerde oefendataset en AI-bronbundels worden na samenvoeging opnieuw opgebouwd en gevalideerd; rubricering keurt AI-bronbundels niet automatisch goed.
+
+**Vervolg:** ga verder met havo 2021 tijdvak 3, **vragen 27–30, context “Dubbele bypass”**.
