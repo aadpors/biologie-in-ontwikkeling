@@ -1588,16 +1588,16 @@
       "preparedHints": [
         {
           "stage": 1,
-          "text": "Antibiotica werken niet uitsluitend tegen ziekteverwekkers; ook bacteriën die normaal in het mondmicrobioom leven kunnen worden geremd of gedood."
+          "text": "Antibiotica werken niet alleen tegen ziekteverwekkers. Wat kunnen ze doen met de bacteriën die normaal al op het tandvlees en de andere mondweefsels leven?"
         },
         {
           "stage": 2,
-          "text": "Wanneer een deel van de normale bacteriepopulatie verdwijnt, verandert de concurrentie om ruimte en voedingsstoffen. Leg uit waarom een ziekteverwekkende bacterie zich dan gemakkelijker kan vestigen."
+          "text": "Als een deel van de normale mondbacteriën verdwijnt, verandert de concurrentie om ruimte en voedingsstoffen. Leg uit waarom een ziekmakende bacterie zich daardoor gemakkelijker kan vestigen en een infectie kan veroorzaken."
         }
       ],
       "editorialNotes": [
-        "Conceptuele hints opgesteld op basis van de classificatierationale en de beschikbare tekst van het officiële correctievoorschrift. De exacte vraag- en contextafbeeldingen zijn niet visueel uitgelezen; controleer de precieze formulering en aansluiting op de context voordat deze hints definitief worden gebruikt.",
-        "Geen BiNaS-tabelnummer toegekend. Voor deze vragen is in de beschikbare gegevens geen directe BiNaS-verwijzing onderbouwd; eventuele koppeling vereist controle van de volledige opgave."
+        "Vraagtekst, beide contextfragmenten en de beoordelingscriteria in de actuele bundel gecontroleerd. De context vermeldt dat het mondmicrobioom normaal redelijk stabiel is doordat micro-organismen aan tandvlees en zachte weefsels vastzitten. Antibioticagebruik doodt/remt (mond)bacteriën; daardoor hebben ziekmakende bacteriën minder concurrentie en kunnen zij zich vestigen. Twee afzonderlijke beoordelingspunten: remming/doding van mondbacteriën en minder concurrentie/vestiging van ziekteverwekkers.",
+        "Geen BiNaS-tabel nodig: de verklaring berust op concurrentie tussen micro-organismen in het mondmicrobioom; een tabelverwijzing voegt hier geen noodzakelijke ondersteuning toe."
       ]
     },
     "havo-2022-t2-q27": {
