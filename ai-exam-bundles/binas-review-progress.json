@@ -13,10 +13,10 @@
   "totals": {
     "questionCount": 1189,
     "existingReferences": 31,
-    "notStarted": 831,
+    "notStarted": 813,
     "referenceVerified": 2,
     "noBinasNeeded": 63,
-    "hintsDrafted": 224,
+    "hintsDrafted": 242,
     "validated": 38
   },
   "questions": {
@@ -2166,23 +2166,23 @@
       "questionId": "havo-2022-t2-q07",
       "bundleComplete": true,
       "sourceFingerprint": "bc70bc8ec5cbe938035fc001cd565c4e79eedaee0fd7d91250386310e2e5e0bb",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
+      "hintsStatus": "drafted",
       "lastReviewedAt": "2026-12-24",
       "reviewer": "ChatGPT",
-      "notes": "Eerste metadata/CV-scan: vraag gaat volgens classificatierationale over omgevingsfactoren die kieming en groei van een avocadopit beperken (M2.3 assimilatie en dissimilatie). CV-antwoordmodel bevat drie wel/niet-posities (wel, wel, niet), maar de exacte beweringen in het vraagbeeld zijn nog niet visueel uitgelezen. Daarom nog geen hints of BiNaS-verwijzing toegevoegd; vraagbeeldcontrole vereist voor inhoudelijke review."
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2022-t2-q08": {
       "questionId": "havo-2022-t2-q08",
       "bundleComplete": true,
       "sourceFingerprint": "2d355b07fcd3444722ff09e4e01af9b949217aae6a184690ff26c932251ba742",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2022-t2-q09": {
       "questionId": "havo-2022-t2-q09",
@@ -4221,177 +4221,177 @@
       "questionId": "havo-2024-t1-q01",
       "bundleComplete": true,
       "sourceFingerprint": "28eaed4c6a64f30193dcc1b16372fb6b356aba7b3fc1a77be3fb0686d46fa08c",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q02": {
       "questionId": "havo-2024-t1-q02",
       "bundleComplete": true,
       "sourceFingerprint": "2c849cf6d86c812e6f6135f42465a487a153bbc610a037a1d2317bbf8d13c829",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q03": {
       "questionId": "havo-2024-t1-q03",
       "bundleComplete": true,
       "sourceFingerprint": "af715297c8668b0dbf86e1f85473bf7a0e4127eb8b680cd74b950ed69d687d95",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q04": {
       "questionId": "havo-2024-t1-q04",
       "bundleComplete": true,
       "sourceFingerprint": "8aa9c9316cadb3a4cdf914d6f3453aee99051000849f3d1aef68f813b8cb70d8",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q05": {
       "questionId": "havo-2024-t1-q05",
       "bundleComplete": true,
       "sourceFingerprint": "dbbb13e26650cbc0e3abbe64ec78840652cb4da65cb8400618497af4185dc1f4",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q06": {
       "questionId": "havo-2024-t1-q06",
       "bundleComplete": true,
       "sourceFingerprint": "5c47695bdf7677cef35ac760a98f2d59ff9dbc5cbb35f80e110e71a29b20134f",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q07": {
       "questionId": "havo-2024-t1-q07",
       "bundleComplete": true,
       "sourceFingerprint": "e9b89532d6c3241738f02c56150530036572835c3fd7b893a11a164751182a2e",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q08": {
       "questionId": "havo-2024-t1-q08",
       "bundleComplete": true,
       "sourceFingerprint": "fc52ac4364c5ef011adf1cdc42dc2455e430b14f51f2264c3f1698d89728f390",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q09": {
       "questionId": "havo-2024-t1-q09",
       "bundleComplete": true,
       "sourceFingerprint": "4d3003d2300c6dda0d242b85698c5ccb1fe6c49f941015409b7cd48dce1e0c18",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q10": {
       "questionId": "havo-2024-t1-q10",
       "bundleComplete": true,
       "sourceFingerprint": "f4d7d62668693b1e7432a2d6c90c34820cbc957f18df8ae86636c52ffa35318f",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q11": {
       "questionId": "havo-2024-t1-q11",
       "bundleComplete": true,
       "sourceFingerprint": "ced8e4c0daa403e2cf7ef0cd385552e3481437634321e89aeda7b75cb5854627",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q12": {
       "questionId": "havo-2024-t1-q12",
       "bundleComplete": true,
       "sourceFingerprint": "0042293c3669c4d56c519e0adfafc0de913a2d32fa673de0c8c31dcaabf224ef",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q13": {
       "questionId": "havo-2024-t1-q13",
       "bundleComplete": true,
       "sourceFingerprint": "f2005aee5ab33ef7c2b50966c1c610a5fbfabf8c7f8c3f0d700227bedbed2ae1",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q14": {
       "questionId": "havo-2024-t1-q14",
       "bundleComplete": true,
       "sourceFingerprint": "439148fe14b64750e3e1cdaf8cb0e33f9aeed5fd888a507674c35ad12c60245c",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q15": {
       "questionId": "havo-2024-t1-q15",
       "bundleComplete": true,
       "sourceFingerprint": "c12ca7191f5256ec6825f0558ac5783ad9b52acb8e8c1a96814141fad8968aac",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q16": {
       "questionId": "havo-2024-t1-q16",
       "bundleComplete": true,
       "sourceFingerprint": "8dfa0ccbad6c5322e11f0b89ec5864bce0d35f2ea99c635c1d2e485006b288f2",
-      "status": "not_started",
+      "status": "hints_drafted",
       "referenceTables": [],
-      "hintsStatus": "not_written",
-      "lastReviewedAt": null,
-      "reviewer": null,
-      "notes": ""
+      "hintsStatus": "drafted",
+      "lastReviewedAt": "2026-12-24",
+      "reviewer": "ChatGPT",
+      "notes": "Twee voorlopige hints opgesteld vanuit bundelgegevens en officieel CV; vraag/contextbeelden niet visueel gecontroleerd."
     },
     "havo-2024-t1-q17": {
       "questionId": "havo-2024-t1-q17",
