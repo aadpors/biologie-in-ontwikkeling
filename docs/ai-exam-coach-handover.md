@@ -102,6 +102,15 @@ Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy
   - `havo-2022-t1-q13` — `88A` (Schwanncellen en myelineschede) en `88B` (centraal/perifeer zenuwstelsel). Schwanncellen horen bij het perifere zenuwstelsel; CV-antwoord B.
 - Alle tabelnummers zijn visueel gecontroleerd op de betreffende BiNaS-pagina's. Er is geen tabelinhoud of afbeelding gekopieerd.
 
+### Achtste inhoudelijke batch — havo 2022 tijdvak 1, context Aantrekkingskracht van Portugese zonnedauw (24 december 2026)
+
+- Vier vragen uit deze contextgroep zijn voorzien van stapsgewijze hints; alleen vraag 14 heeft een directe BiNaS-verwijzing:
+  - `havo-2022-t1-q14` — BiNaS `81E` (transportweefsel in planten). Aminozuren uit bladcellen worden via bastvaten/zeefvaten (floëem) vervoerd; CV-antwoord: bastvaten/zeefvaten.
+  - `havo-2022-t1-q15` — geen BiNaS-tabel: de formule en insectentellingen staan in de context en opgave. De gecontroleerde waarden zijn `a = 3`, `b = 9`, `c = 15`; similariteit = `3/27 = 0,11`.
+  - `havo-2022-t1-q16` — geen BiNaS-tabel: de redenering komt rechtstreeks uit de beschreven relatie tussen bestuiving en het vangen van insecten. Het vangen van bestuivers verkleint de kans op bestuiving en voortplanting.
+  - `havo-2022-t1-q17` — geen BiNaS-tabel: de CV accepteert als risico's dat inheemse planten worden weggeconcurreerd, bestuivers van inheemse planten worden weggevangen of een ziekte wordt geïntroduceerd.
+- BiNaS 81E is visueel gecontroleerd op de pagina over hout- en bastvaten. Er is geen tabelinhoud of afbeelding gekopieerd.
+
 ## Actuele implementatiestatus
 
 - De oorspronkelijke AI-examencoach is samengevoegd via [PR #115](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115) op 22 december 2026.
