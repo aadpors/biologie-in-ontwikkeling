@@ -54,14 +54,36 @@ export function validateCloudflareModelSchema(modelName, schema) {
   }
 
   const inputProperties = messagesVariant.properties || {};
-  for (const field of ["response_format", "temperature", "max_completion_tokens"]) {
-    if (!Object.hasOwn(inputProperties, field)) {
-      throw new Error("Cloudflare-model mist het vereiste invoerveld " + field + ": " + modelName);
-    }
+  if (!Object.hasOwn(inputProperties, "temperature") ||
+      !Object.hasOwn(inputProperties, "max_completion_tokens")) {
+    throw new Error("Cloudflare-model mist de gebruikte temperature- of max_completion_tokens-velden: " + modelName);
   }
+
+  const userMessage = messagesVariant.properties.messages.items?.oneOf?.find(option =>
+    option.properties?.role?.enum?.includes("user")
+  );
+  const contentArray = userMessage?.properties?.content?.anyOf?.find(option => option.type === "array");
+  const contentItem = contentArray?.items;
+  const contentTypes = contentItem?.properties?.type?.enum || [];
+  if (!contentTypes.includes("text") ||
+      !contentTypes.includes("image_url") ||
+      typeof contentItem?.properties?.image_url?.properties?.url?.type !== "string") {
+    throw new Error("Cloudflare-model ondersteunt niet aantoonbaar de gebruikte image_url- en tekstonderdelen: " + modelName);
+  }
+
+  const responseFormat = inputProperties.response_format?.anyOf?.find(option =>
+    Array.isArray(option?.oneOf)
+  );
+  const supportsJsonObject = responseFormat?.oneOf?.some(option =>
+    option.properties?.type?.enum?.includes("json_object")
+  );
+  if (!supportsJsonObject) {
+    throw new Error("Cloudflare-model ondersteunt niet aantoonbaar response_format=json_object: " + modelName);
+  }
+
   if (modelName === CLOUDFLARE_MODELS.verifier &&
-      !Object.hasOwn(inputProperties, "reasoning_effort")) {
-    throw new Error("Cloudflare-verifier mist het ingestelde veld reasoning_effort.");
+      !inputProperties.reasoning_effort?.anyOf?.some(option => option.enum?.includes("low"))) {
+    throw new Error("Cloudflare-verifier ondersteunt de ingestelde reasoning_effort=low niet.");
   }
 
   const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
@@ -70,13 +92,17 @@ export function validateCloudflareModelSchema(modelName, schema) {
     option.properties &&
     Object.hasOwn(option.properties, "choices")
   );
-  if (!jsonOutput || !Object.hasOwn(jsonOutput.properties, "usage")) {
-    throw new Error("Cloudflare-model garandeert niet de verwachte JSON/chat- en usage-response: " + modelName);
+  const usageSchema = jsonOutput?.properties?.usage?.anyOf?.find(option => option.type === "object");
+  if (!usageSchema ||
+      !Object.hasOwn(usageSchema.properties || {}, "prompt_tokens") ||
+      !Object.hasOwn(usageSchema.properties || {}, "completion_tokens")) {
+    throw new Error("Cloudflare-model garandeert niet de verwachte JSON/chat- en token-usage-response: " + modelName);
   }
 
   return {
     name: modelName,
     messagesInput: true,
+    imageUrlInput: true,
     jsonResponseMode: true,
     completionTokenLimit: true,
     usageMetadata: true,
