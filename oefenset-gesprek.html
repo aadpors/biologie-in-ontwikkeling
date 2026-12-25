@@ -95,7 +95,7 @@ body.thread-embedded #thread-login,body.thread-embedded #thread-error{margin:10p
    <form id="thread-compose" class="thread-compose">
     <label for="thread-message"><strong id="thread-compose-label">Nieuw bericht</strong></label>
     <textarea id="thread-message" maxlength="3000" placeholder="Typ je bericht..." required></textarea>
-    <div class="thread-header"><p class="thread-muted">Maximaal 3000 tekens. Deel geen persoonsgegevens.</p><button id="thread-send" type="submit">Bericht versturen</button></div>
+    <div class="thread-header"><p class="thread-muted">Maximaal 3000 tekens. Deel geen persoonsgegevens.<br><strong>Ctrl + Enter om te verzenden.</strong></p><button id="thread-send" type="submit">Bericht versturen</button></div>
     <p id="thread-send-status" class="thread-status" role="status" aria-live="polite"></p>
    </form>
   </section>
@@ -114,7 +114,7 @@ const setId=(params.get("set")||"").trim();
 const questionId=(params.get("question")||"").trim();
 let conversationId=(params.get("conversation")||"").trim()||null;
 let role=null,threadData=null,dataset=null,refreshTimer=null,sending=false;
-let realtimeChannel=null,realtimeConversationId=null,realtimeRefreshPromise=null,realtimeRefreshQueued=false;
+let realtimeChannel=null,realtimeConversationId=null,realtimeRefreshPromise=null,realtimeRefreshQueued=false,currentUserId=null;
 const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const prettyTime=value=>{const date=new Date(value);return Number.isNaN(date.getTime())?"":date.toLocaleString("nl-NL",{dateStyle:"short",timeStyle:"short"});};
@@ -127,23 +127,26 @@ function refreshThreadFromRealtime(){
  });
 }
 async function syncRealtimeSubscription(nextConversationId){
- const target=nextConversationId||null;
- if(target===realtimeConversationId&&realtimeChannel)return;
+ const target=nextConversationId||conversationId||null;
+ if(!target||!role||!currentUserId)return;
+ const topic=role==="teacher"
+  ?"teacher-practice-set-owner:"+setId
+  :"teacher-practice-set-learner:"+currentUserId+":"+setId;
+ if(topic===realtimeConversationId&&realtimeChannel)return;
  const previous=realtimeChannel;
  realtimeChannel=null;
- realtimeConversationId=target;
+ realtimeConversationId=topic;
  if(previous){
   try{await supabase.removeChannel(previous);}catch(error){console.warn("Oude chatverbinding sluiten mislukt:",error);}
  }
- if(!target)return;
  try{
   const {data:{session},error}=await supabase.auth.getSession();
   if(error)throw error;
   if(session?.access_token)await supabase.realtime.setAuth();
-  const channel=supabase.channel("teacher-practice-set:"+target,{config:{private:true}});
+  const channel=supabase.channel(topic,{config:{private:true}});
   channel.on("broadcast",{event:"message_created"},payload=>{
    const event=payload?.payload||payload||{};
-   if(event.conversation_id!==target)return;
+   if(event.practice_set_id!==setId||event.conversation_id!==conversationId)return;
    refreshThreadFromRealtime();
   });
   realtimeChannel=channel;
@@ -156,7 +159,7 @@ async function syncRealtimeSubscription(nextConversationId){
    }
   });
  }catch(error){
-  if(realtimeConversationId===target){realtimeChannel=null;realtimeConversationId=null;}
+  if(realtimeConversationId===topic){realtimeChannel=null;realtimeConversationId=null;}
   console.warn("Live chatverbinding kon niet worden gestart:",error);
  }
 }
@@ -333,6 +336,7 @@ async function init(){
  const current=await supabase.auth.getUser();
  if(current.error||!current.data.user)throw new Error("De BioScope-aanmelding kon niet worden gecontroleerd.");
  const user=current.data.user;
+ currentUserId=user.id;
  role=["admin","teacher"].includes(user.app_metadata?.role)?"teacher":
   user.app_metadata?.bioscope_account_type==="learner"?"learner":null;
  if(!role)throw new Error("Dit account heeft geen toegang tot gesprekken in BioScope.");
