@@ -30,7 +30,8 @@ import {
   validateSyllabusForApply,
   validateReviewEnvelope,
   validatePrimaryStatus,
-  validateBundleBinding
+  validateBundleBinding,
+  canRetryMalformedModelOutputReview
 } from "../scripts/apply-cloudflare-content-review.mjs";
 import { responseNeurons } from "../scripts/run-cloudflare-content-review.mjs";
 
@@ -374,6 +375,25 @@ test("tool-call parser accepts only one valid structured BioScope review call", 
       type: "function", function: { name: "bioscope_submit_review", arguments: '{"unfinished":' }
     }] } }] }
   }), error => error.invalidModelOutput === true && error.transient === true);
+});
+
+test("only malformed model-output control records can be retried for the same fingerprint", () => {
+  const fingerprint = "a".repeat(64);
+  assert.equal(canRetryMalformedModelOutputReview({
+    sourceFingerprint: fingerprint,
+    status: "control_required",
+    errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
+  }, fingerprint), true);
+  assert.equal(canRetryMalformedModelOutputReview({
+    sourceFingerprint: fingerprint,
+    status: "control_required",
+    errors: ["Vwo A15/A16 heeft een broninconsistentie."]
+  }, fingerprint), false);
+  assert.equal(canRetryMalformedModelOutputReview({
+    sourceFingerprint: "b".repeat(64),
+    status: "control_required",
+    errors: ["Modeluitvoer is geen geldig JSON-object"]
+  }, fingerprint), false);
 });
 
 test("model response parser accepts raw and fenced JSON", () => {
