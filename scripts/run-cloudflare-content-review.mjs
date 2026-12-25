@@ -53,7 +53,10 @@ function parseArgs(argv) {
     else throw new Error("Onbekende optie: " + key);
     i += 1;
   }
-  if (!["auto", "syllabus", "binas"].includes(options.lane)) throw new Error("Gebruik --lane auto, syllabus of binas.");
+  if (!["auto", "syllabus", "binas"].includes(options.lane)) throw new Error("Gebruik --lane auto of syllabus.");
+  if (options.lane === "binas") {
+    throw new Error("De BiNaS-review is gepauzeerd totdat de private BiNaS-paginaopslag en inhoudszoekfunctie zijn aangesloten.");
+  }
   if (!Number.isInteger(options.limit) || options.limit < 1 || options.limit > REVIEW_LIMITS.maxQuestionsPerRun) {
     throw new Error("Limit moet tussen 1 en " + REVIEW_LIMITS.maxQuestionsPerRun + " liggen.");
   }
@@ -387,8 +390,12 @@ async function main() {
     selectedLane = chooseAutomaticReviewLane(
       syllabusQueue.queueCounts,
       reviewLedger?.lastRun?.lane
-    ) || "binas";
-    batch = selectedLane === "syllabus" ? syllabusQueue : buildBatch("binas");
+    );
+    if (!selectedLane) {
+      console.log("Geen syllabusvragen meer klaar voor beoordeling. De BiNaS-lane blijft gepauzeerd totdat de private BiNaS-paginaopslag en inhoudszoekfunctie zijn aangesloten.");
+      return;
+    }
+    batch = syllabusQueue;
   } else {
     batch = buildBatch(selectedLane);
   }

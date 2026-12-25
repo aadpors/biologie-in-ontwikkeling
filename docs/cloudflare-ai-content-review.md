@@ -340,3 +340,12 @@ Op 25 december blokkeerde een verouderde browsertest de examenpublicatie omdat z
 De repositoryvariabele `BIOSCOPE_CLOUDFLARE_AI_ENABLED` staat op `false`. Er vindt dus geen modelinferentie plaats zolang deze gate uit staat. De eerdere twee modelpogingen op examenvragen leverden afgebroken JSON-uitvoer op; na het uitschakelen van de gate zijn geen nieuwe inferenties uitgevoerd. De modeloutput-retry, de eerlijke wachtrijverdeling en de verbeterde publicatiecontrole worden via tests gevalideerd vóór merge.
 
 Er is geen BiNaS-PDF, tabelpagina of tabelinhoud naar Cloudflare gestuurd. Er is geen R2, betaalde dienst, Workers Paid-overloop, AI Gateway of nieuwe Worker gebruikt.
+
+
+## BiNaS-private bronkoppeling — status 25 december 2026
+
+De oude BiNaS-review op basis van alleen tabel-ID's is bewust gepauzeerd. De automatische lane-keuze verwerkt voorlopig uitsluitend syllabusvragen; een expliciete run met `--lane binas` stopt met een duidelijke foutmelding. Zo kan een kandidaat op basis van alleen een tabelindex niet langer doorgaan voor een inhoudelijk gecontroleerde BiNaS-koppeling.
+
+De volledige BiNaS 7e editie is als privébestand teruggevonden (318 pagina's, circa 80 MB; scanbeelden zonder bruikbare tekstlaag). De PDF en pagina-inhoud zijn niet naar GitHub gekopieerd. Er is een aparte D1-database aangemaakt met EU-jurisdictie en replicatie uitgeschakeld. De database bevat uitsluitend het lege schema voor pagina-OCR en private pagina-afbeeldingen; er zijn nog geen BiNaS-pagina's geïmporteerd en er is geen modelbeoordeling op BiNaS-inhoud uitgevoerd.
+
+De hervatbare importer staat nu in `scripts/import-private-binas.py` en is lokaal met twee pagina's in dry-run getest. De beheerder moet nog eenmalig de volledige import starten met een D1-token met uitsluitend D1 Edit-rechten. Daarna kan de reviewrunner per examenvraag relevante pagina's opzoeken, de originele scan intern laten controleren en alleen tabel-/onderdeelreferenties met paginabewijs opslaan. Bronbeelden en OCR-tekst blijven uitsluitend in de private D1-opslag; ze worden nooit toegevoegd aan GitHub, leerlingbundels of leerlingantwoorden. Hiervoor is een afzonderlijke D1-toegang voor de import-/reviewworkflow nodig; de bestaande Workers AI-token blijft beperkt tot AI-gebruik.

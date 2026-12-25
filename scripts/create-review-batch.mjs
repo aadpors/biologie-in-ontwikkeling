@@ -63,13 +63,9 @@ export function chooseAutomaticReviewLane(queueCounts, previousLane = null) {
       fail("Ongeldige wachtrijtelling voor automatische lane-keuze: " + key + ".");
     }
   }
-  const hasSyllabus = queueCounts.syllabusPending > 0;
-  const hasBinas = queueCounts.binasPending > 0;
-  if (hasSyllabus && hasBinas) {
-    return previousLane === "syllabus" ? "binas" : "syllabus";
-  }
-  if (hasSyllabus) return "syllabus";
-  if (hasBinas) return "binas";
+  // BiNaS stays paused until the private source-page store is connected.
+  // The existing table-ID index is not sufficient for content verification.
+  if (queueCounts.syllabusPending > 0) return "syllabus";
   return null;
 }
 
