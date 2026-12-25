@@ -13,6 +13,8 @@ assert.doesNotMatch(previewLauncher, /Start-Process \$url/, "De preview mag niet
 const SET_ID = "c2f6d5aa-1b7a-4f82-9a2c-7f6d31f4e805";
 const HOME = "http://127.0.0.1:8000/preview/practice-set-conversations/";
 const BASE = "http://127.0.0.1:8000/";
+const diagnosticPageErrors = [];
+const diagnosticConsoleErrors = [];
 
 async function openHome(page, role) {
   await page.goto(HOME, { waitUntil: "domcontentloaded" });
@@ -38,8 +40,8 @@ async function openLearnerSet(page) {
       snapshot: window.BioScopeExam?.snapshot?.() || null,
       contextHtml: document.querySelector("#contextStage")?.innerText?.slice(0, 1000) || ""
     }));
-    diagnostic.pageErrors = errors;
-    diagnostic.consoleErrors = consoleErrors;
+    diagnostic.pageErrors = diagnosticPageErrors;
+    diagnostic.consoleErrors = diagnosticConsoleErrors;
     throw new Error("Preview leerlingomgeving werd niet geactiveerd: " + JSON.stringify(diagnostic) + " · " + error.message);
   }
 }
@@ -94,8 +96,13 @@ async function openTeacherReport(page) {
   const page = await context.newPage();
   const errors = [];
   const consoleErrors = [];
-  page.on("pageerror", error => errors.push("learner: " + error.message));
-  page.on("console", message => { if (message.type() === "error") consoleErrors.push("learner-console: " + message.text()); });
+  page.on("pageerror", error => {
+    errors.push("learner: " + error.message);
+    diagnosticPageErrors.push(error.message);
+  });
+  page.on("console", message => {
+    if (message.type() === "error") diagnosticConsoleErrors.push(message.text());
+  });
   let liveTeacherPage = null;
   try {
     await page.goto(HOME, { waitUntil: "domcontentloaded" });
