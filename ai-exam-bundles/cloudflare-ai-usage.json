@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "dayUtc": "2026-12-25",
-  "estimatedNeuronsReserved": 2268,
-  "calls": 0,
-  "requestAttempts": 1,
-  "lastUpdatedAt": "2026-12-25T16:59:51.655Z",
+  "estimatedNeuronsReserved": 4536,
+  "calls": 1,
+  "requestAttempts": 2,
+  "lastUpdatedAt": "2026-12-25T17:24:20.516Z",
   "modelAccessBlocked": false,
   "note": "Conservative reserve carried forward from workflow run 51817916028. The request outcome was not recorded, so the complete primary-plus-reviewer estimate remains reserved for this UTC day."
 }

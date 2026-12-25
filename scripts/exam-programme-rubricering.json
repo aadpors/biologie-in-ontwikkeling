@@ -11563,7 +11563,7 @@
         "concept_code": "P1.3 Dynamiek en evenwicht",
         "rationale": "De leerling onderscheidt biotische en abiotische factoren die de verspreiding van bloedzuigers beïnvloeden. Dit valt binnen P1 · Regulatie van ecosystemen; het bijbehorende concept is P1.3 Dynamiek en evenwicht.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -11593,7 +11593,23 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "sourceFingerprint": "9ff204001986523526f4841aa6858b95f88eebabda3961c689d7428993fe7b0c",
+        "bundleSha256": "a75b9bc704cf630f406c2e47b7ded7b30e0c3c1e9556d8c7eb6bb3af390dd728",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-25T17:23:49.947Z",
+        "verifierVerdict": null,
+        "reviewerRationale": "",
+        "issues": [
+          "Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"
+        ]
+      }
     },
     {
       "id": "ha22t2-q41",

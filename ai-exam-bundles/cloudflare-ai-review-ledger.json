@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "purpose": "audit metadata only; not a learner approval register",
+  "questions": {
+    "havo-2022-t2-q40": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "9ff204001986523526f4841aa6858b95f88eebabda3961c689d7428993fe7b0c",
+        "bundlePath": "questions/havo-2022-t2-q40-a75b9bc704cf630f.json",
+        "bundleSha256": "a75b9bc704cf630f406c2e47b7ded7b30e0c3c1e9556d8c7eb6bb3af390dd728",
+        "status": "control_required",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "ccc6cd60807871a67b8528eb0cd7e105361e52fb",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-25T17:23:49.947Z",
+        "reservedNeurons": 2268,
+        "imageCount": 3,
+        "errors": [
+          "Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"
+        ],
+        "primaryUsage": null,
+        "reviewerUsage": null
+      }
+    }
+  },
+  "generatedAt": "2026-12-25T17:24:20.603Z",
+  "models": {
+    "primary": "@cf/google/gemma-4-26b-a4b-it",
+    "verifier": "@cf/qwen/qwen3.8-27b"
+  },
+  "lastSourceSnapshot": {
+    "bundleVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "questionCount": 1189,
+    "manifestSha256": "bbdb44c7cfc19a872e41e6c8a64951023a10a6edaeb3829a910d3bdea7cb9b91",
+    "binasProgressSha256": "39497315278c004dc7c99ba17b1301964886b246da574e2865ba7e9e04119977",
+    "rubricQuestionCount": 1189,
+    "rubricQuestionIdsSha256": "0c7cec2997caeb2ebcad9812d455cd9b62e57da6c8bd840ed191d080739a1ed7"
+  },
+  "lastRun": {
+    "lane": "syllabus",
+    "createdAt": "2026-12-25T17:23:49.947Z",
+    "selectedQuestionCount": 5,
+    "processedCount": 1,
+    "appliedCount": 1,
+    "skippedCount": 0,
+    "stoppedReason": "cloudflare_unclassified_api_error_stop"
+  }
+}
