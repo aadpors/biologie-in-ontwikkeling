@@ -1416,3 +1416,12 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - Dit verbetert de procedurele onafhankelijkheid, maar twee modelcalls blijven geen formeel bewijs van onafhankelijke juistheid. Menselijke steekproef/goedkeuring en benchmark blijven nodig.
 - CI voor commit `bab359324586b4681f48c7305d26a4dca954bac6` en de promptwijziging is nog niet zichtbaar; check de branchhead en tests voor verdere voortgang. PR #179 blijft draft, niet gemerged.
 - Geen Cloudflare AI-aanroepen, geen R2, geen Worker-deployment of betaalde resources.
+
+## BiNaS-verifierfix en apply-integratie — 25 december 2026
+
+- De CI op head `8d27ec76c8fe7b1cdfd2e29f6e95faa82033b953` was volledig groen: Validate website inclusief browser-practical en AI-source-review-browser; Publish reviewed exams slaagde als PR-check. De publicatiestap die naar `main` commit/pusht was voor het pull-request-event overgeslagen.
+- Inhoudelijke audit vond een mismatch: `validateReviewerAttestation` eist vier checks, maar de BiNaS-reviewprompt vroeg ze niet op. Daardoor zouden BiNaS-resultaten steeds naar `control_required` vallen. Prompt en outputSchema zijn gelijkgetrokken in commit `46fc970acdc50198c290ab5215c93a305f850011`.
+- De testdekking is uitgebreid met tijdelijke Git-fixtures en end-to-endtests voor (1) nieuwe BiNaS-tabelkandidaten die onbevestigd blijven totdat de privépagina is ingezien, (2) `no_binas_needed` met twee geldige attesten en (3) weigering zonder mutatie bij een ontbrekende reviewer-check. Commit `a7260a5b4b0499252107b1c5419c9310bbab7b65`.
+- Validate website-run `51774889970` en Publish reviewed exams-run `51774889939` zijn op 25 december 2026 om 11:04 UTC gestart; ten tijde van deze update waren ze nog niet afgerond. Controleer jobs/logs en repareer eventuele fouten voordat de PR verder kan.
+- Actuele PR-head bij deze handover: `a7260a5b4b0499252107b1c5419c9310bbab7b65`. PR #179 blijft open, draft en niet gemerged.
+- Geen Cloudflare-AI-modelcalls, geen R2-acties, geen Worker-deployment en geen betaalde resources. De Workers Free-gates blijven dicht; BiNaS-PDF blijft privé.
