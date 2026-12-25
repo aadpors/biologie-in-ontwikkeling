@@ -7,6 +7,7 @@ import { buildReviewBatch } from "./create-review-batch.mjs";
 import {
   CLOUDFLARE_MODELS,
   REVIEW_LIMITS,
+  classifyCloudflareError,
   collectQuestionImages,
   estimateNeuronReserve,
   parseJsonResponse,
@@ -142,15 +143,16 @@ async function callModel(model, system, prompt, images, token, accountId) {
   if (!response.ok || payload?.success === false) {
     const codes = (payload?.errors || []).map(item => item.code).filter(Number.isFinite);
     const messages = (payload?.errors || []).map(item => item.message).filter(Boolean);
-    const quota = response.status === 429 || codes.some(code => [3036, 3040].includes(code));
-    const paidOnly = response.status === 403 || codes.includes(5035);
+    const classification = classifyCloudflareError({ status: response.status, codes, messages });
     const error = new Error(
-      (quota ? "CLOUDFLARE_QUOTA_OR_CAPACITY: " : paidOnly ? "CLOUDFLARE_PAID_MODEL_BLOCKED: " : "CLOUDFLARE_API_ERROR: ") +
+      (classification.quota ? "CLOUDFLARE_QUOTA_OR_CAPACITY: " :
+        classification.paidOnly ? "CLOUDFLARE_PAID_MODEL_BLOCKED: " :
+        classification.unauthorized ? "CLOUDFLARE_AUTH_INVALID: " :
+        classification.permissionDenied ? "CLOUDFLARE_TOKEN_PERMISSION_DENIED: " :
+        "CLOUDFLARE_API_ERROR: ") +
       (messages.join("; ") || ("HTTP " + response.status))
     );
-    error.quota = quota;
-    error.paidOnly = paidOnly;
-    error.status = response.status;
+    Object.assign(error, classification, { status: response.status });
     throw error;
   }
   if (response.status >= 500) {
@@ -367,16 +369,18 @@ async function main() {
         }
       } catch (error) {
         resultRecord.errors.push(String(error.message || error));
-        resultRecord.status = (error.quota || error.paidOnly || error.status === 401 || error.status >= 500 || error.transient)
+        resultRecord.status = (error.quota || error.paidOnly || error.unauthorized || error.permissionDenied || error.status >= 500 || error.transient)
           ? "deferred"
           : "control_required";
         output.stoppedReason = error.quota
           ? "cloudflare_free_quota_or_capacity"
-          : error.paidOnly || error.status === 401
+          : error.paidOnly || error.unauthorized
             ? "cloudflare_model_access_requires_manual_reset"
-            : error.status >= 500 || error.transient
-              ? "cloudflare_temporary_failure"
-              : "cloudflare_unclassified_api_error_stop";
+            : error.permissionDenied
+              ? "cloudflare_token_permission_denied"
+              : error.status >= 500 || error.transient
+                ? "cloudflare_temporary_failure"
+                : "cloudflare_unclassified_api_error_stop";
         if (error.quota) {
           const now = new Date();
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
