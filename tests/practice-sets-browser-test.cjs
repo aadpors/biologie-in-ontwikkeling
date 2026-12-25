@@ -151,29 +151,37 @@ async function installMock(page) {
     const askTeacherLink = student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-question-conversation a');
     await askTeacherLink.waitFor({ state: "visible" });
     assert.match(await askTeacherLink.innerText(), /Vraag stellen aan docent/);
+    const practiceUrl = student.url();
     await askTeacherLink.click();
-    await student.waitForURL(/oefenset-gesprek\.html\?/);
-    await student.waitForFunction(() => { const content = document.querySelector("#thread-content"); const error = document.querySelector("#thread-error"); return Boolean((content && !content.hidden) || (error && !error.hidden)); });
-    if (await student.locator("#thread-error").isVisible()) throw new Error("Leerlinggesprek kon niet worden geladen: " + await student.locator("#thread-error-message").innerText());
-    assert.match(await student.locator("#thread-title").innerText(), /Vraag 23/);
-    assert.ok(await student.locator("#thread-source .thread-source-card").count() >= 2, "Leerlinggesprek moet de context en examenvraag tonen");
-    assert.equal(await student.locator("#thread-cv-section").isVisible(), false, "Leerlingen mogen het correctievoorschrift in de gespreksweergave niet standaard zien");
-    await student.locator("#thread-message").fill("Ik begrijp deze vraag nog niet helemaal.");
-    await student.locator("#thread-send").click();
-    await student.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor();
-    assert.equal(await student.evaluate(() => window.__notificationInvoke?.name), "bioscope-practice-set-message-notification", "Elk leerlingbericht moet een docentmailnotificatie aanvragen");
+    await student.locator("#practiceSetChatWidget").waitFor({ state: "visible" });
+    assert.match(await student.locator("#practiceSetChatWidgetTitle").innerText(), /Vraag 23/);
+    assert.equal(student.url(), practiceUrl, "Het vraaggebonden gesprek moet in de bestaande oefenpagina openen.");
+    assert.equal(await student.locator("#practiceSetChatWidget iframe").count(), 0, "De chat moet rechtstreeks in de oefenpagina staan.");
+    assert.equal(await student.locator("#practiceSetChatComposeLabel").innerText(), "Typ hier je vraag voor je docent:");
+    assert.equal(await student.locator("#practiceSetChatBody").getByText(/Correctievoorschrift/).count(), 0,
+      "De leerlingchat mag geen correctievoorschrift tonen.");
+    await student.locator("#practiceSetChatInput").fill("Ik begrijp deze vraag nog niet helemaal.");
+    await student.locator("#practiceSetChatInput").press("Control+Enter");
+    await student.locator("#practiceSetChatStatus").getByText("Bericht verzonden.").waitFor();
+    assert.equal(await student.evaluate(() => window.__notificationInvoke), undefined,
+      "De realtime chat mag geen optionele e-mailnotificatie aanvragen.");
     await student.evaluate(() => {
       const messages = JSON.parse(localStorage.getItem("mockThreadMessages") || "[]");
       messages.push({ id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", sender_role: "teacher", body: "Kijk nog eens naar de context.", created_at: new Date().toISOString(), is_mine: false });
       localStorage.setItem("mockThreadMessages", JSON.stringify(messages));
       const conversations = JSON.parse(localStorage.getItem("mockPracticeSetConversations") || "[]");
+      conversations[0].message_count = messages.length;
       conversations[0].unread_for_learner_count = 1;
       conversations[0].last_sender_role = "teacher";
       localStorage.setItem("mockPracticeSetConversations", JSON.stringify(conversations));
     });
-    await student.goto("http://127.0.0.1:8000/examenoefenen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "domcontentloaded" });
+    await student.reload({ waitUntil: "domcontentloaded" });
     await student.locator("#practiceSetConversationNotice").waitFor({ state: "visible" });
-    assert.match(await askTeacherLink.innerText(), /Nieuw antwoord/, "Een ongelezen docentreactie moet naast de betreffende examenvraag zichtbaar zijn");
+    const updatedQuestionLink = student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-question-conversation a');
+    await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .conversation-unread-dot').waitFor({ state: "attached" });
+    assert.match(await updatedQuestionLink.innerText(), /Gesprek met docent/,
+      "Een ongelezen docentreactie moet bij de betreffende examenvraag als gesprek zichtbaar blijven.");
+    await student.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2023-t1-q23"]').waitFor({ state: "visible" });
     assert.equal(await student.evaluate(() => window.__practiceSetStarted?.p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", "Startregistratie moet de correcte oefenset gebruiken");
     await student.locator('[data-question-id="havo-2023-t1-q23"] [data-choice-radio][value="C"]').check();
     await student.locator('[data-question-id="havo-2023-t1-q23"] [data-check-answer]').click();
