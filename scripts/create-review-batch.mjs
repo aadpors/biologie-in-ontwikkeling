@@ -57,15 +57,14 @@ function toQuestionId(question) {
  * therefore needs only the previous lane from the audit ledger to avoid starving
  * the other lane.
  */
-export function chooseAutomaticReviewLane(queueCounts, previousLane = null) {
+export function chooseAutomaticReviewLane(queueCounts, previousLane = null, privateBinasReady = false) {
   for (const key of ["syllabusPending", "binasPending"]) {
     if (!Number.isSafeInteger(queueCounts?.[key]) || queueCounts[key] < 0) {
       fail("Ongeldige wachtrijtelling voor automatische lane-keuze: " + key + ".");
     }
   }
-  // BiNaS stays paused until the private source-page store is connected.
-  // The existing table-ID index is not sufficient for content verification.
   if (queueCounts.syllabusPending > 0) return "syllabus";
+  if (privateBinasReady === true && queueCounts.binasPending > 0) return "binas";
   return null;
 }
 
