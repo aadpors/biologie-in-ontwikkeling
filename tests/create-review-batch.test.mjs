@@ -174,6 +174,7 @@ test("legacy no-BiNaS decisions without private page evidence are requeued", () 
     edition: "7e editie", table: "84C1", pageNumbers: [14], components: ["hartbouwschema"]
   }];
   data.binasProgress.questions["havo-2022-t1-q01"].privateSourceEvidence = evidence;
+  data.binasProgress.questions["havo-2022-t1-q03"].privateSourceEvidence = evidence;
 
   const pending = build(data, "binas");
   assert.deepEqual(pending.groups.flatMap(group => group.questions.map(question => question.questionId)), [id]);
