@@ -264,3 +264,53 @@ Er zijn geen modelinferentieaanroepen uitgevoerd bij deze schema- en catalogusco
 ### Prijsdrift blokkeren vóór inferentie
 
 De modelcataloguspreflight controleert ook de actuele USD-prijs per miljoen invoer- en uitvoertokens tegen de vaste Neuron-tarieven in de runner. De omrekening gebruikt Cloudflares gepubliceerde prijs van $0,011 per 1.000 Neurons. Ontbrekende prijsmetadata of een afwijkende prijs stopt de run vóór inferentie; eerst moeten dan de reserveringsformules en tests worden bijgewerkt. Cached-input wordt bewust niet met een lager tarief berekend, zodat de reservering conservatief blijft.
+
+
+## GitHub Actions ↔ Cloudflare Workers AI: eenmalige accountverbinding
+
+Voor de backoffice-review is geen Cloudflare Workers & Pages GitHub App, Worker-deployment of publieke endpoint nodig. GitHub Actions roept rechtstreeks de Workers AI REST API aan. De verbinding is dus eenrichtingsverkeer van GitHub Actions naar de Cloudflare-account-API.
+
+### Cloudflare-token
+
+Maak voor CI/CD bij voorkeur een **Account API Token** aan. Cloudflare noemt account-owned tokens expliciet geschikt voor duurzame CI/CD-integraties en ondersteunt Workers AI met account-owned tokens.
+
+1. Selecteer in Cloudflare het BioScope-account.
+2. Ga naar **Manage account → Settings → Access management → Account API tokens**.
+3. Kies **Create token** en geef het token de naam `BioScope GitHub Actions – Workers AI`.
+4. Kies **Start from scratch**.
+5. Voeg één policy toe met scope **Entire Account** en uitsluitend de permissies **Workers AI – Read** en **Workers AI – Edit**.
+6. Voeg geen Workers/Deploy, Workers Scripts, DNS, Billing, R2, AI Gateway, Secrets Store of algemene Admin-rechten toe.
+7. Controleer het samenvattingsscherm en maak het token aan. Kopieer het token direct naar een wachtwoordmanager; Cloudflare toont de waarde maar één keer.
+
+De officiële Workers AI REST-handleiding noemt beide rechten (Read en Edit) voor een zelfgemaakt token. De Cloudflare-documentatie adviseert account-owned tokens voor CI/CD en bevestigt dat Workers AI deze tokens ondersteunt.
+
+### GitHub-repository
+
+In GitHub, repository `aadpors/biologie-in-ontwikkeling`:
+
+- Open **Settings → Secrets and variables → Actions**.
+- Onder **Repository secrets**: maak `CLOUDFLARE_API_TOKEN` aan en plak daar het token. Deel de token niet in chat, issues, code of workflowlogs.
+- Onder **Repository variables**: maak `CLOUDFLARE_ACCOUNT_ID` aan met het Account ID van hetzelfde Cloudflare-account.
+
+De account-ID is geen geheim; het API-token wel.
+
+### Veilige verbindingstest
+
+Nieuw toegevoegd:
+- `scripts/check-cloudflare-ai-connection.mjs`: gebruikt uitsluitend GET-verzoeken voor de modelcatalogus en de schemas van de twee ingestelde modellen; controleert ook tokenprijzen, vision, image_url, JSON Mode en token-usage.
+- `.github/workflows/cloudflare-ai-connection-check.yml`: handmatig te starten GitHub Actions-workflow met alleen `contents: read`. De workflow doet geen modelinferentie, leest geen examenbundels, wijzigt geen repositorybestanden en raakt geen Workers, R2 of billing aan.
+
+De workflow wordt beschikbaar nadat deze PR is geïntegreerd in de default branch. Start hem daarna via **Actions → Check Cloudflare Workers AI connection → Run workflow**. Een geslaagde run bewijst dat GitHub Actions met het aparte accounttoken de vereiste Workers AI-metadata kan lezen.
+
+### AI nog uit laten
+
+Stel de volgende repositoryvariabelen voorlopig niet in, of laat ze op een andere waarde dan `true`:
+- `BIOSCOPE_CLOUDFLARE_AI_ENABLED`
+- `BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED`
+
+Pas na een geslaagde read-only verbindingstest en expliciete controle van de Free-planlimiet worden deze twee AI-activeringspoorten aangezet. De daadwerkelijke reviewworkflow blijft zo uitgeschakeld terwijl de credentialverbinding wordt getest.
+
+Cloudflare-documentatie:
+- https://developers.cloudflare.com/workers-ai/get-started/rest-api/
+- https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/
+- https://developers.cloudflare.com/workers-ai/platform/pricing/
