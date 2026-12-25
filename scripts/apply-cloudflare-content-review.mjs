@@ -164,7 +164,7 @@ function main() {
     const questionId = item.questionId;
     const allowedStatuses = review.lane === "syllabus"
       ? new Set(["machine_verified", "control_required", "deferred"])
-      : new Set(["machine_verified_no_binas_needed", "candidate_requires_private_binas_page", "control_required", "deferred"]);
+      : new Set(["machine_verified_no_binas_needed", "machine_verified_binas_reference", "control_required", "deferred"]);
     if (!allowedStatuses.has(item.status)) {
       skipped.push({ questionId, reason: "unsupported_review_status" });
       continue;
