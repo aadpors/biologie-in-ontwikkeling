@@ -1408,3 +1408,11 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - De eerdere decodefout in de contextafbeelding is in de nieuwe diagnostische commit niet teruggekomen in browser-practical. Publish PR-check was groen. Geen live publicatie.
 - Apply-script blijft nog zonder volledige tijdelijke-repository end-to-end-/rollbacktests. Na groene CI die testdekking uitbreiden.
 - Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources. PR niet mergen.
+
+
+## Reviewer-prompt onafhankelijkheid aangescherpt — 25 december 2026
+
+- Na de strikt-Boolean fix (`bab359324586b4681f48c7305d26a4dca954bac6`) is de reviewerprompt verder aangescherpt in commit `5ceea16482dacdcf7ab4c384f1fea95db7ce2f01`: reviewer moet eerst zelfstandig een inhoudelijk oordeel afleiden uit bron, officiële syllabus/tabelindex en CV, pas daarna de primaire kandidaat lezen en vergelijken. De kandidaat wordt expliciet als onbewezen behandeld; verschillen of onzekerheid moeten tot reject leiden.
+- Dit verbetert de procedurele onafhankelijkheid, maar twee modelcalls blijven geen formeel bewijs van onafhankelijke juistheid. Menselijke steekproef/goedkeuring en benchmark blijven nodig.
+- CI voor commit `bab359324586b4681f48c7305d26a4dca954bac6` en de promptwijziging is nog niet zichtbaar; check de branchhead en tests voor verdere voortgang. PR #179 blijft draft, niet gemerged.
+- Geen Cloudflare AI-aanroepen, geen R2, geen Worker-deployment of betaalde resources.
