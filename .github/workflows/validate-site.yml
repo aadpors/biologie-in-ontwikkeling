@@ -727,6 +727,12 @@ jobs:
           version: "3.4.0"
       - name: Validate active Supabase configuration
         run: supabase config validate
+      - name: Allocate isolated PostgreSQL ports for this CI job
+        run: |
+          # The repository's local-development ports can already be occupied on hosted runners.
+          # Change only this ephemeral checkout; never commit or alter developer machine settings.
+          sed -i -E 's/"port": 55432/"port": 65432/; s/"shadow_port": 55433/"shadow_port": 65433/' supabase/config.jsonc
+          supabase config validate
       - name: Start isolated local Supabase services without Edge Runtime
         run: |
           supabase start --exclude studio,mailpit,storage-api,realtime,imgproxy,logflare,vector,supavisor,postgres-meta,edge-runtime
