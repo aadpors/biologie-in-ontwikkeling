@@ -202,6 +202,8 @@ test("automatic review keeps processing syllabus and never enters the unverified
   assert.equal(chooseAutomaticReviewLane(bothPending, "syllabus"), "syllabus");
   assert.equal(chooseAutomaticReviewLane(bothPending, "binas"), "syllabus");
   assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus"), null);
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus", false), null);
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus", true), "binas");
 });
 
 test("automatic review pauses when only the BiNaS lane has pending questions", () => {
