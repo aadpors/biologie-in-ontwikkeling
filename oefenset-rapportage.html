@@ -218,7 +218,7 @@ function renderReport(data){
    link.dataset.messageCount=String(messageCount);
    link.dataset.unreadCount=String(unreadCount);
    link.title="Open gesprek over "+questionLabel(conversation.question_id)+" · "+messageCount+" berichten";
-   link.setAttribute("aria-label","Open gesprek over "+questionLabel(conversation.question_id)+" · "+messageCount+" berichten"+(unreadCount>0+" · "+unreadCount+" ongelezen":""));
+   link.setAttribute("aria-label","Open gesprek over "+questionLabel(conversation.question_id)+" · "+messageCount+" berichten"+(unreadCount>0?" · "+unreadCount+" ongelezen":""));
    const match=/q(\d+)$/i.exec(conversation.question_id||"");
    link.textContent="◉ "+String(match?.[1]||"?");
    conversationCell.append(link);
