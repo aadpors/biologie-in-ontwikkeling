@@ -36,6 +36,54 @@ export function validateCloudflareModelCatalog(models) {
   });
 }
 
+export function validateCloudflareModelSchema(modelName, schema) {
+  if (!Object.values(CLOUDFLARE_MODELS).includes(modelName)) {
+    throw new Error("Onbekend Cloudflare-model voor schema-preflight: " + modelName);
+  }
+
+  const modelSchema = schema?.result || schema;
+  const inputVariants = (modelSchema?.input?.anyOf || [])
+    .flatMap(option => Array.isArray(option?.oneOf) ? option.oneOf : [option]);
+  const messagesVariant = inputVariants.find(option =>
+    Array.isArray(option?.required) &&
+    option.required.includes("messages") &&
+    option.properties?.messages?.type === "array"
+  );
+  if (!messagesVariant) {
+    throw new Error("Cloudflare-model ondersteunt niet aantoonbaar de gebruikte messages-invoer: " + modelName);
+  }
+
+  const inputProperties = messagesVariant.properties || {};
+  for (const field of ["response_format", "temperature", "max_completion_tokens"]) {
+    if (!Object.hasOwn(inputProperties, field)) {
+      throw new Error("Cloudflare-model mist het vereiste invoerveld " + field + ": " + modelName);
+    }
+  }
+  if (modelName === CLOUDFLARE_MODELS.verifier &&
+      !Object.hasOwn(inputProperties, "reasoning_effort")) {
+    throw new Error("Cloudflare-verifier mist het ingestelde veld reasoning_effort.");
+  }
+
+  const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
+    option?.type === "object" &&
+    option?.contentType === "application/json" &&
+    option.properties &&
+    Object.hasOwn(option.properties, "choices")
+  );
+  if (!jsonOutput || !Object.hasOwn(jsonOutput.properties, "usage")) {
+    throw new Error("Cloudflare-model garandeert niet de verwachte JSON/chat- en usage-response: " + modelName);
+  }
+
+  return {
+    name: modelName,
+    messagesInput: true,
+    jsonResponseMode: true,
+    completionTokenLimit: true,
+    usageMetadata: true,
+    reasoningEffort: modelName === CLOUDFLARE_MODELS.verifier
+  };
+}
+
 export const REVIEW_LIMITS = Object.freeze({
   dailyEstimatedNeurons: 7000,
   maxQuestionsPerRun: 8,
