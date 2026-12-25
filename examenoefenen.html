@@ -12,7 +12,21 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .exam-page .exam-main{display:grid;gap:17px}
 .exam-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:17px 19px}
 .exam-intro strong{display:block;color:var(--bs-forest);font:750 15px Manrope,sans-serif}
-.exam-intro p{margin:5px 0 0;color:var(--bs-muted);font-size:13px;line-height:1.55}.practice-set-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px}.practice-set-intro h2{margin:0;color:var(--bs-forest);font:800 21px/1.2 Manrope,sans-serif}.practice-set-intro p{margin:6px 0 0;color:var(--bs-muted);font-size:13px}.practice-set-intro .practice-set-privacy{max-width:760px;font-size:11px;line-height:1.5}.practice-set-intro button{min-height:40px;padding:9px 14px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-weight:750;cursor:pointer}.practice-set-gate{padding:16px 18px;border:1px solid #d6e2d0;border-radius:10px;background:#f7faf4;color:var(--bs-forest)}.practice-set-gate strong{display:block;font:750 14px Manrope,sans-serif}.practice-set-gate p{margin:5px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status{margin:9px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status.error{color:#913b42}.practice-set-conversation-notice{margin:10px 0 0;padding:10px 12px;border:1px solid #d5e5c4;border-radius:8px;background:#f4f8ef;color:#244b36;font-size:12px}.practice-set-conversation-notice a{color:inherit;font-weight:750;margin-left:6px}.teacher-question-conversation{margin-top:12px;padding-top:10px;border-top:1px solid var(--bs-line)}.teacher-question-conversation a{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:none}.teacher-question-conversation a:hover{text-decoration:underline}.teacher-question-conversation .conversation-unread{padding:2px 7px;border-radius:12px;background:#fff2dc;color:#805318;font-size:10px}body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:none}body.practice-set-pending .exam-progress,body.practice-set-pending .context-navigation,body.practice-set-pending #contextStage,body.practice-set-pending #contextNavigation{display:none}@media(max-width:620px){.practice-set-intro{grid-template-columns:1fr}.practice-set-intro button{width:100%}}.exam-intro .practice-set-entry{display:inline-block;margin-top:8px;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.exam-intro p{margin:5px 0 0;color:var(--bs-muted);font-size:13px;line-height:1.55}.practice-set-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px}.practice-set-intro h2{margin:0;color:var(--bs-forest);font:800 21px/1.2 Manrope,sans-serif}.practice-set-intro p{margin:6px 0 0;color:var(--bs-muted);font-size:13px}.practice-set-intro .practice-set-privacy{max-width:760px;font-size:11px;line-height:1.5}.practice-set-intro button{min-height:40px;padding:9px 14px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-weight:750;cursor:pointer}.practice-set-gate{padding:16px 18px;border:1px solid #d6e2d0;border-radius:10px;background:#f7faf4;color:var(--bs-forest)}.practice-set-gate strong{display:block;font:750 14px Manrope,sans-serif}.practice-set-gate p{margin:5px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status{margin:9px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status.error{color:#913b42}.practice-set-conversation-notice{margin:10px 0 0;padding:10px 12px;border:1px solid #d5e5c4;border-radius:8px;background:#f4f8ef;color:#244b36;font-size:12px}.practice-set-conversation-notice a{color:inherit;font-weight:750;margin-left:6px}.teacher-question-conversation{margin-top:12px;padding-top:10px;border-top:1px solid var(--bs-line)}.teacher-question-conversation a{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:none}.teacher-question-conversation a:hover{text-decoration:underline}.teacher-question-conversation .conversation-unread{padding:2px 7px;border-radius:12px;background:#fff2dc;color:#805318;font-size:10px}
+.practice-set-chat-widget{position:fixed;z-index:2000;right:22px;bottom:20px;display:flex;flex-direction:column;width:min(460px,calc(100vw - 32px));height:min(720px,calc(100vh - 40px));overflow:hidden;border:1px solid #cfd9cf;border-radius:14px;background:#fff;box-shadow:0 16px 48px #13291f40}
+.practice-set-chat-widget[hidden]{display:none!important}
+.practice-set-chat-widget.is-minimized{height:auto;width:min(360px,calc(100vw - 32px))}
+.practice-set-chat-widget-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 12px;border-bottom:1px solid var(--bs-line);background:#fff}
+.practice-set-chat-widget-heading{min-width:0;display:grid;gap:2px}
+.practice-set-chat-widget-heading .bs-kicker{font-size:9px}
+.practice-set-chat-widget-heading strong{overflow:hidden;color:var(--bs-forest);font:750 13px/1.35 Manrope,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.practice-set-chat-widget-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.practice-set-chat-widget-actions button{min-height:34px;padding:6px 9px;border:1px solid var(--bs-line);border-radius:7px;background:#fff;color:var(--bs-forest);font-size:10px;font-weight:750;cursor:pointer}
+.practice-set-chat-widget-actions button:hover{background:var(--bs-soft)}
+.practice-set-chat-frame{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;background:#fff}
+.practice-set-chat-widget.is-minimized .practice-set-chat-frame{display:none}
+@media(max-width:620px){.practice-set-chat-widget:not(.is-minimized){inset:0;width:100vw;height:100dvh;border:0;border-radius:0}.practice-set-chat-widget-header{min-height:58px}.practice-set-chat-widget-actions button{min-height:40px}}
+body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:none}body.practice-set-pending .exam-progress,body.practice-set-pending .context-navigation,body.practice-set-pending #contextStage,body.practice-set-pending #contextNavigation{display:none}@media(max-width:620px){.practice-set-intro{grid-template-columns:1fr}.practice-set-intro button{width:100%}}.exam-intro .practice-set-entry{display:inline-block;margin-top:8px;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .dataset-stat{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .dataset-stat div{min-width:76px;text-align:center}
 .dataset-stat b{display:block;color:var(--bs-forest);font:800 25px/1 Manrope,sans-serif;letter-spacing:-.05em}
@@ -268,6 +282,20 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   <button id="nextContext" type="button" disabled>Volgende context →</button>
  </nav>
 
+
+ <aside class="practice-set-chat-widget" id="practiceSetChatWidget" role="complementary" aria-label="Vraaggebonden gesprek" hidden>
+  <div class="practice-set-chat-widget-header">
+   <div class="practice-set-chat-widget-heading">
+    <span class="bs-kicker">Vraaggebonden gesprek</span>
+    <strong id="practiceSetChatWidgetTitle">Gesprek bij examenvraag</strong>
+   </div>
+   <div class="practice-set-chat-widget-actions">
+    <button id="practiceSetChatMinimize" type="button" aria-expanded="true">Minimaliseren</button>
+    <button id="practiceSetChatClose" type="button">Sluiten</button>
+   </div>
+  </div>
+  <iframe id="practiceSetChatFrame" class="practice-set-chat-frame" title="Gesprek bij examenvraag" loading="eager"></iframe>
+ </aside>
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
 <script src="./assets/bioscope-ai-coach-config.js"></script>
@@ -1527,6 +1555,41 @@ window.BioScopeExam={
  isQuestionAnswered:(question)=>questionAnswered(question),
  getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
+function openPracticeSetChat(href,questionId){
+ if(!activePracticeSet)return;
+ const question=state.allQuestions.find(item=>item.id===questionId);
+ if(!question)return;
+ const group=state.allGroups.find(item=>item.questions.some(candidate=>candidate.id===questionId));
+ const contextTitle=group?.context?.title||"de examenvraag";
+ const questionLabel=question.level.toUpperCase()+" "+question.year+" · tijdvak "+question.period+" · vraag "+question.number;
+ const url=new URL(href,location.href);
+ url.searchParams.set("embed","1");
+ const frame=$("practiceSetChatFrame");
+ if(frame.getAttribute("src")!==url.href)frame.setAttribute("src",url.href);
+ frame.title="Gesprek bij "+questionLabel;
+ $("practiceSetChatWidgetTitle").textContent="Vraag "+question.number+" · "+contextTitle;
+ $("practiceSetChatWidget").hidden=false;
+ $("practiceSetChatWidget").classList.remove("is-minimized");
+ $("practiceSetChatMinimize").textContent="Minimaliseren";
+ $("practiceSetChatMinimize").setAttribute("aria-expanded","true");
+}
+$("contextStage").addEventListener("click",event=>{
+ const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
+ if(!target)return;
+ const questionId=target.closest("[data-question-id]")?.getAttribute("data-question-id");
+ if(!questionId)return;
+ event.preventDefault();
+ openPracticeSetChat(target.href,questionId);
+});
+$("practiceSetChatMinimize").addEventListener("click",()=>{
+ const widget=$("practiceSetChatWidget");
+ const minimized=widget.classList.toggle("is-minimized");
+ $("practiceSetChatMinimize").textContent=minimized?"Openen":"Minimaliseren";
+ $("practiceSetChatMinimize").setAttribute("aria-expanded",String(!minimized));
+});
+$("practiceSetChatClose").addEventListener("click",()=>{
+ $("practiceSetChatWidget").hidden=true;
+});
 supabase.auth.onAuthStateChange((event)=>{
  if(event!=="SIGNED_OUT"||!learnerSession)return;
  ++learnerActivationToken;
