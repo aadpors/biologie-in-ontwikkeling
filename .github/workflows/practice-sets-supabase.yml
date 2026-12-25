@@ -8,6 +8,7 @@ on:
       - 'supabase/migrations/20261215183155_teacher_practice_sets.sql'
       - 'supabase/migrations/20261222190000_allow_published_practice_set_updates.sql'
       - 'supabase/migrations/20261223120000_teacher_practice_set_progress_reporting.sql'
+      - 'supabase/migrations/20261224100000_teacher_practice_set_conversations.sql'
       - 'supabase/migrations/20261221110000_bioscope_ai_assistance.sql'
       - 'tests/practice-sets-supabase-smoke.mjs'
       - '.github/workflows/practice-sets-supabase.yml'
@@ -29,10 +30,16 @@ jobs:
         uses: supabase/setup-cli@v3
         with:
           version: 3.4.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned Supabase JavaScript client for Realtime integration test
+        run: npm install --no-save @supabase/supabase-js@2.120.0
       - name: Validate local Supabase configuration
         run: supabase config validate --output-format json
       - name: Start disposable local Supabase Auth and PostgREST stack
-        run: supabase start -x studio,storage-api,realtime,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor,postgres-meta
+        run: supabase start -x studio,storage-api,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor,postgres-meta
       - name: Exercise real GoTrue and PostgREST integration
         shell: bash
         run: |
