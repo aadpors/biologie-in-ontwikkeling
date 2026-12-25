@@ -162,6 +162,17 @@ def tesseract_ready(command: str) -> bool:
     return result.returncode == 0 and "nld" in languages and "eng" in languages
 
 
+def pdf_page_count(pdf_path: Path) -> int:
+    try:
+        import fitz
+    except ImportError as error:
+        raise RuntimeError("Installeer PyMuPDF met: python -m pip install pymupdf") from error
+    with fitz.open(pdf_path) as document:
+        if document.page_count < 1:
+            raise RuntimeError("De examen-PDF bevat geen pagina's.")
+        return document.page_count
+
+
 def extract_pdf_pages(pdf_path: Path, tesseract: str, allow_ocr: bool) -> tuple[list[dict[str, Any]], int]:
     try:
         import fitz
@@ -258,7 +269,7 @@ def result_rows(response: dict[str, Any]) -> list[dict[str, Any]]:
 
 def remote_documents(token: str) -> dict[str, dict[str, Any]]:
     sql = (
-        "SELECT exam_key, source_pdf_sha256, page_count, imported_page_count, extraction_status "
+        "SELECT exam_key, source_pdf_sha256, source_commit, page_count, imported_page_count, extraction_status "
         "FROM exam_documents"
     )
     return {
@@ -397,23 +408,26 @@ def main() -> int:
                 raise RuntimeError(exam_key + ": PDF-SHA-256 wijkt af van de gepubliceerde bronhash.")
             if descriptor.get("sizeBytes") and size_bytes != int(descriptor["sizeBytes"]):
                 raise RuntimeError(exam_key + ": PDF-bestandsgrootte wijkt af van de publicatiebron.")
-            pages, low_text = extract_pdf_pages(pdf_path, args.tesseract, not args.skip_ocr)
+            page_count = pdf_page_count(pdf_path)
             previous = remote.get(exam_key, {})
             is_current = (
                 previous.get("source_pdf_sha256") == pdf_hash
-                and int(previous.get("page_count") or 0) == len(pages)
-                and int(previous.get("imported_page_count") or 0) == len(pages)
+                and previous.get("source_commit") == source_commit
+                and int(previous.get("page_count") or 0) == page_count
+                and int(previous.get("imported_page_count") or 0) == page_count
                 and previous.get("extraction_status") in ("ready", "ready_with_low_text")
             )
             if is_current and not args.force:
                 skipped += 1
-                pages_total += len(pages)
-                low_text_total += low_text
+                pages_total += page_count
                 print(
                     f"[{imported + skipped}/{len(documents)}] {exam['level']} {exam['year']} t{exam['period']}: "
-                    f"ongewijzigd, {len(pages)} pagina's al aanwezig."
+                    f"ongewijzigd, {page_count} pagina's al aanwezig."
                 )
                 continue
+            pages, low_text = extract_pdf_pages(pdf_path, args.tesseract, not args.skip_ocr)
+            if len(pages) != page_count:
+                raise RuntimeError(exam_key + ": paginatelling veranderde tijdens de PDF-extractie.")
             if args.dry_run:
                 imported += 1
                 pages_total += len(pages)
