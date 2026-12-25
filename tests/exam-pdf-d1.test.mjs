@@ -97,7 +97,7 @@ test("shared context page text enriches FTS search and is returned with question
     if (calls.length === 1) {
       assert.match(body.sql, /p\.page_number IN/);
       assert.deepEqual(body.params, [
-        "havo", "2021", "1", "af572c753057da60c3102a87dc7cceb444f14e02", "2", "7"
+        "havo", "2021", "1", "af572c753057da60c3102a87dc7cceb444f14e02", "2"
       ]);
       return response([{
         exam_key: "04315bb45dd3ca224cf1",
@@ -135,7 +135,7 @@ test("shared context page text enriches FTS search and is returned with question
     period: 1,
     sourceCommit: "af572c753057da60c3102a87dc7cceb444f14e02",
     queries: ["Waarom verandert de hartslag na inspanning?"],
-    contextPageNumbers: [2, 2, 7],
+    contextPageNumbers: [2, 2],
     fetchImpl: mock.fetchImpl
   });
   assert.deepEqual(pages.map(page => page.pageNumber), [2, 7]);
