@@ -330,6 +330,10 @@ async function main() {
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
   const binasProgress = readJson(path.join(ROOT, "ai-exam-bundles/binas-review-progress.json"), "BiNaS-voortgang");
   const rubric = readJson(path.join(ROOT, "scripts/exam-programme-rubricering.json"), "CE-rubricering");
+  const reviewLedgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
+  const reviewLedger = fs.existsSync(reviewLedgerPath)
+    ? readJson(reviewLedgerPath, "Cloudflare-reviewledger")
+    : { schemaVersion: 1, purpose: "audit metadata only", questions: {} };
   const taxonomy = readJson(path.join(ROOT, "examenverwerker/0.19/rubricering-taxonomy.json"), "CvTE-taxonomie");
   const binasIndex = readJson(path.join(ROOT, "ai-exam-bundles/binas-reference-index.json"), "BiNaS-index");
 
@@ -339,6 +343,7 @@ async function main() {
     manifest,
     binasProgress,
     rubric,
+    reviewLedger,
     bundleDirectory: path.join(ROOT, "ai-exam-bundles"),
     bundleReader(directory, relativePath) {
       const file = path.resolve(directory, relativePath);
