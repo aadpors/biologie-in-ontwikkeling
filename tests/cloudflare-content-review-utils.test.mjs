@@ -50,6 +50,16 @@ const taxonomy = {
   }
 };
 
+const reviewTaxonomy = {
+  ...taxonomy,
+  rubriceringGuidance2028: {
+    ...taxonomy.rubriceringGuidance2028,
+    specificationTextByLevel: {
+      havo: { content: "P3.2, specificatie 1 — Duurzame ontwikkeling" }
+    }
+  }
+};
+
 test("model configuration uses the selected two independent vision models", () => {
   assert.equal(CLOUDFLARE_MODELS.primary, "@cf/google/gemma-4-26b-a4b-it");
   assert.equal(CLOUDFLARE_MODELS.verifier, "@cf/qwen/qwen3.8-27b");
@@ -403,7 +413,8 @@ test("reviewer assessment must independently match the primary syllabus mapping"
       concept_code: "P3.2 Duurzame ontwikkeling",
       specification_ref: "P3.2, specificatie 1",
       mastery_level: "verklaren",
-      mastery_verb: "Uitleggen"
+      mastery_verb: "Uitleggen",
+      additional_matches: []
     }
   };
   const reviewer = {
@@ -449,7 +460,7 @@ test("reviewer assessment must independently match BiNaS status and table IDs", 
 
 test("reviewer prompts are source-only and request an independent assessment", () => {
   const group = { exam: { level: "havo" }, context: { text: "Context voor de vraag." } };
-  const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy });
+  const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy: reviewTaxonomy });
   const syllabusReviewPrompt = syllabusPrompts.reviewer();
   assert.equal(Object.hasOwn(syllabusReviewPrompt, "proposedReview"), false);
   assert.equal(syllabusReviewPrompt.source, undefined);
@@ -491,7 +502,7 @@ test("reviewer attestation requires all structured independent checks", () => {
 
 test("review prompts state the same minimum evidence lengths as deterministic validators", () => {
   const group = { exam: { level: "havo" }, context: { text: "Context voor de vraag." } };
-  const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy });
+  const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy: reviewTaxonomy });
   assert.match(syllabusPrompts.primary.outputSchema.current.evidence, /minstens 20 tekens/);
   assert.match(syllabusPrompts.primary.outputSchema.current.additional_matches[0].evidence, /minstens 20 tekens/);
 
