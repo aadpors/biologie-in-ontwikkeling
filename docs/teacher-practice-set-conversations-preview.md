@@ -11,7 +11,7 @@ Status: implementatie en lokale preview in pull request #180. Niet gemerged en n
 - De rapportage toont per leerling en vraag een link met ongelezenstatus.
 - De zelfstandige gesprekspagina kan de examenvraag en relevante contextfragmenten tonen. Het zwevende leerlingchatvenster toont bewust alleen de berichtgeschiedenis en het invoerveld; de vraag blijft herkenbaar in de balk erboven. Leerlingen zien geen correctievoorschrift; de bevoegde eigenaar-docent ziet op de zelfstandige gesprekspagina ook het correctievoorschrift en het opgeslagen leerlingantwoord.
 - Ongelezen docentberichten worden in de oefenmodule gemeld. Wanneer het gesprek open is, worden nieuwe berichten direct via een privé Supabase Realtime Broadcast-kanaal afgeleverd; een periodieke herlaadcontrole blijft als terugval beschikbaar.
-- De Edge Function voor e-mailnotificaties is voorbereid, maar niet uitgerold en niet geconfigureerd. De lokale preview verstuurt nooit e-mail.
+- Chatberichten worden alleen binnen BioScope bijgewerkt via Realtime; de chat verstuurt geen e-mail. Browser-pushmeldingen buiten de geopende website vallen buiten deze wijziging. De voorbereide Edge Function voor e-mailnotificaties wordt niet aangeroepen.
 
 ## Lokale testomgeving met twee volledige contextgroepen
 
