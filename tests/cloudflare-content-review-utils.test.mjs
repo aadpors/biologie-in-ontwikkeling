@@ -3,15 +3,16 @@ import test from "node:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import {
-  classifyCloudflareError, fileURLToPath } from "node:url";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import {
+  classifyCloudflareError,
   CLOUDFLARE_MODELS,
   collectQuestionImages,
   estimateNeuronReserve,
   sha256,
   verifyQuestionImages,
+  verifiedImageDataUrl,
   parseJsonResponse,
   validateBinasResult,
   validateSyllabusResult,
@@ -163,6 +164,27 @@ test("image verification cache avoids duplicate fetches and enforces metadata co
   const conflict = await verifyQuestionImages([{ ...image, sizeBytes: bytes.length + 1 }], fetchOnce, cache);
   assert.equal(conflict.valid, false);
   assert.equal(conflict.reason, "duplicate_image_metadata_conflict");
+});
+
+test("verified model images are converted to inline data URLs from the integrity-checked bytes", async () => {
+  const bytes = Buffer.from("verified image bytes");
+  const image = {
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/" + "f".repeat(40) + "/fixture.png",
+    sha256: sha256(bytes),
+    contentType: "image/png",
+    sizeBytes: bytes.length
+  };
+  const cache = new Map();
+  const response = new Response(bytes, {status:200,headers:{"content-type":"image/png"}});
+  assert.equal((await verifyQuestionImages([image], async () => response, cache)).valid, true);
+  assert.equal(
+    verifiedImageDataUrl(image, cache),
+    "data:image/png;base64," + bytes.toString("base64")
+  );
+  assert.throws(() => verifiedImageDataUrl({...image,sha256:"a".repeat(64)},cache),
+    /gecontroleerde afbeeldingscache/);
+  assert.throws(() => verifiedImageDataUrl(image,new Map()),
+    /gecontroleerde afbeeldingscache/);
 });
 
 test("text-only exam items remain eligible for AI review", () => {
