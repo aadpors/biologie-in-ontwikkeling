@@ -55,6 +55,10 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   assert.equal(await link.locator("svg").count(), 1, "De vraag moet een duidelijk chatpictogram tonen.");
   assert.equal(await link.evaluate(element => Boolean(element.closest(".answer-panel"))), true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld.");
+  // This page uses smooth scrolling globally. Finish the test's own scroll-to-target
+  // before measuring the baseline, so Playwright's visibility preparation is not
+  // mistaken for a scroll caused by opening the chat.
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
   await link.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => window.scrollY);
   await link.click();
