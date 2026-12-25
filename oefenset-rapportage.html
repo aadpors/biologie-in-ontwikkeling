@@ -298,6 +298,73 @@ async function loadReport(user){
  latestReportPayload={...result.data,conversations:Array.isArray(conversationResult.data)?conversationResult.data:[]};
  renderReport(latestReportPayload);
 }
+async function refreshReport(){
+ if(!reportLiveUser)return;
+ if(reportRefreshPromise){reportRefreshQueued=true;return reportRefreshPromise;}
+ reportRefreshPromise=(async()=>{
+  do{
+   reportRefreshQueued=false;
+   await loadReport(reportLiveUser);
+  }while(reportRefreshQueued);
+ })().catch(error=>{
+  console.warn("Rapportage bijwerken mislukt:",error);
+  $("report-live-status").textContent="Automatische update tijdelijk niet beschikbaar";
+ }).finally(()=>{reportRefreshPromise=null;});
+ return reportRefreshPromise;
+}
+async function startReportLiveUpdates(user){
+ reportLiveUser=user;
+ try{
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error)throw error;
+  if(!session?.access_token)throw new Error("De docentaanmelding is niet meer actief.");
+  await supabase.realtime.setAuth();
+  const topic="teacher-practice-set-owner:"+setId;
+  const channel=supabase.channel(topic,{config:{private:true}});
+  channel.on("broadcast",{event:"message_created"},event=>{
+   const payload=event?.payload||event||{};
+   if(payload.practice_set_id!==setId)return;
+   refreshReport();
+  });
+  reportRealtimeChannel=channel;
+  channel.subscribe(status=>{
+   if(status==="SUBSCRIBED"){
+    $("report-live-status").textContent="Live bijgewerkt";
+   }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+    $("report-live-status").textContent="Automatische controle actief";
+    console.warn("Rapportage realtimeverbinding tijdelijk niet beschikbaar:",status);
+   }
+  });
+ }catch(error){
+  console.warn("Rapportage realtimeverbinding kon niet worden gestart:",error);
+  $("report-live-status").textContent="Automatische controle actief";
+ }
+ reportRefreshTimer=setInterval(()=>refreshReport(),20000);
+}
+function applyReportControls(){
+ if(!latestReportPayload)return;
+ reportSearchTerm=$("report-learner-search").value||"";
+ reportConversationFilter=$("report-conversation-filter").value||"all";
+ renderReport(latestReportPayload);
+}
+$("report-learner-search").addEventListener("input",applyReportControls);
+$("report-conversation-filter").addEventListener("change",applyReportControls);
+document.querySelectorAll(".report-table-sort").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const field=button.dataset.sort;
+  if(!field)return;
+  if(reportSortField===field)reportSortDirection*=-1;
+  else{
+   reportSortField=field;
+   reportSortDirection=field==="learner_code"?1:-1;
+  }
+  if(latestReportPayload)renderReport(latestReportPayload);
+ });
+});
+window.addEventListener("pagehide",()=>{
+ if(reportRefreshTimer)clearInterval(reportRefreshTimer);
+ if(reportRealtimeChannel){const channel=reportRealtimeChannel;reportRealtimeChannel=null;void supabase.removeChannel(channel);}
+});
 async function init(){
  if(!uuidPattern.test(setId)){showError("De rapportagelink bevat geen geldige oefenset-ID.");return;}
  const session=await supabase.auth.getSession();
@@ -315,6 +382,7 @@ async function init(){
  const current=await supabase.auth.getUser();
  if(current.error||!current.data.user){$("report-login").hidden=false;return;}
  await loadReport(current.data.user);
+ await startReportLiveUpdates(current.data.user);
 }
 init().catch(error=>showError(error.message||String(error)));
 </script>
