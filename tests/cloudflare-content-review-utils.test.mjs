@@ -721,8 +721,8 @@ test("apply rejects primary results whose status conflicts with the review lane"
   assert.equal(validatePrimaryStatus("syllabus", "control_required", "ready"), false);
   assert.equal(validatePrimaryStatus("binas", "machine_verified_no_binas_needed", "no_binas_needed"), true);
   assert.equal(validatePrimaryStatus("binas", "machine_verified_no_binas_needed", "ready"), false);
-  assert.equal(validatePrimaryStatus("binas", "candidate_requires_private_binas_page", "ready"), true);
-  assert.equal(validatePrimaryStatus("binas", "candidate_requires_private_binas_page", "no_binas_needed"), false);
+  assert.equal(validatePrimaryStatus("binas", "machine_verified_binas_reference", "ready"), true);
+  assert.equal(validatePrimaryStatus("binas", "machine_verified_binas_reference", "no_binas_needed"), false);
 });
 
 test("apply binds each review to the exact manifest fingerprint, hash and safe bundle path", () => {
@@ -770,24 +770,42 @@ test("reviewer assessment must independently match the primary syllabus mapping"
   }), false);
 });
 
-test("reviewer assessment must independently match BiNaS status and table IDs", () => {
+test("reviewer assessment must independently match BiNaS table, page and component evidence", () => {
   const primary = {
     status: "ready",
-    referenceTables: [{ table: "84C1", rationale: "Deze tabel ondersteunt rechtstreeks de gevraagde anatomische herkenning." }]
+    referenceTables: [{
+      table: "84C1",
+      pageNumbers: [14],
+      components: ["hartbouwschema", "bloedstroom"],
+      rationale: "Deze onderdelen ondersteunen rechtstreeks de anatomische herkenning."
+    }]
   };
-  const reviewer = { assessment: { status: "ready", referenceTables: ["84C1"], answerRequirements: ["structuur en functie"], uncertainties: [] } };
+  const reviewer = {
+    assessment: {
+      status: "ready",
+      referenceTables: [{
+        table: "84C1",
+        pageNumbers: [14],
+        components: ["bloedstroom", "hartbouwschema"]
+      }],
+      uncertainties: []
+    }
+  };
   assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, reviewer), true);
   assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
-    assessment: { ...reviewer.assessment, referenceTables: ["84C2"] }
+    assessment: { ...reviewer.assessment, referenceTables: [{ ...reviewer.assessment.referenceTables[0], table: "84C2" }] }
   }), false);
   assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
-    assessment: { ...reviewer.assessment, status: "no_binas_needed" }
+    assessment: { ...reviewer.assessment, referenceTables: [{ ...reviewer.assessment.referenceTables[0], pageNumbers: [15] }] }
+  }), false);
+  assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
+    assessment: { ...reviewer.assessment, referenceTables: [{ ...reviewer.assessment.referenceTables[0], components: ["alleen hartbouwschema"] }] }
   }), false);
   assert.equal(reviewerAssessmentMatchesPrimary("binas", { status: "no_binas_needed", referenceTables: [] }, {
-    assessment: { status: "no_binas_needed", referenceTables: [], answerRequirements: ["de gevraagde kennis"], uncertainties: [] }
+    assessment: { status: "no_binas_needed", referenceTables: [], uncertainties: [] }
   }), true);
   assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
-    assessment: { status: "ready", referenceTables: ["84C1", "84C1"], answerRequirements: ["vereiste"], uncertainties: [] }
+    assessment: { status: "ready", referenceTables: [reviewer.assessment.referenceTables[0], reviewer.assessment.referenceTables[0]], uncertainties: [] }
   }), false);
 });
 
