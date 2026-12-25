@@ -212,7 +212,18 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
 
     const contextImage = firstGroup.locator(".context-fragment img").first();
     await contextImage.scrollIntoViewIfNeeded();
-    await contextImage.evaluate(img => img.decode());
+    try {
+      await contextImage.evaluate(img => img.decode());
+    } catch (error) {
+      const failedImage = await contextImage.evaluate(img => ({
+        src: img.currentSrc || img.src,
+        complete: img.complete,
+        naturalWidth: img.naturalWidth,
+        naturalHeight: img.naturalHeight
+      }));
+      console.error("Contextafbeelding decode mislukt:", JSON.stringify(failedImage), error.message);
+      throw error;
+    }
     const contextImageState = await contextImage.evaluate(img => ({
       src: img.getAttribute("src"),
       complete: img.complete,
