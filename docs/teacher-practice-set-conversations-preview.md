@@ -24,7 +24,7 @@ De oefenset in de preview gebruikt de bestaande examendatabase en bevat twee vol
 
 Alle twaalf vraagrecords, contextfragmenten en vraagafbeeldingen komen uit `exam-data/bioscope-examenoefenen.json`. Er is geen losse nepvraag of afgekorte context gebruikt.
 
-In de leerlingomgeving opent het gesprek als een zwevend venster boven de oefenvraag. De oorspronkelijke oefenpagina blijft staan en de scrollpositie verandert niet. Het venster kan worden geminimaliseerd, heropend en gesloten. Het blijft aan de exacte examenvraag gekoppeld, ook wanneer de leerling tussen beide contextgroepen navigeert. In de voorbeeldset kunnen gesprekken bij vraag 3 en vraag 10 afzonderlijk worden gestart en getest.
+In de leerlingomgeving opent het gesprek als een zwevend venster dat rechtstreeks in de oefenpagina is opgebouwd (zonder iframe). Het toont alleen de berichten en het invoerveld; de vraag blijft herkenbaar in de balk erboven. De oorspronkelijke oefenpagina blijft staan en de scrollpositie verandert niet. Enter maakt een nieuwe regel en Ctrl+Enter verzendt. Het venster kan worden geminimaliseerd, heropend en gesloten. Het blijft aan de exacte examenvraag gekoppeld, ook wanneer de leerling tussen beide contextgroepen navigeert. In de voorbeeldset kunnen gesprekken bij vraag 3 en vraag 10 afzonderlijk worden gestart en getest.
 
 Wanneer de startpagina in de lokale browser wordt geopend, zet deze een lokale previewschakelaar. De pagina's voor oefensets, leerlingoefenen, rapportage en gesprekken gebruiken dan een lokale Supabase-mock. Berichten, oefensets en ongelezenstatus worden alleen in de lokale browseropslag bewaard. De demo gebruikt fictieve leerling- en docentrollen.
 
