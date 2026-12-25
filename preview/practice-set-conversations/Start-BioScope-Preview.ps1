@@ -37,7 +37,7 @@ try {
 $browserCandidates = @()
 if ($defaultProgId -match "MSEdge") {
     $browserCandidates += @{ Name = "Microsoft Edge"; Kind = "edge"; Paths = @(
-        "$env:ProgramFiles(x86)\Microsoft\Edge\Application\msedge.exe",
+        "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
         "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
         "$env:LOCALAPPDATA\Microsoft\Edge\Application\msedge.exe"
     ) }
@@ -45,14 +45,14 @@ if ($defaultProgId -match "MSEdge") {
 if ($defaultProgId -match "Chrome") {
     $browserCandidates += @{ Name = "Google Chrome"; Kind = "chrome"; Paths = @(
         "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
-        "$env:ProgramFiles(x86)\Google\Chrome\Application\chrome.exe",
+        "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
         "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
     ) }
 }
 if ($defaultProgId -match "Firefox") {
     $browserCandidates += @{ Name = "Mozilla Firefox"; Kind = "firefox"; Paths = @(
         "$env:ProgramFiles\Mozilla Firefox\firefox.exe",
-        "$env:ProgramFiles(x86)\Mozilla Firefox\firefox.exe"
+        "${env:ProgramFiles(x86)}\Mozilla Firefox\firefox.exe"
     ) }
 }
 
@@ -60,18 +60,18 @@ if ($defaultProgId -match "Firefox") {
 if ($browserCandidates.Count -eq 0) {
     $browserCandidates = @(
         @{ Name = "Microsoft Edge"; Kind = "edge"; Paths = @(
-            "$env:ProgramFiles(x86)\Microsoft\Edge\Application\msedge.exe",
+            "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
             "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
             "$env:LOCALAPPDATA\Microsoft\Edge\Application\msedge.exe"
         ) },
         @{ Name = "Google Chrome"; Kind = "chrome"; Paths = @(
             "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
-            "$env:ProgramFiles(x86)\Google\Chrome\Application\chrome.exe",
+            "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
             "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
         ) },
         @{ Name = "Mozilla Firefox"; Kind = "firefox"; Paths = @(
             "$env:ProgramFiles\Mozilla Firefox\firefox.exe",
-            "$env:ProgramFiles(x86)\Mozilla Firefox\firefox.exe"
+            "${env:ProgramFiles(x86)}\Mozilla Firefox\firefox.exe"
         ) }
     )
 }
