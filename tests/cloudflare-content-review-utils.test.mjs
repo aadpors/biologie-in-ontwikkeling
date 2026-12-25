@@ -553,7 +553,7 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
   taxonomy_or_table_index: true,
   official_answer_alignment: true,
   policy_and_uncertainty: true
-} } = {}) {
+}, previouslyVerified = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-binas-apply-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
 
@@ -573,12 +573,20 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
   writeFixtureJson(root, "ai-exam-bundles/binas-reference-index.json", {
     tables: [{ table: "84C1", title: "Hart" }]
   });
+  const validatedHints = [
+    { stage: 1, text: "Eerder inhoudelijk gevalideerde hintstap één voor deze toetsvraag." },
+    { stage: 2, text: "Eerder inhoudelijk gevalideerde hintstap twee voor deze toetsvraag." }
+  ];
   writeFixtureJson(root, "ai-exam-bundles/binas-review-progress.json", {
     questions: {
-      [questionId]: { status: "not_started", referenceTables: [], hintsStatus: "not_started" }
+      [questionId]: previouslyVerified
+        ? { status: "reference_verified", referenceTables: [{ edition: "7e editie", table: "84C1" }], hintsStatus: "validated" }
+        : { status: "not_started", referenceTables: [], hintsStatus: "not_started" }
     }
   });
-  writeFixtureJson(root, "ai-exam-bundles/editorial-overrides.json", { questions: {} });
+  writeFixtureJson(root, "ai-exam-bundles/editorial-overrides.json", {
+    questions: previouslyVerified ? { [questionId]: { preparedHints: validatedHints } } : {}
+  });
 
   execFileSync("git", ["init", "-q"], { cwd: root });
   execFileSync("git", ["config", "user.email", "bioscope-tests@example.invalid"], { cwd: root });
@@ -673,6 +681,24 @@ test("apply integration records no_binas_needed only after both reviewer checks 
   assert.equal(progress.questions[questionId].status, "no_binas_needed");
   assert.deepEqual(progress.questions[questionId].referenceTables, []);
   assert.equal(ledger.questions[questionId].binas.status, "machine_verified_no_binas_needed");
+});
+
+
+test("apply integration preserves previously validated hints when refreshing a verified BiNaS reference", (t) => {
+  const { root, questionId } = createBinasApplyFixture(t, { previouslyVerified: true });
+  const expectedHints = [
+    { stage: 1, text: "Eerder inhoudelijk gevalideerde hintstap één voor deze toetsvraag." },
+    { stage: 2, text: "Eerder inhoudelijk gevalideerde hintstap twee voor deze toetsvraag." }
+  ];
+  const output = JSON.parse(runBinasApply(root));
+  const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
+  const overrides = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/editorial-overrides.json"), "utf8"));
+
+  assert.equal(output.applied[0].status, "machine_verified");
+  assert.equal(progress.questions[questionId].status, "validated");
+  assert.equal(progress.questions[questionId].hintsStatus, "validated");
+  assert.deepEqual(overrides.questions[questionId].preparedHints, expectedHints);
+  assert.match(progress.questions[questionId].notes, /niet opnieuw beoordeeld/);
 });
 
 test("apply integration rejects a BiNaS reviewer result with a missing structured check", (t) => {

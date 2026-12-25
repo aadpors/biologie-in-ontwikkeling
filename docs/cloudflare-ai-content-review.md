@@ -150,3 +150,9 @@ De oefenmodule bewaart voor elk vraag- en contextfragment de onveranderde commit
 ### Precisering retrybrowserproef — 25 december 2026
 
 De test onderschept de tweede, vertraagde aanvraag expliciet en levert de bytes uit het lokaal SHA-256-gecontroleerde bronbestand terug. Zo test de proef de bedoelde sequentie — een eerste tijdelijke 503 en daarna een succesvolle decode van exact dezelfde afbeelding — zonder dat de tweede aanvraag afhankelijk is van een externe GitHub-host. De algemene browserroute gebruikt dezelfde geverifieerde lokale bytes voor de overige commit-vastgelegde afbeeldingen en PDF's.
+
+## Apply-hints en dagelijks verbruiksregister — 25 december 2026
+
+De onafhankelijke reviewer ontvangt geen primaire AI-hints. Daarom schrijft de apply-stap niet langer dat beide modellen hintstappen inhoudelijk hebben gecontroleerd. Nieuwe AI-hints blijven `drafted`; uitsluitend een bestaande set van precies twee, eerder als `validated` geregistreerde en structureel geldige hintstappen wordt behouden. De apply-integratietest controleert expliciet dat een eerder gevalideerde hintset niet wordt overschreven bij een herbevestigde BiNaS-tabelkoppeling.
+
+De GitHub Actions-commitstap bewaart voortaan ook het dagelijkse usage-reserveringsbestand wanneer de modelrunner na een reservering faalt. Reviewregisters worden alleen toegevoegd als de apply-stap succesvol eindigde; bij een fout worden dus geen gedeeltelijke rubricerings- of hintwijzigingen gecommit. Bij annulering wordt de commitstap overgeslagen. Dit wijzigt geen quota of betaalplan en activeert geen AI-run.

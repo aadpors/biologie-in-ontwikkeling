@@ -1444,3 +1444,9 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - Deze aanpassing staat op de PR-branch; volledige CI moet nog worden afgewacht. Geen live publicatie, geen Cloudflare-modelcalls, geen R2 en geen betaalde resources.
 
 - Extra testcorrectie op 25 december: de specifieke retry-probe leverde de tweede aanvraag eerst via `route.continue()` aan het externe netwerk, waarmee de algemene lokale bronroute werd omzeild. De retryhandler serveert nu zelf de lokaal SHA-256-gecontroleerde bronbytes; het verwachte pad is daarmee deterministisch: eerste aanvraag 503, tweede aanvraag 200 en decode.
+
+## Apply-hints en dagelijks verbruiksregister — 25 december 2026
+
+De onafhankelijke reviewer ontvangt geen primaire AI-hints. Daarom schrijft de apply-stap niet langer dat beide modellen hintstappen inhoudelijk hebben gecontroleerd. Nieuwe AI-hints blijven `drafted`; uitsluitend een bestaande set van precies twee, eerder als `validated` geregistreerde en structureel geldige hintstappen wordt behouden. De apply-integratietest controleert expliciet dat een eerder gevalideerde hintset niet wordt overschreven bij een herbevestigde BiNaS-tabelkoppeling.
+
+De GitHub Actions-commitstap bewaart voortaan ook het dagelijkse usage-reserveringsbestand wanneer de modelrunner na een reservering faalt. Reviewregisters worden alleen toegevoegd als de apply-stap succesvol eindigde; bij een fout worden dus geen gedeeltelijke rubricerings- of hintwijzigingen gecommit. Bij annulering wordt de commitstap overgeslagen. Dit wijzigt geen quota of betaalplan en activeert geen AI-run.
