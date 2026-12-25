@@ -270,6 +270,8 @@ async function openTeacherReport(page) {
     await q10Notification.waitFor({ state: "visible", timeout: 15000 });
     assert.equal(await page.locator("#practiceSetChatToastList .practice-set-chat-toast").count(), 2,
       "Twee ongelezen docentreacties bij verschillende examenvragen moeten twee afzonderlijke meldingen opleveren.");
+    assert.equal(await page.locator('#contextStage [data-question-id="havo-2021-t1-q03"] .conversation-unread-dot').count(), 1,
+      "De vraag met een ongelezen docentreactie moet een stip bij het chatpictogram tonen.");
     assert.equal(await page.locator("#practiceSetConversationNotice a").count(), 2,
       "De melding bovenaan moet naar beide afzonderlijke gesprekken verwijzen.");
     await q3Notification.locator('button[data-chat-toast-action="open"]').click();
