@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { buildReviewBatch } from "./create-review-batch.mjs";
 import {
   CLOUDFLARE_MODELS,
+  CLOUDFLARE_NEURON_RATES,
   REVIEW_LIMITS,
   classifyCloudflareError,
   collectQuestionImages,
@@ -102,8 +103,14 @@ export function responseNeurons(model, payload) {
     error.transient = true;
     throw error;
   }
-  const inputRate = model === CLOUDFLARE_MODELS.primary ? 9091 : 40909;
-  const outputRate = model === CLOUDFLARE_MODELS.primary ? 27273 : 290909;
+  const rates = model === CLOUDFLARE_MODELS.primary
+    ? CLOUDFLARE_NEURON_RATES.primary
+    : model === CLOUDFLARE_MODELS.verifier
+      ? CLOUDFLARE_NEURON_RATES.verifier
+      : null;
+  if (!rates) throw new Error("Onbekend Cloudflare-model voor usage-berekening: " + model);
+  const inputRate = rates.input;
+  const outputRate = rates.output;
   const calculated = Math.ceil(input * inputRate / 1_000_000 + output * outputRate / 1_000_000);
   return { inputTokens: input, outputTokens: output, estimatedNeurons: calculated };
 }
