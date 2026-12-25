@@ -15,9 +15,11 @@ const fs = require("node:fs");
     "    { event_type: 'page_view', page_key: 'practice', created_at: new Date().toISOString() },",
     "    { event_type: 'module_open', page_key: 'home', created_at: new Date().toISOString() }",
     "  ];",
+    "  const practiceSets = [{ id: 'set-1', title: 'Biologie toets', status: 'published', updated_at: new Date().toISOString() }];",
     "  return {",
     "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },",
-    "    from() { const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, then(resolve) { return Promise.resolve({ data: events, error: null }).then(resolve); } }; return query; }",
+    "    from(table) { const rows = table === 'teacher_practice_sets' ? practiceSets : events; const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); } }; return query; },",
+    "    rpc(name) { if (name === 'get_teacher_practice_set_report') return Promise.resolve({ data: { set: { question_count: 12 }, participants: [{ answered_count: 4, scored_count: 3, ai_response_count: 2 }] }, error: null }); if (name === 'get_teacher_practice_set_conversation_report') return Promise.resolve({ data: [{ message_count: 2, unread_for_teacher_count: 1 }], error: null }); return Promise.resolve({ data: null, error: { message: 'Unexpected RPC ' + name } }); }",
     "  };",
     "}"
   ].join("\n");
@@ -80,6 +82,21 @@ const fs = require("node:fs");
     assert.equal(await admin.page.locator("#views-30").innerText(), "2");
     assert.equal(await admin.page.locator("#interaction-count").innerText(), "1");
     assert.equal(await admin.page.locator("#daily-chart .bar-col").count(), 30);
+    const aiManifest = JSON.parse(fs.readFileSync("ai-exam-bundles/manifest.json", "utf8"));
+    const binasProgress = JSON.parse(fs.readFileSync("ai-exam-bundles/binas-review-progress.json", "utf8"));
+    assert.equal(await admin.page.locator("#ai-bundle-complete").innerText(), aiManifest.totals.complete.toLocaleString("nl-NL"));
+    assert.equal(await admin.page.locator("#ai-bundle-approved").innerText(), aiManifest.totals.approved.toLocaleString("nl-NL"));
+    assert.equal((await admin.page.locator("#binas-hints-drafted").innerText()).replaceAll(".", ""), String(Object.values(binasProgress.questions).filter(item => item.hintsStatus === "drafted" || item.hintsStatus === "machine_drafted").length));
+    assert.equal(await admin.page.locator("#ai-control-required").innerText(), "2");
+    assert.match(await admin.page.locator("#ai-evaluation-status").innerText(), /Nog niet uitgevoerd/);
+    await admin.page.waitForFunction(() => document.querySelector("#practice-set-count").textContent === "1");
+    assert.equal(await admin.page.locator("#practice-learner-count").innerText(), "1");
+    assert.equal(await admin.page.locator("#practice-first-attempt-count").innerText(), "3");
+    assert.equal(await admin.page.locator("#practice-ai-count").innerText(), "2");
+    assert.equal(await admin.page.locator("#practice-conversation-count").innerText(), "1");
+    assert.equal(await admin.page.locator("#practice-unread-count").innerText(), "1");
+    assert.equal(await admin.page.locator(".practice-card h4").innerText(), "Biologie toets");
+    assert.match(await admin.page.locator("#practice-dashboard-message").innerText(), /alleen aantallen/i);
     assert.equal(await admin.page.locator("#ingest-panel").count(), 0, "De tweede exameninvoerroute moet verwijderd zijn");
     assert.equal(await admin.page.locator('input[type="file"]').count(), 0, "De beheerpagina mag geen examenbestanden uploaden");
     assert.equal(await admin.page.getByText(/ChatGPT-verwerkingspakket/i).count(), 0, "Het dubbele ChatGPT-verwerkingspakket mag niet aanwezig zijn");
@@ -137,6 +154,8 @@ const fs = require("node:fs");
         "latest portable package discovery",
         "published exam dataset statistics",
         "30-day pageview chart",
+        "AI source, BiNaS hint and model review status dashboard",
+        "teacher practice-set, AI-response and unread conversation dashboard",
         "no upload, inventory or ChatGPT processing route",
         "legacy route redirects",
         "regular user denied",
