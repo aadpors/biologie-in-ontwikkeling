@@ -90,11 +90,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [[ '${{ steps.apply.outcome }}' == 'success' ]]; then
-            git add \
+            for file in \
               scripts/exam-programme-rubricering.json \
               ai-exam-bundles/editorial-overrides.json \
               ai-exam-bundles/binas-review-progress.json \
-              ai-exam-bundles/cloudflare-ai-review-ledger.json
+              ai-exam-bundles/cloudflare-ai-review-ledger.json; do
+              if [[ -f "$file" ]]; then
+                git add "$file"
+              fi
+            done
           fi
           if [[ -f ai-exam-bundles/cloudflare-ai-usage.json ]]; then
             git add ai-exam-bundles/cloudflare-ai-usage.json
