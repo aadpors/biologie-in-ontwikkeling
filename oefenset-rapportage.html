@@ -28,6 +28,16 @@ body.report-page{font-family:'DM Sans',Arial,sans-serif}
 .report-table{width:100%;border-collapse:collapse;font-size:12px}
 .report-table th,.report-table td{padding:10px 9px;border-bottom:1px solid var(--bs-line);text-align:left;vertical-align:top;white-space:nowrap}
 .report-table th{color:var(--bs-forest);background:#f7f9f5;font-weight:750}
+.report-table-sort{display:inline-flex;align-items:center;gap:5px;padding:2px 0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.report-table-sort:hover{text-decoration:underline;text-underline-offset:3px}
+.report-table-sort:focus-visible{outline:2px solid #9db993;outline-offset:3px;border-radius:3px}
+.report-sort-indicator{color:var(--bs-muted);font-size:10px}
+.report-unread-dot{display:inline-block;width:10px;height:10px;margin-left:5px;border-radius:50%;background:#c66c2c;vertical-align:middle;box-shadow:0 0 0 3px #f8ead9}
+.report-table-controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:15px 0 12px}
+.report-table-controls label{display:grid;gap:5px;color:var(--bs-muted);font-size:11px;font-weight:700}
+.report-table-controls input,.report-table-controls select{min-height:38px;min-width:190px;padding:8px 10px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-ink);font:12px 'DM Sans',Arial,sans-serif}
+.report-live-status{margin-left:auto;color:var(--bs-muted);font-size:10px}
+.report-live-status::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#5b8955}
 .report-table td:last-child,.report-table th:last-child{text-align:right}
 .report-learner{border:1px solid var(--bs-line);border-radius:10px;margin:12px 0;overflow:hidden}
 .report-learner summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 15px;background:#fbfcfa;cursor:pointer;list-style:none}
@@ -65,7 +75,24 @@ body.report-page{font-family:'DM Sans',Arial,sans-serif}
     <div class="report-stat"><strong id="report-ai-usage">0</strong><span>Leerlingen met geregistreerd AI-gebruik</span></div>
    </div>
   </section>
-  <section class="report-panel"><h2>Overzicht per leerling</h2><p class="report-muted">Leerlingen worden weergegeven met hun zelf aangemaakte leerlingcode. Er worden geen namen of e-mailadressen getoond.</p><div class="report-table-wrap"><table class="report-table"><thead><tr><th>Leerlingcode</th><th>Voortgang</th><th>Eerste pogingen</th><th>Punten totaal</th><th>Zelfstandig</th><th>AI-gebruik</th><th>Gesprekken</th><th>Laatst actief</th></tr></thead><tbody id="report-participant-rows"></tbody></table></div><p class="report-muted" style="margin-top:10px">Voortgang is het aantal vragen waarop een antwoord is opgeslagen. Punten komen uit de eerste beoordeelde poging per vraag. Zelfstandige punten sluiten vragen uit waarbij AI-hulp vóór de eerste beoordeelde poging is gebruikt.</p></section>
+  <section class="report-panel"><h2>Overzicht per leerling</h2><p class="report-muted">Leerlingen worden weergegeven met hun zelf aangemaakte leerlingcode. Er worden geen namen of e-mailadressen getoond.</p>
+   <div class="report-table-controls">
+    <label for="report-learner-search">Zoek leerlingcode<input id="report-learner-search" type="search" placeholder="Zoek op leerlingcode…"></label>
+    <label for="report-conversation-filter">Filter gesprekken<select id="report-conversation-filter"><option value="all">Alle leerlingen</option><option value="unread">Ongelezen gesprekken</option><option value="with">Met gesprekken</option><option value="without">Zonder gesprekken</option></select></label>
+    <span id="report-live-status" class="report-live-status">Live bijgewerkt</span>
+   </div>
+   <p id="report-visible-count" class="report-muted" aria-live="polite"></p>
+   <div class="report-table-wrap"><table class="report-table"><thead><tr>
+    <th><button class="report-table-sort" type="button" data-sort="learner_code">Leerlingcode <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="progress">Voortgang <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="attempts">Eerste pogingen <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="points">Punten totaal <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="independent">Zelfstandig <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="ai">AI-gebruik <span class="report-sort-indicator"></span></button></th>
+    <th aria-sort="none"><button class="report-table-sort" type="button" data-sort="conversations">Gesprekken <span id="report-conversation-unread-dot" class="report-unread-dot" hidden aria-label="Er zijn ongelezen berichten"></span><span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="last_active">Laatst actief <span class="report-sort-indicator"></span></button></th>
+   </tr></thead><tbody id="report-participant-rows"></tbody></table></div>
+   <p class="report-muted" style="margin-top:10px">Sorteer door op een kolomkop te klikken. Filter op ongelezen gesprekken of zoek een leerlingcode. Voortgang is het aantal vragen waarop een antwoord is opgeslagen. Punten komen uit de eerste beoordeelde poging per vraag. Zelfstandige punten sluiten vragen uit waarbij AI-hulp vóór de eerste beoordeelde poging is gebruikt.</p></section>
   <section class="report-panel"><h2>Eerste pogingen per leerling</h2><p class="report-muted">De oorspronkelijke antwoorden en scores worden bewaard. Latere wijzigingen overschrijven deze eerste poging niet.</p><div id="report-learner-details"></div></section>
  </section>
  <section id="report-error" class="report-panel" hidden><h2>Rapportage niet beschikbaar</h2><p id="report-error-message" class="report-muted"></p></section>
