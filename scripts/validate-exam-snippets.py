@@ -20,6 +20,10 @@ DATASETS = [
 
 errors = []
 total = 0
+# Original PDFs now live on the pinned Examenverwerker sync branch. Only
+# check local legacy attachment paths in older checkouts that still carry
+# the removed examens/ directory; the active dataset validates sourceDocuments. 
+HAS_LEGACY_EXAM_PDF_DIRECTORY = (ROOT / "examens").is_dir()
 for filename, label in DATASETS:
     records = json.loads((ROOT / DATASET_PATHS.get(filename, filename)).read_text(encoding="utf-8"))
     for record in records:
@@ -65,9 +69,10 @@ for filename, label in DATASETS:
             errors.append(
                 f"{label} {qid}: genummerde vraagonderdelen staan nog in de algemene contexttekst"
             )
-        for attachment in record.get("attachmentPdfs", []):
-            if not (ROOT / attachment).is_file():
-                errors.append(f"{label} {qid}: ontbrekende volledige uitwerkbijlage {attachment}")
+        if HAS_LEGACY_EXAM_PDF_DIRECTORY:
+            for attachment in record.get("attachmentPdfs", []):
+                if not (ROOT / attachment).is_file():
+                    errors.append(f"{label} {qid}: ontbrekende volledige uitwerkbijlage {attachment}")
         if not primary:
             errors.append(f"{label} {qid}: geen primaire samengestelde afbeelding")
         complete_single_page = (
