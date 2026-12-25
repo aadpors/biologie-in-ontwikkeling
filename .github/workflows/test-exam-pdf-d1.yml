@@ -1,0 +1,39 @@
+name: Test D1 exam PDF reader
+
+on:
+  pull_request:
+    paths:
+      - "scripts/exam-pdf-d1.mjs"
+      - "scripts/import-exam-pdfs-d1.py"
+      - "scripts/cloudflare-content-review-utils.mjs"
+      - "scripts/run-cloudflare-content-review.mjs"
+      - "tests/exam-pdf-d1.test.mjs"
+      - "tests/test_import_exam_pdfs_d1.py"
+      - "tests/cloudflare-content-review-utils.test.mjs"
+      - ".github/workflows/test-exam-pdf-d1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax checks
+        run: |
+          node --check scripts/exam-pdf-d1.mjs
+          node --check scripts/cloudflare-content-review-utils.mjs
+          node --check scripts/run-cloudflare-content-review.mjs
+          python -m py_compile scripts/import-exam-pdfs-d1.py
+      - name: D1 reader and prompt tests
+        run: node --test tests/exam-pdf-d1.test.mjs tests/cloudflare-content-review-utils.test.mjs
+      - name: Source PDF importer tests
+        run: python -m unittest tests/test_import_exam_pdfs_d1.py
