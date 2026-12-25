@@ -63,10 +63,13 @@ The internal reader is \`scripts/exam-pdf-d1.mjs\`. Its
 - \`CLOUDFLARE_ACCOUNT_ID\`: the Cloudflare account ID;
 - exact level, year, and period selectors.
 
-The reader returns at most three pages per question, up to 6,500 characters per
-page, and rejects data not served in EEUR. The AI review runner passes those
-pages to both the primary model and the independent reviewer as untrusted source
-evidence. The review stops before model inference if
+The reader retrieves the page numbers linked to the shared context fragments
+from D1 first, uses that page text to enrich its search terms, then returns up to
+two shared-context pages plus the most relevant question page (three pages
+maximum per question), up to 6,500 characters per page. It rejects data not
+served in EEUR and requires every requested context page to exist in the exact
+source-commit snapshot. The AI review runner passes those pages to both the
+primary model and the independent reviewer as untrusted source evidence. The review stops before model inference if
 \`BIOSCOPE_EXAM_D1_REQUIRED=true\` and the read token or page evidence is missing.
 
 When the importer has completed and the separate read token is stored as the
