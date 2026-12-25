@@ -50,11 +50,20 @@ function toQuestionId(question) {
   return level + "-" + year + "-t" + period + "-q" + String(number).padStart(2, "0");
 }
 
-function isSyllabusReviewComplete(question, manifestEntry) {
+function hasRetryableModelOutputError(reviewEntry) {
+  return reviewEntry?.status === "control_required" &&
+    Array.isArray(reviewEntry.errors) &&
+    reviewEntry.errors.some(error =>
+      /Modeluitvoer is geen geldig JSON-object|Functieargumenten van het model zijn geen geldig JSON-object|Modeluitvoer is afgekapt|bioscope_submit_review-functieaanroep/i.test(String(error))
+    );
+}
+
+function isSyllabusReviewComplete(question, manifestEntry, reviewEntry = null) {
   const detail = question?.detailed_2028_review;
   if (detail && typeof detail === "object" && detail.sourceFingerprint) {
-    return detail.sourceFingerprint === manifestEntry?.sourceFingerprint &&
-      ["complete", "control_required"].includes(detail.status);
+    if (detail.sourceFingerprint !== manifestEntry?.sourceFingerprint) return false;
+    if (detail.status === "complete") return true;
+    if (detail.status === "control_required") return !hasRetryableModelOutputError(reviewEntry);
   }
   const status = question?.current?.revalidation_status;
   return status === "reviewed_against_ce_2028_specifications" ||
@@ -62,8 +71,9 @@ function isSyllabusReviewComplete(question, manifestEntry) {
     detail?.status === "complete";
 }
 
-function isBinasReviewComplete(record, sourceFingerprint) {
+function isBinasReviewComplete(record, sourceFingerprint, reviewEntry = null) {
   if (sourceFingerprint && record?.sourceFingerprint !== sourceFingerprint) return false;
+  if (record?.status === "control_required" && hasRetryableModelOutputError(reviewEntry)) return false;
   if (["validated", "machine_hints_drafted", "control_required"].includes(record?.status)) return true;
   if (record?.status === "no_binas_needed") {
     const hintsReviewed = record.hintsStatus === "validated";
@@ -155,6 +165,7 @@ export function buildReviewBatch({
   manifest,
   binasProgress,
   rubric,
+  reviewLedger = null,
   bundleReader,
   bundleDirectory = DEFAULTS.bundleDirectory,
   createdAt = new Date().toISOString()
@@ -216,9 +227,10 @@ export function buildReviewBatch({
       fail(id + ": BiNaS-register en manifest hebben verschillende sourceFingerprints.");
     }
 
+    const reviewEntry = reviewLedger?.questions?.[id]?.[lane] || null;
     const candidate = lane === "syllabus"
-      ? !isSyllabusReviewComplete(rubricQuestion, manifestEntry)
-      : !isBinasReviewComplete(binasRecord, manifestEntry.sourceFingerprint);
+      ? !isSyllabusReviewComplete(rubricQuestion, manifestEntry, reviewEntry)
+      : !isBinasReviewComplete(binasRecord, manifestEntry.sourceFingerprint, reviewEntry);
     if (!candidate) continue;
 
     const { bundle, bundleSha256 } = readBundle(bundleDirectory, manifestEntry, bundleReader);
@@ -323,10 +335,12 @@ export function buildReviewBatch({
     remainingCandidateCount,
     queueCounts: {
       totalQuestions: manifestIds.length,
-      syllabusPending: rubricQuestions.filter(question =>
-        !isSyllabusReviewComplete(question, manifestQuestions[toQuestionId(question)])).length,
+      syllabusPending: rubricQuestions.filter(question => {
+        const id = toQuestionId(question);
+        return !isSyllabusReviewComplete(question, manifestQuestions[id], reviewLedger?.questions?.[id]?.syllabus);
+      }).length,
       binasPending: Object.entries(binasQuestions).filter(([id, record]) =>
-        !isBinasReviewComplete(record, manifestQuestions[id]?.sourceFingerprint)).length,
+        !isBinasReviewComplete(record, manifestQuestions[id]?.sourceFingerprint, reviewLedger?.questions?.[id]?.binas)).length,
       binasStatuses: Object.entries(binasProgress.totals || {}).reduce((result, [key, value]) => {
         if (typeof value === "number") result[key] = value;
         return result;
