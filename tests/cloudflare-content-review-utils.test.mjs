@@ -924,6 +924,11 @@ function createBinasApplyFixture(t, { status = "machine_verified_binas_reference
 }, previouslyVerified = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-binas-apply-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "scripts"), { recursive: true });
+  fs.copyFileSync(
+    fileURLToPath(new URL("../scripts/build-binas-reference-index.mjs", import.meta.url)),
+    path.join(root, "scripts/build-binas-reference-index.mjs")
+  );
 
   const questionId = question.questionId;
   const sourceFingerprint = question.sourceFingerprint;
@@ -1096,6 +1101,18 @@ test("apply persists lane audit metadata for an all-deferred batch without chang
   assert.equal(progress.questions[questionId].status, "not_started");
 });
 
+test("private BiNaS evidence validation rejects non-EU or incomplete page metadata", () => {
+  const valid = {
+    region: "EEUR",
+    sourcePdfSha256: "c".repeat(64),
+    pages: [{ pageNumber: 14, sha256: "a".repeat(64), sizeBytes: 120000 }]
+  };
+  assert.equal(validatePrivateBinasEvidence(valid), true);
+  assert.equal(validatePrivateBinasEvidence({ ...valid, region: "WNAM" }), false);
+  assert.equal(validatePrivateBinasEvidence({ ...valid, pages: [{ ...valid.pages[0], sha256: "bad" }] }), false);
+  assert.equal(validatePrivateBinasEvidence({ ...valid, pages: [{ ...valid.pages[0], sizeBytes: 1000001 }] }), false);
+});
+
 test("apply stores privately sourced BiNaS table mappings and component references without creating hints", (t) => {
   const { root, questionId, privateEvidence } = createBinasApplyFixture(t);
   const output = JSON.parse(runBinasApply(root));
@@ -1240,6 +1257,6 @@ test("historical control-required output errors are retryable but substantive co
     errors: ["independent_model_review_failed_or_disagreed"]
   }), true);
   assert.equal(isPriorReviewTerminal({ status: "machine_verified" }), true);
-  assert.equal(isPriorReviewTerminal({ status: "candidate_requires_private_binas_page" }), true);
+  assert.equal(isPriorReviewTerminal({ status: "machine_verified_binas_reference" }), true);
   assert.equal(isPriorReviewTerminal({ status: "deferred" }), false);
 });
