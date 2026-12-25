@@ -238,6 +238,20 @@ test("Workers AI catalog preflight blocks Paid-only or non-vision models", () =>
     entry(CLOUDFLARE_MODELS.primary),
     noVision
   ]), /ondersteunt geen beeldinvoer/);
+
+  const repriced = entry(CLOUDFLARE_MODELS.primary);
+  repriced.properties.find(property => property.property_id === "price").value[0].price = 0.11;
+  assert.throws(() => validateCloudflareModelCatalog([
+    repriced,
+    entry(CLOUDFLARE_MODELS.verifier)
+  ]), /tokenprijs gewijzigd/);
+
+  const missingPrice = entry(CLOUDFLARE_MODELS.verifier);
+  missingPrice.properties = missingPrice.properties.filter(property => property.property_id !== "price");
+  assert.throws(() => validateCloudflareModelCatalog([
+    entry(CLOUDFLARE_MODELS.primary),
+    missingPrice
+  ]), /mist USD-tokenprijzen/);
 });
 
 test("Workers AI catalog preflight rejects missing or duplicate model entries", () => {
