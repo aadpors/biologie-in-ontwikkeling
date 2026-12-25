@@ -259,3 +259,8 @@ Officiële documentatie:
 - https://developers.cloudflare.com/api/ai/methods/run-model/
 
 Er zijn geen modelinferentieaanroepen uitgevoerd bij deze schema- en cataloguscontroles.
+
+
+### Prijsdrift blokkeren vóór inferentie
+
+De modelcataloguspreflight controleert ook de actuele USD-prijs per miljoen invoer- en uitvoertokens tegen de vaste Neuron-tarieven in de runner. De omrekening gebruikt Cloudflares gepubliceerde prijs van $0,011 per 1.000 Neurons. Ontbrekende prijsmetadata of een afwijkende prijs stopt de run vóór inferentie; eerst moeten dan de reserveringsformules en tests worden bijgewerkt. Cached-input wordt bewust niet met een lager tarief berekend, zodat de reservering conservatief blijft.
