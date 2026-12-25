@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { isRetryableModelOutputFailure } from "./cloudflare-content-review-utils.mjs";
 import { pathToFileURL } from "node:url";
 
 const DEFAULTS = {
@@ -75,8 +76,12 @@ export function chooseAutomaticReviewLane(queueCounts, previousLane = null) {
 function isSyllabusReviewComplete(question, manifestEntry) {
   const detail = question?.detailed_2028_review;
   if (detail && typeof detail === "object" && detail.sourceFingerprint) {
-    return detail.sourceFingerprint === manifestEntry?.sourceFingerprint &&
-      ["complete", "control_required"].includes(detail.status);
+    if (detail.sourceFingerprint !== manifestEntry?.sourceFingerprint) return false;
+    if (detail.status === "complete") return true;
+    if (detail.status === "control_required") {
+      return !isRetryableModelOutputFailure(detail.issues);
+    }
+    return false;
   }
   const status = question?.current?.revalidation_status;
   return status === "reviewed_against_ce_2028_specifications" ||
