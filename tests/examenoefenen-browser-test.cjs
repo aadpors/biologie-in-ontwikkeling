@@ -78,6 +78,97 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(datasetResponse.status(), 200);
     sourceDataset = await datasetResponse.json();
     sourceTotals = sourceDataset.totals;
+
+    const sourceCommitPath = "/" + sourceDataset.source.commit + "/";
+    assert.ok(allImageUrls.every(url => url.includes(sourceCommitPath)),
+      "Alle afbeeldingen moeten uit de vastgelegde Examenverwerker-broncommit komen");
+
+    // Verify source bytes locally against the immutable sync manifest. This avoids
+    // turning a transient raw.githubusercontent.com outage into a false data failure.
+    // The browser test later serves these exact bytes under the original pinned URLs.
+    const sourceCheckoutCandidates = [
+      path.resolve("examenverwerker-source"),
+      path.resolve("..", "examenverwerker-source")
+    ];
+    const sourceCheckoutRoot = sourceCheckoutCandidates.find(candidate =>
+      fs.existsSync(path.join(candidate, "examenverwerker", "0.19", "synced-data", "sync-manifest.json"))
+    );
+    assert.ok(sourceCheckoutRoot, "De exacte Examenverwerker-broncheckout met sync-manifest moet beschikbaar zijn");
+    const sourceSyncRoot = path.join(sourceCheckoutRoot, "examenverwerker", "0.19", "synced-data");
+    const checkedOutSourceCommit = execFileSync("git", ["-C", sourceCheckoutRoot, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    assert.equal(checkedOutSourceCommit, sourceDataset.source.commit,
+      "De lokaal uitgecheckte Examenverwerker-snapshot moet exact overeenkomen met de commit in de oefendataset");
+    const syncManifest = JSON.parse(fs.readFileSync(path.join(sourceSyncRoot, "sync-manifest.json"), "utf8"));
+    assert.ok(Array.isArray(syncManifest.files), "Het sync-manifest moet een bestandsinventaris bevatten");
+    const sourceManifestFiles = new Map(syncManifest.files.map(file => [file.path, file]));
+    const verifiedSourceFiles = new Map();
+
+    function verifyPinnedSourceUrl(value) {
+      const parsed = new URL(value);
+      if (parsed.hostname !== "raw.githubusercontent.com" || !parsed.pathname.includes(sourceCommitPath)) return null;
+      const markerIndex = parsed.pathname.indexOf(sourceCommitPath);
+      const relativePath = decodeURIComponent(parsed.pathname.slice(markerIndex + sourceCommitPath.length));
+      assert.ok(relativePath.startsWith("examenverwerker/0.19/synced-data/"),
+        "Bronbestand valt buiten de gesynchroniseerde Examenverwerker-map: " + relativePath);
+      assert.ok(!relativePath.split("/").some(part => part === ".." || part === "." || part === ""),
+        "Bron-URL bevat onveilige padsegmenten: " + relativePath);
+      if (verifiedSourceFiles.has(relativePath)) return verifiedSourceFiles.get(relativePath);
+
+      const manifestEntry = sourceManifestFiles.get(relativePath);
+      assert.ok(manifestEntry, "Bronbestand ontbreekt in sync-manifest: " + relativePath);
+      assert.match(manifestEntry.sha256 || "", /^[a-f0-9]{64}$/i,
+        "Ongeldige SHA-256 in sync-manifest: " + relativePath);
+      const localPath = path.resolve(sourceCheckoutRoot, ...relativePath.split("/"));
+      assert.ok(localPath.startsWith(sourceCheckoutRoot + path.sep),
+        "Bronbestand valt buiten de lokale broncheckout: " + relativePath);
+      const stats = fs.statSync(localPath);
+      assert.ok(stats.isFile() && stats.size > 0, "Bronbestand ontbreekt of is leeg: " + relativePath);
+      assert.equal(stats.size, Number(manifestEntry.size_bytes),
+        "Bestandsgrootte wijkt af van sync-manifest: " + relativePath);
+      const actualSha256 = createHash("sha256").update(fs.readFileSync(localPath)).digest("hex");
+      assert.equal(actualSha256, manifestEntry.sha256,
+        "SHA-256 wijkt af van sync-manifest: " + relativePath);
+      const verified = {
+        relativePath,
+        localPath,
+        sizeBytes: stats.size,
+        sha256: actualSha256
+      };
+      verifiedSourceFiles.set(relativePath, verified);
+      return verified;
+    }
+
+    // Serve the verified checkout bytes for pinned raw GitHub URLs during browser
+    // testing. UI/render/decode checks remain real; only the flaky external origin is
+    // replaced with the exact bytes from the checked-out source commit.
+    const browserSourceBytes = new Map();
+    await page.route("https://raw.githubusercontent.com/**", async route => {
+      try {
+        const verified = verifyPinnedSourceUrl(route.request().url());
+        if (!verified) return route.continue();
+        const extension = path.extname(verified.localPath).toLowerCase();
+        const contentType = extension === ".png" ? "image/png" :
+          extension === ".jpg" || extension === ".jpeg" ? "image/jpeg" :
+          extension === ".webp" ? "image/webp" :
+          extension === ".pdf" ? "application/pdf" : "application/octet-stream";
+        let bytes = browserSourceBytes.get(verified.relativePath);
+        if (!bytes) {
+          bytes = fs.readFileSync(verified.localPath);
+          browserSourceBytes.set(verified.relativePath, bytes);
+        }
+        await route.fulfill({
+          status: 200,
+          contentType,
+          headers: { "cache-control": "no-store" },
+          body: route.request().method() === "HEAD" ? "" : bytes
+        });
+      } catch (error) {
+        console.error("Lokale bronverificatie voor browserverzoek mislukt:", error.message);
+        await route.abort("failed");
+      }
+    });
+
+
     const vwo2021t2q30 = sourceDataset.questions.find(question =>
       question.examId === "vwo-2021-t2" && question.number === 30);
     assert.ok(vwo2021t2q30, "VWO 2021 TV2 vraag 30 moet in de live oefendataset staan");
@@ -479,100 +570,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Alle vragen moeten een geselecteerde afbeelding hebben");
     assert.equal(new Set(allImageUrls).size, allImageUrls.length,
       "Elke context- en vraagafbeelding moet een unieke bron-URL hebben");
-    const sourceCommitPath = "/" + sourceDataset.source.commit + "/";
     assert.ok(allImageUrls.every(url => url.includes(sourceCommitPath)),
       "Alle afbeeldingen moeten uit de vastgelegde Examenverwerker-broncommit komen");
-
-    // Verify source bytes locally against the immutable sync manifest. This avoids
-    // turning a transient raw.githubusercontent.com outage into a false data failure.
-    // The browser test later serves these exact bytes under the original pinned URLs.
-    const sourceCheckoutCandidates = [
-      path.resolve("examenverwerker-source"),
-      path.resolve("..", "examenverwerker-source")
-    ];
-    const sourceCheckoutRoot = sourceCheckoutCandidates.find(candidate =>
-      fs.existsSync(path.join(candidate, "examenverwerker", "0.19", "synced-data", "sync-manifest.json"))
-    );
-    assert.ok(sourceCheckoutRoot, "De exacte Examenverwerker-broncheckout met sync-manifest moet beschikbaar zijn");
-    const sourceSyncRoot = path.join(sourceCheckoutRoot, "examenverwerker", "0.19", "synced-data");
-    const checkedOutSourceCommit = execFileSync("git", ["-C", sourceCheckoutRoot, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-    assert.equal(checkedOutSourceCommit, sourceDataset.source.commit,
-      "De lokaal uitgecheckte Examenverwerker-snapshot moet exact overeenkomen met de commit in de oefendataset");
-    const syncManifest = JSON.parse(fs.readFileSync(path.join(sourceSyncRoot, "sync-manifest.json"), "utf8"));
-    assert.ok(Array.isArray(syncManifest.files), "Het sync-manifest moet een bestandsinventaris bevatten");
-    const sourceManifestFiles = new Map(syncManifest.files.map(file => [file.path, file]));
-    const verifiedSourceFiles = new Map();
-
-    function verifyPinnedSourceUrl(value) {
-      const parsed = new URL(value);
-      if (parsed.hostname !== "raw.githubusercontent.com" || !parsed.pathname.includes(sourceCommitPath)) return null;
-      const markerIndex = parsed.pathname.indexOf(sourceCommitPath);
-      const relativePath = decodeURIComponent(parsed.pathname.slice(markerIndex + sourceCommitPath.length));
-      assert.ok(relativePath.startsWith("examenverwerker/0.19/synced-data/"),
-        "Bronbestand valt buiten de gesynchroniseerde Examenverwerker-map: " + relativePath);
-      assert.ok(!relativePath.split("/").some(part => part === ".." || part === "." || part === ""),
-        "Bron-URL bevat onveilige padsegmenten: " + relativePath);
-      if (verifiedSourceFiles.has(relativePath)) return verifiedSourceFiles.get(relativePath);
-
-      const manifestEntry = sourceManifestFiles.get(relativePath);
-      assert.ok(manifestEntry, "Bronbestand ontbreekt in sync-manifest: " + relativePath);
-      assert.match(manifestEntry.sha256 || "", /^[a-f0-9]{64}$/i,
-        "Ongeldige SHA-256 in sync-manifest: " + relativePath);
-      const localPath = path.resolve(sourceCheckoutRoot, ...relativePath.split("/"));
-      assert.ok(localPath.startsWith(sourceCheckoutRoot + path.sep),
-        "Bronbestand valt buiten de lokale broncheckout: " + relativePath);
-      const stats = fs.statSync(localPath);
-      assert.ok(stats.isFile() && stats.size > 0, "Bronbestand ontbreekt of is leeg: " + relativePath);
-      assert.equal(stats.size, Number(manifestEntry.size_bytes),
-        "Bestandsgrootte wijkt af van sync-manifest: " + relativePath);
-      const actualSha256 = createHash("sha256").update(fs.readFileSync(localPath)).digest("hex");
-      assert.equal(actualSha256, manifestEntry.sha256,
-        "SHA-256 wijkt af van sync-manifest: " + relativePath);
-      const verified = {
-        relativePath,
-        localPath,
-        sizeBytes: stats.size,
-        sha256: actualSha256
-      };
-      verifiedSourceFiles.set(relativePath, verified);
-      return verified;
-    }
-
     for (const url of allImageUrls) {
       const verified = verifyPinnedSourceUrl(url);
       assert.ok(verified, "Elke context- en vraagafbeelding moet naar een lokaal verifieerbaar bronbestand verwijzen: " + url);
     }
     progress("Alle " + allImageUrls.length + " context- en vraagafbeeldingen zijn byte-voor-byte tegen de SHA-256 van de exacte broncommit gecontroleerd.");
-
-    // Serve the verified checkout bytes for pinned raw GitHub URLs during browser
-    // testing. UI/render/decode checks remain real; only the flaky external origin is
-    // replaced with the exact bytes from the checked-out source commit.
-    const browserSourceBytes = new Map();
-    await page.route("https://raw.githubusercontent.com/**", async route => {
-      try {
-        const verified = verifyPinnedSourceUrl(route.request().url());
-        if (!verified) return route.continue();
-        const extension = path.extname(verified.localPath).toLowerCase();
-        const contentType = extension === ".png" ? "image/png" :
-          extension === ".jpg" || extension === ".jpeg" ? "image/jpeg" :
-          extension === ".webp" ? "image/webp" :
-          extension === ".pdf" ? "application/pdf" : "application/octet-stream";
-        let bytes = browserSourceBytes.get(verified.relativePath);
-        if (!bytes) {
-          bytes = fs.readFileSync(verified.localPath);
-          browserSourceBytes.set(verified.relativePath, bytes);
-        }
-        await route.fulfill({
-          status: 200,
-          contentType,
-          headers: { "cache-control": "no-store" },
-          body: route.request().method() === "HEAD" ? "" : bytes
-        });
-      } catch (error) {
-        console.error("Lokale bronverificatie voor browserverzoek mislukt:", error.message);
-        await route.abort("failed");
-      }
-    });
 
     const allDocuments = sourceDataset.exams.flatMap(exam => exam.sourceDocuments || []);
     const documentTypes = allDocuments.reduce((counts, doc) => {
