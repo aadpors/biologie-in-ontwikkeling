@@ -1557,7 +1557,6 @@ async function activatePracticeSetForLearner(){
   practiceSetProgressReady=true;
   render();
   await refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
-  if(practiceSetConversations.size)await syncPracticeSetChatRealtime();
   startPracticeSetConversationPolling();
   await syncPendingPracticeSetFirstAttempts();
   return true;
