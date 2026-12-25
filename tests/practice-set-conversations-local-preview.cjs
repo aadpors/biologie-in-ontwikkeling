@@ -236,6 +236,11 @@ async function openTeacherReport(page) {
     }, null, { timeout: 15000 });
     assert.equal(await page.locator("#report-conversation-unread-dot").isVisible(), true,
       "De rapportage moet de ongelezen stip live bijwerken na een nieuw bericht.");
+    // Keep the learner online, but not reading question 10: the teacher's next
+    // reply should remain unread and create its own notification.
+    await liveTeacherPage.locator("#practiceSetChatMinimize").click();
+    assert.equal(await liveTeacherPage.locator("#practiceSetChatWidget").evaluate(element => element.classList.contains("is-minimized")), true,
+      "De live leerlingtab moet geminimaliseerd zijn voordat de docent op vraag 10 reageert.");
     const q3ReportLink = page.locator('#report-participant-rows .report-conversation-link[title*="Vraag 3"]');
     const q10ReportLink = page.locator('#report-participant-rows .report-conversation-link[title*="Vraag 10"]');
     await q3ReportLink.waitFor({ state: "visible" });
@@ -271,24 +276,6 @@ async function openTeacherReport(page) {
     const q3Notification = page.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2021-t1-q03"]');
     const q10Notification = page.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2021-t1-q10"]');
     await q3Notification.waitFor({ state: "visible", timeout: 15000 });
-    const q10VisibleInitially = await q10Notification.isVisible().catch(() => false);
-    if (!q10VisibleInitially) {
-      const diagnostic = await page.evaluate(() => {
-        let saved = {};
-        try { saved = JSON.parse(localStorage.getItem("bioscope-practice-conversation-preview-v2") || "{}"); } catch {}
-        return {
-          toastContainerHidden: document.querySelector("#practiceSetChatToasts")?.hidden,
-          toastIds: [...document.querySelectorAll("#practiceSetChatToastList .practice-set-chat-toast")].map(node => node.dataset.questionId),
-          inlineNotice: document.querySelector("#practiceSetConversationNotice")?.innerText || "",
-          threads: Object.fromEntries(Object.entries(saved.threads || {}).map(([id, thread]) => [id, {
-            unreadForLearner: thread.unread_for_learner_count,
-            messageCount: thread.messages?.length,
-            lastSenderRole: thread.messages?.at(-1)?.sender_role
-          }]))
-        };
-      });
-      assert.fail("De melding voor vraag 10 is al niet zichtbaar bij het openen van de oefenpagina: " + JSON.stringify(diagnostic));
-    }
     await q10Notification.waitFor({ state: "visible", timeout: 15000 });
     assert.equal(await page.locator("#practiceSetChatToastList .practice-set-chat-toast").count(), 2,
       "Twee ongelezen docentreacties bij verschillende examenvragen moeten twee afzonderlijke meldingen opleveren.");
@@ -299,24 +286,7 @@ async function openTeacherReport(page) {
       "De melding bovenaan moet naar beide afzonderlijke gesprekken verwijzen.");
     await q3Notification.locator('button[data-chat-toast-action="open"]').click();
     await page.waitForFunction(() => document.querySelector("#practiceSetChatWidgetTitle")?.textContent.includes("Vraag 3"), null, { timeout: 15000 });
-    const q10VisibleAfterOpeningQ3 = await q10Notification.isVisible().catch(() => false);
-    if (!q10VisibleAfterOpeningQ3) {
-      const diagnostic = await page.evaluate(() => {
-        let saved = {};
-        try { saved = JSON.parse(localStorage.getItem("bioscope-practice-conversation-preview-v2") || "{}"); } catch {}
-        return {
-          toastContainerHidden: document.querySelector("#practiceSetChatToasts")?.hidden,
-          toastIds: [...document.querySelectorAll("#practiceSetChatToastList .practice-set-chat-toast")].map(node => node.dataset.questionId),
-          inlineNotice: document.querySelector("#practiceSetConversationNotice")?.innerText || "",
-          threads: Object.fromEntries(Object.entries(saved.threads || {}).map(([id, thread]) => [id, {
-            unreadForLearner: thread.unread_for_learner_count,
-            messageCount: thread.messages?.length,
-            lastSenderRole: thread.messages?.at(-1)?.sender_role
-          }]))
-        };
-      });
-      assert.fail("De melding voor vraag 10 verdween na het openen van vraag 3: " + JSON.stringify(diagnostic));
-    }
+    await q10Notification.waitFor({ state: "visible", timeout: 10000 });
     assert.equal(await page.locator("#practiceSetChatToastList .practice-set-chat-toast").count(), 1,
       "Het openen van vraag 3 mag de melding voor vraag 10 niet verwijderen.");
     await page.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2021-t1-q10"] button[data-chat-toast-action="open"]').click();
