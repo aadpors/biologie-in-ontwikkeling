@@ -53,7 +53,10 @@ function parseArgs(argv) {
     else throw new Error("Onbekende optie: " + key);
     i += 1;
   }
-  if (!["auto", "syllabus", "binas"].includes(options.lane)) throw new Error("Gebruik --lane auto, syllabus of binas.");
+  if (!["auto", "syllabus", "binas"].includes(options.lane)) throw new Error("Gebruik --lane auto of syllabus.");
+  if (options.lane === "binas") {
+    throw new Error("De BiNaS-review is gepauzeerd totdat de private BiNaS-paginaopslag en inhoudszoekfunctie zijn aangesloten.");
+  }
   if (!Number.isInteger(options.limit) || options.limit < 1 || options.limit > REVIEW_LIMITS.maxQuestionsPerRun) {
     throw new Error("Limit moet tussen 1 en " + REVIEW_LIMITS.maxQuestionsPerRun + " liggen.");
   }
