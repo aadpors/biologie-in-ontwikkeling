@@ -388,7 +388,7 @@ const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 const practiceSetCode=(new URLSearchParams(location.search).get("oefenen")||"").trim().toUpperCase();
 let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTimers=new Map(),practiceSetFirstAttemptSaved=new Set(),practiceSetMissingQuestionIds=[];
 let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
-let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
+let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
@@ -1631,13 +1631,14 @@ function renderPracticeSetChatMessages(messages){
 async function removePracticeSetChatRealtimeChannel(){
  const channel=practiceSetChatRealtimeChannel;
  practiceSetChatRealtimeChannel=null;
+ practiceSetChatRealtimeConversationId=null;
  if(channel){
   try{await supabase.removeChannel(channel);}catch(error){console.warn("Chatverbinding sluiten mislukt:",error);}
  }
 }
 async function syncPracticeSetChatRealtime(conversationId){
  const target=conversationId||null;
- if(target&&practiceSetChatRealtimeChannel?.topic==="teacher-practice-set:"+target)return;
+ if(target&&practiceSetChatRealtimeChannel&&practiceSetChatRealtimeConversationId===target)return;
  await removePracticeSetChatRealtimeChannel();
  if(!target||!activePracticeSet||!learnerSession||!learnerUserId)return;
  try{
@@ -1652,12 +1653,14 @@ async function syncPracticeSetChatRealtime(conversationId){
    refreshPracticeSetChatThread();
   });
   practiceSetChatRealtimeChannel=channel;
+  practiceSetChatRealtimeConversationId=target;
   channel.subscribe(status=>{
    if(status==="SUBSCRIBED"){
     refreshPracticeSetChatThread();
    }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
     if(practiceSetChatRealtimeChannel===channel){
      practiceSetChatRealtimeChannel=null;
+     practiceSetChatRealtimeConversationId=null;
      setPracticeSetChatStatus("De live verbinding is tijdelijk onderbroken. Ik probeer het gesprek opnieuw op te halen.");
      refreshPracticeSetChatThread();
     }
@@ -1791,6 +1794,9 @@ supabase.auth.onAuthStateChange((event)=>{
  learnerUserId=null;
  practiceSetConversations.clear();
  if(practiceSetConversationPoll){clearInterval(practiceSetConversationPoll);practiceSetConversationPoll=null;}
+ $("practiceSetChatWidget").hidden=true;
+ practiceSetChatQuestionId=null;practiceSetChatConversationId=null;
+ void removePracticeSetChatRealtimeChannel();
  $("practiceSetConversationNotice").hidden=true;
  if(activePracticeSet){practiceSetProgressReady=false;document.body.classList.add("practice-set-pending");$("practiceSetGate").hidden=false;$("practiceSetGateMessage").textContent="Je bent uitgelogd. Log opnieuw in met je leerlingcode om verder te gaan met deze oefenset.";
  }
