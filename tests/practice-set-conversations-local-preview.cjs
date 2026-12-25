@@ -53,6 +53,8 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   assert.match(await link.getAttribute("aria-label"), /vraag|gesprek/i,
     "Het chaticoontje moet een toegankelijke naam hebben.");
   assert.equal(await link.locator("svg").count(), 1, "De vraag moet een duidelijk chatpictogram tonen.");
+  assert.equal(await link.evaluate(element => Boolean(element.closest(".answer-panel"))), true,
+    "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld.");
   await link.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => window.scrollY);
   await link.click();
@@ -156,11 +158,12 @@ async function openTeacherReport(page) {
     await liveTeacherPage.locator("#thread-message").fill("Ik geef je een aanwijzing over vraag 3.");
     await liveTeacherPage.locator("#thread-message").press("Control+Enter");
     await liveTeacherPage.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
-    await page.locator("#practiceSetChatToast").waitFor({ state: "visible", timeout: 10000 });
-    await page.locator("#practiceSetChatToastText").getByText(/Vraag 3/).waitFor();
+    const q3Toast = page.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2021-t1-q03"]');
+    await q3Toast.waitFor({ state: "visible", timeout: 10000 });
+    await q3Toast.locator(".practice-set-chat-toast-copy span").getByText(/Vraag 3/).waitFor();
     assert.equal(await page.locator("#practiceSetChatUnreadBadge").isVisible(), true,
       "Een nieuw bericht moet ook in de geminimaliseerde chat als ongelezen zichtbaar zijn.");
-    await page.locator("#practiceSetChatToastOpen").click();
+    await q3Toast.locator('button[data-chat-toast-action="open"]').click();
     assert.equal(await page.locator("#practiceSetChatWidget").evaluate(element => element.classList.contains("is-minimized")), false);
     await learnerChatQ3.locator("#practiceSetChatMessages").getByText("Ik geef je een aanwijzing over vraag 3.").waitFor({ timeout: 10000 });
 
@@ -259,13 +262,29 @@ async function openTeacherReport(page) {
     await page.locator("#thread-message").press("Control+Enter");
     await page.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor();
 
-    // Leerling ontvangt de twee docentreacties in de juiste afzonderlijke gesprekken.
+    // Beide docentreacties moeten tegelijk als aparte meldingen zichtbaar blijven.
     await openLearnerSet(page);
-    await page.locator("#nextContext").click();
-    await page.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
-    const learnerReplyQ10 = await openChatFromQuestion(page, "havo-2021-t1-q10", "Vraag 10");
-    assert.equal(await learnerReplyQ10.locator("#practiceSetChatMessages .practice-set-chat-message").count(), 3);
-    assert.match(await learnerReplyQ10.locator("#practiceSetChatMessages").innerText(), /Vergelijk bij vraag 10/);
+    const q3Notification = page.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2021-t1-q03"]');
+    const q10Notification = page.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2021-t1-q10"]');
+    await q3Notification.waitFor({ state: "visible", timeout: 15000 });
+    await q10Notification.waitFor({ state: "visible", timeout: 15000 });
+    assert.equal(await page.locator("#practiceSetChatToastList .practice-set-chat-toast").count(), 2,
+      "Twee ongelezen docentreacties bij verschillende examenvragen moeten twee afzonderlijke meldingen opleveren.");
+    assert.equal(await page.locator("#practiceSetConversationNotice a").count(), 2,
+      "De melding bovenaan moet naar beide afzonderlijke gesprekken verwijzen.");
+    await q3Notification.locator('button[data-chat-toast-action="open"]').click();
+    await page.waitForFunction(() => document.querySelector("#practiceSetChatWidgetTitle")?.textContent.includes("Vraag 3"), null, { timeout: 15000 });
+    await q10Notification.waitFor({ state: "visible", timeout: 10000 });
+    assert.equal(await page.locator("#practiceSetChatToastList .practice-set-chat-toast").count(), 1,
+      "Het openen van vraag 3 mag de melding voor vraag 10 niet verwijderen.");
+    await page.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2021-t1-q10"] button[data-chat-toast-action="open"]').click();
+    await page.waitForFunction(() => document.querySelector("#practiceSetChatWidgetTitle")?.textContent.includes("Vraag 10"), null, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll("#practiceSetChatToastList .practice-set-chat-toast").length === 0, null, { timeout: 15000 });
+
+    // Controleer beide vraaggebonden gesprekken nadat de melding is geopend.
+    const learnerReplyQ10 = page.locator("#practiceSetChatWidget");
+    assert.equal(await page.locator("#practiceSetChatMessages .practice-set-chat-message").count(), 3);
+    assert.match(await page.locator("#practiceSetChatMessages").innerText(), /Vergelijk bij vraag 10/);
     assert.doesNotMatch(await learnerReplyQ10.locator("#practiceSetChatBody").innerText(), /Correctievoorschrift/,
       "De leerlingchat bevat geen correctievoorschrift.");
     await page.locator("#practiceSetChatClose").click();
