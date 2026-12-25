@@ -34,7 +34,7 @@ function fixture() {
       sourceFingerprint: fingerprint,
       status: index === 0 ? "hints_drafted" : index === 1 ? "no_binas_needed" : "validated",
       referenceTables: [],
-      hintsStatus: index === 0 ? "drafted" : index === 1 ? "not_needed" : "validated",
+      hintsStatus: index === 0 ? "drafted" : "validated",
       notes: ""
     };
     bundles[bundlePath] = {
@@ -118,7 +118,7 @@ test("syllabus queue keeps a shared context group together even when that exceed
   assert.equal(result.groups[0].questions[0].question.classification.programmes.from2029, undefined);
 });
 
-test("BiNaS queue selects unresolved hint drafts but skips validated and no-BiNaS decisions", () => {
+test("BiNaS queue selects unresolved hint drafts but skips validated and completed no-BiNaS decisions", () => {
   const data = fixture();
   const result = build(data, "binas");
 
@@ -149,6 +149,23 @@ test("planner refuses incomplete bundles and unsupported lanes", () => {
     digest(JSON.stringify(data.bundles["questions/q1.json"], null, 2) + "\n");
   assert.throws(() => build(data, "binas"), /komen niet exact overeen/);
   assert.throws(() => build(data, "all"), /Kies precies één lane/);
+});
+
+test("no-BiNaS records with draft hints are queued once, then skipped after Cloudflare records the review", () => {
+  const data = fixture();
+  const id = "havo-2022-t1-q02";
+  data.binasProgress.questions[id].status = "no_binas_needed";
+  data.binasProgress.questions[id].hintsStatus = "drafted";
+  data.binasProgress.questions[id].reviewer = null;
+
+  const pending = build(data, "binas");
+  assert.equal(pending.selectedQuestionCount, 1);
+  assert.equal(pending.groups[0].questions[0].questionId, id);
+
+  data.binasProgress.questions[id].reviewer = "Cloudflare Workers AI: @cf/google/gemma-4-26b-a4b-it + @cf/qwen/qwen3.8-27b";
+  const completed = build(data, "binas");
+  assert.equal(completed.selectedQuestionCount, 1);
+  assert.ok(!completed.groups.some(group => group.questions.some(question => question.questionId === id)));
 });
 
 test("machine hint candidates and same-fingerprint control_required items are terminal in the automatic queue", () => {
