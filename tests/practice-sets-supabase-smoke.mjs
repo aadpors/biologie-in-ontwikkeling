@@ -317,6 +317,11 @@ const realtimeOutsider = createClient(base, anonKey, realtimeOptions);
 await realtimeLearner.auth.setSession({ access_token: learnerLogin.access_token, refresh_token: learnerLogin.refresh_token });
 await realtimeTeacher.auth.setSession({ access_token: login.access_token, refresh_token: login.refresh_token });
 await realtimeOutsider.auth.setSession({ access_token: anonymous.access_token, refresh_token: anonymous.refresh_token });
+await Promise.all([
+  realtimeLearner.realtime.setAuth(),
+  realtimeTeacher.realtime.setAuth(),
+  realtimeOutsider.realtime.setAuth()
+]);
 
 const topic = "teacher-practice-set:" + firstMessage.conversation_id;
 const learnerEvents = [];
