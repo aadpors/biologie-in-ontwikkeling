@@ -1388,3 +1388,13 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - Apply-script audit: fingerprint-/manifest-/hashbinding, veilige bundelpaden, actuele rubric-hercontrole en statusvalidatie zijn aanwezig. Nog niet afgedekt door end-to-end fixtures: complete tijdelijke-repository apply, fout bij gedeeltelijke bestandsschrijfactie, ledger-rollback en alle BiNaS-/syllabusresultaatpaden.
 - Belangrijk resterend inhoudelijk risico: de “verifier” wordt nu alleen gecontroleerd op vraag-ID, fingerprint, verdict=pass, lege issues en een rationale van minimaal 20 tekens. Er is geen verplichte gestructureerde checklist per inhoudelijk criterium. Dat maakt de reviewer-attestatie te dun om echte onafhankelijkheid te bewijzen; deze workflow blijft daarom uitgeschakeld en PR blijft ongemerged. Volgende verbetering: expliciete, toetsbare reviewer-checks per lane plus tests voor ontbrekende/afgekeurde checks; daarna apply-integratietests.
 - Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources.
+
+
+## Reviewer-attestatie aangescherpt — 25 december 2026
+
+- Na groene retry-CI op commit `c542dc76ac6fed68c8e466178b6e8be317191977` is de verifier-eis aangescherpt. De runner en apply-stap gebruiken nu dezelfde helper `validateReviewerAttestation`.
+- Een pass-attestatie vereist nu vier expliciete positieve checks: `source_content`, `taxonomy_or_table_index`, `official_answer_alignment` en `policy_and_uncertainty`, plus passende vraag-ID/fingerprint, lege issues en een rationale van minimaal 40 tekens. De prompt vraagt deze checks ook als gestructureerd JSON.
+- Test toegevoegd voor ontbrekende, onware en onvolledige checks en te korte rationale. Commits: helper `0900a2ad`, runner `5abe6ced`, apply `66dc4f1a`, test `1bc7da44` (PR-head).
+- Dit maakt de beoordeling beter controleerbaar maar bewijst op zichzelf geen modelonafhankelijkheid; het blijft een AI-attestatie. Geen automatische goedkeuring voor inhoud of live publicatie.
+- CI-run IDs voor de nieuwe PR-head waren bij handover-update nog niet beschikbaar via commit-run lookup. Eerst CI afwachten en eventuele fouten repareren; niet mergen zolang checks niet groen zijn.
+- Geen Cloudflare AI-aanroepen, R2-acties, Worker-deployment of betaalde resources.
