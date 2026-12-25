@@ -9202,9 +9202,9 @@
         "previous_framework_id": "havo-current-ce-2024",
         "revalidation_status": "reviewed_against_ce_2028_specifications",
         "status": "mapped",
-        "specification_ref": "A11, specificatie 1",
-        "mastery_level": "benoemen",
-        "mastery_verb": "herkennen",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
         "evidence": "Vraag 40 vraagt hoe een kale kop de overlevingskans van een gier kan vergroten. Het officiële correctievoorschrift accepteert als voordeel minder bloed dat aan veren blijft kleven en daardoor minder infectierisico, minder tijd kwijt aan poetsen of makkelijker voedsel uit een karkas kunnen bemachtigen; er is telkens ook een passend gevolg voor de overlevingskans nodig. De kandidaat redeneert vanuit de gegeven vorm naar de functie (A11.1).",
         "additional_matches": []
       },
@@ -9432,7 +9432,7 @@
           {
             "endterm_code": "A8",
             "concept_code": "Natuurwetenschappelijk instrumentarium",
-            "specification_ref": "A8, specificatie 1",
+            "specification_ref": "A8",
             "mastery_level": "vaardigheid",
             "mastery_verb": "n.v.t.",
             "role": "aanvullende rechtstreeks getoetste vaardigheid: gegevens halen uit grafieken",
