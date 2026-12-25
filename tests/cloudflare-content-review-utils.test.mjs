@@ -755,6 +755,15 @@ test("Cloudflare distinguishes a paid-only model from a token permission error",
 
   const invalidToken = classifyCloudflareError({status:401});
   assert.equal(invalidToken.unauthorized, true);
-  const exhaustedQuota = classifyCloudflareError({status:429});
+  const exhaustedQuota = classifyCloudflareError({status:429,codes:[3036]});
   assert.equal(exhaustedQuota.quota, true);
+  assert.equal(exhaustedQuota.transient, false);
+
+  const outOfCapacity = classifyCloudflareError({status:429,codes:[3040]});
+  assert.equal(outOfCapacity.quota, false);
+  assert.equal(outOfCapacity.transient, true);
+
+  const ambiguousRateLimit = classifyCloudflareError({status:429});
+  assert.equal(ambiguousRateLimit.quota, false);
+  assert.equal(ambiguousRateLimit.transient, true);
 });
