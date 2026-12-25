@@ -246,7 +246,8 @@ export async function verifyQuestionImages(images, fetchImpl = globalThis.fetch,
     verifiedCache.set(image.url, {
       sha256: image.sha256.toLowerCase(),
       contentType,
-      sizeBytes: bytes.length
+      sizeBytes: bytes.length,
+      bytes
     });
   }
   return { valid: true, retryable: false, reason: null };
@@ -544,4 +545,16 @@ export function classifyCloudflareError({ status, codes = [], messages = [] } = 
   const transient = numericStatus >= 500 || numericCodes.includes(3040) ||
     (numericStatus === 429 && !quota);
   return { quota, paidOnly, unauthorized, permissionDenied, transient };
+}
+
+
+export function verifiedImageDataUrl(image, verifiedCache) {
+  const cached = verifiedCache instanceof Map ? verifiedCache.get(image?.url) : null;
+  if (!cached || cached.sha256 !== String(image?.sha256 || "").toLowerCase() ||
+      !["image/png", "image/jpeg"].includes(cached.contentType) ||
+      !cached.bytes || !Buffer.isBuffer(cached.bytes) || cached.bytes.length !== cached.sizeBytes ||
+      sha256(cached.bytes) !== cached.sha256) {
+    throw new Error("Modelbeeld ontbreekt in de geverifieerde afbeeldingscache.");
+  }
+  return "data:" + cached.contentType + ";base64," + cached.bytes.toString("base64");
 }
