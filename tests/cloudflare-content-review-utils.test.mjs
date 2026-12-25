@@ -192,10 +192,14 @@ test("measured usage must be present before the runner can continue", () => {
   assert.ok(measured.estimatedNeurons > 0);
 });
 
-test("neuron reservation grows with text and image inputs", () => {
+test("neuron reservation includes the primary result passed into the verifier", () => {
   const small = estimateNeuronReserve({ text: "question", imageCount: 0 });
+  const inputTokens = Math.ceil("question".length / 3);
+  const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + 1000 * 27273 / 1_000_000);
+  const verifier = Math.ceil((inputTokens + 1000) * 40909 / 1_000_000 + 1000 * 290909 / 1_000_000);
+  assert.equal(small, primary + verifier);
+
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
-  assert.ok(small > 0);
   assert.ok(large > small);
   assert.ok(large < 7000, "Een normale vraag met vier afbeeldingen moet binnen de interne dagreserve kunnen vallen.");
 });
