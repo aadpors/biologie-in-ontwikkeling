@@ -380,7 +380,7 @@ export function validateBinasSearchResponse(result, question) {
     typeof term !== "string" ||
     term.trim().length < 2 ||
     term.trim().length > 80 ||
-    /https?:|www\\.|[<>\\{\\}]/i.test(term)
+    /https?:|www\.|[<>\{\}]/i.test(term)
   )) return false;
   return Array.isArray(result.uncertainties) && result.uncertainties.length === 0;
 }
@@ -646,7 +646,7 @@ async function main() {
           const existingTableIds = [
             ...(question.binasReview?.referenceTables || []).map(reference => reference?.table),
             ...(question.existingBiNaSResources || []).filter(resource => resource?.title === "BiNaS").map(resource => resource?.table)
-          ].filter(table => typeof table === "string" && /^\\d{1,3}[A-Z](?:\\d{1,2})?$/.test(table));
+          ].filter(table => typeof table === "string" && /^\d{1,3}[A-Z](?:\d{1,2})?$/.test(table));
           const pageHits = await searchPrivateBinasPages({
             token: d1ReadToken,
             accountId,
