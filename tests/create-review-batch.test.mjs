@@ -196,16 +196,16 @@ test("a machine syllabus review is complete only for the exact source fingerprin
 });
 
 
-test("automatic review alternates lanes while both syllabus and BiNaS queues remain open", () => {
+test("automatic review keeps processing syllabus and never enters the unverified BiNaS lane", () => {
   const bothPending = { syllabusPending: 100, binasPending: 80 };
   assert.equal(chooseAutomaticReviewLane(bothPending, null), "syllabus");
-  assert.equal(chooseAutomaticReviewLane(bothPending, "syllabus"), "binas");
+  assert.equal(chooseAutomaticReviewLane(bothPending, "syllabus"), "syllabus");
   assert.equal(chooseAutomaticReviewLane(bothPending, "binas"), "syllabus");
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus"), null);
 });
 
-test("automatic review keeps processing the only lane with pending questions", () => {
-  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 5, binasPending: 0 }, "binas"), "syllabus");
-  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 5 }, "syllabus"), "binas");
+test("automatic review pauses when only the BiNaS lane has pending questions", () => {
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 5 }, "syllabus"), null);
   assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 0 }, "binas"), null);
 });
 
