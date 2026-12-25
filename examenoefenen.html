@@ -986,7 +986,7 @@ function render(){
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
  const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
  const correctionSourceMarkup=correctionDocumentLinks
-  ?'<div class="exam-correction-source-links"><span>Examenmateriaal:</span>'+correctionDocumentLinks+'</div>'
+  ?'<div class="context-source-links exam-correction-source-links"><span>Examenmateriaal:</span>'+correctionDocumentLinks+'</div>'
   :"";
  const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
