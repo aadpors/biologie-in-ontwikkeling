@@ -11,7 +11,8 @@ import {
   classifyCloudflareError,
   collectQuestionImages,
   estimateNeuronReserve,
-  parseJsonResponse,
+  parseToolCall,
+  buildStructuredReviewTool,
   reviewPrompts,
   sha256,
   validateBinasResult,
@@ -116,7 +117,7 @@ export function responseNeurons(model, payload) {
   return { inputTokens: input, outputTokens: output, estimatedNeurons: calculated };
 }
 
-async function callModel(model, system, prompt, images, token, accountId) {
+async function callModel(model, system, prompt, images, token, accountId, tool) {
   const content = [];
   for (const image of images) {
     if (typeof image.dataUrl !== "string" || !image.dataUrl.startsWith("data:image/")) {
@@ -124,7 +125,9 @@ async function callModel(model, system, prompt, images, token, accountId) {
     }
     content.push({ type: "image_url", image_url: { url: image.dataUrl } });
   }
-  content.push({ type: "text", text: JSON.stringify(prompt) });
+  const { outputSchema: _descriptiveOutputSchema, ...compactPrompt } = prompt;
+  content.push({ type: "text", text: JSON.stringify(compactPrompt) });
+  const structuredSystem = system + "\nRetourne uitsluitend via de verplichte bioscope_submit_review-functie. Geef geen antwoordtekst buiten de functieaanroep.";
   const url = "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/" + model;
   let response;
   try {
@@ -136,14 +139,16 @@ async function callModel(model, system, prompt, images, token, accountId) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content }
-      ],
-      max_completion_tokens: REVIEW_LIMITS.maxOutputTokens,
-      temperature: 0.1,
-      ...(model === CLOUDFLARE_MODELS.verifier ? { reasoning_effort: "low" } : {}),
-        response_format: { type: "json_object" }
+        messages: [
+          { role: "system", content: structuredSystem },
+          { role: "user", content }
+        ],
+        tools: [tool],
+        tool_choice: { type: "function", function: { name: "bioscope_submit_review" } },
+        parallel_tool_calls: false,
+        max_completion_tokens: REVIEW_LIMITS.maxOutputTokens,
+        temperature: 0.1,
+        ...(model === CLOUDFLARE_MODELS.verifier ? { reasoning_effort: "low" } : {})
       })
     });
   } catch (error) {
@@ -177,7 +182,16 @@ async function callModel(model, system, prompt, images, token, accountId) {
     error.transient = true;
     throw error;
   }
-  return { payload, usage: responseNeurons(model, payload) };
+  const choices = payload?.result?.choices || payload?.choices || [];
+  const message = choices[0]?.message;
+  const responseChars = Array.isArray(message?.tool_calls)
+    ? message.tool_calls.reduce((sum, call) => sum + String(call?.function?.arguments || "").length, 0)
+    : String(message?.content || payload?.result?.response || "").length;
+  return {
+    payload,
+    usage: responseNeurons(model, payload),
+    responseDiagnostics: { finishReason: choices[0]?.finish_reason || null, responseChars }
+  };
 }
 
 async function verifyCloudflareModelCatalog(accountId, apiToken) {
@@ -441,6 +455,9 @@ async function main() {
       usage.lastUpdatedAt = new Date().toISOString();
       persistUsage(usagePath, usage);
 
+      let lastModelRole = null;
+      let lastModelUsage = null;
+      let lastResponseDiagnostics = null;
       const resultRecord = {
         questionId: question.questionId,
         sourceFingerprint: question.sourceFingerprint,
@@ -459,7 +476,15 @@ async function main() {
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
-        const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages, apiToken, accountId);
+        const first = await callModel(
+          CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages,
+          apiToken, accountId, buildStructuredReviewTool(selectedLane, "primary")
+        );
+        lastModelRole = "primary";
+        lastModelUsage = first.usage;
+        lastResponseDiagnostics = first.responseDiagnostics;
+        resultRecord.primaryUsage = first.usage;
+        resultRecord.primaryResponseDiagnostics = first.responseDiagnostics;
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
         if (first.usage.estimatedNeurons > reserve) {
@@ -472,7 +497,7 @@ async function main() {
           break;
         }
         persistUsage(usagePath, usage);
-        resultRecord.primary = parseJsonResponse(first.payload);
+        resultRecord.primary = parseToolCall(first.payload);
         resultRecord.primaryUsage = first.usage;
 
         const validation = selectedLane === "syllabus"
@@ -498,13 +523,21 @@ async function main() {
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
-        const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages, apiToken, accountId);
+        const second = await callModel(
+          CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages,
+          apiToken, accountId, buildStructuredReviewTool(selectedLane, "reviewer")
+        );
+        lastModelRole = "reviewer";
+        lastModelUsage = second.usage;
+        lastResponseDiagnostics = second.responseDiagnostics;
+        resultRecord.reviewerUsage = second.usage;
+        resultRecord.reviewerResponseDiagnostics = second.responseDiagnostics;
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
         const measuredPair = first.usage.estimatedNeurons + second.usage.estimatedNeurons;
         if (measuredPair > reserve) usage.estimatedNeuronsReserved += measuredPair - reserve;
         persistUsage(usagePath, usage);
-        resultRecord.reviewer = parseJsonResponse(second.payload);
+        resultRecord.reviewer = parseToolCall(second.payload);
         resultRecord.reviewerUsage = second.usage;
 
         if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
@@ -520,18 +553,20 @@ async function main() {
         }
       } catch (error) {
         resultRecord.errors.push(String(error.message || error));
-        resultRecord.status = (error.quota || error.paidOnly || error.unauthorized || error.permissionDenied || error.status >= 500 || error.transient)
-          ? "deferred"
-          : "control_required";
-        output.stoppedReason = error.quota
-          ? "cloudflare_free_quota_or_capacity"
-          : error.paidOnly || error.unauthorized
-            ? "cloudflare_model_access_requires_manual_reset"
-            : error.permissionDenied
-              ? "cloudflare_token_permission_denied"
-              : error.status >= 500 || error.transient
-                ? "cloudflare_temporary_failure"
-                : "cloudflare_unclassified_api_error_stop";
+        const invalidModelOutput = error.invalidModelOutput === true;
+        resultRecord.status = (invalidModelOutput || error.quota || error.paidOnly || error.unauthorized ||
+          error.permissionDenied || error.status >= 500 || error.transient) ? "deferred" : "control_required";
+        output.stoppedReason = invalidModelOutput
+          ? "cloudflare_model_output_invalid_tool_call"
+          : error.quota
+            ? "cloudflare_free_quota_or_capacity"
+            : error.paidOnly || error.unauthorized
+              ? "cloudflare_model_access_requires_manual_reset"
+              : error.permissionDenied
+                ? "cloudflare_token_permission_denied"
+                : error.status >= 500 || error.transient
+                  ? "cloudflare_temporary_failure"
+                  : "cloudflare_unclassified_api_error_stop";
         if (error.quota) {
           const now = new Date();
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
@@ -545,8 +580,14 @@ async function main() {
         // Keep the failed question in the persisted result. Previously this catch
         // broke before pushing resultRecord, hiding the actual Cloudflare error.
         output.results.push(resultRecord);
-        console.error("Cloudflare-review stopped for " + question.questionId + ": " +
-          resultRecord.errors.join(" | "));
+        console.error("Cloudflare-review stopped for " + question.questionId + ": " + JSON.stringify({
+          modelRole: lastModelRole,
+          finishReason: lastResponseDiagnostics?.finishReason || error.finishReason || null,
+          responseChars: lastResponseDiagnostics?.responseChars ?? error.responseChars ?? null,
+          promptTokens: lastModelUsage?.inputTokens ?? null,
+          completionTokens: lastModelUsage?.outputTokens ?? null,
+          message: String(error.message || error)
+        }));
         // Any thrown error in this block is an API, transport, or response-integrity
         // failure. Do not spend more quota by trying the next question.
         break;
