@@ -1637,3 +1637,19 @@ Officiële bronnen:
 - Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
 - De wijzigingen staan uitsluitend op de draft-branch van PR #179. De CI-controles worden tegen de actuele PR-head gecontroleerd; publicatie naar `main` wordt bij PR-events overgeslagen. PR #179 blijft draft en ongemerged.
 - Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
+
+
+## Rubriceringsbatch havo 2022 tijdvak 2 — context Fantoompijn bestrijden met virtual reality, vragen 34–39 — 25 december 2026
+
+- De volgende contextgroep is beoordeeld: **Fantoompijn bestrijden met virtual reality**, vragen 34–39 (exam_key 83ca6b184b0624a7d62b). De officiële opgave, de afbeeldingen van zenuwcel/hersenen en het correctievoorschrift zijn gecontroleerd naast de CvTE-syllabus havo CE 2028 versie 2.
+- Vraag 34: **O2.3 Neurale regulatie, specificatie 1**. Schwanncellen vormen de myelineschede. De isolerende werking versnelt impulsgeleiding en maakt sprongsgewijze impulsgeleiding mogelijk. De termen Schwanncel, myelineschede en impulsgeleiding staan expliciet in deze specificatie.
+- Vraag 35: **O3.1 Afweer, specificatie 1**. Macrofagen ruimen de celresten op; macrofagen staan expliciet als betrokken afweercellen in deze specificatie. Correctievoorschrift: B.
+- Vraag 36: **O2.3 Neurale regulatie, specificatie 2**. Een actiepotentiaal ontstaat door het openen van Na+-kanaaltjes; in de neuronen van het neuroma is de drempelwaarde verlaagd. Dit toetst hoe signaalverwerking tot stand komt. Correctievoorschrift: B.
+- Vraag 37: **O2.3 Neurale regulatie, specificatie 1**. De kandidaat lokaliseert het gebied van de hersenschors dat sensorische informatie van het gezicht verwerkt. Correctievoorschrift: R.
+- Vraag 38: **O2.3 Neurale regulatie, specificatie 1**. De signalen uit de stomp zijn afkomstig van motorische zenuwcellen; het computerprogramma vertegenwoordigt het animale zenuwstelsel. De specificatie noemt motorische en gevoelszenuwcellen en het onderscheid tussen animaal en autonoom zenuwstelsel. Correctievoorschrift: A.
+- Vraag 39: **O2.3 Neurale regulatie, specificatie 1**. Het beeld wordt gevormd in de primaire of secundaire visuele schors / velden voor zien; hersenschors en centra daarin staan expliciet in deze specificatie.
+- De detailreviewstand komt hiermee op **211 van 1.189 vragen**: havo **211/630** (419 resterend), vwo **0/559** (559 resterend); samen **978 vragen** nog te beoordelen. Dit telt alle zes vragen in deze groep mee als afgeronde detailreview.
+- De actieve rubricering gebruikt uitsluitend de CvTE-syllabi CE 2028 versie 2. SLO-2029-velden blijven gearchiveerd/inactief. BiNaS-voortgang is niet aangepast; geen privé-BiNaS 7-PDF of tabelverwijzingen beoordeeld.
+- Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- De wijzigingen staan uitsluitend op de draft-branch van PR #179. CI-controles worden tegen de actuele PR-head gecontroleerd; publicatie naar `main` wordt bij PR-events overgeslagen. PR #179 blijft draft en ongemerged.
+- Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
