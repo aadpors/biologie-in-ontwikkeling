@@ -19,7 +19,7 @@ export function validateReviewerAttestation(verifier, question) {
     verifier?.verdict === "pass" &&
     Array.isArray(verifier.issues) && verifier.issues.length === 0 &&
     typeof verifier.rationale === "string" && verifier.rationale.trim().length >= 40 &&
-    verifier.checks && REVIEWER_CHECKS.every(key => verifier.checks[key] === true);
+    Boolean(verifier.checks && REVIEWER_CHECKS.every(key => verifier.checks[key] === true));
 }
 
 export function sha256(value) {
