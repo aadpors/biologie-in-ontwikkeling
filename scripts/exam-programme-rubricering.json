@@ -10080,10 +10080,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
-        "concept_code": "M3.1 Genexpressie",
-        "rationale": "De vraag koppelt celdifferentiatie aan het aan- en uitzetten van genen voor een gespecialiseerde functie. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.1 Genexpressie.",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "De vraag vraagt welke verandering optreedt wanneer een dekweefselcel differentieert tot een melkproducerende cel. De juiste verandering is dat de expressie van genen voor melkproductie verandert. Dit sluit rechtstreeks aan bij M3.2, specificatie 3: celdifferentiatie ontstaat door expressie van specifieke genen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M3.2, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 12 vraagt naar de verandering bij differentiatie van een dekweefselcel tot een melkproducerende cel. Het officiële correctievoorschrift geeft A: de expressie van genen voor melkproductie verandert. Het gaat om celdifferentiatie door expressie van specifieke genen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10127,9 +10133,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De leerling verklaart hoe oxytocine via het bloed de melkafgifte regelt en hoe klierweefsel wordt ingedeeld. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "rationale": "De kandidaat herkent dat oxytocine als hormoon via het bloed de melkklier bereikt en dat de melkklieren exocriene klieren zijn omdat melk via afvoerkanalen wordt afgegeven. Dit sluit aan bij O2.2, specificatie 1, waarin de principes van hormonale regulatie en de begrippen exocrien en endocrien zijn opgenomen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.2, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 13 vraagt of oxytocine de melkklieren via bloed of motorische zenuwcellen bereikt en of melkklieren endocrien of exocrien zijn. Het officiële correctievoorschrift geeft B: bloed en exocrien. De vraag toetst herkenning van hormonale regulatie en het onderscheid tussen endocriene en exocriene klieren.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10172,10 +10184,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De vraag herkent positieve en negatieve terugkoppeling bij de regulatie van melkproductie. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag toetst het principe van negatieve terugkoppeling: het FIL-eiwit remt de aanmaak van moedermelk wanneer melk in de borst aanwezig blijft. Omdat FIL hier als lokaal eiwit in moedermelk werkt en niet als hormoon wordt beschreven, is O2.1, specificatie 3 (algemene principes van een regelkring) de directe koppeling en niet de specifieke hormonale regelkring van O2.2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.1, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 14 vraagt welke woorden de uitspraak over FIL-eiwit correct aanvullen. Het officiële correctievoorschrift geeft A: FIL remt de aanmaak van moedermelk; dit heet negatieve terugkoppeling. Dit toetst het principe van een regelkring met negatieve terugkoppeling.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10219,9 +10237,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling herkent antistoffen uit moedermelk als passieve natuurlijke immuniteit. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De kandidaat herkent dat antistoffen die via moedermelk van moeder op kind worden overgedragen, het kind passieve natuurlijke immuniteit geven. Dit sluit rechtstreeks aan bij O3.1, specificatie 3, over de werking van de verworven (specifieke) afweer, met passieve immuniteit en natuurlijke immuniteit als deelconcepten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 15 vraagt welke vorm van immuniteit een baby verkrijgt door antistoffen in moedermelk. Het officiële correctievoorschrift geeft D: passieve natuurlijke immuniteit. De antistoffen worden door de moeder geleverd en niet door de baby zelf gevormd.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10263,12 +10287,29 @@
       "question_number": 16,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag toetst de rol van oligosachariden als voedingsbron voor gunstige darmbacteriën bij baby's. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "De eerste uitspraak toetst of bifidobacteriën door hun vermogen om oligosachariden als voedingsbron te benutten een selectief voordeel hebben ten opzichte van bacteriën die dit niet kunnen. Dat is een verschil in voordeel/fitness tussen organismen en sluit aan bij P4.3, specificatie 1, over selectie van organismen. Een tweede, zelfstandig getoetst aspect betreft de enzymatische vertering van oligosachariden door het spijsverteringsstelsel en wordt aanvullend gekoppeld aan O1.4, specificatie 3. De derde uitspraak over de moleculaire samenstelling van lacto-N-tetraose leidt niet zelfstandig tot M2.3.5: die specificatie gaat over assimilatieprocessen die bouwstoffen opleveren, niet over een losse classificatie van de getoonde molecuulstructuur.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 16 bevat drie uitspraken over lacto-N-tetraose. Het officiële correctievoorschrift geeft 1 juist, 2 juist, 3 onjuist. Uitspraak 1 vergelijkt het voordeel van bacteriën die oligosachariden kunnen afbreken met bacteriën die dat niet kunnen. Uitspraak 2 gaat over de aanwezigheid van enzymen die dit oligosacharide afbreken in het spijsverteringsstelsel van baby's. Uitspraak 3 stelt ten onrechte dat lacto-N-tetraose uit aminozuren bestaat.",
+        "additional_matches": [
+          {
+            "endterm_code": "O1",
+            "concept_code": "O1.4 Vertering",
+            "specification_ref": "O1.4, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "aanvullende rechtstreeks getoetste kennis over enzymatische koolhydraatvertering",
+            "rationale": "Uitspraak 2 vraagt of de klieren in het spijsverteringsstelsel van baby's enzymen produceren voor de afbraak van lacto-N-tetraose. Dit gaat rechtstreeks over enzymen voor koolhydraatvertering en de wijze waarop voedingsstoffen verteerd worden, zoals beschreven in O1.4, specificatie 3.",
+            "evidence": "Het officiële correctievoorschrift beoordeelt uitspraak 2 als juist: de spijsverteringsklieren van baby's produceren geen enzymen voor de afbraak van lacto-N-tetraose."
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -10314,9 +10355,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "De leerling verklaart hoe een verkorte verblijfsduur van voedsel in de darm de waterresorptie vermindert. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering.",
+        "rationale": "De kandidaat beschrijft dat een toename van darmperistaltiek de verblijfsduur van de voedselbrij in de dikke darm verkort, waardoor minder tijd beschikbaar is voor waterresorptie. Dit sluit rechtstreeks aan bij O1.4, specificatie 4: beschrijven waar en op welke wijze stoffen worden opgenomen en welke factoren dit beïnvloeden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.4, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 17 vraagt waarom sterkere darmperistaltiek tot minder waterresorptie leidt. Het officiële correctievoorschrift verlangt dat de kandidaat benoemt dat de verblijfsduur in de dikke darm korter is en dat effectieve waterresorptie daardoor niet mogelijk is.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
