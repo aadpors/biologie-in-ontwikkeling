@@ -84,15 +84,26 @@ function isSyllabusReviewComplete(question, manifestEntry) {
     detail?.status === "complete";
 }
 
-function isBinasReviewComplete(record, sourceFingerprint) {
+export function isBinasReviewComplete(record, sourceFingerprint) {
   if (sourceFingerprint && record?.sourceFingerprint !== sourceFingerprint) return false;
-  if (["reference_verified", "validated", "machine_hints_drafted", "control_required"].includes(record?.status)) return true;
-  if (record?.status === "no_binas_needed") {
-    const hintsReviewed = record.hintsStatus === "validated";
-    const cloudflareReviewed = typeof record.reviewer === "string" &&
-      record.reviewer.startsWith("Cloudflare Workers AI:");
-    return hintsReviewed || cloudflareReviewed;
+  if (record?.status === "control_required") return true;
+  const evidence = record?.privateSourceEvidence;
+  const hasPrivateEvidence = evidence?.region === "EEUR" &&
+    /^[a-f0-9]{64}$/i.test(evidence.sourcePdfSha256 || "") &&
+    Array.isArray(evidence.pages) &&
+    evidence.pages.length >= 1 && evidence.pages.length <= 4 &&
+    evidence.pages.every(page =>
+      Number.isInteger(page.pageNumber) &&
+      page.pageNumber >= 1 && page.pageNumber <= 318 &&
+      /^[a-f0-9]{64}$/i.test(page.sha256 || "") &&
+      Number.isInteger(page.sizeBytes) &&
+      page.sizeBytes > 0 && page.sizeBytes <= 1_000_000
+    );
+  if (["reference_verified", "validated", "no_binas_needed"].includes(record?.status)) {
+    return hasPrivateEvidence;
   }
+  // Existing machine_hints_drafted records are index-only candidates. They
+  // must be re-reviewed against actual private page images and page evidence.
   return false;
 }
 
