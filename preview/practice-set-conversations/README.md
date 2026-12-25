@@ -22,7 +22,7 @@ De twaalf examenvragen, contextfragmenten en vraagafbeeldingen worden rechtstree
 ## Testscenario
 
 1. Open de leerlingomgeving. Controleer of de eerste contextgroep zeven vragen bevat.
-2. Open bij vraag 3 het zwevende chatvenster. Controleer of de pagina op dezelfde scrollpositie blijft. Verzend een bericht, minimaliseer het venster, open het opnieuw en sluit het.
+2. Open bij vraag 3 het zwevende chatvenster. Controleer of de pagina op dezelfde scrollpositie blijft en dat alleen berichten en het invoerveld zichtbaar zijn. Enter maakt een nieuwe regel; Ctrl+Enter verstuurt. Minimaliseer het venster, open het opnieuw en sluit het.
 3. Navigeer naar de tweede contextgroep. Controleer of deze vijf vragen bevat en open bij vraag 10 het tweede gesprek.
 4. Open de docentomgeving en de rapportage. Controleer of vraag 3 en vraag 10 als afzonderlijke gesprekken zichtbaar zijn.
 5. Open beide gesprekken als docent, bekijk het CV en het opgeslagen leerlingantwoord en stuur een reactie.
