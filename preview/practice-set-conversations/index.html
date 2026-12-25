@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioScope · lokale preview leerling-docentgesprekken</title>
+<style>
+:root{color-scheme:light;--green:#214c3a;--ink:#1f2925;--muted:#66736c;--line:#dce4dc;--soft:#f3f6f1}
+*{box-sizing:border-box}body{margin:0;background:#f7f9f6;color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+main{width:min(920px,calc(100% - 32px));margin:54px auto 80px}
+header{margin-bottom:26px}header small{display:block;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:8px 0;color:var(--green);font-size:clamp(28px,5vw,42px);line-height:1.12}
+.lead{max-width:760px;color:var(--muted);font-size:17px}
+.panel{padding:24px;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+h2{margin:0 0 7px;color:var(--green);font-size:20px}.muted{margin:0;color:var(--muted);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+a.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+a.secondary,button.secondary{border-color:var(--line);background:#fff;color:var(--green)}
+ol{padding-left:22px;margin:14px 0 0}li{margin:7px 0}
+.note{padding:12px 14px;border-left:3px solid #a87b36;background:#fbf7ef;color:#58492f;font-size:13px}
+footer{margin-top:24px;color:var(--muted);font-size:12px}
+.group-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.group-list article{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfa}
+.group-list strong{display:block;color:var(--green);font-size:14px}
+.group-list span{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+@media(max-width:620px){main{margin:28px auto 50px}.panel{padding:18px}.group-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <small>BioScope · testomgeving</small>
+ <h1>Leerling-docentgesprekken</h1>
+ <p class="lead">Lokale, interactieve preview met twee volledige examencontextgroepen uit HAVO 2021 tijdvak 1. De originele contextfragmenten, vraagafbeeldingen en alle bijbehorende vragen worden uit de examendatabase geladen. Het gesprek opent als zwevend chatvenster op de pagina en blijft aan de gekozen examenvraag gekoppeld.</p>
+ <div class="group-list">
+  <article><strong>Pas op voor tekenbeten!</strong><span>Contextgroep 1 · vragen 1–7 · 7 examenvragen</span></article>
+  <article><strong>Groenten telen op Mars</strong><span>Contextgroep 2 · vragen 8–12 · 5 examenvragen</span></article>
+ </div>
+</header>
+<section class="panel">
+ <h2>1. Test als leerling</h2>
+ <p class="muted">Open de oefenset met alle 12 vragen. Het chatpictogram staat rechts in de kop van het kader ‘Jouw antwoord’ of ‘Kies je antwoord’, direct boven het antwoordveld. Bij een ongelezen reactie verschijnt een stip op het pictogram. Navigeer tussen de twee contextgroepen en open het gesprek bij vraag 3 of vraag 10. De pagina blijft op dezelfde plek staan; ieder gesprek hoort bij de vraag waarop je het opent. Laat de docent op beide vragen reageren: elk gesprek krijgt een eigen melding rechtsonder op de pagina, zodat geen reactie wordt overgeslagen.</p>
+ <div class="links"><a class="button" href="../../examenoefenen.html?oefenen=D4B7A19F2C6E8D0A5B31" data-role="learner">Open leerlingomgeving</a></div>
+</section>
+<section class="panel">
+ <h2>2. Test als docent</h2>
+ <p class="muted">Bekijk de oefenset en de rapportage. Daar staan de gesprekken bij vraag 3 en vraag 10 afzonderlijk. De stip achter Gesprekken geeft ongelezen berichten aan. Test het filter Ongelezen gesprekken, zoeken op leerlingcode en sorteren op de kolomkoppen. Open beide gesprekken, bekijk het CV en het opgeslagen leerlingantwoord en stuur een reactie terug.</p>
+ <div class="links"><a class="button" href="../../toetsen.html?docent=1" data-role="teacher">Open docentomgeving</a><a class="button secondary" href="../../oefenset-rapportage.html?id=c2f6d5aa-1b7a-4f82-9a2c-7f6d31f4e805" data-role="teacher">Open voorbeeldrapportage</a></div>
+</section>
+<section class="panel">
+ <h2>3. Open een gesprek als losse pagina</h2>
+ <p class="muted">Deze directe links zijn bedoeld als alternatieve test- en controle-ingang. In de normale leerlingroute opent hetzelfde gesprek als zwevend chatvenster boven de oefenpagina.</p>
+ <div class="links"><a class="button secondary" href="../../oefenset-gesprek.html?set=c2f6d5aa-1b7a-4f82-9a2c-7f6d31f4e805&amp;question=havo-2021-t1-q03" data-role="learner">Vraag 3 · tekenbeten</a><a class="button secondary" href="../../oefenset-gesprek.html?set=c2f6d5aa-1b7a-4f82-9a2c-7f6d31f4e805&amp;question=havo-2021-t1-q10" data-role="learner">Vraag 10 · Mars</a></div>
+</section>
+<section class="panel">
+ <h2>Volledige testroute</h2>
+ <ol>
+  <li>Open de leerlingomgeving. Controleer of de eerste contextgroep zeven vragen bevat.</li>
+  <li>Open bij vraag 3 het chatvenster. Verzend een bericht, minimaliseer het venster en laat de docent reageren. Controleer de ongelezenbadge en de melding rechtsonder. Controleer ook dat de oefenpagina niet naar boven springt.</li>
+  <li>Ga naar de tweede contextgroep. Controleer of deze vijf vragen bevat en open bij vraag 10 een tweede gesprek.</li>
+  <li>Open de docentomgeving en de rapportage. Controleer of vraag 3 en vraag 10 als twee afzonderlijke gesprekken zichtbaar zijn, test de ongelezenstip, filters en sortering en laat vanuit een andere browserpagina een bericht sturen om de live rapportageverversing te controleren.</li>
+  <li>Reageer als docent op beide gesprekken. Open ze daarna als leerling en controleer of de berichten in het juiste vraaggesprek verschijnen.</li>
+ </ol>
+</section>
+<section class="panel">
+ <h2>Demo opnieuw beginnen</h2>
+ <p class="muted">Verwijdert alleen de fictieve gesprekken en oefensetgegevens van deze lokale preview in deze browser.</p>
+ <div class="links"><button id="reset" class="secondary" type="button">Wis demo en begin opnieuw</button></div>
+</section>
+<p class="note"><strong>Privévenster:</strong> de Windows-starter opent deze preview standaard in Edge InPrivate, Chrome Incognito of Firefox Privénavigatie. Je gewone BioScope-aanmeldingen worden niet meegenomen. Gebruik voor leerling en docent de twee fictieve rollen op deze pagina.<br><br><strong>Belangrijk:</strong> dit is een simulatie met fictieve leerling- en docentrollen. Er wordt geen verbinding gemaakt met de BioScope-Supabase-database, er worden geen echte leerlinggegevens verwerkt en er worden geen e-mails verstuurd. De examenvragen, contextgroepen en afbeeldingen komen uit de bestaande examendatabase; alleen de interactie en de opgeslagen testgesprekken zijn lokaal. De demo bewaart berichten uitsluitend in de lokale browseropslag. De echte opslagbeveiliging wordt afzonderlijk getest door de automatische lokale Supabase-integratietest.</p>
+<footer>BioScope · Lokale preview · Geen wijzigingen aan de live site</footer>
+</main>
+<script>
+const dataKey="bioscope-practice-conversation-preview-v2";
+const roleKey="bioscope-preview-role";
+localStorage.setItem("bioscope-local-preview","1");
+document.querySelectorAll("a[data-role]").forEach(link=>link.addEventListener("click",()=>sessionStorage.setItem(roleKey,link.dataset.role)));
+document.getElementById("reset").addEventListener("click",()=>{
+ localStorage.removeItem(dataKey);
+ localStorage.removeItem("bioscope-practice-conversation-preview-v1");
+ sessionStorage.removeItem(roleKey);
+ alert("De lokale demo-opslag is gewist. Kies nu opnieuw een testrol.");
+});
+</script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+import { createClient } from "@supabase/supabase-js";
+
 const base = process.env.API_URL || process.env.SUPABASE_URL;
 const anonKey = process.env.ANON_KEY;
 const serviceKey = process.env.SERVICE_ROLE_KEY;
@@ -57,7 +59,7 @@ const createdSet = await expectOk("/rest/v1/rpc/create_teacher_practice_set", {
   body: {
     p_title: "Supabase integratietest",
     p_instructions: "Formatief oefenen",
-    p_settings: { shuffle: false },
+    p_settings: { shuffle: false, allow_teacher_questions: true },
     p_items: [{ question_id: "havo-2026-t1-q01" }, { question_id: "havo-2026-t1-q02" }]
   }
 }, "Create practice set through PostgREST");
@@ -130,7 +132,7 @@ const updatedPublished = await expectOk("/rest/v1/rpc/update_teacher_practice_se
     p_practice_set_id: createdSet.id,
     p_title: "Supabase integratietest bijgewerkt",
     p_instructions: "Nieuwe instructie",
-    p_settings: { shuffle: true },
+    p_settings: { shuffle: true, allow_teacher_questions: true },
     p_items: [{ question_id: "havo-2026-t1-q01" }, { question_id: "havo-2026-t1-q02" }]
   }
 }, "Update published practice set");
@@ -250,8 +252,202 @@ assert(report.participants[0].ai_uses?.length === 2, "Teacher report should iden
 const reportAttempts = report.participants[0].first_attempts;
 assert(reportAttempts.find(item => item.question_id === "havo-2026-t1-q01")?.ai_used_before_attempt === false,
   "AI used after an attempt must not retroactively mark it as AI-assisted.");
+
 assert(reportAttempts.find(item => item.question_id === "havo-2026-t1-q02")?.ai_used_before_attempt === true,
   "AI used before an attempt must be visible in the report.");
+
+// A learner and teacher can exchange multiple messages in one question-bound conversation.
+const firstMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: null, p_body: "Ik begrijp de eerste stap niet." }
+}, "Learner starts a question conversation");
+assert(firstMessage.conversation_id && firstMessage.message_id, "The first learner message did not create a conversation.");
+const secondMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Kun je nog een aanwijzing geven?" }
+}, "Learner sends a follow-up message");
+assert(secondMessage.conversation_id === firstMessage.conversation_id, "A follow-up should reuse the same conversation.");
+const learnerConversations = await expectOk("/rest/v1/rpc/get_my_teacher_practice_set_conversations", {
+  token: learnerLogin.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Learner reads own conversation notifications");
+assert(learnerConversations.length === 1 && learnerConversations[0].unread_for_learner_count === 0,
+  "A learner must not see their own messages as unread.");
+const teacherConversations = await expectOk("/rest/v1/rpc/get_teacher_practice_set_conversation_report", {
+  token: login.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Teacher reads conversation icons for the report");
+assert(teacherConversations.length === 1 &&
+  teacherConversations[0].learner_code === learnerCode &&
+  teacherConversations[0].question_id === "havo-2026-t1-q01" &&
+  teacherConversations[0].unread_for_teacher_count === 2,
+  "Teacher report must show the correct learner, question and unread message count.");
+const teacherOpenedThread = await expectOk("/rest/v1/rpc/get_teacher_practice_set_thread", {
+  token: login.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: null, p_conversation_id: firstMessage.conversation_id }
+}, "Teacher opens the question conversation");
+assert(teacherOpenedThread.messages?.length === 2 && teacherOpenedThread.question_id === "havo-2026-t1-q01",
+  "Teacher thread did not return the full message history and question.");
+const teacherConversationsAfterRead = await expectOk("/rest/v1/rpc/get_teacher_practice_set_conversation_report", {
+  token: login.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Teacher reads conversation after opening it");
+assert(teacherConversationsAfterRead[0].unread_for_teacher_count === 0,
+  "Opening a conversation must mark incoming learner messages as read.");
+const teacherReply = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: login.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Kijk eerst naar de gegevens in de context." }
+}, "Teacher replies in the conversation");
+assert(teacherReply.sender_role === "teacher", "The reply must be stored as a teacher message.");
+const learnerOpenedThread = await expectOk("/rest/v1/rpc/get_teacher_practice_set_thread", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id }
+}, "Learner opens the teacher reply");
+assert(learnerOpenedThread.messages?.length === 3 && learnerOpenedThread.messages[2].sender_role === "teacher",
+  "The learner must see the full conversation and the teacher reply.");
+const learnerConversationsAfterRead = await expectOk("/rest/v1/rpc/get_my_teacher_practice_set_conversations", {
+  token: learnerLogin.access_token, method: "POST", body: { p_practice_set_id: createdSet.id }
+}, "Learner reads conversation notifications after opening reply");
+assert(learnerConversationsAfterRead[0].unread_for_learner_count === 0,
+  "Opening the teacher reply must mark it as read.");
+
+// Realtime uses private Broadcast topics. Only the learner in the conversation and
+// the owner-teacher may subscribe; the event carries identifiers, not message bodies.
+const realtimeOptions = { auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } };
+const realtimeLearner = createClient(base, anonKey, realtimeOptions);
+const realtimeTeacher = createClient(base, anonKey, realtimeOptions);
+const realtimeOutsider = createClient(base, anonKey, realtimeOptions);
+await realtimeLearner.auth.setSession({ access_token: learnerLogin.access_token, refresh_token: learnerLogin.refresh_token });
+await realtimeTeacher.auth.setSession({ access_token: login.access_token, refresh_token: login.refresh_token });
+await realtimeOutsider.auth.setSession({ access_token: anonymous.access_token, refresh_token: anonymous.refresh_token });
+await Promise.all([
+  realtimeLearner.realtime.setAuth(),
+  realtimeTeacher.realtime.setAuth(),
+  realtimeOutsider.realtime.setAuth()
+]);
+
+const ownerTopic = "teacher-practice-set-owner:" + createdSet.id;
+const learnerTopic = "teacher-practice-set-learner:" + learner.id + ":" + createdSet.id;
+const learnerEvents = [];
+const teacherEvents = [];
+const outsiderEvents = [];
+const learnerChannel = realtimeLearner.channel(learnerTopic, { config: { private: true } });
+const teacherChannel = realtimeTeacher.channel(ownerTopic, { config: { private: true } });
+const outsiderLearnerChannel = realtimeOutsider.channel(learnerTopic, { config: { private: true } });
+const outsiderOwnerChannel = realtimeOutsider.channel(ownerTopic, { config: { private: true } });
+learnerChannel.on("broadcast", { event: "message_created" }, event => learnerEvents.push(event.payload || event));
+teacherChannel.on("broadcast", { event: "message_created" }, event => teacherEvents.push(event.payload || event));
+outsiderLearnerChannel.on("broadcast", { event: "message_created" }, event => outsiderEvents.push(event.payload || event));
+outsiderOwnerChannel.on("broadcast", { event: "message_created" }, event => outsiderEvents.push(event.payload || event));
+
+function subscribeChannel(channel, label) {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error(label + " Realtime channel subscription timed out.")), 15000);
+    channel.subscribe(status => {
+      if (status === "SUBSCRIBED") {
+        clearTimeout(timeout);
+        resolve(status);
+      } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        clearTimeout(timeout);
+        reject(new Error(label + " Realtime channel subscription denied: " + status));
+      }
+    });
+  });
+}
+function waitForBroadcast(events, messageId, label) {
+  return new Promise((resolve, reject) => {
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const match = events.find(event => event?.message_id === messageId);
+      if (match) {
+        clearInterval(timer);
+        resolve(match);
+      } else if (Date.now() - started > 15000) {
+        clearInterval(timer);
+        reject(new Error(label + " did not receive the live message broadcast."));
+      }
+    }, 50);
+  });
+}
+async function expectPrivateChannelDenied(channel, label) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timeout = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      reject(new Error(label + " received no Realtime authorization decision."));
+    }, 12000);
+    channel.subscribe(status => {
+      if (settled) return;
+      if (status === "SUBSCRIBED") {
+        settled = true;
+        clearTimeout(timeout);
+        reject(new Error(label + " unexpectedly subscribed to another user's conversation."));
+      } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        settled = true;
+        clearTimeout(timeout);
+        resolve(status);
+      }
+    });
+  });
+}
+
+await subscribeChannel(learnerChannel, "Learner");
+await subscribeChannel(teacherChannel, "Owning teacher");
+const deniedLearnerStatus = await expectPrivateChannelDenied(outsiderLearnerChannel, "Anonymous outsider learner topic");
+const deniedOwnerStatus = await expectPrivateChannelDenied(outsiderOwnerChannel, "Anonymous outsider teacher topic");
+assert(deniedLearnerStatus !== "SUBSCRIBED" && deniedOwnerStatus !== "SUBSCRIBED",
+  "An anonymous outsider must not subscribe to either private set topic.");
+
+const liveLearnerMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Dit bericht moet direct bij de docent aankomen." }
+}, "Learner sends live Realtime message");
+const teacherReceivedLive = await waitForBroadcast(teacherEvents, liveLearnerMessage.message_id, "Teacher");
+assert(teacherReceivedLive.conversation_id === firstMessage.conversation_id,
+  "The live event must be scoped to the correct question conversation.");
+
+const liveTeacherMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: login.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Ik zie je bericht en reageer meteen." }
+}, "Teacher sends live Realtime reply");
+const learnerReceivedLive = await waitForBroadcast(learnerEvents, liveTeacherMessage.message_id, "Learner");
+assert(learnerReceivedLive.conversation_id === firstMessage.conversation_id,
+  "The live reply must be scoped to the correct question conversation.");
+
+const outsiderSawNoMessages = outsiderEvents.length === 0;
+assert(outsiderSawNoMessages, "An outsider must not receive conversation broadcasts.");
+await Promise.all([
+  realtimeLearner.removeChannel(learnerChannel),
+  realtimeTeacher.removeChannel(teacherChannel),
+  realtimeOutsider.removeChannel(outsiderLearnerChannel),
+  realtimeOutsider.removeChannel(outsiderOwnerChannel)
+]);
+await Promise.all([
+  realtimeLearner.auth.signOut(),
+  realtimeTeacher.auth.signOut(),
+  realtimeOutsider.auth.signOut()
+]);
+
+// Turning the option off blocks new conversations but leaves existing conversations available.
+await expectOk("/rest/v1/rpc/update_teacher_practice_set", {
+  token: login.access_token, method: "POST",
+  body: {
+    p_practice_set_id: createdSet.id,
+    p_title: "Vragenfunctie tijdelijk uit",
+    p_instructions: "Instellingstest",
+    p_settings: { shuffle: false, allow_teacher_questions: false },
+    p_items: [{ question_id: "havo-2026-t1-q01" }, { question_id: "havo-2026-t1-q02" }]
+  }
+}, "Disable new teacher questions");
+const disabledNewConversation = await request("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q02", p_conversation_id: null, p_body: "Deze nieuwe vraag hoort niet toegestaan te zijn." }
+});
+assert(!disabledNewConversation.response.ok, "A learner could start a conversation while the set option was disabled.");
+const existingConversationStillWorks = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Bedankt, dat helpt." }
+}, "Continue a conversation after the option is disabled");
+assert(existingConversationStillWorks.conversation_id === firstMessage.conversation_id,
+  "An existing conversation must remain available after the set option is disabled.");
 
 // Metadata edits keep reporting intact after a learner has started; changing the
 // ordered question list is rejected so historical attempts cannot be orphaned.
@@ -282,4 +478,4 @@ const reportAfterEdit = await expectOk("/rest/v1/rpc/get_teacher_practice_set_re
 assert(reportAfterEdit.participants[0].first_attempts.length === 2,
   "Editing set metadata must not remove historical first attempts.");
 
-console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published-set editing with stable share code, set-scoped first attempts, report preservation, direct-table RLS and private-schema exposure.");
+console.log("PASS: real GoTrue Auth, PostgREST RPCs, question-bound conversations, private learner/owner set-level Realtime topics, two-way live delivery, outsider denial, direct-table RLS and private-schema exposure.");

@@ -19,6 +19,7 @@ export function createClient() {
       getUser: async () => ({ data: { user: currentUser }, error: null }),
       signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
     },
+    functions: { invoke: async (name,args) => { window.__notificationInvoke = { name, args }; return { data: { sent: true }, error: null }; } },
     rpc: async (name, args) => {
       if (name === "create_teacher_practice_set") {
         window.__practiceCreateArgs = args;
@@ -43,15 +44,44 @@ export function createClient() {
       }
       if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF1234567890ABCD") return { data: {
         id: "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3",
-        title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { shuffle: false },
+        title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { shuffle: false, allow_teacher_questions: true },
         items: [
           { question_id: localStorage.getItem("mockMissingQuestion") ? "missing-question-id" : "havo-2023-t1-q23", position: 1 }
         ]
       }, error: null };
       if (name === "start_teacher_practice_set") { window.__practiceSetStarted = args; return { data: { started: true }, error: null }; }
       if (name === "get_my_teacher_practice_set_progress") return { data: [], error: null };
+      if (name === "get_my_teacher_practice_set_conversations") return { data: JSON.parse(localStorage.getItem("mockPracticeSetConversations") || "[]"), error: null };
+      if (name === "send_teacher_practice_set_message") {
+        const conversationId = args.p_conversation_id || "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+        const messageId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+        localStorage.setItem("mockConversationId", conversationId);
+        const messages = JSON.parse(localStorage.getItem("mockThreadMessages") || "[]");
+        messages.push({ id: messageId, sender_role: isTeacher ? "teacher" : "learner", body: args.p_body, created_at: new Date().toISOString(), is_mine: true });
+        localStorage.setItem("mockThreadMessages", JSON.stringify(messages));
+        localStorage.setItem("mockPracticeSetConversations", JSON.stringify([{
+          conversation_id: conversationId, question_id: args.p_question_id, message_count: messages.length,
+          last_sender_role: isTeacher ? "teacher" : "learner", unread_for_learner_count: isLearner ? 0 : 0,
+          unread_for_teacher_count: isTeacher ? 0 : 1, last_message_at: new Date().toISOString()
+        }]));
+        return { data: { conversation_id: conversationId, message_id: messageId, sender_role: isTeacher ? "teacher" : "learner" }, error: null };
+      }
+      if (name === "get_teacher_practice_set_thread") {
+        const conversationId = args.p_conversation_id || localStorage.getItem("mockConversationId") || null;
+        return { data: {
+          set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", settings: { allow_teacher_questions: true } },
+          conversation_id: conversationId, question_id: args.p_question_id || "havo-2023-t1-q23",
+          learner_code: "ABCDEF1234", learner_answer: { answer: { choice: "C" }, self_score: 2, answered: true },
+          can_send: true, messages: JSON.parse(localStorage.getItem("mockThreadMessages") || "[]")
+        }, error: null };
+      }
       if (name === "record_teacher_practice_set_progress") { window.__practiceSetProgress = (window.__practiceSetProgress || []).concat(args); const stored = JSON.parse(localStorage.getItem("mockPracticeSetProgress") || "[]"); stored.push(args); localStorage.setItem("mockPracticeSetProgress", JSON.stringify(stored)); return { data: true, error: null }; }
       if (name === "record_teacher_practice_set_first_attempt") { window.__practiceSetFirstAttempts = (window.__practiceSetFirstAttempts || []).concat(args); return { data: true, error: null }; }
+      if (name === "get_teacher_practice_set_conversation_report") return { data: [{
+        conversation_id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", learner_id: "practice-learner",
+        learner_code: "ABCDEF1234", question_id: "havo-2023-t1-q23", message_count: 2,
+        unread_for_teacher_count: 1, unread_for_learner_count: 0, last_sender_role: "learner", last_message_at: "2026-12-23T10:20:00Z"
+      }], error: null };
       if (name === "get_teacher_practice_set_report") return { data: {
         set: { id: args.p_practice_set_id, title: "Oefenen: tekenbeten", instructions: "Oefen met de examenvragen.", question_count: 1 },
         participants: [{ learner_code: "ABCDEF1234", started_at: "2026-12-23T10:00:00Z", last_active_at: "2026-12-23T10:15:00Z", answered_count: 1, scored_count: 1, ai_used_question_count: 1, ai_response_count: 2, earned_points: 2, possible_points: 2, independent_earned_points: 2, independent_possible_points: 2, first_attempts: [{ question_id: "havo-2023-t1-q23", answer: { choice: "C" }, earned_points: 2, max_points: 2, attempted_at: "2026-12-23T10:10:00Z", ai_used: true, ai_used_before_attempt: false }], ai_uses: [{ question_id: "havo-2023-t1-q23", first_used_at: "2026-12-23T10:12:00Z", successful_response_count: 2, has_first_attempt: true, used_before_first_attempt: false }] }]
@@ -118,6 +148,32 @@ async function installMock(page) {
     assert.equal(await student.locator("#contextStage .question-item").count(), 1, "De gedeelde vraag moet met de bestaande normale vraagweergave worden gerenderd");
     assert.equal(await student.locator(".student-question").count(), 0, "De oude aparte gedeelde-setrenderer mag niet meer worden gebruikt");
     assert.equal(await student.locator("#leavePracticeSet").innerText(), "Verlaat deze oefenset");
+    const askTeacherLink = student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-question-conversation a');
+    await askTeacherLink.waitFor({ state: "visible" });
+    assert.match(await askTeacherLink.innerText(), /Vraag stellen aan docent/);
+    await askTeacherLink.click();
+    await student.waitForURL(/oefenset-gesprek\.html\?/);
+    await student.waitForFunction(() => { const content = document.querySelector("#thread-content"); const error = document.querySelector("#thread-error"); return Boolean((content && !content.hidden) || (error && !error.hidden)); });
+    if (await student.locator("#thread-error").isVisible()) throw new Error("Leerlinggesprek kon niet worden geladen: " + await student.locator("#thread-error-message").innerText());
+    assert.match(await student.locator("#thread-title").innerText(), /Vraag 23/);
+    assert.ok(await student.locator("#thread-source .thread-source-card").count() >= 2, "Leerlinggesprek moet de context en examenvraag tonen");
+    assert.equal(await student.locator("#thread-cv-section").isVisible(), false, "Leerlingen mogen het correctievoorschrift in de gespreksweergave niet standaard zien");
+    await student.locator("#thread-message").fill("Ik begrijp deze vraag nog niet helemaal.");
+    await student.locator("#thread-send").click();
+    await student.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor();
+    assert.equal(await student.evaluate(() => window.__notificationInvoke?.name), "bioscope-practice-set-message-notification", "Elk leerlingbericht moet een docentmailnotificatie aanvragen");
+    await student.evaluate(() => {
+      const messages = JSON.parse(localStorage.getItem("mockThreadMessages") || "[]");
+      messages.push({ id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", sender_role: "teacher", body: "Kijk nog eens naar de context.", created_at: new Date().toISOString(), is_mine: false });
+      localStorage.setItem("mockThreadMessages", JSON.stringify(messages));
+      const conversations = JSON.parse(localStorage.getItem("mockPracticeSetConversations") || "[]");
+      conversations[0].unread_for_learner_count = 1;
+      conversations[0].last_sender_role = "teacher";
+      localStorage.setItem("mockPracticeSetConversations", JSON.stringify(conversations));
+    });
+    await student.goto("http://127.0.0.1:8000/examenoefenen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "domcontentloaded" });
+    await student.locator("#practiceSetConversationNotice").waitFor({ state: "visible" });
+    assert.match(await askTeacherLink.innerText(), /Nieuw antwoord/, "Een ongelezen docentreactie moet naast de betreffende examenvraag zichtbaar zijn");
     assert.equal(await student.evaluate(() => window.__practiceSetStarted?.p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", "Startregistratie moet de correcte oefenset gebruiken");
     await student.locator('[data-question-id="havo-2023-t1-q23"] [data-choice-radio][value="C"]').check();
     await student.locator('[data-question-id="havo-2023-t1-q23"] [data-check-answer]').click();
@@ -182,6 +238,8 @@ async function installMock(page) {
     assert.match(await teacher.locator("#my-sets").innerText(), /Je hebt nog geen oefensets opgeslagen/);
     await teacher.locator("#my-sets .my-sets-empty button").click();
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "De lege lijst moet direct naar Nieuwe oefenset kunnen navigeren");
+    assert.equal(await teacher.locator("#allowTeacherQuestions").isChecked(), false, "Vragen stellen aan de docent moet standaard uit staan");
+    await teacher.locator("#allowTeacherQuestions").check();
     await teacher.locator("#set-title").fill("Hersteltest oefenset");
     await teacher.locator("#autosave-status").getByText(/Herstelkopie lokaal bijgewerkt/).waitFor();
     await teacher.reload({ waitUntil: "networkidle" });
@@ -189,6 +247,7 @@ async function installMock(page) {
     await teacher.locator("#restore-recovery").click();
     assert.equal(await teacher.locator("#new-set-panel").isVisible(), true, "Herstellen moet het bewerkvenster opnieuw openen");
     assert.equal(await teacher.locator("#set-title").inputValue(), "Hersteltest oefenset", "Een tussentijds lokaal opgeslagen naam moet na herladen herstelbaar zijn");
+    assert.equal(await teacher.locator("#allowTeacherQuestions").isChecked(), true, "De vraagfunctie moet in de lokale herstelkopie behouden blijven");
     assert.equal(await teacher.locator("#tab-new-set").getAttribute("aria-selected"), "true", "Nieuw tabblad moet als geselecteerd worden gemarkeerd");
     const openFilter = async filter => {
       if (!(await filter.locator("details").evaluate(details => details.open))) await filter.locator("summary").click();
@@ -432,12 +491,14 @@ async function installMock(page) {
     await openFilter(typeFilter);
     await typeFilter.locator(".multi-filter-all input").check();
     await teacher.locator("#question-groups .qrow input").first().check();
+    await teacher.locator("#allowTeacherQuestions").check();
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
     await teacher.locator("#autosave-status").getByText(/Concept automatisch opgeslagen om/).waitFor();
     assert.equal((await teacher.evaluate(() => window.__practiceCreateArgs)).p_title, "Oefenset voor leerlingen", "Een nieuwe set moet na naam en eerste vraag automatisch als concept op de server worden opgeslagen");
     await teacher.locator("#publish-set").evaluate(button => button.click());
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
     assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
+    assert.equal((await teacher.evaluate(() => window.__practiceCreateArgs)).p_settings.allow_teacher_questions, true, "De docentinstelling moet bij opslaan en publiceren in de oefenset worden bewaard");
     assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
     assert.ok((await teacher.locator("#share-result a").getAttribute("href")).includes("/examenoefenen.html?oefenen="), "Publiceren moet de leerlinglink direct naar de normale oefenmodule laten wijzen");
     await teacher.locator("#tab-my-sets").click();
@@ -449,6 +510,7 @@ async function installMock(page) {
     await publishedRow.getByRole("button", { name: "Oefenset bewerken" }).click();
     assert.equal(await teacher.locator("#tab-new-set").innerText(), "Oefenset bewerken", "Een gepubliceerde set moet als bestaande set in de bewerkmodus openen");
     assert.equal(await teacher.locator("#save-draft").innerText(), "Wijzigingen opslaan", "Gepubliceerde sets krijgen een expliciete wijzigingsknop");
+    assert.equal(await teacher.locator("#allowTeacherQuestions").isChecked(), true, "Bij bewerken moet de ingestelde vraagfunctie worden teruggezet");
     assert.equal(await teacher.locator("#publish-set").isVisible(), false, "Een al gedeelde set mag niet opnieuw worden gepubliceerd");
     await teacher.locator("#set-title").fill("Gedeelde oefenset aangepast");
     await teacher.locator("#autosave-status").getByText(/Herstelkopie lokaal bijgewerkt/).waitFor();
@@ -468,6 +530,8 @@ async function installMock(page) {
     assert.equal(await reportPage.locator("#report-set-title").innerText(), "Oefenen: tekenbeten");
     assert.equal(await reportPage.locator("#report-participants").innerText(), "1");
     assert.match(await reportPage.locator("#report-participant-rows").innerText(), /ABCDEF1234/);
+    assert.ok(await reportPage.locator("#report-participant-rows .report-conversation-link").count() > 0, "De rapportagetabel moet per gesprek een klikbaar vraagicoon tonen");
+    assert.ok(await reportPage.locator("#report-learner-details .report-conversation-link").count() > 0, "Ook in de leerlingdetails moet een gesprek rechtstreeks open kunnen");
     assert.match(await reportPage.locator("#report-participant-rows").innerText(), /2 \/ 2/, "De rapportage moet zelfstandige punten apart van het totaal tonen");
     assert.match(await reportPage.locator("#report-content").innerText(), /Punten totaal/);
     assert.match(await reportPage.locator("#report-content").innerText(), /Zelfstandig/);
@@ -475,6 +539,20 @@ async function installMock(page) {
     assert.match(await reportPage.locator("#report-learner-details").innerText(), /AI na eerste poging/);
     assert.match(await reportPage.locator("#report-learner-details").innerText(), /AI-gebruik per vraag/);
     assert.doesNotMatch(await reportPage.locator("#report-content").innerText(), /docent@example\.test|learners\.bioscope\.invalid/, "Rapportage mag geen e-mailadressen tonen");
+    const conversationHref = await reportPage.locator("#report-participant-rows .report-conversation-link").first().getAttribute("href");
+    const teacherThreadPage = await teacherContext.newPage();
+    teacherThreadPage.on("pageerror", e => errors.push("teacher-thread: " + e.message));
+    await installMock(teacherThreadPage);
+    await teacherThreadPage.goto(new URL(conversationHref, "http://127.0.0.1:8000").href, { waitUntil: "domcontentloaded" });
+    await teacherThreadPage.waitForFunction(() => { const content = document.querySelector("#thread-content"); const error = document.querySelector("#thread-error"); return Boolean((content && !content.hidden) || (error && !error.hidden)); });
+    if (await teacherThreadPage.locator("#thread-error").isVisible()) throw new Error("Docentgesprek kon niet worden geladen: " + await teacherThreadPage.locator("#thread-error-message").innerText());
+    assert.equal(await teacherThreadPage.locator("#thread-cv-section").isVisible(), true, "Docent moet het correctievoorschrift bij het gesprek kunnen bekijken");
+    assert.equal(await teacherThreadPage.locator("#thread-learner-answer-section").isVisible(), true, "Docent moet het opgeslagen leerlingantwoord kunnen bekijken");
+    assert.equal(await teacherThreadPage.locator("#thread-compose-label").innerText(), "Antwoord van de docent");
+    await teacherThreadPage.locator("#thread-message").fill("Kijk nog eens naar de gegevens in de context.");
+    await teacherThreadPage.locator("#thread-send").click();
+    await teacherThreadPage.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor();
+    assert.equal(await teacherThreadPage.evaluate(() => window.__notificationInvoke), undefined, "Een docentantwoord mag geen e-mailnotificatie naar de docent zelf aanvragen");
     const reportMetrics = await reportPage.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
     assert.ok(reportMetrics.document <= reportMetrics.viewport, "De rapportage mag geen horizontale overflow veroorzaken");
     await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
