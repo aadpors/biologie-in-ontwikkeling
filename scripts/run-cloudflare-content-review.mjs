@@ -566,27 +566,19 @@ async function main() {
         continue;
       }
 
-      const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex });
-      const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
-      const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
-      if (usage.estimatedNeuronsReserved + reserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
-        output.stoppedReason = "internal_daily_neuron_budget";
-        break;
-      }
-
-      // Reserve the complete primary+reviewer pair before the first request. A lost response must not trigger an unbudgeted retry.
-      usage.estimatedNeuronsReserved += reserve;
-      usage.lastUpdatedAt = new Date().toISOString();
-      persistUsage(usagePath, usage);
-
+      let prompts = null;
+      let reserve = 0;
+      let modelImagesForReview = modelImages;
       const resultRecord = {
         questionId: question.questionId,
         sourceFingerprint: question.sourceFingerprint,
         bundlePath: question.bundlePath,
         bundleSha256: question.bundleSha256,
-        reservedNeurons: reserve,
+        reservedNeurons: 0,
         imageCount: images.images.length,
         imageIntegrity: images.images.length ? "verified_sha256" : "not_required",
+        privateBinasEvidence: null,
+        searchUsage: null,
         primary: null,
         reviewer: null,
         status: "control_required",
@@ -594,10 +586,153 @@ async function main() {
       };
 
       try {
+        if (selectedLane === "binas") {
+          const availableImageSlots = REVIEW_LIMITS.maxImagesPerQuestion - modelImages.length;
+          const pageLimit = Math.min(PRIVATE_BINAS_D1.maxPagesPerQuestion, availableImageSlots);
+          if (pageLimit < 1) {
+            resultRecord.errors.push("no_image_capacity_left_for_private_binas_source_pages");
+            output.results.push(resultRecord);
+            continue;
+          }
+
+          const searchPrompt = createBinasSearchPrompt(question, group);
+          const retrievalReserve = estimateNeuronReserve({
+            text: BINAS_SEARCH_SYSTEM + JSON.stringify(searchPrompt),
+            imageCount: modelImages.length
+          });
+          if (usage.estimatedNeuronsReserved + retrievalReserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
+            output.stoppedReason = "internal_daily_neuron_budget";
+            break;
+          }
+          usage.estimatedNeuronsReserved += retrievalReserve;
+          resultRecord.reservedNeurons += retrievalReserve;
+          usage.requestAttempts = (usage.requestAttempts || 0) + 1;
+          usage.lastUpdatedAt = new Date().toISOString();
+          persistUsage(usagePath, usage);
+
+          const discovery = await callModel(
+            CLOUDFLARE_MODELS.primary,
+            BINAS_SEARCH_SYSTEM,
+            searchPrompt,
+            modelImages,
+            apiToken,
+            accountId
+          );
+          usage.calls += 1;
+          recordMeasuredUsage(usage, "primary", discovery.usage);
+          resultRecord.searchUsage = discovery.usage;
+          usage.lastUpdatedAt = new Date().toISOString();
+          if (discovery.usage.estimatedNeurons > retrievalReserve) {
+            usage.estimatedNeuronsReserved += discovery.usage.estimatedNeurons - retrievalReserve;
+            resultRecord.reservedNeurons += discovery.usage.estimatedNeurons - retrievalReserve;
+          }
+          persistUsage(usagePath, usage);
+          if (usage.estimatedNeuronsReserved > REVIEW_LIMITS.dailyEstimatedNeurons) {
+            resultRecord.status = "deferred";
+            resultRecord.errors.push("measured_binas_search_usage_exceeded_daily_reserve");
+            output.stoppedReason = "internal_neuron_estimate_exceeded";
+            output.results.push(resultRecord);
+            break;
+          }
+
+          const searchResult = parseModelOutput(discovery.payload, CLOUDFLARE_MODELS.primary, "binas_search");
+          if (!validateBinasSearchResponse(searchResult, question)) {
+            resultRecord.status = "control_required";
+            resultRecord.errors.push("binas_search_terms_invalid_or_uncertain");
+            output.results.push(resultRecord);
+            continue;
+          }
+
+          const existingTableIds = [
+            ...(question.binasReview?.referenceTables || []).map(reference => reference?.table),
+            ...(question.existingBiNaSResources || []).filter(resource => resource?.title === "BiNaS").map(resource => resource?.table)
+          ].filter(table => typeof table === "string" && /^\\d{1,3}[A-Z](?:\\d{1,2})?$/.test(table));
+          const pageHits = await searchPrivateBinasPages({
+            token: d1ReadToken,
+            accountId,
+            queries: searchResult.searchTerms,
+            tableIds: existingTableIds,
+            limit: pageLimit
+          });
+          if (pageHits.length === 0) {
+            resultRecord.status = "control_required";
+            resultRecord.errors.push("private_binas_search_returned_no_source_pages");
+            output.results.push(resultRecord);
+            continue;
+          }
+
+          const privatePages = await loadPrivateBinasPageImages({
+            token: d1ReadToken,
+            accountId,
+            pageNumbers: pageHits.map(hit => hit.pageNumber),
+            sourcePdfSha256: privateBinasStore.sourcePdfSha256
+          });
+          const privatePageMetadata = privatePages.map(page => ({
+            pageNumber: page.pageNumber,
+            sha256: page.sha256,
+            sizeBytes: page.sizeBytes
+          }));
+          resultRecord.privateBinasEvidence = {
+            region: PRIVATE_BINAS_D1.requiredRegion,
+            sourcePdfSha256: privateBinasStore.sourcePdfSha256,
+            pages: privatePageMetadata
+          };
+
+          prompts = reviewPrompts({
+            lane: selectedLane,
+            question,
+            group,
+            taxonomy,
+            binasIndex,
+            privateBinasPages: privatePageMetadata
+          });
+          const reviewPromptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
+          reserve = 2 * estimateNeuronReserve({
+            text: reviewPromptText,
+            imageCount: modelImages.length + privatePages.length
+          });
+          if (usage.estimatedNeuronsReserved + reserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
+            resultRecord.status = "deferred";
+            resultRecord.errors.push("insufficient_daily_budget_for_two_model_private_binas_review");
+            output.stoppedReason = "internal_daily_neuron_budget";
+            output.results.push(resultRecord);
+            break;
+          }
+          usage.estimatedNeuronsReserved += reserve;
+          resultRecord.reservedNeurons += reserve;
+          usage.lastUpdatedAt = new Date().toISOString();
+          persistUsage(usagePath, usage);
+
+          modelImagesForReview = [
+            ...modelImages,
+            ...privatePages.map(page => ({
+              kind: "private_binas_source",
+              pageNumber: page.pageNumber,
+              sha256: page.sha256,
+              sizeBytes: page.sizeBytes,
+              contentType: page.contentType,
+              url: "private-binas-page:" + page.pageNumber,
+              dataUrl: page.dataUrl
+            }))
+          ];
+        } else {
+          prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex });
+          const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
+          reserve = 2 * estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
+          if (usage.estimatedNeuronsReserved + reserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
+            output.stoppedReason = "internal_daily_neuron_budget";
+            break;
+          }
+          usage.estimatedNeuronsReserved += reserve;
+          resultRecord.reservedNeurons += reserve;
+          usage.lastUpdatedAt = new Date().toISOString();
+          persistUsage(usagePath, usage);
+        }
+
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
-        const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages, apiToken, accountId);
+        const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImagesForReview, apiToken, accountId);
         usage.calls += 1;
         recordMeasuredUsage(usage, "primary", first.usage);
         usage.lastUpdatedAt = new Date().toISOString();
@@ -621,7 +756,7 @@ async function main() {
               specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content,
               level: group.exam.level
             })
-          : validateBinasResult(resultRecord.primary, { question, binasIndex });
+          : validateBinasResult(resultRecord.primary, { question, binasIndex, binasPages: resultRecord.privateBinasEvidence?.pages || [] });
         if (!validation.valid) {
           resultRecord.errors.push(...validation.errors);
           output.results.push(resultRecord);
@@ -637,7 +772,7 @@ async function main() {
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
-        const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages, apiToken, accountId);
+        const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImagesForReview, apiToken, accountId);
         usage.calls += 1;
         recordMeasuredUsage(usage, "verifier", second.usage);
         usage.lastUpdatedAt = new Date().toISOString();
@@ -655,8 +790,7 @@ async function main() {
         } else if (resultRecord.primary.status === "no_binas_needed") {
           resultRecord.status = "machine_verified_no_binas_needed";
         } else {
-          // No exact BiNaS page was supplied to this worker; never call this fully validated.
-          resultRecord.status = "candidate_requires_private_binas_page";
+          resultRecord.status = "machine_verified_binas_reference";
         }
       } catch (error) {
         resultRecord.errors.push(String(error.message || error));
@@ -676,11 +810,13 @@ async function main() {
             ? "cloudflare_model_access_requires_manual_reset"
             : error.permissionDenied
               ? "cloudflare_token_permission_denied"
-              : error.code === "MODEL_OUTPUT_INVALID_JSON"
-                ? "cloudflare_model_output_invalid_deferred"
-                : error.status >= 500 || error.transient
-                  ? "cloudflare_temporary_failure"
-                : "cloudflare_unclassified_api_error_stop";
+              : error.code === "D1_READ_PERMISSION_DENIED"
+                ? "cloudflare_d1_read_permission_denied"
+                : error.code === "MODEL_OUTPUT_INVALID_JSON"
+                  ? "cloudflare_model_output_invalid_deferred"
+                  : error.status >= 500 || error.transient
+                    ? "cloudflare_temporary_failure"
+                    : "cloudflare_unclassified_api_error_stop";
         if (error.quota) {
           const now = new Date();
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
@@ -718,8 +854,8 @@ async function main() {
     selected: output.selectedQuestionCount,
     results: output.results.length,
     machineVerified: output.results.filter(item => item.status === "machine_verified").length,
+    verifiedBinasReferences: output.results.filter(item => item.status === "machine_verified_binas_reference").length,
     noBinasNeeded: output.results.filter(item => item.status === "machine_verified_no_binas_needed").length,
-    needsPrivateBinasPage: output.results.filter(item => item.status === "candidate_requires_private_binas_page").length,
     controlRequired: output.results.filter(item => item.status === "control_required").length,
     errors: output.results.flatMap(item => (item.errors || []).map(error => ({
       questionId: item.questionId,
