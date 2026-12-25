@@ -53,12 +53,28 @@ async function main() {
   catalogUrl.searchParams.set("page", "1");
   catalogUrl.searchParams.set("hide_experimental", "true");
 
-  const catalogPayload = await getCloudflareJson(catalogUrl, "Workers AI-modelcatalogus");
-  if (!Array.isArray(catalogPayload.result)) {
+  const catalog = [];
+  const firstCatalogPage = await getCloudflareJson(catalogUrl, "Workers AI-modelcatalogus");
+  if (!Array.isArray(firstCatalogPage.result)) {
     throw new Error("Workers AI-modelcatalogus bevat geen model-lijst.");
   }
+  catalog.push(...firstCatalogPage.result);
 
-  const models = validateCloudflareModelCatalog(catalogPayload.result);
+  const totalPages = Math.max(1, Number(firstCatalogPage.result_info?.total_pages || 1));
+  if (!Number.isInteger(totalPages) || totalPages > 5) {
+    throw new Error("Workers AI-modelcatalogus overschrijdt de veilige preflight-paginagrens.");
+  }
+  for (let page = 2; page <= totalPages; page += 1) {
+    const nextUrl = new URL(catalogUrl);
+    nextUrl.searchParams.set("page", String(page));
+    const nextPage = await getCloudflareJson(nextUrl, "Workers AI-modelcatalogus pagina " + page);
+    if (!Array.isArray(nextPage.result)) {
+      throw new Error("Workers AI-modelcatalogus pagina " + page + " bevat geen model-lijst.");
+    }
+    catalog.push(...nextPage.result);
+  }
+
+  const models = validateCloudflareModelCatalog(catalog);
   const schemas = [];
 
   for (const model of models) {
