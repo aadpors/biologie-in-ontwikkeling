@@ -535,6 +535,11 @@ async function main() {
           usage.modelAccessBlockReason = String(error.message || "Cloudflare model access denied");
         }
         persistUsage(usagePath, usage);
+        // Keep the failed question in the persisted result. Previously this catch
+        // broke before pushing resultRecord, hiding the actual Cloudflare error.
+        output.results.push(resultRecord);
+        console.error("Cloudflare-review stopped for " + question.questionId + ": " +
+          resultRecord.errors.join(" | "));
         // Any thrown error in this block is an API, transport, or response-integrity
         // failure. Do not spend more quota by trying the next question.
         break;
@@ -560,6 +565,10 @@ async function main() {
     noBinasNeeded: output.results.filter(item => item.status === "machine_verified_no_binas_needed").length,
     needsPrivateBinasPage: output.results.filter(item => item.status === "candidate_requires_private_binas_page").length,
     controlRequired: output.results.filter(item => item.status === "control_required").length,
+    errors: output.results.flatMap(item => (item.errors || []).map(error => ({
+      questionId: item.questionId,
+      error
+    }))),
     stoppedReason: output.stoppedReason,
     estimatedNeuronsReserved: usage.estimatedNeuronsReserved
   }, null, 2));
