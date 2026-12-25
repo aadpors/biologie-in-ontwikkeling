@@ -53,7 +53,7 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   assert.match(await link.getAttribute("aria-label"), /vraag|gesprek/i,
     "Het chaticoontje moet een toegankelijke naam hebben.");
   assert.equal(await link.locator("svg").count(), 1, "De vraag moet een duidelijk chatpictogram tonen.");
-  await question.scrollIntoViewIfNeeded();
+  await link.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => window.scrollY);
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
