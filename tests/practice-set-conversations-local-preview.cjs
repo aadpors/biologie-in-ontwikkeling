@@ -242,6 +242,9 @@ async function openTeacherReport(page) {
     await liveTeacherPage.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
     const liveQ10 = await openChatFromQuestion(liveTeacherPage, "havo-2021-t1-q10", "Vraag 10");
     await sendChatMessage(liveQ10, "Nog een aanvullende vraag voor de docent.");
+    // Close the second learner tab's conversation before the teacher replies.
+    // An open thread in any learner tab is intentionally marked as read.
+    await liveQ10.locator("#practiceSetChatClose").click();
     await page.waitForFunction(() => {
       const links = [...document.querySelectorAll("#report-participant-rows .report-conversation-link")];
       return links.some(link => /Vraag 10/.test(link.title) && link.dataset.messageCount === "2");
