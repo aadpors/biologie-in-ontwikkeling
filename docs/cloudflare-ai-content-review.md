@@ -196,3 +196,26 @@ Cloudflare-referenties:
 - Workers AI pricing: https://developers.cloudflare.com/workers-ai/platform/pricing/
 - Workers AI error codes: https://developers.cloudflare.com/workers-ai/observability/errors/
 - Cloudflare token setup: https://developers.cloudflare.com/workers-ai/get-started/limits/
+
+
+## Account- en bronpreflight — 25 december 2026
+
+De bestaande Cloudflare-connector is opnieuw bruikbaar. De volgende controles zijn rechtstreeks op de gekoppelde account uitgevoerd; dit waren uitsluitend metadata-GET-verzoeken:
+
+- De Workers AI-modelcatalogus leverde 54 modellen. Zowel `@cf/google/gemma-4-26b-a4b-it` als `@cf/qwen/qwen3.8-27b` staat in deze accountcatalogus.
+- Beide zijn `Text Generation`-modellen met `vision=true`. De accountcatalogus bevat voor geen van beide een `require_workers_paid=true`-markering. De model-schema-API gaf voor beide modellen een schema terug.
+- De actuele Cloudflare-prijspagina noemt 10.000 gratis Neurons per account per UTC-dag. Gemma staat expliciet bij de Free-voorbeelden; Qwen staat niet op de actuele lijst van Paid-only modellen. De runner blijft intern begrensd op 7.000 geschatte Neurons per dag en gebruikt geen Unified Billing of prepaid AI Gateway-tegoed.
+- De account bevat op dit moment geen gedeployde Worker-scripts en heeft nog geen `workers.dev`-subdomein. De backoffice-review gebruikt de Workers AI REST API rechtstreeks vanuit GitHub Actions; een apart Worker-script of publiek endpoint is voor deze route niet nodig. De afzonderlijke leerling-Worker `cloudflare/ai-exam-coach` blijft buiten deze workflow.
+- Nieuw toegevoegd: een fail-closed modelcataloguspreflight in `run-cloudflare-content-review.mjs`. Voor een reviewrun controleert die dat de twee exact geconfigureerde modellen uniek aanwezig zijn, tekstgeneratie en beeldinvoer ondersteunen en niet als Paid-only zijn gemarkeerd. Bij een ontbrekend model, dubbele catalogusvermelding, ontbrekende beeldondersteuning of Paid-only-markering stopt de run vóór bronafbeeldingen of modelinferentie.
+
+Bronkoppelingen:
+
+- De actieve havo- en vwo-specificatieteksten van CvTE-syllabus CE 2028 versie 2 worden volledig opgenomen in de betreffende syllabusprompt (respectievelijk 27.835 en 36.273 tekens). Het model krijgt daarnaast de geldige eindtermcodes en leest de vraag, context en het officiële correctievoorschrift gezamenlijk.
+- De BiNaS-review krijgt alleen de eigen referentie-index met bestaande tabel-ID's, BioScope-vraag-ID's en redactionele notities. De huidige index bevat 70 unieke tabelverwijzingen bij 136 vragen. Er staan geen BiNaS-tabelpagina's, scans of volledige PDF in deze workflow.
+- De BiNaS-voortgang bevat 1.189 vragen: 38 gevalideerd, 63 referenties handmatig geverifieerd, 124 als geen BiNaS nodig beoordeeld, 786 met concept-hints, 31 bestaande verwijzingen die nog verificatie vragen en 147 nog niet gestart.
+- Omdat de originele BiNaS-pagina's niet beschikbaar zijn voor de GitHub-runner, worden nieuwe tabelkeuzes nadrukkelijk als kandidaten opgeslagen. De automatische review mag niet claimen dat die pagina-inhoud is geverifieerd.
+
+Toegang en kosten:
+
+- De Cloudflare-connector die in deze chat is geautoriseerd, deelt zijn sessie niet automatisch met GitHub Actions. Voor de geplande runner blijft een afzonderlijke repository-secret `CLOUDFLARE_API_TOKEN` nodig, naast de bestaande account- en expliciete activatievariabelen. De secretstatus kon niet via de beschikbare GitHub-koppeling worden uitgelezen.
+- Er is geen modelinferentie uitgevoerd. Er is geen R2-bucket/object benaderd, geen Worker uitgerold, geen Workers Paid-plan of AI Gateway-billing geactiveerd en niets live gepubliceerd.
