@@ -14,6 +14,7 @@ import {
   sha256,
   validateBinasResult,
   validateSyllabusResult,
+  validateReviewerAttestation,
   verifyQuestionImages
 } from "./cloudflare-content-review-utils.mjs";
 
@@ -165,15 +166,8 @@ function getTaxonomyCodes(taxonomy, level) {
 }
 
 function reviewerResultMatches(verifier, question) {
-  return verifier?.questionId === question.questionId &&
-    verifier?.sourceFingerprint === question.sourceFingerprint &&
-    verifier?.verdict === "pass" &&
-    Array.isArray(verifier.issues) &&
-    verifier.issues.length === 0 &&
-    typeof verifier.rationale === "string" &&
-    verifier.rationale.trim().length >= 20;
+  return validateReviewerAttestation(verifier, question);
 }
-
 async function main() {
   const options = parseArgs(process.argv);
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
