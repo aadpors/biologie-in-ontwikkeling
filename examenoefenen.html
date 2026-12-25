@@ -123,8 +123,8 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
 .fragment-image-link{display:block;width:100%;max-width:100%;margin-inline:auto;cursor:zoom-in}.snippet-image-frame,.snippet-image-viewport{width:100%;background:#fff}.snippet-image-frame{display:block}.snippet-image-viewport{overflow:hidden;text-align:center}.snippet-zoom-image{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}.snippet-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.snippet-caption-info{flex:1 1 260px;min-width:0}.snippet-zoom-control{display:flex;flex:0 1 auto;align-items:center;gap:6px;max-width:100%;padding:0;border:0;background:transparent;white-space:nowrap}.snippet-zoom-label{flex:0 0 auto;color:var(--bs-muted);font-size:10px;font-weight:650}.snippet-zoom-control input[type=range]{flex:0 1 82px;width:82px;min-width:58px;margin:0;accent-color:#879487;cursor:ew-resize}.snippet-zoom-control output{flex:0 0 60px;color:var(--bs-muted);font:600 10px 'DM Mono',monospace;text-align:right}.snippet-zoom-reset{padding:0;border:0;background:transparent;color:var(--bs-muted);font:600 10px 'DM Sans',Arial,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.snippet-zoom-reset:hover,.snippet-zoom-reset:focus-visible{color:var(--bs-forest);text-decoration-thickness:2px}.snippet-zoom-standalone{padding:7px 10px;border-top:1px solid #eef0ec;background:#fff}@media(max-width:520px){.snippet-caption{align-items:flex-start}.snippet-caption-info{flex-basis:100%}.snippet-zoom-control{margin-left:auto}}.question-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
 .question-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
 .context-fragments{display:grid;gap:11px;margin:16px 0 10px}
-.context-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:9px 11px;border:1px solid var(--bs-line);border-radius:8px;background:#f8faf6;color:var(--bs-muted);font-size:11px}
-.context-source-links a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
+.context-source-links,.exam-correction-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:9px 11px;border:1px solid var(--bs-line);border-radius:8px;background:#f8faf6;color:var(--bs-muted);font-size:11px}
+.context-source-links a,.exam-correction-source-links a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
 .context-fragment{margin:0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#fff}
 .context-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}.question-fragment,.context-fragment{background:#fff}.question-fragment figcaption,.context-fragment figcaption{background:#fff}.question-fragment figcaption a,.context-fragment figcaption a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
 .context-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
@@ -993,12 +993,25 @@ function render(){
   }).join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>sourceDocumentAnchor(opgavenDocument,page,"Volledige examenpagina "+page+" ↗")).join('<span aria-hidden="true">·</span>'):sourceDocumentAnchor(opgavenDocument,null,"Volledig opgavenboekje (PDF) ↗")):"";
+ // The general exam-practice page exposes official marking documents. A
+ // teacher-assigned practice set deliberately withholds them from learners.
+ // Keep these in a separate row so context-page links remain unchanged.
+ const correctionDocumentLinks=!activePracticeSet
+  ?(group.sourceDocuments||[])
+    .filter(document=>document.type==="correctievoorschrift"||document.type==="aanvulling_correctievoorschrift")
+    .map(document=>sourceDocumentAnchor(document,null,(document.label||"Examenmateriaal")+" ↗"))
+    .filter(Boolean)
+    .join('<span aria-hidden="true">·</span>')
+  :"";
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
  const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
+ const correctionSourceMarkup=correctionDocumentLinks
+  ?'<div class="exam-correction-source-links"><span>Examenmateriaal:</span>'+correctionDocumentLinks+'</div>'
+  :"";
  const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
-  $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+'<div class="group-content-sequence">'+contentSequence+'</div></article>';
+  $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+correctionSourceMarkup+'<div class="group-content-sequence">'+contentSequence+'</div></article>';
  updateSnippetZoomControls();
  bindQuestionControls(group);
  $("contextStage").querySelectorAll("[data-teacher-chat-slot]").forEach(slot=>{
