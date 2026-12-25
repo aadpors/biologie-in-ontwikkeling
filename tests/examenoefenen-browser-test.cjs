@@ -424,29 +424,44 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(allImageUrls.every(url => url.includes("/" + sourceDataset.source.commit + "/")),
       "Alle afbeeldingen moeten uit de vastgelegde Examenverwerker-broncommit komen");
     const inaccessibleImages = [];
-    for (let offset = 0; offset < allImageUrls.length; offset += 24) {
-      const batch = await Promise.all(allImageUrls.slice(offset, offset + 24).map(async url => {
+    const imageCheckConcurrency = 6;
+    const imageCheckMaxAttempts = 5;
+    const retryDelayMs = [1000, 2000, 4000, 8000];
+    const retryAfterDelay = response => {
+      const value = response.headers()["retry-after"];
+      if (!value) return null;
+      const seconds = Number(value);
+      if (Number.isFinite(seconds) && seconds >= 0) return Math.min(10000, seconds * 1000);
+      const timestamp = Date.parse(value);
+      return Number.isFinite(timestamp) ? Math.min(10000, Math.max(0, timestamp - Date.now())) : null;
+    };
+    for (let offset = 0; offset < allImageUrls.length; offset += imageCheckConcurrency) {
+      const batch = await Promise.all(allImageUrls.slice(offset, offset + imageCheckConcurrency).map(async url => {
         let lastError = null;
-        for (let attempt = 0; attempt < 3; attempt++) {
+        let lastResponse = null;
+        for (let attempt = 0; attempt < imageCheckMaxAttempts; attempt++) {
           try {
-            const response = await page.request.head(url, { timeout: 20000 });
+            const response = await page.request.head(url, { timeout: 15000 });
             const contentType = response.headers()["content-type"] || "";
             if (response.status() === 200 && /^image\//i.test(contentType)) return null;
-            if ((response.status() === 429 || response.status() >= 500) && attempt < 2) {
-              await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
-              continue;
+            lastResponse = { status: response.status(), contentType };
+            const retryable = response.status() === 429 || response.status() >= 500;
+            if (!retryable || attempt === imageCheckMaxAttempts - 1) {
+              return { url, ...lastResponse, attempts: attempt + 1 };
             }
-            return { url, status: response.status(), contentType };
+            const delay = retryAfterDelay(response) ?? retryDelayMs[attempt];
+            await new Promise(resolve => setTimeout(resolve, delay));
           } catch (error) {
             lastError = error.message;
-            if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+            if (attempt === imageCheckMaxAttempts - 1) break;
+            await new Promise(resolve => setTimeout(resolve, retryDelayMs[attempt]));
           }
         }
-        return { url, error: lastError || "Image request failed after three attempts" };
+        return { url, ...(lastResponse || {}), error: lastError || "Image request failed after " + imageCheckMaxAttempts + " attempts", attempts: imageCheckMaxAttempts };
       }));
       inaccessibleImages.push(...batch.filter(Boolean));
-      if ((offset + 24) % 240 === 0 || offset + 24 >= allImageUrls.length) {
-        progress("Afbeeldingsinventaris gecontroleerd: " + Math.min(offset + 24, allImageUrls.length) + "/" + allImageUrls.length);
+      if ((offset + imageCheckConcurrency) % 120 === 0 || offset + imageCheckConcurrency >= allImageUrls.length) {
+        progress("Afbeeldingsinventaris gecontroleerd: " + Math.min(offset + imageCheckConcurrency, allImageUrls.length) + "/" + allImageUrls.length);
       }
     }
     assert.deepEqual(inaccessibleImages, [],
