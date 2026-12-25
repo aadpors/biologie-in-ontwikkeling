@@ -411,7 +411,7 @@ let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConv
 let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
 let practiceSetChatRequestToken=0;
 const practiceSetChatUnreadQuestionIds=new Set();
-let practiceSetChatToastQuestionId=null;
+let practiceSetChatToastQuestionId=null,practiceSetConversationStateInitialized=false;
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
@@ -827,7 +827,20 @@ async function refreshPracticeSetConversations(){
  const result=await supabase.rpc("get_my_teacher_practice_set_conversations",{p_practice_set_id:setId});
  if(result.error)throw result.error;
  if(!learnerSession||learnerUserId!==userId||activePracticeSet?.id!==setId)return;
- practiceSetConversations=new Map((Array.isArray(result.data)?result.data:[]).map(item=>[item.question_id,item]));
+ const previousConversations=practiceSetConversations;
+ const nextConversations=new Map((Array.isArray(result.data)?result.data:[]).map(item=>[item.question_id,item]));
+ for(const [questionId,item] of nextConversations){
+  const unread=Number(item.unread_for_learner_count||0);
+  const previousUnread=Number(previousConversations.get(questionId)?.unread_for_learner_count||0);
+  if(unread>0&&unread>previousUnread){
+   practiceSetChatUnreadQuestionIds.add(questionId);
+   if(practiceSetConversationStateInitialized)showPracticeSetChatToast(questionId);
+  }
+  if(unread===0)practiceSetChatUnreadQuestionIds.delete(questionId);
+ }
+ practiceSetConversations=nextConversations;
+ practiceSetConversationStateInitialized=true;
+ updatePracticeSetChatUnreadUI();
  if(practiceSetConversations.size)void syncPracticeSetChatRealtime();
  $("contextStage").querySelectorAll("[data-teacher-chat-slot]").forEach(slot=>{
   renderTeacherConversationSlot(slot,slot.getAttribute("data-teacher-chat-slot"));
@@ -1674,8 +1687,8 @@ function updatePracticeSetChatUnreadUI(){
  if(!badge)return;
  badge.hidden=practiceSetChatUnreadQuestionIds.size===0;
  badge.textContent=practiceSetChatUnreadQuestionIds.size===1
-  ?"Nieuw bericht"
-  :practiceSetChatUnreadQuestionIds.size+" nieuwe berichten";
+  ?"Nieuw"
+  :practiceSetChatUnreadQuestionIds.size+" vragen met nieuwe berichten";
 }
 function hidePracticeSetChatToast(){
  $("practiceSetChatToast").hidden=true;
@@ -1894,7 +1907,7 @@ supabase.auth.onAuthStateChange((event)=>{
  if(practiceSetConversationPoll){clearInterval(practiceSetConversationPoll);practiceSetConversationPoll=null;}
  $("practiceSetChatWidget").hidden=true;
  practiceSetChatQuestionId=null;practiceSetChatConversationId=null;
- practiceSetChatUnreadQuestionIds.clear();updatePracticeSetChatUnreadUI();hidePracticeSetChatToast();
+ practiceSetChatUnreadQuestionIds.clear();practiceSetConversationStateInitialized=false;updatePracticeSetChatUnreadUI();hidePracticeSetChatToast();
  void removePracticeSetChatRealtimeChannel();
  $("practiceSetConversationNotice").hidden=true;
  if(activePracticeSet){practiceSetProgressReady=false;document.body.classList.add("practice-set-pending");$("practiceSetGate").hidden=false;$("practiceSetGateMessage").textContent="Je bent uitgelogd. Log opnieuw in met je leerlingcode om verder te gaan met deze oefenset.";
