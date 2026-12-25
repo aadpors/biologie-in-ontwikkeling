@@ -1501,7 +1501,7 @@ Officiële bronnen:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/ (bijgewerkt 23 december 2026)
 - https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/
 
-## Actuele stand PR #179 — 25 december 2026, 12:xx CET
+## Actuele stand PR #179 — 25 december 2026
 
 - Actuele gecontroleerde PR-head: `7389fccf767d9118f73a4b86f66bd46354c88232`.
 - PR #179 is open, draft en niet gemerged. De branch is niet naar `main` geïntegreerd.
