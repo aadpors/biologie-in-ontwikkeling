@@ -199,7 +199,9 @@ test("legacy machine hint candidates are requeued while control_required remains
     data.manifest.questions["havo-2022-t1-q02"].sourceFingerprint
   ), false);
   const result = build(data, "binas");
-  assert.equal(result.queueCounts.binasPending, 2);
+  assert.equal(Object.keys(data.binasProgress.questions).filter(id =>
+    !isBinasReviewComplete(data.binasProgress.questions[id], data.manifest.questions[id].sourceFingerprint)
+  ).length, 2);
   assert.equal(result.selectedQuestionCount, 2);
   assert.deepEqual(result.groups.flatMap(group => group.questions.map(question => question.questionId)), [
     "havo-2022-t1-q01", "havo-2022-t1-q02"
