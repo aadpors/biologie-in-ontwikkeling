@@ -239,6 +239,10 @@ export function validateCloudflareModelSchema(modelName, schema) {
       !Object.hasOwn(usageSchema.properties || {}, "completion_tokens")) {
     throw new Error("Cloudflare-model garandeert niet de verwachte chat- en token-usage-response: " + modelName);
   }
+  if (modelName === CLOUDFLARE_MODELS.verifier &&
+      !inputProperties.reasoning_effort?.anyOf?.some(option => option.enum?.includes("low"))) {
+    throw new Error("Cloudflare-verifier ondersteunt de ingestelde reasoning_effort=low niet.");
+  }
   const hasGemmaThinkingSwitch = inputProperties.chat_template_kwargs?.properties?.enable_thinking?.type === "boolean";
   if (modelName === CLOUDFLARE_MODELS.primary && !hasGemmaThinkingSwitch) {
     throw new Error("Cloudflare-Gemma biedt geen aantoonbare schakelaar om verborgen denkuitvoer binnen de beperkte outputlimiet te stoppen.");
