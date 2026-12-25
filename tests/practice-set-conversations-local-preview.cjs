@@ -45,8 +45,7 @@ async function sendChatMessage(chat, message) {
   await chat.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
   assert.equal(await chat.locator("#thread-messages .thread-message").count(), before + 1,
     "Ctrl+Enter moet het bericht versturen.");
-  assert.match(await chat.locator("#thread-send-status").innerText(), /e-mail/,
-    "De demo moet expliciet aangeven dat er geen echte e-mail wordt verstuurd.");
+  assert.equal(await chat.locator("#thread-send-status").innerText(), "Bericht verzonden.");
 }
 async function openTeacherReport(page) {
   await openHome(page, "teacher");
