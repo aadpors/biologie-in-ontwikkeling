@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2021-t1-q11",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "453cdb6c55ac8f403813272b2acefd589105f5c9d1eeffc229dfc081ffec5185",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-02",
+    "title": "Groenten telen op Mars",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p5-q8",
+        "title": "Groenten telen op Mars",
+        "order": 4,
+        "pageNumber": 5
+      },
+      {
+        "id": "auto-context-before-p7-q11",
+        "title": "Groenten telen op Mars",
+        "order": 6,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q11",
+    "number": 11,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.2 Kringloop",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.2 Kringloop",
+          "specification_ref": "P1.2, specificatie 1; P1.2, specificatie 2",
+          "mastery_level": "benoemen",
+          "mastery_verb": "benoemen",
+          "rationale": "P1.2, specificaties 1 en 2, zijn rechtstreeks getoetst: de kandidaat herkent welke bacteriën de omzetting van organisch gebonden stikstof naar nitraat mogelijk maken en onderscheidt de processen in de stikstofkringloop. Rottingsbacteriën breken organische stikstofverbindingen af; nitrificerende bacteriën zetten ammonium om in nitriet/nitraat; denitrificerende bacteriën zetten nitraat juist om in stikstofgas.",
+          "evidence": "De vraag beschrijft dat na het onderspitten van bonenplanten stikstofhoudende organische stoffen uit plantenresten naar nitraat moeten worden omgezet. De kandidaat beoordeelt drie bacteriegroepen: denitrificerende, nitrificerende en rottingsbacteriën. Het officiële correctievoorschrift geeft: 1 niet, 2 wel, 3 wel. De vraag raakt daarmee zowel het verloop van de stikstofkringloop als de processen die daarop van invloed zijn.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Volg stikstof door de genoemde stappen en let op de omzetting van stikstofverbindingen door bacteriën."
+    },
+    {
+      "stage": 2,
+      "text": "Beoordeel elk onderdeel afzonderlijk; de CV-volgorde is: 1 nee, 2 ja, 3 ja."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van de beschikbare bundelgegevens en officiële CV-informatie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "1. niet\n2. wel\n3. wel",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "wel / niet",
+    "closedAnswerCorrectOptions": [
+      "niet",
+      "wel",
+      "wel"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-04.png",
+      "sha256": "15ed9a51ed1889cab429c1f562dc6fe3a9e20bd2af55c471d53e764f078cab9d",
+      "contentType": "image/png",
+      "sizeBytes": 128282,
+      "alt": "Contextfragment 4 bij Groenten telen op Mars"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-06.png",
+      "sha256": "97edd3b0aa35e46ded15bce9c93cac2f252fd21a3cdc76741e980bb6e2683542",
+      "contentType": "image/png",
+      "sizeBytes": 15663,
+      "alt": "Contextfragment 6 bij Groenten telen op Mars"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-11-e473f5a8615e.png",
+      "sha256": "bc5160c02ccf64b63593e6bef1c5fdc5a1d607be509fb679164818a7f7906bb3",
+      "contentType": "image/png",
+      "sizeBytes": 47731,
+      "alt": "Examenopgave 11"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-closed-11.jpg?v=686f3c938b746242f4ab096bcb271d88483973ea2b36b2542b3fe8b11d064383",
+      "sha256": "686f3c938b746242f4ab096bcb271d88483973ea2b36b2542b3fe8b11d064383",
+      "contentType": "image/jpeg",
+      "sizeBytes": 25057,
+      "alt": "Officieel correctievoorschrift bij vraag 11"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q11",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-02"
+  }
+}

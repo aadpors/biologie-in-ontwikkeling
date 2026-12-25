@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2022-t2-q05",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "62d8f467f6087cc79be9f5df29db25496417df33959a0ab19dfea0d18a45a9ba",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-02",
+    "title": "Avocado",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p4-q4",
+        "title": "Avocado",
+        "order": 4,
+        "pageNumber": 4
+      },
+      {
+        "id": "auto-context-before-p5-q7",
+        "title": "Avocado",
+        "order": 5,
+        "pageNumber": 5
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q05",
+    "number": 5,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.5 Uitscheiding",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.5 Uitscheiding",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag herkent de nierfunctie die natriumuitscheiding regelt en lokaliseert het proces in het nefron. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.5 Uitscheiding.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "85C",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    },
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "85D",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs uitsluitend naar deze tabel in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Gebruik BiNaS 7, tabel 85C, om het nefron en de verschillende delen van het nierbuisje te herkennen. Volg waar NaCl actief of passief wordt verplaatst en waar water wordt teruggeresorbeerd; let op dat niet elk deel dezelfde transportfunctie heeft."
+    },
+    {
+      "stage": 2,
+      "text": "Bekijk daarna tabel 85D voor de hormonale regeling van Na+-reabsorptie en waterretentie. Koppel de gevraagde regulatie aan het juiste deel van het nefron en kies de antwoordoptie die zowel de plaats als de functie correct weergeeft."
+    }
+  ],
+  "editorialNotes": [
+    "BiNaS 7 tabel 85C (Concentratieveranderingen in een niereenheid, nefron) en 85D (Osmoregulatie) visueel gecontroleerd op de beschikbare privépagina's. 85C toont nefrondelen en NaCl/H2O-transport; 85D toont aldosteron, Na+-reabsorptie, waterreabsorptie en osmoregulatie. De twee tabellen ondersteunen de inhoudelijke classificatie over nierfunctie, natriumuitscheiding en nefron. Vraagbeeld niet tekstueel uitgelezen in deze stap; hints zijn bewust algemeen geformuleerd en moeten vóór validatie aan de exacte vraagstelling worden getoetst."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-04.png",
+      "sha256": "df483da036b46ac3db92a8452b80e344a2a6435ee9af309109ea691da9aeec1f",
+      "contentType": "image/png",
+      "sizeBytes": 34866,
+      "alt": "Contextfragment 4 bij Avocado"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-05.png",
+      "sha256": "adbd84324e1114be2f265a6b59a3e66a46be340442c91d42ac5bd3afa3e403df",
+      "contentType": "image/png",
+      "sizeBytes": 40440,
+      "alt": "Contextfragment 5 bij Avocado"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-05-e17e00b0f287.png",
+      "sha256": "ff53f76992a198339372dccbcf8cde56f4f7dcab2c8a2586444ebd7f2bc21dec",
+      "contentType": "image/png",
+      "sizeBytes": 38352,
+      "alt": "Examenopgave 5"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-mcq-5.jpg?v=8ee8e94a5fb3b47d19535e303255987f27e707e3cba8acaa685d3f52da47280e",
+      "sha256": "8ee8e94a5fb3b47d19535e303255987f27e707e3cba8acaa685d3f52da47280e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2488,
+      "alt": "Officieel correctievoorschrift bij vraag 5"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q05",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-02"
+  }
+}

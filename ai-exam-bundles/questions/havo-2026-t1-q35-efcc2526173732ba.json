@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2026-t1-q35",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "de198162a58c0bfb4b10d686f50452def4c2a07cfbfcd6a157bffb3ce3f0ffa4",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "b2fdee7aa9f3e3a51f34-context-06",
+    "title": "Giraffen: aparte soorten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      33,
+      34,
+      35
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-32-33",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 14,
+        "pageNumber": null
+      },
+      {
+        "id": "auto-context-between-34-35",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 15,
+        "pageNumber": null
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t1-q35",
+    "number": 35,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "",
+        "option_type": "afbeelding"
+      },
+      {
+        "letter": "B",
+        "text": "",
+        "option_type": "afbeelding"
+      },
+      {
+        "letter": "C",
+        "text": "",
+        "option_type": "afbeelding"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Evolutionair denken",
+      "end": "A13 · Evolutionair denken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A13",
+          "official_codes": [
+            "A13"
+          ],
+          "endterm": "A13 · Evolutionair denken",
+          "concept_code": "Evolutionair denken",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling kiest een fylogenetische stamboom die overeenkomt met de afstammingsrelaties van giraffesoorten en hun verwanten.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Soortvorming kan ontstaan wanneer populaties gedurende lange tijd gescheiden raken en genetisch uiteen gaan lopen."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft B. Gebruik de evolutionaire aanwijzingen in de context om te beoordelen of reproductieve isolatie is ontstaan; exacte optie-redenering nog visueel controleren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-14.png",
+      "sha256": "9196418149eaf1605ab83244060391b68f9524aabe3ed58f29fe9474b4a8f249",
+      "contentType": "image/png",
+      "sizeBytes": 60534,
+      "alt": "Contextfragment 14 bij Giraffen: aparte soorten"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-15.png",
+      "sha256": "002da53fff4a3121f80ae1b9bbc4d81a8516897fcdd638c79bf8fb21a60b0a23",
+      "contentType": "image/png",
+      "sizeBytes": 75276,
+      "alt": "Contextfragment 15 bij Giraffen: aparte soorten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/opgaven_fragments/selected-question-35.png",
+      "sha256": "636dcb5a2e6e058ec3a986ff31532c491692392fbe8df5c2a2988a5629121822",
+      "contentType": "image/png",
+      "sizeBytes": 93119,
+      "alt": "Examenopgave 35"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t1-mcq-35.jpg?v=f26cb5d7548d1aa17258bfc8345e9535cf9a9a576a24f1e6a0bfe652aebe6ee0",
+      "sha256": "f26cb5d7548d1aa17258bfc8345e9535cf9a9a576a24f1e6a0bfe652aebe6ee0",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2630,
+      "alt": "Officieel correctievoorschrift bij vraag 35"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c-a1_0.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c-a1_0.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t1-q35",
+    "contextGroupId": "b2fdee7aa9f3e3a51f34-context-06"
+  }
+}

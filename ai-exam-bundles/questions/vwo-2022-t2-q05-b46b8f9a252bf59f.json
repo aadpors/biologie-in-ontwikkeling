@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2022-t2-q05",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "4979e87fa6387de505f37f5ab2daa7f4938707472000ff2d0f7c22356ba2a464",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "b8ef3f627c0d6e3f89a2-context-01",
+    "title": "NIPT",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "NIPT",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p3-q2",
+        "title": "NIPT",
+        "order": 2,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t2-q05",
+    "number": 5,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E3.2"
+          ],
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt een genetische chromosoomafwijking (Turner) van een door omgeving veroorzaakte groeiachterstand en toetst wat de NIPT kan detecteren.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "NIPT onderzoekt DNA-fragmenten in het bloed van de moeder, waaronder foetaal DNA."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft C. Let op de herkomst en verhouding van DNA-fragmenten en wat daaruit over chromosomen kan worden afgeleid."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-01.png",
+      "sha256": "1d452e964dbc9a76609e94cd78b633d2843bf971b514142fb54973f3af48d3cd",
+      "contentType": "image/png",
+      "sizeBytes": 148440,
+      "alt": "Contextfragment 1 bij NIPT"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-02.png",
+      "sha256": "eba945c5c5302d1c94b48964729456cf963fc86417b6412f92165214f0bf5afe",
+      "contentType": "image/png",
+      "sizeBytes": 90500,
+      "alt": "Contextfragment 2 bij NIPT"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-05-250bcf4a9550.png",
+      "sha256": "82d4907927884881969a7effd6c9325e2a508bd2c4d31643b730739953e00c0e",
+      "contentType": "image/png",
+      "sizeBytes": 36101,
+      "alt": "Examenopgave 5"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t2-mcq-5.jpg?v=ee245498e22662b1837b5a194a294f995061cad83636147dcb41c7eab6804c4d",
+      "sha256": "ee245498e22662b1837b5a194a294f995061cad83636147dcb41c7eab6804c4d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2484,
+      "alt": "Officieel correctievoorschrift bij vraag 5"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t2-q05",
+    "contextGroupId": "b8ef3f627c0d6e3f89a2-context-01"
+  }
+}

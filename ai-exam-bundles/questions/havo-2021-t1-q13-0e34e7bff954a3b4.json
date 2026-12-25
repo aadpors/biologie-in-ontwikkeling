@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2021-t1-q13",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ac15ccd742a3b3ca383fb298e66cd531fd4f92ed53ac8280ee2477ed4edae47b",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-03",
+    "title": "Galstenen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q13",
+        "title": "Galstenen",
+        "order": 7,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q13",
+    "number": 13,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Natuurwetenschappelijk instrumentarium",
+      "end": "A8 · Natuurwetenschappelijk instrumentarium",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A8",
+          "official_codes": [
+            "A8"
+          ],
+          "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+          "concept_code": "Natuurwetenschappelijk instrumentarium",
+          "specification_ref": "A8",
+          "mastery_level": "vaardigheid",
+          "mastery_verb": "n.v.t.",
+          "rationale": "A8, specificatie 1, is rechtstreeks getoetst: de kandidaat haalt gerichte informatie uit een medische beeldbron en koppelt de witte plek aan de juiste anatomische locatie op de CT-scan. De opgave vraagt uitsluitend om de letter van de lever; een niet-gevraagde uitleg over leverfunctie wordt niet als extra biologische eindterm toegevoegd.",
+          "evidence": "De vraag verwijst expliciet naar de CT-scan in afbeelding 1 en vraagt welke letter de witte plek op de lever aangeeft. Het officiële correctievoorschrift geeft Q. De relevante A8.1-specificatie betreft gegevens halen uit afbeeldingen/tekeningen en andere visuele bronnen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Zoek in het schema naar de galstenen en volg de anatomische structuur waarin ze ontstaan."
+    },
+    {
+      "stage": 2,
+      "text": "Koppel de letter aan de galblaas/galwegen zoals in de afbeelding aangegeven; het CV noemt letter Q. Bevestig de letter aan het schema."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van de beschikbare bundelgegevens en officiële CV-informatie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "(letter) Q",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+      "sha256": "e98a72703e49e80f5846f5b3814622a711c3596c8efb7ab5c68113843d33c63d",
+      "contentType": "image/png",
+      "sizeBytes": 126884,
+      "alt": "Contextfragment 7 bij Galstenen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-13-93e6714bf9f8.png",
+      "sha256": "e6aa9d9d0f3a5f9acbb90152bd799550168b4c62451e266d7707b0113a23616e",
+      "contentType": "image/png",
+      "sizeBytes": 9819,
+      "alt": "Examenopgave 13"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-open-13.jpg?v=dabbb148ed3e7b27bcdc92c8f652df33868b8f20ba71418e4ac3ed95e2fa7d0e",
+      "sha256": "dabbb148ed3e7b27bcdc92c8f652df33868b8f20ba71418e4ac3ed95e2fa7d0e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 6492,
+      "alt": "Officieel correctievoorschrift bij vraag 13"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q13",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-03"
+  }
+}

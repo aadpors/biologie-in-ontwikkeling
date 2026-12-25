@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2021-t3-q09",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "1e1b1181c64ee54282f540d5bcd88d56a640d5b62fdb23513a3cc021ee57ffae",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "45ac916f16f8fb8a7e46-context-01",
+    "title": "Koraalverbleking",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Koraalverbleking",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p4-q5",
+        "title": "Koraalverbleking",
+        "order": 3,
+        "pageNumber": 4
+      },
+      {
+        "id": "fragment-1797715938852-57",
+        "title": "Koraalverbleking",
+        "order": 4,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t3-q09",
+    "number": 9,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.3 Selectie",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.3 Selectie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De kandidaat beoordeelt of vervanging van gevoelige door tolerantere symbionten een evolutionair proces met selectie en erfelijke verandering is.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Evolutie vereist veranderingen in erfelijke eigenschappen die aan volgende generaties worden doorgegeven."
+    },
+    {
+      "stage": 2,
+      "text": "Voor: selectie tussen Symbiodinium-soorten kan een voordeel geven aan koralen die zoöxanthellen vervangen. Tegen: een verandering binnen één generatie is niet automatisch erfelijke evolutie."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist argument vóór de stelling:\n  Er treedt selectie op van Symbiodinium-soorten.\n  Koralen die hun zoöxanthellen vervangen, hebben een\nselectievoordeel (ten opzichte van soorten die dit niet doen).\n  De erfelijke eigenschappen van het superorganisme veranderen.\nvoorbeelden van een juist argument tegen de stelling:\n  Veranderingen binnen één generatie zijn geen evolutie.\n  Het hebben van zoöxanthellen is geen erfelijke eigenschap.\n  Het DNA van de poliepen is niet veranderd.\n  De zoöxanthellen worden niet doorgegeven aan de volgende\ngeneratie.\n•   voor een juist argument vóór de stelling                              1\n•   voor een juist argument tegen de stelling                             1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-01.png",
+      "sha256": "f774cdce7b397fec6b79a70a8a65f14b3bb96c0e0b15ae7cb8e243bbfc65a480",
+      "contentType": "image/png",
+      "sizeBytes": 128260,
+      "alt": "Contextfragment 1 bij Koraalverbleking"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-03.png",
+      "sha256": "4aafe7623a58fddb560b39525a8e9098d37e1104dab82b8b034ee3ab7786d17e",
+      "contentType": "image/png",
+      "sizeBytes": 109494,
+      "alt": "Contextfragment 3 bij Koraalverbleking"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-04.png",
+      "sha256": "9c0091cc7ccc75e3f11fa6f4480b7af79cac104e8b32cf8f01e02665574a5aec",
+      "contentType": "image/png",
+      "sizeBytes": 47539,
+      "alt": "Contextfragment 4 bij Koraalverbleking"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/opgaven_fragments/selected-question-09-2c68af00f133.png",
+      "sha256": "532a807f2d2a5e53f91da25edee08f87d4a2f3695d5b8c0104c5db2bfed9b124",
+      "contentType": "image/png",
+      "sizeBytes": 50054,
+      "alt": "Examenopgave 9"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t3-open-9.jpg?v=1284618f5255ce8c01521bd242527c9f454d57389c9eb11f25d60267ac615ce6",
+      "sha256": "1284618f5255ce8c01521bd242527c9f454d57389c9eb11f25d60267ac615ce6",
+      "contentType": "image/jpeg",
+      "sizeBytes": 110026,
+      "alt": "Officieel correctievoorschrift bij vraag 9"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t3-q09",
+    "contextGroupId": "45ac916f16f8fb8a7e46-context-01"
+  }
+}

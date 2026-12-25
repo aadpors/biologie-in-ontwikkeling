@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2022-t3-q05",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "1fda3d4e11af6d759139ed09847fba0f6b92b8f0a0dcd16c7ce02db0a78ad398",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "4c161da4556ff0632f6d-context-01",
+    "title": "Meldonium",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Meldonium",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "fragment-1797693833550-65",
+        "title": "Meldonium",
+        "order": 4,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t3-q05",
+    "number": 5,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M4.1 Genregulatie",
+      "end": "M4 · Moleculaire en cellulaire interactie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M4",
+          "official_codes": [
+            "D1",
+            "D2"
+          ],
+          "endterm": "M4 · Moleculaire en cellulaire interactie",
+          "concept_code": "M4.1 Genregulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag herkent PPARα als transcriptiefactor die de expressie van verschillende genen stimuleert.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Genregulatie bepaalt welke eiwitten een cel maakt en kan de stofwisseling aanpassen."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft D. Koppel de beschreven verandering aan de regulatie van genexpressie; exacte optie-redenering nog visueel controleren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-01.png",
+      "sha256": "b777fda62ad19c92ddd16d89ebef38cb3567631f86b73d3ab2ecdc8c75d24a27",
+      "contentType": "image/png",
+      "sizeBytes": 127839,
+      "alt": "Contextfragment 1 bij Meldonium"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-04.png",
+      "sha256": "5e61b0ea2e6991f87ef98636d56f85c57866fa5bdc897aa2a2060f8f60b228fb",
+      "contentType": "image/png",
+      "sizeBytes": 11695,
+      "alt": "Contextfragment 4 bij Meldonium"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/opgaven_fragments/selected-question-05-40b3240d6b09.png",
+      "sha256": "5a74ee983f8a16bdc91c72803b55eeee80749feb07f281530513d5988dc0ab44",
+      "contentType": "image/png",
+      "sizeBytes": 18327,
+      "alt": "Examenopgave 5"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t3-mcq-5.jpg?v=8f488eac9e066c09edb1b8fedc7486ffec19182e624c2f44ad88a6758df57f65",
+      "sha256": "8f488eac9e066c09edb1b8fedc7486ffec19182e624c2f44ad88a6758df57f65",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2348,
+      "alt": "Officieel correctievoorschrift bij vraag 5"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t3-q05",
+    "contextGroupId": "4c161da4556ff0632f6d-context-01"
+  }
+}

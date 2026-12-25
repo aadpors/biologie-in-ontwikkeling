@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2024-t1-q36",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d5c4668ff44c6214402705738f78640a984199e9a437221c2e1c32118897bfe6",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "aabc9d111d7b4b5ba4fc-context-05",
+    "title": "Bonenziekte",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p14-q26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 14,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t1-q36",
+    "number": 36,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "door gene-flow",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "door het flessenhalseffect (bottleneckeffect)",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "door het stichtereffect (foundereffect)",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "door migratie",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "door natuurlijke selectie",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.3 Selectie",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.3 Selectie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart een hoge frequentie van een beschermend G6PD-allel in malaria-gebieden vanuit natuurlijke selectie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Vergelijk overlevings- en voortplantingskansen van dragers en niet-dragers in een malariaomgeving. Welke groep heeft voordeel?"
+    },
+    {
+      "stage": 2,
+      "text": "Een heterozygoot G6PD-allel kan bescherming tegen ernstige malaria geven; dragers krijgen daardoor gemiddeld meer nakomelingen in die omgeving. Dat is natuurlijke selectie (optie E)."
+    }
+  ],
+  "editorialNotes": [
+    "Vraagbeeld, context Bonenziekte en officieel CV visueel gecontroleerd. Dit is toepassing van natuurlijke selectie op de context van malaria en G6PD. De populatie-/Hardy-Weinberg-tabellen verklaren dit selectiemechanisme niet rechtstreeks; geen BiNaS-verwijzing toegevoegd."
+  ],
+  "officialAssessment": {
+    "answerText": "E",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "E"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/contexts/selected-context-14.png",
+      "sha256": "49d9fd6d98257572ed5bf5eaccad4e2b2762794e6cc917b3761b879b00413efe",
+      "contentType": "image/png",
+      "sizeBytes": 126002,
+      "alt": "Contextfragment 14 bij Bonenziekte"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/opgaven_fragments/selected-question-36-c7ff4624e199.png",
+      "sha256": "c546ff42db56b32aa60e1c86c83226b143e0ec9561aeac8117eac4be4bc61b62",
+      "contentType": "image/png",
+      "sizeBytes": 46588,
+      "alt": "Examenopgave 36"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t1-mcq-36.jpg?v=f505403f28113db6eac7fff5d706ccfb527a50eab945f64e0e4a1c0958cd5df3",
+      "sha256": "f505403f28113db6eac7fff5d706ccfb527a50eab945f64e0e4a1c0958cd5df3",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2553,
+      "alt": "Officieel correctievoorschrift bij vraag 36"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c-a.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c-a.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t1-q36",
+    "contextGroupId": "aabc9d111d7b4b5ba4fc-context-05"
+  }
+}

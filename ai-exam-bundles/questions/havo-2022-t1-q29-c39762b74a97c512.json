@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2022-t1-q29",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b6cf1031d74671a425dfdd9fc5255a5942284fbc545e06ce1f1dd23a18ea0beb",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-06",
+    "title": "GloFish®",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q27",
+        "title": "GloFish®",
+        "order": 13,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q29",
+    "number": 29,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "no_direct_match",
+      "theme": null,
+      "concept": null,
+      "end": null,
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "no_direct_match",
+          "reason": "De vraag vraagt de chromosoomcombinaties van twee ouderdieren bij een kruising waarbij twee afzonderlijke transgenen (rood en geel fluorescerend eiwit) op verschillende chromosomen liggen. De kandidaat moet dus de ouderlijke chromosoomcombinaties bij een kruising met twee loci afleiden. M7.1.4 specificeert uitsluitend het bepalen van kansen bij monohybride kruisingen; M7.1.2 gaat over de verdeling van genen over autosomen en geslachtschromosomen; M8.3.1 gaat over recombinatie tijdens geslachtelijke voortplanting. Geen van deze specificaties dekt rechtstreeks deze twee-locus-chromosoomcombinatie. Een geforceerde koppeling aan M7.1.4 of M8.3.1 zou de syllabusinhoud overschrijden.",
+          "rationale": "De leerling gebruikt de gegeven ligging van het rode en gele transgen op verschillende chromosomen om de chromosoomcombinaties van de rode mannelijke en gele vrouwelijke ouder te bepalen. Dit is een twee-locus-overervingssituatie. De havo-CE-syllabus specificeert hiervoor geen rechtstreekse detailrij; daarom blijft de vraag gemotiveerd zonder directe CE-specificatiekoppeling.",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "76B",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 76B (meiose en verdeling van homologe chromosomen over geslachtscellen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Lees afbeelding 2 precies: het transgen voor rood zit op chromosoom Q en het transgen voor geel op chromosoom S. P en R zijn de overeenkomstige chromosomen zonder dat betreffende transgen. De tweede hypothese vraagt om vissen die ieder homozygoot zijn voor één van de twee transgenen."
+    },
+    {
+      "stage": 2,
+      "text": "Gebruik BiNaS 7, tabel 76B, om te bedenken dat een geslachtscel na meiose één chromosoom uit elk homoloog paar krijgt. De rode ouder moet dus twee kopieën van het rode transgen hebben en geen geel transgen; de gele ouder moet twee kopieën van het gele transgen hebben en geen rood transgen. Selecteer de combinatie die dat voor beide ouders laat zien."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift geeft antwoord C. De rode mannelijke vis is homozygoot voor het rode transgen op Q en heeft geen geel transgen; de gele vrouwelijke vis is homozygoot voor het gele transgen op S en heeft geen rood transgen. Tabel 76B ondersteunt alleen het algemene principe van chromosoomverdeling tijdens meiose; de transgenlocaties zelf staan in de examenvraag."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-13.png",
+      "sha256": "e52c67a10909c529e1d01218970054ba90df33a4a262444ae9f1f7b9ad403b2b",
+      "contentType": "image/png",
+      "sizeBytes": 79157,
+      "alt": "Contextfragment 13 bij GloFish®"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-29-2a5b06eb9999.png",
+      "sha256": "057632da18ab57438f65f53bddd4b5bd7328ad434a3345ef1ef367cc399e48a9",
+      "contentType": "image/png",
+      "sizeBytes": 78654,
+      "alt": "Examenopgave 29"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-mcq-29.jpg?v=3ad2f1b52edfee2d0d7647ce8891e169d6a25386308cb8efb52113ed454c9d6c",
+      "sha256": "3ad2f1b52edfee2d0d7647ce8891e169d6a25386308cb8efb52113ed454c9d6c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2703,
+      "alt": "Officieel correctievoorschrift bij vraag 29"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q29",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-06"
+  }
+}

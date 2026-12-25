@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2021-t1-q12",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "71a3847c7538b07cde175f6e7ad1cbf018764c5692cc58a0a4f5a4cc38b29ba5",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-02",
+    "title": "Groenten telen op Mars",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p5-q8",
+        "title": "Groenten telen op Mars",
+        "order": 4,
+        "pageNumber": 5
+      },
+      {
+        "id": "auto-context-before-p6-q9",
+        "title": "Groenten telen op Mars",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p7-q11",
+        "title": "Groenten telen op Mars",
+        "order": 6,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q12",
+    "number": 12,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.2 Kringloop",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.2 Kringloop",
+          "specification_ref": "P1.2, specificatie 1; P1.2, specificatie 2",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "P1.2, specificaties 1 en 2, vormen de primaire koppeling: de vraag vraagt waarom stikstofbinding door knolletjesbacteriën op Mars lager is en toetst daarmee een proces in de stikstofkringloop. De antwoordkey accepteert drie alternatieve verklaringsroutes: minder beschikbaar N2 voor stikstoffixatie; minder O2 waardoor minder aerobe dissimilatie/respiratie plaatsvindt; of hogere CO2 waardoor bodemverzuring de enzymwerking vermindert. Omdat één van deze routes voldoende is voor het ene scorepunt, zijn de twee laatste routes als alternatieve M2.3-koppeling vastgelegd en niet als gezamenlijk vereiste extra eindtermen. Het examenwerkwoord 'verklaar' bepaalt niet zelfstandig het beheersingsniveau; de gekozen syllabusregels gebruiken 'beschrijven' en 'benoemen'.",
+          "evidence": "De context vermeldt voor Mars 1,9% N2 en 0,15% O2 tegenover 78,1% N2 en 20,9% O2 op aarde, en 96,0% CO2 tegenover 0,05% op aarde. De vraag vraagt waarom de stikstofbinding door knolletjesbacteriën lager zal zijn. Het officiële correctievoorschrift noemt als toegestane voorbeelden: lagere N2-concentratie waardoor stikstof minder makkelijk wordt gebonden; lagere O2-concentratie waardoor minder verbranding/respiratie plaatsvindt; hogere CO2-concentratie waardoor bodemverzuring en minder goede enzymwerking optreden.",
+          "additional_matches": [
+            {
+              "status": "mapped",
+              "framework_id": "havo-current-ce-2028",
+              "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+              "endterm_code": "M2",
+              "official_codes": [
+                "B2"
+              ],
+              "endterm": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.3 Assimilatie en dissimilatie",
+              "specification_ref": "M2.3, specificatie 6; M2.3, specificatie 9",
+              "mastery_level": "benoemen",
+              "mastery_verb": "beschrijven",
+              "role": "alternatieve door de antwoordkey geaccepteerde uitlegroute; niet gezamenlijk verplicht met de primaire P1.2-koppeling",
+              "rationale": "De antwoordkey accepteert als alternatieve uitleg dat minder O2 op Mars tot minder aerobe dissimilatie/respiratie in knolletjesbacteriën leidt (M2.3.6), of dat hogere CO2-concentratie de bodem verzuurt en enzymwerking vermindert (M2.3.9). Deze routes zijn inhoudelijk geldig, maar de kandidaat hoeft voor het ene scorepunt slechts één passende verklaring te geven.",
+              "evidence": "Het officiële correctievoorschrift noemt expliciet de lagere O2-concentratie met minder verbranding in knolletjesbacteriën en de hogere CO2-concentratie met bodemverzuring en minder goed werkende enzymen.",
+              "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+              "reviewed": true
+            }
+          ],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Wortelknolbacteriën hebben omstandigheden nodig waarin stikstofbinding en hun enzymen kunnen functioneren."
+    },
+    {
+      "stage": 2,
+      "text": "Betrek de lagere beschikbaarheid van N₂ en O₂ en de hoge CO₂-concentratie; CO₂ kan verzuring veroorzaken en zo enzymwerking beïnvloeden."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van de beschikbare bundelgegevens en officiële CV-informatie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  De N2-concentratie op Mars is lager, waardoor knolletjesbacteriën\nminder makkelijk stikstof kunnen binden.\n  De O2-concentratie is lager, waardoor in knolletjesbacteriën minder\nverbranding kan plaatsvinden.\n  De CO2-concentratie is hoger, waardoor de bodem verzuurt en de\nenzymen van knolletjesbacteriën minder goed werken.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-04.png",
+      "sha256": "15ed9a51ed1889cab429c1f562dc6fe3a9e20bd2af55c471d53e764f078cab9d",
+      "contentType": "image/png",
+      "sizeBytes": 128282,
+      "alt": "Contextfragment 4 bij Groenten telen op Mars"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-05.png",
+      "sha256": "973f68ddf486977586429294fc3c9ea866735f72ce7b332d1d1fc4842b777003",
+      "contentType": "image/png",
+      "sizeBytes": 38827,
+      "alt": "Contextfragment 5 bij Groenten telen op Mars"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-06.png",
+      "sha256": "97edd3b0aa35e46ded15bce9c93cac2f252fd21a3cdc76741e980bb6e2683542",
+      "contentType": "image/png",
+      "sizeBytes": 15663,
+      "alt": "Contextfragment 6 bij Groenten telen op Mars"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-12-b19a00aeb8c7.png",
+      "sha256": "cb475a0ac3e93e3894206cb5b39f7dd57982fabdd0baeb630913044dc46810c1",
+      "contentType": "image/png",
+      "sizeBytes": 23686,
+      "alt": "Examenopgave 12"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-open-12.jpg?v=7ebe79d9ba1870cbd1ff7f69a2065e85f9979b94c33349ae138af72383493e1d",
+      "sha256": "7ebe79d9ba1870cbd1ff7f69a2065e85f9979b94c33349ae138af72383493e1d",
+      "contentType": "image/jpeg",
+      "sizeBytes": 62919,
+      "alt": "Officieel correctievoorschrift bij vraag 12"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q12",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-02"
+  }
+}

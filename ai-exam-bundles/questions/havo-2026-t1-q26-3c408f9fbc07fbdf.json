@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2026-t1-q26",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "1a9e3c00c1028633867eab4dd754385900bafef494befaea45bc32f34ff5aa18",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "b2fdee7aa9f3e3a51f34-context-04",
+    "title": "Plantenveredeling voor biologische landbouw",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-21-22",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 10,
+        "pageNumber": null
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t1-q26",
+    "number": 26,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "commensalisme     anorganische stoffen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "commensalisme     organische stoffen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "mutualisme         anorganische stoffen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "mutualisme         organische stoffen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "parasitisme         anorganische stoffen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "F",
+        "text": "parasitisme         organische stoffen",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P3.1 Voedselrelatie",
+      "end": "P3 · Interactie in ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P3",
+          "official_codes": [
+            "D4"
+          ],
+          "endterm": "P3 · Interactie in ecosystemen",
+          "concept_code": "P3.1 Voedselrelatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling classificeert mycorrhiza als mutualisme en herkent dat de schimmel organische voedingsstoffen van de plant ontvangt.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een voedselrelatie tussen gewassen en organismen moet worden beoordeeld aan de hand van de ecologische rol van de genoemde soorten."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft D. Kijk welke organismen producenten en consumenten zijn en volg de voedselrelatie; exacte optie-redenering nog visueel controleren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/contexts/selected-context-10.png",
+      "sha256": "1397c60fe980e583939a329e958ede510b657a629d36b7eb204b68a08f1c7a11",
+      "contentType": "image/png",
+      "sizeBytes": 123117,
+      "alt": "Contextfragment 10 bij Plantenveredeling voor biologische landbouw"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/derived/opgaven_fragments/selected-question-26.png",
+      "sha256": "53013afbb82ed7b73e5b4f0b979ddadd8bbe748b031a9387f602bd37a165d2a4",
+      "contentType": "image/png",
+      "sizeBytes": 64308,
+      "alt": "Examenopgave 26"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t1-mcq-26.jpg?v=bf2290080ba422890546d9869a77893e3b885eee353564746f19c41313a60c77",
+      "sha256": "bf2290080ba422890546d9869a77893e3b885eee353564746f19c41313a60c77",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2704,
+      "alt": "Officieel correctievoorschrift bij vraag 26"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-1-c-a1_0.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2fdee7aa9f3e3a51f34/sources/ha-1018-a-26-1-c-a1_0.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t1-q26",
+    "contextGroupId": "b2fdee7aa9f3e3a51f34-context-04"
+  }
+}

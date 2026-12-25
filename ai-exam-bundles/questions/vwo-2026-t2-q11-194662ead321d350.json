@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2026-t2-q11",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "65078daa090464aa850ca943f5fb5c00301cdb190a0b7259c882195710f48476",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "dec33635fcfd2ac1562f-context-02",
+    "title": "Waterspreeuw duikt op in dierentuin",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-6-7",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 6,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-between-9-10",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 7,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t2-q11",
+    "number": 11,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart hoe de zuurstofverzadigingscurve verschuift en wat dit betekent voor zuurstofafgifte aan weefsels.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "naar rechts met een toelichting waaruit blijkt dat (bij eenzelfde pO2) er\nmeer O2 vrijkomt (in de weefsels) / dat er meer O2 wordt afgeven (door de\nrode bloedcellen)",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-06.png",
+      "sha256": "2a6cf10f3b3fb502f88a2f2909b630f73dca3fa8e17b047e092be4e9af3c2c3b",
+      "contentType": "image/png",
+      "sizeBytes": 117409,
+      "alt": "Contextfragment 6 bij Waterspreeuw duikt op in dierentuin"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-07.png",
+      "sha256": "5c44359105905e5ca61d0ad0546ec8661a401845b21862ed638511d3cd95ddff",
+      "contentType": "image/png",
+      "sizeBytes": 61002,
+      "alt": "Contextfragment 7 bij Waterspreeuw duikt op in dierentuin"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-11.png",
+      "sha256": "30c10cae6fc6ac553caf7bba12d5ad8e03893bab67d992db4d5571e2a6dd4a88",
+      "contentType": "image/png",
+      "sizeBytes": 20424,
+      "alt": "Examenopgave 11"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t2-open-11.jpg?v=92f13e848bfaaf95506a3c1d5012ad2ad6c5c87e2e5a92cc2c049951861dac4a",
+      "sha256": "92f13e848bfaaf95506a3c1d5012ad2ad6c5c87e2e5a92cc2c049951861dac4a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 30401,
+      "alt": "Officieel correctievoorschrift bij vraag 11"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "f4112d5410d994468cb4eda1019805c5b58b2cd6daab48d67410c8fdf239e2f0",
+      "sizeBytes": 6402636,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0001",
+          "sha256": "ba27335401c4acba6af94498fbb074d7a486cfadfdc3d84eb82bfef3323a4b56",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0002",
+          "sha256": "71c3fe33dc4d87e85234a295c456449bc4df2737a7afdb6c65d0ca3a3a62a7bf",
+          "sizeBytes": 111180
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "vw-1018-a-26-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t2-q11",
+    "contextGroupId": "dec33635fcfd2ac1562f-context-02"
+  }
+}

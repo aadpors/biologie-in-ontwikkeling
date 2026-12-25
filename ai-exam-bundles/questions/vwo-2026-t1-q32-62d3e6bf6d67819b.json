@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2026-t1-q32",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "f4efe70c762fd3d2d821fb73664e100818c5bde10e8ee2d20a97b3d697104a7d",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 1
+  },
+  "context": {
+    "id": "564b6b3a936efeb7cc0b-context-04",
+    "title": "CRISPR in de strijd tegen overgewicht",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-27-28",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 17,
+        "pageNumber": 12
+      },
+      {
+        "id": "fragment-1796017578891-62",
+        "title": "Handmatig geselecteerde context",
+        "order": 20,
+        "pageNumber": 13
+      },
+      {
+        "id": "auto-context-between-31-32",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 21,
+        "pageNumber": 14
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t1-q32",
+    "number": 32,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M4.1 Genregulatie",
+      "end": "M4 · Moleculaire en cellulaire interactie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M4",
+          "official_codes": [
+            "D1",
+            "D2"
+          ],
+          "endterm": "M4 · Moleculaire en cellulaire interactie",
+          "concept_code": "M4.1 Genregulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart de rol van activatoreiwitten bij het activeren van transcriptie van het UCP1-gen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat de activator-eiwitten (van het Cas-eiwit)\nbetrokken zijn bij de binding van RNA-polymerase (aan de promotor) /\nbinden aan een enhancer (waardoor de transcriptie kan plaatsvinden).",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-17.png",
+      "sha256": "acebd380243738f581758ddd1a048695d51997f2c054ea4d5ef333af0bb04360",
+      "contentType": "image/png",
+      "sizeBytes": 86983,
+      "alt": "Contextfragment 17 bij CRISPR in de strijd tegen overgewicht"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-20.png",
+      "sha256": "f3c0f154bb7d387da7233e51cca85f434f53765652c095d5bc36394e259c75e1",
+      "contentType": "image/png",
+      "sizeBytes": 35373,
+      "alt": "Contextfragment 20 bij CRISPR in de strijd tegen overgewicht"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/contexts/selected-context-21.png",
+      "sha256": "ea789ee2b9556f0c6afca4ae3d5c4134ac614f44e9c611622ec76d5a494be22c",
+      "contentType": "image/png",
+      "sizeBytes": 78853,
+      "alt": "Contextfragment 21 bij CRISPR in de strijd tegen overgewicht"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/opgaven_fragments/selected-question-32.png",
+      "sha256": "d673d372b8f194681405a4fa13fc6c7b1c80d3f3f99bee40691c7f53e147a06e",
+      "contentType": "image/png",
+      "sizeBytes": 9606,
+      "alt": "Examenopgave 32"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t1-open-32.jpg?v=b0d7d18f907c29d69e2ea5ea485166569687384d71300557899242dbf04a8a0f",
+      "sha256": "b0d7d18f907c29d69e2ea5ea485166569687384d71300557899242dbf04a8a0f",
+      "contentType": "image/jpeg",
+      "sizeBytes": 40008,
+      "alt": "Officieel correctievoorschrift bij vraag 32"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/sources/vw-1018-a-26-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t1-q32",
+    "contextGroupId": "564b6b3a936efeb7cc0b-context-04"
+  }
+}

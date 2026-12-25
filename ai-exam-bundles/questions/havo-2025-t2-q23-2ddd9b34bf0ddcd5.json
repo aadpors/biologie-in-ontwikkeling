@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2025-t2-q23",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "da239c7ab766bafd5c0edc26254ac07611d87381ca2943af0f82312397ab6c9b",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "6c725b2b6305bb4deb8d-context-04",
+    "title": "Ademtherapie bij long covid",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q16",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 8,
+        "pageNumber": 8
+      },
+      {
+        "id": "auto-context-between-p9-21-22",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 9,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t2-q23",
+    "number": 23,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "deel Q                          deel P",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "deel Q                          deel R",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "deel S                           deel P",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "deel S                           deel R",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "deel T                           deel P",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "F",
+        "text": "deel T                           deel R",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag onderscheidt de hersendelen die automatische en bewuste ademhaling regelen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Ademhaling wordt automatisch geregeld door het ademhalingscentrum, dat reageert op veranderingen in bloedgassen."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft C. Kijk vooral naar de invloed van CO2 en de regeling van ademfrequentie en -diepte."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-08.png",
+      "sha256": "97a2390bd669195f99223121eb5f325c45dc6308252ce110741ed69fede64572",
+      "contentType": "image/png",
+      "sizeBytes": 18138,
+      "alt": "Contextfragment 8 bij Ademtherapie bij long covid"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-09.png",
+      "sha256": "345f9a463224b3fb9f7f41a7a55060210e832e39efdc6e0388132c01ffaad2c3",
+      "contentType": "image/png",
+      "sizeBytes": 21120,
+      "alt": "Contextfragment 9 bij Ademtherapie bij long covid"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-23-ee5d112f4852.png",
+      "sha256": "1fc13f2759fbbd5dc112720273d4eb468f3e6325b01cb26dbe583fa6fef6b93c",
+      "contentType": "image/png",
+      "sizeBytes": 96388,
+      "alt": "Examenopgave 23"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t2-mcq-23.jpg?v=b3b5773c8a74ee384f313186a3d6a30ff62da494fe7627c00b5e5dc7d2873ccb",
+      "sha256": "b3b5773c8a74ee384f313186a3d6a30ff62da494fe7627c00b5e5dc7d2873ccb",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2734,
+      "alt": "Officieel correctievoorschrift bij vraag 23"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t2-q23",
+    "contextGroupId": "6c725b2b6305bb4deb8d-context-04"
+  }
+}
