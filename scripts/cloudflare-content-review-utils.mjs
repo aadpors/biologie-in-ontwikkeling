@@ -207,8 +207,10 @@ export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVI
   const inputTokens = Math.ceil(String(text || "").length / 3) +
     Math.max(0, Math.ceil(Number(imageCount || 0))) * REVIEW_LIMITS.imageTokenReserve;
   const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + maxOutputTokens * 27273 / 1_000_000);
-  const verifier = Math.ceil(inputTokens * 40909 / 1_000_000 + maxOutputTokens * 290909 / 1_000_000);
-  // Reserve using the higher rate for both sequential model calls.
+  // The verifier receives the primary model's JSON result as extra input.
+  // Reserve up to the full primary output allowance for that second request.
+  const verifierInputTokens = inputTokens + maxOutputTokens;
+  const verifier = Math.ceil(verifierInputTokens * 40909 / 1_000_000 + maxOutputTokens * 290909 / 1_000_000);
   return Math.max(1, primary + verifier);
 }
 
