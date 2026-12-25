@@ -388,6 +388,7 @@ async function main() {
   const options = parseArgs(process.argv);
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const d1ReadToken = process.env.CLOUDFLARE_D1_READ_TOKEN || "";
   if (!apiToken || !accountId) throw new Error("CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID zijn verplicht.");
   if (process.env.BIOSCOPE_CLOUDFLARE_AI_ENABLED !== "true") {
     throw new Error("Modelaanroep geblokkeerd: AI-verwerking staat niet expliciet aan.");
@@ -430,6 +431,7 @@ async function main() {
 
   let selectedLane = options.lane;
   let batch;
+  let privateBinasStore = null;
   if (selectedLane === "auto") {
     const syllabusQueue = buildBatch("syllabus");
     const reviewLedgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
@@ -438,13 +440,37 @@ async function main() {
       : null;
     selectedLane = chooseAutomaticReviewLane(
       syllabusQueue.queueCounts,
-      reviewLedger?.lastRun?.lane
+      reviewLedger?.lastRun?.lane,
+      false
     );
+    if (selectedLane === "syllabus") {
+      batch = syllabusQueue;
+    } else if (syllabusQueue.queueCounts.binasPending > 0) {
+      if (!d1ReadToken) {
+        console.log("Geen syllabusvragen meer klaar. BiNaS-review wacht op de afzonderlijke CLOUDFLARE_D1_READ_TOKEN; er wordt geen BiNaS-inhoud opgehaald.");
+        return;
+      }
+      privateBinasStore = await inspectPrivateBinasStore({ token: d1ReadToken, accountId });
+      if (!privateBinasStore.ready) {
+        console.log("BiNaS-review blijft gepauzeerd: private bronopslag is nog niet volledig geïmporteerd of doorzoekbaar (" +
+          privateBinasStore.errors.join(", ") + ").");
+        return;
+      }
+      selectedLane = chooseAutomaticReviewLane(syllabusQueue.queueCounts, reviewLedger?.lastRun?.lane, true);
+      if (selectedLane === "binas") batch = buildBatch("binas");
+    }
     if (!selectedLane) {
-      console.log("Geen syllabusvragen meer klaar voor beoordeling. De BiNaS-lane blijft gepauzeerd totdat de private BiNaS-paginaopslag en inhoudszoekfunctie zijn aangesloten.");
+      console.log("Geen syllabus- of BiNaS-vragen klaar voor veilige automatische beoordeling.");
       return;
     }
-    batch = syllabusQueue;
+  } else if (selectedLane === "binas") {
+    if (!d1ReadToken) throw new Error("BiNaS-review vereist de afzonderlijke CLOUDFLARE_D1_READ_TOKEN met alleen D1 Read-rechten.");
+    privateBinasStore = await inspectPrivateBinasStore({ token: d1ReadToken, accountId });
+    if (!privateBinasStore.ready) {
+      throw new Error("BiNaS-review geblokkeerd: private bronopslag is nog niet volledig geïmporteerd of doorzoekbaar (" +
+        privateBinasStore.errors.join(", ") + ").");
+    }
+    batch = buildBatch("binas");
   } else {
     batch = buildBatch(selectedLane);
   }
@@ -458,6 +484,12 @@ async function main() {
     createdAt: new Date().toISOString(),
     models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
     repositoryCommit,
+    privateBinasStore: selectedLane === "binas" && privateBinasStore ? {
+      pageCount: privateBinasStore.pageCount,
+      indexedPageCount: privateBinasStore.indexedPageCount,
+      region: privateBinasStore.region,
+      sourcePdfSha256: privateBinasStore.sourcePdfSha256
+    } : null,
     sourceSnapshot: batch.sourceSnapshot,
     selectedQuestionCount: batch.selectedQuestionCount,
     remainingCandidateCount: batch.remainingCandidateCount,
