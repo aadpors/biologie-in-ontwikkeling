@@ -786,7 +786,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         "Schrijf twee concrete Nederlandse hintstappen in eigen woorden (minstens 24 tekens per stap) die aansluiten op de vraag, context en officiële beoordeling.",
         "Kopieer geen BiNaS-tekst, waarden, afbeeldingen of andere beschermde tabelinhoud.",
         "Kies no_binas_needed alleen als geen tabel rechtstreeks iets toevoegt. Bij twijfel control_required.",
-        "Geef uitsluitend JSON volgens het gevraagde schema."
+        "Vul de verplichte bioscope_submit_review-functie volledig in. Verzin geen details. Bij twijfel: control_required."
       ].join("\n"),
       primary: {
         task: "Beoordeel of BiNaS 7 rechtstreeks nodig is en schrijf twee stapsgewijze hints.",
