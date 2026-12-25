@@ -501,6 +501,7 @@ async function main() {
             level: group.exam.level,
             year: group.exam.year,
             period: group.exam.period,
+            sourceCommit: batch.sourceSnapshot.sourceCommit,
             queries: [searchText]
           });
         } catch (error) {
