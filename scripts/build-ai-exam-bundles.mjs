@@ -242,7 +242,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
     images.length <= 8
   );
 
-  const sourceFingerprintPayload = {
+  const legacySourceFingerprintPayload = {
     schemaVersion: 1,
     examDataVersion: dataset.dataVersion,
     sourceCommit: dataset.source?.commit || "",
@@ -276,7 +276,65 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
     sourceDocuments: (exam.sourceDocuments || []).map(document => sourceDocumentDescriptor(document)),
     images: images.map(({ kind, url, sha256: digest, contentType }) => ({ kind, url, sha256: digest, contentType }))
   };
+  const legacySourceFingerprint = sha256(JSON.stringify(legacySourceFingerprintPayload));
+
+  // v2 identifies only source material and stable editorial notes. Derived
+  // rubric assignments, BiNaS references and generated hints must not change
+  // their own source fingerprint after an automated review is applied.
+  const sourceFingerprintPayload = {
+    schemaVersion: 2,
+    question: {
+      id: question.id,
+      examId: question.examId,
+      number: question.number,
+      interactionType: question.interactionType,
+      maxPoints: question.maxPoints,
+      options: question.options || [],
+      answerText: officialAnswerText,
+      editorialNotes,
+      correctAnswerLetters: question.correctAnswerLetters || (question.correctAnswerLetter ? [question.correctAnswerLetter] : []),
+      closedAnswerForm: question.closedAnswerForm || null,
+      closedAnswerCorrectOptions: question.closedAnswerCorrectOptions || null,
+      closedAnswerScoreMap: question.closedAnswerScoreMap || null,
+      scoreOverride: question.scoreOverride || null
+    },
+    context: {
+      id: context.id,
+      title: context.title,
+      description: context.description || "",
+      standalone: context.standalone === true,
+      standaloneEvidence: standaloneContextEvidence,
+      questionNumbers: context.questionNumbers || [],
+      fragments: relevantFragments.map(fragment => ({
+        id: fragment.id,
+        title: fragment.title || "",
+        order: fragment.order,
+        pageNumber: fragment.pageNumber ?? null
+      }))
+    },
+    sourceDocuments: (exam.sourceDocuments || []).map(document => ({
+      type: document.type || "overig",
+      label: document.label || "Examenmateriaal (PDF)",
+      filename: document.filename || null,
+      external: document.external === true,
+      publisher: document.publisher || null,
+      reviewed: document.reviewed === true,
+      sha256: document.sha256 || null,
+      sizeBytes: Number.isInteger(Number(document.sizeBytes)) ? Number(document.sizeBytes) : null,
+      chunks: (Array.isArray(document.chunks) ? document.chunks : []).map(chunk => ({
+        sha256: chunk.sha256 || null,
+        sizeBytes: Number.isInteger(Number(chunk.sizeBytes)) ? Number(chunk.sizeBytes) : null
+      }))
+    })),
+    images: images.map(({ kind, sha256: digest, contentType, sizeBytes }) => ({
+      kind,
+      sha256: digest || null,
+      contentType: contentType || null,
+      sizeBytes: Number.isInteger(Number(sizeBytes)) ? Number(sizeBytes) : null
+    }))
+  };
   const sourceFingerprint = sha256(JSON.stringify(sourceFingerprintPayload));
+
   const approved = Boolean(
     complete &&
     reviewRecord &&
@@ -357,7 +415,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
     }
   };
 
-  return { bundle, sourceFingerprint, complete, approved };
+  return { bundle, sourceFingerprint, legacySourceFingerprint, complete, approved };
 }
 
 export async function buildAiBundles({ datasetPath, sourceRoot, outputDir, repositoryRoot, reviewPath, editorialOverridesPath }) {

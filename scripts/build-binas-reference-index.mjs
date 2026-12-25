@@ -25,7 +25,8 @@ const tableMap = new Map();
 const questionRecords = {};
 const manuallyVerifiedQuestionIds = new Set(
   Object.values(existingProgress.questions || {})
-    .filter(record => ["reference_verified", "validated"].includes(record.status))
+    .filter(record => ["reference_verified", "validated"].includes(record.status) &&
+      record.sourceFingerprint === manifest.questions?.[record.questionId]?.sourceFingerprint)
     .map(record => record.questionId)
     .filter(Boolean)
 );
@@ -54,16 +55,18 @@ for (const [questionId, manifestRecord] of Object.entries(questions)) {
   const old = existingProgress.questions?.[questionId] || {};
   const hasRefs = uniqueRefs.length > 0;
   const hasHints = Array.isArray(override.preparedHints) && override.preparedHints.length > 0;
+  const sameSource = old.sourceFingerprint === manifestRecord.sourceFingerprint ||
+    old.sourceFingerprint === manifestRecord.legacySourceFingerprint;
   questionRecords[questionId] = {
     questionId,
     bundleComplete: manifestRecord.complete === true,
     sourceFingerprint: manifestRecord.sourceFingerprint || null,
-    status: old.status || (hasRefs ? "existing_reference_needs_verification" : "not_started"),
+    status: sameSource && old.status ? old.status : (hasRefs ? "existing_reference_needs_verification" : "not_started"),
     referenceTables: uniqueRefs.map(ref => ({ edition: ref.edition, table: ref.table })),
-    hintsStatus: old.hintsStatus || (hasHints ? "drafted" : "not_written"),
-    lastReviewedAt: old.lastReviewedAt || null,
-    reviewer: old.reviewer || null,
-    notes: old.notes || ""
+    hintsStatus: sameSource && old.hintsStatus ? old.hintsStatus : (hasHints ? "drafted" : "not_written"),
+    lastReviewedAt: sameSource ? (old.lastReviewedAt || null) : null,
+    reviewer: sameSource ? (old.reviewer || null) : null,
+    notes: sameSource ? (old.notes || "") : "Bronfingerprint gewijzigd; eerdere BiNaS-reviewstatus vervallen."
   };
 }
 
@@ -110,6 +113,8 @@ const progress = {
     reference_verified: "Tabelidentiteit en relevantie bij deze vraag handmatig gecontroleerd.",
     no_binas_needed: "Vraag beoordeeld; geen BiNaS-koppeling nodig.",
     hints_drafted: "Vraaggerichte hints opgesteld; inhoudelijke controle nog nodig.",
+    machine_hints_drafted: "Twee modellen hebben een hintkandidaat opgesteld; originele BiNaS-pagina ontbreekt, dus niet inhoudelijk gevalideerd.",
+    control_required: "Automatische verwerking is gestopt wegens een inhoudelijke onzekerheid of bronprobleem.",
     validated: "Verwijzing, hints en aansluiting op correctievoorschrift gecontroleerd."
   },
   totals: {
@@ -119,6 +124,8 @@ const progress = {
     referenceVerified: Object.values(questionRecords).filter(q => q.status === "reference_verified").length,
     noBinasNeeded: Object.values(questionRecords).filter(q => q.status === "no_binas_needed").length,
     hintsDrafted: Object.values(questionRecords).filter(q => q.status === "hints_drafted").length,
+    machineHintsDrafted: Object.values(questionRecords).filter(q => q.status === "machine_hints_drafted").length,
+    controlRequired: Object.values(questionRecords).filter(q => q.status === "control_required").length,
     validated: Object.values(questionRecords).filter(q => q.status === "validated").length
   },
   questions: questionRecords

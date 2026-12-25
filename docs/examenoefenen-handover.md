@@ -1268,3 +1268,476 @@ De twee centrale records zijn bijgewerkt met de specifieke syllabusverwijzing, r
 **Centrale voortgang op deze branch:** 156 van de 1.189 vraagkoppelingen zijn op detailniveau herbeoordeeld; 1.033 blijven open. Er zijn 3 gemotiveerde `no_direct_match`-beslissingen.
 
 **Vervolg:** ga verder met havo 2022 tijdvak 1, **vragen 29–30**, als afzonderlijke batch van twee vragen.
+
+## Reconciliatie detailrubricering en hervatbare batches — 24 december 2026
+
+De vorige aanvulling in dit document eindigt bij 156 detailherbeoordeelde vragen. Dat is niet langer de actuele stand op `main`. Het centrale, actuele bronbestand `scripts/exam-programme-rubricering.json` is leidend:
+
+- **158/1.189** vragen zijn op detailniveau herbeoordeeld volgens de CvTE-syllabi biologie havo/vwo 2028 versie 2.
+- **1.031/1.189** vragen wachten nog op detailherbeoordeling.
+- Havo: **158 beoordeeld, 472 open**. Vwo: **0 beoordeeld, 559 open**.
+- De centrale lijst omvat inmiddels ook havo 2022 tijdvak 1 Q29 en Q30. De gedetailleerde records, niet de laatste kop in deze handover, bepalen de telling.
+- Open PR's met latere batches zijn niet meegeteld. Controleer hun actuele diff, bronfingerprints en tests voordat zij worden samengevoegd; gebruik geen verwachte aantallen uit oudere PR-beschrijvingen als actuele main-status.
+
+De afzonderlijke AI-bronbundels blijven een andere vrijgavestap: het manifest op `main` bevat 1.189 complete bundels, maar 1.189 staan nog op `pending`; 0 zijn formeel goedgekeurd of beschikbaar. Een syllabusdetailreview maakt geen AI-bronbundel goedgekeurd.
+
+Voor het hervatten van inhoudelijke batches is de lokale, read-only planner toegevoegd in draft-PR [#179](https://github.com/aadpors/biologie-in-ontwikkeling/pull/179). Deze controleert vraag-ID's, sourceFingerprints en volledige bundelhashes, houdt gedeelde contextgroepen bijeen en schrijft alleen kandidaatbatchbestanden. Zie `docs/resumable-ai-review-batches.md`. De PR is nog niet samengevoegd; gebruik de planner pas na het ophalen van de gemergde code.
+
+De validatiejob van run [#51652358131](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51652358131) is geslaagd, inclusief de nieuwe integratietest die op de echte repositorydata een syllabusbatch van 8 en een BiNaS-batch van 7 vragen kon samenstellen. De overige PR-browsercontroles liepen bij deze handoverupdate nog.
+
+## Automatische reviewroute — audit en vervolg (24 december 2026)
+
+PR #179 is nog draft en niet gemerged. De branch bevat inmiddels de hervatbare fingerprintplanner en de aparte Cloudflare Workers AI-reviewworkflow. De actuele branchhead moet steeds opnieuw worden opgehaald; laatste gecontroleerde SHA na deze handoveraanvulling: 3606b8241291a426a8460ac1cca87e65423afb71.
+
+Belangrijke auditbevindingen en aanpassingen:
+- De afbeeldingscontrole laat tekstuele vragen zonder afbeeldingen toe. Voor vragen met afbeeldingen zijn alleen raw.githubusercontent.com-URL's met een onveranderlijke 40-tekens Git-commitref toegestaan; branch-URL's zoals main worden geweigerd. Elk beeld moet bovendien een SHA-256-metadatawaarde hebben. Ontbrekend of niet-toegankelijk beeldbewijs leidt tot control_required.
+- De syllabus- en BiNaS-validators eisen nu expliciet een lege uncertainties-lijst. Elke gemelde onzekerheid of ontbrekende lijst blokkeert automatische verificatie.
+- De onafhankelijke reviewer moet naast pass en een lege issues-lijst een inhoudelijke rationale van minimaal 20 tekens teruggeven. De syllabusvalidator eist ook substantiële rationale en bewijs; de BiNaS-validator eist voldoende onderbouwing van tabelkeuzes en twee inhoudelijk bruikbare hintstappen.
+- De workflow schrijft na activering alleen naar de reviewregisters en het interne verbruiks-/auditregister. Bij inhoudelijke rubricering of hintwijziging wordt de oefenmodule opnieuw gepubliceerd; bij alleen statusmetadata wordt de interne wachtrij hervat.
+- De workflow is nog niet geactiveerd voor examendata. In een eerdere voorbereidende controle is één minimale synthetische modelaanroep van 11 tokens uitgevoerd; geen examendata, BiNaS-inhoud, afbeeldingen of leerlinggegevens zijn verstuurd. De huidige PR-wijzigingen hebben geen modelaanroepen, deployments of R2-acties uitgevoerd. Workers Free blijft de harde kostenrandvoorwaarde; de interne 7.000-neuronreserve is slechts een marge.
+- De volledige BiNaS-PDF blijft privé en wordt niet naar GitHub of Cloudflare gekopieerd. Nieuwe tabelkoppelingen blijven kandidaten zolang de exacte pagina niet afzonderlijk is gecontroleerd.
+
+CI:
+- Op de eerdere head 524c94b62bba39f19bc0213da0d822de82fd767e slaagde de publish-validatie-run 51664981356.
+- Op head 0208507ffa826c8e92d02613ae92def0abc733c2 waren nieuwe tekst-only tests toegevoegd; de uitgebreide browser-/publishchecks zijn gestart maar moeten voor de uiteindelijke branchhead opnieuw worden gecontroleerd.
+- De latere codeaanpassingen voegen nu ook de Cloudflare-reviewunit-tests toe aan de reguliere Validate website-job. De actuele tests op de laatste branchhead moeten nog volledig slagen voordat PR #179 wordt vrijgegeven of gemerged.
+
+De automatische verwerking blijft standaard fail-closed totdat de feature-variabele, Workers-Free-bevestiging, account-ID en uitsluitend voor Workers AI gescopeerde token zijn ingesteld. De gebruiker hoeft geen batches te selecteren of aan te leveren.
+
+
+Aanvullende auditstappen (24 december 2026):
+- De CI-validatie voert nu ook `node --check` uit op de Cloudflare-reviewrunner en apply-script, plus de tests voor de Cloudflare-validators en usage accounting. De eerdere versie testte de batchplanner wel, maar niet alle nieuwe modelreviewhelpers.
+- Ontbrekende of ongeldige Cloudflare token-usage metadata wordt nu fail-closed behandeld als tijdelijke fout; de runner mag geen nulverbruik aannemen en vervolgens verdergaan.
+- De afbeeldingscontrole weigert veranderlijke branch-URL's, ook wanneer ze naar de eigen repository wijzen. Alleen onveranderlijke commit-URL's met SHA-256-metadata zijn toegestaan.
+- Minimumlengtes zijn aangescherpt voor syllabusbewijs, BiNaS-tabelmotivering en hintstappen.
+- De Cloudflare-documentatie is gecorrigeerd: de gebruiker heeft Workers Free bevestigd; de connector kan billing niet onafhankelijk uitlezen. Er was eerder één minimale synthetische 11-token modelaanroep, maar geen examendata of BiNaS-inhoud is daarmee verstuurd.
+- De nieuwste volledige Validate website-run voor de uiteindelijke branchhead is nog niet afgerond. Een eerdere browser-practical-run bleef lang bezig met het renderen van CV-fragmenten; beoordeel de nieuwe run op zijn eigen SHA en status.
+
+
+## Apply-time validatie en actuele CI — 24 december 2026
+
+De Cloudflare-toepasstap is in PR #179 verder fail-closed gemaakt (actuele gecontroleerde branchhead: `fcdb886452c19cd670797ec37b7772b70f01cb93`). Naast de runner-validatie controleert de toepasstap opnieuw de exacte modellen, het reviewdoel, de tijdstempel, de vraag-ID, de sourceFingerprint, de actuele SHA-256 van het bronbundelbestand, de primaire inhoud via dezelfde deterministische syllabus-/BiNaS-validator en een afzonderlijke reviewerattestatie. Lane-statussen die niet bij de primaire uitvoer passen en onbekende statussen worden geweigerd.
+
+De syntaxfout in de neuronreserveringstest is hersteld in commit `93e3902ec343ddbdaa2e27caac25675eabf4cb0f`. De daaropvolgende PR-validatierun `51671936978` is gestart op de latere head `fcdb886452c19cd670797ec37b7772b70f01cb93`; bij deze handoverupdate staat de job nog op `in_progress`, zonder afgeronde conclusie. De PR blijft draft en is niet gemerged.
+
+De automatische reviewworkflow draait niet op de PR-branch: de `workflow_run`-trigger is beperkt tot succesvolle publicatieruns op `main` of `data/examenverwerker-sync`; geplande en handmatige runs checken `main` uit. De publicatieworkflow sluit de commit/push-stap expliciet uit voor `pull_request`. Er is dus geen examendataset door deze PR-run naar `main` gepubliceerd.
+
+Geen AI-modelaanroepen, R2-acties, Worker-deployments of betaalde resources zijn uitgevoerd. Qwen-Free-toegang blijft onbevestigd; de AI-gates blijven dicht.
+
+
+## Aanvullende Cloudflare-audit — 24 december 2026
+
+PR [#179](https://github.com/aadpors/biologie-in-ontwikkeling/pull/179) blijft open en draft; niets is naar `main` gemerged. De nieuwste wijzigingen in deze audit voegen drie extra waarborgen toe:
+
+- De uitvoerder pinnt gegenereerde correctievoorschriftbeelden uit een content-hash-URL op `main` aan de exacte repositorycommit die hij heeft uitgecheckt. Voor iedere afbeelding worden de feitelijke bytes vóór de AI-call gecontroleerd op SHA-256, grootte en MIME-type. Gedeelde contextbeelden worden binnen een batch slechts eenmaal opgehaald.
+- De toepasstap accepteert machine-resultaten met afbeeldingen alleen als de image-integriteitscontrole is vastgelegd. Het reviewbestand moet bovendien afkomstig zijn van exact dezelfde Git-commit als de checkout waarin de toepasstap draait.
+- Nieuwe regressietests controleren commit-pinning, image-hashes, tijdelijke downloadfouten, cachehergebruik, metadata-conflicten en het weigeren van reviewbestanden uit een andere repositorycommit.
+
+Op head `a962d72fd3e19ce5e7fb11335d0c486c39ba01ab` was de reguliere `validate`-job geslaagd, inclusief syntaxcontroles en tests van de batchplanner en Cloudflare-reviewhelpers. De homepage-, beheer- en leerlingaccount-browserjobs waren eveneens geslaagd. De oefenmodulebrowserproef en enkele overige browserjobs liepen nog; beoordeel de uiteindelijke CI opnieuw op de nieuwste branchhead na deze aanvullende wijzigingen.
+
+De automatische reviewworkflow blijft uitgeschakeld. Er zijn in deze vervolgstappen geen examenvragen door een AI-model verwerkt, geen R2-acties uitgevoerd, geen Worker gedeployed en geen betaalde resources geactiveerd. De volledige BiNaS-PDF blijft privé.
+
+
+## Actuele controle na retry-aanpassing — 24 december 2026, 22:30 UTC
+
+Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gemerged).
+
+- De aanpassing aan `ai-exam-bundles/review.html` laat de browsermatige SHA-256-controle van reviewbronafbeeldingen maximaal drie keer proberen bij tijdelijke netwerk-/serverfouten. Permanente HTTP-fouten en hashverschillen blijven blokkeren.
+- De actuele Validate website-run `51678390457` is afgerond met conclusie `failure`. De `validate`-job, AI-bronreviewbrowser, homepagebrowser, beheerbrowser, leerlingaccountbrowser en praktijksetbrowser slaagden. De afzonderlijke `browser-practical`-job faalde.
+- De fout zit niet in de AI-reviewwerkbank en is niet aangetoond als een GitHub-raw 503. De bestaande oefenmodulebrowserproef vond in een complexe contextgroep vier afbeeldingen die niet geladen waren (`naturalWidth: 0`); de assertion faalde in `tests/examenoefenen-browser-test.cjs` rond regel 349. De retry-aanpassing in `review.html` lost dit niet op, omdat het om de reguliere oefenmodule gaat. Dit moet apart worden onderzocht aan de hand van de betreffende afbeeldings-URL's en bronbestanden; de test mag niet worden afgezwakt om een echte ontbrekende afbeelding te maskeren.
+- De apply-time validatie is statisch gecontroleerd op aansluiting van de validatorargumenten: `validateSyllabusResult` ontvangt de vraagidentiteit, taxonomie, syllabus-specificatietekst en niveau; `validateBinasResult` ontvangt vraagidentiteit en BiNaS-index. Er zijn nog geen afzonderlijke gerichte tests voor het apply-script zelf. Die blijven een open punt vóór samenvoegen.
+- De Cloudflare AI-workflow blijft fail-closed. Geen examenvragen verwerkt, geen modelaanroepen, geen R2-acties, geen deployments en geen betaalde resources.
+- De browser-practical-fout is dus een bestaande oefenmodule-/bronbeeldregressie die nader onderzoek vereist; de PR is niet klaar om te mergen.
+
+
+## Hervatte publicatiecontrole — 24 december 2026, 22:50 UTC
+
+- Branchhead bij start van deze controle: `ee6c619f4174153d2886ab19b5a8eaa661574902`; PR #179 blijft open, draft en niet gemerged.
+- De diagnostische browserassertion in `tests/examenoefenen-browser-test.cjs` registreert nu per afbeelding ook de volledige `currentSrc/src` en `alt`-tekst naast `naturalWidth`, gerenderde breedte en laadstatus. Daarmee kan een herhaalde fout worden herleid tot concrete bronbestanden in plaats van alleen vier mislukte afbeeldingen.
+- Nieuwe publicatie-/validatierun: `51681188778` (push-run op de publicatieworkflow). Op 22:50 UTC waren de broncheckout, chunkherstel, detectie van gewijzigde data, CE-rubriceringsdekking, datasetbouw en installatie van PyMuPDF geslaagd. Het renderen van correctievoorschriftfragmenten liep nog; de latere website- en browsercontroles waren nog niet gestart. Er is dus nog geen nieuwe uitkomst voor de vier afbeeldingen.
+- De runnerlogs waren tijdens de lopende stap nog niet via de GitHub-logendpoint beschikbaar. Niet concluderen dat de run geslaagd of vastgelopen is zolang de job nog `in_progress` meldt.
+- De handover wordt na de uiteindelijke CI-uitkomst opnieuw aangevuld. De apply-scripttests blijven open; de huidige tests controleren wel commitbinding en syllabus-herbeoordeling, maar nog niet het volledige bestandssysteem-/ledgerpad van de toepasstap.
+- Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployments en geen betaalde resources. De AI-workflow blijft uitgeschakeld zolang Free-modeltoegang niet expliciet bevestigd is.
+
+
+## Apply-validatie uitgebreid — 24 december 2026, 22:53 UTC
+
+- De eerdere publicatierun `51681188778` werd uiteindelijk geannuleerd tijdens het renderen van CV-fragmenten. De eerder afgeronde stappen (broncheckout/chunkherstel, fingerprintdetectie, CE-rubriceringsdekking en datasetbouw) waren succesvol; de AI-bundelbuild, sitevalidatie en browserproef zijn daardoor niet uitgevoerd. Het artifact met reviewkandidaten is wel aangemaakt, maar is uitsluitend een CI-artifact en is niet naar de live site gepubliceerd.
+- Het opnieuw uitvoeren van de geannuleerde job werd eveneens geannuleerd tijdens checkout. Er is nu een nieuwe PR-check aangemaakt voor de actuele branchhead; run `51681553235`, job `159757974336`, stond om 22:53 UTC op `queued`. Wacht op deze check en controleer de volledige jobuitkomst.
+- `scripts/apply-cloudflare-content-review.mjs` heeft nu afzonderlijk testbare checks voor de review-envelope (schema, doel, exacte modellen, commitbinding en tijdstempel), compatibiliteit van lane-/modelstatussen en manifestbinding inclusief veilig relatief bundelpad en SHA-256-vorm. De toepasstap gebruikt deze helpers.
+- Drie gerichte tests zijn toegevoegd voor vervalste reviewmetadata, conflicterende statuscombinaties en onjuiste fingerprint/hash/pad-binding. De PR-pathfilter van `publish-examenoefenen.yml` is uitgebreid zodat wijzigingen aan de AI-reviewutils, runner, apply-script en bijbehorende tests daadwerkelijk de PR-validatie starten.
+- Deze wijzigingen zijn nog niet CI-bevestigd; controleer de check op commit `0fb40cc28f2945c15b70ff9072798d56f91dddbf`. Geen merge zolang tests niet slagen.
+- De AI-reviewworkflow blijft uitgeschakeld. Geen Cloudflare-modelcalls, geen R2, geen Worker-deployment en geen betaalde resources.
+
+
+## CI vervolg en bronbeeldretry — 25 december 2026
+
+- Branchhead bij deze update: `023db002b1406fcf2484263ef84b4aa53db6265d`; PR #179 blijft draft en niet gemerged.
+- Validate website-run `51747950941`: de reguliere validate-, homepage-, admin-, learner-account- en praktijksetbrowserjobs slaagden. `browser-practical` slaagde nu ook. De aparte `ai-source-review-browser` faalde op één afbeelding in kandidaat `vwo-2021-t1`, vraag 20: contextfragment 12, HTTP 503 vanuit raw.githubusercontent.com. De overige vijf afbeeldingen voor die vraag zijn SHA-256 geverifieerd. Dit is een tijdelijke upstream/serverrespons, geen hashmismatch.
+- Publish reviewed exams-run `51747950974` eindigde met succes voor de PR-check. Omdat dit een pull-request-run is, is er geen live publicatie of commit naar main uitgevoerd.
+- De AI-reviewwerkbankretry is aangepast van 3 korte pogingen naar 5 pogingen met exponentiële wachttijden van 1, 2, 4 en 8 seconden. Permanente HTTP-fouten en SHA-256-mismatches blijven direct blokkeren. Commit: `023db002b1406fcf2484263ef84b4aa53db6265d`. Nieuwe CI moet deze wijziging nog valideren.
+- Eerstvolgende stap: poll de nieuwe workflowruns op branchhead `023db002b1406fcf2484263ef84b4aa53db6265d`; bij een nieuwe AI-browserfout inspecteer exacte URL/status en maak geen test minder streng. Daarna doorgaan met apply-scriptintegratietests en reviewer-onafhankelijkheidsaudit.
+- Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment, geen betaalde resources. Workflow blijft uitgeschakeld; PR niet mergen.
+
+
+## CI groen na bronafbeeldingretry — 25 december 2026
+
+- Branchhead bij controle: `c542dc76ac6fed68c8e466178b6e8be317191977`; PR #179 is nog draft, niet gemerged.
+- Validate website-run `51751896584` volledig geslaagd: validate, homepage, practice, admin, learner-account, browser-practical en ai-source-review-browser. De retry heeft de tijdelijke 503 in de AI-bronreviewbrowser niet opnieuw laten falen.
+- Publish reviewed exams-run `51751896587` geslaagd als PR-check. Geen live publicatie, omdat het een pull-request-event is.
+- Apply-script audit: fingerprint-/manifest-/hashbinding, veilige bundelpaden, actuele rubric-hercontrole en statusvalidatie zijn aanwezig. Nog niet afgedekt door end-to-end fixtures: complete tijdelijke-repository apply, fout bij gedeeltelijke bestandsschrijfactie, ledger-rollback en alle BiNaS-/syllabusresultaatpaden.
+- Belangrijk resterend inhoudelijk risico: de “verifier” wordt nu alleen gecontroleerd op vraag-ID, fingerprint, verdict=pass, lege issues en een rationale van minimaal 20 tekens. Er is geen verplichte gestructureerde checklist per inhoudelijk criterium. Dat maakt de reviewer-attestatie te dun om echte onafhankelijkheid te bewijzen; deze workflow blijft daarom uitgeschakeld en PR blijft ongemerged. Volgende verbetering: expliciete, toetsbare reviewer-checks per lane plus tests voor ontbrekende/afgekeurde checks; daarna apply-integratietests.
+- Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources.
+
+
+## Reviewer-attestatie aangescherpt — 25 december 2026
+
+- Na groene retry-CI op commit `c542dc76ac6fed68c8e466178b6e8be317191977` is de verifier-eis aangescherpt. De runner en apply-stap gebruiken nu dezelfde helper `validateReviewerAttestation`.
+- Een pass-attestatie vereist nu vier expliciete positieve checks: `source_content`, `taxonomy_or_table_index`, `official_answer_alignment` en `policy_and_uncertainty`, plus passende vraag-ID/fingerprint, lege issues en een rationale van minimaal 40 tekens. De prompt vraagt deze checks ook als gestructureerd JSON.
+- Test toegevoegd voor ontbrekende, onware en onvolledige checks en te korte rationale. Commits: helper `0900a2ad`, runner `5abe6ced`, apply `66dc4f1a`, test `1bc7da44` (PR-head).
+- Dit maakt de beoordeling beter controleerbaar maar bewijst op zichzelf geen modelonafhankelijkheid; het blijft een AI-attestatie. Geen automatische goedkeuring voor inhoud of live publicatie.
+- CI-run IDs voor de nieuwe PR-head waren bij handover-update nog niet beschikbaar via commit-run lookup. Eerst CI afwachten en eventuele fouten repareren; niet mergen zolang checks niet groen zijn.
+- Geen Cloudflare AI-aanroepen, R2-acties, Worker-deployment of betaalde resources.
+
+
+## CI vervolg: afbeeldingsdiagnose en reviewer-check helper — 25 december 2026
+
+- Branchhead vóór laatste helperfix: `e34dbb2f19527a93be6d764c6ca5d570d9244114`; PR #179 blijft draft en ongemerged.
+- Publish reviewed exams-run `51753408129` slaagde als PR-check. De browser-practical test slaagde in de validate-run `51753407936`, maar de unit-suite faalde op test 23 in `tests/cloudflare-content-review-utils.test.mjs`: de validator gaf bij ontbrekende checks `undefined` terug in plaats van strikt `false`. De overige reviewer-check gevallen en de andere tests in die run passeerden.
+- De validator is hersteld met expliciete Boolean-conversie, commit `bab359324586b4681f48c7305d26a4dca954bac6`. CI voor deze head is nog niet verschenen; eerst die run afwachten.
+- De eerdere decodefout in de contextafbeelding is in de nieuwe diagnostische commit niet teruggekomen in browser-practical. Publish PR-check was groen. Geen live publicatie.
+- Apply-script blijft nog zonder volledige tijdelijke-repository end-to-end-/rollbacktests. Na groene CI die testdekking uitbreiden.
+- Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources. PR niet mergen.
+
+
+## Reviewer-prompt onafhankelijkheid aangescherpt — 25 december 2026
+
+- Na de strikt-Boolean fix (`bab359324586b4681f48c7305d26a4dca954bac6`) is de reviewerprompt verder aangescherpt in commit `5ceea16482dacdcf7ab4c384f1fea95db7ce2f01`: reviewer moet eerst zelfstandig een inhoudelijk oordeel afleiden uit bron, officiële syllabus/tabelindex en CV, pas daarna de primaire kandidaat lezen en vergelijken. De kandidaat wordt expliciet als onbewezen behandeld; verschillen of onzekerheid moeten tot reject leiden.
+- Dit verbetert de procedurele onafhankelijkheid, maar twee modelcalls blijven geen formeel bewijs van onafhankelijke juistheid. Menselijke steekproef/goedkeuring en benchmark blijven nodig.
+- CI voor commit `bab359324586b4681f48c7305d26a4dca954bac6` en de promptwijziging is nog niet zichtbaar; check de branchhead en tests voor verdere voortgang. PR #179 blijft draft, niet gemerged.
+- Geen Cloudflare AI-aanroepen, geen R2, geen Worker-deployment of betaalde resources.
+
+## BiNaS-verifierfix en apply-integratie — 25 december 2026
+
+- De CI op head `8d27ec76c8fe7b1cdfd2e29f6e95faa82033b953` was volledig groen: Validate website inclusief browser-practical en AI-source-review-browser; Publish reviewed exams slaagde als PR-check. De publicatiestap die naar `main` commit/pusht was voor het pull-request-event overgeslagen.
+- Inhoudelijke audit vond een mismatch: `validateReviewerAttestation` eist vier checks, maar de BiNaS-reviewprompt vroeg ze niet op. Daardoor zouden BiNaS-resultaten steeds naar `control_required` vallen. Prompt en outputSchema zijn gelijkgetrokken in commit `46fc970acdc50198c290ab5215c93a305f850011`.
+- De testdekking is uitgebreid met tijdelijke Git-fixtures en end-to-endtests voor (1) nieuwe BiNaS-tabelkandidaten die onbevestigd blijven totdat de privépagina is ingezien, (2) `no_binas_needed` met twee geldige attesten en (3) weigering zonder mutatie bij een ontbrekende reviewer-check. Commit `a7260a5b4b0499252107b1c5419c9310bbab7b65`.
+- Validate website-run `51774889970` en Publish reviewed exams-run `51774889939` zijn op 25 december 2026 om 11:04 UTC gestart; ten tijde van deze update waren ze nog niet afgerond. Controleer jobs/logs en repareer eventuele fouten voordat de PR verder kan.
+- Actuele PR-head bij deze handover: `a7260a5b4b0499252107b1c5419c9310bbab7b65`. PR #179 blijft open, draft en niet gemerged.
+- Geen Cloudflare-AI-modelcalls, geen R2-acties, geen Worker-deployment en geen betaalde resources. De Workers Free-gates blijven dicht; BiNaS-PDF blijft privé.
+
+
+## Reviewer ziet geen primaire AI-kandidaat meer — 25 december 2026
+
+- Inhoudelijke audit wees uit dat de tweede modelaanroep eerder weliswaar instructie kreeg eerst zelfstandig te redeneren, maar de primaire AI-uitkomst in dezelfde prompt ontving. Dit bood onvoldoende bescherming tegen anchoring.
+- In de nieuwe implementatie krijgt de reviewer alleen de bronvraag/context/het officiële correctievoorschrift en de relevante officiële taxonomie of BiNaS-tabelindex; huidige rubricering, bestaande hints en primaire AI-uitvoer zijn uit de reviewerprompt verwijderd.
+- De reviewer levert een eigen gestructureerde beoordeling. Runner en apply vergelijken daarna exact de kernvelden: bij syllabus primaire en aanvullende eindterm, concept, specificatie, niveau en werkwoord; bij BiNaS status en set tabel-ID's. Afwijking of ontbrekende beoordeling wordt geweigerd.
+- Tests toegevoegd voor prompt-isolatie, overeenkomende/afwijkende syllabus- en BiNaS-beoordelingen en weigering zonder voortgangs-/ledgermutatie. Deze wijziging staat op de huidige PR-branch; CI moet nog volledig groen worden verklaard.
+- Deze verbetering verkleint anchoring, maar twee modellen kunnen dezelfde fout maken. Menselijke steekproef/goedkeuring blijft nodig. Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources.
+
+
+## Tijdelijke afbeeldingsfout ook in de oefenmodule opgevangen — 25 december 2026
+
+- De publicatiecontrole op head `5a6e90f2e17cae5c639a6660fc3f9ab9291ef678` is na succesvolle bron-/rubriceringsopbouw en PDF-fragmentrendering gefaald tijdens het decoderen van een contextafbeelding in Chromium (`EncodingError: The source image cannot be decoded`). Dat is afzonderlijk van de eerder gevonden 503-inventarisfout.
+- De oefenmodule gebruikt nu per fragment de oorspronkelijke onveranderde bron-URL als bronmetadata. Bij een afbeeldingsfout probeert de browser maximaal vier vertraagde heraanvragen met querycache-bypass; de link naar de originele bron blijft ongewijzigd. Na vier retries blijft de fout zichtbaar en blokkeert de browsercheck nog steeds.
+- De browserregressietest simuleert één HTTP 503 voor een contextafbeelding en eist dat dezelfde bron daarna opnieuw wordt geladen. Ook de normale context- en vraagafbeeldingscontroles wachten nu op succesvolle decode.
+- Deze aanpassing staat op de PR-branch; volledige CI moet nog worden afgewacht. Geen live publicatie, geen Cloudflare-modelcalls, geen R2 en geen betaalde resources.
+
+- Extra testcorrectie op 25 december: de specifieke retry-probe leverde de tweede aanvraag eerst via `route.continue()` aan het externe netwerk, waarmee de algemene lokale bronroute werd omzeild. De retryhandler serveert nu zelf de lokaal SHA-256-gecontroleerde bronbytes; het verwachte pad is daarmee deterministisch: eerste aanvraag 503, tweede aanvraag 200 en decode.
+
+## Apply-hints en dagelijks verbruiksregister — 25 december 2026
+
+De onafhankelijke reviewer ontvangt geen primaire AI-hints. Daarom schrijft de apply-stap niet langer dat beide modellen hintstappen inhoudelijk hebben gecontroleerd. Nieuwe AI-hints blijven `drafted`; uitsluitend een bestaande set van precies twee, eerder als `validated` geregistreerde en structureel geldige hintstappen wordt behouden. De apply-integratietest controleert expliciet dat een eerder gevalideerde hintset niet wordt overschreven bij een herbevestigde BiNaS-tabelkoppeling.
+
+De GitHub Actions-commitstap bewaart voortaan ook het dagelijkse usage-reserveringsbestand wanneer de modelrunner na een reservering faalt. Reviewregisters worden alleen toegevoegd als de apply-stap succesvol eindigde; bij een fout worden dus geen gedeeltelijke rubricerings- of hintwijzigingen gecommit. Bij annulering wordt de commitstap overgeslagen. Dit wijzigt geen quota of betaalplan en activeert geen AI-run.
+
+## Integrale controle groen — 25 december 2026
+
+Actuele PR-head: `e5199f6ef4448d63dedf7de43823ee4e49509e5e`, PR #179 blijft draft, open en ongemerged.
+
+### CI-uitkomsten op deze head
+
+- **Publish reviewed exams** — run `51780280002`: volledig geslaagd.
+  - Examenverwerker-bronsnapshot hersteld en geverifieerd.
+  - CE-2028-rubriceringsdekking voor havo en vwo gevalideerd.
+  - Genormaliseerde examenoefendataset opgebouwd.
+  - Officiële antwoordmodel-/CV-fragmenten gerenderd.
+  - AI-bronbundels opgebouwd en als PR-artifact geüpload; dit is geen inhoudelijke goedkeuring.
+  - Website-/datasetvalidatie en integrale browserproef geslaagd.
+  - De stap `Commit and publish the validated exam dataset to main` is bij het PR-event bewust overgeslagen: er is niets naar `main` gepubliceerd.
+- **Validate website** — run `51780280087`: volledig geslaagd.
+  - Unitvalidatie, homepage, beheeromgeving, oefenmodule, leerlingaccount, lokale leerlingdatabase en AI-bronreviewbrowser geslaagd.
+  - `browser-practical` geslaagd, inclusief controle met de bestaande dataset en de opnieuw opgebouwde dataset.
+
+### Browser- en bronintegriteit
+
+De bronbestanden voor afbeeldingen en PDF's worden uit de exacte, door de dataset vastgelegde Examenverwerker-commit lokaal hersteld. Bestandsgrootte en SHA-256 worden tegen het sync-manifest gevalideerd; PDF-chunks worden ook als samengesteld document op grootte en SHA-256 gecontroleerd. De browser ontvangt de geverifieerde bytes via de oorspronkelijke, commit-vastgelegde URL's. Daarmee blijft de afbeeldingsdecodering en werkelijke paginaweergave getest, zonder de test van een tijdelijke storing op `raw.githubusercontent.com` afhankelijk te maken.
+
+De browserproef controleerde 70/70 gesloten antwoordvormen, vraag- en contextweergave, PDF-/uitwerkbijlageverwijzingen, mobiele invoer en responsive layout. De tijdelijke 503-retry wordt expliciet gesimuleerd: één 503, daarna dezelfde geverifieerde afbeelding opnieuw laden en decoderen. Alleen de bewust opgewekte generieke Chromium-503-melding wordt tijdens die korte test gefilterd; andere HTTP-fouten blijven fouten.
+
+### Resterende blokkades / veiligheidsgrenzen
+
+- Er zijn nog geen Cloudflare AI-inferentieaanroepen gedaan. De workflow blijft uitgeschakeld; de Free-geschiktheid van de tweede verifier is niet expliciet bevestigd.
+- De bronbundels zijn niet goedgekeurd of beschikbaar voor leerlingen; machine-review blijft kandidaatstatus en menselijke controle blijft noodzakelijk.
+- Nieuwe AI-hints blijven concepten. Eerder gevalideerde hintsets worden behouden en niet overschreven.
+- Nieuwe BiNaS-tabelkeuzes blijven onbevestigd totdat de exacte privé-BiNaS-pagina handmatig is gecontroleerd. De volledige BiNaS 7-PDF is niet in de repository opgenomen.
+- Op basis van de Cloudflare-documentatie van 23 december 2026 zijn zowel Gemma 4 26B A4B als Qwen 3.8 27B Workers-Free-geschikt. De Free-toewijzing blijft 10.000 neurons per account per UTC-dag; boven die limiet worden verzoeken geweigerd. De interne reservering is 7.000 neurons, met harde stop bij quota- en betaald-planfouten.
+- Geen R2-actie, Worker-deployment, betaalde resource of Workers Paid-upgrade. Geen live publicatie.
+
+### Volgende veilige stap
+
+De technische PR-basis en regressietests zijn groen. De modelkeuze voor de twee reviewstappen is nu volgens de gepubliceerde Cloudflare-regels geschikt voor Workers Free. De workflow blijft echter uitgeschakeld totdat de expliciete activatiegates en benodigde Workers AI-credentials bewust zijn ingesteld. Er zijn geen examendata aan modellen verstuurd; de 1.031 nog openstaande syllabusdetailbeoordelingen zijn ongewijzigd.
+
+## Herbeoordeling Workers AI Free-modeltoegang — 25 december 2026
+
+De actuele officiële Cloudflare-prijspagina is bijgewerkt op 23 december 2026. Zij noemt expliciet de modellen die een Workers Paid-plan vereisen. De verifier `@cf/qwen/qwen3.8-27b` staat niet op die lijst; de afzonderlijke modelpagina vermeldt vision-ondersteuning en de modelprijzen. De primaire `@cf/google/gemma-4-26b-a4b-it` staat expliciet bij Cloudflares Free-modelvoorbeelden. Daarmee is de gekozen modelcombinatie op basis van de actuele gepubliceerde regels geschikt voor Workers Free.
+
+- Free-toewijzing: 10.000 neurons per account per UTC-dag, gedeeld over Workers AI-gebruik. Verdere verzoeken na uitputting worden geweigerd; boven het Free-quotum is een Workers Paid-plan nodig en dat is hier niet toegestaan.
+- Interne reserve: maximaal 7.000 geschatte neurons per UTC-dag; de workflow moet stoppen bij 429/quota-uitputting, 403/paid-only of onbekende uitvoeringsfouten.
+- Deze documentatiecontrole is geen modeltest. Er is geen modelaanroep op examendata uitgevoerd.
+- De AI-workflow blijft uitgeschakeld tot de expliciete activatievariabelen en token opzettelijk zijn ingesteld. Geen R2, geen Worker-deployment, geen betaalde resource en geen live publicatie.
+
+Officiële bronnen:
+- https://developers.cloudflare.com/workers-ai/platform/pricing/ (bijgewerkt 23 december 2026)
+- https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/
+
+## Actuele stand PR #179 — 25 december 2026
+
+- Actuele gecontroleerde PR-head: `7389fccf767d9118f73a4b86f66bd46354c88232`.
+- PR #179 is open, draft en niet gemerged. De branch is niet naar `main` geïntegreerd.
+- **Publish reviewed exams** — run [51781558065](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51781558065): volledig geslaagd. De stap die de gevalideerde examendataset naar `main` zou publiceren is bij dit pull-request-event overgeslagen.
+- **Validate website** — run [51781558041](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51781558041): volledig geslaagd. Inclusief unitvalidatie, examendataset, beheeromgeving, oefenmodule, leerlingaccounts, lokale leerlingdatabase, AI-bronreviewbrowser en praktische Chromium-proeven.
+- De actuele CI bevestigt de technische bouw- en regressiechecks; zij is geen inhoudelijke goedkeuring van de 1.189 AI-bronbundels.
+- De inhoudelijke voortgang blijft 158/1.189 detailherbeoordeelde vragen en 1.031 openstaande vragen. De AI-bronbundels blijven kandidaat/pending; geen examenvragen zijn door deze workflow beoordeeld.
+- De Cloudflare-reviewworkflow blijft uitgeschakeld. Er is geen modelinferentie vanuit deze workflow uitgevoerd, geen R2-aanroep, geen Worker-deployment, geen betaalde resource en geen live publicatie uitgevoerd.
+- De gebruiker heeft Workers Free bevestigd. De gekozen modellen zijn volgens de officiële Cloudflare-documentatie van 23 december 2026 geschikt voor Workers Free. De interne grens van 7.000 neurons blijft uitsluitend een aanvullende workflowreserve, geen factuurbeveiliging. Bij iedere quota-, paid-only- of onbekende uitvoeringsfout moet de workflow stoppen.
+- De volledige BiNaS 7-PDF blijft privé en buiten GitHub/Cloudflare. Nieuwe BiNaS-tabelkeuzes blijven onbevestigd totdat de exacte privépagina is gecontroleerd.
+
+## Rubriceringsbatch havo 2022 tijdvak 1 — vragen 31–38 — 25 december 2026
+
+- De acht vragen zijn als één samenhangende contextgroep beoordeeld: `b2c5efb9a46e7634c5a5-context-07`, **Vaccinatie tegen mazelen**. Vraagtekst, contextfragmenten/afbeeldingen en officieel correctievoorschrift zijn gecontroleerd aan de hand van de volledige Examenblad-bron.
+- Vraag 31: O3.1, specificatie 3 (verworven/specifieke afweer).
+- Vraag 32: O2.3, specificatie 1 (bouw en werking zenuwstelsel).
+- Vraag 33: O1.3, specificatie 3 (longventilatie).
+- Vraag 34: `no_direct_match`. De vraag toetst alleen de chemische klasse van een receptor. Het woord receptoreiwit staat als deelconcept bij M2.2, maar de bijbehorende specificatie over membraantransport wordt niet getoetst; een directe koppeling zou geforceerd zijn. Vraag behouden met expliciete motivering.
+- Vraag 35: O1.6, specificatie 1 (route door de bloedsomloop). De overgang vanuit het lymfevatenstelsel staat gegeven en wordt niet als zelfstandige leerhandeling getoetst.
+- Vraag 36: O3.1, specificatie 2 (aangeboren/niet-specifieke afweer).
+- Vraag 37: O1.3, specificatie 1 (bouw van gaswisselingsorganen; aanwijzen van de bronchiole).
+- Vraag 38: O3.1, specificatie 3 (verworven/specifieke afweer en immunologisch geheugen).
+- Voor de zeven toegewezen specificaties is het mastery-niveau **benoemen**; het relevante syllabuswerkwoord is telkens **beschrijven**. Er zijn geen aanvullende eindtermen toegevoegd omdat de antwoordmodellen geen tweede zelfstandige specificatiekoppeling vereisen.
+- Alle acht records zijn gemarkeerd als inhoudelijk herbeoordeeld tegen de CvTE-syllabi havo/vwo CE 2028, versie 2. Het havo-totaal staat daarmee op **166 van 630**; nog 464 havo-vragen en 559 vwo-vragen wachten op detailherbeoordeling (totaal 1.023).
+- De officiële BiNaS-voortgang is niet gewijzigd; er is geen BiNaS-tabelinhoud gecontroleerd of vrijgegeven. AI-bronbundels blijven pending en niet beschikbaar.
+- Bronnen: [officiële opgave havo 2022 tijdvak 1](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-1-o.pdf), [officieel correctievoorschrift en aanvulling](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-1-c.pdf), [CvTE-syllabus havo 2028 versie 2](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- Geen Cloudflare-aanroep, modelinferentie, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
+
+## Rubriceringsbatch havo 2022 tijdvak 1 — vragen 39–44 — 25 december 2026
+
+- De zes vragen zijn als één samenhangende contextgroep beoordeeld: `b2c5efb9a46e7634c5a5-context-08`, **Gieren in gevaar**. Vraagfragmenten, contextafbeelding, de grafiek en het officiële correctievoorschrift zijn gecontroleerd.
+- Vraag 39: P1.2, specificatie 1 (verloop van stoffenkringlopen). Bacteriën staan in vak 3 en gieren in vak 2. Let op de aanvulling: wie alleen de termen 'reducenten' en 'consumenten' noemt, krijgt daarvoor samen 1 scorepunt; de genummerde vakken zijn de volledige uitwerking.
+- Vraag 40: A11 (domein-A-eindterm Vorm-functie denken; in het register heeft domein A geen afzonderlijke numerieke specificatieverwijzing). Het register gebruikt daarom `specification_ref: A11`, beheersingsniveau `vaardigheid` en werkwoord `n.v.t.`; inhoudelijk sluit de vraag aan bij de eerste specificatie: van gegeven vorm naar functie redeneren. De kale kop heeft onder meer voordelen voor infectierisico, poetsgedrag en voedselopname; per antwoord is een passend gevolg voor de overlevingskans nodig.
+- Vraag 41: O2.1, specificatie 1 (bijdrage van de huid aan homeostase). Warmte wordt naar de huid van de kop vervoerd; het ontbreken van veren geeft weinig isolatie en grotere warmteafgifte.
+- Vraag 42: O1.4, specificatie 3 (factoren die de vertering beïnvloeden). De primaire route is het oplossen van bot/kalk door maagzuur, waardoor voedingsstoffen beschikbaar komen. Het correctievoorschrift accepteert daarnaast een alternatieve volledige route vanuit O3.1, specificatie 2: de lage pH doodt ingeslikte ziekteverwekkende bacteriën. Die alternatieve route staat als aanvullende match geregistreerd en is niet cumulatief vereist.
+- Vraag 43: O1.5, specificatie 3 (rol van lever en nieren bij uitscheidingsprocessen). De vraag onderscheidt bloed, gal, voorurine en levercellen als locaties/routes voor ophoping van een persistent gif; de officiële sleutel is wel / niet / niet / wel.
+- Vraag 44: P1.3, specificatie 2 (rol van biotische factoren bij ecosysteemdynamiek). De zelfstandige grafiekafleiding is aanvullend gekoppeld aan A8 (domein A: gegevens uit grafieken halen); ook hier gebruikt het register `A8`, `vaardigheid` en `n.v.t.` volgens het vaste domein-A-schema. Minder gieren leidt tot meer aaseters per karkas, langere foerageertijd en langere aanwezigheid van karkassen; daarmee neemt het contact en de verspreiding van ziekteverwekkers toe. A8, specificatie 1 is aanvullend gekoppeld omdat het correctievoorschrift expliciet een grafiek-afgeleide verandering als zelfstandig scorepunt vereist.
+- Het havo-totaal staat nu op **172 van 630**; nog 458 havo-vragen en 559 vwo-vragen wachten op detailherbeoordeling (totaal 1.017).
+- De BiNaS-voortgang is niet aangepast: bestaande verwijzingen naar 93B, 87A/87B en 82F blijven uitsluitend metadata. Er is geen BiNaS-PDF of tabelinhoud ingezien, gevalideerd of verspreid.
+- Bronnen: [officiële opgave havo 2022 tijdvak 1](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-1-o.pdf), [officieel correctievoorschrift en aanvulling](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-1-c.pdf), [CvTE-syllabus havo 2028 versie 2](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- Validatie van de voorafgaande rubriceringsbatch: `Validate website` run [51785777046](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51785777046) geslaagd. De eerste publicatierun [51785777008](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51785777008) kreeg bij de browserproef een tijdelijke HTTP 503 voor een officiële PDF; dezelfde praktijktest haalde de bron daarna met HTTP 200 op en de onafhankelijke websitevalidatie slaagde. De mislukte job is opnieuw gestart; de nieuwe PR-commit laat een volledige hercontrole uitvoeren.
+- Geen Cloudflare-aanroep, modelinferentie, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd. PR #179 blijft draft en ongemerged; alle publicatiestappen naar `main` worden bij PR-events overgeslagen.
+
+## Rubriceringsbatch havo 2022 tijdvak 2 — vragen 1–3 — 25 december 2026
+
+- De drie vragen zijn als één samenhangende contextgroep beoordeeld: `83ca6b184b0624a7d62b-context-01`, **IJzertekort in de topsport**. De opgave en het officiële correctievoorschrift zijn gecontroleerd, evenals de exacte specificaties in de CvTE-syllabus havo CE 2028 versie 2.
+- Vraag 1: O1.3, specificatie 4 (zuurstoftransport en de rol van hemoglobine). Daarnaast M2.3, specificatie 6 (aerobe dissimilatie en energievoorziening), omdat dit een tweede afzonderlijk scorepunt in de antwoordketen is.
+- Vraag 2: A8 (natuurwetenschappelijk instrumentarium). De kandidaat haalt gegevens uit tabel 1, vergelijkt verhoudingen en past de gegeven formule toe. De drie uitspraken zijn volgens het officiële correctievoorschrift: juist, onjuist, juist. Voor de berekening van ferritinegebonden ijzer volgt circa 1,4 gram verschil. De domein-A-registratie gebruikt de vaste velden `specification_ref: A8`, `mastery_level: vaardigheid`, `mastery_verb: n.v.t.`.
+- Vraag 3: `no_direct_match`. De vraag gaat specifiek over ijzerafhankelijke regulatie van Dmt1- en ferroportine-genexpressie. M3.1 behandelt DNA/RNA/eiwitrelaties, verschillen in eiwitten tussen celtypen, eiwitfuncties en fenotype; M3.2.3 behandelt genexpressie als oorzaak van celdifferentiatie. Geen van die specificaties toetst de gevraagde regulatie. M2.2.1 over membraantransport is niet rechtstreeks van toepassing, omdat de functies van de transporteiwitten al in de opgave worden beschreven. De vraag wordt behouden met gemotiveerde `no_direct_match`, niet geforceerd gekoppeld.
+- Het havo-totaal staat nu op **175 van 630**; nog 455 havo-vragen en 559 vwo-vragen wachten op detailherbeoordeling (totaal 1.014).
+- De BiNaS-voortgang is niet aangepast. De bundel van vraag 1 bevat metadata voor tabellen 83E en 68A; die zijn hier niet gecontroleerd aan de hand van de privé-BiNaS 7-PDF en blijven uitsluitend metadata. Voor vragen 2 en 3 is geen geforceerde BiNaS-verwijzing toegevoegd.
+- Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- Validatie van de voorafgaande rubriceringsbatch op PR-head `54c0fb606a2652849cf57845126a658e82ce8363`: **Publish reviewed exams** run [51787695342](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51787695342) en **Validate website** run [51787695340](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51787695340) zijn beide volledig geslaagd. De publicatiestap naar `main` is bij het PR-event bewust overgeslagen.
+- Geen modelinferentie, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd. PR #179 blijft draft en ongemerged.
+
+
+## Rubriceringsbatch havo 2022 tijdvak 2 — context Avocado, vragen 4–11 — 25 december 2026
+
+- De volledige context Avocado is als één groep beoordeeld: vragen 4–11 (83ca6b184b0624a7d62b). De context begint bij vraag 4 en loopt door tot en met vraag 11; vraag 12 opent een nieuwe context, Borstvoeding. De opgave, de afbeeldingen bij de plantdoorsneden, het officiële correctievoorschrift en de CvTE-syllabus havo CE 2028 versie 2 zijn naast elkaar gecontroleerd.
+- Vraag 4: O1.6 Transport, specificatie 2. De vraag toetst de relatie tussen bloedvaten, vaatweerstand en bloeddruk. Het correctievoorschrift verlangt de keten: hogere osmotische waarde/concentratie natriumionen, meer waterretentie en daardoor hogere bloeddruk; vaatverwijding verlaagt vervolgens de weerstand en de bloeddruk.
+- Vraag 5: O1.5 Uitscheiding, specificatie 3. De kandidaat identificeert reabsorptie/terugresorptie in de nierbuisjes als proces dat de uitscheiding van natriumionen regelt. Correctievoorschrift: B.
+- Vraag 6: O1.6 Transport, specificatie 2. De kandidaat koppelt de elasticiteit van bloedvatwanden aan het type bloedvat. Correctievoorschrift: C (elastischer, slagaders).
+- Vraag 7: no_direct_match. De vraag gaat over groeibeperkende omgevingsfactoren voor de avocadoplant (temperatuur, water en zuurstof). M2.3.9 gaat specifiek over de invloed van temperatuur en pH op enzymwerking; O1.2.1 over de rol van fotosynthese als basis voor assimilatie/dissimilatie. Geen van beide beschrijft de daadwerkelijk getoetste beoordeling van groeifactoren. Correctievoorschrift: temperatuur wel, water wel, zuurstof niet.
+- Vraag 8: P1.1 Energiestroom, specificatie 2 (heterotroof organisme); de aanvullende beoordeling van de uitspraak over producenten valt binnen hetzelfde P1.1-subdomein en wordt in dezelfde eindtermregistratie verantwoord. O3.1 Afweer, specificatie 5 is de enige afzonderlijke aanvullende eindterm (onderscheid tussen typen ziekteverwekkers, waaronder bacteriën). Correctievoorschrift: bacterie onjuist, producent onjuist, heterotroof juist.
+- Vraag 9: M2.3 Assimilatie en dissimilatie, specificatie 6. De waterverzadigde bodem veroorzaakt zuurstoftekort bij wortelcellen, waardoor de aerobe dissimilatie en daarmee de energievoorziening worden beperkt. Het correctievoorschrift verlangt dat zuurstoftekort wordt genoemd.
+- Vraag 10: no_direct_match. De kandidaat identificeert de xyleem-/houtvaten waarin anorganische sapstroom plaatsvindt. O1.6 is expliciet gericht op de menselijke bloedsomloop; O1.1 specificeert geen plantkundig xyleemtransport en M2.2 betreft transport op celniveau. Correctievoorschrift: D (Q en S). Er is geen directe specificatiekoppeling geforceerd.
+- Vraag 11: M7.1 Erfelijke eigenschap, specificatie 1. De kandidaat verklaart dat de resistentie van de onderstam niet via het zaad wordt doorgegeven wanneer de bloemdragende plant niet-resistent is. Het correctievoorschrift accepteert dat de erfelijke eigenschappen afkomstig zijn van de bloemdragende plant en/of dat alleen de niet-resistente genen worden doorgegeven.
+- De detailreviewstand komt hiermee op **183 van 1.189 vragen**: havo **183/630** (447 resterend), vwo **0/559** (559 resterend); samen **1.006 vragen** nog te beoordelen. Dit telt ook de twee inhoudelijk beoordeelde vragen met no_direct_match mee als afgeronde detailreview.
+- De bestaande SLO-2029-velden blijven uitsluitend gearchiveerd/inactief; de actieve koppelingen in deze batch gebruiken alleen de CvTE-syllabi CE 2028 versie 2. Bestaande BiNaS-voortgang is niet aangepast. Er is geen controle van de privé-BiNaS 7-PDF uitgevoerd en geen nieuwe tabelverwijzing goedgekeurd.
+- Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- De wijziging staat uitsluitend op de draft-branch van PR #179. De CI-controles worden tegen de nieuwe PR-head gecontroleerd; publicatie naar main wordt bij PR-events overgeslagen.
+- Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd. PR #179 blijft draft en ongemerged.
+
+
+## Rubriceringsbatch havo 2022 tijdvak 2 — context Borstvoeding, vragen 12–17 — 25 december 2026
+
+- De volgende contextgroep van examen HA-1018-a-22-2 is beoordeeld: **Borstvoeding**, vragen 12–17 (exam_key 83ca6b184b0624a7d62b). De context begint bij vraag 12; vraag 18 opent de nieuwe context “Hoelang nog voor de Yangtze-bruinvissen?”. De opgave, de bijbehorende figuren, het officiële correctievoorschrift en de CvTE-syllabus havo CE 2028 versie 2 zijn naast elkaar gecontroleerd.
+- Vraag 12: **M3.2 Celdifferentiatie, specificatie 3**. Bij differentiatie van dekweefselcel naar melkproducerende cel verandert de expressie van specifieke genen voor melkproductie. Correctievoorschrift: A.
+- Vraag 13: **O2.2 Hormonale regulatie, specificatie 1**. Oxytocine bereikt de melkklieren via het bloed; melkklieren zijn exocrien doordat melk via afvoerkanalen wordt afgegeven. Correctievoorschrift: B.
+- Vraag 14: **O2.1 Homeostase, specificatie 3**. FIL-eiwit remt de melkproductie; dat is negatieve terugkoppeling. Omdat FIL in deze context als lokaal eiwit in moedermelk werkt en niet als hormoon wordt beschreven, is de algemene regelkring-specificatie O2.1.3 gebruikt, niet O2.2. Correctievoorschrift: A.
+- Vraag 15: **O3.1 Afweer, specificatie 3**. Antistoffen uit moedermelk geven het kind passieve natuurlijke immuniteit. Correctievoorschrift: D.
+- Vraag 16: **P4.3 Selectie, specificatie 1**, met **O1.4 Vertering, specificatie 3** als aanvullende zelfstandige eindterm. De eerste uitspraak betreft het selectievoordeel van bifidobacteriën die oligosachariden als voedingsbron kunnen gebruiken; de tweede betreft het ontbreken van enzymen voor de afbraak van lacto-N-tetraose in het spijsverteringsstelsel van baby's. Het correctievoorschrift geeft achtereenvolgens juist, juist, onjuist. De derde uitspraak over de moleculaire samenstelling is niet geforceerd gekoppeld aan M2.3.5: die specificatie gaat over assimilatieprocessen die bouwstoffen opleveren, niet over een losse classificatie van de getoonde molecuulstructuur.
+- Vraag 17: **O1.4 Vertering, specificatie 4**. Een verhoogde darmperistaltiek verkort de verblijfsduur van voedselbrij in de dikke darm, zodat effectieve waterresorptie niet mogelijk is. Correctievoorschrift: de verkorte verblijfsduur in de dikke darm moet blijken.
+- De detailreviewstand komt hiermee op **189 van 1.189 vragen**: havo **189/630** (441 resterend), vwo **0/559** (559 resterend); samen **1.000 vragen** nog te beoordelen. Dit telt alle zes vragen in deze groep mee als afgeronde detailreview.
+- De actieve rubricering gebruikt alleen de CvTE-syllabi CE 2028 versie 2. SLO-2029-velden blijven gearchiveerd/inactief. De BiNaS-voortgang is niet aangepast; er is geen controle van de privé-BiNaS 7-PDF of nieuwe tabelverwijzing uitgevoerd.
+- Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- Bij controle van de voorgaande Avocado-batch werd een dubbele P1.1-eindterm in de eerste opslagvorm gevonden. Dit is gecorrigeerd: vraag 8 bevat nu één primaire P1.1-verwijzing (specificatie 2; de producentuitspraak blijft inhoudelijk in dezelfde P1.1-rationale/evidence opgenomen) en uitsluitend O3 als afzonderlijke aanvullende eindterm. Een tweede validatorcontrole loopt na die correctie.
+- Alle wijzigingen staan uitsluitend op de draft-branch van PR #179. De CI-controles worden tegen de actuele PR-head gecontroleerd; publicatie naar `main` wordt bij PR-events overgeslagen. PR #179 blijft draft en ongemerged.
+- Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
+
+
+## Rubriceringsbatch havo 2022 tijdvak 2 — context Yangtze-bruinvissen, vragen 18–21 — 25 december 2026
+
+- De volgende contextgroep is beoordeeld: **Hoelang nog voor de Yangtze-bruinvissen?**, vragen 18–21 (exam_key 83ca6b184b0624a7d62b). De opgave, de kaart en de contextinformatie, het officiële correctievoorschrift en de CvTE-syllabus havo CE 2028 versie 2 zijn naast elkaar gecontroleerd.
+- Vraag 18: **P4.4 Soortvorming, specificatie 1**. Geografische isolatie en het ontbreken van voortplanting bewijzen niet op zichzelf dat twee populaties aparte soorten zijn; het criterium is reproductieve isolatie. Het correctievoorschrift accepteert onder meer dat bij paring vruchtbare nakomelingen kunnen ontstaan, dat genetische verschillen klein zijn of dat de scheidingstijd te kort is geweest.
+- Vraag 19: **P4.3 Selectie, specificatie 1**. De vraag vraagt welke factoren de hogere frequentie van bepaalde allelen kunnen selecteren. Voor luchtademende bruinvissen is zuurstofconcentratie in het water geen selecterende factor; de diepte waarop prooidieren voorkomen kan dat wel zijn. Correctievoorschrift: C.
+- Vraag 20: **O1.5 Uitscheiding, specificatie 3**. ADH en de osmotische waarde van urine worden beoordeeld in relatie tot waterhuishouding en nierfunctie. Yangtze-bruinvissen geven minder ADH af en hebben een lagere osmotische waarde van de urine dan de zoutwatervariant. Correctievoorschrift: D.
+- Vraag 21: **no_direct_match**. De vraag gaat over uitstervingsrisico in een zeer kleine populatie door beperkte genetische variatie of inteelt met recessieve afwijkingen. P4.2.1 specificeert het ontstaan van genetische variatie door willekeurige mutatie; P4.1.2 gaat over veranderingen in genotype- en fenotypefrequenties in tijd en ruimte. Geen van beide beschrijft rechtstreeks de gevolgen van kleine populaties, genetische drift of inteelt. Er is geen geforceerde CE-koppeling gemaakt.
+- De detailreviewstand komt hiermee op **193 van 1.189 vragen**: havo **193/630** (437 resterend), vwo **0/559** (559 resterend); samen **996 vragen** nog te beoordelen. Dit telt alle vier vragen in deze groep, inclusief de gemotiveerde no_direct_match bij vraag 21, mee als afgeronde detailreview.
+- De actieve rubricering gebruikt uitsluitend de CvTE-syllabi CE 2028 versie 2. SLO-2029-velden blijven gearchiveerd/inactief. BiNaS-voortgang is niet aangepast; geen privé-BiNaS 7-PDF of tabelverwijzingen beoordeeld.
+- Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- De wijzigingen staan uitsluitend op de draft-branch van PR #179. CI-controles worden tegen de actuele PR-head gecontroleerd; publicatie naar `main` wordt bij PR-events overgeslagen. PR #179 blijft draft en ongemerged.
+- Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
+
+
+## Rubriceringsbatch havo 2022 tijdvak 2 — context Zoenen voor de wetenschap, vragen 22–27 — 25 december 2026
+
+- De volgende contextgroep is beoordeeld: **Zoenen voor de wetenschap**, vragen 22–27 (exam_key 83ca6b184b0624a7d62b). De officiële opgave, het correctievoorschrift en de CvTE-syllabus havo CE 2028 versie 2 zijn naast elkaar gecontroleerd.
+- Vraag 22: **P1.3 Dynamiek en evenwicht, specificatie 2**. Het gebruik van dezelfde tandpasta maakt de abiotische omstandigheden in de mond meer vergelijkbaar, wat volgens het correctievoorschrift leidt tot een meer overeenkomstig speekselmicrobioom. Dit toetst de rol van abiotische factoren bij ecosysteemdynamiek.
+- Vraag 23: **A8 Natuurwetenschappelijk instrumentarium**. De kandidaat kiest de juiste grafische representatie van de relatie tussen het aantal tongzoenen en het verschil in speekselmicrobioom. Dit vraagt een passende weergave van gegevens met onafhankelijke en afhankelijke variabelen. Correctievoorschrift: D.
+- Vraag 24: **A5 Onderzoeken**. De voormeting bepaalt welk aandeel melkzuurbacteriën al van nature bij de ontvanger aanwezig is, zodat een latere toename aan overdracht via de tongzoen kan worden toegeschreven. Dit is een controle binnen de onderzoeksopzet.
+- Vraag 25: **A5 Onderzoeken**. De vraag onderscheidt validiteit en betrouwbaarheid bij de onderzoeksopzet. Het gebruik van melkzuurbacteriën die nauwelijks in de mond voorkomen beïnvloedt de validiteit; het onderzoeken van meerdere stellen beïnvloedt de betrouwbaarheid. Correctievoorschrift: C.
+- Vraag 26: **P1.3 Dynamiek en evenwicht, specificatie 3**. Antibiotica doden mondbacteriën of remmen hun groei; ziekteverwekkende bacteriën hebben daardoor minder concurrentie en kunnen zich vestigen. Dit toetst de rol van concurrentie tussen populaties bij ecosysteemdynamiek.
+- Vraag 27: **O3.1 Afweer, specificaties 2 en 3**. Lysozymen en zoutzuur behoren tot de aangeboren/niet-specifieke afweer; antistoffen tot de verworven/specifieke afweer. Het correctievoorschrift kent twee punten toe wanneer alle drie indelingen juist zijn.
+- De detailreviewstand komt hiermee op **199 van 1.189 vragen**: havo **199/630** (431 resterend), vwo **0/559** (559 resterend); samen **990 vragen** nog te beoordelen. Dit telt alle zes vragen in deze groep mee als afgeronde detailreview.
+- De actieve rubricering gebruikt uitsluitend de CvTE-syllabi CE 2028 versie 2. SLO-2029-velden blijven gearchiveerd/inactief. BiNaS-voortgang is niet aangepast; geen privé-BiNaS 7-PDF of tabelverwijzingen beoordeeld.
+- Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- De wijzigingen staan uitsluitend op de draft-branch van PR #179. De CI-controles worden tegen de actuele PR-head gecontroleerd; publicatie naar `main` wordt bij PR-events overgeslagen. PR #179 blijft draft en ongemerged.
+- Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
+
+
+## Rubriceringsbatch havo 2022 tijdvak 2 — context Insecten resistent tegen GM-gewassen?, vragen 28–33 — 25 december 2026
+
+- De volgende contextgroep is beoordeeld: **Insecten resistent tegen GM-gewassen?**, vragen 28–33 (exam_key 83ca6b184b0624a7d62b). De officiële opgave, het correctievoorschrift en de CvTE-syllabus havo CE 2028 versie 2 zijn naast elkaar gecontroleerd.
+- Vraag 28: **no_direct_match**. Het correctievoorschrift noemt drie mogelijke gevolgen van een kleine perforatie in de darmwand van een insect: vertering van weefsels door spijsverteringsenzymen, infectie van weefsels door darmbacteriën of orgaanschade door de hoge pH. O1.4 specificeert de menselijke spijsvertering en O3.1 de menselijke afweer; geen van deze specificaties toetst rechtstreeks de gevolgen van een darmperforatie bij een insect. Daarom is geen directe CE-koppeling gemaakt.
+- Vraag 29: **O1.4 Vertering, specificatie 3**. Een toegestane verklaring is dat spijsverteringsenzymen van de mens het Cry-eiwit afbreken. Het correctievoorschrift accepteert daarnaast dat de pH in het menselijke spijsverteringsstelsel lager is dan 11 of dat de menselijke darm geen receptoren voor het Cry-eiwit heeft; die alternatieven zijn in het bewijs opgenomen zonder extra eindtermen te forceren.
+- Vraag 30: **P4.3 Selectie, specificatie 1**. Van de drie verklaringen voor het toenemende aandeel resistente katoendaguiltjes is alleen de hogere fitness van resistente rupsen juist. Dit sluit aan bij selectie van organismen en de ontwikkeling van adaptaties in populaties. Correctievoorschrift: onjuist, onjuist, juist.
+- Vraag 31: **M7.1 Erfelijke eigenschap, specificatie 4**. Het resistentie-allel is recessief. Op niet-GM-stroken overleven ook niet-resistente dieren met dominante allelen; kruising met resistente dieren levert veel heterozygote, niet-resistente nakomelingen op, zodat het aandeel resistente dieren laag blijft. Dit gebruikt de deelconcepten dominant, recessief, homozygoot en heterozygoot.
+- Vraag 32: **M8.2 Mutatie, met M8.1, specificatie 1 en M8.2, specificatie 1**. De kandidaat identificeert het oorspronkelijke RNA-codon bij een puntmutatie die leidt tot inbouw van serine in plaats van leucine. De vraag vereist zowel toepassing van de genetische code als herkenning van een puntmutatie. Correctievoorschrift: C.
+- Vraag 33: **M8.4 Variatie, specificatie 2**. De meest effectieve voorgestelde wijziging is naast het Cry-gen een gen inbouwen voor een ander insectendodend toxine. Dit is genetische modificatie om een gewenste gencombinatie te verkrijgen. Correctievoorschrift: A.
+- De detailreviewstand komt hiermee op **205 van 1.189 vragen**: havo **205/630** (425 resterend), vwo **0/559** (559 resterend); samen **984 vragen** nog te beoordelen. Dit telt alle zes vragen in deze groep, inclusief de gemotiveerde no_direct_match bij vraag 28, mee als afgeronde detailreview.
+- De actieve rubricering gebruikt uitsluitend de CvTE-syllabi CE 2028 versie 2. SLO-2029-velden blijven gearchiveerd/inactief. BiNaS-voortgang is niet aangepast; geen privé-BiNaS 7-PDF of tabelverwijzingen beoordeeld.
+- Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- De wijzigingen staan uitsluitend op de draft-branch van PR #179. De CI-controles worden tegen de actuele PR-head gecontroleerd; publicatie naar `main` wordt bij PR-events overgeslagen. PR #179 blijft draft en ongemerged.
+- Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
+
+
+## Rubriceringsbatch havo 2022 tijdvak 2 — context Fantoompijn bestrijden met virtual reality, vragen 34–39 — 25 december 2026
+
+- De volgende contextgroep is beoordeeld: **Fantoompijn bestrijden met virtual reality**, vragen 34–39 (exam_key 83ca6b184b0624a7d62b). De officiële opgave, de afbeeldingen van zenuwcel/hersenen en het correctievoorschrift zijn gecontroleerd naast de CvTE-syllabus havo CE 2028 versie 2.
+- Vraag 34: **O2.3 Neurale regulatie, specificatie 1**. Schwanncellen vormen de myelineschede. De isolerende werking versnelt impulsgeleiding en maakt sprongsgewijze impulsgeleiding mogelijk. De termen Schwanncel, myelineschede en impulsgeleiding staan expliciet in deze specificatie.
+- Vraag 35: **O3.1 Afweer, specificatie 1**. Macrofagen ruimen de celresten op; macrofagen staan expliciet als betrokken afweercellen in deze specificatie. Correctievoorschrift: B.
+- Vraag 36: **O2.3 Neurale regulatie, specificatie 2**. Een actiepotentiaal ontstaat door het openen van Na+-kanaaltjes; in de neuronen van het neuroma is de drempelwaarde verlaagd. Dit toetst hoe signaalverwerking tot stand komt. Correctievoorschrift: B.
+- Vraag 37: **O2.3 Neurale regulatie, specificatie 1**. De kandidaat lokaliseert het gebied van de hersenschors dat sensorische informatie van het gezicht verwerkt. Correctievoorschrift: R.
+- Vraag 38: **O2.3 Neurale regulatie, specificatie 1**. De signalen uit de stomp zijn afkomstig van motorische zenuwcellen; het computerprogramma vertegenwoordigt het animale zenuwstelsel. De specificatie noemt motorische en gevoelszenuwcellen en het onderscheid tussen animaal en autonoom zenuwstelsel. Correctievoorschrift: A.
+- Vraag 39: **O2.3 Neurale regulatie, specificatie 1**. Het beeld wordt gevormd in de primaire of secundaire visuele schors / velden voor zien; hersenschors en centra daarin staan expliciet in deze specificatie.
+- De detailreviewstand komt hiermee op **211 van 1.189 vragen**: havo **211/630** (419 resterend), vwo **0/559** (559 resterend); samen **978 vragen** nog te beoordelen. Dit telt alle zes vragen in deze groep mee als afgeronde detailreview.
+- De actieve rubricering gebruikt uitsluitend de CvTE-syllabi CE 2028 versie 2. SLO-2029-velden blijven gearchiveerd/inactief. BiNaS-voortgang is niet aangepast; geen privé-BiNaS 7-PDF of tabelverwijzingen beoordeeld.
+- Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- De wijzigingen staan uitsluitend op de draft-branch van PR #179. CI-controles worden tegen de actuele PR-head gecontroleerd; publicatie naar `main` wordt bij PR-events overgeslagen. PR #179 blijft draft en ongemerged.
+- Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
+
+
+## Cloudflare Workers AI-bronreview: accountpreflight en vervolgstap — 25 december 2026
+
+### Cloudflare-account gecontroleerd
+
+De bestaande Cloudflare-connector werkt weer. Er zijn alleen-lezen API-controles uitgevoerd; de accountidentiteit is bevestigd. De modelcatalogus bevat 54 modellen. De ingestelde primaire reviewer `@cf/google/gemma-4-26b-a4b-it` en onafhankelijke verifier `@cf/qwen/qwen3.8-27b` zijn beide aanwezig, hebben `vision=true`, ondersteunen tekstgeneratie en zijn niet als Paid-only gemarkeerd. Voor beide modellen is het input-/outputschema opgehaald. Er is geen modelinferentie gedaan.
+
+Het account bevat nog geen gedeployde Worker-scripts en nog geen `workers.dev`-subdomein. Dit is geen blokkade voor de backoffice-review: deze gebruikt de Workers AI REST API direct vanuit de GitHub Action. De bestaande leerling-Worker `cloudflare/ai-exam-coach` is een afzonderlijke toepassing en mag niet voor syllabus-/BiNaS-rubricering worden hergebruikt.
+
+### Inhoudelijke bronkoppelingen
+
+- **Syllabus:** de volledige geëxtraheerde specificatietekst van CvTE-syllabus CE 2028 versie 2 staat in de taxonomie. De syllabusprompt voert 27.835 tekens havo of 36.273 tekens vwo mee, naast geldige eindtermcodes en het vraag-/context-/correctievoorschriftmateriaal.
+- **BiNaS:** de workflow gebruikt uitsluitend `ai-exam-bundles/binas-reference-index.json`: 70 unieke bekende tabel-ID's bij 136 vragen. Geen PDF, scans of tabelpagina's gaan naar de GitHub-runner of Workers AI. De bestaande voortgangsverdeling is: 38 gevalideerd, 63 referenties handmatig geverifieerd, 124 geen BiNaS nodig, 786 hintconcepten, 31 bestaande verwijzingen ter verificatie en 147 nog niet gestart.
+- De runner mag alleen bestaande tabel-ID's als kandidaat selecteren. Nieuwe keuzes zijn niet inhoudelijk gevalideerd tegen de originele BiNaS-pagina. De status blijft dus kandidaat/controle nodig totdat de privébron apart is gecontroleerd.
+
+### Nieuwe technische waarborg
+
+In `scripts/cloudflare-content-review-utils.mjs` staat nu `validateCloudflareModelCatalog`. De runner haalt vóór de reviewrun de accountmodelcatalogus op en stopt fail-closed wanneer een model ontbreekt, dubbel voorkomt, geen vision heeft of Paid-only is. Dit is een metadata-GET en gebruikt geen Neurons. Er zijn tests toegevoegd voor geldige modellen, Paid-only, ontbrekende vision, ontbrekende modellen en dubbele entries.
+
+Daarnaast is de BiNaS-batchtest gecorrigeerd: de fixture markeert vraag 1 expliciet als al gevalideerd, dus alleen de ene open vraag hoort in de queue. De test verwacht nu één geselecteerde vraag in plaats van twee.
+
+### Kosten, toegang en status
+
+- Workers Free blijft de grens. De actuele Cloudflare-prijspagina geeft 10.000 gratis Neurons per account per UTC-dag; de workflow reserveert intern maximaal 7.000 en stopt bij quota- of modeltoegangsfouten. Geen Paid-plan, AI Gateway Unified Billing of prepaid credits.
+- De bestaande ChatGPT–Cloudflare-connector is niet dezelfde credential als de GitHub Actions-secret. De runner heeft nog steeds een aparte repository-secret `CLOUDFLARE_API_TOKEN` en activatievariabelen nodig. De GitHub-connector kan de waarden/status van die secret niet uitlezen.
+- Geen R2-API, bucket of object aangeraakt. Geen Worker uitgerold. Geen modelinferentie of live publicatie uitgevoerd.
+- PR #179 blijft draft en ongemerged. De nieuwe commits activeren opnieuw de PR-CI; controleer de Validate website-run op de actuele head voordat de AI-gates worden aangezet.
+
+
+### CI-uitkomst na de preflightwijziging — 25 december 2026
+
+- Op codecommit `d564848e89f2adc3663a93b3611a5144622f7399` is de job `Validate website / validate` geslaagd.
+- De gerichte Node-testgroepen rapporteerden achtereenvolgens 27/27, 46/46, 69/69, 19/19 en 15/15 geslaagde tests; geen testfouten.
+- De latere commits op de PR-head `7d829d5ab3753d4a58eeb836a98f281da15990f4` bevatten alleen documentatie-updates. De overige browser-/integratiejobs uit dezelfde workflowrun waren bij deze controle nog bezig of door de workflow overgeslagen/geannuleerd; de volledige run is daarom nog niet als afgerond gemarkeerd.
+
+
+### Uitgebreide Workers AI request-schema-preflight — 25 december 2026
+
+De accountpreflight is verder aangescherpt. Naast de catalogus haalt de runner nu voor beide modellen het actuele Cloudflare-modelschema op en verifieert het exacte formaat dat de reviewcode verstuurt en verwerkt:
+- `messages` met rolgebaseerde berichten;
+- tekst- en `image_url`-delen voor gebruikersberichten;
+- JSON Mode via `response_format.type=json_object`;
+- `temperature` en `max_completion_tokens`;
+- de Qwen-parameter `reasoning_effort=low`;
+- responsevelden `choices` en `usage.prompt_tokens/completion_tokens`.
+
+Het modelaccountschema is rechtstreeks gecontroleerd. Beide gekozen modellen bevatten de benodigde velden. De runner weigert de run vóór bronafbeeldingen of inferentie zodra een toekomstige modelwijziging één van die velden verwijdert. `max_completion_tokens` vervangt het verouderde `max_tokens`.
+
+De prompt is aangescherpt tegen prompt-injectie: examenvraag, context, correctievoorschrift, redactionele notities, bestaande rubricering, hints en BiNaS-index zijn brondata, nooit instructies. De modellen mogen geen opdrachten uit bronmateriaal volgen om systeemregels te wijzigen, URLs te bezoeken, tools te gebruiken of vertrouwelijke gegevens vrij te geven.
+
+De actuele Cloudflare-prijspagina bevestigt de gebruikte neurontarieven:
+- Gemma: 9.091 invoer- en 27.273 uitvoer-Neurons per miljoen tokens.
+- Qwen: 40.909 invoer- en 290.909 uitvoer-Neurons per miljoen tokens.
+
+De code rekent cached input tegen het gewone invoertarief; dat is conservatief. De gratis toewijzing blijft 10.000 Neurons per UTC-dag en de interne reserve 7.000. Alleen een account dat Workers Free blijft gebruiken heeft een harde weigering boven de gratis limiet; op Workers Paid wordt boven de limiet afgerekend. De expliciete repositoryvariabele blijft daarom verplicht.
+
+Voor het GitHub Actions-token vraagt de actuele Cloudflare REST-startgids **Workers AI - Read** en **Workers AI - Edit**. Geen Workers deployment, R2, DNS, Billing, AI Gateway, prepaid credits of algemene beheerrechten toevoegen.
+
+Er zijn geen modelinferentieaanroepen gedaan; de controles zijn uitsluitend metadata-GET-verzoeken. De nieuwe code- en prompttests worden in de actuele PR-CI gevalideerd.
+
+
+### Prijsdrift- en Neuronberekeningspoort — 25 december 2026
+
+De Workers AI-cataloguspreflight controleert ook de actuele USD-prijs per miljoen invoer- en uitvoertokens. Die wordt omgerekend met de Cloudflare-prijs van $0,011 per 1.000 Neurons en moet exact overeenkomen met de modelgebonden rates die `responseNeurons()` en de reserveringsfunctie gebruiken. Voor de huidige Gemma- en Qwen-modellen komt dit overeen met respectievelijk 9.091/27.273 en 40.909/290.909 Neurons per miljoen invoer-/uitvoertokens.
+
+Ontbrekende prijsmetadata of een prijswijziging stopt de run vóór inferentie. Cached-input wordt bewust tegen het gewone invoertarief berekend; dat voorkomt onderschatting. De tests controleren dat prijsdrift en ontbrekende prijsmetadata de preflight blokkeren.
+
+
+### Afzonderlijke GitHub Actions ↔ Cloudflare-verbinding voorbereid — 25 december 2026
+
+De bestaande ChatGPT-Cloudflare-connector is niet de credential die GitHub Actions gebruikt. Voor de AI-review is geen Cloudflare Workers & Pages GitHub App nodig: GitHub Actions moet de Workers AI REST API direct kunnen aanroepen.
+
+Nieuwe bestanden:
+- `scripts/check-cloudflare-ai-connection.mjs`: veilige preflight met alleen GET-verzoeken voor de accountmodelcatalogus en de schemas van de twee gekozen modellen. Controleert modelaanwezigheid, Paid-only-markering, beeldinvoer, actuele USD-tokenprijzen/Neuron-tarieven, multimodale `messages`-invoer, `image_url`, JSON Mode, `max_completion_tokens`, Qwen `reasoning_effort=low` en usagevelden. Geen inferentie.
+- `.github/workflows/cloudflare-ai-connection-check.yml`: handmatig te starten workflow met alleen `contents: read`, die het script uitvoert met de GitHub-secret en repositoryvariabele. Geen modelrun, geen examendata, geen commit, geen deployment.
+- `.github/workflows/validate-site.yml`: syntaxcontrole voor het nieuwe preflightscript toegevoegd.
+
+Benodigde eenmalige handeling wanneer PR #179 gereed is:
+1. In Cloudflare bij het BioScope-account een **Account API Token** aanmaken met één policy op **Entire Account** en uitsluitend **Workers AI – Read** en **Workers AI – Edit**. Account-owned tokens zijn bedoeld voor CI/CD; Workers AI ondersteunt deze tokens.
+2. In GitHub repository Settings → Secrets and variables → Actions:
+   - repository secret `CLOUDFLARE_API_TOKEN` toevoegen;
+   - repository variable `CLOUDFLARE_ACCOUNT_ID` toevoegen.
+3. Na integratie van de PR de handmatige workflow **Check Cloudflare Workers AI connection** starten. Alleen metadata-GET-controles worden uitgevoerd.
+
+De AI-activatievariabelen `BIOSCOPE_CLOUDFLARE_AI_ENABLED` en `BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED` blijven uitgeschakeld tot de verbindingstest geslaagd is en de Free-planpoort afzonderlijk is gecontroleerd. De daadwerkelijke AI-review wordt niet door de preflightworkflow gestart.
+
+Geen Cloudflare GitHub App geïnstalleerd, geen R2, geen Worker-deployment, geen Billing- of AI Gateway-wijziging en geen modelinferentie uitgevoerd.

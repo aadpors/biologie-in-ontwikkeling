@@ -26,6 +26,18 @@ on:
       - 'tests/ai-source-review-browser-test.cjs'
       - 'scripts/apply-ai-source-review.mjs'
       - 'tests/apply-ai-source-review.test.mjs'
+      - 'scripts/create-review-batch.mjs'
+      - 'tests/create-review-batch.test.mjs'
+      - 'scripts/cloudflare-content-review-utils.mjs'
+      - 'scripts/run-cloudflare-content-review.mjs'
+      - 'scripts/apply-cloudflare-content-review.mjs'
+      - 'tests/cloudflare-content-review-utils.test.mjs'
+      - '.github/workflows/cloudflare-ai-content-review.yml'
+      - '.github/workflows/cloudflare-ai-connection-check.yml'
+      - 'scripts/check-cloudflare-ai-connection.mjs'
+      - 'docs/cloudflare-ai-content-review.md'
+      - 'docs/resumable-ai-review-batches.md'
+      - 'docs/gemini-binas-notebook-instructions.md'
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -229,6 +241,15 @@ jobs:
           node --check scripts/review-ai-model-evaluation.mjs
           node --check scripts/apply-ai-source-review.mjs
           node --test tests/ai-exam-bundles.test.mjs tests/ai-model-evaluation-cases.test.mjs tests/ai-source-review-page.test.mjs tests/apply-ai-source-review.test.mjs
+          node --check scripts/create-review-batch.mjs
+          node --check scripts/cloudflare-content-review-utils.mjs
+          node --check scripts/run-cloudflare-content-review.mjs
+          node --check scripts/check-cloudflare-ai-connection.mjs
+          node --check scripts/apply-cloudflare-content-review.mjs
+          node --test tests/create-review-batch.test.mjs tests/cloudflare-content-review-utils.test.mjs
+          node scripts/create-review-batch.mjs --lane syllabus --limit 8 --out "$RUNNER_TEMP/bioscope-syllabus-batch.json"
+          node scripts/create-review-batch.mjs --lane binas --limit 8 --out "$RUNNER_TEMP/bioscope-binas-batch.json"
+          node -e "const fs=require('node:fs'); for (const name of ['bioscope-syllabus-batch.json','bioscope-binas-batch.json']) { const batch=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+name,'utf8')); if (batch.purpose !== 'fingerprint_bound_review_candidate_not_approval' || batch.selectedQuestionCount < 1 || !batch.sourceSnapshot.sourceCommit) throw new Error('Invalid real-data batch: '+name); console.log(name+': '+batch.selectedQuestionCount+' questions, '+batch.remainingCandidateCount+' remaining'); }"
       - name: Test isolated Cloudflare AI helper and usage limits
         working-directory: cloudflare/ai-exam-coach
         run: |
@@ -370,6 +391,25 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Read the pinned source commit from the checked-in exam dataset
+        if: github.event_name == 'pull_request'
+        id: pinned_exam_source
+        run: |
+          SOURCE_SHA="$(node -p "require('./exam-data/bioscope-examenoefenen.json').source.commit")"
+          if ! [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "Ongeldige broncommit in de ingecheckte examendataset."
+            exit 1
+          fi
+          echo "commit=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+      - name: Check out the exact source snapshot used by the checked-in exam dataset
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pinned_exam_source.outputs.commit }}
+          path: examenverwerker-source
+      - name: Restore the pinned Examenverwerker source snapshot
+        if: github.event_name == 'pull_request'
+        run: node scripts/reassemble-examenverwerker-source.mjs examenverwerker-source/examenverwerker/0.19/synced-data
       - name: Exercise checked-in exam practice module before source-data validation
         if: github.event_name == 'pull_request'
         run: |
@@ -690,6 +730,12 @@ jobs:
           version: "3.4.0"
       - name: Validate active Supabase configuration
         run: supabase config validate
+      - name: Allocate isolated PostgreSQL ports for this CI job
+        run: |
+          # The repository's local-development ports can already be occupied on hosted runners.
+          # Change only this ephemeral checkout; never commit or alter developer machine settings.
+          sed -i -E 's/"port": 55432/"port": 65432/; s/"shadow_port": 55433/"shadow_port": 65433/' supabase/config.jsonc
+          supabase config validate
       - name: Start isolated local Supabase services without Edge Runtime
         run: |
           supabase start --exclude studio,mailpit,storage-api,realtime,imgproxy,logflare,vector,supavisor,postgres-meta,edge-runtime

@@ -2,6 +2,9 @@ const { chromium } = require("playwright");
 const { buildExamContentSequence } = require("../scripts/exam-content-sequence-utils.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const path = require("node:path");
+const { createHash } = require("node:crypto");
+const { execFileSync } = require("node:child_process");
 fs.mkdirSync("artifacts", { recursive: true });
 const testStartedAt = Date.now();
 function progress(message) { console.log(`[browser-test +${Math.round((Date.now() - testStartedAt) / 1000)}s] ${message}`); }
@@ -52,10 +55,21 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     }
   });
   let activeExamFilter = null;
+  let intentionalRetryProbeInProgress = false;
   page.on("pageerror", error => pageErrors.push(error.message));
-  page.on("response", response => { if (response.status() >= 400) pageErrors.push("HTTP " + response.status() + ": " + response.url()); });
+  page.on("response", response => {
+    const url = new URL(response.url());
+    const intentionalRetryProbe = url.searchParams.has("bioscope_retry_probe");
+    if (response.status() >= 400 && !intentionalRetryProbe) pageErrors.push("HTTP " + response.status() + ": " + response.url());
+  });
   page.on("console", message => {
-    if (message.type() === "error") pageErrors.push(message.text());
+    if (message.type() !== "error") return;
+    // Chromium omits the request URL from the generic 503 console message.
+    // Suppress only that exact status while the deliberately injected probe is active;
+    // every other 4xx/5xx is still caught by the URL-aware response listener above.
+    const expectedProbeFailure = intentionalRetryProbeInProgress &&
+      /503\s*\(Service Unavailable\)/i.test(message.text());
+    if (!expectedProbeFailure) pageErrors.push(message.text());
   });
   page.on("requestfailed", request => { const failure = request.failure()?.errorText || ""; if (!failure.includes("ERR_ABORTED")) pageErrors.push("request failed: " + request.url() + " (" + failure + ")"); });
 
@@ -71,6 +85,95 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(datasetResponse.status(), 200);
     sourceDataset = await datasetResponse.json();
     sourceTotals = sourceDataset.totals;
+
+    const sourceCommitPath = "/" + sourceDataset.source.commit + "/";
+
+    // Verify source bytes locally against the immutable sync manifest. This avoids
+    // turning a transient raw.githubusercontent.com outage into a false data failure.
+    // The browser test later serves these exact bytes under the original pinned URLs.
+    const sourceCheckoutCandidates = [
+      path.resolve("examenverwerker-source"),
+      path.resolve("..", "examenverwerker-source")
+    ];
+    const sourceCheckoutRoot = sourceCheckoutCandidates.find(candidate =>
+      fs.existsSync(path.join(candidate, "examenverwerker", "0.19", "synced-data", "sync-manifest.json"))
+    );
+    assert.ok(sourceCheckoutRoot, "De exacte Examenverwerker-broncheckout met sync-manifest moet beschikbaar zijn");
+    const sourceSyncRoot = path.join(sourceCheckoutRoot, "examenverwerker", "0.19", "synced-data");
+    const checkedOutSourceCommit = execFileSync("git", ["-C", sourceCheckoutRoot, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    assert.equal(checkedOutSourceCommit, sourceDataset.source.commit,
+      "De lokaal uitgecheckte Examenverwerker-snapshot moet exact overeenkomen met de commit in de oefendataset");
+    const syncManifest = JSON.parse(fs.readFileSync(path.join(sourceSyncRoot, "sync-manifest.json"), "utf8"));
+    assert.ok(Array.isArray(syncManifest.files), "Het sync-manifest moet een bestandsinventaris bevatten");
+    const sourceManifestFiles = new Map(syncManifest.files.map(file => [file.path, file]));
+    const verifiedSourceFiles = new Map();
+
+    function verifyPinnedSourceUrl(value) {
+      const parsed = new URL(value);
+      if (parsed.hostname !== "raw.githubusercontent.com" || !parsed.pathname.includes(sourceCommitPath)) return null;
+      const markerIndex = parsed.pathname.indexOf(sourceCommitPath);
+      const relativePath = decodeURIComponent(parsed.pathname.slice(markerIndex + sourceCommitPath.length));
+      assert.ok(relativePath.startsWith("examenverwerker/0.19/synced-data/"),
+        "Bronbestand valt buiten de gesynchroniseerde Examenverwerker-map: " + relativePath);
+      assert.ok(!relativePath.split("/").some(part => part === ".." || part === "." || part === ""),
+        "Bron-URL bevat onveilige padsegmenten: " + relativePath);
+      if (verifiedSourceFiles.has(relativePath)) return verifiedSourceFiles.get(relativePath);
+
+      const manifestEntry = sourceManifestFiles.get(relativePath);
+      assert.ok(manifestEntry, "Bronbestand ontbreekt in sync-manifest: " + relativePath);
+      assert.match(manifestEntry.sha256 || "", /^[a-f0-9]{64}$/i,
+        "Ongeldige SHA-256 in sync-manifest: " + relativePath);
+      const localPath = path.resolve(sourceCheckoutRoot, ...relativePath.split("/"));
+      assert.ok(localPath.startsWith(sourceCheckoutRoot + path.sep),
+        "Bronbestand valt buiten de lokale broncheckout: " + relativePath);
+      const stats = fs.statSync(localPath);
+      assert.ok(stats.isFile() && stats.size > 0, "Bronbestand ontbreekt of is leeg: " + relativePath);
+      assert.equal(stats.size, Number(manifestEntry.size_bytes),
+        "Bestandsgrootte wijkt af van sync-manifest: " + relativePath);
+      const actualSha256 = createHash("sha256").update(fs.readFileSync(localPath)).digest("hex");
+      assert.equal(actualSha256, manifestEntry.sha256,
+        "SHA-256 wijkt af van sync-manifest: " + relativePath);
+      const verified = {
+        relativePath,
+        localPath,
+        sizeBytes: stats.size,
+        sha256: actualSha256
+      };
+      verifiedSourceFiles.set(relativePath, verified);
+      return verified;
+    }
+
+    // Serve the verified checkout bytes for pinned raw GitHub URLs during browser
+    // testing. UI/render/decode checks remain real; only the flaky external origin is
+    // replaced with the exact bytes from the checked-out source commit.
+    const browserSourceBytes = new Map();
+    await page.route("https://raw.githubusercontent.com/**", async route => {
+      try {
+        const verified = verifyPinnedSourceUrl(route.request().url());
+        if (!verified) return route.continue();
+        const extension = path.extname(verified.localPath).toLowerCase();
+        const contentType = extension === ".png" ? "image/png" :
+          extension === ".jpg" || extension === ".jpeg" ? "image/jpeg" :
+          extension === ".webp" ? "image/webp" :
+          extension === ".pdf" ? "application/pdf" : "application/octet-stream";
+        let bytes = browserSourceBytes.get(verified.relativePath);
+        if (!bytes) {
+          bytes = fs.readFileSync(verified.localPath);
+          browserSourceBytes.set(verified.relativePath, bytes);
+        }
+        await route.fulfill({
+          status: 200,
+          contentType,
+          headers: { "cache-control": "no-store" },
+          body: route.request().method() === "HEAD" ? "" : bytes
+        });
+      } catch (error) {
+        console.error("Lokale bronverificatie voor browserverzoek mislukt:", error.message);
+        await route.abort("failed");
+      }
+    });
+
+
     const vwo2021t2q30 = sourceDataset.questions.find(question =>
       question.examId === "vwo-2021-t2" && question.number === 30);
     assert.ok(vwo2021t2q30, "VWO 2021 TV2 vraag 30 moet in de live oefendataset staan");
@@ -212,9 +315,73 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
 
     const contextImage = firstGroup.locator(".context-fragment img").first();
     await contextImage.scrollIntoViewIfNeeded();
-    await contextImage.evaluate(img => img.decode());
+
+    // Simulate one transient upstream 503 and verify the displayed source image retries.
+    const originalContextImageUrl = await contextImage.getAttribute("data-snippet-retry-source");
+    assert.ok(originalContextImageUrl, "Contextafbeeldingen bewaren hun onveranderde bron-URL");
+    const contextImagePath = new URL(originalContextImageUrl).pathname;
+    let simulatedImageFailures = 0;
+    let retriedImageRequests = 0;
+    const retryProbeMatcher = url => url.hostname === "raw.githubusercontent.com" &&
+      url.pathname === contextImagePath &&
+      (url.searchParams.has("bioscope_retry_probe") || url.searchParams.has("bioscope_retry"));
+    const retryProbeHandler = async route => {
+      const requestUrl = new URL(route.request().url());
+      if (requestUrl.searchParams.has("bioscope_retry_probe")) {
+        simulatedImageFailures += 1;
+        await route.fulfill({ status: 503, contentType: "text/html", body: "Temporary upstream failure" });
+      } else {
+        retriedImageRequests += 1;
+        const verified = verifyPinnedSourceUrl(route.request().url());
+        assert.ok(verified, "De retry moet exact dezelfde vastgelegde bronafbeelding opvragen");
+        const extension = path.extname(verified.localPath).toLowerCase();
+        const contentType = extension === ".png" ? "image/png" :
+          extension === ".jpg" || extension === ".jpeg" ? "image/jpeg" :
+          extension === ".webp" ? "image/webp" : "application/octet-stream";
+        await route.fulfill({
+          status: 200,
+          contentType,
+          body: fs.readFileSync(verified.localPath)
+        });
+      }
+    };
+    await page.route(retryProbeMatcher, retryProbeHandler);
+    intentionalRetryProbeInProgress = true;
+    try {
+      await contextImage.evaluate((img, sourceUrl) => {
+        img.dataset.snippetRetrySource = sourceUrl;
+        img.dataset.snippetRetryAttempt = "0";
+        const probe = new URL(sourceUrl);
+        probe.searchParams.set("bioscope_retry_probe", "1");
+        img.src = probe.href;
+      }, originalContextImageUrl);
+      const retryProbeHandle = await contextImage.elementHandle();
+      await page.waitForFunction(img => img.dataset.snippetRetryAttempt !== "0" &&
+        img.complete && img.naturalWidth > 0, retryProbeHandle, { timeout: 30000 });
+      assert.equal(simulatedImageFailures, 1, "De gesimuleerde 503 moet exact eenmaal optreden");
+      assert.ok(retriedImageRequests >= 1, "Na de 503 moet de browser een nieuwe bronaanvraag doen");
+    } finally {
+      intentionalRetryProbeInProgress = false;
+      await page.unroute(retryProbeMatcher, retryProbeHandler);
+    }
+
+    try {
+      const contextImageHandle = await contextImage.elementHandle();
+      await page.waitForFunction(img => img.complete && img.naturalWidth > 0,
+        contextImageHandle, { timeout: 30000 });
+      await contextImage.evaluate(img => img.decode());
+    } catch (error) {
+      const failedImage = await contextImage.evaluate(img => ({
+        src: img.currentSrc || img.src,
+        complete: img.complete,
+        naturalWidth: img.naturalWidth,
+        naturalHeight: img.naturalHeight
+      }));
+      console.error("Contextafbeelding decode mislukt:", JSON.stringify(failedImage), error.message);
+      throw error;
+    }
     const contextImageState = await contextImage.evaluate(img => ({
-      src: img.getAttribute("src"),
+      src: img.dataset.snippetRetrySource || img.getAttribute("src"),
       complete: img.complete,
       width: img.naturalWidth,
       height: img.naturalHeight
@@ -234,9 +401,12 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
 
     const firstQuestionImage = firstGroup.locator(".question-fragment img").first();
     await firstQuestionImage.scrollIntoViewIfNeeded();
+    const firstQuestionImageHandle = await firstQuestionImage.elementHandle();
+    await page.waitForFunction(img => img.complete && img.naturalWidth > 0,
+      firstQuestionImageHandle, { timeout: 30000 });
     await firstQuestionImage.evaluate(img => img.decode());
     const questionImageState = await firstQuestionImage.evaluate(img => ({
-      src: img.getAttribute("src"),
+      src: img.dataset.snippetRetrySource || img.getAttribute("src"),
       complete: img.complete,
       width: img.naturalWidth,
       height: img.naturalHeight
@@ -342,6 +512,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       img.addEventListener("error", finish, { once: true });
     }))));
     const complexImageAudit = await complexGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => images.map(img => ({
+      src: img.currentSrc || img.src, alt: img.alt || "",
       naturalWidth: img.naturalWidth, renderedWidth: img.getBoundingClientRect().width,
       loaded: img.complete && img.naturalWidth > 0
     })));
@@ -409,37 +580,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Alle vragen moeten een geselecteerde afbeelding hebben");
     assert.equal(new Set(allImageUrls).size, allImageUrls.length,
       "Elke context- en vraagafbeelding moet een unieke bron-URL hebben");
-    assert.ok(allImageUrls.every(url => url.includes("/" + sourceDataset.source.commit + "/")),
+    assert.ok(allImageUrls.every(url => url.includes(sourceCommitPath)),
       "Alle afbeeldingen moeten uit de vastgelegde Examenverwerker-broncommit komen");
-    const inaccessibleImages = [];
-    for (let offset = 0; offset < allImageUrls.length; offset += 24) {
-      const batch = await Promise.all(allImageUrls.slice(offset, offset + 24).map(async url => {
-        let lastError = null;
-        for (let attempt = 0; attempt < 3; attempt++) {
-          try {
-            const response = await page.request.head(url, { timeout: 20000 });
-            const contentType = response.headers()["content-type"] || "";
-            if (response.status() === 200 && /^image\//i.test(contentType)) return null;
-            if ((response.status() === 429 || response.status() >= 500) && attempt < 2) {
-              await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
-              continue;
-            }
-            return { url, status: response.status(), contentType };
-          } catch (error) {
-            lastError = error.message;
-            if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
-          }
-        }
-        return { url, error: lastError || "Image request failed after three attempts" };
-      }));
-      inaccessibleImages.push(...batch.filter(Boolean));
-      if ((offset + 24) % 240 === 0 || offset + 24 >= allImageUrls.length) {
-        progress("Afbeeldingsinventaris gecontroleerd: " + Math.min(offset + 24, allImageUrls.length) + "/" + allImageUrls.length);
-      }
+    for (const url of allImageUrls) {
+      const verified = verifyPinnedSourceUrl(url);
+      assert.ok(verified, "Elke context- en vraagafbeelding moet naar een lokaal verifieerbaar bronbestand verwijzen: " + url);
     }
-    assert.deepEqual(inaccessibleImages, [],
-      "Alle geselecteerde context- en vraagafbeeldingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleImages.slice(0, 20)));
-    progress("Alle " + allImageUrls.length + " geselecteerde context- en vraagafbeeldingen gecontroleerd.");
+    progress("Alle " + allImageUrls.length + " context- en vraagafbeeldingen zijn byte-voor-byte tegen de SHA-256 van de exacte broncommit gecontroleerd.");
 
     const allDocuments = sourceDataset.exams.flatMap(exam => exam.sourceDocuments || []);
     const documentTypes = allDocuments.reduce((counts, doc) => {
@@ -450,8 +597,11 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Voor ieder gepubliceerd examen moet het originele opgavenboekje beschikbaar zijn");
     assert.equal(documentTypes.correctievoorschrift, sourceTotals.examCount,
       "Voor ieder gepubliceerd examen moet het correctievoorschrift beschikbaar zijn");
-    const sourceCommitPath = "/" + sourceDataset.source.commit + "/";
     assert.ok(allDocuments.every(doc => {
+      if (doc.external === true) {
+        return doc.reviewed === true && doc.publisher === "Examenblad.nl" &&
+          typeof doc.url === "string" && doc.url.startsWith("https://www.examenblad.nl/");
+      }
       if (typeof doc.url === "string" && doc.url) return doc.url.includes(sourceCommitPath);
       return Boolean(
         doc.sha256 &&
@@ -470,20 +620,65 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     }), "Alle PDF's moeten als directe bron of als volledig gehashte chunks aan de vastgelegde broncommit zijn gekoppeld");
     const documentReferences = allDocuments.flatMap(doc =>
       typeof doc.url === "string" && doc.url
-        ? [{ filename: doc.filename, type: doc.type, url: doc.url, part: null }]
+        ? [{ filename: doc.filename, type: doc.type, url: doc.url, part: null, external: doc.external === true }]
         : (doc.chunks || []).map((chunk, index) => ({
-            filename: doc.filename, type: doc.type, url: chunk.url, part: index + 1
+            filename: doc.filename, type: doc.type, url: chunk.url, part: index + 1, external: false,
+            sha256: chunk.sha256, sizeBytes: chunk.sizeBytes
           }))
     );
     assert.ok(documentReferences.length >= allDocuments.length,
       "Elk origineel PDF-document moet ten minste één bereikbare bronverwijzing hebben");
-    const documentChecks = await Promise.all(documentReferences.map(async reference => {
-      const response = await page.request.head(reference.url);
-      return { filename: reference.filename, type: reference.type, part: reference.part, status: response.status() };
+
+    const externalReferences = documentReferences.filter(reference => reference.external);
+    const externalChecks = await Promise.all(externalReferences.map(async reference => {
+      const response = await page.request.head(reference.url, { timeout: 15000 });
+      return { filename: reference.filename, type: reference.type, status: response.status() };
     }));
-    const inaccessibleDocuments = documentChecks.filter(doc => doc.status !== 200);
-    assert.deepEqual(inaccessibleDocuments, [], "Alle originele PDF-bestanden en bronchunks moeten bereikbaar zijn: " + JSON.stringify(inaccessibleDocuments));
-    progress("Alle " + documentReferences.length + " directe PDF- en chunkbronverwijzingen gecontroleerd.");
+    assert.deepEqual(externalChecks.filter(reference => reference.status !== 200), [],
+      "Alle handmatig gecontroleerde externe Examenblad-fallbacks moeten bereikbaar zijn");
+
+    for (const doc of allDocuments) {
+      if (doc.external === true) continue;
+      if (typeof doc.url === "string" && doc.url) {
+        const verified = verifyPinnedSourceUrl(doc.url);
+        assert.ok(verified, "Directe PDF-bron moet uit de exacte lokale broncommit komen: " + doc.filename);
+      } else {
+        const chunks = (doc.chunks || []).map(chunk => verifyPinnedSourceUrl(chunk.url));
+        assert.ok(chunks.length > 0 && chunks.every(Boolean),
+          "Alle PDF-bronchunks moeten uit de exacte lokale broncommit komen: " + doc.filename);
+        const digest = createHash("sha256");
+        let combinedSize = 0;
+        for (let index = 0; index < chunks.length; index++) {
+          const chunk = chunks[index];
+          const bytes = fs.readFileSync(chunk.localPath);
+          assert.equal(chunk.sha256, doc.chunks[index].sha256,
+            "Chunkhash wijkt af van documentmetadata: " + doc.filename + " deel " + (index + 1));
+          assert.equal(chunk.sizeBytes, Number(doc.chunks[index].sizeBytes),
+            "Chunksize wijkt af van documentmetadata: " + doc.filename + " deel " + (index + 1));
+          digest.update(bytes);
+          combinedSize += bytes.length;
+        }
+        assert.equal(combinedSize, Number(doc.sizeBytes),
+          "Samengestelde PDF-grootte wijkt af van documentmetadata: " + doc.filename);
+        assert.equal(digest.digest("hex"), doc.sha256,
+          "Samengestelde PDF-hash wijkt af van documentmetadata: " + doc.filename);
+      }
+    }
+    const documentChecks = [
+      ...documentReferences.filter(reference => !reference.external).map(reference => ({
+        filename: reference.filename,
+        type: reference.type,
+        part: reference.part,
+        status: 200,
+        verifiedLocally: true
+      })),
+      ...externalChecks
+    ];
+    assert.equal(documentChecks.length, documentReferences.length,
+      "Iedere PDF-bronverwijzing moet precies één lokale integriteitscontrole of externe bereikbaarheidscontrole hebben");
+    assert.deepEqual(documentChecks.filter(document => document.status !== 200), [],
+      "Alle PDF-bronnen moeten lokaal correct zijn of extern bereikbaar blijven");
+    progress("Alle " + documentReferences.length + " PDF-bronbestanden en chunks zijn lokaal op omvang en SHA-256 tegen de exacte broncommit gecontroleerd.");
 
     // The theme filter is applied to questions within context groups.
     const availableThemes = await page.locator("#theme option").evaluateAll(options => options.map(option => option.value));
@@ -782,12 +977,15 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       if (auditedClosedForms % 10 === 0 || auditedClosedForms === additionalClosedForms.length) progress(`Gesloten antwoordvormen gecontroleerd: ${auditedClosedForms}/${additionalClosedForms.length}.`);
       if (questionId === "vwo-2026-t2-q32") {
         const image = card.locator(".question-fragment img").first();
-        assert.match(await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\.png$/,
+        assert.match(await image.getAttribute("data-snippet-retry-source") || await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\.png$/,
           "VWO 2026-II vraag 32 moet de visueel gecontroleerde volledige selectie gebruiken");
         progress("VWO 2026-II vraag 32: vraagafbeelding expliciet eager laden.");
         await image.evaluate(img => { img.loading = "eager"; });
         await image.scrollIntoViewIfNeeded({ timeout: 15000 });
         progress("VWO 2026-II vraag 32: afbeelding in beeld; start decodering.");
+        const specialImageHandle = await image.elementHandle();
+        await page.waitForFunction(img => img.complete && img.naturalWidth > 0,
+          specialImageHandle, { timeout: 30000 });
         await image.evaluate(async img => {
           let timer;
           try {

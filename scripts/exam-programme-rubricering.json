@@ -8729,9 +8729,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt actieve en passieve immunisatie bij vaccinatie; dit toetst de verworven afweer en de manier waarop immuniteit ontstaat.",
+        "rationale": "De vraag onderscheidt actieve immunisatie bij poliovaccinatie en mazelenvaccinatie. De toelichting bij de context vermeldt virusfragmenten respectievelijk verzwakte virussen; de kandidaat moet herkennen dat beide vaccins het eigen afweersysteem aanzetten tot bescherming. Dit is verworven (specifieke) afweer en sluit rechtstreeks aan bij O3.1, specificatie 3.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 31 vraagt de vorm van immunisatie bij vaccinatie tegen polio en mazelen. Het officiële correctievoorschrift geeft A (actief/actief). De opgave vermeldt dat het poliovaccin virusfragmenten bevat en het mazelenvaccin verzwakte virussen. Dit toetst kennis van verworven immuniteit (O3.1.3).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8775,9 +8781,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag vraagt via welk deel van het zenuwstelsel de niesreflex verloopt; dit betreft neurale reflexregulatie.",
+        "rationale": "De vraag laat de kandidaat het hersendeel herkennen waarlangs de niesreflex verloopt. Het juiste antwoord is de hersenstam. Dit is kennis van de bouw en werking van het zenuwstelsel en sluit aan bij O2.3, specificatie 1; de vraag vraagt niet om de werking van de volledige reflexboog uit te leggen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 32 vraagt via welk deel van het zenuwstelsel de niesreflex verloopt; het officiële correctievoorschrift geeft B (hersenstam). De getoetste kennis is de plaats van een reflexcentrum in het zenuwstelsel (O2.3.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8822,9 +8834,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.3 Ademhaling",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt welke ademhalingsspieren bijdragen aan het krachtig uitstoten van lucht tijdens een nies; dit betreft de werking van het ademhalingsstelsel.",
+        "rationale": "De vraag toetst welke ademhalingsspieren tijdens de krachtige uitademing bij niezen samentrekken. Dat betreft rechtstreeks de wijze waarop longventilatie tot stand komt, beschreven in O1.3, specificatie 3.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.3, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 33 vraagt of buikspieren en/of middenrifspieren samentrekken bij het uitstoten van lucht tijdens een nies. Het officiële correctievoorschrift geeft B (alleen de buikspieren). De vraag toetst de spierwerking bij longventilatie (O1.3.3).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8866,12 +8884,12 @@
       "question_number": 34,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "M2",
-        "endterm_label": "M2 · Stofwisseling van de cel",
-        "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent een membraanreceptor als eiwit; dit toetst de chemische aard van een biologisch functioneel molecuul.",
+        "rationale": "De vraag vraagt uitsluitend tot welke groep organische stoffen een receptor behoort; het antwoord is een eiwit. In M2.2 komt 'receptoreiwit' als deelconcept voor, maar de bijbehorende specificatie gaat over passief en actief transport door membranen en over osmose. De kandidaat hoeft hier geen transportmechanisme, celonderdeel of functie van de receptor te beschrijven. De vraag noemt de receptor in de context van virusbinding, maar toetst alleen de chemische stofklasse. Er is daarom geen directe, voldoende onderbouwde specificatiekoppeling in de havo-CE-syllabus 2028.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "Vraag 34 vraagt alleen naar de chemische klasse van een receptor op het membraan van een macrofaag; het correctievoorschrift geeft A (eiwitten). De syllabus noemt receptoreiwit bij M2.2, maar de specificatie M2.2.1 toetst het passieve/actieve transport van stoffen door membranen; dat wordt niet gevraagd. Ook M2.1.3 over celonderdelen en hun functies dekt deze vraag niet rechtstreeks. Een koppeling aan M2.2 of M2.1 zou alleen op de contextterm berusten en daarom geforceerd zijn.",
+        "evidence": "Vraag 34 vraagt tot welke groep organische stoffen een membraanreceptor behoort. Het officiële correctievoorschrift geeft A (eiwitten). De context beschrijft virusbinding aan receptoren op macrofagen, maar de kandidaat hoeft geen transport, receptorwerking of functie van een celonderdeel toe te lichten."
       },
       "from2029": {
         "status": "mapped",
@@ -8916,9 +8934,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.6 Transport",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag reconstrueert de route van een geïnfecteerde lymfocyt vanuit de sleutelbeenader naar de milt; de bloedsomloop en het transport van cellen staan centraal.",
+        "rationale": "De kandidaat reconstrueert de route van een lymfocyt door de bloedsomloop vanaf de sleutelbeenader naar de milt aan de hand van de genoemde bloedvaten. De vraag toetst de bouw en het verloop van de bloedsomloop met hart en bloedvaten, zoals omschreven in O1.6, specificatie 1. De overgang vanuit het lymfevatenstelsel is in de vraag gegeven en wordt niet zelfstandig getoetst.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.6, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 35 geeft de sleutelbeenader als beginpunt en vraagt de bloedvaten op de kortste route naar de milt in de juiste volgorde te noteren. Het officiële correctievoorschrift geeft 2–4–3–1–6. De leerling moet de route door de bloedsomloop reconstrueren (O1.6.1); de relatie tussen lymfevatenstelsel en bloedvatenstelsel wordt niet als aparte handeling gevraagd.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -8963,9 +8987,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beschrijft hoe het dekweefsel van de luchtwegen ziekteverwekkers tegenhoudt of afvoert; dit is een aangeboren beschermingsmechanisme.",
+        "rationale": "De vraag vraagt een beschermende eigenschap van het dekweefsel van de luchtwegen en een toelichting op de bescherming tegen bacteriële infectie. De antwoordmogelijkheden in het correctievoorschrift betreffen onder meer trilhaarbeweging, de aaneengesloten epitheelbarrière, slijm en lysozymen. Dit zijn mechanismen van de aangeboren, niet-specifieke afweer en vallen rechtstreeks onder O3.1, specificatie 2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 36 vraagt een beschermende eigenschap van het dekweefsel van de luchtwegen en hoe deze tegen bacteriële infectie beschermt. Het officiële correctievoorschrift noemt trilharen die slijm verwijderen, een aaneengesloten dekweefsellaag, slijm dat bacteriën vangt en lysozymen die bacteriën doden. Dit toetst de werking van de aangeboren afweer (O3.1.2).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9010,9 +9040,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.3 Ademhaling",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ademhaling, gaswisseling of de energievoorziening van cellen en organismen. De vraag vraagt om (letter) R; dat sluit aan bij O1.3 Ademhaling.",
+        "rationale": "De vraag laat de kandidaat in een afbeelding de bronchiole aanwijzen. Dit is herkenning van de bouw van de gaswisselingsorganen van de mens en sluit aan bij O1.3, specificatie 1. De vraag vraagt niet om de relatie tussen bouw en functie te verklaren.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 37 vraagt de letter aan te wijzen die een bronchiole aanduidt in een afbeelding van de luchtwegen; het officiële correctievoorschrift geeft R. De bronchiole is een onderdeel van de bouw van de gaswisselingsorganen (O1.3.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9057,9 +9093,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert B- en T-geheugencellen en plaatst ze bij de verworven, specifieke afweer.",
+        "rationale": "De vraag laat de kandidaat herkennen dat bepaalde B- en T-cellen het immunologisch geheugen vormen en dat dit geheugen onderdeel is van de verworven, specifieke afweer. Daarmee toetst de vraag de werking van de verworven afweer, zoals beschreven in O3.1, specificatie 3.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 38 vraagt welke cellen het immunologisch geheugen vormen en of deze tot de aangeboren of verworven afweer behoren. Het officiële correctievoorschrift geeft B: bepaalde B- en T-cellen en verworven afweer. Dit toetst de werking van verworven, specifieke afweer (O3.1.3).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9104,9 +9146,15 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.2 Kringloop",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt producenten, consumenten en reducenten in een stoffenkringloop; de rol van aaseters en bacteriën in de kringloop staat centraal.",
+        "rationale": "De vraag vraagt de kandidaat bacteriën en gieren te plaatsen in het schema van de stoffenkringloop. Bacteriën zijn reducenten (vak 3) en gieren zijn consumenten (vak 2). Daarmee wordt de werking van een kringloop van stoffen in een ecosysteem herkend en beschreven; dit sluit rechtstreeks aan bij P1.2, specificatie 1.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.2, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 39 vraagt in het schema van de stoffenkringloop aan te geven in welke vakken bacteriën en gieren thuishoren. Het officiële correctievoorschrift geeft bacteriën in vak 3 en gieren in vak 2. De aanvulling accepteert ook de termen 'reducenten' voor bacteriën en 'consumenten' voor gieren, maar kent aan die woordelijke formulering samen 1 scorepunt toe. De primaire inhoudelijke koppeling is het verloop van een stoffenkringloop (P1.2.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9150,9 +9198,15 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de relatie tussen biologische bouwkenmerken en de functie daarvan. De vraag vraagt om voorbeelden van een juist antwoord:   Bij een gier met een kop met veren blijft bloed tussen de veren kle; dat sluit aan bij Vorm-functie denken.",
+        "rationale": "De vraag laat de kandidaat vanuit de gegeven vorm — de kale kop zonder veren — afleiden welke functionele voordelen dit voor de gier heeft. Het correctievoorschrift accepteert onder meer minder infectierisico doordat bloed minder aan de kop blijft kleven, minder tijd kwijt zijn aan poetsen en gemakkelijker voedsel uit een karkas kunnen halen. Dit is rechtstreeks vorm-functiedenken volgens A11, specificatie 1.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 40 vraagt hoe een kale kop de overlevingskans van een gier kan vergroten. Het officiële correctievoorschrift accepteert als voordeel minder bloed dat aan veren blijft kleven en daardoor minder infectierisico, minder tijd kwijt aan poetsen of makkelijker voedsel uit een karkas kunnen bemachtigen; er is telkens ook een passend gevolg voor de overlevingskans nodig. De kandidaat redeneert vanuit de gegeven vorm naar de functie (A11.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9196,9 +9250,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.1 Homeostase",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het handhaven van een stabiel inwendig milieu en de oorzaken van regulatieveranderingen. De vraag vraagt om Uit het antwoord moet blijken dat   de warmte (van de romp) met het bloed wordt getransporteerd naar de (; dat sluit aan bij O2.1 Homeostase.",
+        "rationale": "De vraag toetst hoe de gier warmte uit de romp naar de huid van de kop laat transporteren en deze warmte via de kale kop kan afgeven. De huid en warmteregulatie dragen daarmee bij aan het handhaven van de lichaamstemperatuur; dit sluit rechtstreeks aan bij O2.1, specificatie 1. De bloedroute is ondersteunende context en vormt hier geen afzonderlijke transportvraag.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 41 vraagt hoe warmte van de romp via het bloed naar de kop wordt gebracht en waarom de kop warmte kan afgeven. Het officiële correctievoorschrift vereist dat warmte naar de huid van de kop wordt getransporteerd en dat door het ontbreken van veren weinig isolatie bestaat, zodat de warmteafgifte groot is. Dit beschrijft de bijdrage van de huid aan de homeostase (O2.1.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9242,9 +9302,29 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van verteringsorganen en de passage of opname van stoffen. De vraag vraagt om Uit het antwoord moet blijken dat   gieren veel schadelijke/ziekteverwekkende bacteriën binnenkrijgen 1  ; dat sluit aan bij O1.4 Vertering.",
+        "rationale": "Een van de twee door het correctievoorschrift geaccepteerde verklaringen is dat sterk maagzuur bot/kalk oplost, waardoor voedingsstoffen kunnen worden verteerd en opgenomen. De werking van maagzuur als factor bij de vertering sluit rechtstreeks aan bij O1.4, specificatie 3. Het correctievoorschrift accepteert daarnaast een alternatieve verklaring vanuit de aangeboren afweer; die staat als afzonderlijke aanvullende match geregistreerd en is niet samen met de primaire route vereist.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.4, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 42 vraagt waarom het nuttig is dat gieren zeer zuur maagzuur hebben. Het officiële correctievoorschrift accepteert als één volledige antwoordroute dat zuur bot/kalk oplost, zodat voedingsstoffen kunnen worden verteerd/opgenomen en energie of bouwstoffen beschikbaar komen. Dit gaat over de invloed van maagzuur op de vertering (O1.4.3). Een tweede, alternatieve volledige route is dat het lage pH ziekteverwekkende bacteriën doodt; die route is apart gekoppeld aan O3.1.2.",
+        "additional_matches": [
+          {
+            "endterm_code": "O3",
+            "concept_code": "O3.1 Afweer",
+            "specification_ref": "O3.1, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "alternatieve door de antwoordkey geaccepteerde uitlegroute; niet gezamenlijk verplicht met de primaire O1.4-koppeling",
+            "rationale": "Het correctievoorschrift accepteert ook als volledige verklaring dat gieren veel schadelijke of ziekteverwekkende bacteriën binnenkrijgen en dat het lage pH van het maagzuur deze bacteriën doodt. Dit is een mechanisme van de aangeboren, niet-specifieke afweer (O3.1.2).",
+            "evidence": "De alternatieve volledige antwoordroute in het officiële correctievoorschrift bestaat uit het binnenkrijgen van veel schadelijke/ziekteverwekkende bacteriën en het doden daarvan door de lage pH van het maagzuur.",
+            "official_codes": [
+              "B5"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -9288,9 +9368,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.5 Uitscheiding",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beoordeelt welke routes van een persistent gif in het lichaam kunnen bijdragen aan ophoping; dit betreft verwerking, uitscheiding en opslag van stoffen.",
+        "rationale": "De vraag onderscheidt lichaamscompartimenten waarin een persistent gif kan achterblijven van uitscheidingsroutes via gal en voorurine. Daarvoor moet de kandidaat de rol van lever en nieren bij uitscheidingsprocessen herkennen. Dit sluit rechtstreeks aan bij O1.5, specificatie 3; de vraag vraagt niet om een volledige beschrijving van de bloedcirculatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.5, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Vraag 43 laat de kandidaat beoordelen of een persistent gif in het bloed, de gal, de voorurine en levercellen kan bijdragen aan ophoping. Het officiële correctievoorschrift geeft achtereenvolgens wel, niet, niet, wel. De vraag vereist onderscheid tussen lichaamslocaties/retentie en de rol van lever en nieren bij uitscheiding (O1.5.3).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9331,12 +9417,32 @@
       "question_number": 44,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om voorbeelden van een juist antwoord:   Er eten meer individuen van het kadaver, waardoor de bacteriën bij ; dat sluit aan bij P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag laat de kandidaat uit de grafiek afleiden dat bij minder gieren meer andere aaseters per karkas aanwezig zijn, dieren langer bij karkassen foerageren en karkassen langer beschikbaar blijven. De kandidaat moet uitleggen hoe deze veranderingen in biotische factoren en contact tussen dieren de verspreiding van infectieziekten vergroten. Dit is de rol van biotische factoren in de dynamiek van een ecosysteem (P1.3.2).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 44 vraagt hoe het verdwijnen van gieren de verspreiding van infectieziekten kan vergroten. De grafiek toont zonder gieren meer aaseters per karkas, langere foerageertijd en een langere afbraaktijd van karkassen. Het officiële correctievoorschrift accepteert onder meer dat meer dieren bij het karkas komen, dieren langer samen eten, karkassen langer blijven liggen en bacteriën daardoor meer dieren bereiken. De vraag toetst de rol van biotische factoren in ecosysteemdynamiek (P1.3.2).",
+        "additional_matches": [
+          {
+            "endterm_code": "A8",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "role": "aanvullende rechtstreeks getoetste vaardigheid: gegevens halen uit grafieken",
+            "rationale": "Een afzonderlijk onderdeel van het antwoord moet rechtstreeks uit afbeelding 3 worden afgeleid. De kandidaat moet de grafiek lezen om de relevante veranderingen in aantal aaseters, foerageertijd en afbraaktijd vast te stellen.",
+            "evidence": "Het officiële correctievoorschrift kent een scorepunt toe voor een relevante verandering die uit afbeelding 3 wordt afgeleid. De kandidaat moet daarvoor gegevens uit de grafiek selecteren en interpreteren.",
+            "official_codes": [
+              "A8"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -9379,10 +9485,30 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.6 Transport",
-        "rationale": "De leerling verbindt een laag hemoglobinegehalte aan verminderd zuurstoftransport en de gevolgen voor inspanning. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "concept_code": "O1.3 Ademhaling",
+        "rationale": "De vraag toetst rechtstreeks de rol van hemoglobine bij het transport van zuurstof: een verlaagd hemoglobinegehalte verlaagt de zuurstoftransportcapaciteit van het bloed. De kandidaat moet vervolgens het gevolg daarvan voor de beschikbaarheid van zuurstof tijdens inspanning beschrijven. Dit sluit aan bij O1.3, specificatie 4. De daaropvolgende stap in het correctievoorschrift — minder aerobe dissimilatie en minder beschikbare energie in de spieren — is daarnaast een zelfstandige koppeling aan M2.3, specificatie 6.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.3, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 1 vraagt hoe een verlaagd hemoglobinegehalte tot verminderde sportprestaties leidt. Het officiële correctievoorschrift kent één punt toe voor minder transport/beschikbaarheid van zuurstof door het verlaagde hemoglobinegehalte. Dit toetst de rol van hemoglobine bij zuurstoftransport (O1.3.4).",
+        "additional_matches": [
+          {
+            "endterm_code": "M2",
+            "concept_code": "M2.3 Assimilatie en dissimilatie",
+            "specification_ref": "M2.3, specificatie 6",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "aanvullende rechtstreeks getoetste schakel in de causale antwoordketen",
+            "rationale": "Het officiële correctievoorschrift vereist als tweede punt dat minder zuurstof leidt tot minder aerobe dissimilatie/verbranding en daardoor minder beschikbare energie in de spieren. Dit toetst rechtstreeks hoe aerobe dissimilatie bijdraagt aan de energievoorziening (M2.3.6).",
+            "evidence": "Het correctievoorschrift kent een afzonderlijk punt toe voor de gevolgtrekking dat minder zuurstof minder (aerobe) dissimilatie mogelijk maakt, waardoor minder energie in de spieren beschikbaar komt.",
+            "official_codes": [
+              "B2"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -9423,12 +9549,18 @@
       "question_number": 2,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.6 Transport",
-        "rationale": "De vraag interpreteert bloedwaarden van erytrocyten, hemoglobine en ferritine bij een ijzertekort. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De vraag toetst het selecteren en verwerken van gegevens uit een bloedwaarden-tabel, het vergelijken van verhoudingen en het invullen van een gegeven formule. De kandidaat moet hematocrietwaarden vergelijken, de hemoglobinehoeveelheid per volume rode bloedcel afleiden en met Y = 120 × m × FB de hoeveelheid ferritinegebonden ijzer voor beide personen berekenen en vergelijken. Dit is rechtstreeks natuurwetenschappelijk instrumentarium: gegevens uit een tabel halen en rekenvaardigheden met verhoudingen en formules toepassen (A8.1, A8.6 en A8.8).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 2 vraagt drie uitspraken te beoordelen op basis van tabel 1 en de formule Y = 120 × m × FB. Het officiële correctievoorschrift geeft 1 juist, 2 onjuist, 3 juist. Bij uitspraak 3 volgt uit de formule 120 × 68 × 17 = 138.720 µg voor Arthur en 120 × 85 × 150 = 1.530.000 µg gemiddeld; het verschil is 1.391.280 µg, ongeveer 1,4 gram. Uitspraak 2 is onjuist omdat de verhouding hemoglobinegehalte/hematocriet bij Arthur niet lager is dan gemiddeld. Dit toetst gegevensselectie en rekenvaardigheden binnen A8.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9471,12 +9603,12 @@
       "question_number": 3,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "M3",
-        "endterm_label": "M3 · Zelforganisatie van cellen",
-        "concept_code": "M3.1 Genexpressie",
-        "rationale": "De leerling voorspelt hoe de genexpressie van Dmt1 en ferroportine reageert op een lage ijzerconcentratie. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.1 Genexpressie.",
+        "rationale": "De vraag toetst de specifieke regulatie van de genexpressie van Dmt1 en ferroportine als reactie op een lage ijzerconcentratie in het bloed. De havo-CE-syllabus 2028 beschrijft bij M3.1 DNA/RNA/eiwit-relaties, de productie van verschillende eiwitten in verschillende celtypen, functies van eiwitten en de relatie tussen eiwitten en fenotype. M3.2.3 gaat over genexpressie als oorzaak van celdifferentiatie. Geen van deze specificaties toetst de ijzerafhankelijke regeling van expressieniveaus in dezelfde darmcel. M2.2.1 over membraantransport is evenmin rechtstreeks van toepassing: de transportfuncties van Dmt1 en ferroportine worden in de opgave gegeven; de kandidaat hoeft het transportmechanisme niet te verklaren. Daarom geen directe specificatiekoppeling.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "Het officiële correctievoorschrift geeft A: bij een lage ijzerconcentratie worden zowel de expressie van het gen voor Dmt1 als die voor ferroportine hoger. De vraag vraagt naar de richting van een ijzerafhankelijke verandering in genexpressie. Syllabus M3.1.1–4 behandelt de relatie DNA/RNA/eiwit, eiwitproductie in verschillende celtypen, eiwitfuncties en fenotype; M3.2.3 koppelt genexpressie aan celdifferentiatie. De vraag gaat niet over differentiatie. M2.2.1 over membraantransport dekt de transportfunctie niet als toetsdoel, omdat die functie al in de opgave wordt uitgelegd. Een koppeling aan deze specificaties zou daarom op contextwoorden in plaats van de getoetste handeling berusten.",
+        "evidence": "Vraag 3 vraagt of de expressie van de genen voor Dmt1 en ferroportine hoger of lager wordt bij een lage ijzerconcentratie in het bloed. Het correctievoorschrift geeft optie A: beide hoger. De opgave vermeldt de functie van beide transporteiwitten al; de getoetste kennis is de specifieke ijzerafhankelijke genregulatie."
       },
       "from2029": {
         "status": "mapped",
@@ -9518,12 +9650,18 @@
       "question_number": 4,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.1 Homeostase",
-        "rationale": "De leerling verklaart hoe natriuminname, vochtverschuiving en vaatverwijding de bloeddruk beïnvloeden. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.1 Homeostase.",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De kandidaat verklaart de invloed van natriuminname op de bloeddruk en het effect van vaatverwijding. Vooral de relatie tussen de diameter/functie van bloedvaten, vaatweerstand en bloeddruk wordt getoetst. Dit sluit rechtstreeks aan bij O1.6, specificatie 2, over de relatie tussen bouw en functie van de bloedsomloop met hart en bloedvaten. O2.1 wordt niet aanvullend toegekend: er wordt geen afzonderlijke bijdrage van een homeostatisch orgaan of regelsysteem getoetst.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.6, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "herkennen",
+        "evidence": "Het officiële correctievoorschrift kent punten toe voor (1) stijging van de osmotische waarde/concentratie natriumionen in het bloed, (2) daardoor meer waterretentie en hogere bloeddruk, en (3) door vaatverwijding dalende vaatweerstand/meer ruimte voor bloed waardoor de bloeddruk daalt.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9567,9 +9705,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.5 Uitscheiding",
-        "rationale": "De vraag herkent de nierfunctie die natriumuitscheiding regelt en lokaliseert het proces in het nefron. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.5 Uitscheiding.",
+        "rationale": "De kandidaat herkent welk nierproces de uitscheiding van natriumionen met de urine regelt en lokaliseert dat proces in de nierbuisjes. Dit toetst rechtstreeks de rol van de nieren bij uitscheidingsprocessen, waaronder reabsorptie/terugresorptie, volgens O1.5, specificatie 3.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.5, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Vraag 5 vraagt naar het proces en de plaats waar natriumuitscheiding wordt geregeld. Het officiële correctievoorschrift geeft antwoord B: reabsorptie/terugresorptie in de nierbuisjes.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9612,10 +9756,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.1 Orgaan",
-        "rationale": "De leerling koppelt de elasticiteit van bloedvatwanden aan de functie van verschillende typen bloedvaten. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.1 Orgaan.",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De kandidaat herkent de relatie tussen de elasticiteit van bloedvatwanden en het type bloedvat waarin deze eigenschap functioneel van belang is. Het correctievoorschrift wijst op elastischer vaatwanden en slagaders. Dit past rechtstreeks bij O1.6, specificatie 2, over de relatie tussen bouw en functie van de bloedsomloop met hart en bloedvaten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.6, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "herkennen",
+        "evidence": "Vraag 6 vergelijkt de elasticiteit/stijfheid van bloedvatwanden en vraagt bij welk type bloedvat het effect van onverzadigde vetten het meest van belang is. Het officiële correctievoorschrift geeft C: elastischer, slagaders.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9656,12 +9806,12 @@
       "question_number": 7,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "M2",
-        "endterm_label": "M2 · Stofwisseling van de cel",
-        "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De leerling beoordeelt welke omgevingsfactoren de kieming en groei van een avocadopit beperken. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie.",
+        "rationale": "De kandidaat beoordeelt welke omgevingsfactoren de groei van een avocadoplant in de beschreven omstandigheden beperken. De vraag toetst de combinatie van temperatuur, waterbeschikbaarheid en zuurstof in de bodem; de relevante CE-specificaties voor M2.3 behandelen onder meer dissimilatie en het effect van temperatuur/pH op enzymwerking, maar niet deze algemene beoordeling van groeibeperkende omgevingsfactoren. O1.2 gaat over het belang van fotosynthese als basis voor assimilatie en dissimilatie, niet over deze groeifactoren. Een koppeling zou daarom te ruim zijn.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "Geen directe havo-CE-specificatie 2028 versie 2 beschrijft het beoordelen van de drie genoemde omgevingsfactoren als groeibeperkende factoren voor een plant. M2.3.9 gaat specifiek over de invloed van temperatuur en pH op enzymwerking; de vraag toetst geen enzymreactie. O1.2.1 gaat over de rol van fotosynthese als basis voor voortgezette assimilatie en dissimilatie; die processen worden niet gevraagd.",
+        "evidence": "Vraag 7 noemt temperatuur (11 °C), water (weinig water) en zuurstof (luchtige grond) en vraagt welke factor(en) de groei beperken. Het officiële correctievoorschrift geeft: 1 wel, 2 wel, 3 niet. De leerling hoeft geen fotosynthese, enzymwerking of dissimilatie te beschrijven."
       },
       "from2029": {
         "status": "mapped",
@@ -9703,12 +9853,32 @@
       "question_number": 8,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A16",
-        "endterm_label": "A16 · Kennisontwikkeling en -toepassing",
-        "concept_code": "Kennisontwikkeling en -toepassing",
-        "rationale": "De leerling gebruikt kenmerken van een organisme om Phytophthora als heterotrofe eukaryoot te classificeren. Dit valt binnen A16 · Kennisontwikkeling en -toepassing; het bijbehorende concept is Kennisontwikkeling en -toepassing.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.1 Energiestroom",
+        "rationale": "De kandidaat beoordeelt of Phytophthora tot de producenten behoort en/of een heterotroof organisme is. Beide uitspraken gaan over de rol van organismen in de energiestroom. De heterotrofe voedingswijze sluit rechtstreeks aan bij P1.1, specificatie 2; de uitspraak over producenten betreft hetzelfde P1.1-subdomein en is meegenomen in dezelfde eindtermregistratie, niet als duplicaat van die eindterm. De afzonderlijke uitspraak of Phytophthora een bacterie is, wordt gekoppeld aan O3.1, specificatie 5.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.1, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 8 laat drie uitspraken over Phytophthora beoordelen: of het een bacterie is, tot de producenten behoort en een heterotroof organisme is. Het officiële correctievoorschrift geeft achtereenvolgens onjuist, onjuist en juist. De heterotrofe voedingswijze toetst P1.1.2; de producentclassificatie is een tweede aspect binnen hetzelfde P1.1-subdomein. De bacterieclassificatie is de afzonderlijke O3.1.5-koppeling.",
+        "additional_matches": [
+          {
+            "endterm_code": "O3",
+            "concept_code": "O3.1 Afweer",
+            "specification_ref": "O3.1, specificatie 5",
+            "mastery_level": "benoemen",
+            "mastery_verb": "benoemen",
+            "role": "aanvullend rechtstreeks getoetst onderscheid tussen typen ziekteverwekkers",
+            "rationale": "De eerste uitspraak vraagt of Phytophthora tot de bacteriën behoort. O3.1, specificatie 5, vraagt verschillen tussen typen ziekteverwekkers te benoemen; bacterie is een expliciet deelconcept.",
+            "evidence": "Het officiële correctievoorschrift beoordeelt de uitspraak dat Phytophthora tot de bacteriën behoort als onjuist.",
+            "official_codes": [
+              "B5"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -9754,9 +9924,15 @@
         "endterm_code": "M2",
         "endterm_label": "M2 · Stofwisseling van de cel",
         "concept_code": "M2.3 Assimilatie en dissimilatie",
-        "rationale": "De leerling verklaart hoe waterverzadiging en zuurstofgebrek de dissimilatie in wortelcellen verminderen. Dit valt binnen M2 · Stofwisseling van de cel; het bijbehorende concept is M2.3 Assimilatie en dissimilatie.",
+        "rationale": "De kandidaat verklaart dat een met water verzadigde bodem leidt tot zuurstoftekort bij wortelcellen en daarmee tot een afname van de aerobe dissimilatie. Dit sluit aan bij M2.3, specificatie 6, waarin wordt beschreven hoe aerobe en anaerobe dissimilatie bijdragen aan de energievoorziening.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M2.3, specificatie 6",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 9 vraagt waarom een verzadigde bodem leidt tot minder stofwisseling in wortelcellen. Het officiële correctievoorschrift verlangt dat uit het antwoord blijkt dat zuurstoftekort ontstaat. Dat is de beperkende factor voor aerobe dissimilatie in de wortelcellen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9799,12 +9975,12 @@
       "question_number": 10,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.6 Transport",
-        "rationale": "De vraag herkent de houtvaten die anorganische sapstromen in een plant vervoeren. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "rationale": "De kandidaat identificeert de vaten in een wortel- en stengeldoorsnede waarin anorganische sapstroom plaatsvindt. Dit gaat over xyleem/houtvaten en transport in planten. De havo-CE-specificatie O1.6 gaat specifiek over de menselijke bloedsomloop met hart en bloedvaten; O1.1 behandelt weefsel-, orgaan- en orgaanstelsels zonder een specificatie voor xyleemtransport. M2.2 betreft transport op celniveau. Geen van deze specificaties toetst deze plantkundige transportfunctie rechtstreeks.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "Geen directe havo-CE-specificatie 2028 versie 2 beschrijft de identificatie en transportfunctie van xyleem/houtvaten in wortel en stengel. O1.6.1–2 zijn expliciet afgebakend tot de menselijke bloedsomloop met hart en bloedvaten; O1.1.1–4 noemt de gezamenlijke functie van celgroepen, organen en orgaanstelsels maar toetst hier geen xyleemtransport. M2.2 gaat over transport op celniveau en past evenmin.",
+        "evidence": "Vraag 10 toont doorsneden van een wortel en stengel en vraagt welke twee vaten de anorganische sapstroom vervoeren. Het officiële correctievoorschrift geeft D: Q en S. Dit zijn houtvaten/xyleem in plantendelen; de gevraagde plantkundige transportfunctie is niet rechtstreeks opgenomen in een havo-CE-specificatie 2028 versie 2."
       },
       "from2029": {
         "status": "mapped",
@@ -9851,9 +10027,15 @@
         "endterm_code": "M7",
         "endterm_label": "M7 · Erfelijke eigenschap",
         "concept_code": "M7.1 Erfelijke eigenschap",
-        "rationale": "De leerling redeneert of een resistentie-eigenschap via het zaad aan de volgende generatie wordt doorgegeven. Dit valt binnen M7 · Erfelijke eigenschap; het bijbehorende concept is M7.1 Erfelijke eigenschap.",
+        "rationale": "De kandidaat verklaart of de resistentie-eigenschap via het zaad aan de volgende generatie wordt doorgegeven. De vraag vereist inzicht dat het genotype van de bloemdragende plant bepalend is voor de erfelijke eigenschappen van het zaad en daarmee voor het resistentie-fenotype. Dit sluit rechtstreeks aan bij M7.1, specificatie 1, over het fenotype als combinatie van genotype en milieufactoren en de overdracht van erfelijke eigenschappen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M7.1, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 11 vraagt of een plant uit een zaad van de geënte avocado resistent zal zijn tegen Phytophthora. Het officiële correctievoorschrift accepteert als uitleg dat erfelijke eigenschappen worden bepaald door de plantendelen met bloemen (die vatbaar zijn) en/of dat alleen de niet-resistente genen worden doorgegeven. Het resistente wortelstelsel van de onderstam maakt het zaad dus niet erfelijk resistent.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9898,10 +10080,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "M3",
         "endterm_label": "M3 · Zelforganisatie van cellen",
-        "concept_code": "M3.1 Genexpressie",
-        "rationale": "De vraag koppelt celdifferentiatie aan het aan- en uitzetten van genen voor een gespecialiseerde functie. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.1 Genexpressie.",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "De vraag vraagt welke verandering optreedt wanneer een dekweefselcel differentieert tot een melkproducerende cel. De juiste verandering is dat de expressie van genen voor melkproductie verandert. Dit sluit rechtstreeks aan bij M3.2, specificatie 3: celdifferentiatie ontstaat door expressie van specifieke genen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M3.2, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 12 vraagt naar de verandering bij differentiatie van een dekweefselcel tot een melkproducerende cel. Het officiële correctievoorschrift geeft A: de expressie van genen voor melkproductie verandert. Het gaat om celdifferentiatie door expressie van specifieke genen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9945,9 +10133,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De leerling verklaart hoe oxytocine via het bloed de melkafgifte regelt en hoe klierweefsel wordt ingedeeld. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "rationale": "De kandidaat herkent dat oxytocine als hormoon via het bloed de melkklier bereikt en dat de melkklieren exocriene klieren zijn omdat melk via afvoerkanalen wordt afgegeven. Dit sluit aan bij O2.2, specificatie 1, waarin de principes van hormonale regulatie en de begrippen exocrien en endocrien zijn opgenomen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.2, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 13 vraagt of oxytocine de melkklieren via bloed of motorische zenuwcellen bereikt en of melkklieren endocrien of exocrien zijn. Het officiële correctievoorschrift geeft B: bloed en exocrien. De vraag toetst herkenning van hormonale regulatie en het onderscheid tussen endocriene en exocriene klieren.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9990,10 +10184,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De vraag herkent positieve en negatieve terugkoppeling bij de regulatie van melkproductie. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag toetst het principe van negatieve terugkoppeling: het FIL-eiwit remt de aanmaak van moedermelk wanneer melk in de borst aanwezig blijft. Omdat FIL hier als lokaal eiwit in moedermelk werkt en niet als hormoon wordt beschreven, is O2.1, specificatie 3 (algemene principes van een regelkring) de directe koppeling en niet de specifieke hormonale regelkring van O2.2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.1, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "toelichten",
+        "evidence": "Vraag 14 vraagt welke woorden de uitspraak over FIL-eiwit correct aanvullen. Het officiële correctievoorschrift geeft A: FIL remt de aanmaak van moedermelk; dit heet negatieve terugkoppeling. Dit toetst het principe van een regelkring met negatieve terugkoppeling.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10037,9 +10237,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling herkent antistoffen uit moedermelk als passieve natuurlijke immuniteit. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De kandidaat herkent dat antistoffen die via moedermelk van moeder op kind worden overgedragen, het kind passieve natuurlijke immuniteit geven. Dit sluit rechtstreeks aan bij O3.1, specificatie 3, over de werking van de verworven (specifieke) afweer, met passieve immuniteit en natuurlijke immuniteit als deelconcepten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 15 vraagt welke vorm van immuniteit een baby verkrijgt door antistoffen in moedermelk. Het officiële correctievoorschrift geeft D: passieve natuurlijke immuniteit. De antistoffen worden door de moeder geleverd en niet door de baby zelf gevormd.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10081,12 +10287,32 @@
       "question_number": 16,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag toetst de rol van oligosachariden als voedingsbron voor gunstige darmbacteriën bij baby's. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "De eerste uitspraak toetst of bifidobacteriën door hun vermogen om oligosachariden als voedingsbron te benutten een selectief voordeel hebben ten opzichte van bacteriën die dit niet kunnen. Dat is een verschil in voordeel/fitness tussen organismen en sluit aan bij P4.3, specificatie 1, over selectie van organismen. Een tweede, zelfstandig getoetst aspect betreft de enzymatische vertering van oligosachariden door het spijsverteringsstelsel en wordt aanvullend gekoppeld aan O1.4, specificatie 3. De derde uitspraak over de moleculaire samenstelling van lacto-N-tetraose leidt niet zelfstandig tot M2.3.5: die specificatie gaat over assimilatieprocessen die bouwstoffen opleveren, niet over een losse classificatie van de getoonde molecuulstructuur.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 16 bevat drie uitspraken over lacto-N-tetraose. Het officiële correctievoorschrift geeft 1 juist, 2 juist, 3 onjuist. Uitspraak 1 vergelijkt het voordeel van bacteriën die oligosachariden kunnen afbreken met bacteriën die dat niet kunnen. Uitspraak 2 gaat over de aanwezigheid van enzymen die dit oligosacharide afbreken in het spijsverteringsstelsel van baby's. Uitspraak 3 stelt ten onrechte dat lacto-N-tetraose uit aminozuren bestaat.",
+        "additional_matches": [
+          {
+            "endterm_code": "O1",
+            "concept_code": "O1.4 Vertering",
+            "specification_ref": "O1.4, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "aanvullende rechtstreeks getoetste kennis over enzymatische koolhydraatvertering",
+            "rationale": "Uitspraak 2 vraagt of de klieren in het spijsverteringsstelsel van baby's enzymen produceren voor de afbraak van lacto-N-tetraose. Dit gaat rechtstreeks over enzymen voor koolhydraatvertering en de wijze waarop voedingsstoffen verteerd worden, zoals beschreven in O1.4, specificatie 3.",
+            "evidence": "Het officiële correctievoorschrift beoordeelt uitspraak 2 als juist: de spijsverteringsklieren van baby's produceren geen enzymen voor de afbraak van lacto-N-tetraose.",
+            "official_codes": [
+              "B3"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -10132,9 +10358,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "De leerling verklaart hoe een verkorte verblijfsduur van voedsel in de darm de waterresorptie vermindert. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering.",
+        "rationale": "De kandidaat beschrijft dat een toename van darmperistaltiek de verblijfsduur van de voedselbrij in de dikke darm verkort, waardoor minder tijd beschikbaar is voor waterresorptie. Dit sluit rechtstreeks aan bij O1.4, specificatie 4: beschrijven waar en op welke wijze stoffen worden opgenomen en welke factoren dit beïnvloeden.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.4, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 17 vraagt waarom sterkere darmperistaltiek tot minder waterresorptie leidt. Het officiële correctievoorschrift verlangt dat de kandidaat benoemt dat de verblijfsduur in de dikke darm korter is en dat effectieve waterresorptie daardoor niet mogelijk is.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10180,9 +10412,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.4 Soortvorming",
-        "rationale": "De leerling beoordeelt waarom geografische isolatie alleen niet voldoende bewijs is voor het ontstaan van een nieuwe soort. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.4 Soortvorming.",
+        "rationale": "De vraag vraagt waarom geografische isolatie en het uitblijven van voortplanting op zichzelf nog niet aantonen dat de twee bruinvisvarianten aparte soorten zijn. Het aanvaarde argument dat beide varianten bij voortplanting mogelijk vruchtbare nakomelingen kunnen krijgen sluit rechtstreeks aan bij P4.4, specificatie 1: soorten ontstaan door reproductieve isolatie. De alternatieve correctievoorbeelden (weinig genetische verschillen of een te korte scheidingstijd) ondersteunen eveneens dat reproductieve isolatie nog niet is aangetoond.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.4, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 18 vraagt waarom het ontbreken van voortplanting tussen geografisch gescheiden varianten nog niet betekent dat ze aparte soorten zijn. Het officiële correctievoorschrift accepteert onder meer dat bij paring vruchtbare nakomelingen kunnen ontstaan, dat er weinig genetische verschillen zijn of dat de scheidingstijd te kort is geweest om genetische verschillen te veroorzaken.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10226,9 +10464,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De vraag herkent zuurstofgehalte en prooidiepte als selectiefactoren die de overleving van bruinvissen beïnvloeden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "De vraag toetst welke omgevingsfactoren als selecterende factor kunnen bijdragen aan een hogere frequentie van bepaalde allelen. De lage zuurstofconcentratie in het water is voor deze luchtademende bruinvissen geen selecterende factor; de diepte waarop prooidieren voorkomen kan dat wel zijn, omdat die de overlevings- en foerageermogelijkheden beïnvloedt. Dit sluit aan bij P4.3, specificatie 1, over selectie van organismen en het ontstaan van populatieadaptaties.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 19 vraagt of de zuurstofconcentratie van het water en de diepte waarop prooidieren voorkomen selecterende factoren zijn. Het officiële correctievoorschrift geeft C: zuurstofconcentratie nee, prooidiepte ja. De vraag legt een relatie tussen selectiedruk, overleving en een hogere allelfrequentie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10270,12 +10514,18 @@
       "question_number": 20,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De leerling vergelijkt ADH-afgifte en urineconcentratie bij dieren in zoet en zout water. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "De vraag toetst de rol van ADH bij de waterhuishouding en de osmotische waarde van urine bij een zoetwaterlevende bruinvis ten opzichte van een zoutwatervariant. De nieren, waterhuishouding, reabsorptie en ADH worden rechtstreeks genoemd bij O1.5, specificatie 3. De juiste vergelijking is minder ADH-afgifte en een lagere osmotische waarde van de urine.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.5, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Vraag 20 vraagt of Yangtze-bruinvissen meer of minder ADH afgeven en of hun urine een hogere of lagere osmotische waarde heeft dan die van zoutwaterbruinvissen. Het officiële correctievoorschrift geeft D: lager ADH en lagere osmotische waarde van de urine.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10318,12 +10568,12 @@
       "question_number": 21,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P4",
-        "endterm_label": "P4 · Soortvorming",
-        "concept_code": "P4.2 Variatie",
-        "rationale": "De leerling verklaart hoe een kleine populatie door beperkte genetische variatie en inteelt een verhoogde uitstervingskans heeft. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.2 Variatie.",
+        "rationale": "De vraag vraagt waarom een zeer kleine populatie gemakkelijk kan uitsterven. Het correctievoorschrift noemt (1) minder genetische variatie, waardoor de populatie kwetsbaarder is bij veranderende omstandigheden, en (2) inteelt met recessieve afwijkingen. Dit is populatiegenetica: verlies van variatie bij kleine populaties en de gevolgen van inteelt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "Geen directe havo-CE-specificatie 2028 versie 2 beschrijft de gevolgen van een kleine populatie, genetische drift, inteelt of verhoogde uitstervingskans door verlies van genetische variatie. P4.2, specificatie 1, gaat specifiek over het ontstaan van genetische variatie door willekeurige mutatie; P4.1, specificatie 2, gaat over veranderingen in genotype- en fenotypefrequenties in tijd en ruimte. Geen van beide vraagt het verklaren van de genoemde gevolgen van een kleine populatie. Daarom is geen directe CE-koppeling toegekend.",
+        "evidence": "Vraag 21 vraagt waarom de Yangtze-bruinvispopulatie bij een grootte onder honderd dieren gemakkelijk kan uitsterven. Het officiële correctievoorschrift accepteert minder genetische variatie met grotere kwetsbaarheid voor veranderende omstandigheden, of inteelt waardoor recessieve afwijkingen tot sterfte leiden. Deze kennis wordt niet als zodanig in een havo-CE-specificatie van syllabus 2028 versie 2 uitgewerkt."
       },
       "from2029": {
         "status": "mapped",
@@ -10366,12 +10616,18 @@
       "question_number": 22,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag verbindt de samenstelling van het mondmicrobioom aan bacteriële overdracht en leefomstandigheden. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag vraagt waarom het gebruik van dezelfde tandpasta bij beide partners tot een meer overeenkomstig speekselmicrobioom kan leiden. Het gebruik van dezelfde tandpasta maakt de abiotische omstandigheden in de mond meer vergelijkbaar. De rol van abiotische factoren bij de dynamiek binnen een ecosysteem wordt rechtstreeks beschreven in P1.3, specificatie 2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 22 vraagt waarom dezelfde tandpasta bij beide partners het speekselmicrobioom meer op elkaar kan doen lijken. Het officiële correctievoorschrift verlangt dat de kandidaat aangeeft dat de abiotische omstandigheden in de mond daardoor meer op elkaar lijken, wat leidt tot een meer overeenkomstig speekselmicrobioom.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10412,12 +10668,18 @@
       "question_number": 23,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A1",
-        "endterm_label": "A1 · Informatievaardigheden",
-        "concept_code": "Informatievaardigheden",
-        "rationale": "De leerling kiest de juiste grafiek voor de relatie tussen zoengedrag en verschillen in het speekselmicrobioom. Dit valt binnen A1 · Informatievaardigheden; het bijbehorende concept is Informatievaardigheden.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De kandidaat selecteert de grafiek die de relatie tussen het aantal tongzoenen en het verschil in speekselmicrobioom correct weergeeft. Dit vereist het kiezen van een passende grafische representatie en het juist plaatsen van onafhankelijke en afhankelijke variabelen. Dat is een natuurwetenschappelijke vaardigheid uit A8.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 23 vraagt welke grafiek het verband tussen het aantal tongzoenen en het verschil tussen de speekselmicrobiomen correct weergeeft. Het officiële correctievoorschrift geeft D. De kandidaat moet de variabelen en de richting van het verband correct in een grafiek weergeven.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10462,9 +10724,15 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De leerling verklaart waarom een controlemeting noodzakelijk is om alternatieve verklaringen uit te sluiten. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "De kandidaat beoordeelt het doel van een voormeting als onderdeel van de onderzoeksopzet. Door het aandeel melkzuurbacteriën vóór de tongzoen te meten, kan worden vastgesteld of deze bacteriën al van nature bij de ontvanger aanwezig zijn. Daardoor kan een latere toename aan overdracht worden toegeschreven. Dit is een controle binnen het werkplan van een onderzoek (A5).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 24 vraagt waarom meting 1 vóór de tongzoen nodig is. Het officiële correctievoorschrift verlangt dat duidelijk wordt dat hiermee het van nature aanwezige aandeel melkzuurbacteriën bij de ontvanger wordt vastgesteld, zodat de latere aanwezigheid/toename aan overdracht via de tongzoen kan worden toegeschreven.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10509,9 +10777,15 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De vraag onderscheidt betrouwbaarheid en validiteit als verschillende kwaliteitscriteria voor onderzoek. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "De kandidaat beoordeelt twee aspecten van de onderzoeksopzet: het gebruik van melkzuurbacteriën die nauwelijks in de mond voorkomen beïnvloedt de validiteit, terwijl het onderzoeken van meerdere stellen de betrouwbaarheid beïnvloedt. Het evalueren van de uitvoering en uitkomsten van een onderzoek valt rechtstreeks onder A5, specificatie 9.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 25 vraagt het effect van het gebruik van ongebruikelijke melkzuurbacteriën en het onderzoeken van meerdere stellen te koppelen aan validiteit en betrouwbaarheid. Het officiële correctievoorschrift geeft C: respectievelijk validiteit en betrouwbaarheid.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10553,12 +10827,18 @@
       "question_number": 26,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De leerling verklaart hoe antibioticagebruik de concurrentie in het mondmicrobioom verandert en infectie kan bevorderen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De kandidaat verklaart hoe antibioticagebruik de concurrentie tussen bacteriën in het mondmicrobioom verandert. Antibiotica doden mondbacteriën of remmen hun groei; hierdoor hebben ziekteverwekkende bacteriën minder concurrentie en kunnen zij zich vestigen. Dit toetst de rol van concurrentie binnen en tussen populaties bij de dynamiek van een ecosysteem, P1.3, specificatie 3.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 26 vraagt waarom antibioticagebruik het risico op een bacteriële infectie kan vergroten. Het officiële correctievoorschrift verlangt twee schakels: antibiotica doden mondbacteriën/remmen hun groei, waardoor ziekmakende bacteriën minder concurrentie hebben en zich kunnen vestigen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10602,9 +10882,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De vraag onderscheidt aangeboren en verworven afweer aan de hand van lysozym, antistoffen en maagzuur. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De kandidaat deelt drie afweerfactoren in naar aangeboren of verworven afweer. Lysozymen en zoutzuur behoren tot de aangeboren, niet-specifieke afweer; antistoffen behoren tot de verworven, specifieke afweer. Dit toetst rechtstreeks de werking van beide afweersystemen in O3.1, specificaties 2 en 3.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 2; O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 27 vraagt de afweerindeling van lysozymen, antistoffen en zoutzuur. Het officiële correctievoorschrift geeft achtereenvolgens aangeboren/niet-specifiek, verworven/specifiek en aangeboren/niet-specifiek. De antwoorden vereisen kennis van zowel de aangeboren als de verworven afweer.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10645,12 +10931,12 @@
       "question_number": 28,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O3",
-        "endterm_label": "O3 · Afweer van het organisme",
-        "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling verbindt beschadiging van darmweefsel aan infectierisico en de werking van het afweersysteem. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De vraag vraagt waarom een kleine perforatie in de darmwand van een insect al dodelijk kan zijn. Het correctievoorschrift accepteert dat enzymen uit het insecten-spijsverteringskanaal weefsels verteren, dat darmbacteriën een infectie in weefsels veroorzaken of dat de hoge pH organen beschadigt. Het gaat om de gevolgen van beschadiging van de insectendarm.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "Geen directe havo-CE-specificatie 2028 versie 2 beschrijft de gevolgen van een perforatie van de darmwand van een insect. O1.4 specificeert de bouw en werking van de menselijke spijsvertering en de vertering van voedingsstoffen; O3.1 specificeert de afweer van de mens. De vraag toetst niet rechtstreeks de menselijke vertering of menselijke afweer, maar de letale gevolgen van schade aan het insectenlichaam. Een van de verwante concepten als directe koppeling gebruiken zou te ruim zijn.",
+        "evidence": "Vraag 28 vraagt waarom zelfs een kleine darmperforatie dodelijk kan zijn bij insecten die het Cry-eiwit eten. Het officiële correctievoorschrift accepteert drie verklaringsroutes: spijsverteringsenzymen verteren weefsels, bacteriën uit de darm veroorzaken infectie in weefsels, of de hoge pH beschadigt organen. Alle drie betreffen schade aan het insect, niet een rechtstreeks getoetste havo-CE-specificatie over het menselijke organisme."
       },
       "from2029": {
         "status": "mapped",
@@ -10694,9 +10980,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "De leerling verklaart waarom een bacterieel toxine dat door insecten wordt geactiveerd onschadelijk kan zijn voor mensen. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.4 Vertering.",
+        "rationale": "De vraag vraagt een mogelijke verklaring waarom Cry-eiwitten voor mensen niet schadelijk zijn. Het officiële correctievoorschrift noemt expliciet dat spijsverteringsenzymen van de mens het gif afbreken. Dit sluit rechtstreeks aan bij O1.4, specificatie 3, over waar en op welke wijze voedingsstoffen worden verteerd en de rol van enzymen voor eiwitvertering. De andere toegestane verklaringen (een lagere pH dan 11 of het ontbreken van receptoren) blijven in het bewijs vermeld, maar worden niet als extra CE-eindterm geforceerd.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.4, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 29 vraagt waarom het eten van planten met Cry-eiwitten voor mensen niet schadelijk is. Het officiële correctievoorschrift accepteert onder meer dat spijsverteringsenzymen van de mens het gif afbreken. Ook worden een pH lager dan 11 waardoor de kristallen niet oplossen en het ontbreken van receptoren voor Cry-eiwit in de menselijke darm geaccepteerd.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10740,9 +11032,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De vraag beoordeelt hoe genetische variatie, mutatie en fitness de ontwikkeling van resistentie in insectenpopulaties beïnvloeden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "De vraag beoordeelt verklaringen voor de toenemende frequentie van Cry-resistente katoendaguiltjes. De uitspraak dat resistente rupsen een hogere fitness hebben is juist; daardoor worden zij door selectie bevoordeeld en neemt hun aandeel in de populatie toe. Dit sluit rechtstreeks aan bij P4.3, specificatie 1, over het ontstaan van populatieadaptaties door selectie van organismen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 30 beoordeelt drie verklaringen voor de toenemende frequentie van resistente katoendaguiltjes. Het officiële correctievoorschrift geeft achtereenvolgens onjuist, onjuist en juist: de stijging komt niet door een verandering van een abiotische factor of doordat niet-resistente rupsen elders voedsel zoeken; resistente rupsen hebben wel een hogere fitness.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10784,12 +11082,18 @@
       "question_number": 31,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P4",
-        "endterm_label": "P4 · Soortvorming",
-        "concept_code": "P4.3 Selectie",
-        "rationale": "De leerling verklaart hoe niet-gemodificeerde stroken de selectie voor resistentie bij insecten kunnen afzwakken. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De vraag toetst hoe kruising tussen resistente homozygote rupsen met een recessief resistentie-allel en niet-resistente rupsen met dominante allelen tot nakomelingen leidt die niet-resistent zijn. De niet-resistente ouder draagt het dominante allel over; daardoor zijn veel nakomelingen heterozygoot en niet-resistent. Dit sluit rechtstreeks aan bij M7.1, specificatie 4, over genotype- en fenotypekansen bij monohybride kruisingen en de deelconcepten dominant, recessief, homozygoot en heterozygoot.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M7.1, specificatie 4",
+        "mastery_level": "verklaren",
+        "mastery_verb": "bepalen",
+        "evidence": "Vraag 31 beschrijft dat het resistentie-allel recessief is en dat alleen homozygote rupsen resistent zijn. Het officiële correctievoorschrift verlangt dat op de niet-GM-stroken niet-resistente dieren met dominante allelen overleven en paren met resistente dieren, zodat veel niet-resistente/heterozygote nakomelingen ontstaan en het aandeel resistente dieren laag blijft.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10834,9 +11138,15 @@
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
         "concept_code": "M8.2 Mutatie",
-        "rationale": "De leerling koppelt een puntmutatie aan de verandering van een nucleotide in het RNA. Dit valt binnen M8 · Selectie; het bijbehorende concept is M8.2 Mutatie.",
+        "rationale": "De vraag vraagt welk oorspronkelijk RNA-codon door een puntmutatie is veranderd waardoor in het eiwit serine in plaats van leucine wordt ingebouwd. Dit vraagt zowel kennis van de genetische code als herkenning van een puntmutatie. Dat sluit aan bij M8.1, specificatie 1 (DNA als drager van genetische informatie en de genetische code) en M8.2, specificatie 1 (typen mutatie, waaronder puntmutatie).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M8.1, specificatie 1; M8.2, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 32 vermeldt een puntmutatie in het HaTSPAN1-gen die op één positie in het mRNA een base verandert en waardoor serine in plaats van leucine in het eiwit wordt ingebouwd. De kandidaat identificeert het oorspronkelijke codon. Het officiële correctievoorschrift geeft C.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10881,10 +11191,16 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "M8",
         "endterm_label": "M8 · Selectie",
-        "concept_code": "M8.1 DNA",
-        "rationale": "De vraag beoordeelt een genetische modificatie als technologie om resistentieontwikkeling bij plaaginsecten te beperken. Dit valt binnen M8 · Selectie; het bijbehorende concept is M8.1 DNA.",
+        "concept_code": "M8.4 Variatie",
+        "rationale": "De vraag vraagt welke verandering in het DNA dat in katoenplanten wordt ingebracht de resistentie tegen insecten langer effectief kan houden. De succesvolle optie is naast het Cry-gen een gen voor een ander insectendodend toxine inbouwen. Dit is een toepassing van genetische modificatie om een gewenste gencombinatie in een gewas te verkrijgen, rechtstreeks passend bij M8.4, specificatie 2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "M8.4, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 33 vraagt welke verandering in het ingebrachte DNA het meeste succes heeft om resistentie bij insecten langer te voorkomen. Het officiële correctievoorschrift geeft A: naast het Cry-gen een gen inbouwen voor een ander toxine dat insecten doodt. Dit is genetische modificatie voor een gewenste gencombinatie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10930,9 +11246,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De vraag verbindt Schwanncellen en myeline aan de geleiding van zenuwimpulsen. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De vraag vraagt welke cellen de myelineschede vormen en welke functie deze schede heeft. Schwanncellen vormen de myelineschede rond perifere zenuwuitlopers; de isolerende werking maakt sprongsgewijze impulsgeleiding mogelijk en versnelt de impulsgeleiding. Deze begrippen zijn expliciet opgenomen in O2.3, specificatie 1 over de bouw en werking van het zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 34 vraagt naar de cellen waaruit de myelineschede bestaat en de functie ervan. Het officiële correctievoorschrift noemt Schwanncellen en accepteert dat de myelineschede de impulsgeleiding versnelt, sprongsgewijze impulsgeleiding mogelijk maakt of de uitloper isoleert.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10976,9 +11298,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling herkent macrofagen als cellen die ziekteverwekkers en celresten opruimen. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De kandidaat identificeert macrofagen als witte bloedcellen die celresten opruimen. Macrofagen worden expliciet genoemd bij O3.1, specificatie 1, over de bouw, werking en functie van organen en cellen die betrokken zijn bij de afweer van de mens.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 35 vraagt welke witte bloedcellen in de beschreven stap celresten opruimen. Het officiële correctievoorschrift geeft B: macrofagen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11022,9 +11350,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De vraag verklaart hoe Na+-kanalen en drempelwaarde het ontstaan van actiepotentialen beïnvloeden. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De vraag toetst hoe een actiepotentiaal ontstaat en hoe een verandering in de drempelwaarde de prikkelbaarheid van zenuwcellen beïnvloedt. Het openen van Na+-kanalen veroorzaakt de depolarisatie; een verlaagde drempelwaarde maakt het ontstaan van actiepotentialen gemakkelijker. Dit sluit rechtstreeks aan bij O2.3, specificatie 2, over de wijze waarop signaalverwerking tot stand komt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 36 vraagt of een actiepotentiaal ontstaat door het openen of sluiten van Na+-kanaaltjes en of de drempelwaarde in neuronen van een neuroma hoger of lager is. Het officiële correctievoorschrift geeft B: openen en verlaagd.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11068,9 +11402,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De leerling lokaliseert het hersengebied dat visuele informatie verwerkt. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De kandidaat lokaliseert het gebied van de hersenschors waarin sensorische informatie van het gezicht wordt verwerkt. De hersenschors en de centra daarin zijn expliciet opgenomen in O2.3, specificatie 1, over de bouw en werking van het zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 37 vraagt welke letter in de hersenafbeelding het gebied aangeeft dat sensorische informatie van het gezicht verwerkt. Het officiële correctievoorschrift geeft R.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11115,9 +11455,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De vraag onderscheidt motorische en sensorische zenuwcellen en het animale en autonome zenuwstelsel. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De kandidaat onderscheidt motorische van sensorische zenuwcellen en het animale van het autonome zenuwstelsel. Beide paren begrippen zijn expliciet opgenomen bij O2.3, specificatie 1, over de bouw en werking van het zenuwstelsel. De signalen uit de stomp die de virtuele arm aansturen zijn afkomstig van motorische zenuwcellen; het computerprogramma vertegenwoordigt het animale zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 38 vraagt of de signalen in de stomp door motorische of sensorische zenuwcellen worden veroorzaakt en of het programma functioneel overeenkomt met het animale of autonome zenuwstelsel. Het officiële correctievoorschrift geeft A: motorische zenuwcellen en het animale zenuwstelsel.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11162,9 +11508,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De leerling lokaliseert het hersengebied waar visuele informatie tot een beeld wordt verwerkt. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De kandidaat benoemt het gebied van de grote hersenen waar visuele informatie tot een beeld wordt verwerkt: de primaire of secundaire visuele schors. De hersenschors en de centra daarin, evenals lichtreceptoren en signaalverwerking, zijn expliciet deelconcepten van O2.3, specificatie 1 over de bouw en werking van het zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 39 vraagt naar de naam van het gebied in de grote hersenen waar het beeld wordt gevormd. Het officiële correctievoorschrift accepteert de primaire of secundaire visuele schors / velden voor zien.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
