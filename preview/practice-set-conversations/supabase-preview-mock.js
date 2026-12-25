@@ -110,6 +110,7 @@ export function createClient() {
       invoke: async () => ({ data: { preview: true }, error: { message: "Lokale preview: er wordt geen e-mail verstuurd." } })
     },
     rpc: async (name, args = {}) => {
+      state = readState();
       if (name === "get_public_teacher_practice_set") {
         const item = state.sets.find(entry => entry.access_code === args.p_access_code);
         if (!item) return { data: null, error: { message: "Deze oefenset bestaat niet in de demo." } };
@@ -275,6 +276,7 @@ export function createClient() {
       return { data: null, error: { message: "Niet ondersteunde preview-aanroep: " + name } };
     },
     from(table) {
+      state = readState();
       let practiceSetId = null;
       let userId = null;
       const query = {
