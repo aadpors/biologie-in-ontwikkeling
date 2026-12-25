@@ -149,7 +149,7 @@ async function callModel(model, system, prompt, images, token, accountId, tool) 
         max_completion_tokens: REVIEW_LIMITS.maxOutputTokens,
         temperature: 0.1,
         ...(model === CLOUDFLARE_MODELS.primary
-          ? { chat_template_kwargs: { enable_thinking: false, clear_thinking: true } }
+          ? { chat_template_kwargs: { enable_thinking: false } }
           : { reasoning_effort: "low" })
       })
     });
