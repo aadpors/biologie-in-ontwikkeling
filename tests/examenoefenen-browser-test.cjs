@@ -486,7 +486,14 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     // Verify source bytes locally against the immutable sync manifest. This avoids
     // turning a transient raw.githubusercontent.com outage into a false data failure.
     // The browser test later serves these exact bytes under the original pinned URLs.
-    const sourceCheckoutRoot = path.resolve("..", "examenverwerker-source");
+    const sourceCheckoutCandidates = [
+      path.resolve("examenverwerker-source"),
+      path.resolve("..", "examenverwerker-source")
+    ];
+    const sourceCheckoutRoot = sourceCheckoutCandidates.find(candidate =>
+      fs.existsSync(path.join(candidate, "examenverwerker", "0.19", "synced-data", "sync-manifest.json"))
+    );
+    assert.ok(sourceCheckoutRoot, "De exacte Examenverwerker-broncheckout met sync-manifest moet beschikbaar zijn");
     const sourceSyncRoot = path.join(sourceCheckoutRoot, "examenverwerker", "0.19", "synced-data");
     const checkedOutSourceCommit = execFileSync("git", ["-C", sourceCheckoutRoot, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
     assert.equal(checkedOutSourceCommit, sourceDataset.source.commit,
