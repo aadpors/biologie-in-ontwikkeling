@@ -398,26 +398,26 @@ stable
 security definer
 set search_path=''
 as $fn$
- select exists(
-  select 1
-  from bioscope_private.teacher_practice_set_conversations c
-  join public.teacher_practice_sets s on s.id=c.practice_set_id
-  where
-   (
-    (select realtime.topic())=('teacher-practice-set-owner:' || s.id::text)
-    and public.is_bioscope_teacher()
-    and s.owner_id=(select auth.uid())
-   )
-   or
-   (
-    (select realtime.topic())=('teacher-practice-set-learner:' || c.learner_id::text || ':' || s.id::text)
-    and c.learner_id=(select auth.uid())
-    and not coalesce(((select auth.jwt())->>'is_anonymous')::boolean,true)
-    and coalesce((select auth.jwt())->'app_metadata'->>'role','') not in ('admin','teacher')
-    and exists(select 1 from public.bioscope_learner_profiles p where p.user_id=(select auth.uid()))
-   )
- );
-$fn$;
+ select
+  exists(
+   select 1
+   from public.teacher_practice_sets s
+   where (select realtime.topic())=('teacher-practice-set-owner:' || s.id::text)
+     and public.is_bioscope_teacher()
+     and s.owner_id=(select auth.uid())
+  )
+  or
+  exists(
+   select 1
+   from bioscope_private.teacher_practice_set_conversations c
+   join public.teacher_practice_sets s on s.id=c.practice_set_id
+   where (select realtime.topic())=('teacher-practice-set-learner:' || c.learner_id::text || ':' || s.id::text)
+     and c.learner_id=(select auth.uid())
+     and not coalesce(((select auth.jwt())->>'is_anonymous')::boolean,true)
+     and coalesce((select auth.jwt())->'app_metadata'->>'role','') not in ('admin','teacher')
+     and exists(select 1 from public.bioscope_learner_profiles p where p.user_id=(select auth.uid()))
+  );
+end; $fn$;
 revoke all on function bioscope_private.can_receive_teacher_practice_set_broadcast() from public,anon;
 grant execute on function bioscope_private.can_receive_teacher_practice_set_broadcast() to authenticated;
 
