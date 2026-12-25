@@ -323,16 +323,19 @@ await Promise.all([
   realtimeOutsider.realtime.setAuth()
 ]);
 
-const topic = "teacher-practice-set:" + firstMessage.conversation_id;
+const ownerTopic = "teacher-practice-set-owner:" + createdSet.id;
+const learnerTopic = "teacher-practice-set-learner:" + learner.id + ":" + createdSet.id;
 const learnerEvents = [];
 const teacherEvents = [];
 const outsiderEvents = [];
-const learnerChannel = realtimeLearner.channel(topic, { config: { private: true } });
-const teacherChannel = realtimeTeacher.channel(topic, { config: { private: true } });
-const outsiderChannel = realtimeOutsider.channel(topic, { config: { private: true } });
+const learnerChannel = realtimeLearner.channel(learnerTopic, { config: { private: true } });
+const teacherChannel = realtimeTeacher.channel(ownerTopic, { config: { private: true } });
+const outsiderLearnerChannel = realtimeOutsider.channel(learnerTopic, { config: { private: true } });
+const outsiderOwnerChannel = realtimeOutsider.channel(ownerTopic, { config: { private: true } });
 learnerChannel.on("broadcast", { event: "message_created" }, event => learnerEvents.push(event.payload || event));
 teacherChannel.on("broadcast", { event: "message_created" }, event => teacherEvents.push(event.payload || event));
-outsiderChannel.on("broadcast", { event: "message_created" }, event => outsiderEvents.push(event.payload || event));
+outsiderLearnerChannel.on("broadcast", { event: "message_created" }, event => outsiderEvents.push(event.payload || event));
+outsiderOwnerChannel.on("broadcast", { event: "message_created" }, event => outsiderEvents.push(event.payload || event));
 
 function subscribeChannel(channel, label) {
   return new Promise((resolve, reject) => {
@@ -388,9 +391,10 @@ async function expectPrivateChannelDenied(channel, label) {
 
 await subscribeChannel(learnerChannel, "Learner");
 await subscribeChannel(teacherChannel, "Owning teacher");
-const deniedStatus = await expectPrivateChannelDenied(outsiderChannel, "Anonymous outsider");
-assert(deniedStatus !== "SUBSCRIBED",
-  "An anonymous outsider must not subscribe to a question conversation.");
+const deniedLearnerStatus = await expectPrivateChannelDenied(outsiderLearnerChannel, "Anonymous outsider learner topic");
+const deniedOwnerStatus = await expectPrivateChannelDenied(outsiderOwnerChannel, "Anonymous outsider teacher topic");
+assert(deniedLearnerStatus !== "SUBSCRIBED" && deniedOwnerStatus !== "SUBSCRIBED",
+  "An anonymous outsider must not subscribe to either private set topic.");
 
 const liveLearnerMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
   token: learnerLogin.access_token, method: "POST",
@@ -413,7 +417,8 @@ assert(outsiderSawNoMessages, "An outsider must not receive conversation broadca
 await Promise.all([
   realtimeLearner.removeChannel(learnerChannel),
   realtimeTeacher.removeChannel(teacherChannel),
-  realtimeOutsider.removeChannel(outsiderChannel)
+  realtimeOutsider.removeChannel(outsiderLearnerChannel),
+  realtimeOutsider.removeChannel(outsiderOwnerChannel)
 ]);
 await Promise.all([
   realtimeLearner.auth.signOut(),
@@ -473,4 +478,4 @@ const reportAfterEdit = await expectOk("/rest/v1/rpc/get_teacher_practice_set_re
 assert(reportAfterEdit.participants[0].first_attempts.length === 2,
   "Editing set metadata must not remove historical first attempts.");
 
-console.log("PASS: real GoTrue Auth, PostgREST RPCs, question-bound conversations, private Realtime Broadcast permissions, two-way live message delivery, outsider denial, direct-table RLS and private-schema exposure.");
+console.log("PASS: real GoTrue Auth, PostgREST RPCs, question-bound conversations, private learner/owner set-level Realtime topics, two-way live delivery, outsider denial, direct-table RLS and private-schema exposure.");
