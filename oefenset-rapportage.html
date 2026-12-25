@@ -322,6 +322,8 @@ async function refreshReport(){
 }
 async function startReportLiveUpdates(user){
  reportLiveUser=user;
+ if(reportRefreshTimer){clearInterval(reportRefreshTimer);reportRefreshTimer=null;}
+ if(reportRealtimeChannel){const previous=reportRealtimeChannel;reportRealtimeChannel=null;await supabase.removeChannel(previous).catch(()=>{});}
  try{
   const {data:{session},error}=await supabase.auth.getSession();
   if(error)throw error;
@@ -339,6 +341,7 @@ async function startReportLiveUpdates(user){
    if(status==="SUBSCRIBED"){
     $("report-live-status").textContent="Live bijgewerkt";
    }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+    if(reportRealtimeChannel===channel)reportRealtimeChannel=null;
     $("report-live-status").textContent="Automatische controle actief";
     console.warn("Rapportage realtimeverbinding tijdelijk niet beschikbaar:",status);
    }
@@ -370,8 +373,14 @@ document.querySelectorAll(".report-table-sort").forEach(button=>{
  });
 });
 window.addEventListener("pagehide",()=>{
- if(reportRefreshTimer)clearInterval(reportRefreshTimer);
+ if(reportRefreshTimer){clearInterval(reportRefreshTimer);reportRefreshTimer=null;}
  if(reportRealtimeChannel){const channel=reportRealtimeChannel;reportRealtimeChannel=null;void supabase.removeChannel(channel);}
+});
+window.addEventListener("pageshow",()=>{
+ if(reportLiveUser){
+  refreshReport();
+  if(!reportRefreshTimer||!reportRealtimeChannel)startReportLiveUpdates(reportLiveUser);
+ }
 });
 async function init(){
  if(!uuidPattern.test(setId)){showError("De rapportagelink bevat geen geldige oefenset-ID.");return;}
