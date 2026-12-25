@@ -10616,12 +10616,18 @@
       "question_number": 22,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De vraag verbindt de samenstelling van het mondmicrobioom aan bacteriële overdracht en leefomstandigheden. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag vraagt waarom het gebruik van dezelfde tandpasta bij beide partners tot een meer overeenkomstig speekselmicrobioom kan leiden. Het gebruik van dezelfde tandpasta maakt de abiotische omstandigheden in de mond meer vergelijkbaar. De rol van abiotische factoren bij de dynamiek binnen een ecosysteem wordt rechtstreeks beschreven in P1.3, specificatie 2.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 22 vraagt waarom dezelfde tandpasta bij beide partners het speekselmicrobioom meer op elkaar kan doen lijken. Het officiële correctievoorschrift verlangt dat de kandidaat aangeeft dat de abiotische omstandigheden in de mond daardoor meer op elkaar lijken, wat leidt tot een meer overeenkomstig speekselmicrobioom.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10662,12 +10668,18 @@
       "question_number": 23,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "A1",
-        "endterm_label": "A1 · Informatievaardigheden",
-        "concept_code": "Informatievaardigheden",
-        "rationale": "De leerling kiest de juiste grafiek voor de relatie tussen zoengedrag en verschillen in het speekselmicrobioom. Dit valt binnen A1 · Informatievaardigheden; het bijbehorende concept is Informatievaardigheden.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De kandidaat selecteert de grafiek die de relatie tussen het aantal tongzoenen en het verschil in speekselmicrobioom correct weergeeft. Dit vereist het kiezen van een passende grafische representatie en het juist plaatsen van onafhankelijke en afhankelijke variabelen. Dat is een natuurwetenschappelijke vaardigheid uit A8.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 23 vraagt welke grafiek het verband tussen het aantal tongzoenen en het verschil tussen de speekselmicrobiomen correct weergeeft. Het officiële correctievoorschrift geeft D. De kandidaat moet de variabelen en de richting van het verband correct in een grafiek weergeven.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10712,9 +10724,15 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De leerling verklaart waarom een controlemeting noodzakelijk is om alternatieve verklaringen uit te sluiten. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "De kandidaat beoordeelt het doel van een voormeting als onderdeel van de onderzoeksopzet. Door het aandeel melkzuurbacteriën vóór de tongzoen te meten, kan worden vastgesteld of deze bacteriën al van nature bij de ontvanger aanwezig zijn. Daardoor kan een latere toename aan overdracht worden toegeschreven. Dit is een controle binnen het werkplan van een onderzoek (A5).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 24 vraagt waarom meting 1 vóór de tongzoen nodig is. Het officiële correctievoorschrift verlangt dat duidelijk wordt dat hiermee het van nature aanwezige aandeel melkzuurbacteriën bij de ontvanger wordt vastgesteld, zodat de latere aanwezigheid/toename aan overdracht via de tongzoen kan worden toegeschreven.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10759,9 +10777,15 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De vraag onderscheidt betrouwbaarheid en validiteit als verschillende kwaliteitscriteria voor onderzoek. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "De kandidaat beoordeelt twee aspecten van de onderzoeksopzet: het gebruik van melkzuurbacteriën die nauwelijks in de mond voorkomen beïnvloedt de validiteit, terwijl het onderzoeken van meerdere stellen de betrouwbaarheid beïnvloedt. Het evalueren van de uitvoering en uitkomsten van een onderzoek valt rechtstreeks onder A5, specificatie 9.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 25 vraagt het effect van het gebruik van ongebruikelijke melkzuurbacteriën en het onderzoeken van meerdere stellen te koppelen aan validiteit en betrouwbaarheid. Het officiële correctievoorschrift geeft C: respectievelijk validiteit en betrouwbaarheid.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10803,12 +10827,18 @@
       "question_number": 26,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "De leerling verklaart hoe antibioticagebruik de concurrentie in het mondmicrobioom verandert en infectie kan bevorderen. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De kandidaat verklaart hoe antibioticagebruik de concurrentie tussen bacteriën in het mondmicrobioom verandert. Antibiotica doden mondbacteriën of remmen hun groei; hierdoor hebben ziekteverwekkende bacteriën minder concurrentie en kunnen zij zich vestigen. Dit toetst de rol van concurrentie binnen en tussen populaties bij de dynamiek van een ecosysteem, P1.3, specificatie 3.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 3",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 26 vraagt waarom antibioticagebruik het risico op een bacteriële infectie kan vergroten. Het officiële correctievoorschrift verlangt twee schakels: antibiotica doden mondbacteriën/remmen hun groei, waardoor ziekmakende bacteriën minder concurrentie hebben en zich kunnen vestigen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10852,9 +10882,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De vraag onderscheidt aangeboren en verworven afweer aan de hand van lysozym, antistoffen en maagzuur. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De kandidaat deelt drie afweerfactoren in naar aangeboren of verworven afweer. Lysozymen en zoutzuur behoren tot de aangeboren, niet-specifieke afweer; antistoffen behoren tot de verworven, specifieke afweer. Dit toetst rechtstreeks de werking van beide afweersystemen in O3.1, specificaties 2 en 3.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 2; O3.1, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 27 vraagt de afweerindeling van lysozymen, antistoffen en zoutzuur. Het officiële correctievoorschrift geeft achtereenvolgens aangeboren/niet-specifiek, verworven/specifiek en aangeboren/niet-specifiek. De antwoorden vereisen kennis van zowel de aangeboren als de verworven afweer.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
