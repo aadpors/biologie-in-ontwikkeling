@@ -11625,7 +11625,7 @@
         "concept_code": "P3.1 Voedselrelatie",
         "rationale": "De vraag onderscheidt predatie en parasitisme in de relaties van bloedzuigers met slakken en zoogdieren. Dit valt binnen P3 · Interactie in ecosystemen; het bijbehorende concept is P3.1 Voedselrelatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -11655,7 +11655,23 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "sourceFingerprint": "0a0a532e25c97347acdcff9f7aebe2c1e5c0a4a9cce6e274e1d40f82cf2b9201",
+        "bundleSha256": "98c5de2d0aa204badda1ed1fd0b5c90c558096c54bc1dc36335378e8cede8d0c",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-25T17:27:21.828Z",
+        "verifierVerdict": null,
+        "reviewerRationale": "",
+        "issues": [
+          "Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"
+        ]
+      }
     },
     {
       "id": "ha22t2-q42",

@@ -24,9 +24,32 @@
         "primaryUsage": null,
         "reviewerUsage": null
       }
+    },
+    "havo-2022-t2-q41": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "0a0a532e25c97347acdcff9f7aebe2c1e5c0a4a9cce6e274e1d40f82cf2b9201",
+        "bundlePath": "questions/havo-2022-t2-q41-98c5de2d0aa204ba.json",
+        "bundleSha256": "98c5de2d0aa204badda1ed1fd0b5c90c558096c54bc1dc36335378e8cede8d0c",
+        "status": "control_required",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "0aa5d05005de0e323fc245d6feab234fe83a535f",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-25T17:27:21.828Z",
+        "reservedNeurons": 2263,
+        "imageCount": 3,
+        "errors": [
+          "Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"
+        ],
+        "primaryUsage": null,
+        "reviewerUsage": null
+      }
     }
   },
-  "generatedAt": "2026-12-25T17:24:20.603Z",
+  "generatedAt": "2026-12-25T17:27:43.545Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/qwen/qwen3.8-27b"
@@ -36,14 +59,14 @@
     "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
     "questionCount": 1189,
     "manifestSha256": "bbdb44c7cfc19a872e41e6c8a64951023a10a6edaeb3829a910d3bdea7cb9b91",
-    "binasProgressSha256": "39497315278c004dc7c99ba17b1301964886b246da574e2865ba7e9e04119977",
+    "binasProgressSha256": "58b9b9329a381e056bccb759ac2341e438c524109d1befcfd064c36f15c76a50",
     "rubricQuestionCount": 1189,
     "rubricQuestionIdsSha256": "0c7cec2997caeb2ebcad9812d455cd9b62e57da6c8bd840ed191d080739a1ed7"
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2026-12-25T17:23:49.947Z",
-    "selectedQuestionCount": 5,
+    "createdAt": "2026-12-25T17:27:21.828Z",
+    "selectedQuestionCount": 4,
     "processedCount": 1,
     "appliedCount": 1,
     "skippedCount": 0,
