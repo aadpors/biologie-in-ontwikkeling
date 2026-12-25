@@ -589,7 +589,7 @@ export function validateBinasResult(result, { question, binasIndex, binasPages =
   const seenTables = new Set();
   for (const reference of result?.referenceTables || []) {
     const table = String(reference?.table || "").trim();
-    if (!/^\\d{1,3}[A-Z](?:\\d{1,2})?$/.test(table)) errors.push("invalid_binas_table_id");
+    if (!/^\d{1,3}[A-Z](?:\d{1,2})?$/.test(table)) errors.push("invalid_binas_table_id");
     if (seenTables.has(table)) errors.push("duplicate_binas_table_id");
     seenTables.add(table);
     if (String(reference?.rationale || "").trim().length < 20) errors.push("table_rationale_too_short");
@@ -604,7 +604,7 @@ export function validateBinasResult(result, { question, binasIndex, binasPages =
         reference.components.length > 8 ||
         reference.components.some(component => typeof component !== "string" ||
           component.trim().length < 3 || component.trim().length > 120 ||
-          /https?:|www\\./i.test(component))) {
+          /https?:|www\./i.test(component))) {
       errors.push("table_component_descriptions_missing_or_invalid");
     }
   }
@@ -623,7 +623,7 @@ export function validateBinasResult(result, { question, binasIndex, binasPages =
   }
 
   const combined = JSON.stringify(result || {}).toLowerCase();
-  if (/(r2\\.dev|workers\\.dev|https?:|www\\.)/i.test(combined)) errors.push("unexpected_url_in_binas_output");
+  if (/(r2\.dev|workers\.dev|https?:|www\.)/i.test(combined)) errors.push("unexpected_url_in_binas_output");
   if (!Array.isArray(result?.uncertainties)) errors.push("binas_uncertainties_missing");
   else if (result.uncertainties.length > 0 && result?.status !== "control_required") errors.push("model_reported_binas_uncertainty");
 
