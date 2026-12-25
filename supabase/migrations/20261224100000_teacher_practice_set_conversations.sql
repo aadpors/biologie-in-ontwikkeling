@@ -417,7 +417,7 @@ as $fn$
      and coalesce((select auth.jwt())->'app_metadata'->>'role','') not in ('admin','teacher')
      and exists(select 1 from public.bioscope_learner_profiles p where p.user_id=(select auth.uid()))
   );
-end; $fn$;
+$fn$;
 revoke all on function bioscope_private.can_receive_teacher_practice_set_broadcast() from public,anon;
 grant execute on function bioscope_private.can_receive_teacher_practice_set_broadcast() to authenticated;
 
