@@ -118,6 +118,8 @@ async function openTeacherReport(page) {
     await liveTeacherPage.goto(HOME, { waitUntil: "domcontentloaded" });
     await liveTeacherPage.goto(BASE + "oefenset-gesprek.html?set=" + SET_ID + "&question=havo-2021-t1-q03", { waitUntil: "domcontentloaded" });
     await liveTeacherPage.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
+    assert.match(await liveTeacherPage.locator("#thread-compose").innerText(), /Ctrl \+ Enter om te verzenden/,
+      "Ook de docent moet onder het invoerveld de sneltoets zien.");
     assert.equal(await liveTeacherPage.locator("#thread-messages .thread-message").count(), 1);
     // De leerlingchat blijft actief terwijl het venster is geminimaliseerd.
     await page.locator("#practiceSetChatMinimize").click();
@@ -192,7 +194,10 @@ async function openTeacherReport(page) {
     await liveTeacherPage.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
     const liveQ10 = await openChatFromQuestion(liveTeacherPage, "havo-2021-t1-q10", "Vraag 10");
     await sendChatMessage(liveQ10, "Nog een aanvullende vraag voor de docent.");
-    await page.waitForFunction(() => /3 berichten/.test(document.querySelector("#report-learner-details")?.innerText || ""), null, { timeout: 15000 });
+    await page.waitForFunction(() => {
+      const cards = [...document.querySelectorAll("#report-learner-details .report-attempt")];
+      return cards.some(card => /Vraag 10/.test(card.innerText) && /2 berichten/.test(card.innerText));
+    }, null, { timeout: 15000 });
     assert.equal(await page.locator("#report-conversation-unread-dot").isVisible(), true,
       "De rapportage moet de ongelezen stip live bijwerken na een nieuw bericht.");
     const q3ReportLink = page.locator('#report-participant-rows .report-conversation-link[title*="Vraag 3"]');
@@ -218,8 +223,8 @@ async function openTeacherReport(page) {
     await q10ReportLink.click();
     await page.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
     assert.equal(await page.locator("#thread-title").innerText(), "Vraag 10");
-    assert.equal(await page.locator("#thread-messages .thread-message").count(), 1,
-      "Het gesprek bij vraag 10 mag geen berichten uit het gesprek bij vraag 3 bevatten.");
+    assert.equal(await page.locator("#thread-messages .thread-message").count(), 2,
+      "Het gesprek bij vraag 10 moet twee leerlingberichten bevatten en geen berichten uit vraag 3.");
     assert.equal(await page.locator("#thread-learner-answer").innerText(), "Gekozen antwoord: D");
     await page.locator("#thread-message").fill("Vergelijk bij vraag 10 welke elementen in DNA en aminozuren voorkomen.");
     await page.locator("#thread-message").press("Control+Enter");
@@ -230,7 +235,7 @@ async function openTeacherReport(page) {
     await page.locator("#nextContext").click();
     await page.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
     const learnerReplyQ10 = await openChatFromQuestion(page, "havo-2021-t1-q10", "Vraag 10");
-    assert.equal(await learnerReplyQ10.locator("#practiceSetChatMessages .practice-set-chat-message").count(), 2);
+    assert.equal(await learnerReplyQ10.locator("#practiceSetChatMessages .practice-set-chat-message").count(), 3);
     assert.match(await learnerReplyQ10.locator("#practiceSetChatMessages").innerText(), /Vergelijk bij vraag 10/);
     assert.doesNotMatch(await learnerReplyQ10.locator("#practiceSetChatBody").innerText(), /Correctievoorschrift/,
       "De leerlingchat bevat geen correctievoorschrift.");
