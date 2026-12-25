@@ -167,3 +167,37 @@ Pas na een geslaagde pilot schalen we op naar grotere contextgroepen en de sylla
 ## Gewenste eindwerking — gebruiker levert geen batches aan
 
 De batchplanner is uitsluitend een intern onderdeel van een automatische verwerkingsstraat. De gebruiker hoeft geen vraagnummers, contextgroepen, batchgroottes of vervolgopdrachten aan te leveren. De bestaande achterstand wordt via een eenmalige backfill afgewerkt; daarna start verwerking vanzelf na iedere nieuwe of gewijzigde Examenverwerker-sync. De bestaande publicatieworkflow detecteert syncs en bouwt nu al de dataset, maar voert nog geen inhoudelijke AI-rubricering of BiNaS-review uit. De volledige gewenste keten, inclusief statusmodel, publicatiegrenzen en de beperking van de gratis Google-route, staat in `docs/automatic-exam-processing.md`.
+
+
+## Actuele uitvoeringsroute — Cloudflare Workers AI (25 december 2026)
+
+De eerdere secties over Antigravity Remote Agents, Google Drive en Gemini Notebook zijn historische ontwerpopties en **niet** de gekozen uitvoeringsroute. De gebruiker heeft Cloudflare gekozen; werk vanaf hier niet verder aan de Google-route.
+
+### Wat in PR #179 is gebouwd
+- Een fingerprint-gebonden batchplanner voor de huidige achterstand en toekomstige Examenverwerker-syncs.
+- Een Cloudflare Workers AI-reviewrunner met twee onafhankelijke modellen: Gemma 4 als primaire reviewer en Qwen 3.8 als verifier.
+- Aparte syllabus- en BiNaS-lanes. De syllabuslane gebruikt uitsluitend de CvTE-havo/vwo-CE-syllabi 2028 versie 2. De BiNaS-lane gebruikt alleen de beperkte metadata-index van bestaande tabelverwijzingen.
+- Een apply-stap die bronfingerprints en bundelhashes opnieuw controleert, de onafhankelijke modellen deterministisch vergelijkt en alleen kandidaatstatussen opslaat. Nieuwe hints blijven concepten; BiNaS-tabelkandidaten blijven onbevestigd totdat de exacte privépagina is gecontroleerd.
+- Quotareservering, foutclassificatie en hervatbare verwerking. De interne reserve is 7.000 geschatte neurons per UTC-dag binnen het officiële Free-quotum van 10.000. 3036 betekent dagelijkse quota-uitputting; 3040 is tijdelijke capaciteitstekortkoming; 5035 is een Paid-only model. Een onbekende fout stopt de run.
+
+### Grenzen die niet mogen verschuiven
+- De Cloudflare AI-runner krijgt geen leerlingen-ID's, namen of leerlingantwoorden.
+- De volledige BiNaS 7-PDF, scans en tabelinhoud blijven privé en worden niet naar GitHub of de Workers AI-prompt gekopieerd. De huidige BiNaS-lane claimt niet de exacte privépagina te hebben gezien.
+- Geen R2-gebruik of R2-configuratie/deployment; PR #159 is een afzonderlijk, ongemerged voorstel en blijft buiten deze uitvoering.
+- Geen Workers Paid, billing upgrade, AI Gateway Unified Billing, credits of betaalde fallback.
+- Geen automatische brongoedkeuring: machine review is kandidaatbeoordeling, niet menselijke vrijgave.
+- Geen merge, live publicatie of Worker-deployment zonder expliciete vrijgave.
+
+### Uitvoeringsstatus en resterende activatie
+De technische runner is gebouwd, maar er zijn nog geen AI-inferentieaanroepen op examendata uitgevoerd. De workflow staat fail-closed. Voor GitHub Actions is een afzonderlijke repository-secret nodig: `CLOUDFLARE_API_TOKEN`. De repositoryvariabelen `CLOUDFLARE_ACCOUNT_ID`, `BIOSCOPE_CLOUDFLARE_AI_ENABLED` en `BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED` moeten eveneens bewust worden ingesteld. Dit staat los van de al bestaande Cloudflare-verbinding van ChatGPT; de verbinding hoeft niet opnieuw te worden gemaakt. Het GitHub-token moet account-scoped zijn met alleen Workers AI Read en Workers AI Edit. De beschikbare GitHub-verbinding kan de secretinhoud niet inspecteren.
+
+### Runner-eisen die al zijn aangescherpt
+- Bronafbeeldingen worden eerst byte-voor-byte op SHA-256 gecontroleerd. De Workers AI REST API verwacht voor image parts een inline data-URL; de runner gebruikt alleen de geverifieerde bytes in het geheugen.
+- Tijdelijke bronbeeld-503's worden opnieuw geprobeerd met cache-busting.
+- Een 403 door onvoldoende tokenrechten wordt niet als Paid-only model geïnterpreteerd en blokkeert de volledige queue niet permanent.
+- No-BiNaS-records met nog niet-gevalideerde hints worden niet overgeslagen: 67 dergelijke records zijn weer in de BiNaS-queue opgenomen en worden na een AI-reviewmarker niet dubbel ingepland.
+
+Officiële Cloudflare-bronnen:
+- https://developers.cloudflare.com/api/ai/methods/run-model/
+- https://developers.cloudflare.com/workers-ai/platform/pricing/
+- https://developers.cloudflare.com/workers-ai/observability/errors/
