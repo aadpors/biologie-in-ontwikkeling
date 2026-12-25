@@ -404,7 +404,9 @@
       // transport/server failures; never retry integrity or permanent HTTP errors.
       for (let attempt = 0; attempt < 5; attempt++) {
         try {
-          response = await fetch(safe, { cache: "no-store" });
+          const requestUrl = new URL(safe);
+          if (attempt > 0) requestUrl.searchParams.set("bioscope_retry", String(attempt));
+          response = await fetch(requestUrl.href, { cache: "no-store" });
           if (response.status === 429 || response.status >= 500) {
             lastError = new Error("HTTP " + response.status);
             response = null;
