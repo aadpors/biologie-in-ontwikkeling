@@ -1681,3 +1681,10 @@ Daarnaast is de BiNaS-batchtest gecorrigeerd: de fixture markeert vraag 1 explic
 - De bestaande ChatGPT–Cloudflare-connector is niet dezelfde credential als de GitHub Actions-secret. De runner heeft nog steeds een aparte repository-secret `CLOUDFLARE_API_TOKEN` en activatievariabelen nodig. De GitHub-connector kan de waarden/status van die secret niet uitlezen.
 - Geen R2-API, bucket of object aangeraakt. Geen Worker uitgerold. Geen modelinferentie of live publicatie uitgevoerd.
 - PR #179 blijft draft en ongemerged. De nieuwe commits activeren opnieuw de PR-CI; controleer de Validate website-run op de actuele head voordat de AI-gates worden aangezet.
+
+
+### CI-uitkomst na de preflightwijziging — 25 december 2026
+
+- Op codecommit `d564848e89f2adc3663a93b3611a5144622f7399` is de job `Validate website / validate` geslaagd.
+- De gerichte Node-testgroepen rapporteerden achtereenvolgens 27/27, 46/46, 69/69, 19/19 en 15/15 geslaagde tests; geen testfouten.
+- De latere commits op de PR-head `7d829d5ab3753d4a58eeb836a98f281da15990f4` bevatten alleen documentatie-updates. De overige browser-/integratiejobs uit dezelfde workflowrun waren bij deze controle nog bezig of door de workflow overgeslagen/geannuleerd; de volledige run is daarom nog niet als afgerond gemarkeerd.
