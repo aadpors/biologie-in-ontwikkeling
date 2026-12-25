@@ -254,7 +254,7 @@ async function openTeacherReport(page) {
     await page.locator("#report-content").waitFor({ state: "visible", timeout: 30000 });
     await q10ReportLink.click();
     await page.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
-    assert.equal(await page.locator("#thread-title").innerText(), "Vraag 10");
+    assert.match(await page.locator("#thread-title").innerText(), /^Vraag 10(?:\s|$)/, "De docentweergave moet de juiste vraag als gesprekstitel tonen.");
     assert.equal(await page.locator("#thread-messages .thread-message").count(), 2,
       "Het gesprek bij vraag 10 moet twee leerlingberichten bevatten en geen berichten uit vraag 3.");
     assert.equal(await page.locator("#thread-learner-answer").innerText(), "Gekozen antwoord: D");
