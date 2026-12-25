@@ -213,8 +213,12 @@ function renderReport(data){
    const link=document.createElement("a");
    link.className="report-conversation-link"+(Number(conversation.unread_for_teacher_count||0)>0?" unread":"");
    link.href="./oefenset-gesprek.html?conversation="+encodeURIComponent(conversation.conversation_id)+"&set="+encodeURIComponent(set.id);
-   link.title="Open gesprek over "+questionLabel(conversation.question_id);
-   link.setAttribute("aria-label","Open gesprek over "+questionLabel(conversation.question_id));
+   const messageCount=Number(conversation.message_count||0);
+   const unreadCount=Number(conversation.unread_for_teacher_count||0);
+   link.dataset.messageCount=String(messageCount);
+   link.dataset.unreadCount=String(unreadCount);
+   link.title="Open gesprek over "+questionLabel(conversation.question_id)+" · "+messageCount+" berichten";
+   link.setAttribute("aria-label","Open gesprek over "+questionLabel(conversation.question_id)+" · "+messageCount+" berichten"+(unreadCount>0+" · "+unreadCount+" ongelezen":""));
    const match=/q(\d+)$/i.exec(conversation.question_id||"");
    link.textContent="◉ "+String(match?.[1]||"?");
    conversationCell.append(link);
