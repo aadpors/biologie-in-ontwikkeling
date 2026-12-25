@@ -642,7 +642,7 @@ document.addEventListener("click",event=>{
 function sourceLinks(q){
  const docs=q.sourceDocuments||[],links=[];
  docs.forEach(doc=>{
-  if(doc.type==="correctievoorschrift")return;
+  if(doc.type==="correctievoorschrift"||doc.type==="aanvulling_correctievoorschrift")return;
   const page=doc.type==="opgaven"&&q.sourcePages?.length?q.sourcePages[0]:null;
   const label=doc.label+(page?" · pagina "+page:"")+" ↗";
   links.push(sourceDocumentAnchor(doc,page,label));
