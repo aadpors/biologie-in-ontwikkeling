@@ -364,7 +364,7 @@ async function expectPrivateChannelDenied(channel, label) {
     const timeout = setTimeout(() => {
       if (settled) return;
       settled = true;
-      resolve("timeout");
+      reject(new Error(label + " received no Realtime authorization decision."));
     }, 12000);
     channel.subscribe(status => {
       if (settled) return;
