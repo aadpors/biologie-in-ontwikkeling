@@ -9856,28 +9856,15 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.1 Energiestroom",
-        "rationale": "De kandidaat beoordeelt of Phytophthora een producent of een heterotroof organisme is. De term heterotroof is rechtstreeks opgenomen bij P1.1, specificatie 2, over processen en organismen die invloed hebben op energiestromen in ecosystemen. De uitspraak over producenten sluit aanvullend aan bij P1.1, specificatie 1. De afzonderlijke uitspraak of Phytophthora een bacterie is, wordt aanvullend gekoppeld aan O3.1, specificatie 5, over verschillen tussen typen ziekteverwekkers.",
+        "rationale": "De kandidaat beoordeelt of Phytophthora tot de producenten behoort en/of een heterotroof organisme is. Beide uitspraken gaan over de rol van organismen in de energiestroom: producenten leggen energie vast, heterotrofe organismen betrekken organische stoffen uit andere organismen. Dit valt binnen P1.1, specificaties 1 en 2. De afzonderlijke uitspraak of Phytophthora een bacterie is, wordt als zelfstandige tweede CE-eindterm gekoppeld aan O3.1, specificatie 5, over verschillen tussen typen ziekteverwekkers.",
         "previous_framework_id": "havo-current-ce-2024",
         "revalidation_status": "reviewed_against_ce_2028_specifications",
         "status": "mapped",
-        "specification_ref": "P1.1, specificatie 2",
+        "specification_ref": "P1.1, specificaties 1 en 2",
         "mastery_level": "benoemen",
         "mastery_verb": "beschrijven",
-        "evidence": "Vraag 8 laat drie uitspraken over Phytophthora beoordelen: of het een bacterie is, tot de producenten behoort en een heterotroof organisme is. Het officiële correctievoorschrift geeft achtereenvolgens onjuist, onjuist en juist.",
+        "evidence": "Vraag 8 laat drie uitspraken over Phytophthora beoordelen: of het een bacterie is, tot de producenten behoort en een heterotroof organisme is. Het officiële correctievoorschrift geeft achtereenvolgens onjuist, onjuist en juist. De producentclassificatie toetst P1.1.1; de heterotrofe voedingswijze toetst P1.1.2.",
         "additional_matches": [
-          {
-            "endterm_code": "P1",
-            "concept_code": "P1.1 Energiestroom",
-            "specification_ref": "P1.1, specificatie 1",
-            "mastery_level": "benoemen",
-            "mastery_verb": "beschrijven",
-            "role": "aanvullende rechtstreeks getoetste classificatie als producent",
-            "rationale": "De tweede uitspraak vraagt of Phytophthora tot de producenten behoort. Het onderscheid tussen producent en andere groepen in een energiestroom is een deelconcept van P1.1, specificatie 1.",
-            "evidence": "Het officiële correctievoorschrift beoordeelt de uitspraak dat Phytophthora tot de producenten behoort als onjuist.",
-            "official_codes": [
-              "B8"
-            ]
-          },
           {
             "endterm_code": "O3",
             "concept_code": "O3.1 Afweer",
