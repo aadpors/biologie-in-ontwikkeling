@@ -9856,14 +9856,14 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.1 Energiestroom",
-        "rationale": "De kandidaat beoordeelt of Phytophthora tot de producenten behoort en/of een heterotroof organisme is. Beide uitspraken gaan over de rol van organismen in de energiestroom: producenten leggen energie vast, heterotrofe organismen betrekken organische stoffen uit andere organismen. Dit valt binnen P1.1, specificaties 1 en 2. De afzonderlijke uitspraak of Phytophthora een bacterie is, wordt als zelfstandige tweede CE-eindterm gekoppeld aan O3.1, specificatie 5, over verschillen tussen typen ziekteverwekkers.",
+        "rationale": "De kandidaat beoordeelt of Phytophthora tot de producenten behoort en/of een heterotroof organisme is. Beide uitspraken gaan over de rol van organismen in de energiestroom. De heterotrofe voedingswijze sluit rechtstreeks aan bij P1.1, specificatie 2; de uitspraak over producenten betreft hetzelfde P1.1-subdomein en is meegenomen in dezelfde eindtermregistratie, niet als duplicaat van die eindterm. De afzonderlijke uitspraak of Phytophthora een bacterie is, wordt gekoppeld aan O3.1, specificatie 5.",
         "previous_framework_id": "havo-current-ce-2024",
         "revalidation_status": "reviewed_against_ce_2028_specifications",
         "status": "mapped",
-        "specification_ref": "P1.1, specificaties 1 en 2",
+        "specification_ref": "P1.1, specificatie 2",
         "mastery_level": "benoemen",
         "mastery_verb": "beschrijven",
-        "evidence": "Vraag 8 laat drie uitspraken over Phytophthora beoordelen: of het een bacterie is, tot de producenten behoort en een heterotroof organisme is. Het officiële correctievoorschrift geeft achtereenvolgens onjuist, onjuist en juist. De producentclassificatie toetst P1.1.1; de heterotrofe voedingswijze toetst P1.1.2.",
+        "evidence": "Vraag 8 laat drie uitspraken over Phytophthora beoordelen: of het een bacterie is, tot de producenten behoort en een heterotroof organisme is. Het officiële correctievoorschrift geeft achtereenvolgens onjuist, onjuist en juist. De heterotrofe voedingswijze toetst P1.1.2; de producentclassificatie is een tweede aspect binnen hetzelfde P1.1-subdomein. De bacterieclassificatie is de afzonderlijke O3.1.5-koppeling.",
         "additional_matches": [
           {
             "endterm_code": "O3",
