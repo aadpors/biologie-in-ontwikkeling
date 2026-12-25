@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import {
   classifyCloudflareError,
   CLOUDFLARE_MODELS,
+  CLOUDFLARE_NEURON_RATES,
   collectQuestionImages,
   estimateNeuronReserve,
   sha256,
@@ -187,14 +188,20 @@ test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or
 });
 
 test("Workers AI catalog preflight accepts only the configured free-plan vision models", () => {
-  const entry = name => ({
-    name,
-    task: { name: "Text Generation" },
-    properties: [
-      { property_id: "vision", value: "true" },
-      { property_id: "context_window", value: "256000" }
-    ]
-  });
+  const entry = name => {
+    const prices = name === CLOUDFLARE_MODELS.primary
+      ? [{ unit: "per M input tokens", price: 0.1, currency: "USD" }, { unit: "per M output tokens", price: 0.3, currency: "USD" }]
+      : [{ unit: "per M input tokens", price: 0.45, currency: "USD" }, { unit: "per M output tokens", price: 3.2, currency: "USD" }];
+    return {
+      name,
+      task: { name: "Text Generation" },
+      properties: [
+        { property_id: "vision", value: "true" },
+        { property_id: "context_window", value: "256000" },
+        { property_id: "price", value: prices }
+      ]
+    };
+  };
   const result = validateCloudflareModelCatalog([
     entry(CLOUDFLARE_MODELS.primary),
     entry(CLOUDFLARE_MODELS.verifier)
@@ -203,13 +210,20 @@ test("Workers AI catalog preflight accepts only the configured free-plan vision 
     CLOUDFLARE_MODELS.primary,
     CLOUDFLARE_MODELS.verifier
   ]);
+  assert.deepEqual(result[0].neuronRates, CLOUDFLARE_NEURON_RATES.primary);
+  assert.deepEqual(result[1].neuronRates, CLOUDFLARE_NEURON_RATES.verifier);
 });
 
 test("Workers AI catalog preflight blocks Paid-only or non-vision models", () => {
   const entry = name => ({
     name,
     task: { name: "Text Generation" },
-    properties: [{ property_id: "vision", value: "true" }]
+    properties: [
+      { property_id: "vision", value: "true" },
+      { property_id: "price", value: name === CLOUDFLARE_MODELS.primary
+        ? [{ unit: "per M input tokens", price: 0.1, currency: "USD" }, { unit: "per M output tokens", price: 0.3, currency: "USD" }]
+        : [{ unit: "per M input tokens", price: 0.45, currency: "USD" }, { unit: "per M output tokens", price: 3.2, currency: "USD" }] }
+    ]
   });
   const paid = entry(CLOUDFLARE_MODELS.primary);
   paid.properties.push({ property_id: "require_workers_paid", value: "true" });
@@ -230,7 +244,12 @@ test("Workers AI catalog preflight rejects missing or duplicate model entries", 
   const entry = name => ({
     name,
     task: { name: "Text Generation" },
-    properties: [{ property_id: "vision", value: "true" }]
+    properties: [
+      { property_id: "vision", value: "true" },
+      { property_id: "price", value: name === CLOUDFLARE_MODELS.primary
+        ? [{ unit: "per M input tokens", price: 0.1, currency: "USD" }, { unit: "per M output tokens", price: 0.3, currency: "USD" }]
+        : [{ unit: "per M input tokens", price: 0.45, currency: "USD" }, { unit: "per M output tokens", price: 3.2, currency: "USD" }] }
+    ]
   });
   assert.throws(() => validateCloudflareModelCatalog([entry(CLOUDFLARE_MODELS.primary)]), /ontbreekt of is dubbel/);
   assert.throws(() => validateCloudflareModelCatalog([
