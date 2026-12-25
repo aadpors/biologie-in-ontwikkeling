@@ -3,6 +3,39 @@ export const CLOUDFLARE_MODELS = Object.freeze({
   verifier: "@cf/qwen/qwen3.8-27b"
 });
 
+export function validateCloudflareModelCatalog(models) {
+  if (!Array.isArray(models)) {
+    throw new Error("Cloudflare modelcatalogus is geen geldige lijst.");
+  }
+
+  return Object.entries(CLOUDFLARE_MODELS).map(([role, name]) => {
+    const matches = models.filter(model => model?.name === name);
+    if (matches.length !== 1) {
+      throw new Error("Cloudflare Workers AI-model ontbreekt of is dubbel in de accountcatalogus: " + name);
+    }
+
+    const model = matches[0];
+    const properties = new Map((Array.isArray(model.properties) ? model.properties : [])
+      .filter(property => property && typeof property.property_id === "string")
+      .map(property => [property.property_id, property.value]));
+    const isTrue = value => value === true || value === "true";
+
+    if (isTrue(properties.get("require_workers_paid"))) {
+      const error = new Error("CLOUDFLARE_PAID_MODEL_BLOCKED: het model vereist Workers Paid: " + name);
+      error.paidOnly = true;
+      throw error;
+    }
+    if (!isTrue(properties.get("vision"))) {
+      throw new Error("Cloudflare Workers AI-model ondersteunt geen beeldinvoer: " + name);
+    }
+    if (model.task?.name !== "Text Generation") {
+      throw new Error("Cloudflare Workers AI-model heeft geen taak Text Generation: " + name);
+    }
+
+    return { role, name, vision: true, workersPaidRequired: false };
+  });
+}
+
 export const REVIEW_LIMITS = Object.freeze({
   dailyEstimatedNeurons: 7000,
   maxQuestionsPerRun: 8,
