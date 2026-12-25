@@ -402,7 +402,7 @@
       let lastError = null;
       // GitHub raw content can briefly return 429/5xx. Retry only transient
       // transport/server failures; never retry integrity or permanent HTTP errors.
-      for (let attempt = 0; attempt < 3; attempt++) {
+      for (let attempt = 0; attempt < 5; attempt++) {
         try {
           response = await fetch(safe, { cache: "no-store" });
           if (response.status === 429 || response.status >= 500) {
@@ -418,7 +418,7 @@
           lastError = error;
           response = null;
         }
-        if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+        if (attempt < 4) await new Promise(resolve => setTimeout(resolve, 1000 * (2 ** attempt)));
       }
       if (!response) throw lastError || new Error("Bronafbeelding tijdelijk niet bereikbaar");
       const bytes = await response.arrayBuffer();
