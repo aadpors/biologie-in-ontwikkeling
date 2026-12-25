@@ -112,14 +112,34 @@ export function createClient() {
     channel(topic) {
       let handler = null;
       let active = false;
-      const conversationId = String(topic || "").split(":").at(-1);
+      const parts = String(topic || "").split(":");
+      const channelKind = parts[0];
+      const learnerId = channelKind === "teacher-practice-set-learner" ? parts[1] : null;
+      const practiceSetId = parts.at(-1);
+      const seenMessageIds = new Set();
+      function relevantThreads() {
+        state = readState();
+        return Object.values(state.threads || {}).filter(thread =>
+          thread.practice_set_id === practiceSetId
+          && (channelKind === "teacher-practice-set-owner"
+            || (channelKind === "teacher-practice-set-learner" && learnerId === "preview-learner"))
+        );
+      }
       const onStorage = event => {
         if (!active || event.key !== STORAGE_KEY) return;
-        state = readState();
-        const thread = findThreadByConversation(conversationId);
-        const latest = thread?.messages?.at(-1);
-        if (!latest) return;
-        handler?.({ payload: { conversation_id: thread.conversation_id, message_id: latest.id } });
+        for (const thread of relevantThreads()) {
+          for (const message of thread.messages || []) {
+            if (seenMessageIds.has(message.id)) continue;
+            seenMessageIds.add(message.id);
+            handler?.({ payload: {
+              practice_set_id: thread.practice_set_id,
+              conversation_id: thread.conversation_id,
+              message_id: message.id,
+              question_id: thread.question_id,
+              sender_role: message.sender_role
+            } });
+          }
+        }
       };
       const channelApi = {
         on(type, filter, callback) {
@@ -128,6 +148,9 @@ export function createClient() {
         },
         subscribe(callback) {
           active = true;
+          for (const thread of relevantThreads()) {
+            for (const message of thread.messages || []) seenMessageIds.add(message.id);
+          }
           window.addEventListener("storage", onStorage);
           queueMicrotask(() => callback?.("SUBSCRIBED"));
           return channelApi;
