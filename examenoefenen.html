@@ -1599,6 +1599,7 @@ $("practiceSetChatMinimize").addEventListener("click",()=>{
 });
 $("practiceSetChatClose").addEventListener("click",()=>{
  $("practiceSetChatWidget").hidden=true;
+ $("practiceSetChatFrame").removeAttribute("src");
 });
 window.addEventListener("storage",event=>{
  if(event.key==="bioscope-practice-conversation-preview-v2"&&activePracticeSet){
