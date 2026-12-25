@@ -65,7 +65,11 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
   await link.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => window.scrollY);
-  await link.click();
+  const chatLinkBox = await link.boundingBox();
+  assert.ok(chatLinkBox, "De chatlink moet zichtbaar zijn voordat de muisklik wordt uitgevoerd.");
+  // Use a physical pointer click at the already-visible coordinates. Locator.click()
+  // performs its own visibility scrolling and can distort the measured baseline.
+  await page.mouse.click(chatLinkBox.x + chatLinkBox.width / 2, chatLinkBox.y + chatLinkBox.height / 2);
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
   await page.waitForFunction(() => {
     const input = document.querySelector("#practiceSetChatInput");
