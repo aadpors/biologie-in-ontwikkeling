@@ -9485,10 +9485,30 @@
         "framework_id": "havo-current-ce-2028",
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.6 Transport",
-        "rationale": "De leerling verbindt een laag hemoglobinegehalte aan verminderd zuurstoftransport en de gevolgen voor inspanning. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "concept_code": "O1.3 Ademhaling",
+        "rationale": "De vraag toetst rechtstreeks de rol van hemoglobine bij het transport van zuurstof: een verlaagd hemoglobinegehalte verlaagt de zuurstoftransportcapaciteit van het bloed. De kandidaat moet vervolgens het gevolg daarvan voor de beschikbaarheid van zuurstof tijdens inspanning beschrijven. Dit sluit aan bij O1.3, specificatie 4. De daaropvolgende stap in het correctievoorschrift — minder aerobe dissimilatie en minder beschikbare energie in de spieren — is daarnaast een zelfstandige koppeling aan M2.3, specificatie 6.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.3, specificatie 4",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 1 vraagt hoe een verlaagd hemoglobinegehalte tot verminderde sportprestaties leidt. Het officiële correctievoorschrift kent één punt toe voor minder transport/beschikbaarheid van zuurstof door het verlaagde hemoglobinegehalte. Dit toetst de rol van hemoglobine bij zuurstoftransport (O1.3.4).",
+        "additional_matches": [
+          {
+            "endterm_code": "M2",
+            "concept_code": "M2.3 Assimilatie en dissimilatie",
+            "specification_ref": "M2.3, specificatie 6",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "aanvullende rechtstreeks getoetste schakel in de causale antwoordketen",
+            "rationale": "Het officiële correctievoorschrift vereist als tweede punt dat minder zuurstof leidt tot minder aerobe dissimilatie/verbranding en daardoor minder beschikbare energie in de spieren. Dit toetst rechtstreeks hoe aerobe dissimilatie bijdraagt aan de energievoorziening (M2.3.6).",
+            "evidence": "Het correctievoorschrift kent een afzonderlijk punt toe voor de gevolgtrekking dat minder zuurstof minder (aerobe) dissimilatie mogelijk maakt, waardoor minder energie in de spieren beschikbaar komt.",
+            "official_codes": [
+              "B2"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -9529,12 +9549,18 @@
       "question_number": 2,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O1",
-        "endterm_label": "O1 · Stofwisseling van het organisme",
-        "concept_code": "O1.6 Transport",
-        "rationale": "De vraag interpreteert bloedwaarden van erytrocyten, hemoglobine en ferritine bij een ijzertekort. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De vraag toetst het selecteren en verwerken van gegevens uit een bloedwaarden-tabel, het vergelijken van verhoudingen en het invullen van een gegeven formule. De kandidaat moet hematocrietwaarden vergelijken, de hemoglobinehoeveelheid per volume rode bloedcel afleiden en met Y = 120 × m × FB de hoeveelheid ferritinegebonden ijzer voor beide personen berekenen en vergelijken. Dit is rechtstreeks natuurwetenschappelijk instrumentarium: gegevens uit een tabel halen en rekenvaardigheden met verhoudingen en formules toepassen (A8.1, A8.6 en A8.8).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A8",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "Vraag 2 vraagt drie uitspraken te beoordelen op basis van tabel 1 en de formule Y = 120 × m × FB. Het officiële correctievoorschrift geeft 1 juist, 2 onjuist, 3 juist. Bij uitspraak 3 volgt uit de formule 120 × 68 × 17 = 138.720 µg voor Arthur en 120 × 85 × 150 = 1.530.000 µg gemiddeld; het verschil is 1.391.280 µg, ongeveer 1,4 gram. Uitspraak 2 is onjuist omdat de verhouding hemoglobinegehalte/hematocriet bij Arthur niet lager is dan gemiddeld. Dit toetst gegevensselectie en rekenvaardigheden binnen A8.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9577,12 +9603,12 @@
       "question_number": 3,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "M3",
-        "endterm_label": "M3 · Zelforganisatie van cellen",
-        "concept_code": "M3.1 Genexpressie",
-        "rationale": "De leerling voorspelt hoe de genexpressie van Dmt1 en ferroportine reageert op een lage ijzerconcentratie. Dit valt binnen M3 · Zelforganisatie van cellen; het bijbehorende concept is M3.1 Genexpressie.",
+        "rationale": "De vraag toetst de specifieke regulatie van de genexpressie van Dmt1 en ferroportine als reactie op een lage ijzerconcentratie in het bloed. De havo-CE-syllabus 2028 beschrijft bij M3.1 DNA/RNA/eiwit-relaties, de productie van verschillende eiwitten in verschillende celtypen, functies van eiwitten en de relatie tussen eiwitten en fenotype. M3.2.3 gaat over genexpressie als oorzaak van celdifferentiatie. Geen van deze specificaties toetst de ijzerafhankelijke regeling van expressieniveaus in dezelfde darmcel. M2.2.1 over membraantransport is evenmin rechtstreeks van toepassing: de transportfuncties van Dmt1 en ferroportine worden in de opgave gegeven; de kandidaat hoeft het transportmechanisme niet te verklaren. Daarom geen directe specificatiekoppeling.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "Het officiële correctievoorschrift geeft A: bij een lage ijzerconcentratie worden zowel de expressie van het gen voor Dmt1 als die voor ferroportine hoger. De vraag vraagt naar de richting van een ijzerafhankelijke verandering in genexpressie. Syllabus M3.1.1–4 behandelt de relatie DNA/RNA/eiwit, eiwitproductie in verschillende celtypen, eiwitfuncties en fenotype; M3.2.3 koppelt genexpressie aan celdifferentiatie. De vraag gaat niet over differentiatie. M2.2.1 over membraantransport dekt de transportfunctie niet als toetsdoel, omdat die functie al in de opgave wordt uitgelegd. Een koppeling aan deze specificaties zou daarom op contextwoorden in plaats van de getoetste handeling berusten.",
+        "evidence": "Vraag 3 vraagt of de expressie van de genen voor Dmt1 en ferroportine hoger of lager wordt bij een lage ijzerconcentratie in het bloed. Het correctievoorschrift geeft optie A: beide hoger. De opgave vermeldt de functie van beide transporteiwitten al; de getoetste kennis is de specifieke ijzerafhankelijke genregulatie."
       },
       "from2029": {
         "status": "mapped",
