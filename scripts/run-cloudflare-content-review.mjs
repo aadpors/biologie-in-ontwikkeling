@@ -502,7 +502,10 @@ async function main() {
             year: group.exam.year,
             period: group.exam.period,
             sourceCommit: batch.sourceSnapshot.sourceCommit,
-            queries: [searchText]
+            queries: [searchText],
+            contextPageNumbers: (group.context.fragments || [])
+              .map(fragment => Number(fragment.pageNumber))
+              .filter(pageNumber => Number.isInteger(pageNumber) && pageNumber > 0)
           });
         } catch (error) {
           output.results.push({
