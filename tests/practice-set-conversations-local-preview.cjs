@@ -281,7 +281,24 @@ async function openTeacherReport(page) {
       "De melding bovenaan moet naar beide afzonderlijke gesprekken verwijzen.");
     await q3Notification.locator('button[data-chat-toast-action="open"]').click();
     await page.waitForFunction(() => document.querySelector("#practiceSetChatWidgetTitle")?.textContent.includes("Vraag 3"), null, { timeout: 15000 });
-    await q10Notification.waitFor({ state: "visible", timeout: 10000 });
+    const q10VisibleAfterOpeningQ3 = await q10Notification.isVisible().catch(() => false);
+    if (!q10VisibleAfterOpeningQ3) {
+      const diagnostic = await page.evaluate(() => {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem("bioscope-practice-conversation-preview-v2") || "{}"); } catch {}
+        return {
+          toastContainerHidden: document.querySelector("#practiceSetChatToasts")?.hidden,
+          toastIds: [...document.querySelectorAll("#practiceSetChatToastList .practice-set-chat-toast")].map(node => node.dataset.questionId),
+          inlineNotice: document.querySelector("#practiceSetConversationNotice")?.innerText || "",
+          threads: Object.fromEntries(Object.entries(saved.threads || {}).map(([id, thread]) => [id, {
+            unreadForLearner: thread.unread_for_learner_count,
+            messageCount: thread.messages?.length,
+            lastSenderRole: thread.messages?.at(-1)?.sender_role
+          }]))
+        };
+      });
+      assert.fail("De melding voor vraag 10 verdween na het openen van vraag 3: " + JSON.stringify(diagnostic));
+    }
     assert.equal(await page.locator("#practiceSetChatToastList .practice-set-chat-toast").count(), 1,
       "Het openen van vraag 3 mag de melding voor vraag 10 niet verwijderen.");
     await page.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2021-t1-q10"] button[data-chat-toast-action="open"]').click();
