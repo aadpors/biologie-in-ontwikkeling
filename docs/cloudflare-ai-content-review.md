@@ -318,8 +318,8 @@ Cloudflare-documentatie:
 
 ## Actuele implementatiestatus en hervatting — 25 december 2026
 
-De bronpublicatie bevat momenteel 1.189 complete examenvraagbundels. De actuele beoordelingswachtrijen zijn:
-- **Syllabus CE 2028:** 976 vragen wachten op de gedetailleerde herbeoordeling. Eerder inhoudelijk herbeoordeelde vragen blijven alleen afgerond zolang hun bronfingerprint gelijk blijft.
+De bronpublicatie bevat momenteel 1.189 complete examenvraagbundels. De actuele beoordelingswachtrijen vóór herstel van de historische JSON-uitvoerfouten zijn:
+- **Syllabus CE 2028:** 976 vragen wachten op de gedetailleerde herbeoordeling. De twee historische parserfouten hieronder worden door de herstelregel opnieuw aan de queue toegevoegd; de eerste actuele selectie telt daardoor 978 syllabus-kandidaten. Eerder inhoudelijk herbeoordeelde vragen blijven alleen afgerond zolang hun bronfingerprint gelijk blijft.
 - **BiNaS:** 1.189 vragen wachten nog op de automatische eerste beoordeling; 136 vragen hebben al een bestaande BiNaS-tabelverwijzing die opnieuw moet worden getoetst. De index telt 70 unieke tabel-ID's.
 - De actuele BiNaS-voortgang heeft 1.053 vragen zonder eerdere reviewstatus en 136 met een bestaande, nog niet geverifieerde verwijzing. Hintconcepten zijn geen goedkeuring.
 
