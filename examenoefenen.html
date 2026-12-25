@@ -1898,6 +1898,14 @@ $("contextStage").addEventListener("pointerdown",event=>{
  if(!target)return;
  practiceSetChatPendingScrollPosition={x:window.scrollX,y:window.scrollY};
 },true);
+$("contextStage").addEventListener("mousedown",event=>{
+ const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
+ if(!target)return;
+ practiceSetChatPendingScrollPosition={x:window.scrollX,y:window.scrollY};
+ // Keep the native click event, but replace its default focus scroll with a no-scroll focus.
+ event.preventDefault();
+ target.focus({preventScroll:true});
+},true);
 $("contextStage").addEventListener("click",event=>{
  const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
  if(!target)return;
