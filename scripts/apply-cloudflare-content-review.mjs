@@ -295,7 +295,7 @@ function main() {
           (hintSelection.preserved
             ? "Eerder gevalideerde hintstappen zijn behouden; de reviewer heeft deze niet opnieuw beoordeeld."
             : "De primaire AI heeft twee hintstappen opgesteld; dit zijn concepten die inhoudelijke controle vragen en niet door de reviewer zijn beoordeeld.");
-        binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
+        binasRecord.reviewer = "Cloudflare Workers AI: " + review.models.primary + " + " + review.models.verifier;
         binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
         overrides.questions[questionId] = {
           ...existingOverride,
