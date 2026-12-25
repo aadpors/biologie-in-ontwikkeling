@@ -40,6 +40,7 @@ on:
       - 'docs/gemini-binas-notebook-instructions.md'
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
+      - 'tests/practice-set-conversations-local-preview.cjs'
       - 'toetsen.html'
       - 'exam-mcq.json'
       - 'exam-open.json'
