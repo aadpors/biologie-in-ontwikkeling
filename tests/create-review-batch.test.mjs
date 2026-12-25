@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { buildReviewBatch } from "../scripts/create-review-batch.mjs";
+import { buildReviewBatch, chooseAutomaticReviewLane } from "../scripts/create-review-batch.mjs";
 
 const hash = value => String(value).padStart(64, "0").slice(-64);
 const digest = value => createHash("sha256").update(value).digest("hex");
@@ -193,4 +193,23 @@ test("a machine syllabus review is complete only for the exact source fingerprin
   data.rubric.questions[0].detailed_2028_review.sourceFingerprint = hash("stale");
   const stale = build(data, "syllabus");
   assert.equal(stale.selectedQuestionCount, 2);
+});
+
+
+test("automatic review alternates lanes while both syllabus and BiNaS queues remain open", () => {
+  const bothPending = { syllabusPending: 100, binasPending: 80 };
+  assert.equal(chooseAutomaticReviewLane(bothPending, null), "syllabus");
+  assert.equal(chooseAutomaticReviewLane(bothPending, "syllabus"), "binas");
+  assert.equal(chooseAutomaticReviewLane(bothPending, "binas"), "syllabus");
+});
+
+test("automatic review keeps processing the only lane with pending questions", () => {
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 5, binasPending: 0 }, "binas"), "syllabus");
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 5 }, "syllabus"), "binas");
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 0 }, "binas"), null);
+});
+
+test("automatic review refuses invalid queue counts rather than silently skipping a lane", () => {
+  assert.throws(() => chooseAutomaticReviewLane({ syllabusPending: -1, binasPending: 2 }), /Ongeldige wachtrijtelling/);
+  assert.throws(() => chooseAutomaticReviewLane({ syllabusPending: 1 }), /Ongeldige wachtrijtelling/);
 });
