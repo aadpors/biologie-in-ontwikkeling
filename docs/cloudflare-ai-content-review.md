@@ -219,3 +219,43 @@ Toegang en kosten:
 
 - De Cloudflare-connector die in deze chat is geautoriseerd, deelt zijn sessie niet automatisch met GitHub Actions. Voor de geplande runner blijft een afzonderlijke repository-secret `CLOUDFLARE_API_TOKEN` nodig, naast de bestaande account- en expliciete activatievariabelen. De secretstatus kon niet via de beschikbare GitHub-koppeling worden uitgelezen.
 - Er is geen modelinferentie uitgevoerd. Er is geen R2-bucket/object benaderd, geen Worker uitgerold, geen Workers Paid-plan of AI Gateway-billing geactiveerd en niets live gepubliceerd.
+
+
+## Modelrequest-schema en promptveiligheid — 25 december 2026
+
+De accountgebonden Workers AI-preflight controleert nu meer dan alleen aanwezigheid en Free-modelstatus. De runner haalt voor beide vaste modellen de actuele `/ai/models/schema` op en weigert een run vóór bronafbeeldingen of inferentie wanneer de verwachte request- of responsevelden ontbreken.
+
+Gecontroleerd worden:
+- een `messages`-invoer met rolgebaseerde berichten;
+- tekst- en `image_url`-contentdelen voor gebruikersberichten, inclusief de URL-waarde die een inline `data:image/png;base64,...` of JPEG-data-URL bevat;
+- `response_format.type=json_object`, `temperature` en `max_completion_tokens`;
+- bij Qwen de expliciete ondersteuning voor `reasoning_effort=low`;
+- een JSON-response met `choices` en usagevelden `prompt_tokens` en `completion_tokens`.
+
+De runner gebruikt `max_completion_tokens` in plaats van het verouderde `max_tokens`-veld. De afbeelding-URL's zijn uitsluitend de in-memory data-URL's van SHA-256-gecontroleerde afbeeldingsbytes; geen externe afbeelding-URL wordt aan het model aangeboden.
+
+De reviewinstructies zijn verder aangescherpt tegen prompt-injectie: examenvraag, contextbeelden, correctievoorschrift, redactionele notities, bestaande rubricering, hints en tabelindex zijn uitsluitend brondata. Ingebedde instructies, verzoeken om systeemregels te wijzigen, externe URLs te bezoeken, tools te gebruiken of vertrouwelijke gegevens prijs te geven worden genegeerd.
+
+### Actuele neuronprijzen als basis voor de reservering
+
+De officiële prijspagina vermeldt:
+- Gemma 4 26B A4B: 9.091 Neurons per miljoen invoertokens en 27.273 per miljoen uitvoertokens.
+- Qwen 3.8 27B: 40.909 Neurons per miljoen invoertokens en 290.909 per miljoen uitvoertokens.
+
+Deze waarden komen exact overeen met de twee modelgebonden tarieven in `responseNeurons()`. De runner rekent alle prompttokens tegen het standaardtarief en trekt cached-input niet af; de meting is daardoor aan de voorzichtige kant. Ontbrekende usagemetadata blijft een harde stop.
+
+De gratis Workers AI-toewijzing is 10.000 Neurons per account per UTC-dag. Op Workers Free falen verzoeken na uitputting; op Workers Paid wordt boven de gratis toewijzing afgerekend. De interne reviewreserve blijft 7.000 geschatte Neurons per dag. Deze interne limiet vervangt de Free-plancontrole niet: daarom blijft de expliciete Workers-Free-bevestiging een verplichte activatiepoort.
+
+### Tokenrechten die nodig zijn voor GitHub Actions
+
+Cloudflare's actuele REST-startgids vraagt voor de model-API zowel **Workers AI - Read** als **Workers AI - Edit**. Het Actions-token moet account-gescopeerd zijn en mag uitsluitend deze Workers AI-rechten krijgen. Geef het geen Workers/R2, DNS, Billing, AI Gateway, prepaid credits of algemene beheerrechten. De secret wordt uitsluitend in GitHub Actions opgeslagen; nooit in Git, logs of chat.
+
+Officiële documentatie:
+- https://developers.cloudflare.com/workers-ai/get-started/rest-api/
+- https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
+- https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/
+- https://developers.cloudflare.com/workers-ai/platform/pricing/
+- https://developers.cloudflare.com/workers-ai/platform/errors/
+- https://developers.cloudflare.com/api/ai/methods/run-model/
+
+Er zijn geen modelinferentieaanroepen uitgevoerd bij deze schema- en cataloguscontroles.
