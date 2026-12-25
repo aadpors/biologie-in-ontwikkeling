@@ -119,9 +119,18 @@ async function openTeacherReport(page) {
     await liveTeacherPage.goto(BASE + "oefenset-gesprek.html?set=" + SET_ID + "&question=havo-2021-t1-q03", { waitUntil: "domcontentloaded" });
     await liveTeacherPage.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
     assert.equal(await liveTeacherPage.locator("#thread-messages .thread-message").count(), 1);
+    // De leerlingchat blijft actief terwijl het venster is geminimaliseerd.
+    await page.locator("#practiceSetChatMinimize").click();
+    assert.equal(await page.locator("#practiceSetChatWidget").evaluate(element => element.classList.contains("is-minimized")), true);
     await liveTeacherPage.locator("#thread-message").fill("Ik geef je een aanwijzing over vraag 3.");
     await liveTeacherPage.locator("#thread-message").press("Control+Enter");
     await liveTeacherPage.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
+    await page.locator("#practiceSetChatToast").waitFor({ state: "visible", timeout: 10000 });
+    await page.locator("#practiceSetChatToastText").getByText(/Vraag 3/).waitFor();
+    assert.equal(await page.locator("#practiceSetChatUnreadBadge").isVisible(), true,
+      "Een nieuw bericht moet ook in de geminimaliseerde chat als ongelezen zichtbaar zijn.");
+    await page.locator("#practiceSetChatToastOpen").click();
+    assert.equal(await page.locator("#practiceSetChatWidget").evaluate(element => element.classList.contains("is-minimized")), false);
     await learnerChatQ3.locator("#practiceSetChatMessages").getByText("Ik geef je een aanwijzing over vraag 3.").waitFor({ timeout: 10000 });
 
     // Ook het leerlingantwoord moet onmiddellijk in de open docentchat verschijnen.
@@ -163,6 +172,29 @@ async function openTeacherReport(page) {
     const reportConversationLinks = page.locator("#report-participant-rows .report-conversation-link");
     assert.equal(await reportConversationLinks.count(), 2,
       "De docentrapportage moet twee aparte gesprekken tonen, één bij vraag 3 en één bij vraag 10.");
+    assert.equal(await page.locator("#report-conversation-unread-dot").isVisible(), true,
+      "De kolomkop Gesprekken moet een stip tonen wanneer een leerlingbericht ongelezen is.");
+    await page.locator("#report-conversation-filter").selectOption("unread");
+    assert.equal(await page.locator("#report-participant-rows tr").count(), 1,
+      "Het filter Ongelezen gesprekken moet alleen leerlingen met nieuwe berichten tonen.");
+    await page.locator("#report-learner-search").fill("geen-match");
+    assert.equal(await page.locator("#report-participant-rows tr").count(), 0);
+    await page.locator("#report-learner-search").fill("PREVIEW");
+    await page.locator("#report-conversation-filter").selectOption("all");
+    await page.locator('.report-table-sort[data-sort="points"]').click();
+    assert.match(await page.locator('.report-table-sort[data-sort="points"] .report-sort-indicator').innerText(), /↑|↓/);
+
+    // Een tweede leerlingpagina stuurt een bericht terwijl de docentrapportage open blijft.
+    liveTeacherPage = await context.newPage();
+    liveTeacherPage.on("pageerror", error => errors.push("learner-report-live: " + error.message));
+    await openLearnerSet(liveTeacherPage);
+    await liveTeacherPage.locator("#nextContext").click();
+    await liveTeacherPage.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
+    const liveQ10 = await openChatFromQuestion(liveTeacherPage, "havo-2021-t1-q10", "Vraag 10");
+    await sendChatMessage(liveQ10, "Nog een aanvullende vraag voor de docent.");
+    await page.waitForFunction(() => /3 berichten/.test(document.querySelector("#report-learner-details")?.innerText || ""), null, { timeout: 15000 });
+    assert.equal(await page.locator("#report-conversation-unread-dot").isVisible(), true,
+      "De rapportage moet de ongelezen stip live bijwerken na een nieuw bericht.");
     const q3ReportLink = page.locator('#report-participant-rows .report-conversation-link[title*="Vraag 3"]');
     const q10ReportLink = page.locator('#report-participant-rows .report-conversation-link[title*="Vraag 10"]');
     await q3ReportLink.waitFor({ state: "visible" });
