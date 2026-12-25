@@ -139,7 +139,7 @@ async function syncRealtimeSubscription(nextConversationId){
  try{
   const {data:{session},error}=await supabase.auth.getSession();
   if(error)throw error;
-  if(session?.access_token)await supabase.realtime.setAuth(session.access_token);
+  if(session?.access_token)await supabase.realtime.setAuth();
   const channel=supabase.channel("teacher-practice-set:"+target,{config:{private:true}});
   channel.on("broadcast",{event:"message_created"},payload=>{
    const event=payload?.payload||payload||{};
