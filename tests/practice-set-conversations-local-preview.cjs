@@ -127,6 +127,9 @@ async function openTeacherReport(page) {
     const q3Card = page.locator('#contextStage [data-question-id="havo-2021-t1-q03"]');
     assert.doesNotMatch(await q3Card.innerText(), /(?:Aanvulling )?correctievoorschrift \(PDF\)/i,
       "De oefenmodule mag geen link naar het correctievoorschrift of een aanvulling tonen.");
+    assert.doesNotMatch(await learnerChatQ3.locator("#contextStage").innerText(),
+      /(?:Aanvulling )?correctievoorschrift \(PDF\)/i,
+      "Een toegewezen leerlingoefenset mag ook in de contextbronbalk geen correctievoorschrift of aanvulling tonen.");
 
     // Enter blijft een regelafbreking; Ctrl+Enter verzendt.
     const q3Input = learnerChatQ3.locator("#practiceSetChatInput");
