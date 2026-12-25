@@ -33,6 +33,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .practice-set-chat-unread-badge{display:inline-flex;align-items:center;width:max-content;padding:3px 7px;border-radius:20px;background:#fff0d9;color:#875515;font-size:10px;font-weight:800}
 .practice-set-chat-toasts{position:fixed;z-index:2100;right:22px;bottom:22px;display:flex;flex-direction:column;gap:10px;width:min(440px,calc(100vw - 32px));max-height:min(65vh,560px);overflow-y:auto;overscroll-behavior:contain;pointer-events:none}
 .practice-set-chat-toasts[hidden]{display:none!important}
+.practice-set-chat-toasts.is-chat-visible{right:auto;left:22px}
 .practice-set-chat-toast-list{display:grid;gap:10px}
 .practice-set-chat-toast{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:1px solid #c8d8c2;border-radius:12px;background:#fff;box-shadow:0 12px 36px #13291f35;pointer-events:auto}
 .practice-set-chat-toast-copy{display:grid;gap:3px;flex:1;min-width:0}
@@ -40,7 +41,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .practice-set-chat-toast-copy span{color:var(--bs-muted);font-size:11px}
 .practice-set-chat-toast button{min-height:34px;padding:7px 10px;border:1px solid var(--bs-forest);border-radius:7px;background:var(--bs-forest);color:#fff;font-size:11px;font-weight:750;cursor:pointer;white-space:nowrap}
 .practice-set-chat-toast button.practice-set-chat-toast-close{min-width:32px;padding:4px 8px;border-color:var(--bs-line);background:#fff;color:var(--bs-forest);font-size:16px}
-@media(max-width:620px){.practice-set-chat-toasts{right:12px;bottom:12px;left:12px;width:auto;max-height:48vh;gap:8px}.practice-set-chat-toast{gap:7px;padding:10px}.practice-set-chat-toast button{padding:7px 8px}}
+@media(max-width:620px){.practice-set-chat-toasts{right:12px;bottom:12px;left:12px;width:auto;max-height:48vh;gap:8px}.practice-set-chat-toasts.is-chat-visible{top:68px;bottom:auto;max-height:32vh}.practice-set-chat-toast{gap:7px;padding:10px}.practice-set-chat-toast button{padding:7px 8px}}
 .practice-set-chat-widget-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .practice-set-chat-widget-actions button{min-height:34px;padding:6px 9px;border:1px solid var(--bs-line);border-radius:7px;background:#fff;color:var(--bs-forest);font-size:10px;font-weight:750;cursor:pointer}
 .practice-set-chat-widget-actions button:hover{background:var(--bs-soft)}
@@ -1689,8 +1690,9 @@ function updatePracticeSetChatUnreadUI(){
   :practiceSetChatUnreadQuestionIds.size+" vragen met nieuwe berichten";
 }
 function renderPracticeSetChatToasts(){
- const container=$("practiceSetChatToasts"),root=$("practiceSetChatToastList");
+ const container=$("practiceSetChatToasts"),root=$("practiceSetChatToastList"),widget=$("practiceSetChatWidget");
  if(!container||!root)return;
+ container.classList.toggle("is-chat-visible",Boolean(widget&&!widget.hidden));
  root.replaceChildren();
  for(const [questionId,entry] of practiceSetChatToastState){
   if(entry.dismissed)continue;
@@ -1833,6 +1835,7 @@ function openPracticeSetChat(questionId){
  $("practiceSetChatWidgetTitle").textContent="Vraag "+question.number+" · "+contextTitle;
  $("practiceSetChatWidget").hidden=false;
  $("practiceSetChatWidget").classList.remove("is-minimized");
+ renderPracticeSetChatToasts();
  $("practiceSetChatMinimize").textContent="Minimaliseren";
  $("practiceSetChatMinimize").setAttribute("aria-expanded","true");
  practiceSetChatQuestionId=questionId;
@@ -1909,11 +1912,13 @@ $("practiceSetChatToastList").addEventListener("click",event=>{
 $("practiceSetChatMinimize").addEventListener("click",()=>{
  const widget=$("practiceSetChatWidget");
  const minimized=widget.classList.toggle("is-minimized");
+ renderPracticeSetChatToasts();
  $("practiceSetChatMinimize").textContent=minimized?"Openen":"Minimaliseren";
  $("practiceSetChatMinimize").setAttribute("aria-expanded",String(!minimized));
 });
 $("practiceSetChatClose").addEventListener("click",()=>{
  $("practiceSetChatWidget").hidden=true;
+ renderPracticeSetChatToasts();
  practiceSetChatQuestionId=null;
  practiceSetChatConversationId=null;
 });
