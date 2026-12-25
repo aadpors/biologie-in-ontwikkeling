@@ -1500,3 +1500,16 @@ De actuele officiële Cloudflare-prijspagina is bijgewerkt op 23 december 2026. 
 Officiële bronnen:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/ (bijgewerkt 23 december 2026)
 - https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/
+
+## Actuele stand PR #179 — 25 december 2026, 12:xx CET
+
+- Actuele gecontroleerde PR-head: `7389fccf767d9118f73a4b86f66bd46354c88232`.
+- PR #179 is open, draft en niet gemerged. De branch is niet naar `main` geïntegreerd.
+- **Publish reviewed exams** — run [51781558065](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51781558065): volledig geslaagd. De stap die de gevalideerde examendataset naar `main` zou publiceren is bij dit pull-request-event overgeslagen.
+- **Validate website** — run [51781558041](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/51781558041): volledig geslaagd. Inclusief unitvalidatie, examendataset, beheeromgeving, oefenmodule, leerlingaccounts, lokale leerlingdatabase, AI-bronreviewbrowser en praktische Chromium-proeven.
+- De actuele CI bevestigt de technische bouw- en regressiechecks; zij is geen inhoudelijke goedkeuring van de 1.189 AI-bronbundels.
+- De inhoudelijke voortgang blijft 158/1.189 detailherbeoordeelde vragen en 1.031 openstaande vragen. De AI-bronbundels blijven kandidaat/pending; geen examenvragen zijn door deze workflow beoordeeld.
+- De Cloudflare-reviewworkflow blijft uitgeschakeld. Er is geen modelinferentie vanuit deze workflow uitgevoerd, geen R2-aanroep, geen Worker-deployment, geen betaalde resource en geen live publicatie uitgevoerd.
+- De gebruiker heeft Workers Free bevestigd. De gekozen modellen zijn volgens de officiële Cloudflare-documentatie van 23 december 2026 geschikt voor Workers Free. De interne grens van 7.000 neurons blijft uitsluitend een aanvullende workflowreserve, geen factuurbeveiliging. Bij iedere quota-, paid-only- of onbekende uitvoeringsfout moet de workflow stoppen.
+- De volledige BiNaS 7-PDF blijft privé en buiten GitHub/Cloudflare. Nieuwe BiNaS-tabelkeuzes blijven onbevestigd totdat de exacte privépagina is gecontroleerd.
+
