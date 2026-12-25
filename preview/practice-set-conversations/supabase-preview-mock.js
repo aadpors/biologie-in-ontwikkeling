@@ -49,7 +49,7 @@ function saveState() {
   catch (error) { console.warn("BioScope-previewopslag is niet beschikbaar:", error); }
 }
 function currentRole() {
-  return localStorage.getItem("bioscope-preview-role") === "teacher" ? "teacher" : "learner";
+  return sessionStorage.getItem("bioscope-preview-role") === "teacher" ? "teacher" : "learner";
 }
 function currentUser(role) {
   return role === "teacher"
