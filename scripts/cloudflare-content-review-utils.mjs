@@ -239,6 +239,10 @@ export function validateCloudflareModelSchema(modelName, schema) {
       !Object.hasOwn(usageSchema.properties || {}, "completion_tokens")) {
     throw new Error("Cloudflare-model garandeert niet de verwachte chat- en token-usage-response: " + modelName);
   }
+  const hasGemmaThinkingSwitch = inputProperties.chat_template_kwargs?.properties?.enable_thinking?.type === "boolean";
+  if (modelName === CLOUDFLARE_MODELS.primary && !hasGemmaThinkingSwitch) {
+    throw new Error("Cloudflare-Gemma biedt geen aantoonbare schakelaar om verborgen denkuitvoer binnen de beperkte outputlimiet te stoppen.");
+  }
   return {
     name: modelName,
     messagesInput: true,
@@ -247,6 +251,7 @@ export function validateCloudflareModelSchema(modelName, schema) {
     strictToolCall: true,
     completionTokenLimit: true,
     usageMetadata: true,
+    thinkingControl: modelName === CLOUDFLARE_MODELS.primary ? hasGemmaThinkingSwitch : false,
     reasoningEffort: modelName === CLOUDFLARE_MODELS.verifier
   };
 }
