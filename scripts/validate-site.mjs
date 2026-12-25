@@ -26,9 +26,9 @@ assert.ok(Array.isArray(examContexts) && examContexts.length > 0, 'exam-contexts
 const examYears = new Set(examQuestions.map(question => question.year));
 // Legacy PDFs are intentionally no longer copied to main; the active
 // source-pinned PDFs are validated against the normalized Examenverwerker
-// dataset below. Keep this optional check only for legacy checkouts that
-// still contain the old examens/ directory.
-if (fs.existsSync('examens')) {
+// dataset below. Keep old file-existence assertions only for legacy checkouts.
+const hasLegacyExamPdfDirectory = fs.existsSync('examens');
+if (hasLegacyExamPdfDirectory) {
   const sourceExamFiles = fs.readdirSync('examens');
   const discoveredExamYears = new Set(
     sourceExamFiles
@@ -486,11 +486,13 @@ assert.equal(new Set(allQuestionKeys).size, allQuestionKeys.length, 'Een examenv
 assert.ok(openExamQuestions.length > 0, 'Geen open vragen uit de volledige examenextractie gevonden');
 
 assert.ok(sourceDocumentTypes.has('uitwerkbijlage') && examPage.includes('doc.label'), 'De leerlingmodule moet beschikbare uitwerkbijlagen via de documentlinks kunnen aanbieden');
-for (const [index, question] of [...examQuestions, ...openExamQuestions].entries()) {
-  for (const attachment of question.attachmentPdfs || []) {
-    assert.equal(typeof attachment, 'string', `examenvraag ${index + 1}: ongeldige uitwerkbijlageverwijzing`);
-    assert.ok(attachment.startsWith('examens/'), `examenvraag ${index + 1}: uitwerkbijlage moet uit examens komen`);
-    assert.ok(fs.existsSync(attachment), `examenvraag ${index + 1}: volledige uitwerkbijlage ontbreekt: ${attachment}`);
+if (hasLegacyExamPdfDirectory) {
+  for (const [index, question] of [...examQuestions, ...openExamQuestions].entries()) {
+    for (const attachment of question.attachmentPdfs || []) {
+      assert.equal(typeof attachment, 'string', `examenvraag ${index + 1}: ongeldige uitwerkbijlageverwijzing`);
+      assert.ok(attachment.startsWith('examens/'), `examenvraag ${index + 1}: uitwerkbijlage moet uit examens komen`);
+      assert.ok(fs.existsSync(attachment), `examenvraag ${index + 1}: volledige uitwerkbijlage ontbreekt: ${attachment}`);
+    }
   }
 }
 
@@ -547,11 +549,16 @@ assert.equal(cvById.size, cvManifest.length, 'Dubbele vraag-ID in CV-snippetsman
 for (const question of openExamQuestions) {
   const item = cvById.get(question.id);
   assert.ok(item, `Officiële CV-snippet ontbreekt voor ${question.id}`);
-  assert.ok(item.pdf && fs.existsSync(item.pdf), `Bron-PDF correctievoorschrift ontbreekt voor ${question.id}`);
+  assert.ok(item.pdf, `Bron-PDF correctievoorschrift ontbreekt voor ${question.id}`);
+  if (hasLegacyExamPdfDirectory) {
+    assert.ok(fs.existsSync(item.pdf), `Bron-PDF correctievoorschrift ontbreekt voor ${question.id}`);
+  }
   assert.ok(typeof item.output === 'string' && item.output.endsWith('.jpg'), `Ongeldige lokale CV-snippetnaam voor ${question.id}`);
   assertSnippetExists(`exam-snippets/${item.output}`, `Lokale CV-afbeelding voor ${question.id}`);
   if (item.amendment_pdf) {
-    assert.ok(fs.existsSync(item.amendment_pdf), `Aanvulling correctievoorschrift ontbreekt voor ${question.id}`);
+    if (hasLegacyExamPdfDirectory) {
+      assert.ok(fs.existsSync(item.amendment_pdf), `Aanvulling correctievoorschrift ontbreekt voor ${question.id}`);
+    }
     assert.ok(typeof item.amendment_output === 'string' && item.amendment_output.endsWith('.jpg'), `Ongeldige lokale CV-aanvulling voor ${question.id}`);
     assertSnippetExists(`exam-snippets/${item.amendment_output}`, `Lokale CV-aanvulling voor ${question.id}`);
   }
