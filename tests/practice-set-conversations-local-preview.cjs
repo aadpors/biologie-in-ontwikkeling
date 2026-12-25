@@ -2,6 +2,14 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
+const previewLauncher = fs.readFileSync("preview/practice-set-conversations/Start-BioScope-Preview.ps1", "utf8");
+assert.match(previewLauncher, /--inprivate/, "De Windows-starter moet Microsoft Edge InPrivate ondersteunen.");
+assert.match(previewLauncher, /--incognito/, "De Windows-starter moet Google Chrome Incognito ondersteunen.");
+assert.match(previewLauncher, /--private-window/, "De Windows-starter moet Firefox Privénavigatie ondersteunen.");
+assert.match(previewLauncher, /UrlAssociations\\http\\UserChoice/, "De Windows-starter moet de standaardbrowser herkennen.");
+assert.match(previewLauncher, /Start-Process -FilePath \$browser\.Path -ArgumentList/, "De preview moet met de private-mode-optie worden gestart.");
+assert.doesNotMatch(previewLauncher, /Start-Process \$url/, "De preview mag niet ongemerkt in een normale browser sessie openen.");
+
 const SET_ID = "c2f6d5aa-1b7a-4f82-9a2c-7f6d31f4e805";
 const HOME = "http://127.0.0.1:8000/preview/practice-set-conversations/";
 const BASE = "http://127.0.0.1:8000/";
