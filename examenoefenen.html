@@ -983,13 +983,15 @@ function render(){
     .filter(Boolean)
     .join('<span aria-hidden="true">·</span>')
   :"";
- const contextMaterialLinks=[contextPageLinks,correctionDocumentLinks].filter(Boolean).join('<span aria-hidden="true">·</span>');
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
- const contextSourceMarkup=contextMaterialLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextMaterialLinks+'</div>':"";
+ const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
+ const correctionSourceMarkup=correctionDocumentLinks
+  ?'<div class="exam-correction-source-links"><span>Examenmateriaal:</span>'+correctionDocumentLinks+'</div>'
+  :"";
  const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
-  $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+'<div class="group-content-sequence">'+contentSequence+'</div></article>';
+  $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+correctionSourceMarkup+'<div class="group-content-sequence">'+contentSequence+'</div></article>';
  updateSnippetZoomControls();
  bindQuestionControls(group);
  $("contextStage").querySelectorAll("[data-teacher-chat-slot]").forEach(slot=>{
