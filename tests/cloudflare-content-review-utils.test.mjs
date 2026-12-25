@@ -3,7 +3,8 @@ import test from "node:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import {
+  classifyCloudflareError, fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import {
   CLOUDFLARE_MODELS,
@@ -731,4 +732,29 @@ test("apply integration rejects reviewer assessment mismatch without mutating pr
   assert.equal(output.skipped[0].reason, "primary_or_independent_reviewer_attestation_invalid");
   assert.equal(progress.questions[questionId].status, "not_started");
   assert.equal(fs.existsSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json")), false);
+});
+
+
+test("Cloudflare distinguishes a paid-only model from a token permission error", () => {
+  const missingPermission = classifyCloudflareError({
+    status: 403,
+    codes: [10000],
+    messages: ["Authentication error: missing permission to run Workers AI"]
+  });
+  assert.equal(missingPermission.permissionDenied, true);
+  assert.equal(missingPermission.paidOnly, false);
+  assert.equal(missingPermission.unauthorized, false);
+
+  const paidModel = classifyCloudflareError({
+    status: 403,
+    codes: [5035],
+    messages: ["This model requires Workers Paid"]
+  });
+  assert.equal(paidModel.paidOnly, true);
+  assert.equal(paidModel.permissionDenied, false);
+
+  const invalidToken = classifyCloudflareError({status:401});
+  assert.equal(invalidToken.unauthorized, true);
+  const exhaustedQuota = classifyCloudflareError({status:429});
+  assert.equal(exhaustedQuota.quota, true);
 });
