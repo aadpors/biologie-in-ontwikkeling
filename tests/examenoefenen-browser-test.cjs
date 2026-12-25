@@ -236,7 +236,17 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         await route.fulfill({ status: 503, contentType: "text/html", body: "Temporary upstream failure" });
       } else {
         retriedImageRequests += 1;
-        await route.continue();
+        const verified = verifyPinnedSourceUrl(route.request().url());
+        assert.ok(verified, "De retry moet exact dezelfde vastgelegde bronafbeelding opvragen");
+        const extension = path.extname(verified.localPath).toLowerCase();
+        const contentType = extension === ".png" ? "image/png" :
+          extension === ".jpg" || extension === ".jpeg" ? "image/jpeg" :
+          extension === ".webp" ? "image/webp" : "application/octet-stream";
+        await route.fulfill({
+          status: 200,
+          contentType,
+          body: fs.readFileSync(verified.localPath)
+        });
       }
     };
     await page.route(retryProbeMatcher, retryProbeHandler);

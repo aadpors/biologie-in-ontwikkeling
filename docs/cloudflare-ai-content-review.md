@@ -146,3 +146,7 @@ Een afwijking, ontbrekende beoordeling of onzekerheid leidt tot `control_require
 ## Herstel bij tijdelijke afbeeldingsfouten in de oefenmodule — 25 december 2026
 
 De oefenmodule bewaart voor elk vraag- en contextfragment de onveranderde commit-vastgelegde bron-URL. Bij een netwerkfout op de afbeelding volgt maximaal vier keer een vertraagde heraanvraag (0,75, 1,5, 3 en 6 seconden), met een retry-queryparameter om een tijdelijk gecachet foutantwoord te omzeilen. De zichtbare link naar de bron blijft de oorspronkelijke onveranderde URL. Na de laatste poging blijft de afbeelding defect en faalt de browsercontrole; er wordt geen ontbrekende of onjuiste afbeelding geaccepteerd. De browserregressietest simuleert expliciet één 503 en controleert dat de afbeelding daarna alsnog wordt geladen.
+
+### Precisering retrybrowserproef — 25 december 2026
+
+De test onderschept de tweede, vertraagde aanvraag expliciet en levert de bytes uit het lokaal SHA-256-gecontroleerde bronbestand terug. Zo test de proef de bedoelde sequentie — een eerste tijdelijke 503 en daarna een succesvolle decode van exact dezelfde afbeelding — zonder dat de tweede aanvraag afhankelijk is van een externe GitHub-host. De algemene browserroute gebruikt dezelfde geverifieerde lokale bytes voor de overige commit-vastgelegde afbeeldingen en PDF's.
