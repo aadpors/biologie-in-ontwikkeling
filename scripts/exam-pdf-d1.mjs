@@ -29,11 +29,13 @@ function cleanTerms(value) {
     (String(value || "").match(/[\p{L}\p{N}]{3,}/gu) || [])
       .map(term => term.toLocaleLowerCase("nl-NL"))
       .filter(term => !STOPWORDS.has(term))
-  )].slice(0, 12);
+  )];
 }
 
 export function buildExamPdfFtsExpression({ queries = [] } = {}) {
-  const terms = cleanTerms(queries.join(" "));
+  const questionTerms = cleanTerms(queries[0] || "").slice(0, 6);
+  const contextTerms = cleanTerms(queries.slice(1).join(" ")).filter(term => !questionTerms.includes(term)).slice(0, 6);
+  const terms = [...questionTerms, ...contextTerms].slice(0, 12);
   return terms.map(term => '"' + term.replace(/"/g, '""') + '"').join(" OR ");
 }
 
@@ -121,6 +123,7 @@ export async function searchExamPdfPages({
   period,
   sourceCommit,
   queries = [],
+  contextPageNumbers = [],
   limit = EXAM_PDF_D1.maxPagesPerQuestion,
   fetchImpl = globalThis.fetch
 } = {}) {
@@ -136,7 +139,50 @@ export async function searchExamPdfPages({
     fail("EXAM_D1_SEARCH_LIMIT_INVALID", "Het aantal examen-PDF-pagina's valt buiten de veilige limiet.");
   }
 
-  const expression = buildExamPdfFtsExpression({ queries });
+  const requestedContextPages = [...new Set(
+    (Array.isArray(contextPageNumbers) ? contextPageNumbers : [])
+      .map(safeInteger)
+      .filter(page => page !== null && page > 0 && page <= 500)
+  )].slice(0, 8);
+
+  let contextRows = [];
+  if (requestedContextPages.length) {
+    const placeholders = requestedContextPages.map(() => "?").join(", ");
+    const contextSql = `
+      SELECT
+        d.exam_key,
+        d.filename,
+        d.source_url,
+        d.source_commit,
+        d.source_pdf_sha256,
+        p.page_number,
+        p.page_text
+      FROM exam_documents d
+      JOIN exam_pages p ON p.exam_key = d.exam_key
+      WHERE d.level = ?
+        AND d.exam_year = ?
+        AND d.period = ?
+        AND d.source_commit = ?
+        AND d.extraction_status IN ('ready', 'ready_with_low_text')
+        AND p.page_number IN (${placeholders})
+      ORDER BY p.page_number ASC
+    `;
+    contextRows = await queryD1({
+      token,
+      accountId,
+      databaseId,
+      sql: contextSql,
+      params: [level, year, period, sourceCommit, ...requestedContextPages],
+      fetchImpl
+    });
+    const foundPages = new Set(contextRows.map(row => safeInteger(row.page_number)).filter(Boolean));
+    if (requestedContextPages.some(page => !foundPages.has(page))) {
+      fail("EXAM_D1_CONTEXT_PAGE_EVIDENCE_MISSING", "Een gekoppelde contextpagina ontbreekt in de vastgelegde D1-examenbron.");
+    }
+  }
+
+  const contextTexts = contextRows.map(row => String(row.page_text || ""));
+  const expression = buildExamPdfFtsExpression({ queries: [...queries, ...contextTexts] });
   if (!expression) return [];
 
   const sql = `
@@ -166,17 +212,18 @@ export async function searchExamPdfPages({
     accountId,
     databaseId,
     sql,
-    params: [expression, level, year, period, sourceCommit, limit],
+    params: [expression, level, year, period, sourceCommit, Math.max(1, limit - Math.min(2, contextRows.length))],
     fetchImpl
   });
 
-  return rows.map(row => {
+  const mapPage = (row, rank = Number.POSITIVE_INFINITY) => {
     const pageNumber = safeInteger(row.page_number);
     const pageText = typeof row.page_text === "string"
       ? row.page_text.slice(0, EXAM_PDF_D1.maxPageTextChars)
       : "";
     if (!pageNumber || !pageText.trim() || typeof row.source_url !== "string" ||
-        !row.source_url.startsWith("https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/")) {
+        !row.source_url.startsWith("https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/") ||
+        String(row.source_commit || "") !== sourceCommit) {
       return null;
     }
     return {
@@ -187,9 +234,22 @@ export async function searchExamPdfPages({
       sourcePdfSha256: String(row.source_pdf_sha256 || ""),
       pageNumber,
       pageText,
-      rank: Number(row.rank)
+      rank
     };
-  }).filter(Boolean);
+  };
+
+  const contextPages = contextRows
+    .slice(0, Math.min(2, limit - 1))
+    .map(row => mapPage(row))
+    .filter(Boolean);
+  const selected = new Map(contextPages.map(page => [page.pageNumber, page]));
+  for (const row of rows) {
+    const page = mapPage(row, Number(row.rank));
+    if (page && !selected.has(page.pageNumber) && selected.size < limit) {
+      selected.set(page.pageNumber, page);
+    }
+  }
+  return [...selected.values()];
 }
 
 /** Convert the question and its shared context into a bounded search string. */
