@@ -44,7 +44,10 @@ async function queryD1({ token, accountId, databaseId = PRIVATE_BINAS_D1.databas
       body: JSON.stringify({ sql, params })
     });
   } catch {
-    fail("D1_READ_NETWORK_FAILURE", "De private BiNaS-opslag is tijdelijk niet bereikbaar.");
+    const error = new Error("De private BiNaS-opslag is tijdelijk niet bereikbaar.");
+    error.code = "D1_READ_NETWORK_FAILURE";
+    error.transient = true;
+    throw error;
   }
   if (!response.ok) {
     if (response.status === 401 || response.status === 403) {
@@ -96,7 +99,7 @@ export async function inspectPrivateBinasStore({
       MAX(page_number) AS max_page,
       COUNT(DISTINCT source_pdf_sha256) AS source_hash_count,
       MIN(source_pdf_sha256) AS source_pdf_sha256,
-      SUM(CASE WHEN length(image_sha256) = 64 AND image_bytes > 0 AND chunk_count > 0 THEN 0 ELSE 1 END) AS incomplete_page_count,
+      SUM(CASE WHEN length(source_pdf_sha256) = 64 AND length(image_sha256) = 64 AND image_bytes > 0 AND chunk_count > 0 THEN 0 ELSE 1 END) AS incomplete_page_count,
       SUM(CASE WHEN ocr_status = 'indexed' THEN 1 ELSE 0 END) AS indexed_page_count,
       SUM(CASE WHEN ocr_status = 'ocr_review_required' THEN 1 ELSE 0 END) AS ocr_review_required_page_count,
       (SELECT COUNT(*) FROM binas_pages_fts) AS searchable_page_count
