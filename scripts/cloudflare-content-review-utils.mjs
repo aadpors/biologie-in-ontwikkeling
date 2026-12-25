@@ -11,6 +11,17 @@ export const REVIEW_LIMITS = Object.freeze({
   imageTokenReserve: 8192
 });
 
+export const REVIEWER_CHECKS = Object.freeze(["source_content", "taxonomy_or_table_index", "official_answer_alignment", "policy_and_uncertainty"]);
+
+export function validateReviewerAttestation(verifier, question) {
+  return verifier?.questionId === question.questionId &&
+    verifier?.sourceFingerprint === question.sourceFingerprint &&
+    verifier?.verdict === "pass" &&
+    Array.isArray(verifier.issues) && verifier.issues.length === 0 &&
+    typeof verifier.rationale === "string" && verifier.rationale.trim().length >= 40 &&
+    verifier.checks && REVIEWER_CHECKS.every(key => verifier.checks[key] === true);
+}
+
 export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
@@ -366,7 +377,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         officialSyllabusSpecificationText: syllabus,
         validEndterms: validCodes,
         proposedReview: primary,
-        outputSchema: { verdict: "pass|reject", questionId: question.questionId, sourceFingerprint: question.sourceFingerprint, issues: [], rationale: "..." }
+        outputSchema: { verdict: "pass|reject", questionId: question.questionId, sourceFingerprint: question.sourceFingerprint, checks: { source_content: true, taxonomy_or_table_index: true, official_answer_alignment: true, policy_and_uncertainty: true }, issues: [], rationale: "minstens 40 tekens met concrete bevindingen" }
       })
     };
   }
