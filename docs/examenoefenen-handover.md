@@ -1713,3 +1713,10 @@ De code rekent cached input tegen het gewone invoertarief; dat is conservatief. 
 Voor het GitHub Actions-token vraagt de actuele Cloudflare REST-startgids **Workers AI - Read** en **Workers AI - Edit**. Geen Workers deployment, R2, DNS, Billing, AI Gateway, prepaid credits of algemene beheerrechten toevoegen.
 
 Er zijn geen modelinferentieaanroepen gedaan; de controles zijn uitsluitend metadata-GET-verzoeken. De nieuwe code- en prompttests worden in de actuele PR-CI gevalideerd.
+
+
+### Prijsdrift- en Neuronberekeningspoort — 25 december 2026
+
+De Workers AI-cataloguspreflight controleert ook de actuele USD-prijs per miljoen invoer- en uitvoertokens. Die wordt omgerekend met de Cloudflare-prijs van $0,011 per 1.000 Neurons en moet exact overeenkomen met de modelgebonden rates die `responseNeurons()` en de reserveringsfunctie gebruiken. Voor de huidige Gemma- en Qwen-modellen komt dit overeen met respectievelijk 9.091/27.273 en 40.909/290.909 Neurons per miljoen invoer-/uitvoertokens.
+
+Ontbrekende prijsmetadata of een prijswijziging stopt de run vóór inferentie. Cached-input wordt bewust tegen het gewone invoertarief berekend; dat voorkomt onderschatting. De tests controleren dat prijsdrift en ontbrekende prijsmetadata de preflight blokkeren.
