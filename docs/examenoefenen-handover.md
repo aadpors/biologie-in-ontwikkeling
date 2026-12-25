@@ -1653,3 +1653,31 @@ Officiële bronnen:
 - Bronnen: [officiële opgave havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-o.pdf), [officieel correctievoorschrift havo 2022 tijdvak 2](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf), [CvTE-syllabus havo 2028 versie 2, april 2026](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
 - De wijzigingen staan uitsluitend op de draft-branch van PR #179. CI-controles worden tegen de actuele PR-head gecontroleerd; publicatie naar `main` wordt bij PR-events overgeslagen. PR #179 blijft draft en ongemerged.
 - Geen modelinferentie, Cloudflare-aanroep, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
+
+
+## Cloudflare Workers AI-bronreview: accountpreflight en vervolgstap — 25 december 2026
+
+### Cloudflare-account gecontroleerd
+
+De bestaande Cloudflare-connector werkt weer. Er zijn alleen-lezen API-controles uitgevoerd; de accountidentiteit is bevestigd. De modelcatalogus bevat 54 modellen. De ingestelde primaire reviewer `@cf/google/gemma-4-26b-a4b-it` en onafhankelijke verifier `@cf/qwen/qwen3.8-27b` zijn beide aanwezig, hebben `vision=true`, ondersteunen tekstgeneratie en zijn niet als Paid-only gemarkeerd. Voor beide modellen is het input-/outputschema opgehaald. Er is geen modelinferentie gedaan.
+
+Het account bevat nog geen gedeployde Worker-scripts en nog geen `workers.dev`-subdomein. Dit is geen blokkade voor de backoffice-review: deze gebruikt de Workers AI REST API direct vanuit de GitHub Action. De bestaande leerling-Worker `cloudflare/ai-exam-coach` is een afzonderlijke toepassing en mag niet voor syllabus-/BiNaS-rubricering worden hergebruikt.
+
+### Inhoudelijke bronkoppelingen
+
+- **Syllabus:** de volledige geëxtraheerde specificatietekst van CvTE-syllabus CE 2028 versie 2 staat in de taxonomie. De syllabusprompt voert 27.835 tekens havo of 36.273 tekens vwo mee, naast geldige eindtermcodes en het vraag-/context-/correctievoorschriftmateriaal.
+- **BiNaS:** de workflow gebruikt uitsluitend `ai-exam-bundles/binas-reference-index.json`: 70 unieke bekende tabel-ID's bij 136 vragen. Geen PDF, scans of tabelpagina's gaan naar de GitHub-runner of Workers AI. De bestaande voortgangsverdeling is: 38 gevalideerd, 63 referenties handmatig geverifieerd, 124 geen BiNaS nodig, 786 hintconcepten, 31 bestaande verwijzingen ter verificatie en 147 nog niet gestart.
+- De runner mag alleen bestaande tabel-ID's als kandidaat selecteren. Nieuwe keuzes zijn niet inhoudelijk gevalideerd tegen de originele BiNaS-pagina. De status blijft dus kandidaat/controle nodig totdat de privébron apart is gecontroleerd.
+
+### Nieuwe technische waarborg
+
+In `scripts/cloudflare-content-review-utils.mjs` staat nu `validateCloudflareModelCatalog`. De runner haalt vóór de reviewrun de accountmodelcatalogus op en stopt fail-closed wanneer een model ontbreekt, dubbel voorkomt, geen vision heeft of Paid-only is. Dit is een metadata-GET en gebruikt geen Neurons. Er zijn tests toegevoegd voor geldige modellen, Paid-only, ontbrekende vision, ontbrekende modellen en dubbele entries.
+
+Daarnaast is de BiNaS-batchtest gecorrigeerd: de fixture markeert vraag 1 expliciet als al gevalideerd, dus alleen de ene open vraag hoort in de queue. De test verwacht nu één geselecteerde vraag in plaats van twee.
+
+### Kosten, toegang en status
+
+- Workers Free blijft de grens. De actuele Cloudflare-prijspagina geeft 10.000 gratis Neurons per account per UTC-dag; de workflow reserveert intern maximaal 7.000 en stopt bij quota- of modeltoegangsfouten. Geen Paid-plan, AI Gateway Unified Billing of prepaid credits.
+- De bestaande ChatGPT–Cloudflare-connector is niet dezelfde credential als de GitHub Actions-secret. De runner heeft nog steeds een aparte repository-secret `CLOUDFLARE_API_TOKEN` en activatievariabelen nodig. De GitHub-connector kan de waarden/status van die secret niet uitlezen.
+- Geen R2-API, bucket of object aangeraakt. Geen Worker uitgerold. Geen modelinferentie of live publicatie uitgevoerd.
+- PR #179 blijft draft en ongemerged. De nieuwe commits activeren opnieuw de PR-CI; controleer de Validate website-run op de actuele head voordat de AI-gates worden aangezet.
