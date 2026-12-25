@@ -33,9 +33,10 @@ function cleanTerms(value) {
 }
 
 export function buildExamPdfFtsExpression({ queries = [] } = {}) {
-  const questionTerms = cleanTerms(queries[0] || "").slice(0, 6);
-  const contextTerms = cleanTerms(queries.slice(1).join(" ")).filter(term => !questionTerms.includes(term)).slice(0, 6);
-  const terms = [...questionTerms, ...contextTerms].slice(0, 12);
+  const contextTerms = cleanTerms(queries.slice(1).join(" "));
+  const questionTerms = cleanTerms(queries[0] || "").slice(0, contextTerms.length ? 6 : 12);
+  const selectedContextTerms = contextTerms.filter(term => !questionTerms.includes(term)).slice(0, 6);
+  const terms = [...questionTerms, ...selectedContextTerms].slice(0, 12);
   return terms.map(term => '"' + term.replace(/"/g, '""') + '"').join(" OR ");
 }
 
