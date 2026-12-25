@@ -974,8 +974,18 @@ function render(){
   }).join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>sourceDocumentAnchor(opgavenDocument,page,"Volledige examenpagina "+page+" ↗")).join('<span aria-hidden="true">·</span>'):sourceDocumentAnchor(opgavenDocument,null,"Volledig opgavenboekje (PDF) ↗")):"";
- const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
- const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
+ // The general exam-practice page exposes official marking documents. A
+ // teacher-assigned practice set deliberately withholds them from learners.
+ const correctionDocumentLinks=!activePracticeSet
+  ?(group.sourceDocuments||[])
+    .filter(document=>document.type==="correctievoorschrift"||document.type==="aanvulling_correctievoorschrift")
+    .map(document=>sourceDocumentAnchor(document,null,(document.label||"Examenmateriaal")+" ↗"))
+    .filter(Boolean)
+    .join('<span aria-hidden="true">·</span>')
+  :"";
+ const contextMaterialLinks=[contextPageLinks,correctionDocumentLinks].filter(Boolean).join('<span aria-hidden="true">·</span>');
+ const contextSourceLabel=correctionDocumentLinks?"Examenmateriaal:":pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
+ const contextSourceMarkup=contextMaterialLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextMaterialLinks+'</div>':"";
  const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
