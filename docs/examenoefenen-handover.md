@@ -1481,8 +1481,22 @@ De browserproef controleerde 70/70 gesloten antwoordvormen, vraag- en contextwee
 - De bronbundels zijn niet goedgekeurd of beschikbaar voor leerlingen; machine-review blijft kandidaatstatus en menselijke controle blijft noodzakelijk.
 - Nieuwe AI-hints blijven concepten. Eerder gevalideerde hintsets worden behouden en niet overschreven.
 - Nieuwe BiNaS-tabelkeuzes blijven onbevestigd totdat de exacte privé-BiNaS-pagina handmatig is gecontroleerd. De volledige BiNaS 7-PDF is niet in de repository opgenomen.
+- Op basis van de Cloudflare-documentatie van 23 december 2026 zijn zowel Gemma 4 26B A4B als Qwen 3.8 27B Workers-Free-geschikt. De Free-toewijzing blijft 10.000 neurons per account per UTC-dag; boven die limiet worden verzoeken geweigerd. De interne reservering is 7.000 neurons, met harde stop bij quota- en betaald-planfouten.
 - Geen R2-actie, Worker-deployment, betaalde resource of Workers Paid-upgrade. Geen live publicatie.
 
 ### Volgende veilige stap
 
-De technische PR-basis en regressietests zijn groen. Vóór enige AI-run moet eerst een tweede model worden vastgesteld waarvan Workers Free-toegang voor het beoogde gebruik expliciet is bevestigd. Tot die tijd blijven alle AI-gates dicht en blijven de 1.031 nog openstaande syllabusdetailbeoordelingen ongewijzigd.
+De technische PR-basis en regressietests zijn groen. De modelkeuze voor de twee reviewstappen is nu volgens de gepubliceerde Cloudflare-regels geschikt voor Workers Free. De workflow blijft echter uitgeschakeld totdat de expliciete activatiegates en benodigde Workers AI-credentials bewust zijn ingesteld. Er zijn geen examendata aan modellen verstuurd; de 1.031 nog openstaande syllabusdetailbeoordelingen zijn ongewijzigd.
+
+## Herbeoordeling Workers AI Free-modeltoegang — 25 december 2026
+
+De actuele officiële Cloudflare-prijspagina is bijgewerkt op 23 december 2026. Zij noemt expliciet de modellen die een Workers Paid-plan vereisen. De verifier `@cf/qwen/qwen3.8-27b` staat niet op die lijst; de afzonderlijke modelpagina vermeldt vision-ondersteuning en de modelprijzen. De primaire `@cf/google/gemma-4-26b-a4b-it` staat expliciet bij Cloudflares Free-modelvoorbeelden. Daarmee is de gekozen modelcombinatie op basis van de actuele gepubliceerde regels geschikt voor Workers Free.
+
+- Free-toewijzing: 10.000 neurons per account per UTC-dag, gedeeld over Workers AI-gebruik. Verdere verzoeken na uitputting worden geweigerd; boven het Free-quotum is een Workers Paid-plan nodig en dat is hier niet toegestaan.
+- Interne reserve: maximaal 7.000 geschatte neurons per UTC-dag; de workflow moet stoppen bij 429/quota-uitputting, 403/paid-only of onbekende uitvoeringsfouten.
+- Deze documentatiecontrole is geen modeltest. Er is geen modelaanroep op examendata uitgevoerd.
+- De AI-workflow blijft uitgeschakeld tot de expliciete activatievariabelen en token opzettelijk zijn ingesteld. Geen R2, geen Worker-deployment, geen betaalde resource en geen live publicatie.
+
+Officiële bronnen:
+- https://developers.cloudflare.com/workers-ai/platform/pricing/ (bijgewerkt 23 december 2026)
+- https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/
