@@ -1720,3 +1720,24 @@ Er zijn geen modelinferentieaanroepen gedaan; de controles zijn uitsluitend meta
 De Workers AI-cataloguspreflight controleert ook de actuele USD-prijs per miljoen invoer- en uitvoertokens. Die wordt omgerekend met de Cloudflare-prijs van $0,011 per 1.000 Neurons en moet exact overeenkomen met de modelgebonden rates die `responseNeurons()` en de reserveringsfunctie gebruiken. Voor de huidige Gemma- en Qwen-modellen komt dit overeen met respectievelijk 9.091/27.273 en 40.909/290.909 Neurons per miljoen invoer-/uitvoertokens.
 
 Ontbrekende prijsmetadata of een prijswijziging stopt de run vóór inferentie. Cached-input wordt bewust tegen het gewone invoertarief berekend; dat voorkomt onderschatting. De tests controleren dat prijsdrift en ontbrekende prijsmetadata de preflight blokkeren.
+
+
+### Afzonderlijke GitHub Actions ↔ Cloudflare-verbinding voorbereid — 25 december 2026
+
+De bestaande ChatGPT-Cloudflare-connector is niet de credential die GitHub Actions gebruikt. Voor de AI-review is geen Cloudflare Workers & Pages GitHub App nodig: GitHub Actions moet de Workers AI REST API direct kunnen aanroepen.
+
+Nieuwe bestanden:
+- `scripts/check-cloudflare-ai-connection.mjs`: veilige preflight met alleen GET-verzoeken voor de accountmodelcatalogus en de schemas van de twee gekozen modellen. Controleert modelaanwezigheid, Paid-only-markering, beeldinvoer, actuele USD-tokenprijzen/Neuron-tarieven, multimodale `messages`-invoer, `image_url`, JSON Mode, `max_completion_tokens`, Qwen `reasoning_effort=low` en usagevelden. Geen inferentie.
+- `.github/workflows/cloudflare-ai-connection-check.yml`: handmatig te starten workflow met alleen `contents: read`, die het script uitvoert met de GitHub-secret en repositoryvariabele. Geen modelrun, geen examendata, geen commit, geen deployment.
+- `.github/workflows/validate-site.yml`: syntaxcontrole voor het nieuwe preflightscript toegevoegd.
+
+Benodigde eenmalige handeling wanneer PR #179 gereed is:
+1. In Cloudflare bij het BioScope-account een **Account API Token** aanmaken met één policy op **Entire Account** en uitsluitend **Workers AI – Read** en **Workers AI – Edit**. Account-owned tokens zijn bedoeld voor CI/CD; Workers AI ondersteunt deze tokens.
+2. In GitHub repository Settings → Secrets and variables → Actions:
+   - repository secret `CLOUDFLARE_API_TOKEN` toevoegen;
+   - repository variable `CLOUDFLARE_ACCOUNT_ID` toevoegen.
+3. Na integratie van de PR de handmatige workflow **Check Cloudflare Workers AI connection** starten. Alleen metadata-GET-controles worden uitgevoerd.
+
+De AI-activatievariabelen `BIOSCOPE_CLOUDFLARE_AI_ENABLED` en `BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED` blijven uitgeschakeld tot de verbindingstest geslaagd is en de Free-planpoort afzonderlijk is gecontroleerd. De daadwerkelijke AI-review wordt niet door de preflightworkflow gestart.
+
+Geen Cloudflare GitHub App geïnstalleerd, geen R2, geen Worker-deployment, geen Billing- of AI Gateway-wijziging en geen modelinferentie uitgevoerd.
