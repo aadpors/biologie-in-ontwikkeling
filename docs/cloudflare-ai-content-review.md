@@ -119,3 +119,14 @@ Een tijdelijke downloadfout stopt de batch als `deferred`; een hash-, grootte- o
 De nieuwe tests dekken de commit-pinning, SHA-256-controle, tijdelijke downloadfouten, cachehergebruik, metadata-conflicten en weigering van een review uit een andere repositorycommit.
 
 De verifier blijft fail-closed: Qwen wordt niet als bewezen gratis beschikbaar beschouwd. Er wordt geen examendata door modellen verwerkt zolang de expliciete activatievoorwaarden niet zijn ingesteld. Er is in deze vervolgstappen geen modelaanroep, Worker-deployment of R2-actie uitgevoerd.
+
+## BiNaS-reviewattestatie en apply-integratietests — 25 december 2026
+
+Bij de audit na de groene CI op head `8d27ec76c8fe7b1cdfd2e29f6e95faa82033b953` bleek dat de gedeelde reviewer-validator vier gestructureerde checks vereiste, terwijl de BiNaS-reviewprompt die velden niet opvroeg. Daardoor zouden BiNaS-resultaten met een inhoudelijk passend oordeel niet aan de apply-attestatie kunnen voldoen. Dit is gecorrigeerd in commit `46fc970acdc50198c290ab5215c93a305f850011`: de BiNaS-reviewer moet nu dezelfde vier checks expliciet invullen voor broninhoud, tabelindex, aansluiting op het officiële correctievoorschrift en beleid/onzekerheid.
+
+Daarna zijn apply-integratietests toegevoegd in commit `a7260a5b4b0499252107b1c5419c9310bbab7b65`. Deze bouwen een tijdelijke Git-fixture en testen:
+- een nieuwe tabelkeuze blijft `candidate_requires_private_binas_page` / `machine_hints_drafted`, dus niet gevalideerd tegen de privépagina;
+- `no_binas_needed` wordt alleen opgeslagen wanneer beide primaire en reviewer-validatie slagen;
+- een ontbrekende reviewer-check wordt afgewezen zonder progress- of ledgerwijziging.
+
+De Validate website- en Publish reviewed exams-runs voor deze head zijn gestart (25 december 2026, 11:04 UTC); de uiteindelijke CI-uitkomst moet nog worden gecontroleerd. De PR blijft draft en ongemerged. Er zijn geen AI-modelaanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources uitgevoerd. De BiNaS-PDF blijft privé.
