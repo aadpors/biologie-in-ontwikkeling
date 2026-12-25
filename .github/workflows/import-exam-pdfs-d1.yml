@@ -51,7 +51,7 @@ jobs:
       - name: Check out the immutable Examenverwerker source snapshot
         uses: actions/checkout@v4
         with:
-          ref: \${{ steps.source.outputs.commit }}
+          ref: ${{ steps.source.outputs.commit }}
           path: exam-source
 
       - name: Set up Python
@@ -79,9 +79,9 @@ jobs:
       - name: Import published question papers into the EU D1 database
         shell: bash
         env:
-          CLOUDFLARE_D1_EXAM_WRITE_TOKEN: \${{ secrets.CLOUDFLARE_D1_EXAM_WRITE_TOKEN }}
-          DRY_RUN: \${{ inputs.dry_run }}
-          LIMIT: \${{ inputs.limit }}
+          CLOUDFLARE_D1_EXAM_WRITE_TOKEN: ${{ secrets.CLOUDFLARE_D1_EXAM_WRITE_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          LIMIT: ${{ inputs.limit }}
         run: |
           set -euo pipefail
           if [[ "$DRY_RUN" != "true" && -z "$CLOUDFLARE_D1_EXAM_WRITE_TOKEN" ]]; then
@@ -92,4 +92,4 @@ jobs:
           if [[ "$DRY_RUN" == "true" ]]; then
             args+=(--dry-run)
           fi
-          python bioscope/scripts/import-exam-pdfs-d1.py "\${args[@]}"
+          python bioscope/scripts/import-exam-pdfs-d1.py "${args[@]}"
