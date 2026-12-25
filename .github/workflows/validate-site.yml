@@ -388,6 +388,25 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Read the pinned source commit from the checked-in exam dataset
+        if: github.event_name == 'pull_request'
+        id: pinned_exam_source
+        run: |
+          SOURCE_SHA="$(node -p "require('./exam-data/bioscope-examenoefenen.json').source.commit")"
+          if ! [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "Ongeldige broncommit in de ingecheckte examendataset."
+            exit 1
+          fi
+          echo "commit=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+      - name: Check out the exact source snapshot used by the checked-in exam dataset
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pinned_exam_source.outputs.commit }}
+          path: examenverwerker-source
+      - name: Restore the pinned Examenverwerker source snapshot
+        if: github.event_name == 'pull_request'
+        run: node scripts/reassemble-examenverwerker-source.mjs examenverwerker-source/examenverwerker/0.19/synced-data
       - name: Exercise checked-in exam practice module before source-data validation
         if: github.event_name == 'pull_request'
         run: |

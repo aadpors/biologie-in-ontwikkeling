@@ -56,9 +56,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
   });
   let activeExamFilter = null;
   page.on("pageerror", error => pageErrors.push(error.message));
-  page.on("response", response => { if (response.status() >= 400) pageErrors.push("HTTP " + response.status() + ": " + response.url()); });
+  page.on("response", response => {
+    const url = new URL(response.url());
+    const intentionalRetryProbe = url.searchParams.has("bioscope_retry_probe");
+    if (response.status() >= 400 && !intentionalRetryProbe) pageErrors.push("HTTP " + response.status() + ": " + response.url());
+  });
   page.on("console", message => {
-    if (message.type() === "error") pageErrors.push(message.text());
+    if (message.type() === "error" && !message.text().includes("bioscope_retry_probe")) pageErrors.push(message.text());
   });
   page.on("requestfailed", request => { const failure = request.failure()?.errorText || ""; if (!failure.includes("ERR_ABORTED")) pageErrors.push("request failed: " + request.url() + " (" + failure + ")"); });
 
