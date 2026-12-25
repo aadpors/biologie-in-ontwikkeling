@@ -834,7 +834,7 @@ function renderTeacherConversationSlot(slot,questionId){
  }
  const linkLabel=document.createElement("span");
  linkLabel.className="teacher-chat-icon-label";
- linkLabel.textContent=existing?"Gesprek met docent":"Vraag aan docent";
+ linkLabel.textContent=existing?"Gesprek met docent":"Vraag stellen aan docent";
  slot.replaceChildren(link,linkLabel);
 }
 async function refreshPracticeSetConversations(){
