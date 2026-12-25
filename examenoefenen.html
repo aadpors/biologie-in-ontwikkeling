@@ -1671,14 +1671,6 @@ function renderPracticeSetChatMessages(messages){
  }
  root.scrollTop=root.scrollHeight;
 }
-async function removePracticeSetChatRealtimeChannel(){
- const channel=practiceSetChatRealtimeChannel;
- practiceSetChatRealtimeChannel=null;
- practiceSetChatRealtimeConversationId=null;
- if(channel){
-  try{await supabase.removeChannel(channel);}catch(error){console.warn("Chatverbinding sluiten mislukt:",error);}
- }
-}
 function updatePracticeSetChatUnreadUI(){
  const badge=$("practiceSetChatUnreadBadge");
  if(!badge)return;
