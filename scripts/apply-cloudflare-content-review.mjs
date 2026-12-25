@@ -318,7 +318,7 @@ function main() {
           pages: item.privateBinasEvidence.pages
         };
         binasRecord.notes = "Twee onafhankelijke modellen hebben de meegeleverde, hash-gecontroleerde privé-BiNaS-pagina's visueel beoordeeld en vastgesteld dat geen tabel rechtstreeks nodig is. Er is geen BiNaS-inhoud opgeslagen.";
-        binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
+        binasRecord.reviewer = "Cloudflare Workers AI: " + review.models.primary + " + " + review.models.verifier;
         binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
         record.status = "machine_verified_no_binas_needed";
       } else if (item.status === "machine_verified_binas_reference" && proposedRefs.length > 0) {
