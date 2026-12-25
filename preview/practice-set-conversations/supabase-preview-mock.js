@@ -109,6 +109,39 @@ export function createClient() {
     functions: {
       invoke: async () => ({ data: { preview: true }, error: { message: "Lokale preview: er wordt geen e-mail verstuurd." } })
     },
+    channel(topic) {
+      let handler = null;
+      let active = false;
+      const conversationId = String(topic || "").split(":").at(-1);
+      const onStorage = event => {
+        if (!active || event.key !== STORAGE_KEY) return;
+        state = readState();
+        const thread = findThreadByConversation(conversationId);
+        const latest = thread?.messages?.at(-1);
+        if (!latest) return;
+        handler?.({ payload: { conversation_id: thread.conversation_id, message_id: latest.id } });
+      };
+      const channelApi = {
+        on(type, filter, callback) {
+          if (type === "broadcast" && filter?.event === "message_created") handler = callback;
+          return channelApi;
+        },
+        subscribe(callback) {
+          active = true;
+          window.addEventListener("storage", onStorage);
+          queueMicrotask(() => callback?.("SUBSCRIBED"));
+          return channelApi;
+        },
+        unsubscribe() {
+          active = false;
+          window.removeEventListener("storage", onStorage);
+          return Promise.resolve("ok");
+        }
+      };
+      return channelApi;
+    },
+    removeChannel(channel) { return channel?.unsubscribe?.() || Promise.resolve("ok"); },
+    realtime: { setAuth: async () => {} },
     rpc: async (name, args = {}) => {
       state = readState();
       if (name === "get_public_teacher_practice_set") {
