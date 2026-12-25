@@ -1398,3 +1398,13 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - Dit maakt de beoordeling beter controleerbaar maar bewijst op zichzelf geen modelonafhankelijkheid; het blijft een AI-attestatie. Geen automatische goedkeuring voor inhoud of live publicatie.
 - CI-run IDs voor de nieuwe PR-head waren bij handover-update nog niet beschikbaar via commit-run lookup. Eerst CI afwachten en eventuele fouten repareren; niet mergen zolang checks niet groen zijn.
 - Geen Cloudflare AI-aanroepen, R2-acties, Worker-deployment of betaalde resources.
+
+
+## CI vervolg: afbeeldingsdiagnose en reviewer-check helper — 25 december 2026
+
+- Branchhead vóór laatste helperfix: `e34dbb2f19527a93be6d764c6ca5d570d9244114`; PR #179 blijft draft en ongemerged.
+- Publish reviewed exams-run `51753408129` slaagde als PR-check. De browser-practical test slaagde in de validate-run `51753407936`, maar de unit-suite faalde op test 23 in `tests/cloudflare-content-review-utils.test.mjs`: de validator gaf bij ontbrekende checks `undefined` terug in plaats van strikt `false`. De overige reviewer-check gevallen en de andere tests in die run passeerden.
+- De validator is hersteld met expliciete Boolean-conversie, commit `bab359324586b4681f48c7305d26a4dca954bac6`. CI voor deze head is nog niet verschenen; eerst die run afwachten.
+- De eerdere decodefout in de contextafbeelding is in de nieuwe diagnostische commit niet teruggekomen in browser-practical. Publish PR-check was groen. Geen live publicatie.
+- Apply-script blijft nog zonder volledige tijdelijke-repository end-to-end-/rollbacktests. Na groene CI die testdekking uitbreiden.
+- Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources. PR niet mergen.
