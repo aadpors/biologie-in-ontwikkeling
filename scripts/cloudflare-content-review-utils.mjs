@@ -767,6 +767,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, pri
       "Iedere tabel-ID moet daadwerkelijk zichtbaar zijn op ten minste één meegeleverde privépagina. Koppel elk tabel-ID aan de exacte meegeleverde paginanummers waarop het zichtbaar is.",
       "Beschrijf relevante onderdelen in eigen neutrale woorden, bijvoorbeeld het soort schema, grafiek, structuur of overzicht. Kopieer geen BiNaS-kopjes, tekst, waarden, formules, labels, afbeeldingen of andere beschermde inhoud.",
       "Een algemene verwijzing zonder aantoonbaar direct nut is onvoldoende. Bij onvolledige brondekking of twijfel: control_required.",
+      "Motiveer elke gekozen tabel met minstens 20 tekens eigen inhoudelijke reden voor de koppeling.",
       "no_binas_needed is alleen toegestaan nadat je de meegeleverde BiNaS-pagina's daadwerkelijk hebt bekeken en geen directe tabelbijdrage hebt gevonden.",
       "Genereer geen leerlinghints, vaste hints, uitleg, antwoordstappen of leerlinggerichte tekst. Deze beoordelingsstap registreert uitsluitend tabel-ID's, paginabewijs en korte neutrale componentbeschrijvingen.",
       "Geef uitsluitend JSON volgens het gevraagde schema."
