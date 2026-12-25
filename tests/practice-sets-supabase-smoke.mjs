@@ -1,3 +1,5 @@
+import { createClient } from "@supabase/supabase-js";
+
 const base = process.env.API_URL || process.env.SUPABASE_URL;
 const anonKey = process.env.ANON_KEY;
 const serviceKey = process.env.SERVICE_ROLE_KEY;
@@ -306,6 +308,114 @@ const learnerConversationsAfterRead = await expectOk("/rest/v1/rpc/get_my_teache
 assert(learnerConversationsAfterRead[0].unread_for_learner_count === 0,
   "Opening the teacher reply must mark it as read.");
 
+// Realtime uses private Broadcast topics. Only the learner in the conversation and
+// the owner-teacher may subscribe; the event carries identifiers, not message bodies.
+const realtimeOptions = { auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } };
+const realtimeLearner = createClient(base, anonKey, realtimeOptions);
+const realtimeTeacher = createClient(base, anonKey, realtimeOptions);
+const realtimeOutsider = createClient(base, anonKey, realtimeOptions);
+await realtimeLearner.auth.setSession({ access_token: learnerLogin.access_token, refresh_token: learnerLogin.refresh_token });
+await realtimeTeacher.auth.setSession({ access_token: login.access_token, refresh_token: login.refresh_token });
+await realtimeOutsider.auth.setSession({ access_token: anonymous.access_token, refresh_token: anonymous.refresh_token });
+
+const topic = "teacher-practice-set:" + firstMessage.conversation_id;
+const learnerEvents = [];
+const teacherEvents = [];
+const outsiderEvents = [];
+const learnerChannel = realtimeLearner.channel(topic, { config: { private: true } });
+const teacherChannel = realtimeTeacher.channel(topic, { config: { private: true } });
+const outsiderChannel = realtimeOutsider.channel(topic, { config: { private: true } });
+learnerChannel.on("broadcast", { event: "message_created" }, event => learnerEvents.push(event.payload || event));
+teacherChannel.on("broadcast", { event: "message_created" }, event => teacherEvents.push(event.payload || event));
+outsiderChannel.on("broadcast", { event: "message_created" }, event => outsiderEvents.push(event.payload || event));
+
+function subscribeChannel(channel, label) {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error(label + " Realtime channel subscription timed out.")), 15000);
+    channel.subscribe(status => {
+      if (status === "SUBSCRIBED") {
+        clearTimeout(timeout);
+        resolve(status);
+      } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        clearTimeout(timeout);
+        reject(new Error(label + " Realtime channel subscription denied: " + status));
+      }
+    });
+  });
+}
+function waitForBroadcast(events, messageId, label) {
+  return new Promise((resolve, reject) => {
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const match = events.find(event => event?.message_id === messageId);
+      if (match) {
+        clearInterval(timer);
+        resolve(match);
+      } else if (Date.now() - started > 15000) {
+        clearInterval(timer);
+        reject(new Error(label + " did not receive the live message broadcast."));
+      }
+    }, 50);
+  });
+}
+async function expectPrivateChannelDenied(channel, label) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timeout = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      resolve("timeout");
+    }, 12000);
+    channel.subscribe(status => {
+      if (settled) return;
+      if (status === "SUBSCRIBED") {
+        settled = true;
+        clearTimeout(timeout);
+        reject(new Error(label + " unexpectedly subscribed to another user's conversation."));
+      } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        settled = true;
+        clearTimeout(timeout);
+        resolve(status);
+      }
+    });
+  });
+}
+
+await subscribeChannel(learnerChannel, "Learner");
+await subscribeChannel(teacherChannel, "Owning teacher");
+const deniedStatus = await expectPrivateChannelDenied(outsiderChannel, "Anonymous outsider");
+assert(deniedStatus !== "SUBSCRIBED",
+  "An anonymous outsider must not subscribe to a question conversation.");
+
+const liveLearnerMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: learnerLogin.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Dit bericht moet direct bij de docent aankomen." }
+}, "Learner sends live Realtime message");
+const teacherReceivedLive = await waitForBroadcast(teacherEvents, liveLearnerMessage.message_id, "Teacher");
+assert(teacherReceivedLive.conversation_id === firstMessage.conversation_id,
+  "The live event must be scoped to the correct question conversation.");
+
+const liveTeacherMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
+  token: login.access_token, method: "POST",
+  body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Ik zie je bericht en reageer meteen." }
+}, "Teacher sends live Realtime reply");
+const learnerReceivedLive = await waitForBroadcast(learnerEvents, liveTeacherMessage.message_id, "Learner");
+assert(learnerReceivedLive.conversation_id === firstMessage.conversation_id,
+  "The live reply must be scoped to the correct question conversation.");
+
+const outsiderSawNoMessages = outsiderEvents.length === 0;
+assert(outsiderSawNoMessages, "An outsider must not receive conversation broadcasts.");
+await Promise.all([
+  realtimeLearner.removeChannel(learnerChannel),
+  realtimeTeacher.removeChannel(teacherChannel),
+  realtimeOutsider.removeChannel(outsiderChannel)
+]);
+await Promise.all([
+  realtimeLearner.auth.signOut(),
+  realtimeTeacher.auth.signOut(),
+  realtimeOutsider.auth.signOut()
+]);
+
 // Turning the option off blocks new conversations but leaves existing conversations available.
 await expectOk("/rest/v1/rpc/update_teacher_practice_set", {
   token: login.access_token, method: "POST",
@@ -358,4 +468,4 @@ const reportAfterEdit = await expectOk("/rest/v1/rpc/get_teacher_practice_set_re
 assert(reportAfterEdit.participants[0].first_attempts.length === 2,
   "Editing set metadata must not remove historical first attempts.");
 
-console.log("PASS: real GoTrue anonymous Auth, teacher login, PostgREST RPCs, published-set editing with stable share code, set-scoped first attempts, report preservation, direct-table RLS and private-schema exposure.");
+console.log("PASS: real GoTrue Auth, PostgREST RPCs, question-bound conversations, private Realtime Broadcast permissions, two-way live message delivery, outsider denial, direct-table RLS and private-schema exposure.");
