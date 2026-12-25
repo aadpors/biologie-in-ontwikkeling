@@ -23,7 +23,7 @@ De twaalf examenvragen, contextfragmenten en vraagafbeeldingen worden rechtstree
 ## Testscenario
 
 1. Open de leerlingomgeving. Controleer of de eerste contextgroep zeven vragen bevat.
-2. Open bij vraag 3 het zwevende chatvenster. Controleer of de pagina op dezelfde scrollpositie blijft en dat alleen berichten en het invoerveld zichtbaar zijn. Enter maakt een nieuwe regel; Ctrl+Enter verstuurt. Minimaliseer het venster, open het opnieuw en sluit het.
+2. Controleer bij vraag 3 of het grotere chaticoontje direct onder het vraagfragment en boven het antwoordveld staat. Open het zwevende chatvenster. Controleer of de pagina op dezelfde scrollpositie blijft en dat alleen berichten en het invoerveld zichtbaar zijn. Enter maakt een nieuwe regel; onder het veld staat 'Ctrl + Enter om te verzenden'. Minimaliseer het venster en laat de docent een bericht sturen: er moeten een ongelezenbadge op de geminimaliseerde chat en een melding rechtsonder op de pagina verschijnen. Open het gesprek vanuit de melding.
 3. Navigeer naar de tweede contextgroep. Controleer of deze vijf vragen bevat en open bij vraag 10 het tweede gesprek.
 4. Open de docentomgeving en de rapportage. Controleer of vraag 3 en vraag 10 als afzonderlijke gesprekken zichtbaar zijn.
 5. Open beide gesprekken als docent, bekijk het CV en het opgeslagen leerlingantwoord en stuur een reactie.
@@ -35,8 +35,8 @@ De demo bewaart fictieve gesprekken per vraag in de lokale browseropslag. Met **
 
 De vier BioScope-pagina's gebruiken in deze lokale preview een lokale Supabase-mock. De preview gebruikt geen live database, geen productieaccounts, geen Mailjet en geen externe AI. Daardoor worden er geen berichten, e-mails of kosten buiten de browser aangemaakt.
 
-De preview test de vormgeving, de vraagkoppeling, het zwevende chatvenster en de gebruikersroute. De lokale browserproef simuleert live updates tussen twee open browserpagina's. De daadwerkelijke autorisatie, databasebeperkingen, privékanalen en tweerichtingsaflevering via Supabase Realtime worden aanvullend getest met de disposable lokale Supabase-stack in GitHub Actions. Dat is geen productieomgeving.
+De preview test de vormgeving, de vraagkoppeling, het zwevende chatvenster, de meldingen bij geminimaliseerde chats, de plaatsing van het chaticoontje na contextwisselingen, de rapportagefilters en de gebruikersroute. De lokale browserproef simuleert live updates tussen twee open browserpagina's. De daadwerkelijke autorisatie, databasebeperkingen, privékanalen en tweerichtingsaflevering via Supabase Realtime worden aanvullend getest met de disposable lokale Supabase-stack in GitHub Actions. Dat is geen productieomgeving.
 
-De lokale preview simuleert docent- en leerlingrollen in twee open pagina's in dezelfde browser. De Realtime-integratietest controleert daarnaast echte Broadcast-aflevering. Browser-pushmeldingen wanneer de website volledig gesloten is worden niet getest.
+De lokale preview simuleert docent- en leerlingrollen in twee open pagina's in dezelfde browser. De rapportage wordt tijdens de preview bijgewerkt na een nieuwe opslagactie. De Realtime-integratietest controleert daarnaast echte Broadcast-aflevering. Browser-pushmeldingen wanneer de website volledig gesloten is worden niet getest.
 
 De live site, main, productie-Supabase en Mailjet-configuratie worden door deze preview niet aangepast.
