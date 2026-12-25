@@ -16,6 +16,7 @@ import {
   verifiedImageDataUrl,
   parseJsonResponse,
   modelOutputDiagnostics,
+  isRetryableModelOutputFailure,
   REVIEW_LIMITS,
   validateBinasResult,
   validateSyllabusResult,
@@ -30,7 +31,8 @@ import {
   validateSyllabusForApply,
   validateReviewEnvelope,
   validatePrimaryStatus,
-  validateBundleBinding
+  validateBundleBinding,
+  isPriorReviewTerminal
 } from "../scripts/apply-cloudflare-content-review.mjs";
 import { responseNeurons, recordMeasuredUsage } from "../scripts/run-cloudflare-content-review.mjs";
 
@@ -1064,4 +1066,37 @@ test("Cloudflare distinguishes a paid-only model from a token permission error",
   const ambiguousRateLimit = classifyCloudflareError({status:429});
   assert.equal(ambiguousRateLimit.quota, false);
   assert.equal(ambiguousRateLimit.transient, true);
+});
+
+
+test("only pure malformed model-output errors are eligible for automatic requeue", () => {
+  const truncated = ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"];
+  const empty = ["Modeluitvoer ontbreekt; uitvoerveld=geen; finish_reason=unknown"];
+  const badShape = ["Modeluitvoer is geldige JSON maar geen JSON-object."];
+
+  assert.equal(isRetryableModelOutputFailure(truncated), true);
+  assert.equal(isRetryableModelOutputFailure(empty), true);
+  assert.equal(isRetryableModelOutputFailure(badShape), true);
+  assert.equal(isRetryableModelOutputFailure([]), false);
+  assert.equal(isRetryableModelOutputFailure(null), false);
+  assert.equal(isRetryableModelOutputFailure([...truncated, "independent_model_review_failed_or_disagreed"]), false);
+  assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
+});
+
+test("historical control-required output errors are retryable but substantive control decisions remain terminal", () => {
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input", "content_did_not_match_official_assessment"]
+  }), true);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    errors: ["independent_model_review_failed_or_disagreed"]
+  }), true);
+  assert.equal(isPriorReviewTerminal({ status: "machine_verified" }), true);
+  assert.equal(isPriorReviewTerminal({ status: "candidate_requires_private_binas_page" }), true);
+  assert.equal(isPriorReviewTerminal({ status: "deferred" }), false);
 });
