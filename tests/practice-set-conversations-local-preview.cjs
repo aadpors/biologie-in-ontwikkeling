@@ -224,8 +224,8 @@ async function openTeacherReport(page) {
     const liveQ10 = await openChatFromQuestion(liveTeacherPage, "havo-2021-t1-q10", "Vraag 10");
     await sendChatMessage(liveQ10, "Nog een aanvullende vraag voor de docent.");
     await page.waitForFunction(() => {
-      const cards = [...document.querySelectorAll("#report-learner-details .report-attempt")];
-      return cards.some(card => /Vraag 10/.test(card.innerText) && /2 berichten/.test(card.innerText));
+      const links = [...document.querySelectorAll("#report-participant-rows .report-conversation-link")];
+      return links.some(link => /Vraag 10/.test(link.title) && link.dataset.messageCount === "2");
     }, null, { timeout: 15000 });
     assert.equal(await page.locator("#report-conversation-unread-dot").isVisible(), true,
       "De rapportage moet de ongelezen stip live bijwerken na een nieuw bericht.");
