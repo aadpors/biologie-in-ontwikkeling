@@ -6,14 +6,46 @@ Status: implementatie en lokale preview in pull request #180. Niet gemerged en n
 
 - De docent kan bij iedere oefenset **Leerlingen mogen vragen stellen aan de docent** inschakelen. De standaardwaarde is uit.
 - Een leerling met een permanent BioScope-leerlingprofiel en een actieve deelname kan per vraag één blijvend gesprek starten.
-- Het gesprek wordt uniek bepaald door oefenset, leerling en canoniek vraag-ID. De berichtgeschiedenis blijft bewaard.
+- Het gesprek wordt uniek bepaald door oefenset, leerling en canoniek vraag-ID. De berichtgeschiedenis blijft bewaard en gesprekken van verschillende vragen worden nooit samengevoegd.
 - Het uitschakelen van de instelling voorkomt nieuwe gesprekken. Bestaande gesprekken blijven leesbaar en beantwoordbaar.
 - De rapportage toont per leerling en vraag een link met ongelezenstatus.
 - De gesprekspagina toont de examenvraag en relevante contextfragmenten. Leerlingen zien geen correctievoorschrift; de bevoegde eigenaar-docent ziet ook het correctievoorschrift en het opgeslagen leerlingantwoord.
 - Ongelezen docentberichten worden in de oefenmodule gemeld. De oefenmodule ververst de gespreksstatus bij focus en iedere 30 seconden; de gesprekspagina ververst iedere 20 seconden.
 - De Edge Function voor e-mailnotificaties is voorbereid, maar niet uitgerold en niet geconfigureerd. De lokale preview verstuurt nooit e-mail.
 
-## Opslag en beveiliging
+## Lokale testomgeving met twee volledige contextgroepen
+
+De kosteloze lokale preview staat in `preview/practice-set-conversations/`. Op Windows kan deze gestart worden met `Start-BioScope-Preview.ps1`. De preview gebruikt Python 3 uit de standaardbibliotheek; er worden geen Node-, npm- of andere packages geïnstalleerd.
+
+De oefenset in de preview gebruikt de bestaande examendatabase en bevat twee volledige contextgroepen uit HAVO 2021 tijdvak 1:
+
+- **Pas op voor tekenbeten!** – vragen 1 tot en met 7.
+- **Groenten telen op Mars** – vragen 8 tot en met 12.
+
+Alle twaalf vraagrecords, contextfragmenten en vraagafbeeldingen komen uit `exam-data/bioscope-examenoefenen.json`. Er is geen losse nepvraag of afgekorte context gebruikt.
+
+In de leerlingomgeving opent het gesprek als een zwevend venster boven de oefenvraag. De oorspronkelijke oefenpagina blijft staan en de scrollpositie verandert niet. Het venster kan worden geminimaliseerd, heropend en gesloten. Het blijft aan de exacte examenvraag gekoppeld, ook wanneer de leerling tussen beide contextgroepen navigeert. In de voorbeeldset kunnen gesprekken bij vraag 3 en vraag 10 afzonderlijk worden gestart en getest.
+
+Wanneer de startpagina in de lokale browser wordt geopend, zet deze een lokale previewschakelaar. De pagina's voor oefensets, leerlingoefenen, rapportage en gesprekken gebruiken dan een lokale Supabase-mock. Berichten, oefensets en ongelezenstatus worden alleen in de lokale browseropslag bewaard. De demo gebruikt fictieve leerling- en docentrollen.
+
+De preview gebruikt geen productie-Supabase, productieaccounts, Mailjet, Cloudflare AI of andere betaalde diensten. Er worden geen echte e-mails verstuurd.
+
+## Wat de lokale preview wel en niet test
+
+De browserproef controleert:
+- dat de twee volledige contextgroepen samen twaalf vragen bevatten;
+- dat de contextgroepen respectievelijk zeven en vijf vragen tonen;
+- dat chat openen niet naar een aparte pagina navigeert en de scrollpositie niet verandert;
+- dat het chatvenster kan worden geminimaliseerd, heropend en gesloten;
+- dat vraag 3 en vraag 10 ieder hun eigen gesprek houden;
+- dat de docent beide gesprekken afzonderlijk in de rapportage ziet en kan beantwoorden;
+- dat berichten niet tussen examenvragen lekken en dat de leerling geen correctievoorschrift ziet.
+
+De lokale preview simuleert docent- en leerlingrollen in één browser. De snelheid van berichten tussen twee onafhankelijke browsers en echte pushmeldingen worden hiermee niet getest. De huidige online melding in de oefenmodule ververst bij focus en met een pollinginterval; dit is geen garantie op directe realtime-aflevering.
+
+## Automatische controles en beveiliging
+
+Pull request #180 bevat ook een Supabase Auth/PostgREST-integratietest op een disposable lokale Supabase-stack, inclusief meerdere berichten, gelezen/ongelezenstatus, afwijzing van nieuwe gesprekken als de instelling uit staat en voortzetting van bestaande gesprekken. Dit test de werkelijke RPC- en RLS-laag zonder productieproject of productiegegevens.
 
 De gesprekken staan in de private Supabase-schema-tabellen:
 
@@ -21,7 +53,6 @@ De gesprekken staan in de private Supabase-schema-tabellen:
 - `bioscope_private.teacher_practice_set_messages`
 
 De tabellen zijn niet direct toegankelijk via PostgREST. Alle toegang verloopt via beperkte RPC-functies. De server controleert onder meer:
-
 - permanent leerlingprofiel en deelname aan de betreffende oefenset;
 - status van de oefenset en aanwezigheid van de examenvraag;
 - instelling `allow_teacher_questions` bij het aanmaken van een nieuw gesprek;
@@ -31,27 +62,9 @@ De tabellen zijn niet direct toegankelijk via PostgREST. Alle toegang verloopt v
 
 Er is geen leerling-e-mailadres nodig. De pseudonieme leerlingcode wordt uitsluitend voor de bevoegde docentweergave opgehaald; e-mailadressen worden niet in de rapportage getoond.
 
-## Kosteloze lokale preview
-
-De lokale preview staat in `preview/practice-set-conversations/`. Op Windows kan deze gestart worden met `Start-BioScope-Preview.ps1`. De preview gebruikt Python 3 uit de standaardbibliotheek; er worden geen Node-, npm- of andere packages geïnstalleerd.
-
-Wanneer de startpagina in de lokale browser wordt geopend, zet deze een lokale previewschakelaar. De pagina's voor oefensets, leerlingoefenen, rapportage en gesprekken gebruiken dan een lokale Supabase-mock. Berichten, oefensets en ongelezenstatus worden alleen in de lokale browseropslag bewaard. De demo gebruikt fictieve gegevens voor HAVO 2023 tijdvak 1, vraag 23.
-
-De preview gebruikt geen productie-Supabase, productieaccounts, Mailjet, Cloudflare AI of andere betaalde diensten. Er worden geen echte e-mails verstuurd.
-
-## Automatische controles
-
-Pull request #180 bevat:
-
-- Browserflows met een gemockte Supabase-client voor oefensetinstellingen, leerlinggesprekken, interne meldingen, rapportage en docentweergave.
-- Een Supabase Auth/PostgREST-integratietest op een disposable lokale Supabase-stack, inclusief meerdere berichten, gelezen/ongelezenstatus, afwijzing van nieuwe gesprekken als de instelling uit staat en voortzetting van bestaande gesprekken.
-
-De integratietest gebruikt geen productieproject en geen productiegegevens.
-
 ## Productiegrenzen
 
 Nog niet uitgevoerd:
-
 - geen migratie naar de productie-Supabase-database;
 - geen Edge Function op productie uitgerold;
 - geen Mailjet secrets toegevoegd of gewijzigd;
