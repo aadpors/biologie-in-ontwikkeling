@@ -209,6 +209,23 @@ export function reviewerAssessmentMatchesPrimary(lane, primary, verifier) {
   return false;
 }
 
+/**
+ * Historical control_required review records caused only by malformed or
+ * truncated model JSON are temporary transport/output failures, not content
+ * decisions. Requeue only when every stored issue is one of the known parser
+ * errors; mixed or unknown issues remain human-review terminal.
+ */
+export function isRetryableModelOutputFailure(errors) {
+  if (!Array.isArray(errors) || errors.length === 0) return false;
+  const knownPrefixes = [
+    "Modeluitvoer is geen geldig JSON-object:",
+    "Modeluitvoer ontbreekt; uitvoerveld=",
+    "Modeluitvoer is geldige JSON maar geen JSON-object."
+  ];
+  return errors.every(error => typeof error === "string" &&
+    knownPrefixes.some(prefix => error.startsWith(prefix)));
+}
+
 export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }

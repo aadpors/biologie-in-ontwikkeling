@@ -9,7 +9,8 @@ import {
   validateBinasResult,
   validateSyllabusResult,
   validateReviewerAttestation,
-  reviewerAssessmentMatchesPrimary
+  reviewerAssessmentMatchesPrimary,
+  isRetryableModelOutputFailure
 } from "./cloudflare-content-review-utils.mjs";
 
 const ROOT = process.cwd();
@@ -71,6 +72,17 @@ function choosePreparedHints(binasRecord, existingOverride, proposedHints) {
     status: preserveValidatedHints ? "validated" : "drafted",
     preserved: preserveValidatedHints
   };
+}
+
+export function isPriorReviewTerminal(prior) {
+  if (!prior || typeof prior !== "object") return false;
+  if (["machine_verified", "machine_verified_no_binas_needed", "candidate_requires_private_binas_page"].includes(prior.status)) {
+    return true;
+  }
+  if (prior.status === "control_required") {
+    return !isRetryableModelOutputFailure(prior.errors);
+  }
+  return false;
 }
 
 export function validateReviewRepositoryCommit(reviewCommit, currentRepositoryCommit) {
@@ -201,8 +213,7 @@ function main() {
     }
 
     const prior = ledger.questions?.[questionId]?.[review.lane];
-    if (prior?.sourceFingerprint === item.sourceFingerprint &&
-        ["machine_verified", "machine_verified_no_binas_needed", "candidate_requires_private_binas_page", "control_required"].includes(prior.status)) {
+    if (prior?.sourceFingerprint === item.sourceFingerprint && isPriorReviewTerminal(prior)) {
       skipped.push({ questionId, reason: "same_fingerprint_already_recorded" });
       continue;
     }
@@ -382,6 +393,12 @@ function main() {
       writeJson(progressPath, progress);
       writeJson(overridesPath, overrides);
     }
+  }
+  // Persist the selected lane even when every processed result was deferred.
+  // This changes audit scheduling metadata only; no review status is applied.
+  const onlyDeferredResults = review.results.length > 0 &&
+    review.results.every(item => item.status === "deferred");
+  if (applied.length > 0 || onlyDeferredResults) {
     writeJson(ledgerPath, ledger);
   }
 

@@ -1495,8 +1495,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#level").selectOption("havo");
     await page.locator("#year").selectOption("2026");
     await page.locator("#period").selectOption("1");
-    assert.ok(await page.locator('a:has-text("Aanvulling correctievoorschrift (PDF)")').count() > 0,
-      "De aanvulling op het correctievoorschrift van havo 2026-I moet beschikbaar blijven");
+    const havo2026Supplement = sourceDataset.exams
+      .find(exam => exam.examId === "havo-2026-t1")
+      ?.sourceDocuments?.find(document => document.type === "aanvulling_correctievoorschrift");
+    assert.ok(havo2026Supplement?.url || havo2026Supplement?.chunks?.length,
+      "De officiële CV-aanvulling van havo 2026-I moet als gecontroleerde interne bron beschikbaar blijven");
+    assert.equal(await page.locator('.question-source a:has-text("Aanvulling correctievoorschrift")').count(), 0,
+      "De volledige CV-aanvulling wordt niet als losse PDF-link aan leerlingen getoond; de relevante afbeelding verschijnt bij het antwoordmodel.");
 
     // A learner session stored by Supabase must be restored after the module is
     // reopened. This uses a separate isolated browser context and mocked Auth /

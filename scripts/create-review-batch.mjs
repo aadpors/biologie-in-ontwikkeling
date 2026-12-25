@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { isRetryableModelOutputFailure } from "./cloudflare-content-review-utils.mjs";
 import { pathToFileURL } from "node:url";
 
 const DEFAULTS = {
@@ -50,11 +51,37 @@ function toQuestionId(question) {
   return level + "-" + year + "-t" + period + "-q" + String(number).padStart(2, "0");
 }
 
+/**
+ * Alternate automatic review lanes while both have open, fingerprint-current work.
+ * A completed or control-required item is terminal in its lane; the scheduler
+ * therefore needs only the previous lane from the audit ledger to avoid starving
+ * the other lane.
+ */
+export function chooseAutomaticReviewLane(queueCounts, previousLane = null) {
+  for (const key of ["syllabusPending", "binasPending"]) {
+    if (!Number.isSafeInteger(queueCounts?.[key]) || queueCounts[key] < 0) {
+      fail("Ongeldige wachtrijtelling voor automatische lane-keuze: " + key + ".");
+    }
+  }
+  const hasSyllabus = queueCounts.syllabusPending > 0;
+  const hasBinas = queueCounts.binasPending > 0;
+  if (hasSyllabus && hasBinas) {
+    return previousLane === "syllabus" ? "binas" : "syllabus";
+  }
+  if (hasSyllabus) return "syllabus";
+  if (hasBinas) return "binas";
+  return null;
+}
+
 function isSyllabusReviewComplete(question, manifestEntry) {
   const detail = question?.detailed_2028_review;
   if (detail && typeof detail === "object" && detail.sourceFingerprint) {
-    return detail.sourceFingerprint === manifestEntry?.sourceFingerprint &&
-      ["complete", "control_required"].includes(detail.status);
+    if (detail.sourceFingerprint !== manifestEntry?.sourceFingerprint) return false;
+    if (detail.status === "complete") return true;
+    if (detail.status === "control_required") {
+      return !isRetryableModelOutputFailure(detail.issues);
+    }
+    return false;
   }
   const status = question?.current?.revalidation_status;
   return status === "reviewed_against_ce_2028_specifications" ||

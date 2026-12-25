@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { buildReviewBatch } from "./create-review-batch.mjs";
+import { buildReviewBatch, chooseAutomaticReviewLane } from "./create-review-batch.mjs";
 import {
   CLOUDFLARE_MODELS,
   CLOUDFLARE_NEURON_RATES,
@@ -380,7 +380,14 @@ async function main() {
   let batch;
   if (selectedLane === "auto") {
     const syllabusQueue = buildBatch("syllabus");
-    selectedLane = syllabusQueue.queueCounts.syllabusPending > 0 ? "syllabus" : "binas";
+    const reviewLedgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
+    const reviewLedger = fs.existsSync(reviewLedgerPath)
+      ? readJson(reviewLedgerPath, "Cloudflare-reviewledger")
+      : null;
+    selectedLane = chooseAutomaticReviewLane(
+      syllabusQueue.queueCounts,
+      reviewLedger?.lastRun?.lane
+    ) || "binas";
     batch = selectedLane === "syllabus" ? syllabusQueue : buildBatch("binas");
   } else {
     batch = buildBatch(selectedLane);

@@ -314,3 +314,29 @@ Cloudflare-documentatie:
 - https://developers.cloudflare.com/workers-ai/get-started/rest-api/
 - https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
+
+
+## Actuele implementatiestatus en hervatting — 25 december 2026
+
+De bronpublicatie bevat momenteel 1.189 complete examenvraagbundels. De actuele beoordelingswachtrijen vóór herstel van de historische JSON-uitvoerfouten zijn:
+- **Syllabus CE 2028:** 976 vragen wachten op de gedetailleerde herbeoordeling. De twee historische parserfouten hieronder worden door de herstelregel opnieuw aan de queue toegevoegd; de eerste actuele selectie telt daardoor 978 syllabus-kandidaten. Eerder inhoudelijk herbeoordeelde vragen blijven alleen afgerond zolang hun bronfingerprint gelijk blijft.
+- **BiNaS:** 1.189 vragen wachten nog op de automatische eerste beoordeling; 136 vragen hebben al een bestaande BiNaS-tabelverwijzing die opnieuw moet worden getoetst. De index telt 70 unieke tabel-ID's.
+- De actuele BiNaS-voortgang heeft 1.053 vragen zonder eerdere reviewstatus en 136 met een bestaande, nog niet geverifieerde verwijzing. Hintconcepten zijn geen goedkeuring.
+
+### Automatische wachtrij zonder uithongering
+
+De automatische modus wisselt voortaan tussen de syllabus- en BiNaS-wachtrij wanneer beide nog werk bevatten. De vorige lane wordt uit het auditregister gelezen, ook wanneer een volledige batch uitsluitend tijdelijke `deferred`-uitkomsten oplevert. In dat geval wordt alleen de lane-/runmetadata bewaard; rubricering, BiNaS-status en hintstatus blijven ongewijzigd. Als één wachtrij klaar is, gaat alle resterende capaciteit naar de andere. Iedere batch blijft beperkt tot volledige contextgroepen en de bestaande bron-, fingerprint- en bundelhashcontroles.
+
+### Herstel van tijdelijke modeluitvoerfouten
+
+Twee oudere syllabusrecords — `havo-2022-t2-q40` en `havo-2022-t2-q41` — waren eerder op `control_required` gezet door afgebroken JSON-uitvoer. Dat was een technische uitvoerfout en geen inhoudelijke afkeuring. Deze twee records worden opnieuw ingepland wanneer hun huidige bronfingerprint nog overeenkomt. Dezelfde herstelregel geldt uitsluitend voor de bekende meldingen over ontbrekende, ongeldige of afgekapt geformatteerde JSON-uitvoer.
+
+Een gemengde fout, inhoudelijk verschil tussen modellen, twijfel over de syllabus, bronintegriteitsfout of onbekende fout blijft terminal `control_required` en vereist menselijke controle. De apply-stap blijft bovendien de actuele bronfingerprint, bundelhash, repositorycommit, validator en onafhankelijke reviewerattestatie opnieuw controleren.
+
+### Publicatie- en AI-gates
+
+Op 25 december blokkeerde een verouderde browsertest de examenpublicatie omdat zij een losse PDF-link naar een CV-aanvulling verwachtte. De leerlingweergave toont die volledige PDF bewust niet als losse link; de relevante aanvulling verschijnt als gecontroleerde afbeelding bij het officiële antwoordmodel. De regressietest is aangepast om dit werkelijke gedrag te controleren en tegelijk te controleren dat het officiële bronbestand behouden blijft.
+
+De repositoryvariabele `BIOSCOPE_CLOUDFLARE_AI_ENABLED` staat op `false`. Er vindt dus geen modelinferentie plaats zolang deze gate uit staat. De eerdere twee modelpogingen op examenvragen leverden afgebroken JSON-uitvoer op; na het uitschakelen van de gate zijn geen nieuwe inferenties uitgevoerd. De modeloutput-retry, de eerlijke wachtrijverdeling en de verbeterde publicatiecontrole worden via tests gevalideerd vóór merge.
+
+Er is geen BiNaS-PDF, tabelpagina of tabelinhoud naar Cloudflare gestuurd. Er is geen R2, betaalde dienst, Workers Paid-overloop, AI Gateway of nieuwe Worker gebruikt.
