@@ -114,7 +114,7 @@ async function openTeacherReport(page) {
     // Tweede browsercontextpagina: docent is gelijktijdig verbonden met hetzelfde gesprek.
     liveTeacherPage = await context.newPage();
     liveTeacherPage.on("pageerror", error => errors.push("teacher-live: " + error.message));
-    await liveTeacherPage.addInitScript(() => localStorage.setItem("bioscope-preview-role", "teacher"));
+    await liveTeacherPage.addInitScript(() => sessionStorage.setItem("bioscope-preview-role", "teacher"));
     await liveTeacherPage.goto(HOME, { waitUntil: "domcontentloaded" });
     await liveTeacherPage.goto(BASE + "oefenset-gesprek.html?set=" + SET_ID + "&question=havo-2021-t1-q03", { waitUntil: "domcontentloaded" });
     await liveTeacherPage.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
