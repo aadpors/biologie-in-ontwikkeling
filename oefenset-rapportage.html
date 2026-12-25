@@ -105,6 +105,8 @@ const { createClient } = await (localPreview ? import("./preview/practice-set-co
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 const setId=(new URLSearchParams(location.search).get("id")||"").trim();
+let reportSortField="last_active",reportSortDirection=-1,reportSearchTerm="",reportConversationFilter="all";
+let reportLiveUser=null,reportRealtimeChannel=null,reportRefreshTimer=null,reportRefreshPromise=null,reportRefreshQueued=false,latestReportPayload=null;
 const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const time=value=>{if(!value)return"—";const date=new Date(value);return Number.isNaN(date.getTime())?"—":date.toLocaleString("nl-NL",{dateStyle:"short",timeStyle:"short"});};
@@ -123,21 +125,71 @@ const answerText=value=>{
 };
 function showError(message){$("report-error").hidden=false;$("report-error-message").textContent=message||"Er ging iets mis bij het ophalen van de rapportage.";}
 function renderReport(data){
- const set=data.set||{},participants=Array.isArray(data.participants)?data.participants:[],conversations=Array.isArray(data.conversations)?data.conversations:[];
+ const set=data.set||{},allParticipants=Array.isArray(data.participants)?data.participants:[],conversations=Array.isArray(data.conversations)?data.conversations:[];
  $("report-set-title").textContent=set.title||"Oefenset";
  $("report-set-instructions").textContent=set.instructions||"";
- $("report-meta").textContent=Number(set.question_count||0)+" vragen · "+participants.length+" deelnemende leerlingen";
- $("report-participants").textContent=participants.length;
- $("report-answered").textContent=participants.reduce((sum,item)=>sum+Number(item.answered_count||0),0);
- $("report-first-attempts").textContent=participants.reduce((sum,item)=>sum+Number(item.scored_count||0),0);
- $("report-ai-usage").textContent=participants.filter(item=>Number(item.ai_used_question_count||0)>0).length;
+ $("report-meta").textContent=Number(set.question_count||0)+" vragen · "+allParticipants.length+" deelnemende leerlingen";
+ $("report-participants").textContent=allParticipants.length;
+ $("report-answered").textContent=allParticipants.reduce((sum,item)=>sum+Number(item.answered_count||0),0);
+ $("report-first-attempts").textContent=allParticipants.reduce((sum,item)=>sum+Number(item.scored_count||0),0);
+ $("report-ai-usage").textContent=allParticipants.filter(item=>Number(item.ai_used_question_count||0)>0).length;
  const conversationsByLearner=new Map();
- for(const conversation of conversations){const key=String(conversation.learner_code||"");if(!conversationsByLearner.has(key))conversationsByLearner.set(key,[]);conversationsByLearner.get(key).push(conversation);}
+ for(const conversation of conversations){
+  const key=String(conversation.learner_code||"");
+  if(!conversationsByLearner.has(key))conversationsByLearner.set(key,[]);
+  conversationsByLearner.get(key).push(conversation);
+ }
+ const unreadFor=participant=>(conversationsByLearner.get(String(participant.learner_code||""))||[])
+  .reduce((sum,conversation)=>sum+Number(conversation.unread_for_teacher_count||0),0);
+ const learnerConversations=participant=>conversationsByLearner.get(String(participant.learner_code||""))||[];
+ const hasUnread=conversations.some(conversation=>Number(conversation.unread_for_teacher_count||0)>0);
+ $("report-conversation-unread-dot").hidden=!hasUnread;
+ $("report-conversation-unread-dot").title=hasUnread?"Er zijn ongelezen berichten van leerlingen":"Geen ongelezen berichten";
+ const search=reportSearchTerm.trim().toLocaleLowerCase("nl");
+ const participants=allParticipants.filter(participant=>{
+  const code=String(participant.learner_code||"").toLocaleLowerCase("nl");
+  if(search&&!code.includes(search))return false;
+  const count=learnerConversations(participant).length;
+  const unread=unreadFor(participant);
+  if(reportConversationFilter==="unread"&&unread===0)return false;
+  if(reportConversationFilter==="with"&&count===0)return false;
+  if(reportConversationFilter==="without"&&count>0)return false;
+  return true;
+ });
+ const sortValue=(participant)=>{
+  const chats=learnerConversations(participant);
+  switch(reportSortField){
+   case "learner_code":return String(participant.learner_code||"");
+   case "progress":return Number(participant.answered_count||0);
+   case "attempts":return Number(participant.scored_count||0);
+   case "points":return Number(participant.earned_points||0);
+   case "independent":return Number(participant.independent_earned_points||0);
+   case "ai":return Number(participant.ai_used_question_count||0);
+   case "conversations":return unreadFor(participant)*1000+chats.length;
+   case "last_active":return participant.last_active_at?new Date(participant.last_active_at).getTime():0;
+   default:return String(participant.learner_code||"");
+  }
+ };
+ participants.sort((a,b)=>{
+  const av=sortValue(a),bv=sortValue(b);
+  const comparison=typeof av==="string"&&typeof bv==="string"
+   ?av.localeCompare(bv,"nl",{sensitivity:"base"})
+   :Number(av)-Number(bv);
+  return comparison*reportSortDirection;
+ });
+ $("report-visible-count").textContent=participants.length+" van "+allParticipants.length+" leerlingen weergegeven.";
+ document.querySelectorAll(".report-table-sort").forEach(button=>{
+  const active=button.dataset.sort===reportSortField;
+  const indicator=button.querySelector(".report-sort-indicator");
+  if(indicator)indicator.textContent=active?(reportSortDirection===1?"↑":"↓"):"↕";
+  const th=button.closest("th");
+  if(th)th.setAttribute("aria-sort",active?(reportSortDirection===1?"ascending":"descending"):"none");
+ });
  const rows=$("report-participant-rows");rows.replaceChildren();
  for(const participant of participants){
   const tr=document.createElement("tr");
   const learnerCode=participant.learner_code||"Onbekende code";
-  const learnerConversations=conversationsByLearner.get(learnerCode)||[];
+  const chats=learnerConversations(participant);
   const values=[
    learnerCode,
    Number(participant.answered_count||0)+" / "+Number(set.question_count||0),
@@ -148,8 +200,8 @@ function renderReport(data){
   ];
   values.forEach(value=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td);});
   const conversationCell=document.createElement("td");conversationCell.className="report-conversation-links";
-  if(!learnerConversations.length)conversationCell.textContent="—";
-  for(const conversation of learnerConversations){
+  if(!chats.length)conversationCell.textContent="—";
+  for(const conversation of chats){
    const link=document.createElement("a");
    link.className="report-conversation-link"+(Number(conversation.unread_for_teacher_count||0)>0?" unread":"");
    link.href="./oefenset-gesprek.html?conversation="+encodeURIComponent(conversation.conversation_id)+"&set="+encodeURIComponent(set.id);
@@ -163,21 +215,28 @@ function renderReport(data){
   const lastActive=document.createElement("td");lastActive.textContent=time(participant.last_active_at);tr.append(lastActive);
   rows.append(tr);
  }
- const details=$("report-learner-details");details.replaceChildren();
+ const details=$("report-learner-details");
+ const expandedLearners=new Set([...details.querySelectorAll("details[open]")].map(section=>section.id));
+ details.replaceChildren();
  if(!participants.length){
-  const empty=document.createElement("div");empty.className="report-empty";empty.textContent="Er zijn nog geen leerlingen gestart met deze oefenset.";details.append(empty);
+  const empty=document.createElement("div");empty.className="report-empty";
+  empty.textContent=allParticipants.length
+   ?"Geen leerlingen voldoen aan deze zoek- of filterinstelling."
+   :"Er zijn nog geen leerlingen gestart met deze oefenset.";
+  details.append(empty);
  }else{
   for(const participant of participants){
    const section=document.createElement("details");section.className="report-learner";section.id="learner-"+String(participant.learner_code||"").replace(/[^a-zA-Z0-9_-]/g,"");
+   if(expandedLearners.has(section.id))section.open=true;
    const summary=document.createElement("summary");
    const code=document.createElement("span");code.className="report-code";code.textContent=participant.learner_code||"Onbekende code";
    const meta=document.createElement("span");meta.className="report-learner-meta";meta.textContent=Number(participant.scored_count||0)+" eerste pogingen · "+Number(participant.earned_points||0)+" / "+Number(participant.possible_points||0)+" punten totaal · zelfstandig "+Number(participant.independent_earned_points||0)+" / "+Number(participant.independent_possible_points||0);
    summary.append(code,meta);section.append(summary);
    const inner=document.createElement("div");inner.className="report-learner-content";
-   const learnerConversations=conversationsByLearner.get(participant.learner_code||"")||[];
-   if(learnerConversations.length){
+   const chats=learnerConversations(participant);
+   if(chats.length){
     const chatHeading=document.createElement("h3");chatHeading.className="report-attempt";chatHeading.textContent="Gesprekken over examenvragen";inner.append(chatHeading);
-    for(const conversation of learnerConversations){
+    for(const conversation of chats){
      const card=document.createElement("article");card.className="report-attempt";
      const row=document.createElement("div");row.className="report-conversation-links";
      const link=document.createElement("a");link.className="report-conversation-link"+(Number(conversation.unread_for_teacher_count||0)>0?" unread":"");
@@ -226,6 +285,7 @@ function renderReport(data){
   }
  }
  $("report-content").hidden=false;
+ $("report-live-status").textContent="Live bijgewerkt · "+time(new Date().toISOString());
 }
 async function loadReport(user){
  if(!["admin","teacher"].includes(user?.app_metadata?.role)){$("report-denied").hidden=false;return;}
@@ -235,7 +295,8 @@ async function loadReport(user){
  ]);
  if(result.error||!result.data){showError("Je hebt geen toegang tot deze rapportage of de gedeelde oefenset bestaat niet meer.");return;}
  if(conversationResult.error){showError("De gespreksgegevens konden niet veilig worden opgehaald: "+conversationResult.error.message);return;}
- renderReport({...result.data,conversations:Array.isArray(conversationResult.data)?conversationResult.data:[]});
+ latestReportPayload={...result.data,conversations:Array.isArray(conversationResult.data)?conversationResult.data:[]};
+ renderReport(latestReportPayload);
 }
 async function init(){
  if(!uuidPattern.test(setId)){showError("De rapportagelink bevat geen geldige oefenset-ID.");return;}
