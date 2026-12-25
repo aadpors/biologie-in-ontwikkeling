@@ -15,7 +15,7 @@ async function openLearnerSet(page) {
   await page.locator("#practiceSetIntro").waitFor({ state: "visible", timeout: 30000 });
   await page.locator('#contextStage [data-question-id="havo-2021-t1-q01"]').waitFor({ state: "visible", timeout: 30000 });
 }
-async function openChatFromQuestion(page, questionId, expectedTitle) {
+async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   const question = page.locator(`#contextStage [data-question-id="${questionId}"]`);
   await question.waitFor({ state: "visible" });
   const link = question.locator(".teacher-question-conversation a");
@@ -27,25 +27,27 @@ async function openChatFromQuestion(page, questionId, expectedTitle) {
   const scrollBefore = await page.evaluate(() => window.scrollY);
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
-  const chat = page.frameLocator("#practiceSetChatFrame");
-  await chat.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
-  assert.equal(await chat.locator("#thread-title").innerText(), expectedTitle);
+  await page.waitForFunction(() => {
+    const root = document.querySelector("#practiceSetChatMessages");
+    return Boolean(root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
+  }, null, { timeout: 30000 });
+  assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
   assert.equal(await page.evaluate(() => window.scrollY), scrollBefore,
-    "Het openen van het chatvenster mag de scrollpositie van de examenvraag niet veranderen.");
-  assert.equal(await chat.locator("#thread-source .thread-source-card").count(), 0,
-    "Het zwevende venster toont alleen de berichten, niet de context- en vraagfragmenten.");
-  return chat;
+    "Het openen van de chat mag de scrollpositie van de examenvraag niet veranderen.");
+  assert.equal(await page.locator("#practiceSetChatBody iframe").count(), 0,
+    "De chat moet rechtstreeks in de oefenpagina staan, niet in een iframe.");
+  return page;
 }
 async function sendChatMessage(chat, message) {
-  const input = chat.locator("#thread-message");
+  const input = chat.locator("#practiceSetChatInput");
   await input.fill(message);
-  const before = await chat.locator("#thread-messages .thread-message").count();
+  const before = await chat.locator("#practiceSetChatMessages .practice-set-chat-message").count();
   await input.press("Control+Enter");
-  await chat.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
-  assert.equal(await chat.locator("#thread-messages .thread-message").count(), before + 1,
+  await chat.locator("#practiceSetChatStatus").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
+  assert.equal(await chat.locator("#practiceSetChatMessages .practice-set-chat-message").count(), before + 1,
     "Ctrl+Enter moet het bericht versturen.");
-  assert.equal(await chat.locator("#thread-send-status").innerText(), "Bericht verzonden.");
+  assert.equal(await chat.locator("#practiceSetChatStatus").innerText(), "Bericht verzonden.");
 }
 async function openTeacherReport(page) {
   await openHome(page, "teacher");
@@ -80,25 +82,25 @@ async function openTeacherReport(page) {
 
     // Het chatvenster blijft op de leerlingpagina, toont alleen berichten en is gebonden aan vraag 3.
     const learnerChatQ3 = await openChatFromQuestion(page, "havo-2021-t1-q03", "Vraag 3 · gesprek");
-    assert.equal(await learnerChatQ3.locator("#thread-compose-label").innerText(),
+    assert.equal(await learnerChatQ3.locator("#practiceSetChatComposeLabel").innerText(),
       "Typ hier je vraag voor je docent:");
     const q3Card = page.locator('#contextStage [data-question-id="havo-2021-t1-q03"]');
     assert.doesNotMatch(await q3Card.innerText(), /Correctievoorschrift \(PDF\)/,
       "De oefenmodule mag geen link naar Correctievoorschrift (PDF) tonen.");
 
     // Enter blijft een regelafbreking; Ctrl+Enter verzendt.
-    const q3Input = learnerChatQ3.locator("#thread-message");
+    const q3Input = learnerChatQ3.locator("#practiceSetChatInput");
     await q3Input.fill("Bij vraag 3 begrijp ik niet waarom de huidlaag belangrijk is.");
-    const beforePlainEnter = await learnerChatQ3.locator("#thread-messages .thread-message").count();
+    const beforePlainEnter = await learnerChatQ3.locator("#practiceSetChatMessages .practice-set-chat-message").count();
     await q3Input.press("End");
     await q3Input.press("Enter");
     await q3Input.type("Kun je dit uitleggen?");
-    assert.equal(await learnerChatQ3.locator("#thread-messages .thread-message").count(), beforePlainEnter,
+    assert.equal(await learnerChatQ3.locator("#practiceSetChatMessages .practice-set-chat-message").count(), beforePlainEnter,
       "Een gewone Enter mag het bericht niet verzenden.");
     assert.match(await q3Input.inputValue(), /belangrijk is\.\nKun je dit uitleggen\?/,
       "Een gewone Enter moet een nieuwe regel invoegen.");
     await q3Input.press("Control+Enter");
-    await learnerChatQ3.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
+    await learnerChatQ3.locator("#practiceSetChatStatus").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
 
     // Tweede browsercontextpagina: docent is gelijktijdig verbonden met hetzelfde gesprek.
     liveTeacherPage = await context.newPage();
@@ -111,12 +113,12 @@ async function openTeacherReport(page) {
     await liveTeacherPage.locator("#thread-message").fill("Ik geef je een aanwijzing over vraag 3.");
     await liveTeacherPage.locator("#thread-message").press("Control+Enter");
     await liveTeacherPage.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
-    await learnerChatQ3.locator("#thread-messages").getByText("Ik geef je een aanwijzing over vraag 3.").waitFor({ timeout: 10000 });
+    await learnerChatQ3.locator("#practiceSetChatMessages").getByText("Ik geef je een aanwijzing over vraag 3.").waitFor({ timeout: 10000 });
 
     // Ook het leerlingantwoord moet onmiddellijk in de open docentchat verschijnen.
     await q3Input.fill("Dank je, ik begrijp de koppeling nu beter.");
     await q3Input.press("Control+Enter");
-    await learnerChatQ3.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
+    await learnerChatQ3.locator("#practiceSetChatStatus").getByText("Bericht verzonden.").waitFor({ timeout: 30000 });
     await liveTeacherPage.locator("#thread-messages").getByText("Dank je, ik begrijp de koppeling nu beter.").waitFor({ timeout: 10000 });
     assert.equal(await liveTeacherPage.locator("#thread-messages .thread-message").count(), 3,
       "Beide kanten moeten nieuwe berichten direct via het live kanaal ontvangen.");
@@ -140,7 +142,7 @@ async function openTeacherReport(page) {
     assert.equal(await page.locator("#contextStage .question-item").count(), 5,
       "De tweede contextgroep moet alle vijf bijbehorende examenvragen tonen.");
     const learnerChatQ10 = await openChatFromQuestion(page, "havo-2021-t1-q10", "Vraag 10 · gesprek");
-    assert.equal(await learnerChatQ10.locator("#thread-compose-label").innerText(),
+    assert.equal(await learnerChatQ10.locator("#practiceSetChatComposeLabel").innerText(),
       "Typ hier je vraag voor je docent:");
     await sendChatMessage(learnerChatQ10, "Bij vraag 10 weet ik niet hoe ik de stoffen moet vergelijken.");
     await page.locator("#practiceSetChatClose").click();
@@ -187,20 +189,20 @@ async function openTeacherReport(page) {
     await page.locator("#nextContext").click();
     await page.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
     const learnerReplyQ10 = await openChatFromQuestion(page, "havo-2021-t1-q10", "Vraag 10 · gesprek");
-    assert.equal(await learnerReplyQ10.locator("#thread-messages .thread-message").count(), 2);
-    assert.match(await learnerReplyQ10.locator("#thread-messages").innerText(), /Vergelijk bij vraag 10/);
-    assert.equal(await learnerReplyQ10.locator("#thread-cv-section").isVisible(), false,
-      "De leerling mag het correctievoorschrift niet zien.");
+    assert.equal(await learnerReplyQ10.locator("#practiceSetChatMessages .practice-set-chat-message").count(), 2);
+    assert.match(await learnerReplyQ10.locator("#practiceSetChatMessages").innerText(), /Vergelijk bij vraag 10/);
+    assert.equal(await learnerReplyQ10.locator("#practiceSetChatBody #thread-cv-section").count(), 0,
+      "De leerlingchat bevat geen correctievoorschrift.");
     await page.locator("#practiceSetChatClose").click();
 
     await openLearnerSet(page);
     const learnerReplyQ3 = await openChatFromQuestion(page, "havo-2021-t1-q03", "Vraag 3 · gesprek");
-    assert.equal(await learnerReplyQ3.locator("#thread-messages .thread-message").count(), 4);
-    assert.match(await learnerReplyQ3.locator("#thread-messages").innerText(), /Kijk bij vraag 3/);
-    assert.doesNotMatch(await learnerReplyQ3.locator("#thread-messages").innerText(), /Vergelijk bij vraag 10/,
+    assert.equal(await learnerReplyQ3.locator("#practiceSetChatMessages .practice-set-chat-message").count(), 4);
+    assert.match(await learnerReplyQ3.locator("#practiceSetChatMessages").innerText(), /Kijk bij vraag 3/);
+    assert.doesNotMatch(await learnerReplyQ3.locator("#practiceSetChatMessages").innerText(), /Vergelijk bij vraag 10/,
       "Berichten uit de twee examenvragen mogen niet door elkaar lopen.");
-    assert.equal(await learnerReplyQ3.locator("#thread-cv-section").isVisible(), false,
-      "De leerling mag het correctievoorschrift bij vraag 3 niet zien.");
+    assert.equal(await learnerReplyQ3.locator("#practiceSetChatBody #thread-cv-section").count(), 0,
+      "De leerlingchat bevat geen correctievoorschrift.");
     await page.screenshot({ path: "artifacts/practice-set-local-preview.png", fullPage: true });
 
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
