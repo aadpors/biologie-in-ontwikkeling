@@ -85,13 +85,14 @@ function fixture() {
   };
 }
 
-function build(data, lane, limit = 8) {
+function build(data, lane, limit = 8, reviewLedger = null) {
   return buildReviewBatch({
     lane,
     limit,
     manifest: data.manifest,
     binasProgress: data.binasProgress,
     rubric: data.rubric,
+    reviewLedger,
     bundleDirectory: "ai-exam-bundles",
     createdAt: "2026-12-24T12:00:00.000Z",
     bundleReader(_directory, relativePath) {
@@ -167,6 +168,48 @@ test("no-BiNaS records with draft hints are queued once, then skipped after Clou
   data.binasProgress.questions[id].reviewer = "Cloudflare Workers AI: @cf/google/gemma-4-26b-a4b-it + @cf/qwen/qwen3.8-27b";
   const completed = build(data, "binas");
   assert.equal(completed.selectedQuestionCount, 0);
+});
+
+test("syllabus items marked control_required only for malformed JSON are re-queued after the output fix", () => {
+  const data = fixture();
+  const id = "havo-2022-t1-q01";
+  data.rubric.questions[0].detailed_2028_review = {
+    status: "control_required",
+    sourceFingerprint: data.manifest.questions[id].sourceFingerprint
+  };
+  const withoutRetryEvidence = build(data, "syllabus");
+  assert.equal(withoutRetryEvidence.groups.flatMap(group => group.questions.map(q => q.questionId)).includes(id), false);
+
+  const ledger = {
+    questions: {
+      [id]: {
+        syllabus: {
+          status: "control_required",
+          errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
+        }
+      }
+    }
+  };
+  const withRetry = build(data, "syllabus", 8, ledger);
+  assert.equal(withRetry.groups.flatMap(group => group.questions.map(q => q.questionId)).includes(id), true);
+});
+
+test("BiNaS items marked control_required only for malformed JSON are re-queued", () => {
+  const data = fixture();
+  const id = "havo-2022-t1-q01";
+  data.binasProgress.questions[id].status = "control_required";
+  const ledger = {
+    questions: {
+      [id]: {
+        binas: {
+          status: "control_required",
+          errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
+        }
+      }
+    }
+  };
+  const result = build(data, "binas", 8, ledger);
+  assert.equal(result.groups.flatMap(group => group.questions.map(q => q.questionId)).includes(id), true);
 });
 
 test("machine hint candidates and same-fingerprint control_required items are terminal in the automatic queue", () => {

@@ -8,6 +8,106 @@ export const CLOUDFLARE_NEURON_RATES = Object.freeze({
   verifier: Object.freeze({ input: 40909, output: 290909 })
 });
 
+function strictObject(properties) {
+  return { type: "object", properties, required: Object.keys(properties), additionalProperties: false };
+}
+function stringSchema(enumValues = null) {
+  return enumValues ? { type: "string", enum: enumValues } : { type: "string" };
+}
+function arraySchema(items) { return { type: "array", items }; }
+
+/**
+ * Strict structured output through function calling. The selected vision
+ * models expose this capability; their current JSON Mode support is not
+ * documented as a supported feature for these exact model IDs.
+ */
+export function buildStructuredReviewTool(lane, role) {
+  if (!["syllabus", "binas"].includes(lane) || !["primary", "reviewer"].includes(role)) {
+    throw new Error("Onbekende review-toolcombinatie.");
+  }
+  const checks = strictObject({
+    source_content: { type: "boolean" },
+    taxonomy_or_table_index: { type: "boolean" },
+    official_answer_alignment: { type: "boolean" },
+    policy_and_uncertainty: { type: "boolean" }
+  });
+  let properties;
+  if (lane === "syllabus" && role === "primary") {
+    const additionalMatch = strictObject({
+      endterm_code: stringSchema(), endterm_label: stringSchema(), concept_code: stringSchema(),
+      rationale: stringSchema(), specification_ref: stringSchema(), mastery_level: stringSchema(),
+      mastery_verb: stringSchema(), evidence: stringSchema(), role: stringSchema()
+    });
+    properties = {
+      status: stringSchema(["ready", "control_required"]),
+      questionId: stringSchema(),
+      sourceFingerprint: stringSchema(),
+      current: strictObject({
+        endterm_code: stringSchema(), endterm_label: stringSchema(), concept_code: stringSchema(),
+        rationale: stringSchema(), specification_ref: stringSchema(), mastery_level: stringSchema(),
+        mastery_verb: stringSchema(), evidence: stringSchema(),
+        additional_matches: arraySchema(additionalMatch)
+      }),
+      uncertainties: arraySchema(stringSchema())
+    };
+  } else if (lane === "syllabus" && role === "reviewer") {
+    const assignment = strictObject({
+      endterm_code: stringSchema(), endterm_label: stringSchema(), concept_code: stringSchema(),
+      specification_ref: stringSchema(), mastery_level: stringSchema(), mastery_verb: stringSchema()
+    });
+    properties = {
+      verdict: stringSchema(["pass", "reject"]),
+      questionId: stringSchema(),
+      sourceFingerprint: stringSchema(),
+      assessment: strictObject({
+        status: stringSchema(["ready", "control_required"]),
+        current: assignment,
+        additional_matches: arraySchema(assignment),
+        uncertainties: arraySchema(stringSchema())
+      }),
+      checks,
+      issues: arraySchema(stringSchema()),
+      rationale: stringSchema()
+    };
+  } else if (lane === "binas" && role === "primary") {
+    properties = {
+      status: stringSchema(["ready", "no_binas_needed", "control_required"]),
+      questionId: stringSchema(),
+      sourceFingerprint: stringSchema(),
+      referenceTables: arraySchema(strictObject({ table: stringSchema(), rationale: stringSchema() })),
+      hints: arraySchema(strictObject({
+        stage: { type: "integer", enum: [1, 2] },
+        text: stringSchema()
+      })),
+      uncertainties: arraySchema(stringSchema())
+    };
+  } else {
+    properties = {
+      verdict: stringSchema(["pass", "reject"]),
+      questionId: stringSchema(),
+      sourceFingerprint: stringSchema(),
+      assessment: strictObject({
+        status: stringSchema(["ready", "no_binas_needed", "control_required"]),
+        referenceTables: arraySchema(stringSchema()),
+        answerRequirements: arraySchema(stringSchema()),
+        uncertainties: arraySchema(stringSchema())
+      }),
+      checks,
+      issues: arraySchema(stringSchema()),
+      rationale: stringSchema()
+    };
+  }
+  return {
+    type: "function",
+    function: {
+      name: "bioscope_submit_review",
+      description: "Return the structured BioScope review result. Do not call external tools.",
+      strict: true,
+      parameters: strictObject(properties)
+    }
+  };
+}
+
 export function validateCloudflareModelCatalog(models) {
   if (!Array.isArray(models)) {
     throw new Error("Cloudflare modelcatalogus is geen geldige lijst.");
@@ -32,6 +132,9 @@ export function validateCloudflareModelCatalog(models) {
     }
     if (!isTrue(properties.get("vision"))) {
       throw new Error("Cloudflare Workers AI-model ondersteunt geen beeldinvoer: " + name);
+    }
+    if (!isTrue(properties.get("function_calling"))) {
+      throw new Error("Cloudflare Workers AI-model heeft geen expliciete function-callingondersteuning: " + name);
     }
     if (model.task?.name !== "Text Generation") {
       throw new Error("Cloudflare Workers AI-model heeft geen taak Text Generation: " + name);
@@ -102,41 +205,57 @@ export function validateCloudflareModelSchema(modelName, schema) {
     throw new Error("Cloudflare-model ondersteunt niet aantoonbaar de gebruikte image_url- en tekstonderdelen: " + modelName);
   }
 
-  const responseFormat = inputProperties.response_format?.anyOf?.find(option =>
-    Array.isArray(option?.oneOf)
-  );
-  const supportsJsonObject = responseFormat?.oneOf?.some(option =>
-    option.properties?.type?.enum?.includes("json_object")
-  );
-  if (!supportsJsonObject) {
-    throw new Error("Cloudflare-model ondersteunt niet aantoonbaar response_format=json_object: " + modelName);
+  const functionTools = inputProperties.tools?.items?.oneOf || [];
+  const functionTool = functionTools.find(option => option.properties?.type?.enum?.includes("function"));
+  const functionProperties = functionTool?.properties?.function?.properties || {};
+  if (!functionTool || !Object.hasOwn(functionProperties, "parameters") ||
+      !Object.hasOwn(functionProperties, "strict")) {
+    throw new Error("Cloudflare-model ondersteunt geen schema-gebonden function tools: " + modelName);
   }
-
+  const toolChoiceOptions = (inputProperties.tool_choice?.anyOf || [])
+    .flatMap(option => Array.isArray(option?.oneOf) ? option.oneOf : [option]);
+  const supportsRequiredTool = toolChoiceOptions.some(option =>
+    option.type === "string" && Array.isArray(option.enum) && option.enum.includes("required")
+  );
+  if (!supportsRequiredTool) {
+    throw new Error("Cloudflare-model ondersteunt geen verplichte function-call-uitvoer: " + modelName);
+  }
+  const chatOutput = (modelSchema?.output?.oneOf || []).find(option =>
+    option?.type === "object" && option.properties && Object.hasOwn(option.properties, "choices")
+  );
+  const choiceItem = chatOutput?.properties?.choices?.items;
+  const choiceVariants = choiceItem?.anyOf || (choiceItem ? [choiceItem] : []);
+  const hasToolCalls = choiceVariants.some(choice => {
+    const messageSchema = choice.properties?.message;
+    const messageVariants = messageSchema?.anyOf || (messageSchema ? [messageSchema] : []);
+    return messageVariants.some(message => message.properties?.tool_calls?.type === "array");
+  });
+  const usageSchema = chatOutput?.properties?.usage?.anyOf?.find(option => option.type === "object");
+  if (!hasToolCalls) {
+    throw new Error("Cloudflare-modeluitvoer bevat geen herkenbare tool_calls-structuur: " + modelName);
+  }
+  if (!usageSchema ||
+      !Object.hasOwn(usageSchema.properties || {}, "prompt_tokens") ||
+      !Object.hasOwn(usageSchema.properties || {}, "completion_tokens")) {
+    throw new Error("Cloudflare-model garandeert niet de verwachte chat- en token-usage-response: " + modelName);
+  }
   if (modelName === CLOUDFLARE_MODELS.verifier &&
       !inputProperties.reasoning_effort?.anyOf?.some(option => option.enum?.includes("low"))) {
     throw new Error("Cloudflare-verifier ondersteunt de ingestelde reasoning_effort=low niet.");
   }
-
-  const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
-    option?.type === "object" &&
-    option?.contentType === "application/json" &&
-    option.properties &&
-    Object.hasOwn(option.properties, "choices")
-  );
-  const usageSchema = jsonOutput?.properties?.usage?.anyOf?.find(option => option.type === "object");
-  if (!usageSchema ||
-      !Object.hasOwn(usageSchema.properties || {}, "prompt_tokens") ||
-      !Object.hasOwn(usageSchema.properties || {}, "completion_tokens")) {
-    throw new Error("Cloudflare-model garandeert niet de verwachte JSON/chat- en token-usage-response: " + modelName);
+  const hasGemmaThinkingSwitch = inputProperties.chat_template_kwargs?.properties?.enable_thinking?.type === "boolean";
+  if (modelName === CLOUDFLARE_MODELS.primary && !hasGemmaThinkingSwitch) {
+    throw new Error("Cloudflare-Gemma biedt geen aantoonbare schakelaar om verborgen denkuitvoer binnen de beperkte outputlimiet te stoppen.");
   }
-
   return {
     name: modelName,
     messagesInput: true,
     imageUrlInput: true,
-    jsonResponseMode: true,
+    functionCalling: true,
+    strictToolCall: true,
     completionTokenLimit: true,
     usageMetadata: true,
+    thinkingControl: modelName === CLOUDFLARE_MODELS.primary ? hasGemmaThinkingSwitch : false,
     reasoningEffort: modelName === CLOUDFLARE_MODELS.verifier
   };
 }
@@ -221,6 +340,41 @@ export function extractResponseText(payload) {
   if (typeof result?.choices?.[0]?.message?.content === "string") return result.choices[0].message.content;
   if (typeof payload?.choices?.[0]?.message?.content === "string") return payload.choices[0].message.content;
   throw new Error("Cloudflare AI response bevat geen herkenbare tekstuitvoer.");
+}
+
+export function parseToolCall(payload, expectedFunctionName = "bioscope_submit_review") {
+  const choices = payload?.result?.choices || payload?.choices || [];
+  const message = choices[0]?.message;
+  const calls = Array.isArray(message?.tool_calls) ? message.tool_calls : [];
+  const finishReason = choices[0]?.finish_reason || null;
+  if (finishReason === "length") {
+    const error = new Error("Modeluitvoer is afgekapt bij de ingestelde tokenlimiet.");
+    error.invalidModelOutput = true;
+    error.transient = true;
+    error.finishReason = finishReason;
+    throw error;
+  }
+  if (calls.length !== 1 || calls[0]?.type !== "function" ||
+      calls[0]?.function?.name !== expectedFunctionName ||
+      typeof calls[0]?.function?.arguments !== "string") {
+    const error = new Error("Model retourneerde niet precies één verplichte bioscope_submit_review-functieaanroep.");
+    error.invalidModelOutput = true;
+    error.transient = true;
+    error.finishReason = finishReason;
+    throw error;
+  }
+  try {
+    const value = JSON.parse(calls[0].function.arguments);
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Functieargumenten zijn geen JSON-object.");
+    return value;
+  } catch (cause) {
+    const error = new Error("Functieargumenten van het model zijn geen geldig JSON-object: " + cause.message);
+    error.invalidModelOutput = true;
+    error.transient = true;
+    error.finishReason = finishReason;
+    error.responseChars = calls[0].function.arguments.length;
+    throw error;
+  }
 }
 
 export function parseJsonResponse(payload) {
@@ -541,7 +695,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         "Vwo A15/A16 heeft een broninconsistentie: wijs deze codes niet toe; geef control_required.",
         "Havo P4.4 blijft P4.4 met officiële crosswalk F2. Bedenk geen F2.4.",
         "Beheersingsniveau komt uit de specificatie, werkwoord uit de exacte kandidaat-specificatie, niet uit de vraagformulering.",
-        "Geef uitsluitend JSON volgens het gevraagde schema. Verzin geen details. Bij twijfel: control_required."
+        "Vul de verplichte bioscope_submit_review-functie volledig in. Verzin geen details. Bij twijfel: control_required."
       ].join("\n"),
       primary: {
         task: "Maak een detailrubricering aan de actieve CvTE-syllabus.",
