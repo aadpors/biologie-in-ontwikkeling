@@ -342,7 +342,7 @@ function main() {
             pages: item.privateBinasEvidence.pages
           };
           binasRecord.notes = "Tabel-ID's en relevante onderdelen zijn door twee onafhankelijke modellen visueel gecontroleerd op de privé-BiNaS-pagina's en gekoppeld aan de officiële examenvraag en beoordeling. Alleen verwijzingsmetadata en hashes zijn bewaard; geen tabelinhoud of afbeelding.";
-          binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
+          binasRecord.reviewer = "Cloudflare Workers AI: " + review.models.primary + " + " + review.models.verifier;
           binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
           const existingOverride = overrides.questions[questionId] || {};
           overrides.questions[questionId] = {
@@ -366,7 +366,7 @@ function main() {
         record.status = "control_required";
         binasRecord.status = "control_required";
         binasRecord.notes = "De automatische beoordeling leverde geen voldoende zekere BiNaS-koppeling op; er is geen tabelinhoud opgeslagen.";
-        binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
+        binasRecord.reviewer = "Cloudflare Workers AI: " + review.models.primary + " + " + review.models.verifier;
         binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
       }
       applied.push({ questionId, lane: review.lane, status: record.status });
