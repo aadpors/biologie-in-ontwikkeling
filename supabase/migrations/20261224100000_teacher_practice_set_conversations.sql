@@ -383,3 +383,71 @@ returns jsonb language sql stable security invoker set search_path='' as $fn$
 $fn$;
 revoke all on function public.get_practice_set_message_notification(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.get_practice_set_message_notification(uuid,uuid,uuid) to service_role;
+
+
+-- Live updates use a private Realtime Broadcast topic per conversation.
+-- Only the learner in the conversation and the owning teacher may subscribe.
+-- The event contains identifiers only; the client re-fetches message bodies through the
+-- existing participant-checked thread RPC.
+create or replace function bioscope_private.can_receive_teacher_practice_set_broadcast()
+returns boolean
+language sql
+stable
+security definer
+set search_path=''
+as $fn$
+ select exists(
+  select 1
+  from bioscope_private.teacher_practice_set_conversations c
+  join public.teacher_practice_sets s on s.id=c.practice_set_id
+  where ('teacher-practice-set:' || c.id::text)=(select realtime.topic())
+    and (
+     (
+      c.learner_id=(select auth.uid())
+      and not coalesce(((select auth.jwt())->>'is_anonymous')::boolean,true)
+      and coalesce((select auth.jwt())->'app_metadata'->>'role','') not in ('admin','teacher')
+      and exists(select 1 from public.bioscope_learner_profiles p where p.user_id=(select auth.uid()))
+     )
+     or
+     (public.is_bioscope_teacher() and s.owner_id=(select auth.uid()))
+    )
+ );
+$fn$;
+revoke all on function bioscope_private.can_receive_teacher_practice_set_broadcast() from public,anon;
+grant execute on function bioscope_private.can_receive_teacher_practice_set_broadcast() to authenticated;
+
+drop policy if exists "BioScope conversation participants receive private broadcasts" on realtime.messages;
+create policy "BioScope conversation participants receive private broadcasts"
+on realtime.messages
+for select
+to authenticated
+using (
+ extension='broadcast'
+ and bioscope_private.can_receive_teacher_practice_set_broadcast()
+);
+
+create or replace function bioscope_private.broadcast_teacher_practice_set_message_insert()
+returns trigger
+language plpgsql
+security definer
+set search_path=''
+as $fn$
+begin
+ perform realtime.send(
+  jsonb_build_object(
+   'conversation_id',new.conversation_id,
+   'message_id',new.id
+  ),
+  'message_created',
+  'teacher-practice-set:' || new.conversation_id::text,
+  true
+ );
+ return new;
+end; $fn$;
+revoke all on function bioscope_private.broadcast_teacher_practice_set_message_insert() from public,anon,authenticated;
+
+drop trigger if exists teacher_practice_set_message_realtime_broadcast
+ on bioscope_private.teacher_practice_set_messages;
+create trigger teacher_practice_set_message_realtime_broadcast
+after insert on bioscope_private.teacher_practice_set_messages
+for each row execute function bioscope_private.broadcast_teacher_practice_set_message_insert();
