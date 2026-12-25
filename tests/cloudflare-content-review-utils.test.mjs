@@ -433,7 +433,7 @@ test("BiNaS reviewer prompt requests the same structured checks required by appl
     issues: [],
     rationale: "De bron, tabelindex, het antwoordmodel en de beleidsgrenzen zijn afzonderlijk gecontroleerd."
   }, question), true);
-});\n
+});
 
 const applyScriptPath = fileURLToPath(new URL("../scripts/apply-cloudflare-content-review.mjs", import.meta.url));
 
