@@ -494,7 +494,17 @@ async function main() {
       let examPdfPages = [];
       if (examD1ReadToken) {
         try {
-          const searchText = collectExamPdfSearchText(question.question, group.context);
+          const searchText = collectExamPdfSearchText({
+            prompt: question.question?.prompt || question.question?.text || question.question?.stem || "",
+            options: question.question?.options || [],
+            classification: question.question?.classification || null,
+            editorialNotes: question.editorialNotes || [],
+            preparedHints: question.preparedHints || []
+          }, {
+            title: group.context.title,
+            description: group.context.description,
+            fragments: (group.context.fragments || []).map(fragment => ({ title: fragment.title }))
+          });
           examPdfPages = await searchExamPdfPages({
             token: examD1ReadToken,
             accountId,
