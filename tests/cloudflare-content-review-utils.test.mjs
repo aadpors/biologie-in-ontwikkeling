@@ -15,6 +15,8 @@ import {
   verifyQuestionImages,
   verifiedImageDataUrl,
   parseJsonResponse,
+  modelOutputDiagnostics,
+  REVIEW_LIMITS,
   validateBinasResult,
   validateSyllabusResult,
   validateReviewerAttestation,
@@ -30,7 +32,7 @@ import {
   validatePrimaryStatus,
   validateBundleBinding
 } from "../scripts/apply-cloudflare-content-review.mjs";
-import { responseNeurons } from "../scripts/run-cloudflare-content-review.mjs";
+import { responseNeurons, recordMeasuredUsage } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
   questionId: "havo-2024-t1-q01",
@@ -279,6 +281,40 @@ test("model response parser accepts raw and fenced JSON", () => {
   assert.throws(() => parseJsonResponse({ result: { response: "not json" } }), /geen geldig JSON/);
 });
 
+test("incomplete model JSON is retryable and logs safe output diagnostics without storing the output", () => {
+  const payload = {
+    result: {
+      response: '{"questionId":"havo-2024-t1-q01","status":',
+      usage: { prompt_tokens: 12000, completion_tokens: 2048 },
+      choices: [{ finish_reason: "length" }]
+    }
+  };
+  let error = null;
+  try {
+    parseJsonResponse(payload);
+  } catch (caught) {
+    error = caught;
+  }
+  assert.ok(error, "De parser moet onvolledige JSON afwijzen.");
+  assert.equal(error.code, "MODEL_OUTPUT_INVALID_JSON");
+  assert.equal(error.transient, true);
+  assert.deepEqual(error.modelOutputDiagnostics, {
+    outputField: "result.response",
+    outputChars: payload.result.response.length,
+    finishReason: "length",
+    completionTokens: 2048,
+    endsWithObjectClose: false,
+    likelyTruncated: true
+  });
+  assert.equal(error.message.includes(payload.result.response), false);
+  assert.deepEqual(modelOutputDiagnostics(payload), error.modelOutputDiagnostics);
+});
+
+test("default completion allowance is raised while the daily Neuron ceiling remains fixed", () => {
+  assert.equal(REVIEW_LIMITS.maxOutputTokens, 2048);
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 7000);
+});
+
 test("image selection only allows the repository's raw GitHub images and deduplicates", () => {
   const item = { kind: "context", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/a.png", sha256: "b".repeat(64) };
   const safe = collectQuestionImages({ contextImages: [item, item] }, { questionImages: [] });
@@ -438,11 +474,35 @@ test("measured usage must be present before the runner can continue", () => {
     Math.ceil(1000 * 40909 / 1_000_000 + 100 * 290909 / 1_000_000));
 });
 
+test("measured token and Neuron usage persists per model even after a parsing failure", () => {
+  const usage = {};
+  recordMeasuredUsage(usage, "primary", {
+    inputTokens: 12000, outputTokens: 2048, estimatedNeurons: 165
+  });
+  recordMeasuredUsage(usage, "verifier", {
+    inputTokens: 14000, outputTokens: 2048, estimatedNeurons: 1100
+  });
+  assert.deepEqual(usage.measuredUsage, {
+    calls: 2,
+    inputTokens: 26000,
+    outputTokens: 4096,
+    estimatedNeurons: 1265,
+    byModel: {
+      primary: { calls: 1, inputTokens: 12000, outputTokens: 2048, estimatedNeurons: 165 },
+      verifier: { calls: 1, inputTokens: 14000, outputTokens: 2048, estimatedNeurons: 1100 }
+    }
+  });
+  assert.throws(() => recordMeasuredUsage(usage, "other", {
+    inputTokens: 1, outputTokens: 1, estimatedNeurons: 1
+  }), /Ongeldige gemeten/);
+});
+
 test("neuron reservation conservatively budgets extra verifier input even though the verifier is source-only", () => {
   const small = estimateNeuronReserve({ text: "question", imageCount: 0 });
   const inputTokens = Math.ceil("question".length / 3);
-  const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + 1000 * 27273 / 1_000_000);
-  const verifier = Math.ceil((inputTokens + 1000) * 40909 / 1_000_000 + 1000 * 290909 / 1_000_000);
+  const outputTokens = REVIEW_LIMITS.maxOutputTokens;
+  const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + outputTokens * 27273 / 1_000_000);
+  const verifier = Math.ceil((inputTokens + outputTokens) * 40909 / 1_000_000 + outputTokens * 290909 / 1_000_000);
   assert.equal(small, primary + verifier);
 
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });

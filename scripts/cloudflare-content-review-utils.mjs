@@ -145,7 +145,7 @@ export const REVIEW_LIMITS = Object.freeze({
   dailyEstimatedNeurons: 7000,
   maxQuestionsPerRun: 8,
   maxImagesPerQuestion: 8,
-  maxOutputTokens: 1000,
+  maxOutputTokens: 2048,
   imageTokenReserve: 8192
 });
 
@@ -223,18 +223,91 @@ export function extractResponseText(payload) {
   throw new Error("Cloudflare AI response bevat geen herkenbare tekstuitvoer.");
 }
 
+export function modelOutputDiagnostics(payload) {
+  const result = payload?.result || {};
+  const choice = result?.choices?.[0] || payload?.choices?.[0] || null;
+  let outputField = null;
+  let raw = "";
+  if (typeof result?.response === "string") {
+    outputField = "result.response";
+    raw = result.response;
+  } else if (typeof result?.choices?.[0]?.message?.content === "string") {
+    outputField = "result.choices[0].message.content";
+    raw = result.choices[0].message.content;
+  } else if (typeof payload?.choices?.[0]?.message?.content === "string") {
+    outputField = "choices[0].message.content";
+    raw = payload.choices[0].message.content;
+  }
+  const usage = result?.usage || payload?.usage || {};
+  const completionRaw = usage.completion_tokens ?? usage.output_tokens;
+  const completionNumber = Number(completionRaw);
+  const completionTokens = completionRaw !== undefined && Number.isFinite(completionNumber)
+    ? completionNumber
+    : null;
+  const finishReasonRaw = choice?.finish_reason ?? choice?.finishReason ??
+    result?.finish_reason ?? result?.finishReason ?? result?.stop_reason ??
+    payload?.finish_reason ?? payload?.finishReason ?? "unknown";
+  const finishReason = String(finishReasonRaw).slice(0, 80);
+  const endsWithObjectClose = /}\s*$/.test(raw);
+  const likelyTruncated = /length|max[_ -]?tokens?|token_limit/i.test(finishReason) ||
+    (raw.length > 0 && !endsWithObjectClose);
+  return {
+    outputField,
+    outputChars: raw.length,
+    finishReason,
+    completionTokens,
+    endsWithObjectClose,
+    likelyTruncated
+  };
+}
+
 export function parseJsonResponse(payload) {
-  const raw = extractResponseText(payload).trim();
+  const diagnostics = modelOutputDiagnostics(payload);
+  let raw;
+  try {
+    raw = extractResponseText(payload).trim();
+  } catch {
+    const failure = new Error("Modeluitvoer ontbreekt; uitvoerveld=" +
+      String(diagnostics.outputField || "geen") +
+      "; finish_reason=" + diagnostics.finishReason +
+      "; completion_tokens=" + String(diagnostics.completionTokens ?? "onbekend"));
+    Object.assign(failure, {
+      code: "MODEL_OUTPUT_INVALID_JSON",
+      transient: true,
+      modelOutputDiagnostics: diagnostics
+    });
+    throw failure;
+  }
   const cleaned = raw.startsWith("```")
     ? raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "")
     : raw;
+  let value;
   try {
-    const value = JSON.parse(cleaned);
-    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("JSON is geen object.");
-    return value;
+    value = JSON.parse(cleaned);
   } catch (error) {
-    throw new Error("Modeluitvoer is geen geldig JSON-object: " + error.message);
+    const parseReason = diagnostics.outputChars === 0 ? "lege uitvoer" : error.message;
+    const failure = new Error("Modeluitvoer is geen geldig JSON-object: " + parseReason +
+      " (uitvoer=" + diagnostics.outputChars +
+      " tekens; finish_reason=" + diagnostics.finishReason +
+      "; completion_tokens=" + String(diagnostics.completionTokens ?? "onbekend") +
+      "; vermoedelijk_afgekapt=" + String(diagnostics.likelyTruncated) + ")");
+    Object.assign(failure, {
+      code: "MODEL_OUTPUT_INVALID_JSON",
+      transient: true,
+      modelOutputDiagnostics: diagnostics
+    });
+    throw failure;
   }
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    const failure = new Error("Modeluitvoer is geldige JSON maar geen JSON-object.");
+    Object.assign(failure, {
+      code: "MODEL_OUTPUT_INVALID_JSON",
+      transient: true,
+      modelOutputDiagnostics: diagnostics
+    });
+    throw failure;
+  }
+  return value;
 }
 
 export function getAllowedImageUrl(url, { sourceCommit = null, expectedSha256 = null } = {}) {

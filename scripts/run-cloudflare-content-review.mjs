@@ -69,9 +69,40 @@ function persistUsage(filename, usage) {
   fs.writeFileSync(filename, JSON.stringify(usage, null, 2) + "\n");
 }
 
+function emptyMeasuredUsage() {
+  const bucket = () => ({ calls: 0, inputTokens: 0, outputTokens: 0, estimatedNeurons: 0 });
+  return { calls: 0, inputTokens: 0, outputTokens: 0, estimatedNeurons: 0,
+    byModel: { primary: bucket(), verifier: bucket() } };
+}
+
+export function recordMeasuredUsage(usage, role, measurement) {
+  if (!usage || !["primary", "verifier"].includes(role) ||
+      !measurement || !Number.isFinite(measurement.inputTokens) ||
+      !Number.isFinite(measurement.outputTokens) ||
+      !Number.isFinite(measurement.estimatedNeurons)) {
+    throw new Error("Ongeldige gemeten Workers AI-usage; geen auditwaarde opgeslagen.");
+  }
+  usage.measuredUsage ||= emptyMeasuredUsage();
+  const bucket = usage.measuredUsage.byModel[role] ||= {
+    calls: 0, inputTokens: 0, outputTokens: 0, estimatedNeurons: 0
+  };
+  for (const key of ["calls", "inputTokens", "outputTokens", "estimatedNeurons"]) {
+    if (!Number.isFinite(usage.measuredUsage[key])) usage.measuredUsage[key] = 0;
+    if (!Number.isFinite(bucket[key])) bucket[key] = 0;
+  }
+  usage.measuredUsage.calls += 1;
+  usage.measuredUsage.inputTokens += measurement.inputTokens;
+  usage.measuredUsage.outputTokens += measurement.outputTokens;
+  usage.measuredUsage.estimatedNeurons += measurement.estimatedNeurons;
+  bucket.calls += 1;
+  bucket.inputTokens += measurement.inputTokens;
+  bucket.outputTokens += measurement.outputTokens;
+  bucket.estimatedNeurons += measurement.estimatedNeurons;
+}
+
 function readUsage(filename) {
   if (!fs.existsSync(filename)) {
-    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, requestAttempts: 0, lastUpdatedAt: null, modelAccessBlocked: false };
+    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, requestAttempts: 0, lastUpdatedAt: null, modelAccessBlocked: false, measuredUsage: emptyMeasuredUsage() };
   }
   const value = readJson(filename, "Cloudflare-verbruiksregister");
   if (value.schemaVersion !== 1) throw new Error("Onbekende versie van het Cloudflare-verbruiksregister.");
@@ -85,9 +116,11 @@ function readUsage(filename) {
       lastUpdatedAt: null,
       quotaBlockedUntil: null,
       modelAccessBlocked: value.modelAccessBlocked === true,
-      modelAccessBlockReason: value.modelAccessBlockReason || null
+      modelAccessBlockReason: value.modelAccessBlockReason || null,
+      measuredUsage: emptyMeasuredUsage()
     };
   }
+  value.measuredUsage ||= emptyMeasuredUsage();
   return value;
 }
 
@@ -289,6 +322,16 @@ function reviewerResultMatches(verifier, question, lane, primary) {
   return validateReviewerAttestation(verifier, question) &&
     reviewerAssessmentMatchesPrimary(lane, primary, verifier);
 }
+
+function parseModelOutput(payload, model, stage) {
+  try {
+    return parseJsonResponse(payload);
+  } catch (error) {
+    error.modelName = model;
+    error.modelStage = stage;
+    throw error;
+  }
+}
 async function main() {
   const options = parseArgs(process.argv);
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
@@ -461,6 +504,7 @@ async function main() {
         persistUsage(usagePath, usage);
         const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages, apiToken, accountId);
         usage.calls += 1;
+        recordMeasuredUsage(usage, "primary", first.usage);
         usage.lastUpdatedAt = new Date().toISOString();
         if (first.usage.estimatedNeurons > reserve) {
           usage.estimatedNeuronsReserved += first.usage.estimatedNeurons - reserve;
@@ -472,8 +516,8 @@ async function main() {
           break;
         }
         persistUsage(usagePath, usage);
-        resultRecord.primary = parseJsonResponse(first.payload);
         resultRecord.primaryUsage = first.usage;
+        resultRecord.primary = parseModelOutput(first.payload, CLOUDFLARE_MODELS.primary, "primary");
 
         const validation = selectedLane === "syllabus"
           ? validateSyllabusResult(resultRecord.primary, {
@@ -500,12 +544,13 @@ async function main() {
         persistUsage(usagePath, usage);
         const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages, apiToken, accountId);
         usage.calls += 1;
+        recordMeasuredUsage(usage, "verifier", second.usage);
         usage.lastUpdatedAt = new Date().toISOString();
         const measuredPair = first.usage.estimatedNeurons + second.usage.estimatedNeurons;
         if (measuredPair > reserve) usage.estimatedNeuronsReserved += measuredPair - reserve;
         persistUsage(usagePath, usage);
-        resultRecord.reviewer = parseJsonResponse(second.payload);
         resultRecord.reviewerUsage = second.usage;
+        resultRecord.reviewer = parseModelOutput(second.payload, CLOUDFLARE_MODELS.verifier, "verifier");
 
         if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
           resultRecord.errors.push("independent_model_review_failed_or_disagreed");
@@ -520,6 +565,13 @@ async function main() {
         }
       } catch (error) {
         resultRecord.errors.push(String(error.message || error));
+        if (error.modelOutputDiagnostics) {
+          resultRecord.modelOutputDiagnostics = {
+            ...error.modelOutputDiagnostics,
+            model: error.modelName || null,
+            stage: error.modelStage || null
+          };
+        }
         resultRecord.status = (error.quota || error.paidOnly || error.unauthorized || error.permissionDenied || error.status >= 500 || error.transient)
           ? "deferred"
           : "control_required";
@@ -529,8 +581,10 @@ async function main() {
             ? "cloudflare_model_access_requires_manual_reset"
             : error.permissionDenied
               ? "cloudflare_token_permission_denied"
-              : error.status >= 500 || error.transient
-                ? "cloudflare_temporary_failure"
+              : error.code === "MODEL_OUTPUT_INVALID_JSON"
+                ? "cloudflare_model_output_invalid_deferred"
+                : error.status >= 500 || error.transient
+                  ? "cloudflare_temporary_failure"
                 : "cloudflare_unclassified_api_error_stop";
         if (error.quota) {
           const now = new Date();
@@ -574,10 +628,12 @@ async function main() {
     controlRequired: output.results.filter(item => item.status === "control_required").length,
     errors: output.results.flatMap(item => (item.errors || []).map(error => ({
       questionId: item.questionId,
-      error
+      error,
+      ...(item.modelOutputDiagnostics ? { modelOutputDiagnostics: item.modelOutputDiagnostics } : {})
     }))),
     stoppedReason: output.stoppedReason,
-    estimatedNeuronsReserved: usage.estimatedNeuronsReserved
+    estimatedNeuronsReserved: usage.estimatedNeuronsReserved,
+    measuredUsage: usage.measuredUsage
   }, null, 2));
 }
 
