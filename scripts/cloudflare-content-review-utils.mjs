@@ -609,10 +609,10 @@ export function validateBinasResult(result, { question, binasIndex, binasPages =
     }
   }
 
-  if (result?.status === "ready" && result.referenceTables.length === 0) {
+  if (result?.status === "ready" && (result.referenceTables || []).length === 0) {
     errors.push("ready_requires_binas_table_references");
   }
-  if (result?.status === "no_binas_needed" && result.referenceTables.length > 0) {
+  if (result?.status === "no_binas_needed" && (result.referenceTables || []).length > 0) {
     errors.push("no_binas_status_with_table_references");
   }
   if (result?.status === "no_binas_needed" && availablePages.size === 0) {
@@ -770,7 +770,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, pri
       "no_binas_needed is alleen toegestaan nadat je de meegeleverde BiNaS-pagina's daadwerkelijk hebt bekeken en geen directe tabelbijdrage hebt gevonden.",
       "Genereer geen leerlinghints, vaste hints, uitleg, antwoordstappen of leerlinggerichte tekst. Deze beoordelingsstap registreert uitsluitend tabel-ID's, paginabewijs en korte neutrale componentbeschrijvingen.",
       "Geef uitsluitend JSON volgens het gevraagde schema."
-    ].join("\\n");
+    ].join("\n");
 
     return {
       system: commonSystem,
