@@ -57,7 +57,11 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld.");
   const clickedLinkHandle = await link.elementHandle();
   await link.scrollIntoViewIfNeeded();
-  const scrollBefore = await page.evaluate(() => window.scrollY);
+  const viewportBefore = await question.evaluate(element => ({
+    questionTop: element.getBoundingClientRect().top,
+    linkTop: element.querySelector(".teacher-question-conversation a")?.getBoundingClientRect().top ?? null,
+    scrollY: window.scrollY
+  }));
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
   await page.waitForFunction(() => {
@@ -67,10 +71,19 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   }, null, { timeout: 30000 });
   assert.equal(await clickedLinkHandle.evaluate(element => element.isConnected), true,
     "Het verversen van gespreksgegevens mag het aangeklikte chatpictogram niet uit de DOM verwijderen.");
+  const viewportAfter = await clickedLinkHandle.evaluate(element => {
+    const questionCard = element.closest("[data-question-id]");
+    return {
+      questionTop: questionCard?.getBoundingClientRect().top ?? null,
+      linkTop: element.getBoundingClientRect().top,
+      scrollY: window.scrollY
+    };
+  });
+  assert.ok(Math.abs(viewportAfter.questionTop - viewportBefore.questionTop) <= 1,
+    "Het openen van de chat mag de examenvraag niet zichtbaar laten verspringen: " +
+      JSON.stringify({ before: viewportBefore, after: viewportAfter }));
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
-  assert.equal(await page.evaluate(() => window.scrollY), scrollBefore,
-    "Het openen van de chat mag de scrollpositie van de examenvraag niet veranderen.");
   assert.equal(await page.locator("#practiceSetChatBody iframe").count(), 0,
     "De chat moet rechtstreeks in de oefenpagina staan, niet in een iframe.");
   return page;
