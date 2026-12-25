@@ -26,6 +26,17 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .practice-set-chat-widget-heading{min-width:0;display:grid;gap:2px}
 .practice-set-chat-widget-heading .bs-kicker{font-size:9px}
 .practice-set-chat-widget-heading strong{overflow:hidden;color:var(--bs-forest);font:750 13px/1.35 Manrope,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.practice-set-chat-unread-badge{display:inline-flex;align-items:center;width:max-content;padding:3px 7px;border-radius:20px;background:#fff0d9;color:#875515;font-size:10px;font-weight:800}
+.teacher-question-conversation{display:flex;align-items:center;gap:9px;margin:10px 0 13px;padding:0;border:0}
+.teacher-chat-icon-label{color:var(--bs-forest-2);font-size:12px;font-weight:700}
+.practice-set-chat-toast{position:fixed;z-index:2100;right:22px;bottom:22px;display:flex;align-items:center;gap:12px;width:min(440px,calc(100vw - 32px));padding:13px;border:1px solid #c8d8c2;border-radius:12px;background:#fff;box-shadow:0 12px 36px #13291f35}
+.practice-set-chat-toast[hidden]{display:none!important}
+.practice-set-chat-toast-copy{display:grid;gap:3px;flex:1;min-width:0}
+.practice-set-chat-toast-copy strong{color:var(--bs-forest);font-size:13px}
+.practice-set-chat-toast-copy span{color:var(--bs-muted);font-size:11px}
+.practice-set-chat-toast button{min-height:34px;padding:7px 10px;border:1px solid var(--bs-forest);border-radius:7px;background:var(--bs-forest);color:#fff;font-size:11px;font-weight:750;cursor:pointer}
+.practice-set-chat-toast button.practice-set-chat-toast-close{padding:4px 8px;border-color:var(--bs-line);background:#fff;color:var(--bs-forest);font-size:16px}
+@media(max-width:620px){.practice-set-chat-toast{right:12px;bottom:12px;left:12px;width:auto;gap:8px;padding:10px}.practice-set-chat-toast button{white-space:nowrap}}
 .practice-set-chat-widget-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .practice-set-chat-widget-actions button{min-height:34px;padding:6px 9px;border:1px solid var(--bs-line);border-radius:7px;background:#fff;color:var(--bs-forest);font-size:10px;font-weight:750;cursor:pointer}
 .practice-set-chat-widget-actions button:hover{background:var(--bs-soft)}
@@ -310,6 +321,7 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
    <div class="practice-set-chat-widget-heading">
     <span class="bs-kicker">Vraaggebonden gesprek</span>
     <strong id="practiceSetChatWidgetTitle">Gesprek bij examenvraag</strong>
+    <span id="practiceSetChatUnreadBadge" class="practice-set-chat-unread-badge" hidden>Nieuw bericht</span>
    </div>
    <div class="practice-set-chat-widget-actions">
     <button id="practiceSetChatMinimize" type="button" aria-expanded="true">Minimaliseren</button>
@@ -324,12 +336,20 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
     <label for="practiceSetChatInput" id="practiceSetChatComposeLabel">Typ hier je vraag voor je docent:</label>
     <textarea id="practiceSetChatInput" maxlength="3000" placeholder="Typ hier je vraag voor je docent..." required></textarea>
     <div class="practice-set-chat-compose-footer">
-     <span>Enter = nieuwe regel · Ctrl+Enter = verzenden</span>
+     <span>Enter = nieuwe regel · Ctrl + Enter om te verzenden</span>
      <button id="practiceSetChatSend" type="submit">Versturen</button>
     </div>
     <p class="practice-set-chat-status" id="practiceSetChatStatus" role="status" aria-live="polite"></p>
    </form>
   </div>
+ </aside>
+ <aside id="practiceSetChatToast" class="practice-set-chat-toast" role="status" aria-live="polite" hidden>
+  <div class="practice-set-chat-toast-copy">
+   <strong>Nieuw bericht van je docent</strong>
+   <span id="practiceSetChatToastText">Er staat een nieuw bericht klaar.</span>
+  </div>
+  <button id="practiceSetChatToastOpen" type="button">Gesprek openen</button>
+  <button id="practiceSetChatToastClose" class="practice-set-chat-toast-close" type="button" aria-label="Melding sluiten">×</button>
  </aside>
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
@@ -390,6 +410,8 @@ let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTim
 let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
 let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
 let practiceSetChatRequestToken=0;
+const practiceSetChatUnreadQuestionIds=new Set();
+let practiceSetChatToastQuestionId=null;
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
@@ -787,13 +809,17 @@ function renderTeacherConversationSlot(slot,questionId){
  const icon=document.createElement("span");icon.className="teacher-chat-icon";icon.setAttribute("aria-hidden","true");
  icon.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg>';
  link.append(icon);
+ const linkLabel=document.createElement("span");
+ linkLabel.className="teacher-chat-icon-label";
+ linkLabel.textContent=existing?"Gesprek met docent":"Vraag aan docent";
+ slot.append(linkLabel);
  const unread=Number(existing?.unread_for_learner_count||0);
  if(unread>0){
   const badge=document.createElement("span");badge.className="conversation-unread";
   badge.textContent=unread===1?"Nieuw antwoord":unread+" nieuwe antwoorden";
   link.append(badge);
  }
- slot.replaceChildren(link);
+ slot.replaceChildren(link,linkLabel);
 }
 async function refreshPracticeSetConversations(){
  if(!activePracticeSet||!learnerSession||!learnerUserId||!practiceSetProgressReady)return;
@@ -872,7 +898,7 @@ function renderQuestion(q,index){
  return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
   tags+scoreRule+'<figure class="question-fragment">'+images+'<figcaption class="snippet-caption"><span class="snippet-caption-info">Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</span>'+snippetZoomControlMarkup()+'</figcaption></figure>'+
-  '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+aiCoachMarkup(q)+teacherConversationSlotMarkup(q)+'</article>';
+  '<div class="question-source">'+sourceLinks(q)+'</div>'+teacherConversationSlotMarkup(q)+answerUI+aiCoachMarkup(q)+'</article>';
 }
 function render(){
  renderDots();updateProgress();
@@ -915,7 +941,11 @@ function render(){
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
   $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+'<div class="group-content-sequence">'+contentSequence+'</div></article>';
  updateSnippetZoomControls();
- bindQuestionControls(group);updateDotStates();
+ bindQuestionControls(group);
+ $("contextStage").querySelectorAll("[data-teacher-chat-slot]").forEach(slot=>{
+  renderTeacherConversationSlot(slot,slot.getAttribute("data-teacher-chat-slot"));
+ });
+ updateDotStates();
 }
 function scrollToContextStart(){
  const stage=$("contextStage");
