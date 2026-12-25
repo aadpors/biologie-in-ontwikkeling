@@ -9,7 +9,8 @@ import {
   parseJsonResponse,
   validateBinasResult,
   validateSyllabusResult,
-  validateReviewerAttestation
+  validateReviewerAttestation,
+  reviewPrompts
 } from "../scripts/cloudflare-content-review-utils.mjs";
 import {
   validateReviewRepositoryCommit,
@@ -398,3 +399,33 @@ test("reviewer attestation requires all structured independent checks", () => {
   assert.equal(validateReviewerAttestation({ ...review, rationale: "OK" }, question), false);
   assert.equal(validateReviewerAttestation({ ...review, issues: ["twijfel"] }, question), false);
 });
+
+
+test("BiNaS reviewer prompt requests the same structured checks required by apply", () => {
+  const prompts = reviewPrompts({
+    lane: "binas",
+    question,
+    group: { exam: { level: "havo" }, context: { text: "Context voor de vraag." } },
+    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] }
+  });
+  const schema = prompts.reviewer({
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    referenceTables: [{ table: "84C1" }],
+    hints: [{ stage: 1, text: "Zoek de relevante structuur in de figuur." }, { stage: 2, text: "Koppel deze structuur aan de gevraagde functie." }]
+  }).outputSchema;
+  const checks = {
+    source_content: true,
+    taxonomy_or_table_index: true,
+    official_answer_alignment: true,
+    policy_and_uncertainty: true
+  };
+  assert.deepEqual(schema.checks, checks);
+  assert.equal(validateReviewerAttestation({
+    ...schema,
+    verdict: "pass",
+    issues: [],
+    rationale: "De bron, tabelindex, het antwoordmodel en de beleidsgrenzen zijn afzonderlijk gecontroleerd."
+  }, question), true);
+});\n
