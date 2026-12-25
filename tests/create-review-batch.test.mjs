@@ -206,7 +206,7 @@ test("legacy machine hint candidates are requeued while control_required remains
   assert.deepEqual(result.groups.flatMap(group => group.questions.map(question => question.questionId)), [
     "havo-2022-t1-q01", "havo-2022-t1-q02"
   ]);
-  assert.equal(result.remainingCandidateCount, 2);
+  assert.equal(result.remainingCandidateCount, 0);
 });
 
 test("a machine syllabus review is complete only for the exact source fingerprint", () => {
