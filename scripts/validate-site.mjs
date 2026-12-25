@@ -24,17 +24,23 @@ assert.ok(Array.isArray(examQuestions) && examQuestions.length > 0, 'exam-mcq.js
 assert.ok(Array.isArray(openExamQuestions), 'exam-open.json moet open examenvragen bevatten');
 assert.ok(Array.isArray(examContexts) && examContexts.length > 0, 'exam-contexts.json moet contexten bevatten');
 const examYears = new Set(examQuestions.map(question => question.year));
-const sourceExamFiles = fs.readdirSync('examens');
-const discoveredExamYears = new Set(
-  sourceExamFiles
-    .map(name => name.match(/^(?:ha|vw)-1018-a-(\d{2})-\d-o(?:-[a-z0-9]+)?\.pdf$/i))
-    .filter(Boolean)
-    .map(match => `20${match[1]}`)
-    .filter(year => ["2024", "2025", "2026"].includes(year))
-);
-assert.ok(discoveredExamYears.size > 0, 'Geen examen-PDF’s gevonden');
-for (const year of discoveredExamYears) {
-  assert.ok(examYears.has(year), `Meerkeuzevragen voor beschikbaar examenjaar ${year} ontbreken`);
+// Legacy PDFs are intentionally no longer copied to main; the active
+// source-pinned PDFs are validated against the normalized Examenverwerker
+// dataset below. Keep this optional check only for legacy checkouts that
+// still contain the old examens/ directory.
+if (fs.existsSync('examens')) {
+  const sourceExamFiles = fs.readdirSync('examens');
+  const discoveredExamYears = new Set(
+    sourceExamFiles
+      .map(name => name.match(/^(?:ha|vw)-1018-a-(\d{2})-\d-o(?:-[a-z0-9]+)?\.pdf$/i))
+      .filter(Boolean)
+      .map(match => `20${match[1]}`)
+      .filter(year => ["2024", "2025", "2026"].includes(year))
+  );
+  assert.ok(discoveredExamYears.size > 0, 'Geen examen-PDF’s gevonden in de legacy-bronmap');
+  for (const year of discoveredExamYears) {
+    assert.ok(examYears.has(year), `Meerkeuzevragen voor beschikbaar examenjaar ${year} ontbreken`);
+  }
 }
 // BioScope: validate the growing normalized dataset built from published Examenverwerker exams.
 const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefenen.json', 'utf8'));
