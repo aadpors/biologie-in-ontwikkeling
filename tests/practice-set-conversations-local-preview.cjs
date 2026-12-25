@@ -28,8 +28,9 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
   await page.waitForFunction(() => {
+    const input = document.querySelector("#practiceSetChatInput");
     const root = document.querySelector("#practiceSetChatMessages");
-    return Boolean(root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
+    return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
