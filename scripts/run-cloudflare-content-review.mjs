@@ -23,6 +23,7 @@ import {
   validateCloudflareModelCatalog,
   validateCloudflareModelSchema
 } from "./cloudflare-content-review-utils.mjs";
+import { collectExamPdfSearchText, searchExamPdfPages } from "./exam-pdf-d1.mjs";
 
 const ROOT = process.cwd();
 const DEFAULTS = {
@@ -340,6 +341,11 @@ async function main() {
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
   if (!apiToken || !accountId) throw new Error("CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID zijn verplicht.");
+  const examD1ReadToken = process.env.CLOUDFLARE_D1_EXAM_READ_TOKEN || "";
+  const examD1Required = process.env.BIOSCOPE_EXAM_D1_REQUIRED === "true";
+  if (examD1Required && !examD1ReadToken) {
+    throw new Error("D1-leestoegang voor de gepubliceerde examen-PDF's ontbreekt; modelaanroep geblokkeerd.");
+  }
   if (process.env.BIOSCOPE_CLOUDFLARE_AI_ENABLED !== "true") {
     throw new Error("Modelaanroep geblokkeerd: AI-verwerking staat niet expliciet aan.");
   }
@@ -485,7 +491,51 @@ async function main() {
         continue;
       }
 
-      const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex });
+      let examPdfPages = [];
+      if (examD1ReadToken) {
+        try {
+          const searchText = collectExamPdfSearchText(question.question, group.context);
+          examPdfPages = await searchExamPdfPages({
+            token: examD1ReadToken,
+            accountId,
+            level: group.exam.level,
+            year: group.exam.year,
+            period: group.exam.period,
+            queries: [searchText]
+          });
+        } catch (error) {
+          output.results.push({
+            questionId: question.questionId,
+            sourceFingerprint: question.sourceFingerprint,
+            bundlePath: question.bundlePath,
+            bundleSha256: question.bundleSha256,
+            status: "deferred",
+            imageCount: images.images.length,
+            imageIntegrity: images.images.length ? "verified_sha256" : "not_required",
+            errors: ["exam_pdf_d1_read_failure", String(error.message || error)],
+            reviewer: null
+          });
+          output.stoppedReason = "exam_pdf_d1_read_failure";
+          console.error("D1-lezen examen-PDF gestopt voor " + question.questionId + ": " + String(error.message || error));
+          break;
+        }
+      }
+      if (examD1Required && examPdfPages.length === 0) {
+        output.results.push({
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          bundlePath: question.bundlePath,
+          bundleSha256: question.bundleSha256,
+          status: "control_required",
+          imageCount: images.images.length,
+          imageIntegrity: images.images.length ? "verified_sha256" : "not_required",
+          errors: ["exam_pdf_page_evidence_missing"],
+          reviewer: null
+        });
+        output.stoppedReason = "exam_pdf_page_evidence_missing";
+        break;
+      }
+      const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex, examPdfPages });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
       if (usage.estimatedNeuronsReserved + reserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
