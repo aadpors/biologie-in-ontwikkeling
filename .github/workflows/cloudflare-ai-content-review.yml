@@ -80,7 +80,7 @@ jobs:
             --out .bioscope-review/cloudflare-review-result.json
 
       - name: Apply fingerprint-bound review results
-        if: steps.gate.outputs.enabled == 'true'
+        if: steps.gate.outputs.enabled == 'true' && hashFiles('.bioscope-review/cloudflare-review-result.json') != ''
         id: apply
         run: node scripts/apply-cloudflare-content-review.mjs .bioscope-review/cloudflare-review-result.json
 
