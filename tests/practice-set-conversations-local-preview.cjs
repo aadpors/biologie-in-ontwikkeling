@@ -55,8 +55,13 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   assert.equal(await link.locator("svg").count(), 1, "De vraag moet een duidelijk chatpictogram tonen.");
   assert.equal(await link.evaluate(element => Boolean(element.closest(".answer-panel"))), true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld.");
+  const clickedLinkHandle = await link.elementHandle();
   await link.scrollIntoViewIfNeeded();
-  const scrollBefore = await page.evaluate(() => window.scrollY);
+  const viewportBefore = await question.evaluate(element => ({
+    questionTop: element.getBoundingClientRect().top,
+    linkTop: element.querySelector(".teacher-question-conversation a")?.getBoundingClientRect().top ?? null,
+    scrollY: window.scrollY
+  }));
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
   await page.waitForFunction(() => {
@@ -64,10 +69,21 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     const root = document.querySelector("#practiceSetChatMessages");
     return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
+  assert.equal(await clickedLinkHandle.evaluate(element => element.isConnected), true,
+    "Het verversen van gespreksgegevens mag het aangeklikte chatpictogram niet uit de DOM verwijderen.");
+  const viewportAfter = await clickedLinkHandle.evaluate(element => {
+    const questionCard = element.closest("[data-question-id]");
+    return {
+      questionTop: questionCard?.getBoundingClientRect().top ?? null,
+      linkTop: element.getBoundingClientRect().top,
+      scrollY: window.scrollY
+    };
+  });
+  assert.ok(Math.abs(viewportAfter.questionTop - viewportBefore.questionTop) <= 1,
+    "Het openen van de chat mag de examenvraag niet zichtbaar laten verspringen: " +
+      JSON.stringify({ before: viewportBefore, after: viewportAfter }));
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
-  assert.equal(await page.evaluate(() => window.scrollY), scrollBefore,
-    "Het openen van de chat mag de scrollpositie van de examenvraag niet veranderen.");
   assert.equal(await page.locator("#practiceSetChatBody iframe").count(), 0,
     "De chat moet rechtstreeks in de oefenpagina staan, niet in een iframe.");
   return page;
@@ -226,6 +242,9 @@ async function openTeacherReport(page) {
     await liveTeacherPage.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
     const liveQ10 = await openChatFromQuestion(liveTeacherPage, "havo-2021-t1-q10", "Vraag 10");
     await sendChatMessage(liveQ10, "Nog een aanvullende vraag voor de docent.");
+    // Close the second learner tab's conversation before the teacher replies.
+    // An open thread in any learner tab is intentionally marked as read.
+    await liveQ10.locator("#practiceSetChatClose").click();
     await page.waitForFunction(() => {
       const links = [...document.querySelectorAll("#report-participant-rows .report-conversation-link")];
       return links.some(link => /Vraag 10/.test(link.title) && link.dataset.messageCount === "2");

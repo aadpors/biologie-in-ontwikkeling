@@ -816,26 +816,45 @@ function teacherConversationSlotMarkup(q){
 }
 function renderTeacherConversationSlot(slot,questionId){
  const existing=practiceSetConversations.get(questionId);
+ const link=slot.querySelector("a.teacher-chat-icon-link");
  if(!activePracticeSet||(!activePracticeSet.settings?.allow_teacher_questions&&!existing)){
-  slot.replaceChildren();return;
+  if(link)slot.replaceChildren();
+  return;
  }
  const unread=Number(existing?.unread_for_learner_count||0);
- const link=document.createElement("a");
- link.href=practiceSetConversationUrl(questionId,existing?.conversation_id||null);
- link.className="teacher-chat-icon-link";
- link.title=existing?"Open gesprek met docent bij deze vraag":"Stel een vraag aan je docent";
- link.setAttribute("aria-label",unread>0?link.title+". "+unread+" ongelezen "+(unread===1?"bericht":"berichten")+".":link.title);
- const icon=document.createElement("span");icon.className="teacher-chat-icon";icon.setAttribute("aria-hidden","true");
- icon.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg>';
- link.append(icon);
- if(unread>0){
-  const dot=document.createElement("span");dot.className="conversation-unread-dot";dot.setAttribute("aria-hidden","true");
-  link.append(dot);
+ // Keep the anchor itself stable across conversation refreshes. Replacing the
+ // focused link after its click can drop focus and make the browser scroll.
+ const stableLink=link||document.createElement("a");
+ stableLink.href=practiceSetConversationUrl(questionId,existing?.conversation_id||null);
+ stableLink.className="teacher-chat-icon-link";
+ stableLink.title=existing?"Open gesprek met docent bij deze vraag":"Stel een vraag aan je docent";
+ stableLink.setAttribute("aria-label",unread>0?stableLink.title+". "+unread+" ongelezen "+(unread===1?"bericht":"berichten")+".":stableLink.title);
+ let icon=stableLink.querySelector(".teacher-chat-icon");
+ if(!icon){
+  icon=document.createElement("span");icon.className="teacher-chat-icon";icon.setAttribute("aria-hidden","true");
+  icon.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg>';
+  stableLink.append(icon);
  }
- const linkLabel=document.createElement("span");
- linkLabel.className="teacher-chat-icon-label";
+ let dot=stableLink.querySelector(".conversation-unread-dot");
+ if(unread>0&&!dot){
+  dot=document.createElement("span");dot.className="conversation-unread-dot";dot.setAttribute("aria-hidden","true");
+  stableLink.append(dot);
+ }else if(unread===0&&dot){
+  dot.remove();
+ }
+ let linkLabel=slot.querySelector(".teacher-chat-icon-label");
+ if(!linkLabel){
+  linkLabel=document.createElement("span");
+  linkLabel.className="teacher-chat-icon-label";
+ }
  linkLabel.textContent=existing?"Gesprek met docent":"Vraag aan docent";
- slot.replaceChildren(link,linkLabel);
+ if(!link){
+  slot.append(stableLink,linkLabel);
+ }else if(linkLabel.parentElement!==slot){
+  slot.append(linkLabel);
+ }else if(stableLink.nextElementSibling!==linkLabel){
+  slot.insertBefore(linkLabel,stableLink.nextElementSibling);
+ }
 }
 async function refreshPracticeSetConversations(){
  if(!activePracticeSet||!learnerSession||!learnerUserId||!practiceSetProgressReady)return;
