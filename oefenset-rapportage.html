@@ -142,6 +142,14 @@ function renderReport(data){
  const unreadFor=participant=>(conversationsByLearner.get(String(participant.learner_code||""))||[])
   .reduce((sum,conversation)=>sum+Number(conversation.unread_for_teacher_count||0),0);
  const learnerConversations=participant=>conversationsByLearner.get(String(participant.learner_code||""))||[];
+ const lastActiveValue=participant=>{
+  const progressTime=participant.last_active_at?new Date(participant.last_active_at).getTime():0;
+  const chatTime=learnerConversations(participant).reduce((latest,conversation)=>{
+   const value=conversation.last_message_at?new Date(conversation.last_message_at).getTime():0;
+   return Math.max(latest,Number.isFinite(value)?value:0);
+  },0);
+  return Math.max(Number.isFinite(progressTime)?progressTime:0,chatTime);
+ };
  const hasUnread=conversations.some(conversation=>Number(conversation.unread_for_teacher_count||0)>0);
  $("report-conversation-unread-dot").hidden=!hasUnread;
  $("report-conversation-unread-dot").title=hasUnread?"Er zijn ongelezen berichten van leerlingen":"Geen ongelezen berichten";
@@ -166,7 +174,7 @@ function renderReport(data){
    case "independent":return Number(participant.independent_earned_points||0);
    case "ai":return Number(participant.ai_used_question_count||0);
    case "conversations":return unreadFor(participant)*1000+chats.length;
-   case "last_active":return participant.last_active_at?new Date(participant.last_active_at).getTime():0;
+   case "last_active":return lastActiveValue(participant);
    default:return String(participant.learner_code||"");
   }
  };
@@ -212,7 +220,7 @@ function renderReport(data){
    conversationCell.append(link);
   }
   tr.append(conversationCell);
-  const lastActive=document.createElement("td");lastActive.textContent=time(participant.last_active_at);tr.append(lastActive);
+  const lastActive=document.createElement("td");const lastActiveAt=lastActiveValue(participant);lastActive.textContent=lastActiveAt?time(new Date(lastActiveAt).toISOString()):"—";tr.append(lastActive);
   rows.append(tr);
  }
  const details=$("report-learner-details");
