@@ -19,7 +19,8 @@ import {
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
   reviewPrompts,
-  validateCloudflareModelCatalog
+  validateCloudflareModelCatalog,
+  validateCloudflareModelSchema
 } from "../scripts/cloudflare-content-review-utils.mjs";
 import {
   validateReviewRepositoryCommit,
@@ -66,6 +67,95 @@ const reviewTaxonomy = {
 test("model configuration uses the selected two independent vision models", () => {
   assert.equal(CLOUDFLARE_MODELS.primary, "@cf/google/gemma-4-26b-a4b-it");
   assert.equal(CLOUDFLARE_MODELS.verifier, "@cf/qwen/qwen3.8-27b");
+});
+
+test("Workers AI schema preflight accepts the exact chat, JSON and usage fields used by the runner", () => {
+  const modelSchema = name => ({
+    result: {
+      input: {
+        anyOf: [{
+          type: "object",
+          oneOf: [{
+            title: "Prompt",
+            required: ["prompt"],
+            properties: { prompt: { type: "string" } }
+          }, {
+            title: "Messages",
+            required: ["messages"],
+            properties: {
+              messages: { type: "array" },
+              response_format: {},
+              temperature: { type: "number" },
+              max_completion_tokens: { type: "integer" },
+              ...(name === CLOUDFLARE_MODELS.verifier
+                ? { reasoning_effort: { type: "string", description: "Supported levels: low, medium, xhigh" } }
+                : {})
+            }
+          }]
+        }]
+      },
+      output: {
+        oneOf: [{
+          type: "object",
+          contentType: "application/json",
+          properties: { choices: { type: "array" }, usage: { type: "object" } }
+        }]
+      }
+    }
+  });
+
+  for (const name of Object.values(CLOUDFLARE_MODELS)) {
+    const result = validateCloudflareModelSchema(name, modelSchema(name));
+    assert.equal(result.messagesInput, true);
+    assert.equal(result.jsonResponseMode, true);
+    assert.equal(result.completionTokenLimit, true);
+    assert.equal(result.usageMetadata, true);
+  }
+});
+
+test("Workers AI schema preflight blocks missing chat, JSON, reasoning or usage fields", () => {
+  const valid = {
+    result: {
+      input: {
+        anyOf: [{
+          oneOf: [{
+            title: "Messages",
+            required: ["messages"],
+            properties: {
+              messages: { type: "array" },
+              response_format: {},
+              temperature: { type: "number" },
+              max_completion_tokens: { type: "integer" },
+              reasoning_effort: { type: "string" }
+            }
+          }]
+        }]
+      },
+      output: {
+        oneOf: [{
+          type: "object",
+          contentType: "application/json",
+          properties: { choices: { type: "array" }, usage: { type: "object" } }
+        }]
+      }
+    }
+  };
+
+  const missingMessages = structuredClone(valid);
+  missingMessages.result.input.anyOf[0].oneOf[0].required = ["prompt"];
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingMessages), /messages-invoer/);
+
+  const missingJson = structuredClone(valid);
+  delete missingJson.result.input.anyOf[0].oneOf[0].properties.response_format;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingJson), /response_format/);
+
+  const missingUsage = structuredClone(valid);
+  delete missingUsage.result.output.oneOf[0].properties.usage;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingUsage), /usage-response/);
+
+  const missingReasoning = structuredClone(valid);
+  delete missingReasoning.result.input.anyOf[0].oneOf[0].properties.reasoning_effort;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort/);
 });
 
 test("Workers AI catalog preflight accepts only the configured free-plan vision models", () => {
