@@ -1368,3 +1368,13 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - Drie gerichte tests zijn toegevoegd voor vervalste reviewmetadata, conflicterende statuscombinaties en onjuiste fingerprint/hash/pad-binding. De PR-pathfilter van `publish-examenoefenen.yml` is uitgebreid zodat wijzigingen aan de AI-reviewutils, runner, apply-script en bijbehorende tests daadwerkelijk de PR-validatie starten.
 - Deze wijzigingen zijn nog niet CI-bevestigd; controleer de check op commit `0fb40cc28f2945c15b70ff9072798d56f91dddbf`. Geen merge zolang tests niet slagen.
 - De AI-reviewworkflow blijft uitgeschakeld. Geen Cloudflare-modelcalls, geen R2, geen Worker-deployment en geen betaalde resources.
+
+
+## CI vervolg en bronbeeldretry — 25 december 2026
+
+- Branchhead bij deze update: `023db002b1406fcf2484263ef84b4aa53db6265d`; PR #179 blijft draft en niet gemerged.
+- Validate website-run `51747950941`: de reguliere validate-, homepage-, admin-, learner-account- en praktijksetbrowserjobs slaagden. `browser-practical` slaagde nu ook. De aparte `ai-source-review-browser` faalde op één afbeelding in kandidaat `vwo-2021-t1`, vraag 20: contextfragment 12, HTTP 503 vanuit raw.githubusercontent.com. De overige vijf afbeeldingen voor die vraag zijn SHA-256 geverifieerd. Dit is een tijdelijke upstream/serverrespons, geen hashmismatch.
+- Publish reviewed exams-run `51747950974` eindigde met succes voor de PR-check. Omdat dit een pull-request-run is, is er geen live publicatie of commit naar main uitgevoerd.
+- De AI-reviewwerkbankretry is aangepast van 3 korte pogingen naar 5 pogingen met exponentiële wachttijden van 1, 2, 4 en 8 seconden. Permanente HTTP-fouten en SHA-256-mismatches blijven direct blokkeren. Commit: `023db002b1406fcf2484263ef84b4aa53db6265d`. Nieuwe CI moet deze wijziging nog valideren.
+- Eerstvolgende stap: poll de nieuwe workflowruns op branchhead `023db002b1406fcf2484263ef84b4aa53db6265d`; bij een nieuwe AI-browserfout inspecteer exacte URL/status en maak geen test minder streng. Daarna doorgaan met apply-scriptintegratietests en reviewer-onafhankelijkheidsaudit.
+- Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment, geen betaalde resources. Workflow blijft uitgeschakeld; PR niet mergen.
