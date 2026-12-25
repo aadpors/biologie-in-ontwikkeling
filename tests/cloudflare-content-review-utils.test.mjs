@@ -18,7 +18,8 @@ import {
   validateSyllabusResult,
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
-  reviewPrompts
+  reviewPrompts,
+  validateCloudflareModelCatalog
 } from "../scripts/cloudflare-content-review-utils.mjs";
 import {
   validateReviewRepositoryCommit,
@@ -65,6 +66,60 @@ const reviewTaxonomy = {
 test("model configuration uses the selected two independent vision models", () => {
   assert.equal(CLOUDFLARE_MODELS.primary, "@cf/google/gemma-4-26b-a4b-it");
   assert.equal(CLOUDFLARE_MODELS.verifier, "@cf/qwen/qwen3.8-27b");
+});
+
+test("Workers AI catalog preflight accepts only the configured free-plan vision models", () => {
+  const entry = name => ({
+    name,
+    task: { name: "Text Generation" },
+    properties: [
+      { property_id: "vision", value: "true" },
+      { property_id: "context_window", value: "256000" }
+    ]
+  });
+  const result = validateCloudflareModelCatalog([
+    entry(CLOUDFLARE_MODELS.primary),
+    entry(CLOUDFLARE_MODELS.verifier)
+  ]);
+  assert.deepEqual(result.map(item => item.name), [
+    CLOUDFLARE_MODELS.primary,
+    CLOUDFLARE_MODELS.verifier
+  ]);
+});
+
+test("Workers AI catalog preflight blocks Paid-only or non-vision models", () => {
+  const entry = name => ({
+    name,
+    task: { name: "Text Generation" },
+    properties: [{ property_id: "vision", value: "true" }]
+  });
+  const paid = entry(CLOUDFLARE_MODELS.primary);
+  paid.properties.push({ property_id: "require_workers_paid", value: "true" });
+  assert.throws(() => validateCloudflareModelCatalog([
+    paid,
+    entry(CLOUDFLARE_MODELS.verifier)
+  ]), /CLOUDFLARE_PAID_MODEL_BLOCKED/);
+
+  const noVision = entry(CLOUDFLARE_MODELS.verifier);
+  noVision.properties[0].value = "false";
+  assert.throws(() => validateCloudflareModelCatalog([
+    entry(CLOUDFLARE_MODELS.primary),
+    noVision
+  ]), /ondersteunt geen beeldinvoer/);
+});
+
+test("Workers AI catalog preflight rejects missing or duplicate model entries", () => {
+  const entry = name => ({
+    name,
+    task: { name: "Text Generation" },
+    properties: [{ property_id: "vision", value: "true" }]
+  });
+  assert.throws(() => validateCloudflareModelCatalog([entry(CLOUDFLARE_MODELS.primary)]), /ontbreekt of is dubbel/);
+  assert.throws(() => validateCloudflareModelCatalog([
+    entry(CLOUDFLARE_MODELS.primary),
+    entry(CLOUDFLARE_MODELS.primary),
+    entry(CLOUDFLARE_MODELS.verifier)
+  ]), /ontbreekt of is dubbel/);
 });
 
 test("model response parser accepts raw and fenced JSON", () => {
