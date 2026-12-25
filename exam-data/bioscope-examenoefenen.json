@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "3a6edc73eace94d2bc18de5f2b7423aa1155d53ef03207fcf7948ed6304e15c5",
+    "publishedFingerprint": "92c0e7df9ee9c79db1cd95b184285a7911a70ebb3fca6402d63c1de7a95a09c4",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "701cd659fac273a2e6bb100a67ef2320b4d52993",
+    "programmeRubricSha": "7952457f458cde81fc2b359c8de72a1e8ccc95d9",
     "contextTitlesPath": "scripts/exam-context-titles.json",
     "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
     "contextGroupOverridesPath": "scripts/exam-context-group-overrides.json",
@@ -32020,7 +32020,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
