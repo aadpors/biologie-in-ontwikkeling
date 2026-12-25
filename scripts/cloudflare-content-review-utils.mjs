@@ -44,7 +44,9 @@ export function validateCloudflareModelCatalog(models) {
     const outputPrice = Array.isArray(priceList)
       ? priceList.find(item => item?.unit === "per M output tokens" && item?.currency === "USD")?.price
       : null;
-    if (!Number.isFinite(Number(inputPrice)) || !Number.isFinite(Number(outputPrice))) {
+    if (inputPrice === undefined || inputPrice === null ||
+        outputPrice === undefined || outputPrice === null ||
+        !Number.isFinite(Number(inputPrice)) || !Number.isFinite(Number(outputPrice))) {
       throw new Error("Cloudflare-modelcatalogus mist USD-tokenprijzen; Neuron-reservering kan niet veilig worden gevalideerd: " + name);
     }
 
