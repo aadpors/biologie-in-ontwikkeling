@@ -64,7 +64,14 @@ function isSyllabusReviewComplete(question, manifestEntry) {
 
 function isBinasReviewComplete(record, sourceFingerprint) {
   if (sourceFingerprint && record?.sourceFingerprint !== sourceFingerprint) return false;
-  return ["validated", "no_binas_needed", "machine_hints_drafted", "control_required"].includes(record?.status);
+  if (["validated", "machine_hints_drafted", "control_required"].includes(record?.status)) return true;
+  if (record?.status === "no_binas_needed") {
+    const hintsReviewed = record.hintsStatus === "validated";
+    const cloudflareReviewed = typeof record.reviewer === "string" &&
+      record.reviewer.startsWith("Cloudflare Workers AI:");
+    return hintsReviewed || cloudflareReviewed;
+  }
+  return false;
 }
 
 function readBundle(bundleDirectory, manifestEntry, bundleReader) {
