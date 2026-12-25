@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-
 export const EXAM_PDF_D1 = Object.freeze({
   databaseId: "4d1108f7-213c-460b-b3df-01692ae14f22",
   sourceBranch: "data/examenverwerker-sync",
@@ -121,6 +119,7 @@ export async function searchExamPdfPages({
   level,
   year,
   period,
+  sourceCommit,
   queries = [],
   limit = EXAM_PDF_D1.maxPagesPerQuestion,
   fetchImpl = globalThis.fetch
@@ -129,6 +128,9 @@ export async function searchExamPdfPages({
       !Number.isInteger(year) || year < 2010 || year > 2100 ||
       !Number.isInteger(period) || period < 1 || period > 3) {
     fail("EXAM_D1_EXAM_KEY_INVALID", "Het niveau, examenjaar of tijdvak voor de PDF-zoekopdracht is ongeldig.");
+  }
+  if (!/^[a-f0-9]{40}$/i.test(sourceCommit || "")) {
+    fail("EXAM_D1_SOURCE_COMMIT_INVALID", "De exacte gepubliceerde broncommit voor de examen-PDF ontbreekt.");
   }
   if (!Number.isInteger(limit) || limit < 1 || limit > EXAM_PDF_D1.maxPagesPerQuestion) {
     fail("EXAM_D1_SEARCH_LIMIT_INVALID", "Het aantal examen-PDF-pagina's valt buiten de veilige limiet.");
@@ -154,6 +156,7 @@ export async function searchExamPdfPages({
       AND d.level = ?
       AND d.exam_year = ?
       AND d.period = ?
+      AND d.source_commit = ?
       AND d.extraction_status IN ('ready', 'ready_with_low_text')
     ORDER BY rank ASC, p.page_number ASC
     LIMIT ?
@@ -163,7 +166,7 @@ export async function searchExamPdfPages({
     accountId,
     databaseId,
     sql,
-    params: [expression, level, year, period, limit],
+    params: [expression, level, year, period, sourceCommit, limit],
     fetchImpl
   });
 
