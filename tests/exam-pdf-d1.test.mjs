@@ -39,7 +39,8 @@ test("FTS expression sanitizes terms and removes common stopwords", () => {
   assert.match(expression, /hart/);
   assert.match(expression, /zuurstofrijk/);
   assert.match(expression, /longslagader/);
-  assert.doesNotMatch(expression, /DROP|TABLE|;/i);
+  assert.doesNotMatch(expression, /[;{}]/);
+  assert.match(expression, /^"[^"]+"(?: OR "[^"]+")*$/);
   assert.equal(buildExamPdfFtsExpression({ queries: ["de het van voor"] }), "");
 });
 
