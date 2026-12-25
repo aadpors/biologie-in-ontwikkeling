@@ -23,11 +23,11 @@ De twaalf examenvragen, contextfragmenten en vraagafbeeldingen worden rechtstree
 ## Testscenario
 
 1. Open de leerlingomgeving. Controleer of de eerste contextgroep zeven vragen bevat.
-2. Controleer bij vraag 3 of het grotere chaticoontje direct onder het vraagfragment en boven het antwoordveld staat. Open het zwevende chatvenster. Controleer of de pagina op dezelfde scrollpositie blijft en dat alleen berichten en het invoerveld zichtbaar zijn. Enter maakt een nieuwe regel; onder het veld staat 'Ctrl + Enter om te verzenden'. Minimaliseer het venster en laat de docent een bericht sturen: er moeten een ongelezenbadge op de geminimaliseerde chat en een melding rechtsonder op de pagina verschijnen. Open het gesprek vanuit de melding.
+2. Controleer bij vraag 3 of het chatpictogram rechts naast 'Jouw antwoord' staat, binnen het antwoordkader. Open het zwevende chatvenster. Controleer of de pagina op dezelfde scrollpositie blijft en dat alleen berichten en het invoerveld zichtbaar zijn. Enter maakt een nieuwe regel; onder het veld staat 'Ctrl + Enter om te verzenden'. Minimaliseer het venster en laat de docent een bericht sturen: het chaticoontje krijgt een stip en er verschijnt een afzonderlijke melding rechtsonder op de pagina. Open het gesprek vanuit die melding.
 3. Navigeer naar de tweede contextgroep. Controleer of deze vijf vragen bevat en open bij vraag 10 het tweede gesprek.
 4. Open de docentomgeving en de rapportage. Controleer of vraag 3 en vraag 10 als afzonderlijke gesprekken zichtbaar zijn.
 5. Open beide gesprekken als docent, bekijk het CV en het opgeslagen leerlingantwoord en stuur een reactie.
-6. Open beide vraaggesprekken opnieuw als leerling. Controleer dat de reacties in het juiste gesprek staan en dat het CV niet zichtbaar is.
+6. Open de leerlingomgeving opnieuw. Controleer dat reacties bij vraag 3 en vraag 10 tegelijk als twee aparte meldingen zichtbaar zijn. Open eerst vraag 3; de melding voor vraag 10 moet blijven staan. Open daarna vraag 10 en controleer dat beide reacties in het juiste gesprek staan en dat het CV niet zichtbaar is.
 
 De demo bewaart fictieve gesprekken per vraag in de lokale browseropslag. Met **Wis demo en begin opnieuw** wordt alleen de mockopslag verwijderd.
 
