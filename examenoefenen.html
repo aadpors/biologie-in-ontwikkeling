@@ -1889,6 +1889,12 @@ $("practiceSetChatClose").addEventListener("click",()=>{
  practiceSetChatConversationId=null;
 });
 window.addEventListener("pagehide",()=>{void removePracticeSetChatRealtimeChannel();});
+window.addEventListener("pageshow",()=>{
+ if(activePracticeSet&&learnerSession){
+  if(practiceSetConversations.size)void syncPracticeSetChatRealtime();
+  refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
+ }
+});
 window.addEventListener("storage",event=>{
  if(event.key==="bioscope-practice-conversation-preview-v2"&&activePracticeSet){
   refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
