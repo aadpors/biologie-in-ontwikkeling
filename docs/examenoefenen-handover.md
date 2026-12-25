@@ -1378,3 +1378,13 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - De AI-reviewwerkbankretry is aangepast van 3 korte pogingen naar 5 pogingen met exponentiële wachttijden van 1, 2, 4 en 8 seconden. Permanente HTTP-fouten en SHA-256-mismatches blijven direct blokkeren. Commit: `023db002b1406fcf2484263ef84b4aa53db6265d`. Nieuwe CI moet deze wijziging nog valideren.
 - Eerstvolgende stap: poll de nieuwe workflowruns op branchhead `023db002b1406fcf2484263ef84b4aa53db6265d`; bij een nieuwe AI-browserfout inspecteer exacte URL/status en maak geen test minder streng. Daarna doorgaan met apply-scriptintegratietests en reviewer-onafhankelijkheidsaudit.
 - Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment, geen betaalde resources. Workflow blijft uitgeschakeld; PR niet mergen.
+
+
+## CI groen na bronafbeeldingretry — 25 december 2026
+
+- Branchhead bij controle: `c542dc76ac6fed68c8e466178b6e8be317191977`; PR #179 is nog draft, niet gemerged.
+- Validate website-run `51751896584` volledig geslaagd: validate, homepage, practice, admin, learner-account, browser-practical en ai-source-review-browser. De retry heeft de tijdelijke 503 in de AI-bronreviewbrowser niet opnieuw laten falen.
+- Publish reviewed exams-run `51751896587` geslaagd als PR-check. Geen live publicatie, omdat het een pull-request-event is.
+- Apply-script audit: fingerprint-/manifest-/hashbinding, veilige bundelpaden, actuele rubric-hercontrole en statusvalidatie zijn aanwezig. Nog niet afgedekt door end-to-end fixtures: complete tijdelijke-repository apply, fout bij gedeeltelijke bestandsschrijfactie, ledger-rollback en alle BiNaS-/syllabusresultaatpaden.
+- Belangrijk resterend inhoudelijk risico: de “verifier” wordt nu alleen gecontroleerd op vraag-ID, fingerprint, verdict=pass, lege issues en een rationale van minimaal 20 tekens. Er is geen verplichte gestructureerde checklist per inhoudelijk criterium. Dat maakt de reviewer-attestatie te dun om echte onafhankelijkheid te bewijzen; deze workflow blijft daarom uitgeschakeld en PR blijft ongemerged. Volgende verbetering: expliciete, toetsbare reviewer-checks per lane plus tests voor ontbrekende/afgekeurde checks; daarna apply-integratietests.
+- Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources.
