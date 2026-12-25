@@ -29,8 +29,24 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .practice-set-chat-widget-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .practice-set-chat-widget-actions button{min-height:34px;padding:6px 9px;border:1px solid var(--bs-line);border-radius:7px;background:#fff;color:var(--bs-forest);font-size:10px;font-weight:750;cursor:pointer}
 .practice-set-chat-widget-actions button:hover{background:var(--bs-soft)}
-.practice-set-chat-frame{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;background:#fff}
-.practice-set-chat-widget.is-minimized .practice-set-chat-frame{display:none}
+.practice-set-chat-widget-body{display:flex;flex:1;flex-direction:column;min-height:0;background:#fff}
+.practice-set-chat-widget.is-minimized .practice-set-chat-widget-body{display:none}
+.practice-set-chat-messages{display:flex;flex:1;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;padding:14px 13px}
+.practice-set-chat-empty{margin:auto;padding:16px 8px;color:var(--bs-muted);font-size:13px;text-align:center}
+.practice-set-chat-message{max-width:88%;padding:10px 12px;border:1px solid var(--bs-line);border-radius:12px;background:#f4f6f2;color:var(--bs-ink);font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.practice-set-chat-message.mine{align-self:flex-end;background:#edf4e9;border-color:#d6e5ce}
+.practice-set-chat-message.other{align-self:flex-start}
+.practice-set-chat-message-meta{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;color:var(--bs-muted);font-size:10px;font-weight:700}
+.practice-set-chat-compose{display:grid;gap:8px;flex:0 0 auto;padding:12px;border-top:1px solid var(--bs-line);background:#fff}
+.practice-set-chat-compose label{color:var(--bs-forest);font:750 13px Manrope,sans-serif}
+.practice-set-chat-compose textarea{width:100%;min-height:84px;max-height:180px;padding:10px 11px;border:1px solid #aebcae;border-radius:9px;background:#fff;color:var(--bs-ink);font:13px/1.5 'DM Sans',Arial,sans-serif;resize:vertical}
+.practice-set-chat-compose textarea:focus{outline:2px solid #b8d0a6;outline-offset:1px;border-color:#718d72}
+.practice-set-chat-compose-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.practice-set-chat-compose-footer span{color:var(--bs-muted);font-size:10px}
+.practice-set-chat-compose-footer button{min-height:38px;padding:8px 13px;border:1px solid var(--bs-forest);border-radius:8px;background:var(--bs-forest);color:#fff;font-size:12px;font-weight:750;cursor:pointer}
+.practice-set-chat-compose-footer button:disabled{opacity:.5;cursor:wait}
+.practice-set-chat-status{min-height:16px;margin:0;color:var(--bs-muted);font-size:11px}
+.practice-set-chat-status.error{color:#913b42}
 @media(max-width:620px){.practice-set-chat-widget:not(.is-minimized){inset:0;width:100vw;height:100dvh;border:0;border-radius:0}.practice-set-chat-widget-header{min-height:58px}.practice-set-chat-widget-actions button{min-height:40px}}
 body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:none}body.practice-set-pending .exam-progress,body.practice-set-pending .context-navigation,body.practice-set-pending #contextStage,body.practice-set-pending #contextNavigation{display:none}@media(max-width:620px){.practice-set-intro{grid-template-columns:1fr}.practice-set-intro button{width:100%}}.exam-intro .practice-set-entry{display:inline-block;margin-top:8px;color:var(--bs-forest);font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .dataset-stat{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -300,7 +316,20 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
     <button id="practiceSetChatClose" type="button">Sluiten</button>
    </div>
   </div>
-  <iframe id="practiceSetChatFrame" class="practice-set-chat-frame" title="Gesprek bij examenvraag" loading="eager"></iframe>
+  <div class="practice-set-chat-widget-body" id="practiceSetChatBody">
+   <div class="practice-set-chat-messages" id="practiceSetChatMessages" aria-live="polite" aria-relevant="additions text">
+    <p class="practice-set-chat-empty">Je berichten verschijnen hier.</p>
+   </div>
+   <form class="practice-set-chat-compose" id="practiceSetChatCompose">
+    <label for="practiceSetChatInput" id="practiceSetChatComposeLabel">Typ hier je vraag voor je docent:</label>
+    <textarea id="practiceSetChatInput" maxlength="3000" placeholder="Typ hier je vraag voor je docent..." required></textarea>
+    <div class="practice-set-chat-compose-footer">
+     <span>Enter = nieuwe regel · Ctrl+Enter = verzenden</span>
+     <button id="practiceSetChatSend" type="submit">Versturen</button>
+    </div>
+    <p class="practice-set-chat-status" id="practiceSetChatStatus" role="status" aria-live="polite"></p>
+   </form>
+  </div>
  </aside>
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
@@ -359,6 +388,7 @@ const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 const practiceSetCode=(new URLSearchParams(location.search).get("oefenen")||"").trim().toUpperCase();
 let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTimers=new Map(),practiceSetFirstAttemptSaved=new Set(),practiceSetMissingQuestionIds=[];
 let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
+let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
@@ -1565,23 +1595,131 @@ window.BioScopeExam={
  isQuestionAnswered:(question)=>questionAnswered(question),
  getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
-function openPracticeSetChat(href,questionId){
- if(!activePracticeSet)return;
+function setPracticeSetChatStatus(message,isError=false){
+ const status=$("practiceSetChatStatus");
+ status.textContent=message||"";
+ status.classList.toggle("error",Boolean(isError));
+}
+function renderPracticeSetChatMessages(messages){
+ const root=$("practiceSetChatMessages");
+ root.replaceChildren();
+ if(!Array.isArray(messages)||!messages.length){
+  const empty=document.createElement("p");
+  empty.className="practice-set-chat-empty";
+  empty.textContent="Er is nog geen bericht geplaatst. Stel hieronder je vraag.";
+  root.append(empty);
+  return;
+ }
+ for(const message of messages){
+  const article=document.createElement("article");
+  article.className="practice-set-chat-message "+(message.is_mine?"mine":"other");
+  const meta=document.createElement("div");
+  meta.className="practice-set-chat-message-meta";
+  const sender=document.createElement("span");
+  sender.textContent=message.is_mine?"Jij":"Docent";
+  const time=document.createElement("time");
+  const date=new Date(message.created_at);
+  time.textContent=Number.isNaN(date.getTime())?"":date.toLocaleString("nl-NL",{dateStyle:"short",timeStyle:"short"});
+  meta.append(sender,time);
+  const body=document.createElement("div");
+  body.textContent=message.body||"";
+  article.append(meta,body);
+  root.append(article);
+ }
+ root.scrollTop=root.scrollHeight;
+}
+async function removePracticeSetChatRealtimeChannel(){
+ const channel=practiceSetChatRealtimeChannel;
+ practiceSetChatRealtimeChannel=null;
+ if(channel){
+  try{await supabase.removeChannel(channel);}catch(error){console.warn("Chatverbinding sluiten mislukt:",error);}
+ }
+}
+async function syncPracticeSetChatRealtime(conversationId){
+ const target=conversationId||null;
+ if(target&&practiceSetChatRealtimeChannel?.topic==="teacher-practice-set:"+target)return;
+ await removePracticeSetChatRealtimeChannel();
+ if(!target||!activePracticeSet||!learnerSession||!learnerUserId)return;
+ try{
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error)throw error;
+  if(!session?.access_token)throw new Error("De leerlingaanmelding is niet meer actief.");
+  await supabase.realtime.setAuth(session.access_token);
+  const channel=supabase.channel("teacher-practice-set:"+target,{config:{private:true}});
+  channel.on("broadcast",{event:"message_created"},event=>{
+   const payload=event?.payload||event||{};
+   if(payload.conversation_id!==target||practiceSetChatConversationId!==target)return;
+   refreshPracticeSetChatThread();
+  });
+  practiceSetChatRealtimeChannel=channel;
+  channel.subscribe(status=>{
+   if(status==="SUBSCRIBED"){
+    refreshPracticeSetChatThread();
+   }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+    if(practiceSetChatRealtimeChannel===channel){
+     practiceSetChatRealtimeChannel=null;
+     setPracticeSetChatStatus("De live verbinding is tijdelijk onderbroken. Ik probeer het gesprek opnieuw op te halen.");
+     refreshPracticeSetChatThread();
+    }
+   }
+  });
+ }catch(error){
+  console.warn("Live chatverbinding kon niet worden gestart:",error);
+  setPracticeSetChatStatus("Live chat is tijdelijk niet beschikbaar. Vernieuw het gesprek om nieuwe berichten op te halen.",true);
+ }
+}
+async function loadPracticeSetChatThread(){
+ const questionId=practiceSetChatQuestionId,setId=activePracticeSet?.id;
+ if(!questionId||!setId||!learnerSession||!learnerUserId)return;
+ const userId=learnerUserId;
+ const result=await supabase.rpc("get_teacher_practice_set_thread",{
+  p_practice_set_id:setId,
+  p_question_id:questionId,
+  p_conversation_id:practiceSetChatConversationId
+ });
+ if(result.error||!result.data)throw result.error||new Error("Het gesprek kon niet worden geladen.");
+ if(activePracticeSet?.id!==setId||practiceSetChatQuestionId!==questionId||learnerUserId!==userId)return;
+ if(result.data.question_id!==questionId)throw new Error("Het gesprek hoort bij een andere examenvraag.");
+ practiceSetChatConversationId=result.data.conversation_id||null;
+ renderPracticeSetChatMessages(result.data.messages);
+ const canSend=result.data.can_send===true;
+ $("practiceSetChatInput").disabled=!canSend;
+ $("practiceSetChatSend").disabled=!canSend||practiceSetChatSending;
+ if(!canSend)setPracticeSetChatStatus("Nieuwe vragen stellen is voor deze oefenset uitgeschakeld.");
+ await syncPracticeSetChatRealtime(practiceSetChatConversationId);
+}
+function refreshPracticeSetChatThread(){
+ if(practiceSetChatRefreshPromise){practiceSetChatRefreshQueued=true;return practiceSetChatRefreshPromise;}
+ practiceSetChatRefreshPromise=loadPracticeSetChatThread()
+  .catch(error=>setPracticeSetChatStatus(error.message||"Het gesprek kon niet worden bijgewerkt.",true))
+  .finally(()=>{
+   practiceSetChatRefreshPromise=null;
+   if(practiceSetChatRefreshQueued){
+    practiceSetChatRefreshQueued=false;
+    refreshPracticeSetChatThread();
+   }
+  });
+ return practiceSetChatRefreshPromise;
+}
+function openPracticeSetChat(questionId){
+ if(!activePracticeSet||!learnerSession||!learnerUserId)return;
  const question=state.allQuestions.find(item=>item.id===questionId);
  if(!question)return;
  const group=state.allGroups.find(item=>item.questions.some(candidate=>candidate.id===questionId));
  const contextTitle=group?.context?.title||"de examenvraag";
- const questionLabel=question.level.toUpperCase()+" "+question.year+" · tijdvak "+question.period+" · vraag "+question.number;
- const url=new URL(href,location.href);
- url.searchParams.set("embed","1");
- const frame=$("practiceSetChatFrame");
- if(frame.getAttribute("src")!==url.href)frame.setAttribute("src",url.href);
- frame.title="Gesprek bij "+questionLabel;
  $("practiceSetChatWidgetTitle").textContent="Vraag "+question.number+" · "+contextTitle;
  $("practiceSetChatWidget").hidden=false;
  $("practiceSetChatWidget").classList.remove("is-minimized");
  $("practiceSetChatMinimize").textContent="Minimaliseren";
  $("practiceSetChatMinimize").setAttribute("aria-expanded","true");
+ practiceSetChatQuestionId=questionId;
+ practiceSetChatConversationId=practiceSetConversations.get(questionId)?.conversation_id||null;
+ $("practiceSetChatInput").value="";
+ $("practiceSetChatInput").disabled=false;
+ $("practiceSetChatSend").disabled=false;
+ setPracticeSetChatStatus("");
+ renderPracticeSetChatMessages([]);
+ refreshPracticeSetChatThread();
 }
 $("contextStage").addEventListener("click",event=>{
  const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
@@ -1589,7 +1727,42 @@ $("contextStage").addEventListener("click",event=>{
  const questionId=target.closest("[data-question-id]")?.getAttribute("data-question-id");
  if(!questionId)return;
  event.preventDefault();
- openPracticeSetChat(target.href,questionId);
+ openPracticeSetChat(questionId);
+});
+$("practiceSetChatCompose").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(practiceSetChatSending)return;
+ const body=$("practiceSetChatInput").value.trim();
+ if(!body){$("practiceSetChatInput").focus();return;}
+ if(!practiceSetChatQuestionId||!activePracticeSet)return;
+ practiceSetChatSending=true;
+ $("practiceSetChatSend").disabled=true;
+ setPracticeSetChatStatus("Bericht wordt verstuurd…");
+ try{
+  const result=await supabase.rpc("send_teacher_practice_set_message",{
+   p_practice_set_id:activePracticeSet.id,
+   p_question_id:practiceSetChatQuestionId,
+   p_conversation_id:practiceSetChatConversationId,
+   p_body:body
+  });
+  if(result.error)throw result.error;
+  practiceSetChatConversationId=result.data.conversation_id;
+  $("practiceSetChatInput").value="";
+  await loadPracticeSetChatThread();
+  setPracticeSetChatStatus("Bericht verzonden.");
+  await refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
+ }catch(error){
+  setPracticeSetChatStatus(error.message||"Het bericht kon niet worden verstuurd.",true);
+ }finally{
+  practiceSetChatSending=false;
+  $("practiceSetChatSend").disabled=false;
+ }
+});
+$("practiceSetChatInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)&&!event.isComposing){
+  event.preventDefault();
+  $("practiceSetChatCompose").requestSubmit();
+ }
 });
 $("practiceSetChatMinimize").addEventListener("click",()=>{
  const widget=$("practiceSetChatWidget");
@@ -1599,7 +1772,9 @@ $("practiceSetChatMinimize").addEventListener("click",()=>{
 });
 $("practiceSetChatClose").addEventListener("click",()=>{
  $("practiceSetChatWidget").hidden=true;
- $("practiceSetChatFrame").removeAttribute("src");
+ void removePracticeSetChatRealtimeChannel();
+ practiceSetChatQuestionId=null;
+ practiceSetChatConversationId=null;
 });
 window.addEventListener("storage",event=>{
  if(event.key==="bioscope-practice-conversation-preview-v2"&&activePracticeSet){
