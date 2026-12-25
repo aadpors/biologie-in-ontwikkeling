@@ -357,7 +357,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
             specification_ref: "domein A: A-code; anders bijvoorbeeld O1.2, specificatie 1",
             mastery_level: "vaardigheid of exacte sleutel uit masteryLevels",
             mastery_verb: "n.v.t. voor domein A; anders exact toegestaan werkwoord",
-            evidence: "minstens 3 tekens; concreet bewijs uit vraag/context/CV",
+            evidence: "minstens 20 tekens; concreet bewijs uit vraag/context/CV",
             additional_matches: [{
               endterm_code: "optionele tweede rechtstreeks getoetste eindterm",
               endterm_label: "exact label",
@@ -366,7 +366,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
               specification_ref: "exacte specificatie",
               mastery_level: "exact niveau",
               mastery_verb: "exact toegestaan werkwoord",
-              evidence: "minstens 3 tekens",
+              evidence: "minstens 20 tekens; concreet bewijs voor de aanvullende match",
               role: "waarom dit een zelfstandige tweede match is"
             }]
           },
@@ -396,6 +396,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         "Je bent een inhoudsredacteur voor BiNaS 7-hints in BioScope.",
         "De volledige BiNaS-PDF en de tabelpagina's zijn NIET beschikbaar in deze AI-run.",
         "Gebruik uitsluitend de meegeleverde eigen BioScope-tabelindex en bestaande metadata. Verzin nooit tabelnummers.",
+        "Motiveer elke gekozen tabel met minstens 20 tekens eigen inhoudelijke reden.",
         "Een nieuwe tabelkoppeling is altijd een kandidaat en niet inhoudelijk gevalideerd tegen de originele pagina.",
         "Schrijf twee concrete Nederlandse hintstappen in eigen woorden (minstens 24 tekens per stap) die aansluiten op de vraag, context en officiële beoordeling.",
         "Kopieer geen BiNaS-tekst, waarden, afbeeldingen of andere beschermde tabelinhoud.",
@@ -410,7 +411,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
           status: "ready|no_binas_needed|control_required",
           questionId: question.questionId,
           sourceFingerprint: question.sourceFingerprint,
-          referenceTables: [{ table: "bestaand tabel-ID", rationale: "eigen korte motivatie" }],
+          referenceTables: [{ table: "bestaand tabel-ID", rationale: "minstens 20 tekens; eigen inhoudelijke reden waarom deze tabel rechtstreeks relevant is" }],
           hints: [{ stage: 1, text: "..." }, { stage: 2, text: "..." }],
           uncertainties: []
         }

@@ -410,6 +410,23 @@ test("reviewer attestation requires all structured independent checks", () => {
 });
 
 
+
+test("review prompts state the same minimum evidence lengths as deterministic validators", () => {
+  const group = { exam: { level: "havo" }, context: { text: "Context voor de vraag." } };
+  const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy });
+  assert.match(syllabusPrompts.primary.outputSchema.current.evidence, /minstens 20 tekens/);
+  assert.match(syllabusPrompts.primary.outputSchema.current.additional_matches[0].evidence, /minstens 20 tekens/);
+
+  const binasPrompts = reviewPrompts({
+    lane: "binas",
+    question,
+    group,
+    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] }
+  });
+  assert.match(binasPrompts.system, /minstens 20 tekens eigen inhoudelijke reden/);
+  assert.match(binasPrompts.primary.outputSchema.referenceTables[0].rationale, /minstens 20 tekens/);
+});
+
 test("BiNaS reviewer prompt requests the same structured checks required by apply", () => {
   const prompts = reviewPrompts({
     lane: "binas",
