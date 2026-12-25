@@ -389,6 +389,7 @@ const practiceSetCode=(new URLSearchParams(location.search).get("oefenen")||"").
 let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTimers=new Map(),practiceSetFirstAttemptSaved=new Set(),practiceSetMissingQuestionIds=[];
 let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
 let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
+let practiceSetChatRequestToken=0;
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
@@ -1674,13 +1675,14 @@ async function syncPracticeSetChatRealtime(conversationId){
 async function loadPracticeSetChatThread(){
  const questionId=practiceSetChatQuestionId,setId=activePracticeSet?.id;
  if(!questionId||!setId||!learnerSession||!learnerUserId)return;
- const userId=learnerUserId;
+ const userId=learnerUserId,requestToken=++practiceSetChatRequestToken;
+ const conversationId=practiceSetChatConversationId;
  const result=await supabase.rpc("get_teacher_practice_set_thread",{
   p_practice_set_id:setId,
   p_question_id:questionId,
-  p_conversation_id:practiceSetChatConversationId
+  p_conversation_id:conversationId
  });
- if(result.error||!result.data)throw result.error||new Error("Het gesprek kon niet worden geladen.");
+ if(requestToken!==practiceSetChatRequestToken||result.error||!result.data)return;
  if(activePracticeSet?.id!==setId||practiceSetChatQuestionId!==questionId||learnerUserId!==userId)return;
  if(result.data.question_id!==questionId)throw new Error("Het gesprek hoort bij een andere examenvraag.");
  practiceSetChatConversationId=result.data.conversation_id||null;
@@ -1688,7 +1690,8 @@ async function loadPracticeSetChatThread(){
  const canSend=result.data.can_send===true;
  $("practiceSetChatInput").disabled=!canSend;
  $("practiceSetChatSend").disabled=!canSend||practiceSetChatSending;
- if(!canSend)setPracticeSetChatStatus("Nieuwe vragen stellen is voor deze oefenset uitgeschakeld.");
+ if(canSend)setPracticeSetChatStatus("");
+ else setPracticeSetChatStatus("Nieuwe vragen stellen is voor deze oefenset uitgeschakeld.");
  await syncPracticeSetChatRealtime(practiceSetChatConversationId);
 }
 function refreshPracticeSetChatThread(){
@@ -1716,11 +1719,12 @@ function openPracticeSetChat(questionId){
  $("practiceSetChatMinimize").textContent="Minimaliseren";
  $("practiceSetChatMinimize").setAttribute("aria-expanded","true");
  practiceSetChatQuestionId=questionId;
+ practiceSetChatRequestToken++;
  practiceSetChatConversationId=practiceSetConversations.get(questionId)?.conversation_id||null;
  $("practiceSetChatInput").value="";
- $("practiceSetChatInput").disabled=false;
- $("practiceSetChatSend").disabled=false;
- setPracticeSetChatStatus("");
+ $("practiceSetChatInput").disabled=true;
+ $("practiceSetChatSend").disabled=true;
+ setPracticeSetChatStatus("Gesprek laden…");
  renderPracticeSetChatMessages([]);
  refreshPracticeSetChatThread().then(()=>refreshPracticeSetConversations()).catch(()=>{});
 }
@@ -1739,6 +1743,7 @@ $("practiceSetChatCompose").addEventListener("submit",async event=>{
  if(!body){$("practiceSetChatInput").focus();return;}
  if(!practiceSetChatQuestionId||!activePracticeSet)return;
  practiceSetChatSending=true;
+ practiceSetChatRequestToken++;
  $("practiceSetChatSend").disabled=true;
  setPracticeSetChatStatus("Bericht wordt verstuurd…");
  try{
@@ -1758,7 +1763,7 @@ $("practiceSetChatCompose").addEventListener("submit",async event=>{
   setPracticeSetChatStatus(error.message||"Het bericht kon niet worden verstuurd.",true);
  }finally{
   practiceSetChatSending=false;
-  $("practiceSetChatSend").disabled=false;
+  $("practiceSetChatSend").disabled=!learnerSession||!practiceSetChatQuestionId;
  }
 });
 $("practiceSetChatInput").addEventListener("keydown",event=>{
