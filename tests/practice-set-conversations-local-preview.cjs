@@ -55,6 +55,7 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   assert.equal(await link.locator("svg").count(), 1, "De vraag moet een duidelijk chatpictogram tonen.");
   assert.equal(await link.evaluate(element => Boolean(element.closest(".answer-panel"))), true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld.");
+  const clickedLinkHandle = await link.elementHandle();
   await link.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => window.scrollY);
   await link.click();
@@ -64,6 +65,8 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     const root = document.querySelector("#practiceSetChatMessages");
     return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
+  assert.equal(await clickedLinkHandle.evaluate(element => element.isConnected), true,
+    "Het verversen van gespreksgegevens mag het aangeklikte chatpictogram niet uit de DOM verwijderen.");
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
   assert.equal(await page.evaluate(() => window.scrollY), scrollBefore,
