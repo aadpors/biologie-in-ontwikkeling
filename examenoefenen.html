@@ -409,6 +409,7 @@ const practiceSetCode=(new URLSearchParams(location.search).get("oefenen")||"").
 let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTimers=new Map(),practiceSetFirstAttemptSaved=new Set(),practiceSetMissingQuestionIds=[];
 let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
 let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
+let practiceSetChatScrollPosition=null;
 let practiceSetChatRequestToken=0;
 const practiceSetChatUnreadQuestionIds=new Set();
 const practiceSetChatToastState=new Map();
@@ -1830,6 +1831,7 @@ async function loadPracticeSetChatThread(){
  if(result.data.question_id!==questionId)throw new Error("Het gesprek hoort bij een andere examenvraag.");
  practiceSetChatConversationId=result.data.conversation_id||null;
  renderPracticeSetChatMessages(result.data.messages);
+ restorePracticeSetChatScroll();
  practiceSetChatUnreadQuestionIds.delete(questionId);
  updatePracticeSetChatUnreadUI();
  hidePracticeSetChatToast(questionId);
@@ -1853,8 +1855,13 @@ function refreshPracticeSetChatThread(){
   });
  return practiceSetChatRefreshPromise;
 }
+function restorePracticeSetChatScroll(position=practiceSetChatScrollPosition){
+ if(!position||!Number.isFinite(position.x)||!Number.isFinite(position.y))return;
+ window.scrollTo({left:position.x,top:position.y,behavior:"instant"});
+}
 function openPracticeSetChat(questionId){
  if(!activePracticeSet||!learnerSession||!learnerUserId)return;
+ practiceSetChatScrollPosition={x:window.scrollX,y:window.scrollY};
  hidePracticeSetChatToast(questionId);
  const question=state.allQuestions.find(item=>item.id===questionId);
  if(!question)return;
@@ -1864,6 +1871,8 @@ function openPracticeSetChat(questionId){
  $("practiceSetChatWidget").hidden=false;
  $("practiceSetChatWidget").classList.remove("is-minimized");
  renderPracticeSetChatToasts();
+ restorePracticeSetChatScroll();
+ requestAnimationFrame(()=>restorePracticeSetChatScroll());
  $("practiceSetChatMinimize").textContent="Minimaliseren";
  $("practiceSetChatMinimize").setAttribute("aria-expanded","true");
  practiceSetChatQuestionId=questionId;
@@ -1874,7 +1883,10 @@ function openPracticeSetChat(questionId){
  $("practiceSetChatSend").disabled=true;
  setPracticeSetChatStatus("Gesprek laden…");
  renderPracticeSetChatMessages([]);
- refreshPracticeSetChatThread().then(()=>refreshPracticeSetConversations()).catch(()=>{});
+ refreshPracticeSetChatThread().then(async()=>{
+  await refreshPracticeSetConversations();
+  restorePracticeSetChatScroll();
+ }).catch(()=>{});
 }
 $("contextStage").addEventListener("click",event=>{
  const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
@@ -1949,6 +1961,7 @@ $("practiceSetChatClose").addEventListener("click",()=>{
  renderPracticeSetChatToasts();
  practiceSetChatQuestionId=null;
  practiceSetChatConversationId=null;
+ practiceSetChatScrollPosition=null;
 });
 window.addEventListener("pagehide",()=>{void removePracticeSetChatRealtimeChannel();});
 window.addEventListener("pageshow",()=>{
@@ -1973,7 +1986,7 @@ supabase.auth.onAuthStateChange((event)=>{
  practiceSetConversations.clear();
  if(practiceSetConversationPoll){clearInterval(practiceSetConversationPoll);practiceSetConversationPoll=null;}
  $("practiceSetChatWidget").hidden=true;
- practiceSetChatQuestionId=null;practiceSetChatConversationId=null;
+ practiceSetChatQuestionId=null;practiceSetChatConversationId=null;practiceSetChatScrollPosition=null;
  practiceSetChatUnreadQuestionIds.clear();practiceSetChatToastState.clear();updatePracticeSetChatUnreadUI();renderPracticeSetChatToasts();
  void removePracticeSetChatRealtimeChannel();
  $("practiceSetConversationNotice").hidden=true;
