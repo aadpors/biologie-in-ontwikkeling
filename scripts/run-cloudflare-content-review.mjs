@@ -71,7 +71,7 @@ function persistUsage(filename, usage) {
 
 function readUsage(filename) {
   if (!fs.existsSync(filename)) {
-    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, lastUpdatedAt: null, modelAccessBlocked: false };
+    return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, requestAttempts: 0, lastUpdatedAt: null, modelAccessBlocked: false };
   }
   const value = readJson(filename, "Cloudflare-verbruiksregister");
   if (value.schemaVersion !== 1) throw new Error("Onbekende versie van het Cloudflare-verbruiksregister.");
@@ -81,6 +81,7 @@ function readUsage(filename) {
       dayUtc: utcDay(),
       estimatedNeuronsReserved: 0,
       calls: 0,
+      requestAttempts: 0,
       lastUpdatedAt: null,
       quotaBlockedUntil: null,
       modelAccessBlocked: value.modelAccessBlocked === true,
@@ -455,6 +456,9 @@ async function main() {
       };
 
       try {
+        usage.requestAttempts = (usage.requestAttempts || 0) + 1;
+        usage.lastUpdatedAt = new Date().toISOString();
+        persistUsage(usagePath, usage);
         const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages, apiToken, accountId);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
@@ -491,6 +495,9 @@ async function main() {
         }
 
         const secondPrompt = prompts.reviewer();
+        usage.requestAttempts = (usage.requestAttempts || 0) + 1;
+        usage.lastUpdatedAt = new Date().toISOString();
+        persistUsage(usagePath, usage);
         const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages, apiToken, accountId);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
