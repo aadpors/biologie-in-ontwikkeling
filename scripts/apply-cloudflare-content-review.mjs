@@ -201,8 +201,14 @@ function main() {
     }
 
     const prior = ledger.questions?.[questionId]?.[review.lane];
+    const priorWasMalformedModelOutput = prior?.status === "control_required" &&
+      Array.isArray(prior.errors) &&
+      prior.errors.some(error =>
+        /Modeluitvoer is geen geldig JSON-object|Functieargumenten van het model zijn geen geldig JSON-object|Modeluitvoer is afgekapt|bioscope_submit_review-functieaanroep/i.test(String(error))
+      );
     if (prior?.sourceFingerprint === item.sourceFingerprint &&
-        ["machine_verified", "machine_verified_no_binas_needed", "candidate_requires_private_binas_page", "control_required"].includes(prior.status)) {
+        ["machine_verified", "machine_verified_no_binas_needed", "candidate_requires_private_binas_page", "control_required"].includes(prior.status) &&
+        !priorWasMalformedModelOutput) {
       skipped.push({ questionId, reason: "same_fingerprint_already_recorded" });
       continue;
     }
