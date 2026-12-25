@@ -148,9 +148,10 @@ async function installMock(page) {
     assert.equal(await student.locator("#contextStage .question-item").count(), 1, "De gedeelde vraag moet met de bestaande normale vraagweergave worden gerenderd");
     assert.equal(await student.locator(".student-question").count(), 0, "De oude aparte gedeelde-setrenderer mag niet meer worden gebruikt");
     assert.equal(await student.locator("#leavePracticeSet").innerText(), "Verlaat deze oefenset");
-    const askTeacherLink = student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-question-conversation a');
+    const askTeacherSlot = student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-question-conversation');
+    const askTeacherLink = askTeacherSlot.locator("a.teacher-chat-icon-link");
     await askTeacherLink.waitFor({ state: "visible" });
-    assert.match(await askTeacherLink.innerText(), /Vraag stellen aan docent/);
+    assert.match(await askTeacherSlot.locator(".teacher-chat-icon-label").innerText(), /Vraag stellen aan docent/);
     const practiceUrl = student.url();
     await askTeacherLink.click();
     await student.locator("#practiceSetChatWidget").waitFor({ state: "visible" });
@@ -179,7 +180,7 @@ async function installMock(page) {
     await student.locator("#practiceSetConversationNotice").waitFor({ state: "visible" });
     const updatedQuestionLink = student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-question-conversation a');
     await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .conversation-unread-dot').waitFor({ state: "attached" });
-    assert.match(await updatedQuestionLink.innerText(), /Gesprek met docent/,
+    assert.match(await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-chat-icon-label').innerText(), /Gesprek met docent/,
       "Een ongelezen docentreactie moet bij de betreffende examenvraag als gesprek zichtbaar blijven.");
     await student.locator('#practiceSetChatToastList .practice-set-chat-toast[data-question-id="havo-2023-t1-q23"]').waitFor({ state: "visible" });
     assert.equal(await student.evaluate(() => window.__practiceSetStarted?.p_practice_set_id), "b9c50d3d-116f-4cec-9f62-89bb4ebc82a3", "Startregistratie moet de correcte oefenset gebruiken");
