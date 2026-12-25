@@ -40,6 +40,22 @@ body.thread-page{font-family:'DM Sans',Arial,sans-serif}
 .thread-login button{margin-top:12px}
 .thread-empty{padding:18px;border:1px dashed var(--bs-line);border-radius:9px;color:var(--bs-muted);font-size:13px}
 @media(max-width:620px){.thread-main{padding:16px 14px 50px}.thread-panel{padding:15px}.thread-message{max-width:94%}}
+body.thread-embedded{margin:0;overflow:hidden;background:#fff}
+body.thread-embedded .bs-topbar,body.thread-embedded .bs-page-hero,body.thread-embedded .bs-footer{display:none!important}
+body.thread-embedded .thread-main{display:block;width:100%;max-width:none;height:100vh;margin:0;padding:10px;overflow:hidden}
+body.thread-embedded #thread-content:not([hidden]){display:grid;grid-template-rows:auto minmax(130px,1fr) minmax(240px,1.2fr);gap:8px;height:100%;min-height:0}
+body.thread-embedded #thread-content>.thread-panel{min-height:0;padding:10px;border-radius:9px;overflow:hidden}
+body.thread-embedded #thread-content>.thread-panel:nth-child(2){overflow:auto}
+body.thread-embedded #thread-content>.thread-panel:nth-child(3){display:flex;flex-direction:column;overflow:auto}
+body.thread-embedded .thread-header h1{font-size:20px}
+body.thread-embedded .thread-source-list{gap:8px}
+body.thread-embedded .thread-source-card{padding:8px}
+body.thread-embedded .thread-source-card img{max-height:150px}
+body.thread-embedded .thread-messages{max-height:170px;overflow:auto}
+body.thread-embedded .thread-compose{gap:7px;margin-top:10px;padding-top:10px}
+body.thread-embedded .thread-compose textarea{min-height:65px}
+body.thread-embedded .thread-empty{padding:10px}
+body.thread-embedded #thread-login,body.thread-embedded #thread-error{margin:10px;padding:14px}
 </style>
 </head>
 <body class="exam-page thread-page">
@@ -93,6 +109,7 @@ const { createClient } = await (localPreview ? import("./preview/practice-set-co
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
+if(params.get("embed")==="1")document.body.classList.add("thread-embedded");
 const setId=(params.get("set")||"").trim();
 const questionId=(params.get("question")||"").trim();
 let conversationId=(params.get("conversation")||"").trim()||null;
