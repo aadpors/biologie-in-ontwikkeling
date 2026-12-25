@@ -9,8 +9,8 @@ Status: implementatie en lokale preview in pull request #180. Niet gemerged en n
 - Het gesprek wordt uniek bepaald door oefenset, leerling en canoniek vraag-ID. De berichtgeschiedenis blijft bewaard en gesprekken van verschillende vragen worden nooit samengevoegd.
 - Het uitschakelen van de instelling voorkomt nieuwe gesprekken. Bestaande gesprekken blijven leesbaar en beantwoordbaar.
 - De rapportage toont per leerling en vraag een link met ongelezenstatus.
-- De gesprekspagina toont de examenvraag en relevante contextfragmenten. Leerlingen zien geen correctievoorschrift; de bevoegde eigenaar-docent ziet ook het correctievoorschrift en het opgeslagen leerlingantwoord.
-- Ongelezen docentberichten worden in de oefenmodule gemeld. De oefenmodule ververst de gespreksstatus bij focus en iedere 30 seconden; de gesprekspagina ververst iedere 20 seconden.
+- De zelfstandige gesprekspagina kan de examenvraag en relevante contextfragmenten tonen. Het zwevende leerlingchatvenster toont bewust alleen de berichtgeschiedenis en het invoerveld; de vraag blijft herkenbaar in de balk erboven. Leerlingen zien geen correctievoorschrift; de bevoegde eigenaar-docent ziet op de zelfstandige gesprekspagina ook het correctievoorschrift en het opgeslagen leerlingantwoord.
+- Ongelezen docentberichten worden in de oefenmodule gemeld. Wanneer het gesprek open is, worden nieuwe berichten direct via een privé Supabase Realtime Broadcast-kanaal afgeleverd; een periodieke herlaadcontrole blijft als terugval beschikbaar.
 - De Edge Function voor e-mailnotificaties is voorbereid, maar niet uitgerold en niet geconfigureerd. De lokale preview verstuurt nooit e-mail.
 
 ## Lokale testomgeving met twee volledige contextgroepen
@@ -41,7 +41,7 @@ De browserproef controleert:
 - dat de docent beide gesprekken afzonderlijk in de rapportage ziet en kan beantwoorden;
 - dat berichten niet tussen examenvragen lekken en dat de leerling geen correctievoorschrift ziet.
 
-De lokale preview simuleert docent- en leerlingrollen in één browser. De snelheid van berichten tussen twee onafhankelijke browsers en echte pushmeldingen worden hiermee niet getest. De huidige online melding in de oefenmodule ververst bij focus en met een pollinginterval; dit is geen garantie op directe realtime-aflevering.
+De lokale preview simuleert docent- en leerlingrollen in twee browserpagina's op dezelfde browseropslag. De echte Realtime-aflevering wordt afzonderlijk door de lokale Supabase-integratietest gecontroleerd. Browser-pushmeldingen wanneer de website volledig is gesloten vallen buiten deze wijziging.
 
 ## Automatische controles en beveiliging
 
