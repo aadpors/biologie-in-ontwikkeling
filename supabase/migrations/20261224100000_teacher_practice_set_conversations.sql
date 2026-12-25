@@ -385,10 +385,12 @@ revoke all on function public.get_practice_set_message_notification(uuid,uuid,uu
 grant execute on function public.get_practice_set_message_notification(uuid,uuid,uuid) to service_role;
 
 
--- Live updates use a private Realtime Broadcast topic per conversation.
--- Only the learner in the conversation and the owning teacher may subscribe.
--- The event contains identifiers only; the client re-fetches message bodies through the
--- existing participant-checked thread RPC.
+-- Live updates use two private, set-scoped topics:
+-- * owner topic: visible only to the owning teacher;
+-- * learner topic: visible only to that learner for that set.
+-- Each event carries identifiers and sender role only. Clients fetch the body using
+-- the existing participant-checked RPC. This allows toasts and the report to update
+-- even when a particular conversation window is minimized or closed.
 create or replace function bioscope_private.can_receive_teacher_practice_set_broadcast()
 returns boolean
 language sql
@@ -400,24 +402,28 @@ as $fn$
   select 1
   from bioscope_private.teacher_practice_set_conversations c
   join public.teacher_practice_sets s on s.id=c.practice_set_id
-  where ('teacher-practice-set:' || c.id::text)=(select realtime.topic())
-    and (
-     (
-      c.learner_id=(select auth.uid())
-      and not coalesce(((select auth.jwt())->>'is_anonymous')::boolean,true)
-      and coalesce((select auth.jwt())->'app_metadata'->>'role','') not in ('admin','teacher')
-      and exists(select 1 from public.bioscope_learner_profiles p where p.user_id=(select auth.uid()))
-     )
-     or
-     (public.is_bioscope_teacher() and s.owner_id=(select auth.uid()))
-    )
+  where
+   (
+    (select realtime.topic())=('teacher-practice-set-owner:' || s.id::text)
+    and public.is_bioscope_teacher()
+    and s.owner_id=(select auth.uid())
+   )
+   or
+   (
+    (select realtime.topic())=('teacher-practice-set-learner:' || c.learner_id::text || ':' || s.id::text)
+    and c.learner_id=(select auth.uid())
+    and not coalesce(((select auth.jwt())->>'is_anonymous')::boolean,true)
+    and coalesce((select auth.jwt())->'app_metadata'->>'role','') not in ('admin','teacher')
+    and exists(select 1 from public.bioscope_learner_profiles p where p.user_id=(select auth.uid()))
+   )
  );
 $fn$;
 revoke all on function bioscope_private.can_receive_teacher_practice_set_broadcast() from public,anon;
 grant execute on function bioscope_private.can_receive_teacher_practice_set_broadcast() to authenticated;
 
 drop policy if exists "BioScope conversation participants receive private broadcasts" on realtime.messages;
-create policy "BioScope conversation participants receive private broadcasts"
+drop policy if exists "BioScope set participants receive private broadcasts" on realtime.messages;
+create policy "BioScope set participants receive private broadcasts"
 on realtime.messages
 for select
 to authenticated
@@ -432,14 +438,35 @@ language plpgsql
 security definer
 set search_path=''
 as $fn$
+declare
+ v_set_id uuid;
+ v_learner_id uuid;
+ v_payload jsonb;
 begin
+ select c.practice_set_id,c.learner_id
+ into v_set_id,v_learner_id
+ from bioscope_private.teacher_practice_set_conversations c
+ where c.id=new.conversation_id;
+ if v_set_id is null or v_learner_id is null then return new; end if;
+
+ v_payload:=jsonb_build_object(
+  'practice_set_id',v_set_id,
+  'conversation_id',new.conversation_id,
+  'message_id',new.id,
+  'question_id',(select c.question_id from bioscope_private.teacher_practice_set_conversations c where c.id=new.conversation_id),
+  'sender_role',new.sender_role
+ );
+
  perform realtime.send(
-  jsonb_build_object(
-   'conversation_id',new.conversation_id,
-   'message_id',new.id
-  ),
+  v_payload,
   'message_created',
-  'teacher-practice-set:' || new.conversation_id::text,
+  'teacher-practice-set-owner:' || v_set_id::text,
+  true
+ );
+ perform realtime.send(
+  v_payload,
+  'message_created',
+  'teacher-practice-set-learner:' || v_learner_id::text || ':' || v_set_id::text,
   true
  );
  return new;
