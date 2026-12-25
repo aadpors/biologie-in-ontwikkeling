@@ -17,7 +17,8 @@ import {
   validateSyllabusResult,
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
-  verifyQuestionImages
+  verifyQuestionImages,
+  verifiedImageDataUrl
 } from "./cloudflare-content-review-utils.mjs";
 
 const ROOT = process.cwd();
@@ -107,7 +108,12 @@ export function responseNeurons(model, payload) {
 
 async function callModel(model, system, prompt, images, token, accountId) {
   const content = [];
-  for (const image of images) content.push({ type: "image_url", image_url: { url: image.url } });
+  for (const image of images) {
+    if (typeof image.dataUrl !== "string" || !image.dataUrl.startsWith("data:image/")) {
+      throw new Error("Modelafbeelding is niet als gecontroleerde inline data-URL voorbereid.");
+    }
+    content.push({ type: "image_url", image_url: { url: image.dataUrl } });
+  }
   content.push({ type: "text", text: JSON.stringify(prompt) });
   const url = "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/" + model;
   let response;
@@ -283,6 +289,29 @@ async function main() {
         continue;
       }
 
+      let modelImages;
+      try {
+        modelImages = images.images.map(image => ({
+          ...image,
+          // Workers AI REST accepts image data URLs, not a remote GitHub URL.
+          // Bytes come only from the SHA-256-verified cache and stay in memory.
+          dataUrl: verifiedImageDataUrl(image, verifiedImageCache)
+        }));
+      } catch (error) {
+        output.results.push({
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          bundlePath: question.bundlePath,
+          bundleSha256: question.bundleSha256,
+          status: "control_required",
+          imageCount: images.images.length,
+          imageIntegrity: "not_verified",
+          errors: [String(error.message || error)],
+          reviewer: null
+        });
+        continue;
+      }
+
       const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
@@ -311,7 +340,7 @@ async function main() {
       };
 
       try {
-        const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, images.images, apiToken, accountId);
+        const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages, apiToken, accountId);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
         if (first.usage.estimatedNeurons > reserve) {
@@ -347,7 +376,7 @@ async function main() {
         }
 
         const secondPrompt = prompts.reviewer();
-        const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, images.images, apiToken, accountId);
+        const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages, apiToken, accountId);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
         const measuredPair = first.usage.estimatedNeurons + second.usage.estimatedNeurons;
