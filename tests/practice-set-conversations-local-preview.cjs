@@ -53,8 +53,12 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   assert.match(await link.getAttribute("aria-label"), /vraag|gesprek/i,
     "Het chaticoontje moet een toegankelijke naam hebben.");
   assert.equal(await link.locator("svg").count(), 1, "De vraag moet een duidelijk chatpictogram tonen.");
-  assert.equal(await link.evaluate(element => Boolean(element.closest(".answer-panel"))), true,
-    "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld.");
+  const answerPanelPlacement = await link.evaluate(element => ({
+    insideAnswerPanel: Boolean(element.closest(".answer-panel")),
+    ancestors: (() => { const items=[]; for(let node=element;node&&items.length<9;node=node.parentElement) items.push({tag:node.tagName,className:node.className}); return items; })()
+  }));
+  assert.equal(answerPanelPlacement.insideAnswerPanel, true,
+    "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld: " + JSON.stringify(answerPanelPlacement));
   // This page uses smooth scrolling globally. Finish the test's own scroll-to-target
   // before measuring the baseline, so Playwright's visibility preparation is not
   // mistaken for a scroll caused by opening the chat.
