@@ -1425,3 +1425,12 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - Validate website-run `51774889970` en Publish reviewed exams-run `51774889939` zijn op 25 december 2026 om 11:04 UTC gestart; ten tijde van deze update waren ze nog niet afgerond. Controleer jobs/logs en repareer eventuele fouten voordat de PR verder kan.
 - Actuele PR-head bij deze handover: `a7260a5b4b0499252107b1c5419c9310bbab7b65`. PR #179 blijft open, draft en niet gemerged.
 - Geen Cloudflare-AI-modelcalls, geen R2-acties, geen Worker-deployment en geen betaalde resources. De Workers Free-gates blijven dicht; BiNaS-PDF blijft privé.
+
+
+## Reviewer ziet geen primaire AI-kandidaat meer — 25 december 2026
+
+- Inhoudelijke audit wees uit dat de tweede modelaanroep eerder weliswaar instructie kreeg eerst zelfstandig te redeneren, maar de primaire AI-uitkomst in dezelfde prompt ontving. Dit bood onvoldoende bescherming tegen anchoring.
+- In de nieuwe implementatie krijgt de reviewer alleen de bronvraag/context/het officiële correctievoorschrift en de relevante officiële taxonomie of BiNaS-tabelindex; huidige rubricering, bestaande hints en primaire AI-uitvoer zijn uit de reviewerprompt verwijderd.
+- De reviewer levert een eigen gestructureerde beoordeling. Runner en apply vergelijken daarna exact de kernvelden: bij syllabus primaire en aanvullende eindterm, concept, specificatie, niveau en werkwoord; bij BiNaS status en set tabel-ID's. Afwijking of ontbrekende beoordeling wordt geweigerd.
+- Tests toegevoegd voor prompt-isolatie, overeenkomende/afwijkende syllabus- en BiNaS-beoordelingen en weigering zonder voortgangs-/ledgermutatie. Deze wijziging staat op de huidige PR-branch; CI moet nog volledig groen worden verklaard.
+- Deze verbetering verkleint anchoring, maar twee modellen kunnen dezelfde fout maken. Menselijke steekproef/goedkeuring blijft nodig. Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources.

@@ -22,6 +22,55 @@ export function validateReviewerAttestation(verifier, question) {
     Boolean(verifier.checks && REVIEWER_CHECKS.every(key => verifier.checks[key] === true));
 }
 
+function exactFieldsMatch(left, right, fields) {
+  return fields.every(field => left?.[field] === right?.[field]);
+}
+
+function normalizedAdditionalMatches(matches) {
+  if (!Array.isArray(matches)) return null;
+  const fields = ["endterm_code", "endterm_label", "concept_code", "specification_ref", "mastery_level", "mastery_verb"];
+  const values = matches.map(match => {
+    if (!match || typeof match !== "object") return null;
+    return Object.fromEntries(fields.map(field => [field, match[field]]));
+  });
+  if (values.some(value => value === null)) return null;
+  return values.sort((a, b) => String(a.endterm_code).localeCompare(String(b.endterm_code)));
+}
+
+/**
+ * Compare a verifier's independently produced assessment with the primary
+ * candidate. The verifier prompt never receives the primary candidate.
+ */
+export function reviewerAssessmentMatchesPrimary(lane, primary, verifier) {
+  const assessment = verifier?.assessment;
+  if (!assessment || typeof assessment !== "object" || !Array.isArray(assessment.uncertainties) ||
+      assessment.uncertainties.length !== 0 || assessment.status !== primary?.status) return false;
+
+  if (lane === "syllabus") {
+    const fields = ["endterm_code", "endterm_label", "concept_code", "specification_ref", "mastery_level", "mastery_verb"];
+    if (!exactFieldsMatch(primary?.current, assessment.current, fields)) return false;
+    const primaryAdditional = normalizedAdditionalMatches(primary?.current?.additional_matches);
+    const verifierAdditional = normalizedAdditionalMatches(assessment.additional_matches);
+    return primaryAdditional !== null && verifierAdditional !== null &&
+      JSON.stringify(primaryAdditional) === JSON.stringify(verifierAdditional);
+  }
+
+  if (lane === "binas") {
+    if (!Array.isArray(primary?.referenceTables) || !Array.isArray(assessment.referenceTables) ||
+        !Array.isArray(assessment.answerRequirements) ||
+        assessment.answerRequirements.length === 0 ||
+        assessment.answerRequirements.some(value => typeof value !== "string" || !value.trim())) return false;
+    const primaryIds = primary.referenceTables.map(reference => reference?.table);
+    const verifierIds = assessment.referenceTables;
+    if ([...primaryIds, ...verifierIds].some(value => typeof value !== "string" || !value.trim())) return false;
+    if (new Set(primaryIds).size !== primaryIds.length || new Set(verifierIds).size !== verifierIds.length) return false;
+    return JSON.stringify([...primaryIds].sort()) === JSON.stringify([...verifierIds].sort()) &&
+      (primary.status !== "no_binas_needed" || (primaryIds.length === 0 && verifierIds.length === 0));
+  }
+
+  return false;
+}
+
 export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
@@ -323,6 +372,17 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
     existingBiNaSResources: question.existingBiNaSResources,
     existingHints: question.preparedHints
   };
+  // The verifier sees primary evidence, but no current rubric, prior hints or
+  // primary model output. This avoids direct candidate anchoring.
+  const independentSource = {
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    exam: group.exam,
+    context: group.context,
+    question: question.question,
+    officialAssessment: question.officialAssessment,
+    editorialNotes: question.editorialNotes
+  };
   if (lane === "syllabus") {
     const level = group.exam.level;
     const syllabus = taxonomy?.rubriceringGuidance2028?.specificationTextByLevel?.[level]?.content;
@@ -373,13 +433,39 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
           uncertainties: []
         }
       },
-      reviewer: (primary) => ({
-        task: "Voer eerst een eigen inhoudelijke beoordeling uit op basis van source, officiële syllabus, validEndterms en het correctievoorschrift; leid zelf de juiste code, specificatie, bewijs en beleidsstatus af voordat je proposedReview leest. Behandel proposedReview als een onbewezen kandidaat en niet als bron of autoriteit. Vergelijk je eigen afleiding daarna met proposedReview en probeer actief fouten of ontbrekende matches te vinden. Keur alleen goed als beide inhoudelijk overeenkomen en elke code en specificatie exact bestaat, de toetsing direct is, bewijs aansluit op CV en context, en geen CE/SE of havo/vwo-verwarring bestaat. Als je eigen beoordeling afwijkt of onzeker is: reject.",
-        source,
+      reviewer: () => ({
+        task: "Voer zelfstandig een volledige CE-2028-detailrubricering uit op basis van uitsluitend independentSource, de officiële syllabus en validEndterms. Je krijgt geen rubricering of kandidaatuitkomst van een ander model te zien. Leid zelf de primaire eindterm, het concept, de exacte specificatie, het beheersingsniveau en het werkwoord af, plus eventuele zelfstandige aanvullende matches. Controleer vraag, contextbeelden en het officiële correctievoorschrift samen. Gebruik geen SLO-indeling vanaf 2029 en geen uitsluitend-SE-onderdelen. Vwo A15/A16 heeft een broninconsistentie: kies control_required. Havo P4.4 blijft P4.4 met officiële crosswalk F2; bedenk geen F2.4. Geef bij twijfel reject of assessment.status=control_required. Vul de vier checks alleen true in als je ze werkelijk hebt uitgevoerd.",
+        independentSource,
         officialSyllabusSpecificationText: syllabus,
         validEndterms: validCodes,
-        proposedReview: primary,
-        outputSchema: { verdict: "pass|reject", questionId: question.questionId, sourceFingerprint: question.sourceFingerprint, checks: { source_content: true, taxonomy_or_table_index: true, official_answer_alignment: true, policy_and_uncertainty: true }, issues: [], rationale: "minstens 40 tekens met concrete bevindingen" }
+        outputSchema: {
+          verdict: "pass|reject",
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          assessment: {
+            status: "ready|control_required",
+            current: {
+              endterm_code: "zelfstandig afgeleide exacte code",
+              endterm_label: "exact label",
+              concept_code: "exact concept",
+              specification_ref: "exacte syllabusreferentie",
+              mastery_level: "exact niveau",
+              mastery_verb: "exact toegestaan werkwoord"
+            },
+            additional_matches: [{
+              endterm_code: "exacte code",
+              endterm_label: "exact label",
+              concept_code: "exact concept",
+              specification_ref: "exacte syllabusreferentie",
+              mastery_level: "exact niveau",
+              mastery_verb: "exact toegestaan werkwoord"
+            }],
+            uncertainties: []
+          },
+          checks: { source_content: true, taxonomy_or_table_index: true, official_answer_alignment: true, policy_and_uncertainty: true },
+          issues: [],
+          rationale: "minstens 40 tekens met concrete bevindingen"
+        }
       })
     };
   }
@@ -416,15 +502,20 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
           uncertainties: []
         }
       },
-      reviewer: (primary) => ({
-        task: "Beoordeel eerst source en tableIndex zelfstandig en bepaal zelf of BiNaS rechtstreeks nodig is en welke bekende tabel-ID eventueel relevant is, zonder proposedReview te volgen. Behandel proposedReview als een onbewezen kandidaat; vergelijk je eigen oordeel pas daarna met de voorgestelde koppeling en hints. Controleer expliciet: (1) vraag en context zijn correct gelezen, (2) iedere tabel-ID bestaat in tableIndex en past rechtstreeks bij de vraag, (3) hints sluiten aan op het officiële correctievoorschrift zonder het antwoord weg te geven, en (4) er wordt geen BiNaS-inhoud gekopieerd of beweerd dat de niet-beschikbare originele pagina is gecontroleerd. Zet alle vier checks alleen op true als je ze daadwerkelijk hebt uitgevoerd. Verwerp een niet-bestaand tabel-ID, een tabel die de vraag niet rechtstreeks helpt, hints die het antwoord weggeven, hints die BiNaS-tabelinhoud kopiëren of een onbewezen claim dat de originele BiNaS-pagina is gecontroleerd. De originele BiNaS-pagina is niet beschikbaar; erken die beperking. Als eigen beoordeling en kandidaat verschillen of onzeker zijn: reject.",
-        source,
+      reviewer: () => ({
+        task: "Voer zelfstandig een BiNaS-beoordeling uit op basis van uitsluitend independentSource en tableIndex. Je krijgt geen tabelkeuze of hinttekst van een ander model te zien. Bepaal zelf of BiNaS rechtstreeks nodig is en selecteer uitsluitend bestaande tabel-ID's die direct relevant zijn. Leid uit het officiële correctievoorschrift zelfstandig af welke inhoudelijke kennis de leerling moet gebruiken. De originele BiNaS-pagina's zijn niet beschikbaar: beweer nooit dat je de exacte pagina of tabelinhoud hebt gecontroleerd. Kopieer geen BiNaS-inhoud. Kies no_binas_needed alleen als geen tabel rechtstreeks iets toevoegt; bij onzekerheid assessment.status=control_required en verdict=reject. Vul de vier checks alleen true in als je ze werkelijk hebt uitgevoerd.",
+        independentSource,
         tableIndex: tables,
-        proposedReview: primary,
         outputSchema: {
           verdict: "pass|reject",
           questionId: question.questionId,
           sourceFingerprint: question.sourceFingerprint,
+          assessment: {
+            status: "ready|no_binas_needed|control_required",
+            referenceTables: ["zelfstandig geselecteerde bestaande tabel-ID's"],
+            answerRequirements: ["minstens één zelfstandig uit het officiële correctievoorschrift afgeleid leerdoel of antwoordvereiste"],
+            uncertainties: []
+          },
           checks: { source_content: true, taxonomy_or_table_index: true, official_answer_alignment: true, policy_and_uncertainty: true },
           issues: [],
           rationale: "minstens 40 tekens met concrete bevindingen"

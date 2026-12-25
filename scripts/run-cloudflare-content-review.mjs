@@ -15,6 +15,7 @@ import {
   validateBinasResult,
   validateSyllabusResult,
   validateReviewerAttestation,
+  reviewerAssessmentMatchesPrimary,
   verifyQuestionImages
 } from "./cloudflare-content-review-utils.mjs";
 
@@ -165,8 +166,9 @@ function getTaxonomyCodes(taxonomy, level) {
   return taxonomy?.levels?.[level]?.["2028"]?.endterms || [];
 }
 
-function reviewerResultMatches(verifier, question) {
-  return validateReviewerAttestation(verifier, question);
+function reviewerResultMatches(verifier, question, lane, primary) {
+  return validateReviewerAttestation(verifier, question) &&
+    reviewerAssessmentMatchesPrimary(lane, primary, verifier);
 }
 async function main() {
   const options = parseArgs(process.argv);
@@ -342,7 +344,7 @@ async function main() {
           continue;
         }
 
-        const secondPrompt = prompts.reviewer(resultRecord.primary);
+        const secondPrompt = prompts.reviewer();
         const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, images.images, apiToken, accountId);
         usage.calls += 1;
         usage.lastUpdatedAt = new Date().toISOString();
@@ -352,7 +354,7 @@ async function main() {
         resultRecord.reviewer = parseJsonResponse(second.payload);
         resultRecord.reviewerUsage = second.usage;
 
-        if (!reviewerResultMatches(resultRecord.reviewer, question)) {
+        if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
           resultRecord.errors.push("independent_model_review_failed_or_disagreed");
           resultRecord.status = "control_required";
         } else if (selectedLane === "syllabus") {

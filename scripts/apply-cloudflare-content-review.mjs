@@ -8,7 +8,8 @@ import {
   sha256,
   validateBinasResult,
   validateSyllabusResult,
-  validateReviewerAttestation
+  validateReviewerAttestation,
+  reviewerAssessmentMatchesPrimary
 } from "./cloudflare-content-review-utils.mjs";
 
 const ROOT = process.cwd();
@@ -162,7 +163,8 @@ function main() {
     if (item.status === "machine_verified" || item.status === "machine_verified_no_binas_needed" ||
         item.status === "candidate_requires_private_binas_page") {
       if (!verifierPass || !item.primary ||
-          item.primary.questionId !== questionId || item.primary.sourceFingerprint !== item.sourceFingerprint) {
+          item.primary.questionId !== questionId || item.primary.sourceFingerprint !== item.sourceFingerprint ||
+          !reviewerAssessmentMatchesPrimary(review.lane, item.primary, item.reviewer)) {
         skipped.push({ questionId, reason: "primary_or_independent_reviewer_attestation_invalid" });
         continue;
       }

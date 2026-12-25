@@ -15,6 +15,7 @@ import {
   validateBinasResult,
   validateSyllabusResult,
   validateReviewerAttestation,
+  reviewerAssessmentMatchesPrimary,
   reviewPrompts
 } from "../scripts/cloudflare-content-review-utils.mjs";
 import {
@@ -392,6 +393,83 @@ test("apply binds each review to the exact manifest fingerprint, hash and safe b
 });
 
 
+
+test("reviewer assessment must independently match the primary syllabus mapping", () => {
+  const primary = {
+    status: "ready",
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "verklaren",
+      mastery_verb: "Uitleggen"
+    }
+  };
+  const reviewer = {
+    assessment: {
+      status: "ready",
+      current: { ...primary.current },
+      additional_matches: [],
+      uncertainties: []
+    }
+  };
+  assert.equal(reviewerAssessmentMatchesPrimary("syllabus", primary, reviewer), true);
+  assert.equal(reviewerAssessmentMatchesPrimary("syllabus", primary, {
+    assessment: { ...reviewer.assessment, current: { ...primary.current, endterm_code: "P4" } }
+  }), false);
+  assert.equal(reviewerAssessmentMatchesPrimary("syllabus", primary, {
+    assessment: { ...reviewer.assessment, additional_matches: [{ endterm_code: "O1" }] }
+  }), false);
+  assert.equal(reviewerAssessmentMatchesPrimary("syllabus", primary, {
+    assessment: { ...reviewer.assessment, uncertainties: ["twijfel"] }
+  }), false);
+});
+
+test("reviewer assessment must independently match BiNaS status and table IDs", () => {
+  const primary = {
+    status: "ready",
+    referenceTables: [{ table: "84C1", rationale: "Deze tabel ondersteunt rechtstreeks de gevraagde anatomische herkenning." }]
+  };
+  const reviewer = { assessment: { status: "ready", referenceTables: ["84C1"], answerRequirements: ["structuur en functie"], uncertainties: [] } };
+  assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, reviewer), true);
+  assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
+    assessment: { ...reviewer.assessment, referenceTables: ["84C2"] }
+  }), false);
+  assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
+    assessment: { ...reviewer.assessment, status: "no_binas_needed" }
+  }), false);
+  assert.equal(reviewerAssessmentMatchesPrimary("binas", { status: "no_binas_needed", referenceTables: [] }, {
+    assessment: { status: "no_binas_needed", referenceTables: [], answerRequirements: ["de gevraagde kennis"], uncertainties: [] }
+  }), true);
+  assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
+    assessment: { status: "ready", referenceTables: ["84C1", "84C1"], answerRequirements: ["vereiste"], uncertainties: [] }
+  }), false);
+});
+
+test("reviewer prompts are source-only and request an independent assessment", () => {
+  const group = { exam: { level: "havo" }, context: { text: "Context voor de vraag." } };
+  const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy });
+  const syllabusReviewPrompt = syllabusPrompts.reviewer();
+  assert.equal(Object.hasOwn(syllabusReviewPrompt, "proposedReview"), false);
+  assert.equal(syllabusReviewPrompt.source, undefined);
+  assert.equal(syllabusReviewPrompt.independentSource.currentRubric, undefined);
+  assert.equal(syllabusReviewPrompt.independentSource.existingHints, undefined);
+  assert.equal(syllabusReviewPrompt.outputSchema.assessment.current.endterm_code, "zelfstandig afgeleide exacte code");
+  assert.match(syllabusReviewPrompt.task, /geen rubricering of kandidaatuitkomst/);
+
+  const binasPrompts = reviewPrompts({
+    lane: "binas",
+    question,
+    group,
+    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] }
+  });
+  const binasReviewPrompt = binasPrompts.reviewer();
+  assert.equal(Object.hasOwn(binasReviewPrompt, "proposedReview"), false);
+  assert.equal(binasReviewPrompt.outputSchema.assessment.referenceTables[0], "zelfstandig geselecteerde bestaande tabel-ID's");
+  assert.ok(Array.isArray(binasReviewPrompt.outputSchema.assessment.answerRequirements));
+});
+
 test("reviewer attestation requires all structured independent checks", () => {
   const question = { questionId: "havo-2024-t1-q01", sourceFingerprint: "a".repeat(64) };
   const review = {
@@ -434,13 +512,8 @@ test("BiNaS reviewer prompt requests the same structured checks required by appl
     group: { exam: { level: "havo" }, context: { text: "Context voor de vraag." } },
     binasIndex: { tables: [{ table: "84C1", title: "Hart" }] }
   });
-  const schema = prompts.reviewer({
-    status: "ready",
-    questionId: question.questionId,
-    sourceFingerprint: question.sourceFingerprint,
-    referenceTables: [{ table: "84C1" }],
-    hints: [{ stage: 1, text: "Zoek de relevante structuur in de figuur." }, { stage: 2, text: "Koppel deze structuur aan de gevraagde functie." }]
-  }).outputSchema;
+  const schema = prompts.reviewer().outputSchema;
+  assert.deepEqual(schema.assessment.referenceTables, ["zelfstandig geselecteerde bestaande tabel-ID's"]);
   const checks = {
     source_content: true,
     taxonomy_or_table_index: true,
@@ -523,6 +596,12 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
     questionId,
     sourceFingerprint,
     checks,
+    assessment: {
+      status: noBinas ? "no_binas_needed" : "ready",
+      referenceTables: noBinas ? [] : ["84C1"],
+      answerRequirements: ["De leerling verbindt de gevraagde anatomische structuur aan de juiste functie."],
+      uncertainties: []
+    },
     issues: [],
     rationale: "De bron, tabelindex, het antwoordmodel en de beleidsgrenzen zijn afzonderlijk gecontroleerd."
   };
@@ -596,6 +675,21 @@ test("apply integration rejects a BiNaS reviewer result with a missing structure
   const output = JSON.parse(runBinasApply(root));
   const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
 
+  assert.equal(output.applied.length, 0);
+  assert.equal(output.skipped[0].reason, "primary_or_independent_reviewer_attestation_invalid");
+  assert.equal(progress.questions[questionId].status, "not_started");
+  assert.equal(fs.existsSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json")), false);
+});
+
+test("apply integration rejects reviewer assessment mismatch without mutating progress", (t) => {
+  const { root, questionId } = createBinasApplyFixture(t);
+  const reviewPath = path.join(root, "review-result.json");
+  const review = JSON.parse(fs.readFileSync(reviewPath, "utf8"));
+  review.results[0].reviewer.assessment.referenceTables = ["84C2"];
+  fs.writeFileSync(reviewPath, JSON.stringify(review, null, 2) + "\n");
+
+  const output = JSON.parse(runBinasApply(root));
+  const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
   assert.equal(output.applied.length, 0);
   assert.equal(output.skipped[0].reason, "primary_or_independent_reviewer_attestation_invalid");
   assert.equal(progress.questions[questionId].status, "not_started");

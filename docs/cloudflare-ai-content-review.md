@@ -130,3 +130,14 @@ Daarna zijn apply-integratietests toegevoegd in commit `a7260a5b4b0499252107b1c5
 - een ontbrekende reviewer-check wordt afgewezen zonder progress- of ledgerwijziging.
 
 De Validate website- en Publish reviewed exams-runs voor deze head zijn gestart (25 december 2026, 11:04 UTC); de uiteindelijke CI-uitkomst moet nog worden gecontroleerd. De PR blijft draft en ongemerged. Er zijn geen AI-modelaanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources uitgevoerd. De BiNaS-PDF blijft privé.
+
+
+## Onafhankelijke tweede beoordeling — 25 december 2026
+
+De tweede modelaanroep krijgt geen primaire AI-uitkomst, huidige rubricering of bestaande hints te zien. De reviewer ontvangt alleen de relevante examenvraag, context, het officiële correctievoorschrift en (voor de syllabus-lane) de CvTE-taxonomie en exacte syllabus, of (voor BiNaS) de eigen tabelindex. De reviewer produceert een eigen beoordeling.
+
+Daarna vergelijken runner én apply-stap de eigen reviewerbeoordeling deterministisch met de primaire kandidaat:
+- syllabus: primaire en aanvullende eindtermcodes, labels, concepten, exacte specificatiereferenties, beheersingsniveaus en werkwoorden moeten exact overeenkomen;
+- BiNaS: de status en de volledige set tabel-ID's moeten overeenkomen; de reviewer legt daarnaast zelfstandig antwoordvereisten vast.
+
+Een afwijking, ontbrekende beoordeling of onzekerheid leidt tot `control_required` en wordt niet toegepast als machine-geverifieerd. De BiNaS-pagina zelf blijft niet beschikbaar voor de AI; een nieuwe tabelkeuze blijft dus een kandidaat die tegen de privépagina moet worden gecontroleerd. De hints blijven concepten/drafts en zijn geen menselijke goedkeuring. Twee modellen kunnen nog steeds dezelfde fout maken; dit is een onafhankelijkere procedurele controle, geen bewijs van inhoudelijke juistheid.
