@@ -629,7 +629,7 @@ export function validateBinasResult(result, { question, binasIndex, binasPages =
 
   return { valid: errors.length === 0, errors };
 }
-export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
+export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, privateBinasPages = [] }) {
   const source = {
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
