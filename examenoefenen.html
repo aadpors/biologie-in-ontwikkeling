@@ -1646,7 +1646,7 @@ async function syncPracticeSetChatRealtime(conversationId){
   const {data:{session},error}=await supabase.auth.getSession();
   if(error)throw error;
   if(!session?.access_token)throw new Error("De leerlingaanmelding is niet meer actief.");
-  await supabase.realtime.setAuth(session.access_token);
+  await supabase.realtime.setAuth();
   const channel=supabase.channel("teacher-practice-set:"+target,{config:{private:true}});
   channel.on("broadcast",{event:"message_created"},event=>{
    const payload=event?.payload||event||{};
