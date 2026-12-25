@@ -393,6 +393,12 @@ function main() {
       writeJson(progressPath, progress);
       writeJson(overridesPath, overrides);
     }
+  }
+  // Persist the selected lane even when every processed result was deferred.
+  // This changes audit scheduling metadata only; no review status is applied.
+  const onlyDeferredResults = review.results.length > 0 &&
+    review.results.every(item => item.status === "deferred");
+  if (applied.length > 0 || onlyDeferredResults) {
     writeJson(ledgerPath, ledger);
   }
 
