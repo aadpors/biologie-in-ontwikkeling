@@ -46,7 +46,7 @@ export function validatePrimaryStatus(lane, itemStatus, primaryStatus) {
 
 export function validateBundleBinding(item, manifestEntry) {
   if (!item || !manifestEntry || typeof item.bundlePath !== "string" ||
-      !/^questions\\/[a-z0-9][a-z0-9._-]*\\.json$/i.test(item.bundlePath)) return false;
+      !/^questions\/[a-z0-9][a-z0-9._-]*\.json$/i.test(item.bundlePath)) return false;
   return manifestEntry.sourceFingerprint === item.sourceFingerprint &&
     manifestEntry.bundlePath === item.bundlePath &&
     manifestEntry.bundleSha256 === item.bundleSha256 &&
