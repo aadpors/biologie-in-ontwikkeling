@@ -6,5 +6,25 @@
   "requestAttempts": 3,
   "lastUpdatedAt": "2026-12-25T17:27:43.460Z",
   "modelAccessBlocked": false,
-  "note": "Conservative reserve carried forward from workflow run 51817916028. The request outcome was not recorded, so the complete primary-plus-reviewer estimate remains reserved for this UTC day."
+  "note": "Conservative reserve carried forward from workflow run 51817916028. The request outcome was not recorded, so the complete primary-plus-reviewer estimate remains reserved for this UTC day.",
+  "measuredUsage": {
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "estimatedNeurons": 0,
+    "byModel": {
+      "primary": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedNeurons": 0
+      },
+      "verifier": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedNeurons": 0
+      }
+    }
+  }
 }
