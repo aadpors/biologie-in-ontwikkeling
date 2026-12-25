@@ -11246,9 +11246,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De vraag verbindt Schwanncellen en myeline aan de geleiding van zenuwimpulsen. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De vraag vraagt welke cellen de myelineschede vormen en welke functie deze schede heeft. Schwanncellen vormen de myelineschede rond perifere zenuwuitlopers; de isolerende werking maakt sprongsgewijze impulsgeleiding mogelijk en versnelt de impulsgeleiding. Deze begrippen zijn expliciet opgenomen in O2.3, specificatie 1 over de bouw en werking van het zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 34 vraagt naar de cellen waaruit de myelineschede bestaat en de functie ervan. Het officiële correctievoorschrift noemt Schwanncellen en accepteert dat de myelineschede de impulsgeleiding versnelt, sprongsgewijze impulsgeleiding mogelijk maakt of de uitloper isoleert.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11292,9 +11298,15 @@
         "endterm_code": "O3",
         "endterm_label": "O3 · Afweer van het organisme",
         "concept_code": "O3.1 Afweer",
-        "rationale": "De leerling herkent macrofagen als cellen die ziekteverwekkers en celresten opruimen. Dit valt binnen O3 · Afweer van het organisme; het bijbehorende concept is O3.1 Afweer.",
+        "rationale": "De kandidaat identificeert macrofagen als witte bloedcellen die celresten opruimen. Macrofagen worden expliciet genoemd bij O3.1, specificatie 1, over de bouw, werking en functie van organen en cellen die betrokken zijn bij de afweer van de mens.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 35 vraagt welke witte bloedcellen in de beschreven stap celresten opruimen. Het officiële correctievoorschrift geeft B: macrofagen.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11338,9 +11350,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De vraag verklaart hoe Na+-kanalen en drempelwaarde het ontstaan van actiepotentialen beïnvloeden. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De vraag toetst hoe een actiepotentiaal ontstaat en hoe een verandering in de drempelwaarde de prikkelbaarheid van zenuwcellen beïnvloedt. Het openen van Na+-kanalen veroorzaakt de depolarisatie; een verlaagde drempelwaarde maakt het ontstaan van actiepotentialen gemakkelijker. Dit sluit rechtstreeks aan bij O2.3, specificatie 2, over de wijze waarop signaalverwerking tot stand komt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 2",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 36 vraagt of een actiepotentiaal ontstaat door het openen of sluiten van Na+-kanaaltjes en of de drempelwaarde in neuronen van een neuroma hoger of lager is. Het officiële correctievoorschrift geeft B: openen en verlaagd.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11384,9 +11402,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De leerling lokaliseert het hersengebied dat visuele informatie verwerkt. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De kandidaat lokaliseert het gebied van de hersenschors waarin sensorische informatie van het gezicht wordt verwerkt. De hersenschors en de centra daarin zijn expliciet opgenomen in O2.3, specificatie 1, over de bouw en werking van het zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 37 vraagt welke letter in de hersenafbeelding het gebied aangeeft dat sensorische informatie van het gezicht verwerkt. Het officiële correctievoorschrift geeft R.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11431,9 +11455,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De vraag onderscheidt motorische en sensorische zenuwcellen en het animale en autonome zenuwstelsel. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De kandidaat onderscheidt motorische van sensorische zenuwcellen en het animale van het autonome zenuwstelsel. Beide paren begrippen zijn expliciet opgenomen bij O2.3, specificatie 1, over de bouw en werking van het zenuwstelsel. De signalen uit de stomp die de virtuele arm aansturen zijn afkomstig van motorische zenuwcellen; het computerprogramma vertegenwoordigt het animale zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 38 vraagt of de signalen in de stomp door motorische of sensorische zenuwcellen worden veroorzaakt en of het programma functioneel overeenkomt met het animale of autonome zenuwstelsel. Het officiële correctievoorschrift geeft A: motorische zenuwcellen en het animale zenuwstelsel.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -11478,9 +11508,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.3 Neurale regulatie",
-        "rationale": "De leerling lokaliseert het hersengebied waar visuele informatie tot een beeld wordt verwerkt. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.3 Neurale regulatie.",
+        "rationale": "De kandidaat benoemt het gebied van de grote hersenen waar visuele informatie tot een beeld wordt verwerkt: de primaire of secundaire visuele schors. De hersenschors en de centra daarin, evenals lichtreceptoren en signaalverwerking, zijn expliciet deelconcepten van O2.3, specificatie 1 over de bouw en werking van het zenuwstelsel.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.3, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 39 vraagt naar de naam van het gebied in de grote hersenen waar het beeld wordt gevormd. Het officiële correctievoorschrift accepteert de primaire of secundaire visuele schors / velden voor zien.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
