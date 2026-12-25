@@ -396,10 +396,16 @@ test("measured usage must be present before the runner can continue", () => {
   });
   assert.equal(measured.inputTokens, 1000);
   assert.equal(measured.outputTokens, 100);
+  assert.equal(measured.estimatedNeurons, Math.ceil(1000 * 9091 / 1_000_000 + 100 * 27273 / 1_000_000));
   assert.ok(measured.estimatedNeurons > 0);
+  const verifierMeasured = responseNeurons(CLOUDFLARE_MODELS.verifier, {
+    result: { usage: { prompt_tokens: 1000, completion_tokens: 100 } }
+  });
+  assert.equal(verifierMeasured.estimatedNeurons,
+    Math.ceil(1000 * 40909 / 1_000_000 + 100 * 290909 / 1_000_000));
 });
 
-test("neuron reservation includes the primary result passed into the verifier", () => {
+test("neuron reservation conservatively budgets extra verifier input even though the verifier is source-only", () => {
   const small = estimateNeuronReserve({ text: "question", imageCount: 0 });
   const inputTokens = Math.ceil("question".length / 3);
   const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + 1000 * 27273 / 1_000_000);
