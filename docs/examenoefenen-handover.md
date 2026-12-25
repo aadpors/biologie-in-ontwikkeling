@@ -1450,3 +1450,39 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 De onafhankelijke reviewer ontvangt geen primaire AI-hints. Daarom schrijft de apply-stap niet langer dat beide modellen hintstappen inhoudelijk hebben gecontroleerd. Nieuwe AI-hints blijven `drafted`; uitsluitend een bestaande set van precies twee, eerder als `validated` geregistreerde en structureel geldige hintstappen wordt behouden. De apply-integratietest controleert expliciet dat een eerder gevalideerde hintset niet wordt overschreven bij een herbevestigde BiNaS-tabelkoppeling.
 
 De GitHub Actions-commitstap bewaart voortaan ook het dagelijkse usage-reserveringsbestand wanneer de modelrunner na een reservering faalt. Reviewregisters worden alleen toegevoegd als de apply-stap succesvol eindigde; bij een fout worden dus geen gedeeltelijke rubricerings- of hintwijzigingen gecommit. Bij annulering wordt de commitstap overgeslagen. Dit wijzigt geen quota of betaalplan en activeert geen AI-run.
+
+## Integrale controle groen — 25 december 2026
+
+Actuele PR-head: `e5199f6ef4448d63dedf7de43823ee4e49509e5e`, PR #179 blijft draft, open en ongemerged.
+
+### CI-uitkomsten op deze head
+
+- **Publish reviewed exams** — run `51780280002`: volledig geslaagd.
+  - Examenverwerker-bronsnapshot hersteld en geverifieerd.
+  - CE-2028-rubriceringsdekking voor havo en vwo gevalideerd.
+  - Genormaliseerde examenoefendataset opgebouwd.
+  - Officiële antwoordmodel-/CV-fragmenten gerenderd.
+  - AI-bronbundels opgebouwd en als PR-artifact geüpload; dit is geen inhoudelijke goedkeuring.
+  - Website-/datasetvalidatie en integrale browserproef geslaagd.
+  - De stap `Commit and publish the validated exam dataset to main` is bij het PR-event bewust overgeslagen: er is niets naar `main` gepubliceerd.
+- **Validate website** — run `51780280087`: volledig geslaagd.
+  - Unitvalidatie, homepage, beheeromgeving, oefenmodule, leerlingaccount, lokale leerlingdatabase en AI-bronreviewbrowser geslaagd.
+  - `browser-practical` geslaagd, inclusief controle met de bestaande dataset en de opnieuw opgebouwde dataset.
+
+### Browser- en bronintegriteit
+
+De bronbestanden voor afbeeldingen en PDF's worden uit de exacte, door de dataset vastgelegde Examenverwerker-commit lokaal hersteld. Bestandsgrootte en SHA-256 worden tegen het sync-manifest gevalideerd; PDF-chunks worden ook als samengesteld document op grootte en SHA-256 gecontroleerd. De browser ontvangt de geverifieerde bytes via de oorspronkelijke, commit-vastgelegde URL's. Daarmee blijft de afbeeldingsdecodering en werkelijke paginaweergave getest, zonder de test van een tijdelijke storing op `raw.githubusercontent.com` afhankelijk te maken.
+
+De browserproef controleerde 70/70 gesloten antwoordvormen, vraag- en contextweergave, PDF-/uitwerkbijlageverwijzingen, mobiele invoer en responsive layout. De tijdelijke 503-retry wordt expliciet gesimuleerd: één 503, daarna dezelfde geverifieerde afbeelding opnieuw laden en decoderen. Alleen de bewust opgewekte generieke Chromium-503-melding wordt tijdens die korte test gefilterd; andere HTTP-fouten blijven fouten.
+
+### Resterende blokkades / veiligheidsgrenzen
+
+- Er zijn nog geen Cloudflare AI-inferentieaanroepen gedaan. De workflow blijft uitgeschakeld; de Free-geschiktheid van de tweede verifier is niet expliciet bevestigd.
+- De bronbundels zijn niet goedgekeurd of beschikbaar voor leerlingen; machine-review blijft kandidaatstatus en menselijke controle blijft noodzakelijk.
+- Nieuwe AI-hints blijven concepten. Eerder gevalideerde hintsets worden behouden en niet overschreven.
+- Nieuwe BiNaS-tabelkeuzes blijven onbevestigd totdat de exacte privé-BiNaS-pagina handmatig is gecontroleerd. De volledige BiNaS 7-PDF is niet in de repository opgenomen.
+- Geen R2-actie, Worker-deployment, betaalde resource of Workers Paid-upgrade. Geen live publicatie.
+
+### Volgende veilige stap
+
+De technische PR-basis en regressietests zijn groen. Vóór enige AI-run moet eerst een tweede model worden vastgesteld waarvan Workers Free-toegang voor het beoogde gebruik expliciet is bevestigd. Tot die tijd blijven alle AI-gates dicht en blijven de 1.031 nog openstaande syllabusdetailbeoordelingen ongewijzigd.

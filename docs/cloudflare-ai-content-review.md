@@ -156,3 +156,13 @@ De test onderschept de tweede, vertraagde aanvraag expliciet en levert de bytes 
 De onafhankelijke reviewer ontvangt geen primaire AI-hints. Daarom schrijft de apply-stap niet langer dat beide modellen hintstappen inhoudelijk hebben gecontroleerd. Nieuwe AI-hints blijven `drafted`; uitsluitend een bestaande set van precies twee, eerder als `validated` geregistreerde en structureel geldige hintstappen wordt behouden. De apply-integratietest controleert expliciet dat een eerder gevalideerde hintset niet wordt overschreven bij een herbevestigde BiNaS-tabelkoppeling.
 
 De GitHub Actions-commitstap bewaart voortaan ook het dagelijkse usage-reserveringsbestand wanneer de modelrunner na een reservering faalt. Reviewregisters worden alleen toegevoegd als de apply-stap succesvol eindigde; bij een fout worden dus geen gedeeltelijke rubricerings- of hintwijzigingen gecommit. Bij annulering wordt de commitstap overgeslagen. Dit wijzigt geen quota of betaalplan en activeert geen AI-run.
+
+## Integrale PR-validatie — 25 december 2026
+
+PR-head `e5199f6ef4448d63dedf7de43823ee4e49509e5e` is volledig groen: Validate website-run `51780280087` en Publish reviewed exams-run `51780280002` zijn succesvol afgerond. De publicatiestap naar `main` is bij het PR-event overgeslagen; er is geen live dataset of website gewijzigd.
+
+De browsercontrole gebruikt de exacte Examenverwerker-sourcecommit uit de dataset, herstelt de bron lokaal en controleert afbeeldings- en PDF-bronbestanden op grootte en SHA-256 tegen het sync-manifest. Chromium controleert daarna de echte rendering en decodering. De retry-regressie simuleert één 503 en verlangt een succesvolle tweede aanvraag van dezelfde bron. Beide browserproeven zijn groen.
+
+De reviewer werkt bron-only en produceert een eigen beoordeling; runner en apply vergelijken daarna deterministisch de kernvelden. Nieuwe AI-hints worden als concept opgeslagen; eerder gevalideerde hints blijven behouden. De dagelijkse usage-reservering wordt ook bij mislukte runner-uitvoering vastgelegd. De reviewregisters worden alleen gecommit na een geslaagde apply.
+
+**Uitvoering blijft geblokkeerd:** er zijn geen AI-inferentieaanroepen gedaan. De tweede modelkeuze heeft nog geen expliciete bevestiging dat die op Workers Free beschikbaar is. Geen R2, Worker-deployment, betaalde resource of live publicatie.
