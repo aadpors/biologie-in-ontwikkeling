@@ -38,6 +38,12 @@ for (const [questionId, manifestRecord] of Object.entries(questions)) {
     .map(resource => ({
       edition: resource.edition || "onbekend",
       table: String(resource.table || "").trim(),
+      pageNumbers: Array.isArray(resource.pageNumbers)
+        ? [...new Set(resource.pageNumbers.filter(page => Number.isInteger(page) && page >= 1 && page <= 318))].sort((a, b) => a - b)
+        : [],
+      components: Array.isArray(resource.components)
+        ? [...new Set(resource.components.filter(value => typeof value === "string" && value.trim().length >= 3 && value.trim().length <= 120).map(value => value.trim()))]
+        : [],
       availabilityPolicy: resource.availabilityPolicy || ""
     }));
   const uniqueRefs = refs.filter((ref, index) =>
@@ -46,10 +52,17 @@ for (const [questionId, manifestRecord] of Object.entries(questions)) {
 
   for (const ref of uniqueRefs) {
     const key = ref.edition + "|" + ref.table;
-    if (!tableMap.has(key)) tableMap.set(key, { edition: ref.edition, table: ref.table, questionIds: [], policies: [] });
+    if (!tableMap.has(key)) tableMap.set(key, { edition: ref.edition, table: ref.table, questionIds: [], policies: [], questionEvidence: [] });
     const entry = tableMap.get(key);
     entry.questionIds.push(questionId);
     if (ref.availabilityPolicy && !entry.policies.includes(ref.availabilityPolicy)) entry.policies.push(ref.availabilityPolicy);
+    if (ref.pageNumbers.length || ref.components.length) {
+      entry.questionEvidence.push({
+        questionId,
+        pageNumbers: ref.pageNumbers,
+        components: ref.components
+      });
+    }
   }
 
   const old = existingProgress.questions?.[questionId] || {};
@@ -62,7 +75,13 @@ for (const [questionId, manifestRecord] of Object.entries(questions)) {
     bundleComplete: manifestRecord.complete === true,
     sourceFingerprint: manifestRecord.sourceFingerprint || null,
     status: sameSource && old.status ? old.status : (hasRefs ? "existing_reference_needs_verification" : "not_started"),
-    referenceTables: uniqueRefs.map(ref => ({ edition: ref.edition, table: ref.table })),
+    referenceTables: uniqueRefs.map(ref => ({
+      edition: ref.edition,
+      table: ref.table,
+      pageNumbers: ref.pageNumbers,
+      components: ref.components
+    })),
+    privateSourceEvidence: sameSource ? (old.privateSourceEvidence || null) : null,
     hintsStatus: sameSource && old.hintsStatus ? old.hintsStatus : (hasHints ? "drafted" : "not_written"),
     lastReviewedAt: sameSource ? (old.lastReviewedAt || null) : null,
     reviewer: sameSource ? (old.reviewer || null) : null,
@@ -85,6 +104,7 @@ const tables = [...tableMap.values()]
       verifiedQuestionIds,
       title: null,
       titleStatus: "not_checked_against_private_binas_7",
+      questionEvidence: entry.questionEvidence.sort((a, b) => a.questionId.localeCompare(b.questionId)),
       verificationStatus
     };
   })
