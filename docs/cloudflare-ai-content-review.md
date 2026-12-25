@@ -325,7 +325,7 @@ De bronpublicatie bevat momenteel 1.189 complete examenvraagbundels. De actuele 
 
 ### Automatische wachtrij zonder uithongering
 
-De automatische modus wisselt voortaan tussen de syllabus- en BiNaS-wachtrij wanneer beide nog werk bevatten. De vorige lane wordt uit het auditregister gelezen. Als één wachtrij klaar is, gaat alle resterende capaciteit naar de andere. Iedere batch blijft beperkt tot volledige contextgroepen en de bestaande bron-, fingerprint- en bundelhashcontroles.
+De automatische modus wisselt voortaan tussen de syllabus- en BiNaS-wachtrij wanneer beide nog werk bevatten. De vorige lane wordt uit het auditregister gelezen, ook wanneer een volledige batch uitsluitend tijdelijke `deferred`-uitkomsten oplevert. In dat geval wordt alleen de lane-/runmetadata bewaard; rubricering, BiNaS-status en hintstatus blijven ongewijzigd. Als één wachtrij klaar is, gaat alle resterende capaciteit naar de andere. Iedere batch blijft beperkt tot volledige contextgroepen en de bestaande bron-, fingerprint- en bundelhashcontroles.
 
 ### Herstel van tijdelijke modeluitvoerfouten
 
