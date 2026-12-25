@@ -1730,15 +1730,15 @@ async function syncPracticeSetChatRealtime(){
   channel.on("broadcast",{event:"message_created"},event=>{
    const payload=event?.payload||event||{};
    if(payload.practice_set_id!==target||payload.sender_role!=="teacher"||!payload.question_id)return;
-   practiceSetChatUnreadQuestionIds.add(payload.question_id);
-   updatePracticeSetChatUnreadUI();
-   refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
    const widgetVisible=!$("practiceSetChatWidget").hidden;
    const widgetMinimized=$("practiceSetChatWidget").classList.contains("is-minimized");
    if(widgetVisible&&!widgetMinimized&&practiceSetChatQuestionId===payload.question_id){
-    refreshPracticeSetChatThread();
+    refreshPracticeSetChatThread().then(()=>refreshPracticeSetConversations()).catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
    }else{
+    practiceSetChatUnreadQuestionIds.add(payload.question_id);
+    updatePracticeSetChatUnreadUI();
     showPracticeSetChatToast(payload.question_id);
+    refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
    }
   });
   practiceSetChatRealtimeChannel=channel;
