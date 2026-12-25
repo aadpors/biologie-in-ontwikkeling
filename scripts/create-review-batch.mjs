@@ -86,7 +86,7 @@ function isSyllabusReviewComplete(question, manifestEntry) {
 
 function isBinasReviewComplete(record, sourceFingerprint) {
   if (sourceFingerprint && record?.sourceFingerprint !== sourceFingerprint) return false;
-  if (["validated", "machine_hints_drafted", "control_required"].includes(record?.status)) return true;
+  if (["reference_verified", "validated", "machine_hints_drafted", "control_required"].includes(record?.status)) return true;
   if (record?.status === "no_binas_needed") {
     const hintsReviewed = record.hintsStatus === "validated";
     const cloudflareReviewed = typeof record.reviewer === "string" &&
