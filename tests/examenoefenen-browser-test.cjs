@@ -664,6 +664,20 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
           "Samengestelde PDF-hash wijkt af van documentmetadata: " + doc.filename);
       }
     }
+    const documentChecks = [
+      ...documentReferences.filter(reference => !reference.external).map(reference => ({
+        filename: reference.filename,
+        type: reference.type,
+        part: reference.part,
+        status: 200,
+        verifiedLocally: true
+      })),
+      ...externalChecks
+    ];
+    assert.equal(documentChecks.length, documentReferences.length,
+      "Iedere PDF-bronverwijzing moet precies één lokale integriteitscontrole of externe bereikbaarheidscontrole hebben");
+    assert.deepEqual(documentChecks.filter(document => document.status !== 200), [],
+      "Alle PDF-bronnen moeten lokaal correct zijn of extern bereikbaar blijven");
     progress("Alle " + documentReferences.length + " PDF-bronbestanden en chunks zijn lokaal op omvang en SHA-256 tegen de exacte broncommit gecontroleerd.");
 
     // The theme filter is applied to questions within context groups.
