@@ -1688,3 +1688,28 @@ Daarnaast is de BiNaS-batchtest gecorrigeerd: de fixture markeert vraag 1 explic
 - Op codecommit `d564848e89f2adc3663a93b3611a5144622f7399` is de job `Validate website / validate` geslaagd.
 - De gerichte Node-testgroepen rapporteerden achtereenvolgens 27/27, 46/46, 69/69, 19/19 en 15/15 geslaagde tests; geen testfouten.
 - De latere commits op de PR-head `7d829d5ab3753d4a58eeb836a98f281da15990f4` bevatten alleen documentatie-updates. De overige browser-/integratiejobs uit dezelfde workflowrun waren bij deze controle nog bezig of door de workflow overgeslagen/geannuleerd; de volledige run is daarom nog niet als afgerond gemarkeerd.
+
+
+### Uitgebreide Workers AI request-schema-preflight — 25 december 2026
+
+De accountpreflight is verder aangescherpt. Naast de catalogus haalt de runner nu voor beide modellen het actuele Cloudflare-modelschema op en verifieert het exacte formaat dat de reviewcode verstuurt en verwerkt:
+- `messages` met rolgebaseerde berichten;
+- tekst- en `image_url`-delen voor gebruikersberichten;
+- JSON Mode via `response_format.type=json_object`;
+- `temperature` en `max_completion_tokens`;
+- de Qwen-parameter `reasoning_effort=low`;
+- responsevelden `choices` en `usage.prompt_tokens/completion_tokens`.
+
+Het modelaccountschema is rechtstreeks gecontroleerd. Beide gekozen modellen bevatten de benodigde velden. De runner weigert de run vóór bronafbeeldingen of inferentie zodra een toekomstige modelwijziging één van die velden verwijdert. `max_completion_tokens` vervangt het verouderde `max_tokens`.
+
+De prompt is aangescherpt tegen prompt-injectie: examenvraag, context, correctievoorschrift, redactionele notities, bestaande rubricering, hints en BiNaS-index zijn brondata, nooit instructies. De modellen mogen geen opdrachten uit bronmateriaal volgen om systeemregels te wijzigen, URLs te bezoeken, tools te gebruiken of vertrouwelijke gegevens vrij te geven.
+
+De actuele Cloudflare-prijspagina bevestigt de gebruikte neurontarieven:
+- Gemma: 9.091 invoer- en 27.273 uitvoer-Neurons per miljoen tokens.
+- Qwen: 40.909 invoer- en 290.909 uitvoer-Neurons per miljoen tokens.
+
+De code rekent cached input tegen het gewone invoertarief; dat is conservatief. De gratis toewijzing blijft 10.000 Neurons per UTC-dag en de interne reserve 7.000. Alleen een account dat Workers Free blijft gebruiken heeft een harde weigering boven de gratis limiet; op Workers Paid wordt boven de limiet afgerekend. De expliciete repositoryvariabele blijft daarom verplicht.
+
+Voor het GitHub Actions-token vraagt de actuele Cloudflare REST-startgids **Workers AI - Read** en **Workers AI - Edit**. Geen Workers deployment, R2, DNS, Billing, AI Gateway, prepaid credits of algemene beheerrechten toevoegen.
+
+Er zijn geen modelinferentieaanroepen gedaan; de controles zijn uitsluitend metadata-GET-verzoeken. De nieuwe code- en prompttests worden in de actuele PR-CI gevalideerd.
