@@ -74,11 +74,11 @@ footer{margin-top:24px;color:var(--muted);font-size:12px}
 const dataKey="bioscope-practice-conversation-preview-v2";
 const roleKey="bioscope-preview-role";
 localStorage.setItem("bioscope-local-preview","1");
-document.querySelectorAll("a[data-role]").forEach(link=>link.addEventListener("click",()=>localStorage.setItem(roleKey,link.dataset.role)));
+document.querySelectorAll("a[data-role]").forEach(link=>link.addEventListener("click",()=>sessionStorage.setItem(roleKey,link.dataset.role)));
 document.getElementById("reset").addEventListener("click",()=>{
  localStorage.removeItem(dataKey);
  localStorage.removeItem("bioscope-practice-conversation-preview-v1");
- localStorage.removeItem(roleKey);
+ sessionStorage.removeItem(roleKey);
  alert("De lokale demo-opslag is gewist. Kies nu opnieuw een testrol.");
 });
 </script>
