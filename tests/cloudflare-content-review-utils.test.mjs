@@ -232,7 +232,8 @@ test("Workers AI schema preflight blocks missing chat, image, function calling, 
   delete missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort=low/);
 
-  const missingGemmaThinkingSwitch = structuredClone(valid);
+  const validPrimary = makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary);
+  const missingGemmaThinkingSwitch = structuredClone(validPrimary);
   delete missingGemmaThinkingSwitch.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingGemmaThinkingSwitch), /schakelaar om verborgen denkuitvoer/);
 });
@@ -312,6 +313,7 @@ test("Workers AI catalog preflight rejects missing or duplicate model entries", 
     task: { name: "Text Generation" },
     properties: [
       { property_id: "vision", value: "true" },
+      { property_id: "function_calling", value: "true" },
       { property_id: "price", value: name === CLOUDFLARE_MODELS.primary
         ? [{ unit: "per M input tokens", price: 0.1, currency: "USD" }, { unit: "per M output tokens", price: 0.3, currency: "USD" }]
         : [{ unit: "per M input tokens", price: 0.45, currency: "USD" }, { unit: "per M output tokens", price: 3.2, currency: "USD" }] }
