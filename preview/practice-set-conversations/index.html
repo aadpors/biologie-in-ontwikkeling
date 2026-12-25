@@ -19,49 +19,68 @@ a.secondary,button.secondary{border-color:var(--line);background:#fff;color:var(
 ol{padding-left:22px;margin:14px 0 0}li{margin:7px 0}
 .note{padding:12px 14px;border-left:3px solid #a87b36;background:#fbf7ef;color:#58492f;font-size:13px}
 footer{margin-top:24px;color:var(--muted);font-size:12px}
+.group-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.group-list article{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfa}
+.group-list strong{display:block;color:var(--green);font-size:14px}
+.group-list span{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+@media(max-width:620px){main{margin:28px auto 50px}.panel{padding:18px}.group-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
-<header><small>BioScope · testomgeving</small><h1>Leerling-docentgesprekken</h1><p class="lead">Lokale, interactieve preview van de nieuwe vraaggebonden gespreksfunctie. Je kunt de docent- en leerlingrol na elkaar gebruiken; berichten blijven lokaal bewaard zodat je de volledige route kunt testen.</p></header>
+<header>
+ <small>BioScope · testomgeving</small>
+ <h1>Leerling-docentgesprekken</h1>
+ <p class="lead">Lokale, interactieve preview met twee volledige examencontextgroepen uit HAVO 2021 tijdvak 1. De originele contextfragmenten, vraagafbeeldingen en alle bijbehorende vragen worden uit de examendatabase geladen. Het gesprek opent als zwevend chatvenster op de pagina en blijft aan de gekozen examenvraag gekoppeld.</p>
+ <div class="group-list">
+  <article><strong>Pas op voor tekenbeten!</strong><span>Contextgroep 1 · vragen 1–7 · 7 examenvragen</span></article>
+  <article><strong>Groenten telen op Mars</strong><span>Contextgroep 2 · vragen 8–12 · 5 examenvragen</span></article>
+ </div>
+</header>
 <section class="panel">
-<h2>1. Test als leerling</h2>
-<p class="muted">Open de voorbeeld-oefenset. Bij HAVO 2023 tijdvak 1, vraag 23 kun je een gesprek starten en een bericht aan de docent sturen.</p>
-<div class="links"><a class="button" href="../../examenoefenen.html?oefenen=ABCDEF1234567890ABCD" data-role="learner">Open leerlingomgeving</a></div>
+ <h2>1. Test als leerling</h2>
+ <p class="muted">Open de oefenset met alle 12 vragen. Navigeer tussen de twee contextgroepen en open het chatvenster bij vraag 3 of vraag 10. De pagina blijft op dezelfde plek staan; ieder gesprek hoort bij de vraag waarop je het opent.</p>
+ <div class="links"><a class="button" href="../../examenoefenen.html?oefenen=D4B7A19F2C6E8D0A5B31" data-role="learner">Open leerlingomgeving</a></div>
 </section>
 <section class="panel">
-<h2>2. Test als docent</h2>
-<p class="muted">Bekijk de oefenset, open de rapportage en reageer in het gesprek. Je kunt ook een nieuwe oefenset maken en de instelling voor leerlingvragen aan- of uitzetten.</p>
-<div class="links"><a class="button" href="../../toetsen.html?docent=1" data-role="teacher">Open docentomgeving</a><a class="button secondary" href="../../oefenset-rapportage.html?id=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3" data-role="teacher">Open voorbeeldrapportage</a></div>
+ <h2>2. Test als docent</h2>
+ <p class="muted">Bekijk de oefenset en de rapportage. Daar staan de gesprekken bij vraag 3 en vraag 10 afzonderlijk. Open beide gesprekken, bekijk het CV en het opgeslagen leerlingantwoord en stuur een reactie terug.</p>
+ <div class="links"><a class="button" href="../../toetsen.html?docent=1" data-role="teacher">Open docentomgeving</a><a class="button secondary" href="../../oefenset-rapportage.html?id=c2f6d5aa-1b7a-4f82-9a2c-7f6d31f4e805" data-role="teacher">Open voorbeeldrapportage</a></div>
 </section>
 <section class="panel">
-<h2>3. Open het gesprek rechtstreeks</h2>
-<p class="muted">Gebruik dit wanneer er al een bericht is verstuurd. Dezelfde voorbeeldvraag wordt aan beide rollen getoond.</p>
-<div class="links"><a class="button secondary" href="../../oefenset-gesprek.html?set=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3&amp;question=havo-2023-t1-q23" data-role="learner">Open gesprek als leerling</a><a class="button secondary" href="../../oefenset-gesprek.html?set=b9c50d3d-116f-4cec-9f62-89bb4ebc82a3&amp;question=havo-2023-t1-q23" data-role="teacher">Open gesprek als docent</a></div>
+ <h2>3. Open een gesprek als losse pagina</h2>
+ <p class="muted">Deze directe links zijn bedoeld als alternatieve test- en controle-ingang. In de normale leerlingroute opent hetzelfde gesprek als zwevend chatvenster boven de oefenpagina.</p>
+ <div class="links"><a class="button secondary" href="../../oefenset-gesprek.html?set=c2f6d5aa-1b7a-4f82-9a2c-7f6d31f4e805&amp;question=havo-2021-t1-q03" data-role="learner">Vraag 3 · tekenbeten</a><a class="button secondary" href="../../oefenset-gesprek.html?set=c2f6d5aa-1b7a-4f82-9a2c-7f6d31f4e805&amp;question=havo-2021-t1-q10" data-role="learner">Vraag 10 · Mars</a></div>
 </section>
 <section class="panel">
-<h2>Zo test je de volledige uitwisseling</h2>
-<ol>
-<li>Kies eerst de leerlingomgeving en stuur een vraag aan de docent.</li>
-<li>Ga terug naar deze pagina en open de docentomgeving of voorbeeldrapportage.</li>
-<li>Open het gesprek en stuur een antwoord als docent.</li>
-<li>Ga opnieuw terug naar deze pagina en open het gesprek als leerling om het antwoord te lezen.</li>
-</ol>
+ <h2>Volledige testroute</h2>
+ <ol>
+  <li>Open de leerlingomgeving. Controleer of de eerste contextgroep zeven vragen bevat.</li>
+  <li>Open bij vraag 3 het chatvenster. Verzend een bericht, minimaliseer het venster en open het opnieuw. Controleer dat de oefenpagina niet naar boven springt.</li>
+  <li>Ga naar de tweede contextgroep. Controleer of deze vijf vragen bevat en open bij vraag 10 een tweede gesprek.</li>
+  <li>Open de docentomgeving en de rapportage. Controleer of vraag 3 en vraag 10 als twee afzonderlijke gesprekken zichtbaar zijn.</li>
+  <li>Reageer als docent op beide gesprekken. Open ze daarna als leerling en controleer of de berichten in het juiste vraaggesprek verschijnen.</li>
+ </ol>
 </section>
 <section class="panel">
-<h2>Demo opnieuw beginnen</h2>
-<p class="muted">Verwijdert alleen de fictieve gesprekken en oefensetgegevens van deze lokale preview in deze browser.</p>
-<div class="links"><button id="reset" class="secondary" type="button">Wis demo en begin opnieuw</button></div>
+ <h2>Demo opnieuw beginnen</h2>
+ <p class="muted">Verwijdert alleen de fictieve gesprekken en oefensetgegevens van deze lokale preview in deze browser.</p>
+ <div class="links"><button id="reset" class="secondary" type="button">Wis demo en begin opnieuw</button></div>
 </section>
-<p class="note"><strong>Belangrijk:</strong> dit is een simulatie met fictieve gegevens. Er wordt geen verbinding gemaakt met de BioScope-Supabase-database, er worden geen echte leerlinggegevens verwerkt en er worden geen e-mails verstuurd. De demo bewaart berichten uitsluitend in de lokale browseropslag. De echte opslagbeveiliging wordt afzonderlijk getest door de automatische lokale Supabase-integratietest.</p>
+<p class="note"><strong>Belangrijk:</strong> dit is een simulatie met fictieve leerling- en docentrollen. Er wordt geen verbinding gemaakt met de BioScope-Supabase-database, er worden geen echte leerlinggegevens verwerkt en er worden geen e-mails verstuurd. De examenvragen, contextgroepen en afbeeldingen komen uit de bestaande examendatabase; alleen de interactie en de opgeslagen testgesprekken zijn lokaal. De demo bewaart berichten uitsluitend in de lokale browseropslag. De echte opslagbeveiliging wordt afzonderlijk getest door de automatische lokale Supabase-integratietest.</p>
 <footer>BioScope · Lokale preview · Geen wijzigingen aan de live site</footer>
 </main>
 <script>
-const dataKey="bioscope-practice-conversation-preview-v1";
+const dataKey="bioscope-practice-conversation-preview-v2";
 const roleKey="bioscope-preview-role";
 localStorage.setItem("bioscope-local-preview","1");
 document.querySelectorAll("a[data-role]").forEach(link=>link.addEventListener("click",()=>localStorage.setItem(roleKey,link.dataset.role)));
-document.getElementById("reset").addEventListener("click",()=>{localStorage.removeItem(dataKey);localStorage.removeItem(roleKey);alert("De lokale demo-opslag is gewist. Kies nu opnieuw een testrol.");});
+document.getElementById("reset").addEventListener("click",()=>{
+ localStorage.removeItem(dataKey);
+ localStorage.removeItem("bioscope-practice-conversation-preview-v1");
+ localStorage.removeItem(roleKey);
+ alert("De lokale demo-opslag is gewist. Kies nu opnieuw een testrol.");
+});
 </script>
 </body>
 </html>
