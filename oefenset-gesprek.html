@@ -43,18 +43,18 @@ body.thread-page{font-family:'DM Sans',Arial,sans-serif}
 body.thread-embedded{margin:0;overflow:hidden;background:#fff}
 body.thread-embedded .bs-topbar,body.thread-embedded .bs-page-hero,body.thread-embedded .bs-footer{display:none!important}
 body.thread-embedded .thread-main{display:block;width:100%;max-width:none;height:100vh;margin:0;padding:10px;overflow:hidden}
-body.thread-embedded #thread-content:not([hidden]){display:grid;grid-template-rows:auto minmax(130px,1fr) minmax(240px,1.2fr);gap:8px;height:100%;min-height:0}
+body.thread-embedded #thread-content:not([hidden]){display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}
 body.thread-embedded #thread-content>.thread-panel{min-height:0;padding:10px;border-radius:9px;overflow:hidden}
-body.thread-embedded #thread-content>.thread-panel:nth-child(2){overflow:auto}
-body.thread-embedded #thread-content>.thread-panel:nth-child(3){display:flex;flex-direction:column;overflow:auto}
-body.thread-embedded .thread-header h1{font-size:20px}
-body.thread-embedded .thread-source-list{gap:8px}
-body.thread-embedded .thread-source-card{padding:8px}
-body.thread-embedded .thread-source-card img{max-height:150px}
-body.thread-embedded .thread-messages{max-height:170px;overflow:auto}
-body.thread-embedded .thread-compose{gap:7px;margin-top:10px;padding-top:10px}
-body.thread-embedded .thread-compose textarea{min-height:65px}
+body.thread-embedded #thread-content>.thread-panel:nth-child(1),
+body.thread-embedded #thread-content>.thread-panel:nth-child(2){display:none!important}
+body.thread-embedded #thread-content>.thread-panel:nth-child(3){display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden}
+body.thread-embedded #thread-content>.thread-panel:nth-child(3)>.thread-header{flex:0 0 auto}
+body.thread-embedded .thread-header h2{margin-bottom:3px}
+body.thread-embedded .thread-messages{flex:1;min-height:0;max-height:none;overflow-y:auto;padding:4px 2px}
+body.thread-embedded .thread-compose{flex:0 0 auto;gap:7px;margin-top:9px;padding-top:9px}
+body.thread-embedded .thread-compose textarea{min-height:66px}
 body.thread-embedded .thread-empty{padding:10px}
+body.thread-embedded .thread-message{max-width:92%}
 body.thread-embedded #thread-login,body.thread-embedded #thread-error{margin:10px;padding:14px}
 </style>
 </head>
@@ -114,10 +114,52 @@ const setId=(params.get("set")||"").trim();
 const questionId=(params.get("question")||"").trim();
 let conversationId=(params.get("conversation")||"").trim()||null;
 let role=null,threadData=null,dataset=null,refreshTimer=null,sending=false;
+let realtimeChannel=null,realtimeConversationId=null,realtimeRefreshPromise=null,realtimeRefreshQueued=false;
 const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const prettyTime=value=>{const date=new Date(value);return Number.isNaN(date.getTime())?"":date.toLocaleString("nl-NL",{dateStyle:"short",timeStyle:"short"});};
 function fail(message){$("thread-error").hidden=false;$("thread-error-message").textContent=message||"Het gesprek kon niet worden geladen.";}
+function refreshThreadFromRealtime(){
+ if(realtimeRefreshPromise){realtimeRefreshQueued=true;return;}
+ realtimeRefreshPromise=loadThread().catch(error=>console.warn("Live chat bijwerken mislukt:",error)).finally(()=>{
+  realtimeRefreshPromise=null;
+  if(realtimeRefreshQueued){realtimeRefreshQueued=false;refreshThreadFromRealtime();}
+ });
+}
+async function syncRealtimeSubscription(nextConversationId){
+ const target=nextConversationId||null;
+ if(target===realtimeConversationId&&realtimeChannel)return;
+ const previous=realtimeChannel;
+ realtimeChannel=null;
+ realtimeConversationId=target;
+ if(previous){
+  try{await supabase.removeChannel(previous);}catch(error){console.warn("Oude chatverbinding sluiten mislukt:",error);}
+ }
+ if(!target)return;
+ try{
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error)throw error;
+  if(session?.access_token)await supabase.realtime.setAuth(session.access_token);
+  const channel=supabase.channel("teacher-practice-set:"+target,{config:{private:true}});
+  channel.on("broadcast",{event:"message_created"},payload=>{
+   const event=payload?.payload||payload||{};
+   if(event.conversation_id!==target)return;
+   refreshThreadFromRealtime();
+  });
+  realtimeChannel=channel;
+  channel.subscribe(status=>{
+   if(status==="SUBSCRIBED"){
+    refreshThreadFromRealtime();
+   }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+    console.warn("Live chatverbinding niet beschikbaar:",status);
+    if(realtimeChannel===channel){realtimeChannel=null;realtimeConversationId=null;}
+   }
+  });
+ }catch(error){
+  if(realtimeConversationId===target){realtimeChannel=null;realtimeConversationId=null;}
+  console.warn("Live chatverbinding kon niet worden gestart:",error);
+ }
+}
 function makeCard(title,description,url,alt){
  const card=document.createElement("article");card.className="thread-source-card";
  const heading=document.createElement("h3");heading.textContent=title;card.append(heading);
@@ -205,7 +247,7 @@ function applyThread(data,q){
  for(const label of [q.level?.toUpperCase(),String(q.year), "Tijdvak "+q.period, q.interactionType]){
   const tag=document.createElement("span");tag.className="thread-tag";tag.textContent=label;$("thread-question-meta").append(tag);
  }
- renderSource(q);
+ if(!document.body.classList.contains("thread-embedded"))renderSource(q);
  if(role==="teacher"){
   renderCv(q);
   $("thread-report-link").hidden=false;
@@ -213,13 +255,13 @@ function applyThread(data,q){
   $("thread-learner-answer-section").hidden=false;
   const answer=data.learner_answer?.answer;
   $("thread-learner-answer").textContent=answerText(answer);
-  $("thread-compose-label").textContent="Antwoord van de docent";
+  $("thread-compose-label").textContent="Typ hier je reactie aan de leerling:";
   $("thread-message").placeholder="Typ je reactie aan de leerling...";
  }else{
   $("thread-cv-section").hidden=true;
   $("thread-report-link").hidden=true;
   $("thread-learner-answer-section").hidden=true;
-  $("thread-compose-label").textContent="Bericht aan je docent";
+  $("thread-compose-label").textContent="Typ hier je vraag voor je docent:";
   $("thread-message").placeholder="Stel je vraag of reageer op je docent...";
  }
  $("thread-compose").hidden=!data.can_send;
@@ -243,6 +285,7 @@ async function loadThread(){
  const q=(dataset.questions||[]).find(item=>item.id===result.data.question_id);
  if(!q)throw new Error("De examenvraag hoort niet meer bij de actuele examendatabase.");
  applyThread(result.data,q);
+ void syncRealtimeSubscription(result.data.conversation_id||null);
 }
 async function sendMessage(event){
  event.preventDefault();
@@ -304,7 +347,17 @@ async function init(){
  if(!role)throw new Error("Dit account heeft geen toegang tot gesprekken in BioScope.");
  await loadThread();
  $("thread-compose").addEventListener("submit",sendMessage);
- refreshTimer=setInterval(()=>loadThread().catch(error=>console.warn("Gesprek verversen mislukt:",error)),20000);
+ $("thread-message").addEventListener("keydown",event=>{
+  if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)&&!event.isComposing){
+   event.preventDefault();
+   $("thread-compose").requestSubmit();
+  }
+ });
+ refreshTimer=setInterval(()=>loadThread().catch(error=>console.warn("Gesprek verversen mislukt:",error)),60000);
+ window.addEventListener("pagehide",()=>{
+  if(refreshTimer)clearInterval(refreshTimer);
+  if(realtimeChannel){const channel=realtimeChannel;realtimeChannel=null;void supabase.removeChannel(channel);}
+ });
 }
 init().catch(error=>fail(error.message||String(error)));
 </script>
