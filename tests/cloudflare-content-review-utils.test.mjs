@@ -140,7 +140,12 @@ function makeCloudflareChatSchema(modelName) {
               max_completion_tokens: { type: "integer" },
               ...(modelName === CLOUDFLARE_MODELS.verifier
                 ? { reasoning_effort: { anyOf: [{ type: "string", enum: ["low", "medium", "xhigh"] }] } }
-                : {})
+                : {
+                    chat_template_kwargs: {
+                      type: "object",
+                      properties: { enable_thinking: { type: "boolean" }, clear_thinking: { type: "boolean" } }
+                    }
+                  })
             }
           }]
         }]
@@ -191,6 +196,7 @@ test("Workers AI schema preflight accepts multimodal chat with strict function c
     assert.equal(result.strictToolCall, true);
     assert.equal(result.completionTokenLimit, true);
     assert.equal(result.usageMetadata, true);
+    assert.equal(result.thinkingControl, name === CLOUDFLARE_MODELS.primary);
   }
 });
 
@@ -225,6 +231,10 @@ test("Workers AI schema preflight blocks missing chat, image, function calling, 
   const missingReasoning = structuredClone(valid);
   delete missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort=low/);
+
+  const missingGemmaThinkingSwitch = structuredClone(valid);
+  delete missingGemmaThinkingSwitch.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingGemmaThinkingSwitch), /schakelaar om verborgen denkuitvoer/);
 });
 
 test("Workers AI catalog preflight accepts only the configured free-plan vision models", () => {
