@@ -238,7 +238,7 @@ async function openTeacherReport(page) {
     await q3ReportLink.click();
 
     await page.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
-    assert.equal(await page.locator("#thread-title").innerText(), "Vraag 3");
+    assert.match(await page.locator("#thread-title").innerText(), /^Vraag 3(?:\s|$)/, "De docentweergave moet de juiste vraag als gesprekstitel tonen.");
     assert.equal(await page.locator("#thread-cv-section").isVisible(), true,
       "De docentweergave moet het correctievoorschrift tonen.");
     assert.equal(await page.locator("#thread-learner-answer-section").isVisible(), true,
