@@ -594,10 +594,10 @@ jobs:
           done
           cat /tmp/practice-site.log
           exit 1
-      - name: Test formative student practice flow in Chromium
-        run: node tests/practice-sets-browser-test.cjs
       - name: Test the no-cost local learner-teacher conversation preview
         run: node tests/practice-set-conversations-local-preview.cjs
+      - name: Test formative student practice flow in Chromium
+        run: node tests/practice-sets-browser-test.cjs
       - name: Upload practice-set screenshots
         if: always()
         uses: actions/upload-artifact@v4
