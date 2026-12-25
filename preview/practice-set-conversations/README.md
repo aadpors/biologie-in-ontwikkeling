@@ -34,8 +34,8 @@ De demo bewaart fictieve gesprekken per vraag in de lokale browseropslag. Met **
 
 De vier BioScope-pagina's gebruiken in deze lokale preview een lokale Supabase-mock. De preview gebruikt geen live database, geen productieaccounts, geen Mailjet en geen externe AI. Daardoor worden er geen berichten, e-mails of kosten buiten de browser aangemaakt.
 
-De preview test de vormgeving, de vraagkoppeling, het zwevende chatvenster en de gebruikersroute. De daadwerkelijke autorisatie, databasebeperkingen en berichtopslag worden aanvullend getest met de disposable lokale Supabase-stack in GitHub Actions. Dat is geen productieomgeving.
+De preview test de vormgeving, de vraagkoppeling, het zwevende chatvenster en de gebruikersroute. De lokale browserproef simuleert live updates tussen twee open browserpagina's. De daadwerkelijke autorisatie, databasebeperkingen, privékanalen en tweerichtingsaflevering via Supabase Realtime worden aanvullend getest met de disposable lokale Supabase-stack in GitHub Actions. Dat is geen productieomgeving.
 
-De lokale preview simuleert docent- en leerlingrollen in één browser. De snelheid van berichten tussen twee onafhankelijke browsers en echte pushmeldingen worden hiermee niet getest.
+De lokale preview simuleert docent- en leerlingrollen in twee open pagina's in dezelfde browser. De Realtime-integratietest controleert daarnaast echte Broadcast-aflevering. Browser-pushmeldingen wanneer de website volledig gesloten is worden niet getest.
 
 De live site, main, productie-Supabase en Mailjet-configuratie worden door deze preview niet aangepast.
