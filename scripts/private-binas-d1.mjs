@@ -142,7 +142,7 @@ export async function inspectPrivateBinasStore({
 
 function queryPhrase(value) {
   const stopwords = new Set(["een", "het", "van", "voor", "door", "naar", "met", "bij", "over", "wat", "welk", "welke", "this", "that", "from", "with", "table", "tabel"]);
-  const tokens = (String(value || "").match(/[\\p{L}\\p{N}]{2,}/gu) || [])
+  const tokens = (String(value || "").match(/[\p{L}\p{N}]{2,}/gu) || [])
     .map(token => token.toLowerCase())
     .filter(token => !stopwords.has(token));
   const unique = [...new Set(tokens)].slice(0, 5);
