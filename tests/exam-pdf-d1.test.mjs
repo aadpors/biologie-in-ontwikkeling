@@ -60,7 +60,7 @@ test("search is bound to the exact level, year and period and returns only safe 
     assert.match(body.sql, /d\.level = \?/);
     assert.match(body.sql, /d\.exam_year = \?/);
     assert.match(body.sql, /d\.period = \?/);
-    assert.deepEqual(body.params.slice(1), ["havo", "2021", "1", String(EXAM_PDF_D1.maxPagesPerQuestion)]);
+    assert.deepEqual(body.params.slice(1), ["havo", "2021", "1", "af572c753057da60c3102a87dc7cceb444f14e02", String(EXAM_PDF_D1.maxPagesPerQuestion)]);
     return response([{
       exam_key: "04315bb45dd3ca224cf1",
       filename: "HA-1018-a-21-1-o.pdf",
@@ -79,6 +79,7 @@ test("search is bound to the exact level, year and period and returns only safe 
     level: "havo",
     year: 2021,
     period: 1,
+    sourceCommit: "af572c753057da60c3102a87dc7cceb444f14e02",
     queries: ["hartslag bloed zuurstof"],
     fetchImpl: mock.fetchImpl
   });
@@ -95,7 +96,7 @@ test("search rejects invalid exam selectors and limits above the fixed cap", asy
     error => error.code === "EXAM_D1_EXAM_KEY_INVALID"
   );
   await assert.rejects(
-    searchExamPdfPages({ token: TOKEN, accountId: ACCOUNT, level: "vwo", year: 2024, period: 1, limit: 4, queries: ["cel"] }),
+    searchExamPdfPages({ token: TOKEN, accountId: ACCOUNT, level: "vwo", year: 2024, period: 1, sourceCommit: "af572c753057da60c3102a87dc7cceb444f14e02", limit: 4, queries: ["cel"] }),
     error => error.code === "EXAM_D1_SEARCH_LIMIT_INVALID"
   );
 });
@@ -105,7 +106,7 @@ test("search rejects an unexpected region and a non-GitHub source link", async (
   await assert.rejects(
     searchExamPdfPages({
       token: TOKEN, accountId: ACCOUNT, level: "vwo", year: 2024, period: 1,
-      queries: ["cel"], fetchImpl: regionMock.fetchImpl
+      sourceCommit: "af572c753057da60c3102a87dc7cceb444f14e02", queries: ["cel"], fetchImpl: regionMock.fetchImpl
     }),
     error => error.code === "EXAM_D1_READ_REGION_MISMATCH"
   );
@@ -116,14 +117,21 @@ test("search rejects an unexpected region and a non-GitHub source link", async (
   }]));
   const pages = await searchExamPdfPages({
     token: TOKEN, accountId: ACCOUNT, level: "vwo", year: 2024, period: 1,
-    queries: ["cel"], fetchImpl: sourceMock.fetchImpl
+    sourceCommit: "af572c753057da60c3102a87dc7cceb444f14e02", queries: ["cel"], fetchImpl: sourceMock.fetchImpl
   });
   assert.deepEqual(pages, []);
 });
 
+test("reader refuses an unpinned source commit", async () => {
+  await assert.rejects(
+    searchExamPdfPages({ token: TOKEN, accountId: ACCOUNT, level: "havo", year: 2021, period: 1, queries: ["hart"] }),
+    error => error.code === "EXAM_D1_SOURCE_COMMIT_INVALID"
+  );
+});
+
 test("reader refuses to run without the separate D1 read token", async () => {
   await assert.rejects(
-    searchExamPdfPages({ accountId: ACCOUNT, level: "havo", year: 2021, period: 1, queries: ["hart"] }),
+    searchExamPdfPages({ accountId: ACCOUNT, level: "havo", year: 2021, period: 1, sourceCommit: "af572c753057da60c3102a87dc7cceb444f14e02", queries: ["hart"] }),
     error => error.code === "EXAM_D1_READ_TOKEN_MISSING"
   );
 });
