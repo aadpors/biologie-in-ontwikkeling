@@ -56,25 +56,23 @@ if ($defaultProgId -match "Firefox") {
     ) }
 }
 
-# If the default browser could not be resolved, try installed browsers in a predictable order.
-if ($browserCandidates.Count -eq 0) {
-    $browserCandidates = @(
-        @{ Name = "Microsoft Edge"; Kind = "edge"; Paths = @(
-            "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
-            "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
-            "$env:LOCALAPPDATA\Microsoft\Edge\Application\msedge.exe"
-        ) },
-        @{ Name = "Google Chrome"; Kind = "chrome"; Paths = @(
-            "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
-            "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
-            "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
-        ) },
-        @{ Name = "Mozilla Firefox"; Kind = "firefox"; Paths = @(
-            "$env:ProgramFiles\Mozilla Firefox\firefox.exe",
-            "${env:ProgramFiles(x86)}\Mozilla Firefox\firefox.exe"
-        ) }
-    )
-}
+# Add fallbacks after the configured default, in case its install path is unusual.
+$browserCandidates += @(
+    @{ Name = "Microsoft Edge"; Kind = "edge"; Paths = @(
+        "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
+        "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
+        "$env:LOCALAPPDATA\Microsoft\Edge\Application\msedge.exe"
+    ) },
+    @{ Name = "Google Chrome"; Kind = "chrome"; Paths = @(
+        "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+        "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+        "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
+    ) },
+    @{ Name = "Mozilla Firefox"; Kind = "firefox"; Paths = @(
+        "$env:ProgramFiles\Mozilla Firefox\firefox.exe",
+        "${env:ProgramFiles(x86)}\Mozilla Firefox\firefox.exe"
+    ) }
+)
 
 $browser = $null
 foreach ($candidate in $browserCandidates) {
