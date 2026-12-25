@@ -21,7 +21,22 @@ async function openHome(page, role) {
 async function openLearnerSet(page) {
   await openHome(page, "learner");
   await page.locator("#practiceSetIntro").waitFor({ state: "visible", timeout: 30000 });
-  await page.locator('#contextStage [data-question-id="havo-2021-t1-q01"]').waitFor({ state: "visible", timeout: 30000 });
+  try {
+    await page.locator('#contextStage [data-question-id="havo-2021-t1-q01"]').waitFor({ state: "visible", timeout: 30000 });
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => ({
+      url: location.href,
+      localPreview: localStorage.getItem("bioscope-local-preview"),
+      previewRole: sessionStorage.getItem("bioscope-preview-role"),
+      bodyClasses: document.body.className,
+      practiceSetStatus: document.querySelector("#practiceSetStatus")?.innerText || "",
+      gateMessage: document.querySelector("#practiceSetGateMessage")?.innerText || "",
+      filterCount: document.querySelector("#filterCount")?.innerText || "",
+      snapshot: window.BioScopeExam?.snapshot?.() || null,
+      contextHtml: document.querySelector("#contextStage")?.innerText?.slice(0, 1000) || ""
+    }));
+    throw new Error("Preview leerlingomgeving werd niet geactiveerd: " + JSON.stringify(diagnostic) + " · " + error.message);
+  }
 }
 async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   const question = page.locator(`#contextStage [data-question-id="${questionId}"]`);
