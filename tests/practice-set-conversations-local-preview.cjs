@@ -81,7 +81,7 @@ async function openTeacherReport(page) {
       "De eerste contextgroep moet alle zeven bijbehorende examenvragen tonen.");
 
     // Het chatvenster blijft op de leerlingpagina, toont alleen berichten en is gebonden aan vraag 3.
-    const learnerChatQ3 = await openChatFromQuestion(page, "havo-2021-t1-q03", "Vraag 3 · gesprek");
+    const learnerChatQ3 = await openChatFromQuestion(page, "havo-2021-t1-q03", "Vraag 3");
     assert.equal(await learnerChatQ3.locator("#practiceSetChatComposeLabel").innerText(),
       "Typ hier je vraag voor je docent:");
     const q3Card = page.locator('#contextStage [data-question-id="havo-2021-t1-q03"]');
@@ -141,7 +141,7 @@ async function openTeacherReport(page) {
     assert.match(await page.locator("#contextStage .context-group-heading h2").innerText(), /Groenten telen op Mars/);
     assert.equal(await page.locator("#contextStage .question-item").count(), 5,
       "De tweede contextgroep moet alle vijf bijbehorende examenvragen tonen.");
-    const learnerChatQ10 = await openChatFromQuestion(page, "havo-2021-t1-q10", "Vraag 10 · gesprek");
+    const learnerChatQ10 = await openChatFromQuestion(page, "havo-2021-t1-q10", "Vraag 10");
     assert.equal(await learnerChatQ10.locator("#practiceSetChatComposeLabel").innerText(),
       "Typ hier je vraag voor je docent:");
     await sendChatMessage(learnerChatQ10, "Bij vraag 10 weet ik niet hoe ik de stoffen moet vergelijken.");
@@ -160,7 +160,7 @@ async function openTeacherReport(page) {
     await q3ReportLink.click();
 
     await page.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
-    assert.equal(await page.locator("#thread-title").innerText(), "Vraag 3 · gesprek");
+    assert.equal(await page.locator("#thread-title").innerText(), "Vraag 3");
     assert.equal(await page.locator("#thread-cv-section").isVisible(), true,
       "De docentweergave moet het correctievoorschrift tonen.");
     assert.equal(await page.locator("#thread-learner-answer-section").isVisible(), true,
@@ -176,7 +176,7 @@ async function openTeacherReport(page) {
     await page.locator("#report-content").waitFor({ state: "visible", timeout: 30000 });
     await q10ReportLink.click();
     await page.locator("#thread-content").waitFor({ state: "visible", timeout: 30000 });
-    assert.equal(await page.locator("#thread-title").innerText(), "Vraag 10 · gesprek");
+    assert.equal(await page.locator("#thread-title").innerText(), "Vraag 10");
     assert.equal(await page.locator("#thread-messages .thread-message").count(), 1,
       "Het gesprek bij vraag 10 mag geen berichten uit het gesprek bij vraag 3 bevatten.");
     assert.equal(await page.locator("#thread-learner-answer").innerText(), "Gekozen antwoord: D");
@@ -188,20 +188,20 @@ async function openTeacherReport(page) {
     await openLearnerSet(page);
     await page.locator("#nextContext").click();
     await page.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
-    const learnerReplyQ10 = await openChatFromQuestion(page, "havo-2021-t1-q10", "Vraag 10 · gesprek");
+    const learnerReplyQ10 = await openChatFromQuestion(page, "havo-2021-t1-q10", "Vraag 10");
     assert.equal(await learnerReplyQ10.locator("#practiceSetChatMessages .practice-set-chat-message").count(), 2);
     assert.match(await learnerReplyQ10.locator("#practiceSetChatMessages").innerText(), /Vergelijk bij vraag 10/);
-    assert.equal(await learnerReplyQ10.locator("#practiceSetChatBody #thread-cv-section").count(), 0,
+    assert.doesNotMatch(await learnerReplyQ10.locator("#practiceSetChatBody").innerText(), /Correctievoorschrift/,
       "De leerlingchat bevat geen correctievoorschrift.");
     await page.locator("#practiceSetChatClose").click();
 
     await openLearnerSet(page);
-    const learnerReplyQ3 = await openChatFromQuestion(page, "havo-2021-t1-q03", "Vraag 3 · gesprek");
+    const learnerReplyQ3 = await openChatFromQuestion(page, "havo-2021-t1-q03", "Vraag 3");
     assert.equal(await learnerReplyQ3.locator("#practiceSetChatMessages .practice-set-chat-message").count(), 4);
     assert.match(await learnerReplyQ3.locator("#practiceSetChatMessages").innerText(), /Kijk bij vraag 3/);
     assert.doesNotMatch(await learnerReplyQ3.locator("#practiceSetChatMessages").innerText(), /Vergelijk bij vraag 10/,
       "Berichten uit de twee examenvragen mogen niet door elkaar lopen.");
-    assert.equal(await learnerReplyQ3.locator("#practiceSetChatBody #thread-cv-section").count(), 0,
+    assert.doesNotMatch(await learnerReplyQ3.locator("#practiceSetChatBody").innerText(), /Correctievoorschrift/,
       "De leerlingchat bevat geen correctievoorschrift.");
     await page.screenshot({ path: "artifacts/practice-set-local-preview.png", fullPage: true });
 
