@@ -411,7 +411,7 @@ let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConv
 let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
 let practiceSetChatRequestToken=0;
 const practiceSetChatUnreadQuestionIds=new Set();
-let practiceSetChatToastQuestionId=null,practiceSetConversationStateInitialized=false;
+let practiceSetChatToastQuestionId=null;
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
@@ -812,7 +812,6 @@ function renderTeacherConversationSlot(slot,questionId){
  const linkLabel=document.createElement("span");
  linkLabel.className="teacher-chat-icon-label";
  linkLabel.textContent=existing?"Gesprek met docent":"Vraag aan docent";
- slot.append(linkLabel);
  const unread=Number(existing?.unread_for_learner_count||0);
  if(unread>0){
   const badge=document.createElement("span");badge.className="conversation-unread";
@@ -834,12 +833,11 @@ async function refreshPracticeSetConversations(){
   const previousUnread=Number(previousConversations.get(questionId)?.unread_for_learner_count||0);
   if(unread>0&&unread>previousUnread){
    practiceSetChatUnreadQuestionIds.add(questionId);
-   if(practiceSetConversationStateInitialized)showPracticeSetChatToast(questionId);
+   showPracticeSetChatToast(questionId);
   }
   if(unread===0)practiceSetChatUnreadQuestionIds.delete(questionId);
  }
  practiceSetConversations=nextConversations;
- practiceSetConversationStateInitialized=true;
  updatePracticeSetChatUnreadUI();
  if(practiceSetConversations.size)void syncPracticeSetChatRealtime();
  $("contextStage").querySelectorAll("[data-teacher-chat-slot]").forEach(slot=>{
@@ -1890,6 +1888,7 @@ $("practiceSetChatClose").addEventListener("click",()=>{
  practiceSetChatQuestionId=null;
  practiceSetChatConversationId=null;
 });
+window.addEventListener("pagehide",()=>{void removePracticeSetChatRealtimeChannel();});
 window.addEventListener("storage",event=>{
  if(event.key==="bioscope-practice-conversation-preview-v2"&&activePracticeSet){
   refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
@@ -1907,7 +1906,7 @@ supabase.auth.onAuthStateChange((event)=>{
  if(practiceSetConversationPoll){clearInterval(practiceSetConversationPoll);practiceSetConversationPoll=null;}
  $("practiceSetChatWidget").hidden=true;
  practiceSetChatQuestionId=null;practiceSetChatConversationId=null;
- practiceSetChatUnreadQuestionIds.clear();practiceSetConversationStateInitialized=false;updatePracticeSetChatUnreadUI();hidePracticeSetChatToast();
+ practiceSetChatUnreadQuestionIds.clear();updatePracticeSetChatUnreadUI();hidePracticeSetChatToast();
  void removePracticeSetChatRealtimeChannel();
  $("practiceSetConversationNotice").hidden=true;
  if(activePracticeSet){practiceSetProgressReady=false;document.body.classList.add("practice-set-pending");$("practiceSetGate").hidden=false;$("practiceSetGateMessage").textContent="Je bent uitgelogd. Log opnieuw in met je leerlingcode om verder te gaan met deze oefenset.";
