@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2025-t1-q34",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b8c7af130ec2ea9443982bcadf65c353f5d113d47cfc2ddeb412d315a8065a20",
+  "exam": {
+    "level": "vwo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "9ef3ccfcdb1a06722ecb-context-05",
+    "title": "Histamine-intoxicatie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p17-q34",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 15,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2025-t1-q34",
+    "number": 34,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst O3.1 Afweer binnen het thema afweer en bescherming. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat enzymen dan te weinig (effectieve) botsingen hebben met substraatmoleculen. / dat de kans dat enzymen aan substraatmoleculen binden klei.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat enzymen dan te weinig (effectieve)\nbotsingen hebben met substraatmoleculen. / dat de kans dat enzymen aan\nsubstraatmoleculen binden kleiner is. / dat de beweging van moleculen te\ntraag is.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/contexts/selected-context-15.png",
+      "sha256": "58a3d0ab57ac1f8571d28c16a310cdbd462f320d4198106fe5730dbcc24c3a77",
+      "contentType": "image/png",
+      "sizeBytes": 78039,
+      "alt": "Contextfragment 15 bij Histamine-intoxicatie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/derived/opgaven_fragments/selected-question-34-929ff7ec7ac9.png",
+      "sha256": "37153adab8336f30cf73371315e2588d404fa6c2a6b817d0a7d349c98e3cd5b2",
+      "contentType": "image/png",
+      "sizeBytes": 16401,
+      "alt": "Examenopgave 34"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw25t1-open-34.jpg?v=c01b314b654888d56ffbd3c2ea7e36c2f184f0f9c6dbaeacfee986d6266998b7",
+      "sha256": "c01b314b654888d56ffbd3c2ea7e36c2f184f0f9c6dbaeacfee986d6266998b7",
+      "contentType": "image/jpeg",
+      "sizeBytes": 41554,
+      "alt": "Officieel correctievoorschrift bij vraag 34"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/9ef3ccfcdb1a06722ecb/sources/vw-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2025-t1-q34",
+    "contextGroupId": "9ef3ccfcdb1a06722ecb-context-05"
+  }
+}

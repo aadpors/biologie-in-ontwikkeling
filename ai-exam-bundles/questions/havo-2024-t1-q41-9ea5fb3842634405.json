@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2024-t1-q41",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ee7a4314d582cbf4591771d2d80b457bbf1863580b4f4b2019fae6ac1f18af98",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "0f7289667395649db252-context-06",
+    "title": "Quinoa",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q36",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 16,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t1-q41",
+    "number": 41,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "het gewicht aan anorganische stof",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "het gewicht aan organische stof",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "het gewicht van het eetbare deel",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.1 Energiestroom",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.1 Energiestroom",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag vraagt naar de betekenis van biomassa als organische stof in een ecosysteem.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "93E3",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 93E3 in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Biomassa is niet hetzelfde als het aantal planten of alleen het eetbare deel. Denk aan de totale massa organische stof."
+    },
+    {
+      "stage": 2,
+      "text": "Biomassa is het gewicht aan organische stof: B. 93E3 gebruikt biomassa als massa van organismen per oppervlakte-eenheid."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+    "Vraag en CV gecontroleerd; 93E3 gebruikt biomassa van organismen per oppervlakte."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/contexts/selected-context-16.png",
+      "sha256": "5c99a361bb8413ac47bff5e40f141317b9621a2f53702069f5764f73679d266e",
+      "contentType": "image/png",
+      "sizeBytes": 102412,
+      "alt": "Contextfragment 16 bij Quinoa"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/derived/opgaven_fragments/selected-question-41-af836c0be13c.png",
+      "sha256": "6f8d78e68b722016ddad4dc22caf06760714064d94c0bcc90aed8cf23fba351f",
+      "contentType": "image/png",
+      "sizeBytes": 32978,
+      "alt": "Examenopgave 41"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t1-mcq-41.jpg?v=63f58b14ccaf54d1ea6a52ac42fd89d621b13064a511345ca4fd1afb622a0733",
+      "sha256": "63f58b14ccaf54d1ea6a52ac42fd89d621b13064a511345ca4fd1afb622a0733",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2583,
+      "alt": "Officieel correctievoorschrift bij vraag 41"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/0f7289667395649db252/sources/ha-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t1-q41",
+    "contextGroupId": "0f7289667395649db252-context-06"
+  }
+}

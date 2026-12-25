@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2021-t1-q04",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "5f5429544e36774a2deb2e7ba6bd52a2af88d2dc155849b327e3ef082956918e",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-01",
+    "title": "Pas op voor tekenbeten!",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Pas op voor tekenbeten!",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-between-p3-3-4",
+        "title": "Pas op voor tekenbeten!",
+        "order": 2,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q04",
+    "number": 4,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.1 Homeostase",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.1 Homeostase",
+          "specification_ref": "O2.1, specificatie 1",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "O2.1, specificatie 1 is rechtstreeks getoetst: de kandidaat beschrijft hoe de huid en andere lichaamsprocessen bijdragen aan homeostase, hier de regeling van de lichaamstemperatuur.",
+          "evidence": "De vraag laat drie processen beoordelen op hun effect op de lichaamstemperatuur; het correctievoorschrift geeft stijgen/dalen/stijgen en aanvaardt ook juiste symbolen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bepaal per variabele welk fysiologisch proces na een tekenbeet verandert."
+    },
+    {
+      "stage": 2,
+      "text": "Loop de drie variabelen afzonderlijk langs en let op de richting: volgens het CV stijgt 1, daalt 2 en stijgt 3."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van de beschikbare bundelgegevens en officiële CV-informatie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "1   stijgen\n2  dalen\n3   stijgen\nindien drie nummers correct                                       2\nindien twee nummers correct                                      1\nindien minder dan twee nummers correct                            0\nOpmerking\nAls de kandidaat symbolen (zoals pijlen, plussen of minnen) juist gebruikt,\nde scorepunten toekennen naar analogie met het correctievoorschrift.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "stijgen / dalen",
+    "closedAnswerCorrectOptions": [
+      "stijgen",
+      "dalen",
+      "stijgen"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+      "sha256": "fd8c245a0b5185f145a82fd86f9b84244a6e34af3ec1f03852ff5b5c18a703de",
+      "contentType": "image/png",
+      "sizeBytes": 137433,
+      "alt": "Contextfragment 1 bij Pas op voor tekenbeten!"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+      "sha256": "65c7aba66318b6adc5a255be371d8a665fbcd5d661325539f9dd6717e61f8302",
+      "contentType": "image/png",
+      "sizeBytes": 24872,
+      "alt": "Contextfragment 2 bij Pas op voor tekenbeten!"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-04-4179d07682a2.png",
+      "sha256": "2635e8b34c4d45cfca05589835536cbdae81a7cf1ae2138762cfec53adace148",
+      "contentType": "image/png",
+      "sizeBytes": 79856,
+      "alt": "Examenopgave 4"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-closed-4.jpg?v=705499aab180fd343a44b818477b661989983171526daf09daf0c2b5046dad37",
+      "sha256": "705499aab180fd343a44b818477b661989983171526daf09daf0c2b5046dad37",
+      "contentType": "image/jpeg",
+      "sizeBytes": 50855,
+      "alt": "Officieel correctievoorschrift bij vraag 4"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q04",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-01"
+  }
+}

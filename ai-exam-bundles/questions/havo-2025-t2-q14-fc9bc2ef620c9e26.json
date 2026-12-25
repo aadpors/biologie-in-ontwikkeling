@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2025-t2-q14",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "9ad892f8d8be4b69d6f3a3b96848a886b6c460ec34fee9cf52765ca1c70c0dd4",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "6c725b2b6305bb4deb8d-context-03",
+    "title": "Groene energie nog groener",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q10",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p7-q14",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 7,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t2-q14",
+    "number": 14,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.1 Orgaan",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.1 Orgaan",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst O1.1 Orgaan binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: voorbeelden van een juist antwoord:  opbrengst = 94500 × (1 – 0,1) × 0,24 × 0,73 × 0,52 = 7748 kg bio-ethanol afname aan CO2 = 7748 × (1,31 – 0,80) = 3,95 kg CO2 / ha  .",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bereken eerst de hoeveelheid bio-ethanol uit de opgegeven opbrengst en rendementen. Pas daarna het verschil in CO2-uitstoot toe."
+    },
+    {
+      "stage": 2,
+      "text": "Gebruik 94.500 × 0,9 × 0,24 × 0,73 × 0,52 = ongeveer 7.748 kg bio-ethanol. Vermenigvuldig met 1,31 − 0,80 = 0,51 kg CO2 per kg ethanol: ongeveer 3.950 kg CO2 per hectare."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n  opbrengst = 94500 × (1 – 0,1) × 0,24 × 0,73 × 0,52 = 7748 kg bio-ethanol\nafname aan CO2 = 7748 × (1,31 – 0,80) = 3,95 kg CO2 / ha\n  94,5 × 0,9 × 0,24 × 0,73 × 0,52 = 7,748\n7,748 × 0,51 = 4\n•   een juiste berekening van de hoeveelheid bio-ethanol                  1\n•   een juiste berekening van de hoeveelheid CO2-vermindering per\nhectare passend bij de berekende hoeveelheid bio-ethanol (in\nkilogram)                                                        1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-05.png",
+      "sha256": "757b3c8d2c6a4169d793e7d7f8a5f0314c5d9e424eda486b57d51c2c0b53d40e",
+      "contentType": "image/png",
+      "sizeBytes": 56197,
+      "alt": "Contextfragment 5 bij Groene energie nog groener"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-07.png",
+      "sha256": "1b3eaab52062a36bd55b87cdc2c2816f972ce86d325bdd00f7aaf4254897b04f",
+      "contentType": "image/png",
+      "sizeBytes": 81234,
+      "alt": "Contextfragment 7 bij Groene energie nog groener"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-14-214882536cdc.png",
+      "sha256": "7fcc7ec5d6551224f085f554e65d5e097143f02369af9823623fe1f6a5069605",
+      "contentType": "image/png",
+      "sizeBytes": 20071,
+      "alt": "Examenopgave 14"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t2-open-14.jpg?v=2f3895846229778dbbba1606aaf7ba9d0f60bd95c2cfec68538bcebdc7dfdd0a",
+      "sha256": "2f3895846229778dbbba1606aaf7ba9d0f60bd95c2cfec68538bcebdc7dfdd0a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 70728,
+      "alt": "Officieel correctievoorschrift bij vraag 14"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t2-q14",
+    "contextGroupId": "6c725b2b6305bb4deb8d-context-03"
+  }
+}

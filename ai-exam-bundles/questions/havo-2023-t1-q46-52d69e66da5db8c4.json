@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2023-t1-q46",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "69d70042963016259583b7fb1b8d683b632c55cdb96634247488ac6dbe5670bf",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "02bc2c7b77e88f1a4a02-context-07",
+    "title": "Nierstenen in de bocht",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      45,
+      46,
+      47,
+      48
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p22-q45",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 21,
+        "pageNumber": 22
+      },
+      {
+        "id": "auto-context-before-p23-q46",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 22,
+        "pageNumber": 23
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t1-q46",
+    "number": 46,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "niermerg            nierbekken",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "niermerg             urineleider",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "nierschors          nierbekken",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "nierschors            urineleider",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.5 Uitscheiding",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.5 Uitscheiding",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag koppelt posities van nierstenen in een niermodel aan onderdelen van het nier- en urinewegstelsel.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Gebruik het niermodel in contextfragment 22: P ligt hoog in het model en Q in het niergebied bij de urine-afvoer. Vergelijk de zwarte stippen en de anatomische positie met de onderdelen van de nier."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft A: P ligt in het niermerg en Q in het nierbekken. Kijk naar de positie van de stenen in het model en let op de centrale urineverzamelruimte."
+    }
+  ],
+  "editorialNotes": [
+    "Opgave, niermodel in contextfragment 22 en officieel CV visueel gecontroleerd. CV A: P niermerg, Q nierbekken. Geen BiNaS-tabel toegevoegd; de opgave gebruikt een specifiek siliconenmodel en de bijbehorende locaties."
+  ],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/contexts/selected-context-21.png",
+      "sha256": "d4e618d2ddbc1a1aeb1b46325e77d34f8df545806ad47e9ad91f771368bff827",
+      "contentType": "image/png",
+      "sizeBytes": 145554,
+      "alt": "Contextfragment 21 bij Nierstenen in de bocht"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/contexts/selected-context-22.png",
+      "sha256": "559dfb363a6327bf9437561eaf6884275701a502fc97cdfc63288bc15ead6723",
+      "contentType": "image/png",
+      "sizeBytes": 119634,
+      "alt": "Contextfragment 22 bij Nierstenen in de bocht"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-46-22eb428b0300.png",
+      "sha256": "f333e8d5300cccea3d8a0ba610e8d0000371e25bdbe65165a60308e26e49bb73",
+      "contentType": "image/png",
+      "sizeBytes": 18025,
+      "alt": "Examenopgave 46"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t1-mcq-46.jpg?v=7e3561546dd08fbf8b7232170822695b5abce59d42e8f4e0ba68055a4413f0f8",
+      "sha256": "7e3561546dd08fbf8b7232170822695b5abce59d42e8f4e0ba68055a4413f0f8",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2716,
+      "alt": "Officieel correctievoorschrift bij vraag 46"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-1-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "7bb5183064388954e4a6378a40e1927099f361467d30878f8a444fae876e171e",
+      "sizeBytes": 6993862,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0001",
+          "sha256": "15619ad8b9598735a95f137f92ccdbefceb977b6889bc7f90355f0171dd09315",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/ha-1018-a-23-1-o.pdf.part0002",
+          "sha256": "6b557cce71516277a7d0543723fb527b97d6f10a2bac6d3bab0e9ef33b7860be",
+          "sizeBytes": 702406
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/sources/HA-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t1-q46",
+    "contextGroupId": "02bc2c7b77e88f1a4a02-context-07"
+  }
+}

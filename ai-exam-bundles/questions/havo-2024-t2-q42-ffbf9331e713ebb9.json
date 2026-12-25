@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2024-t2-q42",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d52033ded0d1ef82b33904878afd5a5009884c2dc9641076909247aff170a0c6",
+  "exam": {
+    "level": "havo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "fbb8b2b8145b9e89f6a4-context-06",
+    "title": "Vissen op zeebaars",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q37",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 20,
+        "pageNumber": 16
+      },
+      {
+        "id": "auto-context-between-p17-39-40",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 21,
+        "pageNumber": 17
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2024-t2-q42",
+    "number": 42,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst O3.1 Afweer binnen het thema afweer en bescherming. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • bacteriën die bestand zijn tegen de antibiotica overleven, / antibiotica leiden tot resistentie van bacteriën (in de vis of het water).",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Antibioticagebruik in viskwekerijen kan resistente bacteriën selecteren. Denk aan de route waarlangs die bacteriën mensen kunnen bereiken."
+    },
+    {
+      "stage": 2,
+      "text": "Resistente bacteriën overleven het antibioticum en kunnen via vis of water bij mensen terechtkomen. Ook kunnen antibioticaresiduen mensen bereiken en resistentie bij menselijke bacteriën bevorderen."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   bacteriën die bestand zijn tegen de antibiotica overleven, / antibiotica\nleiden tot resistentie van bacteriën (in de vis of het water),               1\n•   (waardoor) mensen met deze resistente bacteriën in aanraking kunnen\nkomen (via voeding of water).                                       1\nof\n•  mensen met de antibiotica in aanraking kunnen komen (door de\nconsumptie van vis of contact met het zeewater),                      1\n•   (waardoor) bacteriën die bestand zijn tegen deze antibiotica in de\nmens overleven. / (waardoor) deze antibiotica leiden tot resistentie van\nbacteriën bij de mens.                                             1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-20.png",
+      "sha256": "487cbe259d2356254f0254a204d4bbe56aeed6a1f5707a9fe92bfeba25488346",
+      "contentType": "image/png",
+      "sizeBytes": 105214,
+      "alt": "Contextfragment 20 bij Vissen op zeebaars"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/contexts/selected-context-21.png",
+      "sha256": "837b9d0802b094a7ce38f0fbdc3d11e9c3ecdd290a1bbf4f80d320fd0a7335b7",
+      "contentType": "image/png",
+      "sizeBytes": 83372,
+      "alt": "Contextfragment 21 bij Vissen op zeebaars"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/opgaven_fragments/selected-question-42-902b0773aea1.png",
+      "sha256": "e61edcb37a7fd006e52b52afa69d0681e15e7cfc282efcf8a66d1902f907a23a",
+      "contentType": "image/png",
+      "sizeBytes": 30080,
+      "alt": "Examenopgave 42"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha24t2-open-42.jpg?v=c5225740eb42089215caa86c6adbfa6d412f9a5270fcf471019f279619829214",
+      "sha256": "c5225740eb42089215caa86c6adbfa6d412f9a5270fcf471019f279619829214",
+      "contentType": "image/jpeg",
+      "sizeBytes": 91585,
+      "alt": "Officieel correctievoorschrift bij vraag 42"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2024-t2-q42",
+    "contextGroupId": "fbb8b2b8145b9e89f6a4-context-06"
+  }
+}

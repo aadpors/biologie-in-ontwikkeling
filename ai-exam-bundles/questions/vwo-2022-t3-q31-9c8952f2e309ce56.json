@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2022-t3-q31",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "3457e1ce591ddabb790509421c16d4e6530f0149e37215a599bde1fbf2063e49",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "4c161da4556ff0632f6d-context-05",
+    "title": "Planten maken nieuw poliovaccin",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797694424498-60",
+        "title": "Planten maken nieuw poliovaccin",
+        "order": 20,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t3-q31",
+    "number": 31,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag herkent aan anatomische kenmerken dat de afgebeelde cellen motorische neuronen en geen schakelneuronen of sensorische neuronen zijn.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een motorisch neuron stuurt een signaal vanuit het centrale zenuwstelsel naar een spier."
+    },
+    {
+      "stage": 2,
+      "text": "Het is geen schakelneuron omdat het met spieren verbonden is; het is geen sensorisch neuron omdat het cellichaam in het ruggenmerg ligt."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juiste beschrijving waaruit blijkt dat de cellen geen\nschakelneuronen zijn:\n  Deze cellen zijn verbonden met spieren.\n  Ze hebben uitlopers naar de spieren.\n  Ze liggen niet geheel binnen het centraal zenuwstelsel.\nvoorbeelden van een juiste beschrijving waaruit blijkt dat de cellen geen\nsensorische neuronen zijn:\n  Het cellichaam van deze cellen ligt in het ruggenmerg.\n  Sensorische neuronen komen het ruggenmerg via de rugzijde binnen.\n•   voor een juiste beschrijving waaruit blijkt dat het geen\nschakelneuronen zijn                                              1\n•   voor een juiste beschrijving waaruit blijkt dat het geen sensorische\nneuronen zijn                                                    1\nOpmerking\nAan een antwoord als: “Het neuron is verbonden met een spier”, het\ntweede scorepunt niet toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/contexts/selected-context-20.png",
+      "sha256": "e20f636246467633a4d380a7fc30850e795eb1abf6dd2f21ed386f18a6c7d238",
+      "contentType": "image/png",
+      "sizeBytes": 144600,
+      "alt": "Contextfragment 20 bij Planten maken nieuw poliovaccin"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/derived/opgaven_fragments/selected-question-31-a4e05d9f0098.png",
+      "sha256": "22e04946df730d6576baf3cd0b81ff0d3465e6cc2ded229a8e1039244a3e18c4",
+      "contentType": "image/png",
+      "sizeBytes": 18600,
+      "alt": "Examenopgave 31"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t3-open-31.jpg?v=33517412a0c4b9127635a4d46faf17ee03d643e284ddcb400f96eab9fcac1fd2",
+      "sha256": "33517412a0c4b9127635a4d46faf17ee03d643e284ddcb400f96eab9fcac1fd2",
+      "contentType": "image/jpeg",
+      "sizeBytes": 121594,
+      "alt": "Officieel correctievoorschrift bij vraag 31"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t3-q31",
+    "contextGroupId": "4c161da4556ff0632f6d-context-05"
+  }
+}

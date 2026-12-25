@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2024-t2-q03",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "43a912586b634f1294b17fa711bc42b47eeffcc35dab42be7a958845d0c4e4ad",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-01",
+    "title": "De herintroductie van het przewalskipaard",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p4-q3",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 2,
+        "pageNumber": 4
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q03",
+    "number": 3,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "gene flow",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "het flessenhalseffect (bottleneckeffect)",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "het stichtereffect (foundereffect)",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "natuurlijke selectie",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.4 Genetische variatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.4 Genetische variatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart verlies van allelen en verandering van de genenpool na een sterke populatieafname.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een populatie die door een sterke afname nog maar uit weinig individuen bestaat, neemt niet alle oorspronkelijke allelen mee naar de volgende generatie."
+    },
+    {
+      "stage": 2,
+      "text": "De toevallige verandering van de genenpool door een sterke populatiekrimp heet het flessenhalseffect (bottleneck effect), optie B."
+    }
+  ],
+  "editorialNotes": [
+    "Vraagbeeld, context over de twaalf dieren die succesvol voortplantten en officieel CV visueel gecontroleerd. Dit is herkenning van genetische drift na sterke populatiekrimp; tabel 93D toont populatie- en Hardy-Weinbergrelaties, maar behandelt het flessenhalseffect niet rechtstreeks."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-01.png",
+      "sha256": "318b655719acc614e7fccd33d3891d8e7702f24b319d3762b9319c60ff3216fb",
+      "contentType": "image/png",
+      "sizeBytes": 130249,
+      "alt": "Contextfragment 1 bij De herintroductie van het przewalskipaard"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-02.png",
+      "sha256": "2e2f1206648f256100959cc489e40dc7002f2a801104341d2ae6c980cec9bf7e",
+      "contentType": "image/png",
+      "sizeBytes": 21339,
+      "alt": "Contextfragment 2 bij De herintroductie van het przewalskipaard"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-03-bfe15953d96b.png",
+      "sha256": "8ad959bf30d925121b18943d8928b1b867aaf10dc478a37a4ce97dac845c6f79",
+      "contentType": "image/png",
+      "sizeBytes": 28442,
+      "alt": "Examenopgave 3"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-mcq-3.jpg?v=44a8f69bb819fdd3a6473e7fb1ff665f1ec4f25e383ee7cdb26b33e374c7d4ba",
+      "sha256": "44a8f69bb819fdd3a6473e7fb1ff665f1ec4f25e383ee7cdb26b33e374c7d4ba",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2392,
+      "alt": "Officieel correctievoorschrift bij vraag 3"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q03",
+    "contextGroupId": "7bb76280054b93554797-context-01"
+  }
+}

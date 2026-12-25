@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2024-t2-q14",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "417c8d18356bd0459da78f4534360765cb752f982ff88740d18fb6666ca256e8",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-02",
+    "title": "Bestrijding van ambrosia",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q9",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-between-p7-11-12",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 6,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q14",
+    "number": 14,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "het animaal zenuwstelsel",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "het orthosympatisch zenuwstelsel",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "het parasympatisch zenuwstelsel",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst autonome zenuwsturing van gladde spieren in de bronchiolen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "88L",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88L in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Zoek in tabel 88L de invloed van het autonome zenuwstelsel op de spieren van de bronchiën. Vergelijk de effecten van het orthosympathische en parasympathische deel."
+    },
+    {
+      "stage": 2,
+      "text": "Het parasympathische zenuwstelsel stimuleert de samentrekking van de spieren in de bronchiën. Het juiste antwoord is C."
+    }
+  ],
+  "editorialNotes": [
+    "Vraagbeeld, context over astma-aanval en officieel CV visueel gecontroleerd. BiNaS 7 tabel 88L (p. 257) vermeldt expliciet dat het parasympathische zenuwstelsel de samentrekking van de spieren in de bronchiën stimuleert; het orthosympathische deel ontspant deze spieren."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-05.png",
+      "sha256": "4c6495d7a0a28db45ecd136cb34daaf123a79a0c7d3e26a3333908285c4cd94d",
+      "contentType": "image/png",
+      "sizeBytes": 120723,
+      "alt": "Contextfragment 5 bij Bestrijding van ambrosia"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-06.png",
+      "sha256": "3129453fb8a8c9c0dc6b03a215c689a65e83f79a7e428c23c448869ffdc4740b",
+      "contentType": "image/png",
+      "sizeBytes": 33939,
+      "alt": "Contextfragment 6 bij Bestrijding van ambrosia"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-14-3c034e4c0b04.png",
+      "sha256": "3fdb89b0255f79474cc269bd1cfcb3e58f59b9d3e67ddf0aac930015dbcb3ca3",
+      "contentType": "image/png",
+      "sizeBytes": 28167,
+      "alt": "Examenopgave 14"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-mcq-14.jpg?v=b10b0bdabe8e29a86fc72b01673d53b4d23ec9f09d1f28d418329560ad89eec5",
+      "sha256": "b10b0bdabe8e29a86fc72b01673d53b4d23ec9f09d1f28d418329560ad89eec5",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2501,
+      "alt": "Officieel correctievoorschrift bij vraag 14"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q14",
+    "contextGroupId": "7bb76280054b93554797-context-02"
+  }
+}

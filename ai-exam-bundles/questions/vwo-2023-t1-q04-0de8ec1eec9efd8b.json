@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2023-t1-q04",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "81311c88eb10bd93f5158d93a80ebbb35681f91d2028e133535a8269594a0781",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "17d02f9047462a871354-context-01",
+    "title": "Maarten van der Weijden zwemt de Elfstedentocht",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t1-q04",
+    "number": 4,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Proces 1 vindt meer plaats dan 2 en 3.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "Processen 1 en 2 vinden meer plaats dan 3.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "Proces 2 vindt meer plaats dan 1 en 3.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "Processen 2 en 3 vinden meer plaats dan 1.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "Proces 3 vindt meer plaats dan 1 en 2.",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en energie",
+      "concept": "M2.3 Assimilatie en dissimilatie",
+      "end": "M2 · Stofwisseling van de cel",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M2",
+          "official_codes": [
+            "B2"
+          ],
+          "endterm": "M2 · Stofwisseling van de cel",
+          "concept_code": "M2.3 Assimilatie en dissimilatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag onderscheidt aerobe en anaerobe dissimilatie bij melkzuurvorming tijdens inspanning.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij zware inspanning kan zuurstofaanvoer tekortschieten, waardoor spieren tijdelijk meer anaerobe dissimilatie gebruiken."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft A. Onderscheid melkzuurvorming bij anaerobe dissimilatie van de aerobe afbraak van glucose."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png",
+      "sha256": "7e49c88a9f8c4d53c40f7a5f4fcc4ac82f4a4a8ac7234d9fcd52649da5dc5fd6",
+      "contentType": "image/png",
+      "sizeBytes": 129036,
+      "alt": "Contextfragment 1 bij Maarten van der Weijden zwemt de Elfstedentocht"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-04-f6cdef0a7405.png",
+      "sha256": "c9000301016a38257c88213860481b2febd317e2db0875b16aebbc02ab78315c",
+      "contentType": "image/png",
+      "sizeBytes": 52921,
+      "alt": "Examenopgave 4"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t1-mcq-4.jpg?v=fa1eb06af336b98e654d74a4abceefd8dc794a6f6fee2c7d227e1744e905cc9a",
+      "sha256": "fa1eb06af336b98e654d74a4abceefd8dc794a6f6fee2c7d227e1744e905cc9a",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2435,
+      "alt": "Officieel correctievoorschrift bij vraag 4"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-23-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/vw-1018-a-23-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/VW-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t1-q04",
+    "contextGroupId": "17d02f9047462a871354-context-01"
+  }
+}

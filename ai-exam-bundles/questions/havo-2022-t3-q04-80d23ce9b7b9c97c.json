@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2022-t3-q04",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "be010fa118f849ff1728052058873417d00fe18f8b96fec489f6daf7e496b0a0",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 3
+  },
+  "context": {
+    "id": "b39d2ee16167688dc068-context-01",
+    "title": "IJskoud de beste?",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "IJskoud de beste?",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t3-q04",
+    "number": 4,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.1 Homeostase",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.1 Homeostase",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het handhaven van een stabiel inwendig milieu en de oorzaken van regulatieveranderingen. De vraag vraagt om 1 wordt overschreden 2 groter 3 daalt indien drie nummers correct 2 indien twee nummers correct 1 indien ; dat sluit aan bij O2.1 Homeostase.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "87B",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 87B (warmteregulatie) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij een stijgende lichaamstemperatuur wordt de norm voor de temperatuurregeling overschreden. Zoek in BiNaS 7, tabel 87B, hoe bloedvaten in de huid reageren om meer warmte af te geven."
+    },
+    {
+      "stage": 2,
+      "text": "Meer doorbloeding van de huid door verwijding van huidbloedvaten vergroot de warmteafgifte. De grotere diameter van de slagadertjes verlaagt de perifere weerstand en daarmee de bloeddruk."
+    }
+  ],
+  "editorialNotes": [
+    "Opgave, context en CV visueel gecontroleerd. CV: 1 wordt overschreden, 2 groter, 3 daalt. BiNaS 7 tabel 87B (Warmteregulatie) visueel gecontroleerd; toont de temperatuurregeling en de rol van bloedvaten in de huid."
+  ],
+  "officialAssessment": {
+    "answerText": "1  wordt overschreden\n2   groter\n3   daalt\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png",
+      "sha256": "607cccdfe587208b5cf9bdfaef517c288ae22fb44b587404e0c468e78ddb6c13",
+      "contentType": "image/png",
+      "sizeBytes": 149926,
+      "alt": "Contextfragment 1 bij IJskoud de beste?"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-04-c485a4037d95.png",
+      "sha256": "5b0fe32f39801c4e47ef3e1849cd73a2690692fea9b92927d9880aa81d498f2a",
+      "contentType": "image/png",
+      "sizeBytes": 76671,
+      "alt": "Examenopgave 4"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t3-open-4.jpg?v=1e0aaf3c1a647958ce592f256294c1e0bdf01c587e684037e86bd06218ba82bd",
+      "sha256": "1e0aaf3c1a647958ce592f256294c1e0bdf01c587e684037e86bd06218ba82bd",
+      "contentType": "image/jpeg",
+      "sizeBytes": 28543,
+      "alt": "Officieel correctievoorschrift bij vraag 4"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-3-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "898233abb9c6f2f24433fc59842ded79b7a43e44550006148610452725bf4503",
+      "sizeBytes": 6800340,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0001",
+          "sha256": "0dec836414a19df4d35851c1472c97f5bc20433fcad59d777a480af650315c39",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-o.pdf.part0002",
+          "sha256": "5f441c0436f6deda86daa017a76c4527c0d73c1fa82062a144dbf04b7142bdbd",
+          "sizeBytes": 508884
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-22-3-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/sources/HA-1018-a-22-3-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t3-q04",
+    "contextGroupId": "b39d2ee16167688dc068-context-01"
+  }
+}

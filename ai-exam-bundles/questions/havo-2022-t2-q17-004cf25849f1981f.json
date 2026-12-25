@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2022-t2-q17",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "8becc4010ffb4774478a0aab401404a4a44010f4c3e76c0fdc3c3b58b58e4397",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-04",
+    "title": "Borstvoeding",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p7-q12",
+        "title": "Borstvoeding",
+        "order": 9,
+        "pageNumber": 7
+      },
+      {
+        "id": "fragment-1797859187902-65",
+        "title": "Borstvoeding",
+        "order": 10,
+        "pageNumber": 8
+      },
+      {
+        "id": "auto-context-before-p9-q16",
+        "title": "Borstvoeding",
+        "order": 11,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q17",
+    "number": 17,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.4 Vertering",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.4 Vertering",
+          "specification_ref": "O1.4, specificatie 4",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De kandidaat beschrijft dat een toename van darmperistaltiek de verblijfsduur van de voedselbrij in de dikke darm verkort, waardoor minder tijd beschikbaar is voor waterresorptie. Dit sluit rechtstreeks aan bij O1.4, specificatie 4: beschrijven waar en op welke wijze stoffen worden opgenomen en welke factoren dit beïnvloeden.",
+          "evidence": "Vraag 17 vraagt waarom sterkere darmperistaltiek tot minder waterresorptie leidt. Het officiële correctievoorschrift verlangt dat de kandidaat benoemt dat de verblijfsduur in de dikke darm korter is en dat effectieve waterresorptie daardoor niet mogelijk is.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Denk na over de functie van de dikke darm. Welke stof wordt daar nog uit de voedselbrij opgenomen voordat de ontlasting het lichaam verlaat?"
+    },
+    {
+      "stage": 2,
+      "text": "Leg een verband tussen tijd en opname: als de voedselbrij sneller door de darm gaat, is er minder tijd voor resorptie. Benoem vervolgens wat dat betekent voor de hoeveelheid water die in de ontlasting achterblijft."
+    }
+  ],
+  "editorialNotes": [
+    "De actuele bundel koppelt de vraag aan O1.4 Vertering; de officiële beoordelingsmaatstaf vraagt om de verkorte verblijfsduur in de (dikke) darm en het daardoor onvoldoende kunnen plaatsvinden van waterresorptie. De hints leiden via de functie van de dikke darm naar de relatie tussen verblijfsduur en opname.",
+    "Vraag- en contextbeelden zijn in deze reviewronde niet visueel geïnspecteerd. Geen BiNaS-tabel toegevoegd: de verklaring berust op basiskennis over waterresorptie in de dikke darm; een specifieke tabel is niet noodzakelijk aangetoond."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat de verblijfsduur in de (dikke) darm\nverkort is / de voedselbrij de darm te snel verlaat (waardoor effectieve\nwaterresorptie niet mogelijk is).",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-09.png",
+      "sha256": "2380bd6add433d338e44199e746b110a59476dea5cb8568ce5a9096f60538cdb",
+      "contentType": "image/png",
+      "sizeBytes": 165952,
+      "alt": "Contextfragment 9 bij Borstvoeding"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-10.png",
+      "sha256": "32c7d95a131226f805a0f668755e00914d51c70e381f23c7c40a312f24ce9790",
+      "contentType": "image/png",
+      "sizeBytes": 22026,
+      "alt": "Contextfragment 10 bij Borstvoeding"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-11.png",
+      "sha256": "86f6f74f36d3498f7355b6370a035bde2e1770eb8891b27c48ba66d21f8a071c",
+      "contentType": "image/png",
+      "sizeBytes": 56829,
+      "alt": "Contextfragment 11 bij Borstvoeding"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-17-7527bdca4b51.png",
+      "sha256": "22a99c96ba820ef63d9c1c2fe2d3bf74fadf765e91c429afb2272576d711af31",
+      "contentType": "image/png",
+      "sizeBytes": 30360,
+      "alt": "Examenopgave 17"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-open-17.jpg?v=5e70bd95f594c909d9c3a07d32d5582e5c879ae77128ed2dcf15c6cc0cbf98b7",
+      "sha256": "5e70bd95f594c909d9c3a07d32d5582e5c879ae77128ed2dcf15c6cc0cbf98b7",
+      "contentType": "image/jpeg",
+      "sizeBytes": 32218,
+      "alt": "Officieel correctievoorschrift bij vraag 17"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q17",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-04"
+  }
+}

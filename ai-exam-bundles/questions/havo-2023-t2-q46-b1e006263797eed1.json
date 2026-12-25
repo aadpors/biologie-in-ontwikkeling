@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2023-t2-q46",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "5ccd469ce325b440376eb7429cb405c115219d1d65946173eb344ae862b35651",
+  "exam": {
+    "level": "havo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7460367b61ceebaac46b-context-06",
+    "title": "Paddentrek",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q37",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 19,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-before-p20-q42",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 22,
+        "pageNumber": 20
+      },
+      {
+        "id": "auto-context-before-p21-q43",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 23,
+        "pageNumber": 21
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2023-t2-q46",
+    "number": 46,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "donker      groen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "donker       rood",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "donker        wit",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "licht         groen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "E",
+        "text": "licht         rood",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "F",
+        "text": "licht           wit",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Onderzoeken",
+      "end": "A5 · Onderzoeken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A5",
+          "official_codes": [
+            "A5"
+          ],
+          "endterm": "A5 · Onderzoeken",
+          "concept_code": "Onderzoeken",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag vraagt om een passende onderzoeksmaatregel en een onderbouwde keuze voor lichtkleur en oversteekveiligheid.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Combineer de gegevens over welke lichtkleur padden minder lijkt te hinderen met de eisen aan zichtbaarheid voor automobilisten."
+    },
+    {
+      "stage": 2,
+      "text": "Maak een keuze die zowel de onderzoeksresultaten als verkeersveiligheid meeweegt. De officiële sleutel is C."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata en officiële CV-tekst. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-19.png",
+      "sha256": "a01a7692d54762b58d601ed5e043587dec3abf4d1a3dd6e6ff8cc80cd4ae4f0a",
+      "contentType": "image/png",
+      "sizeBytes": 75893,
+      "alt": "Contextfragment 19 bij Paddentrek"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-22.png",
+      "sha256": "b77935e08c4a5faf6a8f8b4426baa683a0e2a538c46d69b6bfe3d16d0df3ec53",
+      "contentType": "image/png",
+      "sizeBytes": 118220,
+      "alt": "Contextfragment 22 bij Paddentrek"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/contexts/selected-context-23.png",
+      "sha256": "2a3229ad0413040187ce8592f459992099d557ce90c6b78e4004d515f918ba34",
+      "contentType": "image/png",
+      "sizeBytes": 22676,
+      "alt": "Contextfragment 23 bij Paddentrek"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-46-3d6e19fbae77.png",
+      "sha256": "237c00bd7cfd7c8a0c85cc6347cc2d462058682eba41664954dd43af40a3277f",
+      "contentType": "image/png",
+      "sizeBytes": 119652,
+      "alt": "Examenopgave 46"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha23t2-mcq-46.jpg?v=3c46fceac17e2e0ddc355f2700f3aa7c436c38764d51c14e3281cf3a9a74a046",
+      "sha256": "3c46fceac17e2e0ddc355f2700f3aa7c436c38764d51c14e3281cf3a9a74a046",
+      "contentType": "image/jpeg",
+      "sizeBytes": 204571,
+      "alt": "Officieel correctievoorschrift bij vraag 46"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/ha-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/HA-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2023-t2-q46",
+    "contextGroupId": "7460367b61ceebaac46b-context-06"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2026-t2-q01",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "5d7a4dde13200c6e58b7f8c0a7d0a8d390d6fbfd88a6216baf75c241f9647a8d",
+  "exam": {
+    "level": "havo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "6ff10e6da5b33b42cac2-context-01",
+    "title": "Schrik voor een prik",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2026-t2-q01",
+    "number": 1,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "hoornlaag           lage pH",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "hoornlaag          lysozymen",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "trilhaarepitheel       lage pH",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "trilhaarepitheel      lysozymen",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag herkent de fysieke en biochemische barrières van het neusslijmvlies tegen binnendringende pneumokokken; het antwoord combineert hoornlaag/trilhaarepitheel met lage pH of lysozymen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Vaccinatie activeert het afweersysteem zodat geheugencellen kunnen ontstaan."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft D. Denk aan het verschil tussen de primaire en secundaire afweerreactie en de rol van geheugencellen; exacte optie-redenering nog visueel controleren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/contexts/selected-context-01.png",
+      "sha256": "43d7041fcc336ce209a613d4cdbfac5464ff05351a05c10303e1e268504ebf13",
+      "contentType": "image/png",
+      "sizeBytes": 106687,
+      "alt": "Contextfragment 1 bij Schrik voor een prik"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-01-69dd683347c2.png",
+      "sha256": "17b149ae8750acd763fccff2081de2f2fc456cbd83e473f5d4dfd93b20c70ec6",
+      "contentType": "image/png",
+      "sizeBytes": 37006,
+      "alt": "Examenopgave 1"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha26t2-mcq-1.jpg?v=f88ca284bcc7d36100c41788577afabf3b416afef92bdb75f6833ade7df8c139",
+      "sha256": "f88ca284bcc7d36100c41788577afabf3b416afef92bdb75f6833ade7df8c139",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2339,
+      "alt": "Officieel correctievoorschrift bij vraag 1"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "effedf44e2681a919d2f5fef703a7c20148075de9bb0c014d60881a5aa0388e9",
+      "sizeBytes": 6818994,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0001",
+          "sha256": "431b50a97dd50656451867532df9e36b6e82c6f95a2e2001cd0fde2daf3e665f",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-o.pdf.part0002",
+          "sha256": "c7bd536d79da272b178586740a46ab3ae27a5da23538684a74ff8fd8036c6e47",
+          "sizeBytes": 527538
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6ff10e6da5b33b42cac2/sources/ha-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2026-t2-q01",
+    "contextGroupId": "6ff10e6da5b33b42cac2-context-01"
+  }
+}

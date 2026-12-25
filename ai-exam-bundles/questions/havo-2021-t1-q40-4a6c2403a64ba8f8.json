@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2021-t1-q40",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d7f4d5a23e5d7ddcb13b78dd0d6d1ae81a2715786b2820c981f4cac99c6b1bd2",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-08",
+    "title": "Vleermuizen bedreigd!",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p20-q37",
+        "title": "Vleermuizen bedreigd!",
+        "order": 21,
+        "pageNumber": 20
+      },
+      {
+        "id": "fragment-1797340786856-67",
+        "title": "Vleermuizen bedreigd!",
+        "order": 22,
+        "pageNumber": 21
+      },
+      {
+        "id": "fragment-1797341256750-68",
+        "title": "Vleermuizen bedreigd!",
+        "order": 23,
+        "pageNumber": 22
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q40",
+    "number": 40,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Natuurwetenschappelijk instrumentarium",
+      "end": "A8 · Natuurwetenschappelijk instrumentarium",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A8",
+          "official_codes": [
+            "A8"
+          ],
+          "endterm": "A8 · Natuurwetenschappelijk instrumentarium",
+          "concept_code": "Natuurwetenschappelijk instrumentarium",
+          "specification_ref": "A8",
+          "mastery_level": "vaardigheid",
+          "mastery_verb": "n.v.t.",
+          "rationale": "A8, specificatie 7, is rechtstreeks getoetst: de kandidaat legt een verband tussen de gegevens over het aantal ontwakingen per periode en de temperatuurcurven en selecteert de grafiek die past bij vleermuizen met EUPd. De EUPd-groep ontwaakt het vaakst en moet daarom de meeste temperatuurpieken vertonen.",
+          "evidence": "De context geeft in afbeelding 4 per periode het aantal keren dat vleermuizen wakker worden en in afbeelding 3 een temperatuurverloop. De vraag vraagt welk van vier diagrammen kenmerkend is voor een met EUPd besmette vleermuis. Het officiële correctievoorschrift geeft B. De koppeling is A8.7 (verbanden leggen op basis van tabel- en grafiekgegevens), niet alleen algemene informatie uit een grafiek aflezen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Koppel het aantal ontwakingen aan de temperatuurregistratie: ieder ontwaken gaat samen met een tijdelijke stijging van de lichaamstemperatuur."
+    },
+    {
+      "stage": 2,
+      "text": "De EUPd-groep ontwaakt het vaakst. Kies daarom de grafiek met de meeste afzonderlijke temperatuurpieken; volgens het CV is dat diagram B."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, classificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+      "sha256": "10d0e9b54dcfaf6cf3b207baab32d5005bd0f7917cecc1d174613dc19e65b396",
+      "contentType": "image/png",
+      "sizeBytes": 180780,
+      "alt": "Contextfragment 21 bij Vleermuizen bedreigd!"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+      "sha256": "e68c33bcb62d63954dc4f4f3551e0de61df852943088ac71ee7e9c5486a38941",
+      "contentType": "image/png",
+      "sizeBytes": 82222,
+      "alt": "Contextfragment 22 bij Vleermuizen bedreigd!"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-23.png",
+      "sha256": "650a57638f968de501fd48afae6e6c2ae4a4f7eff6a8af38f7d1799137e6b80d",
+      "contentType": "image/png",
+      "sizeBytes": 99041,
+      "alt": "Contextfragment 23 bij Vleermuizen bedreigd!"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-40-01d3769c8a8c.png",
+      "sha256": "ce44cc21ad6bce222e29ab6ef9aa9eee270d17ae77e93d233dd4129940a9d1e3",
+      "contentType": "image/png",
+      "sizeBytes": 84559,
+      "alt": "Examenopgave 40"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-mcq-40.jpg?v=0238639b0928ae7e156540bf2549d02359cf1732ea944cd946fc086376809f23",
+      "sha256": "0238639b0928ae7e156540bf2549d02359cf1732ea944cd946fc086376809f23",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2778,
+      "alt": "Officieel correctievoorschrift bij vraag 40"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q40",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-08"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "vwo-2021-t3-q16",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "c770c7a5c44c87d17084c40c113c0f7861333e0a7891320c593abc30105ed4af",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "45ac916f16f8fb8a7e46-context-02",
+    "title": "Antivrieseiwitten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-p6-9-10",
+        "title": "Antivrieseiwitten",
+        "order": 5,
+        "pageNumber": 6
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t3-q16",
+    "number": 16,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "P4.4 Soortvorming",
+      "end": "P4 · Soortvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P4",
+          "official_codes": [
+            "F2"
+          ],
+          "endterm": "P4 · Soortvorming",
+          "concept_code": "P4.4 Soortvorming",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag gebruikt verspreidingsbarrières en gemeenschappelijke afstamming om een homologe oorsprong van poolvis-AFGP's te beoordelen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Homologie wijst op een gemeenschappelijke evolutionaire oorsprong van een overeenkomstige eigenschap."
+    },
+    {
+      "stage": 2,
+      "text": "Er moet een gemeenschappelijke voorouder met AFGP zijn geweest; migratie tussen de polen via warme oceanen is voor vissen die aan ijskoud water zijn aangepast onwaarschijnlijk."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   er (bij homologie) een gemeenschappelijke voorouder met AFGP moet\nzijn ontstaan (in een Noordelijke of Zuidelijke ijszee)                   1\n•   migratie van die vissen (aangepast aan ijskoud water) tussen de\npolen / via warme oceanen onwaarschijnlijk is                         1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-05.png",
+      "sha256": "497463aa0b2e6b72867a8a9308b83831b79d9969924b71c266091b80e08107e5",
+      "contentType": "image/png",
+      "sizeBytes": 97253,
+      "alt": "Contextfragment 5 bij Antivrieseiwitten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/opgaven_fragments/selected-question-16-c0cda0a2f250.png",
+      "sha256": "237a219d7cc3be80665397b6a1337c8de37341d777cb2b38b4fcacb70da29424",
+      "contentType": "image/png",
+      "sizeBytes": 20645,
+      "alt": "Examenopgave 16"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t3-open-16.jpg?v=ba009ba2098f81f8f28dd21c1be388ce88ac6cdb734a2422f564ac53d99f90a5",
+      "sha256": "ba009ba2098f81f8f28dd21c1be388ce88ac6cdb734a2422f564ac53d99f90a5",
+      "contentType": "image/jpeg",
+      "sizeBytes": 47731,
+      "alt": "Officieel correctievoorschrift bij vraag 16"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t3-q16",
+    "contextGroupId": "45ac916f16f8fb8a7e46-context-02"
+  }
+}

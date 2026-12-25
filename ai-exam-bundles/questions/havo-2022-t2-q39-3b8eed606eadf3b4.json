@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-25-af572c7",
+  "questionId": "havo-2022-t2-q39",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "9aa392a917f297302c3c5af88f70de24f5f6f3f46a1b32ab2a7f130632e3f2e5",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-08",
+    "title": "Fantoompijn bestrijden met virtual reality",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q34",
+        "title": "Fantoompijn bestrijden met virtual reality",
+        "order": 21,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-between-p19-36-37",
+        "title": "Fantoompijn bestrijden met virtual reality",
+        "order": 22,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-before-p20-q38",
+        "title": "Fantoompijn bestrijden met virtual reality",
+        "order": 23,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q39",
+    "number": 39,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "specification_ref": "O2.3, specificatie 1",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De kandidaat benoemt het gebied van de grote hersenen waar visuele informatie tot een beeld wordt verwerkt: de primaire of secundaire visuele schors. De hersenschors en de centra daarin, evenals lichtreceptoren en signaalverwerking, zijn expliciet deelconcepten van O2.3, specificatie 1 over de bouw en werking van het zenuwstelsel.",
+          "evidence": "Vraag 39 vraagt naar de naam van het gebied in de grote hersenen waar het beeld wordt gevormd. Het officiële correctievoorschrift accepteert de primaire of secundaire visuele schors / velden voor zien.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "88C2",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88C2 (schorsvelden, waaronder primaire en secundaire visuele schors) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Zoek in BiNaS 7, tabel 88C2, waar de primaire en secundaire visuele schors liggen. De vraag vraagt naar het gebied waar het beeld wordt gevormd, niet naar het gebied dat de spieren aanstuurt."
+    },
+    {
+      "stage": 2,
+      "text": "Maak onderscheid tussen de visuele schors achter in de grote hersenen en de motorische schors. Gebruik de plaats van de primaire visuele schors om de gevraagde naam te bepalen."
+    }
+  ],
+  "editorialNotes": [
+    "Opgavebeeld, contextfragmenten en officieel CV visueel gecontroleerd. CV: (primaire/secundaire) visuele schors / velden voor zien. BiNaS 7 tabel 88C2 visueel gecontroleerd; de tabel labelt beide visuele schorsvelden."
+  ],
+  "officialAssessment": {
+    "answerText": "(primaire/secundaire) visuele schors / velden voor zien",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-21.png",
+      "sha256": "fff11ce40a0fbaae1d322914e6972a887ce27b2732ee6c5ebf58f1667b66a612",
+      "contentType": "image/png",
+      "sizeBytes": 123225,
+      "alt": "Contextfragment 21 bij Fantoompijn bestrijden met virtual reality"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-22.png",
+      "sha256": "a8b18bdb3f1cfafebb220121fc2308f87ddba81bb173c831ec2a71b6f047894c",
+      "contentType": "image/png",
+      "sizeBytes": 22557,
+      "alt": "Contextfragment 22 bij Fantoompijn bestrijden met virtual reality"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-23.png",
+      "sha256": "b2bf8a42d7ef5e0208cf5e5cde0d12162f35b0aed2a2c1fe5e9612c591148c70",
+      "contentType": "image/png",
+      "sizeBytes": 155204,
+      "alt": "Contextfragment 23 bij Fantoompijn bestrijden met virtual reality"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-39-660164e626de.png",
+      "sha256": "3c4f66bac2de1ae109f117fada862d31c9c33e11266a00c1043fcf9b58f2ace6",
+      "contentType": "image/png",
+      "sizeBytes": 28395,
+      "alt": "Examenopgave 39"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-open-39.jpg?v=bdb2a3a04c64420859fb625eb9adae599826f4951ecdf22d2bf299139efad615",
+      "sha256": "bdb2a3a04c64420859fb625eb9adae599826f4951ecdf22d2bf299139efad615",
+      "contentType": "image/jpeg",
+      "sizeBytes": 14211,
+      "alt": "Officieel correctievoorschrift bij vraag 39"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-25-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q39",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-08"
+  }
+}
