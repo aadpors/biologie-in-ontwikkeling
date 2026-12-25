@@ -533,11 +533,15 @@ export function classifyCloudflareError({ status, codes = [], messages = [] } = 
   const message = (Array.isArray(messages) ? messages : [messages])
     .filter(Boolean)
     .join("; ");
-  const quota = numericStatus === 429 || numericCodes.some(code => [3036, 3040].includes(code));
+  // Cloudflare distinguishes a daily Free-quota exhaustion (3036) from
+  // temporary capacity pressure (3040). A bare 429 is ambiguous and must
+  // not create a full-day cooldown.
+  const quota = numericCodes.includes(3036);
   const paidOnly = numericCodes.includes(5035) ||
     /(?:workers\s+paid|paid[- ]only|requires?\s+(?:a\s+)?paid\s+plan|upgrade\s+to\s+(?:workers\s+)?paid)/i.test(message);
   const unauthorized = numericStatus === 401;
   const permissionDenied = numericStatus === 403 && !paidOnly;
-  const transient = numericStatus >= 500;
+  const transient = numericStatus >= 500 || numericCodes.includes(3040) ||
+    (numericStatus === 429 && !quota);
   return { quota, paidOnly, unauthorized, permissionDenied, transient };
 }
