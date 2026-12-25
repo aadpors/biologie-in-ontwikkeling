@@ -182,9 +182,9 @@ test("verified model images are converted to inline data URLs from the integrity
     "data:image/png;base64," + bytes.toString("base64")
   );
   assert.throws(() => verifiedImageDataUrl({...image,sha256:"a".repeat(64)},cache),
-    /gecontroleerde afbeeldingscache/);
+    /geverifieerde afbeeldingscache/);
   assert.throws(() => verifiedImageDataUrl(image,new Map()),
-    /gecontroleerde afbeeldingscache/);
+    /geverifieerde afbeeldingscache/);
 });
 
 test("text-only exam items remain eligible for AI review", () => {
