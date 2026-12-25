@@ -1682,7 +1682,8 @@ async function loadPracticeSetChatThread(){
   p_question_id:questionId,
   p_conversation_id:conversationId
  });
- if(requestToken!==practiceSetChatRequestToken||result.error||!result.data)return;
+ if(requestToken!==practiceSetChatRequestToken)return;
+ if(result.error||!result.data)throw result.error||new Error("Het gesprek kon niet worden geladen.");
  if(activePracticeSet?.id!==setId||practiceSetChatQuestionId!==questionId||learnerUserId!==userId)return;
  if(result.data.question_id!==questionId)throw new Error("Het gesprek hoort bij een andere examenvraag.");
  practiceSetChatConversationId=result.data.conversation_id||null;
