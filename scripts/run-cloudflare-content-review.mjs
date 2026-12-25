@@ -5,6 +5,12 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { buildReviewBatch, chooseAutomaticReviewLane } from "./create-review-batch.mjs";
 import {
+  PRIVATE_BINAS_D1,
+  inspectPrivateBinasStore,
+  searchPrivateBinasPages,
+  loadPrivateBinasPageImages
+} from "./private-binas-d1.mjs";
+import {
   CLOUDFLARE_MODELS,
   CLOUDFLARE_NEURON_RATES,
   REVIEW_LIMITS,
@@ -54,9 +60,6 @@ function parseArgs(argv) {
     i += 1;
   }
   if (!["auto", "syllabus", "binas"].includes(options.lane)) throw new Error("Gebruik --lane auto of syllabus.");
-  if (options.lane === "binas") {
-    throw new Error("De BiNaS-review is gepauzeerd totdat de private BiNaS-paginaopslag en inhoudszoekfunctie zijn aangesloten.");
-  }
   if (!Number.isInteger(options.limit) || options.limit < 1 || options.limit > REVIEW_LIMITS.maxQuestionsPerRun) {
     throw new Error("Limit moet tussen 1 en " + REVIEW_LIMITS.maxQuestionsPerRun + " liggen.");
   }
