@@ -38,6 +38,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
+    if: ${{ hashFiles('examens/*.pdf') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
