@@ -3,6 +3,11 @@ export const CLOUDFLARE_MODELS = Object.freeze({
   verifier: "@cf/qwen/qwen3.8-27b"
 });
 
+export const CLOUDFLARE_NEURON_RATES = Object.freeze({
+  primary: Object.freeze({ input: 9091, output: 27273 }),
+  verifier: Object.freeze({ input: 40909, output: 290909 })
+});
+
 export function validateCloudflareModelCatalog(models) {
   if (!Array.isArray(models)) {
     throw new Error("Cloudflare modelcatalogus is geen geldige lijst.");
@@ -32,7 +37,31 @@ export function validateCloudflareModelCatalog(models) {
       throw new Error("Cloudflare Workers AI-model heeft geen taak Text Generation: " + name);
     }
 
-    return { role, name, vision: true, workersPaidRequired: false };
+    const priceList = properties.get("price");
+    const inputPrice = Array.isArray(priceList)
+      ? priceList.find(item => item?.unit === "per M input tokens" && item?.currency === "USD")?.price
+      : null;
+    const outputPrice = Array.isArray(priceList)
+      ? priceList.find(item => item?.unit === "per M output tokens" && item?.currency === "USD")?.price
+      : null;
+    if (!Number.isFinite(Number(inputPrice)) || !Number.isFinite(Number(outputPrice))) {
+      throw new Error("Cloudflare-modelcatalogus mist USD-tokenprijzen; Neuron-reservering kan niet veilig worden gevalideerd: " + name);
+    }
+
+    // Cloudflare currently prices Workers AI at $0.011 per 1,000 Neurons.
+    // Convert each published USD/M-token price to the rounded Neurons/M-token
+    // rates used by responseNeurons() and the conservative daily reservation.
+    const expectedRates = CLOUDFLARE_NEURON_RATES[role];
+    const actualInputRate = Math.round(Number(inputPrice) * 1000 / 0.011);
+    const actualOutputRate = Math.round(Number(outputPrice) * 1000 / 0.011);
+    if (actualInputRate !== expectedRates.input || actualOutputRate !== expectedRates.output) {
+      throw new Error("Cloudflare-tokenprijs gewijzigd; Neuron-reservering moet eerst worden bijgewerkt: " + name);
+    }
+
+    return {
+      role, name, vision: true, workersPaidRequired: false,
+      neuronRates: { input: actualInputRate, output: actualOutputRate }
+    };
   });
 }
 
@@ -363,11 +392,13 @@ export async function verifyQuestionImages(images, fetchImpl = globalThis.fetch,
 export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVIEW_LIMITS.maxOutputTokens } = {}) {
   const inputTokens = Math.ceil(String(text || "").length / 3) +
     Math.max(0, Math.ceil(Number(imageCount || 0))) * REVIEW_LIMITS.imageTokenReserve;
-  const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + maxOutputTokens * 27273 / 1_000_000);
+  const primaryRates = CLOUDFLARE_NEURON_RATES.primary;
+  const primary = Math.ceil(inputTokens * primaryRates.input / 1_000_000 + maxOutputTokens * primaryRates.output / 1_000_000);
   // The verifier is source-only and does not receive the primary result.
   // Keep the reserve conservative by budgeting the same output allowance as extra input anyway.
   const verifierInputTokens = inputTokens + maxOutputTokens;
-  const verifier = Math.ceil(verifierInputTokens * 40909 / 1_000_000 + maxOutputTokens * 290909 / 1_000_000);
+  const verifierRates = CLOUDFLARE_NEURON_RATES.verifier;
+  const verifier = Math.ceil(verifierInputTokens * verifierRates.input / 1_000_000 + maxOutputTokens * verifierRates.output / 1_000_000);
   return Math.max(1, primary + verifier);
 }
 
