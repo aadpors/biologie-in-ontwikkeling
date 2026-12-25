@@ -10307,7 +10307,10 @@
             "mastery_verb": "beschrijven",
             "role": "aanvullende rechtstreeks getoetste kennis over enzymatische koolhydraatvertering",
             "rationale": "Uitspraak 2 vraagt of de klieren in het spijsverteringsstelsel van baby's enzymen produceren voor de afbraak van lacto-N-tetraose. Dit gaat rechtstreeks over enzymen voor koolhydraatvertering en de wijze waarop voedingsstoffen verteerd worden, zoals beschreven in O1.4, specificatie 3.",
-            "evidence": "Het officiële correctievoorschrift beoordeelt uitspraak 2 als juist: de spijsverteringsklieren van baby's produceren geen enzymen voor de afbraak van lacto-N-tetraose."
+            "evidence": "Het officiële correctievoorschrift beoordeelt uitspraak 2 als juist: de spijsverteringsklieren van baby's produceren geen enzymen voor de afbraak van lacto-N-tetraose.",
+            "official_codes": [
+              "B3"
+            ]
           }
         ]
       },
