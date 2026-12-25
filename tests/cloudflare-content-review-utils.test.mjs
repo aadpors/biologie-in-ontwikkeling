@@ -634,37 +634,72 @@ test("apply-time syllabus revalidation binds the fingerprint-checked question id
   assert.equal(validation.valid, true, validation.errors.join(", "));
 });
 
-test("BiNaS hints and table rationales must contain useful detail", () => {
-  const result = {
+const privateBinasPages = [
+  { pageNumber: 14, sha256: "a".repeat(64), sizeBytes: 120000 },
+  { pageNumber: 15, sha256: "b".repeat(64), sizeBytes: 140000 }
+];
+
+test("BiNaS references require a visible table ID, page evidence and neutral component descriptions", () => {
+  const valid = {
     status: "ready",
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
-    referenceTables: [{ table: "84C1", rationale: "Kort." }],
-    hints: [{ stage: 1, text: "Zoek." }, { stage: 2, text: "Koppel." }],
+    referenceTables: [{
+      table: "84C1",
+      pageNumbers: [14],
+      components: ["schematische weergave van de hartbouw", "route van bloed door de harthelften"],
+      rationale: "Deze onderdelen ondersteunen de anatomische herkenning die de examenvraag vereist."
+    }],
     uncertainties: []
   };
-  const validation = validateBinasResult(result, { question, binasIndex: { tables: [{ table: "84C1" }] } });
-  assert.ok(validation.errors.includes("table_rationale_too_short"));
-  assert.ok(validation.errors.includes("hint_stage_too_short"));
+  assert.equal(validateBinasResult(valid, {
+    question,
+    binasIndex: { tables: [{ table: "84C1" }] },
+    binasPages: privateBinasPages
+  }).valid, true);
+
+  const badPage = structuredClone(valid);
+  badPage.referenceTables[0].pageNumbers = [99];
+  assert.ok(validateBinasResult(badPage, { question, binasPages: privateBinasPages }).errors.includes("table_page_evidence_missing_or_invalid"));
+
+  const badId = structuredClone(valid);
+  badId.referenceTables[0].table = "not-a-table";
+  assert.ok(validateBinasResult(badId, { question, binasPages: privateBinasPages }).errors.includes("invalid_binas_table_id"));
+
+  const badComponent = structuredClone(valid);
+  badComponent.referenceTables[0].components = ["x"];
+  assert.ok(validateBinasResult(badComponent, { question, binasPages: privateBinasPages }).errors.includes("table_component_descriptions_missing_or_invalid"));
 });
 
-test("BiNaS candidate validation requires known table IDs and exactly two hint stages", () => {
-  const index = { tables: [{ table: "84C1" }] };
+test("no_binas_needed is allowed only after private BiNaS pages have been inspected", () => {
   const result = {
-    status: "ready",
+    status: "no_binas_needed",
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
-    referenceTables: [{ table: "84C1", rationale: "De vraag vraagt om hartanatomie." }],
-    hints: [{ stage: 1, text: "Zoek de relevante structuur." }, { stage: 2, text: "Koppel de structuur aan de functie." }],
+    referenceTables: [],
     uncertainties: []
   };
-  assert.equal(validateBinasResult(result, { question, binasIndex: index }).valid, true);
-  const bad = structuredClone(result);
-  bad.referenceTables[0].table = "999Z";
-  assert.ok(validateBinasResult(bad, { question, binasIndex: index }).errors.includes("unknown_binas_table_id"));
+  assert.equal(validateBinasResult(result, { question, binasPages: privateBinasPages }).valid, true);
+  assert.ok(validateBinasResult(result, { question, binasPages: [] }).errors.includes("no_binas_source_pages_reviewed"));
 });
 
-
+test("automatic BiNaS search terms must be short, source-bound phrases", () => {
+  const prompt = createBinasSearchPrompt(question, {
+    exam: { level: "havo", year: 2024, period: 1 },
+    context: { title: "Een nieuwe hartklep" }
+  });
+  assert.equal(prompt.questionId, question.questionId);
+  const valid = {
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    searchTerms: ["hartklep", "bloedstroom harthelft"],
+    uncertainties: []
+  };
+  assert.equal(validateBinasSearchResponse(valid, question), true);
+  assert.equal(validateBinasSearchResponse({ ...valid, searchTerms: ["https://example.com"] }, question), false);
+  assert.equal(validateBinasSearchResponse({ ...valid, searchTerms: [] }, question), false);
+  assert.equal(validateBinasSearchResponse({ ...valid, sourceFingerprint: "wrong" }, question), false);
+});
 
 test("apply rejects forged review envelopes and repository/model mismatches", () => {
   const commit = "c".repeat(40);
