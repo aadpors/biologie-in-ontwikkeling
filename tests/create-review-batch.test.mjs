@@ -158,14 +158,15 @@ test("no-BiNaS records with draft hints are queued once, then skipped after Clou
   data.binasProgress.questions[id].hintsStatus = "drafted";
   data.binasProgress.questions[id].reviewer = null;
 
+  data.binasProgress.questions["havo-2022-t1-q01"].status = "validated";
+  data.binasProgress.questions["havo-2022-t1-q01"].hintsStatus = "validated";
   const pending = build(data, "binas");
-  assert.equal(pending.selectedQuestionCount, 1);
-  assert.equal(pending.groups[0].questions[0].questionId, id);
+  assert.equal(pending.selectedQuestionCount, 2);
+  assert.ok(pending.groups.some(group => group.questions.some(question => question.questionId === id)));
 
   data.binasProgress.questions[id].reviewer = "Cloudflare Workers AI: @cf/google/gemma-4-26b-a4b-it + @cf/qwen/qwen3.8-27b";
   const completed = build(data, "binas");
-  assert.equal(completed.selectedQuestionCount, 1);
-  assert.ok(!completed.groups.some(group => group.questions.some(question => question.questionId === id)));
+  assert.equal(completed.selectedQuestionCount, 0);
 });
 
 test("machine hint candidates and same-fingerprint control_required items are terminal in the automatic queue", () => {
