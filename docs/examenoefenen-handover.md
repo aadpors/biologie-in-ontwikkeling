@@ -1513,3 +1513,19 @@ Officiële bronnen:
 - De gebruiker heeft Workers Free bevestigd. De gekozen modellen zijn volgens de officiële Cloudflare-documentatie van 23 december 2026 geschikt voor Workers Free. De interne grens van 7.000 neurons blijft uitsluitend een aanvullende workflowreserve, geen factuurbeveiliging. Bij iedere quota-, paid-only- of onbekende uitvoeringsfout moet de workflow stoppen.
 - De volledige BiNaS 7-PDF blijft privé en buiten GitHub/Cloudflare. Nieuwe BiNaS-tabelkeuzes blijven onbevestigd totdat de exacte privépagina is gecontroleerd.
 
+## Rubriceringsbatch havo 2022 tijdvak 1 — vragen 31–38 — 25 december 2026
+
+- De acht vragen zijn als één samenhangende contextgroep beoordeeld: `b2c5efb9a46e7634c5a5-context-07`, **Vaccinatie tegen mazelen**. Vraagtekst, contextfragmenten/afbeeldingen en officieel correctievoorschrift zijn gecontroleerd aan de hand van de volledige Examenblad-bron.
+- Vraag 31: O3.1, specificatie 3 (verworven/specifieke afweer).
+- Vraag 32: O2.3, specificatie 1 (bouw en werking zenuwstelsel).
+- Vraag 33: O1.3, specificatie 3 (longventilatie).
+- Vraag 34: `no_direct_match`. De vraag toetst alleen de chemische klasse van een receptor. Het woord receptoreiwit staat als deelconcept bij M2.2, maar de bijbehorende specificatie over membraantransport wordt niet getoetst; een directe koppeling zou geforceerd zijn. Vraag behouden met expliciete motivering.
+- Vraag 35: O1.6, specificatie 1 (route door de bloedsomloop). De overgang vanuit het lymfevatenstelsel staat gegeven en wordt niet als zelfstandige leerhandeling getoetst.
+- Vraag 36: O3.1, specificatie 2 (aangeboren/niet-specifieke afweer).
+- Vraag 37: O1.3, specificatie 1 (bouw van gaswisselingsorganen; aanwijzen van de bronchiole).
+- Vraag 38: O3.1, specificatie 3 (verworven/specifieke afweer en immunologisch geheugen).
+- Voor de zeven toegewezen specificaties is het mastery-niveau **benoemen**; het relevante syllabuswerkwoord is telkens **beschrijven**. Er zijn geen aanvullende eindtermen toegevoegd omdat de antwoordmodellen geen tweede zelfstandige specificatiekoppeling vereisen.
+- Alle acht records zijn gemarkeerd als inhoudelijk herbeoordeeld tegen de CvTE-syllabi havo/vwo CE 2028, versie 2. Het havo-totaal staat daarmee op **166 van 630**; nog 464 havo-vragen en 559 vwo-vragen wachten op detailherbeoordeling (totaal 1.023).
+- De officiële BiNaS-voortgang is niet gewijzigd; er is geen BiNaS-tabelinhoud gecontroleerd of vrijgegeven. AI-bronbundels blijven pending en niet beschikbaar.
+- Bronnen: [officiële opgave havo 2022 tijdvak 1](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-1-o.pdf), [officieel correctievoorschrift en aanvulling](https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-1-c.pdf), [CvTE-syllabus havo 2028 versie 2](https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf).
+- Geen Cloudflare-aanroep, modelinferentie, R2-actie, factureringsactie, Worker-deployment of live publicatie uitgevoerd.
