@@ -525,3 +525,19 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
   }
   throw new Error("Onbekende review lane: " + lane);
 }
+
+
+export function classifyCloudflareError({ status, codes = [], messages = [] } = {}) {
+  const numericStatus = Number(status);
+  const numericCodes = Array.isArray(codes) ? codes.map(Number) : [];
+  const message = (Array.isArray(messages) ? messages : [messages])
+    .filter(Boolean)
+    .join("; ");
+  const quota = numericStatus === 429 || numericCodes.some(code => [3036, 3040].includes(code));
+  const paidOnly = numericCodes.includes(5035) ||
+    /(?:workers\s+paid|paid[- ]only|requires?\s+(?:a\s+)?paid\s+plan|upgrade\s+to\s+(?:workers\s+)?paid)/i.test(message);
+  const unauthorized = numericStatus === 401;
+  const permissionDenied = numericStatus === 403 && !paidOnly;
+  const transient = numericStatus >= 500;
+  return { quota, paidOnly, unauthorized, permissionDenied, transient };
+}
