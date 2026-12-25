@@ -33,6 +33,8 @@ on:
       - 'scripts/apply-cloudflare-content-review.mjs'
       - 'tests/cloudflare-content-review-utils.test.mjs'
       - '.github/workflows/cloudflare-ai-content-review.yml'
+      - '.github/workflows/cloudflare-ai-connection-check.yml'
+      - 'scripts/check-cloudflare-ai-connection.mjs'
       - 'docs/cloudflare-ai-content-review.md'
       - 'docs/resumable-ai-review-batches.md'
       - 'docs/gemini-binas-notebook-instructions.md'
@@ -242,6 +244,7 @@ jobs:
           node --check scripts/create-review-batch.mjs
           node --check scripts/cloudflare-content-review-utils.mjs
           node --check scripts/run-cloudflare-content-review.mjs
+          node --check scripts/check-cloudflare-ai-connection.mjs
           node --check scripts/apply-cloudflare-content-review.mjs
           node --test tests/create-review-batch.test.mjs tests/cloudflare-content-review-utils.test.mjs
           node scripts/create-review-batch.mjs --lane syllabus --limit 8 --out "$RUNNER_TEMP/bioscope-syllabus-batch.json"
