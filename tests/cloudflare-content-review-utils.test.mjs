@@ -32,9 +32,10 @@ import {
   validateReviewEnvelope,
   validatePrimaryStatus,
   validateBundleBinding,
-  isPriorReviewTerminal
+  isPriorReviewTerminal,
+  validatePrivateBinasEvidence
 } from "../scripts/apply-cloudflare-content-review.mjs";
-import { responseNeurons, recordMeasuredUsage } from "../scripts/run-cloudflare-content-review.mjs";
+import { responseNeurons, recordMeasuredUsage, createBinasSearchPrompt, validateBinasSearchResponse } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
   questionId: "havo-2024-t1-q01",
