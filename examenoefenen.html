@@ -1703,6 +1703,7 @@ async function removePracticeSetChatRealtimeChannel(){
 }
 async function syncPracticeSetChatRealtime(){
  const target=activePracticeSet?.id||null;
+ if(!practiceSetConversations.size&&!practiceSetChatConversationId)return;
  if(target&&practiceSetChatRealtimeChannel&&practiceSetChatRealtimeConversationId===target)return;
  await removePracticeSetChatRealtimeChannel();
  if(!target||!learnerSession||!learnerUserId)return;
