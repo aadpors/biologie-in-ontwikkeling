@@ -7,7 +7,8 @@ import {
   CLOUDFLARE_MODELS,
   sha256,
   validateBinasResult,
-  validateSyllabusResult
+  validateSyllabusResult,
+  validateReviewerAttestation
 } from "./cloudflare-content-review-utils.mjs";
 
 const ROOT = process.cwd();
@@ -154,11 +155,10 @@ function main() {
       skipped.push({ questionId, reason: "rubric_record_missing" });
       continue;
     }
-    const verifierPass = item.reviewer?.questionId === questionId &&
-      item.reviewer?.sourceFingerprint === item.sourceFingerprint &&
-      item.reviewer?.verdict === "pass" && Array.isArray(item.reviewer?.issues) &&
-      item.reviewer.issues.length === 0 && typeof item.reviewer.rationale === "string" &&
-      item.reviewer.rationale.trim().length >= 20;
+    const verifierPass = validateReviewerAttestation(item.reviewer, {
+      questionId,
+      sourceFingerprint: item.sourceFingerprint
+    });
     if (item.status === "machine_verified" || item.status === "machine_verified_no_binas_needed" ||
         item.status === "candidate_requires_private_binas_page") {
       if (!verifierPass || !item.primary ||
