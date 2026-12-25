@@ -41,6 +41,7 @@ on:
       - 'tests/ai-model-evaluation-cases.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'tests/practice-set-conversations-local-preview.cjs'
+      - 'tests/practice-sets-browser-test.cjs'
       - 'toetsen.html'
       - 'exam-mcq.json'
       - 'exam-open.json'
