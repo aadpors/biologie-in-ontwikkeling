@@ -139,7 +139,7 @@ export async function searchExamPdfPages({
   const expression = buildExamPdfFtsExpression({ queries });
   if (!expression) return [];
 
-  const sql = \`
+  const sql = `
     SELECT
       d.exam_key,
       d.filename,
@@ -160,7 +160,7 @@ export async function searchExamPdfPages({
       AND d.extraction_status IN ('ready', 'ready_with_low_text')
     ORDER BY rank ASC, p.page_number ASC
     LIMIT ?
-  \`;
+  `;
   const rows = await queryD1({
     token,
     accountId,
