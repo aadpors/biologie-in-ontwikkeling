@@ -372,7 +372,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         }
       },
       reviewer: (primary) => ({
-        task: "Controleer de concept-rubricering onafhankelijk en probeer fouten te vinden. Keur alleen goed als elke code en specificatie exact bestaat, de toetsing direct is, bewijs aansluit op CV en context, en geen CE/SE of havo/vwo-verwarring bestaat.",
+        task: "Voer eerst een eigen inhoudelijke beoordeling uit op basis van source, officiële syllabus, validEndterms en het correctievoorschrift; leid zelf de juiste code, specificatie, bewijs en beleidsstatus af voordat je proposedReview leest. Behandel proposedReview als een onbewezen kandidaat en niet als bron of autoriteit. Vergelijk je eigen afleiding daarna met proposedReview en probeer actief fouten of ontbrekende matches te vinden. Keur alleen goed als beide inhoudelijk overeenkomen en elke code en specificatie exact bestaat, de toetsing direct is, bewijs aansluit op CV en context, en geen CE/SE of havo/vwo-verwarring bestaat. Als je eigen beoordeling afwijkt of onzeker is: reject.",
         source,
         officialSyllabusSpecificationText: syllabus,
         validEndterms: validCodes,
@@ -414,7 +414,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         }
       },
       reviewer: (primary) => ({
-        task: "Controleer de inhoud en de bronbeperkingen. Verwerp een niet-bestaand tabel-ID, een tabel die de vraag niet rechtstreeks helpt, hints die het antwoord weggeven, hints die BiNaS-tabelinhoud kopiëren of een onbewezen claim dat de originele BiNaS-pagina is gecontroleerd. De originele BiNaS-pagina is niet beschikbaar; erken die beperking.",
+        task: "Beoordeel eerst source en tableIndex zelfstandig en bepaal zelf of BiNaS rechtstreeks nodig is en welke bekende tabel-ID eventueel relevant is, zonder proposedReview te volgen. Behandel proposedReview als een onbewezen kandidaat; vergelijk je eigen oordeel pas daarna met de voorgestelde koppeling en hints. Verwerp een niet-bestaand tabel-ID, een tabel die de vraag niet rechtstreeks helpt, hints die het antwoord weggeven, hints die BiNaS-tabelinhoud kopiëren of een onbewezen claim dat de originele BiNaS-pagina is gecontroleerd. De originele BiNaS-pagina is niet beschikbaar; erken die beperking. Als eigen beoordeling en kandidaat verschillen of onzeker zijn: reject.",
         source,
         tableIndex: tables,
         proposedReview: primary,
