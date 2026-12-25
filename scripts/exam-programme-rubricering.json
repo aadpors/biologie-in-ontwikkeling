@@ -9146,9 +9146,15 @@
         "endterm_code": "P1",
         "endterm_label": "P1 · Regulatie van ecosystemen",
         "concept_code": "P1.2 Kringloop",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderscheidt producenten, consumenten en reducenten in een stoffenkringloop; de rol van aaseters en bacteriën in de kringloop staat centraal.",
+        "rationale": "De vraag vraagt de kandidaat bacteriën en gieren te plaatsen in het schema van de stoffenkringloop. Bacteriën zijn reducenten (vak 3) en gieren zijn consumenten (vak 2). Daarmee wordt de werking van een kringloop van stoffen in een ecosysteem herkend en beschreven; dit sluit rechtstreeks aan bij P1.2, specificatie 1.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.2, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 39 vraagt in het schema van de stoffenkringloop aan te geven in welke vakken bacteriën en gieren thuishoren. Het officiële correctievoorschrift geeft bacteriën in vak 3 en gieren in vak 2. De aanvulling accepteert ook de termen 'reducenten' voor bacteriën en 'consumenten' voor gieren, maar kent aan die woordelijke formulering samen 1 scorepunt toe. De primaire inhoudelijke koppeling is het verloop van een stoffenkringloop (P1.2.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9192,9 +9198,15 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de relatie tussen biologische bouwkenmerken en de functie daarvan. De vraag vraagt om voorbeelden van een juist antwoord:   Bij een gier met een kop met veren blijft bloed tussen de veren kle; dat sluit aan bij Vorm-functie denken.",
+        "rationale": "De vraag laat de kandidaat vanuit de gegeven vorm — de kale kop zonder veren — afleiden welke functionele voordelen dit voor de gier heeft. Het correctievoorschrift accepteert onder meer minder infectierisico doordat bloed minder aan de kop blijft kleven, minder tijd kwijt zijn aan poetsen en gemakkelijker voedsel uit een karkas kunnen halen. Dit is rechtstreeks vorm-functiedenken volgens A11, specificatie 1.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "A11, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "herkennen",
+        "evidence": "Vraag 40 vraagt hoe een kale kop de overlevingskans van een gier kan vergroten. Het officiële correctievoorschrift accepteert als voordeel minder bloed dat aan veren blijft kleven en daardoor minder infectierisico, minder tijd kwijt aan poetsen of makkelijker voedsel uit een karkas kunnen bemachtigen; er is telkens ook een passend gevolg voor de overlevingskans nodig. De kandidaat redeneert vanuit de gegeven vorm naar de functie (A11.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9238,9 +9250,15 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.1 Homeostase",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het handhaven van een stabiel inwendig milieu en de oorzaken van regulatieveranderingen. De vraag vraagt om Uit het antwoord moet blijken dat   de warmte (van de romp) met het bloed wordt getransporteerd naar de (; dat sluit aan bij O2.1 Homeostase.",
+        "rationale": "De vraag toetst hoe de gier warmte uit de romp naar de huid van de kop laat transporteren en deze warmte via de kale kop kan afgeven. De huid en warmteregulatie dragen daarmee bij aan het handhaven van de lichaamstemperatuur; dit sluit rechtstreeks aan bij O2.1, specificatie 1. De bloedroute is ondersteunende context en vormt hier geen afzonderlijke transportvraag.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O2.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 41 vraagt hoe warmte van de romp via het bloed naar de kop wordt gebracht en waarom de kop warmte kan afgeven. Het officiële correctievoorschrift vereist dat warmte naar de huid van de kop wordt getransporteerd en dat door het ontbreken van veren weinig isolatie bestaat, zodat de warmteafgifte groot is. Dit beschrijft de bijdrage van de huid aan de homeostase (O2.1.1).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9284,9 +9302,29 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.4 Vertering",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van verteringsorganen en de passage of opname van stoffen. De vraag vraagt om Uit het antwoord moet blijken dat   gieren veel schadelijke/ziekteverwekkende bacteriën binnenkrijgen 1  ; dat sluit aan bij O1.4 Vertering.",
+        "rationale": "Een van de twee door het correctievoorschrift geaccepteerde verklaringen is dat sterk maagzuur bot/kalk oplost, waardoor voedingsstoffen kunnen worden verteerd en opgenomen. De werking van maagzuur als factor bij de vertering sluit rechtstreeks aan bij O1.4, specificatie 3. Het correctievoorschrift accepteert daarnaast een alternatieve verklaring vanuit de aangeboren afweer; die staat als afzonderlijke aanvullende match geregistreerd en is niet samen met de primaire route vereist.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.4, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven",
+        "evidence": "Vraag 42 vraagt waarom het nuttig is dat gieren zeer zuur maagzuur hebben. Het officiële correctievoorschrift accepteert als één volledige antwoordroute dat zuur bot/kalk oplost, zodat voedingsstoffen kunnen worden verteerd/opgenomen en energie of bouwstoffen beschikbaar komen. Dit gaat over de invloed van maagzuur op de vertering (O1.4.3). Een tweede, alternatieve volledige route is dat het lage pH ziekteverwekkende bacteriën doodt; die route is apart gekoppeld aan O3.1.2.",
+        "additional_matches": [
+          {
+            "endterm_code": "O3",
+            "concept_code": "O3.1 Afweer",
+            "specification_ref": "O3.1, specificatie 2",
+            "mastery_level": "benoemen",
+            "mastery_verb": "beschrijven",
+            "role": "alternatieve door de antwoordkey geaccepteerde uitlegroute; niet gezamenlijk verplicht met de primaire O1.4-koppeling",
+            "rationale": "Het correctievoorschrift accepteert ook als volledige verklaring dat gieren veel schadelijke of ziekteverwekkende bacteriën binnenkrijgen en dat het lage pH van het maagzuur deze bacteriën doodt. Dit is een mechanisme van de aangeboren, niet-specifieke afweer (O3.1.2).",
+            "evidence": "De alternatieve volledige antwoordroute in het officiële correctievoorschrift bestaat uit het binnenkrijgen van veel schadelijke/ziekteverwekkende bacteriën en het doden daarvan door de lage pH van het maagzuur.",
+            "official_codes": [
+              "B5"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -9330,9 +9368,15 @@
         "endterm_code": "O1",
         "endterm_label": "O1 · Stofwisseling van het organisme",
         "concept_code": "O1.5 Uitscheiding",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag beoordeelt welke routes van een persistent gif in het lichaam kunnen bijdragen aan ophoping; dit betreft verwerking, uitscheiding en opslag van stoffen.",
+        "rationale": "De vraag onderscheidt lichaamscompartimenten waarin een persistent gif kan achterblijven van uitscheidingsroutes via gal en voorurine. Daarvoor moet de kandidaat de rol van lever en nieren bij uitscheidingsprocessen herkennen. Dit sluit rechtstreeks aan bij O1.5, specificatie 3; de vraag vraagt niet om een volledige beschrijving van de bloedcirculatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.5, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Vraag 43 laat de kandidaat beoordelen of een persistent gif in het bloed, de gal, de voorurine en levercellen kan bijdragen aan ophoping. Het officiële correctievoorschrift geeft achtereenvolgens wel, niet, niet, wel. De vraag vereist onderscheid tussen lichaamslocaties/retentie en de rol van lever en nieren bij uitscheiding (O1.5.3).",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -9373,12 +9417,32 @@
       "question_number": 44,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P3",
-        "endterm_label": "P3 · Interactie in ecosystemen",
-        "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om voorbeelden van een juist antwoord:   Er eten meer individuen van het kadaver, waardoor de bacteriën bij ; dat sluit aan bij P3.1 Voedselrelatie.",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag laat de kandidaat uit de grafiek afleiden dat bij minder gieren meer andere aaseters per karkas aanwezig zijn, dieren langer bij karkassen foerageren en karkassen langer beschikbaar blijven. De kandidaat moet uitleggen hoe deze veranderingen in biotische factoren en contact tussen dieren de verspreiding van infectieziekten vergroten. Dit is de rol van biotische factoren in de dynamiek van een ecosysteem (P1.3.2).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P1.3, specificatie 2",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 44 vraagt hoe het verdwijnen van gieren de verspreiding van infectieziekten kan vergroten. De grafiek toont zonder gieren meer aaseters per karkas, langere foerageertijd en een langere afbraaktijd van karkassen. Het officiële correctievoorschrift accepteert onder meer dat meer dieren bij het karkas komen, dieren langer samen eten, karkassen langer blijven liggen en bacteriën daardoor meer dieren bereiken. De vraag toetst de rol van biotische factoren in ecosysteemdynamiek (P1.3.2).",
+        "additional_matches": [
+          {
+            "endterm_code": "A8",
+            "concept_code": "Natuurwetenschappelijk instrumentarium",
+            "specification_ref": "A8, specificatie 1",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "role": "aanvullende rechtstreeks getoetste vaardigheid: gegevens halen uit grafieken",
+            "rationale": "Een afzonderlijk onderdeel van het antwoord moet rechtstreeks uit afbeelding 3 worden afgeleid. De kandidaat moet de grafiek lezen om de relevante veranderingen in aantal aaseters, foerageertijd en afbraaktijd vast te stellen.",
+            "evidence": "Het officiële correctievoorschrift kent een scorepunt toe voor een relevante verandering die uit afbeelding 3 wordt afgeleid. De kandidaat moet daarvoor gegevens uit de grafiek selecteren en interpreteren.",
+            "official_codes": [
+              "A8"
+            ]
+          }
+        ]
       },
       "from2029": {
         "status": "mapped",
