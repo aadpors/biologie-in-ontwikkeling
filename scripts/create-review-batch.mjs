@@ -229,6 +229,8 @@ export function buildReviewBatch({
         missingRubric, missingBinas, extraRubric }));
   }
 
+  const binasPendingAtStart = Object.entries(binasQuestions).filter(([id, record]) =>
+    !isBinasReviewComplete(record, manifestQuestions[id]?.sourceFingerprint)).length;
   const groupsByKey = new Map();
   let syllabusCandidates = 0;
   let binasCandidates = 0;
@@ -358,8 +360,7 @@ export function buildReviewBatch({
       totalQuestions: manifestIds.length,
       syllabusPending: rubricQuestions.filter(question =>
         !isSyllabusReviewComplete(question, manifestQuestions[toQuestionId(question)])).length,
-      binasPending: Object.entries(binasQuestions).filter(([id, record]) =>
-        !isBinasReviewComplete(record, manifestQuestions[id]?.sourceFingerprint)).length,
+      binasPending: binasPendingAtStart,
       binasStatuses: Object.entries(binasProgress.totals || {}).reduce((result, [key, value]) => {
         if (typeof value === "number") result[key] = value;
         return result;
