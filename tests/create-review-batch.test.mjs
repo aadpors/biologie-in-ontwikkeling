@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { buildReviewBatch, chooseAutomaticReviewLane } from "../scripts/create-review-batch.mjs";
+import { buildReviewBatch, chooseAutomaticReviewLane, isBinasReviewComplete } from "../scripts/create-review-batch.mjs";
 
 const hash = value => String(value).padStart(64, "0").slice(-64);
 const digest = value => createHash("sha256").update(value).digest("hex");
@@ -118,8 +118,15 @@ test("syllabus queue keeps a shared context group together even when that exceed
   assert.equal(result.groups[0].questions[0].question.classification.programmes.from2029, undefined);
 });
 
-test("BiNaS queue selects unresolved hint drafts but skips validated and completed no-BiNaS decisions", () => {
+test("BiNaS queue requeues index-only records and skips decisions with private page evidence", () => {
   const data = fixture();
+  const evidence = {
+    region: "EEUR",
+    sourcePdfSha256: "a".repeat(64),
+    pages: [{ pageNumber: 14, sha256: "b".repeat(64), sizeBytes: 120000 }]
+  };
+  data.binasProgress.questions["havo-2022-t1-q02"].privateSourceEvidence = evidence;
+  data.binasProgress.questions["havo-2022-t1-q03"].privateSourceEvidence = evidence;
   const result = build(data, "binas");
 
   assert.equal(result.selectedQuestionCount, 1);
@@ -151,31 +158,54 @@ test("planner refuses incomplete bundles and unsupported lanes", () => {
   assert.throws(() => build(data, "all"), /Kies precies één lane/);
 });
 
-test("no-BiNaS records with draft hints are queued once, then skipped after Cloudflare records the review", () => {
+test("legacy no-BiNaS decisions without private page evidence are requeued", () => {
   const data = fixture();
   const id = "havo-2022-t1-q02";
+  const evidence = {
+    region: "EEUR",
+    sourcePdfSha256: "a".repeat(64),
+    pages: [{ pageNumber: 14, sha256: "b".repeat(64), sizeBytes: 120000 }]
+  };
   data.binasProgress.questions[id].status = "no_binas_needed";
   data.binasProgress.questions[id].hintsStatus = "drafted";
   data.binasProgress.questions[id].reviewer = null;
+  data.binasProgress.questions["havo-2022-t1-q01"].status = "reference_verified";
+  data.binasProgress.questions["havo-2022-t1-q01"].referenceTables = [{
+    edition: "7e editie", table: "84C1", pageNumbers: [14], components: ["hartbouwschema"]
+  }];
+  data.binasProgress.questions["havo-2022-t1-q01"].privateSourceEvidence = evidence;
+  data.binasProgress.questions["havo-2022-t1-q03"].privateSourceEvidence = evidence;
 
-  data.binasProgress.questions["havo-2022-t1-q01"].status = "validated";
-  data.binasProgress.questions["havo-2022-t1-q01"].hintsStatus = "validated";
   const pending = build(data, "binas");
-  assert.equal(pending.selectedQuestionCount, 1);
   assert.deepEqual(pending.groups.flatMap(group => group.questions.map(question => question.questionId)), [id]);
 
+  data.binasProgress.questions[id].privateSourceEvidence = evidence;
   data.binasProgress.questions[id].reviewer = "Cloudflare Workers AI: @cf/google/gemma-4-26b-a4b-it + @cf/qwen/qwen3.8-27b";
   const completed = build(data, "binas");
   assert.equal(completed.selectedQuestionCount, 0);
 });
 
-test("machine hint candidates and same-fingerprint control_required items are terminal in the automatic queue", () => {
+test("legacy machine hint candidates are requeued while control_required remains terminal", () => {
   const data = fixture();
-  for (const id of Object.keys(data.binasProgress.questions)) {
-    data.binasProgress.questions[id].status = "machine_hints_drafted";
-  }
+  data.binasProgress.questions["havo-2022-t1-q01"].status = "machine_hints_drafted";
+  data.binasProgress.questions["havo-2022-t1-q02"].status = "machine_hints_drafted";
+  data.binasProgress.questions["havo-2022-t1-q03"].status = "control_required";
+  assert.equal(isBinasReviewComplete(
+    data.binasProgress.questions["havo-2022-t1-q01"],
+    data.manifest.questions["havo-2022-t1-q01"].sourceFingerprint
+  ), false);
+  assert.equal(isBinasReviewComplete(
+    data.binasProgress.questions["havo-2022-t1-q02"],
+    data.manifest.questions["havo-2022-t1-q02"].sourceFingerprint
+  ), false);
+  assert.equal(Object.keys(data.binasProgress.questions).filter(id =>
+    !isBinasReviewComplete(data.binasProgress.questions[id], data.manifest.questions[id].sourceFingerprint)
+  ).length, 2);
   const result = build(data, "binas");
-  assert.equal(result.selectedQuestionCount, 0);
+  assert.equal(result.selectedQuestionCount, 2);
+  assert.deepEqual(result.groups.flatMap(group => group.questions.map(question => question.questionId)), [
+    "havo-2022-t1-q01", "havo-2022-t1-q02"
+  ]);
   assert.equal(result.remainingCandidateCount, 0);
 });
 
@@ -196,12 +226,56 @@ test("a machine syllabus review is complete only for the exact source fingerprin
 });
 
 
-test("automatic review keeps processing syllabus and never enters the unverified BiNaS lane", () => {
+test("automatic review completes syllabus first and enables BiNaS only after private D1 preflight", () => {
   const bothPending = { syllabusPending: 100, binasPending: 80 };
   assert.equal(chooseAutomaticReviewLane(bothPending, null), "syllabus");
   assert.equal(chooseAutomaticReviewLane(bothPending, "syllabus"), "syllabus");
   assert.equal(chooseAutomaticReviewLane(bothPending, "binas"), "syllabus");
   assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus"), null);
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus", false), null);
+  assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus", true), "binas");
+});
+
+test("BiNaS review completion requires private EU page evidence", () => {
+  const validEvidence = {
+    region: "EEUR",
+    sourcePdfSha256: "a".repeat(64),
+    pages: [{ pageNumber: 14, sha256: "b".repeat(64), sizeBytes: 120000 }]
+  };
+  assert.equal(isBinasReviewComplete({
+    status: "reference_verified",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "c".repeat(64)), true);
+  assert.equal(isBinasReviewComplete({
+    status: "validated",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "c".repeat(64)), true);
+  assert.equal(isBinasReviewComplete({
+    status: "no_binas_needed",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "c".repeat(64)), true);
+  assert.equal(isBinasReviewComplete({
+    status: "machine_hints_drafted",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "c".repeat(64)), false);
+  assert.equal(isBinasReviewComplete({
+    status: "no_binas_needed",
+    sourceFingerprint: "c".repeat(64)
+  }, "c".repeat(64)), false);
+  assert.equal(isBinasReviewComplete({
+    status: "reference_verified",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: { ...validEvidence, region: "WNAM" }
+  }, "c".repeat(64)), false);
+  assert.equal(isBinasReviewComplete({
+    status: "reference_verified",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "d".repeat(64)), false);
 });
 
 test("automatic review pauses when only the BiNaS lane has pending questions", () => {

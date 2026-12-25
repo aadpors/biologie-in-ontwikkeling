@@ -57,15 +57,14 @@ function toQuestionId(question) {
  * therefore needs only the previous lane from the audit ledger to avoid starving
  * the other lane.
  */
-export function chooseAutomaticReviewLane(queueCounts, previousLane = null) {
+export function chooseAutomaticReviewLane(queueCounts, previousLane = null, privateBinasReady = false) {
   for (const key of ["syllabusPending", "binasPending"]) {
     if (!Number.isSafeInteger(queueCounts?.[key]) || queueCounts[key] < 0) {
       fail("Ongeldige wachtrijtelling voor automatische lane-keuze: " + key + ".");
     }
   }
-  // BiNaS stays paused until the private source-page store is connected.
-  // The existing table-ID index is not sufficient for content verification.
   if (queueCounts.syllabusPending > 0) return "syllabus";
+  if (privateBinasReady === true && queueCounts.binasPending > 0) return "binas";
   return null;
 }
 
@@ -85,15 +84,26 @@ function isSyllabusReviewComplete(question, manifestEntry) {
     detail?.status === "complete";
 }
 
-function isBinasReviewComplete(record, sourceFingerprint) {
+export function isBinasReviewComplete(record, sourceFingerprint) {
   if (sourceFingerprint && record?.sourceFingerprint !== sourceFingerprint) return false;
-  if (["validated", "machine_hints_drafted", "control_required"].includes(record?.status)) return true;
-  if (record?.status === "no_binas_needed") {
-    const hintsReviewed = record.hintsStatus === "validated";
-    const cloudflareReviewed = typeof record.reviewer === "string" &&
-      record.reviewer.startsWith("Cloudflare Workers AI:");
-    return hintsReviewed || cloudflareReviewed;
+  if (record?.status === "control_required") return true;
+  const evidence = record?.privateSourceEvidence;
+  const hasPrivateEvidence = evidence?.region === "EEUR" &&
+    /^[a-f0-9]{64}$/i.test(evidence.sourcePdfSha256 || "") &&
+    Array.isArray(evidence.pages) &&
+    evidence.pages.length >= 1 && evidence.pages.length <= 4 &&
+    evidence.pages.every(page =>
+      Number.isInteger(page.pageNumber) &&
+      page.pageNumber >= 1 && page.pageNumber <= 318 &&
+      /^[a-f0-9]{64}$/i.test(page.sha256 || "") &&
+      Number.isInteger(page.sizeBytes) &&
+      page.sizeBytes > 0 && page.sizeBytes <= 1_000_000
+    );
+  if (["reference_verified", "validated", "no_binas_needed"].includes(record?.status)) {
+    return hasPrivateEvidence;
   }
+  // Existing machine_hints_drafted records are index-only candidates. They
+  // must be re-reviewed against actual private page images and page evidence.
   return false;
 }
 
@@ -219,6 +229,8 @@ export function buildReviewBatch({
         missingRubric, missingBinas, extraRubric }));
   }
 
+  const binasPendingAtStart = Object.entries(binasQuestions).filter(([id, record]) =>
+    !isBinasReviewComplete(record, manifestQuestions[id]?.sourceFingerprint)).length;
   const groupsByKey = new Map();
   let syllabusCandidates = 0;
   let binasCandidates = 0;
@@ -348,8 +360,7 @@ export function buildReviewBatch({
       totalQuestions: manifestIds.length,
       syllabusPending: rubricQuestions.filter(question =>
         !isSyllabusReviewComplete(question, manifestQuestions[toQuestionId(question)])).length,
-      binasPending: Object.entries(binasQuestions).filter(([id, record]) =>
-        !isBinasReviewComplete(record, manifestQuestions[id]?.sourceFingerprint)).length,
+      binasPending: binasPendingAtStart,
       binasStatuses: Object.entries(binasProgress.totals || {}).reduce((result, [key, value]) => {
         if (typeof value === "number") result[key] = value;
         return result;

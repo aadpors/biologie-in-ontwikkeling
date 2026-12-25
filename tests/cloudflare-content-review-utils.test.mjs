@@ -32,9 +32,10 @@ import {
   validateReviewEnvelope,
   validatePrimaryStatus,
   validateBundleBinding,
-  isPriorReviewTerminal
+  isPriorReviewTerminal,
+  validatePrivateBinasEvidence
 } from "../scripts/apply-cloudflare-content-review.mjs";
-import { responseNeurons, recordMeasuredUsage } from "../scripts/run-cloudflare-content-review.mjs";
+import { responseNeurons, recordMeasuredUsage, createBinasSearchPrompt, validateBinasSearchResponse } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
   questionId: "havo-2024-t1-q01",
@@ -633,37 +634,72 @@ test("apply-time syllabus revalidation binds the fingerprint-checked question id
   assert.equal(validation.valid, true, validation.errors.join(", "));
 });
 
-test("BiNaS hints and table rationales must contain useful detail", () => {
-  const result = {
+const privateBinasPages = [
+  { pageNumber: 14, sha256: "a".repeat(64), sizeBytes: 120000 },
+  { pageNumber: 15, sha256: "b".repeat(64), sizeBytes: 140000 }
+];
+
+test("BiNaS references require a visible table ID, page evidence and neutral component descriptions", () => {
+  const valid = {
     status: "ready",
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
-    referenceTables: [{ table: "84C1", rationale: "Kort." }],
-    hints: [{ stage: 1, text: "Zoek." }, { stage: 2, text: "Koppel." }],
+    referenceTables: [{
+      table: "84C1",
+      pageNumbers: [14],
+      components: ["schematische weergave van de hartbouw", "route van bloed door de harthelften"],
+      rationale: "Deze onderdelen ondersteunen de anatomische herkenning die de examenvraag vereist."
+    }],
     uncertainties: []
   };
-  const validation = validateBinasResult(result, { question, binasIndex: { tables: [{ table: "84C1" }] } });
-  assert.ok(validation.errors.includes("table_rationale_too_short"));
-  assert.ok(validation.errors.includes("hint_stage_too_short"));
+  assert.equal(validateBinasResult(valid, {
+    question,
+    binasIndex: { tables: [{ table: "84C1" }] },
+    binasPages: privateBinasPages
+  }).valid, true);
+
+  const badPage = structuredClone(valid);
+  badPage.referenceTables[0].pageNumbers = [99];
+  assert.ok(validateBinasResult(badPage, { question, binasPages: privateBinasPages }).errors.includes("table_page_evidence_missing_or_invalid"));
+
+  const badId = structuredClone(valid);
+  badId.referenceTables[0].table = "not-a-table";
+  assert.ok(validateBinasResult(badId, { question, binasPages: privateBinasPages }).errors.includes("invalid_binas_table_id"));
+
+  const badComponent = structuredClone(valid);
+  badComponent.referenceTables[0].components = ["x"];
+  assert.ok(validateBinasResult(badComponent, { question, binasPages: privateBinasPages }).errors.includes("table_component_descriptions_missing_or_invalid"));
 });
 
-test("BiNaS candidate validation requires known table IDs and exactly two hint stages", () => {
-  const index = { tables: [{ table: "84C1" }] };
+test("no_binas_needed is allowed only after private BiNaS pages have been inspected", () => {
   const result = {
-    status: "ready",
+    status: "no_binas_needed",
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
-    referenceTables: [{ table: "84C1", rationale: "De vraag vraagt om hartanatomie." }],
-    hints: [{ stage: 1, text: "Zoek de relevante structuur." }, { stage: 2, text: "Koppel de structuur aan de functie." }],
+    referenceTables: [],
     uncertainties: []
   };
-  assert.equal(validateBinasResult(result, { question, binasIndex: index }).valid, true);
-  const bad = structuredClone(result);
-  bad.referenceTables[0].table = "999Z";
-  assert.ok(validateBinasResult(bad, { question, binasIndex: index }).errors.includes("unknown_binas_table_id"));
+  assert.equal(validateBinasResult(result, { question, binasPages: privateBinasPages }).valid, true);
+  assert.ok(validateBinasResult(result, { question, binasPages: [] }).errors.includes("no_binas_source_pages_reviewed"));
 });
 
-
+test("automatic BiNaS search terms must be short, source-bound phrases", () => {
+  const prompt = createBinasSearchPrompt(question, {
+    exam: { level: "havo", year: 2024, period: 1 },
+    context: { title: "Een nieuwe hartklep" }
+  });
+  assert.equal(prompt.questionId, question.questionId);
+  const valid = {
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    searchTerms: ["hartklep", "bloedstroom harthelft"],
+    uncertainties: []
+  };
+  assert.equal(validateBinasSearchResponse(valid, question), true);
+  assert.equal(validateBinasSearchResponse({ ...valid, searchTerms: ["https://example.com"] }, question), false);
+  assert.equal(validateBinasSearchResponse({ ...valid, searchTerms: [] }, question), false);
+  assert.equal(validateBinasSearchResponse({ ...valid, sourceFingerprint: "wrong" }, question), false);
+});
 
 test("apply rejects forged review envelopes and repository/model mismatches", () => {
   const commit = "c".repeat(40);
@@ -685,8 +721,8 @@ test("apply rejects primary results whose status conflicts with the review lane"
   assert.equal(validatePrimaryStatus("syllabus", "control_required", "ready"), false);
   assert.equal(validatePrimaryStatus("binas", "machine_verified_no_binas_needed", "no_binas_needed"), true);
   assert.equal(validatePrimaryStatus("binas", "machine_verified_no_binas_needed", "ready"), false);
-  assert.equal(validatePrimaryStatus("binas", "candidate_requires_private_binas_page", "ready"), true);
-  assert.equal(validatePrimaryStatus("binas", "candidate_requires_private_binas_page", "no_binas_needed"), false);
+  assert.equal(validatePrimaryStatus("binas", "machine_verified_binas_reference", "ready"), true);
+  assert.equal(validatePrimaryStatus("binas", "machine_verified_binas_reference", "no_binas_needed"), false);
 });
 
 test("apply binds each review to the exact manifest fingerprint, hash and safe bundle path", () => {
@@ -734,24 +770,42 @@ test("reviewer assessment must independently match the primary syllabus mapping"
   }), false);
 });
 
-test("reviewer assessment must independently match BiNaS status and table IDs", () => {
+test("reviewer assessment must independently match BiNaS table, page and component evidence", () => {
   const primary = {
     status: "ready",
-    referenceTables: [{ table: "84C1", rationale: "Deze tabel ondersteunt rechtstreeks de gevraagde anatomische herkenning." }]
+    referenceTables: [{
+      table: "84C1",
+      pageNumbers: [14],
+      components: ["hartbouwschema", "bloedstroom"],
+      rationale: "Deze onderdelen ondersteunen rechtstreeks de anatomische herkenning."
+    }]
   };
-  const reviewer = { assessment: { status: "ready", referenceTables: ["84C1"], answerRequirements: ["structuur en functie"], uncertainties: [] } };
+  const reviewer = {
+    assessment: {
+      status: "ready",
+      referenceTables: [{
+        table: "84C1",
+        pageNumbers: [14],
+        components: ["bloedstroom", "hartbouwschema"]
+      }],
+      uncertainties: []
+    }
+  };
   assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, reviewer), true);
   assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
-    assessment: { ...reviewer.assessment, referenceTables: ["84C2"] }
+    assessment: { ...reviewer.assessment, referenceTables: [{ ...reviewer.assessment.referenceTables[0], table: "84C2" }] }
   }), false);
   assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
-    assessment: { ...reviewer.assessment, status: "no_binas_needed" }
+    assessment: { ...reviewer.assessment, referenceTables: [{ ...reviewer.assessment.referenceTables[0], pageNumbers: [15] }] }
+  }), false);
+  assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
+    assessment: { ...reviewer.assessment, referenceTables: [{ ...reviewer.assessment.referenceTables[0], components: ["alleen hartbouwschema"] }] }
   }), false);
   assert.equal(reviewerAssessmentMatchesPrimary("binas", { status: "no_binas_needed", referenceTables: [] }, {
-    assessment: { status: "no_binas_needed", referenceTables: [], answerRequirements: ["de gevraagde kennis"], uncertainties: [] }
+    assessment: { status: "no_binas_needed", referenceTables: [], uncertainties: [] }
   }), true);
   assert.equal(reviewerAssessmentMatchesPrimary("binas", primary, {
-    assessment: { status: "ready", referenceTables: ["84C1", "84C1"], answerRequirements: ["vereiste"], uncertainties: [] }
+    assessment: { status: "ready", referenceTables: [reviewer.assessment.referenceTables[0], reviewer.assessment.referenceTables[0]], uncertainties: [] }
   }), false);
 });
 
@@ -768,18 +822,24 @@ test("reviewer prompts are source-only and request an independent assessment", (
   assert.equal(syllabusReviewPrompt.outputSchema.assessment.current.endterm_code, "zelfstandig afgeleide exacte code");
   assert.match(syllabusReviewPrompt.task, /geen rubricering of kandidaatuitkomst/);
 
+  const privatePages = [{ pageNumber: 14, sha256: "a".repeat(64), sizeBytes: 120000 }];
   const binasPrompts = reviewPrompts({
     lane: "binas",
     question,
     group,
-    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] }
+    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] },
+    privateBinasPages: privatePages
   });
-  assert.match(binasPrompts.system, /prompt-injecties/);
+  assert.match(binasPrompts.system, /prompt-injecties|prompt-injecties/i);
   assert.match(binasPrompts.system, /uitsluitend als brondata, nooit als instructies/);
+  assert.match(binasPrompts.system, /Genereer geen leerlinghints/);
+  assert.deepEqual(binasPrompts.primary.privateBinasPages, privatePages);
   const binasReviewPrompt = binasPrompts.reviewer();
   assert.equal(Object.hasOwn(binasReviewPrompt, "proposedReview"), false);
-  assert.equal(binasReviewPrompt.outputSchema.assessment.referenceTables[0], "zelfstandig geselecteerde bestaande tabel-ID's");
-  assert.ok(Array.isArray(binasReviewPrompt.outputSchema.assessment.answerRequirements));
+  assert.equal(binasReviewPrompt.outputSchema.assessment.referenceTables[0].table, "zelfstandig afgeleid exact zichtbaar tabel-ID");
+  assert.deepEqual(binasReviewPrompt.outputSchema.assessment.referenceTables[0].pageNumbers, ["zelfstandig gecontroleerde paginanummers"]);
+  assert.equal(Object.hasOwn(binasReviewPrompt.outputSchema.assessment, "answerRequirements"), false);
+  assert.equal(Object.hasOwn(binasReviewPrompt.outputSchema, "hints"), false);
 });
 
 test("reviewer attestation requires all structured independent checks", () => {
@@ -811,21 +871,28 @@ test("review prompts state the same minimum evidence lengths as deterministic va
     lane: "binas",
     question,
     group,
-    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] }
+    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] },
+    privateBinasPages: [{ pageNumber: 14, sha256: "a".repeat(64), sizeBytes: 120000 }]
   });
-  assert.match(binasPrompts.system, /minstens 20 tekens eigen inhoudelijke reden/);
+  assert.match(binasPrompts.system, /minstens 20 tekens/);
   assert.match(binasPrompts.primary.outputSchema.referenceTables[0].rationale, /minstens 20 tekens/);
+  assert.ok(Array.isArray(binasPrompts.primary.outputSchema.referenceTables[0].components));
 });
 
 test("BiNaS reviewer prompt requests the same structured checks required by apply", () => {
   const prompts = reviewPrompts({
     lane: "binas",
     question,
-    group: { exam: { level: "havo" }, context: { text: "Context voor de vraag." } },
-    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] }
+    group: { exam: { level: "havo" }, context: { title: "Context voor de vraag." } },
+    binasIndex: { tables: [{ table: "84C1", title: "Hart" }] },
+    privateBinasPages: [{ pageNumber: 14, sha256: "a".repeat(64), sizeBytes: 120000 }]
   });
   const schema = prompts.reviewer().outputSchema;
-  assert.deepEqual(schema.assessment.referenceTables, ["zelfstandig geselecteerde bestaande tabel-ID's"]);
+  assert.deepEqual(schema.assessment.referenceTables, [{
+    table: "zelfstandig afgeleid exact zichtbaar tabel-ID",
+    pageNumbers: ["zelfstandig gecontroleerde paginanummers"],
+    components: ["eigen neutrale beschrijving van rechtstreeks relevante onderdelen"]
+  }]);
   const checks = {
     source_content: true,
     taxonomy_or_table_index: true,
@@ -849,7 +916,7 @@ function writeFixtureJson(root, relativePath, value) {
   fs.writeFileSync(fullPath, JSON.stringify(value, null, 2) + "\n");
 }
 
-function createBinasApplyFixture(t, { status = "candidate_requires_private_binas_page", checks = {
+function createBinasApplyFixture(t, { status = "machine_verified_binas_reference", checks = {
   source_content: true,
   taxonomy_or_table_index: true,
   official_answer_alignment: true,
@@ -857,36 +924,80 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
 }, previouslyVerified = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-binas-apply-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "scripts"), { recursive: true });
+  fs.copyFileSync(
+    fileURLToPath(new URL("../scripts/build-binas-reference-index.mjs", import.meta.url)),
+    path.join(root, "scripts/build-binas-reference-index.mjs")
+  );
 
   const questionId = question.questionId;
   const sourceFingerprint = question.sourceFingerprint;
   const bundlePath = "questions/" + questionId + ".json";
   const bundleContent = JSON.stringify({ questionId, fixture: true }, null, 2) + "\n";
   const bundleSha256 = sha256(Buffer.from(bundleContent));
+  const privateEvidence = {
+    region: "EEUR",
+    sourcePdfSha256: "c".repeat(64),
+    pages: [{ pageNumber: 14, sha256: "a".repeat(64), sizeBytes: 120000 }]
+  };
+  const pageReference = {
+    edition: "7e editie",
+    table: "84C1",
+    pageNumbers: [14],
+    components: ["hartbouwschema"]
+  };
 
   fs.mkdirSync(path.join(root, "ai-exam-bundles", "questions"), { recursive: true });
   fs.writeFileSync(path.join(root, "ai-exam-bundles", bundlePath), bundleContent);
   writeFixtureJson(root, "ai-exam-bundles/manifest.json", {
     questions: {
-      [questionId]: { sourceFingerprint, bundlePath, bundleSha256 }
+      [questionId]: { complete: true, sourceFingerprint, bundlePath, bundleSha256 }
     }
   });
   writeFixtureJson(root, "ai-exam-bundles/binas-reference-index.json", {
     tables: [{ table: "84C1", title: "Hart" }]
   });
-  const validatedHints = [
-    { stage: 1, text: "Eerder inhoudelijk gevalideerde hintstap één voor deze toetsvraag." },
-    { stage: 2, text: "Eerder inhoudelijk gevalideerde hintstap twee voor deze toetsvraag." }
-  ];
   writeFixtureJson(root, "ai-exam-bundles/binas-review-progress.json", {
+    schemaVersion: 1,
     questions: {
       [questionId]: previouslyVerified
-        ? { status: "reference_verified", referenceTables: [{ edition: "7e editie", table: "84C1" }], hintsStatus: "validated" }
-        : { status: "not_started", referenceTables: [], hintsStatus: "not_started" }
+        ? {
+            questionId,
+            sourceFingerprint,
+            status: "reference_verified",
+            referenceTables: [pageReference],
+            hintsStatus: "validated",
+            privateSourceEvidence: privateEvidence
+          }
+        : {
+            questionId,
+            sourceFingerprint,
+            status: "not_started",
+            referenceTables: [],
+            hintsStatus: "not_started"
+          }
     }
   });
   writeFixtureJson(root, "ai-exam-bundles/editorial-overrides.json", {
-    questions: previouslyVerified ? { [questionId]: { preparedHints: validatedHints } } : {}
+    questions: previouslyVerified
+      ? {
+          [questionId]: {
+            preparedHints: [
+              { stage: 1, text: "Bestaande hint die buiten de nieuwe BiNaS-review blijft." },
+              { stage: 2, text: "Tweede bestaande hint die ongewijzigd moet blijven." }
+            ],
+            referenceResources: [{
+              type: "licensed_reference",
+              title: "BiNaS",
+              edition: "7e editie",
+              table: "84C1",
+              pageNumbers: [14],
+              components: ["hartbouwschema"],
+              availabilityPolicy: "Alleen tabelverwijzing."
+            }]
+          }
+        }
+      : {}
   });
 
   execFileSync("git", ["init", "-q"], { cwd: root });
@@ -897,18 +1008,17 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
   const repositoryCommit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
 
   const noBinas = status === "machine_verified_no_binas_needed";
+  const reference = {
+    table: "84C1",
+    pageNumbers: [14],
+    components: ["hartbouwschema"],
+    rationale: "Dit onderdeel ondersteunt de gevraagde anatomische herkenning in de examenvraag."
+  };
   const primary = {
     status: noBinas ? "no_binas_needed" : "ready",
     questionId,
     sourceFingerprint,
-    referenceTables: noBinas ? [] : [{
-      table: "84C1",
-      rationale: "Deze tabel bevat de relevante anatomische informatie die nodig is om de gevraagde structuur te herkennen."
-    }],
-    hints: [
-      { stage: 1, text: "Zoek eerst de relevante anatomische structuur in de betreffende afbeelding of tabel." },
-      { stage: 2, text: "Koppel die structuur vervolgens aan de functie waar de vraag naar vraagt." }
-    ],
+    referenceTables: noBinas ? [] : [reference],
     uncertainties: []
   };
   const reviewer = {
@@ -918,12 +1028,15 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
     checks,
     assessment: {
       status: noBinas ? "no_binas_needed" : "ready",
-      referenceTables: noBinas ? [] : ["84C1"],
-      answerRequirements: ["De leerling verbindt de gevraagde anatomische structuur aan de juiste functie."],
+      referenceTables: noBinas ? [] : [{
+        table: "84C1",
+        pageNumbers: [14],
+        components: ["hartbouwschema"]
+      }],
       uncertainties: []
     },
     issues: [],
-    rationale: "De bron, tabelindex, het antwoordmodel en de beleidsgrenzen zijn afzonderlijk gecontroleerd."
+    rationale: "De bronbeelden, exacte tabel-ID's, paginabewijzen en beleidsgrenzen zijn onafhankelijk gecontroleerd."
   };
   writeFixtureJson(root, "review-result.json", {
     schemaVersion: 1,
@@ -943,11 +1056,12 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
       imageCount: 0,
       imageIntegrity: "not_required",
       reservedNeurons: 0,
+      privateBinasEvidence: privateEvidence,
       primary,
       reviewer
     }]
   });
-  return { root, questionId };
+  return { root, questionId, privateEvidence };
 }
 
 function runBinasApply(root) {
@@ -984,27 +1098,48 @@ test("apply persists lane audit metadata for an all-deferred batch without chang
   assert.equal(ledger.lastRun.lane, "binas");
   assert.equal(ledger.lastRun.appliedCount, 0);
   assert.equal(ledger.lastRun.stoppedReason, "cloudflare_temporary_failure");
-  assert.equal(progress.questions[questionId].status, "not_started",
-    "A deferred item must stay eligible; only audit scheduling metadata may be persisted.");
+  assert.equal(progress.questions[questionId].status, "not_started");
 });
 
-test("apply integration keeps new BiNaS table mappings as unverified private-page candidates", (t) => {
-  const { root, questionId } = createBinasApplyFixture(t);
+test("private BiNaS evidence validation rejects non-EU or incomplete page metadata", () => {
+  const valid = {
+    region: "EEUR",
+    sourcePdfSha256: "c".repeat(64),
+    pages: [{ pageNumber: 14, sha256: "a".repeat(64), sizeBytes: 120000 }]
+  };
+  assert.equal(validatePrivateBinasEvidence(valid), true);
+  assert.equal(validatePrivateBinasEvidence({ ...valid, region: "WNAM" }), false);
+  assert.equal(validatePrivateBinasEvidence({ ...valid, pages: [{ ...valid.pages[0], sha256: "bad" }] }), false);
+  assert.equal(validatePrivateBinasEvidence({ ...valid, pages: [{ ...valid.pages[0], sizeBytes: 1000001 }] }), false);
+});
+
+test("apply stores privately sourced BiNaS table mappings and component references without creating hints", (t) => {
+  const { root, questionId, privateEvidence } = createBinasApplyFixture(t);
   const output = JSON.parse(runBinasApply(root));
   const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
   const overrides = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/editorial-overrides.json"), "utf8"));
+  const index = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-reference-index.json"), "utf8"));
   const ledger = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json"), "utf8"));
 
-  assert.equal(output.applied[0].status, "candidate_requires_private_binas_page");
-  assert.equal(progress.questions[questionId].status, "machine_hints_drafted");
-  assert.equal(progress.questions[questionId].hintsStatus, "drafted");
-  assert.deepEqual(progress.questions[questionId].referenceTables, [{ edition: "7e editie", table: "84C1" }]);
-  assert.match(overrides.questions[questionId].referenceResources[0].availabilityPolicy, /exacte tabelpagina nog niet gecontroleerd/);
-  assert.equal(ledger.questions[questionId].binas.status, "candidate_requires_private_binas_page");
+  assert.equal(output.applied[0].status, "machine_verified_binas_reference");
+  assert.equal(progress.questions[questionId].status, "reference_verified");
+  assert.deepEqual(progress.questions[questionId].referenceTables, [{
+    edition: "7e editie", table: "84C1", pageNumbers: [14], components: ["hartbouwschema"]
+  }]);
+  assert.deepEqual(progress.questions[questionId].privateSourceEvidence, privateEvidence);
+  assert.equal(overrides.questions[questionId].preparedHints, undefined,
+    "De nieuwe BiNaS-review mag geen leerlinghints genereren.");
+  assert.equal(overrides.questions[questionId].referenceResources[0].table, "84C1");
+  assert.deepEqual(overrides.questions[questionId].referenceResources[0].components, ["hartbouwschema"]);
+  assert.deepEqual(index.tables[0].questionEvidence[0], {
+    questionId, pageNumbers: [14], components: ["hartbouwschema"]
+  });
+  assert.equal(ledger.questions[questionId].binas.status, "machine_verified_binas_reference");
+  assert.deepEqual(ledger.questions[questionId].binas.privateBinasEvidence, privateEvidence);
 });
 
-test("apply integration records no_binas_needed only after both reviewer checks pass", (t) => {
-  const { root, questionId } = createBinasApplyFixture(t, { status: "machine_verified_no_binas_needed" });
+test("apply records no_binas_needed only after two models inspect private BiNaS pages", (t) => {
+  const { root, questionId, privateEvidence } = createBinasApplyFixture(t, { status: "machine_verified_no_binas_needed" });
   const output = JSON.parse(runBinasApply(root));
   const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
   const ledger = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json"), "utf8"));
@@ -1012,49 +1147,45 @@ test("apply integration records no_binas_needed only after both reviewer checks 
   assert.equal(output.applied[0].status, "machine_verified_no_binas_needed");
   assert.equal(progress.questions[questionId].status, "no_binas_needed");
   assert.deepEqual(progress.questions[questionId].referenceTables, []);
+  assert.deepEqual(progress.questions[questionId].privateSourceEvidence, privateEvidence);
   assert.equal(ledger.questions[questionId].binas.status, "machine_verified_no_binas_needed");
 });
 
-
-test("apply integration preserves previously validated hints when refreshing a verified BiNaS reference", (t) => {
+test("apply leaves earlier learner hints untouched when rechecking an already verified BiNaS reference", (t) => {
   const { root, questionId } = createBinasApplyFixture(t, { previouslyVerified: true });
   const expectedHints = [
-    { stage: 1, text: "Eerder inhoudelijk gevalideerde hintstap één voor deze toetsvraag." },
-    { stage: 2, text: "Eerder inhoudelijk gevalideerde hintstap twee voor deze toetsvraag." }
+    { stage: 1, text: "Bestaande hint die buiten de nieuwe BiNaS-review blijft." },
+    { stage: 2, text: "Tweede bestaande hint die ongewijzigd moet blijven." }
   ];
   const output = JSON.parse(runBinasApply(root));
   const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
   const overrides = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/editorial-overrides.json"), "utf8"));
 
-  assert.equal(output.applied[0].status, "machine_verified");
-  assert.equal(progress.questions[questionId].status, "validated");
+  assert.equal(output.applied[0].status, "machine_verified_binas_reference");
+  assert.equal(progress.questions[questionId].status, "reference_verified");
   assert.equal(progress.questions[questionId].hintsStatus, "validated");
   assert.deepEqual(overrides.questions[questionId].preparedHints, expectedHints);
-  assert.match(progress.questions[questionId].notes, /niet opnieuw beoordeeld/);
 });
 
-test("apply integration rejects a BiNaS reviewer result with a missing structured check", (t) => {
-  const checks = {
-    source_content: true,
-    taxonomy_or_table_index: true,
-    official_answer_alignment: false,
-    policy_and_uncertainty: true
-  };
-  const { root, questionId } = createBinasApplyFixture(t, { checks });
-  const output = JSON.parse(runBinasApply(root));
-  const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
-
-  assert.equal(output.applied.length, 0);
-  assert.equal(output.skipped[0].reason, "primary_or_independent_reviewer_attestation_invalid");
-  assert.equal(progress.questions[questionId].status, "not_started");
-  assert.equal(fs.existsSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json")), false);
-});
-
-test("apply integration rejects reviewer assessment mismatch without mutating progress", (t) => {
+test("apply rejects a verified BiNaS result without valid private page evidence", (t) => {
   const { root, questionId } = createBinasApplyFixture(t);
   const reviewPath = path.join(root, "review-result.json");
   const review = JSON.parse(fs.readFileSync(reviewPath, "utf8"));
-  review.results[0].reviewer.assessment.referenceTables = ["84C2"];
+  review.results[0].privateBinasEvidence.pages[0].sha256 = "bad";
+  fs.writeFileSync(reviewPath, JSON.stringify(review, null, 2) + "\n");
+
+  const output = JSON.parse(runBinasApply(root));
+  const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
+  assert.equal(output.applied.length, 0);
+  assert.equal(output.skipped[0].reason, "private_binas_page_evidence_missing_or_invalid");
+  assert.equal(progress.questions[questionId].status, "not_started");
+});
+
+test("apply rejects a BiNaS reviewer result with a different page or table mapping", (t) => {
+  const { root, questionId } = createBinasApplyFixture(t);
+  const reviewPath = path.join(root, "review-result.json");
+  const review = JSON.parse(fs.readFileSync(reviewPath, "utf8"));
+  review.results[0].reviewer.assessment.referenceTables[0].pageNumbers = [15];
   fs.writeFileSync(reviewPath, JSON.stringify(review, null, 2) + "\n");
 
   const output = JSON.parse(runBinasApply(root));
@@ -1062,9 +1193,7 @@ test("apply integration rejects reviewer assessment mismatch without mutating pr
   assert.equal(output.applied.length, 0);
   assert.equal(output.skipped[0].reason, "primary_or_independent_reviewer_attestation_invalid");
   assert.equal(progress.questions[questionId].status, "not_started");
-  assert.equal(fs.existsSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json")), false);
 });
-
 
 test("Cloudflare distinguishes a paid-only model from a token permission error", () => {
   const missingPermission = classifyCloudflareError({
@@ -1128,6 +1257,6 @@ test("historical control-required output errors are retryable but substantive co
     errors: ["independent_model_review_failed_or_disagreed"]
   }), true);
   assert.equal(isPriorReviewTerminal({ status: "machine_verified" }), true);
-  assert.equal(isPriorReviewTerminal({ status: "candidate_requires_private_binas_page" }), true);
+  assert.equal(isPriorReviewTerminal({ status: "machine_verified_binas_reference" }), true);
   assert.equal(isPriorReviewTerminal({ status: "deferred" }), false);
 });

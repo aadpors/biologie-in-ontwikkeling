@@ -43,8 +43,23 @@ export function validateReviewEnvelope(review, currentRepositoryCommit) {
 export function validatePrimaryStatus(lane, itemStatus, primaryStatus) {
   if (lane === "syllabus") return itemStatus === "machine_verified" && primaryStatus === "ready";
   if (lane === "binas" && itemStatus === "machine_verified_no_binas_needed") return primaryStatus === "no_binas_needed";
-  if (lane === "binas" && itemStatus === "candidate_requires_private_binas_page") return primaryStatus === "ready";
+  if (lane === "binas" && itemStatus === "machine_verified_binas_reference") return primaryStatus === "ready";
   return false;
+}
+
+export function validatePrivateBinasEvidence(evidence) {
+  if (!evidence || evidence.region !== "EEUR" ||
+      !/^[a-f0-9]{64}$/i.test(evidence.sourcePdfSha256 || "") ||
+      !Array.isArray(evidence.pages) ||
+      evidence.pages.length < 1 || evidence.pages.length > 4) return false;
+  const pageNumbers = evidence.pages.map(page => page?.pageNumber);
+  return new Set(pageNumbers).size === pageNumbers.length && evidence.pages.every(page =>
+    Number.isInteger(page.pageNumber) &&
+    page.pageNumber >= 1 && page.pageNumber <= 318 &&
+    /^[a-f0-9]{64}$/i.test(page.sha256 || "") &&
+    Number.isInteger(page.sizeBytes) &&
+    page.sizeBytes > 0 && page.sizeBytes <= 1_000_000
+  );
 }
 
 export function validateBundleBinding(item, manifestEntry) {
@@ -57,26 +72,10 @@ export function validateBundleBinding(item, manifestEntry) {
     /^[a-f0-9]{64}$/i.test(item.bundleSha256 || "");
 }
 
-function choosePreparedHints(binasRecord, existingOverride, proposedHints) {
-  const existingHints = Array.isArray(existingOverride?.preparedHints)
-    ? existingOverride.preparedHints
-    : [];
-  const preserveValidatedHints = binasRecord?.hintsStatus === "validated" &&
-    existingHints.length === 2 &&
-    existingHints.every((hint, index) =>
-      hint && Number(hint.stage) === index + 1 &&
-      typeof hint.text === "string" && hint.text.trim().length >= 24
-    );
-  return {
-    hints: preserveValidatedHints ? existingHints : proposedHints,
-    status: preserveValidatedHints ? "validated" : "drafted",
-    preserved: preserveValidatedHints
-  };
-}
 
 export function isPriorReviewTerminal(prior) {
   if (!prior || typeof prior !== "object") return false;
-  if (["machine_verified", "machine_verified_no_binas_needed", "candidate_requires_private_binas_page"].includes(prior.status)) {
+  if (["machine_verified", "machine_verified_no_binas_needed", "machine_verified_binas_reference"].includes(prior.status)) {
     return true;
   }
   if (prior.status === "control_required") {
@@ -149,7 +148,7 @@ function main() {
     const questionId = item.questionId;
     const allowedStatuses = review.lane === "syllabus"
       ? new Set(["machine_verified", "control_required", "deferred"])
-      : new Set(["machine_verified_no_binas_needed", "candidate_requires_private_binas_page", "control_required", "deferred"]);
+      : new Set(["machine_verified_no_binas_needed", "machine_verified_binas_reference", "control_required", "deferred"]);
     if (!allowedStatuses.has(item.status)) {
       skipped.push({ questionId, reason: "unsupported_review_status" });
       continue;
@@ -160,7 +159,7 @@ function main() {
     }
     if (!Number.isInteger(item.imageCount) || item.imageCount < 0 ||
         !["verified_sha256", "not_required", "not_verified"].includes(item.imageIntegrity) ||
-        (item.status.startsWith("machine_verified") || item.status === "candidate_requires_private_binas_page") &&
+        item.status.startsWith("machine_verified") &&
           ((item.imageCount > 0 && item.imageIntegrity !== "verified_sha256") ||
            (item.imageCount === 0 && item.imageIntegrity !== "not_required"))) {
       skipped.push({ questionId, reason: "image_integrity_attestation_missing_or_invalid" });
@@ -190,7 +189,11 @@ function main() {
       sourceFingerprint: item.sourceFingerprint
     });
     if (item.status === "machine_verified" || item.status === "machine_verified_no_binas_needed" ||
-        item.status === "candidate_requires_private_binas_page") {
+        item.status === "machine_verified_binas_reference") {
+      if (review.lane === "binas" && !validatePrivateBinasEvidence(item.privateBinasEvidence)) {
+        skipped.push({ questionId, reason: "private_binas_page_evidence_missing_or_invalid" });
+        continue;
+      }
       if (!verifierPass || !item.primary ||
           item.primary.questionId !== questionId || item.primary.sourceFingerprint !== item.sourceFingerprint ||
           !reviewerAssessmentMatchesPrimary(review.lane, item.primary, item.reviewer)) {
@@ -201,7 +204,11 @@ function main() {
         ? validateSyllabusForApply(item.primary, {
             question, questionId, sourceFingerprint: item.sourceFingerprint, taxonomy
           })
-        : validateBinasResult(item.primary, { question: { questionId, sourceFingerprint: item.sourceFingerprint }, binasIndex });
+        : validateBinasResult(item.primary, {
+            question: { questionId, sourceFingerprint: item.sourceFingerprint },
+            binasIndex,
+            binasPages: item.privateBinasEvidence?.pages || []
+          });
       if (!validation.valid) {
         skipped.push({ questionId, reason: "apply_time_primary_revalidation_failed", errors: validation.errors });
         continue;
@@ -232,7 +239,11 @@ function main() {
       imageCount: item.imageCount || 0,
       errors: Array.isArray(item.errors) ? item.errors : [],
       primaryUsage: item.primaryUsage || null,
-      reviewerUsage: item.reviewerUsage || null
+      reviewerUsage: item.reviewerUsage || null,
+      searchUsage: item.searchUsage || null,
+      privateBinasEvidence: review.lane === "binas" && validatePrivateBinasEvidence(item.privateBinasEvidence)
+        ? item.privateBinasEvidence
+        : null
     };
 
     if (review.lane === "syllabus") {
@@ -295,75 +306,67 @@ function main() {
       const proposedIds = proposedRefs.map(ref => ref.table).sort();
       const existingIds = existingRefs.map(ref => ref.table).sort();
       const sameExistingReference = JSON.stringify(proposedIds) === JSON.stringify(existingIds);
+      const previouslyVerified = ["reference_verified", "validated"].includes(binasRecord.status);
 
-      if (item.status === "machine_verified_no_binas_needed" && existingRefs.length === 0) {
-        const existingOverride = overrides.questions[questionId] || {};
-        const hintSelection = choosePreparedHints(binasRecord, existingOverride, item.primary.hints);
+      if (item.status === "machine_verified_no_binas_needed" &&
+          existingRefs.length === 0 && item.privateBinasEvidence.pages.length > 0) {
         binasRecord.status = "no_binas_needed";
         binasRecord.referenceTables = [];
-        binasRecord.hintsStatus = hintSelection.status;
-        binasRecord.notes = "De onafhankelijke reviewer bevestigde dat geen directe BiNaS-tabel nodig is. " +
-          (hintSelection.preserved
-            ? "Eerder gevalideerde hintstappen zijn behouden; de reviewer heeft deze niet opnieuw beoordeeld."
-            : "De primaire AI heeft twee hintstappen opgesteld; dit zijn concepten die inhoudelijke controle vragen en niet door de reviewer zijn beoordeeld.");
+        binasRecord.privateSourceEvidence = {
+          region: item.privateBinasEvidence.region,
+          sourcePdfSha256: item.privateBinasEvidence.sourcePdfSha256,
+          pages: item.privateBinasEvidence.pages
+        };
+        binasRecord.notes = "Twee onafhankelijke modellen hebben de meegeleverde, hash-gecontroleerde privé-BiNaS-pagina's visueel beoordeeld en vastgesteld dat geen tabel rechtstreeks nodig is. Er is geen BiNaS-inhoud opgeslagen.";
         binasRecord.reviewer = "Cloudflare Workers AI: " + review.models.primary + " + " + review.models.verifier;
         binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
-        overrides.questions[questionId] = {
-          ...existingOverride,
-          referenceResources: (existingOverride.referenceResources || [])
-            .filter(resource => resource?.title !== "BiNaS"),
-          preparedHints: hintSelection.hints
-        };
         record.status = "machine_verified_no_binas_needed";
-      } else if (item.status === "candidate_requires_private_binas_page" && proposedRefs.length > 0) {
-        if (existingRefs.length > 0 && !sameExistingReference) {
+      } else if (item.status === "machine_verified_binas_reference" && proposedRefs.length > 0) {
+        if (previouslyVerified && !sameExistingReference) {
           record.status = "control_required";
-          record.errors.push("proposed_table_ids_differ_from_existing_reference");
+          record.errors.push("verified_reference_would_change");
           binasRecord.status = "control_required";
-          binasRecord.notes = "Twee modellen stelden andere tabel-ID's voor dan de bestaande verwijzing; automatische wijziging geblokkeerd.";
+          binasRecord.notes = "De nieuwe modellen wijken af van eerder geverifieerde BiNaS-tabel-ID's; automatische wijziging geblokkeerd.";
         } else {
-          const previouslyVerified = binasRecord.status === "reference_verified" || binasRecord.status === "validated";
-          if (previouslyVerified && !sameExistingReference) {
-            record.status = "control_required";
-            record.errors.push("verified_reference_would_change");
-            binasRecord.status = "control_required";
-            binasRecord.notes = "Een eerder handmatig geverifieerde tabelverwijzing zou veranderen; automatische wijziging geblokkeerd.";
-          } else {
-            const existingOverride = overrides.questions[questionId] || {};
-            const hintSelection = choosePreparedHints(binasRecord, existingOverride, item.primary.hints);
-            binasRecord.status = previouslyVerified ? "validated" : "machine_hints_drafted";
-            binasRecord.referenceTables = proposedRefs.map(ref => ({ edition: "7e editie", table: ref.table }));
-            binasRecord.hintsStatus = hintSelection.status;
-            binasRecord.notes = (previouslyVerified
-              ? "Eerder inhoudelijk gecontroleerde tabelverwijzing is ongewijzigd gebleven en de onafhankelijke reviewer bevestigde dezelfde tabel-ID's op basis van de meegeleverde tabelindex. "
-              : "De primaire en onafhankelijke beoordeling kwamen overeen over deze voorlopige tabelkandidaat; de exacte privé-BiNaS-pagina is niet ingezien en blijft onbevestigd. ") +
-              (hintSelection.preserved
-                ? "Eerder gevalideerde hintstappen zijn behouden; de reviewer heeft deze niet opnieuw beoordeeld."
-                : "De primaire AI heeft twee hintstappen opgesteld; dit zijn concepten die inhoudelijke controle vragen en niet door de reviewer zijn beoordeeld.");
-            binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
-            binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
-            overrides.questions[questionId] = {
-              ...existingOverride,
-              referenceResources: [
-                ...(existingOverride.referenceResources || []).filter(resource => resource?.title !== "BiNaS"),
-                ...proposedRefs.map(ref => ({
-                  type: "licensed_reference",
-                  title: "BiNaS",
-                  edition: "7e editie",
-                  table: ref.table,
-                  availabilityPolicy: "Niet opgenomen in BioScope. Voorlopige tabelkandidaat; exacte tabelpagina nog niet gecontroleerd. Reproduceer geen tabelinhoud of afbeelding."
-                }))
-              ],
-              preparedHints: hintSelection.hints
-            };
-            record.status = binasRecord.status === "validated" ? "machine_verified" : "candidate_requires_private_binas_page";
-          }
+          const verifiedRefs = proposedRefs.map(ref => ({
+            edition: "7e editie",
+            table: ref.table,
+            pageNumbers: ref.pageNumbers,
+            components: ref.components
+          }));
+          binasRecord.status = "reference_verified";
+          binasRecord.referenceTables = verifiedRefs;
+          binasRecord.privateSourceEvidence = {
+            region: item.privateBinasEvidence.region,
+            sourcePdfSha256: item.privateBinasEvidence.sourcePdfSha256,
+            pages: item.privateBinasEvidence.pages
+          };
+          binasRecord.notes = "Tabel-ID's en relevante onderdelen zijn door twee onafhankelijke modellen visueel gecontroleerd op de privé-BiNaS-pagina's en gekoppeld aan de officiële examenvraag en beoordeling. Alleen verwijzingsmetadata en hashes zijn bewaard; geen tabelinhoud of afbeelding.";
+          binasRecord.reviewer = "Cloudflare Workers AI: " + review.models.primary + " + " + review.models.verifier;
+          binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
+          const existingOverride = overrides.questions[questionId] || {};
+          overrides.questions[questionId] = {
+            ...existingOverride,
+            referenceResources: [
+              ...(existingOverride.referenceResources || []).filter(resource => resource?.title !== "BiNaS"),
+              ...proposedRefs.map(ref => ({
+                type: "licensed_reference",
+                title: "BiNaS",
+                edition: "7e editie",
+                table: ref.table,
+                pageNumbers: ref.pageNumbers,
+                components: ref.components,
+                availabilityPolicy: "Niet opgenomen in BioScope. Raadpleeg uitsluitend tabel " + ref.table + " in een eigen exemplaar van BiNaS 7; geen tabeltekst of afbeelding wordt gereproduceerd."
+              }))
+            ]
+          };
+          record.status = "machine_verified_binas_reference";
         }
       } else {
         record.status = "control_required";
         binasRecord.status = "control_required";
-        binasRecord.notes = "Automatische beoordeling leverde geen voldoende zekere tabelkeuze of geen BiNaS-behoefte op; geen bronstatus gewijzigd.";
-        binasRecord.reviewer = review.models.primary + " + " + review.models.verifier;
+        binasRecord.notes = "De automatische beoordeling leverde geen voldoende zekere BiNaS-koppeling op; er is geen tabelinhoud opgeslagen.";
+        binasRecord.reviewer = "Cloudflare Workers AI: " + review.models.primary + " + " + review.models.verifier;
         binasRecord.lastReviewedAt = review.createdAt.slice(0, 10);
       }
       applied.push({ questionId, lane: review.lane, status: record.status });
@@ -392,6 +395,10 @@ function main() {
       progress.generatedAt = new Date().toISOString();
       writeJson(progressPath, progress);
       writeJson(overridesPath, overrides);
+      execFileSync(process.execPath, ["scripts/build-binas-reference-index.mjs"], {
+        cwd: ROOT,
+        encoding: "utf8"
+      });
     }
   }
   // Persist the selected lane even when every processed result was deferred.

@@ -349,3 +349,26 @@ De oude BiNaS-review op basis van alleen tabel-ID's is bewust gepauzeerd. De aut
 De volledige BiNaS 7e editie is als privébestand teruggevonden (318 pagina's, circa 80 MB; scanbeelden zonder bruikbare tekstlaag). De PDF en pagina-inhoud zijn niet naar GitHub gekopieerd. Er is een aparte D1-database aangemaakt met EU-jurisdictie en replicatie uitgeschakeld. De database bevat uitsluitend het lege schema voor pagina-OCR en private pagina-afbeeldingen; er zijn nog geen BiNaS-pagina's geïmporteerd en er is geen modelbeoordeling op BiNaS-inhoud uitgevoerd.
 
 De hervatbare importer staat nu in `scripts/import-private-binas.py` en is lokaal met twee pagina's in dry-run getest. De beheerder moet nog eenmalig de volledige import starten met een D1-token met uitsluitend D1 Edit-rechten. Daarna kan de reviewrunner per examenvraag relevante pagina's opzoeken, de originele scan intern laten controleren en alleen tabel-/onderdeelreferenties met paginabewijs opslaan. Bronbeelden en OCR-tekst blijven uitsluitend in de private D1-opslag; ze worden nooit toegevoegd aan GitHub, leerlingbundels of leerlingantwoorden. Hiervoor is een afzonderlijke D1-toegang voor de import-/reviewworkflow nodig; de bestaande Workers AI-token blijft beperkt tot AI-gebruik.
+
+
+## Actuele private BiNaS-reviewstatus — 25 december 2026
+
+Deze sectie vervangt de eerdere beschrijvingen hierboven van de oude index-only BiNaS-reviewroute.
+
+De BiNaS-reviewrunner is in PR #192 aangesloten op de private EU D1-paginaopslag. De nieuwe keten werkt als volgt:
+
+1. Het eerste model leidt uit de geverifieerde examenvraag- en contextbeelden maximaal acht specifieke biologische zoektermen af. Dit is alleen paginanavigatie; zoektermen vormen geen bewijs voor een tabelkoppeling.
+2. De runner zoekt met die termen in de private D1-FTS-index. De zoekopdracht levert uitsluitend paginanummers en relevantiescores terug; OCR-tekst blijft in D1.
+3. De runner haalt maximaal vier relevante pagina-afbeeldingen tijdelijk uit D1 op en controleert de EEUR-regio, de PDF-bronfingerprint, afbeeldingsgrootte, JPEG-signatuur en SHA-256.
+4. De primaire beoordelaar en onafhankelijke verifier bekijken de gecontroleerde pagina-afbeeldingen samen met de examenvraag, context en officiële beoordeling. Ze moeten exact overeenkomen over alle tabel-ID's, paginanummers en relevante onderdelen.
+5. Alleen tabel-ID's, paginanummers, hashes en korte neutrale componentbeschrijvingen worden bewaard. Pagina-afbeeldingen, OCR-tekst en tabelinhoud komen niet in reviewbestanden, logs, GitHub-artifacts of leerlingbundels.
+
+De BiNaS-review maakt geen leerlinghints, vaste hints of leerlinguitleg. Eerder bestaande hintgegevens worden niet gewijzigd. Oude index-only records met status `machine_hints_drafted` en oudere `no_binas_needed`-beslissingen zonder privépaginabewijs worden opnieuw ingepland. Een vraag krijgt pas `reference_verified` wanneer beide modellen het paginabewijs en de koppeling bevestigen. `no_binas_needed` kan alleen na daadwerkelijke inspectie van private bronpagina's worden opgeslagen; geen zoekresultaat of onvolledige brondekking leidt tot `control_required`.
+
+### Fail-closed activering
+
+De private D1-database `bioscope-binas-private` staat in EEUR. De D1-leesmodule weigert BiNaS-verwerking totdat de preflight bevestigt dat alle 318 pagina's, de afbeeldingschunks, één consistente PDF-fingerprint en voldoende OCR-indexdekking aanwezig zijn en dat D1-reads uit EEUR worden geleverd.
+
+De interne GitHub Actions-runner vereist daarnaast de afzonderlijke repository-secret `CLOUDFLARE_D1_READ_TOKEN` met uitsluitend Account / D1 / Read-rechten. De lokale import vereist apart een token met uitsluitend Account / D1 / Edit-rechten. De bestaande Workers AI-token wordt niet uitgebreid met D1-rechten. Zonder volledige import of zonder de afzonderlijke leestoegang blijft alleen de BiNaS-lane gesloten; de syllabuslane kan blijven werken.
+
+De PDF is nog niet geïmporteerd: de D1-database bevat momenteel nul BiNaS-pagina's. Er is door PR #192 geen nieuwe modelinferentie uitgevoerd en er is nog geen BiNaS-koppeling inhoudelijk geverifieerd. De lokale importprocedure en tokenstappen staan in `binas-private-source-import.md`. Geen R2, nieuwe Worker, betaalde dienst of publieke bron-URL is gebruikt.

@@ -409,7 +409,7 @@ const practiceSetCode=(new URLSearchParams(location.search).get("oefenen")||"").
 let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTimers=new Map(),practiceSetFirstAttemptSaved=new Set(),practiceSetMissingQuestionIds=[];
 let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
 let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
-let practiceSetChatScrollPosition=null;
+let practiceSetChatScrollPosition=null,practiceSetChatPendingScrollPosition=null;
 let practiceSetChatRequestToken=0;
 const practiceSetChatUnreadQuestionIds=new Set();
 const practiceSetChatToastState=new Map();
@@ -1865,7 +1865,8 @@ function restorePracticeSetChatScroll(position=practiceSetChatScrollPosition){
 }
 function openPracticeSetChat(questionId){
  if(!activePracticeSet||!learnerSession||!learnerUserId)return;
- practiceSetChatScrollPosition={x:window.scrollX,y:window.scrollY};
+ practiceSetChatScrollPosition=practiceSetChatPendingScrollPosition||{x:window.scrollX,y:window.scrollY};
+ practiceSetChatPendingScrollPosition=null;
  hidePracticeSetChatToast(questionId);
  const question=state.allQuestions.find(item=>item.id===questionId);
  if(!question)return;
@@ -1892,6 +1893,19 @@ function openPracticeSetChat(questionId){
   restorePracticeSetChatScroll();
  }).catch(()=>{});
 }
+$("contextStage").addEventListener("pointerdown",event=>{
+ const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
+ if(!target)return;
+ practiceSetChatPendingScrollPosition={x:window.scrollX,y:window.scrollY};
+},true);
+$("contextStage").addEventListener("mousedown",event=>{
+ const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
+ if(!target)return;
+ practiceSetChatPendingScrollPosition={x:window.scrollX,y:window.scrollY};
+ // Keep the native click event, but replace its default focus scroll with a no-scroll focus.
+ event.preventDefault();
+ target.focus({preventScroll:true});
+},true);
 $("contextStage").addEventListener("click",event=>{
  const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
  if(!target)return;
@@ -1965,7 +1979,7 @@ $("practiceSetChatClose").addEventListener("click",()=>{
  renderPracticeSetChatToasts();
  practiceSetChatQuestionId=null;
  practiceSetChatConversationId=null;
- practiceSetChatScrollPosition=null;
+ practiceSetChatScrollPosition=null;practiceSetChatPendingScrollPosition=null;
 });
 window.addEventListener("pagehide",()=>{void removePracticeSetChatRealtimeChannel();});
 window.addEventListener("pageshow",()=>{
@@ -1990,7 +2004,7 @@ supabase.auth.onAuthStateChange((event)=>{
  practiceSetConversations.clear();
  if(practiceSetConversationPoll){clearInterval(practiceSetConversationPoll);practiceSetConversationPoll=null;}
  $("practiceSetChatWidget").hidden=true;
- practiceSetChatQuestionId=null;practiceSetChatConversationId=null;practiceSetChatScrollPosition=null;
+ practiceSetChatQuestionId=null;practiceSetChatConversationId=null;practiceSetChatScrollPosition=null;practiceSetChatPendingScrollPosition=null;
  practiceSetChatUnreadQuestionIds.clear();practiceSetChatToastState.clear();updatePracticeSetChatUnreadUI();renderPracticeSetChatToasts();
  void removePracticeSetChatRealtimeChannel();
  $("practiceSetConversationNotice").hidden=true;
