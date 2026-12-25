@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import {
   CLOUDFLARE_MODELS,
   collectQuestionImages,
@@ -429,3 +434,149 @@ test("BiNaS reviewer prompt requests the same structured checks required by appl
     rationale: "De bron, tabelindex, het antwoordmodel en de beleidsgrenzen zijn afzonderlijk gecontroleerd."
   }, question), true);
 });\n
+
+const applyScriptPath = fileURLToPath(new URL("../scripts/apply-cloudflare-content-review.mjs", import.meta.url));
+
+function writeFixtureJson(root, relativePath, value) {
+  const fullPath = path.join(root, relativePath);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  fs.writeFileSync(fullPath, JSON.stringify(value, null, 2) + "\n");
+}
+
+function createBinasApplyFixture(t, { status = "candidate_requires_private_binas_page", checks = {
+  source_content: true,
+  taxonomy_or_table_index: true,
+  official_answer_alignment: true,
+  policy_and_uncertainty: true
+} } = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-binas-apply-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+
+  const questionId = question.questionId;
+  const sourceFingerprint = question.sourceFingerprint;
+  const bundlePath = "questions/" + questionId + ".json";
+  const bundleContent = JSON.stringify({ questionId, fixture: true }, null, 2) + "\n";
+  const bundleSha256 = sha256(Buffer.from(bundleContent));
+
+  fs.mkdirSync(path.join(root, "ai-exam-bundles", "questions"), { recursive: true });
+  fs.writeFileSync(path.join(root, "ai-exam-bundles", bundlePath), bundleContent);
+  writeFixtureJson(root, "ai-exam-bundles/manifest.json", {
+    questions: {
+      [questionId]: { sourceFingerprint, bundlePath, bundleSha256 }
+    }
+  });
+  writeFixtureJson(root, "ai-exam-bundles/binas-reference-index.json", {
+    tables: [{ table: "84C1", title: "Hart" }]
+  });
+  writeFixtureJson(root, "ai-exam-bundles/binas-review-progress.json", {
+    questions: {
+      [questionId]: { status: "not_started", referenceTables: [], hintsStatus: "not_started" }
+    }
+  });
+  writeFixtureJson(root, "ai-exam-bundles/editorial-overrides.json", { questions: {} });
+
+  execFileSync("git", ["init", "-q"], { cwd: root });
+  execFileSync("git", ["config", "user.email", "bioscope-tests@example.invalid"], { cwd: root });
+  execFileSync("git", ["config", "user.name", "BioScope test"], { cwd: root });
+  execFileSync("git", ["add", "."], { cwd: root });
+  execFileSync("git", ["commit", "-qm", "Create isolated apply fixture"], { cwd: root });
+  const repositoryCommit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+
+  const noBinas = status === "machine_verified_no_binas_needed";
+  const primary = {
+    status: noBinas ? "no_binas_needed" : "ready",
+    questionId,
+    sourceFingerprint,
+    referenceTables: noBinas ? [] : [{
+      table: "84C1",
+      rationale: "Deze tabel bevat de relevante anatomische informatie die nodig is om de gevraagde structuur te herkennen."
+    }],
+    hints: [
+      { stage: 1, text: "Zoek eerst de relevante anatomische structuur in de betreffende afbeelding of tabel." },
+      { stage: 2, text: "Koppel die structuur vervolgens aan de functie waar de vraag naar vraagt." }
+    ],
+    uncertainties: []
+  };
+  const reviewer = {
+    verdict: "pass",
+    questionId,
+    sourceFingerprint,
+    checks,
+    issues: [],
+    rationale: "De bron, tabelindex, het antwoordmodel en de beleidsgrenzen zijn afzonderlijk gecontroleerd."
+  };
+  writeFixtureJson(root, "review-result.json", {
+    schemaVersion: 1,
+    lane: "binas",
+    purpose: "machine_review_candidate_not_approval",
+    models: CLOUDFLARE_MODELS,
+    repositoryCommit,
+    createdAt: "2026-12-25T10:00:00.000Z",
+    selectedQuestionCount: 1,
+    sourceSnapshot: { commit: repositoryCommit },
+    results: [{
+      questionId,
+      sourceFingerprint,
+      bundlePath,
+      bundleSha256,
+      status,
+      imageCount: 0,
+      imageIntegrity: "not_required",
+      reservedNeurons: 0,
+      primary,
+      reviewer
+    }]
+  });
+  return { root, questionId };
+}
+
+function runBinasApply(root) {
+  return execFileSync(process.execPath, [applyScriptPath, "review-result.json"], {
+    cwd: root,
+    encoding: "utf8"
+  });
+}
+
+test("apply integration keeps new BiNaS table mappings as unverified private-page candidates", (t) => {
+  const { root, questionId } = createBinasApplyFixture(t);
+  const output = JSON.parse(runBinasApply(root));
+  const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
+  const overrides = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/editorial-overrides.json"), "utf8"));
+  const ledger = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json"), "utf8"));
+
+  assert.equal(output.applied[0].status, "candidate_requires_private_binas_page");
+  assert.equal(progress.questions[questionId].status, "machine_hints_drafted");
+  assert.equal(progress.questions[questionId].hintsStatus, "drafted");
+  assert.deepEqual(progress.questions[questionId].referenceTables, [{ edition: "7e editie", table: "84C1" }]);
+  assert.match(overrides.questions[questionId].referenceResources[0].availabilityPolicy, /exacte tabelpagina nog niet gecontroleerd/);
+  assert.equal(ledger.questions[questionId].binas.status, "candidate_requires_private_binas_page");
+});
+
+test("apply integration records no_binas_needed only after both reviewer checks pass", (t) => {
+  const { root, questionId } = createBinasApplyFixture(t, { status: "machine_verified_no_binas_needed" });
+  const output = JSON.parse(runBinasApply(root));
+  const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
+  const ledger = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json"), "utf8"));
+
+  assert.equal(output.applied[0].status, "machine_verified_no_binas_needed");
+  assert.equal(progress.questions[questionId].status, "no_binas_needed");
+  assert.deepEqual(progress.questions[questionId].referenceTables, []);
+  assert.equal(ledger.questions[questionId].binas.status, "machine_verified_no_binas_needed");
+});
+
+test("apply integration rejects a BiNaS reviewer result with a missing structured check", (t) => {
+  const checks = {
+    source_content: true,
+    taxonomy_or_table_index: true,
+    official_answer_alignment: false,
+    policy_and_uncertainty: true
+  };
+  const { root, questionId } = createBinasApplyFixture(t, { checks });
+  const output = JSON.parse(runBinasApply(root));
+  const progress = JSON.parse(fs.readFileSync(path.join(root, "ai-exam-bundles/binas-review-progress.json"), "utf8"));
+
+  assert.equal(output.applied.length, 0);
+  assert.equal(output.skipped[0].reason, "primary_or_independent_reviewer_attestation_invalid");
+  assert.equal(progress.questions[questionId].status, "not_started");
+  assert.equal(fs.existsSync(path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json")), false);
+});
