@@ -10412,9 +10412,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.4 Soortvorming",
-        "rationale": "De leerling beoordeelt waarom geografische isolatie alleen niet voldoende bewijs is voor het ontstaan van een nieuwe soort. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.4 Soortvorming.",
+        "rationale": "De vraag vraagt waarom geografische isolatie en het uitblijven van voortplanting op zichzelf nog niet aantonen dat de twee bruinvisvarianten aparte soorten zijn. Het aanvaarde argument dat beide varianten bij voortplanting mogelijk vruchtbare nakomelingen kunnen krijgen sluit rechtstreeks aan bij P4.4, specificatie 1: soorten ontstaan door reproductieve isolatie. De alternatieve correctievoorbeelden (weinig genetische verschillen of een te korte scheidingstijd) ondersteunen eveneens dat reproductieve isolatie nog niet is aangetoond.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.4, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 18 vraagt waarom het ontbreken van voortplanting tussen geografisch gescheiden varianten nog niet betekent dat ze aparte soorten zijn. Het officiële correctievoorschrift accepteert onder meer dat bij paring vruchtbare nakomelingen kunnen ontstaan, dat er weinig genetische verschillen zijn of dat de scheidingstijd te kort is geweest om genetische verschillen te veroorzaken.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10458,9 +10464,15 @@
         "endterm_code": "P4",
         "endterm_label": "P4 · Soortvorming",
         "concept_code": "P4.3 Selectie",
-        "rationale": "De vraag herkent zuurstofgehalte en prooidiepte als selectiefactoren die de overleving van bruinvissen beïnvloeden. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
+        "rationale": "De vraag toetst welke omgevingsfactoren als selecterende factor kunnen bijdragen aan een hogere frequentie van bepaalde allelen. De lage zuurstofconcentratie in het water is voor deze luchtademende bruinvissen geen selecterende factor; de diepte waarop prooidieren voorkomen kan dat wel zijn, omdat die de overlevings- en foerageermogelijkheden beïnvloedt. Dit sluit aan bij P4.3, specificatie 1, over selectie van organismen en het ontstaan van populatieadaptaties.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "P4.3, specificatie 1",
+        "mastery_level": "verklaren",
+        "mastery_verb": "uitleggen",
+        "evidence": "Vraag 19 vraagt of de zuurstofconcentratie van het water en de diepte waarop prooidieren voorkomen selecterende factoren zijn. Het officiële correctievoorschrift geeft C: zuurstofconcentratie nee, prooidiepte ja. De vraag legt een relatie tussen selectiedruk, overleving en een hogere allelfrequentie.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10502,12 +10514,18 @@
       "question_number": 20,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "O2",
-        "endterm_label": "O2 · Zelfregulatie van het organisme",
-        "concept_code": "O2.2 Hormonale regulatie",
-        "rationale": "De leerling vergelijkt ADH-afgifte en urineconcentratie bij dieren in zoet en zout water. Dit valt binnen O2 · Zelfregulatie van het organisme; het bijbehorende concept is O2.2 Hormonale regulatie.",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "De vraag toetst de rol van ADH bij de waterhuishouding en de osmotische waarde van urine bij een zoetwaterlevende bruinvis ten opzichte van een zoutwatervariant. De nieren, waterhuishouding, reabsorptie en ADH worden rechtstreeks genoemd bij O1.5, specificatie 3. De juiste vergelijking is minder ADH-afgifte en een lagere osmotische waarde van de urine.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "mapped",
+        "specification_ref": "O1.5, specificatie 3",
+        "mastery_level": "benoemen",
+        "mastery_verb": "benoemen",
+        "evidence": "Vraag 20 vraagt of Yangtze-bruinvissen meer of minder ADH afgeven en of hun urine een hogere of lagere osmotische waarde heeft dan die van zoutwaterbruinvissen. Het officiële correctievoorschrift geeft D: lager ADH en lagere osmotische waarde van de urine.",
+        "additional_matches": []
       },
       "from2029": {
         "status": "mapped",
@@ -10550,12 +10568,12 @@
       "question_number": 21,
       "current": {
         "framework_id": "havo-current-ce-2028",
-        "endterm_code": "P4",
-        "endterm_label": "P4 · Soortvorming",
-        "concept_code": "P4.2 Variatie",
-        "rationale": "De leerling verklaart hoe een kleine populatie door beperkte genetische variatie en inteelt een verhoogde uitstervingskans heeft. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.2 Variatie.",
+        "rationale": "De vraag vraagt waarom een zeer kleine populatie gemakkelijk kan uitsterven. Het correctievoorschrift noemt (1) minder genetische variatie, waardoor de populatie kwetsbaarder is bij veranderende omstandigheden, en (2) inteelt met recessieve afwijkingen. Dit is populatiegenetica: verlies van variatie bij kleine populaties en de gevolgen van inteelt.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "status": "no_direct_match",
+        "reason": "Geen directe havo-CE-specificatie 2028 versie 2 beschrijft de gevolgen van een kleine populatie, genetische drift, inteelt of verhoogde uitstervingskans door verlies van genetische variatie. P4.2, specificatie 1, gaat specifiek over het ontstaan van genetische variatie door willekeurige mutatie; P4.1, specificatie 2, gaat over veranderingen in genotype- en fenotypefrequenties in tijd en ruimte. Geen van beide vraagt het verklaren van de genoemde gevolgen van een kleine populatie. Daarom is geen directe CE-koppeling toegekend.",
+        "evidence": "Vraag 21 vraagt waarom de Yangtze-bruinvispopulatie bij een grootte onder honderd dieren gemakkelijk kan uitsterven. Het officiële correctievoorschrift accepteert minder genetische variatie met grotere kwetsbaarheid voor veranderende omstandigheden, of inteelt waardoor recessieve afwijkingen tot sterfte leiden. Deze kennis wordt niet als zodanig in een havo-CE-specificatie van syllabus 2028 versie 2 uitgewerkt."
       },
       "from2029": {
         "status": "mapped",
