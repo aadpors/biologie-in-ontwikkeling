@@ -409,7 +409,7 @@ const practiceSetCode=(new URLSearchParams(location.search).get("oefenen")||"").
 let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTimers=new Map(),practiceSetFirstAttemptSaved=new Set(),practiceSetMissingQuestionIds=[];
 let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
 let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
-let practiceSetChatScrollPosition=null;practiceSetChatPendingScrollPosition=null;let practiceSetChatPendingScrollPosition=null;
+let practiceSetChatScrollPosition=null,practiceSetChatPendingScrollPosition=null;
 let practiceSetChatRequestToken=0;
 const practiceSetChatUnreadQuestionIds=new Set();
 const practiceSetChatToastState=new Map();
