@@ -5,10 +5,11 @@
 1. Download de ZIP van de featurebranch in pull request #180 en pak die volledig uit.
 2. Open de map preview/practice-set-conversations.
 3. Klik met rechts op Start-BioScope-Preview.ps1 en kies Uitvoeren met PowerShell. Bij een blokkade kun je vanuit PowerShell in die map het commando powershell -ExecutionPolicy Bypass -File .\Start-BioScope-Preview.ps1 uitvoeren.
-4. De browser opent automatisch de lokale preview op http://127.0.0.1:8765/preview/practice-set-conversations/.
+4. De starter herkent de standaardbrowser en opent de preview automatisch in een privévenster: Edge InPrivate, Chrome Incognito of Firefox Privénavigatie. Je normale BioScope-sessies, cookies en aangemelde testaccounts worden niet gebruikt.
+5. De lokale preview opent op http://127.0.0.1:8765/preview/practice-set-conversations/. De leerling- en docentrol zijn fictieve previewrollen; je hebt geen echte testaccounts nodig.
 5. Laat het PowerShell-venster open zolang je test. Druk op Enter om de lokale server te stoppen.
 
-Vereist: Python 3 en een moderne browser. Er worden geen packages geïnstalleerd.
+Vereist: Python 3 en een ondersteunde installatie van Microsoft Edge, Google Chrome of Mozilla Firefox. Er worden geen packages geïnstalleerd.
 
 ## Inhoud van de oefenset
 
