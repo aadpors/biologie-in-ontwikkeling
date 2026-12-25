@@ -390,8 +390,12 @@ async function main() {
     selectedLane = chooseAutomaticReviewLane(
       syllabusQueue.queueCounts,
       reviewLedger?.lastRun?.lane
-    ) || "binas";
-    batch = selectedLane === "syllabus" ? syllabusQueue : buildBatch("binas");
+    );
+    if (!selectedLane) {
+      console.log("Geen syllabusvragen meer klaar voor beoordeling. De BiNaS-lane blijft gepauzeerd totdat de private BiNaS-paginaopslag en inhoudszoekfunctie zijn aangesloten.");
+      return;
+    }
+    batch = syllabusQueue;
   } else {
     batch = buildBatch(selectedLane);
   }
