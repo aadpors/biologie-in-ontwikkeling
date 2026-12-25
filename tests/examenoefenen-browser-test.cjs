@@ -68,7 +68,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     // Suppress only that exact status while the deliberately injected probe is active;
     // every other 4xx/5xx is still caught by the URL-aware response listener above.
     const expectedProbeFailure = intentionalRetryProbeInProgress &&
-      /503\\s*\\(Service Unavailable\\)/i.test(message.text());
+      /503\s*\(Service Unavailable\)/i.test(message.text());
     if (!expectedProbeFailure) pageErrors.push(message.text());
   });
   page.on("requestfailed", request => { const failure = request.failure()?.errorText || ""; if (!failure.includes("ERR_ABORTED")) pageErrors.push("request failed: " + request.url() + " (" + failure + ")"); });
