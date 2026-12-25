@@ -557,7 +557,7 @@ async function installMock(page) {
     if (await teacherThreadPage.locator("#thread-error").isVisible()) throw new Error("Docentgesprek kon niet worden geladen: " + await teacherThreadPage.locator("#thread-error-message").innerText());
     assert.equal(await teacherThreadPage.locator("#thread-cv-section").isVisible(), true, "Docent moet het correctievoorschrift bij het gesprek kunnen bekijken");
     assert.equal(await teacherThreadPage.locator("#thread-learner-answer-section").isVisible(), true, "Docent moet het opgeslagen leerlingantwoord kunnen bekijken");
-    assert.equal(await teacherThreadPage.locator("#thread-compose-label").innerText(), "Antwoord van de docent");
+    assert.equal(await teacherThreadPage.locator("#thread-compose-label").innerText(), "Typ hier je reactie aan de leerling:");
     await teacherThreadPage.locator("#thread-message").fill("Kijk nog eens naar de gegevens in de context.");
     await teacherThreadPage.locator("#thread-send").click();
     await teacherThreadPage.locator("#thread-send-status").getByText("Bericht verzonden.").waitFor();
