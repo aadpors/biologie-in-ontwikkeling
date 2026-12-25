@@ -86,8 +86,8 @@ async function openTeacherReport(page) {
     assert.equal(await learnerChatQ3.locator("#practiceSetChatComposeLabel").innerText(),
       "Typ hier je vraag voor je docent:");
     const q3Card = page.locator('#contextStage [data-question-id="havo-2021-t1-q03"]');
-    assert.doesNotMatch(await q3Card.innerText(), /Correctievoorschrift \(PDF\)/,
-      "De oefenmodule mag geen link naar Correctievoorschrift (PDF) tonen.");
+    assert.doesNotMatch(await q3Card.innerText(), /(?:Aanvulling )?correctievoorschrift \(PDF\)/i,
+      "De oefenmodule mag geen link naar het correctievoorschrift of een aanvulling tonen.");
 
     // Enter blijft een regelafbreking; Ctrl+Enter verzendt.
     const q3Input = learnerChatQ3.locator("#practiceSetChatInput");
