@@ -828,6 +828,7 @@ async function refreshPracticeSetConversations(){
  if(result.error)throw result.error;
  if(!learnerSession||learnerUserId!==userId||activePracticeSet?.id!==setId)return;
  practiceSetConversations=new Map((Array.isArray(result.data)?result.data:[]).map(item=>[item.question_id,item]));
+ if(practiceSetConversations.size)void syncPracticeSetChatRealtime();
  $("contextStage").querySelectorAll("[data-teacher-chat-slot]").forEach(slot=>{
   renderTeacherConversationSlot(slot,slot.getAttribute("data-teacher-chat-slot"));
  });
@@ -1545,6 +1546,7 @@ async function activatePracticeSetForLearner(){
   practiceSetProgressReady=true;
   render();
   await refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
+  if(practiceSetConversations.size)await syncPracticeSetChatRealtime();
   startPracticeSetConversationPolling();
   await syncPendingPracticeSetFirstAttempts();
   return true;
@@ -1667,39 +1669,83 @@ async function removePracticeSetChatRealtimeChannel(){
   try{await supabase.removeChannel(channel);}catch(error){console.warn("Chatverbinding sluiten mislukt:",error);}
  }
 }
-async function syncPracticeSetChatRealtime(conversationId){
- const target=conversationId||null;
+function updatePracticeSetChatUnreadUI(){
+ const badge=$("practiceSetChatUnreadBadge");
+ if(!badge)return;
+ badge.hidden=practiceSetChatUnreadQuestionIds.size===0;
+ badge.textContent=practiceSetChatUnreadQuestionIds.size===1
+  ?"Nieuw bericht"
+  :practiceSetChatUnreadQuestionIds.size+" nieuwe berichten";
+}
+function hidePracticeSetChatToast(){
+ $("practiceSetChatToast").hidden=true;
+ practiceSetChatToastQuestionId=null;
+}
+function showPracticeSetChatToast(questionId){
+ const isOpenForThisQuestion=!$("practiceSetChatWidget").hidden
+  &&!$("practiceSetChatWidget").classList.contains("is-minimized")
+  &&practiceSetChatQuestionId===questionId;
+ if(isOpenForThisQuestion)return;
+ const question=state.allQuestions.find(item=>item.id===questionId);
+ const group=state.allGroups.find(item=>item.questions.some(candidate=>candidate.id===questionId));
+ const label=question?"Vraag "+question.number+(group?.context?.title?" · "+group.context.title:""):"Een examenvraag";
+ practiceSetChatToastQuestionId=questionId;
+ $("practiceSetChatToastText").textContent="Er staat een nieuw bericht klaar bij "+label+".";
+ $("practiceSetChatToast").hidden=false;
+}
+async function removePracticeSetChatRealtimeChannel(){
+ const channel=practiceSetChatRealtimeChannel;
+ practiceSetChatRealtimeChannel=null;
+ practiceSetChatRealtimeConversationId=null;
+ if(channel){
+  try{await supabase.removeChannel(channel);}catch(error){console.warn("Chatverbinding sluiten mislukt:",error);}
+ }
+}
+async function syncPracticeSetChatRealtime(){
+ const target=activePracticeSet?.id||null;
  if(target&&practiceSetChatRealtimeChannel&&practiceSetChatRealtimeConversationId===target)return;
  await removePracticeSetChatRealtimeChannel();
- if(!target||!activePracticeSet||!learnerSession||!learnerUserId)return;
+ if(!target||!learnerSession||!learnerUserId)return;
  try{
   const {data:{session},error}=await supabase.auth.getSession();
   if(error)throw error;
   if(!session?.access_token)throw new Error("De leerlingaanmelding is niet meer actief.");
   await supabase.realtime.setAuth();
-  const channel=supabase.channel("teacher-practice-set:"+target,{config:{private:true}});
+  const topic="teacher-practice-set-learner:"+learnerUserId+":"+target;
+  const channel=supabase.channel(topic,{config:{private:true}});
   channel.on("broadcast",{event:"message_created"},event=>{
    const payload=event?.payload||event||{};
-   if(payload.conversation_id!==target||practiceSetChatConversationId!==target)return;
-   refreshPracticeSetChatThread();
+   if(payload.practice_set_id!==target||payload.sender_role!=="teacher"||!payload.question_id)return;
+   practiceSetChatUnreadQuestionIds.add(payload.question_id);
+   updatePracticeSetChatUnreadUI();
+   refreshPracticeSetConversations().catch(error=>console.warn("Gespreksmeldingen ophalen mislukt:",error));
+   const widgetVisible=!$("practiceSetChatWidget").hidden;
+   const widgetMinimized=$("practiceSetChatWidget").classList.contains("is-minimized");
+   if(widgetVisible&&!widgetMinimized&&practiceSetChatQuestionId===payload.question_id){
+    refreshPracticeSetChatThread();
+   }else{
+    showPracticeSetChatToast(payload.question_id);
+   }
   });
   practiceSetChatRealtimeChannel=channel;
   practiceSetChatRealtimeConversationId=target;
   channel.subscribe(status=>{
    if(status==="SUBSCRIBED"){
-    refreshPracticeSetChatThread();
+    if(!$("practiceSetChatWidget").hidden
+       &&!$("practiceSetChatWidget").classList.contains("is-minimized")
+       &&practiceSetChatQuestionId){
+     refreshPracticeSetChatThread();
+    }
    }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
     if(practiceSetChatRealtimeChannel===channel){
      practiceSetChatRealtimeChannel=null;
      practiceSetChatRealtimeConversationId=null;
-     setPracticeSetChatStatus("De live verbinding is tijdelijk onderbroken. Ik probeer het gesprek opnieuw op te halen.");
-     refreshPracticeSetChatThread();
     }
+    console.warn("Live chatverbinding tijdelijk niet beschikbaar:",status);
    }
   });
  }catch(error){
   console.warn("Live chatverbinding kon niet worden gestart:",error);
-  setPracticeSetChatStatus("Live chat is tijdelijk niet beschikbaar. Vernieuw het gesprek om nieuwe berichten op te halen.",true);
  }
 }
 async function loadPracticeSetChatThread(){
@@ -1718,12 +1764,15 @@ async function loadPracticeSetChatThread(){
  if(result.data.question_id!==questionId)throw new Error("Het gesprek hoort bij een andere examenvraag.");
  practiceSetChatConversationId=result.data.conversation_id||null;
  renderPracticeSetChatMessages(result.data.messages);
+ practiceSetChatUnreadQuestionIds.delete(questionId);
+ updatePracticeSetChatUnreadUI();
+ if(practiceSetChatToastQuestionId===questionId)hidePracticeSetChatToast();
  const canSend=result.data.can_send===true;
  $("practiceSetChatInput").disabled=!canSend;
  $("practiceSetChatSend").disabled=!canSend||practiceSetChatSending;
  if(canSend)setPracticeSetChatStatus("");
  else setPracticeSetChatStatus("Nieuwe vragen stellen is voor deze oefenset uitgeschakeld.");
- await syncPracticeSetChatRealtime(practiceSetChatConversationId);
+ await syncPracticeSetChatRealtime();
 }
 function refreshPracticeSetChatThread(){
  if(practiceSetChatRefreshPromise){practiceSetChatRefreshQueued=true;return practiceSetChatRefreshPromise;}
@@ -1803,6 +1852,19 @@ $("practiceSetChatInput").addEventListener("keydown",event=>{
   $("practiceSetChatCompose").requestSubmit();
  }
 });
+$("practiceSetChatToastOpen").addEventListener("click",()=>{
+ const questionId=practiceSetChatToastQuestionId;
+ if(!questionId)return;
+ const groupIndex=state.filteredGroups.findIndex(group=>group.questions.some(question=>question.id===questionId));
+ if(groupIndex>=0&&groupIndex!==state.currentIndex){
+  state.currentIndex=groupIndex;
+  render();
+  scrollToContextStart();
+ }
+ hidePracticeSetChatToast();
+ openPracticeSetChat(questionId);
+});
+$("practiceSetChatToastClose").addEventListener("click",hidePracticeSetChatToast);
 $("practiceSetChatMinimize").addEventListener("click",()=>{
  const widget=$("practiceSetChatWidget");
  const minimized=widget.classList.toggle("is-minimized");
@@ -1811,7 +1873,6 @@ $("practiceSetChatMinimize").addEventListener("click",()=>{
 });
 $("practiceSetChatClose").addEventListener("click",()=>{
  $("practiceSetChatWidget").hidden=true;
- void removePracticeSetChatRealtimeChannel();
  practiceSetChatQuestionId=null;
  practiceSetChatConversationId=null;
 });
@@ -1832,6 +1893,7 @@ supabase.auth.onAuthStateChange((event)=>{
  if(practiceSetConversationPoll){clearInterval(practiceSetConversationPoll);practiceSetConversationPoll=null;}
  $("practiceSetChatWidget").hidden=true;
  practiceSetChatQuestionId=null;practiceSetChatConversationId=null;
+ practiceSetChatUnreadQuestionIds.clear();updatePracticeSetChatUnreadUI();hidePracticeSetChatToast();
  void removePracticeSetChatRealtimeChannel();
  $("practiceSetConversationNotice").hidden=true;
  if(activePracticeSet){practiceSetProgressReady=false;document.body.classList.add("practice-set-pending");$("practiceSetGate").hidden=false;$("practiceSetGateMessage").textContent="Je bent uitgelogd. Log opnieuw in met je leerlingcode om verder te gaan met deze oefenset.";
