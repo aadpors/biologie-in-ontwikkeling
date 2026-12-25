@@ -55,6 +55,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     }
   });
   let activeExamFilter = null;
+  let intentionalRetryProbeInProgress = false;
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("response", response => {
     const url = new URL(response.url());
@@ -62,7 +63,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     if (response.status() >= 400 && !intentionalRetryProbe) pageErrors.push("HTTP " + response.status() + ": " + response.url());
   });
   page.on("console", message => {
-    if (message.type() === "error" && !message.text().includes("bioscope_retry_probe")) pageErrors.push(message.text());
+    if (message.type() !== "error") return;
+    // Chromium omits the request URL from the generic 503 console message.
+    // Suppress only that exact status while the deliberately injected probe is active;
+    // every other 4xx/5xx is still caught by the URL-aware response listener above.
+    const expectedProbeFailure = intentionalRetryProbeInProgress &&
+      /503\\s*\\(Service Unavailable\\)/i.test(message.text());
+    if (!expectedProbeFailure) pageErrors.push(message.text());
   });
   page.on("requestfailed", request => { const failure = request.failure()?.errorText || ""; if (!failure.includes("ERR_ABORTED")) pageErrors.push("request failed: " + request.url() + " (" + failure + ")"); });
 
@@ -339,19 +346,24 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       }
     };
     await page.route(retryProbeMatcher, retryProbeHandler);
-    await contextImage.evaluate((img, sourceUrl) => {
-      img.dataset.snippetRetrySource = sourceUrl;
-      img.dataset.snippetRetryAttempt = "0";
-      const probe = new URL(sourceUrl);
-      probe.searchParams.set("bioscope_retry_probe", "1");
-      img.src = probe.href;
-    }, originalContextImageUrl);
-    const retryProbeHandle = await contextImage.elementHandle();
-    await page.waitForFunction(img => img.dataset.snippetRetryAttempt !== "0" &&
-      img.complete && img.naturalWidth > 0, retryProbeHandle, { timeout: 30000 });
-    assert.equal(simulatedImageFailures, 1, "De gesimuleerde 503 moet exact eenmaal optreden");
-    assert.ok(retriedImageRequests >= 1, "Na de 503 moet de browser een nieuwe bronaanvraag doen");
-    await page.unroute(retryProbeMatcher, retryProbeHandler);
+    intentionalRetryProbeInProgress = true;
+    try {
+      await contextImage.evaluate((img, sourceUrl) => {
+        img.dataset.snippetRetrySource = sourceUrl;
+        img.dataset.snippetRetryAttempt = "0";
+        const probe = new URL(sourceUrl);
+        probe.searchParams.set("bioscope_retry_probe", "1");
+        img.src = probe.href;
+      }, originalContextImageUrl);
+      const retryProbeHandle = await contextImage.elementHandle();
+      await page.waitForFunction(img => img.dataset.snippetRetryAttempt !== "0" &&
+        img.complete && img.naturalWidth > 0, retryProbeHandle, { timeout: 30000 });
+      assert.equal(simulatedImageFailures, 1, "De gesimuleerde 503 moet exact eenmaal optreden");
+      assert.ok(retriedImageRequests >= 1, "Na de 503 moet de browser een nieuwe bronaanvraag doen");
+    } finally {
+      intentionalRetryProbeInProgress = false;
+      await page.unroute(retryProbeMatcher, retryProbeHandler);
+    }
 
     try {
       const contextImageHandle = await contextImage.elementHandle();
