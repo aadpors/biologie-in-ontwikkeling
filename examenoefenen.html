@@ -1857,7 +1857,11 @@ function refreshPracticeSetChatThread(){
 }
 function restorePracticeSetChatScroll(position=practiceSetChatScrollPosition){
  if(!position||!Number.isFinite(position.x)||!Number.isFinite(position.y))return;
- window.scrollTo({left:position.x,top:position.y,behavior:"instant"});
+ const root=document.documentElement;
+ const previousBehavior=root.style.scrollBehavior;
+ root.style.scrollBehavior="auto";
+ window.scrollTo(position.x,position.y);
+ root.style.scrollBehavior=previousBehavior;
 }
 function openPracticeSetChat(questionId){
  if(!activePracticeSet||!learnerSession||!learnerUserId)return;
