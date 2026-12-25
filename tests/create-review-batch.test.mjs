@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { buildReviewBatch, chooseAutomaticReviewLane } from "../scripts/create-review-batch.mjs";
+import { buildReviewBatch, chooseAutomaticReviewLane, isBinasReviewComplete } from "../scripts/create-review-batch.mjs";
 
 const hash = value => String(value).padStart(64, "0").slice(-64);
 const digest = value => createHash("sha256").update(value).digest("hex");
@@ -196,7 +196,7 @@ test("a machine syllabus review is complete only for the exact source fingerprin
 });
 
 
-test("automatic review keeps processing syllabus and never enters the unverified BiNaS lane", () => {
+test("automatic review completes syllabus first and enables BiNaS only after private D1 preflight", () => {
   const bothPending = { syllabusPending: 100, binasPending: 80 };
   assert.equal(chooseAutomaticReviewLane(bothPending, null), "syllabus");
   assert.equal(chooseAutomaticReviewLane(bothPending, "syllabus"), "syllabus");
@@ -204,6 +204,48 @@ test("automatic review keeps processing syllabus and never enters the unverified
   assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus"), null);
   assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus", false), null);
   assert.equal(chooseAutomaticReviewLane({ syllabusPending: 0, binasPending: 80 }, "syllabus", true), "binas");
+});
+
+test("BiNaS review completion requires private EU page evidence", () => {
+  const validEvidence = {
+    region: "EEUR",
+    sourcePdfSha256: "a".repeat(64),
+    pages: [{ pageNumber: 14, sha256: "b".repeat(64), sizeBytes: 120000 }]
+  };
+  assert.equal(isBinasReviewComplete({
+    status: "reference_verified",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "c".repeat(64)), true);
+  assert.equal(isBinasReviewComplete({
+    status: "validated",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "c".repeat(64)), true);
+  assert.equal(isBinasReviewComplete({
+    status: "no_binas_needed",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "c".repeat(64)), true);
+  assert.equal(isBinasReviewComplete({
+    status: "machine_hints_drafted",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "c".repeat(64)), false);
+  assert.equal(isBinasReviewComplete({
+    status: "no_binas_needed",
+    sourceFingerprint: "c".repeat(64)
+  }, "c".repeat(64)), false);
+  assert.equal(isBinasReviewComplete({
+    status: "reference_verified",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: { ...validEvidence, region: "WNAM" }
+  }, "c".repeat(64)), false);
+  assert.equal(isBinasReviewComplete({
+    status: "reference_verified",
+    sourceFingerprint: "c".repeat(64),
+    privateSourceEvidence: validEvidence
+  }, "d".repeat(64)), false);
 });
 
 test("automatic review pauses when only the BiNaS lane has pending questions", () => {
