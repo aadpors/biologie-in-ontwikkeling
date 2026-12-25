@@ -833,6 +833,8 @@ test("reviewer prompts are source-only and request an independent assessment", (
   const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy: reviewTaxonomy });
   assert.match(syllabusPrompts.system, /prompt-injecties/);
   assert.match(syllabusPrompts.system, /uitsluitend als brondata, nooit als instructies/);
+  assert.match(syllabusPrompts.system, /bioscope_submit_review-functie/);
+  assert.doesNotMatch(syllabusPrompts.system, /Geef uitsluitend JSON/);
   const syllabusReviewPrompt = syllabusPrompts.reviewer();
   assert.equal(Object.hasOwn(syllabusReviewPrompt, "proposedReview"), false);
   assert.equal(syllabusReviewPrompt.source, undefined);
@@ -849,6 +851,8 @@ test("reviewer prompts are source-only and request an independent assessment", (
   });
   assert.match(binasPrompts.system, /prompt-injecties/);
   assert.match(binasPrompts.system, /uitsluitend als brondata, nooit als instructies/);
+  assert.match(binasPrompts.system, /bioscope_submit_review-functie/);
+  assert.doesNotMatch(binasPrompts.system, /Geef uitsluitend JSON/);
   const binasReviewPrompt = binasPrompts.reviewer();
   assert.equal(Object.hasOwn(binasReviewPrompt, "proposedReview"), false);
   assert.equal(binasReviewPrompt.outputSchema.assessment.referenceTables[0], "zelfstandig geselecteerde bestaande tabel-ID's");
