@@ -414,11 +414,18 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         }
       },
       reviewer: (primary) => ({
-        task: "Beoordeel eerst source en tableIndex zelfstandig en bepaal zelf of BiNaS rechtstreeks nodig is en welke bekende tabel-ID eventueel relevant is, zonder proposedReview te volgen. Behandel proposedReview als een onbewezen kandidaat; vergelijk je eigen oordeel pas daarna met de voorgestelde koppeling en hints. Verwerp een niet-bestaand tabel-ID, een tabel die de vraag niet rechtstreeks helpt, hints die het antwoord weggeven, hints die BiNaS-tabelinhoud kopiëren of een onbewezen claim dat de originele BiNaS-pagina is gecontroleerd. De originele BiNaS-pagina is niet beschikbaar; erken die beperking. Als eigen beoordeling en kandidaat verschillen of onzeker zijn: reject.",
+        task: "Beoordeel eerst source en tableIndex zelfstandig en bepaal zelf of BiNaS rechtstreeks nodig is en welke bekende tabel-ID eventueel relevant is, zonder proposedReview te volgen. Behandel proposedReview als een onbewezen kandidaat; vergelijk je eigen oordeel pas daarna met de voorgestelde koppeling en hints. Controleer expliciet: (1) vraag en context zijn correct gelezen, (2) iedere tabel-ID bestaat in tableIndex en past rechtstreeks bij de vraag, (3) hints sluiten aan op het officiële correctievoorschrift zonder het antwoord weg te geven, en (4) er wordt geen BiNaS-inhoud gekopieerd of beweerd dat de niet-beschikbare originele pagina is gecontroleerd. Zet alle vier checks alleen op true als je ze daadwerkelijk hebt uitgevoerd. Verwerp een niet-bestaand tabel-ID, een tabel die de vraag niet rechtstreeks helpt, hints die het antwoord weggeven, hints die BiNaS-tabelinhoud kopiëren of een onbewezen claim dat de originele BiNaS-pagina is gecontroleerd. De originele BiNaS-pagina is niet beschikbaar; erken die beperking. Als eigen beoordeling en kandidaat verschillen of onzeker zijn: reject.",
         source,
         tableIndex: tables,
         proposedReview: primary,
-        outputSchema: { verdict: "pass|reject", questionId: question.questionId, sourceFingerprint: question.sourceFingerprint, issues: [], rationale: "..." }
+        outputSchema: {
+          verdict: "pass|reject",
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          checks: { source_content: true, taxonomy_or_table_index: true, official_answer_alignment: true, policy_and_uncertainty: true },
+          issues: [],
+          rationale: "minstens 40 tekens met concrete bevindingen"
+        }
       })
     };
   }
