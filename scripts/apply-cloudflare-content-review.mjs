@@ -72,22 +72,6 @@ export function validateBundleBinding(item, manifestEntry) {
     /^[a-f0-9]{64}$/i.test(item.bundleSha256 || "");
 }
 
-function choosePreparedHints(binasRecord, existingOverride, proposedHints) {
-  const existingHints = Array.isArray(existingOverride?.preparedHints)
-    ? existingOverride.preparedHints
-    : [];
-  const preserveValidatedHints = binasRecord?.hintsStatus === "validated" &&
-    existingHints.length === 2 &&
-    existingHints.every((hint, index) =>
-      hint && Number(hint.stage) === index + 1 &&
-      typeof hint.text === "string" && hint.text.trim().length >= 24
-    );
-  return {
-    hints: preserveValidatedHints ? existingHints : proposedHints,
-    status: preserveValidatedHints ? "validated" : "drafted",
-    preserved: preserveValidatedHints
-  };
-}
 
 export function isPriorReviewTerminal(prior) {
   if (!prior || typeof prior !== "object") return false;
@@ -175,7 +159,7 @@ function main() {
     }
     if (!Number.isInteger(item.imageCount) || item.imageCount < 0 ||
         !["verified_sha256", "not_required", "not_verified"].includes(item.imageIntegrity) ||
-        (item.status.startsWith("machine_verified") || item.status === "candidate_requires_private_binas_page") &&
+        item.status.startsWith("machine_verified") &&
           ((item.imageCount > 0 && item.imageIntegrity !== "verified_sha256") ||
            (item.imageCount === 0 && item.imageIntegrity !== "not_required"))) {
       skipped.push({ questionId, reason: "image_integrity_attestation_missing_or_invalid" });
