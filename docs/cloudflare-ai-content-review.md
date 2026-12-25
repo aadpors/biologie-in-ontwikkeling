@@ -141,3 +141,8 @@ Daarna vergelijken runner én apply-stap de eigen reviewerbeoordeling determinis
 - BiNaS: de status en de volledige set tabel-ID's moeten overeenkomen; de reviewer legt daarnaast zelfstandig antwoordvereisten vast.
 
 Een afwijking, ontbrekende beoordeling of onzekerheid leidt tot `control_required` en wordt niet toegepast als machine-geverifieerd. De BiNaS-pagina zelf blijft niet beschikbaar voor de AI; een nieuwe tabelkeuze blijft dus een kandidaat die tegen de privépagina moet worden gecontroleerd. De hints blijven concepten/drafts en zijn geen menselijke goedkeuring. Twee modellen kunnen nog steeds dezelfde fout maken; dit is een onafhankelijkere procedurele controle, geen bewijs van inhoudelijke juistheid.
+
+
+## Herstel bij tijdelijke afbeeldingsfouten in de oefenmodule — 25 december 2026
+
+De oefenmodule bewaart voor elk vraag- en contextfragment de onveranderde commit-vastgelegde bron-URL. Bij een netwerkfout op de afbeelding volgt maximaal vier keer een vertraagde heraanvraag (0,75, 1,5, 3 en 6 seconden), met een retry-queryparameter om een tijdelijk gecachet foutantwoord te omzeilen. De zichtbare link naar de bron blijft de oorspronkelijke onveranderde URL. Na de laatste poging blijft de afbeelding defect en faalt de browsercontrole; er wordt geen ontbrekende of onjuiste afbeelding geaccepteerd. De browserregressietest simuleert expliciet één 503 en controleert dat de afbeelding daarna alsnog wordt geladen.

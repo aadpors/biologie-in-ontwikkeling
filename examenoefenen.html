@@ -618,12 +618,30 @@ function snippetZoomControlMarkup(){
  return '<div class="snippet-zoom-control"><span class="snippet-zoom-label">Zoom</span><input type="range" min="0" max="200" step="1" value="'+snippetZoomValue+'" data-snippet-zoom aria-label="Zoomniveau voor alle examenfragmenten" title="Deze instelling geldt voor alle examenfragmenten in deze sessie"><output data-snippet-zoom-value>'+snippetZoomLabel(snippetZoomValue)+'</output><button type="button" class="snippet-zoom-reset" data-snippet-zoom-reset title="Zet alle examenfragmenten terug op het oorspronkelijke formaat">Zoom resetten</button></div>';
 }
 function snippetImageMarkup(url,alt,ariaLabel,linked=true,imageClass="",controlsInCaption=false){
- const image='<img class="snippet-zoom-image'+(imageClass?' '+imageClass:'')+'" data-snippet-image src="'+esc(url)+'" alt="'+esc(alt)+'" loading="lazy">';
+ const image='<img class="snippet-zoom-image'+(imageClass?' '+imageClass:'')+'" data-snippet-image data-snippet-retry-source="'+esc(url)+'" data-snippet-retry-attempt="0" src="'+esc(url)+'" alt="'+esc(alt)+'" loading="lazy">';
  const content=linked
   ?'<a class="fragment-image-link" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="'+esc(ariaLabel||"Open fragment op ware grootte")+'">'+image+'</a>'
   :image;
  return '<div class="snippet-image-frame" data-snippet-frame><div class="snippet-image-viewport" data-snippet-viewport>'+content+'</div></div>'+(controlsInCaption?"":'<div class="snippet-zoom-standalone">'+snippetZoomControlMarkup()+'</div>');
 }
+const SNIPPET_IMAGE_RETRY_DELAYS=[750,1500,3000,6000];
+document.addEventListener("error",event=>{
+ const image=event.target;
+ if(!(image instanceof HTMLImageElement)||!image.dataset.snippetRetrySource)return;
+ const attempt=Number(image.dataset.snippetRetryAttempt||"0");
+ if(attempt>=SNIPPET_IMAGE_RETRY_DELAYS.length){
+  image.dataset.snippetRetryExhausted="true";
+  return;
+ }
+ const source=image.dataset.snippetRetrySource;
+ const retryUrl=new URL(source,document.baseURI);
+ retryUrl.searchParams.set("bioscope_retry",String(attempt+1));
+ window.setTimeout(()=>{
+  if(!image.isConnected)return;
+  image.dataset.snippetRetryAttempt=String(attempt+1);
+  image.src=retryUrl.href;
+ },SNIPPET_IMAGE_RETRY_DELAYS[attempt]);
+},true);
 function applySnippetZoomToImage(image){
  if(!image||!image.naturalWidth)return;
  const viewport=image.closest("[data-snippet-viewport]");

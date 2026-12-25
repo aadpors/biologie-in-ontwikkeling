@@ -212,7 +212,45 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
 
     const contextImage = firstGroup.locator(".context-fragment img").first();
     await contextImage.scrollIntoViewIfNeeded();
+
+    // Simulate one transient upstream 503 and verify the displayed source image retries.
+    const originalContextImageUrl = await contextImage.getAttribute("data-snippet-retry-source");
+    assert.ok(originalContextImageUrl, "Contextafbeeldingen bewaren hun onveranderde bron-URL");
+    const contextImagePath = new URL(originalContextImageUrl).pathname;
+    let simulatedImageFailures = 0;
+    let retriedImageRequests = 0;
+    const retryProbeMatcher = url => url.hostname === "raw.githubusercontent.com" &&
+      url.pathname === contextImagePath &&
+      (url.searchParams.has("bioscope_retry_probe") || url.searchParams.has("bioscope_retry"));
+    const retryProbeHandler = async route => {
+      const requestUrl = new URL(route.request().url());
+      if (requestUrl.searchParams.has("bioscope_retry_probe")) {
+        simulatedImageFailures += 1;
+        await route.fulfill({ status: 503, contentType: "text/html", body: "Temporary upstream failure" });
+      } else {
+        retriedImageRequests += 1;
+        await route.continue();
+      }
+    };
+    await page.route(retryProbeMatcher, retryProbeHandler);
+    await contextImage.evaluate((img, sourceUrl) => {
+      img.dataset.snippetRetrySource = sourceUrl;
+      img.dataset.snippetRetryAttempt = "0";
+      const probe = new URL(sourceUrl);
+      probe.searchParams.set("bioscope_retry_probe", "1");
+      img.src = probe.href;
+    }, originalContextImageUrl);
+    const retryProbeHandle = await contextImage.elementHandle();
+    await page.waitForFunction(img => img.dataset.snippetRetryAttempt !== "0" &&
+      img.complete && img.naturalWidth > 0, retryProbeHandle, { timeout: 30000 });
+    assert.equal(simulatedImageFailures, 1, "De gesimuleerde 503 moet exact eenmaal optreden");
+    assert.ok(retriedImageRequests >= 1, "Na de 503 moet de browser een nieuwe bronaanvraag doen");
+    await page.unroute(retryProbeMatcher, retryProbeHandler);
+
     try {
+      const contextImageHandle = await contextImage.elementHandle();
+      await page.waitForFunction(img => img.complete && img.naturalWidth > 0,
+        contextImageHandle, { timeout: 30000 });
       await contextImage.evaluate(img => img.decode());
     } catch (error) {
       const failedImage = await contextImage.evaluate(img => ({
@@ -225,7 +263,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       throw error;
     }
     const contextImageState = await contextImage.evaluate(img => ({
-      src: img.getAttribute("src"),
+      src: img.dataset.snippetRetrySource || img.getAttribute("src"),
       complete: img.complete,
       width: img.naturalWidth,
       height: img.naturalHeight
@@ -245,9 +283,12 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
 
     const firstQuestionImage = firstGroup.locator(".question-fragment img").first();
     await firstQuestionImage.scrollIntoViewIfNeeded();
+    const firstQuestionImageHandle = await firstQuestionImage.elementHandle();
+    await page.waitForFunction(img => img.complete && img.naturalWidth > 0,
+      firstQuestionImageHandle, { timeout: 30000 });
     await firstQuestionImage.evaluate(img => img.decode());
     const questionImageState = await firstQuestionImage.evaluate(img => ({
-      src: img.getAttribute("src"),
+      src: img.dataset.snippetRetrySource || img.getAttribute("src"),
       complete: img.complete,
       width: img.naturalWidth,
       height: img.naturalHeight
@@ -809,12 +850,15 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       if (auditedClosedForms % 10 === 0 || auditedClosedForms === additionalClosedForms.length) progress(`Gesloten antwoordvormen gecontroleerd: ${auditedClosedForms}/${additionalClosedForms.length}.`);
       if (questionId === "vwo-2026-t2-q32") {
         const image = card.locator(".question-fragment img").first();
-        assert.match(await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\.png$/,
+        assert.match(await image.getAttribute("data-snippet-retry-source") || await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\.png$/,
           "VWO 2026-II vraag 32 moet de visueel gecontroleerde volledige selectie gebruiken");
         progress("VWO 2026-II vraag 32: vraagafbeelding expliciet eager laden.");
         await image.evaluate(img => { img.loading = "eager"; });
         await image.scrollIntoViewIfNeeded({ timeout: 15000 });
         progress("VWO 2026-II vraag 32: afbeelding in beeld; start decodering.");
+        const specialImageHandle = await image.elementHandle();
+        await page.waitForFunction(img => img.complete && img.naturalWidth > 0,
+          specialImageHandle, { timeout: 30000 });
         await image.evaluate(async img => {
           let timer;
           try {

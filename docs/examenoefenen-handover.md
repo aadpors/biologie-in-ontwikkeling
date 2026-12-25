@@ -1434,3 +1434,11 @@ Branchhead: `b0e3c09264fc2267de79579f975a195bc31a033d` (PR #179, draft, niet gem
 - De reviewer levert een eigen gestructureerde beoordeling. Runner en apply vergelijken daarna exact de kernvelden: bij syllabus primaire en aanvullende eindterm, concept, specificatie, niveau en werkwoord; bij BiNaS status en set tabel-ID's. Afwijking of ontbrekende beoordeling wordt geweigerd.
 - Tests toegevoegd voor prompt-isolatie, overeenkomende/afwijkende syllabus- en BiNaS-beoordelingen en weigering zonder voortgangs-/ledgermutatie. Deze wijziging staat op de huidige PR-branch; CI moet nog volledig groen worden verklaard.
 - Deze verbetering verkleint anchoring, maar twee modellen kunnen dezelfde fout maken. Menselijke steekproef/goedkeuring blijft nodig. Geen Cloudflare AI-aanroepen, geen R2-acties, geen Worker-deployment en geen betaalde resources.
+
+
+## Tijdelijke afbeeldingsfout ook in de oefenmodule opgevangen — 25 december 2026
+
+- De publicatiecontrole op head `5a6e90f2e17cae5c639a6660fc3f9ab9291ef678` is na succesvolle bron-/rubriceringsopbouw en PDF-fragmentrendering gefaald tijdens het decoderen van een contextafbeelding in Chromium (`EncodingError: The source image cannot be decoded`). Dat is afzonderlijk van de eerder gevonden 503-inventarisfout.
+- De oefenmodule gebruikt nu per fragment de oorspronkelijke onveranderde bron-URL als bronmetadata. Bij een afbeeldingsfout probeert de browser maximaal vier vertraagde heraanvragen met querycache-bypass; de link naar de originele bron blijft ongewijzigd. Na vier retries blijft de fout zichtbaar en blokkeert de browsercheck nog steeds.
+- De browserregressietest simuleert één HTTP 503 voor een contextafbeelding en eist dat dezelfde bron daarna opnieuw wordt geladen. Ook de normale context- en vraagafbeeldingscontroles wachten nu op succesvolle decode.
+- Deze aanpassing staat op de PR-branch; volledige CI moet nog worden afgewacht. Geen live publicatie, geen Cloudflare-modelcalls, geen R2 en geen betaalde resources.
