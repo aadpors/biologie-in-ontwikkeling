@@ -69,8 +69,8 @@ test("model configuration uses the selected two independent vision models", () =
   assert.equal(CLOUDFLARE_MODELS.verifier, "@cf/qwen/qwen3.8-27b");
 });
 
-test("Workers AI schema preflight accepts the exact chat, JSON and usage fields used by the runner", () => {
-  const modelSchema = name => ({
+function makeCloudflareChatSchema(modelName) {
+  return {
     result: {
       input: {
         anyOf: [{
@@ -83,12 +83,45 @@ test("Workers AI schema preflight accepts the exact chat, JSON and usage fields 
             title: "Messages",
             required: ["messages"],
             properties: {
-              messages: { type: "array" },
-              response_format: {},
+              messages: {
+                type: "array",
+                items: {
+                  oneOf: [{
+                    properties: {
+                      role: { type: "string", enum: ["user"] },
+                      content: {
+                        anyOf: [{
+                          type: "string"
+                        }, {
+                          type: "array",
+                          items: {
+                            type: "object",
+                            properties: {
+                              type: { type: "string", enum: ["text", "image_url"] },
+                              text: { type: "string" },
+                              image_url: { type: "object", properties: { url: { type: "string" } } }
+                            },
+                            required: ["type"]
+                          }
+                        }]
+                      }
+                    },
+                    required: ["role", "content"]
+                  }]
+                }
+              },
+              response_format: {
+                anyOf: [{
+                  oneOf: [{
+                    properties: { type: { type: "string", enum: ["json_object"] } },
+                    required: ["type"]
+                  }]
+                }]
+              },
               temperature: { type: "number" },
               max_completion_tokens: { type: "integer" },
-              ...(name === CLOUDFLARE_MODELS.verifier
-                ? { reasoning_effort: { type: "string", description: "Supported levels: low, medium, xhigh" } }
+              ...(modelName === CLOUDFLARE_MODELS.verifier
+                ? { reasoning_effort: { anyOf: [{ type: "string", enum: ["low", "medium", "xhigh"] }] } }
                 : {})
             }
           }]
@@ -98,64 +131,59 @@ test("Workers AI schema preflight accepts the exact chat, JSON and usage fields 
         oneOf: [{
           type: "object",
           contentType: "application/json",
-          properties: { choices: { type: "array" }, usage: { type: "object" } }
+          properties: {
+            choices: { type: "array" },
+            usage: {
+              anyOf: [{
+                type: "object",
+                properties: {
+                  prompt_tokens: { type: "integer" },
+                  completion_tokens: { type: "integer" },
+                  total_tokens: { type: "integer" }
+                }
+              }]
+            }
+          }
         }]
       }
     }
-  });
+  };
+}
 
+test("Workers AI schema preflight accepts the exact multimodal chat, JSON and usage fields used by the runner", () => {
   for (const name of Object.values(CLOUDFLARE_MODELS)) {
-    const result = validateCloudflareModelSchema(name, modelSchema(name));
+    const result = validateCloudflareModelSchema(name, makeCloudflareChatSchema(name));
     assert.equal(result.messagesInput, true);
+    assert.equal(result.imageUrlInput, true);
     assert.equal(result.jsonResponseMode, true);
     assert.equal(result.completionTokenLimit, true);
     assert.equal(result.usageMetadata, true);
   }
 });
 
-test("Workers AI schema preflight blocks missing chat, JSON, reasoning or usage fields", () => {
-  const valid = {
-    result: {
-      input: {
-        anyOf: [{
-          oneOf: [{
-            title: "Messages",
-            required: ["messages"],
-            properties: {
-              messages: { type: "array" },
-              response_format: {},
-              temperature: { type: "number" },
-              max_completion_tokens: { type: "integer" },
-              reasoning_effort: { type: "string" }
-            }
-          }]
-        }]
-      },
-      output: {
-        oneOf: [{
-          type: "object",
-          contentType: "application/json",
-          properties: { choices: { type: "array" }, usage: { type: "object" } }
-        }]
-      }
-    }
-  };
+test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or usage fields", () => {
+  const valid = makeCloudflareChatSchema(CLOUDFLARE_MODELS.verifier);
 
   const missingMessages = structuredClone(valid);
-  missingMessages.result.input.anyOf[0].oneOf[0].required = ["prompt"];
+  missingMessages.result.input.anyOf[0].oneOf[1].required = ["prompt"];
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingMessages), /messages-invoer/);
 
+  const missingImage = structuredClone(valid);
+  missingImage.result.input.anyOf[0].oneOf[1].properties.messages.items.oneOf[0]
+    .properties.content.anyOf[1].items.properties.type.enum = ["text"];
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingImage), /image_url- en tekstonderdelen/);
+
   const missingJson = structuredClone(valid);
-  delete missingJson.result.input.anyOf[0].oneOf[0].properties.response_format;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingJson), /response_format/);
+  delete missingJson.result.input.anyOf[0].oneOf[1].properties.response_format;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingJson), /response_format=json_object/);
 
   const missingUsage = structuredClone(valid);
   delete missingUsage.result.output.oneOf[0].properties.usage;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingUsage), /usage-response/);
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingUsage), /token-usage-response/);
 
   const missingReasoning = structuredClone(valid);
-  delete missingReasoning.result.input.anyOf[0].oneOf[0].properties.reasoning_effort;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort/);
+  delete missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort=low/);
 });
 
 test("Workers AI catalog preflight accepts only the configured free-plan vision models", () => {
