@@ -29,6 +29,9 @@ on:
       - 'scripts/create-review-batch.mjs'
       - 'tests/create-review-batch.test.mjs'
       - 'scripts/cloudflare-content-review-utils.mjs'
+      - 'scripts/private-binas-d1.mjs'
+      - 'tests/private-binas-d1.test.mjs'
+      - 'docs/binas-private-source-read-path.md'
       - 'scripts/run-cloudflare-content-review.mjs'
       - 'scripts/apply-cloudflare-content-review.mjs'
       - 'tests/cloudflare-content-review-utils.test.mjs'
@@ -249,6 +252,8 @@ jobs:
           node --check scripts/check-cloudflare-ai-connection.mjs
           node --check scripts/apply-cloudflare-content-review.mjs
           node --test tests/create-review-batch.test.mjs tests/cloudflare-content-review-utils.test.mjs
+          node --check scripts/private-binas-d1.mjs
+          node --test tests/private-binas-d1.test.mjs
           node scripts/create-review-batch.mjs --lane syllabus --limit 8 --out "$RUNNER_TEMP/bioscope-syllabus-batch.json"
           node scripts/create-review-batch.mjs --lane binas --limit 8 --out "$RUNNER_TEMP/bioscope-binas-batch.json"
           node -e "const fs=require('node:fs'); for (const name of ['bioscope-syllabus-batch.json','bioscope-binas-batch.json']) { const batch=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+name,'utf8')); if (batch.purpose !== 'fingerprint_bound_review_candidate_not_approval' || batch.selectedQuestionCount < 1 || !batch.sourceSnapshot.sourceCommit) throw new Error('Invalid real-data batch: '+name); console.log(name+': '+batch.selectedQuestionCount+' questions, '+batch.remainingCandidateCount+' remaining'); }"
