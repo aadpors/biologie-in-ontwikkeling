@@ -686,7 +686,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex }) {
         "Vwo A15/A16 heeft een broninconsistentie: wijs deze codes niet toe; geef control_required.",
         "Havo P4.4 blijft P4.4 met officiële crosswalk F2. Bedenk geen F2.4.",
         "Beheersingsniveau komt uit de specificatie, werkwoord uit de exacte kandidaat-specificatie, niet uit de vraagformulering.",
-        "Geef uitsluitend JSON volgens het gevraagde schema. Verzin geen details. Bij twijfel: control_required."
+        "Vul de verplichte bioscope_submit_review-functie volledig in. Verzin geen details. Bij twijfel: control_required."
       ].join("\n"),
       primary: {
         task: "Maak een detailrubricering aan de actieve CvTE-syllabus.",
