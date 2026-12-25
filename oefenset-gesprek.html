@@ -302,17 +302,8 @@ async function sendMessage(event){
   conversationId=data.conversation_id;
   $("thread-message").value="";
   const next=new URL(location.href);next.searchParams.set("conversation",conversationId);history.replaceState(null,"",next);
-  let notificationMessage="";
-  if(role==="learner"){
-   const notification=await supabase.functions.invoke("bioscope-practice-set-message-notification",{
-    body:{conversation_id:data.conversation_id,message_id:data.message_id}
-   });
-   if(notification.error||notification.data?.error){
-    notificationMessage=" Het bericht is opgeslagen, maar de e-mail aan je docent kon niet worden bevestigd.";
-   }
-  }
   await loadThread();
-  $("thread-send-status").textContent="Bericht verzonden."+notificationMessage;
+  $("thread-send-status").textContent="Bericht verzonden.";
  }catch(error){
   $("thread-send-status").textContent=error.message||"Het bericht kon niet worden verstuurd.";
   $("thread-send-status").classList.add("error");
