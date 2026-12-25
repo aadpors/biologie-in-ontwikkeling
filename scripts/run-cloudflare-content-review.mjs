@@ -18,7 +18,8 @@ import {
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
   verifyQuestionImages,
-  verifiedImageDataUrl
+  verifiedImageDataUrl,
+  validateCloudflareModelCatalog
 } from "./cloudflare-content-review-utils.mjs";
 
 const ROOT = process.cwd();
@@ -170,6 +171,60 @@ async function callModel(model, system, prompt, images, token, accountId) {
   return { payload, usage: responseNeurons(model, payload) };
 }
 
+async function verifyCloudflareModelCatalog(accountId, apiToken) {
+  const models = [];
+  const maximumPages = 5;
+
+  for (let page = 1; page <= maximumPages; page += 1) {
+    const url = new URL(
+      "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/models/search"
+    );
+    url.searchParams.set("per_page", "100");
+    url.searchParams.set("page", String(page));
+    url.searchParams.set("hide_experimental", "true");
+
+    let response;
+    try {
+      response = await fetch(url, {
+        method: "GET",
+        signal: AbortSignal.timeout(20_000),
+        headers: { "Authorization": "Bearer " + apiToken }
+      });
+    } catch (error) {
+      error.transient = true;
+      throw error;
+    }
+
+    let payload;
+    try {
+      payload = await response.json();
+    } catch {
+      throw new Error("Cloudflare modelcatalogus gaf geen JSON-response terug (HTTP " + response.status + ").");
+    }
+
+    if (!response.ok || payload?.success !== true || !Array.isArray(payload.result)) {
+      const codes = (payload?.errors || []).map(item => item.code).filter(Number.isFinite);
+      const messages = (payload?.errors || []).map(item => item.message).filter(Boolean);
+      const classification = classifyCloudflareError({ status: response.status, codes, messages });
+      const error = new Error(
+        "Cloudflare modelcatalogus kon niet veilig worden gecontroleerd: " +
+        (messages.join("; ") || ("HTTP " + response.status))
+      );
+      Object.assign(error, classification, { status: response.status });
+      throw error;
+    }
+
+    models.push(...payload.result);
+    const totalPages = Math.max(1, Number(payload.result_info?.total_pages || 1));
+    if (page >= totalPages) break;
+    if (page === maximumPages) {
+      throw new Error("Cloudflare modelcatalogus heeft meer pagina's dan de veilige preflight-limiet.");
+    }
+  }
+
+  return validateCloudflareModelCatalog(models);
+}
+
 function getTaxonomyCodes(taxonomy, level) {
   return taxonomy?.levels?.[level]?.["2028"]?.endterms || [];
 }
@@ -196,6 +251,10 @@ async function main() {
   if (!/^[a-f0-9]{40}$/i.test(repositoryCommit)) {
     throw new Error("De exacte BioScope-publicatiecommit kan niet worden vastgesteld; geen afbeeldings- of modelaanroepen uitgevoerd.");
   }
+
+  const checkedModels = await verifyCloudflareModelCatalog(accountId, apiToken);
+  console.log("Cloudflare Workers AI-modelpreflight geslaagd (alleen metadata-GET, geen modelinferentie): " +
+    checkedModels.map(model => model.name).join(", "));
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
   const binasProgress = readJson(path.join(ROOT, "ai-exam-bundles/binas-review-progress.json"), "BiNaS-voortgang");
