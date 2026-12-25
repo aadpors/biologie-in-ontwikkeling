@@ -165,7 +165,7 @@ De browsercontrole gebruikt de exacte Examenverwerker-sourcecommit uit de datase
 
 De reviewer werkt bron-only en produceert een eigen beoordeling; runner en apply vergelijken daarna deterministisch de kernvelden. Nieuwe AI-hints worden als concept opgeslagen; eerder gevalideerde hints blijven behouden. De dagelijkse usage-reservering wordt ook bij mislukte runner-uitvoering vastgelegd. De reviewregisters worden alleen gecommit na een geslaagde apply.
 
-**Uitvoering blijft geblokkeerd:** er zijn geen AI-inferentieaanroepen gedaan. De tweede modelkeuze heeft nog geen expliciete bevestiging dat die op Workers Free beschikbaar is. Geen R2, Worker-deployment, betaalde resource of live publicatie.
+**Uitvoering blijft bewust uitgeschakeld:** er zijn nog geen AI-inferentieaanroepen op examendata gedaan. De primaire Gemma 4- en verifier Qwen 3.8-modellen zijn op basis van de actuele officiële Cloudflare-documentatie geschikt voor Workers Free. De workflow blijft fail-closed totdat de GitHub Actions-variabelen en een account-scoped Workers AI-token bewust zijn ingesteld. De Cloudflare-verbinding van ChatGPT is al actief; een GitHub Actions-token is een afzonderlijke repository-instelling en wordt niet uit de ChatGPT-verbinding overgenomen.
 
 ## Herbeoordeling Workers AI Free-modeltoegang — 25 december 2026
 
@@ -179,3 +179,20 @@ De actuele officiële Cloudflare-prijspagina is bijgewerkt op 23 december 2026. 
 Officiële bronnen:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/ (bijgewerkt 23 december 2026)
 - https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/
+
+
+## Technische correcties en uitvoeringspoort — 25 december 2026
+
+- De Cloudflare REST API verwacht voor vision-input een inline data-URL zoals `data:image/png;base64,...`; een gewone GitHub-HTTP-URL is geen geldige image payload. De runner verstuurt daarom alleen de bytes uit de in-memory cache nadat die met de bundel-SHA-256 zijn gecontroleerd. De data-URL wordt niet in logs, reviewbestanden of repositorybestanden opgeslagen.
+- De afbeeldingsretry in de bronreviewpagina voegt na de eerste tijdelijke 429/5xx een cache-buster toe, zodat een gecachet foutantwoord niet telkens opnieuw wordt opgehaald.
+- Cloudflare-foutcodes worden onderscheiden: `3036` is uitgeputte dagelijkse Free-quota; `3040` is tijdelijke capaciteitstekortkoming; `5035` is een Paid-only model. Een algemene HTTP 403 (token-permissie) wordt niet langer als Paid-only of permanente modelblokkade geïnterpreteerd. Een ontbrekende tokenpermissie stopt de run zonder reviewstatus te veranderen.
+- De BiNaS-queue neemt nu ook 67 vragen mee met status `no_binas_needed` maar nog niet-gevalideerde hintconcepten. Na succesvolle AI-review wordt dit herkenbaar vastgelegd, zodat deze vragen niet steeds opnieuw worden ingepland.
+- Actuele BiNaS-review blijft metadata-only. De volledige BiNaS-PDF en exacte tabelpagina's worden niet naar Cloudflare gestuurd. Nieuwe tabelkeuzes blijven kandidaten totdat de privépagina afzonderlijk is gecontroleerd.
+- De GitHub Actions-secretstatus kan via de beschikbare GitHub-koppeling niet worden uitgelezen. Vereist is een repository-secret `CLOUDFLARE_API_TOKEN` en de variabelen `CLOUDFLARE_ACCOUNT_ID`, `BIOSCOPE_CLOUDFLARE_AI_ENABLED=true` en `BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED=true`. Maak het token account-scoped en beperk de permissies tot Workers AI Read en Workers AI Edit. Deel de token niet in chat of broncode.
+- Geen R2-API, bucket, object of Worker-deployment aangeroepen. Geen betaalde dienst, AI Gateway Unified Billing of prepaid credits. De workflow blijft uitgeschakeld tot de GitHub Actions-poort bewust wordt ingesteld.
+
+Cloudflare-referenties:
+- REST Model Run API / image input: https://developers.cloudflare.com/api/ai/methods/run-model/
+- Workers AI pricing: https://developers.cloudflare.com/workers-ai/platform/pricing/
+- Workers AI error codes: https://developers.cloudflare.com/workers-ai/observability/errors/
+- Cloudflare token setup: https://developers.cloudflare.com/workers-ai/get-started/limits/
