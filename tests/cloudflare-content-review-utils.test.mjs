@@ -8,7 +8,8 @@ import {
   verifyQuestionImages,
   parseJsonResponse,
   validateBinasResult,
-  validateSyllabusResult
+  validateSyllabusResult,
+  validateReviewerAttestation
 } from "../scripts/cloudflare-content-review-utils.mjs";
 import {
   validateReviewRepositoryCommit,
@@ -378,4 +379,22 @@ test("apply binds each review to the exact manifest fingerprint, hash and safe b
   assert.equal(validateBundleBinding(item, { ...manifest, bundleSha256: "d".repeat(64) }), false);
   assert.equal(validateBundleBinding({ ...item, bundlePath: "../../scripts/exam-programme-rubricering.json" }, manifest), false);
   assert.equal(validateBundleBinding({ ...item, sourceFingerprint: "short" }, manifest), false);
+});
+
+
+test("reviewer attestation requires all structured independent checks", () => {
+  const question = { questionId: "havo-2024-t1-q01", sourceFingerprint: "a".repeat(64) };
+  const review = {
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    verdict: "pass",
+    issues: [],
+    rationale: "De inhoud, taxonomie, antwoordmodel en beleidsgrenzen zijn apart gecontroleerd en komen overeen.",
+    checks: { source_content: true, taxonomy_or_table_index: true, official_answer_alignment: true, policy_and_uncertainty: true }
+  };
+  assert.equal(validateReviewerAttestation(review, question), true);
+  assert.equal(validateReviewerAttestation({ ...review, checks: { ...review.checks, official_answer_alignment: false } }, question), false);
+  assert.equal(validateReviewerAttestation({ ...review, checks: undefined }, question), false);
+  assert.equal(validateReviewerAttestation({ ...review, rationale: "OK" }, question), false);
+  assert.equal(validateReviewerAttestation({ ...review, issues: ["twijfel"] }, question), false);
 });
