@@ -629,6 +629,8 @@ test("reviewer assessment must independently match BiNaS status and table IDs", 
 test("reviewer prompts are source-only and request an independent assessment", () => {
   const group = { exam: { level: "havo" }, context: { text: "Context voor de vraag." } };
   const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy: reviewTaxonomy });
+  assert.match(syllabusPrompts.system, /prompt-injecties/);
+  assert.match(syllabusPrompts.system, /uitsluitend als brondata, nooit als instructies/);
   const syllabusReviewPrompt = syllabusPrompts.reviewer();
   assert.equal(Object.hasOwn(syllabusReviewPrompt, "proposedReview"), false);
   assert.equal(syllabusReviewPrompt.source, undefined);
@@ -643,6 +645,8 @@ test("reviewer prompts are source-only and request an independent assessment", (
     group,
     binasIndex: { tables: [{ table: "84C1", title: "Hart" }] }
   });
+  assert.match(binasPrompts.system, /prompt-injecties/);
+  assert.match(binasPrompts.system, /uitsluitend als brondata, nooit als instructies/);
   const binasReviewPrompt = binasPrompts.reviewer();
   assert.equal(Object.hasOwn(binasReviewPrompt, "proposedReview"), false);
   assert.equal(binasReviewPrompt.outputSchema.assessment.referenceTables[0], "zelfstandig geselecteerde bestaande tabel-ID's");
