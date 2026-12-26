@@ -34,8 +34,40 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     fragments: sequenceGroup.fragments
   });
   assert.deepEqual(filteredSequence.map(item => item.type === "context" ? "context:" + (item.fragmentIndex + 1) : "question:" + item.questionId),
-    ["context:1", "context:2", "question:havo-2021-t1-q04", "context:3"],
-    "Een contextfragment voor een niet-geselecteerde latere vraag mag niet vóór de geselecteerde vraag springen");
+    ["context:1", "context:2", "question:havo-2021-t1-q04"],
+    "Een contextfragment dat uitsluitend bij niet-geselecteerde vragen hoort, mag niet worden getoond");
+
+  const vwoGroup = sequenceDataset.contextGroups.find(group => group.id === "f0a2f11e42b6c02f96bc-context-01");
+  assert.ok(vwoGroup, "De contextgroep VWO 2021 tijdvak 1 opgave 1 moet beschikbaar zijn");
+  const vwoQuestionsById = new Map(sequenceDataset.questions.map(question => [question.id, question]));
+  const completeVwoQuestions = vwoGroup.questionIds.map(id => vwoQuestionsById.get(id));
+  assert.ok(completeVwoQuestions.every(Boolean), "De VWO-contextgroep moet alle oorspronkelijke vragen bevatten");
+  const selectedVwoQuestionIds = [
+    "vwo-2021-t1-q01", "vwo-2021-t1-q02", "vwo-2021-t1-q03", "vwo-2021-t1-q04"
+  ];
+  const vwoSelectionSequence = buildExamContentSequence({
+    questions: completeVwoQuestions,
+    visibleQuestionIds: selectedVwoQuestionIds,
+    fragments: vwoGroup.fragments
+  });
+  assert.deepEqual(vwoSelectionSequence.map(item => item.type === "context" ? "context:" + (item.fragmentIndex + 1) : "question:" + item.questionId), [
+    "context:1", "question:vwo-2021-t1-q01",
+    "context:2", "question:vwo-2021-t1-q02", "question:vwo-2021-t1-q03",
+    "context:3", "question:vwo-2021-t1-q04"
+  ], "Na vraag 4 mag geen contextfragment voor alleen vraag 5 en 6 verschijnen");
+
+  const shuffledVwoSequence = buildExamContentSequence({
+    questions: [completeVwoQuestions[3], completeVwoQuestions[0], completeVwoQuestions[2], completeVwoQuestions[1]],
+    visibleQuestionIds: selectedVwoQuestionIds,
+    fragments: vwoGroup.fragments,
+    unmatchedAtStart: true,
+    groupQuestionNumbers: completeVwoQuestions.map(question => question.number)
+  });
+  assert.deepEqual(shuffledVwoSequence.map(item => item.type === "context" ? "context:" + (item.fragmentIndex + 1) : "question:" + item.questionId), [
+    "context:1", "context:3", "question:vwo-2021-t1-q04",
+    "question:vwo-2021-t1-q01", "context:2", "question:vwo-2021-t1-q03",
+    "question:vwo-2021-t1-q02"
+  ], "Ook bij een willekeurige vraagvolgorde mogen verborgen latere contextfragmenten niet verschijnen");
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const pageErrors = [];
