@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "dayUtc": "2026-12-26",
-  "estimatedNeuronsReserved": 1026,
-  "calls": 7,
-  "requestAttempts": 7,
-  "lastUpdatedAt": "2026-12-26T10:18:29.554Z",
+  "estimatedNeuronsReserved": 6613,
+  "calls": 17,
+  "requestAttempts": 17,
+  "lastUpdatedAt": "2026-12-26T10:38:03.984Z",
   "quotaBlockedUntil": null,
   "modelAccessBlocked": false,
   "modelAccessBlockReason": null,
   "measuredUsage": {
-    "calls": 7,
-    "inputTokens": 96505,
-    "outputTokens": 5322,
-    "estimatedNeurons": 1026,
+    "calls": 17,
+    "inputTokens": 236726,
+    "outputTokens": 14331,
+    "estimatedNeurons": 6613,
     "byModel": {
       "primary": {
-        "calls": 7,
-        "inputTokens": 96505,
-        "outputTokens": 5322,
-        "estimatedNeurons": 1026
+        "calls": 12,
+        "inputTokens": 168308,
+        "outputTokens": 7186,
+        "estimatedNeurons": 1732
       },
       "verifier": {
-        "calls": 0,
-        "inputTokens": 0,
-        "outputTokens": 0,
-        "estimatedNeurons": 0
+        "calls": 5,
+        "inputTokens": 68418,
+        "outputTokens": 7145,
+        "estimatedNeurons": 4881
       }
     }
   }

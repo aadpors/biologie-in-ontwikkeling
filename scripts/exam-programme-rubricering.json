@@ -11597,18 +11597,18 @@
       "detailed_2028_review": {
         "status": "control_required",
         "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 2,
         "sourceFingerprint": "9ff204001986523526f4841aa6858b95f88eebabda3961c689d7428993fe7b0c",
         "bundleSha256": "b96ce2fbf728f33dc186ca9bfc89606f0522436d53539176c53fb0dba0bc0120",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-26T10:17:05.620Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
+        "reviewedAt": "2026-12-26T10:33:39.489Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "Vraag 40 vraagt om vier milieufactoren (diepte water, pH water, waterslakjes, zandige oever) te classificeren als abiotisch of biotisch. Dit sluit exact aan bij P1.3 Dynamiek en evenwicht, specificatie 2: 'uitleggen welke rol biotische en abiotische factoren spelen bij de dynamiek binnen een ecosysteem'. Het officiële CV (1 abiotisch, 2 abiotisch, 3 biotisch, 4 abiotisch) bevestigt dat het om de begripsmatige indeling van (a)biotische factoren gaat. Beheersingsniveau afgeleid uit de specificatieregel 'uitleggen' → verklaren / Uitleggen. Geen tweede zelfstandig getoetste eindterm; geen A15/A16, geen SLO-2029, geen F2.4.",
         "issues": [
-          "primary_invalid_mastery_level",
-          "primary_specification_ref_not_found_in_official_syllabus_text"
+          "independent_model_review_failed_or_disagreed"
         ]
       }
     },
@@ -11660,19 +11660,18 @@
       "detailed_2028_review": {
         "status": "control_required",
         "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 2,
         "sourceFingerprint": "0a0a532e25c97347acdcff9f7aebe2c1e5c0a4a9cce6e274e1d40f82cf2b9201",
         "bundleSha256": "ca7d7c0699bcd0a59b43f82d3be49197e745915b887d8ecc9be734545b0bf6d5",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-26T10:17:05.620Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
+        "reviewedAt": "2026-12-26T10:33:39.489Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "Vraag 41 vraagt welke voedselrelatie (predatie larve–waterslak; parasitisme volwassen bloedzuiger–zoogdier) in de context geldt, wat exact aansluit bij P3.1 Voedselrelatie (D4.1) specificatie 1 'beschrijven welke voedselrelaties tussen organismen er zijn'. Het correctievoorschrift (predatie + parasitisme, 2p) bevestigt dit. Beheersingsniveau 'benoemen' met werkwoord 'Beschrijven' volgt uit de officiële specificatieregel. Geen tweede zelfstandig getoetste eindterm; geen A15/A16 of SLO-2029-codes van toepassing.",
         "issues": [
-          "primary_invalid_mastery_level",
-          "primary_specification_ref_not_found_in_official_syllabus_text",
-          "additional_matches_not_array"
+          "independent_model_review_failed_or_disagreed"
         ]
       }
     },
@@ -11725,19 +11724,18 @@
       "detailed_2028_review": {
         "status": "control_required",
         "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 2,
         "sourceFingerprint": "9a4560c0c6b29e5388d9c18f79174fc122b7bfea0c0ed6143458ac41c806ac26",
-        "bundleSha256": "e32937c0839d84d6bab4e9c7d76c7d5fbfa0ee6c04bef9650e8e7fb1a4e85aa8",
+        "bundleSha256": "9fecf3f0306296c0bae21e03d392371a38f70a05dc68850568d07c718114e84d",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-26T10:17:05.620Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
+        "reviewedAt": "2026-12-26T10:33:39.489Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "Vraag 42 vraagt de leerling uit te leggen dat de productie van de verdovende stof een selectievoordeel opleverde. Het officiële CV vereist twee schakels: (1) door verdoving wordt het zoogdier niet opgemerkt / kan de bloedzuiger langer en meer bloed zuigen, en (2) daardoor is de overlevingskans/voortplantingskans/fitness groter dan bij soortgenoten zonder deze eigenschap. Dit is een toepassing van natuurlijke selectie waarbij een adaptatie (de verdovende stof) via een fitnessvoordeel door selectie in de populatie is ontstaan, wat exact aansluit bij P4.3 Selectie, specificatie 1 ('uitleggen dat adaptaties van populaties door selectie van organismen tot stand komen'). De specificatieregel begint met 'uitleggen', wat in validMasteryLevels onder het niveau 'verklaren' valt; het beheersingsniveau wordt dus uit de specificatie afgeleid, niet uit de vraagformulering. Er wordt geen tweede eindterm zelfstandig en rechtstreeks getoetst, dus additional_matches is leeg. Geen A15/A16-broninconsistentie (havo) en geen P4.4-crosswalk relevant.",
         "issues": [
-          "primary_invalid_mastery_level",
-          "primary_specification_ref_not_found_in_official_syllabus_text",
-          "additional_matches_not_array"
+          "independent_model_review_failed_or_disagreed"
         ]
       }
     },
@@ -11790,19 +11788,18 @@
       "detailed_2028_review": {
         "status": "control_required",
         "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 2,
         "sourceFingerprint": "a4dafc454cf8c77335bf083e4aa60ae35dadc1a3d2d3009e992dfee6de72e33b",
-        "bundleSha256": "d233bf4e172961962cb78b567a8cc2c9bfeacfa090ea93920c53f83f84659772",
+        "bundleSha256": "8bab7c6267d12378b352ed4aa7ce1cee3ee271bde29593086bd3494a4d2202ea",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-26T10:17:05.620Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
+        "reviewedAt": "2026-12-26T10:33:39.489Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "Vraag 43 vraagt de kandidaat de vier genummerde eiwitten in het schema van bloedstolling (afbeelding 2) te identificeren: 1 fibrinogeen, 2 hirudine, 3 trombine, 4 fibrine (officieel CV bevestigt deze volgorde). Dit betreft de functie van bestanddelen van bloed/bloedplasma (fibrinogeen als plasma-eiwit, trombine als enzym, fibrine als stolsel, hirudine als remmer), wat aansluit bij O1.6 Transport, specificatie 3 ('beschrijven wat de functie is van de bestanddelen van bloed, bloedplasma, weefselvloeistof en lymfe'). De code O1.6 en nummer 3 komen samen voor in de genummerde specificatielijst van dat subdomein. Het beheersingsniveau volgt uitsluitend uit de specificatieregel: het werkwoord 'beschrijven' valt onder het niveau 'benoemen', dus mastery_verb = 'Beschrijven'. Geen zelfstandige tweede eindterm wordt rechtstreeks getoetst, dus additional_matches = []. Geen A15/A16-broninconsistentie van toepassing.",
         "issues": [
-          "primary_invalid_mastery_level",
-          "primary_specification_ref_not_found_in_official_syllabus_text",
-          "additional_matches_not_array"
+          "independent_model_review_failed_or_disagreed"
         ]
       }
     },
