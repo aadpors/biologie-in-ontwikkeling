@@ -1,0 +1,95 @@
+name: Import published exam PDFs into D1 reader
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only verify source files and extract text; do not write to D1"
+        required: true
+        type: boolean
+        default: true
+      limit:
+        description: "Maximum number of exams (0 = all 28 published exams)"
+        required: true
+        type: number
+        default: 0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bioscope-exam-pdf-d1-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the published BioScope dataset
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: bioscope
+
+      - name: Resolve the exact synchronized source commit
+        id: source
+        working-directory: bioscope
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          with open("exam-data/bioscope-examenoefenen.json", encoding="utf-8") as source:
+              dataset = json.load(source)
+          metadata = dataset["source"]
+          if metadata.get("branch") != "data/examenverwerker-sync":
+              raise SystemExit("Unexpected exam source branch")
+          print("commit=" + metadata["commit"])
+          PY
+
+      - name: Check out the immutable Examenverwerker source snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.commit }}
+          path: exam-source
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install local PDF text extraction and OCR tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-nld tesseract-ocr-eng
+          python -m pip install --disable-pip-version-check pymupdf
+
+      - name: Validate importer and reader code
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check bioscope/scripts/exam-pdf-d1.mjs
+          python -m py_compile bioscope/scripts/import-exam-pdfs-d1.py
+          python -m unittest bioscope/tests/test_import_exam_pdfs_d1.py
+          node --test bioscope/tests/exam-pdf-d1.test.mjs
+
+      - name: Import published question papers into the EU D1 database
+        shell: bash
+        env:
+          CLOUDFLARE_D1_EXAM_WRITE_TOKEN: ${{ secrets.CLOUDFLARE_D1_EXAM_WRITE_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_RUN" != "true" && -z "$CLOUDFLARE_D1_EXAM_WRITE_TOKEN" ]]; then
+            echo "::error::Set the separate CLOUDFLARE_D1_EXAM_WRITE_TOKEN repository secret before importing."
+            exit 1
+          fi
+          args=(--dataset bioscope/exam-data/bioscope-examenoefenen.json --source-root exam-source --limit "$LIMIT")
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python bioscope/scripts/import-exam-pdfs-d1.py "${args[@]}"

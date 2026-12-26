@@ -782,6 +782,25 @@ test("reviewer prompts are source-only and request an independent assessment", (
   assert.ok(Array.isArray(binasReviewPrompt.outputSchema.assessment.answerRequirements));
 });
 
+test("published exam PDF pages are included as untrusted evidence for both reviewers", () => {
+  const group = { exam: { level: "havo", year: 2024, period: 1 }, context: { text: "Context voor de vraag." } };
+  const page = {
+    filename: "HA-1018-a-24-1-o.pdf",
+    pageNumber: 6,
+    sourceCommit: "af572c753057da60c3102a87dc7cceb444f14e02",
+    sourcePdfSha256: "b".repeat(64),
+    pageText: "De oorspronkelijke opgavenpagina noemt het effect van inspanning op de hartslag."
+  };
+  const prompts = reviewPrompts({
+    lane: "syllabus", question, group, taxonomy: reviewTaxonomy, examPdfPages: [page]
+  });
+  assert.equal(prompts.primary.source.examSourcePages[0].pageNumber, 6);
+  assert.match(prompts.primary.source.examSourcePages[0].pageText, /hartslag/);
+  assert.equal(prompts.reviewer().independentSource.examSourcePages[0].sourcePdfSha256, "b".repeat(64));
+  assert.equal(prompts.reviewer().independentSource.currentRubric, undefined);
+  assert.match(prompts.system, /originele opgaven-PDF-pagina's/);
+});
+
 test("reviewer attestation requires all structured independent checks", () => {
   const question = { questionId: "havo-2024-t1-q01", sourceFingerprint: "a".repeat(64) };
   const review = {

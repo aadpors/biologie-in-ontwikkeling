@@ -41,7 +41,11 @@ jobs:
       - name: Check review code without using the AI API
         run: |
           node --check scripts/cloudflare-content-review-utils.mjs
+          node --check scripts/exam-pdf-d1.mjs
           node --check scripts/run-cloudflare-content-review.mjs
+          python -m py_compile scripts/import-exam-pdfs-d1.py
+          python -m unittest tests/test_import_exam_pdfs_d1.py
+          node --test tests/exam-pdf-d1.test.mjs
           node --check scripts/apply-cloudflare-content-review.mjs
           node --test tests/cloudflare-content-review-utils.test.mjs tests/create-review-batch.test.mjs
 
@@ -53,20 +57,23 @@ jobs:
           FREE_PLAN_CONFIRMED: ${{ vars.BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED }}
           ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          EXAM_D1_READ_TOKEN: ${{ secrets.CLOUDFLARE_D1_EXAM_READ_TOKEN }}
         run: |
           set -euo pipefail
-          if [[ "$AI_ENABLED" == "true" && "$FREE_PLAN_CONFIRMED" == "true" && -n "$ACCOUNT_ID" && -n "$API_TOKEN" ]]; then
+          if [[ "$AI_ENABLED" == "true" && "$FREE_PLAN_CONFIRMED" == "true" && -n "$ACCOUNT_ID" && -n "$API_TOKEN" && -n "$EXAM_D1_READ_TOKEN" ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
             echo "Cloudflare review enabled: explicit free-plan gate and scoped token are present."
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::AI review skipped. Set the two repository variables and the Workers AI-only token secret after confirming Workers Free."
+            echo "::notice::AI review skipped. Confirm Workers Free, then set the AI activation variables, the Workers AI-only token, and the separate D1 Read token for exam PDFs."
           fi
 
       - name: Run the next internal review batch
         if: steps.gate.outputs.enabled == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_D1_EXAM_READ_TOKEN: ${{ secrets.CLOUDFLARE_D1_EXAM_READ_TOKEN }}
+          BIOSCOPE_EXAM_D1_REQUIRED: "true"
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           BIOSCOPE_CLOUDFLARE_AI_ENABLED: ${{ vars.BIOSCOPE_CLOUDFLARE_AI_ENABLED }}
           BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED: ${{ vars.BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED }}

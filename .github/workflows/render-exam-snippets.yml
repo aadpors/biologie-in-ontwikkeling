@@ -37,7 +37,23 @@ concurrency:
   group: render-exam-snippets-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  check-legacy-source:
+    runs-on: ubuntu-latest
+    outputs:
+      has_legacy_pdfs: ${{ steps.check.outputs.present }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        shell: bash
+        run: |
+          if compgen -G "examens/*.pdf" > /dev/null; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
   render:
+    needs: check-legacy-source
+    if: needs.check-legacy-source.outputs.has_legacy_pdfs == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
