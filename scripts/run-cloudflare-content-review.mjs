@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { buildReviewBatch, chooseAutomaticReviewLane } from "./create-review-batch.mjs";
+import { buildReviewBatch, chooseAutomaticReviewLane, updateExamPriorityQueue } from "./create-review-batch.mjs";
 import {
   CLOUDFLARE_MODELS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
@@ -373,13 +373,19 @@ async function main() {
   const rubric = readJson(path.join(ROOT, "scripts/exam-programme-rubricering.json"), "CE-rubricering");
   const taxonomy = readJson(path.join(ROOT, "examenverwerker/0.19/rubricering-taxonomy.json"), "CvTE-taxonomie");
   const binasIndex = readJson(path.join(ROOT, "ai-exam-bundles/binas-reference-index.json"), "BiNaS-index");
+  const reviewLedgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
+  const reviewLedger = fs.existsSync(reviewLedgerPath)
+    ? readJson(reviewLedgerPath, "Cloudflare-reviewledger")
+    : null;
+  const examPriority = updateExamPriorityQueue(reviewLedger?.examPriority, manifest, rubric);
 
-  const buildBatch = lane => buildReviewBatch({
+  const buildBatch = (lane, priorityExamKeys = []) => buildReviewBatch({
     lane,
     limit: options.limit,
     manifest,
     binasProgress,
     rubric,
+    priorityExamKeys,
     bundleDirectory: path.join(ROOT, "ai-exam-bundles"),
     bundleReader(directory, relativePath) {
       const file = path.resolve(directory, relativePath);
@@ -390,23 +396,36 @@ async function main() {
 
   let selectedLane = options.lane;
   let batch;
+  let preflightStopReason = null;
   if (selectedLane === "auto") {
-    const syllabusQueue = buildBatch("syllabus");
-    const reviewLedgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
-    const reviewLedger = fs.existsSync(reviewLedgerPath)
-      ? readJson(reviewLedgerPath, "Cloudflare-reviewledger")
-      : null;
-    selectedLane = chooseAutomaticReviewLane(
-      syllabusQueue.queueCounts,
-      reviewLedger?.lastRun?.lane
-    );
-    if (!selectedLane) {
-      console.log("Geen syllabusvragen meer klaar voor beoordeling. De BiNaS-lane blijft gepauzeerd totdat de private BiNaS-paginaopslag en inhoudszoekfunctie zijn aangesloten.");
-      return;
+    const syllabusQueue = buildBatch("syllabus", examPriority.pendingExamKeys);
+    if (examPriority.pendingExamKeys.length > 0) {
+      selectedLane = "syllabus";
+      batch = syllabusQueue;
+      if (batch.selectedQuestionCount === 0) {
+        preflightStopReason = "priority_exam_waiting_for_control_required";
+      }
+    } else {
+      selectedLane = chooseAutomaticReviewLane(
+        syllabusQueue.queueCounts,
+        reviewLedger?.lastRun?.lane
+      );
+      if (!selectedLane) {
+        // Persist the initial/updated exam baseline and scheduling state even
+        // when there is currently no syllabus work. The BiNaS lane stays paused.
+        selectedLane = "syllabus";
+        batch = syllabusQueue;
+        preflightStopReason = "no_syllabus_questions_pending";
+      } else {
+        batch = syllabusQueue;
+      }
     }
-    batch = syllabusQueue;
   } else {
-    batch = buildBatch(selectedLane);
+    batch = buildBatch(selectedLane, selectedLane === "syllabus" ? examPriority.pendingExamKeys : []);
+    if (selectedLane === "syllabus" && examPriority.pendingExamKeys.length > 0 &&
+        batch.selectedQuestionCount === 0) {
+      preflightStopReason = "priority_exam_waiting_for_control_required";
+    }
   }
 
   const usagePath = path.join(ROOT, options.usage);
@@ -420,6 +439,8 @@ async function main() {
     models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
     repositoryCommit,
     sourceSnapshot: batch.sourceSnapshot,
+    examPriority,
+    priorityExamKeys: batch.sourceSnapshot.priorityExamKeys || [],
     selectedQuestionCount: batch.selectedQuestionCount,
     remainingCandidateCount: batch.remainingCandidateCount,
     estimatedNeuronsReservedAtStart: usage.estimatedNeuronsReserved,
@@ -427,7 +448,9 @@ async function main() {
     stoppedReason: null
   };
 
-  if (usage.modelAccessBlocked) {
+  if (preflightStopReason) {
+    output.stoppedReason = preflightStopReason;
+  } else if (usage.modelAccessBlocked) {
     output.stoppedReason = "cloudflare_model_access_requires_manual_reset";
   } else if (usage.quotaBlockedUntil && Date.now() < Date.parse(usage.quotaBlockedUntil)) {
     output.stoppedReason = "cloudflare_quota_cooldown";
