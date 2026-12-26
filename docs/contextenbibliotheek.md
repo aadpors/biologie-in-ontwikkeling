@@ -2,9 +2,9 @@
 
 ## Doel
 
-De contextenbibliotheek is een derde tab in de bestaande beveiligde docentomgeving (toetsen.html), naast **Mijn oefensets** en **Oefenset maken**. De eerste versie ontsluit gepubliceerde contextgroepen uit exam-data/bioscope-examenoefenen.json.
+De contextenbibliotheek is het vierde hoofdonderdeel van de docentomgeving, naast **Biologie & actualiteit**, **Pedagogiek & didactiek** en **Oefensets**. De bibliotheek staat op de eigen pagina contextenbibliotheek.html en ontsluit gepubliceerde contextgroepen uit exam-data/bioscope-examenoefenen.json.
 
-Een context kan als bronmateriaal of inspiratie dienen voor eigen toetsopgaven, opdrachten en lesinhoud. Vanuit een context kan de docent ook alle bijbehorende examenvragen aan de huidige oefensetselectie toevoegen. Dat voegt alleen vragen toe aan de selectie; het slaat de oefenset niet automatisch op en publiceert deze niet.
+Een context kan als bronmateriaal of inspiratie dienen voor eigen toetsopgaven, opdrachten en lesinhoud. Vanuit een context kan de docent de bijbehorende examenvragen overdragen naar de bestaande oefensetbouwer. Daar worden de vragen alvast geselecteerd; de docent vult zelf de naam en instructie in en beslist of de set wordt opgeslagen of gedeeld.
 
 ## Gegevensbron en actualisatie
 
@@ -13,6 +13,7 @@ Een context kan als bronmateriaal of inspiratie dienen voor eigen toetsopgaven, 
 - De module schrijft geen kopie van deze contexten naar Supabase en introduceert geen tweede opslagroute.
 - Zodra een nieuwe dataset met nieuwe contextgroepen wordt gepubliceerd, verschijnen die na het opnieuw laden van de docentomgeving automatisch in de bibliotheek.
 - Toegang blijft onder de bestaande docentlogin en bestaande rolcontrole (admin of teacher).
+- De pagina gebruikt dezelfde hoofdnavigatie als de andere onderdelen. De links Biologie & actualiteit en Pedagogiek & didactiek openen de bijbehorende weergave in bibliotheek.html.
 
 ## Filters en koppelingen
 
@@ -69,7 +70,9 @@ De lijst is bewust niet volledig: de examencontextdataset bevat geen representat
 ## Technische onderdelen
 
 - assets/js/contextenbibliotheek.mjs: bouwt de index en rendert filters, contextlijst en detailweergave.
-- toetsen.html: tabnavigatie, container en koppeling naar de bestaande oefensetselectie.
+- contextenbibliotheek.html: zelfstandige vierde pagina in de hoofdnavigatie, met de bestaande docentauthenticatie.
+- bibliotheek.html: vier hoofdonderdelen en ondersteuning voor directe links naar Biologie & actualiteit of Pedagogiek & didactiek.
+- toetsen.html: ontvangt een contextgroep-id en selecteert de bijbehorende examenvragen in de bestaande oefensetbouwer.
 - tests/contextenbibliotheek.test.mjs: test de aggregatie van hoofd- en aanvullende rubriceringen, de havo/vwo-scheiding en contexten zonder directe match.
 - tests/contextenbibliotheek-browser-test.cjs: browsercontrole van laden, zoeken, fragmentweergave, vragen toevoegen en mobiele breedte.
 
