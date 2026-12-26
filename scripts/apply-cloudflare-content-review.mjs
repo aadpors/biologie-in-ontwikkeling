@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
+import { listManifestExamKeys } from "./create-review-batch.mjs";
 import {
   CLOUDFLARE_MODELS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
@@ -125,6 +126,19 @@ function main() {
   }
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
+  if (review.examPriority !== undefined) {
+    const currentExamKeys = new Set(listManifestExamKeys(manifest));
+    const state = review.examPriority;
+    const validKeys = values => Array.isArray(values) &&
+      values.every(value => typeof value === "string" && /^(havo|vwo)-20[0-9]{2}-t[1-3]$/.test(value)) &&
+      new Set(values).size === values.length;
+    if (state?.schemaVersion !== 1 || state.initialized !== true ||
+        !validKeys(state.knownExamKeys) || !validKeys(state.pendingExamKeys) ||
+        state.knownExamKeys.some(key => !currentExamKeys.has(key)) ||
+        state.pendingExamKeys.some(key => !state.knownExamKeys.includes(key) || !currentExamKeys.has(key))) {
+      throw new Error("De examenvoorrangswachtrij is ongeldig of wijkt af van het actuele manifest; niets toegepast.");
+    }
+  }
   const ledgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
   const ledger = fs.existsSync(ledgerPath)
     ? readJson(ledgerPath, "Cloudflare-reviewledger")
@@ -385,6 +399,7 @@ function main() {
   }
 
   ledger.generatedAt = new Date().toISOString();
+  if (review.examPriority !== undefined) ledger.examPriority = review.examPriority;
   ledger.models = review.models;
   ledger.lastSourceSnapshot = review.sourceSnapshot;
   ledger.lastRun = {
@@ -409,7 +424,7 @@ function main() {
   // This changes audit scheduling metadata only; no review status is applied.
   const onlyDeferredResults = review.results.length > 0 &&
     review.results.every(item => item.status === "deferred");
-  if (applied.length > 0 || onlyDeferredResults) {
+  if (applied.length > 0 || onlyDeferredResults || review.examPriority !== undefined) {
     writeJson(ledgerPath, ledger);
   }
 
