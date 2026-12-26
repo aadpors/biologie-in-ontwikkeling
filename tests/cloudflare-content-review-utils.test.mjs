@@ -584,6 +584,83 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   }).errors.includes("unknown_ce_2028_endterm_code"));
 });
 
+test("official CvTE PDF layout validates references split across subdomain heading and numbered specification", () => {
+  const realisticTaxonomy = {
+    levels: { havo: { "2028": { endterms: [{
+      code: "M2",
+      label: "M2 · Stofwisseling van de cel",
+      concepts: ["M2.1 Homeostase"]
+    }] } } },
+    rubriceringGuidance2028: {
+      masteryLevels: { havo: { benoemen: ["Benoemen", "Herkennen"] } }
+    }
+  };
+  const realisticResult = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "M2",
+      endterm_label: "M2 · Stofwisseling van de cel",
+      concept_code: "M2.1 Homeostase",
+      rationale: "De vraag toetst herkenning van een celonderdeel en de relatie met homeostase.",
+      specification_ref: "M2.1, specificatie 1",
+      mastery_level: "benoemen",
+      mastery_verb: "Benoemen",
+      evidence: "In het correctievoorschrift wordt gevraagd de kenmerken van het betrokken celonderdeel te benoemen.",
+      additional_matches: []
+    },
+    uncertainties: []
+  };
+  const officialPdfText = [
+    "M2.1   Homeostase (B2.1)",
+    "Specificatie",
+    "De kandidaat kan in een context:",
+    "1 benoemen wat de kenmerken van bacteriën zijn;",
+    "2 benoemen wat de kenmerken van virussen zijn;",
+    "M2.2   Transport (B2.2)",
+    "Specificatie",
+    "De kandidaat kan in een context:",
+    "1 uitleggen dat stoffen door membranen passeren."
+  ].join("\\n");
+  const valid = validateSyllabusResult(realisticResult, {
+    question, taxonomy: realisticTaxonomy, level: "havo", specificationText: officialPdfText
+  });
+  assert.equal(valid.valid, true, valid.errors.join(", "));
+  const wrongNumber = structuredClone(realisticResult);
+  wrongNumber.current.specification_ref = "M2.1, specificatie 3";
+  assert.ok(validateSyllabusResult(wrongNumber, {
+    question, taxonomy: realisticTaxonomy, level: "havo", specificationText: officialPdfText
+  }).errors.includes("primary_specification_ref_not_found_in_official_syllabus_text"));
+});
+
+test("domain A skill reference is validated against its official subdomain heading", () => {
+  const skillTaxonomy = {
+    levels: { havo: { "2028": { endterms: [{
+      code: "A5", label: "A5 · Onderzoeken", concepts: ["Onderzoeken"]
+    }] } } },
+    rubriceringGuidance2028: { masteryLevels: { havo: {} } }
+  };
+  const skillResult = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "A5", endterm_label: "A5 · Onderzoeken", concept_code: "Onderzoeken",
+      rationale: "De opdracht vraagt om een zelfstandige onderzoeksvraag en aanpak.",
+      specification_ref: "A5", mastery_level: "vaardigheid", mastery_verb: "n.v.t.",
+      evidence: "De vraag vraagt expliciet een onderzoeksvraag te formuleren en te onderbouwen.",
+      additional_matches: []
+    },
+    uncertainties: []
+  };
+  const officialPdfText = "Subdomein A5. Onderzoeken\\nSpecificatie\\nDe kandidaat kan in contexten een onderzoek uitvoeren.";
+  const valid = validateSyllabusResult(skillResult, {
+    question, taxonomy: skillTaxonomy, level: "havo", specificationText: officialPdfText
+  });
+  assert.equal(valid.valid, true, valid.errors.join(", "));
+});
+
 test("syllabus mapping with weak rationale or evidence is rejected", () => {
   const result = {
     status: "ready",

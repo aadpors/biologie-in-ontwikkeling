@@ -530,6 +530,54 @@ export function settleNeuronReservation(usage, reservedNeurons, measuredNeurons)
   };
 }
 
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\export function validateSyllabusResult(result, { question, taxonomy, specificationText, level: suppliedLevel }) {");
+}
+
+function hasOfficialSpecificationReference(specificationText, specificationRef, term) {
+  const text = String(specificationText || "");
+  const reference = String(specificationRef || "").trim();
+  if (!text || !reference || !term) return false;
+  if (text.toLowerCase().includes(reference.toLowerCase())) return true;
+
+  // Domain A skills use the end-term code itself as the reference.
+  // Their official PDF headings are typically split across lines, e.g.
+  // "Subdomein A5. Onderzoeken" followed by "Specificatie".
+  if (String(term.code || "").startsWith("A")) {
+    const codePattern = new RegExp(
+      "^\\s*(?:Subdomein\\s+)?"+ escapeRegExp(term.code) + "\\b",
+      "im"
+    );
+    return codePattern.test(text);
+  }
+
+  // In official CvTE source PDFs, the subdomain heading, the word
+  // "Specificatie", and its numbered specifications are separate text lines.
+  // A normalized reference like "M2.1, specificatie 1" is therefore not
+  // necessarily a literal substring of the extracted PDF text.
+  const parsed = reference.match(/^([MOP]\\d+\\.\\d+),\\s*specificatie\\s+(\\d+)$/i);
+  if (!parsed) return false;
+  const subdomainCode = parsed[1];
+  const requestedNumber = Number(parsed[2]);
+  const lines = text.split(/\\r?\\n/);
+  const headingPattern = new RegExp("^\\\\s*" + escapeRegExp(subdomainCode) + "\\\\s+\\\\S", "i");
+  const nextHeadingPattern = /^\\s*(?:[MOP]\\d+\\.\\d+\\s+\\S|(?:Subdomein|Domein)\\s+[A-Z]\\d+\\b)/i;
+
+  for (let index = 0; index < lines.length; index += 1) {
+    if (!headingPattern.test(lines[index])) continue;
+    let end = index + 1;
+    while (end < lines.length && !nextHeadingPattern.test(lines[end])) end += 1;
+    const section = lines.slice(index + 1, end);
+    const specificationIndex = section.findIndex(line => /^\\s*Specificatie\\s*$/i.test(line));
+    if (specificationIndex < 0) continue;
+    for (const line of section.slice(specificationIndex + 1)) {
+      const numbered = line.match(/^\\s*(\\d{1,2})[.)]?\\s+\\S/);
+      if (numbered && Number(numbered[1]) === requestedNumber) return true;
+    }
+  }
+  return false;
+}
+
 export function validateSyllabusResult(result, { question, taxonomy, specificationText, level: suppliedLevel }) {
   const errors = [];
   const level = suppliedLevel || (question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo");
@@ -568,7 +616,7 @@ export function validateSyllabusResult(result, { question, taxonomy, specificati
           String(verb).toLowerCase() === String(assignment.mastery_verb || "").toLowerCase()
         )) errors.push(label + "_mastery_verb_not_in_syllabus_taxonomy");
       }
-      if (!String(specificationText || "").toLowerCase().includes(specificationRef.toLowerCase())) {
+      if (!hasOfficialSpecificationReference(specificationText, specificationRef, term)) {
         errors.push(label + "_specification_ref_not_found_in_official_syllabus_text");
       }
       if (String(assignment.rationale || "").trim().length < 20 || String(assignment.evidence || "").trim().length < 20) {
@@ -680,14 +728,20 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
         "Gebruik geen SLO-indeling vanaf 2029 en geen uitsluitend-SE-onderdelen.",
         "Vwo A15/A16 heeft een broninconsistentie: wijs deze codes niet toe; geef control_required.",
         "Havo P4.4 blijft P4.4 met officiële crosswalk F2. Bedenk geen F2.4.",
-        "Beheersingsniveau komt uit de specificatie, werkwoord uit de exacte kandidaat-specificatie, niet uit de vraagformulering.",
+        "Beheersingsniveau komt uitsluitend uit de officiële specificatieregel, niet uit de vraagformulering.",
+        "Kies mastery_level uitsluitend als exacte sleutel uit de meegeleverde validMasteryLevels. Kies mastery_verb uitsluitend uit de bij die sleutel vermelde werkwoorden.",
+        "Voor domein A is mastery_level altijd \`vaardigheid\` en mastery_verb altijd \`n.v.t.\`.",
+        "Gebruik voor een vakinhoudelijk subdomein exact de genormaliseerde vorm \`M2.1, specificatie 1\` (code, komma, specificatie, nummer). De code en het nummer moeten samen voorkomen in de genummerde lijst onder het kopje Specificatie van dat subdomein in de officiële syllabus. Kopieer geen losse nummering uit een ander subdomein.",
+        "additional_matches is altijd een array. Gebruik [] als geen tweede eindterm zelfstandig en rechtstreeks wordt getoetst; gebruik nooit null en laat het veld nooit weg.",
         "Geef uitsluitend JSON volgens het gevraagde schema. Verzin geen details. Bij twijfel: control_required."
       ].join("\n"),
       primary: {
         task: "Maak een detailrubricering aan de actieve CvTE-syllabus.",
         source,
         validEndterms: validCodes,
+        validMasteryLevels: taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {},
         officialSyllabusSpecificationText: syllabus,
+        specificationReferenceRule: "Domein A: exact de eindtermcode, bijvoorbeeld A5. Vakinhoudelijk: exact '<subdomeincode>, specificatie <nummer>', bijvoorbeeld 'M2.1, specificatie 1'. Het nummer moet in de genummerde Specificatie-lijst van precies dat subdomein voorkomen.",
         outputSchema: {
           status: "ready|control_required",
           questionId: question.questionId,
@@ -701,26 +755,29 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
             mastery_level: "vaardigheid of exacte sleutel uit masteryLevels",
             mastery_verb: "n.v.t. voor domein A; anders exact toegestaan werkwoord",
             evidence: "minstens 20 tekens; concreet bewijs uit vraag/context/CV",
-            additional_matches: [{
-              endterm_code: "optionele tweede rechtstreeks getoetste eindterm",
+            additional_matches: [],
+            additional_match_item_schema: {
+              endterm_code: "exacte code uit validEndterms",
               endterm_label: "exact label",
               concept_code: "exact concept",
               rationale: "minstens 20 tekens",
-              specification_ref: "exacte specificatie",
-              mastery_level: "exact niveau",
-              mastery_verb: "exact toegestaan werkwoord",
+              specification_ref: "exacte specificatie volgens specificationReferenceRule",
+              mastery_level: "exacte sleutel uit validMasteryLevels",
+              mastery_verb: "exact werkwoord uit de bijbehorende lijst",
               evidence: "minstens 20 tekens; concreet bewijs voor de aanvullende match",
               role: "waarom dit een zelfstandige tweede match is"
-            }]
+            }
           },
           uncertainties: []
         }
       },
       reviewer: () => ({
-        task: "Voer zelfstandig een volledige CE-2028-detailrubricering uit op basis van uitsluitend independentSource (inclusief beschikbare pagina's uit de originele opgaven-PDF), de officiële syllabus en validEndterms. Je krijgt geen rubricering of kandidaatuitkomst van een ander model te zien. Leid zelf de primaire eindterm, het concept, de exacte specificatie, het beheersingsniveau en het werkwoord af, plus eventuele zelfstandige aanvullende matches. Controleer vraag, contextbeelden en het officiële correctievoorschrift samen. Gebruik geen SLO-indeling vanaf 2029 en geen uitsluitend-SE-onderdelen. Vwo A15/A16 heeft een broninconsistentie: kies control_required. Havo P4.4 blijft P4.4 met officiële crosswalk F2; bedenk geen F2.4. Geef bij twijfel reject of assessment.status=control_required. Vul de vier checks alleen true in als je ze werkelijk hebt uitgevoerd.",
+        task: "Voer zelfstandig een volledige CE-2028-detailrubricering uit op basis van uitsluitend independentSource (inclusief beschikbare pagina's uit de originele opgaven-PDF), de officiële syllabus, validEndterms en validMasteryLevels. Je krijgt geen rubricering of kandidaatuitkomst van een ander model te zien. Leid zelf de primaire eindterm, het concept, de exacte specificatie, het beheersingsniveau en het werkwoord af, plus eventuele zelfstandige aanvullende matches. Controleer vraag, contextbeelden en het officiële correctievoorschrift samen. Gebruik geen SLO-indeling vanaf 2029 en geen uitsluitend-SE-onderdelen. Vwo A15/A16 heeft een broninconsistentie: kies control_required. Havo P4.4 blijft P4.4 met officiële crosswalk F2; bedenk geen F2.4. Geef bij twijfel reject of assessment.status=control_required. Vul de vier checks alleen true in als je ze werkelijk hebt uitgevoerd.",
         independentSource,
         officialSyllabusSpecificationText: syllabus,
         validEndterms: validCodes,
+        validMasteryLevels: taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {},
+        specificationReferenceRule: "Domein A: exacte eindtermcode; vakinhoudelijk: '<subdomeincode>, specificatie <nummer>' en dat nummer moet in de genummerde Specificatie-lijst van dat subdomein staan.",
         outputSchema: {
           verdict: "pass|reject",
           questionId: question.questionId,
@@ -735,14 +792,15 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
               mastery_level: "exact niveau",
               mastery_verb: "exact toegestaan werkwoord"
             },
-            additional_matches: [{
+            additional_matches: [],
+            additional_match_item_schema: {
               endterm_code: "exacte code",
               endterm_label: "exact label",
               concept_code: "exact concept",
-              specification_ref: "exacte syllabusreferentie",
-              mastery_level: "exact niveau",
-              mastery_verb: "exact toegestaan werkwoord"
-            }],
+              specification_ref: "exacte syllabusreferentie volgens specificationReferenceRule",
+              mastery_level: "exacte sleutel uit validMasteryLevels",
+              mastery_verb: "exact werkwoord uit de bijbehorende lijst"
+            },
             uncertainties: []
           },
           checks: { source_content: true, taxonomy_or_table_index: true, official_answer_alignment: true, policy_and_uncertainty: true },
