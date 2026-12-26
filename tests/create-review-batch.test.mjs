@@ -205,7 +205,7 @@ test("newly published exams are detected after the initial baseline and get excl
   assert.deepEqual(baseline.knownExamKeys, ["havo-2022-t1"]);
 
   const id = "vwo-2026-t1-q01";
-  const fingerprint = hash("new-exam");
+  const fingerprint = digest("new-exam");
   const bundlePath = "questions/new-exam.json";
   const bundle = structuredClone(data.bundles["questions/q1.json"]);
   bundle.questionId = id;
