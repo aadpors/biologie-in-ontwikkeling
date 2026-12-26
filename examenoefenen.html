@@ -363,7 +363,7 @@ const { createClient } = await (localPreview ? import("./preview/practice-set-co
 const { buildExamContentSequence } = window.BioScopeExamContentSequence;
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const aiCoachConfig=window.BIOSCOPE_AI_COACH_CONFIG||{enabled:false,endpoint:""};
-const AI_COACH_ENABLED=aiCoachConfig.enabled===true&&typeof aiCoachConfig.endpoint==="string"&&/^https:\/\//i.test(aiCoachConfig.endpoint);
+const AI_COACH_ENABLED=aiCoachConfig.enabled===true&&aiCoachConfig.releaseApproved===true&&typeof aiCoachConfig.endpoint==="string"&&/^https:\/\//i.test(aiCoachConfig.endpoint);
 const aiCoachAvailableQuestionIds=new Set();
 async function loadAiCoachAvailability(){
  aiCoachAvailableQuestionIds.clear();
