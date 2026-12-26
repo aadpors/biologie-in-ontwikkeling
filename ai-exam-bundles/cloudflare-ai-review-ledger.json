@@ -180,7 +180,7 @@
       }
     }
   },
-  "generatedAt": "2026-12-26T13:00:34.922Z",
+  "generatedAt": "2026-12-26T14:48:49.285Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/qwen/qwen3.8-27b"
@@ -221,13 +221,13 @@
     ],
     "priorityExamKeys": [],
     "manifestSha256": "8c363b73c9b9e918edfad84689f063155b0ae1baf94f1482dd07ef22d4b8098d",
-    "binasProgressSha256": "049b91d9beb1678f83c103587a8a5d4b6782a729b338d85563c2059f26739c02",
+    "binasProgressSha256": "8774ce860d8261b4b48804f7de522b15090922090654c5b121ca9eaab50fd50f",
     "rubricQuestionCount": 1189,
     "rubricQuestionIdsSha256": "0c7cec2997caeb2ebcad9812d455cd9b62e57da6c8bd840ed191d080739a1ed7"
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2026-12-26T13:00:33.409Z",
+    "createdAt": "2026-12-26T14:48:48.255Z",
     "selectedQuestionCount": 8,
     "processedCount": 0,
     "appliedCount": 0,
