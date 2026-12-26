@@ -766,7 +766,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
         "Voor domein A is mastery_level altijd \`vaardigheid\` en mastery_verb altijd \`n.v.t.\`.",
         "Gebruik voor een vakinhoudelijk subdomein exact de genormaliseerde vorm \`M2.1, specificatie 1\` (code, komma, specificatie, nummer). De code en het nummer moeten samen voorkomen in de genummerde lijst onder het kopje Specificatie van dat subdomein in de officiële syllabus. Kopieer geen losse nummering uit een ander subdomein.",
         "additional_matches is altijd een array. Gebruik [] als geen tweede eindterm zelfstandig en rechtstreeks wordt getoetst; gebruik nooit null en laat het veld nooit weg.",
-        "uncertainties is altijd een verplicht top-level JSON-array. Gebruik exact [] als alle gegevens en controles voldoende onderbouwd zijn; laat dit veld nooit weg. Bij onzekerheid: status control_required en een concrete reden in uncertainties."
+        "uncertainties is altijd een verplicht top-level JSON-array. Gebruik exact [] als alle gegevens en controles voldoende onderbouwd zijn; laat dit veld nooit weg. Bij onzekerheid: status control_required en een concrete reden in uncertainties.",
         "Geef uitsluitend JSON volgens het gevraagde schema. Verzin geen details. Bij twijfel: control_required."
       ].join("\n"),
       primary: {
