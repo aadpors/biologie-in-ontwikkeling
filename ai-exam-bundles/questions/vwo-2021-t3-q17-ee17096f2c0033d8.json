@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2021-t3-q17",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "3c05bf54aeca0d4824d840a6080696d9cc46596953816dfd1d830d94b1b1e8c5",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "45ac916f16f8fb8a7e46-context-03",
+    "title": "Baby met drie ouders",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797716109081-55",
+        "title": "Baby met drie ouders",
+        "order": 8,
+        "pageNumber": 9
+      },
+      {
+        "id": "auto-context-before-p10-q17",
+        "title": "Baby met drie ouders",
+        "order": 9,
+        "pageNumber": 10
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t3-q17",
+    "number": 17,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      },
+      {
+        "letter": "E"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en cellen",
+      "concept": "M1.1 DNA",
+      "end": "M1 · Eiwitsynthese",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M1",
+          "official_codes": [
+            "B1"
+          ],
+          "endterm": "M1 · Eiwitsynthese",
+          "concept_code": "M1.1 DNA",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag lokaliseert een basevervanging in het coderende mitochondriale DNA en vraagt welke nucleotiden zijn verwisseld.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij mitochondriale donatie krijgt een embryo kern-DNA van de ouders en mitochondriaal DNA van een donor."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft C. Denk aan welk DNA in de mitochondria zit en hoe de mitochondriale bijdrage van de donor verschilt van het kern-DNA."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-08.png",
+      "sha256": "ea255e7878a5c683aa25c26c7fa700c1ed5993ffb92b7eee207a5120bb41d37e",
+      "contentType": "image/png",
+      "sizeBytes": 26776,
+      "alt": "Contextfragment 8 bij Baby met drie ouders"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-09.png",
+      "sha256": "f2d037b984b623c78dcd0d5642eff0fcd245b055af3493d7ddb559c065b9bc83",
+      "contentType": "image/png",
+      "sizeBytes": 128891,
+      "alt": "Contextfragment 9 bij Baby met drie ouders"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/opgaven_fragments/selected-question-17-6e5997f67e3f.png",
+      "sha256": "3dd511a594461c6a950c8f00df05606bfe6cdccafe11c34874b112f639cf0202",
+      "contentType": "image/png",
+      "sizeBytes": 54171,
+      "alt": "Examenopgave 17"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t3-mcq-17.jpg?v=98f4569dd173b8cf81e923606b6336d5693d0a90a954b538fdbbf3f1e616a347",
+      "sha256": "98f4569dd173b8cf81e923606b6336d5693d0a90a954b538fdbbf3f1e616a347",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2587,
+      "alt": "Officieel correctievoorschrift bij vraag 17"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t3-q17",
+    "contextGroupId": "45ac916f16f8fb8a7e46-context-03"
+  }
+}

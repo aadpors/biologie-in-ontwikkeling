@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2025-t1-q11",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "de50512a3604423ae005a3c899406bd245a4e5707f7a605c8ecc3c38d3d22823",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "a48e776ab50b1fb414a3-context-02",
+    "title": "Fanconi-anemie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q11",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 6,
+        "pageNumber": 6
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t1-q11",
+    "number": 11,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Eileens moeder heeft geen FA.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "Eileens vader heeft geen FA.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "Eileens broer heeft geen FA.",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "Eileens opa aan moeders kant heeft geen FA.",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Erfelijke eigenschap",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E4"
+          ],
+          "endterm": "M7 · Erfelijke eigenschap",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag gebruikt een stamboom om te bepalen dat Fanconi-anemie in deze familie niet X-chromosomaal recessief overerft.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Fanconi-anemie is een erfelijke aandoening. Denk na over de overervingswijze en de kans dat een kind de aandoening krijgt."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft B. Gebruik de stamboom/genotypen en onderscheid dragerschap van het daadwerkelijk hebben van de aandoening; exacte optie-redenering nog visueel controleren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-06.png",
+      "sha256": "7546390a14a5acc8ab5644040cdd0d70fb9d114e36fcdfa33754b99baa275838",
+      "contentType": "image/png",
+      "sizeBytes": 78954,
+      "alt": "Contextfragment 6 bij Fanconi-anemie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-11-c59182bfd9a8.png",
+      "sha256": "5098d521717772f618ae097aa8675e98ef0a85ba68c2b61d93180917629d0d93",
+      "contentType": "image/png",
+      "sizeBytes": 21554,
+      "alt": "Examenopgave 11"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t1-mcq-11.jpg?v=7f41ca18df46cf2c0a789d02df14509f9d4bcae143f9ad28018cb6e16d52e71c",
+      "sha256": "7f41ca18df46cf2c0a789d02df14509f9d4bcae143f9ad28018cb6e16d52e71c",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2580,
+      "alt": "Officieel correctievoorschrift bij vraag 11"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "ha-1018-a-25-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t1-q11",
+    "contextGroupId": "a48e776ab50b1fb414a3-context-02"
+  }
+}

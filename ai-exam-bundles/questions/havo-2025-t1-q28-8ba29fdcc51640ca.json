@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2025-t1-q28",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "8f6422af4f49b3a63f3252bcda6262d5907ac49598ed065a39ba88290f5b3e47",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 1
+  },
+  "context": {
+    "id": "a48e776ab50b1fb414a3-context-04",
+    "title": "De Bajau",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p12-q26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 11,
+        "pageNumber": 12
+      },
+      {
+        "id": "auto-context-between-p12-26-27",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 12,
+        "pageNumber": 12
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t1-q28",
+    "number": 28,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "in de alvleesklier",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "in de lever",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "in de nieren",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.6 Transport",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.6 Transport",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag benoemt de lever als orgaan waar oude rode bloedcellen worden afgebroken en bestanddelen worden verwerkt.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "De milt kan bij duiken een rol spelen in de beschikbaarheid van rode bloedcellen."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft B. Denk aan het samentrekken van de milt en het vrijgeven van extra rode bloedcellen aan de bloedsomloop."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-11.png",
+      "sha256": "2eedef978eec765ba12789f28053337d1b67834043beca8784f6e495d61aa309",
+      "contentType": "image/png",
+      "sizeBytes": 86604,
+      "alt": "Contextfragment 11 bij De Bajau"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/contexts/selected-context-12.png",
+      "sha256": "2ac4518930e1eef589825523bf325086f70ee697f2310bfbdce3d491cbf14dc7",
+      "contentType": "image/png",
+      "sizeBytes": 16452,
+      "alt": "Contextfragment 12 bij De Bajau"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-28-f69a2991f239.png",
+      "sha256": "406a35bdd8312c3647f94fdfba2dacb3ed1f59f28da7ff2fd3f9d587c01d712a",
+      "contentType": "image/png",
+      "sizeBytes": 16332,
+      "alt": "Examenopgave 28"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t1-mcq-28.jpg?v=821b312535a8c6add1e75eddecd3c74652d288499d1dee833134f8f79690f205",
+      "sha256": "821b312535a8c6add1e75eddecd3c74652d288499d1dee833134f8f79690f205",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2658,
+      "alt": "Officieel correctievoorschrift bij vraag 28"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "ha-1018-a-25-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/sources/ha-1018-a-25-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t1-q28",
+    "contextGroupId": "a48e776ab50b1fb414a3-context-04"
+  }
+}

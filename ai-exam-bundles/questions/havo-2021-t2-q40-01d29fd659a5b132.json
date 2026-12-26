@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2021-t2-q40",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "4a2443047e5f4ab59aa3594a5b979f0d2961f0dee5a84b8c07d065f7e7aa5831",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "6adaf2182fe55f7c55d6-context-06",
+    "title": "Boerderijstof beschermt tegen astma",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      39,
+      40,
+      41,
+      42
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p22-q39",
+        "title": "Boerderijstof beschermt tegen astma",
+        "order": 18,
+        "pageNumber": 22
+      },
+      {
+        "id": "auto-context-between-p22-39-40",
+        "title": "Boerderijstof beschermt tegen astma",
+        "order": 19,
+        "pageNumber": 22
+      },
+      {
+        "id": "auto-context-before-p23-q41",
+        "title": "Boerderijstof beschermt tegen astma",
+        "order": 20,
+        "pageNumber": 23
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t2-q40",
+    "number": 40,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": "O3.1, specificatie 3",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De vraag toetst waarom na sensibilisering tijd nodig is voordat een specifieke afweerreactie antistoffen heeft gevormd. Dit betreft de werking van de verworven (specifieke) afweer.",
+          "evidence": "Vraag 40 vraagt waarom een week wordt gewacht na de eerste blootstelling aan huisstof. Het correctievoorschrift geeft antwoord C: bij een specifieke afweerreactie duurt het enkele dagen voordat antistoffen zijn gevormd.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Na een eerste blootstelling moet het afweersysteem tijd krijgen om een specifieke reactie op te bouwen."
+    },
+    {
+      "stage": 2,
+      "text": "Bij specifieke afweer moeten passende B-cellen worden geactiveerd en antistoffen gevormd. Dat duurt enkele dagen; daarom wordt een week gewacht. CV C."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-18.png",
+      "sha256": "1eedae7d5573bd8b90b8d8d773335130777989d2ecc603f8d793067b59d6d682",
+      "contentType": "image/png",
+      "sizeBytes": 41491,
+      "alt": "Contextfragment 18 bij Boerderijstof beschermt tegen astma"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-19.png",
+      "sha256": "bccf1be9faf333b109a4719f1e2d1970249ca63dfdfc68e3f273dc5442a6cac7",
+      "contentType": "image/png",
+      "sizeBytes": 76552,
+      "alt": "Contextfragment 19 bij Boerderijstof beschermt tegen astma"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/contexts/selected-context-20.png",
+      "sha256": "17c739a747446e8893f22724feaedc7c5a1d373841aa64ec036a42a592158c30",
+      "contentType": "image/png",
+      "sizeBytes": 23642,
+      "alt": "Contextfragment 20 bij Boerderijstof beschermt tegen astma"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/derived/opgaven_fragments/selected-question-40-48afbc264d27.png",
+      "sha256": "b117673fcbf204c9e76c164175c9747fe327fef47f923e880b1f5a6b002969e4",
+      "contentType": "image/png",
+      "sizeBytes": 49598,
+      "alt": "Examenopgave 40"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t2-mcq-40.jpg?v=f61cffb14792f7a5708218875738f11d4fd570b56e1631df7bef4babcfbecde9",
+      "sha256": "f61cffb14792f7a5708218875738f11d4fd570b56e1631df7bef4babcfbecde9",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2678,
+      "alt": "Officieel correctievoorschrift bij vraag 40"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "HA-1018-a-21-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6adaf2182fe55f7c55d6/sources/HA-1018-a-21-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t2-q40",
+    "contextGroupId": "6adaf2182fe55f7c55d6-context-06"
+  }
+}

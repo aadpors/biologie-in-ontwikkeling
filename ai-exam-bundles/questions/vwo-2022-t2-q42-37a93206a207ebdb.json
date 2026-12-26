@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2022-t2-q42",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d96373a0a65f3325eaeb9de503fd3ea5cb6547ab0972af24cca57318197d531c",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "b8ef3f627c0d6e3f89a2-context-06",
+    "title": "Mosselen voorkomen vissterfte",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      40,
+      41,
+      42,
+      43
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p22-q40",
+        "title": "Mosselen voorkomen vissterfte",
+        "order": 15,
+        "pageNumber": 22
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t2-q42",
+    "number": 42,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P1.2 Kringloop",
+      "end": "P1 · Regulatie van ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P1",
+          "official_codes": [
+            "B8"
+          ],
+          "endterm": "P1 · Regulatie van ecosystemen",
+          "concept_code": "P1.2 Kringloop",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen kringlopen en transport van stoffen in ecosystemen. De vraag vraagt om Uit het antwoord moet blijken dat   (onder invloed van de wind) door vermenging meer mineralen beschikbaa; dat sluit aan bij P1.2 Kringloop.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Wind kan waterlagen mengen en voedingsstoffen of CO2 naar de bovenste waterlaag brengen."
+    },
+    {
+      "stage": 2,
+      "text": "Aan het oppervlak is meer licht beschikbaar; met meer nutriënten en CO2 kan fotosynthese en algengroei toenemen."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (onder invloed van de wind) door vermenging meer mineralen\nbeschikbaar komen (voor de voortgezette assimilatie) / meer CO2\nbeschikbaar komt (voor de fotosynthese)                             1\n•   er aan de oppervlakte meer licht is / meer fotosynthese kan optreden\n(waardoor de groeisnelheid hoger is)                                 1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-15.png",
+      "sha256": "92fa5c080afcb17a0fe752da0d3180e5cd0596d3475007ab9e54a07fae1832b0",
+      "contentType": "image/png",
+      "sizeBytes": 62314,
+      "alt": "Contextfragment 15 bij Mosselen voorkomen vissterfte"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-42-d4f411821a1f.png",
+      "sha256": "5a9adb26a4059845eb3bf7f5dc899df45643ca6814a9a1a3e15884e025bf0f0e",
+      "contentType": "image/png",
+      "sizeBytes": 65103,
+      "alt": "Examenopgave 42"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t2-open-42.jpg?v=4d24fcb1ac9a266e364689eb3b4744da63d88d5c3fbe95c7c524b146537e61b7",
+      "sha256": "4d24fcb1ac9a266e364689eb3b4744da63d88d5c3fbe95c7c524b146537e61b7",
+      "contentType": "image/jpeg",
+      "sizeBytes": 55256,
+      "alt": "Officieel correctievoorschrift bij vraag 42"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t2-q42",
+    "contextGroupId": "b8ef3f627c0d6e3f89a2-context-06"
+  }
+}

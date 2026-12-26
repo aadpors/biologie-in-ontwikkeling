@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2024-t1-q02",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "d669153338872847ced677fbc961e259484a0b699e229f12369011521db607ab",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "aabc9d111d7b4b5ba4fc-context-01",
+    "title": "Nicotine tijdens de vroege embryonale ontwikkeling",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t1-q02",
+    "number": 2,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 3,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M4.2 Celcommunicatie",
+      "end": "M4 · Moleculaire en cellulaire interactie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M4",
+          "official_codes": [
+            "D1",
+            "D2"
+          ],
+          "endterm": "M4 · Moleculaire en cellulaire interactie",
+          "concept_code": "M4.2 Celcommunicatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst M4.2 Celcommunicatie binnen het thema regeling en homeostase. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat • (doordat nicotine niet wordt afgebroken door acetylcholinesterase) nicotine langer/vaker gebonden is aan de (acetylcholine)receptoren .",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Nicotine wordt niet door acetylcholinesterase afgebroken zoals acetylcholine en kan daardoor langer aan acetylcholinereceptoren gebonden blijven."
+    },
+    {
+      "stage": 2,
+      "text": "Langdurige receptoractivatie leidt tot meer dopamineafgifte in de synapsspleet en meer actiepotentialen in het postsynaptische neuron; nicotine bindt niet per se sterker."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   (doordat nicotine niet wordt afgebroken door acetylcholinesterase)\nnicotine langer/vaker gebonden is aan de (acetylcholine)receptoren\n(dan acetylcholine, zodat er meer actiepotentialen ontstaan in het\npresynaptische deel),                                             1\n•   (waardoor bij nicotine) meer/langduriger dopamine vrijkomt (in de\nsynapsspleet),                                                   1\n•   (waardoor bij nicotine) meer actiepotentialen/impulsen ontstaan (in het\npostsynaptisch neuron, zodat het beloningscentrum meer geactiveerd\nwordt).                                                          1\nOpmerkingen\n   Als de kandidaat een juiste redenatie maakt vanuit acetylcholine,\nscorepunten toekennen naar analogie met het correctievoorschrift.\n   Als de kandidaat noteert dat nicotine sterker bindt, het eerste\nscorepunt niet toekennen.",
+    "maxPoints": 3,
+    "cvMaxPoints": 3,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/contexts/selected-context-01.png",
+      "sha256": "af419099fbe60328b9196c9af9254250ba63f362142b3ed3be640497e2a6a4a4",
+      "contentType": "image/png",
+      "sizeBytes": 118987,
+      "alt": "Contextfragment 1 bij Nicotine tijdens de vroege embryonale ontwikkeling"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/opgaven_fragments/selected-question-02-f90718974b31.png",
+      "sha256": "d79678219bd4292ccae2b8a3b03370542bab20850c9d6309733dd94a77e68747",
+      "contentType": "image/png",
+      "sizeBytes": 20026,
+      "alt": "Examenopgave 2"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t1-open-2.jpg?v=2fa2becd0b5b0abfc328653242ca5ce6e4c336bf56d395ae446387806ad35713",
+      "sha256": "2fa2becd0b5b0abfc328653242ca5ce6e4c336bf56d395ae446387806ad35713",
+      "contentType": "image/jpeg",
+      "sizeBytes": 122832,
+      "alt": "Officieel correctievoorschrift bij vraag 2"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c-a.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c-a.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t1-q02",
+    "contextGroupId": "aabc9d111d7b4b5ba4fc-context-01"
+  }
+}

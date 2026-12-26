@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2021-t1-q26",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "109808c3f76a101544d0b93e8d58b0b5101ea2c21f2b6358f6cb3f734960b06c",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "f0a2f11e42b6c02f96bc-context-04",
+    "title": "Aardappels veredelen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797535525981-56",
+        "title": "Aardappels veredelen",
+        "order": 16,
+        "pageNumber": 14
+      },
+      {
+        "id": "fragment-1797538583369-58",
+        "title": "Aardappels veredelen",
+        "order": 17,
+        "pageNumber": 15
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t1-q26",
+    "number": 26,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      },
+      {
+        "letter": "E"
+      },
+      {
+        "letter": "F"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E3.2"
+          ],
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag bepaalt het aantal mogelijke genotypen bij een eigenschap met twee allelen in tetraploïde aardappelplanten.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een kruising van aardappelplanten moet worden uitgewerkt met de allelen van beide ouders."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft D. Gebruik een kruisingstabel en onderscheid genotypeverhoudingen van fenotypeverhoudingen; exacte optie-redenering nog visueel controleren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png",
+      "sha256": "7e26bb9316e7639855349720c065070bbf844d7f80294aa32cfd3e37d3d63831",
+      "contentType": "image/png",
+      "sizeBytes": 133079,
+      "alt": "Contextfragment 16 bij Aardappels veredelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-17.png",
+      "sha256": "020b408ab785fb887560bb16a5cdd30070ee4b88af550185d589ef7369ccf765",
+      "contentType": "image/png",
+      "sizeBytes": 18490,
+      "alt": "Contextfragment 17 bij Aardappels veredelen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-26-477b8d983a52.png",
+      "sha256": "7625e050ebf306546352b42d532bc1b95fc58d4c1f12c40c831ce2091a580197",
+      "contentType": "image/png",
+      "sizeBytes": 14597,
+      "alt": "Examenopgave 26"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t1-mcq-26.jpg?v=bf2290080ba422890546d9869a77893e3b885eee353564746f19c41313a60c77",
+      "sha256": "bf2290080ba422890546d9869a77893e3b885eee353564746f19c41313a60c77",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2704,
+      "alt": "Officieel correctievoorschrift bij vraag 26"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/sources/VW-1018-a-21-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t1-q26",
+    "contextGroupId": "f0a2f11e42b6c02f96bc-context-04"
+  }
+}

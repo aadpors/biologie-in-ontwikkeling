@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2024-t2-q13",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "e80a5e6de21703859b914510d289c94b3a1ab07e50e99e35b7a4a579c6c2af53",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 2
+  },
+  "context": {
+    "id": "7bb76280054b93554797-context-02",
+    "title": "Bestrijding van ambrosia",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q9",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-between-p7-11-12",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 6,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t2-q13",
+    "number": 13,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M3.2 Celdifferentiatie",
+      "end": "M3 · Zelforganisatie van cellen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M3",
+          "official_codes": [
+            "C1"
+          ],
+          "endterm": "M3 · Zelforganisatie van cellen",
+          "concept_code": "M3.2 Celdifferentiatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst M3.2 Celdifferentiatie binnen het thema cellen en celprocessen. Het correctievoorschrift vraagt om: voorbeelden van een juiste beschrijving bij A:  Het diffusie-oppervlak (A) vermindert doordat longblaasjes afgesloten raken als gevolg van samentrekking van spieren in d.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "83A",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83A in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Gebruik in tabel 83A de wet van Fick: de diffusiesnelheid hangt af van diffusiecoëfficiënt, oppervlak, concentratiegradiënt en diffusieafstand."
+    },
+    {
+      "stage": 2,
+      "text": "Bij astma raken sommige longblaasjes afgesloten: het effectieve diffusie-oppervlak A wordt kleiner. Door minder verse lucht daalt ook het verschil in partiële gasdruk Δc."
+    }
+  ],
+  "editorialNotes": [
+    "Vraagbeeld, context over bronchoconstrictie/slijm en officieel CV visueel gecontroleerd. BiNaS 7 tabel 83A (p. 214) toont longblaasjes en haarvaten en geeft de wet van Fick met D, A en Δc/Δx; deze tabel ondersteunt beide gevraagde veranderingen."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juiste beschrijving bij A:\n  Het diffusie-oppervlak (A) vermindert doordat longblaasjes afgesloten\nraken als gevolg van samentrekking van spieren in de wand van de\nbronchiolen en ophoping van slijm.\n  A wordt kleiner doordat sommige longblaasjes afgesloten zijn.\nvoorbeelden van een juiste beschrijving bij ∆c:\n  Het verschil in partiële gasdruk (∆c) wordt kleiner, omdat door de\nvernauwde luchtwegen als gevolg van slijmophoping de lucht in de\nlongblaasjes minder goed ververst wordt.\n  ∆c neemt af, omdat in de bijna afgesloten longblaasjes minder snel\nverse lucht binnen kan komen.\n•   een juiste beschrijving bij A                                        1\n•   een juiste beschrijving bij ∆c                                        1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-05.png",
+      "sha256": "4c6495d7a0a28db45ecd136cb34daaf123a79a0c7d3e26a3333908285c4cd94d",
+      "contentType": "image/png",
+      "sizeBytes": 120723,
+      "alt": "Contextfragment 5 bij Bestrijding van ambrosia"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/contexts/selected-context-06.png",
+      "sha256": "3129453fb8a8c9c0dc6b03a215c689a65e83f79a7e428c23c448869ffdc4740b",
+      "contentType": "image/png",
+      "sizeBytes": 33939,
+      "alt": "Contextfragment 6 bij Bestrijding van ambrosia"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/derived/opgaven_fragments/selected-question-13-1901d7da2714.png",
+      "sha256": "b81cb0c467b811018848580ffe6e3d7557ae9932c630b6219755a6d7c314a961",
+      "contentType": "image/png",
+      "sizeBytes": 46354,
+      "alt": "Examenopgave 13"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t2-open-13.jpg?v=3d347774c6340b3a6722127f0ddad58430732cb1cb5895355b4304f2e3f80f21",
+      "sha256": "3d347774c6340b3a6722127f0ddad58430732cb1cb5895355b4304f2e3f80f21",
+      "contentType": "image/jpeg",
+      "sizeBytes": 111525,
+      "alt": "Officieel correctievoorschrift bij vraag 13"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-2-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7bb76280054b93554797/sources/vw-1018-a-24-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t2-q13",
+    "contextGroupId": "7bb76280054b93554797-context-02"
+  }
+}

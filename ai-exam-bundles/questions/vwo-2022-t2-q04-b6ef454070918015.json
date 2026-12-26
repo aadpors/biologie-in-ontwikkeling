@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2022-t2-q04",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "1fae49ab4edf22c860299b8be17ab368f58d68f9e33eb31a531f4966a061e19f",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "b8ef3f627c0d6e3f89a2-context-01",
+    "title": "NIPT",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "NIPT",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p3-q2",
+        "title": "NIPT",
+        "order": 2,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t2-q04",
+    "number": 4,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en voortplanting",
+      "concept": "M7.1 Erfelijke eigenschap",
+      "end": "M7 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M7",
+          "official_codes": [
+            "E3.2"
+          ],
+          "endterm": "M7 · Reproductie van het organisme",
+          "concept_code": "M7.1 Erfelijke eigenschap",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de overerving en tot uiting komen van erfelijke eigenschappen. De vraag vraagt om voorbeelden van een juist antwoord:   Als er DNA van het Y-chromosoom gevonden is, is het een jongetje.  ; dat sluit aan bij M7.1 Erfelijke eigenschap.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Het geslacht van een foetus kan worden afgeleid uit de aanwezigheid van geslachtschromosoomfragmenten."
+    },
+    {
+      "stage": 2,
+      "text": "Y-chromosoomfragmenten wijzen op een jongen; alleen X-chromosoomfragmenten wijzen op een meisje."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeelden van een juist antwoord:\n   Als er DNA van het Y-chromosoom gevonden is, is het een jongetje.\n   Als er alleen maar fragmenten van het X-chromosoom aanwezig zijn, is\nhet een meisje.\n  De hoeveelheid DNA van de geslachtschromosomen wijst op een\nmannelijk of op een vrouwelijk embryo.\n   Bij de NIPT wordt ook gekeken of fragmenten afkomstig zijn van de\ngeslachtschromosomen.",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-01.png",
+      "sha256": "1d452e964dbc9a76609e94cd78b633d2843bf971b514142fb54973f3af48d3cd",
+      "contentType": "image/png",
+      "sizeBytes": 148440,
+      "alt": "Contextfragment 1 bij NIPT"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-02.png",
+      "sha256": "eba945c5c5302d1c94b48964729456cf963fc86417b6412f92165214f0bf5afe",
+      "contentType": "image/png",
+      "sizeBytes": 90500,
+      "alt": "Contextfragment 2 bij NIPT"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-04-5c41ace45ac3.png",
+      "sha256": "95d021683fddb03d38242b686d37ad81ff9aeeaeee9d621e0592ef989fe56a2b",
+      "contentType": "image/png",
+      "sizeBytes": 18776,
+      "alt": "Examenopgave 4"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t2-open-4.jpg?v=974c84000bdbe6044a87889ded5604e51c1fa744502af42c339ccb59bf9d91d6",
+      "sha256": "974c84000bdbe6044a87889ded5604e51c1fa744502af42c339ccb59bf9d91d6",
+      "contentType": "image/jpeg",
+      "sizeBytes": 64390,
+      "alt": "Officieel correctievoorschrift bij vraag 4"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t2-q04",
+    "contextGroupId": "b8ef3f627c0d6e3f89a2-context-01"
+  }
+}

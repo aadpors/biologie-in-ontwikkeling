@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2022-t1-q23",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0bf45c71213d74f63993ab4b10f3026aaca377b6283396ee70086037ccc4c82d",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "436031b0d5fff7fee7e3-context-04",
+    "title": "Evolutie van de menstruatie",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797789780559-60",
+        "title": "Evolutie van de menstruatie",
+        "order": 13,
+        "pageNumber": 11
+      },
+      {
+        "id": "auto-context-before-p12-q21",
+        "title": "Evolutie van de menstruatie",
+        "order": 14,
+        "pageNumber": 12
+      },
+      {
+        "id": "auto-context-before-p13-q22",
+        "title": "Evolutie van de menstruatie",
+        "order": 15,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t1-q23",
+    "number": 23,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Voortplanting en ontwikkeling",
+      "concept": "O9.1 Voortplanting",
+      "end": "O9 · Reproductie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O9",
+          "official_codes": [
+            "E3.1"
+          ],
+          "endterm": "O9 · Reproductie van het organisme",
+          "concept_code": "O9.1 Voortplanting",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen voortplanting, zwangerschap en de ontwikkeling van organismen. De vraag vraagt om B; dat sluit aan bij O9.1 Voortplanting.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "De menstruatiecyclus wordt geregeld door FSH, LH, oestrogeen en progesteron."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft B. Koppel de hormoonverandering aan ovulatie, vorming van het gele lichaam of menstruatie."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-13.png",
+      "sha256": "dc8103dd86b7527ccfb8e7500b09da53a7a10b89a7ab5b8c3f972801a805a189",
+      "contentType": "image/png",
+      "sizeBytes": 92221,
+      "alt": "Contextfragment 13 bij Evolutie van de menstruatie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-14.png",
+      "sha256": "89a291a330c436fc7e3ac85631c5d90620ae42a72b0d4dc00d1035c8a5777e9f",
+      "contentType": "image/png",
+      "sizeBytes": 159486,
+      "alt": "Contextfragment 14 bij Evolutie van de menstruatie"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-15.png",
+      "sha256": "430fe246a3f25fd6a447b85f9ccd706dd0b0ef90fe3faa93c7f804765ae09ffd",
+      "contentType": "image/png",
+      "sizeBytes": 50824,
+      "alt": "Contextfragment 15 bij Evolutie van de menstruatie"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-23-d3cb1d47ffaf.png",
+      "sha256": "c2cb8e81955c0647722404b41d074cbb3ab7b3a61476423388cbb42838f8fa3b",
+      "contentType": "image/png",
+      "sizeBytes": 41860,
+      "alt": "Examenopgave 23"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t1-mcq-23.jpg?v=a7299afd0a7f3267f804019b9428d653e3087af2501eb4a2063ec5ee12337a72",
+      "sha256": "a7299afd0a7f3267f804019b9428d653e3087af2501eb4a2063ec5ee12337a72",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2641,
+      "alt": "Officieel correctievoorschrift bij vraag 23"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t1-q23",
+    "contextGroupId": "436031b0d5fff7fee7e3-context-04"
+  }
+}

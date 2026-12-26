@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2021-t3-q02",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "8c2ad4f6bc578d28f8ad9a83de75bf6f31c7e70021ac2fbd57b6397366c2aebc",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 3
+  },
+  "context": {
+    "id": "45ac916f16f8fb8a7e46-context-01",
+    "title": "Koraalverbleking",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Koraalverbleking",
+        "order": 1,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t3-q02",
+    "number": 2,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Ecologie en ecosystemen",
+      "concept": "P3.1 Voedselrelatie",
+      "end": "P3 · Interactie in ecosystemen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "P3",
+          "official_codes": [
+            "D5"
+          ],
+          "endterm": "P3 · Interactie in ecosystemen",
+          "concept_code": "P3.1 Voedselrelatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De stellingen toetsen de onderlinge voedsel- en concurrentierelaties tussen koraaldiertjes, zoöxanthellen en vrij levende algen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Beoordeel de vier uitspraken over koraal en de betrokken organismen aan de hand van hun ecologische relatie."
+    },
+    {
+      "stage": 2,
+      "text": "De CV-volgorde is 1 wel, 2 geen, 3 geen, 4 wel."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "1. wel\n2. geen\n3. geen\n4. wel",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "wel / geen",
+    "closedAnswerCorrectOptions": [
+      "wel",
+      "geen",
+      "geen",
+      "wel"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 0
+      },
+      {
+        "correctCount": 3,
+        "points": 1
+      },
+      {
+        "correctCount": 4,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 4,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/contexts/selected-context-01.png",
+      "sha256": "f774cdce7b397fec6b79a70a8a65f14b3bb96c0e0b15ae7cb8e243bbfc65a480",
+      "contentType": "image/png",
+      "sizeBytes": 128260,
+      "alt": "Contextfragment 1 bij Koraalverbleking"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/derived/opgaven_fragments/selected-question-02-5bf4e4665dd9.png",
+      "sha256": "c4191624dce3f336e9c79f7431462325796bd1efa5e87ef44d42404ebc355005",
+      "contentType": "image/png",
+      "sizeBytes": 59942,
+      "alt": "Examenopgave 2"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t3-closed-2.jpg?v=ae8c7cc5bf642115b8e1544d12b239b6a0232209c9f861c3d8da8d0cbdddc9ad",
+      "sha256": "ae8c7cc5bf642115b8e1544d12b239b6a0232209c9f861c3d8da8d0cbdddc9ad",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26257,
+      "alt": "Officieel correctievoorschrift bij vraag 2"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-3-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-3-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/45ac916f16f8fb8a7e46/sources/VW-1018-a-21-3-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t3-q02",
+    "contextGroupId": "45ac916f16f8fb8a7e46-context-01"
+  }
+}

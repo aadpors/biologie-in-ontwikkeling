@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2024-t1-q28",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "bc98b17422330dc560f1bce5171574c7b9ab719b1a1f71dcee2bdac6b8bb3761",
+  "exam": {
+    "level": "vwo",
+    "year": 2024,
+    "period": 1
+  },
+  "context": {
+    "id": "aabc9d111d7b4b5ba4fc-context-05",
+    "title": "Bonenziekte",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p14-q26",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 14,
+        "pageNumber": 14
+      },
+      {
+        "id": "auto-context-between-p15-27-28",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
+        "order": 15,
+        "pageNumber": 15
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2024-t1-q28",
+    "number": 28,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M3.2 Celdifferentiatie",
+      "end": "M3 · Zelforganisatie van cellen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M3",
+          "official_codes": [
+            "C1"
+          ],
+          "endterm": "M3 · Zelforganisatie van cellen",
+          "concept_code": "M3.2 Celdifferentiatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst M3.2 Celdifferentiatie binnen het thema cellen en celprocessen. Het correctievoorschrift vraagt om: Uit het antwoord moet blijken dat rode bloedcellen geen kern/DNA/ribosomen hebben (waardoor er geen eiwitsynthese kan plaatsvinden)..",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "84I",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 84I in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Volg in tabel 84I de ontwikkeling van voorlopercel naar rijpe rode bloedcel. Welke celstructuur verdwijnt tijdens die differentiatie?"
+    },
+    {
+      "stage": 2,
+      "text": "Een rijpe rode bloedcel heeft geen celkern en dus geen DNA om het G6PD-gen af te lezen. Ze mist ook de translatiemachinerie om nieuw G6PD-eiwit te maken; extra aanmaak kan daarom niet plaatsvinden."
+    }
+  ],
+  "editorialNotes": [
+    "Vraagbeeld, Bonenziekte-context en officieel CV visueel gecontroleerd. BiNaS 7 tabel 84I is op p. 226 gecontroleerd en laat de rijping naar een rode bloedcel zonder kern zien. De afwezigheid van DNA/ribosomen en het gevolg voor eiwitsynthese volgen uit de vraag en het CV; de tabel is geen volledige weergave van die moleculaire verklaring."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat rode bloedcellen geen\nkern/DNA/ribosomen hebben (waardoor er geen eiwitsynthese kan\nplaatsvinden).",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/contexts/selected-context-14.png",
+      "sha256": "49d9fd6d98257572ed5bf5eaccad4e2b2762794e6cc917b3761b879b00413efe",
+      "contentType": "image/png",
+      "sizeBytes": 126002,
+      "alt": "Contextfragment 14 bij Bonenziekte"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/contexts/selected-context-15.png",
+      "sha256": "6ad047793b8a25d1d91ad15800db78d49a378c58a109c1b82453f997c0e8d5ce",
+      "contentType": "image/png",
+      "sizeBytes": 60446,
+      "alt": "Contextfragment 15 bij Bonenziekte"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/derived/opgaven_fragments/selected-question-28-af855506187b.png",
+      "sha256": "d81184e58f0e9b6e380773b6109ab2bc2cbc3cb3b670f0543ebcf6409ae158f1",
+      "contentType": "image/png",
+      "sizeBytes": 22526,
+      "alt": "Examenopgave 28"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw24t1-open-28.jpg?v=0dc201ab0fea35c41a5c01c6305a6590278a0ea718c9e87783ee6928e7d8aff6",
+      "sha256": "0dc201ab0fea35c41a5c01c6305a6590278a0ea718c9e87783ee6928e7d8aff6",
+      "contentType": "image/jpeg",
+      "sizeBytes": 27486,
+      "alt": "Officieel correctievoorschrift bij vraag 28"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-24-1-o-spr.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-o-spr.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-24-1-c-a.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/aabc9d111d7b4b5ba4fc/sources/vw-1018-a-24-1-c-a.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2024-t1-q28",
+    "contextGroupId": "aabc9d111d7b4b5ba4fc-context-05"
+  }
+}

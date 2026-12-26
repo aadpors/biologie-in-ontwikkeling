@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2022-t1-q05",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "432ecb21b10329a4ba3bb664ce7b3fb099dd525a96b1c61d3ae939d65ec33eba",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "436031b0d5fff7fee7e3-context-01",
+    "title": "Gevaarlijk afslankmiddel",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "Gevaarlijk afslankmiddel",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p3-q5",
+        "title": "Gevaarlijk afslankmiddel",
+        "order": 2,
+        "pageNumber": 3
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t1-q05",
+    "number": 5,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en cellen",
+      "concept": "M1.1 DNA",
+      "end": "M1 · Eiwitsynthese",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M1",
+          "official_codes": [
+            "B1"
+          ],
+          "endterm": "M1 · Eiwitsynthese",
+          "concept_code": "M1.1 DNA",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen DNA als drager van erfelijke informatie en de interpretatie van DNA-gegevens. De vraag vraagt om voorbeeld van een juist aangevulde tekening:   voor het juist omcirkelen van het adduct (met of zonder he; dat sluit aan bij M1.1 DNA.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een DNA-adduct ontstaat wanneer een chemische stof aan een base in het DNA bindt."
+    },
+    {
+      "stage": 2,
+      "text": "Omcirkel het adduct en identificeer de betrokken base als guanine (G); de afbeelding zelf is niet visueel gecontroleerd."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "voorbeeld van een juist aangevulde tekening:\n•   voor het juist omcirkelen van het adduct (met of zonder het H-atoom\nvan de aminogroep)                                               1\n•   voor guanine                                                     1\nOpmerkingen\n   Als de kandidaat G noteert in plaats van guanine, het scorepunt\ntoekennen.\n   Als de kandidaat het N-atoom van de aminogroep bij het adduct betrekt\nén daarbij de stikstofbase hypoxanthine of I noteert, hiervoor in totaal 1\nscorepunt toekennen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-01.png",
+      "sha256": "1ea7f4e68bed7e1a3047db1a2a0852c48e153217767d8f156fc183eab419079b",
+      "contentType": "image/png",
+      "sizeBytes": 54400,
+      "alt": "Contextfragment 1 bij Gevaarlijk afslankmiddel"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/contexts/selected-context-02.png",
+      "sha256": "4e9b1ef617393377f3ae673752fa5fb986368a58f07b75aaeaa203dfa9357bc9",
+      "contentType": "image/png",
+      "sizeBytes": 46381,
+      "alt": "Contextfragment 2 bij Gevaarlijk afslankmiddel"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/derived/opgaven_fragments/selected-question-05-c739e177b10e.png",
+      "sha256": "ae993a7c90709ee05b6a0acf8237e8ed3400e1f504d034b430f3ef2fcac25f58",
+      "contentType": "image/png",
+      "sizeBytes": 25194,
+      "alt": "Examenopgave 5"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t1-open-5.jpg?v=10ed0bcbe6012dbf1cba056b2a386f744bbb48354f49a16e1b752d089f5feccb",
+      "sha256": "10ed0bcbe6012dbf1cba056b2a386f744bbb48354f49a16e1b752d089f5feccb",
+      "contentType": "image/jpeg",
+      "sizeBytes": 107824,
+      "alt": "Officieel correctievoorschrift bij vraag 5"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-1-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t1-q05",
+    "contextGroupId": "436031b0d5fff7fee7e3-context-01"
+  }
+}

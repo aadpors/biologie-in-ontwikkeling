@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2022-t1-q27",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "a058359e54ba25658f9a8822c71da806e19b9362c62c9a26b402b5b0ca6c4c81",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-06",
+    "title": "GloFish®",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p16-q27",
+        "title": "GloFish®",
+        "order": 13,
+        "pageNumber": 16
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q27",
+    "number": 27,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Vorm-functie denken",
+      "end": "A11 · Vorm-functie denken",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A11",
+          "official_codes": [
+            "A11"
+          ],
+          "endterm": "A11 · Vorm-functie denken",
+          "concept_code": "Vorm-functie denken",
+          "specification_ref": "A11",
+          "mastery_level": "vaardigheid",
+          "mastery_verb": "n.v.t.",
+          "rationale": "De vraag laat de kandidaat beoordelen of de dikte van huidweefsel ten opzichte van spierweefsel de zichtbaarheid/sterkte van fluorescerend eiwit kan beïnvloeden. Het gaat om de relatie tussen een eigenschap van de weefselbouw en de waarneembare functie van het fluorescerende eiwit. Dit past bij vorm-functie-denken.",
+          "evidence": "Vraag 27 vraagt drie uitspraken over fluorescentie in huid- en spiercellen als juist of onjuist te beoordelen. Het officiële correctievoorschrift geeft: uitspraak 1 onjuist, 2 onjuist, 3 juist. De juiste uitspraak koppelt de geringere fluorescentie aan de geringere dikte van huidweefsel ten opzichte van spierweefsel; dit is een vorm-functieredenering (A11).",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Het transgen komt alleen tot expressie in spiercellen. Beoordeel daarom of uitspraken over huidcellen werkelijk iets zeggen over de aanwezigheid van het fluorescerende eiwit."
+    },
+    {
+      "stage": 2,
+      "text": "Uitspraken 1 en 2 zijn onjuist: de fluorescentie wordt bepaald door de aanwezigheid van het fluorescerende eiwit, niet door andere aminozuren in huidcellen of het vaker delen daarvan. Uitspraak 3 is juist: door de geringere weefseldikte kan de fluorescentie minder sterk lijken."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+    "Correcte gesloten beoordeling: 1 onjuist, 2 onjuist, 3 juist. Uitspraken 1 en 2 verwarren expressie van het transgen in spiercellen met eigenschappen van huidcellen; uitspraak 3 is juist omdat de geringere dikte van huidweefsel de fluorescentie minder sterk kan laten lijken."
+  ],
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. onjuist\n3. juist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "onjuist",
+      "juist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-13.png",
+      "sha256": "e52c67a10909c529e1d01218970054ba90df33a4a262444ae9f1f7b9ad403b2b",
+      "contentType": "image/png",
+      "sizeBytes": 79157,
+      "alt": "Contextfragment 13 bij GloFish®"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-27-924764adb5b6.png",
+      "sha256": "e24560dfe1d462c06108b5e8fee46b2a8aa6d4dc630e8e88054c57d30cc6f7fb",
+      "contentType": "image/png",
+      "sizeBytes": 70949,
+      "alt": "Examenopgave 27"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-closed-27.jpg?v=c2d215c305729fe645a85fffad22df257e4f69bd63249229763dc90a1237771f",
+      "sha256": "c2d215c305729fe645a85fffad22df257e4f69bd63249229763dc90a1237771f",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26122,
+      "alt": "Officieel correctievoorschrift bij vraag 27"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q27",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-06"
+  }
+}

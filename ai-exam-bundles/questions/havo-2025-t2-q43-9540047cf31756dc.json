@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2025-t2-q43",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "632d7f7ba4c3ec1ab3c538a328b839c48b0bf509959ed46a6e8b5b487c58afc1",
+  "exam": {
+    "level": "havo",
+    "year": 2025,
+    "period": 2
+  },
+  "context": {
+    "id": "6c725b2b6305bb4deb8d-context-08",
+    "title": "Nierfalen bij katten",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p18-q40",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 22,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-before-p19-q43",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 23,
+        "pageNumber": 19
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2025-t2-q43",
+    "number": 43,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "letter P                     plaats 1",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "letter P                     plaats 2",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "letter Q                     plaats 1",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "letter Q                     plaats 2",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.1 Orgaan",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.1 Orgaan",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag toetst O1.1 Orgaan binnen het thema stofwisseling en transport. Het correctievoorschrift vraagt om: A.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Een nieronderdeel kan worden gekoppeld aan zijn plaats in het nefron en zijn functie bij urinevorming."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft A. Onderscheid glomerulus, kapsel, nierbuisje en verzamelbuis; exacte optie-redenering nog visueel controleren."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-22.png",
+      "sha256": "3f56a8f127cd7d3f73f9480e5d96a2dfa20a3d7ea943c6c95b781f73d5b9999f",
+      "contentType": "image/png",
+      "sizeBytes": 31073,
+      "alt": "Contextfragment 22 bij Nierfalen bij katten"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/contexts/selected-context-23.png",
+      "sha256": "a5884507ef35523e867ebceb2cd865faae83d8e53b649258e08176d3e33ff05c",
+      "contentType": "image/png",
+      "sizeBytes": 142633,
+      "alt": "Contextfragment 23 bij Nierfalen bij katten"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-43-770829d0eb32.png",
+      "sha256": "c3dcb0eb9712fbcee2293b2d3bcea6fefb8d404713267fd859827c2d681d1ed6",
+      "contentType": "image/png",
+      "sizeBytes": 28038,
+      "alt": "Examenopgave 43"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha25t2-mcq-43.jpg?v=567bd66824d74159e6cfbe57471786e0216120f127e3727dcee6744c3bfbb3a5",
+      "sha256": "567bd66824d74159e6cfbe57471786e0216120f127e3727dcee6744c3bfbb3a5",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2705,
+      "alt": "Officieel correctievoorschrift bij vraag 43"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "ha-1018-a-25-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "ha-1018-a-25-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/sources/ha-1018-a-25-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2025-t2-q43",
+    "contextGroupId": "6c725b2b6305bb4deb8d-context-08"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2023-t1-q10",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "ba4b0d2fe72fe5607b01c2534130d031bb2913a0f358087a8e3e4cef637db633",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 1
+  },
+  "context": {
+    "id": "17d02f9047462a871354-context-02",
+    "title": "De kip als draagmoeder",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p5-q8",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 5,
+        "pageNumber": 5
+      },
+      {
+        "id": "fragment-1796305987557-65",
+        "title": "Handmatig geselecteerde context",
+        "order": 6,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p7-q10",
+        "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+        "order": 7,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t1-q10",
+    "number": 10,
+    "interactionType": "gesloten",
+    "answerKind": "gesloten",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M4.1 Genregulatie",
+      "end": "M4 · Moleculaire en cellulaire interactie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M4",
+          "official_codes": [
+            "D1",
+            "D2"
+          ],
+          "endterm": "M4 · Moleculaire en cellulaire interactie",
+          "concept_code": "M4.1 Genregulatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De kandidaat beoordeelt de uitspraken over exonverlies, splicing en transcriptie van het gemodificeerde DDX4-gen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij RNA-verwerking worden introns verwijderd en exons aan elkaar gekoppeld; dit heet splicing."
+    },
+    {
+      "stage": 2,
+      "text": "Volgens het CV zijn uitspraken 1 en 3 onjuist en 2 juist. Denk na over wat er met het mRNA gebeurt als een exon ontbreekt."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "1. onjuist\n2. juist\n3. onjuist",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": "juist / onjuist",
+    "closedAnswerCorrectOptions": [
+      "onjuist",
+      "juist",
+      "onjuist"
+    ],
+    "closedAnswerScoreMap": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "closedAnswerScoreByCorrectCount": [
+      {
+        "correctCount": 0,
+        "points": 0
+      },
+      {
+        "correctCount": 1,
+        "points": 0
+      },
+      {
+        "correctCount": 2,
+        "points": 1
+      },
+      {
+        "correctCount": 3,
+        "points": 2
+      }
+    ],
+    "closedAnswerPositionCount": 3,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png",
+      "sha256": "74c53475113afc82f65a129862b12bab3c6eb92434a378dc1372df68a3adc4c0",
+      "contentType": "image/png",
+      "sizeBytes": 134971,
+      "alt": "Contextfragment 5 bij De kip als draagmoeder"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-06.png",
+      "sha256": "c64aa42ad793c288377428f06cc22b1fcd862e410a4002f2eeda7b4bb3593715",
+      "contentType": "image/png",
+      "sizeBytes": 88289,
+      "alt": "Contextfragment 6 bij De kip als draagmoeder"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-07.png",
+      "sha256": "31235e1d9a3288922f1dac4d2bc53fc2a8b543f3b6ddbbd070844ac4ed7f3ad3",
+      "contentType": "image/png",
+      "sizeBytes": 125742,
+      "alt": "Contextfragment 7 bij De kip als draagmoeder"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-10-8a38be677836.png",
+      "sha256": "0c09aabf129782058b008cbd8b6a10756d97809a2ea1543a3b3d1709bbf56ada",
+      "contentType": "image/png",
+      "sizeBytes": 28706,
+      "alt": "Examenopgave 10"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t1-closed-10.jpg?v=b9edb04b0258098fa5b07b8d9528d17029482924a511c8a45a15d0ca55bf3b32",
+      "sha256": "b9edb04b0258098fa5b07b8d9528d17029482924a511c8a45a15d0ca55bf3b32",
+      "contentType": "image/jpeg",
+      "sizeBytes": 26545,
+      "alt": "Officieel correctievoorschrift bij vraag 10"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-23-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/vw-1018-a-23-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/VW-1018-a-23-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t1-q10",
+    "contextGroupId": "17d02f9047462a871354-context-02"
+  }
+}

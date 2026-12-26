@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2026-t2-q37",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "768890118b9b74e769ae46846b76087c04c11ef74c7c5b1d30ed779ac0e1211f",
+  "exam": {
+    "level": "vwo",
+    "year": 2026,
+    "period": 2
+  },
+  "context": {
+    "id": "dec33635fcfd2ac1562f-context-05",
+    "title": "Flamingo's op Bonaire",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-between-32-33",
+        "title": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+        "order": 19,
+        "pageNumber": 17
+      },
+      {
+        "id": "auto-vraag-35-35",
+        "title": "Automatisch voorstel — begrensd door witregel/kader",
+        "order": 20,
+        "pageNumber": 18
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2026-t2-q37",
+    "number": 37,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 2,
+    "options": [
+      {
+        "letter": "A",
+        "text": "2,3%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "31%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "40%",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "97%",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Biologische vaardigheden",
+      "concept": "Modelvorming",
+      "end": "A7 · Modelvorming",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "A7",
+          "official_codes": [
+            "A7"
+          ],
+          "endterm": "A7 · Modelvorming",
+          "concept_code": "Modelvorming",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De leerling berekent uit het populatiemodel de kans dat een flamingo een bepaalde leeftijd bereikt.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-19.png",
+      "sha256": "4cfde939d6689a9719a9b52c140d26d2bd62654fc7a9d11116421a3b4370efa5",
+      "contentType": "image/png",
+      "sizeBytes": 186060,
+      "alt": "Contextfragment 19 bij Flamingo's op Bonaire"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-20.png",
+      "sha256": "37bf917eaa41de55a188178cb027366dd3442fbef6841b0c4f147633cb76a399",
+      "contentType": "image/png",
+      "sizeBytes": 76868,
+      "alt": "Contextfragment 20 bij Flamingo's op Bonaire"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-37.png",
+      "sha256": "aee206450eda846f86c284b3d01f59658397b37f928dc0a2ecf249ff6ba8eabf",
+      "contentType": "image/png",
+      "sizeBytes": 13806,
+      "alt": "Examenopgave 37"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw26t2-mcq-37.jpg?v=cb0bdde8de0abb21629e0d20115ab3c192ab836fe2ab50b59ca3a4f86b7710bf",
+      "sha256": "cb0bdde8de0abb21629e0d20115ab3c192ab836fe2ab50b59ca3a4f86b7710bf",
+      "contentType": "image/jpeg",
+      "sizeBytes": 7606,
+      "alt": "Officieel correctievoorschrift bij vraag 37"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "vw-1018-a-26-2-o.pdf",
+      "url": null,
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": "f4112d5410d994468cb4eda1019805c5b58b2cd6daab48d67410c8fdf239e2f0",
+      "sizeBytes": 6402636,
+      "chunks": [
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0001",
+          "sha256": "ba27335401c4acba6af94498fbb074d7a486cfadfdc3d84eb82bfef3323a4b56",
+          "sizeBytes": 6291456
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-o.pdf.part0002",
+          "sha256": "71c3fe33dc4d87e85234a295c456449bc4df2737a7afdb6c65d0ca3a3a62a7bf",
+          "sizeBytes": 111180
+        }
+      ]
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "vw-1018-a-26-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "vw-1018-a-26-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/sources/vw-1018-a-26-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2026-t2-q37",
+    "contextGroupId": "dec33635fcfd2ac1562f-context-05"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2021-t2-q22",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "aea679656a8ef9d856c9e6531b5a7b8925e4e7267b20238777bafb4b2d1485ae",
+  "exam": {
+    "level": "vwo",
+    "year": 2021,
+    "period": 2
+  },
+  "context": {
+    "id": "d1d5775d212505481244-context-04",
+    "title": "Huidmondjes in de middeleeuwen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p12-q20",
+        "title": "Huidmondjes in de middeleeuwen",
+        "order": 14,
+        "pageNumber": 12
+      },
+      {
+        "id": "auto-context-before-p13-q21",
+        "title": "Huidmondjes in de middeleeuwen",
+        "order": 15,
+        "pageNumber": 13
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2021-t2-q22",
+    "number": 22,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Evolutie en erfelijkheid",
+      "concept": "M8.4 Genetische variatie",
+      "end": "M8 · Selectie",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M8",
+          "official_codes": [
+            "F1"
+          ],
+          "endterm": "M8 · Selectie",
+          "concept_code": "M8.4 Genetische variatie",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De vraag verklaart een evolutionaire toename van huidmondjesdichtheid vanuit erfelijke variatie en selectie.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Natuurlijke selectie vereist erfelijke variatie in de populatie."
+    },
+    {
+      "stage": 2,
+      "text": "Als de huidmondjesdichtheid varieert en individuen met een hogere dichtheid meer overlevings- of voortplantingssucces hebben, kan die eigenschap toenemen."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "Uit het antwoord moet blijken dat\n•   er genetische variatie is in huidmondjesdichtheid                      1\n•   individuen met een hogere huidmondjesdichtheid een selectievoordeel\n/ hogere fitness hebben                                            1\nOpmerkingen\n   Als de kandidaat antwoordt dat door mutatie en/of recombinatie\nverschillen ontstaan in huidmondjesdichtheid, het eerste scorepunt\ntoekennen.\n   Als de kandidaat, in plaats van de huidmondjesdichtheid, het aantal\nhuidmondjes noemt, dit niet fout rekenen.",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-14.png",
+      "sha256": "41c035be6cc41cea4d3bb99452bd455c7a6b12410833a627041b8272491f496f",
+      "contentType": "image/png",
+      "sizeBytes": 141287,
+      "alt": "Contextfragment 14 bij Huidmondjes in de middeleeuwen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/contexts/selected-context-15.png",
+      "sha256": "addfdd19800d1d188a7f1e6e232db5d81cff1871d149a2fce5b690d463aca52b",
+      "contentType": "image/png",
+      "sizeBytes": 14473,
+      "alt": "Contextfragment 15 bij Huidmondjes in de middeleeuwen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-22-bd68872f10fa.png",
+      "sha256": "2d0ab8971691184d7ca06cf8e40a68ffc8b069aa161eef0b4eceb7926b2ff816",
+      "contentType": "image/png",
+      "sizeBytes": 8823,
+      "alt": "Examenopgave 22"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw21t2-open-22.jpg?v=8cd2e61f1b589fecea727a526358538ee3fa27e0f545e951f4460ebe9100f9f3",
+      "sha256": "8cd2e61f1b589fecea727a526358538ee3fa27e0f545e951f4460ebe9100f9f3",
+      "contentType": "image/jpeg",
+      "sizeBytes": 79257,
+      "alt": "Officieel correctievoorschrift bij vraag 22"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-21-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-21-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/sources/VW-1018-a-21-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2021-t2-q22",
+    "contextGroupId": "d1d5775d212505481244-context-04"
+  }
+}

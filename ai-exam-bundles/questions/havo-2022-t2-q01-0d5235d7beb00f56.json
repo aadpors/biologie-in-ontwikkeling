@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2022-t2-q01",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0524d6f6b37c16618c16337115eff070450dab0919d7521139e2672cd1170d74",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-01",
+    "title": "IJzertekort in de topsport",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      1,
+      2,
+      3
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p2-q1",
+        "title": "IJzertekort in de topsport",
+        "order": 1,
+        "pageNumber": 2
+      },
+      {
+        "id": "auto-context-before-p3-q2",
+        "title": "IJzertekort in de topsport",
+        "order": 2,
+        "pageNumber": 2
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q01",
+    "number": 1,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 2,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.3 Ademhaling",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.3 Ademhaling",
+          "specification_ref": "O1.3, specificatie 4",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De vraag toetst rechtstreeks de rol van hemoglobine bij het transport van zuurstof: een verlaagd hemoglobinegehalte verlaagt de zuurstoftransportcapaciteit van het bloed. De kandidaat moet vervolgens het gevolg daarvan voor de beschikbaarheid van zuurstof tijdens inspanning beschrijven. Dit sluit aan bij O1.3, specificatie 4. De daaropvolgende stap in het correctievoorschrift — minder aerobe dissimilatie en minder beschikbare energie in de spieren — is daarnaast een zelfstandige koppeling aan M2.3, specificatie 6.",
+          "evidence": "Vraag 1 vraagt hoe een verlaagd hemoglobinegehalte tot verminderde sportprestaties leidt. Het officiële correctievoorschrift kent één punt toe voor minder transport/beschikbaarheid van zuurstof door het verlaagde hemoglobinegehalte. Dit toetst de rol van hemoglobine bij zuurstoftransport (O1.3.4).",
+          "additional_matches": [
+            {
+              "status": "mapped",
+              "framework_id": "havo-current-ce-2028",
+              "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+              "endterm_code": "M2",
+              "official_codes": [
+                "B2"
+              ],
+              "endterm": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.3 Assimilatie en dissimilatie",
+              "specification_ref": "M2.3, specificatie 6",
+              "mastery_level": "benoemen",
+              "mastery_verb": "beschrijven",
+              "role": "aanvullende rechtstreeks getoetste schakel in de causale antwoordketen",
+              "rationale": "Het officiële correctievoorschrift vereist als tweede punt dat minder zuurstof leidt tot minder aerobe dissimilatie/verbranding en daardoor minder beschikbare energie in de spieren. Dit toetst rechtstreeks hoe aerobe dissimilatie bijdraagt aan de energievoorziening (M2.3.6).",
+              "evidence": "Het correctievoorschrift kent een afzonderlijk punt toe voor de gevolgtrekking dat minder zuurstof minder (aerobe) dissimilatie mogelijk maakt, waardoor minder energie in de spieren beschikbaar komt.",
+              "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+              "reviewed": true
+            }
+          ],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "83E",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 83E (transport van gassen in het bloed) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    },
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "68A",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 68A (overzicht dissimilatie van glucose) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Zoek in BiNaS 7, tabel 83E, hoe hemoglobine in rode bloedcellen zuurstof bindt en deze bij de weefsels weer afgeeft. Koppel dit aan het verlaagde hemoglobinegehalte in de vraag: er zijn dan minder bindingsplaatsen beschikbaar om zuurstof te vervoeren, zodat minder zuurstof bij de spieren aankomt."
+    },
+    {
+      "stage": 2,
+      "text": "Bekijk vervolgens tabel 68A. Volg de aerobe dissimilatie van glucose in de mitochondriën en let op de rol van zuurstof bij de oxidatieve fosforylering. Redeneer wat een lagere zuurstofbeschikbaarheid betekent voor de hoeveelheid aerobe dissimilatie en de ATP/energie die de spieren kunnen leveren."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift kent 1 punt toe voor de stap dat door het verlaagde hemoglobinegehalte minder zuurstof wordt vervoerd/beschikbaar is, en 1 punt voor het gevolg dat daardoor minder aerobe dissimilatie/verbranding mogelijk is en minder energie in de spieren beschikbaar komt. Voor de volledige score moeten beide schakels uit de redenering blijken; alleen 'minder energie' of alleen 'minder zuurstof' is onvoldoende."
+  ],
+  "officialAssessment": {
+    "answerText": "IJzertekort in de topsport\nUit het antwoord moet blijken dat\n•   (door het verlaagd hemoglobinegehalte) er minder transport van\nzuurstof is / er minder zuurstof beschikbaar is                         1\n•   (waardoor) er minder verbranding / (aerobe) dissimilatie mogelijk is\n(waardoor de hoeveelheid energie die beschikbaar komt in de spieren\nlager is en de prestaties afnemen)                                   1",
+    "maxPoints": 2,
+    "cvMaxPoints": 2,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-01.png",
+      "sha256": "63834c5d92883f9e0e880c2276f8259a144b23defc1108893a088cfcf2bda553",
+      "contentType": "image/png",
+      "sizeBytes": 19145,
+      "alt": "Contextfragment 1 bij IJzertekort in de topsport"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-02.png",
+      "sha256": "05da5b993e6dec3c7109025a3d16f9a2cca91e02a63e0f91da290ca3926b2ae1",
+      "contentType": "image/png",
+      "sizeBytes": 59150,
+      "alt": "Contextfragment 2 bij IJzertekort in de topsport"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-01-dac175218427.png",
+      "sha256": "2a7b79ae4bb65c4187b76e921b097c9dcd03f7c8b954dd2c4b35623c7023af7c",
+      "contentType": "image/png",
+      "sizeBytes": 11347,
+      "alt": "Examenopgave 1"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-open-1.jpg?v=ad4bb83f5e181a8e79410a6234e75bfeba5efcb6f6cbae4aa2e041fa259e78df",
+      "sha256": "ad4bb83f5e181a8e79410a6234e75bfeba5efcb6f6cbae4aa2e041fa259e78df",
+      "contentType": "image/jpeg",
+      "sizeBytes": 55962,
+      "alt": "Officieel correctievoorschrift bij vraag 1"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q01",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-01"
+  }
+}

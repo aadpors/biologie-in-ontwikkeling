@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2022-t1-q11",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "afaca4b832eae8c98ec7555afd88ea27ceab46da99356ac497a01829153872f5",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-02",
+    "title": "BerkelBike",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p6-q9",
+        "title": "BerkelBike",
+        "order": 5,
+        "pageNumber": 6
+      },
+      {
+        "id": "auto-context-before-p7-q11",
+        "title": "BerkelBike",
+        "order": 6,
+        "pageNumber": 7
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q11",
+    "number": 11,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M3.2 Celdifferentiatie",
+      "end": "M3 · Zelforganisatie van cellen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M3",
+          "official_codes": [
+            "C1"
+          ],
+          "endterm": "M3 · Zelforganisatie van cellen",
+          "concept_code": "M3.2 Celdifferentiatie",
+          "specification_ref": "M3.2, specificatie 4",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De vraag vraagt naar de naam van ongedifferentieerde cellen die kunnen uitgroeien tot gespecialiseerde zenuwcellen. Dit zijn stamcellen; de vraag sluit daarmee aan bij de eigenschappen van stamcellen.",
+          "evidence": "Vraag 11 vraagt de naam van ongedifferentieerde cellen. Het officiële correctievoorschrift geeft 'stamcellen'. Dit past bij M3.2.4, waarin eigenschappen van stamcellen worden beschreven.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Stamcellen zijn cellen die nog niet volledig gespecialiseerd zijn en zich kunnen ontwikkelen tot andere celtypen."
+    },
+    {
+      "stage": 2,
+      "text": "De gevraagde cellen zijn stamcellen."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend.",
+    "Het officiële antwoord op deze vraag is stamcellen; het gaat om cellen die zich kunnen delen en differentiëren tot gespecialiseerde celtypen."
+  ],
+  "officialAssessment": {
+    "answerText": "stamcellen",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-05.png",
+      "sha256": "29af661cb4b0391dd0dc765f4d915cd65654243d5d5d22d4fde3b99d0898b00b",
+      "contentType": "image/png",
+      "sizeBytes": 151829,
+      "alt": "Contextfragment 5 bij BerkelBike"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-06.png",
+      "sha256": "25c68ce7b8f2e0b3e55964db3f0300acb35ccb2322ec4edb7a0691199cbc4a38",
+      "contentType": "image/png",
+      "sizeBytes": 28344,
+      "alt": "Contextfragment 6 bij BerkelBike"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-11-185888f473eb.png",
+      "sha256": "7064a737e35f0910be4933d574e8f2a1b58c2c43ff258ac48a1fa41b8a68f20b",
+      "contentType": "image/png",
+      "sizeBytes": 4117,
+      "alt": "Examenopgave 11"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-open-11.jpg?v=71a5e27c5a2fe6b41a3ef82d5f2def5055be01685d42587461986837e9ce7620",
+      "sha256": "71a5e27c5a2fe6b41a3ef82d5f2def5055be01685d42587461986837e9ce7620",
+      "contentType": "image/jpeg",
+      "sizeBytes": 6666,
+      "alt": "Officieel correctievoorschrift bij vraag 11"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q11",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-02"
+  }
+}

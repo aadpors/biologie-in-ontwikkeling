@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2022-t2-q37",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "4a6314e3baea478b25c0140549a0bdf673774a268e0f4f1fc961c3d55e7ec8e3",
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "b8ef3f627c0d6e3f89a2-context-05",
+    "title": "Gene drive voor malariabestrijding",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "fragments": [
+      {
+        "id": "fragment-1797794817619-57",
+        "title": "Gene drive voor malariabestrijding",
+        "order": 10,
+        "pageNumber": 16
+      },
+      {
+        "id": "fragment-1797794882758-58",
+        "title": "Gene drive voor malariabestrijding",
+        "order": 12,
+        "pageNumber": 18
+      },
+      {
+        "id": "auto-context-between-p19-36-37",
+        "title": "Gene drive voor malariabestrijding",
+        "order": 13,
+        "pageNumber": 19
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2022-t2-q37",
+    "number": 37,
+    "interactionType": "open",
+    "answerKind": "open",
+    "maxPoints": 1,
+    "options": [],
+    "classification": {
+      "status": "classified",
+      "theme": "Erfelijkheid en cellen",
+      "concept": "M1.1 DNA",
+      "end": "M1 · Eiwitsynthese",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M1",
+          "official_codes": [
+            "B1"
+          ],
+          "endterm": "M1 · Eiwitsynthese",
+          "concept_code": "M1.1 DNA",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen DNA als drager van erfelijke informatie en de interpretatie van DNA-gegevens. De vraag vraagt om (nummer) 1; dat sluit aan bij M1.1 DNA.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bij het schema over genetische modificatie moet je het gevraagde onderdeel aan de juiste stap koppelen."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV vraagt nummer 1. De afbeelding is niet visueel gecontroleerd; controleer de nummering in het schema."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "(nummer) 1",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-10.png",
+      "sha256": "97c99336e8993fa6ccba19514b85c3bf052fdf20b6bd5218e507b2a5fd590c6b",
+      "contentType": "image/png",
+      "sizeBytes": 194102,
+      "alt": "Contextfragment 10 bij Gene drive voor malariabestrijding"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-12.png",
+      "sha256": "b3f229a84709c719b0620ddab556c20b58e3cb41179ecaae7b5caf4861c86aea",
+      "contentType": "image/png",
+      "sizeBytes": 65231,
+      "alt": "Contextfragment 12 bij Gene drive voor malariabestrijding"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/contexts/selected-context-13.png",
+      "sha256": "5cedba4841d678bc412d06b5750c8c7fcfc1916acc20e15cf633e1cc32d50454",
+      "contentType": "image/png",
+      "sizeBytes": 93168,
+      "alt": "Contextfragment 13 bij Gene drive voor malariabestrijding"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/derived/opgaven_fragments/selected-question-37-08dd97737c6b.png",
+      "sha256": "37f6346953a94989077e78a2f97e636326b3b50b2d22c32ecd4f65bb9b64dac4",
+      "contentType": "image/png",
+      "sizeBytes": 16086,
+      "alt": "Examenopgave 37"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw22t2-open-37.jpg?v=10d61af23ec4cf1738a44a3dcaa528429de28f4d62e2060ba91fce2eae081fff",
+      "sha256": "10d61af23ec4cf1738a44a3dcaa528429de28f4d62e2060ba91fce2eae081fff",
+      "contentType": "image/jpeg",
+      "sizeBytes": 6871,
+      "alt": "Officieel correctievoorschrift bij vraag 37"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-22-2-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "uitwerkbijlage",
+      "label": "Volledige uitwerkbijlage (PDF)",
+      "filename": "VW-1018-a-22-2-u.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-u.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2022-t2-q37",
+    "contextGroupId": "b8ef3f627c0d6e3f89a2-context-05"
+  }
+}

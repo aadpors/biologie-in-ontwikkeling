@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2022-t2-q12",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "b365b2d3a5c8b76f1a1ba9fda8fbf3e98a978ba8482cdbcbc83ae481536e0716",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 2
+  },
+  "context": {
+    "id": "83ca6b184b0624a7d62b-context-04",
+    "title": "Borstvoeding",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p7-q12",
+        "title": "Borstvoeding",
+        "order": 9,
+        "pageNumber": 7
+      },
+      {
+        "id": "auto-context-before-p9-q16",
+        "title": "Borstvoeding",
+        "order": 11,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t2-q12",
+    "number": 12,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Cellen en celprocessen",
+      "concept": "M3.2 Celdifferentiatie",
+      "end": "M3 · Zelforganisatie van cellen",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "M3",
+          "official_codes": [
+            "C1"
+          ],
+          "endterm": "M3 · Zelforganisatie van cellen",
+          "concept_code": "M3.2 Celdifferentiatie",
+          "specification_ref": "M3.2, specificatie 3",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De vraag vraagt welke verandering optreedt wanneer een dekweefselcel differentieert tot een melkproducerende cel. De juiste verandering is dat de expressie van genen voor melkproductie verandert. Dit sluit rechtstreeks aan bij M3.2, specificatie 3: celdifferentiatie ontstaat door expressie van specifieke genen.",
+          "evidence": "Vraag 12 vraagt naar de verandering bij differentiatie van een dekweefselcel tot een melkproducerende cel. Het officiële correctievoorschrift geeft A: de expressie van genen voor melkproductie verandert. Het gaat om celdifferentiatie door expressie van specifieke genen.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "71F",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 71F (regeling van transcriptie en genexpressie) in een eigen, rechtmatig verkregen exemplaar; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Gespecialiseerde cellen hebben dezelfde erfelijke informatie, maar gebruiken niet allemaal dezelfde genen. Denk aan welke genen actief zijn in cellen die melk produceren."
+    },
+    {
+      "stage": 2,
+      "text": "Koppel de gespecialiseerde functie van melkkliercellen aan genexpressie: bepaalde genen worden tot expressie gebracht, andere niet. BiNaS 7 tabel 71F kan helpen bij het schema van regeling van transcriptie en genexpressie."
+    }
+  ],
+  "editorialNotes": [
+    "Vraag over celdifferentiatie/genexpressie bij melkkliercellen; tabel 71F (regeling transcriptie en genexpressie) is een passende kandidaat als ondersteunend overzicht. CV geeft A. Tabel en vraagbeeld niet visueel gecontroleerd; hintdraft niet gevalideerd."
+  ],
+  "officialAssessment": {
+    "answerText": "A",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "A"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-09.png",
+      "sha256": "2380bd6add433d338e44199e746b110a59476dea5cb8568ce5a9096f60538cdb",
+      "contentType": "image/png",
+      "sizeBytes": 165952,
+      "alt": "Contextfragment 9 bij Borstvoeding"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/contexts/selected-context-11.png",
+      "sha256": "86f6f74f36d3498f7355b6370a035bde2e1770eb8891b27c48ba66d21f8a071c",
+      "contentType": "image/png",
+      "sizeBytes": 56829,
+      "alt": "Contextfragment 11 bij Borstvoeding"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/derived/opgaven_fragments/selected-question-12-c9b5811f1b61.png",
+      "sha256": "21ab8d1661416b3ef2ca4e553c929fa92d53865ef3896744d953e5b1918d16d5",
+      "contentType": "image/png",
+      "sizeBytes": 27734,
+      "alt": "Examenopgave 12"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t2-mcq-12.jpg?v=05afc85a0f685c781834d4195b53a4c5377aa4b69258e49851accfc17c41ea0e",
+      "sha256": "05afc85a0f685c781834d4195b53a4c5377aa4b69258e49851accfc17c41ea0e",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2520,
+      "alt": "Officieel correctievoorschrift bij vraag 12"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/83ca6b184b0624a7d62b/sources/HA-1018-a-22-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t2-q12",
+    "contextGroupId": "83ca6b184b0624a7d62b-context-04"
+  }
+}

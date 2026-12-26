@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2022-t1-q32",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "bf1e7e9e4d774b5c0e7fc39b1eafc546ca1f68d63a52cd9c4036578c4018cc49",
+  "exam": {
+    "level": "havo",
+    "year": 2022,
+    "period": 1
+  },
+  "context": {
+    "id": "b2c5efb9a46e7634c5a5-context-07",
+    "title": "Vaccinatie tegen mazelen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p19-q31",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 15,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-between-p19-31-32",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 16,
+        "pageNumber": 19
+      },
+      {
+        "id": "auto-context-before-p20-q34",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 17,
+        "pageNumber": 20
+      },
+      {
+        "id": "auto-context-between-p20-34-35",
+        "title": "Vaccinatie tegen mazelen",
+        "order": 18,
+        "pageNumber": 20
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2022-t1-q32",
+    "number": 32,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Regeling en homeostase",
+      "concept": "O2.3 Neurale regulatie",
+      "end": "O2 · Zelfregulatie van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O2",
+          "official_codes": [
+            "B4"
+          ],
+          "endterm": "O2 · Zelfregulatie van het organisme",
+          "concept_code": "O2.3 Neurale regulatie",
+          "specification_ref": "O2.3, specificatie 1",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "De vraag laat de kandidaat het hersendeel herkennen waarlangs de niesreflex verloopt. Het juiste antwoord is de hersenstam. Dit is kennis van de bouw en werking van het zenuwstelsel en sluit aan bij O2.3, specificatie 1; de vraag vraagt niet om de werking van de volledige reflexboog uit te leggen.",
+          "evidence": "Vraag 32 vraagt via welk deel van het zenuwstelsel de niesreflex verloopt; het officiële correctievoorschrift geeft B (hersenstam). De getoetste kennis is de plaats van een reflexcentrum in het zenuwstelsel (O2.3.1).",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [
+    {
+      "type": "licensed_reference",
+      "title": "BiNaS",
+      "edition": "7e editie",
+      "table": "88C1",
+      "availabilityPolicy": "Niet opgenomen in BioScope. Verwijs alleen naar tabel 88C1 (mediane doorsnede van de hersenen) in een eigen, rechtmatig verkregen exemplaar van BiNaS 7; reproduceer geen tabelinhoud of afbeelding."
+    }
+  ],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Zoek in BiNaS 7, tabel 88C1, de hersenstam en de verlengde merg. Vergelijk hun ligging met de grote hersenen en de kleine hersenen; het gaat hier om de plaats van een onbewuste reflexregeling."
+    },
+    {
+      "stage": 2,
+      "text": "Een nies is een automatische reflex en geen bewuste keuze. Koppel dat aan het hersengebied dat automatische lichaamsfuncties en reflexmatige reacties coördineert. Gebruik 88C1 om de hersenstam anatomisch te herkennen; de tabel zelf beschrijft de niesreflex niet."
+    }
+  ],
+  "editorialNotes": [
+    "Het officiële correctievoorschrift geeft antwoord B: de hersenstam. BiNaS 88C1 is uitsluitend een anatomische wegwijzer voor de hersenstam en de verlengde merg; presenteer de tabel niet alsof hij specifiek het verloop van de niesreflex uitlegt."
+  ],
+  "officialAssessment": {
+    "answerText": "B",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "B"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-15.png",
+      "sha256": "9046d9c555550aba5158921fea34884eab8ffd398fb23b198bd9cd93a370d1a6",
+      "contentType": "image/png",
+      "sizeBytes": 31631,
+      "alt": "Contextfragment 15 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-16.png",
+      "sha256": "9d2546fd651d38162a5dc0f4cb79433639635fea3d11a43579e710c22c7f2a70",
+      "contentType": "image/png",
+      "sizeBytes": 52673,
+      "alt": "Contextfragment 16 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-17.png",
+      "sha256": "e6982f42163fd8ad4066bb63983b7d6799e7cfa39138124587dfa2154add0686",
+      "contentType": "image/png",
+      "sizeBytes": 24772,
+      "alt": "Contextfragment 17 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/contexts/selected-context-18.png",
+      "sha256": "2a6f7f8fdf63034062c985106bd3a4b76fe9ba84ac818bba82fde3176506ee78",
+      "contentType": "image/png",
+      "sizeBytes": 34973,
+      "alt": "Contextfragment 18 bij Vaccinatie tegen mazelen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/derived/opgaven_fragments/selected-question-32-ac2513b6c359.png",
+      "sha256": "8238afb32100807bd4ac82b806355c9bb9280c089d88db639e718fef4e192ecc",
+      "contentType": "image/png",
+      "sizeBytes": 18157,
+      "alt": "Examenopgave 32"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha22t1-mcq-32.jpg?v=cb5edb5734f590df935553d9c7724e04b45015445803e0c1e39a69b8c8ca1326",
+      "sha256": "cb5edb5734f590df935553d9c7724e04b45015445803e0c1e39a69b8c8ca1326",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2585,
+      "alt": "Officieel correctievoorschrift bij vraag 32"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-22-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "aanvulling_correctievoorschrift",
+      "label": "Aanvulling correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-22-1-c-A.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/b2c5efb9a46e7634c5a5/sources/HA-1018-a-22-1-c-A.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2022-t1-q32",
+    "contextGroupId": "b2c5efb9a46e7634c5a5-context-07"
+  }
+}

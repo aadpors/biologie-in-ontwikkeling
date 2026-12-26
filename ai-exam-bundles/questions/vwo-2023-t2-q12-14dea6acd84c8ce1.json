@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "vwo-2023-t2-q12",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "0de0311e474cd9f9d3d3bd61ee6addd1dc710d62de9dbc80857142e8abdba39f",
+  "exam": {
+    "level": "vwo",
+    "year": 2023,
+    "period": 2
+  },
+  "context": {
+    "id": "7f26bfa4f9c0d327c232-context-02",
+    "title": "Onderzoek naar medicijnen tegen ebola",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p5-q7",
+        "title": "Onderzoek naar medicijnen tegen ebola",
+        "order": 3,
+        "pageNumber": 5
+      },
+      {
+        "id": "auto-context-before-p8-q12",
+        "title": "Onderzoek naar medicijnen tegen ebola",
+        "order": 7,
+        "pageNumber": 8
+      }
+    ]
+  },
+  "question": {
+    "id": "vwo-2023-t2-q12",
+    "number": 12,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A",
+        "text": "NP",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "B",
+        "text": "VP30",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "C",
+        "text": "GP",
+        "option_type": "tekst"
+      },
+      {
+        "letter": "D",
+        "text": "L",
+        "option_type": "tekst"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Afweer en bescherming",
+      "concept": "O3.1 Afweer",
+      "end": "O3 · Afweer van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "vwo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma vwo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O3",
+          "official_codes": [
+            "B5"
+          ],
+          "endterm": "O3 · Afweer van het organisme",
+          "concept_code": "O3.1 Afweer",
+          "specification_ref": null,
+          "mastery_level": null,
+          "mastery_verb": null,
+          "rationale": "De kandidaat herkent GP als het gen voor het oppervlakte-eiwit dat als antigeen op het ebolavirus aanwezig is.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie vwo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "vwo-current-ce-2027",
+          "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "pending"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Het GP-gen codeert voor een eiwit op het oppervlak van het ebolavirus."
+    },
+    {
+      "stage": 2,
+      "text": "Het CV geeft C. Koppel GP aan het oppervlakte-glycoproteïne dat door het immuunsysteem als antigeen kan worden herkend."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van bundelmetadata, syllabusclassificatie en officieel correctievoorschrift. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "C",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "C"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/derived/contexts/selected-context-03.png",
+      "sha256": "5e5a0351dba0d62c3f909a8161259f9a3cf08f3d346364aa5d6fd757836c8787",
+      "contentType": "image/png",
+      "sizeBytes": 158602,
+      "alt": "Contextfragment 3 bij Onderzoek naar medicijnen tegen ebola"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/derived/contexts/selected-context-07.png",
+      "sha256": "32be2f17681afb9035b4450aca89b9862b3d1c071571342e1ec3aa219c49e904",
+      "contentType": "image/png",
+      "sizeBytes": 77708,
+      "alt": "Contextfragment 7 bij Onderzoek naar medicijnen tegen ebola"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/derived/opgaven_fragments/selected-question-12-5486e3a79eca.png",
+      "sha256": "65faf7fbf8c52e0eec46ebf6a39998ebd426cd54b6887e2e800fd900167059be",
+      "contentType": "image/png",
+      "sizeBytes": 9928,
+      "alt": "Examenopgave 12"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-vw23t2-mcq-12.jpg?v=e21d532c30d312de98121b6a322272b40a00132e417c77d5556b2a684b09ba19",
+      "sha256": "e21d532c30d312de98121b6a322272b40a00132e417c77d5556b2a684b09ba19",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2519,
+      "alt": "Officieel correctievoorschrift bij vraag 12"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "VW-1018-a-23-2-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/sources/VW-1018-a-23-2-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "VW-1018-a-23-2-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/7f26bfa4f9c0d327c232/sources/VW-1018-a-23-2-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "vwo-2023-t2-q12",
+    "contextGroupId": "7f26bfa4f9c0d327c232-context-02"
+  }
+}

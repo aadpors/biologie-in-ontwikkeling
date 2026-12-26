@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026-12-26-af572c7",
+  "questionId": "havo-2021-t1-q15",
+  "complete": true,
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Wacht op inhoudelijke controle door BioScope."
+  },
+  "sourceFingerprint": "95baf50af3be92d5281ed794d957579823a15eef463e5751584cb48c21009bd7",
+  "exam": {
+    "level": "havo",
+    "year": 2021,
+    "period": 1
+  },
+  "context": {
+    "id": "04315bb45dd3ca224cf1-context-03",
+    "title": "Galstenen",
+    "description": "",
+    "standalone": false,
+    "standaloneEvidence": null,
+    "questionNumbers": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "fragments": [
+      {
+        "id": "auto-context-before-p8-q13",
+        "title": "Galstenen",
+        "order": 7,
+        "pageNumber": 8
+      },
+      {
+        "id": "auto-context-before-p9-q15",
+        "title": "Galstenen",
+        "order": 9,
+        "pageNumber": 9
+      }
+    ]
+  },
+  "question": {
+    "id": "havo-2021-t1-q15",
+    "number": 15,
+    "interactionType": "meerkeuze",
+    "answerKind": "meerkeuze",
+    "maxPoints": 1,
+    "options": [
+      {
+        "letter": "A"
+      },
+      {
+        "letter": "B"
+      },
+      {
+        "letter": "C"
+      },
+      {
+        "letter": "D"
+      }
+    ],
+    "classification": {
+      "status": "classified",
+      "theme": "Stofwisseling en transport",
+      "concept": "O1.4 Vertering",
+      "end": "O1 · Stofwisseling van het organisme",
+      "source": "current-programme-ai-reviewed",
+      "programmes": {
+        "current": {
+          "status": "mapped",
+          "framework_id": "havo-current-ce-2028",
+          "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+          "endterm_code": "O1",
+          "official_codes": [
+            "B3"
+          ],
+          "endterm": "O1 · Stofwisseling van het organisme",
+          "concept_code": "O1.4 Vertering",
+          "specification_ref": "O1.4, specificatie 1; O1.4, specificatie 3",
+          "mastery_level": "benoemen",
+          "mastery_verb": "beschrijven",
+          "rationale": "O1.4, specificaties 1 en 3, zijn rechtstreeks relevant: de kandidaat past kennis toe over de functie van de alvleesklier en haar afvoergang en over de rol van verteringsenzymen bij de afbraak van voedingsstoffen. Bij de blokkade van de galgang hoopt trypsinogeen zich op in de aangeduide buis X.",
+          "evidence": "Afbeelding 3 toont de galblaas, galstenen en buis X bij de uitmonding in de twaalfvingerige darm. De vraag vraagt welke stof zich in buis X ophoopt. Het officiële correctievoorschrift geeft D: trypsinogeen. Dit is een voorloper van een verteringsenzym uit de alvleesklier.",
+          "additional_matches": [],
+          "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+          "reviewed": true,
+          "previous_framework_id": "havo-current-ce-2024",
+          "revalidation_status": "reviewed_against_ce_2028_specifications"
+        },
+        "review_status": "ai_reviewed",
+        "detailed_2028_review": "complete"
+      }
+    }
+  },
+  "referenceResources": [],
+  "preparedHints": [
+    {
+      "stage": 1,
+      "text": "Bedenk welke rol gal speelt bij de vertering en of gal zelf enzymen bevat."
+    },
+    {
+      "stage": 2,
+      "text": "Gal emulgeert vetten en vergroot daarmee het contactoppervlak voor lipase; koppel dit aan de antwoordopties. Het CV geeft optie D."
+    }
+  ],
+  "editorialNotes": [
+    "Voorlopige hintdraft op basis van de beschikbare bundelgegevens en officiële CV-informatie. Vraag/contextbeelden niet visueel geïnspecteerd; geen BiNaS-verwijzing of gevalideerde status toegekend."
+  ],
+  "officialAssessment": {
+    "answerText": "D",
+    "maxPoints": 1,
+    "cvMaxPoints": 1,
+    "correctAnswerLetters": [
+      "D"
+    ],
+    "closedAnswerForm": null,
+    "closedAnswerCorrectOptions": null,
+    "closedAnswerScoreMap": null,
+    "closedAnswerScoreByCorrectCount": null,
+    "closedAnswerPositionCount": null,
+    "scoreOverride": null
+  },
+  "images": [
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+      "sha256": "e98a72703e49e80f5846f5b3814622a711c3596c8efb7ab5c68113843d33c63d",
+      "contentType": "image/png",
+      "sizeBytes": 126884,
+      "alt": "Contextfragment 7 bij Galstenen"
+    },
+    {
+      "kind": "context",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-09.png",
+      "sha256": "58f21042f1ec180c2e418881a8d654b21ed594715ee3e4655d34f605775697c2",
+      "contentType": "image/png",
+      "sizeBytes": 44132,
+      "alt": "Contextfragment 9 bij Galstenen"
+    },
+    {
+      "kind": "question",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-15-4684e2eb8353.png",
+      "sha256": "01feada1949aa55c48eb7d882cef36a68b157131521b07379fa6e29534d109ee",
+      "contentType": "image/png",
+      "sizeBytes": 12773,
+      "alt": "Examenopgave 15"
+    },
+    {
+      "kind": "official_answer_model",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/exam-snippets/cv-ha21t1-mcq-15.jpg?v=663222116178d57be17446121a815eeed336ae900fda8e1605278f1bc0a9bb24",
+      "sha256": "663222116178d57be17446121a815eeed336ae900fda8e1605278f1bc0a9bb24",
+      "contentType": "image/jpeg",
+      "sizeBytes": 2391,
+      "alt": "Officieel correctievoorschrift bij vraag 15"
+    }
+  ],
+  "sources": [
+    {
+      "type": "opgaven",
+      "label": "Opgavenboekje (PDF)",
+      "filename": "HA-1018-a-21-1-o.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-o.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    },
+    {
+      "type": "correctievoorschrift",
+      "label": "Correctievoorschrift (PDF)",
+      "filename": "HA-1018-a-21-1-c.pdf",
+      "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
+      "external": false,
+      "publisher": null,
+      "reviewed": false,
+      "sha256": null,
+      "sizeBytes": null,
+      "chunks": []
+    }
+  ],
+  "provenance": {
+    "repository": "aadpors/biologie-in-ontwikkeling",
+    "datasetVersion": "2026-12-26-af572c7",
+    "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
+    "sourceBranch": "data/examenverwerker-sync",
+    "questionId": "havo-2021-t1-q15",
+    "contextGroupId": "04315bb45dd3ca224cf1-context-03"
+  }
+}
