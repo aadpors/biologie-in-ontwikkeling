@@ -3,6 +3,17 @@ export const CLOUDFLARE_MODELS = Object.freeze({
   verifier: "@cf/qwen/qwen3.8-27b"
 });
 
+export function cloudflareModelRequestOptions(modelName) {
+  if (modelName === CLOUDFLARE_MODELS.primary) {
+    // Cloudflare's Gemma 4 example disables built-in thinking for direct final output.
+    return { chat_template_kwargs: { enable_thinking: false } };
+  }
+  if (modelName === CLOUDFLARE_MODELS.verifier) {
+    return { reasoning_effort: "low" };
+  }
+  throw new Error("Onbekend Cloudflare-model voor requestopties: " + modelName);
+}
+
 export const CLOUDFLARE_NEURON_RATES = Object.freeze({
   primary: Object.freeze({ input: 9091, output: 27273 }),
   verifier: Object.freeze({ input: 40909, output: 290909 })
@@ -117,6 +128,11 @@ export function validateCloudflareModelSchema(modelName, schema) {
     throw new Error("Cloudflare-verifier ondersteunt de ingestelde reasoning_effort=low niet.");
   }
 
+  if (modelName === CLOUDFLARE_MODELS.primary &&
+      inputProperties.chat_template_kwargs?.type !== "object") {
+    throw new Error("Cloudflare-Gemma ondersteunt chat_template_kwargs voor het uitschakelen van thinking niet aantoonbaar.");
+  }
+
   const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
     option?.type === "object" &&
     option?.contentType === "application/json" &&
@@ -137,7 +153,8 @@ export function validateCloudflareModelSchema(modelName, schema) {
     jsonResponseMode: true,
     completionTokenLimit: true,
     usageMetadata: true,
-    reasoningEffort: modelName === CLOUDFLARE_MODELS.verifier
+    reasoningEffort: modelName === CLOUDFLARE_MODELS.verifier,
+    thinkingDisabled: modelName === CLOUDFLARE_MODELS.primary
   };
 }
 
