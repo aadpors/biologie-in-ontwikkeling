@@ -622,7 +622,7 @@ test("official CvTE PDF layout validates references split across subdomain headi
     "Specificatie",
     "De kandidaat kan in een context:",
     "1 uitleggen dat stoffen door membranen passeren."
-  ].join("\\n");
+  ].join("\n");
   const valid = validateSyllabusResult(realisticResult, {
     question, taxonomy: realisticTaxonomy, level: "havo", specificationText: officialPdfText
   });
@@ -654,7 +654,7 @@ test("domain A skill reference is validated against its official subdomain headi
     },
     uncertainties: []
   };
-  const officialPdfText = "Subdomein A5. Onderzoeken\\nSpecificatie\\nDe kandidaat kan in contexten een onderzoek uitvoeren.";
+  const officialPdfText = "Subdomein A5. Onderzoeken\nSpecificatie\nDe kandidaat kan in contexten een onderzoek uitvoeren.";
   const valid = validateSyllabusResult(skillResult, {
     question, taxonomy: skillTaxonomy, level: "havo", specificationText: officialPdfText
   });
