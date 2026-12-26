@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import {
   classifyCloudflareError,
   CLOUDFLARE_MODELS,
+  cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
   collectQuestionImages,
   estimateNeuronReserve,
@@ -125,6 +126,9 @@ function makeCloudflareChatSchema(modelName) {
               },
               temperature: { type: "number" },
               max_completion_tokens: { type: "integer" },
+              ...(modelName === CLOUDFLARE_MODELS.primary
+                ? { chat_template_kwargs: { type: "object" } }
+                : {}),
               ...(modelName === CLOUDFLARE_MODELS.verifier
                 ? { reasoning_effort: { anyOf: [{ type: "string", enum: ["low", "medium", "xhigh"] }] } }
                 : {})
@@ -155,6 +159,16 @@ function makeCloudflareChatSchema(modelName) {
   };
 }
 
+test("Gemma 4 thinking is disabled while the independent verifier stays at low reasoning effort", () => {
+  assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.primary), {
+    chat_template_kwargs: { enable_thinking: false }
+  });
+  assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.verifier), {
+    reasoning_effort: "low"
+  });
+  assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
+});
+
 test("Workers AI schema preflight accepts the exact multimodal chat, JSON and usage fields used by the runner", () => {
   for (const name of Object.values(CLOUDFLARE_MODELS)) {
     const result = validateCloudflareModelSchema(name, makeCloudflareChatSchema(name));
@@ -163,6 +177,7 @@ test("Workers AI schema preflight accepts the exact multimodal chat, JSON and us
     assert.equal(result.jsonResponseMode, true);
     assert.equal(result.completionTokenLimit, true);
     assert.equal(result.usageMetadata, true);
+    assert.equal(result.thinkingDisabled, name === CLOUDFLARE_MODELS.primary);
   }
 });
 
@@ -189,6 +204,13 @@ test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or
   const missingReasoning = structuredClone(valid);
   delete missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort=low/);
+
+  const missingThinkingControl = makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary);
+  delete missingThinkingControl.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
+  assert.throws(
+    () => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingThinkingControl),
+    /chat_template_kwargs.*thinking/
+  );
 });
 
 test("Workers AI catalog preflight accepts only the configured free-plan vision models", () => {
