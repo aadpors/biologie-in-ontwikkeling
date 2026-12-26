@@ -1,0 +1,84 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+const mockModule = [
+  "export function createClient() {",
+  "  const user = { id: 'context-library-teacher', email: 'docent@example.test', app_metadata: { role: 'teacher' } };",
+  "  return {",
+  "    auth: {",
+  "      getSession: async () => ({ data: { session: { user } }, error: null }),",
+  "      signInWithOtp: async () => ({ data: {}, error: null }),",
+  "      signOut: async () => ({ error: null })",
+  "    },",
+  "    from() {",
+  "      const query = {",
+  "        select() { return query; },",
+  "        order() { return query; },",
+  "        then(resolve, reject) { return Promise.resolve({ data: [], error: null }).then(resolve, reject); }",
+  "      };",
+  "      return query;",
+  "    }",
+  "  };",
+  "}"
+].join("\n");
+
+(async () => {
+  fs.mkdirSync("artifacts", { recursive: true });
+  const browser = await chromium.launch({ headless: true });
+  const errors = [];
+  try {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+      status: 200,
+      contentType: "application/javascript",
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: mockModule
+    }));
+
+    await page.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
+    await page.locator("#teacher-view").waitFor({ state: "visible" });
+    const libraryTab = page.locator("#tab-context-library");
+    await libraryTab.waitFor({ state: "visible" });
+    await libraryTab.click();
+    await page.locator("#context-library-panel").waitFor({ state: "visible" });
+    await page.locator("#cb-library-count").waitFor();
+    const expectedContextCount = await page.evaluate(async () =>
+      (await (await fetch("./exam-data/bioscope-examenoefenen.json")).json()).contextGroups.length
+    );
+    await page.waitForFunction(expected =>
+      document.querySelector("#cb-library-count")?.textContent === expected + " van " + expected + " contexten",
+      expectedContextCount
+    );
+    assert.equal(
+      await page.locator("#cb-library-count").innerText(),
+      expectedContextCount + " van " + expectedContextCount + " contexten"
+    );
+    assert.ok(await page.locator("#cb-context-results .cb-context-card").count() > 0);
+
+    await page.locator("#cb-filter-search").fill("Pas op voor tekenbeten");
+    const contextCard = page.locator('#cb-context-results .cb-context-card:has-text("Pas op voor tekenbeten")').first();
+    await contextCard.waitFor({ state: "visible" });
+    await contextCard.click();
+    assert.match(await page.locator("#cb-context-detail h3").innerText(), /Pas op voor tekenbeten/);
+    assert.ok(await page.locator("#cb-context-detail .cb-fragment img").count() > 0,
+      "De contextweergave moet de originele contextfragmenten tonen, geen vraagafbeeldingen.");
+
+    await page.locator("#cb-use-questions").click();
+    await page.locator("#tab-new-set[aria-selected='true']").waitFor();
+    assert.equal(await page.locator("#selected-count").innerText(), "7",
+      "De gekoppelde contextvragen moeten in de bestaande oefensetselectie terechtkomen.");
+
+    await page.locator("#tab-context-library").click();
+    await page.locator("#cb-filter-search").fill("");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
+    assert.ok(layout.width <= layout.viewport, "De contextenbibliotheek mag op mobiel geen horizontale overflow veroorzaken.");
+    await page.screenshot({ path: "artifacts/contextenbibliotheek-mobile.png", fullPage: true });
+    assert.deepEqual(errors, [], "De docentomgeving mag geen JavaScript-fouten geven.");
+  } finally {
+    await browser.close();
+  }
+})();
