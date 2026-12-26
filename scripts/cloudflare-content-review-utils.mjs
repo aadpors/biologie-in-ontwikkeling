@@ -578,53 +578,6 @@ function hasOfficialSpecificationReference(specificationText, specificationRef, 
   return false;
 }
 
-export function validateSyllabusResult(result, { question, taxonomy, specificationText, level: suppliedLevel }) {");
-}
-
-function hasOfficialSpecificationReference(specificationText, specificationRef, term) {
-  const text = String(specificationText || "");
-  const reference = String(specificationRef || "").trim();
-  if (!text || !reference || !term) return false;
-  if (text.toLowerCase().includes(reference.toLowerCase())) return true;
-
-  // Domain A skills use the end-term code itself as the reference.
-  // Their official PDF headings are typically split across lines, e.g.
-  // "Subdomein A5. Onderzoeken" followed by "Specificatie".
-  if (String(term.code || "").startsWith("A")) {
-    const codePattern = new RegExp(
-      "^\\s*(?:Subdomein\\s+)?"+ escapeRegExp(term.code) + "\\b",
-      "im"
-    );
-    return codePattern.test(text);
-  }
-
-  // In official CvTE source PDFs, the subdomain heading, the word
-  // "Specificatie", and its numbered specifications are separate text lines.
-  // A normalized reference like "M2.1, specificatie 1" is therefore not
-  // necessarily a literal substring of the extracted PDF text.
-  const parsed = reference.match(/^([MOP]\\d+\\.\\d+),\\s*specificatie\\s+(\\d+)$/i);
-  if (!parsed) return false;
-  const subdomainCode = parsed[1];
-  const requestedNumber = Number(parsed[2]);
-  const lines = text.split(/\\r?\\n/);
-  const headingPattern = new RegExp("^\\\\s*" + escapeRegExp(subdomainCode) + "\\\\s+\\\\S", "i");
-  const nextHeadingPattern = /^\\s*(?:[MOP]\\d+\\.\\d+\\s+\\S|(?:Subdomein|Domein)\\s+[A-Z]\\d+\\b)/i;
-
-  for (let index = 0; index < lines.length; index += 1) {
-    if (!headingPattern.test(lines[index])) continue;
-    let end = index + 1;
-    while (end < lines.length && !nextHeadingPattern.test(lines[end])) end += 1;
-    const section = lines.slice(index + 1, end);
-    const specificationIndex = section.findIndex(line => /^\\s*Specificatie\\s*$/i.test(line));
-    if (specificationIndex < 0) continue;
-    for (const line of section.slice(specificationIndex + 1)) {
-      const numbered = line.match(/^\\s*(\\d{1,2})[.)]?\\s+\\S/);
-      if (numbered && Number(numbered[1]) === requestedNumber) return true;
-    }
-  }
-  return false;
-}
-
 export function validateSyllabusResult(result, { question, taxonomy, specificationText, level: suppliedLevel }) {
   const errors = [];
   const level = suppliedLevel || (question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo");
