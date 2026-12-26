@@ -349,3 +349,20 @@ De oude BiNaS-review op basis van alleen tabel-ID's is bewust gepauzeerd. De aut
 De volledige BiNaS 7e editie is als privébestand teruggevonden (318 pagina's, circa 80 MB; scanbeelden zonder bruikbare tekstlaag). De PDF en pagina-inhoud zijn niet naar GitHub gekopieerd. Er is een aparte D1-database aangemaakt met EU-jurisdictie en replicatie uitgeschakeld. De database bevat uitsluitend het lege schema voor pagina-OCR en private pagina-afbeeldingen; er zijn nog geen BiNaS-pagina's geïmporteerd en er is geen modelbeoordeling op BiNaS-inhoud uitgevoerd.
 
 De hervatbare importer staat nu in `scripts/import-private-binas.py` en is lokaal met twee pagina's in dry-run getest. De beheerder moet nog eenmalig de volledige import starten met een D1-token met uitsluitend D1 Edit-rechten. Daarna kan de reviewrunner per examenvraag relevante pagina's opzoeken, de originele scan intern laten controleren en alleen tabel-/onderdeelreferenties met paginabewijs opslaan. Bronbeelden en OCR-tekst blijven uitsluitend in de private D1-opslag; ze worden nooit toegevoegd aan GitHub, leerlingbundels of leerlingantwoorden. Hiervoor is een afzonderlijke D1-toegang voor de import-/reviewworkflow nodig; de bestaande Workers AI-token blijft beperkt tot AI-gebruik.
+
+
+## Voorrang voor nieuwe examens — 26 december 2026
+
+Nieuwe examens die na deze wijziging door Examenverwerker worden gepubliceerd, krijgen voorrang boven de bestaande syllabusachterstand.
+
+- De eerste uitvoering legt de op dat moment gepubliceerde examencodes vast als uitgangsbestand. Bestaande examens worden daardoor niet achteraf ten onrechte als nieuw aangemerkt.
+- Bij iedere volgende publicatie vergelijkt de runner de examencodes in het actuele bronmanifest met de eerder vastgelegde lijst.
+- Nieuwe examencodes worden persistent bijgehouden in `examPriority.pendingExamKeys` in `cloudflare-ai-review-ledger.json`.
+- Zolang er een nieuw examen in deze lijst staat, selecteert de syllabusplanner uitsluitend vragen uit die examens. De bestaande achterstand wordt dus niet gemengd in dezelfde verwerkingsbatch.
+- Een nieuw examen verlaat de voorrangslijst pas wanneer **iedere vraag** van dat examen een `detailed_2028_review.status = complete` heeft met exact dezelfde actuele `sourceFingerprint` als het manifest.
+- `control_required`, ontbrekende bronbeelden, een verouderde fingerprint of een onvolledige beoordeling tellen niet als afgerond. Als uitsluitend zulke controlepunten overblijven, pauzeert de runner de oude achterstand en wacht op herstel of inhoudelijke afhandeling.
+- Zodra alle vragen van de voorrangsexamens volledig zijn gekoppeld, hervat de normale syllabuswachtrij automatisch.
+- De planner blijft volledige contextgroepen bijeenhouden en behoudt de bestaande batchlimiet, bronhashcontroles, modelverificatie en gratis-daglimiet. De BiNaS-lane wordt door deze wijziging niet geactiveerd.
+- De prioriteitsstatus is auditmetadata; ze keurt geen rubricering of leerlingbronbundel goed. De leerling-AI blijft uitgeschakeld.
+
+De prioriteitsdetectie loopt na een geslaagde Examenverwerker-publicatie en bij de periodieke hervattingsruns. De wachtrij wordt opgeslagen in de bestaande reviewledger, zodat een nieuwe GitHub Actions-run of een volgende datasetpublicatie de voorrang niet verliest.
