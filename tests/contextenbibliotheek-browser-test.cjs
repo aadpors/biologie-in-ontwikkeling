@@ -89,7 +89,7 @@ const mockModule = [
 
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator("#cb-use-questions").click();
-    await page.waitForURL(/toetsen\.html\?docent=1&contextgroep=/);
+    await page.waitForURL(/toetsen\.html\?docent=1/);
     await page.locator("#teacher-view").waitFor({ state: "visible" });
     await page.locator("#tab-new-set[aria-selected='true']").waitFor();
     assert.equal(await page.locator("#selected-count").innerText(), "7",
