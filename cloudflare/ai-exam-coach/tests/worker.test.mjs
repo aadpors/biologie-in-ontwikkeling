@@ -100,6 +100,7 @@ test("health endpoint exposes only feature status and model identity", async () 
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
     enabled: false,
+    learnerReleaseApproved: false,
     evaluationOnly: false,
     model: "@cf/google/gemma-4-26b-a4b-it",
     service: "bioscope-ai-exam-coach"
@@ -123,6 +124,7 @@ test("the separate evaluation Worker health check identifies its non-production 
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
     enabled: true,
+    learnerReleaseApproved: true,
     evaluationOnly: true,
     model: "@cf/google/gemma-4-26b-a4b-it",
     service: "bioscope-ai-exam-coach"
@@ -253,6 +255,7 @@ test("the Worker stays unavailable when the trusted Supabase service secret is n
     const env = {
       ...disabledEnv(),
       AI_ENABLED: "true",
+      BIOSCOPE_LEARNER_AI_RELEASE_APPROVED: "true",
       SUPABASE_URL: "https://xhlkjruauimxrjyvqiac.supabase.co",
       SUPABASE_PUBLISHABLE_KEY: "test-publishable-key"
     };
