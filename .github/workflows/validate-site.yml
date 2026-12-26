@@ -45,6 +45,9 @@ on:
       - 'tests/examenoefenen-browser-test.cjs'
       - 'tests/practice-set-conversations-local-preview.cjs'
       - 'tests/practice-sets-browser-test.cjs'
+      - 'assets/js/contextenbibliotheek.mjs'
+      - 'tests/contextenbibliotheek.test.mjs'
+      - 'tests/contextenbibliotheek-browser-test.cjs'
       - 'toetsen.html'
       - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
@@ -124,6 +127,10 @@ jobs:
           filters: |
             exam:
               - 'examenoefenen.html'
+              - 'toetsen.html'
+              - 'assets/js/contextenbibliotheek.mjs'
+              - 'tests/contextenbibliotheek.test.mjs'
+              - 'tests/contextenbibliotheek-browser-test.cjs'
               - 'scripts/render-published-cv-snippets.py'
               - 'scripts/build-ai-exam-bundles.mjs'
               - 'scripts/reassemble-examenverwerker-source.mjs'
@@ -191,6 +198,10 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Test contextenbibliotheek indexing and curriculum links
+        run: |
+          node --check assets/js/contextenbibliotheek.mjs
+          node --test tests/contextenbibliotheek.test.mjs
       - name: Validate formative teacher practice-set flow
         run: node scripts/validate-teacher-assessments.mjs
       - name: Validate learner profile security and progress integration
@@ -329,6 +340,7 @@ jobs:
           curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null
           node tests/examenoefenen-browser-test.cjs
           node tests/practice-sets-browser-test.cjs
+          node tests/contextenbibliotheek-browser-test.cjs
       - name: Check out the current Examenverwerker synchronization snapshot
         uses: actions/checkout@v4
         with:
