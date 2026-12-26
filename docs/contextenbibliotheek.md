@@ -18,10 +18,11 @@ Een context kan als bronmateriaal of inspiratie dienen voor eigen toetsopgaven, 
 
 De filters zijn:
 1. niveau (havo/vwo);
-2. biologisch concept of deelconcept;
-3. SLO-kerndoel of onderdeel daarvan;
-4. syllabusonderdeel;
-5. vrije zoekterm.
+2. bestaand BioScope-thema;
+3. biologisch concept of deelconcept;
+4. SLO-kerndoel of onderdeel daarvan;
+5. syllabusonderdeel;
+6. vrije zoekterm.
 
 De inhoudelijke rubricering van een context wordt samengesteld uit alle gekoppelde examenvragen. Per vraag worden de primaire en de aanvullende, als mapped geregistreerde syllabusrelaties meegenomen. Daardoor kan een context meerdere concepten en syllabusonderdelen hebben. Het niveau en de framework_id blijven onderdeel van de sleutel; havo- en vwo-codes worden dus niet samengevoegd.
 
@@ -39,7 +40,7 @@ De SLO-kerndoelen voor het voortgezet onderwijs (publicatie 2026, derde druk) vo
 
 In de bibliotheek worden SLO-aanknopingspunten afgeleid uit de combinatie van de gerubriceerde syllabusrelatie en het deelconcept. De koppelingen zijn nadrukkelijk **indicatief** en zijn geen officiële, door SLO of CvTE vastgestelde vertaaltabel. De docent beoordeelt of het aanknopingspunt voor de volledige context didactisch passend is.
 
-De eerste mapping gebruikt deze hoofdlijnen:
+De eerste mapping gebruikt deze hoofdlijnen. Een expliciete mapping op een concreet deelconcept gaat vóór een bredere mapping op de bovenliggende syllabuscode, bijvoorbeeld M1.1 DNA → 32B in plaats van daarnaast automatisch 32A. De bibliotheek toont ook de bestaande BioScope-thema's naast deze syllabusconcepten.
 
 | Syllabuscode / conceptgebied | Indicatieve SLO-aanknopingspunten |
 | --- | --- |
