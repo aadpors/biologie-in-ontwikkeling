@@ -6,6 +6,8 @@ const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
+const contextLibraryPage = fs.readFileSync('contextenbibliotheek.html', 'utf8');
+const contextLibraryModule = fs.readFileSync('assets/js/contextenbibliotheek.mjs', 'utf8');
 const sharedPracticePage = fs.readFileSync('gedeelde-oefenset.html', 'utf8');
 const practiceSetReportPage = fs.readFileSync('oefenset-rapportage.html', 'utf8');
 const adminPage = fs.readFileSync('beheer/index.html', 'utf8');
@@ -386,6 +388,12 @@ assert.equal(sourceTotals.questionTypeMismatchCount,
 // BioScope docentomgeving: contextgroep-leesvenster voor de oefensetbouwer.
 assert.ok(assessmentPage.includes('id="context-reader"') && assessmentPage.includes('class="panel reader-pane"'),
   'De oefensetbouwer moet een apart contextleesvenster bevatten');
+assert.ok(contextLibraryPage.includes('id="context-library-root"') && contextLibraryPage.includes('mountContextenbibliotheek') && contextLibraryModule.includes('buildContextenbibliotheekEntries'),
+  'De afzonderlijke contextenbibliotheekpagina moet de contextindex gebruiken');
+assert.ok(contextLibraryPage.includes('contextgroep=') && contextLibraryPage.includes('onUseContextQuestions'),
+  'Een geselecteerde context moet de bijbehorende vragen naar de oefensetbouwer kunnen doorgeven');
+assert.ok(contextLibraryModule.includes('additional_matches') && contextLibraryModule.includes('SLO/CvTE'),
+  'De index moet aanvullende rubriekeringen meenemen en de indicatieve status van SLO-koppelingen beschrijven');
 assert.ok(assessmentPage.includes('function renderContextReader(groupId)') && assessmentPage.includes('read.textContent="Lees context"'),
   'Iedere contextgroep moet het contextleesvenster kunnen openen');
 assert.ok(assessmentPage.includes('const fragments=g.fragments||[]') && assessmentPage.includes('(f.questionNumbers||[])') &&
@@ -558,19 +566,26 @@ assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.i
 assert.ok(!/<iframe\b/i.test(bioscopeHome + html), 'Startpagina en docentbibliotheek mogen niet met iframes worden ingebed');
 assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpagina mag geen iframe-hoogtekoppeling bevatten');
 assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
-const examQuestionsTab = '<a class="tab tab-link" href="./toetsen.html?docent=1" data-tip="Stel oefensets samen met vragen uit de centrale examens en deel ze met leerlingen.">Examenvragen samenstellen</a>';
+const examQuestionsTab = '<a class="tab tab-link" href="./toetsen.html?docent=1" data-tip="Maak, beheer en deel oefensets met vragen uit de centrale examens.">Oefensets</a>';
+const contextLibraryTab = '<a class="tab tab-link" href="./contextenbibliotheek.html" data-tip="Zoek biologische contexten op thema, concept, kerndoel of syllabusonderdeel.">Contextenbibliotheek</a>';
 const teacherTabsStart = html.indexOf('<nav class="tabs" aria-label="Onderdelen van de docentomgeving">');
 const teacherTabsEnd = html.indexOf('</nav>', teacherTabsStart);
 const examQuestionsTabPosition = html.indexOf(examQuestionsTab, teacherTabsStart);
-assert.ok(teacherTabsStart >= 0 && examQuestionsTabPosition > teacherTabsStart && teacherTabsEnd > examQuestionsTabPosition, 'Docentomgeving moet Examenvragen samenstellen als derde onderdeel naast de twee bestaande onderdelen aanbieden');
+const contextLibraryTabPosition = html.indexOf(contextLibraryTab, teacherTabsStart);
+assert.ok(teacherTabsStart >= 0 && examQuestionsTabPosition > teacherTabsStart && contextLibraryTabPosition > examQuestionsTabPosition && teacherTabsEnd > contextLibraryTabPosition,
+  'Docentomgeving moet Oefensets en Contextenbibliotheek als derde en vierde hoofdonderdeel aanbieden');
+assert.ok(html.includes('id="tab-science"') && html.includes('Biologie &amp; actualiteit') && html.includes('id="tab-education"') && html.includes('Pedagogiek &amp; didactiek'),
+  'De twee bestaande bibliotheekonderdelen moeten de nieuwe, consistente titels behouden');
 assert.ok(!html.includes('<a href="./toetsen.html">Oefensets samenstellen</a>'), 'De oefensetbouwer mag niet als los hoofdonderdeel in de bovenste navigatie staan');
 assert.ok(!html.includes('<h2>Oefensets samenstellen</h2>'), 'De losse oefenset-informatiekaart onder de docenttabs moet verwijderd blijven');
 const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
 assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist bibliotheekondersteuning');
 
-const inlineScripts = [html, examPage, assessmentPage, sharedPracticePage, practiceSetReportPage, adminPage]
+const inlineScripts = [html, examPage, assessmentPage, contextLibraryPage, sharedPracticePage, practiceSetReportPage, adminPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
-  .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', ''))
+  .map(source => source
+    .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '')
+    .replace('import { mountContextenbibliotheek } from "./assets/js/contextenbibliotheek.mjs";', ''))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
 for (const [index, source] of inlineScripts.entries()) {

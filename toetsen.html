@@ -19,12 +19,13 @@
 @media(max-width:850px){.practice-set-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "status count";gap:5px 12px}.practice-set-title{grid-area:title}.practice-set-status{grid-area:status}.practice-set-count{grid-area:count;text-align:right}.practice-set-actions{grid-area:actions}.set-list-header{flex-direction:column;gap:4px}}
 @media(max-width:520px){.teacher-tabs{gap:2px}.teacher-tab{flex:1;padding:10px 8px;font-size:13px}.practice-set-row{grid-template-columns:minmax(0,1fr) auto}.practice-set-status{white-space:normal;overflow-wrap:anywhere}.my-sets-empty{align-items:flex-start;flex-direction:column}}
 .student-question{padding:17px 0;border-top:1px solid var(--line)}.student-question h3{font-size:16px;color:var(--forest)}.student-question img{display:block;max-width:100%;height:auto;margin:8px 0}.student-question label{display:block;padding:8px;border:1px solid var(--line);border-radius:7px;margin:6px 0;font-size:13px}.student-question textarea{width:100%;min-height:100px;border:1px solid #d5ded4;border-radius:7px;padding:10px}.context-image{background:#f7f8f5;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0}.context-image img{max-height:420px;object-fit:contain;display:block;max-width:100%}.code-display{font-size:25px;font-weight:800;letter-spacing:.16em;color:var(--forest);background:#f1f5ed;padding:13px;border-radius:8px;display:inline-block}.multi-filter{min-width:0}.multi-filter-heading{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:0 0 5px}.multi-filter-dropdown{position:relative}.multi-filter-dropdown>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;border:1px solid #d5ded4;border-radius:7px;padding:10px;background:#fff;color:var(--ink);font-size:13px;cursor:pointer;min-width:0}.multi-filter-dropdown>summary::-webkit-details-marker{display:none}.multi-filter-dropdown>summary::after{content:"";width:7px;height:7px;flex:0 0 7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin:0 3px 4px 0}.multi-filter-dropdown[open]>summary::after{transform:rotate(225deg);margin:4px 3px 0 0}.multi-filter-menu{position:absolute;z-index:40;top:calc(100% + 4px);left:0;width:max(100%,220px);max-width:calc(100vw - 30px);max-height:300px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 22px rgba(18,59,50,.14);padding:6px}.multi-filter .multi-filter-all,.multi-filter .multi-filter-option{display:flex;align-items:center;gap:8px;margin:0;padding:7px 8px;border-radius:5px;font-size:12px;font-weight:400;color:var(--ink);cursor:pointer}.multi-filter .multi-filter-all{position:sticky;top:-6px;background:#f5f7f3;border-bottom:1px solid var(--line);border-radius:0;font-weight:700}.multi-filter-options{display:flex;flex-direction:column;gap:1px;padding-top:4px}.multi-filter input[type=checkbox]{appearance:auto;width:14px;min-width:14px;height:14px;margin:0;padding:0;border:0;accent-color:var(--forest)}.multi-filter-option span{white-space:normal;overflow-wrap:anywhere}.multi-filter-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:1100px){.set-builder{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}}@media(max-width:850px){.set-builder{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sticky,.reader-pane{position:static;max-height:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wrap{padding:0 15px}.set-builder{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.panel{padding:15px}.multi-filter-menu{width:100%;max-width:100%}}
+
 </style></head><body>
-<header><div class="wrap head"><a class="brand" href="./bibliotheek.html">BioScope <small>Docentomgeving · Oefensets</small></a><nav class="nav"><a href="./bibliotheek.html">Bibliotheek</a><a href="./examenoefenen.html">Leerlingomgeving</a></nav></div></header>
+<header><div class="wrap head"><a class="brand" href="./bibliotheek.html">BioScope <small>Docentomgeving</small></a><nav class="nav"><a href="./bibliotheek.html">Wetenschappelijke bibliotheek</a><a href="./examenoefenen.html">Leerlingomgeving</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">Oefensets samenstellen</div><h1>Stel je eigen oefenroute samen.</h1><p>Kies vragen rond een hoofdstuk, thema, concept of eindterm en deel de oefenset met leerlingen. Zij oefenen in hun eigen tempo en bekijken na iedere vraag de feedback en het antwoordmodel. Geen cijfer, geen inlevering: het blijft een oefentool.</p></div></section>
 <main class="wrap"><section id="login-panel" class="panel hidden"><h2>Docentlogin</h2><p class="muted">Log in met het bestaande BioScope-docentenaccount. Er is geen openbare registratie.</p><div class="field" style="max-width:430px"><label for="teacher-email">E-mailadres</label><input id="teacher-email" type="email" autocomplete="email" required></div><div class="toolbar"><button id="send-link" class="btn primary">Verstuur aanmeldlink</button><button id="logout" class="btn secondary hidden">Uitloggen</button></div><p id="login-status" class="status" role="status"></p></section>
 <section id="teacher-view" class="hidden">
-<div class="teacher-tabs" role="tablist" aria-label="Oefensets">
+<div class="teacher-tabs" role="tablist" aria-label="Docentonderdelen">
 <button id="tab-my-sets" class="teacher-tab" type="button" role="tab" aria-selected="true" aria-controls="my-sets-panel" tabindex="0">Mijn oefensets</button>
 <button id="tab-new-set" class="teacher-tab" type="button" role="tab" aria-selected="false" aria-controls="new-set-panel" tabindex="-1">Oefenset maken</button>
 </div>
@@ -48,12 +49,15 @@
 <div class="field" style="grid-column:span 2"><label for="filter-search">Zoeken in context, vraagnummer, thema of concept</label><input id="filter-search" type="search" placeholder="Bijv. hart, evolutie, 12"></div></div><div class="toolbar"><span id="source-count" class="status">Database laden…</span></div></div>
 
 <div class="layout"><section class="panel"><h2>Vraagbank</h2><p class="muted">Vragen zijn per examencontext gegroepeerd.</p><span id="visible-count" class="status question-bank-count"></span><div class="question-selection-actions"><button id="select-visible" class="btn secondary">Selecteer alles</button><button id="deselect-visible" class="btn secondary">Deselecteer alles</button></div><div id="question-groups"></div></section><section id="context-reader" class="panel reader-pane"><h2>Contextleesvenster</h2><p class="muted">Selecteer bij een contextgroep ‘Lees context’ om de bronafbeeldingen te bekijken.</p></section></div>
-</section></section></main>
+</section>
+
+
+</section></main>
 <script type="module">
 const localPreview = (() => { try { return localStorage.getItem("bioscope-local-preview") === "1"; } catch { return false; } })();
 const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm"));
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const $=id=>document.getElementById(id),shareCode=(new URLSearchParams(location.search).get("oefenen")||"").trim().toUpperCase(),teacherMode=new URLSearchParams(location.search).get("docent")==="1",DATA_URL="./exam-data/bioscope-examenoefenen.json";
+const $=id=>document.getElementById(id),shareCode=(new URLSearchParams(location.search).get("oefenen")||"").trim().toUpperCase(),teacherMode=new URLSearchParams(location.search).get("docent")==="1",contextGroupToAdd=(new URLSearchParams(location.search).get("contextgroep")||"").trim(),DATA_URL="./exam-data/bioscope-examenoefenen.json";
 let dataset=null,selected=new Set(),sets=[],editingId=null,editingPublished=false,currentTeacherId=null,recoveryKey=null,autosaveTimer=null,autosaveQueue=Promise.resolve(),editorSession=0,editorRevision=0,editorTouched=false,autosaveLastSignature="";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const status=(id,msg,error=false)=>{$(id).textContent=msg;$(id).classList.toggle("error",error);};
@@ -186,7 +190,50 @@ async function editSet(s){
  $("share-result").classList.add("hidden");autosaveLastSignature=editorSignature(editorSnapshot());setAutosaveStatus("");
  showTeacherTab("new");renderGroups();updateCount();$("set-title").scrollIntoView({behavior:"smooth",block:"center"});
 }
-async function init(){if(shareCode){location.replace("./examenoefenen.html?oefenen="+encodeURIComponent(shareCode));return;}const r=await supabase.auth.getSession();const user=r.data.session?.user,isTeacher=["admin","teacher"].includes(user?.app_metadata?.role);if(!teacherMode&&!isTeacher){location.replace("./gedeelde-oefenset.html");return;}$("login-panel").classList.remove("hidden");if(r.data.session){if(!isTeacher){status("login-status","Dit account heeft geen BioScope-docentenrol.");return;}$("login-panel").classList.add("hidden");$("teacher-view").classList.remove("hidden");$("logout").classList.remove("hidden");$("login-panel").querySelector("p").textContent="Aangemeld als "+user.email;const db=await fetch(DATA_URL,{cache:"no-store"});if(!db.ok)throw Error("Vraagdatabase niet beschikbaar ("+db.status+")");dataset=await db.json();currentTeacherId=user.id;recoveryKey="bioscope_teacher_practice_set_recovery_v1_"+user.id;fillFilters();renderGroups();updateCount();await loadSets();showRecoveryNotice();}else status("login-status","Meld je aan met het bestaande docentenaccount.");}
+async function init(){
+ if(shareCode){location.replace("./examenoefenen.html?oefenen="+encodeURIComponent(shareCode));return;}
+ const r=await supabase.auth.getSession();
+ const user=r.data.session?.user;
+ const isTeacher=["admin","teacher"].includes(user?.app_metadata?.role);
+ if(!teacherMode&&!isTeacher){location.replace("./gedeelde-oefenset.html");return;}
+ $("login-panel").classList.remove("hidden");
+ if(!r.data.session){status("login-status","Meld je aan met het bestaande docentenaccount.");return;}
+ if(!isTeacher){status("login-status","Dit account heeft geen BioScope-docentenrol.");return;}
+ $("login-panel").classList.add("hidden");
+ $("teacher-view").classList.remove("hidden");
+ $("logout").classList.remove("hidden");
+ $("login-panel").querySelector("p").textContent="Aangemeld als "+user.email;
+ const db=await fetch(DATA_URL,{cache:"no-store"});
+ if(!db.ok)throw Error("Vraagdatabase niet beschikbaar ("+db.status+")");
+ dataset=await db.json();
+ currentTeacherId=user.id;
+ recoveryKey="bioscope_teacher_practice_set_recovery_v1_"+user.id;
+ fillFilters();renderGroups();updateCount();
+ await loadSets();
+ showRecoveryNotice();
+ if(contextGroupToAdd){
+  const cleanUrl=new URL(location.href);
+  cleanUrl.searchParams.delete("contextgroep");
+  history.replaceState(null,"",cleanUrl);
+  const group=groups().get(contextGroupToAdd);
+  if(!group){
+   status("builder-status","De gekozen context is niet meer beschikbaar.",true);
+  }else{
+   const ids=Array.isArray(group.questionIds)&&group.questionIds.length
+    ?group.questionIds
+    :dataset.questions.filter(q=>q.contextGroupId===contextGroupToAdd).map(q=>q.id);
+   if(ids.length){
+    ids.forEach(id=>selected.add(id));
+    renderGroups();updateCount();showTeacherTab("new");
+    markEditorChanged();
+    status("builder-status",ids.length+" examenvragen uit de context ‘"+(group.title||"zonder titel")+"’ geselecteerd.");
+    $("set-title").scrollIntoView({behavior:"smooth",block:"center"});
+   }else{
+    status("builder-status","Deze context bevat geen gekoppelde examenvragen.",true);
+   }
+  }
+ }
+}
 $("tab-my-sets").onclick=()=>showTeacherTab("mine");$("tab-new-set").onclick=()=>showTeacherTab("new");
 $("send-link").onclick=async()=>{const email=$("teacher-email").value.trim();if(!email){status("login-status","Vul je e-mailadres in.",true);return;}const r=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href,shouldCreateUser:false}});status("login-status",r.error?r.error.message:"Aanmeldlink verstuurd.");};
 $("logout").onclick=async()=>{await supabase.auth.signOut();location.reload();};

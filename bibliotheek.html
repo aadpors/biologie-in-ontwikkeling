@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BioScope | Wetenschappelijke bibliotheek</title>
+<title>BioScope | Biologie & actualiteit</title>
 <style>
 :root{--wine:#741d3b;--teal:#168b8b;--orange:#e89a38;--ink:#24313b;--muted:#63717b;--line:#dce3e6;--paper:#f5f7f7}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}header,.sources,.controls,.intro,.item{background:white;border:1px solid var(--line);border-radius:10px}
@@ -88,7 +88,7 @@ button[data-tip]{cursor:pointer}.pill[data-tip]{cursor:help}.empty{background:wh
  </div>
 </section>
 <main class="bs-main">
-<nav class="tabs" aria-label="Onderdelen van de docentomgeving"><button class="tab" id="tab-science" aria-selected="true" data-tip="Bekijk nieuwe biologische inzichten en wetenschappelijke publicaties die aansluiten bij havo en vwo.">Vakinhoudelijke wetenschap</button><button class="tab" id="tab-education" aria-selected="false" data-tip="Bekijk onderwijsonderzoek, vakdidactiek en bruikbare onderwijspraktijken.">Pedagogiek &amp; didactiek</button><a class="tab tab-link" href="./toetsen.html?docent=1" data-tip="Stel oefensets samen met vragen uit de centrale examens en deel ze met leerlingen.">Examenvragen samenstellen</a></nav>
+<nav class="tabs" aria-label="Onderdelen van de docentomgeving"><button class="tab" id="tab-science" aria-selected="true" data-tip="Bekijk actuele biologische inzichten en wetenschappelijke publicaties die aansluiten bij havo en vwo.">Biologie &amp; actualiteit</button><button class="tab" id="tab-education" aria-selected="false" data-tip="Bekijk onderwijsonderzoek, vakdidactiek en bruikbare onderwijspraktijken.">Pedagogiek &amp; didactiek</button><a class="tab tab-link" href="./toetsen.html?docent=1" data-tip="Maak, beheer en deel oefensets met vragen uit de centrale examens.">Oefensets</a><a class="tab tab-link" href="./contextenbibliotheek.html" data-tip="Zoek biologische contexten op thema, concept, kerndoel of syllabusonderdeel.">Contextenbibliotheek</a></nav>
 <section class="intro"><h2 id="heading">Biologie: wetenschap in ontwikkeling</h2><p id="description">Concrete biologische inzichten en wetenschappelijke publicaties, inhoudelijk gekoppeld aan onderwerpen en deelconcepten uit de havo- en vwo-examenprogramma’s en syllabi.</p></section>
 <section class="controls filter-shell" id="publication-controls" aria-label="Zoeken en filteren">
 <div class="controls-heading"><div><h3>Zoek in de bibliotheek</h3><p>Zoek op onderwerp of verfijn de publicaties met de filters hieronder.</p></div><span class="count" id="count" aria-live="polite"></span></div>
@@ -165,6 +165,7 @@ function restoreUiPreferences(){
 restoreUiPreferences();
 function showPage(p){page=p;saveUiPreferences();$('tab-science').setAttribute('aria-selected',p==='science');$('tab-education').setAttribute('aria-selected',p==='education');$('science-filter-groups').hidden=p!=='science';$('education-filter-group').hidden=p!=='education';$('heading').textContent=p==='science'?'Biologie: wetenschap in ontwikkeling':'Biologieonderwijs: pedagogiek & didactiek';$('description').textContent=p==='science'?'Concrete biologische inzichten en wetenschappelijke publicaties, inhoudelijk gekoppeld aan onderwerpen en deelconcepten uit de havo- en vwo-examenprogramma’s en syllabi.':'Onderzoek, kennisplatforms, vakdidactiek en praktijkervaring uit Nederland en daarbuiten. Breed geselecteerd, met aandacht voor bruikbaarheid in de biologieles.';render()}
 $('tab-science').onclick=()=>showPage('science');$('tab-education').onclick=()=>showPage('education');
+const requestedView=new URLSearchParams(location.search).get('view');
 function openAudienceGate(){ $('audience-gate').hidden=false;$('audience-title').textContent=audience?'Niveauselectie wijzigen':'Voor welk niveau gebruik je deze website?';const chosen=document.querySelector('input[name="audience"][value="'+audience+'"]');if(chosen)chosen.checked=true; }
 function syncAudienceLabel(){ $('current-audience').textContent=audience||'niet gekozen'; }
 $('change-audience').onclick=openAudienceGate;
@@ -326,7 +327,7 @@ tooltipObserver.observe(document.body,{childList:true,subtree:true,attributes:tr
 syncTooltips();
 document.querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>{saveUiPreferences();render();}));
 document.querySelectorAll('input[type=search]').forEach(el=>el.addEventListener('input',()=>{saveUiPreferences();render();}));
-showPage(page);
+showPage(requestedView==='education'?'education':requestedView==='science'?'science':page);
 syncTooltips();
 fetch('./publicaties.json?v=2026-12-09T13:02:00Z')
   .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();})
