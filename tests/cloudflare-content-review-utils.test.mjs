@@ -946,9 +946,10 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.match(syllabusPrompts.primary.outputSchema.current.evidence, /minstens 20 tekens/);
   assert.deepEqual(syllabusPrompts.primary.outputSchema.current.additional_matches, []);
   assert.match(syllabusPrompts.primary.outputSchema.current.additional_match_item_schema.evidence, /minstens 20 tekens/);
-  assert.ok(Object.hasOwn(syllabusPrompts.primary.validMasteryLevels, "benoemen"));
-  assert.ok(Object.hasOwn(syllabusPrompts.primary.validMasteryLevels, "verklaren"));
-  assert.ok(Object.hasOwn(syllabusPrompts.primary.validMasteryLevels, "beargumenteren"));
+  assert.deepEqual(
+    syllabusPrompts.primary.validMasteryLevels,
+    reviewTaxonomy.rubriceringGuidance2028.masteryLevels.havo
+  );
 
   const binasPrompts = reviewPrompts({
     lane: "binas",
