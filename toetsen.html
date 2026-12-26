@@ -212,6 +212,9 @@ async function init(){
  await loadSets();
  showRecoveryNotice();
  if(contextGroupToAdd){
+  const cleanUrl=new URL(location.href);
+  cleanUrl.searchParams.delete("contextgroep");
+  history.replaceState(null,"",cleanUrl);
   const group=groups().get(contextGroupToAdd);
   if(!group){
    status("builder-status","De gekozen context is niet meer beschikbaar.",true);
