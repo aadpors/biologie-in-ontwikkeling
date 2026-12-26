@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { buildReviewBatch, chooseAutomaticReviewLane } from "./create-review-batch.mjs";
 import {
   CLOUDFLARE_MODELS,
+  cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
   REVIEW_LIMITS,
   classifyCloudflareError,
@@ -179,7 +180,7 @@ async function callModel(model, system, prompt, images, token, accountId) {
       ],
       max_completion_tokens: REVIEW_LIMITS.maxOutputTokens,
       temperature: 0.1,
-      ...(model === CLOUDFLARE_MODELS.verifier ? { reasoning_effort: "low" } : {}),
+      ...cloudflareModelRequestOptions(model),
         response_format: { type: "json_object" }
       })
     });
