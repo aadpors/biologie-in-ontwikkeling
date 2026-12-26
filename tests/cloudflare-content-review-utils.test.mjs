@@ -406,7 +406,7 @@ test("answer-model images are pinned from main to the exact publication commit",
   assert.equal(new URL(result.images[0].url).search, "");
 });
 
-test("source image bytes and content type are checked against the bundled SHA-256", async () => {
+test("source image verification retries temporary HTTP and network failures before checking the bundled SHA-256", async () => {
   const bytes = Buffer.from("deterministic image fixture");
   const image = {
     url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/" + "f".repeat(40) + "/fixture.png",
@@ -424,12 +424,44 @@ test("source image bytes and content type are checked against the bundled SHA-25
   assert.equal(mismatch.retryable, false);
   assert.equal(mismatch.reason, "source_image_sha256_mismatch");
 
-  const temporary = await verifyQuestionImages([image], async () =>
-    new Response("temporarily unavailable", { status: 503 })
-  );
-  assert.equal(temporary.valid, false);
-  assert.equal(temporary.retryable, true);
-  assert.equal(temporary.reason, "source_image_fetch_temporary_failure");
+  let requests = 0;
+  const delays = [];
+  const recovered = await verifyQuestionImages([image], async () => {
+    requests += 1;
+    return requests === 1
+      ? new Response("temporarily unavailable", { status: 503 })
+      : fetchOk();
+  }, new Map(), { sleep: async ms => delays.push(ms) });
+  assert.equal(recovered.valid, true);
+  assert.equal(requests, 2);
+  assert.deepEqual(delays, [250]);
+
+  requests = 0;
+  const recoveredNetwork = await verifyQuestionImages([image], async () => {
+    requests += 1;
+    if (requests === 1) throw new Error("socket reset");
+    return fetchOk();
+  }, new Map(), { sleep: async ms => delays.push(ms) });
+  assert.equal(recoveredNetwork.valid, true);
+  assert.equal(requests, 2);
+
+  requests = 0;
+  const exhausted = await verifyQuestionImages([image], async () => {
+    requests += 1;
+    return new Response("temporarily unavailable", { status: 429, headers: { "retry-after": "0" } });
+  }, new Map(), { sleep: async ms => delays.push(ms) });
+  assert.equal(exhausted.valid, false);
+  assert.equal(exhausted.retryable, true);
+  assert.equal(exhausted.reason, "source_image_fetch_temporary_failure");
+  assert.match(exhausted.details, /HTTP 429; attempts 3\/3/);
+  assert.equal(requests, 3);
+
+  const permanent = await verifyQuestionImages([image], async () =>
+    new Response("not found", { status: 404 }), new Map(), { sleep: async () => {
+      throw new Error("permanent HTTP errors must not retry");
+    } });
+  assert.equal(permanent.retryable, false);
+  assert.equal(permanent.reason, "source_image_http_error_404");
 });
 
 test("image verification cache avoids duplicate fetches and enforces metadata consistency", async () => {
