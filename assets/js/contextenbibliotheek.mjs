@@ -342,7 +342,10 @@ export function mountContextenbibliotheek(options) {
   ]);
   fillSelect(themeFilter, "Alle thema's", uniqueOptions(entries, "themes", (entry, item) => displayLevel(entry.level) + " · " + item.label));
   fillSelect(conceptFilter, "Alle concepten", uniqueOptions(entries, "concepts", (entry, item) => displayLevel(entry.level) + " · " + item.label));
-  fillSelect(goalFilter, "Alle kerndoelen", uniqueOptions(entries, "kerndoelen", (entry, item) => "Kerndoel " + item.key + " · " + item.title));
+  const goalOptions = uniqueOptions(entries, "kerndoelen", (entry, item) => "Deelkerndoel " + item.key + " · " + item.title);
+  const parentGoalOptions = unique(entries.flatMap(entry => entry.kerndoelen.map(item => item.parent)))
+    .map(parent => ({ value: "parent:" + parent, label: "Kerndoel " + parent }));
+  fillSelect(goalFilter, "Alle kerndoelen", goalOptions.concat(parentGoalOptions).sort((a, b) => a.label.localeCompare(b.label, "nl")));
   fillSelect(syllabusFilter, "Alle syllabusonderdelen", uniqueOptions(entries, "syllabusParts", (entry, item) => displayLevel(item.level) + " · " + item.label));
 
   let selectedId = null;
@@ -358,7 +361,14 @@ export function mountContextenbibliotheek(options) {
       if (level && entry.level !== level) return false;
       if (theme && !entry.themes.some(item => item.key === theme)) return false;
       if (concept && !entry.concepts.some(item => item.key === concept)) return false;
-      if (goal && !entry.kerndoelen.some(item => item.key === goal)) return false;
+      if (goal) {
+        if (goal.startsWith("parent:")) {
+          const parent = goal.slice("parent:".length);
+          if (!entry.kerndoelen.some(item => item.parent === parent)) return false;
+        } else if (!entry.kerndoelen.some(item => item.key === goal)) {
+          return false;
+        }
+      }
       if (syllabus && !entry.syllabusParts.some(item => item.key === syllabus)) return false;
       if (term && !entry.searchText.includes(term)) return false;
       return true;
