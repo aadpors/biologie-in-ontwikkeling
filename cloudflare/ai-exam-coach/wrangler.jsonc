@@ -23,6 +23,7 @@
   ],
   "vars": {
     "AI_ENABLED": "false",
+    "BIOSCOPE_LEARNER_AI_RELEASE_APPROVED": "false",
     "MODEL_ID": "@cf/google/gemma-4-26b-a4b-it",
     "ALLOWED_ORIGIN": "https://aadpors.github.io",
     "SUPABASE_URL": "https://xhlkjruauimxrjyvqiac.supabase.co",
