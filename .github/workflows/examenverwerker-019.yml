@@ -57,10 +57,17 @@ jobs:
           path: _examenverwerker-source
           sparse-checkout: |
             examenverwerker/0.19/synced-data
-          sparse-checkout-cone-mode: true
+            examens/vw-1018-a-26-2-o.pdf
+            examens/vw-1018-a-26-2-c.pdf
+          sparse-checkout-cone-mode: false
 
       - name: Restore source-image fixtures used by regression tests
         run: cp -a ../../_examenverwerker-source/examenverwerker/0.19/synced-data ./synced-data
+      - name: Restore the two source PDFs used by the real-exam diagnostic
+        run: |
+          mkdir -p ../../examens
+          cp ../../_examenverwerker-source/examens/vw-1018-a-26-2-o.pdf ../../examens/
+          cp ../../_examenverwerker-source/examens/vw-1018-a-26-2-c.pdf ../../examens/
 
       # Gebruik dezelfde Python-hoofdversie als de Windows-startscripts.
       - name: Set up Python 3.12
