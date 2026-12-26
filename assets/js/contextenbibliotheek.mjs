@@ -97,8 +97,9 @@ function getMappedMatches(question) {
 function goalKeysForMatch(match, fallbackConcept) {
   const concept = match.concept_code || fallbackConcept || "";
   const keys = new Set();
-  for (const key of CONCEPT_TO_GOALS[concept] || []) keys.add(key);
-  for (const key of SUBDOMAIN_TO_GOALS[match.endterm_code] || []) keys.add(key);
+  const specificGoals = CONCEPT_TO_GOALS[concept];
+  const mappedGoals = specificGoals || SUBDOMAIN_TO_GOALS[match.endterm_code] || [];
+  for (const key of mappedGoals) keys.add(key);
   return Array.from(keys).filter(key => GOAL_META[key]);
 }
 
@@ -118,6 +119,7 @@ export function buildContextenbibliotheekEntries(dataset) {
   const entries = [];
   for (const group of dataset && Array.isArray(dataset.contextGroups) ? dataset.contextGroups : []) {
     const linkedQuestions = questionsByGroup.get(group.id) || [];
+    const themes = new Map();
     const concepts = new Map();
     const syllabusParts = new Map();
     const goals = new Map();
@@ -128,13 +130,21 @@ export function buildContextenbibliotheekEntries(dataset) {
       const fallbackConcept = current && current.concept_code
         ? current.concept_code
         : classification.concept || "";
+      const level = String(group.level || question.level || "").toLowerCase();
+      if (classification.theme) {
+        const themeKey = level + "|theme|" + classification.theme;
+        if (!themes.has(themeKey)) themes.set(themeKey, {
+          key: themeKey, level, label: classification.theme, questionNumbers: new Set()
+        });
+        addQuestion(themes.get(themeKey).questionNumbers, question.number);
+      }
 
       if (fallbackConcept) {
-        const conceptKey = String(group.level || question.level || "").toLowerCase() + "|" + fallbackConcept;
+        const conceptKey = level + "|concept|" + fallbackConcept;
         if (!concepts.has(conceptKey)) {
           concepts.set(conceptKey, {
             key: conceptKey,
-            level: String(group.level || question.level || "").toLowerCase(),
+            level,
             label: fallbackConcept,
             questionNumbers: new Set(),
             syllabusCodes: new Set()
@@ -145,14 +155,14 @@ export function buildContextenbibliotheekEntries(dataset) {
 
       for (const item of getMappedMatches(question)) {
         const match = item.match;
-        const level = String(group.level || question.level || "").toLowerCase();
+        const matchLevel = String(group.level || question.level || "").toLowerCase();
         const conceptLabel = match.concept_code || fallbackConcept;
         if (conceptLabel) {
-          const conceptKey = level + "|" + conceptLabel;
+          const conceptKey = matchLevel + "|concept|" + conceptLabel;
           if (!concepts.has(conceptKey)) {
             concepts.set(conceptKey, {
               key: conceptKey,
-              level,
+              level: matchLevel,
               label: conceptLabel,
               questionNumbers: new Set(),
               syllabusCodes: new Set()
@@ -162,12 +172,12 @@ export function buildContextenbibliotheekEntries(dataset) {
         }
 
         if (match.endterm_code) {
-          const frameworkId = match.framework_id || (level + "-current-ce-2028");
-          const partKey = level + "|" + frameworkId + "|" + match.endterm_code;
+          const frameworkId = match.framework_id || (matchLevel + "-current-ce-2028");
+          const partKey = matchLevel + "|" + frameworkId + "|" + match.endterm_code;
           if (!syllabusParts.has(partKey)) {
             syllabusParts.set(partKey, {
               key: partKey,
-              level,
+              level: matchLevel,
               frameworkId,
               code: match.endterm_code,
               label: match.endterm || match.endterm_code,
@@ -184,8 +194,8 @@ export function buildContextenbibliotheekEntries(dataset) {
           if (conceptLabel) part.conceptLabels.add(conceptLabel);
           addQuestion(part.questionNumbers, question.number);
           if (item.additional) part.includesAdditionalMatch = true;
-          if (conceptLabel && concepts.has(level + "|" + conceptLabel)) {
-            concepts.get(level + "|" + conceptLabel).syllabusCodes.add(match.endterm_code);
+          if (conceptLabel && concepts.has(matchLevel + "|concept|" + conceptLabel)) {
+            concepts.get(matchLevel + "|concept|" + conceptLabel).syllabusCodes.add(match.endterm_code);
           }
         }
 
@@ -226,6 +236,10 @@ export function buildContextenbibliotheekEntries(dataset) {
       questionCount: questionIds.length || linkedQuestions.length,
       fragmentCount: Array.isArray(group.fragments) ? group.fragments.length : 0,
       sourcePages: sortedNumbers(group.sourcePages || []),
+      themes: Array.from(themes.values()).map(item => ({
+        ...item,
+        questionNumbers: sortedNumbers(Array.from(item.questionNumbers))
+      })).sort((a, b) => a.label.localeCompare(b.label, "nl")),
       concepts: Array.from(concepts.values()).map(item => ({
         ...item,
         questionNumbers: sortedNumbers(Array.from(item.questionNumbers)),
@@ -248,6 +262,7 @@ export function buildContextenbibliotheekEntries(dataset) {
 
     const searchable = [
       entry.title, group.description, group.examId, entry.level, entry.year, entry.period,
+      ...entry.themes.map(item => item.label),
       ...entry.concepts.map(item => item.label),
       ...entry.syllabusParts.flatMap(item => [item.code, item.label, item.officialCodes.join(" "), item.specificationRefs.join(" ")]),
       ...entry.kerndoelen.flatMap(item => [item.key, item.title, item.summary])
@@ -309,6 +324,7 @@ export function mountContextenbibliotheek(options) {
   const entries = buildContextenbibliotheekEntries(options.dataset || {});
   const search = root.querySelector("#cb-filter-search");
   const levelFilter = root.querySelector("#cb-filter-level");
+  const themeFilter = root.querySelector("#cb-filter-theme");
   const conceptFilter = root.querySelector("#cb-filter-concept");
   const goalFilter = root.querySelector("#cb-filter-goal");
   const syllabusFilter = root.querySelector("#cb-filter-syllabus");
@@ -316,7 +332,7 @@ export function mountContextenbibliotheek(options) {
   const detailRoot = root.querySelector("#cb-context-detail");
   const resultCount = root.querySelector("#cb-library-count");
 
-  if (!search || !levelFilter || !conceptFilter || !goalFilter || !syllabusFilter || !resultsRoot || !detailRoot || !resultCount) {
+  if (!search || !levelFilter || !themeFilter || !conceptFilter || !goalFilter || !syllabusFilter || !resultsRoot || !detailRoot || !resultCount) {
     return { entries };
   }
 
@@ -324,6 +340,7 @@ export function mountContextenbibliotheek(options) {
     { value: "havo", label: "HAVO" },
     { value: "vwo", label: "VWO" }
   ]);
+  fillSelect(themeFilter, "Alle thema's", uniqueOptions(entries, "themes", (entry, item) => displayLevel(entry.level) + " · " + item.label));
   fillSelect(conceptFilter, "Alle concepten", uniqueOptions(entries, "concepts", (entry, item) => displayLevel(entry.level) + " · " + item.label));
   fillSelect(goalFilter, "Alle kerndoelen", uniqueOptions(entries, "kerndoelen", (entry, item) => "Kerndoel " + item.key + " · " + item.title));
   fillSelect(syllabusFilter, "Alle syllabusonderdelen", uniqueOptions(entries, "syllabusParts", (entry, item) => displayLevel(item.level) + " · " + item.label));
@@ -333,11 +350,13 @@ export function mountContextenbibliotheek(options) {
   function visibleEntries() {
     const term = String(search.value || "").trim().toLocaleLowerCase("nl");
     const level = levelFilter.value;
+    const theme = themeFilter.value;
     const concept = conceptFilter.value;
     const goal = goalFilter.value;
     const syllabus = syllabusFilter.value;
     return entries.filter(entry => {
       if (level && entry.level !== level) return false;
+      if (theme && !entry.themes.some(item => item.key === theme)) return false;
       if (concept && !entry.concepts.some(item => item.key === concept)) return false;
       if (goal && !entry.kerndoelen.some(item => item.key === goal)) return false;
       if (syllabus && !entry.syllabusParts.some(item => item.key === syllabus)) return false;
@@ -356,9 +375,11 @@ export function mountContextenbibliotheek(options) {
       const tags = [];
       for (const part of entry.syllabusParts.slice(0, 2)) tags.push('<span class="cb-tag">' + escapeHtml(part.code + " · " + part.label.replace(part.code + " · ", "")) + '</span>');
       for (const goal of entry.kerndoelen.slice(0, 2)) tags.push('<span class="cb-tag cb-tag-goal">' + escapeHtml(goal.key) + '</span>');
-      const more = entry.concepts.length > 0
-        ? '<p class="cb-card-concepts">' + escapeHtml(entry.concepts.slice(0, 2).map(item => item.label).join(" · ")) + (entry.concepts.length > 2 ? " +" + (entry.concepts.length - 2) : "") + '</p>'
-        : '<p class="cb-card-concepts">Nog geen syllabusconcept gekoppeld</p>';
+      const cardLabels = entry.themes.slice(0, 1).map(item => "Thema: " + item.label)
+        .concat(entry.concepts.slice(0, 2).map(item => item.label));
+      const more = cardLabels.length > 0
+        ? '<p class="cb-card-concepts">' + escapeHtml(cardLabels.join(" · ")) + (entry.concepts.length > 2 ? " +" + (entry.concepts.length - 2) : "") + '</p>'
+        : '<p class="cb-card-concepts">Nog geen thema of concept gekoppeld</p>';
       const metadata = displayLevel(entry.level) + (entry.year ? " · " + entry.year : "") + (entry.period ? " · tijdvak " + entry.period : "");
       return '<button type="button" class="cb-context-card' + (entry.id === selectedId ? ' is-selected' : '') + '" data-cb-select="' + escapeHtml(entry.id) + '" aria-pressed="' + String(entry.id === selectedId) + '">' +
         '<span class="cb-card-main"><strong>' + escapeHtml(entry.title) + '</strong><span class="cb-card-meta">' + escapeHtml(metadata) + ' · ' + entry.fragmentCount + ' fragmenten · ' + entry.questionCount + ' vragen</span>' +
@@ -378,6 +399,9 @@ export function mountContextenbibliotheek(options) {
           '<article class="cb-goal-row"><strong>Kerndoel ' + escapeHtml(goal.key) + ' · ' + escapeHtml(goal.title) + '</strong><p>' + escapeHtml(goal.summary) + '</p><small>Onderbouwd via: ' + escapeHtml(goal.evidenceConcepts.join(", ")) + '</small></article>'
         ).join("") + '</section>'
       : '<section class="cb-detail-section"><h4>SLO-kerndoelen</h4><p class="cb-muted">Voor deze context is nog geen inhoudelijk aanknopingspunt afgeleid.</p></section>';
+    const themeHtml = entry.themes.length
+      ? '<div class="cb-tag-row">' + entry.themes.map(item => '<span class="cb-tag">' + escapeHtml(item.label) + '</span>').join("") + '</div>'
+      : '<p class="cb-muted">Geen BioScope-thema gekoppeld.</p>';
     const conceptHtml = entry.concepts.length
       ? '<div class="cb-tag-row">' + entry.concepts.map(item => '<span class="cb-tag">' + escapeHtml(item.label) + '</span>').join("") + '</div>'
       : '<p class="cb-muted">Geen conceptkoppeling beschikbaar.</p>';
@@ -405,7 +429,8 @@ export function mountContextenbibliotheek(options) {
     detailRoot.innerHTML =
       '<div class="cb-detail-head"><p class="cb-eyebrow">Contextbron</p><h3>' + escapeHtml(entry.title) + '</h3>' +
       '<p class="cb-detail-meta">' + escapeHtml(displayLevel(entry.level) + " · " + (entry.year || "jaar onbekend") + (entry.period ? " · tijdvak " + entry.period : "") + " · " + source + pageMeta + numberMeta) + '</p></div>' +
-      '<section class="cb-detail-section"><h4>Biologische concepten</h4>' + conceptHtml + '</section>' +
+      '<section class="cb-detail-section"><h4>BioScope-thema</h4>' + themeHtml + '</section>' +
+      '<section class="cb-detail-section"><h4>Concepten en deelconcepten</h4>' + conceptHtml + '</section>' +
       '<section class="cb-detail-section"><h4>Syllabusonderdelen</h4>' + syllabusHtml + '</section>' +
       goalHtml +
       '<section class="cb-detail-section"><h4>Contextfragmenten</h4>' + (fragmentHtml || '<p class="cb-muted">Voor deze context zijn geen bronfragmentafbeeldingen beschikbaar.</p>') + '</section>' +
@@ -431,7 +456,7 @@ export function mountContextenbibliotheek(options) {
     selectedId = button.getAttribute("data-cb-select");
     render();
   });
-  for (const control of [search, levelFilter, conceptFilter, goalFilter, syllabusFilter]) {
+  for (const control of [search, levelFilter, themeFilter, conceptFilter, goalFilter, syllabusFilter]) {
     control.addEventListener(control === search ? "input" : "change", render);
   }
 
