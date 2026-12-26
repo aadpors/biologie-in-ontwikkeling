@@ -15,6 +15,7 @@ const mockModule = [
   "      const query = {",
   "        select() { return query; },",
   "        order() { return query; },",
+  "        eq() { return query; },",
   "        then(resolve, reject) { return Promise.resolve({ data: [], error: null }).then(resolve, reject); }",
   "      };",
   "      return query;",
@@ -38,13 +39,18 @@ const mockModule = [
       body: mockModule
     }));
 
-    await page.goto("http://127.0.0.1:8000/toetsen.html?docent=1", { waitUntil: "networkidle" });
+    await page.goto("http://127.0.0.1:8000/contextenbibliotheek.html", { waitUntil: "networkidle" });
     await page.locator("#teacher-view").waitFor({ state: "visible" });
-    const libraryTab = page.locator("#tab-context-library");
-    await libraryTab.waitFor({ state: "visible" });
-    await libraryTab.click();
-    await page.locator("#context-library-panel").waitFor({ state: "visible" });
-    await page.locator("#cb-library-count").waitFor();
+    await page.locator("#context-library-root").waitFor({ state: "visible" });
+
+    const mainTabs = page.locator(".cb-main-tab");
+    assert.equal(await mainTabs.count(), 4, "De contextenbibliotheek moet deel uitmaken van de vier hoofdonderdelen.");
+    assert.equal(await mainTabs.nth(0).innerText(), "Biologie & actualiteit");
+    assert.equal(await mainTabs.nth(1).innerText(), "Pedagogiek & didactiek");
+    assert.equal(await mainTabs.nth(2).innerText(), "Oefensets");
+    assert.equal(await mainTabs.nth(3).innerText(), "Contextenbibliotheek");
+    assert.equal(await mainTabs.nth(3).getAttribute("aria-current"), "page");
+
     const expectedContextCount = await page.evaluate(async () =>
       (await (await fetch("./exam-data/bioscope-examenoefenen.json")).json()).contextGroups.length
     );
@@ -66,17 +72,19 @@ const mockModule = [
     assert.ok(await page.locator("#cb-context-detail .cb-fragment img").count() > 0,
       "De contextweergave moet de originele contextfragmenten tonen, geen vraagafbeeldingen.");
 
-    await page.locator("#cb-use-questions").click();
-    await page.locator("#tab-new-set[aria-selected='true']").waitFor();
-    assert.equal(await page.locator("#selected-count").innerText(), "7",
-      "De gekoppelde contextvragen moeten in de bestaande oefensetselectie terechtkomen.");
-
-    await page.locator("#tab-context-library").click();
-    await page.locator("#cb-filter-search").fill("");
     await page.setViewportSize({ width: 390, height: 844 });
     const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(layout.width <= layout.viewport, "De contextenbibliotheek mag op mobiel geen horizontale overflow veroorzaken.");
     await page.screenshot({ path: "artifacts/contextenbibliotheek-mobile.png", fullPage: true });
+
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.locator("#cb-use-questions").click();
+    await page.waitForURL(/toetsen\.html\?docent=1&contextgroep=/);
+    await page.locator("#teacher-view").waitFor({ state: "visible" });
+    await page.locator("#tab-new-set[aria-selected='true']").waitFor();
+    assert.equal(await page.locator("#selected-count").innerText(), "7",
+      "De vragen uit de gekozen context moeten alvast in de nieuwe oefensetselectie staan.");
+    assert.match(await page.locator("#builder-status").innerText(), /7 examenvragen uit de context/);
     assert.deepEqual(errors, [], "De docentomgeving mag geen JavaScript-fouten geven.");
   } finally {
     await browser.close();
