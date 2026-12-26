@@ -228,6 +228,20 @@ test("model output is accepted only when it is valid structured JSON", () => {
 });
 
 
+test("learner AI requires a separate explicit release approval even when AI_ENABLED is true", async () => {
+  const env = {
+    ...disabledEnv(),
+    AI_ENABLED: "true",
+    SUPABASE_URL: "https://xhlkjruauimxrjyvqiac.supabase.co",
+    SUPABASE_PUBLISHABLE_KEY: "test-publishable-key"
+  };
+  const response = await worker.fetch(request("/v1/assist", {
+    body: { questionId, helpType: "hint", sessionId, message: "Hoe begin ik?" }
+  }), env);
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error, "learner_release_gate_closed");
+});
+
 test("the Worker stays unavailable when the trusted Supabase service secret is not configured", async () => {
   let externalCalls = 0;
   const originalFetch = globalThis.fetch;
