@@ -971,7 +971,8 @@ function render(){
    questions:sequenceQuestions,
    visibleQuestionIds,
    fragments:contextFragments,
-   unmatchedAtStart:preserveShuffle
+   unmatchedAtStart:preserveShuffle,
+   groupQuestionNumbers:completeGroup.questions.map(question=>question.number)
   });
   const visibleQuestionsById=new Map(group.questions.map(question=>[question.id,question]));
   const contentSequence=sequenceItems.map(item=>{
