@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { buildReviewBatch, chooseAutomaticReviewLane } from "../scripts/create-review-batch.mjs";
+import { buildReviewBatch, chooseAutomaticReviewLane, updateExamPriorityQueue } from "../scripts/create-review-batch.mjs";
 
 const hash = value => String(value).padStart(64, "0").slice(-64);
 const digest = value => createHash("sha256").update(value).digest("hex");
@@ -85,13 +85,14 @@ function fixture() {
   };
 }
 
-function build(data, lane, limit = 8) {
+function build(data, lane, limit = 8, priorityExamKeys = []) {
   return buildReviewBatch({
     lane,
     limit,
     manifest: data.manifest,
     binasProgress: data.binasProgress,
     rubric: data.rubric,
+    priorityExamKeys,
     bundleDirectory: "ai-exam-bundles",
     createdAt: "2026-12-24T12:00:00.000Z",
     bundleReader(_directory, relativePath) {
@@ -195,6 +196,114 @@ test("a machine syllabus review is complete only for the exact source fingerprin
   assert.equal(stale.selectedQuestionCount, 2);
 });
 
+
+
+test("newly published exams are detected after the initial baseline and get exclusive syllabus priority", () => {
+  const data = fixture();
+  const baseline = updateExamPriorityQueue(null, data.manifest, data.rubric, "2026-12-26T12:00:00.000Z");
+  assert.deepEqual(baseline.pendingExamKeys, []);
+  assert.deepEqual(baseline.knownExamKeys, ["havo-2022-t1"]);
+
+  const id = "vwo-2026-t1-q01";
+  const fingerprint = hash("new-exam");
+  const bundlePath = "questions/new-exam.json";
+  const bundle = structuredClone(data.bundles["questions/q1.json"]);
+  bundle.questionId = id;
+  bundle.sourceFingerprint = fingerprint;
+  bundle.exam = { level: "vwo", year: 2026, period: 1 };
+  bundle.context = { ...bundle.context, id: "new-exam-context", title: "Nieuw examen" };
+  bundle.question = { ...bundle.question, number: 1 };
+  data.bundles[bundlePath] = bundle;
+  data.manifest.questions[id] = {
+    complete: true,
+    approved: false,
+    available: false,
+    reviewStatus: "pending",
+    sourceFingerprint: fingerprint,
+    bundlePath,
+    bundleSha256: digest(JSON.stringify(bundle, null, 2) + "\n")
+  };
+  data.manifest.generatedFrom.questionCount = 4;
+  data.binasProgress.questions[id] = {
+    questionId: id,
+    bundleComplete: true,
+    sourceFingerprint: fingerprint,
+    status: "not_started",
+    referenceTables: [],
+    hintsStatus: "missing",
+    notes: ""
+  };
+  data.rubric.questions.push({
+    level: "vwo",
+    year: 2026,
+    period: 1,
+    question_number: 1,
+    current: { revalidation_status: "pending" }
+  });
+
+  const detected = updateExamPriorityQueue(baseline, data.manifest, data.rubric, "2026-12-26T12:05:00.000Z");
+  assert.deepEqual(detected.pendingExamKeys, ["vwo-2026-t1"]);
+
+  const prioritized = build(data, "syllabus", 8, detected.pendingExamKeys);
+  assert.deepEqual(
+    prioritized.groups.flatMap(group => group.questions.map(question => question.questionId)),
+    [id],
+    "Older pending questions must not be mixed into a newly published exam's priority batch."
+  );
+  assert.deepEqual(prioritized.sourceSnapshot.priorityExamKeys, ["vwo-2026-t1"]);
+});
+
+test("a new exam remains at the head of the queue until every question has an exact-fingerprint complete review", () => {
+  const data = fixture();
+  const baseline = updateExamPriorityQueue(null, data.manifest, data.rubric);
+  const id = "vwo-2026-t1-q01";
+  const fingerprint = hash("new-exam");
+  data.manifest.questions[id] = {
+    complete: true,
+    sourceFingerprint: fingerprint,
+    bundlePath: "questions/new-exam.json",
+    bundleSha256: hash("new-bundle")
+  };
+  data.rubric.questions.push({
+    level: "vwo",
+    year: 2026,
+    period: 1,
+    question_number: 1,
+    detailed_2028_review: {
+      status: "control_required",
+      sourceFingerprint: fingerprint,
+      issues: ["official_answer_alignment_uncertain"]
+    }
+  });
+  const queued = updateExamPriorityQueue(baseline, data.manifest, data.rubric);
+  assert.deepEqual(queued.pendingExamKeys, ["vwo-2026-t1"],
+    "A control-required question must keep its exam in the priority queue.");
+
+  data.rubric.questions.at(-1).detailed_2028_review = {
+    status: "complete",
+    sourceFingerprint: fingerprint
+  };
+  const completed = updateExamPriorityQueue(queued, data.manifest, data.rubric);
+  assert.deepEqual(completed.pendingExamKeys, [],
+    "The priority is released only after the current source fingerprint is fully reviewed.");
+});
+
+test("a changed fingerprint in a newly added exam does not count as a completed syllabus link", () => {
+  const data = fixture();
+  const baseline = updateExamPriorityQueue(null, data.manifest, data.rubric);
+  const id = "vwo-2026-t1-q01";
+  const fingerprint = hash("new-exam");
+  data.manifest.questions[id] = { complete: true, sourceFingerprint: fingerprint };
+  data.rubric.questions.push({
+    level: "vwo",
+    year: 2026,
+    period: 1,
+    question_number: 1,
+    detailed_2028_review: { status: "complete", sourceFingerprint: hash("stale") }
+  });
+  const queued = updateExamPriorityQueue(baseline, data.manifest, data.rubric);
+  assert.deepEqual(queued.pendingExamKeys, ["vwo-2026-t1"]);
+});
 
 test("automatic review keeps processing syllabus and never enters the unverified BiNaS lane", () => {
   const bothPending = { syllabusPending: 100, binasPending: 80 };
