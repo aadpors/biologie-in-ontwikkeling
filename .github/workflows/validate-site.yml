@@ -46,9 +46,6 @@ on:
       - 'tests/practice-set-conversations-local-preview.cjs'
       - 'tests/practice-sets-browser-test.cjs'
       - 'toetsen.html'
-      - 'exam-mcq.json'
-      - 'exam-open.json'
-      - 'exam-contexts.json'
       - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
       - 'scripts/exam-context-group-utils.mjs'
@@ -87,11 +84,6 @@ on:
       - 'tests/learner-rate-limit-rls-check.sql'
       - 'docs/learner-profiles-handover.md'
       - 'docs/exam-management.md'
-      - 'scripts/extract-mcq-questions.py'
-      - 'scripts/trim-question-image-edges.py'
-      - 'scripts/fix-mcq-options.py'
-      - 'scripts/fix-open-question-crops.py'
-      - 'scripts/validate-exam-snippets.py'
       - 'scripts/validate-site.mjs'
       - 'scripts/validate-teacher-assessments.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
@@ -105,9 +97,6 @@ on:
       - 'docs/curriculum-audit.md'
   pull_request:
     branches: [main, 'ontwikkeling/bioscope-v11-geintegreerd']
-  workflow_run:
-    workflows: ["Render exam snippets"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       run_browser_tests:
@@ -125,7 +114,6 @@ jobs:
     outputs:
       exam: ${{ steps.filter.outputs.exam }}
       exam_source: ${{ steps.filter.outputs.exam_source }}
-      exam_processing: ${{ steps.filter.outputs.exam_processing }}
       learner: ${{ steps.filter.outputs.learner }}
     steps:
       - name: Detect whether exam files or source material changed
@@ -148,9 +136,6 @@ jobs:
               - 'tests/apply-ai-source-review.test.mjs'
               - 'cloudflare/ai-exam-coach/**'
               - 'tests/examenoefenen-browser-test.cjs'
-              - 'exam-mcq.json'
-              - 'exam-open.json'
-              - 'exam-contexts.json'
               - 'exam-data/bioscope-examenoefenen.json'
               - 'scripts/build-examenoefenen-data.mjs'
               - 'scripts/exam-context-group-utils.mjs'
@@ -172,23 +157,10 @@ jobs:
               - 'tests/exam-publish-content-test.mjs'
               - 'docs/examenoefenen-brondata.md'
               - 'exam-snippets/**'
-              - 'examens/**'
               - 'examenverwerker/**'
-              - 'scripts/extract-binary-cv-text.py'
-              - 'scripts/extract-mcq-questions.py'
-              - 'scripts/fix-ha25t1-q34.py'
-              - 'scripts/fix-mcq-options.py'
-              - 'scripts/fix-open-question-crops.py'
-              - 'scripts/render-cv-snippets.py'
-              - 'scripts/render-exam-snippets.py'
-              - 'scripts/restore-exam-rubricering.py'
-              - 'scripts/trim-question-image-edges.py'
-              - 'scripts/validate-exam-snippets.py'
               - 'scripts/exam-rubricering.json'
               - 'scripts/exam-programme-rubricering.json'
               - 'tests/exam-programme-rubricering-test.mjs'
-              - 'scripts/exam-snippets.json'
-              - 'scripts/cv-snippets.json'
               - 'tests/examenoefenen-browser-test.cjs'
             exam_source:
               - 'examenverwerker/0.19/synced-data/**'
@@ -205,30 +177,14 @@ jobs:
               - 'tests/learner-profiles-browser-test.cjs'
               - 'tests/learner-profiles-supabase-e2e.mjs'
               - 'tests/learner-profiles-edge-functions-e2e.mjs'
-            exam_processing:
-              - 'examens/**'
-              # This filter only triggers legacy snippet regeneration.
-              # Current normalized BioScope exam data and grading logic are
-              # validated against the checked-in reviewed dataset instead.
-              - 'scripts/extract-binary-cv-text.py'
-              - 'scripts/extract-mcq-questions.py'
-              - 'scripts/fix-ha25t1-q34.py'
-              - 'scripts/fix-mcq-options.py'
-              - 'scripts/fix-open-question-crops.py'
-              - 'scripts/render-cv-snippets.py'
-              - 'scripts/render-exam-snippets.py'
-              - 'scripts/trim-question-image-edges.py'
-              - 'scripts/exam-snippets.json'
-              - 'scripts/cv-snippets.json'
 
   validate:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Check out commit under review
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -295,16 +251,6 @@ jobs:
         run: node tests/exam-score-override-builder-test.mjs
       - name: Check reproducible publication fingerprint syntax
         run: node --check scripts/exam-publish-fingerprint.mjs
-      - name: Set up Python for checked-in exam data validation
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Check rubric restore script syntax
-        run: python -m py_compile scripts/restore-exam-rubricering.py
-      - name: Install image validation dependency
-        run: python -m pip install --disable-pip-version-check Pillow
-      - name: Validate checked-in exam questions, fragments and correction images
-        run: python scripts/validate-exam-snippets.py
       - name: Run focused library relevance and discoverability audit
         run: node scripts/audit-library.mjs
       - name: Validate secure exam-management interface JavaScript
@@ -330,55 +276,6 @@ jobs:
           }
           console.log('Beveiligde download- en dashboardomgeving: syntaxis en koppelingen OK');
           NODE
-
-  reprocess:
-    needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.exam_processing == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - name: Check out exam data under review
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install free PDF processing dependencies
-        run: python -m pip install --disable-pip-version-check PyMuPDF Pillow
-      - name: Audit official marking criteria for binary questions
-        if: needs.changes.outputs.exam_processing == 'true'
-        run: python scripts/extract-binary-cv-text.py
-      - name: Regenerate all original exam material
-        run: |
-          rm -rf exam-snippets
-          mkdir -p exam-snippets
-          python scripts/render-exam-snippets.py
-          python scripts/render-cv-snippets.py
-          python scripts/extract-mcq-questions.py
-          python scripts/fix-ha25t1-q34.py
-          python scripts/restore-exam-rubricering.py
-          python scripts/fix-mcq-options.py
-          python scripts/fix-open-question-crops.py
-          python scripts/trim-question-image-edges.py
-      - name: Validate every generated question, image and appendix link
-        run: python scripts/validate-exam-snippets.py
-      - name: Validate complete website data
-        run: |
-          node scripts/validate-site.mjs
-      - name: Upload generated material for full visual review
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: complete-exam-reprocessing-review
-          path: |
-            exam-mcq.json
-            exam-open.json
-            exam-contexts.json
-            exam-snippets/
-          if-no-files-found: warn
-          retention-days: 14
 
   browser-practical:
     needs: changes
@@ -451,28 +348,6 @@ jobs:
               "$SOURCE_SHA" \
               exam-data/bioscope-examenoefenen.json
           node scripts/validate-site.mjs
-      - name: Set up Python for correction-scheme rendering
-        if: needs.changes.outputs.exam_processing == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Regenerate original question, context and CV images for browser tests
-        if: needs.changes.outputs.exam_processing == 'true'
-        run: |
-          python -m pip install --disable-pip-version-check PyMuPDF Pillow
-          rm -rf exam-snippets
-          mkdir -p exam-snippets
-          python scripts/render-exam-snippets.py
-          python scripts/extract-mcq-questions.py
-          python scripts/fix-ha25t1-q34.py
-          python scripts/restore-exam-rubricering.py
-          python scripts/fix-mcq-options.py
-          python scripts/fix-open-question-crops.py
-          python scripts/trim-question-image-edges.py
-          python scripts/render-cv-snippets.py
-      - name: Audit official marking criteria for binary questions
-        if: needs.changes.outputs.exam_processing == 'true'
-        run: python scripts/extract-binary-cv-text.py
       - name: Set up Python for published answer-model snippets
         uses: actions/setup-python@v5
         with:

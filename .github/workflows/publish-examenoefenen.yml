@@ -227,14 +227,14 @@ jobs:
         if: steps.detect.outputs.snippets_changed == 'true'
         run: pip install PyMuPDF
 
-      - name: Render answer-model snippets for eligible open questions
+      - name: Render official answer-model snippets for all published questions
         if: steps.detect.outputs.snippets_changed == 'true'
         working-directory: website
         run: |
+          rm -f exam-snippets/*.jpg
           python scripts/render-published-cv-snippets.py \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
             exam-data/bioscope-examenoefenen.json
-
       - name: Build independently reviewed AI exam-source bundles
         if: steps.detect.outputs.changed == 'true'
         working-directory: website

@@ -10,38 +10,6 @@ const sharedPracticePage = fs.readFileSync('gedeelde-oefenset.html', 'utf8');
 const practiceSetReportPage = fs.readFileSync('oefenset-rapportage.html', 'utf8');
 const adminPage = fs.readFileSync('beheer/index.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
-const examQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-mcq.json', 'utf8'));
-const openExamQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-open.json', 'utf8'));
-const examContexts = JSON.parse(fs.readFileSync('exam-contexts.json', 'utf8'));
-
-function assertSnippetExists(path, where) {
-  assert.equal(typeof path, 'string', `${where}: snippetverwijzing ontbreekt`);
-  assert.ok(path.startsWith('exam-snippets/'), `${where}: snippet moet uit exam-snippets komen`);
-  assert.ok(fs.existsSync(path), `${where}: afbeelding ontbreekt: ${path}`);
-}
-
-assert.ok(Array.isArray(examQuestions) && examQuestions.length > 0, 'exam-mcq.json moet examenvragen bevatten');
-assert.ok(Array.isArray(openExamQuestions), 'exam-open.json moet open examenvragen bevatten');
-assert.ok(Array.isArray(examContexts) && examContexts.length > 0, 'exam-contexts.json moet contexten bevatten');
-const examYears = new Set(examQuestions.map(question => question.year));
-// Legacy PDFs are intentionally no longer copied to main; the active
-// source-pinned PDFs are validated against the normalized Examenverwerker
-// dataset below. Keep old file-existence assertions only for legacy checkouts.
-const hasLegacyExamPdfDirectory = fs.existsSync('examens');
-if (hasLegacyExamPdfDirectory) {
-  const sourceExamFiles = fs.readdirSync('examens');
-  const discoveredExamYears = new Set(
-    sourceExamFiles
-      .map(name => name.match(/^(?:ha|vw)-1018-a-(\d{2})-\d-o(?:-[a-z0-9]+)?\.pdf$/i))
-      .filter(Boolean)
-      .map(match => `20${match[1]}`)
-      .filter(year => ["2024", "2025", "2026"].includes(year))
-  );
-  assert.ok(discoveredExamYears.size > 0, 'Geen examen-PDF’s gevonden in de legacy-bronmap');
-  for (const year of discoveredExamYears) {
-    assert.ok(examYears.has(year), `Meerkeuzevragen voor beschikbaar examenjaar ${year} ontbreken`);
-  }
-}
 // BioScope: validate the growing normalized dataset built from published Examenverwerker exams.
 const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefenen.json', 'utf8'));
 const sourceTotals = sourceDataset.totals || {};
@@ -446,125 +414,27 @@ assert.ok(sourceDocumentTypes.has('uitwerkbijlage') && sourceDocumentTypes.has('
 assert.ok(examPage.includes('function sourceLinks(q)') && examPage.includes('const docs=q.sourceDocuments||[]'),
   'De leerlingmodule moet beschikbare brondocumenten bij de vragen kunnen aanbieden');
 
-const sortKey = question => [Number(question.year), Number(question.period), Number(question.n), question.level].join("|");
-const sortedExamQuestions = [...examQuestions].sort((a, b) =>
-  Number(a.year) - Number(b.year) ||
-  Number(a.period) - Number(b.period) ||
-  Number(a.n) - Number(b.n) ||
-  a.level.localeCompare(b.level, 'nl')
-);
-assert.deepEqual(examQuestions.map(sortKey), sortedExamQuestions.map(sortKey),
-  'Meerkeuzevragen moeten oplopend op examenjaar, tijdvak en vraagnummer staan');
-
-const openIds = new Set();
-for (const [index, question] of openExamQuestions.entries()) {
-  const where = `exam-open.json vraag ${index + 1}`;
-  assert.ok(question.id && !openIds.has(question.id), `${where}: ontbrekend of dubbel vraag-ID`);
-  openIds.add(question.id);
-  assert.ok(['Havo', 'Vwo'].includes(question.level), `${where}: onbekend niveau`);
-  assert.ok(['2024', '2025', '2026'].includes(question.year), `${where}: examenjaar buiten de opdracht`);
-  assert.ok(['1', '2'].includes(question.period), `${where}: ongeldig tijdvak`);
-  assert.ok(Number.isInteger(question.n) && question.n > 0, `${where}: ongeldig vraagnummer`);
-  assert.ok(Number.isInteger(question.points) && question.points > 0, `${where}: ontbrekende score`);
-  assert.ok(typeof question.q === 'string' && question.q.trim(), `${where}: vraagtekst ontbreekt`);
-  assertSnippetExists(question.image, where);
-  for (const path of question.images || []) assertSnippetExists(path, where);
-  const questionImages = question.images || [];
-  const hasSeparateContextAndQuestionImages = questionImages.length >= 2;
-  const hasSingleCompleteSourcePage =
-    questionImages.length === 1 &&
-    questionImages[0] === question.image &&
-    questionImages[0].endsWith(`question-complete-${question.id}.jpg`);
-  assert.ok(
-    hasSeparateContextAndQuestionImages || hasSingleCompleteSourcePage,
-    `${where}: aparte context-/vraagafbeeldingen of één volledige bronpagina ontbreken`
-  );
-  assert.ok(question.pdf && question.cv, `${where}: originele opgave of correctievoorschrift ontbreekt`);
+// The current practice module uses one canonical set: official answer-model snippets.
+// Question and context images are source-pinned in the Examenverwerker snapshot.
+const expectedSnippetNames = [];
+for (const question of sourceDataset.questions) {
+  const level = question.level === 'havo' ? 'ha' : question.level === 'vwo' ? 'vw' : null;
+  const kind = { open: 'open', meerkeuze: 'mcq', gesloten: 'closed' }[question.interactionType];
+  assert.ok(level && kind, question.id + ': kan geen canonieke CV-snippetnaam bepalen');
+  const filename = \`cv-\${level}\${String(question.year).slice(-2)}t\${question.period}-\${kind}-\${Number(question.number)}.jpg\`;
+  expectedSnippetNames.push(filename);
+  const hasAmendment =
+    /\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(question.answerText || '') &&
+    (question.sourceDocuments || []).some(document => document.type === 'aanvulling_correctievoorschrift');
+  if (hasAmendment) expectedSnippetNames.push(filename.replace(/\.jpg$/i, '-amendment.jpg'));
 }
-const allQuestionKeys = [...examQuestions, ...openExamQuestions].map(q => [q.level, q.year, q.period, q.n].join('|'));
-assert.equal(new Set(allQuestionKeys).size, allQuestionKeys.length, 'Een examenvraag staat dubbel als open en/of meerkeuzevraag');
-assert.ok(openExamQuestions.length > 0, 'Geen open vragen uit de volledige examenextractie gevonden');
-
-assert.ok(sourceDocumentTypes.has('uitwerkbijlage') && examPage.includes('doc.label'), 'De leerlingmodule moet beschikbare uitwerkbijlagen via de documentlinks kunnen aanbieden');
-if (hasLegacyExamPdfDirectory) {
-  for (const [index, question] of [...examQuestions, ...openExamQuestions].entries()) {
-    for (const attachment of question.attachmentPdfs || []) {
-      assert.equal(typeof attachment, 'string', `examenvraag ${index + 1}: ongeldige uitwerkbijlageverwijzing`);
-      assert.ok(attachment.startsWith('examens/'), `examenvraag ${index + 1}: uitwerkbijlage moet uit examens komen`);
-      assert.ok(fs.existsSync(attachment), `examenvraag ${index + 1}: volledige uitwerkbijlage ontbreekt: ${attachment}`);
-    }
-  }
-}
-
-const examIds = new Set();
-for (const [index, question] of examQuestions.entries()) {
-  const where = `exam-mcq.json vraag ${index + 1}`;
-  assert.ok(question.id && !examIds.has(question.id), `${where}: ontbrekend of dubbel vraag-ID`);
-  examIds.add(question.id);
-  assertSnippetExists(question.image, where);
-  for (const path of question.images || []) assertSnippetExists(path, where);
-  assert.ok(Array.isArray(question.options) && question.options.length >= 3, `${where}: antwoordopties ontbreken`);
-  const keys = question.options.map(option => option.key);
-  assert.equal(new Set(keys).size, keys.length, `${where}: dubbele antwoordletter`);
-  assert.deepEqual(keys, [...'ABCDEF'].slice(0, keys.length), `${where}: antwoordletters moeten aaneengesloten van A t/m F lopen`);
-  for (const option of question.options) {
-    assert.equal(typeof option.text, 'string', `${where}: antwoordtekst ${option.key} ontbreekt`);
-    assert.ok(option.text.trim(), `${where}: antwoordtekst ${option.key} is leeg`);
-  }
-  assert.ok(question.options.length <= 6, `${where}: meer dan zes antwoordopties`);
-  assert.ok(keys.includes(question.correct), `${where}: correct antwoord ${question.correct} ontbreekt bij de opties`);
-}
-for (const [index, context] of examContexts.entries()) {
-  const where = `exam-contexts.json context ${index + 1}`;
-  assertSnippetExists(context.image, where);
-  const images = context.images || [];
-  const hasSeparateContextAndQuestion = images.length >= 2 && images[0] !== images.at(-1);
-  const hasSingleCompleteSourcePage = images.length === 1 &&
-    /question-complete-.*\.jpg$/i.test(images[0]);
-  assert.ok(hasSeparateContextAndQuestion || hasSingleCompleteSourcePage,
-    `${where}: aparte context-/vraagafbeeldingen of één volledige bronpagina ontbreken`);
-  for (const path of images) assertSnippetExists(path, where);
-}
-// Every one of the 519 indexed questions must have a matching image-based
-// context record. This prevents OCR text from silently replacing source art.
-for (const [index, question] of [...examQuestions, ...openExamQuestions].entries()) {
-  const context = examContexts.find(item =>
-    item.level === question.level && item.year === question.year &&
-    item.period === question.period && item.n === question.n
-  );
-  assert.ok(context, `examenvraag ${index + 1}: contextrecord ontbreekt`);
-  const images = context.images || [];
-  const hasSeparateContextAndQuestion = images.length >= 2 && images[0] !== images.at(-1);
-  const hasSingleCompleteSourcePage = images.length === 1 &&
-    /question-complete-.*\.jpg$/i.test(images[0]);
-  assert.ok(hasSeparateContextAndQuestion || hasSingleCompleteSourcePage,
-    `examenvraag ${index + 1}: context moet als uitsnede of volledige bronpagina beschikbaar zijn`);
-}
-
-// Every question in both inventories must have a local official CV snippet.
-const cvManifest = JSON.parse(fs.readFileSync('scripts/cv-snippets.json', 'utf8'));
-assert.ok(Array.isArray(cvManifest), 'CV-snippetsmanifest moet een array zijn');
-const cvById = new Map(cvManifest.map(item => [item.id, item]));
-assert.equal(cvById.size, cvManifest.length, 'Dubbele vraag-ID in CV-snippetsmanifest');
-for (const question of openExamQuestions) {
-  const item = cvById.get(question.id);
-  assert.ok(item, `Officiële CV-snippet ontbreekt voor ${question.id}`);
-  assert.ok(item.pdf, `Bron-PDF correctievoorschrift ontbreekt voor ${question.id}`);
-  if (hasLegacyExamPdfDirectory) {
-    assert.ok(fs.existsSync(item.pdf), `Bron-PDF correctievoorschrift ontbreekt voor ${question.id}`);
-  }
-  assert.ok(typeof item.output === 'string' && item.output.endsWith('.jpg'), `Ongeldige lokale CV-snippetnaam voor ${question.id}`);
-  assertSnippetExists(`exam-snippets/${item.output}`, `Lokale CV-afbeelding voor ${question.id}`);
-  if (item.amendment_pdf) {
-    if (hasLegacyExamPdfDirectory) {
-      assert.ok(fs.existsSync(item.amendment_pdf), `Aanvulling correctievoorschrift ontbreekt voor ${question.id}`);
-    }
-    assert.ok(typeof item.amendment_output === 'string' && item.amendment_output.endsWith('.jpg'), `Ongeldige lokale CV-aanvulling voor ${question.id}`);
-    assertSnippetExists(`exam-snippets/${item.amendment_output}`, `Lokale CV-aanvulling voor ${question.id}`);
-  }
-}
-assert.ok(!examPage.includes('window.open(cv,\"_blank\"'), 'CV-knop mag niet terugvallen op een externe PDF in plaats van de lokale snippet');
-
+assert.equal(new Set(expectedSnippetNames).size, expectedSnippetNames.length,
+  'De actuele examendataset bevat dubbele namen voor officiële CV-snippets');
+const actualSnippetNames = fs.readdirSync('exam-snippets').sort();
+assert.deepEqual(actualSnippetNames, [...expectedSnippetNames].sort(),
+  'exam-snippets moet uitsluitend de actuele, officiële CV-snippetset bevatten');
+assert.ok(examPage.includes('function answerSnippetPath(q)') && examPage.includes('const SNIPPET_RENDER_VERSION'),
+  'De leerlingmodule moet de actuele versiegebonden CV-snippetset gebruiken');
 
 assert.ok(Array.isArray(publications), 'publicaties.json moet een array bevatten');
 assert.ok(publications.length > 0, 'publicatiedatabase mag niet leeg zijn');
@@ -742,4 +612,4 @@ const counts = publications.reduce((result, item) => {
   result[item.page] = (result[item.page] || 0) + 1;
   return result;
 }, {});
-console.log(`Validatie geslaagd: ${publications.length} publicaties; nieuwe oefendatabase ${sourceTotals.examCount} examens, ${sourceTotals.questionCount} vragen en ${sourceTotals.contextGroupCount} contextgroepen; legacy-inventaris ${examQuestions.length + openExamQuestions.length} vragen en ${examContexts.length} contextrecords; ${inlineScripts.length} JavaScript-blok(ken) syntactisch geldig.`);
+console.log(`Validatie geslaagd: ${publications.length} publicaties; actuele oefendatabase ${sourceTotals.examCount} examens, ${sourceTotals.questionCount} vragen en ${sourceTotals.contextGroupCount} contextgroepen; ${expectedSnippetNames.length} officiële CV-snippets; ${inlineScripts.length} JavaScript-blok(ken) syntactisch geldig.`);
