@@ -11598,16 +11598,17 @@
         "status": "control_required",
         "method": "two_model_cloudflare_review",
         "sourceFingerprint": "9ff204001986523526f4841aa6858b95f88eebabda3961c689d7428993fe7b0c",
-        "bundleSha256": "a75b9bc704cf630f406c2e47b7ded7b30e0c3c1e9556d8c7eb6bb3af390dd728",
+        "bundleSha256": "b96ce2fbf728f33dc186ca9bfc89606f0522436d53539176c53fb0dba0bc0120",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-25T17:23:49.947Z",
+        "reviewedAt": "2026-12-26T10:17:05.620Z",
         "verifierVerdict": null,
         "reviewerRationale": "",
         "issues": [
-          "Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"
+          "primary_invalid_mastery_level",
+          "primary_specification_ref_not_found_in_official_syllabus_text"
         ]
       }
     },
@@ -11660,16 +11661,18 @@
         "status": "control_required",
         "method": "two_model_cloudflare_review",
         "sourceFingerprint": "0a0a532e25c97347acdcff9f7aebe2c1e5c0a4a9cce6e274e1d40f82cf2b9201",
-        "bundleSha256": "98c5de2d0aa204badda1ed1fd0b5c90c558096c54bc1dc36335378e8cede8d0c",
+        "bundleSha256": "ca7d7c0699bcd0a59b43f82d3be49197e745915b887d8ecc9be734545b0bf6d5",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-25T17:27:21.828Z",
+        "reviewedAt": "2026-12-26T10:17:05.620Z",
         "verifierVerdict": null,
         "reviewerRationale": "",
         "issues": [
-          "Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"
+          "primary_invalid_mastery_level",
+          "primary_specification_ref_not_found_in_official_syllabus_text",
+          "additional_matches_not_array"
         ]
       }
     },
@@ -11687,7 +11690,7 @@
         "concept_code": "P4.3 Selectie",
         "rationale": "De leerling verklaart hoe een verdovende stof de fitness van bloedzuigers kan vergroten en zo door selectie is ontstaan. Dit valt binnen P4 · Soortvorming; het bijbehorende concept is P4.3 Selectie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -11718,7 +11721,25 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "sourceFingerprint": "9a4560c0c6b29e5388d9c18f79174fc122b7bfea0c0ed6143458ac41c806ac26",
+        "bundleSha256": "e32937c0839d84d6bab4e9c7d76c7d5fbfa0ee6c04bef9650e8e7fb1a4e85aa8",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-26T10:17:05.620Z",
+        "verifierVerdict": null,
+        "reviewerRationale": "",
+        "issues": [
+          "primary_invalid_mastery_level",
+          "primary_specification_ref_not_found_in_official_syllabus_text",
+          "additional_matches_not_array"
+        ]
+      }
     },
     {
       "id": "ha22t2-q43",
@@ -11734,7 +11755,7 @@
         "concept_code": "O1.6 Transport",
         "rationale": "De vraag verbindt hirudine, trombine en fibrine aan de bloedstolling in de bloedsomloop. Dit valt binnen O1 · Stofwisseling van het organisme; het bijbehorende concept is O1.6 Transport.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -11765,7 +11786,25 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "sourceFingerprint": "a4dafc454cf8c77335bf083e4aa60ae35dadc1a3d2d3009e992dfee6de72e33b",
+        "bundleSha256": "d233bf4e172961962cb78b567a8cc2c9bfeacfa090ea93920c53f83f84659772",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-26T10:17:05.620Z",
+        "verifierVerdict": null,
+        "reviewerRationale": "",
+        "issues": [
+          "primary_invalid_mastery_level",
+          "primary_specification_ref_not_found_in_official_syllabus_text",
+          "additional_matches_not_array"
+        ]
+      }
     },
     {
       "id": "ha22t2-q44",
@@ -11781,7 +11820,7 @@
         "concept_code": "Onderzoeken",
         "rationale": "De leerling benoemt de onafhankelijke en afhankelijke variabele in een vergelijkend veldonderzoek. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -11812,7 +11851,26 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "sourceFingerprint": "dfa6e32362b2bcb26dfb5a727f0a7ab4fc96fd863a61022f2532e313a3176031",
+        "bundleSha256": "2991b3eade4c821f91c90e0c87463d2efdc836b4be17a89725235ec559d31a65",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-26T10:17:05.620Z",
+        "verifierVerdict": null,
+        "reviewerRationale": "",
+        "issues": [
+          "primary_invalid_skill_specification_ref",
+          "primary_invalid_skill_mastery_fields",
+          "primary_specification_ref_not_found_in_official_syllabus_text",
+          "additional_matches_not_array"
+        ]
+      }
     },
     {
       "id": "ha22t3-q01",
