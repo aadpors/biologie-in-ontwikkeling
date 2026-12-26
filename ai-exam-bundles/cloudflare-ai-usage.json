@@ -1,23 +1,24 @@
 {
   "schemaVersion": 1,
-  "dayUtc": "2026-12-25",
-  "estimatedNeuronsReserved": 6799,
-  "calls": 2,
-  "requestAttempts": 3,
-  "lastUpdatedAt": "2026-12-25T17:27:43.460Z",
+  "dayUtc": "2026-12-26",
+  "estimatedNeuronsReserved": 2642,
+  "calls": 1,
+  "requestAttempts": 1,
+  "lastUpdatedAt": "2026-12-26T05:52:57.138Z",
+  "quotaBlockedUntil": null,
   "modelAccessBlocked": false,
-  "note": "Conservative reserve carried forward from workflow run 51817916028. The request outcome was not recorded, so the complete primary-plus-reviewer estimate remains reserved for this UTC day.",
+  "modelAccessBlockReason": null,
   "measuredUsage": {
-    "calls": 0,
-    "inputTokens": 0,
-    "outputTokens": 0,
-    "estimatedNeurons": 0,
+    "calls": 1,
+    "inputTokens": 12679,
+    "outputTokens": 2048,
+    "estimatedNeurons": 172,
     "byModel": {
       "primary": {
-        "calls": 0,
-        "inputTokens": 0,
-        "outputTokens": 0,
-        "estimatedNeurons": 0
+        "calls": 1,
+        "inputTokens": 12679,
+        "outputTokens": 2048,
+        "estimatedNeurons": 172
       },
       "verifier": {
         "calls": 0,
