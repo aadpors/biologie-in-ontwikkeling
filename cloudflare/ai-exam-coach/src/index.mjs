@@ -481,6 +481,12 @@ async function handleAssist(request, env, cors) {
     return jsonResponse({ error: "ai_not_enabled", message: "AI-hulp is nog niet geactiveerd." }, 503, cors);
   }
   const evaluationMode = String(env.AI_EVALUATION_MODE).toLowerCase() === "true";
+  if (!evaluationMode && String(env.BIOSCOPE_LEARNER_AI_RELEASE_APPROVED).toLowerCase() !== "true") {
+    return jsonResponse({
+      error: "learner_release_gate_closed",
+      message: "De inhoudelijke voorbereiding en vrijgavecontrole zijn nog niet volledig afgerond."
+    }, 503, cors);
+  }
   if (evaluationMode) {
     const expectedEvaluationKey = String(env.BIOSCOPE_EVAL_RUNNER_SECRET || "");
     const suppliedEvaluationKey = String(request.headers.get("X-BioScope-Evaluation-Key") || "");
@@ -731,7 +737,10 @@ export default {
         return jsonResponse({ error: "evaluation_key_misconfigured" }, 503, cors);
       }
       return jsonResponse({
-        enabled: String(env.AI_ENABLED).toLowerCase() === "true",
+        enabled: String(env.AI_ENABLED).toLowerCase() === "true" &&
+          (evaluationMode || String(env.BIOSCOPE_LEARNER_AI_RELEASE_APPROVED).toLowerCase() === "true"),
+        learnerReleaseApproved: evaluationMode ||
+          String(env.BIOSCOPE_LEARNER_AI_RELEASE_APPROVED).toLowerCase() === "true",
         evaluationOnly: evaluationMode,
         model: env.MODEL_ID || MODEL_FALLBACK,
         service: "bioscope-ai-exam-coach"
