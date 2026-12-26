@@ -334,9 +334,9 @@ test("incomplete model JSON is retryable and logs safe output diagnostics withou
   assert.deepEqual(modelOutputDiagnostics(payload), error.modelOutputDiagnostics);
 });
 
-test("default completion allowance is raised while the daily Neuron ceiling remains fixed", () => {
+test("daily review budget matches the full Cloudflare Workers AI Free allowance", () => {
   assert.equal(REVIEW_LIMITS.maxOutputTokens, 2048);
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 7000);
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
 });
 
 test("image selection only allows the repository's raw GitHub images and deduplicates", () => {
@@ -531,7 +531,7 @@ test("neuron reservation conservatively budgets extra verifier input even though
 
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
   assert.ok(large > small);
-  assert.ok(large < 7000, "Een normale vraag met vier afbeeldingen moet binnen de interne dagreserve kunnen vallen.");
+  assert.ok(large < 10000, "Een normale vraag met vier afbeeldingen moet binnen de volledige dagelijkse Free-toewijzing kunnen vallen.");
 });
 
 test("syllabus result is accepted only with exact 2028 code, concept and specific reference", () => {
