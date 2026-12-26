@@ -63,11 +63,21 @@ const mockModule = [
       expectedContextCount + " van " + expectedContextCount + " contexten"
     );
     assert.ok(await page.locator("#cb-context-results .cb-context-card").count() > 0);
+    const kerndoelOptions = await page.locator("#cb-filter-goal option").allTextContents();
+    assert.ok(kerndoelOptions.includes("Kerndoel 29") && kerndoelOptions.includes("Kerndoel 32") && kerndoelOptions.includes("Kerndoel 33"),
+      "De filter moet ook op de volledige SLO-kerndoelen kunnen zoeken.");
+    assert.ok(kerndoelOptions.some(option => option.startsWith("Deelkerndoel 32A")),
+      "De afzonderlijke SLO-deelkerndoelen moeten ook selecteerbaar zijn.");
 
     await page.locator("#cb-filter-search").fill("Pas op voor tekenbeten");
     const contextCard = page.locator('#cb-context-results .cb-context-card:has-text("Pas op voor tekenbeten")').first();
     await contextCard.waitFor({ state: "visible" });
     await contextCard.click();
+    await page.locator("#cb-filter-goal").selectOption("parent:32");
+    await contextCard.waitFor({ state: "visible" });
+    await page.locator("#cb-filter-goal").selectOption("32A");
+    await contextCard.waitFor({ state: "visible" });
+    await page.locator("#cb-filter-goal").selectOption("");
     assert.match(await page.locator("#cb-context-detail h3").innerText(), /Pas op voor tekenbeten/);
     assert.ok(await page.locator("#cb-context-detail .cb-fragment img").count() > 0,
       "De contextweergave moet de originele contextfragmenten tonen, geen vraagafbeeldingen.");
