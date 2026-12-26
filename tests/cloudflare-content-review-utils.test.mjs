@@ -182,7 +182,7 @@ test("Workers AI schema preflight accepts the exact multimodal chat, JSON and us
 });
 
 test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or usage fields", () => {
-  const valid = makeCloudflareChatSchema(CLOUDFLARE_MODELS.verifier);
+  const valid = makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary);
 
   const missingMessages = structuredClone(valid);
   missingMessages.result.input.anyOf[0].oneOf[1].required = ["prompt"];
