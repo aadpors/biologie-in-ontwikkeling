@@ -454,8 +454,15 @@ export function collectQuestionImages(
   return { images, valid: true, reason: null, declaredImageCount: candidates.length };
 }
 
-export async function verifyQuestionImages(images, fetchImpl = globalThis.fetch, verifiedCache = new Map()) {
-  if (!Array.isArray(images) || typeof fetchImpl !== "function" || !(verifiedCache instanceof Map)) {
+export async function verifyQuestionImages(
+  images,
+  fetchImpl = globalThis.fetch,
+  verifiedCache = new Map(),
+  { maxAttempts = 3, baseDelayMs = 250, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}
+) {
+  if (!Array.isArray(images) || typeof fetchImpl !== "function" || !(verifiedCache instanceof Map) ||
+      !Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 5 ||
+      !Number.isFinite(baseDelayMs) || baseDelayMs < 0 || typeof sleep !== "function") {
     return { valid: false, retryable: false, reason: "invalid_image_verification_input" };
   }
   for (const image of images) {
@@ -471,45 +478,81 @@ export async function verifyQuestionImages(images, fetchImpl = globalThis.fetch,
       }
       continue;
     }
+
     let response;
-    try {
-      response = await fetchImpl(image.url, {
-        method: "GET",
-        headers: { Accept: "image/png,image/jpeg" },
-        redirect: "follow",
-        signal: AbortSignal.timeout(20_000)
-      });
-    } catch (error) {
-      return {
-        valid: false,
-        retryable: true,
-        reason: "source_image_fetch_failed",
-        details: String(error?.message || error).slice(0, 240)
-      };
-    }
-    if (response.status === 429 || response.status >= 500) {
-      return { valid: false, retryable: true, reason: "source_image_fetch_temporary_failure" };
-    }
-    if (!response.ok) {
-      return { valid: false, retryable: false, reason: "source_image_http_error_" + response.status };
-    }
-    const contentType = String(response.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
-    if (!["image/png", "image/jpeg"].includes(contentType) ||
-        (image.contentType && contentType !== image.contentType)) {
-      return { valid: false, retryable: false, reason: "source_image_content_type_mismatch" };
-    }
     let bytes;
-    try {
-      bytes = Buffer.from(await response.arrayBuffer());
-    } catch (error) {
-      return {
-        valid: false,
-        retryable: true,
-        reason: "source_image_body_read_failed",
-        details: String(error?.message || error).slice(0, 240)
-      };
+    let contentType;
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        response = await fetchImpl(image.url, {
+          method: "GET",
+          headers: { Accept: "image/png,image/jpeg" },
+          redirect: "follow",
+          signal: AbortSignal.timeout(20_000)
+        });
+      } catch (error) {
+        if (attempt === maxAttempts) {
+          return {
+            valid: false,
+            retryable: true,
+            reason: "source_image_fetch_failed",
+            details: `attempt ${attempt}/${maxAttempts}: ${String(error?.message || error).slice(0, 180)}`
+          };
+        }
+        await sleep(baseDelayMs * (2 ** (attempt - 1)));
+        continue;
+      }
+
+      if (response.status === 429 || response.status >= 500) {
+        const status = response.status;
+        const retryAfter = response.headers.get("retry-after");
+        try { await response.body?.cancel(); } catch {}
+        if (attempt === maxAttempts) {
+          return {
+            valid: false,
+            retryable: true,
+            reason: "source_image_fetch_temporary_failure",
+            details: `HTTP ${status}; attempts ${attempt}/${maxAttempts}`
+          };
+        }
+        let delayMs = baseDelayMs * (2 ** (attempt - 1));
+        if (retryAfter) {
+          const seconds = Number(retryAfter);
+          const retryDate = Date.parse(retryAfter);
+          const requestedMs = Number.isFinite(seconds) && retryAfter.trim() !== ""
+            ? seconds * 1000
+            : Number.isFinite(retryDate) ? retryDate - Date.now() : NaN;
+          if (Number.isFinite(requestedMs)) delayMs = Math.max(delayMs, Math.min(2_000, Math.max(0, requestedMs)));
+        }
+        await sleep(delayMs);
+        continue;
+      }
+      if (!response.ok) {
+        return { valid: false, retryable: false, reason: "source_image_http_error_" + response.status };
+      }
+
+      contentType = String(response.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
+      if (!["image/png", "image/jpeg"].includes(contentType) ||
+          (image.contentType && contentType !== image.contentType)) {
+        return { valid: false, retryable: false, reason: "source_image_content_type_mismatch" };
+      }
+      try {
+        bytes = Buffer.from(await response.arrayBuffer());
+        break;
+      } catch (error) {
+        if (attempt === maxAttempts) {
+          return {
+            valid: false,
+            retryable: true,
+            reason: "source_image_body_read_failed",
+            details: `attempt ${attempt}/${maxAttempts}: ${String(error?.message || error).slice(0, 180)}`
+          };
+        }
+        await sleep(baseDelayMs * (2 ** (attempt - 1)));
+      }
     }
-    if (!bytes.length || bytes.length > 1_000_000 ||
+
+    if (!bytes?.length || bytes.length > 1_000_000 ||
         (image.sizeBytes !== null && image.sizeBytes !== bytes.length)) {
       return { valid: false, retryable: false, reason: "source_image_size_mismatch" };
     }
