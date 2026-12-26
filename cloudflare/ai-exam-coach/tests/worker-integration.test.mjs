@@ -117,6 +117,7 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
   };
   const env = {
     AI_ENABLED: "true",
+    BIOSCOPE_LEARNER_AI_RELEASE_APPROVED: "true",
     MODEL_ID: "@cf/google/gemma-4-26b-a4b-it",
     ALLOWED_ORIGIN: origin,
     SUPABASE_URL: "https://xhlkjruauimxrjyvqiac.supabase.co",
