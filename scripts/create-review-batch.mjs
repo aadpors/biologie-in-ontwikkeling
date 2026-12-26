@@ -39,6 +39,72 @@ function normaliseRubricQuestions(rubric) {
   fail("De CE-rubricering bevat geen herkenbare vragenlijst.");
 }
 
+
+export function examKeyFromQuestionId(questionId) {
+  if (typeof questionId !== "string") return null;
+  const match = questionId.match(/^(havo|vwo)-(20[0-9]{2})-t([1-3])-q[0-9]{2}$/);
+  return match ? match[1] + "-" + match[2] + "-t" + match[3] : null;
+}
+
+export function listManifestExamKeys(manifest) {
+  return [...new Set(Object.keys(manifest?.questions || {}).map(examKeyFromQuestionId).filter(Boolean))].sort();
+}
+
+/**
+ * Detect newly published exams against a durable baseline. A newly added
+ * exam stays at the head of the syllabus queue until every question has an
+ * exact-fingerprint detailed review with status "complete".
+ */
+export function updateExamPriorityQueue(previous, manifest, rubric, updatedAt = new Date().toISOString()) {
+  const currentExamKeys = listManifestExamKeys(manifest);
+  const currentQuestionIds = Object.keys(manifest?.questions || {});
+  if (!manifest?.questions || !Array.isArray(rubric?.questions)) {
+    fail("Manifest of rubricering ontbreekt voor de herkenning van nieuwe examens.");
+  }
+
+  if (!previous || previous.schemaVersion !== 1 || previous.initialized !== true ||
+      !Array.isArray(previous.knownExamKeys)) {
+    return {
+      schemaVersion: 1,
+      initialized: true,
+      knownExamKeys: currentExamKeys,
+      pendingExamKeys: [],
+      baselineEstablishedAt: updatedAt,
+      lastDetectedAt: updatedAt
+    };
+  }
+
+  const known = new Set(previous.knownExamKeys.filter(value => typeof value === "string"));
+  const newlyAddedExamKeys = currentExamKeys.filter(key => !known.has(key));
+  const pending = new Set(
+    (Array.isArray(previous.pendingExamKeys) ? previous.pendingExamKeys : [])
+      .filter(key => typeof key === "string" && currentExamKeys.includes(key))
+  );
+  for (const key of newlyAddedExamKeys) pending.add(key);
+
+  const rubricById = new Map(rubric.questions.map(question => [toQuestionId(question), question]));
+  const stillPending = [...pending].filter(examKey => {
+    const ids = currentQuestionIds.filter(id => examKeyFromQuestionId(id) === examKey);
+    if (!ids.length) return false;
+    return ids.some(id => {
+      const question = rubricById.get(id);
+      const detail = question?.detailed_2028_review;
+      return !(detail?.status === "complete" &&
+        detail.sourceFingerprint === manifest.questions[id]?.sourceFingerprint);
+    });
+  });
+
+  return {
+    schemaVersion: 1,
+    initialized: true,
+    knownExamKeys: currentExamKeys,
+    pendingExamKeys: stillPending,
+    baselineEstablishedAt: previous.baselineEstablishedAt || updatedAt,
+    lastDetectedAt: newlyAddedExamKeys.length ? updatedAt : (previous.lastDetectedAt || updatedAt),
+    lastDetectedExamKeys: newlyAddedExamKeys
+  };
+}
+
 function toQuestionId(question) {
   const level = question?.level;
   const year = Number(question?.year);
@@ -184,6 +250,7 @@ export function buildReviewBatch({
   binasProgress,
   rubric,
   bundleReader,
+  priorityExamKeys = [],
   bundleDirectory = DEFAULTS.bundleDirectory,
   createdAt = new Date().toISOString()
 }) {
@@ -198,6 +265,11 @@ export function buildReviewBatch({
     fail("Manifest of BiNaS-voortgangsregister heeft een onbekende structuur.");
   }
   if (typeof bundleReader !== "function") fail("Er is geen bundellezer opgegeven.");
+  if (!Array.isArray(priorityExamKeys) ||
+      priorityExamKeys.some(key => typeof key !== "string" || !/^(havo|vwo)-20[0-9]{2}-t[1-3]$/.test(key))) {
+    fail("De voorrangslijst voor nieuwe examens is ongeldig.");
+  }
+  const priorityExamKeySet = new Set(priorityExamKeys);
 
   const rubricQuestions = normaliseRubricQuestions(rubric);
   const manifestQuestions = manifest.questions;
@@ -244,8 +316,10 @@ export function buildReviewBatch({
       fail(id + ": BiNaS-register en manifest hebben verschillende sourceFingerprints.");
     }
 
+    const examKey = examKeyFromQuestionId(id);
     const candidate = lane === "syllabus"
-      ? !isSyllabusReviewComplete(rubricQuestion, manifestEntry)
+      ? !isSyllabusReviewComplete(rubricQuestion, manifestEntry) &&
+        (priorityExamKeySet.size === 0 || priorityExamKeySet.has(examKey))
       : !isBinasReviewComplete(binasRecord, manifestEntry.sourceFingerprint);
     if (!candidate) continue;
 
@@ -364,6 +438,8 @@ export function buildReviewBatch({
       bundleVersion: manifest.bundleVersion,
       sourceCommit: manifest.generatedFrom.sourceCommit,
       questionCount: manifest.generatedFrom.questionCount,
+      examKeys: listManifestExamKeys(manifest),
+      priorityExamKeys: [...priorityExamKeySet],
       manifestSha256: sha256(JSON.stringify(manifest)),
       binasProgressSha256: sha256(JSON.stringify(binasProgress)),
       rubricQuestionCount: rubricQuestions.length,
