@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import {
   CLOUDFLARE_MODELS,
+  CLOUDFLARE_REVIEW_PROMPT_VERSION,
+  isRetryableLegacySyllabusPromptMismatch,
   sha256,
   validateBinasResult,
   validateSyllabusResult,
@@ -34,6 +36,7 @@ function requireHash(value, label) {
 export function validateReviewEnvelope(review, currentRepositoryCommit) {
   if (review?.schemaVersion !== 1 || !["syllabus", "binas"].includes(review?.lane) || !Array.isArray(review?.results)) return false;
   return review.purpose === "machine_review_candidate_not_approval" &&
+    review.reviewPromptVersion === CLOUDFLARE_REVIEW_PROMPT_VERSION &&
     review.models?.primary === CLOUDFLARE_MODELS.primary &&
     review.models?.verifier === CLOUDFLARE_MODELS.verifier &&
     validateReviewRepositoryCommit(review.repositoryCommit, currentRepositoryCommit) &&
@@ -80,6 +83,7 @@ export function isPriorReviewTerminal(prior) {
     return true;
   }
   if (prior.status === "control_required") {
+    if (isRetryableLegacySyllabusPromptMismatch(prior.errors, prior.reviewPromptVersion)) return false;
     return !isRetryableModelOutputFailure(prior.errors);
   }
   return false;
@@ -213,7 +217,12 @@ function main() {
     }
 
     const prior = ledger.questions?.[questionId]?.[review.lane];
-    if (prior?.sourceFingerprint === item.sourceFingerprint && isPriorReviewTerminal(prior)) {
+    if (prior?.sourceFingerprint === item.sourceFingerprint &&
+        isPriorReviewTerminal(prior) &&
+        !(
+          review.lane === "syllabus" &&
+          isRetryableLegacySyllabusPromptMismatch(prior.errors, prior.reviewPromptVersion)
+        )) {
       skipped.push({ questionId, reason: "same_fingerprint_already_recorded" });
       continue;
     }
@@ -224,6 +233,7 @@ function main() {
       bundlePath: item.bundlePath,
       bundleSha256: item.bundleSha256,
       status: item.status || "control_required",
+      reviewPromptVersion: review.reviewPromptVersion,
       models: review.models,
       reviewedRepositoryCommit: review.repositoryCommit,
       imageIntegrity: item.imageIntegrity,
@@ -244,6 +254,7 @@ function main() {
       const detail = {
         status: item.status === "machine_verified" ? "complete" : "control_required",
         method: "two_model_cloudflare_review",
+        reviewPromptVersion: review.reviewPromptVersion,
         sourceFingerprint: item.sourceFingerprint,
         bundleSha256: item.bundleSha256,
         models: review.models,

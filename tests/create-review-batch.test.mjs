@@ -238,6 +238,47 @@ test("syllabus planner requeues historical control_required records caused only 
   assert.deepEqual(result.groups.flatMap(group => group.questions.map(item => item.questionId)), [id]);
 });
 
+test("syllabus planner requeues the exact legacy prompt failures once and records prompt versions", () => {
+  const legacyIssues = [
+    "primary_invalid_mastery_level",
+    "primary_specification_ref_not_found_in_official_syllabus_text",
+    "additional_matches_not_array",
+    "primary_invalid_skill_specification_ref",
+    "primary_invalid_skill_mastery_fields"
+  ];
+  const data = fixture();
+  const id = "havo-2022-t1-q01";
+  const fingerprint = data.manifest.questions[id].sourceFingerprint;
+  data.rubric.questions[0].detailed_2028_review = {
+    status: "control_required",
+    sourceFingerprint: fingerprint,
+    issues: legacyIssues
+  };
+  data.rubric.questions[1].detailed_2028_review = {
+    status: "complete",
+    sourceFingerprint: data.manifest.questions["havo-2022-t1-q02"].sourceFingerprint
+  };
+  data.rubric.questions[2].detailed_2028_review = {
+    status: "complete",
+    sourceFingerprint: data.manifest.questions["havo-2022-t1-q03"].sourceFingerprint
+  };
+
+  const legacy = build(data, "syllabus");
+  assert.equal(legacy.selectedQuestionCount, 1);
+  assert.deepEqual(legacy.groups.flatMap(group => group.questions.map(item => item.questionId)), [id]);
+
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 2;
+  const alreadyRetried = build(data, "syllabus");
+  assert.equal(alreadyRetried.selectedQuestionCount, 0,
+    "The same validation issues must become terminal after the new prompt version has been used.");
+
+  delete data.rubric.questions[0].detailed_2028_review.reviewPromptVersion;
+  data.rubric.questions[0].detailed_2028_review.issues = [...legacyIssues, "official_answer_alignment_uncertain"];
+  const mixed = build(data, "syllabus");
+  assert.equal(mixed.selectedQuestionCount, 0,
+    "Any substantive uncertainty must keep the item in manual control.");
+});
+
 test("syllabus planner keeps real or mixed control_required issues terminal", () => {
   for (const issues of [
     ["official_answer_alignment_uncertain"],

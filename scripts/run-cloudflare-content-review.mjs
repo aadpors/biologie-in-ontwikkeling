@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { buildReviewBatch, chooseAutomaticReviewLane } from "./create-review-batch.mjs";
 import {
   CLOUDFLARE_MODELS,
+  CLOUDFLARE_REVIEW_PROMPT_VERSION,
   cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
   REVIEW_LIMITS,
@@ -413,6 +414,7 @@ async function main() {
   const output = {
     schemaVersion: 1,
     purpose: "machine_review_candidate_not_approval",
+    reviewPromptVersion: CLOUDFLARE_REVIEW_PROMPT_VERSION,
     lane: selectedLane,
     createdAt: new Date().toISOString(),
     models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },

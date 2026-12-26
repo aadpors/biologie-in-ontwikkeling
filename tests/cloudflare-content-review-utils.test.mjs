@@ -8,6 +8,8 @@ import { execFileSync } from "node:child_process";
 import {
   classifyCloudflareError,
   CLOUDFLARE_MODELS,
+  CLOUDFLARE_REVIEW_PROMPT_VERSION,
+  isRetryableLegacySyllabusPromptMismatch,
   cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
   collectQuestionImages,
@@ -789,10 +791,12 @@ test("apply rejects forged review envelopes and repository/model mismatches", ()
   const commit = "c".repeat(40);
   const valid = {
     schemaVersion: 1, lane: "syllabus", purpose: "machine_review_candidate_not_approval",
+    reviewPromptVersion: CLOUDFLARE_REVIEW_PROMPT_VERSION,
     models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
     repositoryCommit: commit, createdAt: "2026-12-24T22:00:00.000Z", results: []
   };
   assert.equal(validateReviewEnvelope(valid, commit), true);
+  assert.equal(validateReviewEnvelope({ ...valid, reviewPromptVersion: 1 }, commit), false);
   assert.equal(validateReviewEnvelope({ ...valid, purpose: "approved" }, commit), false);
   assert.equal(validateReviewEnvelope({ ...valid, models: { ...valid.models, verifier: "untrusted-model" } }, commit), false);
   assert.equal(validateReviewEnvelope({ ...valid, repositoryCommit: "d".repeat(40) }, commit), false);
@@ -1073,6 +1077,7 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
     schemaVersion: 1,
     lane: "binas",
     purpose: "machine_review_candidate_not_approval",
+    reviewPromptVersion: CLOUDFLARE_REVIEW_PROMPT_VERSION,
     models: CLOUDFLARE_MODELS,
     repositoryCommit,
     createdAt: "2026-12-25T10:00:00.000Z",
@@ -1256,6 +1261,33 @@ test("only pure malformed model-output errors are eligible for automatic requeue
   assert.equal(isRetryableModelOutputFailure(null), false);
   assert.equal(isRetryableModelOutputFailure([...truncated, "independent_model_review_failed_or_disagreed"]), false);
   assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
+});
+
+test("legacy syllabus prompt mismatches are retryable only before prompt version 2", () => {
+  const issues = [
+    "primary_invalid_mastery_level",
+    "primary_specification_ref_not_found_in_official_syllabus_text",
+    "additional_matches_not_array",
+    "primary_invalid_skill_specification_ref",
+    "primary_invalid_skill_mastery_fields"
+  ];
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 2);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 1), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 2), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([...issues, "official_answer_alignment_uncertain"], 1), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 2), false);
+});
+
+test("prior review terminality allows one re-review for the legacy prompt mismatch only", () => {
+  const issues = [
+    "primary_invalid_mastery_level",
+    "primary_specification_ref_not_found_in_official_syllabus_text",
+    "additional_matches_not_array"
+  ];
+  assert.equal(isPriorReviewTerminal({ status: "control_required", errors: issues }), false);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 2, errors: issues }), true);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", errors: [...issues, "official_answer_alignment_uncertain"] }), true);
 });
 
 test("historical control-required output errors are retryable but substantive control decisions remain terminal", () => {

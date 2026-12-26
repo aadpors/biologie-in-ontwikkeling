@@ -3,6 +3,26 @@ export const CLOUDFLARE_MODELS = Object.freeze({
   verifier: "@cf/qwen/qwen3.8-27b"
 });
 
+export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 2;
+
+const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
+  "primary_invalid_mastery_level",
+  "primary_specification_ref_not_found_in_official_syllabus_text",
+  "additional_matches_not_array",
+  "primary_invalid_skill_specification_ref",
+  "primary_invalid_skill_mastery_fields"
+]);
+
+export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVersion = 1) {
+  const version = Number(reviewPromptVersion == null ? 1 : reviewPromptVersion);
+  return Number.isSafeInteger(version) &&
+    version >= 1 &&
+    version < CLOUDFLARE_REVIEW_PROMPT_VERSION &&
+    Array.isArray(issues) &&
+    issues.length > 0 &&
+    issues.every(issue => typeof issue === "string" && RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES.has(issue));
+}
+
 export function cloudflareModelRequestOptions(modelName) {
   if (modelName === CLOUDFLARE_MODELS.primary) {
     // Cloudflare's Gemma 4 example disables built-in thinking for direct final output.

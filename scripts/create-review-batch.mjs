@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { isRetryableModelOutputFailure } from "./cloudflare-content-review-utils.mjs";
+import {
+  isRetryableModelOutputFailure,
+  isRetryableLegacySyllabusPromptMismatch
+} from "./cloudflare-content-review-utils.mjs";
 import { pathToFileURL } from "node:url";
 
 const DEFAULTS = {
@@ -53,9 +56,8 @@ function toQuestionId(question) {
 
 /**
  * Alternate automatic review lanes while both have open, fingerprint-current work.
- * A completed or control-required item is terminal in its lane; the scheduler
- * therefore needs only the previous lane from the audit ledger to avoid starving
- * the other lane.
+ * Completed items and non-retryable control decisions are terminal. Only
+ * known transient/legacy prompt failures may re-enter the queue.
  */
 export function chooseAutomaticReviewLane(queueCounts, previousLane = null) {
   for (const key of ["syllabusPending", "binasPending"]) {
@@ -75,7 +77,10 @@ function isSyllabusReviewComplete(question, manifestEntry) {
     if (detail.sourceFingerprint !== manifestEntry?.sourceFingerprint) return false;
     if (detail.status === "complete") return true;
     if (detail.status === "control_required") {
-      return !isRetryableModelOutputFailure(detail.issues);
+      return !(
+        isRetryableModelOutputFailure(detail.issues) ||
+        isRetryableLegacySyllabusPromptMismatch(detail.issues, detail.reviewPromptVersion)
+      );
     }
     return false;
   }
