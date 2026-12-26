@@ -12,6 +12,7 @@ import {
   CLOUDFLARE_NEURON_RATES,
   collectQuestionImages,
   estimateNeuronReserve,
+  settleNeuronReservation,
   sha256,
   verifyQuestionImages,
   verifiedImageDataUrl,
@@ -337,6 +338,26 @@ test("incomplete model JSON is retryable and logs safe output diagnostics withou
 test("daily review budget matches the full Cloudflare Workers AI Free allowance", () => {
   assert.equal(REVIEW_LIMITS.maxOutputTokens, 2048);
   assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
+});
+
+test("measured model usage releases the unused part of a conservative reservation", () => {
+  const usage = { estimatedNeuronsReserved: 5345 };
+  const settled = settleNeuronReservation(usage, 2700, 183);
+  assert.equal(usage.estimatedNeuronsReserved, 2828);
+  assert.equal(settled.releasedNeurons, 2517);
+  assert.equal(settled.adjustment, -2517);
+});
+
+test("measured usage above a reservation increases the daily accounting", () => {
+  const usage = { estimatedNeuronsReserved: 5345 };
+  const settled = settleNeuronReservation(usage, 2700, 3100);
+  assert.equal(usage.estimatedNeuronsReserved, 5745);
+  assert.equal(settled.releasedNeurons, 0);
+  assert.equal(settled.adjustment, 400);
+});
+
+test("invalid reservation settlements are rejected", () => {
+  assert.throws(() => settleNeuronReservation({ estimatedNeuronsReserved: 50 }, 100, 10), /Ongeldige Neuron/);
 });
 
 test("image selection only allows the repository's raw GitHub images and deduplicates", () => {

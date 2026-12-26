@@ -417,15 +417,17 @@ assert.ok(examPage.includes('function sourceLinks(q)') && examPage.includes('con
 // The current practice module uses one canonical set: official answer-model snippets.
 // Question and context images are source-pinned in the Examenverwerker snapshot.
 const expectedSnippetNames = [];
+const sourceExamById = new Map((sourceDataset.exams || []).map(exam => [exam.examId, exam]));
 for (const question of sourceDataset.questions) {
   const level = question.level === 'havo' ? 'ha' : question.level === 'vwo' ? 'vw' : null;
   const kind = { open: 'open', meerkeuze: 'mcq', gesloten: 'closed' }[question.interactionType];
   assert.ok(level && kind, question.id + ': kan geen canonieke CV-snippetnaam bepalen');
   const filename = 'cv-' + level + String(question.year).slice(-2) + 't' + question.period + '-' + kind + '-' + Number(question.number) + '.jpg';
   expectedSnippetNames.push(filename);
+  const sourceExam = sourceExamById.get(question.examId);
   const hasAmendment =
     /\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(question.answerText || '') &&
-    (question.sourceDocuments || []).some(document => document.type === 'aanvulling_correctievoorschrift');
+    (sourceExam?.sourceDocuments || []).some(document => document.type === 'aanvulling_correctievoorschrift');
   if (hasAmendment) expectedSnippetNames.push(filename.replace(/\.jpg$/i, '-amendment.jpg'));
 }
 assert.equal(new Set(expectedSnippetNames).size, expectedSnippetNames.length,

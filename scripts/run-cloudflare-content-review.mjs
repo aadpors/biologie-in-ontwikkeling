@@ -12,6 +12,7 @@ import {
   classifyCloudflareError,
   collectQuestionImages,
   estimateNeuronReserve,
+  settleNeuronReservation,
   parseJsonResponse,
   reviewPrompts,
   sha256,
@@ -576,6 +577,20 @@ async function main() {
         status: "control_required",
         errors: []
       };
+      let primaryMeasuredUsage = null;
+      let verifierRequestStarted = false;
+      const settlePrimaryOnlyReservation = () => {
+        if (!primaryMeasuredUsage || verifierRequestStarted) return;
+        const settlement = settleNeuronReservation(
+          usage,
+          reserve,
+          primaryMeasuredUsage.estimatedNeurons
+        );
+        resultRecord.reservedNeurons = primaryMeasuredUsage.estimatedNeurons;
+        resultRecord.unusedReservationReleasedNeurons = settlement.releasedNeurons;
+        usage.lastUpdatedAt = new Date().toISOString();
+        persistUsage(usagePath, usage);
+      };
 
       try {
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
@@ -584,9 +599,11 @@ async function main() {
         const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages, apiToken, accountId);
         usage.calls += 1;
         recordMeasuredUsage(usage, "primary", first.usage);
+        primaryMeasuredUsage = first.usage;
         usage.lastUpdatedAt = new Date().toISOString();
         if (first.usage.estimatedNeurons > reserve) {
           usage.estimatedNeuronsReserved += first.usage.estimatedNeurons - reserve;
+          resultRecord.reservedNeurons = first.usage.estimatedNeurons;
           resultRecord.status = "deferred";
           resultRecord.errors.push("measured_primary_usage_exceeded_full_pair_reserve");
           output.stoppedReason = "internal_neuron_estimate_exceeded";
@@ -608,11 +625,13 @@ async function main() {
           : validateBinasResult(resultRecord.primary, { question, binasIndex });
         if (!validation.valid) {
           resultRecord.errors.push(...validation.errors);
+          settlePrimaryOnlyReservation();
           output.results.push(resultRecord);
           continue;
         }
         if (resultRecord.primary.status === "control_required") {
           resultRecord.errors.push("primary_model_requested_control");
+          settlePrimaryOnlyReservation();
           output.results.push(resultRecord);
           continue;
         }
@@ -621,12 +640,15 @@ async function main() {
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
+        verifierRequestStarted = true;
         const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages, apiToken, accountId);
         usage.calls += 1;
         recordMeasuredUsage(usage, "verifier", second.usage);
         usage.lastUpdatedAt = new Date().toISOString();
         const measuredPair = first.usage.estimatedNeurons + second.usage.estimatedNeurons;
-        if (measuredPair > reserve) usage.estimatedNeuronsReserved += measuredPair - reserve;
+        const settlement = settleNeuronReservation(usage, reserve, measuredPair);
+        resultRecord.reservedNeurons = measuredPair;
+        resultRecord.unusedReservationReleasedNeurons = settlement.releasedNeurons;
         persistUsage(usagePath, usage);
         resultRecord.reviewerUsage = second.usage;
         resultRecord.reviewer = parseModelOutput(second.payload, CLOUDFLARE_MODELS.verifier, "verifier");
@@ -643,6 +665,7 @@ async function main() {
           resultRecord.status = "candidate_requires_private_binas_page";
         }
       } catch (error) {
+        settlePrimaryOnlyReservation();
         resultRecord.errors.push(String(error.message || error));
         if (error.modelOutputDiagnostics) {
           resultRecord.modelOutputDiagnostics = {

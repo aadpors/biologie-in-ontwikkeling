@@ -513,6 +513,23 @@ export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVI
   return Math.max(1, primary + verifier);
 }
 
+export function settleNeuronReservation(usage, reservedNeurons, measuredNeurons) {
+  const reserved = Number(reservedNeurons);
+  const measured = Number(measuredNeurons);
+  const current = Number(usage?.estimatedNeuronsReserved);
+  if (!Number.isFinite(reserved) || reserved < 0 ||
+      !Number.isFinite(measured) || measured < 0 ||
+      !Number.isFinite(current) || current < reserved) {
+    throw new RangeError("Ongeldige Neuron-reserveringsafrekening.");
+  }
+  const adjustment = measured - reserved;
+  usage.estimatedNeuronsReserved = Math.max(0, current + adjustment);
+  return {
+    adjustment,
+    releasedNeurons: Math.max(0, reserved - measured)
+  };
+}
+
 export function validateSyllabusResult(result, { question, taxonomy, specificationText, level: suppliedLevel }) {
   const errors = [];
   const level = suppliedLevel || (question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo");

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "dayUtc": "2026-12-26",
-  "estimatedNeuronsReserved": 5345,
+  "estimatedNeuronsReserved": 356,
   "calls": 2,
   "requestAttempts": 2,
-  "lastUpdatedAt": "2026-12-26T08:40:37.246Z",
+  "lastUpdatedAt": "2026-12-26T10:12:38.006Z",
   "quotaBlockedUntil": null,
   "modelAccessBlocked": false,
   "modelAccessBlockReason": null,
