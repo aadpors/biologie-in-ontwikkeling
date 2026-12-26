@@ -954,6 +954,13 @@ test("review prompts state the same minimum evidence lengths as deterministic va
     syllabusPrompts.primary.validMasteryLevels,
     reviewTaxonomy.rubriceringGuidance2028.masteryLevels.havo
   );
+  assert.deepEqual(
+    syllabusPrompts.primary.validMasteryPairs,
+    Object.entries(reviewTaxonomy.rubriceringGuidance2028.masteryLevels.havo)
+      .flatMap(([mastery_level, verbs]) => verbs.map(mastery_verb => ({ mastery_level, mastery_verb })))
+  );
+  assert.match(syllabusPrompts.system, /uncertainties is altijd een verplicht top-level JSON-array/);
+  assert.match(syllabusPrompts.system, /geen synoniemen, eigen formuleringen/);
 
   const binasPrompts = reviewPrompts({
     lane: "binas",
@@ -1263,7 +1270,7 @@ test("only pure malformed model-output errors are eligible for automatic requeue
   assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
 });
 
-test("legacy syllabus prompt mismatches are retryable only before prompt version 2", () => {
+test("legacy syllabus prompt mismatches are retryable only before prompt version 3", () => {
   const issues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -1271,12 +1278,15 @@ test("legacy syllabus prompt mismatches are retryable only before prompt version
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 2);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 3);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 1), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 2), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 2), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 3), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 2), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_mastery_verb_not_in_syllabus_taxonomy"], 2), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([...issues, "official_answer_alignment_uncertain"], 1), false);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 2), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 3), false);
 });
 
 test("prior review terminality allows one re-review for the legacy prompt mismatch only", () => {
@@ -1286,7 +1296,8 @@ test("prior review terminality allows one re-review for the legacy prompt mismat
     "additional_matches_not_array"
   ];
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 2, errors: issues }), true);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 2, errors: issues }), false);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 3, errors: issues }), true);
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: [...issues, "official_answer_alignment_uncertain"] }), true);
 });
 

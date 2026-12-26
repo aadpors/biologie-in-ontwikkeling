@@ -12005,7 +12005,24 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 2,
+        "sourceFingerprint": "903d7d4eca8d75b8993fc465bcf2fa0a4baaed243ce30af4498c088a48be3fa4",
+        "bundleSha256": "a7c29a0154331a048f2235651a8b65985e8bd5a45bea16657e8073f718680232",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-26T10:32:39.216Z",
+        "verifierVerdict": null,
+        "reviewerRationale": "",
+        "issues": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     },
     {
       "id": "ha22t3-q04",

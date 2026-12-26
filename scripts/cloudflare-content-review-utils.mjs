@@ -3,14 +3,20 @@ export const CLOUDFLARE_MODELS = Object.freeze({
   verifier: "@cf/qwen/qwen3.8-27b"
 });
 
-export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 2;
+export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 3;
 
 const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
   "primary_invalid_mastery_level",
   "primary_specification_ref_not_found_in_official_syllabus_text",
   "additional_matches_not_array",
   "primary_invalid_skill_specification_ref",
-  "primary_invalid_skill_mastery_fields"
+  "primary_invalid_skill_mastery_fields",
+  "syllabus_uncertainties_missing",
+  "primary_mastery_verb_not_in_syllabus_taxonomy",
+  "additional_1_mastery_verb_not_in_syllabus_taxonomy",
+  "additional_2_mastery_verb_not_in_syllabus_taxonomy",
+  "additional_3_mastery_verb_not_in_syllabus_taxonomy",
+  "additional_4_mastery_verb_not_in_syllabus_taxonomy"
 ]);
 
 export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVersion = 1) {
@@ -736,7 +742,12 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
     const level = group.exam.level;
     const syllabus = taxonomy?.rubriceringGuidance2028?.specificationTextByLevel?.[level]?.content;
     const validCodes = taxonomy?.levels?.[level]?.["2028"]?.endterms || [];
+    const validMasteryLevels = taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {};
+    const validMasteryPairs = Object.entries(validMasteryLevels).flatMap(([masteryLevel, verbs]) =>
+      Array.isArray(verbs) ? verbs.map(masteryVerb => ({ mastery_level: masteryLevel, mastery_verb: masteryVerb })) : []
+    );
     if (!syllabus || !validCodes.length) throw new Error("Actuele CvTE 2028-taxonomie ontbreekt voor " + level);
+    if (!validMasteryPairs.length) throw new Error("Toegestane beheersingscombinaties ontbreken voor " + level);
     return {
       system: [
         "Je bent een onafhankelijke inhoudsredacteur voor de BioScope-examenrubricering.",
@@ -750,16 +761,25 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
         "Havo P4.4 blijft P4.4 met officiële crosswalk F2. Bedenk geen F2.4.",
         "Beheersingsniveau komt uitsluitend uit de officiële specificatieregel, niet uit de vraagformulering.",
         "Kies mastery_level uitsluitend als exacte sleutel uit de meegeleverde validMasteryLevels. Kies mastery_verb uitsluitend uit de bij die sleutel vermelde werkwoorden.",
+        "Kies mastery_level en mastery_verb uitsluitend als een bestaand exact paar uit validMasteryPairs. Kopieer beide waarden uit hetzelfde paar; gebruik geen synoniemen, eigen formuleringen of werkwoorden die niet letterlijk in deze lijst staan.",
+        "Als geen toegestane combinatie de officiële specificatie correct weergeeft, gok dan niet: geef status control_required en vermeld de reden in uncertainties.",
         "Voor domein A is mastery_level altijd \`vaardigheid\` en mastery_verb altijd \`n.v.t.\`.",
         "Gebruik voor een vakinhoudelijk subdomein exact de genormaliseerde vorm \`M2.1, specificatie 1\` (code, komma, specificatie, nummer). De code en het nummer moeten samen voorkomen in de genummerde lijst onder het kopje Specificatie van dat subdomein in de officiële syllabus. Kopieer geen losse nummering uit een ander subdomein.",
         "additional_matches is altijd een array. Gebruik [] als geen tweede eindterm zelfstandig en rechtstreeks wordt getoetst; gebruik nooit null en laat het veld nooit weg.",
+        "uncertainties is altijd een verplicht top-level JSON-array. Gebruik exact [] als alle gegevens en controles voldoende onderbouwd zijn; laat dit veld nooit weg. Bij onzekerheid: status control_required en een concrete reden in uncertainties."
         "Geef uitsluitend JSON volgens het gevraagde schema. Verzin geen details. Bij twijfel: control_required."
       ].join("\n"),
       primary: {
         task: "Maak een detailrubricering aan de actieve CvTE-syllabus.",
         source,
         validEndterms: validCodes,
-        validMasteryLevels: taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {},
+        validMasteryLevels,
+        validMasteryPairs,
+        strictOutputRules: [
+          "Top-level uncertainties is verplicht en altijd een array; [] betekent geen onzekerheid.",
+          "Kies uitsluitend een exact paar uit validMasteryPairs; geen synoniemen of zelfbedachte werkwoorden.",
+          "additional_matches is verplicht en altijd een array; [] betekent geen aanvullende match."
+        ],
         officialSyllabusSpecificationText: syllabus,
         specificationReferenceRule: "Domein A: exact de eindtermcode, bijvoorbeeld A5. Vakinhoudelijk: exact '<subdomeincode>, specificatie <nummer>', bijvoorbeeld 'M2.1, specificatie 1'. Het nummer moet in de genummerde Specificatie-lijst van precies dat subdomein voorkomen.",
         outputSchema: {
@@ -772,8 +792,8 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
             concept_code: "exact concept uit deze eindterm",
             rationale: "minstens 20 tekens; inhoudelijke reden",
             specification_ref: "domein A: A-code; anders bijvoorbeeld O1.2, specificatie 1",
-            mastery_level: "vaardigheid of exacte sleutel uit masteryLevels",
-            mastery_verb: "n.v.t. voor domein A; anders exact toegestaan werkwoord",
+            mastery_level: "vaardigheid voor domein A; anders exact mastery_level uit één object in validMasteryPairs",
+            mastery_verb: "n.v.t. voor domein A; anders exact bijbehorende mastery_verb uit hetzelfde object in validMasteryPairs",
             evidence: "minstens 20 tekens; concreet bewijs uit vraag/context/CV",
             additional_matches: [],
             additional_match_item_schema: {
@@ -796,7 +816,12 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
         independentSource,
         officialSyllabusSpecificationText: syllabus,
         validEndterms: validCodes,
-        validMasteryLevels: taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {},
+        validMasteryLevels,
+        validMasteryPairs,
+        strictOutputRules: [
+          "Assessment.uncertainties is verplicht en altijd een array; [] betekent geen onzekerheid.",
+          "Kies uitsluitend een exact paar uit validMasteryPairs; geen synoniemen of zelfbedachte werkwoorden."
+        ],
         specificationReferenceRule: "Domein A: exacte eindtermcode; vakinhoudelijk: '<subdomeincode>, specificatie <nummer>' en dat nummer moet in de genummerde Specificatie-lijst van dat subdomein staan.",
         outputSchema: {
           verdict: "pass|reject",
@@ -809,8 +834,8 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
               endterm_label: "exact label",
               concept_code: "exact concept",
               specification_ref: "exacte syllabusreferentie",
-              mastery_level: "exact niveau",
-              mastery_verb: "exact toegestaan werkwoord"
+              mastery_level: "vaardigheid voor domein A; anders exact mastery_level uit validMasteryPairs",
+              mastery_verb: "n.v.t. voor domein A; anders exacte bijbehorende mastery_verb uit hetzelfde paar"
             },
             additional_matches: [],
             additional_match_item_schema: {

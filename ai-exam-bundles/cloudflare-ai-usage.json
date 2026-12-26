@@ -1,31 +1,38 @@
 {
   "schemaVersion": 1,
   "dayUtc": "2026-12-26",
-  "estimatedNeuronsReserved": 6613,
-  "calls": 17,
-  "requestAttempts": 17,
-  "lastUpdatedAt": "2026-12-26T10:38:03.984Z",
+  "estimatedNeuronsReserved": 9900,
+  "calls": 26,
+  "requestAttempts": 26,
+  "lastUpdatedAt": "2026-12-26T10:40:25.762Z",
   "quotaBlockedUntil": null,
   "modelAccessBlocked": false,
   "modelAccessBlockReason": null,
   "measuredUsage": {
-    "calls": 17,
-    "inputTokens": 236726,
-    "outputTokens": 14331,
-    "estimatedNeurons": 6613,
+    "calls": 26,
+    "inputTokens": 363470,
+    "outputTokens": 20695,
+    "estimatedNeurons": 8891.97236517334,
     "byModel": {
       "primary": {
-        "calls": 12,
-        "inputTokens": 168308,
-        "outputTokens": 7186,
-        "estimatedNeurons": 1732
+        "calls": 20,
+        "inputTokens": 281600,
+        "outputTokens": 11522,
+        "estimatedNeurons": 2874.236282348633
       },
       "verifier": {
-        "calls": 5,
-        "inputTokens": 68418,
-        "outputTokens": 7145,
-        "estimatedNeurons": 4881
+        "calls": 6,
+        "inputTokens": 81870,
+        "outputTokens": 9173,
+        "estimatedNeurons": 6017.736083984375
       }
     }
+  },
+  "cloudflareAccountMeter": {
+    "measuredAt": "2026-12-26T10:40:00Z",
+    "source": "Cloudflare Analytics events.aiInference",
+    "sampleInterval": 1,
+    "dailyFreeAllowance": 10000,
+    "remainingAtMeasurement": 1108.02763482666
   }
 }

@@ -159,6 +159,25 @@
         },
         "reviewerUsage": null
       }
+    },
+    "havo-2022-t3-q03": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "903d7d4eca8d75b8993fc465bcf2fa0a4baaed243ce30af4498c088a48be3fa4",
+        "bundlePath": "questions/havo-2022-t3-q03-a7c29a0154331a04.json",
+        "bundleSha256": "a7c29a0154331a048f2235651a8b65985e8bd5a45bea16657e8073f718680232",
+        "status": "control_required",
+        "reviewPromptVersion": 2,
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "d4b05e97c281404f43eb756a8a7119bca35ed216",
+        "reviewedAt": "2026-12-26T10:32:39.216Z",
+        "errors": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     }
   },
   "generatedAt": "2026-12-26T10:38:04.061Z",
