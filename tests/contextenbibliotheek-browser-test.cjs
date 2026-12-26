@@ -48,6 +48,10 @@ const mockModule = [
     const expectedContextCount = await page.evaluate(async () =>
       (await (await fetch("./exam-data/bioscope-examenoefenen.json")).json()).contextGroups.length
     );
+    await page.waitForFunction(expected =>
+      document.querySelector("#cb-library-count")?.textContent === expected + " van " + expected + " contexten",
+      expectedContextCount
+    );
     assert.equal(
       await page.locator("#cb-library-count").innerText(),
       expectedContextCount + " van " + expectedContextCount + " contexten"
