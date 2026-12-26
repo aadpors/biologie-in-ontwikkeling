@@ -160,6 +160,48 @@ test("requires an explicit or reviewed CV score map when the CV text contains no
   assert.equal(reviewed.scoreSource, "official-cv-snippet-reviewed");
 });
 
+test("validates the newly reviewed official score maps for the remaining 2021-2022 havo questions", () => {
+  const cases = [
+    {id:"havo-2021-t2-q04",answerText:"1. onjuist\\n2. juist\\n3. juist",answerForm:"juist / onjuist",itemCount:3,correct:["onjuist","juist","juist"],scoreMap:[0,0,1,2],sourcePage:5,sourcePdf:"https://www.examenblad.nl/system/files/2021/ex2021/HA-1018-a-21-2-c.pdf"},
+    {id:"havo-2021-t2-q13",answerText:"1. niet\\n2. niet\\n3. niet",answerForm:"wel / niet",itemCount:3,correct:["niet","niet","niet"],scoreMap:[0,0,1,2],sourcePage:7,sourcePdf:"https://www.examenblad.nl/system/files/2021/ex2021/HA-1018-a-21-2-c.pdf"},
+    {id:"havo-2021-t2-q14",answerText:"1. wel\\n2. wel\\n3. niet\\n4. wel\\n5. niet",answerForm:"wel / niet",itemCount:5,correct:["wel","wel","niet","wel","niet"],scoreMap:[0,0,0,1,1,2],sourcePage:7,sourcePdf:"https://www.examenblad.nl/system/files/2021/ex2021/HA-1018-a-21-2-c.pdf"},
+    {id:"havo-2022-t2-q02",answerText:"1. juist\\n2. onjuist\\n3. juist",answerForm:"juist / onjuist",itemCount:3,correct:["juist","onjuist","juist"],scoreMap:[0,0,1,2],sourcePage:5,sourcePdf:"https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf"},
+    {id:"havo-2022-t2-q07",answerText:"1. wel\\n2. wel\\n3. niet",answerForm:"wel / niet",itemCount:3,correct:["wel","wel","niet"],scoreMap:[0,0,1,2],sourcePage:6,sourcePdf:"https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf"},
+    {id:"havo-2022-t2-q08",answerText:"1. onjuist\\n2. onjuist\\n3. juist",answerForm:"juist / onjuist",itemCount:3,correct:["onjuist","onjuist","juist"],scoreMap:[0,0,1,2],sourcePage:6,sourcePdf:"https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf"},
+    {id:"havo-2022-t2-q16",answerText:"1. juist\\n2. juist\\n3. onjuist",answerForm:"juist / onjuist",itemCount:3,correct:["juist","juist","onjuist"],scoreMap:[0,0,1,2],sourcePage:7,sourcePdf:"https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf"},
+    {id:"havo-2022-t2-q30",answerText:"1. onjuist\\n2. onjuist\\n3. juist",answerForm:"juist / onjuist",itemCount:3,correct:["onjuist","onjuist","juist"],scoreMap:[0,0,1,2],sourcePage:9,sourcePdf:"https://www.examenblad.nl/system/files/2022/ex2022/HA-1018-a-22-2-c.pdf"},
+    {id:"havo-2021-t3-q10",answerText:"1. niet\\n2. niet\\n3. wel",answerForm:"wel / niet",itemCount:3,correct:["niet","niet","wel"],scoreMap:[0,0,1,2],sourcePage:6,sourcePdf:"https://www.examenblad.nl/system/files/2021/ex2021/HA-1018-a-21-3-c.pdf"},
+    {id:"havo-2021-t3-q24",answerText:"1. niet\\n2. niet\\n3. wel\\n4. wel",answerForm:"wel / niet",itemCount:4,correct:["niet","niet","wel","wel"],scoreMap:[0,0,0,1,2],sourcePage:8,sourcePdf:"https://www.examenblad.nl/system/files/2021/ex2021/HA-1018-a-21-3-c.pdf"}
+  ];
+
+  assert.equal(cases.length, 10, "Alle tien ontbrekende scorekaarten moeten expliciet worden getest");
+  for (const sample of cases) {
+    const override = reviewedScoreOverrides[sample.id];
+    assert.ok(override, sample.id + ": officiële scorekaart ontbreekt");
+    assert.equal(override.reviewed, true, sample.id);
+    assert.equal(override.source, "official-cv-snippet-reviewed", sample.id);
+    assert.equal(override.itemCount, sample.itemCount, sample.id);
+    assert.equal(override.maxPoints, 2, sample.id);
+    assert.deepEqual(override.scoreMap, sample.scoreMap, sample.id);
+    assert.equal(override.source_pdf, sample.sourcePdf, sample.id);
+    assert.equal(override.source_page, sample.sourcePage, sample.id);
+    assert.match(override.evidence, new RegExp("gedrukte pagina " + sample.sourcePage), sample.id);
+
+    const grading = resolveClosedAnswerGrading({
+      questionId: sample.id,
+      answerText: sample.answerText,
+      answerForm: sample.answerForm,
+      itemCount: sample.itemCount,
+      maxPoints: 2,
+      reviewedScoreOverride: override
+    });
+    assert.deepEqual(grading.correctOptions, sample.correct, sample.id);
+    assert.deepEqual(grading.scoreMap, sample.scoreMap, sample.id);
+    assert.equal(grading.scoreSource, "official-cv-snippet-reviewed", sample.id);
+    assert.deepEqual(grading.scoreEvidence, {sourcePdf:sample.sourcePdf,page:sample.sourcePage}, sample.id);
+  }
+});
+
 test("fails closed when the key, option mapping, or score rules are ambiguous", () => {
   assert.throws(() => resolveClosedAnswerGrading({
     questionId: "bad-key",
