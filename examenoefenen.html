@@ -17,9 +17,9 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .answer-panel-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}
 .teacher-question-conversation{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;margin:0;padding:0;border:0}
 .teacher-chat-icon-label{color:var(--bs-forest-2);font-size:11px;font-weight:700;white-space:nowrap}
-.teacher-question-conversation a{position:relative;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #d5e0d5;border-radius:10px;background:#f3f7f0;color:var(--bs-forest);text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
-.teacher-question-conversation a:hover{background:#e8f0e2;border-color:#a9bea0;transform:translateY(-1px)}
-.teacher-question-conversation a:focus-visible{outline:2px solid var(--bs-moss);outline-offset:3px}
+.teacher-question-conversation .teacher-chat-icon-button{position:relative;display:grid;place-items:center;width:38px;height:38px;padding:0;font:inherit;cursor:pointer;border:1px solid #d5e0d5;border-radius:10px;background:#f3f7f0;color:var(--bs-forest);text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.teacher-question-conversation .teacher-chat-icon-button:hover{background:#e8f0e2;border-color:#a9bea0;transform:translateY(-1px)}
+.teacher-question-conversation .teacher-chat-icon-button:focus-visible{outline:2px solid var(--bs-moss);outline-offset:3px}
 .teacher-question-conversation .teacher-chat-icon{display:grid;place-items:center;width:25px;height:25px}
 .teacher-question-conversation .teacher-chat-icon svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .teacher-question-conversation .conversation-unread-dot{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:#a45b2a;box-shadow:0 0 0 1px #a45b2a}
@@ -409,7 +409,6 @@ const practiceSetCode=(new URLSearchParams(location.search).get("oefenen")||"").
 let activePracticeSet=null,practiceSetProgressReady=false,practiceSetProgressTimers=new Map(),practiceSetFirstAttemptSaved=new Set(),practiceSetMissingQuestionIds=[];
 let practiceSetPreparing=null,practiceSetConversations=new Map(),practiceSetConversationPoll=null;
 let practiceSetChatQuestionId=null,practiceSetChatConversationId=null,practiceSetChatRealtimeChannel=null,practiceSetChatRealtimeConversationId=null,practiceSetChatSending=false,practiceSetChatRefreshPromise=null,practiceSetChatRefreshQueued=false;
-let practiceSetChatScrollPosition=null;
 let practiceSetChatRequestToken=0;
 const practiceSetChatUnreadQuestionIds=new Set();
 const practiceSetChatToastState=new Map();
@@ -823,18 +822,18 @@ function renderTeacherConversationSlot(slot,questionId){
  }
  const unread=Number(existing?.unread_for_learner_count||0);
  const title=existing?"Open gesprek met docent bij deze vraag":"Stel een vraag aan je docent";
- let link=slot.querySelector("a.teacher-chat-icon-link");
+ let link=slot.querySelector("button.teacher-chat-icon-button");
  let linkLabel=slot.querySelector(".teacher-chat-icon-label");
  if(!link||!linkLabel){
   slot.replaceChildren();
-  link=document.createElement("a");
-  link.className="teacher-chat-icon-link";
+  link=document.createElement("button");
+  link.type="button";
+  link.className="teacher-chat-icon-button";
   link.innerHTML='<span class="teacher-chat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg></span>';
   linkLabel=document.createElement("span");
   linkLabel.className="teacher-chat-icon-label";
   slot.append(link,linkLabel);
  }
- link.href=practiceSetConversationUrl(questionId,existing?.conversation_id||null);
  link.title=title;
  link.setAttribute("aria-label",unread>0?title+". "+unread+" ongelezen "+(unread===1?"bericht":"berichten")+".":title);
  let dot=link.querySelector(".conversation-unread-dot");
@@ -1832,7 +1831,6 @@ async function loadPracticeSetChatThread(){
  if(result.data.question_id!==questionId)throw new Error("Het gesprek hoort bij een andere examenvraag.");
  practiceSetChatConversationId=result.data.conversation_id||null;
  renderPracticeSetChatMessages(result.data.messages);
- restorePracticeSetChatScroll();
  practiceSetChatUnreadQuestionIds.delete(questionId);
  updatePracticeSetChatUnreadUI();
  hidePracticeSetChatToast(questionId);
@@ -1856,17 +1854,8 @@ function refreshPracticeSetChatThread(){
   });
  return practiceSetChatRefreshPromise;
 }
-function restorePracticeSetChatScroll(position=practiceSetChatScrollPosition){
- if(!position||!Number.isFinite(position.x)||!Number.isFinite(position.y))return;
- const root=document.documentElement;
- const previousBehavior=root.style.scrollBehavior;
- root.style.scrollBehavior="auto";
- window.scrollTo(position.x,position.y);
- root.style.scrollBehavior=previousBehavior;
-}
 function openPracticeSetChat(questionId){
  if(!activePracticeSet||!learnerSession||!learnerUserId)return;
- practiceSetChatScrollPosition={x:window.scrollX,y:window.scrollY};
  hidePracticeSetChatToast(questionId);
  const question=state.allQuestions.find(item=>item.id===questionId);
  if(!question)return;
@@ -1876,8 +1865,6 @@ function openPracticeSetChat(questionId){
  $("practiceSetChatWidget").hidden=false;
  $("practiceSetChatWidget").classList.remove("is-minimized");
  renderPracticeSetChatToasts();
- restorePracticeSetChatScroll();
- requestAnimationFrame(()=>restorePracticeSetChatScroll());
  $("practiceSetChatMinimize").textContent="Minimaliseren";
  $("practiceSetChatMinimize").setAttribute("aria-expanded","true");
  practiceSetChatQuestionId=questionId;
@@ -1890,11 +1877,10 @@ function openPracticeSetChat(questionId){
  renderPracticeSetChatMessages([]);
  refreshPracticeSetChatThread().then(async()=>{
   await refreshPracticeSetConversations();
-  restorePracticeSetChatScroll();
- }).catch(()=>{});
+  }).catch(()=>{});
 }
 $("contextStage").addEventListener("click",event=>{
- const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation a"):null;
+ const target=event.target instanceof Element?event.target.closest(".teacher-question-conversation button.teacher-chat-icon-button"):null;
  if(!target)return;
  const questionId=target.closest("[data-question-id]")?.getAttribute("data-question-id");
  if(!questionId)return;
@@ -1966,7 +1952,6 @@ $("practiceSetChatClose").addEventListener("click",()=>{
  renderPracticeSetChatToasts();
  practiceSetChatQuestionId=null;
  practiceSetChatConversationId=null;
- practiceSetChatScrollPosition=null;
 });
 window.addEventListener("pagehide",()=>{void removePracticeSetChatRealtimeChannel();});
 window.addEventListener("pageshow",()=>{
@@ -1991,7 +1976,7 @@ supabase.auth.onAuthStateChange((event)=>{
  practiceSetConversations.clear();
  if(practiceSetConversationPoll){clearInterval(practiceSetConversationPoll);practiceSetConversationPoll=null;}
  $("practiceSetChatWidget").hidden=true;
- practiceSetChatQuestionId=null;practiceSetChatConversationId=null;practiceSetChatScrollPosition=null;
+ practiceSetChatQuestionId=null;practiceSetChatConversationId=null;
  practiceSetChatUnreadQuestionIds.clear();practiceSetChatToastState.clear();updatePracticeSetChatUnreadUI();renderPracticeSetChatToasts();
  void removePracticeSetChatRealtimeChannel();
  $("practiceSetConversationNotice").hidden=true;

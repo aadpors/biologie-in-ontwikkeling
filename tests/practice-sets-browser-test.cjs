@@ -149,11 +149,11 @@ async function installMock(page) {
     assert.equal(await student.locator(".student-question").count(), 0, "De oude aparte gedeelde-setrenderer mag niet meer worden gebruikt");
     assert.equal(await student.locator("#leavePracticeSet").innerText(), "Verlaat deze oefenset");
     const askTeacherSlot = student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-question-conversation');
-    const askTeacherLink = askTeacherSlot.locator("a.teacher-chat-icon-link");
-    await askTeacherLink.waitFor({ state: "visible" });
+    const askTeacherButton = askTeacherSlot.locator("button.teacher-chat-icon-button");
+    await askTeacherButton.waitFor({ state: "visible" });
     assert.match(await askTeacherSlot.locator(".teacher-chat-icon-label").innerText(), /Vraag stellen aan docent/);
     const practiceUrl = student.url();
-    await askTeacherLink.click();
+    await askTeacherButton.click();
     await student.locator("#practiceSetChatWidget").waitFor({ state: "visible" });
     assert.match(await student.locator("#practiceSetChatWidgetTitle").innerText(), /Vraag 23/);
     assert.equal(student.url(), practiceUrl, "Het vraaggebonden gesprek moet in de bestaande oefenpagina openen.");

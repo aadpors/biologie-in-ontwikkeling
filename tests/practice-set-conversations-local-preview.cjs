@@ -48,7 +48,7 @@ async function openLearnerSet(page) {
 async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   const question = page.locator(`#contextStage [data-question-id="${questionId}"]`);
   await question.waitFor({ state: "visible" });
-  const link = question.locator(".teacher-question-conversation a");
+  const link = question.locator(".teacher-question-conversation button.teacher-chat-icon-button");
   await link.waitFor({ state: "visible" });
   assert.match(await link.getAttribute("aria-label"), /vraag|gesprek/i,
     "Het chaticoontje moet een toegankelijke naam hebben.");
