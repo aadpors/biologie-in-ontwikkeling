@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main, 'bouw/examenoefenen-v13-brondata-clean', 'ontwikkeling/bioscope-v11-geintegreerd', 'release/examenverwerker-0.19.39', 'feature/leerlingprofielen-mainline']
+    branches: [main]
     paths:
       - 'index.html'
       - 'bibliotheek.html'
@@ -96,7 +96,7 @@ on:
       - 'docs/science-library-audit.md'
       - 'docs/curriculum-audit.md'
   pull_request:
-    branches: [main, 'ontwikkeling/bioscope-v11-geintegreerd']
+    branches: [main]
   workflow_dispatch:
     inputs:
       run_browser_tests:
