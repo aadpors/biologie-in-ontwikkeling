@@ -6,6 +6,7 @@ const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
+const contextLibraryModule = fs.readFileSync('assets/js/contextenbibliotheek.mjs', 'utf8');
 const sharedPracticePage = fs.readFileSync('gedeelde-oefenset.html', 'utf8');
 const practiceSetReportPage = fs.readFileSync('oefenset-rapportage.html', 'utf8');
 const adminPage = fs.readFileSync('beheer/index.html', 'utf8');
@@ -386,6 +387,12 @@ assert.equal(sourceTotals.questionTypeMismatchCount,
 // BioScope docentomgeving: contextgroep-leesvenster voor de oefensetbouwer.
 assert.ok(assessmentPage.includes('id="context-reader"') && assessmentPage.includes('class="panel reader-pane"'),
   'De oefensetbouwer moet een apart contextleesvenster bevatten');
+assert.ok(assessmentPage.includes('id="tab-context-library"') && assessmentPage.includes('id="context-library-panel"'),
+  'De docentomgeving moet de afzonderlijke Contextenbibliotheek-tab aanbieden');
+assert.ok(assessmentPage.includes('mountContextenbibliotheek') && contextLibraryModule.includes('buildContextenbibliotheekEntries'),
+  'De contextenbibliotheek moet via de aparte indexmodule worden opgebouwd');
+assert.ok(contextLibraryModule.includes('additional_matches') && contextLibraryModule.includes('SLO/CvTE'),
+  'De index moet aanvullende rubriekeringen meenemen en de indicatieve status van SLO-koppelingen beschrijven');
 assert.ok(assessmentPage.includes('function renderContextReader(groupId)') && assessmentPage.includes('read.textContent="Lees context"'),
   'Iedere contextgroep moet het contextleesvenster kunnen openen');
 assert.ok(assessmentPage.includes('const fragments=g.fragments||[]') && assessmentPage.includes('(f.questionNumbers||[])') &&
@@ -570,7 +577,9 @@ assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') 
 
 const inlineScripts = [html, examPage, assessmentPage, sharedPracticePage, practiceSetReportPage, adminPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
-  .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', ''))
+  .map(source => source
+    .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '')
+    .replace('import { mountContextenbibliotheek } from "./assets/js/contextenbibliotheek.mjs";', ''))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
 for (const [index, source] of inlineScripts.entries()) {
