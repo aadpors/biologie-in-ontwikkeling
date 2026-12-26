@@ -184,7 +184,7 @@ export function createClient() {
     await page.route("http://127.0.0.1:8000/assets/bioscope-ai-coach-config.js", route => route.fulfill({
       status: 200,
       contentType: "application/javascript",
-      body: 'window.BIOSCOPE_AI_COACH_CONFIG = Object.freeze({ enabled: true, endpoint: "https://ai-test.example" });'
+      body: 'window.BIOSCOPE_AI_COACH_CONFIG = Object.freeze({ enabled: true, releaseApproved: true, endpoint: "https://ai-test.example" });'
     }));
     await page.route("http://127.0.0.1:8000/ai-exam-bundles/manifest.json", route => route.fulfill({
       status: 200,
