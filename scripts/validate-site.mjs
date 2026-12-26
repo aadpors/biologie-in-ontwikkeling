@@ -421,7 +421,7 @@ for (const question of sourceDataset.questions) {
   const level = question.level === 'havo' ? 'ha' : question.level === 'vwo' ? 'vw' : null;
   const kind = { open: 'open', meerkeuze: 'mcq', gesloten: 'closed' }[question.interactionType];
   assert.ok(level && kind, question.id + ': kan geen canonieke CV-snippetnaam bepalen');
-  const filename = \`cv-\${level}\${String(question.year).slice(-2)}t\${question.period}-\${kind}-\${Number(question.number)}.jpg\`;
+  const filename = 'cv-' + level + String(question.year).slice(-2) + 't' + question.period + '-' + kind + '-' + Number(question.number) + '.jpg';
   expectedSnippetNames.push(filename);
   const hasAmendment =
     /\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(question.answerText || '') &&
