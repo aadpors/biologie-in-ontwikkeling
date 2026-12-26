@@ -822,7 +822,7 @@ function renderTeacherConversationSlot(slot,questionId){
  }
  const unread=Number(existing?.unread_for_learner_count||0);
  const title=existing?"Open gesprek met docent bij deze vraag":"Stel een vraag aan je docent";
- let link=slot.querySelector("a.teacher-chat-icon-link");
+ let link=slot.querySelector("button.teacher-chat-icon-button");
  let linkLabel=slot.querySelector(".teacher-chat-icon-label");
  if(!link||!linkLabel){
   slot.replaceChildren();
