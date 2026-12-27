@@ -1056,8 +1056,8 @@ test("syllabus mapping with weak rationale or evidence is rejected", () => {
       concept_code: "P3.2 Duurzame ontwikkeling",
       rationale: "Te kort.",
       specification_ref: "P3.2, specificatie 1",
-      mastery_level: "verklaren",
-      mastery_verb: "Uitleggen",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
       evidence: "Ook te kort.",
       additional_matches: []
     },
@@ -1341,8 +1341,10 @@ test("Clef specification choice lists are built separately from the official hav
   assert.ok(vwo.some(choice => choice.specification_ref.startsWith("M2.2, specificatie ")));
   assert.ok(vwo.some(choice => choice.specification_ref.startsWith("M2.3, specificatie ")));
   assert.equal(vwo.some(choice => ["A15", "A16"].includes(choice.specification_ref)), false);
-  assert.equal(havo.every(choice => choice.endterm_code && choice.endterm_label && choice.concept_code), true);
-  assert.equal(vwo.every(choice => choice.endterm_code && choice.endterm_label && choice.concept_code), true);
+  assert.equal(havo.every(choice => choice.endterm_code && choice.endterm_label && choice.concept_code && choice.mastery_pair), true);
+  assert.equal(vwo.every(choice => choice.endterm_code && choice.endterm_label && choice.concept_code && choice.mastery_pair), true);
+  assert.equal(havo.every(choice => choice.official_action === (choice.mastery_pair.mastery_verb === "n.v.t." ? null : choice.mastery_pair.mastery_verb)), true);
+  assert.equal(vwo.every(choice => choice.official_action === (choice.mastery_pair.mastery_verb === "n.v.t." ? null : choice.mastery_pair.mastery_verb)), true);
   assert.equal(new Set(havo.map(choice => choice.specification_ref)).size, havo.length);
   assert.equal(new Set(vwo.map(choice => choice.specification_ref)).size, vwo.length);
 });
