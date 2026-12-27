@@ -66,11 +66,17 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     document.documentElement.style.scrollBehavior = "auto";
     document.body.style.scrollBehavior = "auto";
   });
-  await link.evaluate(element => element.scrollIntoView({
-    block: "center",
-    inline: "nearest",
-    behavior: "auto"
-  }));
+  await link.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    const targetY = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
+    window.scrollTo(0, targetY);
+  });
+  await page.waitForFunction(selector => {
+    const element = document.querySelector(selector);
+    if (!element) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom <= window.innerHeight;
+  }, ".teacher-question-conversation .teacher-chat-icon-button");
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
