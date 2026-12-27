@@ -358,9 +358,9 @@ test("Workers AI schema preflight blocks incomplete Gemma chat or Clef decision 
   delete missingQuestions.result.input.properties.questions;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingQuestions), /model\/state\/questions/);
 
-  const missingImage = structuredClone(clef);
-  delete missingImage.result.input.properties.images;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingImage), /inline afbeeldingen/);
+  const missingClefImage = structuredClone(clef);
+  delete missingClefImage.result.input.properties.images;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingClefImage), /inline afbeeldingen/);
 
   const missingUsage = structuredClone(clef);
   delete missingUsage.result.output.properties.usage;
