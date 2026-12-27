@@ -1044,6 +1044,15 @@ export function parseClefSyllabusDecision(payload, {
       answer_alignment: Number.isFinite(answerAligned) ? answerAligned : null,
       additional_match: Number.isFinite(additionalMatch) ? additionalMatch : null
     },
+    // Preserve the model's complete probability distributions so that a later
+    // audit can distinguish a substantive disagreement from near-tied choices.
+    decisionEvidence: {
+      primary_specification: answers.primary_specification,
+      mastery_pair: answers.mastery_pair,
+      source_sufficient: answers.source_sufficient,
+      answer_alignment: answers.answer_alignment,
+      additional_match: answers.additional_match
+    },
     issues: errors,
     rationale: "Onafhankelijke Clef-beoordeling; veldvergelijking en betrouwbaarheidswaarden zijn vastgelegd."
   };
