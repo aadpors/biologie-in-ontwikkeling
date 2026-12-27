@@ -11,6 +11,7 @@ import {
   CLOUDFLARE_NEURON_RATES,
   REVIEW_LIMITS,
   classifyCloudflareError,
+  isDailyFreeNeuronAllocationExhausted,
   collectQuestionImages,
   estimateNeuronReserve,
   settleNeuronReservation,
