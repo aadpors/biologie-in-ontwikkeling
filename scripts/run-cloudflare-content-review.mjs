@@ -713,14 +713,23 @@ async function main() {
                 : error.status >= 500 || error.transient
                   ? "cloudflare_temporary_failure"
                 : "cloudflare_unclassified_api_error_stop";
-        if (error.quota) {
+        const errorMessage = String(error.message || "");
+        const dailyFreeAllocationExhausted =
+          /used up your daily free allocation of [\\d,]+ neurons/i.test(errorMessage);
+        if (error.quota || dailyFreeAllocationExhausted) {
           const now = new Date();
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
           usage.quotaBlockedUntil = new Date(nextUtcDay).toISOString();
-        }
-        if (error.paidOnly || error.status === 401) {
+          // Cloudflare Workers AI Free's daily allocation resets at UTC midnight.
+          // Treat this specific response as a temporary daily quota stop, not
+          // as permanently blocked model access requiring a human reset.
+          usage.modelAccessBlocked = false;
+          usage.modelAccessBlockReason = dailyFreeAllocationExhausted
+            ? "Cloudflare Workers AI daily free allocation exhausted; automatic retry after UTC midnight."
+            : usage.modelAccessBlockReason || null;
+        } else if (error.paidOnly || error.status === 401) {
           usage.modelAccessBlocked = true;
-          usage.modelAccessBlockReason = String(error.message || "Cloudflare model access denied");
+          usage.modelAccessBlockReason = errorMessage || "Cloudflare model access denied";
         }
         persistUsage(usagePath, usage);
         // Keep the failed question in the persisted result. Previously this catch
