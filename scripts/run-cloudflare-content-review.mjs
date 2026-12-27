@@ -215,7 +215,9 @@ async function callModel(model, system, prompt, images, token, accountId) {
         { role: "system", content: system },
         { role: "user", content }
       ],
-      max_completion_tokens: REVIEW_LIMITS.maxOutputTokens,
+      max_completion_tokens: model === CLOUDFLARE_MODELS.primary
+        ? REVIEW_LIMITS.maxOutputTokens
+        : REVIEW_LIMITS.maxBinasVerifierOutputTokens,
       temperature: 0.1,
       ...cloudflareModelRequestOptions(model),
       response_format: { type: "json_object" }
