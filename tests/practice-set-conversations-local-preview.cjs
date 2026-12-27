@@ -59,11 +59,21 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   }));
   assert.equal(answerPanelPlacement.insideAnswerPanel, true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld: " + JSON.stringify(answerPanelPlacement));
-  // This page uses smooth scrolling globally. Finish the test's own scroll-to-target
-  // before measuring the baseline, so Playwright's visibility preparation is not
-  // mistaken for a scroll caused by opening the chat.
-  await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
-  await link.scrollIntoViewIfNeeded();
+  // Center the trigger before measuring the baseline. scrollIntoViewIfNeeded()
+  // can leave it near a viewport edge; Playwright's subsequent click may then
+  // perform its own scroll and create a false positive unrelated to the chat.
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    document.body.style.scrollBehavior = "auto";
+  });
+  await link.evaluate(element => element.scrollIntoView({
+    block: "center",
+    inline: "nearest",
+    behavior: "auto"
+  }));
+  await page.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve))
+  ));
   const scrollBefore = await page.evaluate(() => window.scrollY);
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
