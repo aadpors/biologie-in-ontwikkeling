@@ -25,6 +25,13 @@ const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
 
 export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVersion = 1) {
   const version = Number(reviewPromptVersion == null ? 1 : reviewPromptVersion);
+  // This exact output-contract omission was observed with prompt version 3 as
+  // well. Requeue it at every supported prompt version: the guarded runner now
+  // lets the independent verifier confirm the uncertainty field before apply.
+  const onlyMissingUncertainties = Array.isArray(issues) &&
+    issues.length === 1 && issues[0] === "syllabus_uncertainties_missing";
+  if (Number.isSafeInteger(version) && version >= 1 &&
+      version <= CLOUDFLARE_REVIEW_PROMPT_VERSION && onlyMissingUncertainties) return true;
   return Number.isSafeInteger(version) &&
     version >= 1 &&
     version < CLOUDFLARE_REVIEW_PROMPT_VERSION &&
@@ -651,8 +658,12 @@ function hasOfficialSpecificationReference(specificationText, specificationRef, 
   return false;
 }
 
-export function validateSyllabusResult(result, { question, taxonomy, specificationText, level: suppliedLevel }) {
+export function validateSyllabusResult(result, {
+  question, taxonomy, specificationText, level: suppliedLevel,
+  allowMissingUncertainties = false
+}) {
   const errors = [];
+  const warnings = [];
   const level = suppliedLevel || (question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo");
   const active = taxonomy?.levels?.[level]?.["2028"];
   if (!active || !Array.isArray(active.endterms)) errors.push("active_2028_taxonomy_missing");
@@ -716,9 +727,13 @@ export function validateSyllabusResult(result, { question, taxonomy, specificati
     }
   }
   if (result?.status !== "ready") errors.push("model_did_not_return_ready_status");
-  if (!Array.isArray(result?.uncertainties)) errors.push("syllabus_uncertainties_missing");
-  else if (result.uncertainties.length > 0) errors.push("model_reported_syllabus_uncertainty");
-  return { valid: errors.length === 0, errors };
+  if (!Array.isArray(result?.uncertainties)) {
+    if (allowMissingUncertainties) warnings.push("syllabus_uncertainties_missing");
+    else errors.push("syllabus_uncertainties_missing");
+  } else if (result.uncertainties.length > 0) {
+    errors.push("model_reported_syllabus_uncertainty");
+  }
+  return { valid: errors.length === 0, errors, warnings };
 }
 export function validateBinasResult(result, { question, binasIndex }) {
   const errors = [];
