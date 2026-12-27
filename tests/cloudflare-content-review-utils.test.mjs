@@ -169,6 +169,7 @@ test("daily Free-quota exhaustion clears automatically when the UTC day changes"
 test("daily Workers AI Free allocation exhaustion is detected as temporary quota", () => {
   assert.equal(isDailyFreeNeuronAllocationExhausted("AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade"), true);
   assert.equal(isDailyFreeNeuronAllocationExhausted("daily free allocation of 9,500 neurons exhausted"), true);
+  assert.equal(isDailyFreeNeuronAllocationExhausted("Cloudflare Workers AI daily free allocation exhausted; retry later"), true);
   assert.equal(isDailyFreeNeuronAllocationExhausted("model requires Workers Paid"), false);
   assert.equal(isDailyFreeNeuronAllocationExhausted(""), false);
 });
