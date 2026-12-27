@@ -12,7 +12,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .exam-page .exam-main{display:grid;gap:17px}
 .exam-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:17px 19px}
 .exam-intro strong{display:block;color:var(--bs-forest);font:750 15px Manrope,sans-serif}
-.exam-intro p{margin:5px 0 0;color:var(--bs-muted);font-size:13px;line-height:1.55}.practice-set-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px}.practice-set-intro h2{margin:0;color:var(--bs-forest);font:800 21px/1.2 Manrope,sans-serif}.practice-set-intro p{margin:6px 0 0;color:var(--bs-muted);font-size:13px}.practice-set-intro .practice-set-privacy{max-width:760px;font-size:11px;line-height:1.5}.practice-set-intro button{min-height:40px;padding:9px 14px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-weight:750;cursor:pointer}.practice-set-gate{padding:16px 18px;border:1px solid #d6e2d0;border-radius:10px;background:#f7faf4;color:var(--bs-forest)}.practice-set-gate strong{display:block;font:750 14px Manrope,sans-serif}.practice-set-gate p{margin:5px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status{margin:9px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status.error{color:#913b42}.practice-set-conversation-notice{margin:10px 0 0;padding:10px 12px;border:1px solid #d5e5c4;border-radius:8px;background:#f4f8ef;color:#244b36;font-size:12px}.practice-set-conversation-notice strong{display:block}.practice-set-conversation-notice-list{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}.practice-set-conversation-notice-list a{color:inherit;font-weight:750;text-decoration:underline;text-underline-offset:2px}.answer-panel-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin:0 0 9px}
+.exam-intro p{margin:5px 0 0;color:var(--bs-muted);font-size:13px;line-height:1.55}.practice-set-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px}.practice-set-intro h2{margin:0;color:var(--bs-forest);font:800 21px/1.2 Manrope,sans-serif}.practice-set-intro p{margin:6px 0 0;color:var(--bs-muted);font-size:13px}.practice-set-intro .practice-set-privacy{max-width:760px;font-size:11px;line-height:1.5}.practice-set-intro button{min-height:40px;padding:9px 14px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-weight:750;cursor:pointer}.practice-set-gate{padding:16px 18px;border:1px solid #d6e2d0;border-radius:10px;background:#f7faf4;color:var(--bs-forest)}.practice-set-gate strong{display:block;font:750 14px Manrope,sans-serif}.practice-set-gate p{margin:5px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status{margin:9px 0 0;color:var(--bs-muted);font-size:12px}.practice-set-status.error{color:#913b42}.answer-panel-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin:0 0 9px}
 .answer-panel .answer-panel-heading h4{margin:0}
 .answer-panel-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}
 .teacher-question-conversation{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;margin:0;padding:0;border:0}
@@ -269,7 +269,7 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
    <p>Kies een niveau, jaar, tijdvak of thema. Je ziet steeds de context en de vragen die daarbij horen.</p><p><a class="practice-set-entry" href="./gedeelde-oefenset.html">Heb je een oefensetcode van je docent? Open hier je gedeelde oefenset →</a></p>
   </div>
  </section>
- <section class="practice-set-intro bs-panel" id="practiceSetIntro" hidden><div><div class="bs-kicker">Docentgestuurde oefenset</div><h2 id="practiceSetTitle">Oefenset laden…</h2><p id="practiceSetInstructions"></p><p class="practice-set-privacy">Je docent kan bij deze set je voortgang, eerste beoordeelde antwoorden, scores en eventueel AI-hulpgebruik bekijken. Deze oefenset levert geen cijfer op.</p><div id="practiceSetConversationNotice" class="practice-set-conversation-notice" role="status" aria-live="polite" hidden></div><p id="practiceSetStatus" class="practice-set-status" role="status" aria-live="polite"></p></div><button id="leavePracticeSet" type="button">Verlaat deze oefenset</button></section>
+ <section class="practice-set-intro bs-panel" id="practiceSetIntro" hidden><div><div class="bs-kicker">Docentgestuurde oefenset</div><h2 id="practiceSetTitle">Oefenset laden…</h2><p id="practiceSetInstructions"></p><p class="practice-set-privacy">Je docent kan bij deze set je voortgang, eerste beoordeelde antwoorden, scores en eventueel AI-hulpgebruik bekijken. Deze oefenset levert geen cijfer op.</p><p id="practiceSetStatus" class="practice-set-status" role="status" aria-live="polite"></p></div><button id="leavePracticeSet" type="button">Verlaat deze oefenset</button></section>
  <section class="learner-account bs-panel" id="learnerAccount" aria-labelledby="learnerAccountTitle">
   <div class="learner-account-copy"><strong id="learnerAccountTitle">Bewaar je voortgang</strong><p>Oefen zonder account, of maak een leerlingprofiel aan om je antwoorden en scores op verschillende apparaten terug te zien.</p><p>Bij een profiel bewaart BioScope je antwoorden, zelf scores en of je het antwoordmodel hebt bekeken, gekoppeld aan je leerlingcode. Je hoeft geen naam of e-mailadres op te geven. Je kunt je profiel en opgeslagen voortgang vanuit je profiel definitief verwijderen.</p></div>
   <div id="learnerAccountActions" class="learner-account-actions"><button type="button" class="learner-secondary" id="showCreateLearner">Profiel aanmaken</button><button type="button" class="learner-secondary" id="showLoginLearner">Inloggen met leerlingcode</button></div>
@@ -876,22 +876,7 @@ async function refreshPracticeSetConversations(){
  $("contextStage").querySelectorAll("[data-teacher-chat-slot]").forEach(slot=>{
   renderTeacherConversationSlot(slot,slot.getAttribute("data-teacher-chat-slot"));
  });
- const unread=[...practiceSetConversations.values()].filter(item=>Number(item.unread_for_learner_count||0)>0);
- const notice=$("practiceSetConversationNotice");
- if(!unread.length){notice.hidden=true;notice.replaceChildren();return;}
- notice.hidden=false;notice.replaceChildren();
- const strong=document.createElement("strong");
- strong.textContent=unread.length===1?"Je docent heeft een nieuw antwoord gestuurd.":"Je docent heeft nieuwe antwoorden gestuurd bij "+unread.length+" vragen.";
- const links=document.createElement("div");links.className="practice-set-conversation-notice-list";
- for(const item of unread){
-  const question=state.allQuestions.find(candidate=>candidate.id===item.question_id);
-  const link=document.createElement("a");
-  link.href=practiceSetConversationUrl(item.question_id,item.conversation_id);
-  link.textContent="Vraag "+(question?.number||item.question_id);
-  link.setAttribute("aria-label","Open het gesprek over vraag "+(question?.number||"onbekend"));
-  links.append(link);
- }
- notice.append(strong,links);
+
 }
 function startPracticeSetConversationPolling(){
  if(practiceSetConversationPoll)clearInterval(practiceSetConversationPoll);
