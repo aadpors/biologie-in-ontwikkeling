@@ -17,6 +17,7 @@ import {
   estimateNeuronReserve,
   settleNeuronReservation,
   parseJsonResponse,
+  parseClefSyllabusDecision,
   reviewPrompts,
   sha256,
   validateBinasResult,
@@ -173,7 +174,9 @@ export function responseNeurons(model, payload) {
     ? CLOUDFLARE_NEURON_RATES.primary
     : model === CLOUDFLARE_MODELS.verifier
       ? CLOUDFLARE_NEURON_RATES.verifier
-      : null;
+      : model === CLOUDFLARE_MODELS.binasVerifier
+        ? CLOUDFLARE_NEURON_RATES.binasVerifier
+        : null;
   if (!rates) throw new Error("Onbekend Cloudflare-model voor usage-berekening: " + model);
   const inputRate = rates.input;
   const outputRate = rates.output;
@@ -182,14 +185,43 @@ export function responseNeurons(model, payload) {
 }
 
 async function callModel(model, system, prompt, images, token, accountId) {
-  const content = [];
+  const validatedImages = [];
   for (const image of images) {
     if (typeof image.dataUrl !== "string" || !image.dataUrl.startsWith("data:image/")) {
       throw new Error("Modelafbeelding is niet als gecontroleerde inline data-URL voorbereid.");
     }
-    content.push({ type: "image_url", image_url: { url: image.dataUrl } });
+    validatedImages.push(image.dataUrl);
   }
-  content.push({ type: "text", text: JSON.stringify(prompt) });
+
+  let requestBody;
+  if (model === CLOUDFLARE_MODELS.verifier) {
+    if (validatedImages.length > REVIEW_LIMITS.maxVerifierImages) {
+      throw new Error("Clef-verifier ondersteunt maximaal vier bronafbeeldingen; bronselectie vereist controle.");
+    }
+    requestBody = {
+      model: "clef",
+      state: prompt.state,
+      questions: prompt.questions,
+      images: validatedImages
+    };
+  } else {
+    const content = images.map(image => ({
+      type: "image_url",
+      image_url: { url: image.dataUrl }
+    }));
+    content.push({ type: "text", text: JSON.stringify(prompt) });
+    requestBody = {
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content }
+      ],
+      max_completion_tokens: REVIEW_LIMITS.maxOutputTokens,
+      temperature: 0.1,
+      ...cloudflareModelRequestOptions(model),
+      response_format: { type: "json_object" }
+    };
+  }
+
   const url = "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/" + model;
   let response;
   try {
@@ -200,16 +232,7 @@ async function callModel(model, system, prompt, images, token, accountId) {
         "Authorization": "Bearer " + token,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content }
-      ],
-      max_completion_tokens: REVIEW_LIMITS.maxOutputTokens,
-      temperature: 0.1,
-      ...cloudflareModelRequestOptions(model),
-        response_format: { type: "json_object" }
-      })
+      body: JSON.stringify(requestBody)
     });
   } catch (error) {
     error.transient = true;
@@ -690,12 +713,15 @@ async function main() {
           continue;
         }
 
-        const secondPrompt = prompts.reviewer();
+        const secondPrompt = selectedLane === "syllabus" ? prompts.reviewer : prompts.reviewer();
+        const verifierModel = selectedLane === "syllabus"
+          ? CLOUDFLARE_MODELS.verifier
+          : CLOUDFLARE_MODELS.binasVerifier;
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
         verifierRequestStarted = true;
-        const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages, apiToken, accountId);
+        const second = await callModel(verifierModel, prompts.system, secondPrompt, modelImages, apiToken, accountId);
         usage.calls += 1;
         recordMeasuredUsage(usage, "verifier", second.usage);
         usage.lastUpdatedAt = new Date().toISOString();
@@ -705,25 +731,41 @@ async function main() {
         resultRecord.unusedReservationReleasedNeurons = settlement.releasedNeurons;
         persistUsage(usagePath, usage);
         resultRecord.reviewerUsage = second.usage;
-        resultRecord.reviewer = parseModelOutput(second.payload, CLOUDFLARE_MODELS.verifier, "verifier");
+        resultRecord.reviewerModel = verifierModel;
 
-        if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
-          resultRecord.errors.push("independent_model_review_failed_or_disagreed");
-          resultRecord.status = "control_required";
-        } else if (selectedLane === "syllabus") {
-          // Gemma occasionally omits the required uncertainties array. Never
-          // infer an empty array from omission alone: only normalize it after
-          // the independent verifier has passed and explicitly returned [].
-          if (!Array.isArray(resultRecord.primary.uncertainties)) {
-            resultRecord.primary.uncertainties = [];
+        if (selectedLane === "syllabus") {
+          const independent = parseClefSyllabusDecision(second.payload, {
+            questionId: question.questionId,
+            sourceFingerprint: question.sourceFingerprint,
+            primary: resultRecord.primary,
+            specificationChoices: prompts.reviewer.specificationChoices,
+            masteryPairs: prompts.reviewer.masteryPairs
+          });
+          resultRecord.reviewer = independent.reviewer;
+          resultRecord.reviewerDiagnostics = {
+            confidence: independent.reviewer?.confidence || null,
+            issues: independent.errors
+          };
+          if (!independent.valid) {
+            resultRecord.errors.push("independent_model_review_failed_or_disagreed", ...independent.errors);
+            resultRecord.status = "control_required";
+          } else {
+            // The verifier explicitly confirms the primary model's empty
+            // uncertainty list before the deterministic apply stage can run.
             resultRecord.primaryUncertaintiesConfirmedByIndependentReviewer = true;
+            resultRecord.status = "machine_verified";
           }
-          resultRecord.status = "machine_verified";
-        } else if (resultRecord.primary.status === "no_binas_needed") {
-          resultRecord.status = "machine_verified_no_binas_needed";
         } else {
-          // No exact BiNaS page was supplied to this worker; never call this fully validated.
-          resultRecord.status = "candidate_requires_private_binas_page";
+          resultRecord.reviewer = parseModelOutput(second.payload, verifierModel, "verifier");
+          if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
+            resultRecord.errors.push("independent_model_review_failed_or_disagreed");
+            resultRecord.status = "control_required";
+          } else if (resultRecord.primary.status === "no_binas_needed") {
+            resultRecord.status = "machine_verified_no_binas_needed";
+          } else {
+            // No exact BiNaS page was supplied to this worker; never call this fully validated.
+            resultRecord.status = "candidate_requires_private_binas_page";
+          }
         }
       } catch (error) {
         settlePrimaryOnlyReservation();
