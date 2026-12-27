@@ -140,7 +140,8 @@ export function validateCloudflareModelSchema(modelName, schema) {
     const input = modelSchema?.input || {};
     const required = new Set(input.required || []);
     const properties = input.properties || {};
-    if (!["model", "state", "questions"].every(key => required.has(key))) {
+    if (!["model", "state", "questions"].every(key => required.has(key)) ||
+        !properties.model || !properties.state || !properties.questions) {
       throw new Error("Clef-model mist de verplichte model/state/questions-invoer.");
     }
     const questionTypes = properties.questions?.additionalProperties?.oneOf || [];
