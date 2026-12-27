@@ -1,6 +1,7 @@
 export const CLOUDFLARE_MODELS = Object.freeze({
   primary: "@cf/google/gemma-4-26b-a4b-it",
-  verifier: "@cf/cloudflare/clef"
+  verifier: "@cf/cloudflare/clef",
+  binasVerifier: "@cf/qwen/qwen3.8-27b"
 });
 
 export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 4;
@@ -50,6 +51,12 @@ export function cloudflareModelRequestOptions(modelName) {
     return { chat_template_kwargs: { enable_thinking: true, clear_thinking: true } };
   }
   if (modelName === CLOUDFLARE_MODELS.verifier) return {};
+  if (modelName === CLOUDFLARE_MODELS.binasVerifier) {
+    return {
+      reasoning_effort: "low",
+      chat_template_kwargs: { enable_thinking: false }
+    };
+  }
   throw new Error("Onbekend Cloudflare-model voor requestopties: " + modelName);
 }
 
@@ -57,7 +64,8 @@ export const CLOUDFLARE_NEURON_RATES = Object.freeze({
   primary: Object.freeze({ input: 9091, output: 27273 }),
   // Clef's catalogue lists $0.24/M input tokens and no separate output price.
   // Use that same rate for output estimates until Analytics proves otherwise.
-  verifier: Object.freeze({ input: 21818, output: 21818 })
+  verifier: Object.freeze({ input: 21818, output: 21818 }),
+  binasVerifier: Object.freeze({ input: 40909, output: 290909 })
 });
 
 export function validateCloudflareModelCatalog(models) {
