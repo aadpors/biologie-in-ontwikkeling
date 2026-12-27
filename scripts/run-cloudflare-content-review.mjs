@@ -715,7 +715,7 @@ async function main() {
                 : "cloudflare_unclassified_api_error_stop";
         const errorMessage = String(error.message || "");
         const dailyFreeAllocationExhausted =
-          /used up your daily free allocation of [\\d,]+ neurons/i.test(errorMessage);
+          /used up your daily free allocation of [\d,]+ neurons/i.test(errorMessage);
         if (error.quota || dailyFreeAllocationExhausted) {
           const now = new Date();
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
