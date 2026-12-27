@@ -1,9 +1,9 @@
 export const CLOUDFLARE_MODELS = Object.freeze({
   primary: "@cf/google/gemma-4-26b-a4b-it",
-  verifier: "@cf/qwen/qwen3.8-27b"
+  verifier: "@cf/cloudflare/clef"
 });
 
-export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 3;
+export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 4;
 
 export function isDailyFreeNeuronAllocationExhausted(message) {
   return /used up your daily free allocation of [\d,]+ neurons|daily free allocation (?:of [\d,]+ neurons )?exhausted/i
@@ -21,18 +21,20 @@ const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
   "additional_1_mastery_verb_not_in_syllabus_taxonomy",
   "additional_2_mastery_verb_not_in_syllabus_taxonomy",
   "additional_3_mastery_verb_not_in_syllabus_taxonomy",
-  "additional_4_mastery_verb_not_in_syllabus_taxonomy"
+  "additional_4_mastery_verb_not_in_syllabus_taxonomy",
+  "independent_model_review_failed_or_disagreed"
 ]);
 
 export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVersion = 1) {
   const version = Number(reviewPromptVersion == null ? 1 : reviewPromptVersion);
-  // This exact output-contract omission was observed with prompt version 3 as
-  // well. Requeue it at every supported prompt version: the guarded runner now
-  // lets the independent verifier confirm the uncertainty field before apply.
+  // Re-evaluate only known format/consensus failures from an older review
+  // contract. The new prompt and independent decision verifier provide a
+  // materially different, auditable second assessment; substantive uncertainty
+  // remains terminal and is never silently approved.
   const onlyMissingUncertainties = Array.isArray(issues) &&
     issues.length === 1 && issues[0] === "syllabus_uncertainties_missing";
   if (Number.isSafeInteger(version) && version >= 1 &&
-      version <= CLOUDFLARE_REVIEW_PROMPT_VERSION && onlyMissingUncertainties) return true;
+      version < CLOUDFLARE_REVIEW_PROMPT_VERSION && onlyMissingUncertainties) return true;
   return Number.isSafeInteger(version) &&
     version >= 1 &&
     version < CLOUDFLARE_REVIEW_PROMPT_VERSION &&
@@ -43,24 +45,19 @@ export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVers
 
 export function cloudflareModelRequestOptions(modelName) {
   if (modelName === CLOUDFLARE_MODELS.primary) {
-    // Cloudflare's Gemma 4 example disables built-in thinking for direct final output.
-    return { chat_template_kwargs: { enable_thinking: false } };
+    // The primary model must reason about the actual marking criteria and the
+    // syllabus specification. Do not disable its reasoning mode.
+    return { chat_template_kwargs: { enable_thinking: true, clear_thinking: true } };
   }
-  if (modelName === CLOUDFLARE_MODELS.verifier) {
-    // Qwen3.8 otherwise spends its completion budget on hidden thinking before
-    // returning the required independent JSON assessment. Keep low effort and
-    // use the documented non-thinking mode so the 2,048-token cap is enough.
-    return {
-      reasoning_effort: "low",
-      chat_template_kwargs: { enable_thinking: false }
-    };
-  }
+  if (modelName === CLOUDFLARE_MODELS.verifier) return {};
   throw new Error("Onbekend Cloudflare-model voor requestopties: " + modelName);
 }
 
 export const CLOUDFLARE_NEURON_RATES = Object.freeze({
   primary: Object.freeze({ input: 9091, output: 27273 }),
-  verifier: Object.freeze({ input: 40909, output: 290909 })
+  // Clef's catalogue lists $0.24/M input tokens and no separate output price.
+  // Use that same rate for output estimates until Analytics proves otherwise.
+  verifier: Object.freeze({ input: 21818, output: 21818 })
 });
 
 export function validateCloudflareModelCatalog(models) {
@@ -96,9 +93,12 @@ export function validateCloudflareModelCatalog(models) {
     const inputPrice = Array.isArray(priceList)
       ? priceList.find(item => item?.unit === "per M input tokens" && item?.currency === "USD")?.price
       : null;
-    const outputPrice = Array.isArray(priceList)
+    const catalogueOutputPrice = Array.isArray(priceList)
       ? priceList.find(item => item?.unit === "per M output tokens" && item?.currency === "USD")?.price
       : null;
+    // Clef's current model catalogue publishes only an input price. Conservatively
+    // use the input rate for outputs until account Analytics establishes otherwise.
+    const outputPrice = catalogueOutputPrice ?? (role === "verifier" ? inputPrice : null);
     if (inputPrice === undefined || inputPrice === null ||
         outputPrice === undefined || outputPrice === null ||
         !Number.isFinite(Number(inputPrice)) || !Number.isFinite(Number(outputPrice))) {
@@ -128,6 +128,44 @@ export function validateCloudflareModelSchema(modelName, schema) {
   }
 
   const modelSchema = schema?.result || schema;
+  if (modelName === CLOUDFLARE_MODELS.verifier) {
+    const input = modelSchema?.input || {};
+    const required = new Set(input.required || []);
+    const properties = input.properties || {};
+    if (!["model", "state", "questions"].every(key => required.has(key))) {
+      throw new Error("Clef-model mist de verplichte model/state/questions-invoer.");
+    }
+    const questionTypes = properties.questions?.additionalProperties?.oneOf || [];
+    if (properties.questions?.type !== "object" ||
+        Number(properties.questions?.maxProperties || 0) > 64 ||
+        !questionTypes.some(option => option.properties?.type?.enum?.includes("choice")) ||
+        !questionTypes.some(option => option.properties?.type?.enum?.includes("noul"))) {
+      throw new Error("Clef-model ondersteunt de gebruikte choice- en noul-beslissingen niet aantoonbaar.");
+    }
+    const imageItems = properties.images?.items;
+    const supportsDataUrlImages = imageItems?.anyOf?.some(option =>
+      option.title === "Data URL" && typeof option.pattern === "string"
+    );
+    if (!supportsDataUrlImages || Number(properties.images?.maxItems || 0) < 4) {
+      throw new Error("Clef-model ondersteunt niet aantoonbaar minimaal vier inline afbeeldingen.");
+    }
+    const output = modelSchema?.output;
+    const usage = output?.properties?.usage?.properties || {};
+    if (output?.contentType !== "application/json" || !output?.properties?.answers ||
+        !Object.hasOwn(usage, "input_tokens") || !Object.hasOwn(usage, "output_tokens")) {
+      throw new Error("Clef-model mist de verwachte JSON-beslissingen of token-usage-response.");
+    }
+    return {
+      name: modelName,
+      decisionInput: true,
+      choiceQuestions: true,
+      binaryQuestions: true,
+      imageDataUrlInput: true,
+      jsonResponseMode: true,
+      usageMetadata: true
+    };
+  }
+
   const inputVariants = (modelSchema?.input?.anyOf || [])
     .flatMap(option => Array.isArray(option?.oneOf) ? option.oneOf : [option]);
   const messagesVariant = inputVariants.find(option =>
@@ -136,13 +174,13 @@ export function validateCloudflareModelSchema(modelName, schema) {
     option.properties?.messages?.type === "array"
   );
   if (!messagesVariant) {
-    throw new Error("Cloudflare-model ondersteunt niet aantoonbaar de gebruikte messages-invoer: " + modelName);
+    throw new Error("Cloudflare-primary ondersteunt niet aantoonbaar de gebruikte messages-invoer.");
   }
 
   const inputProperties = messagesVariant.properties || {};
   if (!Object.hasOwn(inputProperties, "temperature") ||
       !Object.hasOwn(inputProperties, "max_completion_tokens")) {
-    throw new Error("Cloudflare-model mist de gebruikte temperature- of max_completion_tokens-velden: " + modelName);
+    throw new Error("Cloudflare-primary mist de gebruikte temperature- of max_completion_tokens-velden.");
   }
 
   const userMessage = messagesVariant.properties.messages.items?.oneOf?.find(option =>
@@ -154,7 +192,7 @@ export function validateCloudflareModelSchema(modelName, schema) {
   if (!contentTypes.includes("text") ||
       !contentTypes.includes("image_url") ||
       typeof contentItem?.properties?.image_url?.properties?.url?.type !== "string") {
-    throw new Error("Cloudflare-model ondersteunt niet aantoonbaar de gebruikte image_url- en tekstonderdelen: " + modelName);
+    throw new Error("Cloudflare-primary ondersteunt niet aantoonbaar de gebruikte image_url- en tekstonderdelen.");
   }
 
   const responseFormat = inputProperties.response_format?.anyOf?.find(option =>
@@ -164,17 +202,12 @@ export function validateCloudflareModelSchema(modelName, schema) {
     option.properties?.type?.enum?.includes("json_object")
   );
   if (!supportsJsonObject) {
-    throw new Error("Cloudflare-model ondersteunt niet aantoonbaar response_format=json_object: " + modelName);
-  }
-
-  if (modelName === CLOUDFLARE_MODELS.verifier &&
-      !inputProperties.reasoning_effort?.anyOf?.some(option => option.enum?.includes("low"))) {
-    throw new Error("Cloudflare-verifier ondersteunt de ingestelde reasoning_effort=low niet.");
+    throw new Error("Cloudflare-primary ondersteunt niet aantoonbaar response_format=json_object.");
   }
 
   if (inputProperties.chat_template_kwargs?.type !== "object" ||
       inputProperties.chat_template_kwargs?.properties?.enable_thinking?.type !== "boolean") {
-    throw new Error("Cloudflare-model ondersteunt chat_template_kwargs.enable_thinking voor het uitschakelen van thinking niet aantoonbaar: " + modelName);
+    throw new Error("Cloudflare-primary ondersteunt reasoning via chat_template_kwargs.enable_thinking niet aantoonbaar.");
   }
 
   const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
@@ -187,7 +220,7 @@ export function validateCloudflareModelSchema(modelName, schema) {
   if (!usageSchema ||
       !Object.hasOwn(usageSchema.properties || {}, "prompt_tokens") ||
       !Object.hasOwn(usageSchema.properties || {}, "completion_tokens")) {
-    throw new Error("Cloudflare-model garandeert niet de verwachte JSON/chat- en token-usage-response: " + modelName);
+    throw new Error("Cloudflare-primary garandeert niet de verwachte JSON/chat- en token-usage-response.");
   }
 
   return {
@@ -197,8 +230,8 @@ export function validateCloudflareModelSchema(modelName, schema) {
     jsonResponseMode: true,
     completionTokenLimit: true,
     usageMetadata: true,
-    reasoningEffort: modelName === CLOUDFLARE_MODELS.verifier,
-    thinkingDisabled: true
+    reasoningEnabled: true,
+    thinkingControl: true
   };
 }
 
@@ -213,7 +246,8 @@ export const REVIEW_LIMITS = Object.freeze({
   dailyEstimatedNeurons: 10000,
   maxQuestionsPerRun: 16,
   maxImagesPerQuestion: 8,
-  maxOutputTokens: 2048,
+  maxOutputTokens: 4096,
+  maxVerifierImages: 4,
   imageTokenReserve: 8192
 });
 
