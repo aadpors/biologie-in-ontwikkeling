@@ -1061,7 +1061,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
     sourceFingerprint: question.sourceFingerprint,
     exam: group.exam,
     context: group.context,
-    currentRubric: currentCandidate
+    currentRubric: lane === "binas" && currentCandidate
       ? {
           endterm_code: currentCandidate.endterm_code,
           endterm_label: currentCandidate.endterm_label,
@@ -1084,9 +1084,9 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
                 role: match.role
               }))
             : [],
-          note: "Onbevestigde kandidaat voor uitsluitend CvTE-CE 2028; geen bewijs en zelfstandig opnieuw beoordelen."
+          note: "Onbevestigde historische rubrering; gebruik uitsluitend als zoekcontext, niet als bronbewijs."
         }
-      : null,
+      : undefined,
     question: questionContent,
     officialAssessment: question.officialAssessment,
     editorialNotes: question.editorialNotes,
