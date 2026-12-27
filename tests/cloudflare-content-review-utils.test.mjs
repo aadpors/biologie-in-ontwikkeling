@@ -597,6 +597,22 @@ test("context fragment metadata is strictly scoped to fragments introduced by th
       ]
     }
   };
+  const sourceBoundary = {
+    context: {
+      fragments: [{ id: "auto-context-between-p8-13-14", order: 7, pageNumber: 8 }]
+    }
+  };
+  assert.deepEqual(
+    selectQuestionContextFragments(sourceBoundary, { questionNumber: 13 }).fragments,
+    [],
+    "The source fragment between questions 13 and 14 must not leak into question 13."
+  );
+  assert.deepEqual(
+    selectQuestionContextFragments(sourceBoundary, { questionNumber: 14 }).fragments.map(item => item.order),
+    [7],
+    "The source fragment between questions 13 and 14 applies from question 14."
+  );
+
   const beforeFirst = selectQuestionContextFragments(group, { questionNumber: 1 });
   assert.equal(beforeFirst.valid, true);
   assert.equal(beforeFirst.scoped, true);
