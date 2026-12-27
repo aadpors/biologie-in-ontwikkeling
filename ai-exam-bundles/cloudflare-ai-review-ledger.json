@@ -134,28 +134,26 @@
       "syllabus": {
         "lane": "syllabus",
         "sourceFingerprint": "dfa6e32362b2bcb26dfb5a727f0a7ab4fc96fd863a61022f2532e313a3176031",
-        "bundlePath": "questions/havo-2022-t2-q44-2991b3eade4c821f.json",
-        "bundleSha256": "2991b3eade4c821f91c90e0c87463d2efdc836b4be17a89725235ec559d31a65",
+        "bundlePath": "questions/havo-2022-t2-q44-06cbef1aaa65890b.json",
+        "bundleSha256": "06cbef1aaa65890b279f09304a7ea8139e354ca8f6ac497d2e27348e8de06168",
         "status": "control_required",
+        "reviewPromptVersion": 3,
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedRepositoryCommit": "386c741315abb464f52ceb5f7fe613d233aa42ed",
+        "reviewedRepositoryCommit": "46b243aea03132c099b0333b0815d17b1b3ceb94",
         "imageIntegrity": "verified_sha256",
-        "reviewedAt": "2026-12-26T10:17:05.620Z",
-        "reservedNeurons": 133,
+        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reservedNeurons": 145,
         "imageCount": 3,
         "errors": [
-          "primary_invalid_skill_specification_ref",
-          "primary_invalid_skill_mastery_fields",
-          "primary_specification_ref_not_found_in_official_syllabus_text",
-          "additional_matches_not_array"
+          "syllabus_uncertainties_missing"
         ],
         "primaryUsage": {
-          "inputTokens": 13945,
-          "outputTokens": 222,
-          "estimatedNeurons": 133
+          "inputTokens": 15074,
+          "outputTokens": 281,
+          "estimatedNeurons": 145
         },
         "reviewerUsage": null
       }
@@ -178,15 +176,212 @@
           "independent_model_review_failed_or_disagreed"
         ]
       }
+    },
+    "havo-2022-t3-q01": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "0fefb9932f6cc77ad5e48639225a048df305df733c4465dc614d10dd6c5784bf",
+        "bundlePath": "questions/havo-2022-t3-q01-8826a5c445d8a366.json",
+        "bundleSha256": "8826a5c445d8a366e4b60ef0b0165a05e683b70376778ad80998ccd4c13dd33a",
+        "status": "control_required",
+        "reviewPromptVersion": 3,
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "46b243aea03132c099b0333b0815d17b1b3ceb94",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reservedNeurons": 145,
+        "imageCount": 3,
+        "errors": [
+          "syllabus_uncertainties_missing"
+        ],
+        "primaryUsage": {
+          "inputTokens": 14988,
+          "outputTokens": 313,
+          "estimatedNeurons": 145
+        },
+        "reviewerUsage": null
+      }
+    },
+    "havo-2022-t3-q02": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "0af8afd7b7215f0de54ecece98419580524d29e4c320fa20eb4f6d9a24ff30b5",
+        "bundlePath": "questions/havo-2022-t3-q02-fd89b42aa88b510f.json",
+        "bundleSha256": "fd89b42aa88b510f761041a604511be3da8f27a7e0aa298a4b68e40d77e5b4e9",
+        "status": "control_required",
+        "reviewPromptVersion": 3,
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "46b243aea03132c099b0333b0815d17b1b3ceb94",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reservedNeurons": 145,
+        "imageCount": 3,
+        "errors": [
+          "syllabus_uncertainties_missing"
+        ],
+        "primaryUsage": {
+          "inputTokens": 15032,
+          "outputTokens": 297,
+          "estimatedNeurons": 145
+        },
+        "reviewerUsage": null
+      }
+    },
+    "havo-2022-t3-q04": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "be010fa118f849ff1728052058873417d00fe18f8b96fec489f6daf7e496b0a0",
+        "bundlePath": "questions/havo-2022-t3-q04-0560c679aed4ae13.json",
+        "bundleSha256": "0560c679aed4ae13054262a509bf029150da7efed2af211aceaa0f264a05baea",
+        "status": "control_required",
+        "reviewPromptVersion": 3,
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "46b243aea03132c099b0333b0815d17b1b3ceb94",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reservedNeurons": 144,
+        "imageCount": 3,
+        "errors": [
+          "syllabus_uncertainties_missing"
+        ],
+        "primaryUsage": {
+          "inputTokens": 14803,
+          "outputTokens": 336,
+          "estimatedNeurons": 144
+        },
+        "reviewerUsage": null
+      }
+    },
+    "havo-2022-t3-q05": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "78af46835ba3ff205a893c46980fcc973dc59f3b22ff540f8579a4b8a5ee2d5f",
+        "bundlePath": "questions/havo-2022-t3-q05-0ff0731678fdb5c8.json",
+        "bundleSha256": "0ff0731678fdb5c81b7c403df53daeb0c03e1b378abc2a6a815e42baf0060aac",
+        "status": "control_required",
+        "reviewPromptVersion": 3,
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "46b243aea03132c099b0333b0815d17b1b3ceb94",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reservedNeurons": 142,
+        "imageCount": 3,
+        "errors": [
+          "primary_invalid_syllabus_specification_ref",
+          "syllabus_uncertainties_missing"
+        ],
+        "primaryUsage": {
+          "inputTokens": 14699,
+          "outputTokens": 296,
+          "estimatedNeurons": 142
+        },
+        "reviewerUsage": null
+      }
+    },
+    "havo-2022-t3-q06": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "16cc8fdedb7d28642f74c4ba50dbbeb7288d63cf8b85b507091504f5e33608e8",
+        "bundlePath": "questions/havo-2022-t3-q06-54b0cc90fea50aa9.json",
+        "bundleSha256": "54b0cc90fea50aa969ce5c574a5fb92c82f1596da784fe750c587e72a95fb8c2",
+        "status": "control_required",
+        "reviewPromptVersion": 3,
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "46b243aea03132c099b0333b0815d17b1b3ceb94",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reservedNeurons": 146,
+        "imageCount": 3,
+        "errors": [
+          "syllabus_uncertainties_missing"
+        ],
+        "primaryUsage": {
+          "inputTokens": 15097,
+          "outputTokens": 304,
+          "estimatedNeurons": 146
+        },
+        "reviewerUsage": null
+      }
+    },
+    "havo-2022-t3-q07": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "6f9b20b376ebdc97167f219b29c812a9aa74b11b4304cfe74f5838f8343387d9",
+        "bundlePath": "questions/havo-2022-t3-q07-386b8892777e61c4.json",
+        "bundleSha256": "386b8892777e61c43284954a01a1c4ac84963acb4ee2060c478632779a18002d",
+        "status": "control_required",
+        "reviewPromptVersion": 3,
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "46b243aea03132c099b0333b0815d17b1b3ceb94",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reservedNeurons": 146,
+        "imageCount": 4,
+        "errors": [
+          "syllabus_uncertainties_missing"
+        ],
+        "primaryUsage": {
+          "inputTokens": 14975,
+          "outputTokens": 326,
+          "estimatedNeurons": 146
+        },
+        "reviewerUsage": null
+      }
+    },
+    "havo-2022-t3-q08": {
+      "syllabus": {
+        "lane": "syllabus",
+        "sourceFingerprint": "8cd141331b58e4c9d782bd90306d3182c3a9d99604ec4cbb95af63c2d4d566c4",
+        "bundlePath": "questions/havo-2022-t3-q08-edcbe8896644af57.json",
+        "bundleSha256": "edcbe8896644af575a7ac557d6c6a1cfafc1882e1c06f222deb16703feddae86",
+        "status": "control_required",
+        "reviewPromptVersion": 3,
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedRepositoryCommit": "46b243aea03132c099b0333b0815d17b1b3ceb94",
+        "imageIntegrity": "verified_sha256",
+        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reservedNeurons": 149,
+        "imageCount": 1,
+        "errors": [
+          "syllabus_uncertainties_missing"
+        ],
+        "primaryUsage": {
+          "inputTokens": 14773,
+          "outputTokens": 528,
+          "estimatedNeurons": 149
+        },
+        "reviewerUsage": null
+      }
     }
   },
-  "generatedAt": "2026-12-26T22:51:19.638Z",
+  "generatedAt": "2026-12-27T02:13:28.914Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/qwen/qwen3.8-27b"
   },
   "lastSourceSnapshot": {
-    "bundleVersion": "2026-12-26-af572c7",
+    "bundleVersion": "2026-12-27-af572c7",
     "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
     "questionCount": 1189,
     "examKeys": [
@@ -220,19 +415,19 @@
       "vwo-2026-t2"
     ],
     "priorityExamKeys": [],
-    "manifestSha256": "8c363b73c9b9e918edfad84689f063155b0ae1baf94f1482dd07ef22d4b8098d",
-    "binasProgressSha256": "d655c5ffe241adfe22076b19a40daa6e49a838b03efad20938dd64b44025c6c6",
+    "manifestSha256": "cdfab54c0e9b257d9c17add0370c88d3009da17065fedd4889632b0ee677997c",
+    "binasProgressSha256": "13d7183f59186293425a8fabe55711048c551d9b76138a29e93285bc1f7edb0a",
     "rubricQuestionCount": 1189,
     "rubricQuestionIdsSha256": "0c7cec2997caeb2ebcad9812d455cd9b62e57da6c8bd840ed191d080739a1ed7"
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2026-12-26T22:51:18.535Z",
+    "createdAt": "2026-12-27T02:12:08.118Z",
     "selectedQuestionCount": 8,
-    "processedCount": 0,
-    "appliedCount": 0,
+    "processedCount": 8,
+    "appliedCount": 8,
     "skippedCount": 0,
-    "stoppedReason": "internal_daily_neuron_budget"
+    "stoppedReason": null
   },
   "examPriority": {
     "schemaVersion": 1,
