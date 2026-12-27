@@ -85,16 +85,16 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     // smooth-scroll animation and creates a deterministic test baseline.
     root.scrollTop = Math.max(0, targetTop);
   });
-  await page.waitForFunction(() => {
-    const element = document.querySelector("#contextStage .teacher-chat-icon-button");
-    if (!element) return false;
-    const rect = element.getBoundingClientRect();
-    return rect.top >= 0 && rect.bottom <= window.innerHeight;
-  }, null, { timeout: 5000 });
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
   const positionedTrigger = await link.boundingBox();
+  const targetTriggerVisible = await link.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom <= window.innerHeight;
+  });
+  assert.equal(targetTriggerVisible, true,
+    "De aangeklikte chatknop moet vóór de nulmeting volledig in beeld staan.");
   const scrollDiagnostics = await link.evaluate(element => {
     const ancestors = [];
     for (let node = element; node; node = node.parentElement) {
