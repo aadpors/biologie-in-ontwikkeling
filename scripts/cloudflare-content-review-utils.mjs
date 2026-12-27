@@ -189,8 +189,8 @@ export function validateCloudflareModelSchema(modelName, schema) {
 }
 
 export const REVIEW_LIMITS = Object.freeze({
-  // Cloudflare Workers AI Free allowance: 10,000 Neurons per account per UTC day.
-  // Cloudflare enforces the hard limit; keep the internal review budget aligned with it.
+  // Cloudflare Workers AI Free allocation reference: 10,000 Neurons/account/UTC day.
+  // Informational only; Cloudflare enforces the actual limit, not our estimates.
   dailyEstimatedNeurons: 10000,
   maxQuestionsPerRun: 16,
   maxImagesPerQuestion: 8,
