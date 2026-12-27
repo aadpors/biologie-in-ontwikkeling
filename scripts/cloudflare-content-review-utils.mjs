@@ -47,7 +47,13 @@ export function cloudflareModelRequestOptions(modelName) {
     return { chat_template_kwargs: { enable_thinking: false } };
   }
   if (modelName === CLOUDFLARE_MODELS.verifier) {
-    return { reasoning_effort: "low" };
+    // Qwen3.8 otherwise spends its completion budget on hidden thinking before
+    // returning the required independent JSON assessment. Keep low effort and
+    // use the documented non-thinking mode so the 2,048-token cap is enough.
+    return {
+      reasoning_effort: "low",
+      chat_template_kwargs: { enable_thinking: false }
+    };
   }
   throw new Error("Onbekend Cloudflare-model voor requestopties: " + modelName);
 }
@@ -166,9 +172,9 @@ export function validateCloudflareModelSchema(modelName, schema) {
     throw new Error("Cloudflare-verifier ondersteunt de ingestelde reasoning_effort=low niet.");
   }
 
-  if (modelName === CLOUDFLARE_MODELS.primary &&
-      inputProperties.chat_template_kwargs?.type !== "object") {
-    throw new Error("Cloudflare-Gemma ondersteunt chat_template_kwargs voor het uitschakelen van thinking niet aantoonbaar.");
+  if (inputProperties.chat_template_kwargs?.type !== "object" ||
+      inputProperties.chat_template_kwargs?.properties?.enable_thinking?.type !== "boolean") {
+    throw new Error("Cloudflare-model ondersteunt chat_template_kwargs.enable_thinking voor het uitschakelen van thinking niet aantoonbaar: " + modelName);
   }
 
   const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
@@ -192,7 +198,7 @@ export function validateCloudflareModelSchema(modelName, schema) {
     completionTokenLimit: true,
     usageMetadata: true,
     reasoningEffort: modelName === CLOUDFLARE_MODELS.verifier,
-    thinkingDisabled: modelName === CLOUDFLARE_MODELS.primary
+    thinkingDisabled: true
   };
 }
 
