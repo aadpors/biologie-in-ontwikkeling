@@ -1,6 +1,13 @@
 name: Automatic Cloudflare AI content review
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/run-cloudflare-content-review.mjs'
+      - 'scripts/cloudflare-content-review-utils.mjs'
+      - '.github/workflows/cloudflare-ai-content-review.yml'
   workflow_run:
     workflows:
       - Publish reviewed exams to BioScope
