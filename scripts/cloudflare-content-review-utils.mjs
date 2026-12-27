@@ -505,7 +505,9 @@ export function selectQuestionContextFragments(group, question) {
     const id = String(fragment?.id || "");
     const direct = id.match(/(?:^|[-_])q(\d+)$/i);
     const range = id.match(/-(\d+)-(\d+)$/);
-    const firstQuestion = direct ? Number(direct[1]) : range ? Number(range[1]) : null;
+    // "between-p9-14-15" is the gap after question 14 and before question 15.
+    // The new context therefore applies from the following question (15).
+    const firstQuestion = direct ? Number(direct[1]) : range ? Number(range[2]) : null;
     const order = Number(fragment?.order);
     return { fragment, firstQuestion, order, index };
   });
