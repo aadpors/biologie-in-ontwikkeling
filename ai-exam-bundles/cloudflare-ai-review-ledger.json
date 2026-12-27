@@ -459,7 +459,7 @@
       }
     }
   },
-  "generatedAt": "2026-12-27T20:04:11.025Z",
+  "generatedAt": "2026-12-27T23:49:53.011Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/qwen/qwen3.8-27b"
@@ -506,7 +506,7 @@
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2026-12-27T20:04:09.748Z",
+    "createdAt": "2026-12-27T23:49:51.502Z",
     "selectedQuestionCount": 11,
     "processedCount": 1,
     "appliedCount": 0,
