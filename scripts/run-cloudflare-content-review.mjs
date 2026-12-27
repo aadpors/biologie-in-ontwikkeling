@@ -484,7 +484,11 @@ async function main() {
     reviewPromptVersion: CLOUDFLARE_REVIEW_PROMPT_VERSION,
     lane: selectedLane,
     createdAt: new Date().toISOString(),
-    models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
+    models: {
+      primary: CLOUDFLARE_MODELS.primary,
+      verifier: selectedLane === "syllabus" ? CLOUDFLARE_MODELS.verifier : CLOUDFLARE_MODELS.binasVerifier,
+      binasVerifier: CLOUDFLARE_MODELS.binasVerifier
+    },
     repositoryCommit,
     sourceSnapshot: batch.sourceSnapshot,
     examPriority,
