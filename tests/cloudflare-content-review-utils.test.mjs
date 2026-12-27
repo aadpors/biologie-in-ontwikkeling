@@ -672,6 +672,44 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   }).errors.includes("unknown_ce_2028_endterm_code"));
 });
 
+test("missing primary uncertainties are tolerated only in verifier-gated runner mode", () => {
+  const result = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "verklaren",
+      mastery_verb: "Uitleggen",
+      evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
+      additional_matches: []
+    }
+  };
+  const options = {
+    question, taxonomy, level: "havo",
+    specificationText: "P3.2, specificatie 1 — Duurzame ontwikkeling"
+  };
+  const strict = validateSyllabusResult(result, options);
+  assert.equal(strict.valid, false);
+  assert.ok(strict.errors.includes("syllabus_uncertainties_missing"));
+
+  const guarded = validateSyllabusResult(result, { ...options, allowMissingUncertainties: true });
+  assert.equal(guarded.valid, true);
+  assert.deepEqual(guarded.errors, []);
+  assert.deepEqual(guarded.warnings, ["syllabus_uncertainties_missing"]);
+
+  const explicitlyUncertain = { ...result, uncertainties: ["De koppeling is inhoudelijk onzeker."] };
+  const rejected = validateSyllabusResult(explicitlyUncertain, {
+    ...options, allowMissingUncertainties: true
+  });
+  assert.equal(rejected.valid, false);
+  assert.ok(rejected.errors.includes("model_reported_syllabus_uncertainty"));
+});
+
 test("official CvTE PDF layout validates references split across subdomain heading and numbered specification", () => {
   const realisticTaxonomy = {
     levels: { havo: { "2028": { endterms: [{
@@ -1370,6 +1408,8 @@ test("legacy syllabus prompt mismatches are retryable only before prompt version
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 2), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 3), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 2), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 3), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"], 3), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_mastery_verb_not_in_syllabus_taxonomy"], 2), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([...issues, "official_answer_alignment_uncertain"], 1), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 3), false);
@@ -1384,6 +1424,14 @@ test("prior review terminality allows one re-review for the legacy prompt mismat
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: issues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 2, errors: issues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 3, errors: issues }), true);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required", reviewPromptVersion: 3,
+    errors: ["syllabus_uncertainties_missing"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required", reviewPromptVersion: 3,
+    errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
+  }), true);
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: [...issues, "official_answer_alignment_uncertain"] }), true);
 });
 
