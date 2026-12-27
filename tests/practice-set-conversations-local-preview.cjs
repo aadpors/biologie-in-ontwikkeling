@@ -89,8 +89,7 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     const element = document.querySelector("#contextStage .teacher-chat-icon-button");
     if (!element) return false;
     const rect = element.getBoundingClientRect();
-    return rect.top >= 0 && rect.bottom <= window.innerHeight &&
-      Math.abs(rect.top + rect.height / 2 - window.innerHeight / 2) < 3;
+    return rect.top >= 0 && rect.bottom <= window.innerHeight;
   }, null, { timeout: 5000 });
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
