@@ -499,6 +499,72 @@ test("image selection only allows the repository's raw GitHub images and dedupli
   assert.equal(external.reason, "inaccessible_or_unfingerprinted_source_image");
 });
 
+test("question-level context image selection includes only fragments already introduced before that question", () => {
+  const commit = "f".repeat(40);
+  const image = (order) => ({
+    kind: "context",
+    alt: "Contextfragment " + order,
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/" +
+      commit + "/context-" + order + ".png",
+    sha256: String(order).padStart(64, "0"),
+    contentType: "image/png"
+  });
+  const questionImage = {
+    kind: "question",
+    alt: "Examenopgave",
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/" +
+      commit + "/question.png",
+    sha256: "a".repeat(64),
+    contentType: "image/png"
+  };
+  const group = {
+    context: {
+      fragments: [
+        { id: "auto-context-before-p6-q9", order: 3, pageNumber: 6 },
+        { id: "auto-context-before-p8-q12", order: 4, pageNumber: 8 },
+        { id: "auto-context-between-p9-14-15", order: 5, pageNumber: 9 }
+      ]
+    },
+    contextImages: [image(3), image(4), image(5)]
+  };
+  const collect = questionNumber => collectQuestionImages(group, {
+    questionNumber,
+    officialAssessment: { answerText: "Voldoende lang correctievoorschrift voor de vraag." },
+    questionImages: [questionImage]
+  }, 8, { sourceCommit: commit });
+  const q9 = collect(9);
+  assert.equal(q9.valid, true);
+  assert.deepEqual(q9.images.map(item => item.kind), ["context", "question"]);
+  assert.ok(q9.images[0].url.endsWith("/context-3.png"));
+
+  const q12 = collect(12);
+  assert.equal(q12.valid, true);
+  assert.equal(q12.images.length, 3);
+  assert.ok(q12.images.some(item => item.url.endsWith("/context-3.png")));
+  assert.ok(q12.images.some(item => item.url.endsWith("/context-4.png")));
+  assert.equal(q12.images.some(item => item.url.endsWith("/context-5.png")), false);
+});
+
+test("question-level context selection retains all evidence when fragment metadata is ambiguous", () => {
+  const commit = "f".repeat(40);
+  const images = [1, 2].map(number => ({
+    kind: "context",
+    alt: "Contextfragment " + number,
+    url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/" +
+      commit + "/context-" + number + ".png",
+    sha256: String(number).padStart(64, "0"),
+    contentType: "image/png"
+  }));
+  const result = collectQuestionImages({
+    context: { fragments: [{ id: "unrecognised-fragment", order: 1, pageNumber: 1 }] },
+    contextImages: images
+  }, { questionNumber: 1, officialAssessment: { answerText: "Een volledig correctievoorschrift voor de vraag." }, questionImages: [] }, 8, {
+    sourceCommit: commit
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.images.length, 2);
+});
+
 test("mutable branch image URLs are rejected even when hosted in the repository", () => {
   const result = collectQuestionImages(
     { contextImages: [{ kind: "context", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/context.png", sha256: "b".repeat(64) }] },
