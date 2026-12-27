@@ -593,7 +593,7 @@ async function main() {
             options: question.question?.options || [],
             classification: question.question?.classification || null,
             editorialNotes: question.editorialNotes || [],
-            preparedHints: question.preparedHints || []
+            preparedHints: selectedLane === "binas" ? question.preparedHints || [] : []
           }, {
             title: group.context.title,
             description: group.context.description,
