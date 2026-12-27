@@ -74,17 +74,38 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
+  await page.evaluate(() => {
+    window.__bioscopeChatScrollTrace = [];
+    window.addEventListener("scroll", () => {
+      window.__bioscopeChatScrollTrace.push({
+        y: window.scrollY,
+        active: document.activeElement?.id || document.activeElement?.tagName || "",
+        widgetVisible: !document.querySelector("#practiceSetChatWidget")?.hidden,
+        at: Math.round(performance.now())
+      });
+    }, { passive: true });
+  });
   const scrollBefore = await page.evaluate(() => window.scrollY);
+  const triggerBefore = await link.boundingBox();
   await link.click();
+  const scrollAfterClick = await page.evaluate(() => window.scrollY);
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
+  const scrollAfterWidget = await page.evaluate(() => window.scrollY);
   await page.waitForFunction(() => {
     const input = document.querySelector("#practiceSetChatInput");
     const root = document.querySelector("#practiceSetChatMessages");
     return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
+  const scrollAfterLoad = await page.evaluate(() => window.scrollY);
+  const scrollTrace = await page.evaluate(() => window.__bioscopeChatScrollTrace);
+  console.log("[chat-scroll-diagnostic]", JSON.stringify({
+    scrollBefore, scrollAfterClick, scrollAfterWidget, scrollAfterLoad,
+    triggerBefore, activeElement: await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName),
+    scrollTrace
+  }));
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
-  assert.equal(await page.evaluate(() => window.scrollY), scrollBefore,
+  assert.equal(scrollAfterLoad, scrollBefore,
     "Het openen van de chat mag de scrollpositie van de examenvraag niet veranderen.");
   assert.equal(await page.locator("#practiceSetChatBody iframe").count(), 0,
     "De chat moet rechtstreeks in de oefenpagina staan, niet in een iframe.");
