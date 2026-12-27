@@ -93,7 +93,7 @@ export function clearQuotaBlockAfterSuccessfulInference(usage) {
 }
 
 export function recordMeasuredUsage(usage, role, measurement) {
-  if (!usage || !["primary", "verifier"].includes(role) ||
+  if (!usage || !["primary", "verifier", "binasVerifier"].includes(role) ||
       !measurement || !Number.isFinite(measurement.inputTokens) ||
       !Number.isFinite(measurement.outputTokens) ||
       !Number.isFinite(measurement.estimatedNeurons)) {
