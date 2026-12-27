@@ -145,8 +145,11 @@ export function validateCloudflareModelSchema(modelName, schema) {
       (typeof properties.model?.pattern === "string" &&
         properties.model.pattern.includes(expectedSelector));
     if (!["model", "state", "questions"].every(key => required.has(key)) ||
-        !properties.model || !selectorMatches || !properties.state || !properties.questions) {
-      throw new Error("Clef 2 mist de verplichte modelselector/state/questions-invoer.");
+        !properties.model || !properties.state || !properties.questions) {
+      throw new Error("Clef 2 mist de verplichte model/state/questions-invoer.");
+    }
+    if (!selectorMatches) {
+      throw new Error("Clef 2 modelselector komt niet overeen met het aangevraagde model.");
     }
     const questionTypes = properties.questions?.additionalProperties?.oneOf || [];
     if (properties.questions?.type !== "object" ||
