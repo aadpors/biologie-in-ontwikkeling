@@ -604,6 +604,12 @@ test("context fragment metadata is strictly scoped to fragments introduced by th
   assert.deepEqual(atFirst.fragments.map(item => item.order), [3]);
   const betweenFragments = selectQuestionContextFragments(group, { questionNumber: 12 });
   assert.deepEqual(betweenFragments.fragments.map(item => item.order), [3, 4]);
+  const beforeInterQuestionContext = selectQuestionContextFragments(group, { questionNumber: 14 });
+  assert.deepEqual(beforeInterQuestionContext.fragments.map(item => item.order), [3, 4],
+    "A context between questions 14 and 15 must not leak into question 14.");
+  const afterInterQuestionContext = selectQuestionContextFragments(group, { questionNumber: 15 });
+  assert.deepEqual(afterInterQuestionContext.fragments.map(item => item.order), [3, 4, 5],
+    "A context between questions 14 and 15 must become available from question 15.");
   const ambiguous = selectQuestionContextFragments({
     context: { fragments: [{ id: "unrecognised-fragment", order: 1, pageNumber: 1 }] }
   }, { questionNumber: 1 });
