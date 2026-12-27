@@ -1235,7 +1235,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
             }
           }
         }
-      })
+      }
     };
   }
   if (lane === "binas") {
