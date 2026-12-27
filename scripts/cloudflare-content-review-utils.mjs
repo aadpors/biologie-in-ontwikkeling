@@ -1087,8 +1087,15 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
     const syllabus = taxonomy?.rubriceringGuidance2028?.specificationTextByLevel?.[level]?.content;
     const validCodes = taxonomy?.levels?.[level]?.["2028"]?.endterms || [];
     const validMasteryLevels = taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {};
-    const validMasteryPairs = Object.entries(validMasteryLevels).flatMap(([masteryLevel, verbs]) =>
-      Array.isArray(verbs) ? verbs.map(masteryVerb => ({ mastery_level: masteryLevel, mastery_verb: masteryVerb })) : []
+    const validMasteryPairs = [
+      ...Object.entries(validMasteryLevels).flatMap(([masteryLevel, verbs]) =>
+        Array.isArray(verbs) ? verbs.map(masteryVerb => ({ mastery_level: masteryLevel, mastery_verb: masteryVerb })) : []
+      ),
+      { mastery_level: "vaardigheid", mastery_verb: "n.v.t." }
+    ].filter((pair, index, pairs) =>
+      pairs.findIndex(candidate =>
+        candidate.mastery_level === pair.mastery_level && candidate.mastery_verb === pair.mastery_verb
+      ) === index
     ).map((pair, index) => ({
       ...pair,
       id: makeDecisionId("mastery", pair.mastery_level + "_" + pair.mastery_verb, index)
