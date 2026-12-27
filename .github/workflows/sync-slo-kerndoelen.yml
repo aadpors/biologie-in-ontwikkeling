@@ -1,0 +1,44 @@
+name: Store official SLO secondary education attainment targets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-slo-kerndoelen.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  store-source-document:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download and verify official SLO PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/bronnen
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://www.slo.nl/publish/pages/23189/kerndoelen-voortgezet-onderwijs-slo-2026-derde-druk.pdf' \
+            --output docs/bronnen/kerndoelen-voortgezet-onderwijs-slo-2026-derde-druk.pdf
+          echo '70a8b9b07edc8dc6583927c80035a4611bd342df38fc344bd4d40365140dc8d5  docs/bronnen/kerndoelen-voortgezet-onderwijs-slo-2026-derde-druk.pdf' | sha256sum --check -
+
+      - name: Commit verified source document
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/bronnen/kerndoelen-voortgezet-onderwijs-slo-2026-derde-druk.pdf
+          if git diff --cached --quiet; then
+            echo 'Verified SLO source PDF is already stored; no commit needed.'
+            exit 0
+          fi
+          git commit -m 'Voeg originele SLO-kerndoelenbundel 2026 toe'
+          git push origin main
