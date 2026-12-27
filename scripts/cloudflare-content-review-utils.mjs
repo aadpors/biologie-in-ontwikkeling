@@ -263,8 +263,11 @@ export const REVIEW_LIMITS = Object.freeze({
   maxQuestionsPerRun: 16,
   maxImagesPerQuestion: 8,
   maxOutputTokens: 4096,
+  maxVerifierOutputTokens: 512,
   maxVerifierImages: 4,
-  imageTokenReserve: 8192
+  // Calibrated against the last measured Gemma/Qwen requests: the previous
+  // 8,192-token-per-image placeholder materially overstated observed inputs.
+  imageTokenReserve: 2048
 });
 
 export const REVIEWER_CHECKS = Object.freeze(["source_content", "taxonomy_or_table_index", "official_answer_alignment", "policy_and_uncertainty"]);
@@ -672,17 +675,24 @@ export async function verifyQuestionImages(
   return { valid: true, retryable: false, reason: null };
 }
 
-export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVIEW_LIMITS.maxOutputTokens } = {}) {
+export function estimateNeuronReserve({
+  text,
+  imageCount,
+  maxOutputTokens = REVIEW_LIMITS.maxOutputTokens,
+  maxVerifierOutputTokens = REVIEW_LIMITS.maxVerifierOutputTokens
+} = {}) {
   const inputTokens = Math.ceil(String(text || "").length / 3) +
     Math.max(0, Math.ceil(Number(imageCount || 0))) * REVIEW_LIMITS.imageTokenReserve;
   const primaryRates = CLOUDFLARE_NEURON_RATES.primary;
   const primary = Math.ceil(inputTokens * primaryRates.input / 1_000_000 + maxOutputTokens * primaryRates.output / 1_000_000);
-  // Clef receives the same verified source evidence but makes bounded decisions
-  // instead of generating a long JSON explanation. Reserve conservatively for
-  // its source payload, with the maximum completion allowance treated as extra input.
-  const verifierInputTokens = inputTokens + maxOutputTokens;
+  // Clef receives the same evidence input but returns five bounded decisions.
+  // Its small structured answer is reserved separately; it has no hidden
+  // reasoning budget and the output is not counted a second time as input.
   const verifierRates = CLOUDFLARE_NEURON_RATES.verifier;
-  const verifier = Math.ceil(verifierInputTokens * verifierRates.input / 1_000_000 + maxOutputTokens * verifierRates.output / 1_000_000);
+  const verifier = Math.ceil(
+    inputTokens * verifierRates.input / 1_000_000 +
+    maxVerifierOutputTokens * verifierRates.output / 1_000_000
+  );
   return Math.max(1, primary + verifier);
 }
 
