@@ -1301,6 +1301,10 @@ test("Clef decision parser records an independent high-confidence match and fail
   assert.equal(result.reviewer.assessment.current.specification_ref, "P3.2, specificatie 1");
   assert.equal(result.reviewer.checks.source_content, true);
   assert.equal(result.reviewer.confidence.primary_specification, 0.96);
+  assert.deepEqual(result.reviewer.decisionEvidence.primary_specification.probabilities, {
+    spec_p3_2_1: 0.96
+  });
+  assert.equal(result.reviewer.decisionEvidence.additional_match.noul, 0.03);
 
   const primaryWithoutUncertainties = { ...primary };
   delete primaryWithoutUncertainties.uncertainties;
