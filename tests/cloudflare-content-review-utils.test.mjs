@@ -52,6 +52,8 @@ const question = {
   rubric: { current: { framework_id: "havo-current-ce-2028" } }
 };
 
+const havoP3SpecificationText = "P3.2 Duurzame ontwikkeling (D4.2)\\nSpecificatie\\nDe kandidaat kan in een context:\\n1 beoordelen hoe voedselproductie en ecosysteemgevolgen samenhangen.";
+
 const taxonomy = {
   levels: {
     havo: {
@@ -64,7 +66,13 @@ const taxonomy = {
   },
   rubriceringGuidance2028: {
     masteryLevels: {
-      havo: { verklaren: ["Uitleggen", "Verklaren"] }
+      havo: {
+        verklaren: ["Uitleggen", "Verklaren"],
+        beargumenteren: ["Beoordelen", "(Be)argumenteren"]
+      }
+    },
+    specificationTextByLevel: {
+      havo: { content: havoP3SpecificationText }
     }
   }
 };
@@ -74,7 +82,7 @@ const reviewTaxonomy = {
   rubriceringGuidance2028: {
     ...taxonomy.rubriceringGuidance2028,
     specificationTextByLevel: {
-      havo: { content: "P3.2 Duurzame ontwikkeling (D4.2)\nSpecificatie\nDe kandidaat kan in een context:\n1 duurzame ontwikkeling beoordelen aan de hand van de gevolgen voor ecosystemen en de leefomgeving." }
+      havo: { content: "P3.2 Duurzame ontwikkeling (D4.2)\nSpecificatie\nDe kandidaat kan in een context:\n1 beoordelen hoe duurzame ontwikkeling invloed heeft op ecosystemen en de leefomgeving." }
     }
   }
 };
