@@ -14,7 +14,7 @@ import {
   classifyCloudflareError,
   isDailyFreeNeuronAllocationExhausted,
   collectQuestionImages,
-  selectQuestionContextFragments,
+  scopeQuestionContext,
   estimateNeuronReserve,
   settleNeuronReservation,
   parseJsonResponse,
@@ -514,8 +514,8 @@ async function main() {
   const verifiedImageCache = new Map();
   for (const group of output.stoppedReason ? [] : batch.groups) {
     for (const question of group.questions) {
-      const contextScope = selectQuestionContextFragments(group, question);
-      if (!contextScope.valid) {
+      const scopedContext = scopeQuestionContext(group, question);
+      if (!scopedContext.valid) {
         output.results.push({
           questionId: question.questionId,
           sourceFingerprint: question.sourceFingerprint,
@@ -524,14 +524,12 @@ async function main() {
           status: "control_required",
           imageCount: 0,
           imageIntegrity: "not_verified",
-          errors: [contextScope.reason],
+          errors: [scopedContext.reason],
           reviewer: null
         });
         continue;
       }
-      const questionGroup = contextScope.scoped
-        ? { ...group, context: { ...(group.context || {}), fragments: contextScope.fragments } }
-        : group;
+      const questionGroup = scopedContext.group;
       const images = collectQuestionImages(group, question, REVIEW_LIMITS.maxImagesPerQuestion, { sourceCommit: repositoryCommit });
       if (!images.valid) {
         output.results.push({
