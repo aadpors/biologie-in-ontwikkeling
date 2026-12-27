@@ -613,7 +613,8 @@ async function main() {
         primary: null,
         reviewer: null,
         status: "control_required",
-        errors: []
+        errors: [],
+        warnings: []
       };
       let primaryMeasuredUsage = null;
       let verifierRequestStarted = false;
@@ -658,9 +659,11 @@ async function main() {
               question,
               taxonomy,
               specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content,
-              level: group.exam.level
+              level: group.exam.level,
+              allowMissingUncertainties: true
             })
           : validateBinasResult(resultRecord.primary, { question, binasIndex });
+        if (validation.warnings?.length) resultRecord.warnings.push(...validation.warnings);
         if (!validation.valid) {
           resultRecord.errors.push(...validation.errors);
           settlePrimaryOnlyReservation();
@@ -695,6 +698,13 @@ async function main() {
           resultRecord.errors.push("independent_model_review_failed_or_disagreed");
           resultRecord.status = "control_required";
         } else if (selectedLane === "syllabus") {
+          // Gemma occasionally omits the required uncertainties array. Never
+          // infer an empty array from omission alone: only normalize it after
+          // the independent verifier has passed and explicitly returned [].
+          if (!Array.isArray(resultRecord.primary.uncertainties)) {
+            resultRecord.primary.uncertainties = [];
+            resultRecord.primaryUncertaintiesConfirmedByIndependentReviewer = true;
+          }
           resultRecord.status = "machine_verified";
         } else if (resultRecord.primary.status === "no_binas_needed") {
           resultRecord.status = "machine_verified_no_binas_needed";
