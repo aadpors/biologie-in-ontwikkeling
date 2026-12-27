@@ -78,35 +78,15 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   assert.ok(positionedTrigger && positionedTrigger.y >= 0 &&
     positionedTrigger.y + positionedTrigger.height <= page.viewportSize().height,
   "De chatknop moet vóór de nulmeting volledig in beeld staan.");
-  await page.evaluate(() => {
-    window.__bioscopeChatScrollTrace = [];
-    window.addEventListener("scroll", () => {
-      window.__bioscopeChatScrollTrace.push({
-        y: window.scrollY,
-        active: document.activeElement?.id || document.activeElement?.tagName || "",
-        widgetVisible: !document.querySelector("#practiceSetChatWidget")?.hidden,
-        at: Math.round(performance.now())
-      });
-    }, { passive: true });
-  });
   const scrollBefore = await page.evaluate(() => window.scrollY);
-  const triggerBefore = await link.boundingBox();
   await link.click();
-  const scrollAfterClick = await page.evaluate(() => window.scrollY);
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
-  const scrollAfterWidget = await page.evaluate(() => window.scrollY);
   await page.waitForFunction(() => {
     const input = document.querySelector("#practiceSetChatInput");
     const root = document.querySelector("#practiceSetChatMessages");
     return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
   const scrollAfterLoad = await page.evaluate(() => window.scrollY);
-  const scrollTrace = await page.evaluate(() => window.__bioscopeChatScrollTrace);
-  console.log("[chat-scroll-diagnostic]", JSON.stringify({
-    scrollBefore, scrollAfterClick, scrollAfterWidget, scrollAfterLoad,
-    triggerBefore, activeElement: await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName),
-    scrollTrace
-  }));
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
   assert.equal(scrollAfterLoad, scrollBefore,
@@ -320,9 +300,10 @@ async function openTeacherReport(page) {
       "Twee ongelezen docentreacties bij verschillende examenvragen moeten twee afzonderlijke meldingen opleveren.");
     assert.equal(await page.locator('#contextStage [data-question-id="havo-2021-t1-q03"] .conversation-unread-dot').count(), 1,
       "De vraag met een ongelezen docentreactie moet een stip bij het chatpictogram tonen.");
-    await page.waitForFunction(() => document.querySelectorAll("#practiceSetConversationNotice a").length === 2, null, { timeout: 10000 });
-    assert.equal(await page.locator("#practiceSetConversationNotice a").count(), 2,
-      "De melding bovenaan moet naar beide afzonderlijke gesprekken verwijzen.");
+    assert.equal(await page.locator("#practiceSetConversationNotice").count(), 0,
+      "Ongelezen meldingen mogen geen inline banner boven de examenvragen toevoegen.");
+    assert.equal(await page.locator("#practiceSetChatToasts").evaluate(element => getComputedStyle(element).position), "fixed",
+      "Ongelezen meldingen moeten in een vaste laag staan en de examenvragen niet verschuiven.");
     await q3Notification.locator('button[data-chat-toast-action="open"]').click();
     await page.waitForFunction(() => document.querySelector("#practiceSetChatWidgetTitle")?.textContent.includes("Vraag 3"), null, { timeout: 15000 });
     await q10Notification.waitFor({ state: "visible", timeout: 10000 });
