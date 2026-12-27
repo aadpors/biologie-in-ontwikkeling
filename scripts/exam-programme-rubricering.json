@@ -11815,9 +11815,21 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De leerling benoemt de onafhankelijke en afhankelijke variabele in een vergelijkend veldonderzoek. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+        "rationale": "De leerling moet de onafhankelijke en afhankelijke variabele benoemen in een beschreven onderzoek naar bloedzuigers.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "detail_review_pending_control_required"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt expliciet: 'Wat is in het onderzoek van Felix en Koese de onafhankelijke variabele? En wat is de afhankelijke variabele?'",
+        "additional_matches": [],
+        "uncertainties": [],
+        "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+        "status": "mapped",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "official_codes": [
+          "A5"
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -11850,7 +11862,7 @@
       "reviewed": true,
       "review_status": "ai_reviewed",
       "detailed_2028_review": {
-        "status": "control_required",
+        "status": "complete",
         "method": "two_model_cloudflare_review",
         "reviewPromptVersion": 3,
         "sourceFingerprint": "dfa6e32362b2bcb26dfb5a727f0a7ab4fc96fd863a61022f2532e313a3176031",
@@ -11859,12 +11871,10 @@
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-27T02:12:08.118Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
-        "issues": [
-          "syllabus_uncertainties_missing"
-        ]
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om de onafhankelijke en afhankelijke variabele te benoemen in een beschreven veldonderzoek. Dit is een onderzoeksvaardigheid die valt onder domein A, subdomein A5 (Onderzoeken). Voor domein A is het beheersingsniveau 'vaardigheid' en het werkwoord 'n.v.t.'.",
+        "issues": []
       }
     },
     {
@@ -11917,16 +11927,16 @@
         "method": "two_model_cloudflare_review",
         "reviewPromptVersion": 3,
         "sourceFingerprint": "0fefb9932f6cc77ad5e48639225a048df305df733c4465dc614d10dd6c5784bf",
-        "bundleSha256": "8826a5c445d8a366e4b60ef0b0165a05e683b70376778ad80998ccd4c13dd33a",
+        "bundleSha256": "425922a3274338466ea9d929ce8857581d340f531987b8f8d4b376d691170105",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-27T02:12:08.118Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om de volgorde van organen door welke de meetpil is gegaan (slokdarm, maag, dunne darm, dikke darm, endeldarm). Dit toetst de kennis over de volgorde en werking van spijsverteringsorganen, wat direct aansluit bij subdomein O1.4 Vertering, specificatie 1 (beschrijven wat de bouw, werking en functie zijn van (spijs)verteringsorganen van de mens). Het beheersingsniveau is 'benoemen' met het werkwoord 'Beschrijven' conform de specificatie.",
         "issues": [
-          "syllabus_uncertainties_missing"
+          "independent_model_review_failed_or_disagreed"
         ]
       }
     },
@@ -11980,16 +11990,16 @@
         "method": "two_model_cloudflare_review",
         "reviewPromptVersion": 3,
         "sourceFingerprint": "0af8afd7b7215f0de54ecece98419580524d29e4c320fa20eb4f6d9a24ff30b5",
-        "bundleSha256": "fd89b42aa88b510f761041a604511be3da8f27a7e0aa298a4b68e40d77e5b4e9",
+        "bundleSha256": "4a02e445f910b7c2fb9df372afd16350e4c83af65f6bd5d32c56bb3b9c89277d",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-27T02:12:08.118Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om de grootheid en eenheid van de y-as in een grafiek te benoemen. Dit is een directe toepassing van het benoemen van grootheden en eenheden, wat valt onder domein A (Natuurwetenschappelijk instrumentarium). Het correctievoorschrift bevestigt dit door punten toe te kennen voor 'hartslag' en 'per minuut/BPM'.",
         "issues": [
-          "syllabus_uncertainties_missing"
+          "independent_model_review_failed_or_disagreed"
         ]
       }
     },
@@ -12106,16 +12116,16 @@
         "method": "two_model_cloudflare_review",
         "reviewPromptVersion": 3,
         "sourceFingerprint": "be010fa118f849ff1728052058873417d00fe18f8b96fec489f6daf7e496b0a0",
-        "bundleSha256": "0560c679aed4ae13054262a509bf029150da7efed2af211aceaa0f264a05baea",
+        "bundleSha256": "1b2e70f30327cfd7949538e5979718f93ab4dea7843ae633c84c9d5ed6ae5ff9",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-27T02:12:08.118Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om een verklaring van de opeenvolging van gebeurtenissen bij temperatuurregulatie (homeostase) in het menselijk lichaam. Dit sluit aan bij eindterm O2 (Zelfregulatie van het organisme) en concept O2.1 (Homeostase). De specifieke handeling is het toelichten van de principes van een regelkring (waarneming, verwerking, correctie), wat overeenkomt met specificatie 3 van O2.1. Het beheersingsniveau 'verklaren' met het werkwoord 'Toelichten' is het meest passend voor het invullen van de juiste stappen in een regelkring.",
         "issues": [
-          "syllabus_uncertainties_missing"
+          "independent_model_review_failed_or_disagreed"
         ]
       }
     },
@@ -12235,16 +12245,16 @@
         "method": "two_model_cloudflare_review",
         "reviewPromptVersion": 3,
         "sourceFingerprint": "16cc8fdedb7d28642f74c4ba50dbbeb7288d63cf8b85b507091504f5e33608e8",
-        "bundleSha256": "54b0cc90fea50aa969ce5c574a5fb92c82f1596da784fe750c587e72a95fb8c2",
+        "bundleSha256": "8641b626660f1790bfc7042a082f920e1bdf15ab1e6c349b94a1c56e7a675f41",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-27T02:12:08.118Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om een beredenering van het verband tussen boezemfibrilleren en daling van de bloeddruk. Dit vereist het toepassen van kennis over de werking van het hart en de bloedsomloop (O1.6, specificatie 1) om een causaal verband te leggen (beargumenteren).",
         "issues": [
-          "syllabus_uncertainties_missing"
+          "independent_model_review_failed_or_disagreed"
         ]
       }
     },
@@ -12260,9 +12270,21 @@
         "endterm_code": "O2",
         "endterm_label": "O2 · Zelfregulatie van het organisme",
         "concept_code": "O2.1 Homeostase",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent boezemfibrilleren aan het ECG; dit betreft de regulatie van de hartactiviteit.",
+        "rationale": "De vraag vraagt om het herkennen van een specifiek ECG-patroon (boezemfibrilleren) dat voortkomt uit een verstoring van de hartactiviteit/homeostase.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "detail_review_pending_control_required"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "O2.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "Herkennen",
+        "evidence": "De vraag vraagt: 'Welk van de onderstaande ecg's zou hij kunnen hebben als er sprake is van boezemfibrilleren?'. Dit vereist het herkennen van het patroon.",
+        "additional_matches": [],
+        "uncertainties": [],
+        "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+        "status": "mapped",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "official_codes": [
+          "B4"
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -12295,21 +12317,19 @@
       "reviewed": true,
       "review_status": "ai_reviewed",
       "detailed_2028_review": {
-        "status": "control_required",
+        "status": "complete",
         "method": "two_model_cloudflare_review",
         "reviewPromptVersion": 3,
         "sourceFingerprint": "6f9b20b376ebdc97167f219b29c812a9aa74b11b4304cfe74f5838f8343387d9",
-        "bundleSha256": "386b8892777e61c43284954a01a1c4ac84963acb4ee2060c478632779a18002d",
+        "bundleSha256": "63b00e897107bb2ca883a581a4fbff8df22d53aa2b9b470b89c03ba18de52b75",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-27T02:12:08.118Z",
-        "verifierVerdict": null,
-        "reviewerRationale": "",
-        "issues": [
-          "syllabus_uncertainties_missing"
-        ]
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om het herkennen van boezemfibrilleren aan de hand van een ECG. Dit valt onder het subdomein O2.1 Homeostase, specifiek specificatie 1 (beschrijven hoe organen bijdragen aan homeostase). Het beheersingsniveau is 'benoemen' met het werkwoord 'herkennen'.",
+        "issues": []
       }
     },
     {
@@ -12362,16 +12382,16 @@
         "method": "two_model_cloudflare_review",
         "reviewPromptVersion": 3,
         "sourceFingerprint": "8cd141331b58e4c9d782bd90306d3182c3a9d99604ec4cbb95af63c2d4d566c4",
-        "bundleSha256": "edcbe8896644af575a7ac557d6c6a1cfafc1882e1c06f222deb16703feddae86",
+        "bundleSha256": "075a89baff2d00b3248ed6fa4b2cc1d045ebb671ffa3d1f462ac27c1fa5e232b",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-27T02:12:08.118Z",
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
         "verifierVerdict": null,
         "reviewerRationale": "",
         "issues": [
-          "syllabus_uncertainties_missing"
+          "additional_1_mastery_verb_not_in_syllabus_taxonomy"
         ]
       }
     },
@@ -12389,7 +12409,7 @@
         "concept_code": "O1.6 Transport",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag gaat over selectief ionentransport vanuit de bodem naar de vaatbundels in mangrovewortels en de osmotische relatie met zeewater.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -12420,7 +12440,24 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "d16e5e125f9e0c483b6ba5b58aaf016e51ce3cfdb34efe27475621ee3b8e4228",
+        "bundleSha256": "fcfa15f975b7480ccefc2fb3804e738a402171a06aa0bf168ab3abb7f9d0d358",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
+        "verifierVerdict": "reject",
+        "reviewerRationale": "De vraag gaat over de manier van selectief ionentransport (door de cel of tussen cellen) en de osmotische relatie (hypertoon/hypotoon) tussen zeewater en wortelcellen. In de officiële syllabus CE 2028 versie 2 vallen deze concepten onder M2.2 Transport (specificatie 1: passief/actief transport; specificatie 2: osmotische waarde). Subdomein O1.6 Transport behandelt uitsluitend de menselijke bloedsomloop en het lymfevatenstelsel. Omdat de bestaande classificatie naar O1.6 niet overeenkomt met de officiële specificaties, wordt control_required gegeven.",
+        "issues": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     },
     {
       "id": "ha22t3-q10",
@@ -12436,7 +12473,7 @@
         "concept_code": "O1.3 Ademhaling",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert zuurstof als gas dat ondergrondse plantendelen nodig hebben voor de aerobe dissimilatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -12466,7 +12503,24 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "029c39d7cb6610d6a1612a3456bbec676293e0ffeec7086554a588a6a7b2af25",
+        "bundleSha256": "e8e6006e722d7032687194ca5331ecdeaa6e7f097794154159d506339dfbadc7",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-27T19:44:13.281Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt de kandidaat om te identificeren welke gasvormige stof (zuurstof) nodig is voor de ondergrondse delen van de plant. Dit sluit aan bij het concept O1.3 Ademhaling. Hoewel de specificatie 4 specifiek over de mens gaat, is dit het enige beschikbare item binnen O1.3 dat de opname en transport van zuurstof beschrijft, wat de kern van de getoetste kennis is. Het beheersingsniveau is 'benoemen' met het werkwoord 'Identificeren'.",
+        "issues": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     },
     {
       "id": "ha22t3-q11",
