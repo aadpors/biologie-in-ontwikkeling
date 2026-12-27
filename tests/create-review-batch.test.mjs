@@ -49,13 +49,13 @@ function fixture() {
         title: index < 2 ? "Gedeelde context" : "Andere context",
         standalone: false,
         questionNumbers: index < 2 ? [1, 2] : [3],
-        fragments: [{ id: "fragment-1", order: 1, pageNumber: 1 }]
+        fragments: [{ id: "auto-context-before-p1-q1", order: 1, pageNumber: 1 }]
       },
       question: { id, number: index + 1, interactionType: "open", classification: { programmes: { current: { endterm_code: "O1" }, from2029: { endterm_id: "ET25" } } } },
       officialAssessment: { answerText: "CV " + (index + 1), maxPoints: 1 },
       sources: [{ type: "correctievoorschrift", label: "CV", url: "https://example.test/cv.pdf" }],
       images: [
-        { kind: "context", url: "https://example.test/context.png", sha256: hash("ctx"), contentType: "image/png" },
+        { kind: "context", alt: "Contextfragment 1", url: "https://example.test/context.png", sha256: hash("ctx"), contentType: "image/png" },
         { kind: "question", url: "https://example.test/q" + (index + 1) + ".png", sha256: hash("q" + index) },
         { kind: "official_answer_model", url: "https://example.test/cv" + (index + 1) + ".jpg", sha256: hash("cv" + index) }
       ],
@@ -120,7 +120,7 @@ test("shared context group merges every context fragment and image before questi
     contentType: "image/png"
   });
   const serialized = JSON.stringify(secondBundle, null, 2) + "\n";
-  secondEntry.bundleSha256 = hash(serialized);
+  secondEntry.bundleSha256 = digest(serialized);
 
   const result = build(data, "syllabus");
   const sharedGroup = result.groups.find(group => group.context.id === "shared-context");
