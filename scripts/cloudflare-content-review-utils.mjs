@@ -264,6 +264,7 @@ export const REVIEW_LIMITS = Object.freeze({
   maxImagesPerQuestion: 8,
   maxOutputTokens: 4096,
   maxVerifierOutputTokens: 512,
+  maxBinasVerifierOutputTokens: 2048,
   maxVerifierImages: 4,
   // Calibrated against the last measured Gemma/Qwen requests: the previous
   // 8,192-token-per-image placeholder materially overstated observed inputs.
