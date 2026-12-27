@@ -786,17 +786,26 @@ test("measured token and Neuron usage persists per model even after a parsing fa
   }), /Ongeldige gemeten/);
 });
 
-test("neuron reservation conservatively budgets extra verifier input even though the verifier is source-only", () => {
+test("neuron reservation budgets Gemma reasoning and Clef bounded decisions separately", () => {
+  assert.equal(REVIEW_LIMITS.maxOutputTokens, 4096);
+  assert.equal(REVIEW_LIMITS.maxVerifierOutputTokens, 512);
+  assert.equal(REVIEW_LIMITS.imageTokenReserve, 2048);
+
   const small = estimateNeuronReserve({ text: "question", imageCount: 0 });
   const inputTokens = Math.ceil("question".length / 3);
-  const outputTokens = REVIEW_LIMITS.maxOutputTokens;
-  const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + outputTokens * 27273 / 1_000_000);
-  const verifier = Math.ceil((inputTokens + outputTokens) * 21818 / 1_000_000 + outputTokens * 21818 / 1_000_000);
+  const primary = Math.ceil(
+    inputTokens * CLOUDFLARE_NEURON_RATES.primary.input / 1_000_000 +
+    REVIEW_LIMITS.maxOutputTokens * CLOUDFLARE_NEURON_RATES.primary.output / 1_000_000
+  );
+  const verifier = Math.ceil(
+    inputTokens * CLOUDFLARE_NEURON_RATES.verifier.input / 1_000_000 +
+    REVIEW_LIMITS.maxVerifierOutputTokens * CLOUDFLARE_NEURON_RATES.verifier.output / 1_000_000
+  );
   assert.equal(small, primary + verifier);
 
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
   assert.ok(large > small);
-  assert.ok(large < 10000, "Een normale vraag met vier afbeeldingen moet binnen de volledige dagelijkse Free-toewijzing kunnen vallen.");
+  assert.ok(large < 10000, "Een vraag met vier afbeeldingen moet ruim binnen de dagelijkse Free-toewijzing kunnen worden gereserveerd.");
 });
 
 test("syllabus result is accepted only with exact 2028 code, concept and specific reference", () => {
