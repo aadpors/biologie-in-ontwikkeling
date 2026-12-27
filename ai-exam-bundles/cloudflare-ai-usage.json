@@ -5,7 +5,7 @@
   "calls": 29,
   "requestAttempts": 32,
   "lastUpdatedAt": "2026-12-27T23:49:52.738Z",
-  "quotaBlockedUntil": "2026-12-28T01:19:52.935Z",
+  "quotaBlockedUntil": "2026-12-28T01:19:52.738Z",
   "modelAccessBlocked": false,
   "modelAccessBlockReason": "Cloudflare Workers AI daily free allocation exhausted; retry after a 90-minute quiet period.",
   "measuredUsage": {
