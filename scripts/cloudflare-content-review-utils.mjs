@@ -188,7 +188,13 @@ export function validateCloudflareModelSchema(modelName, schema) {
   const inputProperties = messagesVariant.properties || {};
   if (!Object.hasOwn(inputProperties, "temperature") ||
       !Object.hasOwn(inputProperties, "max_completion_tokens")) {
-    throw new Error("Cloudflare-primary mist de gebruikte temperature- of max_completion_tokens-velden.");
+    throw new Error("Cloudflare-chatmodel mist de gebruikte temperature- of max_completion_tokens-velden.");
+  }
+  if (modelName === CLOUDFLARE_MODELS.binasVerifier) {
+    const effort = inputProperties.reasoning_effort?.anyOf?.some(option =>
+      option.type === "string" && Array.isArray(option.enum) && option.enum.includes("low")
+    );
+    if (!effort) throw new Error("Qwen-BiNaS-model ondersteunt reasoning_effort=low niet aantoonbaar.");
   }
 
   const userMessage = messagesVariant.properties.messages.items?.oneOf?.find(option =>
