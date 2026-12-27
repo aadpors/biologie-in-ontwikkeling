@@ -469,6 +469,36 @@ export function getAllowedImageUrl(url, { sourceCommit = null, expectedSha256 = 
   }
 }
 
+
+function selectQuestionContextImages(group, question) {
+  const images = Array.isArray(group?.contextImages) ? group.contextImages : [];
+  const fragments = Array.isArray(group?.context?.fragments) ? group.context.fragments : [];
+  const targetQuestion = Number(question?.questionNumber);
+  if (!images.length || !fragments.length || !Number.isInteger(targetQuestion)) return images;
+
+  const starts = fragments.map(fragment => {
+    const id = String(fragment?.id || "");
+    const direct = id.match(/(?:^|[-_])q(\d+)$/i);
+    const range = id.match(/-(\d+)-(\d+)$/);
+    const firstQuestion = direct ? Number(direct[1]) : range ? Number(range[1]) : null;
+    return { fragment, firstQuestion, order: Number(fragment?.order) };
+  });
+  // Missing/ambiguous detector metadata must never cause relevant evidence to
+  // be dropped. In that case retain the complete context image set.
+  if (starts.some(item => !Number.isInteger(item.firstQuestion) || !Number.isFinite(item.order))) return images;
+
+  const applicable = starts.filter(item => item.firstQuestion <= targetQuestion);
+  if (!applicable.length) return images;
+  const activeOrder = Math.max(...applicable.map(item => item.order));
+  const imageNumbers = images.map(image => {
+    const match = String(image?.alt || "").match(/contextfragment\s+(\d+)/i);
+    return match ? Number(match[1]) : null;
+  });
+  const knownOrders = new Set(starts.map(item => item.order));
+  if (imageNumbers.some(number => !Number.isInteger(number) || !knownOrders.has(number))) return images;
+  return images.filter((image, index) => imageNumbers[index] <= activeOrder);
+}
+
 export function collectQuestionImages(
   group,
   question,
@@ -478,7 +508,7 @@ export function collectQuestionImages(
   const officialAnswerText = String(question?.officialAssessment?.answerText || "").trim();
   const needsAssessmentImage = officialAnswerText.length < 20;
   const candidates = [
-    ...(group?.contextImages || []),
+    ...selectQuestionContextImages(group, question),
     ...(question?.questionImages || []),
     ...(needsAssessmentImage ? (question?.answerModelImages || []) : []),
     ...(needsAssessmentImage ? (question?.supplementImages || []) : [])
