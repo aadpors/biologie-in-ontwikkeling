@@ -75,11 +75,39 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
   const positionedTrigger = await link.boundingBox();
+  const scrollDiagnostics = await link.evaluate(element => {
+    const ancestors = [];
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      ancestors.push({
+        tag: node.tagName,
+        id: node.id || "",
+        className: typeof node.className === "string" ? node.className : "",
+        overflowY: style.overflowY,
+        position: style.position,
+        height: node.clientHeight,
+        scrollHeight: node.scrollHeight,
+        scrollTop: node.scrollTop
+      });
+    }
+    const root = document.scrollingElement;
+    return {
+      windowY: window.scrollY,
+      rootTag: root?.tagName,
+      rootHeight: root?.clientHeight,
+      rootScrollHeight: root?.scrollHeight,
+      rootScrollTop: root?.scrollTop,
+      htmlOverflowY: getComputedStyle(document.documentElement).overflowY,
+      bodyOverflowY: getComputedStyle(document.body).overflowY,
+      ancestors
+    };
+  });
   assert.ok(positionedTrigger && positionedTrigger.y >= 0 &&
     positionedTrigger.y + positionedTrigger.height <= page.viewportSize().height,
   "De chatknop moet vóór de nulmeting volledig in beeld staan: " + JSON.stringify({
     positionedTrigger,
-    viewport: page.viewportSize()
+    viewport: page.viewportSize(),
+    scrollDiagnostics
   }));
   const readScrollSnapshot = () => link.evaluate(element => {
     const ancestors = [];
