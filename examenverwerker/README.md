@@ -1,4 +1,4 @@
-# Examenverwerker — geïntegreerde applicatie 0.12.0
+# Examenverwerker — geïntegreerde applicatie 0.13.0
 
 Dit project is een nieuwe, samenhangende webapplicatie op basis van de
 functionele blauwdruk `Implementatie Nog Niet Afgerond.txt`. De bibliotheek,

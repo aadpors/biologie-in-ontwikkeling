@@ -82,3 +82,41 @@ class AnswerAndSupplementTests(unittest.TestCase):
         self.assertNotIn("Vraag 13", question_texts["12"])
         self.assertIn("Vraag 13", question_texts["13"])
 
+
+
+    def test_multiple_questions_on_one_page_get_independent_actions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "mixed-supplement.pdf"
+            pdf = fitz.open()
+            page = pdf.new_page()
+            page.insert_textbox((60, 60, 520, 760),
+                "Vraag 12: voeg een extra beoordelingsregel toe.\\n"
+                "Vraag 13: in plaats van het eerdere antwoord geldt de volgende regel.",
+                fontsize=10)
+            pdf.save(path)
+            pdf.close()
+            result = analyse_supplement(str(path))
+        segments = {item["question_number"]: item for item in result["items"][0]["segments"]}
+        self.assertEqual(segments[12]["action"], "toevoegen")
+        self.assertEqual(segments[13]["action"], "vervangen")
+
+    def test_supplement_review_validates_each_question_decision(self):
+        result = validate_supplement_review({"items":[{
+            "page_number":1,
+            "segments":[
+                {"question_number":12,"action":"toevoegen","reviewed":True},
+                {"question_number":13,"action":"vervangen","reviewed":True},
+            ],
+        }]}, {1})
+        self.assertTrue(result["reviewed_all_pages"])
+        self.assertEqual([item["action"] for item in result["items"][0]["segments"]],
+                         ["toevoegen", "vervangen"])
+        with self.assertRaisesRegex(ValueError, "Ongeldige of dubbele vraagkoppeling"):
+            validate_supplement_review({"items":[{
+                "page_number":1,
+                "segments":[
+                    {"question_number":12,"action":"toevoegen","reviewed":True},
+                    {"question_number":12,"action":"vervangen","reviewed":True},
+                ],
+            }]}, {1})
+

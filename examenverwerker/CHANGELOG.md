@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 0.13.0
+- CV-aanvullingen met meerdere vraagverwijzingen worden per vraag opgesplitst.
+- Iedere vraag op dezelfde supplementpagina krijgt een eigen keuze voor toevoegen, vervangen, handmatig beoordelen of negeren.
+- De docent bevestigt iedere wijziging afzonderlijk; gemengde wijzigingen op één pagina worden niet langer samengevoegd tot één paginabesluit.
+- Bestaande opgeslagen paginabesluiten blijven compatibel.
+- Regressietests toegevoegd voor een pagina met een toevoeging bij vraag 12 en vervanging bij vraag 13.
+
+
 ## 0.12
 - Stap 3 voor het opgavenboekje gebruikt nu één lange, verticaal gestitchte afbeelding vanaf pagina 2.
 - Pagina's worden opgeschoond van herhaalde kop-/voetteksten en grote buitenmarges; de bron-PDF blijft ongewijzigd.

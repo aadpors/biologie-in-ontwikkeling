@@ -182,24 +182,74 @@ async function renderCvSupplementStage() {
       return;
     }
     const doc = result.document;
-    panel.innerHTML = `<p class="eyebrow">FASE 5 · AANVULLING CORRECTIEVOORSCHRIFT</p><h2>Aanvulling per pagina beoordelen</h2><p class="lead">Het oorspronkelijke correctievoorschrift blijft intact. Kies per pagina of inhoud wordt toegevoegd, vervangen, genegeerd of handmatig beoordeeld. De app voert geen inhoudelijke vervanging automatisch uit.</p><div class="notice">${result.page_count} pagina's · ${escapeHtml(doc.filename)} · elke pagina moet afzonderlijk worden bekeken.</div>
-      ${result.items.map(item => `<article class="analysis-card" data-supplement-page="${item.page_number}"><h3>Pagina ${item.page_number}${item.question_numbers.length ? ` · vraag ${item.question_numbers.join(', ')}` : ''}</h3><img class="fragment-image" loading="lazy" alt="Pagina ${item.page_number} van de CV-aanvulling" src="/api/exams/${state.examId}/documents/${doc.id}/preview/${item.page_index}"><p class="analysis-reason">${escapeHtml(item.reason)}</p><label>Verwerking<select data-supplement-action="${item.page_number}"><option value="toevoegen" ${item.action==='toevoegen'?'selected':''}>Toevoegen</option><option value="vervangen" ${item.action==='vervangen'?'selected':''}>Vervangen</option><option value="handmatig" ${item.action==='handmatig'?'selected':''}>Handmatig beoordelen</option><option value="negeren" ${item.action==='negeren'?'selected':''}>Geen inhoudelijke wijziging</option></select></label><label>Betrokken vraagnummers (komma's scheiden)<input type="text" data-supplement-questions="${item.page_number}" value="${item.question_numbers.join(', ')}" placeholder="bijvoorbeeld 12, 22"></label><details class="analysis-text"><summary>Tekst uit deze pagina</summary><pre>${escapeHtml(item.text || 'Geen selecteerbare tekstlaag; beoordeel de pagina-afbeelding.')}</pre></details><label class="review-warning"><input type="checkbox" data-supplement-reviewed="${item.page_number}" ${item.reviewed?'checked':''}> Ik heb deze pagina en de voorgestelde verwerking gecontroleerd.</label></article>`).join('')}
+    const cards = result.items.map(item => {
+      const segmentMarkup = item.segments?.length
+        ? item.segments.map(segment => {
+            const key = `${item.page_number}-${segment.question_number}`;
+            return `<section class="supplement-segment" data-supplement-segment="${key}">
+              <h4>Vraag ${segment.question_number}</h4>
+              <p class="analysis-reason">${escapeHtml(segment.reason)}</p>
+              <label>Verwerking voor vraag ${segment.question_number}<select data-supplement-action="${key}">
+                <option value="toevoegen" ${segment.action==='toevoegen'?'selected':''}>Toevoegen</option>
+                <option value="vervangen" ${segment.action==='vervangen'?'selected':''}>Vervangen</option>
+                <option value="handmatig" ${segment.action==='handmatig'?'selected':''}>Handmatig beoordelen</option>
+                <option value="negeren" ${segment.action==='negeren'?'selected':''}>Geen inhoudelijke wijziging</option>
+              </select></label>
+              <details class="analysis-text"><summary>Tekst voor vraag ${segment.question_number}</summary><pre>${escapeHtml(segment.text || 'Geen selecteerbare tekstlaag; beoordeel de pagina-afbeelding.')}</pre></details>
+              <label class="review-warning"><input type="checkbox" data-supplement-segment-reviewed="${key}" ${segment.reviewed?'checked':''}> Ik heb de wijziging voor vraag ${segment.question_number} gecontroleerd.</label>
+            </section>`;
+          }).join('')
+        : `<p class="analysis-reason">${escapeHtml(item.reason)}</p>
+          <label>Verwerking<select data-supplement-action="${item.page_number}">
+            <option value="toevoegen" ${item.action==='toevoegen'?'selected':''}>Toevoegen</option>
+            <option value="vervangen" ${item.action==='vervangen'?'selected':''}>Vervangen</option>
+            <option value="handmatig" ${item.action==='handmatig'?'selected':''}>Handmatig beoordelen</option>
+            <option value="negeren" ${item.action==='negeren'?'selected':''}>Geen inhoudelijke wijziging</option>
+          </select></label>
+          <label>Betrokken vraagnummers (komma's scheiden)<input type="text" data-supplement-questions="${item.page_number}" value="${item.question_numbers.join(', ')}" placeholder="bijvoorbeeld 12, 22"></label>
+          <details class="analysis-text"><summary>Tekst uit deze pagina</summary><pre>${escapeHtml(item.text || 'Geen selecteerbare tekstlaag; beoordeel de pagina-afbeelding.')}</pre></details>
+          <label class="review-warning"><input type="checkbox" data-supplement-reviewed="${item.page_number}" ${item.reviewed?'checked':''}> Ik heb deze pagina en de voorgestelde verwerking gecontroleerd.</label>`;
+      return `<article class="analysis-card" data-supplement-page="${item.page_number}">
+        <h3>Pagina ${item.page_number}${item.question_numbers.length ? ` · vraag ${item.question_numbers.join(', ')}` : ''}</h3>
+        <img class="fragment-image" loading="lazy" alt="Pagina ${item.page_number} van de CV-aanvulling" src="/api/exams/${state.examId}/documents/${doc.id}/preview/${item.page_index}">
+        ${segmentMarkup}
+      </article>`;
+    }).join('');
+    panel.innerHTML = `<p class="eyebrow">FASE 5 · AANVULLING CORRECTIEVOORSCHRIFT</p><h2>Aanvulling per vraag beoordelen</h2><p class="lead">Een pagina met meerdere vragen krijgt afzonderlijke wijzigingsbesluiten. Het oorspronkelijke correctievoorschrift blijft intact. Controleer iedere vraag afzonderlijk; bij pagina's zonder herkende vraagverwijzing koppel je de betrokken vraagnummers handmatig.</p><div class="notice">${result.page_count} pagina's · ${escapeHtml(doc.filename)} · iedere vraagwijziging moet afzonderlijk worden beoordeeld.</div>
+      ${cards}
       <div class="review-actions"><button class="primary" id="saveSupplement" type="button">Controle opslaan</button><button class="primary" id="completeSupplement" type="button" disabled>Aanvulling beoordelen en doorgaan</button></div><p id="supplementMessage" class="form-error" role="status"></p>`;
-    const cards = [...document.querySelectorAll('[data-supplement-page]')];
-    const checks = () => [...document.querySelectorAll('[data-supplement-reviewed]')];
+    const pageCards = [...document.querySelectorAll('[data-supplement-page]')];
+    const checks = () => [...document.querySelectorAll('[data-supplement-segment-reviewed], [data-supplement-reviewed]')];
     const refresh = () => { $('#completeSupplement').disabled = checks().some(input => !input.checked); };
-    checks().forEach(input => input.addEventListener('change', refresh)); refresh();
-    const collect = () => cards.map(card => {
+    checks().forEach(input => input.addEventListener('change', refresh));
+    refresh();
+    const collect = () => pageCards.map(card => {
       const page = Number(card.dataset.supplementPage);
-      const item = result.items.find(entry => entry.page_number === page);
+      const segments = [...card.querySelectorAll('[data-supplement-segment]')];
+      if (segments.length) {
+        const decisions = segments.map(segment => {
+          const key = segment.dataset.supplementSegment;
+          const questionNumber = Number(key.split('-').at(-1));
+          return {
+            question_number: questionNumber,
+            action: card.querySelector(`[data-supplement-action="${key}"]`).value,
+            reviewed: card.querySelector(`[data-supplement-segment-reviewed="${key}"]`).checked
+          };
+        });
+        return {page_number:page, segments:decisions, reviewed:decisions.every(item=>item.reviewed)};
+      }
       const numbersText=card.querySelector(`[data-supplement-questions="${page}"]`).value;
       const numbers=numbersText.split(',').map(value=>value.trim()).filter(Boolean).map(Number);
-      return {page_number:page, action:card.querySelector(`[data-supplement-action="${page}"]`).value,
-        question_numbers:numbers, reviewed:card.querySelector(`[data-supplement-reviewed="${page}"]`).checked};
+      return {
+        page_number:page,
+        action:card.querySelector(`[data-supplement-action="${page}"]`).value,
+        question_numbers:numbers,
+        reviewed:card.querySelector(`[data-supplement-reviewed="${page}"]`).checked
+      };
     });
     const save = () => api(`/api/exams/${state.examId}/cv-supplement/review`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:collect()})});
     $('#saveSupplement').addEventListener('click', async () => { try { const r=await save(); $('#supplementMessage').textContent=`${r.reviewed_count} van ${r.page_count} pagina's gecontroleerd. Concept opgeslagen.`; } catch(error) { $('#supplementMessage').textContent=error.message; } });
-    $('#completeSupplement').addEventListener('click', async () => { try { const r=await save(); if(!r.complete) throw new Error('Controleer eerst alle pagina’s.'); await api(`/api/exams/${state.examId}/steps/cv_aanvulling/complete`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reviewed:true,reviewed_all_pages:true})}); await openWorkspace(state.examId); } catch(error) { $('#supplementMessage').textContent=error.message; } });
+    $('#completeSupplement').addEventListener('click', async () => { try { const r=await save(); if(!r.complete) throw new Error('Controleer eerst iedere wijziging.'); await api(`/api/exams/${state.examId}/steps/cv_aanvulling/complete`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reviewed:true,reviewed_all_pages:true})}); await openWorkspace(state.examId); } catch(error) { $('#supplementMessage').textContent=error.message; } });
   } catch (error) { panel.innerHTML = `<h2>Aanvulling correctievoorschrift</h2><p class="form-error">${escapeHtml(error.message)}</p>`; }
 }
 

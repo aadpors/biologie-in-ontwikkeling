@@ -680,7 +680,7 @@ def get_cv_supplement(exam_id: str):
     saved = {item["page_number"]: item for item in previous.get("items", [])}
     for item in result["items"]:
         if item["page_number"] in saved:
-            item.update({k: saved[item["page_number"]][k] for k in ("action", "question_numbers", "segments", "reviewed") if k in saved[item["page_number"]]})
+            item.update({k: saved[item["page_number"]][k] for k in ("action", "question_numbers", "reviewed") if k in saved[item["page_number"]]})
     return result
 
 
@@ -699,9 +699,7 @@ def save_cv_supplement_review(exam_id: str, payload: dict):
                        exam["steps"].get("opgaven_starts", {}).get("evidence", {}).get("candidates", [])
                        if item.get("accepted") and not item.get("removed")}
     for item in review["items"]:
-        linked_numbers = set(item["question_numbers"])
-        linked_numbers.update(segment["question_number"] for segment in item.get("segments", []))
-        unknown = linked_numbers - opgaven_numbers
+        unknown = set(item["question_numbers"]) - opgaven_numbers
         if unknown:
             raise HTTPException(422, f"Supplementpagina {item['page_number']} verwijst naar onbekende examenvragen: {sorted(unknown)}.")
     review["document_sha256"] = result["document"]["sha256"]
@@ -729,39 +727,35 @@ def get_answers(exam_id: str):
     for question in result["questions"]:
         matched_pages = []
         for page_number, decision in supplement_items.items():
+            if question["question_number"] not in decision.get("question_numbers", []):
+                continue
+            action = decision.get("action")
+            if action == "negeren":
+                continue
             page = supplement_pages.get(page_number, {})
-            # Nieuwe concepten bevatten per vraag een eigen besluit. Oudere
-            # opgeslagen concepten blijven leesbaar via de paginabeslissing.
-            decisions = decision.get("segments") or [
-                {"question_number": number, "action": decision.get("action")}
-                for number in decision.get("question_numbers", [])
-            ]
-            for segment in decisions:
-                if segment.get("question_number") != question["question_number"]:
-                    continue
-                action = segment.get("action")
-                if action == "negeren":
-                    continue
-                page_text = page.get("question_texts", {}).get(str(question["question_number"]), page.get("text", ""))
-                matched_pages.append({"page_number": page_number, "action": action,
-                                      "text": page_text,
-                                      "url": (f"/api/exams/{exam_id}/documents/{supplement['document']['id']}/preview/{page_number - 1}")
-                                             if supplement.get("document") else None})
-                if action == "vervangen":
-                    question["answer_text"] = page_text
-                    replacement_score = detect_cv_max_points(page_text, question["question_number"])
-                    if replacement_score is not None:
-                        question["cv_max_points"] = replacement_score
-                        question["points_match"] = (replacement_score == question.get("opgaven_max_points")) if question.get("opgaven_max_points") is not None else None
+            page_text = page.get("question_texts", {}).get(str(question["question_number"]), page.get("text", ""))
+            matched_pages.append({"page_number": page_number, "action": action,
+                                  "text": page_text,
+                                  "url": (f"/api/exams/{exam_id}/documents/{supplement['document']['id']}/preview/{page_number - 1}")
+                                         if supplement.get("document") else None})
+            if action == "vervangen":
+                question["answer_text"] = page_text
+                # Als de aanvulling zelf een nieuwe maximumscore vermeldt,
+                # gebruik die als effectieve CV-score. Zonder expliciete score
+                # blijft de oorspronkelijke score staan; de app gokt niet.
+                replacement_score = detect_cv_max_points(page_text, question["question_number"])
+                if replacement_score is not None:
+                    question["cv_max_points"] = replacement_score
+                    question["points_match"] = (replacement_score == question.get("opgaven_max_points")) if question.get("opgaven_max_points") is not None else None
+                question["answer_kind"] = "handmatig"
+                question["confidence"] = "laag"
+                question["reason"] = "De aanvulling is als vervanging gemarkeerd; controleer de volledige vervangende tekst."
+            elif action in {"toevoegen", "handmatig"}:
+                question["answer_text"] = (question["answer_text"] + "\n\nAanvulling (pagina " +
+                                            str(page_number) + "): \n" + page_text).strip()
+                if action == "handmatig":
                     question["answer_kind"] = "handmatig"
                     question["confidence"] = "laag"
-                    question["reason"] = "De aanvulling is als vervanging gemarkeerd; controleer de volledige vervangende tekst."
-                elif action in {"toevoegen", "handmatig"}:
-                    question["answer_text"] = (question["answer_text"] + "\n\nAanvulling (pagina " +
-                                                str(page_number) + "): \n" + page_text).strip()
-                    if action == "handmatig":
-                        question["answer_kind"] = "handmatig"
-                        question["confidence"] = "laag"
         question["supplement_pages"] = matched_pages
     previous = exam["steps"].get("antwoorden", {}).get("evidence", {})
     saved = {item["question_number"]: item for item in previous.get("questions", [])}
