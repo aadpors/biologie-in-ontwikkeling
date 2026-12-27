@@ -6,7 +6,7 @@ export const CLOUDFLARE_MODELS = Object.freeze({
 export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 3;
 
 export function isDailyFreeNeuronAllocationExhausted(message) {
-  return /used up your daily free allocation of [\d,]+ neurons/i.test(String(message || ""));
+  return /daily free allocation of [\d,]+ neurons/i.test(String(message || ""));
 }
 
 const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
