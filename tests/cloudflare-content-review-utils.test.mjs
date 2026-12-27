@@ -40,7 +40,7 @@ import {
   validateBundleBinding,
   isPriorReviewTerminal
 } from "../scripts/apply-cloudflare-content-review.mjs";
-import { responseNeurons, recordMeasuredUsage, readUsage } from "../scripts/run-cloudflare-content-review.mjs";
+import { responseNeurons, recordMeasuredUsage, readUsage, clearQuotaBlockAfterSuccessfulInference } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
   questionId: "havo-2024-t1-q01",
@@ -120,6 +120,29 @@ test("an old quota block is eligible again after its quiet period", (t) => {
   const usage = readUsage(filename);
   assert.ok(Date.parse(usage.quotaBlockedUntil) < Date.now());
   assert.equal(usage.modelAccessBlocked, false);
+});
+
+test("a successful inference clears a persisted Workers AI quota cooldown", () => {
+  const usage = {
+    quotaBlockedUntil: "2026-12-28T00:00:00.000Z",
+    modelAccessBlocked: false,
+    modelAccessBlockReason: "Cloudflare Workers AI daily free allocation exhausted; retry after a 90-minute quiet period."
+  };
+  clearQuotaBlockAfterSuccessfulInference(usage);
+  assert.equal(usage.quotaBlockedUntil, null);
+  assert.equal(usage.modelAccessBlocked, false);
+  assert.equal(usage.modelAccessBlockReason, null);
+});
+
+test("successful inference does not clear unrelated model-access restrictions", () => {
+  const usage = {
+    quotaBlockedUntil: null,
+    modelAccessBlocked: true,
+    modelAccessBlockReason: "Workers AI model requires a paid plan"
+  };
+  clearQuotaBlockAfterSuccessfulInference(usage);
+  assert.equal(usage.modelAccessBlocked, true);
+  assert.equal(usage.modelAccessBlockReason, "Workers AI model requires a paid plan");
 });
 
 test("daily Free-quota exhaustion clears automatically when the UTC day changes", (t) => {
