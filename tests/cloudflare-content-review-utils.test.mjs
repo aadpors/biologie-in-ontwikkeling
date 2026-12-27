@@ -39,7 +39,7 @@ import {
   validateBundleBinding,
   isPriorReviewTerminal
 } from "../scripts/apply-cloudflare-content-review.mjs";
-import { responseNeurons, recordMeasuredUsage } from "../scripts/run-cloudflare-content-review.mjs";
+import { responseNeurons, recordMeasuredUsage, readUsage } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
   questionId: "havo-2024-t1-q01",
@@ -73,6 +73,47 @@ const reviewTaxonomy = {
     }
   }
 };
+
+test("persisted daily Free-quota exhaustion recovers from the old permanent-block flag", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-quota-recovery-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const filename = path.join(root, "usage.json");
+  const today = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(filename, JSON.stringify({
+    schemaVersion: 1,
+    dayUtc: today,
+    estimatedNeuronsReserved: 4740,
+    calls: 8,
+    requestAttempts: 9,
+    modelAccessBlocked: true,
+    modelAccessBlockReason: "CLOUDFLARE_PAID_MODEL_BLOCKED: you have used up your daily free allocation of 10,000 neurons"
+  }));
+  const usage = readUsage(filename);
+  assert.equal(usage.modelAccessBlocked, false);
+  assert.match(usage.modelAccessBlockReason, /automatic retry after UTC midnight/);
+  assert.ok(Date.parse(usage.quotaBlockedUntil) > Date.now());
+});
+
+test("daily Free-quota exhaustion clears automatically when the UTC day changes", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-quota-reset-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const filename = path.join(root, "usage.json");
+  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  fs.writeFileSync(filename, JSON.stringify({
+    schemaVersion: 1,
+    dayUtc: yesterday,
+    estimatedNeuronsReserved: 4740,
+    calls: 8,
+    requestAttempts: 9,
+    modelAccessBlocked: true,
+    modelAccessBlockReason: "CLOUDFLARE_PAID_MODEL_BLOCKED: you have used up your daily free allocation of 10,000 neurons"
+  }));
+  const usage = readUsage(filename);
+  assert.equal(usage.dayUtc, new Date().toISOString().slice(0, 10));
+  assert.equal(usage.modelAccessBlocked, false);
+  assert.equal(usage.quotaBlockedUntil, null);
+  assert.equal(usage.estimatedNeuronsReserved, 0);
+});
 
 test("daily Workers AI Free allocation exhaustion is detected as temporary quota", () => {
   assert.equal(isDailyFreeNeuronAllocationExhausted("AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade"), true);
