@@ -677,6 +677,11 @@ test("measured usage must be present before the runner can continue", () => {
     result: { usage: { prompt_tokens: 1000, completion_tokens: 100 } }
   });
   assert.equal(verifierMeasured.estimatedNeurons,
+    Math.ceil(1000 * 21818 / 1_000_000 + 100 * 21818 / 1_000_000));
+  const binasMeasured = responseNeurons(CLOUDFLARE_MODELS.binasVerifier, {
+    result: { usage: { prompt_tokens: 1000, completion_tokens: 100 } }
+  });
+  assert.equal(binasMeasured.estimatedNeurons,
     Math.ceil(1000 * 40909 / 1_000_000 + 100 * 290909 / 1_000_000));
 });
 
@@ -686,16 +691,20 @@ test("measured token and Neuron usage persists per model even after a parsing fa
     inputTokens: 12000, outputTokens: 2048, estimatedNeurons: 165
   });
   recordMeasuredUsage(usage, "verifier", {
-    inputTokens: 14000, outputTokens: 2048, estimatedNeurons: 1100
+    inputTokens: 14000, outputTokens: 2048, estimatedNeurons: 400
+  });
+  recordMeasuredUsage(usage, "binasVerifier", {
+    inputTokens: 9000, outputTokens: 900, estimatedNeurons: 840
   });
   assert.deepEqual(usage.measuredUsage, {
-    calls: 2,
-    inputTokens: 26000,
-    outputTokens: 4096,
-    estimatedNeurons: 1265,
+    calls: 3,
+    inputTokens: 35000,
+    outputTokens: 4996,
+    estimatedNeurons: 1405,
     byModel: {
       primary: { calls: 1, inputTokens: 12000, outputTokens: 2048, estimatedNeurons: 165 },
-      verifier: { calls: 1, inputTokens: 14000, outputTokens: 2048, estimatedNeurons: 1100 }
+      verifier: { calls: 1, inputTokens: 14000, outputTokens: 2048, estimatedNeurons: 400 },
+      binasVerifier: { calls: 1, inputTokens: 9000, outputTokens: 900, estimatedNeurons: 840 }
     }
   });
   assert.throws(() => recordMeasuredUsage(usage, "other", {
@@ -708,7 +717,7 @@ test("neuron reservation conservatively budgets extra verifier input even though
   const inputTokens = Math.ceil("question".length / 3);
   const outputTokens = REVIEW_LIMITS.maxOutputTokens;
   const primary = Math.ceil(inputTokens * 9091 / 1_000_000 + outputTokens * 27273 / 1_000_000);
-  const verifier = Math.ceil((inputTokens + outputTokens) * 40909 / 1_000_000 + outputTokens * 290909 / 1_000_000);
+  const verifier = Math.ceil((inputTokens + outputTokens) * 21818 / 1_000_000 + outputTokens * 21818 / 1_000_000);
   assert.equal(small, primary + verifier);
 
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
@@ -1492,17 +1501,21 @@ test("legacy syllabus prompt mismatches are retryable only before prompt version
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 3);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 4);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 1), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 2), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 3), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 3), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 4), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 2), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 3), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 4), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 3), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 4), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"], 3), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_mastery_verb_not_in_syllabus_taxonomy"], 2), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([...issues, "official_answer_alignment_uncertain"], 1), false);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 3), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 4), false);
 });
 
 test("prior review terminality allows one re-review for the legacy prompt mismatch only", () => {
@@ -1513,15 +1526,24 @@ test("prior review terminality allows one re-review for the legacy prompt mismat
   ];
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: issues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 2, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 3, errors: issues }), true);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 3, errors: issues }), false);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 4, errors: issues }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required", reviewPromptVersion: 3,
     errors: ["syllabus_uncertainties_missing"]
   }), false);
   assert.equal(isPriorReviewTerminal({
+    status: "control_required", reviewPromptVersion: 4,
+    errors: ["syllabus_uncertainties_missing"]
+  }), true);
+  assert.equal(isPriorReviewTerminal({
     status: "control_required", reviewPromptVersion: 3,
     errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
   }), true);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required", reviewPromptVersion: 3,
+    errors: ["independent_model_review_failed_or_disagreed"]
+  }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: [...issues, "official_answer_alignment_uncertain"] }), true);
 });
 
@@ -1536,6 +1558,12 @@ test("historical control-required output errors are retryable but substantive co
   }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
+    reviewPromptVersion: 3,
+    errors: ["independent_model_review_failed_or_disagreed"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 4,
     errors: ["independent_model_review_failed_or_disagreed"]
   }), true);
   assert.equal(isPriorReviewTerminal({ status: "machine_verified" }), true);
