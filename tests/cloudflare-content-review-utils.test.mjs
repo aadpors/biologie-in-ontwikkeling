@@ -312,11 +312,12 @@ test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or
   delete missingUsage.result.output.oneOf[0].properties.usage;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingUsage), /token-usage-response/);
 
-  const missingThinking = structuredClone(valid);
+  const validVerifier = makeCloudflareChatSchema(CLOUDFLARE_MODELS.verifier);
+  const missingThinking = structuredClone(validVerifier);
   delete missingThinking.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingThinking), /chat_template_kwargs.enable_thinking/);
 
-  const missingReasoning = structuredClone(valid);
+  const missingReasoning = structuredClone(validVerifier);
   delete missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort=low/);
 
