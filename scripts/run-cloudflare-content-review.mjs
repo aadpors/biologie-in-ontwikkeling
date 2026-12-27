@@ -114,7 +114,7 @@ export function readUsage(filename) {
   }
   const value = readJson(filename, "Cloudflare-verbruiksregister");
   if (value.schemaVersion !== 1) throw new Error("Onbekende versie van het Cloudflare-verbruiksregister.");
-  const dailyQuotaExhaustion = /used up your daily free allocation of [\\d,]+ neurons|daily free allocation exhausted/i
+  const dailyQuotaExhaustion = /used up your daily free allocation of [\d,]+ neurons|daily free allocation exhausted/i
     .test(String(value.modelAccessBlockReason || ""));
   if (value.dayUtc !== utcDay()) {
     return {
