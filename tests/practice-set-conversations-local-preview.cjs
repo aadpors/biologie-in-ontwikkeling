@@ -21,11 +21,22 @@ async function openHome(page, role) {
   await page.locator(`a[data-role="${role}"][href*="${role === "learner" ? "examenoefenen.html" : "toetsen.html"}"]`).click();
 }
 async function openLearnerSet(page) {
+  // Keep the first conversation-list RPC pending long enough to inspect the
+  // very first question render, before any asynchronous status refresh runs.
+  await page.addInitScript(() => { window.__bioscopeDelayConversationSync = true; });
   await openHome(page, "learner");
   try {
     await page.waitForFunction(() => document.body.classList.contains("practice-set-mode"), null, { timeout: 30000 });
     await page.locator("#practiceSetIntro").waitFor({ state: "visible", timeout: 30000 });
     await page.locator('#contextStage [data-question-id="havo-2021-t1-q01"]').waitFor({ state: "visible", timeout: 30000 });
+    const firstRender = await page.locator("#contextStage [data-teacher-chat-slot]").evaluateAll(slots => ({
+      slots: slots.length,
+      buttons: slots.filter(slot => slot.querySelector("button.teacher-chat-icon-button")).length,
+      empty: slots.filter(slot => !slot.querySelector("button.teacher-chat-icon-button")).length
+    }));
+    assert.ok(firstRender.slots > 0, "De preview moet vraaggebonden chatplaatsen renderen.");
+    assert.equal(firstRender.empty, 0,
+      "Alle toegestane vraaggebonden chatknoppen moeten in de eerste vraagrender bestaan, vóór de conversation-RPC terugkomt: " + JSON.stringify(firstRender));
   } catch (error) {
     const diagnostic = await page.evaluate(() => ({
       url: location.href,
