@@ -220,8 +220,9 @@ export function validateCloudflareModelSchema(modelName, schema) {
   }
 
   if (inputProperties.chat_template_kwargs?.type !== "object" ||
-      inputProperties.chat_template_kwargs?.properties?.enable_thinking?.type !== "boolean") {
-    throw new Error("Cloudflare-primary ondersteunt reasoning via chat_template_kwargs.enable_thinking niet aantoonbaar.");
+      inputProperties.chat_template_kwargs?.properties?.enable_thinking?.type !== "boolean" ||
+      inputProperties.chat_template_kwargs?.properties?.clear_thinking?.type !== "boolean") {
+    throw new Error("Cloudflare-primary ondersteunt enable_thinking en clear_thinking niet aantoonbaar.");
   }
 
   const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
