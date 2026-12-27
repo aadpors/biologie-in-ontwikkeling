@@ -14,6 +14,7 @@ import {
   classifyCloudflareError,
   isDailyFreeNeuronAllocationExhausted,
   collectQuestionImages,
+  selectQuestionContextFragments,
   estimateNeuronReserve,
   settleNeuronReservation,
   parseJsonResponse,
@@ -196,10 +197,10 @@ async function callModel(model, system, prompt, images, token, accountId) {
   let requestBody;
   if (model === CLOUDFLARE_MODELS.verifier) {
     if (validatedImages.length > REVIEW_LIMITS.maxVerifierImages) {
-      throw new Error("Clef-verifier ondersteunt maximaal vier bronafbeeldingen; bronselectie vereist controle.");
+      throw new Error("Clef 2-verifier ondersteunt volgens de actuele API-schemaresponse maximaal vier bronafbeeldingen; bronselectie vereist controle.");
     }
     requestBody = {
-      model: "clef",
+      model: "clef-2",
       state: prompt.state,
       questions: prompt.questions,
       images: validatedImages
@@ -513,6 +514,24 @@ async function main() {
   const verifiedImageCache = new Map();
   for (const group of output.stoppedReason ? [] : batch.groups) {
     for (const question of group.questions) {
+      const contextScope = selectQuestionContextFragments(group, question);
+      if (!contextScope.valid) {
+        output.results.push({
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          bundlePath: question.bundlePath,
+          bundleSha256: question.bundleSha256,
+          status: "control_required",
+          imageCount: 0,
+          imageIntegrity: "not_verified",
+          errors: [contextScope.reason],
+          reviewer: null
+        });
+        continue;
+      }
+      const questionGroup = contextScope.scoped
+        ? { ...group, context: { ...(group.context || {}), fragments: contextScope.fragments } }
+        : group;
       const images = collectQuestionImages(group, question, REVIEW_LIMITS.maxImagesPerQuestion, { sourceCommit: repositoryCommit });
       if (!images.valid) {
         output.results.push({
@@ -597,9 +616,9 @@ async function main() {
             editorialNotes: question.editorialNotes || [],
             preparedHints: selectedLane === "binas" ? question.preparedHints || [] : []
           }, {
-            title: group.context.title,
-            description: group.context.description,
-            fragments: (group.context.fragments || []).map(fragment => ({ title: fragment.title }))
+            title: questionGroup.context.title,
+            description: questionGroup.context.description,
+            fragments: (questionGroup.context.fragments || []).map(fragment => ({ title: fragment.title }))
           });
           examPdfPages = await searchExamPdfPages({
             token: examD1ReadToken,
@@ -609,7 +628,7 @@ async function main() {
             period: group.exam.period,
             sourceCommit: batch.sourceSnapshot.sourceCommit,
             queries: [searchText],
-            contextPageNumbers: (group.context.fragments || [])
+            contextPageNumbers: (questionGroup.context.fragments || [])
               .map(fragment => Number(fragment.pageNumber))
               .filter(pageNumber => Number.isInteger(pageNumber) && pageNumber > 0)
           });
@@ -645,7 +664,10 @@ async function main() {
         output.stoppedReason = "exam_pdf_page_evidence_missing";
         break;
       }
-      const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex, examPdfPages });
+      const prompts = reviewPrompts({
+        lane: selectedLane, question, group: questionGroup, taxonomy, binasIndex,
+        examPdfPages, images: images.images
+      });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
 
