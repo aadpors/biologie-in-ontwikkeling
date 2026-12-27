@@ -81,6 +81,11 @@ test("daily Workers AI Free allocation exhaustion is detected as temporary quota
   assert.equal(isDailyFreeNeuronAllocationExhausted(""), false);
 });
 
+test("daily neuron budget is the full Free allowance and supports larger bounded batches", () => {
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
+  assert.equal(REVIEW_LIMITS.maxQuestionsPerRun, 16);
+});
+
 test("model configuration uses the selected two independent vision models", () => {
   assert.equal(CLOUDFLARE_MODELS.primary, "@cf/google/gemma-4-26b-a4b-it");
   assert.equal(CLOUDFLARE_MODELS.verifier, "@cf/qwen/qwen3.8-27b");
