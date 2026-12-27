@@ -233,6 +233,34 @@ function addContextImages(group, bundle) {
       group.contextImages.push(image);
     }
   }
+
+  const fragments = Array.isArray(group.context.fragments) ? group.context.fragments : [];
+  const fragmentKeys = new Set(fragments.map(fragment => fragment.id || [
+    fragment.title || "", fragment.order ?? "", fragment.pageNumber ?? ""
+  ].join("|")));
+  for (const fragment of Array.isArray(bundle.context?.fragments) ? bundle.context.fragments : []) {
+    const normalized = {
+      id: fragment.id || null,
+      title: fragment.title || null,
+      order: fragment.order ?? null,
+      pageNumber: fragment.pageNumber ?? null
+    };
+    const key = normalized.id || [
+      normalized.title || "", normalized.order ?? "", normalized.pageNumber ?? ""
+    ].join("|");
+    if (!fragmentKeys.has(key)) {
+      fragmentKeys.add(key);
+      fragments.push(normalized);
+    }
+  }
+  fragments.sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0));
+  group.context.fragments = fragments;
+
+  const questionNumbers = new Set(Array.isArray(group.context.questionNumbers) ? group.context.questionNumbers : []);
+  for (const number of Array.isArray(bundle.context?.questionNumbers) ? bundle.context.questionNumbers : []) {
+    if (Number.isInteger(Number(number))) questionNumbers.add(Number(number));
+  }
+  group.context.questionNumbers = [...questionNumbers].sort((a, b) => a - b);
 }
 
 function sortGroups(groups) {
