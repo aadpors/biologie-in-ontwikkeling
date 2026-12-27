@@ -580,12 +580,18 @@ async function main() {
       const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex, examPdfPages });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
-      if (usage.estimatedNeuronsReserved + reserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
-        output.stoppedReason = "internal_daily_neuron_budget";
-        break;
-      }
 
-      // Reserve the complete primary+reviewer pair before the first request. A lost response must not trigger an unbudgeted retry.
+      // Track a conservative estimate for audit only. Do not pre-emptively stop
+      // at an estimated 10,000-Neuron ceiling: estimates can overstate actual
+      // usage, and Cloudflare itself enforces the real Free daily allocation.
+      // If Cloudflare returns the exhausted-allocation response, persist the
+      // UTC-day cooldown and resume automatically after its reset.
+      usage.estimatedNeuronsReserved += reserve;
+      usage.lastUpdatedAt = new Date().toISOString();
+      persistUsage(usagePath, usage);
+
+      // Record the estimate before the primary+reviewer pair so a lost response
+      // is visible in the local usage ledger.
       usage.estimatedNeuronsReserved += reserve;
       usage.lastUpdatedAt = new Date().toISOString();
       persistUsage(usagePath, usage);
