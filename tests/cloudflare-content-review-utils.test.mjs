@@ -1206,7 +1206,7 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
     choice.specification_ref === "P3.2, specificatie 1"
   ));
   assert.equal(syllabusPrompts.primary.source.question.classification, undefined);
-  assert.equal(syllabusPrompts.primary.source.currentRubric.from2029, undefined);
+  assert.equal(syllabusPrompts.primary.source.currentRubric, undefined);
   assert.deepEqual(syllabusPrompts.primary.source.existingBiNaSResources, []);
   assert.deepEqual(syllabusPrompts.primary.source.existingHints, []);
   assert.equal(JSON.stringify(syllabusPrompts.primary.source).includes("from2029"), false);
