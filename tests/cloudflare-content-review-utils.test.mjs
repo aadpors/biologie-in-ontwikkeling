@@ -52,7 +52,7 @@ const question = {
   rubric: { current: { framework_id: "havo-current-ce-2028" } }
 };
 
-const havoP3SpecificationText = "P3.2 Duurzame ontwikkeling (D4.2)\\nSpecificatie\\nDe kandidaat kan in een context:\\n1 beoordelen hoe voedselproductie en ecosysteemgevolgen samenhangen.";
+const havoP3SpecificationText = "P3.2 Duurzame ontwikkeling (D4.2)\nSpecificatie\nDe kandidaat kan in een context:\n1 beoordelen hoe voedselproductie en ecosysteemgevolgen samenhangen.";
 
 const taxonomy = {
   levels: {
