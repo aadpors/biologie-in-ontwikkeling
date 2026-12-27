@@ -181,9 +181,10 @@ test("daily neuron budget is the full Free allowance and supports larger bounded
   assert.equal(REVIEW_LIMITS.maxQuestionsPerRun, 16);
 });
 
-test("model configuration uses the selected two independent vision models", () => {
+test("model configuration separates the syllabus verifier from the private BiNaS verifier", () => {
   assert.equal(CLOUDFLARE_MODELS.primary, "@cf/google/gemma-4-26b-a4b-it");
-  assert.equal(CLOUDFLARE_MODELS.verifier, "@cf/qwen/qwen3.8-27b");
+  assert.equal(CLOUDFLARE_MODELS.verifier, "@cf/cloudflare/clef");
+  assert.equal(CLOUDFLARE_MODELS.binasVerifier, "@cf/qwen/qwen3.8-27b");
 });
 
 function makeCloudflareChatSchema(modelName) {
@@ -472,7 +473,7 @@ test("incomplete model JSON is retryable and logs safe output diagnostics withou
 });
 
 test("daily review budget matches the full Cloudflare Workers AI Free allowance", () => {
-  assert.equal(REVIEW_LIMITS.maxOutputTokens, 2048);
+  assert.equal(REVIEW_LIMITS.maxOutputTokens, 4096);
   assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
 });
 
@@ -1525,7 +1526,11 @@ function createBinasApplyFixture(t, { status = "candidate_requires_private_binas
     lane: "binas",
     purpose: "machine_review_candidate_not_approval",
     reviewPromptVersion: CLOUDFLARE_REVIEW_PROMPT_VERSION,
-    models: CLOUDFLARE_MODELS,
+    models: {
+      primary: CLOUDFLARE_MODELS.primary,
+      verifier: CLOUDFLARE_MODELS.binasVerifier,
+      binasVerifier: CLOUDFLARE_MODELS.binasVerifier
+    },
     repositoryCommit,
     createdAt: "2026-12-25T10:00:00.000Z",
     selectedQuestionCount: 1,
