@@ -550,6 +550,32 @@ export function selectQuestionContextFragments(group, question) {
   };
 }
 
+export function scopeQuestionContext(group, question) {
+  const scope = selectQuestionContextFragments(group, question);
+  if (!scope.valid) return { valid: false, reason: scope.reason, group: null };
+
+  const questionNumber = Number(question?.questionNumber);
+  if (!Number.isInteger(questionNumber) || questionNumber < 1) {
+    return { valid: false, reason: "context_fragment_metadata_ambiguous", group: null };
+  }
+
+  const context = group?.context && typeof group.context === "object" ? group.context : {};
+  return {
+    valid: true,
+    reason: null,
+    group: {
+      ...group,
+      context: {
+        ...context,
+        fragments: scope.scoped ? scope.fragments : (Array.isArray(context.fragments) ? context.fragments : []),
+        // The review concerns one question. Do not expose the whole context
+        // group's question range, which can include questions after this one.
+        questionNumbers: [questionNumber]
+      }
+    }
+  };
+}
+
 function selectQuestionContextImages(group, question) {
   const images = Array.isArray(group?.contextImages) ? group.contextImages : [];
   if (!images.length) return { valid: true, images: [], reason: null };
