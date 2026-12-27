@@ -763,6 +763,7 @@ async function main() {
           resultRecord.reviewer = independent.reviewer;
           resultRecord.reviewerDiagnostics = {
             confidence: independent.reviewer?.confidence || null,
+            decisionEvidence: independent.reviewer?.decisionEvidence || null,
             issues: independent.errors
           };
           if (!independent.valid) {
