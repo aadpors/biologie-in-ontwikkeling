@@ -239,7 +239,10 @@ function makeCloudflareChatSchema(modelName) {
               max_completion_tokens: { type: "integer" },
               chat_template_kwargs: {
                 type: "object",
-                properties: { enable_thinking: { type: "boolean" } }
+                properties: {
+                  enable_thinking: { type: "boolean" },
+                  clear_thinking: { type: "boolean" }
+                }
               },
               ...(modelName === CLOUDFLARE_MODELS.binasVerifier
                 ? { reasoning_effort: { anyOf: [{ type: "string", enum: ["low", "medium", "xhigh"] }] } }
@@ -351,7 +354,11 @@ test("Workers AI schema preflight blocks incomplete Gemma chat or Clef decision 
 
   const missingThinking = structuredClone(valid);
   delete missingThinking.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingThinking), /chat_template_kwargs.*thinking/);
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingThinking), /enable_thinking.*clear_thinking/);
+
+  const missingClearThinking = structuredClone(valid);
+  delete missingClearThinking.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs.properties.clear_thinking;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingClearThinking), /enable_thinking.*clear_thinking/);
 
   const clef = makeClefSchema();
   const missingQuestions = structuredClone(clef);
