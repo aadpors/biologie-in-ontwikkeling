@@ -74,14 +74,24 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   // scroll its actual nearest scrollable ancestor rather than assuming that
   // the document window owns every scroll position.
   await page.evaluate(() => {
-    document.documentElement.style.scrollBehavior = "auto";
-    document.body.style.scrollBehavior = "auto";
+    document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
+    document.body.style.setProperty("scroll-behavior", "auto", "important");
   });
-  await link.evaluate(element => element.scrollIntoView({
-    block: "center",
-    inline: "nearest",
-    behavior: "auto"
-  }));
+  await link.evaluate(element => {
+    const root = document.scrollingElement;
+    const rect = element.getBoundingClientRect();
+    const targetTop = root.scrollTop + rect.top - (window.innerHeight - rect.height) / 2;
+    // Assigning the actual scrolling element's scrollTop cancels any older
+    // smooth-scroll animation and creates a deterministic test baseline.
+    root.scrollTop = Math.max(0, targetTop);
+  });
+  await page.waitForFunction(() => {
+    const element = document.querySelector("#contextStage .teacher-chat-icon-button");
+    if (!element) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom <= window.innerHeight &&
+      Math.abs(rect.top + rect.height / 2 - window.innerHeight / 2) < 3;
+  }, null, { timeout: 5000 });
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
