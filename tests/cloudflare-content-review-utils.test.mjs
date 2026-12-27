@@ -398,7 +398,7 @@ function catalogueEntry(name) {
   };
 }
 
-test("Workers AI catalogue preflight accepts the exact free-plan models and conservative Clef rate", () => {
+test("Workers AI catalogue preflight accepts Clef input-only billing on the Free-compatible model set", () => {
   const entries = Object.values(CLOUDFLARE_MODELS).map(catalogueEntry);
   const result = validateCloudflareModelCatalog(entries);
   assert.deepEqual(result.map(item => item.name), Object.values(CLOUDFLARE_MODELS));
@@ -789,7 +789,8 @@ test("measured usage must be present before the runner can continue", () => {
     result: { usage: { prompt_tokens: 1000, completion_tokens: 100 } }
   });
   assert.equal(verifierMeasured.estimatedNeurons,
-    Math.ceil(1000 * 21818 / 1_000_000 + 100 * 21818 / 1_000_000));
+    Math.ceil(1000 * 21818 / 1_000_000),
+    "Clef output tokens must not be charged in the Neuron estimate.");
   const binasMeasured = responseNeurons(CLOUDFLARE_MODELS.binasVerifier, {
     result: { usage: { prompt_tokens: 1000, completion_tokens: 100 } }
   });
@@ -836,9 +837,10 @@ test("neuron reservation budgets Gemma reasoning and Clef bounded decisions sepa
     REVIEW_LIMITS.maxOutputTokens * CLOUDFLARE_NEURON_RATES.primary.output / 1_000_000
   );
   const verifier = Math.ceil(
-    inputTokens * CLOUDFLARE_NEURON_RATES.verifier.input / 1_000_000 +
-    REVIEW_LIMITS.maxVerifierOutputTokens * CLOUDFLARE_NEURON_RATES.verifier.output / 1_000_000
+    inputTokens * CLOUDFLARE_NEURON_RATES.verifier.input / 1_000_000
   );
+  assert.equal(CLOUDFLARE_NEURON_RATES.verifier.output, 0,
+    "Clef output is not billed and must not consume the daily Free Neuron estimate.");
   assert.equal(small, primary + verifier);
 
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
