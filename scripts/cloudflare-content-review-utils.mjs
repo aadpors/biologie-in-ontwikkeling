@@ -62,9 +62,8 @@ export function cloudflareModelRequestOptions(modelName) {
 
 export const CLOUDFLARE_NEURON_RATES = Object.freeze({
   primary: Object.freeze({ input: 9091, output: 27273 }),
-  // Clef 2's catalogue lists $0.24/M input tokens and no separate output price.
-  // Use that same rate for output estimates until Analytics proves otherwise.
-  verifier: Object.freeze({ input: 21818, output: 21818 }),
+  // Clef 2 charges only for input tokens; output tokens are not billed.
+  verifier: Object.freeze({ input: 21818, output: 0 }),
   binasVerifier: Object.freeze({ input: 40909, output: 290909 })
 });
 
@@ -104,9 +103,8 @@ export function validateCloudflareModelCatalog(models) {
     const catalogueOutputPrice = Array.isArray(priceList)
       ? priceList.find(item => item?.unit === "per M output tokens" && item?.currency === "USD")?.price
       : null;
-    // Clef's current model catalogue publishes only an input price. Conservatively
-    // use the input rate for outputs until account Analytics establishes otherwise.
-    const outputPrice = catalogueOutputPrice ?? (role === "verifier" ? inputPrice : null);
+    // Cloudflare documents Clef input-only billing: output tokens are free.
+    const outputPrice = catalogueOutputPrice ?? (role === "verifier" ? 0 : null);
     if (inputPrice === undefined || inputPrice === null ||
         outputPrice === undefined || outputPrice === null ||
         !Number.isFinite(Number(inputPrice)) || !Number.isFinite(Number(outputPrice))) {
