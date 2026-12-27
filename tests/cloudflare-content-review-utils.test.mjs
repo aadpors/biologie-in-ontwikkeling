@@ -26,6 +26,8 @@ import {
   REVIEW_LIMITS,
   validateBinasResult,
   validateSyllabusResult,
+  buildSyllabusSpecificationChoices,
+  parseClefSyllabusDecision,
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
   reviewPrompts,
@@ -70,7 +72,7 @@ const reviewTaxonomy = {
   rubriceringGuidance2028: {
     ...taxonomy.rubriceringGuidance2028,
     specificationTextByLevel: {
-      havo: { content: "P3.2, specificatie 1 — Duurzame ontwikkeling" }
+      havo: { content: "P3.2 Duurzame ontwikkeling (D4.2)\nSpecificatie\nDe kandidaat kan in een context:\n1 duurzame ontwikkeling beoordelen aan de hand van de gevolgen voor ecosystemen en de leefomgeving." }
     }
   }
 };
@@ -239,7 +241,7 @@ function makeCloudflareChatSchema(modelName) {
                 type: "object",
                 properties: { enable_thinking: { type: "boolean" } }
               },
-              ...(modelName === CLOUDFLARE_MODELS.verifier
+              ...(modelName === CLOUDFLARE_MODELS.binasVerifier
                 ? { reasoning_effort: { anyOf: [{ type: "string", enum: ["low", "medium", "xhigh"] }] } }
                 : {})
             }
@@ -269,32 +271,75 @@ function makeCloudflareChatSchema(modelName) {
   };
 }
 
-test("both vision models use direct structured output; Qwen keeps low reasoning effort", () => {
-  assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.primary), {
-    chat_template_kwargs: { enable_thinking: false }
+function makeClefSchema() {
+  const decision = type => ({
+    type: "object",
+    properties: { type: { type: "string", enum: [type] } }
   });
-  assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.verifier), {
+  return {
+    result: {
+      input: {
+        type: "object",
+        required: ["model", "state", "questions"],
+        properties: {
+          model: { type: "string" },
+          state: {},
+          questions: {
+            type: "object",
+            maxProperties: 64,
+            additionalProperties: { oneOf: [decision("choice"), decision("noul"), decision("score")] }
+          },
+          images: {
+            type: "array",
+            maxItems: 4,
+            items: { anyOf: [{ type: "string", title: "Data URL", pattern: "^data:" }] }
+          }
+        }
+      },
+      output: {
+        type: "object",
+        contentType: "application/json",
+        properties: {
+          answers: { type: "object" },
+          usage: {
+            type: "object",
+            properties: { input_tokens: { type: "integer" }, output_tokens: { type: "integer" } }
+          }
+        }
+      }
+    }
+  };
+}
+
+test("Gemma reasoning is enabled; Clef is the structured syllabus verifier; Qwen remains separate for BiNaS", () => {
+  assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.primary), {
+    chat_template_kwargs: { enable_thinking: true, clear_thinking: true }
+  });
+  assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.verifier), {});
+  assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.binasVerifier), {
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 4);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
-test("Workers AI schema preflight accepts the exact multimodal chat, JSON and usage fields used by the runner", () => {
-  for (const name of Object.values(CLOUDFLARE_MODELS)) {
-    const result = validateCloudflareModelSchema(name, makeCloudflareChatSchema(name));
-    assert.equal(result.messagesInput, true);
-    assert.equal(result.imageUrlInput, true);
-    assert.equal(result.jsonResponseMode, true);
-    assert.equal(result.completionTokenLimit, true);
-    assert.equal(result.usageMetadata, true);
-    assert.equal(result.thinkingDisabled, true);
-  }
+test("Workers AI schema preflight accepts Gemma chat reasoning, Qwen chat and Clef choice/noul decisions", () => {
+  const primary = validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary));
+  assert.equal(primary.messagesInput, true);
+  assert.equal(primary.reasoningEnabled, true);
+  const binas = validateCloudflareModelSchema(CLOUDFLARE_MODELS.binasVerifier, makeCloudflareChatSchema(CLOUDFLARE_MODELS.binasVerifier));
+  assert.equal(binas.messagesInput, true);
+  const clef = validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, makeClefSchema());
+  assert.equal(clef.decisionInput, true);
+  assert.equal(clef.choiceQuestions, true);
+  assert.equal(clef.binaryQuestions, true);
+  assert.equal(clef.imageDataUrlInput, true);
+  assert.equal(clef.usageMetadata, true);
 });
 
-test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or usage fields", () => {
+test("Workers AI schema preflight blocks incomplete Gemma chat or Clef decision contracts", () => {
   const valid = makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary);
-
   const missingMessages = structuredClone(valid);
   missingMessages.result.input.anyOf[0].oneOf[1].required = ["prompt"];
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingMessages), /messages-invoer/);
@@ -304,114 +349,83 @@ test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or
     .properties.content.anyOf[1].items.properties.type.enum = ["text"];
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingImage), /image_url- en tekstonderdelen/);
 
-  const missingJson = structuredClone(valid);
-  delete missingJson.result.input.anyOf[0].oneOf[1].properties.response_format;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingJson), /response_format=json_object/);
-
-  const missingUsage = structuredClone(valid);
-  delete missingUsage.result.output.oneOf[0].properties.usage;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingUsage), /token-usage-response/);
-
-  const validVerifier = makeCloudflareChatSchema(CLOUDFLARE_MODELS.verifier);
-  const missingThinking = structuredClone(validVerifier);
+  const missingThinking = structuredClone(valid);
   delete missingThinking.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingThinking), /chat_template_kwargs.enable_thinking/);
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingThinking), /chat_template_kwargs.*thinking/);
 
-  const missingReasoning = structuredClone(validVerifier);
-  delete missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort=low/);
+  const clef = makeClefSchema();
+  const missingQuestions = structuredClone(clef);
+  delete missingQuestions.result.input.properties.questions;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingQuestions), /model\/state\/questions/);
 
-  const missingThinkingControl = makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary);
-  delete missingThinkingControl.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
-  assert.throws(
-    () => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingThinkingControl),
-    /chat_template_kwargs.*thinking/
-  );
+  const missingImage = structuredClone(clef);
+  delete missingImage.result.input.properties.images;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingImage), /inline afbeeldingen/);
+
+  const missingUsage = structuredClone(clef);
+  delete missingUsage.result.output.properties.usage;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingUsage), /token-usage-response/);
 });
 
-test("Workers AI catalog preflight accepts only the configured free-plan vision models", () => {
-  const entry = name => {
-    const prices = name === CLOUDFLARE_MODELS.primary
-      ? [{ unit: "per M input tokens", price: 0.1, currency: "USD" }, { unit: "per M output tokens", price: 0.3, currency: "USD" }]
+function catalogueEntry(name) {
+  const prices = name === CLOUDFLARE_MODELS.primary
+    ? [{ unit: "per M input tokens", price: 0.1, currency: "USD" }, { unit: "per M output tokens", price: 0.3, currency: "USD" }]
+    : name === CLOUDFLARE_MODELS.verifier
+      ? [{ unit: "per M input tokens", price: 0.24, currency: "USD" }]
       : [{ unit: "per M input tokens", price: 0.45, currency: "USD" }, { unit: "per M output tokens", price: 3.2, currency: "USD" }];
-    return {
-      name,
-      task: { name: "Text Generation" },
-      properties: [
-        { property_id: "vision", value: "true" },
-        { property_id: "context_window", value: "256000" },
-        { property_id: "price", value: prices }
-      ]
-    };
-  };
-  const result = validateCloudflareModelCatalog([
-    entry(CLOUDFLARE_MODELS.primary),
-    entry(CLOUDFLARE_MODELS.verifier)
-  ]);
-  assert.deepEqual(result.map(item => item.name), [
-    CLOUDFLARE_MODELS.primary,
-    CLOUDFLARE_MODELS.verifier
-  ]);
-  assert.deepEqual(result[0].neuronRates, CLOUDFLARE_NEURON_RATES.primary);
-  assert.deepEqual(result[1].neuronRates, CLOUDFLARE_NEURON_RATES.verifier);
-});
-
-test("Workers AI catalog preflight blocks Paid-only or non-vision models", () => {
-  const entry = name => ({
+  return {
     name,
     task: { name: "Text Generation" },
     properties: [
       { property_id: "vision", value: "true" },
-      { property_id: "price", value: name === CLOUDFLARE_MODELS.primary
-        ? [{ unit: "per M input tokens", price: 0.1, currency: "USD" }, { unit: "per M output tokens", price: 0.3, currency: "USD" }]
-        : [{ unit: "per M input tokens", price: 0.45, currency: "USD" }, { unit: "per M output tokens", price: 3.2, currency: "USD" }] }
+      { property_id: "context_window", value: "256000" },
+      { property_id: "price", value: prices }
     ]
-  });
-  const paid = entry(CLOUDFLARE_MODELS.primary);
+  };
+}
+
+test("Workers AI catalogue preflight accepts the exact free-plan models and conservative Clef rate", () => {
+  const entries = Object.values(CLOUDFLARE_MODELS).map(catalogueEntry);
+  const result = validateCloudflareModelCatalog(entries);
+  assert.deepEqual(result.map(item => item.name), Object.values(CLOUDFLARE_MODELS));
+  assert.deepEqual(result[0].neuronRates, CLOUDFLARE_NEURON_RATES.primary);
+  assert.deepEqual(result[1].neuronRates, CLOUDFLARE_NEURON_RATES.verifier);
+  assert.deepEqual(result[2].neuronRates, CLOUDFLARE_NEURON_RATES.binasVerifier);
+});
+
+test("Workers AI catalogue preflight blocks Paid-only, non-vision and repriced models", () => {
+  const paid = catalogueEntry(CLOUDFLARE_MODELS.primary);
   paid.properties.push({ property_id: "require_workers_paid", value: "true" });
   assert.throws(() => validateCloudflareModelCatalog([
-    paid,
-    entry(CLOUDFLARE_MODELS.verifier)
+    paid, catalogueEntry(CLOUDFLARE_MODELS.verifier), catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
   ]), /CLOUDFLARE_PAID_MODEL_BLOCKED/);
 
-  const noVision = entry(CLOUDFLARE_MODELS.verifier);
+  const noVision = catalogueEntry(CLOUDFLARE_MODELS.verifier);
   noVision.properties[0].value = "false";
   assert.throws(() => validateCloudflareModelCatalog([
-    entry(CLOUDFLARE_MODELS.primary),
-    noVision
+    catalogueEntry(CLOUDFLARE_MODELS.primary), noVision, catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
   ]), /ondersteunt geen beeldinvoer/);
 
-  const repriced = entry(CLOUDFLARE_MODELS.primary);
+  const repriced = catalogueEntry(CLOUDFLARE_MODELS.primary);
   repriced.properties.find(property => property.property_id === "price").value[0].price = 0.11;
   assert.throws(() => validateCloudflareModelCatalog([
-    repriced,
-    entry(CLOUDFLARE_MODELS.verifier)
+    repriced, catalogueEntry(CLOUDFLARE_MODELS.verifier), catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
   ]), /tokenprijs gewijzigd/);
 
-  const missingPrice = entry(CLOUDFLARE_MODELS.verifier);
+  const missingPrice = catalogueEntry(CLOUDFLARE_MODELS.verifier);
   missingPrice.properties = missingPrice.properties.filter(property => property.property_id !== "price");
   assert.throws(() => validateCloudflareModelCatalog([
-    entry(CLOUDFLARE_MODELS.primary),
-    missingPrice
+    catalogueEntry(CLOUDFLARE_MODELS.primary), missingPrice, catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
   ]), /mist USD-tokenprijzen/);
 });
 
-test("Workers AI catalog preflight rejects missing or duplicate model entries", () => {
-  const entry = name => ({
-    name,
-    task: { name: "Text Generation" },
-    properties: [
-      { property_id: "vision", value: "true" },
-      { property_id: "price", value: name === CLOUDFLARE_MODELS.primary
-        ? [{ unit: "per M input tokens", price: 0.1, currency: "USD" }, { unit: "per M output tokens", price: 0.3, currency: "USD" }]
-        : [{ unit: "per M input tokens", price: 0.45, currency: "USD" }, { unit: "per M output tokens", price: 3.2, currency: "USD" }] }
-    ]
-  });
-  assert.throws(() => validateCloudflareModelCatalog([entry(CLOUDFLARE_MODELS.primary)]), /ontbreekt of is dubbel/);
+test("Workers AI catalogue preflight rejects missing or duplicate model entries", () => {
+  assert.throws(() => validateCloudflareModelCatalog([catalogueEntry(CLOUDFLARE_MODELS.primary)]), /ontbreekt of is dubbel/);
   assert.throws(() => validateCloudflareModelCatalog([
-    entry(CLOUDFLARE_MODELS.primary),
-    entry(CLOUDFLARE_MODELS.primary),
-    entry(CLOUDFLARE_MODELS.verifier)
+    catalogueEntry(CLOUDFLARE_MODELS.primary),
+    catalogueEntry(CLOUDFLARE_MODELS.primary),
+    catalogueEntry(CLOUDFLARE_MODELS.verifier),
+    catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
   ]), /ontbreekt of is dubbel/);
 });
 
@@ -1103,8 +1117,9 @@ test("published exam PDF pages are included as untrusted evidence for both revie
   });
   assert.equal(prompts.primary.source.examSourcePages[0].pageNumber, 6);
   assert.match(prompts.primary.source.examSourcePages[0].pageText, /hartslag/);
-  assert.equal(prompts.reviewer().independentSource.examSourcePages[0].sourcePdfSha256, "b".repeat(64));
-  assert.equal(prompts.reviewer().independentSource.currentRubric, undefined);
+  assert.equal(prompts.reviewer.state.examSourcePages[0].sourcePdfSha256, "b".repeat(64));
+  assert.equal(prompts.reviewer.state.currentRubric, undefined);
+  assert.equal(prompts.reviewer.state.question?.classification, undefined);
   assert.match(prompts.system, /originele opgaven-PDF-pagina's/);
 });
 
@@ -1138,10 +1153,18 @@ test("review prompts state the same minimum evidence lengths as deterministic va
     reviewTaxonomy.rubriceringGuidance2028.masteryLevels.havo
   );
   assert.deepEqual(
-    syllabusPrompts.primary.validMasteryPairs,
+    syllabusPrompts.primary.validMasteryPairs.map(({ mastery_level, mastery_verb }) => ({ mastery_level, mastery_verb })),
     Object.entries(reviewTaxonomy.rubriceringGuidance2028.masteryLevels.havo)
       .flatMap(([mastery_level, verbs]) => verbs.map(mastery_verb => ({ mastery_level, mastery_verb })))
   );
+  assert.equal(syllabusPrompts.reviewer.model, "clef");
+  assert.equal(syllabusPrompts.reviewer.questions.primary_specification.type, "choice");
+  assert.equal(syllabusPrompts.reviewer.questions.additional_match.type, "noul");
+  assert.ok(syllabusPrompts.reviewer.specificationChoices.some(choice =>
+    choice.specification_ref === "P3.2, specificatie 1"
+  ));
+  assert.equal(syllabusPrompts.reviewer.state.question?.classification, undefined);
+  assert.equal(JSON.stringify(syllabusPrompts.reviewer).includes("from2029"), false);
   assert.match(syllabusPrompts.system, /uncertainties is altijd een verplicht top-level JSON-array/);
   assert.match(syllabusPrompts.system, /geen synoniemen, eigen formuleringen/);
 
