@@ -192,7 +192,7 @@ export const REVIEW_LIMITS = Object.freeze({
   // Cloudflare Workers AI Free allowance: 10,000 Neurons per account per UTC day.
   // Cloudflare enforces the hard limit; keep the internal review budget aligned with it.
   dailyEstimatedNeurons: 10000,
-  maxQuestionsPerRun: 8,
+  maxQuestionsPerRun: 16,
   maxImagesPerQuestion: 8,
   maxOutputTokens: 2048,
   imageTokenReserve: 8192
