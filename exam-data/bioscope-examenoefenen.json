@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "a106978b4b0cc9e5a23adce0f1af3db5776ae4997c6cd4715110911769cd4c85",
+    "publishedFingerprint": "4f22f684b69067b5a4d9a1cbe79265c27f73fae93cfe046335d5392141e7bd6a",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "9e797f3145fa9469c3b22fde9c4547fd23cc4996",
+    "programmeRubricSha": "48a740bf3043f03a7984249641ee0316f5adbc2c",
     "contextTitlesPath": "scripts/exam-context-titles.json",
     "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
     "contextGroupOverridesPath": "scripts/exam-context-group-overrides.json",
@@ -32212,18 +32212,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De leerling benoemt de onafhankelijke en afhankelijke variabele in een vergelijkend veldonderzoek. Dit valt binnen A5 · Onderzoeken; het bijbehorende concept is Onderzoeken.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De leerling moet de onafhankelijke en afhankelijke variabele benoemen in een beschreven onderzoek naar bloedzuigers.",
+            "evidence": "De vraag vraagt expliciet: 'Wat is in het onderzoek van Felix en Koese de onafhankelijke variabele? En wat is de afhankelijke variabele?'",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "detail_review_pending_control_required"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -32690,18 +32691,19 @@
             ],
             "endterm": "O2 · Zelfregulatie van het organisme",
             "concept_code": "O2.1 Homeostase",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent boezemfibrilleren aan het ECG; dit betreft de regulatie van de hartactiviteit.",
+            "specification_ref": "O2.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "Herkennen",
+            "rationale": "De vraag vraagt om het herkennen van een specifiek ECG-patroon (boezemfibrilleren) dat voortkomt uit een verstoring van de hartactiviteit/homeostase.",
+            "evidence": "De vraag vraagt: 'Welk van de onderstaande ecg's zou hij kunnen hebben als er sprake is van boezemfibrilleren?'. Dit vereist het herkennen van het patroon.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "detail_review_pending_control_required"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -32864,7 +32866,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -32947,7 +32949,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
