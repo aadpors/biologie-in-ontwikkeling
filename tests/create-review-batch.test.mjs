@@ -101,6 +101,37 @@ function build(data, lane, limit = 8, priorityExamKeys = []) {
   });
 }
 
+test("shared context group merges every context fragment and image before question-specific filtering", () => {
+  const data = fixture();
+  const secondId = "havo-2022-t1-q02";
+  const secondEntry = data.manifest.questions[secondId];
+  const secondBundle = data.bundles[secondEntry.bundlePath];
+  secondBundle.context.fragments.push({
+    id: "auto-context-before-p3-q2",
+    title: "Tweede contextfragment",
+    order: 2,
+    pageNumber: 3
+  });
+  secondBundle.images.push({
+    kind: "context",
+    alt: "Contextfragment 2",
+    url: "https://example.test/context-2.png",
+    sha256: hash("ctx-2"),
+    contentType: "image/png"
+  });
+  const serialized = JSON.stringify(secondBundle, null, 2) + "\n";
+  secondEntry.bundleSha256 = hash(serialized);
+
+  const result = build(data, "syllabus");
+  const sharedGroup = result.groups.find(group => group.context.id === "shared-context");
+  assert.ok(sharedGroup);
+  assert.deepEqual(sharedGroup.context.fragments.map(fragment => fragment.order), [1, 2]);
+  assert.equal(sharedGroup.context.questionNumbers.includes(1), true);
+  assert.equal(sharedGroup.context.questionNumbers.includes(2), true);
+  assert.equal(sharedGroup.contextImages.length, 2);
+  assert.ok(sharedGroup.contextImages.some(image => image.alt === "Contextfragment 2"));
+});
+
 test("syllabus queue keeps a shared context group together even when that exceeds the requested question limit", () => {
   const data = fixture();
   const result = build(data, "syllabus", 1);
