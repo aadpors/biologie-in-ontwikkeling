@@ -812,7 +812,15 @@ function practiceSetConversationUrl(questionId,conversationId=null){
 }
 function teacherConversationSlotMarkup(q){
  if(!activePracticeSet||!learnerSession)return "";
- return '<div class="teacher-question-conversation" data-teacher-chat-slot="'+esc(q.id)+'"></div>';
+ const existing=practiceSetConversations.get(q.id);
+ if(!activePracticeSet.settings?.allow_teacher_questions&&!existing){
+  return '<div class="teacher-question-conversation" data-teacher-chat-slot="'+esc(q.id)+'"></div>';
+ }
+ const unread=Number(existing?.unread_for_learner_count||0);
+ const title=existing?"Open gesprek met docent bij deze vraag":"Stel een vraag aan je docent";
+ const ariaLabel=unread>0?title+". "+unread+" ongelezen "+(unread===1?"bericht":"berichten")+".":title;
+ const unreadDot=unread>0?'<span class="conversation-unread-dot" aria-hidden="true"></span>':"";
+ return '<div class="teacher-question-conversation" data-teacher-chat-slot="'+esc(q.id)+'"><button type="button" class="teacher-chat-icon-button" title="'+esc(title)+'" aria-label="'+esc(ariaLabel)+'"><span class="teacher-chat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg></span>'+unreadDot+'</button><span class="teacher-chat-icon-label">'+(existing?"Gesprek met docent":"Vraag stellen aan docent")+'</span></div>';
 }
 function renderTeacherConversationSlot(slot,questionId){
  const existing=practiceSetConversations.get(questionId);
