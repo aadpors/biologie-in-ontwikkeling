@@ -762,6 +762,7 @@ async function main() {
           });
           resultRecord.reviewer = independent.reviewer;
           resultRecord.reviewerDiagnostics = {
+            primaryCandidate: resultRecord.primary || null,
             confidence: independent.reviewer?.confidence || null,
             decisionEvidence: independent.reviewer?.decisionEvidence || null,
             issues: independent.errors
