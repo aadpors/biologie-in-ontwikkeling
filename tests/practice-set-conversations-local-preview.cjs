@@ -71,15 +71,13 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     const targetY = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
     window.scrollTo(0, targetY);
   });
-  await page.waitForFunction(selector => {
-    const element = document.querySelector(selector);
-    if (!element) return false;
-    const rect = element.getBoundingClientRect();
-    return rect.top >= 0 && rect.bottom <= window.innerHeight;
-  }, ".teacher-question-conversation .teacher-chat-icon-button");
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
+  const positionedTrigger = await link.boundingBox();
+  assert.ok(positionedTrigger && positionedTrigger.y >= 0 &&
+    positionedTrigger.y + positionedTrigger.height <= page.viewportSize().height,
+  "De chatknop moet vóór de nulmeting volledig in beeld staan.");
   await page.evaluate(() => {
     window.__bioscopeChatScrollTrace = [];
     window.addEventListener("scroll", () => {
