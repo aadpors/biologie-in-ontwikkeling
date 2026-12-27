@@ -16,6 +16,7 @@ import {
   CLOUDFLARE_NEURON_RATES,
   collectQuestionImages,
   selectQuestionContextFragments,
+  scopeQuestionContext,
   estimateNeuronReserve,
   settleNeuronReservation,
   sha256,
@@ -615,6 +616,21 @@ test("context fragment metadata is strictly scoped to fragments introduced by th
   }, { questionNumber: 1 });
   assert.equal(ambiguous.valid, false);
   assert.equal(ambiguous.reason, "context_fragment_metadata_ambiguous");
+
+  const groupWithFullQuestionRange = {
+    context: { ...group.context, questionNumbers: [13, 14, 15, 16, 17, 18] },
+    contextImages: []
+  };
+  const scoped14 = scopeQuestionContext(groupWithFullQuestionRange, { questionNumber: 14 });
+  assert.equal(scoped14.valid, true);
+  assert.deepEqual(scoped14.group.context.questionNumbers, [14]);
+  assert.deepEqual(scoped14.group.context.fragments.map(item => item.order), [3, 4]);
+  const scoped15 = scopeQuestionContext(groupWithFullQuestionRange, { questionNumber: 15 });
+  assert.equal(scoped15.valid, true);
+  assert.deepEqual(scoped15.group.context.questionNumbers, [15]);
+  assert.deepEqual(scoped15.group.context.fragments.map(item => item.order), [3, 4, 5]);
+  assert.deepEqual(groupWithFullQuestionRange.context.questionNumbers, [13, 14, 15, 16, 17, 18],
+    "Scoping a question must not mutate the shared context group.");
 });
 
 test("mutable branch image URLs are rejected even when hosted in the repository", () => {
