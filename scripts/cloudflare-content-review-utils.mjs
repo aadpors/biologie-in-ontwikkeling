@@ -669,8 +669,9 @@ export function estimateNeuronReserve({ text, imageCount, maxOutputTokens = REVI
     Math.max(0, Math.ceil(Number(imageCount || 0))) * REVIEW_LIMITS.imageTokenReserve;
   const primaryRates = CLOUDFLARE_NEURON_RATES.primary;
   const primary = Math.ceil(inputTokens * primaryRates.input / 1_000_000 + maxOutputTokens * primaryRates.output / 1_000_000);
-  // The verifier is source-only and does not receive the primary result.
-  // Keep the reserve conservative by budgeting the same output allowance as extra input anyway.
+  // Clef receives the same verified source evidence but makes bounded decisions
+  // instead of generating a long JSON explanation. Reserve conservatively for
+  // its source payload, with the maximum completion allowance treated as extra input.
   const verifierInputTokens = inputTokens + maxOutputTokens;
   const verifierRates = CLOUDFLARE_NEURON_RATES.verifier;
   const verifier = Math.ceil(verifierInputTokens * verifierRates.input / 1_000_000 + maxOutputTokens * verifierRates.output / 1_000_000);
