@@ -235,9 +235,10 @@ function makeCloudflareChatSchema(modelName) {
               },
               temperature: { type: "number" },
               max_completion_tokens: { type: "integer" },
-              ...(modelName === CLOUDFLARE_MODELS.primary
-                ? { chat_template_kwargs: { type: "object" } }
-                : {}),
+              chat_template_kwargs: {
+                type: "object",
+                properties: { enable_thinking: { type: "boolean" } }
+              },
               ...(modelName === CLOUDFLARE_MODELS.verifier
                 ? { reasoning_effort: { anyOf: [{ type: "string", enum: ["low", "medium", "xhigh"] }] } }
                 : {})
@@ -268,12 +269,13 @@ function makeCloudflareChatSchema(modelName) {
   };
 }
 
-test("Gemma 4 thinking is disabled while the independent verifier stays at low reasoning effort", () => {
+test("both vision models use direct structured output; Qwen keeps low reasoning effort", () => {
   assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.primary), {
     chat_template_kwargs: { enable_thinking: false }
   });
   assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.verifier), {
-    reasoning_effort: "low"
+    reasoning_effort: "low",
+    chat_template_kwargs: { enable_thinking: false }
   });
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
@@ -286,7 +288,7 @@ test("Workers AI schema preflight accepts the exact multimodal chat, JSON and us
     assert.equal(result.jsonResponseMode, true);
     assert.equal(result.completionTokenLimit, true);
     assert.equal(result.usageMetadata, true);
-    assert.equal(result.thinkingDisabled, name === CLOUDFLARE_MODELS.primary);
+    assert.equal(result.thinkingDisabled, true);
   }
 });
 
@@ -309,6 +311,10 @@ test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or
   const missingUsage = structuredClone(valid);
   delete missingUsage.result.output.oneOf[0].properties.usage;
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingUsage), /token-usage-response/);
+
+  const missingThinking = structuredClone(valid);
+  delete missingThinking.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingThinking), /chat_template_kwargs.enable_thinking/);
 
   const missingReasoning = structuredClone(valid);
   delete missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort;
