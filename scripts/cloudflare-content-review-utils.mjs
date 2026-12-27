@@ -5,6 +5,10 @@ export const CLOUDFLARE_MODELS = Object.freeze({
 
 export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 3;
 
+export function isDailyFreeNeuronAllocationExhausted(message) {
+  return /daily free allocation of [\d,]+ neurons/i.test(String(message || ""));
+}
+
 const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
   "primary_invalid_mastery_level",
   "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -185,10 +189,10 @@ export function validateCloudflareModelSchema(modelName, schema) {
 }
 
 export const REVIEW_LIMITS = Object.freeze({
-  // Cloudflare Workers AI Free allowance: 10,000 Neurons per account per UTC day.
-  // Cloudflare enforces the hard limit; keep the internal review budget aligned with it.
+  // Cloudflare Workers AI Free allocation reference: 10,000 Neurons/account/UTC day.
+  // Informational only; Cloudflare enforces the actual limit, not our estimates.
   dailyEstimatedNeurons: 10000,
-  maxQuestionsPerRun: 8,
+  maxQuestionsPerRun: 16,
   maxImagesPerQuestion: 8,
   maxOutputTokens: 2048,
   imageTokenReserve: 8192

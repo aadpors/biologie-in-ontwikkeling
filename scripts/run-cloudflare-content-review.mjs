@@ -11,6 +11,7 @@ import {
   CLOUDFLARE_NEURON_RATES,
   REVIEW_LIMITS,
   classifyCloudflareError,
+  isDailyFreeNeuronAllocationExhausted,
   collectQuestionImages,
   estimateNeuronReserve,
   settleNeuronReservation,
@@ -579,12 +580,12 @@ async function main() {
       const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex, examPdfPages });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
-      if (usage.estimatedNeuronsReserved + reserve > REVIEW_LIMITS.dailyEstimatedNeurons) {
-        output.stoppedReason = "internal_daily_neuron_budget";
-        break;
-      }
 
-      // Reserve the complete primary+reviewer pair before the first request. A lost response must not trigger an unbudgeted retry.
+      // Track a conservative estimate for audit only. Do not pre-emptively stop
+      // at an estimated 10,000-Neuron ceiling: estimates can overstate actual
+      // usage, and Cloudflare itself enforces the real Free daily allocation.
+      // If Cloudflare returns the exhausted-allocation response, persist the
+      // UTC-day cooldown and resume automatically after its reset.
       usage.estimatedNeuronsReserved += reserve;
       usage.lastUpdatedAt = new Date().toISOString();
       persistUsage(usagePath, usage);
@@ -713,14 +714,23 @@ async function main() {
                 : error.status >= 500 || error.transient
                   ? "cloudflare_temporary_failure"
                 : "cloudflare_unclassified_api_error_stop";
-        if (error.quota) {
+        const errorMessage = String(error.message || "");
+        const dailyFreeAllocationExhausted =
+          /used up your daily free allocation of [\d,]+ neurons/i.test(errorMessage);
+        if (error.quota || dailyFreeAllocationExhausted) {
           const now = new Date();
           const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
           usage.quotaBlockedUntil = new Date(nextUtcDay).toISOString();
-        }
-        if (error.paidOnly || error.status === 401) {
+          // Cloudflare Workers AI Free's daily allocation resets at UTC midnight.
+          // Treat this specific response as a temporary daily quota stop, not
+          // as permanently blocked model access requiring a human reset.
+          usage.modelAccessBlocked = false;
+          usage.modelAccessBlockReason = dailyFreeAllocationExhausted
+            ? "Cloudflare Workers AI daily free allocation exhausted; automatic retry after UTC midnight."
+            : usage.modelAccessBlockReason || null;
+        } else if (error.paidOnly || error.status === 401) {
           usage.modelAccessBlocked = true;
-          usage.modelAccessBlockReason = String(error.message || "Cloudflare model access denied");
+          usage.modelAccessBlockReason = errorMessage || "Cloudflare model access denied";
         }
         persistUsage(usagePath, usage);
         // Keep the failed question in the persisted result. Previously this catch

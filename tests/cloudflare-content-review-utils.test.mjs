@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import {
   classifyCloudflareError,
+  isDailyFreeNeuronAllocationExhausted,
   CLOUDFLARE_MODELS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
   isRetryableLegacySyllabusPromptMismatch,
@@ -72,6 +73,18 @@ const reviewTaxonomy = {
     }
   }
 };
+
+test("daily Workers AI Free allocation exhaustion is detected as temporary quota", () => {
+  assert.equal(isDailyFreeNeuronAllocationExhausted("AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade"), true);
+  assert.equal(isDailyFreeNeuronAllocationExhausted("daily free allocation of 9,500 neurons exhausted"), true);
+  assert.equal(isDailyFreeNeuronAllocationExhausted("model requires Workers Paid"), false);
+  assert.equal(isDailyFreeNeuronAllocationExhausted(""), false);
+});
+
+test("daily neuron budget is the full Free allowance and supports larger bounded batches", () => {
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
+  assert.equal(REVIEW_LIMITS.maxQuestionsPerRun, 16);
+});
 
 test("model configuration uses the selected two independent vision models", () => {
   assert.equal(CLOUDFLARE_MODELS.primary, "@cf/google/gemma-4-26b-a4b-it");

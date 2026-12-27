@@ -10,7 +10,7 @@ on:
       - main
       - data/examenverwerker-sync
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -80,7 +80,7 @@ jobs:
         run: |
           node scripts/run-cloudflare-content-review.mjs \
             --lane auto \
-            --limit 8 \
+            --limit 16 \
             --out .bioscope-review/cloudflare-review-result.json
 
       - name: Apply fingerprint-bound review results
