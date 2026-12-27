@@ -1000,7 +1000,9 @@ export function parseClefSyllabusDecision(payload, {
   }
   if (mastery && mastery.id !== expectedMasteryId) errors.push("clef_mastery_pair_disagrees");
   if (Array.isArray(current.additional_matches) && current.additional_matches.length) errors.push("clef_additional_matches_not_independently_represented");
-  if (!Array.isArray(primary?.uncertainties) || primary.uncertainties.length) errors.push("primary_uncertainties_present_or_missing");
+  if (Array.isArray(primary?.uncertainties) && primary.uncertainties.length) {
+    errors.push("primary_uncertainties_present");
+  }
   if (primary?.status !== "ready") errors.push("primary_not_ready");
   const reviewer = {
     questionId, sourceFingerprint, model: result?.model || "clef",
