@@ -1408,6 +1408,26 @@ test("Clef decision parser records an independent high-confidence match and fail
   });
   assert.equal(result.reviewer.decisionEvidence.additional_match.noul, 0.03);
 
+  const unrelatedPair = {
+    id: "mastery_verklaren_uitleggen",
+    mastery_level: "verklaren",
+    mastery_verb: "Uitleggen"
+  };
+  const wrongPair = parseClefSyllabusDecision(makePayload({
+    mastery_pair: {
+      type: "choice", choice: unrelatedPair.id, confidence: 0.94,
+      probabilities: { [unrelatedPair.id]: 0.94 }
+    }
+  }), {
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    primary,
+    specificationChoices,
+    masteryPairs: [...masteryPairs, unrelatedPair]
+  });
+  assert.equal(wrongPair.valid, false);
+  assert.ok(wrongPair.errors.includes("clef_mastery_pair_not_bound_to_selected_specification"));
+
   const primaryWithoutUncertainties = { ...primary };
   delete primaryWithoutUncertainties.uncertainties;
   const missingUncertaintyArray = parseClefSyllabusDecision(makePayload(), {
