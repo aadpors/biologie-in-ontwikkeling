@@ -79,7 +79,7 @@ jobs:
           BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED: ${{ vars.BIOSCOPE_CLOUDFLARE_FREE_PLAN_CONFIRMED }}
         run: |
           node scripts/run-cloudflare-content-review.mjs \
-            --lane auto \
+            --lane syllabus \
             --limit 16 \
             --out .bioscope-review/cloudflare-review-result.json
 
