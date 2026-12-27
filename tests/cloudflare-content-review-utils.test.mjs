@@ -1279,6 +1279,14 @@ test("Clef decision parser records an independent high-confidence match and fail
   assert.equal(result.reviewer.checks.source_content, true);
   assert.equal(result.reviewer.confidence.primary_specification, 0.96);
 
+  const primaryWithoutUncertainties = { ...primary };
+  delete primaryWithoutUncertainties.uncertainties;
+  const missingUncertaintyArray = parseClefSyllabusDecision(makePayload(), {
+    questionId: question.questionId, sourceFingerprint: question.sourceFingerprint,
+    primary: primaryWithoutUncertainties, specificationChoices, masteryPairs
+  });
+  assert.equal(missingUncertaintyArray.valid, true);
+
   const lowConfidence = parseClefSyllabusDecision(makePayload({
     primary_specification: {
       type: "choice", choice: "spec_p3_2_1", confidence: 0.61,
@@ -1364,8 +1372,11 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   );
   assert.deepEqual(
     syllabusPrompts.primary.validMasteryPairs.map(({ mastery_level, mastery_verb }) => ({ mastery_level, mastery_verb })),
-    Object.entries(reviewTaxonomy.rubriceringGuidance2028.masteryLevels.havo)
-      .flatMap(([mastery_level, verbs]) => verbs.map(mastery_verb => ({ mastery_level, mastery_verb })))
+    [
+      ...Object.entries(reviewTaxonomy.rubriceringGuidance2028.masteryLevels.havo)
+        .flatMap(([mastery_level, verbs]) => verbs.map(mastery_verb => ({ mastery_level, mastery_verb }))),
+      { mastery_level: "vaardigheid", mastery_verb: "n.v.t." }
+    ]
   );
   assert.equal(syllabusPrompts.reviewer.model, "clef");
   assert.equal(syllabusPrompts.reviewer.questions.primary_specification.type, "choice");
