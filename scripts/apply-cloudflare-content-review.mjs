@@ -39,7 +39,11 @@ export function validateReviewEnvelope(review, currentRepositoryCommit) {
   return review.purpose === "machine_review_candidate_not_approval" &&
     review.reviewPromptVersion === CLOUDFLARE_REVIEW_PROMPT_VERSION &&
     review.models?.primary === CLOUDFLARE_MODELS.primary &&
-    review.models?.verifier === CLOUDFLARE_MODELS.verifier &&
+    review.models?.verifier === (review.lane === "syllabus"
+      ? CLOUDFLARE_MODELS.verifier
+      : CLOUDFLARE_MODELS.binasVerifier) &&
+    (review.models?.binasVerifier === undefined ||
+      review.models.binasVerifier === CLOUDFLARE_MODELS.binasVerifier) &&
     validateReviewRepositoryCommit(review.repositoryCommit, currentRepositoryCommit) &&
     Number.isFinite(Date.parse(review.createdAt));
 }
@@ -256,7 +260,9 @@ function main() {
       imageCount: item.imageCount || 0,
       errors: Array.isArray(item.errors) ? item.errors : [],
       primaryUsage: item.primaryUsage || null,
-      reviewerUsage: item.reviewerUsage || null
+      reviewerUsage: item.reviewerUsage || null,
+      reviewerModel: item.reviewerModel || review.models.verifier,
+      reviewerDiagnostics: item.reviewerDiagnostics || null
     };
 
     if (review.lane === "syllabus") {
@@ -267,14 +273,18 @@ function main() {
       }
       const detail = {
         status: item.status === "machine_verified" ? "complete" : "control_required",
-        method: "two_model_cloudflare_review",
+        method: "gemma_clef_independent_review",
         reviewPromptVersion: review.reviewPromptVersion,
         sourceFingerprint: item.sourceFingerprint,
         bundleSha256: item.bundleSha256,
         models: review.models,
         reviewedAt: review.createdAt,
         verifierVerdict: item.reviewer?.verdict || null,
+        reviewerModel: item.reviewerModel || review.models.verifier,
         reviewerRationale: item.reviewer?.rationale || "",
+        reviewerConfidence: item.reviewer?.confidence || null,
+        reviewerChecks: item.reviewer?.checks || null,
+        reviewerDiagnostics: item.reviewerDiagnostics || null,
         issues: record.errors
       };
       if (item.status === "machine_verified" && item.primary?.current) {
