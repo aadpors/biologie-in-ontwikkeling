@@ -59,26 +59,51 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   }));
   assert.equal(answerPanelPlacement.insideAnswerPanel, true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld: " + JSON.stringify(answerPanelPlacement));
-  // Center the trigger before measuring the baseline. scrollIntoViewIfNeeded()
-  // can leave it near a viewport edge; Playwright's subsequent click may then
-  // perform its own scroll and create a false positive unrelated to the chat.
+  // Put the trigger in the center of the viewport, allowing the browser to
+  // scroll its actual nearest scrollable ancestor rather than assuming that
+  // the document window owns every scroll position.
   await page.evaluate(() => {
     document.documentElement.style.scrollBehavior = "auto";
     document.body.style.scrollBehavior = "auto";
   });
-  await link.evaluate(element => {
-    const rect = element.getBoundingClientRect();
-    const targetY = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
-    window.scrollTo(0, targetY);
-  });
+  await link.evaluate(element => element.scrollIntoView({
+    block: "center",
+    inline: "nearest",
+    behavior: "auto"
+  }));
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
   const positionedTrigger = await link.boundingBox();
   assert.ok(positionedTrigger && positionedTrigger.y >= 0 &&
     positionedTrigger.y + positionedTrigger.height <= page.viewportSize().height,
-  "De chatknop moet vóór de nulmeting volledig in beeld staan.");
-  const scrollBefore = await page.evaluate(() => window.scrollY);
+  "De chatknop moet vóór de nulmeting volledig in beeld staan: " + JSON.stringify({
+    positionedTrigger,
+    viewport: page.viewportSize()
+  }));
+  const readScrollSnapshot = () => link.evaluate(element => {
+    const ancestors = [];
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      const isDocumentScroller = node === document.scrollingElement;
+      const isElementScroller = node.scrollHeight > node.clientHeight + 1 &&
+        /(auto|scroll)/.test(style.overflowY);
+      if (isDocumentScroller || isElementScroller) {
+        ancestors.push({
+          id: node.id || "",
+          className: typeof node.className === "string" ? node.className : "",
+          top: node.scrollTop,
+          left: node.scrollLeft
+        });
+      }
+    }
+    return {
+      windowX: window.scrollX,
+      windowY: window.scrollY,
+      ancestors
+    };
+  });
+  const scrollBefore = await readScrollSnapshot();
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
   await page.waitForFunction(() => {
@@ -86,10 +111,10 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     const root = document.querySelector("#practiceSetChatMessages");
     return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
-  const scrollAfterLoad = await page.evaluate(() => window.scrollY);
+  const scrollAfterLoad = await readScrollSnapshot();
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
-  assert.equal(scrollAfterLoad, scrollBefore,
+  assert.deepEqual(scrollAfterLoad, scrollBefore,
     "Het openen van de chat mag de scrollpositie van de examenvraag niet veranderen.");
   assert.equal(await page.locator("#practiceSetChatBody iframe").count(), 0,
     "De chat moet rechtstreeks in de oefenpagina staan, niet in een iframe.");
