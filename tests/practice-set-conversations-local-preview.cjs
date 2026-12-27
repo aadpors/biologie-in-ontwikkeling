@@ -189,8 +189,14 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   scrollMilestones.push({ name: "conversation-sync-completed", snapshot: scrollAfterLoad });
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
-  assert.deepEqual(scrollAfterLoad, scrollBefore,
-    "Het openen van de chat mag de scrollpositie van de examenvraag niet veranderen: " +
+  const scrollPosition = snapshot => ({
+    windowX: snapshot.windowX,
+    windowY: snapshot.windowY,
+    viewportHeight: snapshot.viewportHeight,
+    ancestors: snapshot.ancestors
+  });
+  assert.deepEqual(scrollPosition(scrollAfterLoad), scrollPosition(scrollBefore),
+    "Het openen en laden van de chat mag de scrollpositie van de examenvraag niet veranderen: " +
     JSON.stringify({ scrollBefore, scrollMilestones }));
   assert.equal(await page.locator("#practiceSetChatBody iframe").count(), 0,
     "De chat moet rechtstreeks in de oefenpagina staan, niet in een iframe.");
