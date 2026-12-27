@@ -1964,7 +1964,6 @@ supabase.auth.onAuthStateChange((event)=>{
  practiceSetChatQuestionId=null;practiceSetChatConversationId=null;
  practiceSetChatUnreadQuestionIds.clear();practiceSetChatToastState.clear();updatePracticeSetChatUnreadUI();renderPracticeSetChatToasts();
  void removePracticeSetChatRealtimeChannel();
- $("practiceSetConversationNotice").hidden=true;
  if(activePracticeSet){practiceSetProgressReady=false;document.body.classList.add("practice-set-pending");$("practiceSetGate").hidden=false;$("practiceSetGateMessage").textContent="Je bent uitgelogd. Log opnieuw in met je leerlingcode om verder te gaan met deze oefenset.";
  }
  clearLocalPracticeState();
