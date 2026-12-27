@@ -590,12 +590,6 @@ async function main() {
       usage.lastUpdatedAt = new Date().toISOString();
       persistUsage(usagePath, usage);
 
-      // Record the estimate before the primary+reviewer pair so a lost response
-      // is visible in the local usage ledger.
-      usage.estimatedNeuronsReserved += reserve;
-      usage.lastUpdatedAt = new Date().toISOString();
-      persistUsage(usagePath, usage);
-
       const resultRecord = {
         questionId: question.questionId,
         sourceFingerprint: question.sourceFingerprint,
