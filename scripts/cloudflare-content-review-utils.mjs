@@ -6,7 +6,8 @@ export const CLOUDFLARE_MODELS = Object.freeze({
 export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 3;
 
 export function isDailyFreeNeuronAllocationExhausted(message) {
-  return /daily free allocation of [\d,]+ neurons/i.test(String(message || ""));
+  return /used up your daily free allocation of [\d,]+ neurons|daily free allocation (?:of [\d,]+ neurons )?exhausted/i
+    .test(String(message || ""));
 }
 
 const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
@@ -194,6 +195,11 @@ export function validateCloudflareModelSchema(modelName, schema) {
     thinkingDisabled: modelName === CLOUDFLARE_MODELS.primary
   };
 }
+
+// Retry an explicit account-wide Workers AI allocation rejection only after
+// a quiet period. The dashboard's UTC-day counter can differ from the
+// enforcement window, so do not assume midnight alone clears the provider gate.
+export const CLOUDFLARE_QUOTA_RETRY_DELAY_MS = 90 * 60 * 1000;
 
 export const REVIEW_LIMITS = Object.freeze({
   // Cloudflare Workers AI Free allocation reference: 10,000 Neurons/account/UTC day.
@@ -986,7 +992,8 @@ export function classifyCloudflareError({ status, codes = [], messages = [] } = 
   // Cloudflare distinguishes a daily Free-quota exhaustion (3036) from
   // temporary capacity pressure (3040). A bare 429 is ambiguous and must
   // not create a full-day cooldown.
-  const quota = numericCodes.includes(3036);
+  const quota = numericCodes.includes(3036) || numericCodes.includes(4006) ||
+    /used up your daily free allocation of [\d,]+ neurons|daily free allocation exhausted/i.test(message);
   const paidOnly = numericCodes.includes(5035) ||
     /(?:workers\s+paid|paid[- ]only|requires?\s+(?:a\s+)?paid\s+plan|upgrade\s+to\s+(?:workers\s+)?paid)/i.test(message);
   const unauthorized = numericStatus === 401;

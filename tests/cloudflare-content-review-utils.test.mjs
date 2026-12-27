@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import {
   classifyCloudflareError,
+  CLOUDFLARE_QUOTA_RETRY_DELAY_MS,
   isDailyFreeNeuronAllocationExhausted,
   CLOUDFLARE_MODELS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
@@ -39,7 +40,7 @@ import {
   validateBundleBinding,
   isPriorReviewTerminal
 } from "../scripts/apply-cloudflare-content-review.mjs";
-import { responseNeurons, recordMeasuredUsage, readUsage } from "../scripts/run-cloudflare-content-review.mjs";
+import { responseNeurons, recordMeasuredUsage, readUsage, clearQuotaBlockAfterSuccessfulInference } from "../scripts/run-cloudflare-content-review.mjs";
 
 const question = {
   questionId: "havo-2024-t1-q01",
@@ -74,24 +75,74 @@ const reviewTaxonomy = {
   }
 };
 
-test("persisted daily Free-quota exhaustion recovers from the old permanent-block flag", (t) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-quota-recovery-"));
+test("quota exhaustion uses a bounded quiet period rather than assuming UTC midnight", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-quota-retry-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const filename = path.join(root, "usage.json");
-  const today = new Date().toISOString().slice(0, 10);
+  const lastFailure = new Date(Date.now() - 30 * 60 * 1000).toISOString();
   fs.writeFileSync(filename, JSON.stringify({
     schemaVersion: 1,
-    dayUtc: today,
+    dayUtc: new Date().toISOString().slice(0, 10),
     estimatedNeuronsReserved: 4740,
     calls: 8,
     requestAttempts: 9,
+    lastUpdatedAt: lastFailure,
+    quotaBlockedUntil: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString(),
     modelAccessBlocked: true,
     modelAccessBlockReason: "CLOUDFLARE_PAID_MODEL_BLOCKED: you have used up your daily free allocation of 10,000 neurons"
   }));
   const usage = readUsage(filename);
   assert.equal(usage.modelAccessBlocked, false);
-  assert.match(usage.modelAccessBlockReason, /automatic retry after UTC midnight/);
+  assert.match(usage.modelAccessBlockReason, /90-minute quiet period/);
+  assert.equal(
+    Date.parse(usage.quotaBlockedUntil),
+    Date.parse(lastFailure) + CLOUDFLARE_QUOTA_RETRY_DELAY_MS
+  );
   assert.ok(Date.parse(usage.quotaBlockedUntil) > Date.now());
+});
+
+test("an old quota block is eligible again after its quiet period", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-quota-expired-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const filename = path.join(root, "usage.json");
+  const lastFailure = new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString();
+  fs.writeFileSync(filename, JSON.stringify({
+    schemaVersion: 1,
+    dayUtc: new Date().toISOString().slice(0, 10),
+    estimatedNeuronsReserved: 4740,
+    calls: 8,
+    requestAttempts: 9,
+    lastUpdatedAt: lastFailure,
+    quotaBlockedUntil: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString(),
+    modelAccessBlocked: false,
+    modelAccessBlockReason: "Cloudflare Workers AI daily free allocation exhausted; automatic retry after UTC midnight."
+  }));
+  const usage = readUsage(filename);
+  assert.ok(Date.parse(usage.quotaBlockedUntil) < Date.now());
+  assert.equal(usage.modelAccessBlocked, false);
+});
+
+test("a successful inference clears a persisted Workers AI quota cooldown", () => {
+  const usage = {
+    quotaBlockedUntil: "2026-12-28T00:00:00.000Z",
+    modelAccessBlocked: false,
+    modelAccessBlockReason: "Cloudflare Workers AI daily free allocation exhausted; retry after a 90-minute quiet period."
+  };
+  clearQuotaBlockAfterSuccessfulInference(usage);
+  assert.equal(usage.quotaBlockedUntil, null);
+  assert.equal(usage.modelAccessBlocked, false);
+  assert.equal(usage.modelAccessBlockReason, null);
+});
+
+test("successful inference does not clear unrelated model-access restrictions", () => {
+  const usage = {
+    quotaBlockedUntil: null,
+    modelAccessBlocked: true,
+    modelAccessBlockReason: "Workers AI model requires a paid plan"
+  };
+  clearQuotaBlockAfterSuccessfulInference(usage);
+  assert.equal(usage.modelAccessBlocked, true);
+  assert.equal(usage.modelAccessBlockReason, "Workers AI model requires a paid plan");
 });
 
 test("daily Free-quota exhaustion clears automatically when the UTC day changes", (t) => {
@@ -118,6 +169,7 @@ test("daily Free-quota exhaustion clears automatically when the UTC day changes"
 test("daily Workers AI Free allocation exhaustion is detected as temporary quota", () => {
   assert.equal(isDailyFreeNeuronAllocationExhausted("AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade"), true);
   assert.equal(isDailyFreeNeuronAllocationExhausted("daily free allocation of 9,500 neurons exhausted"), true);
+  assert.equal(isDailyFreeNeuronAllocationExhausted("Cloudflare Workers AI daily free allocation exhausted; retry later"), true);
   assert.equal(isDailyFreeNeuronAllocationExhausted("model requires Workers Paid"), false);
   assert.equal(isDailyFreeNeuronAllocationExhausted(""), false);
 });
@@ -1369,6 +1421,14 @@ test("Cloudflare distinguishes a paid-only model from a token permission error",
   const exhaustedQuota = classifyCloudflareError({status:429,codes:[3036]});
   assert.equal(exhaustedQuota.quota, true);
   assert.equal(exhaustedQuota.transient, false);
+
+  const legacyQuotaCode = classifyCloudflareError({
+    status: 429,
+    codes: [4006],
+    messages: ["AiError: you have used up your daily free allocation of 10,000 neurons"]
+  });
+  assert.equal(legacyQuotaCode.quota, true);
+  assert.equal(legacyQuotaCode.transient, false);
 
   const outOfCapacity = classifyCloudflareError({status:429,codes:[3040]});
   assert.equal(outOfCapacity.quota, false);
