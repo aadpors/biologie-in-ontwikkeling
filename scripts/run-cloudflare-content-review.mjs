@@ -566,6 +566,21 @@ async function main() {
         continue;
       }
 
+      if (selectedLane === "syllabus" && modelImages.length > REVIEW_LIMITS.maxVerifierImages) {
+        output.results.push({
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          bundlePath: question.bundlePath,
+          bundleSha256: question.bundleSha256,
+          status: "control_required",
+          imageCount: modelImages.length,
+          imageIntegrity: "verified_sha256",
+          errors: ["clef_verifier_image_limit_exceeded"],
+          reviewer: null
+        });
+        continue;
+      }
+
       let examPdfPages = [];
       if (examD1ReadToken) {
         try {
@@ -723,7 +738,7 @@ async function main() {
         verifierRequestStarted = true;
         const second = await callModel(verifierModel, prompts.system, secondPrompt, modelImages, apiToken, accountId);
         usage.calls += 1;
-        recordMeasuredUsage(usage, "verifier", second.usage);
+        recordMeasuredUsage(usage, selectedLane === "syllabus" ? "verifier" : "binasVerifier", second.usage);
         usage.lastUpdatedAt = new Date().toISOString();
         const measuredPair = first.usage.estimatedNeurons + second.usage.estimatedNeurons;
         const settlement = settleNeuronReservation(usage, reserve, measuredPair);
