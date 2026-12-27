@@ -905,21 +905,28 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
       concept_code: "P3.2 Duurzame ontwikkeling",
       rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
       specification_ref: "P3.2, specificatie 1",
-      mastery_level: "verklaren",
-      mastery_verb: "Uitleggen",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
       evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
       additional_matches: []
     },
     uncertainties: []
   };
   assert.equal(validateSyllabusResult(result, {
-    question, taxonomy, level: "havo", specificationText: "P3.2, specificatie 1 — Duurzame ontwikkeling"
+    question, taxonomy, level: "havo", specificationText: havoP3SpecificationText
   }).valid, true);
+
+  const wrongMastery = structuredClone(result);
+  wrongMastery.current.mastery_level = "verklaren";
+  wrongMastery.current.mastery_verb = "Uitleggen";
+  assert.ok(validateSyllabusResult(wrongMastery, {
+    question, taxonomy, level: "havo", specificationText: havoP3SpecificationText
+  }).errors.includes("primary_mastery_pair_not_bound_to_specification"));
 
   const invalid = structuredClone(result);
   invalid.current.endterm_code = "P9";
   assert.ok(validateSyllabusResult(invalid, {
-    question, taxonomy, level: "havo", specificationText: "P3.2 Duurzame ontwikkeling"
+    question, taxonomy, level: "havo", specificationText: havoP3SpecificationText
   }).errors.includes("unknown_ce_2028_endterm_code"));
 });
 
@@ -934,15 +941,15 @@ test("missing primary uncertainties are tolerated only in verifier-gated runner 
       concept_code: "P3.2 Duurzame ontwikkeling",
       rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
       specification_ref: "P3.2, specificatie 1",
-      mastery_level: "verklaren",
-      mastery_verb: "Uitleggen",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
       evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
       additional_matches: []
     }
   };
   const options = {
     question, taxonomy, level: "havo",
-    specificationText: "P3.2, specificatie 1 — Duurzame ontwikkeling"
+    specificationText: havoP3SpecificationText
   };
   const strict = validateSyllabusResult(result, options);
   assert.equal(strict.valid, false);
@@ -1057,7 +1064,7 @@ test("syllabus mapping with weak rationale or evidence is rejected", () => {
     uncertainties: []
   };
   const validation = validateSyllabusResult(result, {
-    question, taxonomy, level: "havo", specificationText: "P3.2, specificatie 1 — Duurzame ontwikkeling"
+    question, taxonomy, level: "havo", specificationText: havoP3SpecificationText
   });
   assert.ok(validation.errors.includes("mapping_rationale_or_evidence_too_short"));
 });
@@ -1101,7 +1108,7 @@ test("apply-time syllabus revalidation binds the fingerprint-checked question id
     ...taxonomy,
     rubriceringGuidance2028: {
       ...taxonomy.rubriceringGuidance2028,
-      specificationTextByLevel: { havo: { content: "P3.2, specificatie 1" } }
+      specificationTextByLevel: { havo: { content: havoP3SpecificationText } }
     }
   };
   const primary = {
@@ -1114,8 +1121,8 @@ test("apply-time syllabus revalidation binds the fingerprint-checked question id
       concept_code: "P3.2 Duurzame ontwikkeling",
       rationale: "De vraag toetst de invloed van duurzame voedselproductie op milieu en ecosystemen.",
       specification_ref: "P3.2, specificatie 1",
-      mastery_level: "verklaren",
-      mastery_verb: "Uitleggen",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
       evidence: "Het correctievoorschrift koppelt het antwoord aan milieueffecten van voedselproductie.",
       additional_matches: []
     },
@@ -1208,8 +1215,8 @@ test("reviewer assessment must independently match the primary syllabus mapping"
       endterm_label: "P3 · Interactie in ecosystemen",
       concept_code: "P3.2 Duurzame ontwikkeling",
       specification_ref: "P3.2, specificatie 1",
-      mastery_level: "verklaren",
-      mastery_verb: "Uitleggen",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
       additional_matches: []
     }
   };
@@ -1319,8 +1326,16 @@ test("Clef specification choice lists are built separately from the official hav
   ));
   const havo = buildSyllabusSpecificationChoices("havo", officialTaxonomy);
   const vwo = buildSyllabusSpecificationChoices("vwo", officialTaxonomy);
-  assert.ok(havo.length >= 2 && havo.length <= 255);
-  assert.ok(vwo.length >= 2 && vwo.length <= 255);
+  assert.equal(havo.length, 118);
+  assert.equal(vwo.length, 180);
+  assert.deepEqual(
+    havo.find(choice => choice.specification_ref === "P4.1, specificatie 1")?.mastery_pair,
+    { mastery_level: "benoemen", mastery_verb: "Omschrijven" }
+  );
+  assert.deepEqual(
+    vwo.find(choice => choice.specification_ref === "M4.2, specificatie 1")?.mastery_pair,
+    { mastery_level: "benoemen", mastery_verb: "Beschrijven" }
+  );
   assert.ok(havo.some(choice => choice.specification_ref.startsWith("M2.2, specificatie ")));
   assert.ok(havo.some(choice => choice.specification_ref.startsWith("M2.3, specificatie ")));
   assert.ok(vwo.some(choice => choice.specification_ref.startsWith("M2.2, specificatie ")));
@@ -1339,9 +1354,10 @@ test("Clef decision parser records an independent high-confidence match and fail
     endterm_code: "P3",
     endterm_label: "P3 · Interactie in ecosystemen",
     concept_code: "P3.2 Duurzame ontwikkeling",
-    description: "Duurzame ontwikkeling beoordelen."
+    description: "Duurzame ontwikkeling beoordelen.",
+    mastery_pair: { mastery_level: "beargumenteren", mastery_verb: "Beoordelen" }
   }];
-  const masteryPairs = [{ id: "mastery_verklaren_uitleggen", mastery_level: "verklaren", mastery_verb: "Uitleggen" }];
+  const masteryPairs = [{ id: "mastery_beargumenteren_beoordelen", mastery_level: "beargumenteren", mastery_verb: "Beoordelen" }];
   const primary = {
     status: "ready",
     uncertainties: [],
@@ -1350,8 +1366,8 @@ test("Clef decision parser records an independent high-confidence match and fail
       endterm_label: "P3 · Interactie in ecosystemen",
       concept_code: "P3.2 Duurzame ontwikkeling",
       specification_ref: "P3.2, specificatie 1",
-      mastery_level: "verklaren",
-      mastery_verb: "Uitleggen",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
       additional_matches: []
     }
   };
@@ -1364,8 +1380,8 @@ test("Clef decision parser records an independent high-confidence match and fail
           probabilities: { spec_p3_2_1: 0.96 }
         },
         mastery_pair: {
-          type: "choice", choice: "mastery_verklaren_uitleggen", confidence: 0.94,
-          probabilities: { mastery_verklaren_uitleggen: 0.94 }
+          type: "choice", choice: "mastery_beargumenteren_beoordelen", confidence: 0.94,
+          probabilities: { mastery_beargumenteren_beoordelen: 0.94 }
         },
         source_sufficient: { type: "noul", noul: 0.98 },
         answer_alignment: { type: "noul", noul: 0.96 },
