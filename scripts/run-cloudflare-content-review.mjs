@@ -769,9 +769,13 @@ async function main() {
             resultRecord.errors.push("independent_model_review_failed_or_disagreed", ...independent.errors);
             resultRecord.status = "control_required";
           } else {
-            // The verifier explicitly confirms the primary model's empty
-            // uncertainty list before the deterministic apply stage can run.
-            resultRecord.primaryUncertaintiesConfirmedByIndependentReviewer = true;
+            // A missing empty-array field is a format omission, not an
+            // automatic approval. Only after Clef independently confirms
+            // the source and answer alignment may it be normalized.
+            if (!Array.isArray(resultRecord.primary.uncertainties)) {
+              resultRecord.primary.uncertainties = [];
+              resultRecord.primaryUncertaintiesConfirmedByIndependentReviewer = true;
+            }
             resultRecord.status = "machine_verified";
           }
         } else {
