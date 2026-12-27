@@ -240,7 +240,7 @@ function makeCloudflareChatSchema(modelName) {
                 properties: { enable_thinking: { type: "boolean" } }
               },
               ...(modelName === CLOUDFLARE_MODELS.verifier
-                ? { reasoning_effort: { anyOf: [{ type: "string", enum: ["low", "medium", "xhigh"] }] } }
+                ? { reasoning_effort: { anyOf: [{ type: "string", enum: ["low", "medium", "xhigh"] }, { type: "null" }] } }
                 : {})
             }
           }]
@@ -269,12 +269,12 @@ function makeCloudflareChatSchema(modelName) {
   };
 }
 
-test("both vision models use direct structured output; Qwen keeps low reasoning effort", () => {
+test("both vision models use direct structured output; Qwen explicitly disables reasoning", () => {
   assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.primary), {
     chat_template_kwargs: { enable_thinking: false }
   });
   assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.verifier), {
-    reasoning_effort: "low",
+    reasoning_effort: null,
     chat_template_kwargs: { enable_thinking: false }
   });
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
@@ -318,8 +318,9 @@ test("Workers AI schema preflight blocks missing chat, image, JSON, reasoning or
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingThinking), /chat_template_kwargs.enable_thinking/);
 
   const missingReasoning = structuredClone(validVerifier);
-  delete missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort;
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort=low/);
+  missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort.anyOf =
+    missingReasoning.result.input.anyOf[0].oneOf[1].properties.reasoning_effort.anyOf.filter(option => option.type !== "null");
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, missingReasoning), /reasoning_effort=null/);
 
   const missingThinkingControl = makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary);
   delete missingThinkingControl.result.input.anyOf[0].oneOf[1].properties.chat_template_kwargs;
