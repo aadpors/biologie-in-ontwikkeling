@@ -152,6 +152,8 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     return {
       windowX: window.scrollX,
       windowY: window.scrollY,
+      documentHeight: document.scrollingElement?.scrollHeight || null,
+      viewportHeight: window.innerHeight,
       ancestors
     };
   });
@@ -166,6 +168,12 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   await link.click();
   await captureScroll("immediately-after-click");
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
+  const overlayPlacement = await page.locator("#practiceSetChatWidget").evaluate(element => ({
+    parent: element.parentElement?.tagName || null,
+    insideMain: Boolean(element.closest("main"))
+  }));
+  assert.deepEqual(overlayPlacement, { parent: "BODY", insideMain: false },
+    "De vaste chatoverlay moet buiten het layout-grid van de examenpagina staan.");
   await captureScroll("widget-visible");
   await page.waitForFunction(() => {
     const input = document.querySelector("#practiceSetChatInput");
