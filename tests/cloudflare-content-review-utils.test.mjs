@@ -1166,7 +1166,9 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
     },
     rubric: {
       current: { endterm_code: "O1", from2029: { endterm_id: "ET25" } }
-    }
+    },
+    existingHints: [{ text: "Oude leerlinghint met niet-geverifieerde inhoud." }],
+    existingBiNaSResources: [{ table: "84C1", note: "Niet relevant voor de syllabusreview." }]
   };
   const syllabusPrompts = reviewPrompts({
     lane: "syllabus", question: questionWithOldMappings, group, taxonomy: reviewTaxonomy
@@ -1187,6 +1189,10 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
     choice.specification_ref === "P3.2, specificatie 1"
   ));
   assert.equal(syllabusPrompts.primary.source.question.classification, undefined);
+  assert.equal(syllabusPrompts.primary.source.currentRubric.from2029, undefined);
+  assert.deepEqual(syllabusPrompts.primary.source.existingBiNaSResources, []);
+  assert.deepEqual(syllabusPrompts.primary.source.existingHints, []);
+  assert.equal(JSON.stringify(syllabusPrompts.primary.source).includes("from2029"), false);
   assert.match(syllabusPrompts.system, /geen uitsluitend-SE-onderdelen/);
 
   const binasPrompts = reviewPrompts({
