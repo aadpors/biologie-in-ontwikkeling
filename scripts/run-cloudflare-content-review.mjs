@@ -84,6 +84,13 @@ function emptyMeasuredUsage() {
     byModel: { primary: bucket(), verifier: bucket() } };
 }
 
+export function clearQuotaBlockAfterSuccessfulInference(usage) {
+  if (!usage || !isDailyFreeNeuronAllocationExhausted(usage.modelAccessBlockReason)) return;
+  usage.quotaBlockedUntil = null;
+  usage.modelAccessBlocked = false;
+  usage.modelAccessBlockReason = null;
+}
+
 export function recordMeasuredUsage(usage, role, measurement) {
   if (!usage || !["primary", "verifier"].includes(role) ||
       !measurement || !Number.isFinite(measurement.inputTokens) ||
@@ -641,6 +648,7 @@ async function main() {
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
         const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages, apiToken, accountId);
+        clearQuotaBlockAfterSuccessfulInference(usage);
         usage.calls += 1;
         recordMeasuredUsage(usage, "primary", first.usage);
         primaryMeasuredUsage = first.usage;
