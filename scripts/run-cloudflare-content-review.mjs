@@ -608,8 +608,8 @@ async function main() {
       // Track a conservative estimate for audit only. Do not pre-emptively stop
       // at an estimated 10,000-Neuron ceiling: estimates can overstate actual
       // usage, and Cloudflare itself enforces the real Free daily allocation.
-      // If Cloudflare returns the exhausted-allocation response, persist the
-      // UTC-day cooldown and resume automatically after its reset.
+      // If Cloudflare returns the exhausted-allocation response, persist a
+      // bounded quiet period and let the next scheduled run check again.
       usage.estimatedNeuronsReserved += reserve;
       usage.lastUpdatedAt = new Date().toISOString();
       persistUsage(usagePath, usage);

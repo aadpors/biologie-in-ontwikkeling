@@ -59,11 +59,25 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   }));
   assert.equal(answerPanelPlacement.insideAnswerPanel, true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld: " + JSON.stringify(answerPanelPlacement));
-  // This page uses smooth scrolling globally. Finish the test's own scroll-to-target
-  // before measuring the baseline, so Playwright's visibility preparation is not
-  // mistaken for a scroll caused by opening the chat.
-  await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
-  await link.scrollIntoViewIfNeeded();
+  // Center the trigger before measuring the baseline. scrollIntoViewIfNeeded()
+  // can leave it near a viewport edge; Playwright's subsequent click may then
+  // perform its own scroll and create a false positive unrelated to the chat.
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    document.body.style.scrollBehavior = "auto";
+  });
+  await link.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    const targetY = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
+    window.scrollTo(0, targetY);
+  });
+  await page.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve))
+  ));
+  const positionedTrigger = await link.boundingBox();
+  assert.ok(positionedTrigger && positionedTrigger.y >= 0 &&
+    positionedTrigger.y + positionedTrigger.height <= page.viewportSize().height,
+  "De chatknop moet vóór de nulmeting volledig in beeld staan.");
   const scrollBefore = await page.evaluate(() => window.scrollY);
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
@@ -72,9 +86,10 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     const root = document.querySelector("#practiceSetChatMessages");
     return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
+  const scrollAfterLoad = await page.evaluate(() => window.scrollY);
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
-  assert.equal(await page.evaluate(() => window.scrollY), scrollBefore,
+  assert.equal(scrollAfterLoad, scrollBefore,
     "Het openen van de chat mag de scrollpositie van de examenvraag niet veranderen.");
   assert.equal(await page.locator("#practiceSetChatBody iframe").count(), 0,
     "De chat moet rechtstreeks in de oefenpagina staan, niet in een iframe.");
@@ -285,9 +300,10 @@ async function openTeacherReport(page) {
       "Twee ongelezen docentreacties bij verschillende examenvragen moeten twee afzonderlijke meldingen opleveren.");
     assert.equal(await page.locator('#contextStage [data-question-id="havo-2021-t1-q03"] .conversation-unread-dot').count(), 1,
       "De vraag met een ongelezen docentreactie moet een stip bij het chatpictogram tonen.");
-    await page.waitForFunction(() => document.querySelectorAll("#practiceSetConversationNotice a").length === 2, null, { timeout: 10000 });
-    assert.equal(await page.locator("#practiceSetConversationNotice a").count(), 2,
-      "De melding bovenaan moet naar beide afzonderlijke gesprekken verwijzen.");
+    assert.equal(await page.locator("#practiceSetConversationNotice").count(), 0,
+      "Ongelezen meldingen mogen geen inline banner boven de examenvragen toevoegen.");
+    assert.equal(await page.locator("#practiceSetChatToasts").evaluate(element => getComputedStyle(element).position), "fixed",
+      "Ongelezen meldingen moeten in een vaste laag staan en de examenvragen niet verschuiven.");
     await q3Notification.locator('button[data-chat-toast-action="open"]').click();
     await page.waitForFunction(() => document.querySelector("#practiceSetChatWidgetTitle")?.textContent.includes("Vraag 3"), null, { timeout: 15000 });
     await q10Notification.waitFor({ state: "visible", timeout: 10000 });

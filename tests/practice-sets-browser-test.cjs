@@ -177,7 +177,8 @@ async function installMock(page) {
       localStorage.setItem("mockPracticeSetConversations", JSON.stringify(conversations));
     });
     await student.reload({ waitUntil: "domcontentloaded" });
-    await student.locator("#practiceSetConversationNotice").waitFor({ state: "visible" });
+    assert.equal(await student.locator("#practiceSetConversationNotice").count(), 0,
+      "Ongelezen docentreacties mogen geen inline banner toevoegen die de examenvragen verschuift.");
     const updatedQuestionLink = student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-question-conversation a');
     await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .conversation-unread-dot').waitFor({ state: "attached" });
     assert.match(await student.locator('#contextStage [data-question-id="havo-2023-t1-q23"] .teacher-chat-icon-label').innerText(), /Gesprek met docent/,
