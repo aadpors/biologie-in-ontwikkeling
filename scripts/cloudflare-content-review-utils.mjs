@@ -911,6 +911,18 @@ export function validateSyllabusResult(result, {
           String(verb).toLowerCase() === String(assignment.mastery_verb || "").toLowerCase()
         )) errors.push(label + "_mastery_verb_not_in_syllabus_taxonomy");
       }
+      const officialMasteryPair = term.code.startsWith("A")
+        ? { mastery_level: "vaardigheid", mastery_verb: "n.v.t." }
+        : firstOfficialMasteryPair(
+            officialSpecificationStatement(specificationText, specificationRef),
+            taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {}
+          );
+      if (!officialMasteryPair) {
+        errors.push(label + "_mastery_pair_not_derivable_from_official_specification");
+      } else if (assignment.mastery_level !== officialMasteryPair.mastery_level ||
+          assignment.mastery_verb !== officialMasteryPair.mastery_verb) {
+        errors.push(label + "_mastery_pair_not_bound_to_specification");
+      }
       if (!hasOfficialSpecificationReference(specificationText, specificationRef, term)) {
         errors.push(label + "_specification_ref_not_found_in_official_syllabus_text");
       }
