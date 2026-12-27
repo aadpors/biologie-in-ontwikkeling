@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { buildReviewBatch, chooseAutomaticReviewLane, updateExamPriorityQueue } from "./create-review-batch.mjs";
 import {
   CLOUDFLARE_MODELS,
+  CLOUDFLARE_QUOTA_RETRY_DELAY_MS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
   cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
@@ -131,15 +132,19 @@ export function readUsage(filename) {
     };
   }
   value.measuredUsage ||= emptyMeasuredUsage();
-  // Older runs misclassified Cloudflare's explicit daily Free-neuron exhaustion
-  // as a permanent Paid-model restriction. Recover that persisted state without
-  // issuing a probe request: keep the runner paused until the next UTC reset.
-  if (dailyQuotaExhaustion && value.modelAccessBlocked === true) {
-    const now = new Date();
-    const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+  // Recover persisted quota blocks without assuming the dashboard's UTC-day
+  // counter is the same window used by inference enforcement. A single failed
+  // attempt is followed by a quiet period; the existing two-hour schedule then
+  // checks again without repeatedly probing the provider.
+  if (dailyQuotaExhaustion) {
+    const lastAttempt = Date.parse(value.lastUpdatedAt || "");
+    const retryAt = Number.isFinite(lastAttempt)
+      ? lastAttempt + CLOUDFLARE_QUOTA_RETRY_DELAY_MS
+      : Date.now() + CLOUDFLARE_QUOTA_RETRY_DELAY_MS;
     value.modelAccessBlocked = false;
-    value.quotaBlockedUntil = new Date(nextUtcDay).toISOString();
-    value.modelAccessBlockReason = "Cloudflare Workers AI daily free allocation exhausted; automatic retry after UTC midnight.";
+    value.quotaBlockedUntil = new Date(retryAt).toISOString();
+    value.modelAccessBlockReason =
+      "Cloudflare Workers AI daily free allocation exhausted; retry after a 90-minute quiet period.";
   }
   return value;
 }
@@ -740,16 +745,13 @@ async function main() {
         const dailyFreeAllocationExhausted =
           /used up your daily free allocation of [\d,]+ neurons/i.test(errorMessage);
         if (error.quota || dailyFreeAllocationExhausted) {
-          const now = new Date();
-          const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
-          usage.quotaBlockedUntil = new Date(nextUtcDay).toISOString();
-          // Cloudflare Workers AI Free's daily allocation resets at UTC midnight.
-          // Treat this specific response as a temporary daily quota stop, not
-          // as permanently blocked model access requiring a human reset.
+          usage.quotaBlockedUntil = new Date(Date.now() + CLOUDFLARE_QUOTA_RETRY_DELAY_MS).toISOString();
+          // This is a temporary provider-enforced account allocation block, not
+          // a model-access restriction. Pause this batch and retry only after a
+          // quiet period; the next scheduled run checks whether capacity returned.
           usage.modelAccessBlocked = false;
-          usage.modelAccessBlockReason = dailyFreeAllocationExhausted
-            ? "Cloudflare Workers AI daily free allocation exhausted; automatic retry after UTC midnight."
-            : usage.modelAccessBlockReason || null;
+          usage.modelAccessBlockReason =
+            "Cloudflare Workers AI daily free allocation exhausted; retry after a 90-minute quiet period.";
         } else if (error.paidOnly || error.status === 401) {
           usage.modelAccessBlocked = true;
           usage.modelAccessBlockReason = errorMessage || "Cloudflare model access denied";
