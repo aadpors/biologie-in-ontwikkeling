@@ -1386,6 +1386,34 @@ test("Clef decision parser records an independent high-confidence match and fail
   assert.ok(wrongSpecification.errors.includes("clef_specification_choice_invalid"));
 });
 
+test("model image evidence preserves the exact order and role of supplied exam images", () => {
+  const group = {
+    exam: { level: "havo", year: 2024, period: 1 },
+    context: {
+      text: "Context voor de vraag.",
+      fragments: [{ id: "auto-context-before-p6-q9", order: 3, pageNumber: 6 }]
+    }
+  };
+  const images = [
+    { kind: "context", alt: "Contextfragment 3" },
+    { kind: "question", alt: "Diagram van de proefopstelling" }
+  ];
+  const prompts = reviewPrompts({
+    lane: "syllabus",
+    question: { ...question, questionNumber: 9, question: { prompt: "Interpreteer het diagram." } },
+    group,
+    taxonomy: reviewTaxonomy,
+    images
+  });
+  const expected = [
+    { index: 1, kind: "context", description: "Contextfragment 3" },
+    { index: 2, kind: "question", description: "Diagram van de proefopstelling" }
+  ];
+  assert.deepEqual(prompts.primary.source.imageEvidence, expected);
+  assert.deepEqual(prompts.reviewer.state.imageEvidence, expected);
+  assert.match(prompts.system, /index 1 aan de eerste meegestuurde afbeelding/);
+});
+
 test("published exam PDF pages are included as untrusted evidence for both reviewers", () => {
   const group = { exam: { level: "havo", year: 2024, period: 1 }, context: { text: "Context voor de vraag." } };
   const page = {
