@@ -108,12 +108,14 @@ export function recordMeasuredUsage(usage, role, measurement) {
   bucket.estimatedNeurons += measurement.estimatedNeurons;
 }
 
-function readUsage(filename) {
+export function readUsage(filename) {
   if (!fs.existsSync(filename)) {
     return { schemaVersion: 1, dayUtc: utcDay(), estimatedNeuronsReserved: 0, calls: 0, requestAttempts: 0, lastUpdatedAt: null, modelAccessBlocked: false, measuredUsage: emptyMeasuredUsage() };
   }
   const value = readJson(filename, "Cloudflare-verbruiksregister");
   if (value.schemaVersion !== 1) throw new Error("Onbekende versie van het Cloudflare-verbruiksregister.");
+  const dailyQuotaExhaustion = /used up your daily free allocation of [\\d,]+ neurons|daily free allocation exhausted/i
+    .test(String(value.modelAccessBlockReason || ""));
   if (value.dayUtc !== utcDay()) {
     return {
       schemaVersion: 1,
@@ -123,12 +125,22 @@ function readUsage(filename) {
       requestAttempts: 0,
       lastUpdatedAt: null,
       quotaBlockedUntil: null,
-      modelAccessBlocked: value.modelAccessBlocked === true,
-      modelAccessBlockReason: value.modelAccessBlockReason || null,
+      modelAccessBlocked: dailyQuotaExhaustion ? false : value.modelAccessBlocked === true,
+      modelAccessBlockReason: dailyQuotaExhaustion ? null : value.modelAccessBlockReason || null,
       measuredUsage: emptyMeasuredUsage()
     };
   }
   value.measuredUsage ||= emptyMeasuredUsage();
+  // Older runs misclassified Cloudflare's explicit daily Free-neuron exhaustion
+  // as a permanent Paid-model restriction. Recover that persisted state without
+  // issuing a probe request: keep the runner paused until the next UTC reset.
+  if (dailyQuotaExhaustion && value.modelAccessBlocked === true) {
+    const now = new Date();
+    const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    value.modelAccessBlocked = false;
+    value.quotaBlockedUntil = new Date(nextUtcDay).toISOString();
+    value.modelAccessBlockReason = "Cloudflare Workers AI daily free allocation exhausted; automatic retry after UTC midnight.";
+  }
   return value;
 }
 
