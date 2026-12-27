@@ -37,6 +37,10 @@ async function openLearnerSet(page) {
     assert.ok(firstRender.slots > 0, "De preview moet vraaggebonden chatplaatsen renderen.");
     assert.equal(firstRender.empty, 0,
       "Alle toegestane vraaggebonden chatknoppen moeten in de eerste vraagrender bestaan, vóór de conversation-RPC terugkomt: " + JSON.stringify(firstRender));
+    await page.waitForFunction(() =>
+      Number(window.__bioscopeConversationSyncStarted || 0) > 0 &&
+      Number(window.__bioscopeConversationSyncCompleted || 0) >= Number(window.__bioscopeConversationSyncStarted || 0),
+    null, { timeout: 10000 });
   } catch (error) {
     const diagnostic = await page.evaluate(() => ({
       url: location.href,
@@ -152,6 +156,9 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     };
   });
   const scrollBefore = await readScrollSnapshot();
+  const conversationSyncCountBefore = await page.evaluate(() =>
+    Number(window.__bioscopeConversationSyncStarted || 0)
+  );
   await link.click();
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
   await page.waitForFunction(() => {
@@ -159,6 +166,10 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     const root = document.querySelector("#practiceSetChatMessages");
     return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
+  await page.waitForFunction(previousCount =>
+    Number(window.__bioscopeConversationSyncStarted || 0) > previousCount &&
+    Number(window.__bioscopeConversationSyncCompleted || 0) >= Number(window.__bioscopeConversationSyncStarted || 0),
+  conversationSyncCountBefore, { timeout: 10000 });
   const scrollAfterLoad = await readScrollSnapshot();
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
