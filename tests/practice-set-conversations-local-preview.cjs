@@ -50,6 +50,11 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   await question.waitFor({ state: "visible" });
   const link = question.locator(".teacher-question-conversation button.teacher-chat-icon-button");
   await link.waitFor({ state: "visible" });
+  const emptyChatSlots = await page.locator(".teacher-question-conversation").evaluateAll(slots =>
+    slots.filter(slot => !slot.querySelector("button.teacher-chat-icon-button")).length
+  );
+  assert.equal(emptyChatSlots, 0,
+    "Bij een oefenset met docentvragen moeten alle chatknoppen al in de eerste render aanwezig zijn; de async gesprekssync mag geen paginahoogte toevoegen.");
   assert.match(await link.getAttribute("aria-label"), /vraag|gesprek/i,
     "Het chaticoontje moet een toegankelijke naam hebben.");
   assert.equal(await link.locator("svg").count(), 1, "De vraag moet een duidelijk chatpictogram tonen.");
@@ -59,9 +64,8 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   }));
   assert.equal(answerPanelPlacement.insideAnswerPanel, true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld: " + JSON.stringify(answerPanelPlacement));
-  // Center the trigger before measuring the baseline. scrollIntoViewIfNeeded()
-  // can leave it near a viewport edge; Playwright's subsequent click may then
-  // perform its own scroll and create a false positive unrelated to the chat.
+  // Center the trigger before measuring the baseline so Playwright's click
+  // action does not need to scroll it into view itself.
   await page.evaluate(() => {
     document.documentElement.style.scrollBehavior = "auto";
     document.body.style.scrollBehavior = "auto";
