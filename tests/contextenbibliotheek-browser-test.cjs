@@ -280,7 +280,7 @@ const mockModule = [
     const cichlidDetail = await page.locator("#cb-context-detail").innerText();
     assert.ok(cichlidDetail.includes("HAVO · CE · P4 (F2)"));
     assert.ok(cichlidDetail.includes("VWO · CE · P4 (F2)"));
-    assert.ok(cichlidDetail.includes("Communicatie"));
+    assert.ok(!cichlidDetail.includes("Communicatie"));
     assert.ok(cichlidDetail.includes("Wereldbeeld"));
     assert.ok(cichlidDetail.includes("A15 · HAVO · Contexten"));
     assert.ok(cichlidDetail.includes("A16 · VWO · Contexten"));
