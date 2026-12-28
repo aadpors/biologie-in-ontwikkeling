@@ -4228,7 +4228,7 @@
       "Kies het specifieke deelconcept dat aantoonbaar door de vraag wordt getoetst; gebruik de lijst deelconcepten als niveau- en detailaanduiding, niet als verplichte of uitputtende woordenlijst.",
       "Baseer de rubricering op de feitelijke leerlinghandeling en gebruik vraag, context, antwoordmodel en beoordelingscriteria samen.",
       "Onderscheid het beheersingsniveau uit de specificatie van het examenwerkwoord in de vraag; deze hoeven niet overeen te komen.",
-      "Interpreteer beschrijven/omschrijven wat, beschrijven/omschrijven hoe, het beschrijven van relaties/verbanden en het beschrijven van overeenkomsten en verschillen contextafhankelijk met de beperkte SLO-handreiking als aanvullende, niet-bindende uitleg. Bij onduidelijke formuleringen geen beheersingsniveau afleiden; menselijke controle vereisen.",
+      "Interpreteer beschrijven/omschrijven wat, beschrijven/omschrijven hoe, het beschrijven van relaties/verbanden en de expliciete formulering benoemen wat de verschillen zijn contextafhankelijk met de beperkte SLO-handreiking als aanvullende, niet-bindende uitleg. Behandel beschrijven wat overeenkomsten en verschillen zijn als beschrijven/omschrijven wat. Bij onduidelijke formuleringen geen beheersingsniveau afleiden; menselijke controle vereisen.",
       "Ken een contextgebied alleen toe als de inhoudelijke context dit ondersteunt; een contextvermelding is op zichzelf geen inhoudelijke eindtermkoppeling.",
       "Een vaardigheid uit domein A wordt alleen gekoppeld als die vaardigheid daadwerkelijk wordt getoetst, niet automatisch omdat de vraag een grafiek, tabel of afbeelding bevat.",
       "Koppel één primaire eindterm en alleen aanvullende eindtermen wanneer zelfstandige, rechtstreeks getoetste leerlinghandelingen aantoonbaar zijn; forceer geen match.",
@@ -4274,8 +4274,8 @@
       "purpose": "Aanvullende interpretatie van contextafhankelijke handelingswerkwoorden. De CvTE-syllabus CE 2028 versie 2, paragraaf 2.4, blijft de primaire bron. De SLO-handreiking is adviserend en vervangt de syllabus niet.",
       "application_rules": [
         "Gebruik de expliciete formuleringen beschrijven/omschrijven wat en beschrijven/omschrijven hoe contextafhankelijk; behandel ze niet als één algemeen werkwoordniveau.",
-        "Gebruik de SLO-indeling voor relaties/verbanden beschrijven en verschillen (be)noemen als verklaren wanneer de specificatie expliciet een relatie, verband of verschil laat onderscheiden.",
-        "Behandel verschillen (be)noemen of beschrijven waarin de gevraagde handeling expliciet overeenkomsten en verschillen vaststelt als verklaren; dit staat in de SLO-indeling onder verklaren.",
+        "Gebruik de SLO-indeling voor de expliciete formulering 'benoemen wat de verschillen zijn' (verschillen (be)noemen) als verklaren. Dit is niet hetzelfde als 'beschrijven wat de overeenkomsten en verschillen zijn', dat onder beschrijven/omschrijven wat blijft vallen.",
+        "Gebruik de SLO-indeling voor de expliciete formulering 'benoemen wat de verschillen zijn' (verschillen (be)noemen) als verklaren. Dit is niet hetzelfde als 'beschrijven wat de overeenkomsten en verschillen zijn', dat onder beschrijven/omschrijven wat blijft vallen.",
         "Als de formulering niet eenduidig volgens de CvTE-syllabus en deze beperkte interpretatie kan worden ingedeeld, geef geen modelmatig mastery-paar en laat de vraag controleren."
       ],
       "phrase_mappings": [
@@ -4295,7 +4295,7 @@
           "mastery_verb": "Beschrijven"
         },
         {
-          "pattern": "verschillen (be)noemen / overeenkomsten en verschillen beschrijven",
+          "pattern": "benoemen wat de verschillen zijn",
           "mastery_level": "verklaren",
           "mastery_verb_source": "exact werkwoord uit de specificatie"
         }
