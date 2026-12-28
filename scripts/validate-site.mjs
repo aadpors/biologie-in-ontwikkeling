@@ -449,7 +449,22 @@ for (const context of contextLibraryData.contexts) {
   }
   assert.ok(Array.isArray(context.sources) && context.sources.length > 0,
     context.id + ': iedere context moet ten minste één onderbouwende bron bevatten');
+  assert.ok(Array.isArray(context.contextAreas), context.id + ': contextAreas moet altijd een array zijn');
+  assert.ok(Array.isArray(context.syllabusLinks), context.id + ': syllabusLinks moet altijd een array zijn');
+  assert.ok(Array.isArray(context.examSkills), context.id + ': examSkills moet altijd een array zijn');
   if (!hasLowerProfiles) {
+    assert.ok(context.learnerRole && context.learnerRole.length > 50,
+      context.id + ': bovenbouwcontext mist het deelnemersperspectief');
+    assert.ok(context.conceptualPath && context.conceptualPath.includes('→'),
+      context.id + ': bovenbouwcontext mist de conceptuele lijn');
+    assert.ok(context.transferTask && context.transferTask.length > 60,
+      context.id + ': bovenbouwcontext mist de transfer naar een tweede context');
+    const cohortKeys = Object.keys(context.cohortGuidance || {});
+    for (const field of ['priorKnowledge', 'lessonApproach']) {
+      const fieldTexts = cohortKeys.map(key => context.cohortGuidance[key][field]);
+      assert.equal(new Set(fieldTexts).size, cohortKeys.length,
+        context.id + ': ' + field + ' moet per cohort inhoudelijk onderscheiden zijn');
+    }
     assert.ok(Array.isArray(context.syllabusLinks) && context.syllabusLinks.length > 0,
       context.id + ': bovenbouwcontext moet een examenprogramma-koppeling hebben');
     assert.ok(Array.isArray(context.contextAreas) && context.contextAreas.length > 0,
