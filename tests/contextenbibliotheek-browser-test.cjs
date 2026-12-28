@@ -200,6 +200,10 @@ const mockModule = [
     const betaCellDetail = await page.locator("#cb-context-detail").innerText();
     assert.ok(betaCellDetail.includes("HAVO · CE · M3 (C1)"));
     assert.ok(betaCellDetail.includes("VWO · CE · M3 (C1)"));
+    assert.ok(betaCellDetail.includes("A15 · HAVO · Contexten"));
+    assert.ok(betaCellDetail.includes("A16 · VWO · Contexten"));
+    assert.ok(betaCellDetail.includes("A16 · HAVO · Kennisontwikkeling en -toepassing"));
+    assert.ok(betaCellDetail.includes("A15 · VWO · Kennisontwikkeling en -toepassing"));
     assert.match(betaCellDetail, /geen algemene genezing/i);
     await page.locator("#cb-filter-cohort").selectOption("vwo-6");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
@@ -211,6 +215,8 @@ const mockModule = [
     const cichlidDetail = await page.locator("#cb-context-detail").innerText();
     assert.ok(cichlidDetail.includes("HAVO · CE · P4 (F2)"));
     assert.ok(cichlidDetail.includes("VWO · CE · P4 (F2)"));
+    assert.ok(cichlidDetail.includes("A15 · HAVO · Contexten"));
+    assert.ok(cichlidDetail.includes("A16 · VWO · Contexten"));
     assert.match(cichlidDetail, /reproductieve isolatie/i);
     assert.match(cichlidDetail, /eenvoudige voorspelling/i);
 
