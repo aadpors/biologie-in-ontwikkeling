@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 69);
+  assert.equal(entries.length, 82);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
@@ -31,7 +31,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
 test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 69, "Context-ID's moeten uniek zijn.");
+  assert.equal(new Set(ids).size, 82, "Context-ID's moeten uniek zijn.");
   for (const id of [
     "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
     "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
@@ -211,4 +211,57 @@ test("de 19 bovenbouwcontexten koppelen CE en SE correct en bieden de passende l
   assert.ok(originLife.syllabusLinks.every(link => link.track === "vwo" && link.assessmentPart === "SE" && link.oldCode === "F4"),
     "Ontstaan van leven is uitsluitend als vwo-SE-onderdeel opgenomen.");
   assert.equal(addedIds.length, 19);
+});
+
+
+test("de vierde uitbreiding vult ontbrekende examenonderdelen en SE-contexten aan", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const addedIds = [
+    "lactase-enzymwerking", "precisiefermentatie-micro-organismen",
+    "dna-replicatie-foutcorrectie", "celcyclus-controle-celdeling",
+    "adrenaline-stressreactie", "netvlies-lichtprikkel",
+    "spiercontractie-actine-myosine", "melkvee-fokkerij-selectie",
+    "embryotransplantatie-melkvee", "kwelder-successie-westerschelde",
+    "stikstofkringloop-zeeuwse-akker", "biologische-plaagbestrijding-kas",
+    "biodiversiteit-oeverindex"
+  ];
+  for (const id of addedIds) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry, "Ontbrekende vierde uitbreiding: " + id);
+    assert.ok(entry.sources.length >= 4, id + ": syllabus- en inhoudelijke bronverwijzingen ontbreken.");
+    assert.ok(entry.lessonIdea && entry.assignmentIdea && entry.assessmentIdea, id + ": lesingang, opdracht of toetsvraag ontbreekt.");
+    assert.ok(entry.syllabusLinks.length > 0, id + ": syllabus-/examenprogrammakoppeling ontbreekt.");
+    assert.ok(entry.contextAreas.length > 0 && entry.examSkills.length > 0,
+      id + ": contextgebieden of biologische vaardigheden ontbreken.");
+    assert.deepEqual(Object.keys(entry.cohortGuidance).sort(),
+      ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"].sort(),
+      id + ": niet alle vijf bovenbouwprofielen zijn aanwezig.");
+    for (const [cohort, profile] of Object.entries(entry.cohortGuidance)) {
+      assert.ok(profile.priorKnowledge && profile.contentFocus && profile.lessonApproach &&
+        profile.assignmentDemand && profile.assessmentExpectation,
+        id + ": onvolledig profiel " + cohort);
+    }
+    for (const source of entry.sources) {
+      assert.match(source.url, /^https:\/\//, id + ": onveilige bronlink.");
+    }
+  }
+  const byId = id => entries.find(entry => entry.id === id).syllabusLinks;
+  const status = (id, track, code) => byId(id).find(link => link.track === track && link.newCode === code)?.assessmentPart;
+  assert.equal(status("precisiefermentatie-micro-organismen", "havo", "M1"), "SE");
+  assert.equal(status("precisiefermentatie-micro-organismen", "vwo", "M1"), "CE");
+  assert.equal(status("dna-replicatie-foutcorrectie", "havo", "M5"), "SE");
+  assert.equal(status("dna-replicatie-foutcorrectie", "vwo", "M5"), "SE");
+  assert.equal(status("celcyclus-controle-celdeling", "havo", "M6"), "SE");
+  assert.equal(status("celcyclus-controle-celdeling", "vwo", "M6"), "SE");
+  assert.equal(status("adrenaline-stressreactie", "havo", "O2"), "CE");
+  assert.equal(status("adrenaline-stressreactie", "havo", "M4"), "SE");
+  assert.equal(status("adrenaline-stressreactie", "vwo", "M4"), "CE");
+  assert.equal(status("netvlies-lichtprikkel", "havo", "O5"), "SE");
+  assert.equal(status("spiercontractie-actine-myosine", "vwo", "O4"), "SE");
+  assert.equal(status("melkvee-fokkerij-selectie", "havo", "M8"), "CE");
+  assert.equal(status("embryotransplantatie-melkvee", "havo", "O9"), "SE");
+  assert.equal(status("embryotransplantatie-melkvee", "vwo", "O9"), "CE");
+  assert.equal(status("kwelder-successie-westerschelde", "havo", "P2"), "SE");
+  assert.equal(status("kwelder-successie-westerschelde", "vwo", "P2"), "CE");
+  assert.equal(status("biodiversiteit-oeverindex", "vwo", "P5"), "SE");
 });
