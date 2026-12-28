@@ -798,7 +798,7 @@
       }
     }
   },
-  "generatedAt": "2026-12-28T18:59:15.810Z",
+  "generatedAt": "2026-12-28T23:12:24.445Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/cloudflare/clef-2",
@@ -840,18 +840,18 @@
     ],
     "priorityExamKeys": [],
     "manifestSha256": "24099599db5a94c2959c6a3cb517103310ec736b6f1f0a0fc5ada2e211a2da9f",
-    "binasProgressSha256": "5f83f7c4da47de28680695dc81b4fc4bdc6710f9781e41b7943f55d4581520d3",
+    "binasProgressSha256": "89e8d806575da411e9f57b521048b66ae4baec836898385411fddf5be83f592c",
     "rubricQuestionCount": 1189,
     "rubricQuestionIdsSha256": "0c7cec2997caeb2ebcad9812d455cd9b62e57da6c8bd840ed191d080739a1ed7"
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2026-12-28T18:59:14.316Z",
+    "createdAt": "2026-12-28T23:10:53.155Z",
     "selectedQuestionCount": 16,
     "processedCount": 1,
     "appliedCount": 0,
     "skippedCount": 1,
-    "stoppedReason": "cloudflare_free_quota_or_capacity"
+    "stoppedReason": "cloudflare_temporary_failure"
   },
   "examPriority": {
     "schemaVersion": 1,
