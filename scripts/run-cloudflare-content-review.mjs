@@ -688,6 +688,14 @@ async function main() {
         imageIntegrity: images.images.length ? "verified_sha256" : "not_required",
         primary: null,
         reviewer: null,
+        selectionTrace: {
+          longlist: prompts.primary.candidateLonglist,
+          primaryShortlist: [],
+          primaryFinal: null,
+          independentShortlist: [],
+          independentFinal: null,
+          comparison: null
+        },
         status: "control_required",
         errors: [],
         warnings: []
@@ -737,9 +745,16 @@ async function main() {
               taxonomy,
               specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content,
               level: group.exam.level,
-              allowMissingUncertainties: true
+              allowMissingUncertainties: true,
+              candidateLonglist: prompts.primary.candidateLonglist,
+              requireSelectionTrace: true
             })
           : validateBinasResult(resultRecord.primary, { question, binasIndex });
+        resultRecord.selectionTrace.primaryShortlist =
+          Array.isArray(resultRecord.primary.selection_trace?.shortlist)
+            ? resultRecord.primary.selection_trace.shortlist
+            : [];
+        resultRecord.selectionTrace.primaryFinal = resultRecord.primary.current?.specification_ref || null;
         if (validation.warnings?.length) resultRecord.warnings.push(...validation.warnings);
         if (!validation.valid) {
           resultRecord.errors.push(...validation.errors);
@@ -783,10 +798,29 @@ async function main() {
             masteryPairs: prompts.reviewer.masteryPairs
           });
           resultRecord.reviewer = independent.reviewer;
+          resultRecord.selectionTrace.independentShortlist =
+            independent.reviewer?.selectionTrace?.shortlist || [];
+          resultRecord.selectionTrace.independentFinal =
+            independent.reviewer?.selectionTrace?.final_specification_ref || null;
+          const primaryFinal = resultRecord.selectionTrace.primaryFinal;
+          const independentFinal = resultRecord.selectionTrace.independentFinal;
+          const primaryShortlistRefs = resultRecord.selectionTrace.primaryShortlist
+            .map(candidate => candidate?.specification_ref).filter(Boolean);
+          const independentShortlistRefs = resultRecord.selectionTrace.independentShortlist
+            .map(candidate => candidate?.specification_ref).filter(Boolean);
+          resultRecord.selectionTrace.comparison = {
+            finalAgreement: Boolean(primaryFinal && independentFinal && primaryFinal === independentFinal),
+            primaryFinalInLonglist: resultRecord.selectionTrace.longlist
+              .some(candidate => candidate.specification_ref === primaryFinal),
+            primaryFinalInIndependentShortlist: independentShortlistRefs.includes(primaryFinal),
+            independentFinalInPrimaryShortlist: primaryShortlistRefs.includes(independentFinal),
+            shortlistOverlap: primaryShortlistRefs.filter(ref => independentShortlistRefs.includes(ref))
+          };
           resultRecord.reviewerDiagnostics = {
             primaryCandidate: resultRecord.primary || null,
             confidence: independent.reviewer?.confidence || null,
             decisionEvidence: independent.reviewer?.decisionEvidence || null,
+            selectionTrace: independent.reviewer?.selectionTrace || null,
             issues: independent.errors
           };
           if (!independent.valid) {
