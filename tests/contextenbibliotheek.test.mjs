@@ -503,6 +503,29 @@ test("vergelijkbare onderwerpen hebben een duidelijk eigen biologisch leerdoel",
   assert.match(sympatric.transferTask, /eilandpopulaties/i);
 });
 
+test("havo en vwo gebruiken passende SLO-contextsoorten en deelnemersrollen", () => {
+  const upper = data.contexts.filter(item => item.syllabusLinks.length > 0);
+  assert.equal(upper.length, 47);
+  for (const context of upper) {
+    assert.ok(context.contextRoles?.vwo?.role, context.id + ": vwo-deelnemersrol ontbreekt.");
+    assert.equal(context.contextRoles.vwo.type, "wetenschappelijke context",
+      context.id + ": vwo-contextsoort is niet als wetenschappelijke context uitgewerkt.");
+    for (const [cohort, profile] of Object.entries(context.cohortGuidance)) {
+      const track = cohort.startsWith("havo") ? "havo" : "vwo";
+      assert.equal(profile.participantRole, context.contextRoles[track]?.role || "",
+        context.id + ": deelnemersrol past niet bij " + cohort);
+    }
+    if (context.id === "ontstaan-leven-vwo") {
+      assert.equal(context.contextRoles.havo, null);
+      assert.deepEqual(Object.keys(context.cohortGuidance).sort(), ["vwo-4", "vwo-5", "vwo-6"]);
+    } else {
+      assert.ok(context.contextRoles.havo?.role, context.id + ": havo-deelnemersrol ontbreekt.");
+      assert.ok(["beroepscontext", "leefwereldcontext"].includes(context.contextRoles.havo.type),
+        context.id + ": havo mag niet als wetenschappelijke context zijn geclassificeerd.");
+    }
+  }
+});
+
 test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
   const entries = buildContextenbibliotheekEntries(data);
   assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
