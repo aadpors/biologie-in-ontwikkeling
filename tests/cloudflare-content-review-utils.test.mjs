@@ -936,6 +936,11 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   assert.equal(validateSyllabusResult(result, {
     question, taxonomy, level: "havo", specificationText: havoP3SpecificationText
   }).valid, true);
+  assert.equal(validateSyllabusResult(result, {
+    question: { ...question, question: { prompt: "Beschrijf de duurzame ontwikkelingsgevolgen." } },
+    taxonomy, level: "havo", specificationText: havoP3SpecificationText
+  }).valid, true,
+  "Het examenwerkwoord uit de vraag mag het beheersingsniveau van de syllabusspecificatie niet wijzigen.");
 
   const wrongMastery = structuredClone(result);
   wrongMastery.current.mastery_level = "verklaren";
@@ -1340,7 +1345,7 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
     syllabusPrompts.primary.source.masteryVerbInterpretation,
     reviewTaxonomy.rubriceringGuidance2028.masteryVerbInterpretation2028
   );
-  assert.match(syllabusPrompts.system, /contextuele verschillen tussen beschrijven\/omschrijven wat en beschrijven\/omschrijven hoe/);
+  assert.match(syllabusPrompts.system, /expliciete verschillen tussen beschrijven\/omschrijven wat en beschrijven\/omschrijven hoe/);
   assert.match(reviewer.questions.answer_alignment.instructions, /leid het beheersingsniveau niet af uit het examenwerkwoord/);
   assert.match(syllabusPrompts.system, /geen uitsluitend-SE-onderdelen/);
 
@@ -1411,6 +1416,19 @@ test("Clef specification choice lists are built separately from the official hav
   assert.equal(vwo.every(choice => choice.official_action === (choice.mastery_pair.mastery_verb === "n.v.t." ? null : choice.mastery_pair.mastery_verb)), true);
   assert.equal(new Set(havo.map(choice => choice.specification_ref)).size, havo.length);
   assert.equal(new Set(vwo.map(choice => choice.specification_ref)).size, vwo.length);
+
+  const prompts = reviewPrompts({
+    lane: "syllabus",
+    question,
+    group: { exam: { level: "havo" }, context: { text: "Context bij de specificatie." } },
+    taxonomy: officialTaxonomy
+  });
+  assert.ok(prompts.primary.validMasteryPairs.some(pair =>
+    pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
+  ), "De primaire stap moet het contextuele paar beschrijven/verklaren kunnen kiezen.");
+  assert.ok(prompts.reviewer.masteryPairs.some(pair =>
+    pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
+  ), "De onafhankelijke controleur moet hetzelfde contextuele paar beschikbaar hebben.");
 });
 
 test("Clef decision parser records an independent high-confidence match and fails closed on any mismatch", () => {
