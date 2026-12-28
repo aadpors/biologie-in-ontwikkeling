@@ -986,7 +986,7 @@
     },
     {
       "id": "diabetes-glucoseregulatie",
-      "title": "Bloedsuiker onder controle: hoe werken insuline en glucagon samen?",
+      "title": "Diabetes type 1 en 2: waar raakt de glucoseregulatie ontregeld?",
       "origin": "bioscope",
       "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
       "levels": [
@@ -1012,11 +1012,11 @@
         "negatieve terugkoppeling",
         "homeostase"
       ],
-      "centralQuestion": "Hoe houdt het lichaam de glucoseconcentratie in het bloed binnen grenzen, en wat verandert er bij diabetes?",
-      "context": "Na een maaltijd stijgt de hoeveelheid glucose in het bloed. Insuline stimuleert onder meer opname en opslag van glucose. Wanneer de glucoseconcentratie daalt, draagt glucagon bij aan het beschikbaar maken van glucose uit glycogeen in de lever. Dit terugkoppelingssysteem helpt de homeostase in stand te houden. Bij diabetes type 1 is er een tekort aan insuline; bij type 2 reageren lichaamscellen minder goed op insuline. De oorzaken en behandeling verschillen.",
-      "lessonIdea": "Laat leerlingen een grafiek van glucoseconcentratie na een maaltijd analyseren. Bouw een terugkoppelingsschema met alvleesklier, lever, bloed en doelcellen. Vergelijk vervolgens een normale regulatie met een vereenvoudigde diabetescasus.",
-      "assignmentIdea": "Laat leerlingen twee fictieve meetreeksen vergelijken en een schema invullen waarin insuline en glucagon tegengestelde effecten hebben. Vraag welke informatie nodig is om type 1 en type 2 diabetes van elkaar te onderscheiden.",
-      "assessmentIdea": "Verklaar hoe insuline en glucagon de glucoseconcentratie reguleren. Beschrijf op hoofdlijnen wat er bij type 1 of type 2 diabetes in dit systeem anders verloopt.",
+      "centralQuestion": "Welke schakel in de terugkoppeling van de glucoseconcentratie is verstoord bij diabetes type 1 of type 2, en hoe kun je dat uit meetgegevens afleiden?",
+      "context": "Na een maaltijd stijgt de hoeveelheid glucose in het bloed. Bij een normale regulatie reageren bètacellen in de alvleesklier met insulineafgifte. Doelcellen nemen meer glucose op en de lever slaat glucose op als glycogeen. Wanneer de glucoseconcentratie daalt, draagt glucagon bij aan het beschikbaar maken van glucose uit glycogeen. Bij diabetes type 1 is er een tekort aan insuline doordat bètacellen verloren gaan. Bij diabetes type 2 reageren doelcellen minder goed op insuline; later kan ook de insulineproductie tekortschieten. De context vergelijkt fictieve meetreeksen van glucose en insuline bij normale regulatie, type 1 en type 2. Leerlingen bepalen welke schakel in de regelkring anders functioneert en waarom een glucosemeting alleen niet alle onderliggende oorzaken laat zien.",
+      "lessonIdea": "Vergelijk drie fictieve meetreeksen na dezelfde maaltijd: normale glucoseregulatie, diabetes type 1 en diabetes type 2. Bouw daarna een regelkring met bètacellen, insuline, doelcellen, lever en bloed. Laat leerlingen onderscheid maken tussen onvoldoende insulineproductie en verminderde gevoeligheid van doelcellen voor insuline.",
+      "assignmentIdea": "Geef drie fictieve combinaties van glucose- en insulinecurves. Laat leerlingen bepalen welke meetreeks past bij normale regulatie, type 1 of type 2 diabetes. Vraag hen per situatie aan te wijzen welke schakel in de terugkoppeling verstoord is, welke gegevens hun conclusie ondersteunen en welke aanvullende informatie nodig blijft.",
+      "assessmentIdea": "Verklaar het verschil tussen diabetes type 1 en type 2 aan de hand van insulineproductie, gevoeligheid van doelcellen en terugkoppeling van de glucoseconcentratie. Beoordeel welke conclusies uit de fictieve meetgegevens volgen en waarom een glucosecurve op zichzelf niet alle onderliggende oorzaken vaststelt.",
       "differentiation": {
         "havo": "Uitwerking met herkenbare beroeps- en leefwereldcontexten, gerichte gegevens en een stapsgewijze verklaring op havo-eindexamenniveau.",
         "vwo": "Meer nadruk op wetenschappelijke contexten, mechanismen op meerdere organisatieniveaus, zelfstandige data-analyse en kritische evaluatie."
@@ -1112,7 +1112,7 @@
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
         }
       ],
-      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten.",
+      "sourceNote": "De casus en alle glucose- en insulinecurves zijn door BioScope opgesteld en fictief; ze zijn geen patiëntgegevens, medische normen of diagnostische voorbeelden. De context is bedoeld om de biologische mechanismen van normale glucoseregulatie, diabetes type 1 en type 2 te vergelijken. De opdracht vraagt niet om het stellen van een medische diagnose.",
       "cohortGuidance": {
         "havo-4": {
           "label": "HAVO 4",
@@ -1160,9 +1160,9 @@
           "assessmentExpectation": "VWO-6 – toetsverwachting: Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse, alternatieve verklaringen en kritische beoordeling geïntegreerd zijn."
         }
       },
-      "learnerRole": "Je bent analist in een fictief diabetesvoorlichtingscentrum. Je vergelijkt glucosemetingen na een maaltijd en verklaart welke rol insuline en glucagon in de regeling hebben.",
-      "conceptualPath": "maaltijd → glucose in bloed stijgt → bètacellen geven insuline af → opname en opslag van glucose nemen toe → glucose daalt; bij daling stimuleert glucagon glucoseafgifte door de lever",
-      "transferTask": "Vergelijk de glucoseregulatie na een maaltijd met de adrenaline-respons tijdens inspanning. Hoe worden beide systemen gebruikt om de energievoorziening te ondersteunen?"
+      "learnerRole": "Je bent onderzoeker in een onderwijsproject over glucoseregulatie. Je vergelijkt fictieve glucose- en insulinecurves en stelt vast welke schakel van de regelkring in elk model anders functioneert.",
+      "conceptualPath": "maaltijd → glucoseconcentratie stijgt → bètacellen geven insuline af → doelcellen nemen glucose op en de lever slaat glucose op → glucoseconcentratie daalt; bij type 1 ontbreekt voldoende insuline, bij type 2 reageren doelcellen minder sterk op insuline",
+      "transferTask": "Vergelijk de langdurige regulatie door insuline en glucagon met de snelle adrenaline-respons tijdens inspanning. Beide beïnvloeden de beschikbaarheid van glucose, maar verschillen in prikkel, signaalroute, tijdsverloop en fysiologisch doel."
     },
     {
       "id": "botweefsel-remodellering-belasting",
@@ -11516,7 +11516,7 @@
     },
     {
       "id": "soortvorming-eilandpopulatie",
-      "title": "Van één populatie naar twee soorten: wanneer ontstaat soortvorming?",
+      "title": "Soortvorming na geografische isolatie: hoe veranderen eilandpopulaties?",
       "origin": "bioscope",
       "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
       "levels": [
@@ -11541,11 +11541,11 @@
         "reproductieve isolatie",
         "soortvorming"
       ],
-      "centralQuestion": "Hoe kunnen isolatie, erfelijke variatie en selectie ertoe leiden dat twee populaties niet langer één soort vormen?",
-      "context": "Een populatie raakt verdeeld door een geografische barrière. De deelpopulaties krijgen te maken met verschillende omstandigheden en kunnen door mutatie, selectie en toeval genetisch uiteen gaan lopen. Als voortplanting tussen de populaties uiteindelijk niet meer tot vruchtbare nakomelingen leidt, kan sprake zijn van soortvorming. De casus gebruikt fictieve allelefrequenties en maakt duidelijk dat soortvorming meestal een proces over veel generaties is.",
-      "lessonIdea": "Gebruik een kaart van een eilandgroep met een oorspronkelijke populatie en twee geïsoleerde deelpopulaties. Bouw een tijdlijn en bespreek welke processen de genetische samenstelling kunnen veranderen.",
-      "assignmentIdea": "Laat leerlingen een dataset met allelefrequenties van twee populaties analyseren. Ze verklaren welke verschillen door selectie of toeval kunnen zijn ontstaan en beoordelen welk aanvullend bewijs nodig is om van twee soorten te spreken.",
-      "assessmentIdea": "Verklaar hoe isolatie, erfelijke variatie en evolutionaire processen kunnen bijdragen aan soortvorming. Benoem waarom alleen een verschil in uiterlijk niet altijd voldoende bewijs is.",
+      "centralQuestion": "Hoe kunnen het stichtereffect, genetische drift en natuurlijke selectie de genetische samenstelling van geïsoleerde eilandpopulaties veranderen, en wanneer kan reproductieve isolatie ontstaan?",
+      "context": "Een kleine groep individuen bereikt een eiland en vormt de stichterpopulatie. De allelfrequenties in die groep zijn niet noodzakelijk gelijk aan die van de oorspronkelijke populatie. In een kleine populatie kan genetische drift daardoor relatief sterk doorwerken. Mutaties en natuurlijke selectie kunnen de genetische samenstelling verder veranderen, zeker wanneer eilanden verschillende omstandigheden hebben. Wanneer populaties langdurig geïsoleerd blijven, kan genetische divergentie toenemen en uiteindelijk reproductieve isolatie ontstaan. De casus gebruikt fictieve allelfrequenties over meerdere generaties. Leerlingen onderscheiden het toevalseffect van het stichtereffect en genetische drift van veranderingen door natuurlijke selectie. Geografische isolatie leidt niet automatisch tot het ontstaan van nieuwe soorten.",
+      "lessonIdea": "Gebruik een kaart van een eilandgroep en start met een grote oorspronkelijke populatie. Laat zien hoe een klein aantal stichters een nieuwe populatie vormt. Bouw daarna twee afzonderlijke modellen op: één waarin toeval de allelfrequenties verandert en één waarin een selectiedruk een erfelijk kenmerk bevoordeelt. Vergelijk de uitkomsten over meerdere generaties.",
+      "assignmentIdea": "Laat leerlingen twee fictieve datasets met allelfrequenties van eilandpopulaties analyseren. Vergelijk meerdere herhaalde simulaties om het effect van toeval te herkennen en gebruik gegevens over overleving of voortplantingssucces om natuurlijke selectie te beoordelen. Laat leerlingen aangeven welk aanvullend bewijs nodig is om vast te stellen of reproductieve isolatie is ontstaan.",
+      "assessmentIdea": "Verklaar hoe het stichtereffect, genetische drift en natuurlijke selectie de genetische samenstelling van geïsoleerde populaties kunnen veranderen. Maak duidelijk onderscheid tussen toevallige frequentieverandering en selectie. Benoem waarom geografische isolatie of genetische verschillen op zichzelf nog niet bewijzen dat twee soorten zijn ontstaan.",
       "differentiation": {
         "havo": "Uitwerking met herkenbare beroeps- en leefwereldcontexten, gerichte gegevens en een stapsgewijze verklaring op havo-eindexamenniveau.",
         "vwo": "Meer nadruk op wetenschappelijke contexten, mechanismen op meerdere organisatieniveaus, zelfstandige data-analyse en kritische evaluatie."
@@ -11655,7 +11655,7 @@
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
         }
       ],
-      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten.",
+      "sourceNote": "De casus en de allelfrequenties zijn door BioScope opgesteld; alle getallen zijn fictief. De context behandelt allopatrische soortvorming als een mogelijk langetermijnproces en maakt onderscheid tussen het stichtereffect, genetische drift en natuurlijke selectie. Een geografische barrière of genetische divergentie is op zichzelf geen bewijs dat nieuwe soorten zijn ontstaan.",
       "cohortGuidance": {
         "havo-4": {
           "label": "HAVO 4",
@@ -11703,9 +11703,9 @@
           "assessmentExpectation": "VWO-6 – toetsverwachting: Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse, alternatieve verklaringen en kritische beoordeling geïntegreerd zijn."
         }
       },
-      "learnerRole": "Je bent evolutionair ecoloog die twee geïsoleerde populaties vergelijkt. Je onderzoekt hoe selectie, toeval en verminderde genenstroom kunnen bijdragen aan soortvorming.",
-      "conceptualPath": "geografische barrière → populaties raken geïsoleerd → mutatie, drift en selectie veranderen variatie → genetische divergentie neemt toe → reproductieve isolatie kan ontstaan",
-      "transferTask": "Vergelijk soortvorming op eilanden met de mogelijke sympatrische soortvorming bij Victoriameercichliden. Welke factor vermindert in beide gevallen de genenstroom?"
+      "learnerRole": "Je bent populatiegeneticus die fictieve gegevens van twee eilandpopulaties analyseert. Je onderzoekt welk deel van de genetische verandering door het stichtereffect, genetische drift of natuurlijke selectie kan worden verklaard.",
+      "conceptualPath": "geografische barrière → een kleine stichterpopulatie vormt een nieuwe populatie → het stichtereffect verandert de uitgangsfrequenties → genetische drift, mutatie en selectie beïnvloeden volgende generaties → genetische divergentie kan toenemen → reproductieve isolatie kan uiteindelijk ontstaan",
+      "transferTask": "Vergelijk allopatrische soortvorming na geografische isolatie met de mogelijke sympatrische soortvorming bij Victoriameercichliden. Welke rol speelt genenstroom in beide routes en welk aanvullend bewijs is nodig om van reproductieve isolatie te spreken?"
     },
     {
       "id": "kuiken-embryonale-ontwikkeling-incubatie",
