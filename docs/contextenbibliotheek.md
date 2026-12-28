@@ -14,9 +14,9 @@ De contexten bestaan uit zelf ontwikkelde BioScope-casussen en, waar passend, be
 
 ## Omvang en opbouw
 
-De bibliotheek bevat **92 contexten**:
+De bibliotheek bevat **95 contexten**:
 - **50 onderbouwcontexten** voor havo 1–3 en vwo 1–3;
-- **42 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
+- **45 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
 
 De onderbouwcollectie omvat onder meer organismen en bouw-functie, gezondheid, voortplanting, erfelijkheid, evolutie, ecologie, onderzoek, water, klimaat en Zeeuwse leefomgevingen.
 
@@ -52,7 +52,7 @@ De bovenbouwcollectie omvat:
 29. successie van slik naar schor in de Westerschelde;
 30. de stikstofkringloop van Zeeuwse akker naar water;
 31. biologische plaagbestrijding in de kas;
-32. biodiversiteitsmonitoring met de Oeverindex.
+32. biodiversiteitsmonitoring met de Oeverindex;
 33. mRNA-vaccins en de koppeling tussen eiwitsynthese en afweer;
 34. mitochondriaal DNA, maternale overerving en celenergie;
 35. UV-schade, DNA-herstel en de celcyclus;
@@ -63,8 +63,11 @@ De bovenbouwcollectie omvat:
 40. mosselkweek en ecosysteemprocessen in de Oosterschelde;
 41. microalgen en de productie van omega-3-vetzuren;
 42. genetische variatie bij influenzavirussen en afweerherkenning.
+43. gehoor, evenwicht en neurale prikkelverwerking;
+44. voortplanting, larvale ontwikkeling en broedval van de Japanse oester in de Oosterschelde;
+45. embryonale ontwikkeling van het kuiken en de invloed van incubatieomstandigheden.
 
-De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, de Oosterschelde, zilte landbouw, estuaria, mosselkweek, melkveehouderij, slootkanten en voedselproductie. De meest recente bovenbouwuitbreiding voegt onder meer mRNA-vaccins, mitochondriale overerving, DNA-herstel, biologische klok, scholeksteronderzoek, O8 seksualiteit, botremodellering, mosselkweek in de Oosterschelde, microalgenproductie en influenzavariatie toe. Daarmee worden O7 en O8 beter zichtbaar en krijgt de regionale voedselproductie meer diepgang. De O8-context is verplicht docentgestuurd en gebruikt uitsluitend fictieve situaties. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
+De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, de Oosterschelde, zilte landbouw, estuaria, mosselkweek, melkveehouderij, slootkanten en voedselproductie. De meest recente bovenbouwuitbreiding voegt onder meer mRNA-vaccins, mitochondriale overerving, DNA-herstel, biologische klok, scholeksteronderzoek, O8 seksualiteit, botremodellering, mosselkweek in de Oosterschelde, microalgenproductie en influenzavariatie toe. Daarmee worden O7 en O8 beter zichtbaar en krijgt de regionale voedselproductie meer diepgang. De O8-context is verplicht docentgestuurd en gebruikt uitsluitend fictieve situaties. De nieuwe contexten over gehoor, oesterreproductie en embryonale ontwikkeling vullen O5, O9 en O6 aan. Bij de kuikencasus wordt uitsluitend met bestaande beelden en gegevens gewerkt; er worden geen eieren uitgebroed in de klas. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
 
 ## Leerjaar- en niveauopbouw
 
