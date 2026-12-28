@@ -958,7 +958,8 @@ export function validateSyllabusResult(result, {
   }
   if (requireSelectionTrace) {
     const trace = result?.selection_trace;
-    const minimumShortlistCount = officialChoices.length > 1 ? 2 : 1;
+    const shortlistableChoiceCount = officialChoices.filter(choice => choice.mastery_pair).length;
+    const minimumShortlistCount = shortlistableChoiceCount > 1 ? 2 : 1;
     if (!trace || !Array.isArray(trace.shortlist) ||
         trace.shortlist.length < minimumShortlistCount || trace.shortlist.length > 5) {
       errors.push("selection_trace_shortlist_missing_or_invalid");
