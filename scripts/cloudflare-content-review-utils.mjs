@@ -1025,16 +1025,32 @@ function firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretatio
   if (!selected) return null;
 
   const canonicalVerb = selected.mastery_verb;
+  if (/^benoemen$/i.test(canonicalVerb)) {
+    const afterVerb = text.slice(
+      selected.position + selected.matchedText.length,
+      selected.position + selected.matchedText.length + 180
+    );
+    // SLO groups the explicit action "verschillen (be)noemen" under Verklaren.
+    // This is distinct from "beschrijven wat de overeenkomsten en verschillen zijn",
+    // which remains the "beschrijven wat" pattern under Benoemen.
+    if (/^\s*wat\s+(?:de\s+)?verschillen\b/i.test(afterVerb)) {
+      return {
+        mastery_level: "verklaren",
+        mastery_verb: "Benoemen",
+        official_action: "Benoemen"
+      };
+    }
+  }
   if (/^(?:beschrijven|omschrijven)$/i.test(canonicalVerb)) {
     const afterVerb = text.slice(
       selected.position + selected.matchedText.length,
       selected.position + selected.matchedText.length + 180
     );
-    const isRelationshipOrDifference = /\b(?:relatie|relaties|verband|verbanden|verschil|verschillen)\b/i.test(afterVerb);
+    const isRelationship = /\b(?:relatie|relaties|verband|verbanden)\b/i.test(afterVerb);
     const saysHow = /^\s*hoe\b/i.test(afterVerb) || /\bhoe\b/i.test(afterVerb);
     const saysWhat = /^\s*wat\b/i.test(afterVerb);
     let mastery_level = null;
-    if (isRelationshipOrDifference || saysHow) mastery_level = "verklaren";
+    if (isRelationship || saysHow) mastery_level = "verklaren";
     else if (saysWhat) mastery_level = "benoemen";
     else if (/^beschrijven$/i.test(canonicalVerb)) {
       // The CvTE §2.4 table places an unqualified "beschrijven" under Benoemen.
