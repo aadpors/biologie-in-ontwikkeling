@@ -403,8 +403,8 @@ assert.ok(contextLibraryModule.includes('cohortGuidance') && contextLibraryModul
   contextLibraryModule.includes('vwo-5') && contextLibraryModule.includes('vwo-6') &&
   contextLibraryModule.includes('syllabusLinks') && contextLibraryModule.includes('examSkills'),
   'De contextindex moet onderbouw- en bovenbouwprofielen en examenprogramma-koppelingen ondersteunen');
-assert.equal(contextLibraryData.contexts.length, 82,
-  'De zelfstandige contextenbibliotheek moet de 82 geredigeerde contexten bevatten');
+assert.equal(contextLibraryData.contexts.length, 92,
+  'De zelfstandige contextenbibliotheek moet de 92 geredigeerde contexten bevatten');
 const requiredAdditionalUpperContexts = [
   'lactase-enzymwerking', 'precisiefermentatie-micro-organismen',
   'dna-replicatie-foutcorrectie', 'celcyclus-controle-celdeling',
@@ -412,10 +412,20 @@ const requiredAdditionalUpperContexts = [
   'spiercontractie-actine-myosine', 'melkvee-fokkerij-selectie',
   'embryotransplantatie-melkvee', 'kwelder-successie-westerschelde',
   'stikstofkringloop-zeeuwse-akker', 'biologische-plaagbestrijding-kas',
-  'biodiversiteit-oeverindex'
+  'biodiversiteit-oeverindex',
+  'mrna-vaccin-eiwitsynthese',
+  'mitochondriale-overerving-energie',
+  'uv-schade-dna-herstel',
+  'biologische-klok-licht-melatonine',
+  'scholekster-gedrag-ethogram',
+  'seksualiteit-gezondheid-grenzen',
+  'botweefsel-remodellering-belasting',
+  'mosselkweek-oosterschelde-nutriënten',
+  'microalgen-omega3-voedselproductie',
+  'influenza-antigene-verandering'
 ];
 const actualContextIds = new Set(contextLibraryData.contexts.map(context => context.id));
-assert.equal(actualContextIds.size, 82, 'Alle 82 contexten moeten een uniek ID hebben');
+assert.equal(actualContextIds.size, 92, 'Alle 92 contexten moeten een uniek ID hebben');
 for (const id of requiredAdditionalUpperContexts) {
   assert.ok(actualContextIds.has(id), 'Nieuwe bovenbouwcontext ontbreekt: ' + id);
 }
