@@ -54,8 +54,8 @@ const mockModule = [
     assert.equal(await mainTabs.nth(3).innerText(), "Oefensets examenopgaven");
     assert.equal(await mainTabs.nth(1).getAttribute("aria-current"), "page");
 
-    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "50 van 50 contexten");
-    assert.equal(await page.locator("#cb-context-results .cb-context-card").count(), 50);
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "69 van 69 contexten");
+    assert.equal(await page.locator("#cb-context-results .cb-context-card").count(), 69);
     assert.equal(examDatasetRequested, false, "De Contextenbibliotheek mag de examendataset niet ophalen.");
     assert.equal(await page.locator("#cb-filter-origin option").count(), 3);
     assert.equal(await page.locator("#cb-filter-purpose option").count(), 4);
@@ -74,7 +74,7 @@ const mockModule = [
     await page.locator("#cb-filter-search").fill("");
     await page.locator("#cb-filter-goal").selectOption("32D");
     await page.waitForFunction(() =>
-      document.querySelector("#cb-library-count")?.textContent === "4 van 50 contexten"
+      document.querySelector("#cb-library-count")?.textContent === "4 van 69 contexten"
     );
     const sexualHealthResults = await page.locator("#cb-context-results").innerText();
     assert.match(sexualHealthResults, /HPV/);
@@ -102,7 +102,32 @@ const mockModule = [
 
     await page.locator("#cb-filter-cohort").selectOption("");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 6,
-      "Zonder leerjaarfilter zijn alle zes afzonderlijke leerjaaruitwerkingen zichtbaar.");
+      "Een onderbouwcontext toont zonder klasfilter alle zes onderbouwuitwerkingen.");
+
+    await page.locator("#cb-filter-origin").selectOption("");
+    await page.locator("#cb-filter-purpose").selectOption("");
+    await page.locator("#cb-filter-search").fill("DNA-sporen");
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 69 contexten");
+    assert.match(await page.locator("#cb-context-detail h3").innerText(), /DNA-sporen/);
+    const dnaDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(dnaDetail, /Aansluiting op examenprogramma en syllabus/);
+    assert.match(dnaDetail, /HAVO · CE · M7 \(E4\)/);
+    assert.match(dnaDetail, /VWO · CE · M7 \(E3\.2\)/);
+    assert.match(dnaDetail, /Contextgebieden uit het examenprogramma/);
+
+    await page.locator("#cb-filter-cohort").selectOption("havo-4");
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /HAVO 4/);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /start bovenbouw/i);
+
+    await page.locator("#cb-filter-cohort").selectOption("vwo-6");
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /VWO 6/);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /eindexamenniveau vwo/i);
+
+    await page.locator("#cb-filter-cohort").selectOption("");
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 5,
+      "Een bovenbouwcontext toont de vijf passende havo- en vwo-profielen.");
 
     await page.setViewportSize({ width: 390, height: 844 });
     const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
