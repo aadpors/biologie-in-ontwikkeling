@@ -33,8 +33,8 @@
  <div class="bs-topbar-inner">
   <a class="bs-brand" href="./index.html" aria-label="BioScope startpagina"><span class="bs-brandmark">BS</span><span class="bs-brandname">BioScope<small>Kijk verder dan het boek.</small></span></a>
   <nav class="bs-nav" aria-label="Hoofdnavigatie">
-   <a href="./index.html">Start</a>
-   <a href="./examenoefenen.html" class="active" aria-current="page">Leerlingomgeving</a>
+   <a href="./index.html" data-tip="Terug naar de BioScope-startpagina.">Start</a>
+   <a href="./examenoefenen.html" class="active" aria-current="page" data-tip="Open de examenoefenmodule.">Leerlingomgeving</a>
   </nav>
  </div>
 </header>
@@ -50,8 +50,8 @@
   <strong>Heb je een oefensetcode van je docent?</strong>
   <p>Vul hieronder de code van 20 tekens in. Je oefent in de normale BioScope-oefenmodule. Bij een docentgestuurde set kan je docent je voortgang, eerste beoordeelde antwoorden, scores en eventueel AI-hulpgebruik bekijken. Er wordt geen cijfer gegeven.</p>
   <form id="code-form" class="shared-set-code-form">
-   <div class="shared-set-code-field"><label for="student-code">Oefencode</label><input id="student-code" name="student-code" inputmode="text" autocomplete="off" maxlength="20" placeholder="ABCDEF1234567890ABCD" aria-label="Oefencode" required></div>
-   <button id="open-student-set" type="submit">Open gedeelde oefenset</button>
+   <div class="shared-set-code-field"><label for="student-code" data-tip="Vul de volledige code van 20 tekens in die je van je docent hebt gekregen.">Oefencode</label><input id="student-code" name="student-code" inputmode="text" autocomplete="off" maxlength="20" placeholder="ABCDEF1234567890ABCD" aria-label="Oefencode" required></div>
+   <button id="open-student-set" type="submit" data-tip="Controleer de code en open de oefenset van je docent.">Open gedeelde oefenset</button>
   </form>
   <p id="student-code-status" class="shared-set-status" role="status" aria-live="polite"></p>
  </section>
@@ -90,5 +90,6 @@ $("student-code").addEventListener("input",()=>{
  $("student-code-status").textContent="";
 });
 </script>
+<script type="module" src="./assets/js/bioscope-tooltips.js"></script>
 </body>
 </html>

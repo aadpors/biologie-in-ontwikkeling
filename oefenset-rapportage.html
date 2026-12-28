@@ -59,11 +59,11 @@ body.report-page{font-family:'DM Sans',Arial,sans-serif}
 <body class="exam-page report-page">
 <header class="bs-topbar"><div class="bs-topbar-inner">
  <a class="bs-brand" href="./index.html" aria-label="BioScope startpagina"><span class="bs-brandmark">BS</span><span class="bs-brandname">BioScope<small>Kijk verder dan het boek.</small></span></a>
- <nav class="bs-nav" aria-label="Hoofdnavigatie"><a href="./toetsen.html?docent=1">Mijn oefensets</a><a href="./examenoefenen.html">Leerlingomgeving</a></nav>
+ <nav class="bs-nav" aria-label="Hoofdnavigatie"><a href="./toetsen.html?docent=1" data-tip="Terug naar het overzicht van je opgeslagen oefensets.">Mijn oefensets</a><a href="./examenoefenen.html" data-tip="Open de leerlingomgeving om een oefenset als leerling te bekijken.">Leerlingomgeving</a></nav>
 </div></header>
 <section class="bs-page-hero"><div class="bs-page-hero-inner"><div class="bs-kicker">Docentomgeving · Oefensetrapportage</div><h1>Voortgang en prestaties</h1><p>Bekijk de deelname, eerste beoordeelde pogingen en het geregistreerde AI-gebruik bij een gedeelde oefenset.</p></div></section>
 <main class="report-main">
- <section id="report-login" class="report-panel report-login" hidden><h2>Docentlogin</h2><p class="report-muted">Log in met het bestaande BioScope-docentenaccount. Er is geen openbare registratie.</p><form id="report-login-form"><label for="report-email">E-mailadres</label><input id="report-email" type="email" autocomplete="email" required><button type="submit">Verstuur aanmeldlink</button></form><p id="report-login-status" class="report-status" role="status" aria-live="polite"></p></section>
+ <section id="report-login" class="report-panel report-login" hidden><h2>Docentlogin</h2><p class="report-muted">Log in met het bestaande BioScope-docentenaccount. Er is geen openbare registratie.</p><form id="report-login-form"><label for="report-email" data-tip="Gebruik het e-mailadres van je bestaande BioScope-docentenaccount.">E-mailadres</label><input id="report-email" type="email" autocomplete="email" required><button type="submit" data-tip="Stuur een eenmalige aanmeldlink naar het opgegeven docentaccount.">Verstuur aanmeldlink</button></form><p id="report-login-status" class="report-status" role="status" aria-live="polite"></p></section>
  <section id="report-denied" class="report-panel" hidden><h2>Geen toegang</h2><p class="report-muted">Deze rapportage is alleen beschikbaar voor de docent die de oefenset heeft aangemaakt.</p></section>
  <section id="report-content" hidden>
   <section class="report-panel">
@@ -77,20 +77,20 @@ body.report-page{font-family:'DM Sans',Arial,sans-serif}
   </section>
   <section class="report-panel"><h2>Overzicht per leerling</h2><p class="report-muted">Leerlingen worden weergegeven met hun zelf aangemaakte leerlingcode. Er worden geen namen of e-mailadressen getoond.</p>
    <div class="report-table-controls">
-    <label for="report-learner-search">Zoek leerlingcode<input id="report-learner-search" type="search" placeholder="Zoek op leerlingcode…"></label>
-    <label for="report-conversation-filter">Filter gesprekken<select id="report-conversation-filter"><option value="all">Alle leerlingen</option><option value="unread">Ongelezen gesprekken</option><option value="with">Met gesprekken</option><option value="without">Zonder gesprekken</option></select></label>
+    <label for="report-learner-search" data-tip="Zoek een deelnemer op basis van de pseudonieme leerlingcode.">Zoek leerlingcode<input id="report-learner-search" type="search" placeholder="Zoek op leerlingcode…"></label>
+    <label for="report-conversation-filter" data-tip="Toon alle leerlingen of alleen leerlingen met (ongelezen) gesprekken.">Filter gesprekken<select id="report-conversation-filter"><option value="all">Alle leerlingen</option><option value="unread">Ongelezen gesprekken</option><option value="with">Met gesprekken</option><option value="without">Zonder gesprekken</option></select></label>
     <span id="report-live-status" class="report-live-status">Live bijgewerkt</span>
    </div>
    <p id="report-visible-count" class="report-muted" aria-live="polite"></p>
    <div class="report-table-wrap"><table class="report-table"><thead><tr>
-    <th><button class="report-table-sort" type="button" data-sort="learner_code">Leerlingcode <span class="report-sort-indicator"></span></button></th>
-    <th><button class="report-table-sort" type="button" data-sort="progress">Voortgang <span class="report-sort-indicator"></span></button></th>
-    <th><button class="report-table-sort" type="button" data-sort="attempts">Eerste pogingen <span class="report-sort-indicator"></span></button></th>
-    <th><button class="report-table-sort" type="button" data-sort="points">Punten totaal <span class="report-sort-indicator"></span></button></th>
-    <th><button class="report-table-sort" type="button" data-sort="independent">Zelfstandig <span class="report-sort-indicator"></span></button></th>
-    <th><button class="report-table-sort" type="button" data-sort="ai">AI-gebruik <span class="report-sort-indicator"></span></button></th>
-    <th aria-sort="none"><button class="report-table-sort" type="button" data-sort="conversations">Gesprekken <span id="report-conversation-unread-dot" class="report-unread-dot" hidden aria-label="Er zijn ongelezen berichten"></span><span class="report-sort-indicator"></span></button></th>
-    <th><button class="report-table-sort" type="button" data-sort="last_active">Laatst actief <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="learner_code" data-tip="Sorteer op leerlingcode.">Leerlingcode <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="progress" data-tip="Sorteer op het aantal beantwoorde vragen.">Voortgang <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="attempts" data-tip="Sorteer op het aantal beoordeelde eerste pogingen.">Eerste pogingen <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="points" data-tip="Sorteer op het behaalde puntenaantal.">Punten totaal <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="independent" data-tip="Sorteer op punten behaald zonder AI-hulp vóór de eerste beoordeling.">Zelfstandig <span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="ai" data-tip="Sorteer op geregistreerd AI-hulpgebruik.">AI-gebruik <span class="report-sort-indicator"></span></button></th>
+    <th aria-sort="none"><button class="report-table-sort" type="button" data-sort="conversations" data-tip="Sorteer op gesprekken en open het gesprek via het pictogram in de rij.">Gesprekken <span id="report-conversation-unread-dot" class="report-unread-dot" hidden aria-label="Er zijn ongelezen berichten"></span><span class="report-sort-indicator"></span></button></th>
+    <th><button class="report-table-sort" type="button" data-sort="last_active" data-tip="Sorteer op het moment waarop de leerling voor het laatst actief was.">Laatst actief <span class="report-sort-indicator"></span></button></th>
    </tr></thead><tbody id="report-participant-rows"></tbody></table></div>
    <p class="report-muted" style="margin-top:10px">Sorteer door op een kolomkop te klikken. Filter op ongelezen gesprekken of zoek een leerlingcode. Voortgang is het aantal vragen waarop een antwoord is opgeslagen. Punten komen uit de eerste beoordeelde poging per vraag. Zelfstandige punten sluiten vragen uit waarbij AI-hulp vóór de eerste beoordeelde poging is gebruikt.</p></section>
   <section class="report-panel"><h2>Eerste pogingen per leerling</h2><p class="report-muted">De oorspronkelijke antwoorden en scores worden bewaard. Latere wijzigingen overschrijven deze eerste poging niet.</p><div id="report-learner-details"></div></section>
@@ -217,7 +217,7 @@ function renderReport(data){
    const unreadCount=Number(conversation.unread_for_teacher_count||0);
    link.dataset.messageCount=String(messageCount);
    link.dataset.unreadCount=String(unreadCount);
-   link.title="Open gesprek over "+questionLabel(conversation.question_id)+" · "+messageCount+" berichten";
+   link.title="Open gesprek over "+questionLabel(conversation.question_id)+" · "+messageCount+" berichten";link.dataset.tip=link.title;
    link.setAttribute("aria-label","Open gesprek over "+questionLabel(conversation.question_id)+" · "+messageCount+" berichten"+(unreadCount>0?" · "+unreadCount+" ongelezen":""));
    const match=/q(\d+)$/i.exec(conversation.question_id||"");
    link.textContent="◉ "+String(match?.[1]||"?");
@@ -407,5 +407,6 @@ async function init(){
 }
 init().catch(error=>showError(error.message||String(error)));
 </script>
+<script type="module" src="./assets/js/bioscope-tooltips.js"></script>
 </body>
 </html>

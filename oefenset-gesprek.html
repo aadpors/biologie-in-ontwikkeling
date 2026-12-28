@@ -61,13 +61,13 @@ body.thread-embedded #thread-login,body.thread-embedded #thread-error{margin:10p
 <body class="exam-page thread-page">
 <header class="bs-topbar"><div class="bs-topbar-inner">
  <a class="bs-brand" href="./index.html" aria-label="BioScope startpagina"><span class="bs-brandmark">BS</span><span class="bs-brandname">BioScope<small>Kijk verder dan het boek.</small></span></a>
- <nav class="bs-nav" aria-label="Hoofdnavigatie"><a href="./examenoefenen.html">Leerlingomgeving</a><a href="./toetsen.html?docent=1">Docentomgeving</a></nav>
+ <nav class="bs-nav" aria-label="Hoofdnavigatie"><a href="./examenoefenen.html" data-tip="Keer terug naar de examenoefenmodule.">Leerlingomgeving</a><a href="./toetsen.html?docent=1" data-tip="Keer terug naar de docentomgeving en je oefensets.">Docentomgeving</a></nav>
 </div></header>
 <section class="bs-page-hero"><div class="bs-page-hero-inner"><div class="bs-kicker">BioScope · Gesprek over een examenvraag</div><h1>Vraag en antwoord bij de opgave</h1><p>Een gesprek tussen leerling en docent, gekoppeld aan één vraag uit de oefenset.</p></div></section>
 <main class="thread-main">
  <section id="thread-login" class="thread-panel thread-login" hidden>
   <h2>Docent aanmelden</h2><p class="thread-muted">Gebruik het bestaande BioScope-docentenaccount. Na aanmelding keer je terug naar dit gesprek.</p>
-  <form id="thread-login-form"><label for="thread-email">E-mailadres</label><input id="thread-email" type="email" autocomplete="email" required><button type="submit">Verstuur aanmeldlink</button></form>
+  <form id="thread-login-form"><label for="thread-email" data-tip="Gebruik het e-mailadres van je bestaande BioScope-docentenaccount.">E-mailadres</label><input id="thread-email" type="email" autocomplete="email" required><button type="submit" data-tip="Stuur een eenmalige aanmeldlink naar het opgegeven docentaccount.">Verstuur aanmeldlink</button></form>
   <p id="thread-login-status" class="thread-status" role="status" aria-live="polite"></p>
   <p class="thread-muted">Ben je leerling? Meld je dan eerst met je leerlingcode aan in de oefenmodule en open daarna het gesprek opnieuw.</p>
  </section>
@@ -93,9 +93,9 @@ body.thread-embedded #thread-login,body.thread-embedded #thread-error{margin:10p
    <div class="thread-header"><div><h2>Gesprek</h2><p class="thread-muted" id="thread-description">Berichten blijven bij deze examenvraag bewaard.</p></div></div>
    <div id="thread-messages" class="thread-messages" aria-live="polite"></div>
    <form id="thread-compose" class="thread-compose">
-    <label for="thread-message"><strong id="thread-compose-label">Nieuw bericht</strong></label>
-    <textarea id="thread-message" maxlength="3000" placeholder="Typ je bericht..." required></textarea>
-    <div class="thread-header"><p class="thread-muted">Maximaal 3000 tekens. Deel geen persoonsgegevens.<br><strong>Ctrl + Enter om te verzenden.</strong></p><button id="thread-send" type="submit">Bericht versturen</button></div>
+    <label for="thread-message" data-tip="Typ een bericht over deze specifieke examenvraag. Deel geen persoonsgegevens."><strong id="thread-compose-label">Nieuw bericht</strong></label>
+    <textarea id="thread-message" maxlength="3000" placeholder="Typ je bericht..." required data-tip="Maximaal 3000 tekens. Ctrl + Enter verzendt het bericht."></textarea>
+    <div class="thread-header"><p class="thread-muted">Maximaal 3000 tekens. Deel geen persoonsgegevens.<br><strong>Ctrl + Enter om te verzenden.</strong></p><button id="thread-send" type="submit" data-tip="Verstuur dit bericht naar de andere deelnemer aan het gesprek.">Bericht versturen</button></div>
     <p id="thread-send-status" class="thread-status" role="status" aria-live="polite"></p>
    </form>
   </section>
@@ -356,5 +356,6 @@ async function init(){
 }
 init().catch(error=>fail(error.message||String(error)));
 </script>
+<script type="module" src="./assets/js/bioscope-tooltips.js"></script>
 </body>
 </html>

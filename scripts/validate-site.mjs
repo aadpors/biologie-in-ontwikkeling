@@ -566,14 +566,17 @@ assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.i
 assert.ok(!/<iframe\b/i.test(bioscopeHome + html), 'Startpagina en docentbibliotheek mogen niet met iframes worden ingebed');
 assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpagina mag geen iframe-hoogtekoppeling bevatten');
 assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
-const examQuestionsTab = '<a class="tab tab-link" href="./toetsen.html?docent=1" data-tip="Maak, beheer en deel oefensets met vragen uit de centrale examens.">Oefensets</a>';
-const contextLibraryTab = '<a class="tab tab-link" href="./contextenbibliotheek.html" data-tip="Zoek biologische contexten op thema, concept, kerndoel of syllabusonderdeel.">Contextenbibliotheek</a>';
-const teacherTabsStart = html.indexOf('<nav class="tabs" aria-label="Onderdelen van de docentomgeving">');
+const teacherTabsStart = html.indexOf('<nav class="bs-section-tabs" aria-label="Onderdelen van de docentomgeving">');
 const teacherTabsEnd = html.indexOf('</nav>', teacherTabsStart);
-const examQuestionsTabPosition = html.indexOf(examQuestionsTab, teacherTabsStart);
-const contextLibraryTabPosition = html.indexOf(contextLibraryTab, teacherTabsStart);
-assert.ok(teacherTabsStart >= 0 && examQuestionsTabPosition > teacherTabsStart && contextLibraryTabPosition > examQuestionsTabPosition && teacherTabsEnd > contextLibraryTabPosition,
-  'Docentomgeving moet Oefensets en Contextenbibliotheek als derde en vierde hoofdonderdeel aanbieden');
+const scienceTabPosition = html.indexOf('id="tab-science"', teacherTabsStart);
+const contextTabPosition = html.indexOf('href="./contextenbibliotheek.html"', teacherTabsStart);
+const educationTabPosition = html.indexOf('id="tab-education"', teacherTabsStart);
+const examQuestionsTabPosition = html.indexOf('href="./toetsen.html?docent=1"', teacherTabsStart);
+const teacherTabsMarkup = html.slice(teacherTabsStart, teacherTabsEnd);
+assert.ok(teacherTabsStart >= 0 && scienceTabPosition > teacherTabsStart && contextTabPosition > scienceTabPosition &&
+  educationTabPosition > contextTabPosition && examQuestionsTabPosition > educationTabPosition && teacherTabsEnd > examQuestionsTabPosition &&
+  teacherTabsMarkup.includes('Contexten') && teacherTabsMarkup.includes('Oefensets examenopgaven'),
+  'Docentonderdelen moeten in deze volgorde staan: Biologie & actualiteit, Contexten, Pedagogiek & didactiek, Oefensets examenopgaven');
 assert.ok(html.includes('id="tab-science"') && html.includes('Biologie &amp; actualiteit') && html.includes('id="tab-education"') && html.includes('Pedagogiek &amp; didactiek'),
   'De twee bestaande bibliotheekonderdelen moeten de nieuwe, consistente titels behouden');
 assert.ok(!html.includes('<a href="./toetsen.html">Oefensets samenstellen</a>'), 'De oefensetbouwer mag niet als los hoofdonderdeel in de bovenste navigatie staan');
