@@ -6313,12 +6313,12 @@
         },
         {
           "track": "havo",
-          "assessmentPart": "SE",
+          "assessmentPart": "CE",
           "newCode": "O2",
           "oldCode": "B4",
           "title": "Zelfregulatie van het organisme",
           "rationale": "De reactie van doelcellen is onderdeel van hormonale regulatie en homeostase.",
-          "reference": "Examenprogramma biologie havo · schoolexamen"
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
         },
         {
           "track": "vwo",
@@ -8092,8 +8092,8 @@
           "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf"
         },
         {
-          "label": "Wageningen University & Research · Onderzoeksinformatie",
-          "url": "https://www.wur.nl/nl/onderzoek-resultaten/onderzoeksinstituten/plant-research/onderzoek/eiwittransitie.htm"
+          "label": "Wageningen University & Research · Eiwittransitie en eiwitrijke gewassen",
+          "url": "https://edepot.wur.nl/537655#page=17"
         },
         {
           "label": "Wageningen University & Research · Onderzoeksinformatie",
@@ -8282,8 +8282,8 @@
           "url": "https://www.rivm.nl/antimicrobiele-resistentie/wat-is-resistentie"
         },
         {
-          "label": "RIVM · Biologische en gezondheidskundige informatie",
-          "url": "https://www.rivm.nl/documenten/bacteriofagen-als-alternatief-voor-antibiotica"
+          "label": "RIVM · Bacteriofagen: huidige kennis, onderzoek en toepassingen",
+          "url": "https://www.rivm.nl/publicaties/bacteriofagen-huidige-kennis-onderzoek-en-toepassingen"
         },
         {
           "label": "SLO · Examenprogramma en CE/SE-verdeling biologie",
@@ -9093,12 +9093,12 @@
           "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf"
         },
         {
-          "label": "RIVM · Biologische en gezondheidskundige informatie",
-          "url": "https://www.rivm.nl/listeria"
+          "label": "RIVM · Listeriose en voedselveiligheid",
+          "url": "https://www.rivm.nl/listeriose"
         },
         {
-          "label": "RIVM · Biologische en gezondheidskundige informatie",
-          "url": "https://www.rivm.nl/voedselveiligheid"
+          "label": "RIVM/LCI · Richtlijn listeriose",
+          "url": "https://lci.rivm.nl/richtlijnen/listeriose"
         },
         {
           "label": "SLO · Examenprogramma en CE/SE-verdeling biologie",
