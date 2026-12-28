@@ -144,8 +144,8 @@ const fs = require("node:fs");
     assert.equal(await admin.page.locator("#syllabus-trace-agreement").innerText(), "1");
     assert.equal(await admin.page.locator("#syllabus-trace-differences").innerText(), "0");
     assert.equal(await admin.page.locator("#syllabus-trace-misses").innerText(), "0");
-    assert.match(await admin.page.locator("#syllabus-trace-list").innerText(), /P3\.2, specificatie 1/);
-    assert.match(await admin.page.locator("#syllabus-trace-list").innerText(), /M2\.3, specificatie 1/);
+    assert.match(await admin.page.locator("#syllabus-trace-list").textContent(), /P3\.2, specificatie 1/);
+    assert.match(await admin.page.locator("#syllabus-trace-list").textContent(), /M2\.3, specificatie 1/);
     assert.equal(await admin.page.locator("#export-syllabus-traces").isEnabled(), true);
     const [traceDownload] = await Promise.all([
       admin.page.waitForEvent("download"),
