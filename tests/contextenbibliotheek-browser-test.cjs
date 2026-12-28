@@ -80,6 +80,7 @@ const mockModule = [
     assert.match(sportCeCards, /Adrenaline|cel krijgt een bericht|Energie tijdens inspanning|Sporten op hoogte|zenuwprikkel/i);
     await page.locator("#cb-filter-context-area").selectOption("Energie");
     await page.locator("#cb-filter-search").fill("");
+    await waitForCount(4);
     const energyCards = await page.locator("#cb-context-results").innerText();
     assert.match(energyCards, /De optimale kas|Energie tijdens inspanning|mitochondriale overerving|spierkracht/i);
     await page.locator("#cb-filter-context-area").selectOption("");
