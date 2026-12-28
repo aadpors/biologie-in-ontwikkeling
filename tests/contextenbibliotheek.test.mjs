@@ -526,6 +526,27 @@ test("havo en vwo gebruiken passende SLO-contextsoorten en deelnemersrollen", ()
   }
 });
 
+test("iedere bovenbouwcontext heeft minstens twee inhoudelijke of contextuele bronnen naast syllabus en SLO", () => {
+  const upper = data.contexts.filter(context => context.syllabusLinks.length > 0);
+  assert.equal(upper.length, 47);
+  for (const context of upper) {
+    const supportingSources = context.sources.filter(source =>
+      !/(examenblad\.nl|slo\.nl)/i.test(source.url)
+    );
+    assert.ok(supportingSources.length >= 2,
+      context.id + ": minimaal twee inhoudelijke of contextuele bronnen naast syllabus en SLO vereist.");
+    assert.equal(new Set(context.sources.map(source => source.url)).size, context.sources.length,
+      context.id + ": dubbele bron-URL gevonden.");
+    for (const source of context.sources) {
+      assert.ok(source.label && /^https:\/\//.test(source.url),
+        context.id + ": bronlabel of HTTPS-link ontbreekt.");
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(data),
+    /Onderzoeksinformatie|Biologische en gezondheidskundige informatie|Natuurwetenschappelijke achtergrond/i,
+    "Vage standaardlabels mogen niet als bronvermelding worden gebruikt.");
+});
+
 test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
   const entries = buildContextenbibliotheekEntries(data);
   assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
