@@ -1,79 +1,92 @@
-# Contextenbibliotheek in de docentomgeving
+# Contextenbibliotheek
 
 ## Doel
 
-De contextenbibliotheek is het vierde hoofdonderdeel van de docentomgeving, naast **Biologie & actualiteit**, **Pedagogiek & didactiek** en **Oefensets**. De bibliotheek staat op de eigen pagina contextenbibliotheek.html en ontsluit gepubliceerde contextgroepen uit exam-data/bioscope-examenoefenen.json.
+De Contextenbibliotheek is een zelfstandige, redactioneel samengestelde onderwijsbibliotheek voor biologiedocenten. De inhoud wordt niet uit de examencontexten of uit de gepubliceerde examendataset gehaald.
 
-Een context kan als bronmateriaal of inspiratie dienen voor eigen toetsopgaven, opdrachten en lesinhoud. Vanuit een context kan de docent de bijbehorende examenvragen overdragen naar de bestaande oefensetbouwer. Daar worden de vragen alvast geselecteerd; de docent vult zelf de naam en instructie in en beslist of de set wordt opgeslagen of gedeeld.
+De bibliotheek biedt contexten die kunnen dienen als startpunt voor:
+- lesinhoud en klassikale bespreking;
+- leerlingopdrachten en praktische onderzoeken;
+- formatieve en summatieve toetsvragen.
 
-## Gegevensbron en actualisatie
+De contexten bestaan uit twee soorten materiaal:
+1. **Zelf ontwikkelde BioScope-casussen.** Dit zijn didactische situaties die door BioScope zijn geformuleerd. Eventuele externe bronnen dienen als inhoudelijke onderbouwing; fictieve gegevens worden altijd als fictief aangeduid.
+2. **Onderzoekscontexten.** Dit zijn bestaande onderwerpen, bevindingen of methoden van betrouwbare kennisinstellingen. De oorspronkelijke bron wordt gelinkt en de les-, opdracht- en toetsideeën worden door BioScope toegevoegd.
 
-- De contexten en fragmentafbeeldingen komen uit de bestaande, gepubliceerde examendataset.
-- De module groepeert examenvragen op contextGroupId en gebruikt de al aanwezige contextgroepfragmenten.
-- De module schrijft geen kopie van deze contexten naar Supabase en introduceert geen tweede opslagroute.
-- Zodra een nieuwe dataset met nieuwe contextgroepen wordt gepubliceerd, verschijnen die na het opnieuw laden van de docentomgeving automatisch in de bibliotheek.
-- Toegang blijft onder de bestaande docentlogin en bestaande rolcontrole (admin of teacher).
-- De pagina gebruikt dezelfde hoofdnavigatie als de andere onderdelen. De links Biologie & actualiteit en Pedagogiek & didactiek openen de bijbehorende weergave in bibliotheek.html.
+## Curriculumkoppeling
 
-## Filters en koppelingen
+De bibliotheek richt zich op de biologierelevante kerndoelen uit het SLO-leergebied Mens en natuur:
+- **29A–29E:** natuurwetenschappelijk perspectief, denkwijzen, werkwijzen, aard van wetenschap en technologie, en veiligheid;
+- **32A–32D:** organismen, voortbestaan van leven op aarde, gezond leven, en relationele en seksuele gezondheid;
+- **33A–33C:** aarde, weer/klimaat/water, en ecosystemen.
 
-De filters zijn:
-1. niveau (havo/vwo);
-2. bestaand BioScope-thema;
-3. biologisch concept of deelconcept;
-4. SLO-kerndoel of onderdeel daarvan;
-5. syllabusonderdeel;
-6. vrije zoekterm.
+De officiële formuleringen en doelcodes worden ontleend aan *Kerndoelen voortgezet onderwijs*, SLO, derde druk (2026), in het bijzonder de onderdelen Mens en natuur. De primaire bron staat in `docs/bronnen/kerndoelen-voortgezet-onderwijs-slo-2026-derde-druk.pdf`.
 
-De inhoudelijke rubricering van een context wordt samengesteld uit alle gekoppelde examenvragen. Per vraag worden de primaire en de aanvullende, als mapped geregistreerde syllabusrelaties meegenomen. Daardoor kan een context meerdere concepten en syllabusonderdelen hebben. Het niveau en de framework_id blijven onderdeel van de sleutel; havo- en vwo-codes worden dus niet samengevoegd.
+Elke context bevat één of meer expliciete koppelingen met een korte inhoudelijke motivering. Dit zijn redactionele aanknopingspunten van BioScope, geen officiële SLO-vertaaltabel. Een context wordt niet aan een kerndoel gekoppeld alleen omdat er een oppervlakkige overeenkomst in onderwerp is. De motivering moet duidelijk maken welk onderdeel van de context bij het betreffende kerndoel past.
 
-Bij een syllabusonderdeel toont de detailweergave:
-- de code en naam uit de huidige havo- of vwo-syllabus 2028, versie 2;
-- de oorspronkelijke officiële code(s) als crosswalk;
-- de aanwezige specificatiereferenties;
-- de examenvragen waarin die koppeling voorkomt.
+De contexten zijn uitgewerkt voor zes cohorten: havo-1, havo-2, havo-3, vwo-1, vwo-2 en vwo-3. Elk cohort krijgt een eigen instapniveau, voorkennisuitgangspunt, inhoudelijke focus, lesaanpak, opdrachtniveau en toetsverwachting. De focus verschilt per onderwerp: zo begint eDNA in leerjaar 1 bij sporen in water en komt de moleculaire analysemethode pas later aan bod; bij antibioticaresistentie wordt natuurlijke selectie pas geïntroduceerd wanneer de leerlingpopulatie daar klaar voor is.
 
-Een context die geen actuele syllabusmatch heeft, blijft vindbaar. Er wordt dan geen syllabus- of kerndoelkoppeling geforceerd.
+De doorgaande opbouw is een didactisch voorstel van BioScope, geen wettelijke leerjaarindeling. SLO formuleert kerndoelen voor de onderbouw breed en schrijft niet voor in welk leerjaar een school elk onderwerp behandelt. Scholen bepalen hun eigen curriculum en bouwen de doelen om tot een passende leerlijn. Voor havo/vwo is leerjaar 3 bovendien een expliciete overgangsfase met aanvullende kerndoelen die op de aansluiting met de bovenbouw zijn gericht. BioScope houdt daar bij de uitwerking voor leerjaar 3 rekening mee, maar forceert geen koppeling aan een aanvullend doel als de context die inhoud niet werkelijk raakt.
 
-## SLO-kerndoelen: indicatieve inhoudelijke aanknopingspunten
+De SLO-uitwerking voor biologie ordent de inhoudelijke doelen langs zes kernen: biologische eenheid, instandhouding, interactie, voortplanting, evolutie en dynamisch evenwicht. Deze kernen zijn gebruikt als inhoudelijke controle op de spreiding van contexten, naast de kerndoelcodes zelf. Dit is geen koppeling aan de CvTE-examensyllabi en vervangt die syllabi niet.
 
-De SLO-kerndoelen voor het voortgezet onderwijs (publicatie 2026, derde druk) vormen een afzonderlijke taxonomie. Ze zijn geen hernummering of vervanging van de CvTE-syllabi 2028.
+## Gegevensbron en redactioneel beheer
 
-In de bibliotheek worden SLO-aanknopingspunten afgeleid uit de combinatie van de gerubriceerde syllabusrelatie en het deelconcept. De koppelingen zijn nadrukkelijk **indicatief** en zijn geen officiële, door SLO of CvTE vastgestelde vertaaltabel. De docent beoordeelt of het aanknopingspunt voor de volledige context didactisch passend is.
+- `assets/data/contextenbibliotheek.json` is de zelfstandige bron voor de inhoud.
+- `assets/js/contextenbibliotheek.mjs` valideert en indexeert de contexten en bouwt zoek- en filteropties op.
+- `contextenbibliotheek.html` laadt uitsluitend de contextenbibliotheekbron na de bestaande docentauthenticatie en rolcontrole.
+- De module leest `exam-data/bioscope-examenoefenen.json` niet en heeft geen koppeling naar examenvragen of de oefensetbouwer.
+- Nieuwe contexten worden toegevoegd via redactioneel bijgewerkte records in het JSON-bestand. Het is dus niet de bedoeling dat nieuwe examencontexten automatisch in deze bibliotheek verschijnen.
 
-De eerste mapping gebruikt deze hoofdlijnen. Een expliciete mapping op een concreet deelconcept gaat vóór een bredere mapping op de bovenliggende syllabuscode, bijvoorbeeld M1.1 DNA → 32B in plaats van daarnaast automatisch 32A. De bibliotheek toont ook de bestaande BioScope-thema's naast deze syllabusconcepten.
+Een record bevat ten minste een titel, herkomst, niveau, beoogd gebruik, centrale vraag, biologische concepten, contextbeschrijving en beargumenteerde kerndoelkoppelingen. Waar passend worden een lesingang, leerlingopdracht, toetsvraag, niveauverschillen, bronnen en een toelichting op de herkomst toegevoegd.
 
-| Syllabuscode / conceptgebied | Indicatieve SLO-aanknopingspunten |
-| --- | --- |
-| A5 onderzoeken, A8 instrumentarium | 29C |
-| A7 modelvorming, A11 vorm-functie | 29B |
-| A9 waarderen en oordelen | 29A, 29D |
-| A12 ecologisch denken | 29B, 33C |
-| A13 evolutionair denken | 29B, 32B |
-| A14 systeemdenken | 29B, 33C |
-| A16 kennisontwikkeling en -toepassing | 29D |
-| M1.1 DNA, M7 erfelijke eigenschap, M8 selectie en variatie | 32B |
-| M1.2 eiwitsynthese, M2 stofwisseling van de cel, M3/M4 celprocessen | 32A |
-| O1 stofwisseling, O2 zelfregulatie, O3 afweer | 32A; O3 kan ook 32C raken |
-| O8 seksualiteit | 32D |
-| O9 voortplanting | 32B |
-| P1/P2/P3 ecosystemen | 33C |
-| P4 soortvorming | 32B |
+Fictieve meetreeksen, populatieaantallen of voorbeeldsituaties worden expliciet als fictief vermeld. Bronnen worden alleen opgenomen als ze de biologische achtergrond van de context daadwerkelijk ondersteunen. Een bronlink betekent niet dat BioScope de volledige externe publicatie heeft overgenomen.
 
-De labels zijn gebaseerd op de inhoud en indeling van de SLO-publicatie:
-- **29A–29E:** de leerling verkent en verklaart de wereld vanuit natuurwetenschappelijk en technologisch perspectief.
-- **32A–32D:** organismen en gezondheid, voortbestaan van leven op aarde, gezond leven en relationele/seksuele gezondheid.
-- **33A–33C:** systeem aarde, weer/klimaat/water en ecosystemen.
+## Filters en gebruik
 
-De lijst is bewust niet volledig: de examencontextdataset bevat geen representatieve verzameling voor alle SLO-kerndoelen. Een filter toont alleen kerndoelen waarvoor de huidige rubricering een onderbouwd aanknopingspunt oplevert. Nieuwe of andere contextbronnen vragen om een eigen inhoudelijke beoordeling voordat een koppeling wordt toegevoegd.
+De docent kan filteren op:
+1. zoekterm;
+2. herkomst (zelf ontwikkeld of bestaande onderzoeksbron);
+3. niveau (havo/vwo);
+4. toepassing (les, opdracht of toetsvraag);
+5. SLO-kerndoel of deeldoel;
+6. biologisch concept.
 
-## Technische onderdelen
+De detailweergave toont de centrale vraag, de context, de biologische concepten, de inhoudelijke kerndoelkoppelingen, didactische gebruiksideeën, differentiatie en eventuele bronnen.
 
-- assets/js/contextenbibliotheek.mjs: bouwt de index en rendert filters, contextlijst en detailweergave.
-- contextenbibliotheek.html: zelfstandige vierde pagina in de hoofdnavigatie, met de bestaande docentauthenticatie.
-- bibliotheek.html: vier hoofdonderdelen en ondersteuning voor directe links naar Biologie & actualiteit of Pedagogiek & didactiek.
-- toetsen.html: ontvangt een contextgroep-id en selecteert de bijbehorende examenvragen in de bestaande oefensetbouwer.
-- tests/contextenbibliotheek.test.mjs: test de aggregatie van hoofd- en aanvullende rubriceringen, de havo/vwo-scheiding en contexten zonder directe match.
-- tests/contextenbibliotheek-browser-test.cjs: browsercontrole van laden, zoeken, fragmentweergave, vragen toevoegen en mobiele breedte.
+De bibliotheek is bedoeld als inspiratie- en voorbereidingsinstrument. De docent bepaalt zelf welke inhoud, opdracht en toetsvorm passend zijn bij de eigen klas en het onderwijsprogramma. Er wordt geen toetsopgave of oefenset automatisch aangemaakt.
 
-Er is geen databasewijziging of Supabase-migratie nodig voor deze eerste versie.
+## Onderhoud en kwaliteitscontrole
+
+Bij elke nieuwe context controleert de redactie:
+- klopt de biologische inhoud en is de bron actueel genoeg voor het gebruik;
+- is de herkomst duidelijk (BioScope-casus of bestaande bron);
+- zijn voorbeeldgegevens als fictief of echt herkenbaar;
+- zijn de kerndoelkoppelingen inhoudelijk gemotiveerd en niet te ruim;
+- zijn toepassingen en differentiatie concreet genoeg om direct bruikbaar te zijn;
+- zijn bronlinks geldig en leiden ze naar de oorspronkelijke kennisinstelling of publicatie.
+
+Relevante tests:
+- `tests/contextenbibliotheek.test.mjs`: opbouw, filtering, kerndoelkoppelingen en uitsluiting van examendata;
+- `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters, detailweergave, mobiele breedte en het ontbreken van de oude examenvraagactie.
+
+
+## Didactische opbouw per leerjaar
+
+De zes cohortprofielen worden in elk contextrecord opgeslagen onder `cohortGuidance`:
+- `havo-1`, `havo-2`, `havo-3`;
+- `vwo-1`, `vwo-2`, `vwo-3`.
+
+Elk profiel bevat:
+- `priorKnowledge`: wat wel en niet als voorkennis mag worden verondersteld;
+- `contentFocus`: de vakspecifieke inhoud die in dit leerjaar centraal staat;
+- `lessonApproach`: de mate van docentsturing en de passende uitleg/representatie;
+- `assignmentDemand`: de complexiteit en zelfstandigheid van de leerlingactiviteit;
+- `assessmentExpectation`: de verwachte kwaliteit van een leerlingantwoord.
+
+De opbouw volgt in grote lijnen deze ontwikkeling, maar is per context aangepast:
+- leerjaar 1: concreet en herkenbaar, weinig nieuwe vaktermen, observeren en één eerste verband; voorkennis wordt niet verondersteld;
+- leerjaar 2: biologische begrippen verbinden, eenvoudige modellen en gegevens interpreteren, verklaringen in twee stappen;
+- leerjaar 3: meerdere processen samenbrengen, gegevens onderbouwen, zelfstandiger onderzoeken en waar passend de aansluiting met de bovenbouw verkennen.
+
+Havo en vwo verschillen binnen hetzelfde leerjaar in abstractieniveau, zelfstandigheid, mechanistische diepgang en de eisen aan onderbouwing. Het verschil is niet simpelweg meer tekst of moeilijkere woorden. Per onderwerp wordt ook bepaald welke biologische mechanismen pas later worden geïntroduceerd.

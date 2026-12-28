@@ -8,6 +8,7 @@ const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
 const contextLibraryPage = fs.readFileSync('contextenbibliotheek.html', 'utf8');
 const contextLibraryModule = fs.readFileSync('assets/js/contextenbibliotheek.mjs', 'utf8');
+const contextLibraryData = JSON.parse(fs.readFileSync('assets/data/contextenbibliotheek.json', 'utf8'));
 const sharedPracticePage = fs.readFileSync('gedeelde-oefenset.html', 'utf8');
 const practiceSetReportPage = fs.readFileSync('oefenset-rapportage.html', 'utf8');
 const adminPage = fs.readFileSync('beheer/index.html', 'utf8');
@@ -390,10 +391,36 @@ assert.ok(assessmentPage.includes('id="context-reader"') && assessmentPage.inclu
   'De oefensetbouwer moet een apart contextleesvenster bevatten');
 assert.ok(contextLibraryPage.includes('id="context-library-root"') && contextLibraryPage.includes('mountContextenbibliotheek') && contextLibraryModule.includes('buildContextenbibliotheekEntries'),
   'De afzonderlijke contextenbibliotheekpagina moet de contextindex gebruiken');
-assert.ok(contextLibraryPage.includes('contextgroep=') && contextLibraryPage.includes('onUseContextQuestions'),
-  'Een geselecteerde context moet de bijbehorende vragen naar de oefensetbouwer kunnen doorgeven');
-assert.ok(contextLibraryModule.includes('additional_matches') && contextLibraryModule.includes('SLO/CvTE'),
-  'De index moet aanvullende rubriekeringen meenemen en de indicatieve status van SLO-koppelingen beschrijven');
+assert.ok(contextLibraryPage.includes('./assets/data/contextenbibliotheek.json') &&
+  !contextLibraryPage.includes('bioscope-examenoefenen.json') &&
+  !contextLibraryPage.includes('onUseContextQuestions'),
+  'De zelfstandige onderwijsbibliotheek mag geen examendataset gebruiken of examenvragen doorzetten');
+assert.ok(contextLibraryModule.includes('cohortGuidance') && contextLibraryModule.includes('havo-1') &&
+  contextLibraryModule.includes('havo-2') && contextLibraryModule.includes('havo-3') &&
+  contextLibraryModule.includes('vwo-1') && contextLibraryModule.includes('vwo-2') &&
+  contextLibraryModule.includes('vwo-3'),
+  'De contextindex moet de zes havo/vwo-leerjaarprofielen ondersteunen');
+assert.equal(contextLibraryData.contexts.length, 15,
+  'De zelfstandige contextenbibliotheek moet de verwachte geredigeerde contexten bevatten');
+const requiredContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vwo-3'];
+const requiredBiologyGoals = ['29A', '29B', '29C', '29D', '29E', '32A', '32B', '32C', '32D', '33A', '33B', '33C'];
+for (const context of contextLibraryData.contexts) {
+  for (const cohort of requiredContextCohorts) {
+    const profile = context.cohortGuidance?.[cohort];
+    assert.ok(profile?.priorKnowledge && profile?.contentFocus && profile?.lessonApproach &&
+      profile?.assignmentDemand && profile?.assessmentExpectation,
+      context.id + ': onvolledig leerjaarprofiel ' + cohort);
+  }
+  for (const forbidden of ['contextGroupId', 'questionIds', 'examId']) {
+    assert.ok(!(forbidden in context), context.id + ': examengerelateerd veld ' + forbidden + ' hoort niet in de onderwijsbibliotheek');
+  }
+}
+const contextGoalCodes = new Set(contextLibraryData.contexts.flatMap(context =>
+  (context.goalLinks || []).map(goal => goal.code)
+));
+for (const goal of requiredBiologyGoals) {
+  assert.ok(contextGoalCodes.has(goal), 'Geen onderwijscontext dekt biologierelevant kerndoel ' + goal);
+}
 assert.ok(assessmentPage.includes('function renderContextReader(groupId)') && assessmentPage.includes('read.textContent="Lees context"'),
   'Iedere contextgroep moet het contextleesvenster kunnen openen');
 assert.ok(assessmentPage.includes('const fragments=g.fragments||[]') && assessmentPage.includes('(f.questionNumbers||[])') &&
