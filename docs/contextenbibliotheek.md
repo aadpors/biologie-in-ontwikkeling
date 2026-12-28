@@ -14,9 +14,9 @@ De contexten bestaan uit zelf ontwikkelde BioScope-casussen en, waar passend, be
 
 ## Omvang en opbouw
 
-De bibliotheek bevat **82 contexten**:
+De bibliotheek bevat **92 contexten**:
 - **50 onderbouwcontexten** voor havo 1–3 en vwo 1–3;
-- **32 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
+- **42 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
 
 De onderbouwcollectie omvat onder meer organismen en bouw-functie, gezondheid, voortplanting, erfelijkheid, evolutie, ecologie, onderzoek, water, klimaat en Zeeuwse leefomgevingen.
 
@@ -54,7 +54,7 @@ De bovenbouwcollectie omvat:
 31. biologische plaagbestrijding in de kas;
 32. biodiversiteitsmonitoring met de Oeverindex.
 
-De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, zilte landbouw, estuaria, melkveehouderij, slootkanten en voedselproductie. De nieuwste uitbreiding vult vooral SE-onderdelen aan die in de eerste bovenbouwronde nog weinig eigen contexten hadden: M5 DNA-replicatie, M6 celcyclus, O4 beweging, O5 waarneming, O6 zelforganisatie van het organisme, P2 zelforganisatie van ecosystemen en P5 biodiversiteit. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
+De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, de Oosterschelde, zilte landbouw, estuaria, mosselkweek, melkveehouderij, slootkanten en voedselproductie. De meest recente bovenbouwuitbreiding voegt onder meer mRNA-vaccins, mitochondriale overerving, DNA-herstel, biologische klok, scholeksteronderzoek, O8 seksualiteit, botremodellering, mosselkweek in de Oosterschelde, microalgenproductie en influenzavariatie toe. Daarmee worden O7 en O8 beter zichtbaar en krijgt de regionale voedselproductie meer diepgang. De O8-context is verplicht docentgestuurd en gebruikt uitsluitend fictieve situaties. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
 
 ## Leerjaar- en niveauopbouw
 
