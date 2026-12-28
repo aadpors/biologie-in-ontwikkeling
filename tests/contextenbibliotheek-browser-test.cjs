@@ -82,6 +82,20 @@ const mockModule = [
     await page.locator("#cb-filter-syllabus-part").selectOption("");
     await waitForCount(contextTotal);
 
+    // CE/SE status must be matched to the selected track, not merely to
+    // any upper-secondary mapping on the same context.
+    await page.locator("#cb-filter-search").fill("Oesterlarven in de Oosterschelde");
+    await page.locator("#cb-filter-level").selectOption("havo");
+    await page.locator("#cb-filter-syllabus-part").selectOption("CE");
+    await waitForCount(0);
+    await page.locator("#cb-filter-level").selectOption("vwo");
+    await waitForCount(1);
+    assert.match(await page.locator("#cb-context-results").innerText(), /Oesterlarven in de Oosterschelde/);
+    await page.locator("#cb-filter-search").fill("");
+    await page.locator("#cb-filter-level").selectOption("");
+    await page.locator("#cb-filter-syllabus-part").selectOption("");
+    await waitForCount(contextTotal);
+
     await page.locator("#cb-filter-search").fill("Teken in het groen");
     const tickCard = page.locator("#cb-context-results .cb-context-card").first();
     await tickCard.waitFor({ state: "visible" });
