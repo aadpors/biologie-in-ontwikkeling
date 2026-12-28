@@ -1613,7 +1613,7 @@ test("Clef decision parser records an independent high-confidence match and fail
   const lowConfidence = parseClefSyllabusDecision(makePayload({
     primary_specification: {
       type: "choice", choice: "spec_p3_2_1", confidence: 0.61,
-      probabilities: { spec_p3_2_1: 0.61 }
+      probabilities: { spec_p3_2_1: 0.61, spec_m2_3_1: 0.39 }
     }
   }), {
     questionId: question.questionId, sourceFingerprint: question.sourceFingerprint,
@@ -1634,7 +1634,7 @@ test("Clef decision parser records an independent high-confidence match and fail
   const wrongSpecification = parseClefSyllabusDecision(makePayload({
     primary_specification: {
       type: "choice", choice: "other_spec", confidence: 0.96,
-      probabilities: { other_spec: 0.96 }
+      probabilities: { spec_p3_2_1: 0.04, spec_m2_3_1: 0.96 }
     }
   }), {
     questionId: question.questionId, sourceFingerprint: question.sourceFingerprint,
