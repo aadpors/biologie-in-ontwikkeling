@@ -15,14 +15,14 @@ De contexten bestaan uit twee soorten materiaal:
 
 ## Omvang en thematische spreiding
 
-De bibliotheek bevat 45 contexten. De groei van 15 naar 30 en vervolgens 45 contexten is bedoeld om docenten een brede, evenwichtige keuze te geven uit ecologische, evolutionaire, plantaardige, dierkundige, menselijke en natuurwetenschappelijke invalshoeken. De aanvullende onderwerpen omvatten onder meer:
+De bibliotheek bevat 50 contexten. De groei van 15 naar 30 en vervolgens 45 contexten is bedoeld om docenten een brede, evenwichtige keuze te geven uit ecologische, evolutionaire, plantaardige, dierkundige, menselijke en natuurwetenschappelijke invalshoeken. De aanvullende onderwerpen omvatten onder meer:
 
 - waterkwaliteit, blauwalgen en invasieve soorten in Zeeuwse sloten;
 - evolutie en natuurlijke selectie, symbiose en koraalbleking;
 - micro-organismen, fermentatie, spijsvertering en afweer;
-- inspanning, bloedsomloop, ademhaling, uitscheiding, zintuigen en bewegen;
-- cellen, erfelijkheid, puberteit, voortplanting en mondgezondheid;
-- bodemleven, symbiose, stedelijke biodiversiteit en migratie van dieren;
+- inspanning, bloedsomloop, ademhaling, uitscheiding, zintuigen, bewegen en winterslaap;
+- cellen, erfelijkheid, puberteit, menstruatie, soa-preventie, voortplanting en mondgezondheid;
+- bodemleven, symbiose, stedelijke biodiversiteit, migratie van dieren, echolocatie en fenologie;
 - amfibieëntrek, vogeltrek, palingmigratie, zaadkieming, metamorfose, fossielen en kustduinvorming.
 
 Nieuwe records volgen dezelfde redactionele eisen als de bestaande contexten: een bruikbare centrale vraag, biologische uitleg, lesingang, leerlingopdracht, toetsvraag, onderbouwde kerndoelkoppelingen, bronverwijzingen en zes afzonderlijke leerjaarprofielen. Een bron ondersteunt de biologische achtergrond; ze vervangt niet de didactische uitwerking door BioScope.
