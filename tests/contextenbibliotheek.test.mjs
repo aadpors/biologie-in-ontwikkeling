@@ -402,7 +402,9 @@ test("de zevende uitbreiding verdiept M3 en P4 met twee inhoudelijk verschillend
     assert.ok(hasSkill(items, "A15", "vwo", "Kennisontwikkeling en -toepassing"));
   }
   assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /drie deelnemers/i);
-  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /4%/i);\n  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /immuunonderdrukking/i);\n  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /docentgestuurd/i);
+  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /4%/i);
+  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /immuunonderdrukking/i);
+  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /docentgestuurd/i);
   assert.equal(addedIds.length, 2);
 });
 
