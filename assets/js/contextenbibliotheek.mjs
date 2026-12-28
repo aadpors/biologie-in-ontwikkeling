@@ -278,7 +278,7 @@ export function mountContextenbibliotheek(options) {
           '<br>' + escapeHtml(link.reference) + '</small></article>').join("") + '</div></section>'
       : "";
     const examSkillsHtml = Array.isArray(entry.examSkills) && entry.examSkills.length
-      ? '<section class="cb-detail-section"><h4>Biologische vaardigheden</h4>' +
+      ? '<section class="cb-detail-section"><h4>Vaardigheden uit domein A</h4>' +
         entry.examSkills.map(item => '<article class="cb-goal-row"><strong>' +
           escapeHtml(item.code) + (item.track ? ' · ' + escapeHtml(item.track.toUpperCase()) : '') + ' · ' + escapeHtml(item.title) + '</strong><p>' +
           escapeHtml(item.rationale) + '</p></article>').join("") + '</section>'
