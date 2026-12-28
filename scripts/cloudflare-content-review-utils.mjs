@@ -1030,11 +1030,11 @@ function firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretatio
       selected.position + selected.matchedText.length,
       selected.position + selected.matchedText.length + 180
     );
-    const isRelationshipOrComparison = /\b(?:relatie|relaties|verband|verbanden)\b/i.test(afterVerb);
+    const isRelationshipOrDifference = /\b(?:relatie|relaties|verband|verbanden|verschil|verschillen)\b/i.test(afterVerb);
     const saysHow = /^\s*hoe\b/i.test(afterVerb) || /\bhoe\b/i.test(afterVerb);
     const saysWhat = /^\s*wat\b/i.test(afterVerb);
     let mastery_level = null;
-    if (isRelationshipOrComparison || saysHow) mastery_level = "verklaren";
+    if (isRelationshipOrDifference || saysHow) mastery_level = "verklaren";
     else if (saysWhat) mastery_level = "benoemen";
     else if (/^beschrijven$/i.test(canonicalVerb)) {
       // The CvTE §2.4 table places an unqualified "beschrijven" under Benoemen.
