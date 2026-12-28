@@ -1325,6 +1325,20 @@ export function parseClefSyllabusDecision(payload, {
   const sourceSufficient = Number(answers.source_sufficient?.noul);
   const answerAligned = Number(answers.answer_alignment?.noul);
   const additionalMatch = Number(answers.additional_match?.noul);
+  const verifierShortlist = Object.entries(answers.primary_specification?.probabilities || {})
+    .map(([id, probability]) => ({
+      option: specificationChoices.find(candidate => candidate.id === id),
+      probability: Number(probability)
+    }))
+    .filter(item => item.option && Number.isFinite(item.probability))
+    .sort((a, b) => b.probability - a.probability || a.option.specification_ref.localeCompare(b.option.specification_ref))
+    .slice(0, 5)
+    .map(item => ({
+      specification_ref: item.option.specification_ref,
+      endterm_code: item.option.endterm_code,
+      concept_code: item.option.concept_code,
+      probability: item.probability
+    }));
   if (!spec) errors.push("clef_specification_choice_invalid");
   if (!mastery) errors.push("clef_mastery_pair_choice_invalid");
   if (!Number.isFinite(specConfidence) || specConfidence < confidenceThreshold) errors.push("clef_specification_confidence_low");
@@ -1371,6 +1385,10 @@ export function parseClefSyllabusDecision(payload, {
       taxonomy_or_table_index: Boolean(spec) && specConfidence >= confidenceThreshold,
       official_answer_alignment: Number.isFinite(answerAligned) && answerAligned >= confidenceThreshold,
       policy_and_uncertainty: Number.isFinite(additionalMatch) && additionalMatch <= 1 - confidenceThreshold
+    },
+    selectionTrace: {
+      shortlist: verifierShortlist,
+      final_specification_ref: spec?.specification_ref || null
     },
     confidence: {
       primary_specification: specConfidence,
