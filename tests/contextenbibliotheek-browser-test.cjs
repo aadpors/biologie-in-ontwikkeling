@@ -86,6 +86,20 @@ const mockModule = [
     await page.locator("#cb-filter-origin").selectOption("source");
     assert.ok(await page.locator("#cb-context-results .cb-context-card").count() > 0);
 
+    await page.locator("#cb-filter-cohort").selectOption("havo-1");
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /HAVO 1/);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /niet van formele voorkennis/i);
+
+    await page.locator("#cb-filter-cohort").selectOption("vwo-3");
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /VWO 3/);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /bovenbouw/i);
+
+    await page.locator("#cb-filter-cohort").selectOption("");
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 6,
+      "Zonder leerjaarfilter zijn alle zes afzonderlijke leerjaaruitwerkingen zichtbaar.");
+
     await page.setViewportSize({ width: 390, height: 844 });
     const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(layout.width <= layout.viewport, "De contextenbibliotheek mag op mobiel geen horizontale overflow veroorzaken.");
