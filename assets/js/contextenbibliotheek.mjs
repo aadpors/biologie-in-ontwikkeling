@@ -107,6 +107,7 @@ export function buildContextenbibliotheekEntries(data) {
       };
       entry.searchText = [
         entry.title, entry.originLabel, entry.centralQuestion, entry.context,
+        entry.learnerRole, entry.conceptualPath, entry.transferTask,
         entry.lessonIdea, entry.assignmentIdea, entry.assessmentIdea, entry.sourceNote,
         ...entry.levels, ...entry.useFor.map(purposeLabel), ...entry.biologyConcepts,
         ...entry.goalLinks.flatMap(goal => [goal.code, goal.title, goal.rationale]),
@@ -288,6 +289,14 @@ export function mountContextenbibliotheek(options) {
         escapeHtml(body) + '</p></section>'
       : "";
 
+    const contextDesignHtml = entry.learnerRole || entry.conceptualPath || entry.transferTask
+      ? '<section class="cb-detail-section cb-context-design"><h4>Van context naar biologische verklaring</h4>' +
+        (entry.learnerRole ? '<p><b>Perspectief van de deelnemer</b> ' + escapeHtml(entry.learnerRole) + '</p>' : '') +
+        (entry.conceptualPath ? '<p><b>Conceptuele lijn</b> <span class="cb-concept-path">' + escapeHtml(entry.conceptualPath) + '</span></p>' : '') +
+        (entry.transferTask ? '<p><b>Transfer naar een tweede context</b> ' + escapeHtml(entry.transferTask) + '</p>' : '') +
+        '</section>'
+      : "";
+
     const sourceLinks = entry.sources.length
       ? '<ul class="cb-source-list">' + entry.sources.map(source =>
           '<li><a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -324,6 +333,7 @@ export function mountContextenbibliotheek(options) {
       escapeHtml(entry.centralQuestion || "") + '</p></section>' +
       '<section class="cb-detail-section"><h4>De context</h4><p class="cb-detail-copy">' +
       escapeHtml(entry.context || "") + '</p></section>' +
+      contextDesignHtml +
       '<section class="cb-detail-section"><h4>Biologische concepten</h4><div class="cb-card-tags">' +
       entry.biologyConcepts.map(concept => '<span class="cb-tag">' + escapeHtml(concept) +
       '</span>').join("") + '</div></section>' +
