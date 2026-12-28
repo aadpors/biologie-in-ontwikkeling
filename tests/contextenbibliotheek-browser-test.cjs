@@ -85,7 +85,7 @@ const mockModule = [
     await page.locator("#cb-filter-goal").selectOption("");
     await page.locator("#cb-filter-purpose").selectOption("opdracht");
     await page.waitForFunction(() =>
-      document.querySelector("#cb-library-count")?.textContent === "50 van 50 contexten"
+      document.querySelector("#cb-library-count")?.textContent === "69 van 69 contexten"
     );
     await page.locator("#cb-filter-origin").selectOption("source");
     assert.ok(await page.locator("#cb-context-results .cb-context-card").count() > 0);
