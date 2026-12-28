@@ -88,10 +88,19 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
     // Assigning the actual scrolling element's scrollTop cancels any older
     // smooth-scroll animation and creates a deterministic test baseline.
     root.scrollTop = Math.max(0, targetTop);
+    // Explicitly interrupt any smooth window.scrollTo() started while the
+    // practice set was activated. Assigning scrollTop alone does not reliably
+    // cancel an already-running programmatic smooth-scroll animation.
+    window.scrollTo({
+      left: root.scrollLeft,
+      top: root.scrollTop,
+      behavior: "instant"
+    });
   });
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
+  await page.waitForTimeout(120);
   const positionedTrigger = await link.boundingBox();
   const targetTriggerVisible = await link.evaluate(element => {
     const rect = element.getBoundingClientRect();
