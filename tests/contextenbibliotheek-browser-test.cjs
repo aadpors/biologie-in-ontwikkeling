@@ -64,20 +64,20 @@ const mockModule = [
     assert.equal(examDatasetRequested, false, "De Contextenbibliotheek mag de examendataset niet ophalen.");
     assert.equal(await page.locator("#cb-filter-origin option").count(), 3);
     assert.equal(await page.locator("#cb-filter-purpose option").count(), 4);
-    assert.equal(await page.locator("#cb-filter-context-area option").count(), 10);
+    assert.equal(await page.locator("#cb-filter-context-area option").count(), 9);
     assert.equal(await page.locator("#cb-filter-syllabus-part option").count(), 3);
 
-    await page.locator("#cb-filter-context-area").selectOption("Communicatie");
+    await page.locator("#cb-filter-context-area").selectOption("Sport");
     await waitForCount(8);
     await page.locator("#cb-filter-syllabus-part").selectOption("CE");
-    const communicationCeCount = JSON.parse(contextData).contexts.filter(context =>
-      (context.contextAreas || []).includes("Communicatie") &&
+    const sportCeCount = JSON.parse(contextData).contexts.filter(context =>
+      (context.contextAreas || []).includes("Sport") &&
       (context.syllabusLinks || []).some(link => link.assessmentPart === "CE")
     ).length;
-    await waitForCount(communicationCeCount);
-    assert.ok(communicationCeCount > 0);
-    const communicationCeCards = await page.locator("#cb-context-results").innerText();
-    assert.match(communicationCeCards, /cichliden|adrenaline|immunotherapie/i);
+    await waitForCount(sportCeCount);
+    assert.equal(sportCeCount, 5);
+    const sportCeCards = await page.locator("#cb-context-results").innerText();
+    assert.match(sportCeCards, /Adrenaline|cel krijgt een bericht|Energie tijdens inspanning|Sporten op hoogte|zenuwprikkel/i);
     await page.locator("#cb-filter-context-area").selectOption("");
     await page.locator("#cb-filter-syllabus-part").selectOption("");
     await waitForCount(contextTotal);
@@ -257,7 +257,7 @@ const mockModule = [
     const cichlidDetail = await page.locator("#cb-context-detail").innerText();
     assert.ok(cichlidDetail.includes("HAVO · CE · P4 (F2)"));
     assert.ok(cichlidDetail.includes("VWO · CE · P4 (F2)"));
-    assert.ok(cichlidDetail.includes("Communicatie"));
+    assert.ok(!cichlidDetail.includes("Communicatie"));
     assert.ok(cichlidDetail.includes("Wereldbeeld"));
     assert.ok(cichlidDetail.includes("A15 · HAVO · Contexten"));
     assert.ok(cichlidDetail.includes("A16 · VWO · Contexten"));
