@@ -386,7 +386,7 @@ test("de zevende uitbreiding verdiept M3 en P4 met twee inhoudelijk verschillend
   assert.equal(status("stamcel-naar-betacel-diabetes", "vwo", "M3"), "CE");
   assert.equal(status("cichliden-kleur-partnerkeuze-soortvorming", "havo", "P4"), "CE");
   assert.equal(status("cichliden-kleur-partnerkeuze-soortvorming", "vwo", "P4"), "CE");
-  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /geen bewezen algemene genezing/i);
+  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /experimentele onderzoeksbehandeling, geen bewezen algemene genezing/i);
   assert.match(data.contexts.find(item => item.id === "cichliden-kleur-partnerkeuze-soortvorming").sourceNote, /reproductieve isolatie/i);
   const skills = id => entries.find(item => item.id === id).examSkills;
   const hasSkill = (items, code, track, title) => items.some(item =>
@@ -394,14 +394,14 @@ test("de zevende uitbreiding verdiept M3 en P4 met twee inhoudelijk verschillend
   );
   for (const id of addedIds) {
     const items = skills(id);
-    assert.ok(items.some(item => item.code === "A1" && item.title === "Informatievaardigheden gebruiken"));
+    assert.ok(items.some(item => item.code === "A1" && item.title === "Informatievaardigheden"));
     assert.ok(items.some(item => item.code === "A2" && item.title === "Communiceren"));
     assert.ok(hasSkill(items, "A15", "havo", "Contexten"));
     assert.ok(hasSkill(items, "A16", "vwo", "Contexten"));
     assert.ok(hasSkill(items, "A16", "havo", "Kennisontwikkeling en -toepassing"));
     assert.ok(hasSkill(items, "A15", "vwo", "Kennisontwikkeling en -toepassing"));
   }
-  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /docentgestuurd/i);
+  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /drie deelnemers/i);\n  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /4%/i);\n  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /immuunonderdrukking/i);\n  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /docentgestuurd/i);
   assert.equal(addedIds.length, 2);
 });
 
