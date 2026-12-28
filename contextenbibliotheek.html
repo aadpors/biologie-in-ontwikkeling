@@ -3,16 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BioScope | Contextenbibliotheek</title>
+<title>BioScope | Contexten</title>
 <link rel="stylesheet" href="./assets/css/bioscope-shell.css">
 <style>
-:root{--wine:#741d3b;--teal:#168b8b;--ink:#24313b;--muted:#63717b;--line:#dce3e6;--paper:#f5f7f7}
 *{box-sizing:border-box}[hidden],.hidden{display:none!important}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,sans-serif}
-.cb-main-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
-.cb-main-tab{display:inline-block;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--wine);font-size:13px;font-weight:700;text-decoration:none}
-.cb-main-tab:hover{border-color:#b9a2aa;background:#fffafb}
-.cb-main-tab[aria-current="page"]{background:var(--wine);border-color:var(--wine);color:#fff}
+body{font-family:'DM Sans',Arial,sans-serif}
 .cb-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:15px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:16px}.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:12px;cursor:pointer}.primary{background:var(--wine);color:#fff}.secondary{background:#eef2f3;color:#34434c;border:1px solid var(--line)}.status{font-size:12px;color:var(--muted);margin-top:10px}.error{color:#913b42}
 .cb-login-panel{max-width:560px}
@@ -29,9 +24,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,sans
 .cb-status{font-size:12px;color:var(--muted);margin:8px 0 0}
 .cb-status.error{color:#913b42}
 .cb-session-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;color:var(--muted);font-size:12px}
-.cb-intro-panel{margin-bottom:14px}.cb-intro-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.cb-intro-heading h2{margin:2px 0 7px;color:var(--wine);font-size:22px}.cb-eyebrow{margin:0;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.cb-intro-panel>p{max-width:900px;margin:6px 0 14px;color:var(--muted);font-size:13px}.cb-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-left:3px solid #8da77b;border-radius:0 9px 9px 0;background:#f3f6ef;color:#536157;font-size:12px;line-height:1.5}.cb-note strong{flex:0 0 auto;color:#34513c}
+.cb-intro-panel{margin-bottom:14px}.cb-intro-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap} .cb-intro-heading h2{margin:2px 0 7px;color:var(--bs-forest);font:750 22px/1.2 Manrope,sans-serif;letter-spacing:-.035em}.cb-eyebrow{margin:0;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.cb-intro-panel>p{max-width:900px;margin:6px 0 14px;color:var(--muted);font-size:13px}.cb-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-left:3px solid #8da77b;border-radius:0 9px 9px 0;background:#f3f6ef;color:#536157;font-size:12px;line-height:1.5}.cb-note strong{flex:0 0 auto;color:#34513c}
 .cb-filter-panel{margin-bottom:12px}.cb-filter-grid{display:grid;grid-template-columns:minmax(210px,1.4fr) repeat(5,minmax(135px,1fr));gap:12px;align-items:end}.cb-filter{margin:0;min-width:0}.cb-filter label{display:block;margin-bottom:6px;color:#526258;font-size:11px;font-weight:800}.cb-filter input,.cb-filter select{width:100%;min-height:42px;border:1px solid #d6dfd5;border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);font:inherit;font-size:12px}.cb-filter input:focus,.cb-filter select:focus{outline:3px solid #b8dc6955;border-color:#78965b}
-.cb-results-summary{display:flex;align-items:center;justify-content:flex-end;margin:0 0 10px}.cb-results-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:14px;align-items:start}.cb-result-panel,.cb-detail{min-width:0}.cb-panel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.cb-panel-heading h3{margin:0;color:var(--wine);font-size:17px}.cb-panel-heading>span{color:var(--muted);font-size:10px}.cb-context-list{display:grid;gap:8px;max-height:900px;overflow:auto}.cb-context-card{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}.cb-context-card:hover{border-color:#a9bea0;background:#fbfcfa}.cb-context-card.is-selected{border-color:var(--wine);box-shadow:inset 3px 0 0 var(--wine);background:#fcf8fa}.cb-card-main{display:grid;gap:4px;min-width:0}.cb-card-main>strong{color:var(--wine);font-size:14px}.cb-card-meta,.cb-card-concepts{color:var(--muted);font-size:10px;line-height:1.45}.cb-card-concepts{margin:0}.cb-card-arrow{flex:0 0 auto;color:var(--teal);font-size:23px;line-height:1}.cb-card-tags,.cb-tag-row{display:flex;gap:5px;flex-wrap:wrap}.cb-tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:5px;background:#edf2eb;color:#34513c;font-size:10px;font-weight:750}.cb-tag-goal{background:#edf1f8;color:#354b70}.cb-detail{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto}.cb-detail-head{margin-bottom:16px}.cb-detail-head h3{margin:3px 0 5px;color:var(--wine);font-size:22px;line-height:1.2}.cb-detail-meta{margin:0;color:var(--muted);font-size:11px;line-height:1.5}.cb-detail-section{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.cb-detail-section h4{margin:0 0 9px;color:var(--wine);font-size:13px}.cb-syllabus-list{display:grid;gap:8px}.cb-syllabus-item{display:grid;gap:3px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fbfcfa}.cb-syllabus-item strong{color:var(--wine);font-size:11px}.cb-syllabus-item small,.cb-goal-row small{color:var(--muted);font-size:10px;line-height:1.45}.cb-goal-row{padding:9px 11px;margin:7px 0;border:1px solid #dfe6ee;border-radius:8px;background:#f8fafc}.cb-goal-row strong{color:#304666;font-size:11px}.cb-goal-row p{margin:4px 0;color:#4f5c6e;font-size:11px;line-height:1.5}.cb-fragment{display:block;margin:9px 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fafbf9;color:var(--muted);font-size:10px;text-decoration:none}.cb-fragment>span{display:block;margin-bottom:7px}.cb-fragment img{display:block;width:100%;max-height:440px;object-fit:contain;background:#fff}.cb-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}.cb-detail-actions .cb-button{font-size:12px}.cb-empty,.cb-muted{color:var(--muted);font-size:12px;line-height:1.55}.cb-empty-state{padding:35px 20px;text-align:center}.cb-empty-state h3{margin:0 0 6px;color:var(--wine);font-size:17px}.cb-empty-state p{margin:0;color:var(--muted);font-size:12px}
+.cb-results-summary{display:flex;align-items:center;justify-content:flex-end;margin:0 0 10px}.cb-results-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:14px;align-items:start}.cb-result-panel,.cb-detail{min-width:0}.cb-panel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap} .cb-panel-heading h3{margin:0;color:var(--bs-forest);font:750 17px/1.3 Manrope,sans-serif}.cb-panel-heading>span{color:var(--muted);font-size:10px}.cb-context-list{display:grid;gap:8px;max-height:900px;overflow:auto}.cb-context-card{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}.cb-context-card:hover{border-color:#a9bea0;background:#fbfcfa}.cb-context-card.is-selected{border-color:var(--wine);box-shadow:inset 3px 0 0 var(--wine);background:#fcf8fa}.cb-card-main{display:grid;gap:4px;min-width:0}.cb-card-main>strong{color:var(--wine);font-size:14px}.cb-card-meta,.cb-card-concepts{color:var(--muted);font-size:10px;line-height:1.45}.cb-card-concepts{margin:0}.cb-card-arrow{flex:0 0 auto;color:var(--teal);font-size:23px;line-height:1}.cb-card-tags,.cb-tag-row{display:flex;gap:5px;flex-wrap:wrap}.cb-tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:5px;background:#edf2eb;color:#34513c;font-size:10px;font-weight:750}.cb-tag-goal{background:#edf1f8;color:#354b70}.cb-detail{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto}.cb-detail-head{margin-bottom:16px} .cb-detail-head h3{margin:3px 0 5px;color:var(--bs-forest);font:750 22px/1.2 Manrope,sans-serif;letter-spacing:-.035em}.cb-detail-meta{margin:0;color:var(--muted);font-size:11px;line-height:1.5}.cb-detail-section{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.cb-detail-section h4{margin:0 0 9px;color:var(--wine);font-size:13px}.cb-syllabus-list{display:grid;gap:8px}.cb-syllabus-item{display:grid;gap:3px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fbfcfa}.cb-syllabus-item strong{color:var(--wine);font-size:11px}.cb-syllabus-item small,.cb-goal-row small{color:var(--muted);font-size:10px;line-height:1.45}.cb-goal-row{padding:9px 11px;margin:7px 0;border:1px solid #dfe6ee;border-radius:8px;background:#f8fafc}.cb-goal-row strong{color:#304666;font-size:11px}.cb-goal-row p{margin:4px 0;color:#4f5c6e;font-size:11px;line-height:1.5}.cb-fragment{display:block;margin:9px 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fafbf9;color:var(--muted);font-size:10px;text-decoration:none}.cb-fragment>span{display:block;margin-bottom:7px}.cb-fragment img{display:block;width:100%;max-height:440px;object-fit:contain;background:#fff}.cb-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}.cb-detail-actions .cb-button{font-size:12px}.cb-empty,.cb-muted{color:var(--muted);font-size:12px;line-height:1.55}.cb-empty-state{padding:35px 20px;text-align:center} .cb-empty-state h3{margin:0 0 6px;color:var(--bs-forest);font:750 17px/1.3 Manrope,sans-serif}.cb-empty-state p{margin:0;color:var(--muted);font-size:12px}
 @media(max-width:1100px){.cb-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cb-results-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:850px){.cb-results-layout{grid-template-columns:1fr}.cb-detail{position:static;max-height:none}.cb-context-list{max-height:620px}}
 @media(max-width:620px){.cb-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cb-filter:first-child{grid-column:1/-1}.cb-note{display:grid;gap:3px}}
@@ -57,13 +52,13 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,sans
   </div>
 </section>
 <main class="bs-main">
-  <nav class="cb-main-tabs" aria-label="Onderdelen van de docentomgeving">
-    <a class="cb-main-tab" href="./bibliotheek.html?view=science">Biologie &amp; actualiteit</a>
-    <a class="cb-main-tab" href="./bibliotheek.html?view=education">Pedagogiek &amp; didactiek</a>
-    <a class="cb-main-tab" href="./toetsen.html?docent=1">Oefensets</a>
-    <a class="cb-main-tab" href="./contextenbibliotheek.html" aria-current="page">Contextenbibliotheek</a>
+  <nav class="bs-section-tabs" aria-label="Onderdelen van de docentomgeving">
+    <a class="bs-section-tab" href="./bibliotheek.html?view=science" data-tip="Bekijk actuele biologische wetenschap en publicaties voor havo en vwo.">Biologie &amp; actualiteit</a>
+    <a class="bs-section-tab" href="./contextenbibliotheek.html" aria-current="page" data-tip="Doorzoek examencontexten en bekijk de inhoudelijke koppelingen.">Contexten</a>
+    <a class="bs-section-tab" href="./bibliotheek.html?view=education" data-tip="Bekijk pedagogisch onderzoek, vakdidactiek en bruikbare onderwijspraktijken.">Pedagogiek &amp; didactiek</a>
+    <a class="bs-section-tab" href="./toetsen.html?docent=1" data-tip="Stel oefensets samen met vragen uit de centrale examens.">Oefensets examenopgaven</a>
   </nav>
-  <section id="login-panel" class="cb-panel cb-login-panel">
+  <section id="login-panel" class="bs-panel cb-panel cb-login-panel">
     <h2>Docentlogin</h2>
     <p class="cb-muted">Log in met het bestaande BioScope-docentenaccount. Er is geen openbare registratie.</p>
     <div class="cb-field"><label for="teacher-email">E-mailadres</label><input id="teacher-email" type="email" autocomplete="email" required></div>
@@ -71,9 +66,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,sans
     <p id="login-status" class="cb-status" role="status" aria-live="polite"></p>
   </section>
   <section id="teacher-view" class="hidden">
-    <div class="cb-session-bar"><span id="teacher-identity"></span><button id="logout" class="cb-button cb-secondary" type="button">Uitloggen</button></div>
+    <div class="cb-session-bar"><span id="teacher-identity"></span><button id="logout" class="cb-button cb-secondary" type="button" data-tip="Meld je af bij de docentomgeving op dit apparaat.">Uitloggen</button></div>
     <div id="context-library-root">
-  <div class="panel cb-intro-panel">
+  <div class="bs-panel panel cb-intro-panel">
     <div class="cb-intro-heading">
       <div><p class="cb-eyebrow">Bronmateriaal voor biologielessen</p><h2>Contextenbibliotheek</h2></div>
       <span class="status">Automatisch bijgewerkt</span>
@@ -81,14 +76,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,sans
     <p>Doorzoek contexten uit de gepubliceerde examendatabase. Gebruik ze als bronmateriaal of inspiratie voor eigen toetsopgaven, opdrachten en lesinhoud. Je kunt ook de bijbehorende examenvragen rechtstreeks aan een oefenset toevoegen.</p>
     <div class="cb-note" role="note"><strong>Over de curriculumkoppelingen</strong><span>De havo- en vwo-syllabi worden afzonderlijk getoond. SLO-kerndoelen zijn inhoudelijke aanknopingspunten die zijn afgeleid van de gerubriceerde examenvragen en syllabusonderdelen. Het is geen officiële SLO/CvTE-vertaaltabel; beoordeel de passendheid per context.</span></div>
   </div>
-  <div class="panel cb-filter-panel">
+  <div class="bs-panel panel cb-filter-panel">
     <div class="cb-filter-grid">
-      <div class="field cb-filter"><label for="cb-filter-search">Zoeken</label><input id="cb-filter-search" type="search" placeholder="Zoek op context, concept, code of kerndoel"></div>
-      <div class="field cb-filter"><label for="cb-filter-level">Niveau</label><select id="cb-filter-level"><option value="">Alle niveaus</option></select></div>
-      <div class="field cb-filter"><label for="cb-filter-theme">Thema</label><select id="cb-filter-theme"><option value="">Alle thema’s</option></select></div>
-      <div class="field cb-filter"><label for="cb-filter-concept">Concept / deelconcept</label><select id="cb-filter-concept"><option value="">Alle concepten</option></select></div>
-      <div class="field cb-filter"><label for="cb-filter-goal">SLO-kerndoel</label><select id="cb-filter-goal"><option value="">Alle kerndoelen</option></select></div>
-      <div class="field cb-filter"><label for="cb-filter-syllabus">Syllabusonderdeel</label><select id="cb-filter-syllabus"><option value="">Alle syllabusonderdelen</option></select></div>
+      <div class="field cb-filter"><label for="cb-filter-search" data-tip="Zoek in contexttitels, examengegevens, thema’s, concepten en curriculumcodes.">Zoeken</label><input id="cb-filter-search" type="search" placeholder="Zoek op context, concept, code of kerndoel"></div>
+      <div class="field cb-filter"><label for="cb-filter-level" data-tip="Beperk de contexten tot havo of vwo. De syllabi blijven per niveau gescheiden.">Niveau</label><select id="cb-filter-level"><option value="">Alle niveaus</option></select></div>
+      <div class="field cb-filter"><label for="cb-filter-theme" data-tip="Filter op het BioScope-thema dat aan de gekoppelde examenvragen is toegekend.">Thema</label><select id="cb-filter-theme"><option value="">Alle thema’s</option></select></div>
+      <div class="field cb-filter"><label for="cb-filter-concept" data-tip="Filter op biologisch concept of deelconcept uit de rubricering van de gekoppelde vragen.">Concept / deelconcept</label><select id="cb-filter-concept"><option value="">Alle concepten</option></select></div>
+      <div class="field cb-filter"><label for="cb-filter-goal" data-tip="Toon contexten met een inhoudelijk aanknopingspunt bij een SLO-kerndoel. Deze koppelingen zijn indicatief.">SLO-kerndoel</label><select id="cb-filter-goal"><option value="">Alle kerndoelen</option></select></div>
+      <div class="field cb-filter"><label for="cb-filter-syllabus" data-tip="Filter op onderdelen uit de actuele havo- of vwo-syllabus biologie 2028.">Syllabusonderdeel</label><select id="cb-filter-syllabus"><option value="">Alle syllabusonderdelen</option></select></div>
     </div>
   </div>
   <div class="cb-results-summary"><span id="cb-library-count" class="status" role="status" aria-live="polite">Contexten laden…</span></div>
@@ -104,7 +99,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,sans
 </div>
   </section>
 </main>
-<footer class="bs-footer">BioScope · Contextenbibliotheek</footer>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Kijk verder dan het boek.</span><span>Verdiepen · Contexten · Verbinden · Oefenen</span></div></footer>
 <script type="module">
 import { mountContextenbibliotheek } from "./assets/js/contextenbibliotheek.mjs";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
@@ -168,5 +163,6 @@ init().catch(error=>{
   status(error?.message||String(error),true);
 });
 </script>
+<script type="module" src="./assets/js/bioscope-tooltips.js"></script>
 </body>
 </html>
