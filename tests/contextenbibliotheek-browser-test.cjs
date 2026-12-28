@@ -300,6 +300,8 @@ const mockModule = [
     assert.match(participantDetail, /sympathisch zenuwstelsel.*adrenaline/i);
     assert.match(participantDetail, /Transfer naar een tweede context/);
     assert.match(participantDetail, /insuline en glucagon/);
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card p").filter({ hasText: "Deelnemersrol" }).count(), 0,
+      "Zonder leerjaarfilter worden deelnemersrollen niet in elke cohortkaart herhaald.");
 
     const cohortTexts = [];
     for (const [cohort, label] of [
