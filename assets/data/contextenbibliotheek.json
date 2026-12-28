@@ -7045,7 +7045,7 @@
       "centralQuestion": "Hoe kunnen verschillen in lichtomgeving, kleurwaarneming en partnerkeuze bijdragen aan het ontstaan van reproductieve isolatie?",
       "context": "In het Victoriameer leven verwante cichlidenpopulaties op verschillende diepten en rond rotsachtige eilanden. De lichtsamenstelling verandert met de diepte en de helderheid van het water. Bij onderzochte Pundamilia-cichliden verschillen mannetjes onder meer in blauwachtige of roodachtige kleurpatronen. Vrouwtjes kunnen een voorkeur hebben voor mannetjes met een bepaalde kleur. Verschillen in visuele waarneming en partnerkeuze kunnen zo bijdragen aan minder voortplanting tussen populaties die in hetzelfde meer voorkomen. Onderzoek ondersteunt voor sommige populaties een rol van zintuiglijke aanpassing en seksuele selectie bij divergentie. Ander onderzoek laat zien dat eenvoudige voorspellingen over habitatkeuze niet altijd uitkomen. Daarom moeten leerlingen onderscheid maken tussen kleurverschillen, genetische divergentie, assortatieve partnerkeuze en daadwerkelijk aangetoonde reproductieve isolatie.",
       "lessonIdea": "Laat leerlingen eerst een kaart van het meer en beelden van de lichtomgeving op verschillende diepten bekijken. Bouw vervolgens een model waarin lichtomgeving, kleurwaarneming, mannelijke kleurpatronen en vrouwelijke partnerkeuze samenkomen. Bespreek dat dit een mogelijke evolutionaire route is en dat voor soortvorming aanvullend bewijs nodig is.",
-      "assignmentIdea": "Geef leerlingen een combinatie van gegevens over lichtomstandigheden, kleurwaarneming en partnerkeuze uit twee onderzoekssituaties. Laat ze de hypothese van zintuiglijke sturing beoordelen, alternatieve verklaringen formuleren en aangeven welke gegevens nodig zijn om reproductieve isolatie vast te stellen. Neem ook een onderzoeksresultaat op dat een eenvoudige habitatvoorkeur niet bevestigt.",
+      "assignmentIdea": "Geef leerlingen een combinatie van gegevens over lichtomstandigheden, kleurwaarneming en partnerkeuze uit twee onderzoekssituaties. Laat ze de hypothese van zintuiglijke sturing beoordelen, alternatieve verklaringen formuleren en aangeven welke gegevens nodig zijn om reproductieve isolatie vast te stellen. Neem ook een onderzoeksresultaat op dat een eenvoudige habitatvoorkeur niet bevestigt. Laat leerlingen hun oordeel kort presenteren met expliciete verwijzing naar het bewijs en de beperkingen.",
       "assessmentIdea": "Verklaar hoe verschillen in visuele omgeving via natuurlijke en seksuele selectie kunnen bijdragen aan genetische divergentie en reproductieve isolatie. Beoordeel vervolgens waarom kleurverschil of een voorkeur in één experiment op zichzelf nog niet bewijst dat twee populaties afzonderlijke soorten zijn.",
       "differentiation": {
         "havo": "Gebruik een stapsgewijze oorzaak-gevolgketen van lichtomgeving naar waarneming, partnerkeuze en voortplanting. Laat leerlingen eenvoudige gegevens vergelijken en de kern van natuurlijke en seksuele selectie toepassen.",
@@ -7057,6 +7057,16 @@
         "Duurzaamheid"
       ],
       "examSkills": [
+        {
+          "code": "A1",
+          "title": "Informatievaardigheden gebruiken",
+          "rationale": "Vergelijk informatie uit verschillende onderzoeken en beoordeel de bruikbaarheid en representativiteit ervan."
+        },
+        {
+          "code": "A2",
+          "title": "Communiceren",
+          "rationale": "Communiceer een onderbouwd oordeel over soortvorming en maak duidelijk onderscheid tussen gegevens en interpretatie."
+        },
         {
           "code": "A5",
           "title": "Onderzoeken",
@@ -7076,6 +7086,16 @@
           "code": "A13",
           "title": "Evolutionair denken",
           "rationale": "Verklaar hoe natuurlijke selectie en seksuele selectie genetische divergentie en soortvorming kunnen bevorderen."
+        },
+        {
+          "code": "A15",
+          "title": "Contexten",
+          "rationale": "Gebruik evolutionaire concepten in een wetenschappelijke context waarin populaties in hetzelfde meer naast elkaar voorkomen."
+        },
+        {
+          "code": "A16",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Analyseer hoe biologen met veldwaarnemingen en experimenten een hypothese over soortvorming onderzoeken."
         }
       ],
       "syllabusLinks": [
@@ -7122,6 +7142,14 @@
         {
           "label": "Proceedings of the Royal Society B · Visual adaptation and microhabitat choice in Lake Victoria cichlid fish (2019)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6458373/"
+        },
+        {
+          "label": "SLO · A15 havo / A16 vwo: Contexten",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/a15-havo-a16-vwo-contexten/"
+        },
+        {
+          "label": "SLO · A16 havo / A15 vwo: Kennisontwikkeling en -toepassing",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/a16-havo-a15-vwo-kennisontwikkeling/"
         }
       ],
       "sourceNote": "De context is gebaseerd op onderzoek aan Pundamilia-cichliden. Een invloed van visuele omgeving en partnerkeuze is in bepaalde populaties aangetoond, maar onderzoek ondersteunt niet elke eenvoudige voorspelling over habitatvoorkeur. Kleurverschil, genetische divergentie, assortatieve paring en volledige reproductieve isolatie zijn verschillende bewijscategorieën. De casus beperkt zich tot biologische mechanismen en de beoordeling van onderzoeksbewijs; er wordt geen levensbeschouwelijke conclusie als onderzoeksuitkomst gepresenteerd. De BioScope-tabellen met voorbeeldfrequenties zijn fictief; ze zijn geen gemeten populatiedata.",
@@ -12152,7 +12180,7 @@
       "centralQuestion": "Hoe kan een ongespecialiseerde stamcel uitgroeien tot een cel die na een glucoseprikkel insuline afgeeft?",
       "context": "Bètacellen in de alvleesklier spelen een centrale rol bij de regeling van het glucosegehalte in het bloed. Onderzoekers proberen uit pluripotente stamcellen cellen te ontwikkelen die kenmerken en functies van bètacellen hebben. Een klinische studie naar celvervanging gebruikte voorlopercellen die waren afgeleid van menselijke embryonale stamcellen. Dat gebeurt via opeenvolgende ontwikkelingsstappen. In elke stap worden andere genen actief en ontstaan andere eiwitten en celkenmerken. Signalen tussen cellen en transcriptiefactoren helpen de ontwikkeling sturen. Onderzoekers testen vervolgens of de gevormde cellen glucose kunnen waarnemen en insuline kunnen afgeven. De context laat zien hoe kennis over genexpressie en celdifferentiatie wordt toegepast in onderzoek naar celvervanging bij diabetes type 1. De aanpak is nog in ontwikkeling en is geen algemene genezing of standaardbehandeling.",
       "lessonIdea": "Start met afbeeldingen van een pluripotente stamcel, een voorlopercel van de alvleesklier en een volwassen bètacel. Bouw daarna een ontwikkelingsmodel op: dezelfde erfelijke informatie, veranderende genactiviteit, andere eiwitten en uiteindelijk een gespecialiseerde functie. Laat leerlingen het verschil benoemen tussen het ontstaan van een celtype en het functioneren van dat celtype.",
-      "assignmentIdea": "Geef een fictieve expressietabel van drie opeenvolgende ontwikkelingsstadia en een tweede tabel met de hoeveelheid afgegeven insuline bij verschillende glucoseconcentraties. Laat leerlingen de verandering in genactiviteit koppelen aan celkenmerken en beoordelen of de laatste cellen functioneel op bètacellen lijken. Vermeld duidelijk dat de gegevens voor de opdracht zijn samengesteld.",
+      "assignmentIdea": "Geef een fictieve expressietabel van drie opeenvolgende ontwikkelingsstadia en een tweede tabel met de hoeveelheid afgegeven insuline bij verschillende glucoseconcentraties. Laat leerlingen de verandering in genactiviteit koppelen aan celkenmerken en beoordelen of de laatste cellen functioneel op bètacellen lijken. Laat ze hun conclusie kort en met bronvermelding aan klasgenoten presenteren. Vermeld duidelijk dat de gegevens voor de opdracht zijn samengesteld.",
       "assessmentIdea": "Verklaar hoe een pluripotente stamcel door gereguleerde genexpressie kan differentiëren tot een insulineproducerende bètacel. Leg vervolgens uit welke aanvullende gegevens nodig zijn om vast te stellen of de gevormde cellen ook functioneel en veilig bruikbaar zijn.",
       "differentiation": {
         "havo": "Werk met een herkenbare gezondheidscontext, een beperkt aantal ontwikkelingsstadia en gerichte gegevens. De nadruk ligt op de relatie tussen genexpressie, eiwitten, celkenmerken en functie.",
@@ -12164,6 +12192,16 @@
         "Wereldbeeld"
       ],
       "examSkills": [
+        {
+          "code": "A1",
+          "title": "Informatievaardigheden gebruiken",
+          "rationale": "Beoordeel welke informatie uit expressieprofielen en functiemetingen bruikbaar en betrouwbaar is voor een conclusie over celidentiteit."
+        },
+        {
+          "code": "A2",
+          "title": "Communiceren",
+          "rationale": "Presenteer een biologisch onderbouwde conclusie over differentiatie en geef aan welke gegevens de conclusie ondersteunen."
+        },
         {
           "code": "A5",
           "title": "Onderzoeken",
@@ -12188,6 +12226,16 @@
           "code": "A9",
           "title": "Waarderen en oordelen",
           "rationale": "Weeg onderzoeksresultaten en beperkingen zonder experimentele resultaten gelijk te stellen aan bewezen klinisch nut."
+        },
+        {
+          "code": "A15",
+          "title": "Contexten",
+          "rationale": "Gebruik concepten over genexpressie en celdifferentiatie in een biomedische onderzoeks- en gezondheidscontext."
+        },
+        {
+          "code": "A16",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Analyseer hoe differentiatieonderzoek wordt uitgevoerd en hoe de resultaten worden onderzocht op mogelijke toepassing bij diabetes."
         }
       ],
       "syllabusLinks": [
@@ -12230,6 +12278,14 @@
         {
           "label": "Nature Biotechnology · Encapsulated stem cell-derived β cells exert glucose control in patients with type 1 diabetes",
           "url": "https://www.nature.com/articles/s41587-023-02055-5"
+        },
+        {
+          "label": "SLO · A15 havo / A16 vwo: Contexten",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/a15-havo-a16-vwo-contexten/"
+        },
+        {
+          "label": "SLO · A16 havo / A15 vwo: Kennisontwikkeling en -toepassing",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/a16-havo-a15-vwo-kennisontwikkeling/"
         }
       ],
       "sourceNote": "De context is gebaseerd op onderzoek naar differentiatie van pluripotente stamcellen en op een vroege klinische studie met voorlopercellen die zijn afgeleid van menselijke embryonale stamcellen. In die kleine studie waren bij een deel van de deelnemers meetbare effecten zichtbaar, maar de celmassa en werking bleven beperkt en immuunonderdrukking was nodig. Dit is geen bewezen algemene genezing of standaardbehandeling. De herkomst van embryonale stamcellen en eventuele levensbeschouwelijke of ethische vragen worden, indien behandeld, afzonderlijk en docentgestuurd besproken; ze worden niet vermengd met de biologische uitleg. De les-tabellen zijn fictief en moeten als samengesteld oefenmateriaal worden aangeduid.",
