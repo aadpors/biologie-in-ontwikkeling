@@ -7059,8 +7059,8 @@
       "examSkills": [
         {
           "code": "A1",
-          "title": "Informatievaardigheden gebruiken",
-          "rationale": "Vergelijk informatie uit verschillende onderzoeken en beoordeel de bruikbaarheid en representativiteit ervan."
+          "title": "Informatievaardigheden",
+          "rationale": "Selecteer, vergelijk en beoordeel informatie en onderzoeksgegevens op bruikbaarheid en betrouwbaarheid voor een biologische conclusie."
         },
         {
           "code": "A2",
@@ -12208,8 +12208,8 @@
       "examSkills": [
         {
           "code": "A1",
-          "title": "Informatievaardigheden gebruiken",
-          "rationale": "Beoordeel welke informatie uit expressieprofielen en functiemetingen bruikbaar en betrouwbaar is voor een conclusie over celidentiteit."
+          "title": "Informatievaardigheden",
+          "rationale": "Selecteer, vergelijk en beoordeel informatie en onderzoeksgegevens op bruikbaarheid en betrouwbaarheid voor een biologische conclusie."
         },
         {
           "code": "A2",
@@ -12316,7 +12316,7 @@
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/a16-havo-a15-vwo-kennisontwikkeling/"
         }
       ],
-      "sourceNote": "De context is gebaseerd op onderzoek naar differentiatie van pluripotente stamcellen en op een vroege klinische studie met voorlopercellen die zijn afgeleid van menselijke embryonale stamcellen. In die kleine studie waren bij een deel van de deelnemers meetbare effecten zichtbaar, maar de celmassa en werking bleven beperkt en immuunonderdrukking was nodig. Dit is geen bewezen algemene genezing of standaardbehandeling. De herkomst van embryonale stamcellen en eventuele levensbeschouwelijke of ethische vragen worden, indien behandeld, afzonderlijk en docentgestuurd besproken; ze worden niet vermengd met de biologische uitleg. De les-tabellen zijn fictief en moeten als samengesteld oefenmateriaal worden aangeduid.",
+      "sourceNote": "De context is gebaseerd op onderzoek naar differentiatie van pluripotente stamcellen en op een vroege fase 1/2-klinische studie met voorlopercellen die zijn afgeleid van menselijke embryonale stamcellen. In de beschreven onderzoeksgroep van tien deelnemers bereikten drie deelnemers vanaf maand zes C-peptidewaarden die samenvielen met verbeterde glucosecontrole en een lagere insulinedosering. In het best onderzochte implantaat bedroeg de aangetroffen bètacelmassa op maand zes ongeveer 4% van de aanvankelijk geïmplanteerde celmassa. De behandeling vereiste immuunonderdrukking en de uitkomsten waren niet bij alle deelnemers gelijk. Dit is een experimentele onderzoeksbehandeling, geen bewezen algemene genezing of standaardbehandeling. De herkomst van embryonale stamcellen en eventuele levensbeschouwelijke of ethische vragen worden, indien behandeld, afzonderlijk en docentgestuurd besproken; ze worden niet vermengd met de biologische uitleg. De les-tabellen zijn fictief en moeten als samengesteld oefenmateriaal worden aangeduid.",
       "cohortGuidance": {
         "havo-4": {
           "label": "HAVO 4",
