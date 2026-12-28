@@ -456,7 +456,7 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
     }
     if (entry.cohortGuidance["havo-5"]) {
       const havo5 = entry.cohortGuidance["havo-5"];
-      const havo5Task = havo5.assignmentDemand.replace(/^Havo 5:\s*/i, "").trim();
+      const havo5Task = havo5.assignmentDemand.trim();
       assert.equal(havo5.participantRole, entry.contextRoles.havo.role,
         entry.id + ": de havo-deelnemersrol moet apart in het cohortprofiel staan.");
       assert.ok(havo5.lessonApproach.includes("kernvraag"),
