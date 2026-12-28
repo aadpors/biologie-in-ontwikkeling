@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 30);
+  assert.equal(entries.length, 45);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
@@ -52,6 +52,28 @@ test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", ()
     assert.ok(entry.sources.length > 0, id + ": nieuwe context moet ten minste één bron hebben.");
     assert.ok(entry.assignmentIdea && entry.assessmentIdea, id + ": opdracht en toetsvraag ontbreken.");
   }
+});
+
+test("de tweede uitbreiding vult de menselijke fysiologie, celbiologie en voortplanting aan", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const addedIds = [
+    "cellen-onder-de-microscoop", "longen-en-gaswisseling", "pupilreflex-licht",
+    "nieren-water-zoutbalans", "bloedgroepen-en-overerving", "puberteit-ontwikkeling-en-grenzen",
+    "bloem-naar-vrucht-en-zaad", "mycorrhiza-planten-schimmels", "oceaanverzuring-schelpdieren",
+    "voedselveiligheid-bacteriegroei", "paling-trekvis-levenscyclus", "fossielen-en-veranderend-leven",
+    "tandplak-en-zuurstoten", "botten-spieren-bewegen", "camouflage-en-predatie"
+  ];
+  for (const id of addedIds) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry, "Ontbrekende tweede uitbreiding: " + id);
+    assert.ok(entry.sources.length > 0, id + ": bronverwijzing ontbreekt.");
+    assert.ok(entry.lessonIdea && entry.assignmentIdea && entry.assessmentIdea, id + ": lesingang, opdracht of toetsvraag ontbreekt.");
+    assert.deepEqual(Object.keys(entry.cohortGuidance).sort(),
+      ["havo-1", "havo-2", "havo-3", "vwo-1", "vwo-2", "vwo-3"].sort(),
+      id + ": niet alle leerjaarprofielen zijn aanwezig.");
+  }
+  assert.ok(entries.find(item => item.id === "puberteit-ontwikkeling-en-grenzen")
+    .goalLinks.some(goal => goal.code === "32D"), "Relationele en seksuele gezondheid moet inhoudelijk terugkomen.");
 });
 
 test("de examendataset vult de bibliotheek niet meer", () => {
