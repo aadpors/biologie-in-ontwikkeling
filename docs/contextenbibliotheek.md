@@ -53,6 +53,16 @@ De bovenbouwcollectie omvat:
 30. de stikstofkringloop van Zeeuwse akker naar water;
 31. biologische plaagbestrijding in de kas;
 32. biodiversiteitsmonitoring met de Oeverindex.
+33. mRNA-vaccins en de koppeling tussen eiwitsynthese en afweer;
+34. mitochondriaal DNA, maternale overerving en celenergie;
+35. UV-schade, DNA-herstel en de celcyclus;
+36. de biologische klok, licht en melatonine;
+37. territoriumgedrag en broedzorg bij de scholekster;
+38. seksualiteit en gezondheid (O8; docentgestuurd);
+39. botremodellering en mechanische belasting;
+40. mosselkweek en ecosysteemprocessen in de Oosterschelde;
+41. microalgen en de productie van omega-3-vetzuren;
+42. genetische variatie bij influenzavirussen en afweerherkenning.
 
 De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, de Oosterschelde, zilte landbouw, estuaria, mosselkweek, melkveehouderij, slootkanten en voedselproductie. De meest recente bovenbouwuitbreiding voegt onder meer mRNA-vaccins, mitochondriale overerving, DNA-herstel, biologische klok, scholeksteronderzoek, O8 seksualiteit, botremodellering, mosselkweek in de Oosterschelde, microalgenproductie en influenzavariatie toe. Daarmee worden O7 en O8 beter zichtbaar en krijgt de regionale voedselproductie meer diepgang. De O8-context is verplicht docentgestuurd en gebruikt uitsluitend fictieve situaties. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
 
