@@ -315,8 +315,9 @@ export function mountContextenbibliotheek(options) {
         escapeHtml(body) + '</p></section>'
       : "";
 
+    const selectedCohort = cohortFilter.value;
     const roleLabels = { beroepscontext: "beroepscontext", leefwereldcontext: "leefwereldcontext", "wetenschappelijke context": "wetenschappelijke context", "beroepscontext waarvoor een wetenschappelijke opleiding is vereist": "beroepscontext waarvoor een wetenschappelijke opleiding is vereist" };
-    const participantRolesHtml = ["havo", "vwo"].map(track => {
+    const participantRolesHtml = (selectedCohort ? [] : ["havo", "vwo"]).map(track => {
       const role = entry.contextRoles[track];
       if (!role || !role.role) return "";
       const skillCode = track === "havo" ? "A15" : "A16";
@@ -338,7 +339,6 @@ export function mountContextenbibliotheek(options) {
           escapeHtml(source.label) + ' ↗</a></li>').join("") + '</ul>'
       : '<p class="cb-muted">Dit is een zelfstandig ontwikkelde BioScope-casus; er zijn geen externe onderzoeksresultaten aan toegeschreven.</p>';
 
-    const selectedCohort = cohortFilter.value;
     const cohortCards = COHORTS
       .filter(cohort => !selectedCohort || cohort.value === selectedCohort)
       .map(cohort => {
