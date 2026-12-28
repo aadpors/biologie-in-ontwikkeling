@@ -74,9 +74,13 @@ const mockModule = [
     await page.locator("#cb-filter-search").fill("");
     await page.locator("#cb-filter-goal").selectOption("32D");
     await page.waitForFunction(() =>
-      document.querySelector("#cb-library-count")?.textContent === "1 van 50 contexten"
+      document.querySelector("#cb-library-count")?.textContent === "4 van 50 contexten"
     );
-    assert.match(await page.locator("#cb-context-results").innerText(), /HPV/);
+    const sexualHealthResults = await page.locator("#cb-context-results").innerText();
+    assert.match(sexualHealthResults, /HPV/);
+    assert.match(sexualHealthResults, /Puberteit/);
+    assert.match(sexualHealthResults, /menstruatiecyclus/i);
+    assert.match(sexualHealthResults, /Soa/);
 
     await page.locator("#cb-filter-goal").selectOption("");
     await page.locator("#cb-filter-purpose").selectOption("opdracht");
