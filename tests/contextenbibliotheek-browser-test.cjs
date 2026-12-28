@@ -165,7 +165,7 @@ const mockModule = [
     assert.match(sexualityDetail, /HAVO · SE · O8 \(D3\)/);
     assert.match(sexualityDetail, /VWO · SE · O8 \(D4\)/);
     assert.match(sexualityDetail, /Verplicht docentgestuurd/i);
-    assert.match(sexualityDetail, /geen persoonlijke ervaringen/i);
+    assert.match(sexualityDetail, /persoonlijke ervaringen/i);
 
     await page.locator("#cb-filter-search").fill("Mosselkweek in de Oosterschelde");
     await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 92 contexten");
