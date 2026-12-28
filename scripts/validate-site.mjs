@@ -495,7 +495,7 @@ for (const context of contextLibraryData.contexts) {
   for (const source of context.sources) {
     assert.ok(source.label && /^https:\/\//i.test(source.url),
       context.id + ': bronlabel of HTTPS-link ontbreekt');
-    assert.doesNotMatch(source.label, /^(bron|achtergrond|informatie|onderzoek|website|artikel)(?:\\s|$)/i,
+    assert.doesNotMatch(source.label, /^(bron|achtergrond|informatie|onderzoek|website|artikel)(?:\s|$)/i,
       context.id + ': te algemeen bronlabel ' + source.label);
   }
   assert.ok(Array.isArray(context.contextAreas), context.id + ': contextAreas moet altijd een array zijn');
