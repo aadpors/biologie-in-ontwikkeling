@@ -2016,7 +2016,8 @@ test("legacy syllabus prompt mismatches are retryable only before prompt version
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 6), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 7), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 8), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 9), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 9), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 10), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 2), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 3), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 4), true);
@@ -2024,14 +2025,16 @@ test("legacy syllabus prompt mismatches are retryable only before prompt version
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 6), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 7), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 8), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 9), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 9), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 10), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 3), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 4), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 5), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 6), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 7), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 8), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 9), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 9), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 10), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"], 3), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_mastery_verb_not_in_syllabus_taxonomy"], 2), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([...issues, "official_answer_alignment_uncertain"], 1), false);
@@ -2040,7 +2043,8 @@ test("legacy syllabus prompt mismatches are retryable only before prompt version
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 6), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 7), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 8), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 9), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 9), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 10), false);
 });
 
 test("prior review terminality allows one re-review for the legacy prompt mismatch only", () => {
@@ -2057,7 +2061,8 @@ test("prior review terminality allows one re-review for the legacy prompt mismat
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 6, errors: issues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 7, errors: issues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 8, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 9, errors: issues }), true);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 9, errors: issues }), false);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 10, errors: issues }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required", reviewPromptVersion: 3,
     errors: ["syllabus_uncertainties_missing"]
@@ -2084,6 +2089,10 @@ test("prior review terminality allows one re-review for the legacy prompt mismat
   }), false);
   assert.equal(isPriorReviewTerminal({
     status: "control_required", reviewPromptVersion: 9,
+    errors: ["syllabus_uncertainties_missing"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required", reviewPromptVersion: 10,
     errors: ["syllabus_uncertainties_missing"]
   }), true);
   assert.equal(isPriorReviewTerminal({
