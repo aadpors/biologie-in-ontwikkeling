@@ -169,6 +169,8 @@ const mockModule = [
     assert.match(dnaDetail, /HAVO · CE · M7 \(E4\)/);
     assert.match(dnaDetail, /VWO · CE · M7 \(E3\.2\)/);
     assert.match(dnaDetail, /Contextgebieden uit het examenprogramma/);
+    assert.match(dnaDetail, /VWO · beroepscontext waarvoor een wetenschappelijke opleiding is vereist/i);
+    assert.match(dnaDetail, /Je bent forensisch geneticus/i);
 
     await page.locator("#cb-filter-cohort").selectOption("havo-4");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
@@ -221,6 +223,13 @@ const mockModule = [
     assert.match(sexualityDetail, /VWO · SE · O8 \(D4\)/);
     assert.match(sexualityDetail, /Verplicht docentgestuurd/i);
     assert.match(sexualityDetail, /persoonlijke ervaringen/i);
+
+    await page.locator("#cb-filter-search").fill("Diabetes type 1 en 2");
+    await waitForCount(1);
+    const diabetesDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(diabetesDetail, /VWO · leefwereldcontext/i);
+    assert.match(diabetesDetail, /volledig fictieve situatie/i);
+    assert.match(diabetesDetail, /geen persoonlijke medische gegevens/i);
 
     await page.locator("#cb-filter-search").fill("Mosselkweek in de Oosterschelde");
     await waitForCount(1);
