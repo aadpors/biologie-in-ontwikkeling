@@ -553,6 +553,27 @@ for (const context of contextLibraryData.contexts) {
   }
 }
 
+// Bovenbouwprofielen moeten per cohort inhoudelijk per context verschillen.
+// Dit voorkomt dat de docent slechts generieke vaardigheidsteksten ziet bij 47 verschillende onderwerpen.
+const upperContextData = contextLibraryData.contexts.filter(context => (context.syllabusLinks || []).length > 0);
+for (const cohort of upperContextCohorts) {
+  const applicable = upperContextData.filter(context => context.cohortGuidance?.[cohort]);
+  for (const field of ['lessonApproach', 'assignmentDemand', 'assessmentExpectation']) {
+    const values = applicable.map(context => context.cohortGuidance[cohort][field] || '');
+    assert.equal(new Set(values).size, applicable.length,
+      cohort + ': ' + field + ' moet per bovenbouwcontext inhoudelijk eigen zijn');
+  }
+}
+for (const context of upperContextData) {
+  for (const [cohort, profile] of Object.entries(context.cohortGuidance || {})) {
+    assert.ok(profile.lessonApproach.includes(context.centralQuestion),
+      context.id + ': bovenbouwlesaanpak ' + cohort + ' sluit niet aan op de centrale vraag');
+    assert.ok(profile.assignmentDemand.includes(context.biologyConcepts[0]),
+      context.id + ': bovenbouwopdrachtdemand ' + cohort + ' benut het eerste kernconcept niet');
+    assert.ok(profile.assessmentExpectation.includes(context.centralQuestion),
+      context.id + ': bovenbouwtoetsverwachting ' + cohort + ' sluit niet aan op de centrale vraag');
+  }
+}
 // Onderbouwprofielen moeten niet alleen per leerjaar verschillen, maar ook per context.
 // Zo voorkomt de validator dat één generieke lesaanpak of toetsverwachting op 50 onderwerpen staat.
 const lowerContextData = contextLibraryData.contexts.filter(context => !(context.syllabusLinks || []).length);
