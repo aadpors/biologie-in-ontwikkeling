@@ -403,8 +403,22 @@ assert.ok(contextLibraryModule.includes('cohortGuidance') && contextLibraryModul
   contextLibraryModule.includes('vwo-5') && contextLibraryModule.includes('vwo-6') &&
   contextLibraryModule.includes('syllabusLinks') && contextLibraryModule.includes('examSkills'),
   'De contextindex moet onderbouw- en bovenbouwprofielen en examenprogramma-koppelingen ondersteunen');
-assert.equal(contextLibraryData.contexts.length, 69,
-  'De zelfstandige contextenbibliotheek moet de 69 geredigeerde contexten bevatten');
+assert.equal(contextLibraryData.contexts.length, 82,
+  'De zelfstandige contextenbibliotheek moet de 82 geredigeerde contexten bevatten');
+const requiredAdditionalUpperContexts = [
+  'lactase-enzymwerking', 'precisiefermentatie-micro-organismen',
+  'dna-replicatie-foutcorrectie', 'celcyclus-controle-celdeling',
+  'adrenaline-stressreactie', 'netvlies-lichtprikkel',
+  'spiercontractie-actine-myosine', 'melkvee-fokkerij-selectie',
+  'embryotransplantatie-melkvee', 'kwelder-successie-westerschelde',
+  'stikstofkringloop-zeeuwse-akker', 'biologische-plaagbestrijding-kas',
+  'biodiversiteit-oeverindex'
+];
+const actualContextIds = new Set(contextLibraryData.contexts.map(context => context.id));
+assert.equal(actualContextIds.size, 82, 'Alle 82 contexten moeten een uniek ID hebben');
+for (const id of requiredAdditionalUpperContexts) {
+  assert.ok(actualContextIds.has(id), 'Nieuwe bovenbouwcontext ontbreekt: ' + id);
+}
 const lowerContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vwo-3'];
 const upperContextCohorts = ['havo-4', 'havo-5', 'vwo-4', 'vwo-5', 'vwo-6'];
 const vwoOnlyCohorts = ['vwo-4', 'vwo-5', 'vwo-6'];
