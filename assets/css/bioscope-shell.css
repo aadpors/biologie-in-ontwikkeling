@@ -115,3 +115,18 @@ body.library-page{font-family:'DM Sans',Arial,sans-serif}
 @media(max-width:780px){.library-page main{padding:20px 18px 42px}}
 @media(max-width:480px){.library-page main{padding:17px 13px 40px}.library-page .controls{padding:13px}}
 
+
+
+/* Gedeelde tabnavigatie voor de onderdelen van de docentomgeving. */
+.bs-section-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.bs-section-tab{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid var(--bs-line);border-radius:999px;background:#fff;color:var(--bs-forest);font-size:12px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+.bs-section-tab:hover{border-color:#b9cbb3;background:#f7faf4}
+.bs-section-tab[aria-selected="true"],.bs-section-tab[aria-current="page"]{border-color:var(--bs-forest);background:var(--bs-forest);color:#fff}
+.bs-section-tab:focus-visible{outline:2px solid var(--bs-moss);outline-offset:3px}
+
+/* Gedeelde uitlegballonnen: ook bruikbaar met toetsenbordfocus. */
+[data-tip]{position:relative;cursor:help;outline-offset:3px}
+[data-tip]:hover,[data-tip]:focus-visible{z-index:60}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;z-index:61;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);width:max-content;max-width:min(310px,82vw);white-space:normal;background:#24313b;color:#fff;padding:9px 11px;border-radius:8px;font-size:12px;font-weight:500;line-height:1.45;text-align:left;box-shadow:0 5px 18px #0003;pointer-events:none}
+[data-tip]:hover::before,[data-tip]:focus-visible::before{content:"";position:absolute;z-index:62;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);border:6px solid transparent;border-top-color:#24313b;pointer-events:none}
+button[data-tip],a[data-tip],summary[data-tip]{cursor:pointer}
