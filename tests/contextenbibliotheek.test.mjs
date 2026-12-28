@@ -435,6 +435,16 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
       assert.equal(profile.participantRole, entry.contextRoles[track]?.role || "",
         entry.id + ": deelnemersrol past niet bij " + cohort);
     }
+    if (entry.cohortGuidance["havo-5"]) {
+      const havo5 = entry.cohortGuidance["havo-5"];
+      const havo5Task = havo5.assignmentDemand.replace(/^Havo 5:\\s*/i, "").trim();
+      assert.ok(havo5.lessonApproach.includes(entry.contextRoles.havo.role),
+        entry.id + ": havo 5-lesaanpak mist de juiste deelnemersrol.");
+      assert.ok(havo5.lessonApproach.includes(havo5Task),
+        entry.id + ": havo 5-lesaanpak moet de specifieke opdracht verwerken.");
+      assert.equal((havo5.lessonApproach.match(/Havo 5:/g) || []).length, 1,
+        entry.id + ": havo 5-lesaanpak mag de leerjaarkop niet dubbel herhalen.");
+    }
     assert.ok(entry.conceptualPath && entry.conceptualPath.includes("→"), entry.id + ": conceptuele lijn ontbreekt.");
     assert.ok(entry.transferTask && entry.transferTask.length > 60, entry.id + ": transfer naar een tweede context ontbreekt.");
     const cohorts = Object.keys(entry.cohortGuidance);
