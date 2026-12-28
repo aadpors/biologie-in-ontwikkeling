@@ -1754,6 +1754,1801 @@
           "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3."
         }
       }
+    },
+    {
+      "id": "blauwalgen-in-zwemwater",
+      "title": "Blauwalgen in zwemwater: wanneer slaat een plas om?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · RIVM-informatie over blauwalgen",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "cyanobacteriën",
+        "algenbloei",
+        "voedingsstoffen",
+        "eutrofiëring",
+        "zuurstof",
+        "waterkwaliteit",
+        "veiligheid"
+      ],
+      "centralQuestion": "Waarom kan een warme, voedselrijke plas veranderen in een plek waar zwemmen niet verstandig is?",
+      "context": "In een warme periode ontstaat in een recreatieplas een groene drijflaag. Leerlingen onderzoeken welke omstandigheden de groei van cyanobacteriën (in de volksmond blauwalgen) kunnen bevorderen en waarom een bloei niet automatisch betekent dat iedere plek of iedere soort dezelfde risico's oplevert. Sommige blauwalgen kunnen stoffen produceren die gezondheidsklachten veroorzaken.",
+      "lessonIdea": "Vergelijk twee denkbeeldige plassen met verschillende temperatuur, stroming en nutriëntenbelasting. Leg uit dat blauwalgen cyanobacteriën zijn: bacteriën die aan fotosynthese doen. Bespreek dat rustige, warme en voedselrijke omstandigheden een bloei kunnen bevorderen. Koppel waarnemen aan veilig handelen: leerlingen nemen geen monsters van verdachte drijflagen en gaan er niet mee in contact.",
+      "assignmentIdea": "Geef leerlingen een tabel met temperatuur, doorzicht, nutriëntenbelasting en waargenomen drijflagen van drie plassen. Laat ze omstandigheden vergelijken, mogelijke verklaringen formuleren en een beargumenteerd zwemadvies op basis van officiële waarschuwingen formuleren.",
+      "assessmentIdea": "Leg uit welke omstandigheden een bloei van blauwalgen kunnen bevorderen en waarom een drijflaag aanleiding kan zijn om officiële zwemwaterinformatie te raadplegen. Maak duidelijk dat niet elke blauwalg dezelfde gifstoffen produceert.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29A",
+          "rationale": "Leerlingen wegen het gebruik van zwemwater af tegen ecologische en gezondheidsrisico's."
+        },
+        {
+          "code": "29B",
+          "rationale": "De context vraagt om oorzaak-gevolgdenken in een watersysteem."
+        },
+        {
+          "code": "29C",
+          "rationale": "Leerlingen interpreteren meetgegevens en onderscheiden waarneming van conclusie."
+        },
+        {
+          "code": "29E",
+          "rationale": "Leerlingen herkennen een mogelijk biologisch gevaar en kiezen veilig gedrag."
+        },
+        {
+          "code": "32C",
+          "rationale": "De context verbindt micro-organismen met preventie van gezondheidsklachten."
+        },
+        {
+          "code": "33B",
+          "rationale": "Temperatuur en waterkwaliteit zijn bepalende abiotische factoren."
+        },
+        {
+          "code": "33C",
+          "rationale": "Voedingsstoffen, producenten, afbraak en zuurstof beïnvloeden het ecosysteem."
+        }
+      ],
+      "sources": [
+        {
+          "label": "RIVM · Blauwalgen in zwemwater",
+          "url": "https://www.rivm.nl/zwemwater/blauwalgen%20in%20zwemwater"
+        }
+      ],
+      "sourceNote": "De context en de leerlingopdracht zijn door BioScope geformuleerd. RIVM-informatie onderbouwt de omstandigheden waaronder blauwalgen kunnen bloeien en de mogelijke gezondheidsrisico's; een waargenomen bloei is niet hetzelfde als een vastgestelde toxische concentratie.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Herken het verschil tussen helder en sterk verkleurd water. Bespreek blauwalgen als zeer kleine organismen en benoem dat sommige drijflagen ongezond kunnen zijn; gebruik nog geen formeel model van eutrofiëring.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen vergelijk plassen met verschillende nutriëntenbelasting en temperatuur en onderbouw een veilig handelingsadvies. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord verbindt warme, rustige en nutriëntenrijke omstandigheden met groeikansen voor cyanobacteriën en maakt onderscheid tussen een waargenomen bloei en een vastgesteld gezondheidsrisico."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind voedingsstoffen, temperatuur en weinig stroming aan een grotere kans op snelle groei. Leerlingen lezen een eenvoudige tabel over waterkwaliteit en herkennen dat meer voedingsstoffen niet voor alle organismen gunstig uitpakt.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind voedingsstoffen, temperatuur en weinig stroming aan een grotere kans op snelle groei. Leerlingen lezen een eenvoudige tabel over waterkwaliteit en herkennen dat meer voedingsstoffen niet voor alle organismen gunstig uitpakt.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen vergelijk plassen met verschillende nutriëntenbelasting en temperatuur en onderbouw een veilig handelingsadvies.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord verbindt warme, rustige en nutriëntenrijke omstandigheden met groeikansen voor cyanobacteriën en maakt onderscheid tussen een waargenomen bloei en een vastgesteld gezondheidsrisico."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Verklaar een bloei met nutriëntenbelasting, licht, temperatuur en waterbeweging. Laat leerlingen gegevens gebruiken om mogelijke gevolgen voor zuurstof, voedselrelaties en zwemveiligheid te onderscheiden.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Verklaar een bloei met nutriëntenbelasting, licht, temperatuur en waterbeweging. Laat leerlingen gegevens gebruiken om mogelijke gevolgen voor zuurstof, voedselrelaties en zwemveiligheid te onderscheiden.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen vergelijk plassen met verschillende nutriëntenbelasting en temperatuur en onderbouw een veilig handelingsadvies.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord verbindt warme, rustige en nutriëntenrijke omstandigheden met groeikansen voor cyanobacteriën en maakt onderscheid tussen een waargenomen bloei en een vastgesteld gezondheidsrisico."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Begin bij een zichtbare verandering in een plas en laat leerlingen nauwkeurig beschrijven wat een waarneming wel en niet bewijst. Introduceer cyanobacteriën als fotosynthetische bacteriën.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen vergelijk plassen met verschillende nutriëntenbelasting en temperatuur en onderbouw een veilig handelingsadvies.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord verbindt warme, rustige en nutriëntenrijke omstandigheden met groeikansen voor cyanobacteriën en maakt onderscheid tussen een waargenomen bloei en een vastgesteld gezondheidsrisico."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen met een eenvoudig oorzaak-gevolgmodel verklaren hoe temperatuur, stroming en nutriënten de groei van cyanobacteriën beïnvloeden. Bespreek dat verschillende soorten en omstandigheden uiteenlopende gevolgen hebben.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen met een eenvoudig oorzaak-gevolgmodel verklaren hoe temperatuur, stroming en nutriënten de groei van cyanobacteriën beïnvloeden. Bespreek dat verschillende soorten en omstandigheden uiteenlopende gevolgen hebben.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen vergelijk plassen met verschillende nutriëntenbelasting en temperatuur en onderbouw een veilig handelingsadvies.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord verbindt warme, rustige en nutriëntenrijke omstandigheden met groeikansen voor cyanobacteriën en maakt onderscheid tussen een waargenomen bloei en een vastgesteld gezondheidsrisico."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer eutrofiëring als systeemvraagstuk: nutriëntenaanvoer, primaire productie, afbraak, zuurstofhuishouding en volksgezondheid. Laat leerlingen onzekerheid en de grenzen van een enkel meetmoment benoemen.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer eutrofiëring als systeemvraagstuk: nutriëntenaanvoer, primaire productie, afbraak, zuurstofhuishouding en volksgezondheid. Laat leerlingen onzekerheid en de grenzen van een enkel meetmoment benoemen.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen vergelijk plassen met verschillende nutriëntenbelasting en temperatuur en onderbouw een veilig handelingsadvies.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord verbindt warme, rustige en nutriëntenrijke omstandigheden met groeikansen voor cyanobacteriën en maakt onderscheid tussen een waargenomen bloei en een vastgesteld gezondheidsrisico."
+        }
+      }
+    },
+    {
+      "id": "amerikaanse-rivierkreeften-zeeland",
+      "title": "Rivierkreeften in Zeeuwse sloten: wat verandert er onder water?",
+      "origin": "source",
+      "originLabel": "Regionale onderzoekscontext · Waterschap Scheldestromen",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "invasieve exoten",
+        "voedselweb",
+        "waterplanten",
+        "troebelheid",
+        "biodiversiteit",
+        "ecosysteembeheer"
+      ],
+      "centralQuestion": "Hoe kan een uitheemse rivierkreeft invloed hebben op planten, dieren en oevers in een Zeeuwse sloot?",
+      "context": "In Zeeuwse polderwateren komen verschillende uitheemse rivierkreeften voor. Afhankelijk van soort, aantallen en watersysteem kunnen ze waterplanten eten, de bodem omwoelen en holen in oevers graven. Daardoor kan water troebeler worden en kan de leefomgeving van andere soorten veranderen. De effecten verschillen per locatie.",
+      "lessonIdea": "Gebruik een doorsnede van een sloot met waterplanten, bodemdieren, vissen en rivierkreeften. Laat leerlingen eerst voorspellen wat er verandert als het aantal kreeften stijgt. Bespreek vervolgens mogelijke effecten én waarom je lokale gegevens nodig hebt voordat je een beheermaatregel kiest.",
+      "assignmentIdea": "Laat leerlingen twee fictieve sloten vergelijken met verschillende aantallen rivierkreeften, waterplanten en doorzicht. Ze maken een eenvoudig voedselweb, benoemen mogelijke effecten en adviseren welke aanvullende metingen nodig zijn voor beheer.",
+      "assessmentIdea": "Verklaar hoe rivierkreeften via graasgedrag en bodemverstoring invloed kunnen hebben op waterplanten en waterkwaliteit. Leg uit waarom de omvang van het effect per sloot kan verschillen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29A",
+          "rationale": "Leerlingen onderzoeken een lokaal vraagstuk rond waterbeheer, natuur en oevers."
+        },
+        {
+          "code": "29B",
+          "rationale": "De context vraagt om systeemdenken en oorzaak-gevolgrelaties."
+        },
+        {
+          "code": "29C",
+          "rationale": "Leerlingen vergelijken waarnemingen en stellen aanvullende metingen voor."
+        },
+        {
+          "code": "32A",
+          "rationale": "Rivierkreeften zijn organismen waarvan gedrag en voedselkeuze worden onderzocht."
+        },
+        {
+          "code": "33A",
+          "rationale": "De context behandelt bodem en oever als onderdelen van het landschap."
+        },
+        {
+          "code": "33C",
+          "rationale": "De gevolgen voor waterplanten, voedselweb en biodiversiteit staan centraal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Waterschap Scheldestromen · Onderzoek rivierkreeft in Zeeland",
+          "url": "https://scheldestromen.nl/onze-taken/bestrijding-van-exoten/rivierkreeft/onderzoek-rivierkreeft-zeeland"
+        },
+        {
+          "label": "RAVON · Invasieve exoten",
+          "url": "https://www.ravon.nl/thema/onderzoek/bedreigingen/invasieve-exoten/"
+        }
+      ],
+      "sourceNote": "De regionale setting is gebaseerd op informatie van Waterschap Scheldestromen en RAVON. De opdracht gebruikt fictieve aantallen; die zijn geen weergave van een specifieke Zeeuwse sloot.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Start met herkenbare dieren uit een sloot. Laat leerlingen het verschil zien tussen een soort die van nature in een gebied voorkomt en een uitheemse soort; bespreek één zichtbaar effect op waterplanten.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen maak een eenvoudig voedselweb en verklaar met gegevens mogelijke veranderingen in waterplanten, doorzicht en oeverstabiliteit. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord beschrijft een plausibele keten van graasgedrag of bodemverstoring naar minder waterplanten of meer troebelheid, zonder te doen alsof elk watersysteem hetzelfde reageert."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind voedsel, schuilplaatsen en waterplanten aan elkaar. Leerlingen lezen een eenvoudige tabel met aantallen kreeften en bedekking van waterplanten en formuleren een mogelijk verband.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind voedsel, schuilplaatsen en waterplanten aan elkaar. Leerlingen lezen een eenvoudige tabel met aantallen kreeften en bedekking van waterplanten en formuleren een mogelijk verband.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen maak een eenvoudig voedselweb en verklaar met gegevens mogelijke veranderingen in waterplanten, doorzicht en oeverstabiliteit.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord beschrijft een plausibele keten van graasgedrag of bodemverstoring naar minder waterplanten of meer troebelheid, zonder te doen alsof elk watersysteem hetzelfde reageert."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen meerdere effecten naast elkaar zetten: eten van waterplanten, omwoelen van de bodem en graven in oevers. Ze onderbouwen met gegevens waarom een beheerkeuze gevolgen kan hebben voor andere soorten.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen meerdere effecten naast elkaar zetten: eten van waterplanten, omwoelen van de bodem en graven in oevers. Ze onderbouwen met gegevens waarom een beheerkeuze gevolgen kan hebben voor andere soorten.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen maak een eenvoudig voedselweb en verklaar met gegevens mogelijke veranderingen in waterplanten, doorzicht en oeverstabiliteit.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord beschrijft een plausibele keten van graasgedrag of bodemverstoring naar minder waterplanten of meer troebelheid, zonder te doen alsof elk watersysteem hetzelfde reageert."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Begin met een waarneming van een sloot en laat leerlingen onderscheid maken tussen aanwezigheid van een exoot en bewezen ecologische schade. Introduceer eenvoudige voedselrelaties.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen maak een eenvoudig voedselweb en verklaar met gegevens mogelijke veranderingen in waterplanten, doorzicht en oeverstabiliteit.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord beschrijft een plausibele keten van graasgedrag of bodemverstoring naar minder waterplanten of meer troebelheid, zonder te doen alsof elk watersysteem hetzelfde reageert."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen een voedselweb en een hypothese over effecten op doorzicht of vegetatie opstellen. Bespreek dat soort, dichtheid en lokale omstandigheden de uitkomst beïnvloeden.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen een voedselweb en een hypothese over effecten op doorzicht of vegetatie opstellen. Bespreek dat soort, dichtheid en lokale omstandigheden de uitkomst beïnvloeden.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen maak een eenvoudig voedselweb en verklaar met gegevens mogelijke veranderingen in waterplanten, doorzicht en oeverstabiliteit.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord beschrijft een plausibele keten van graasgedrag of bodemverstoring naar minder waterplanten of meer troebelheid, zonder te doen alsof elk watersysteem hetzelfde reageert."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer terugkoppelingen tussen kreeftendichtheid, vegetatie, troebelheid, habitat en biodiversiteit. Laat leerlingen evalueren welke gegevens nodig zijn om causaliteit en een passende beheermaatregel te onderbouwen.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer terugkoppelingen tussen kreeftendichtheid, vegetatie, troebelheid, habitat en biodiversiteit. Laat leerlingen evalueren welke gegevens nodig zijn om causaliteit en een passende beheermaatregel te onderbouwen.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen maak een eenvoudig voedselweb en verklaar met gegevens mogelijke veranderingen in waterplanten, doorzicht en oeverstabiliteit.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord beschrijft een plausibele keten van graasgedrag of bodemverstoring naar minder waterplanten of meer troebelheid, zonder te doen alsof elk watersysteem hetzelfde reageert."
+        }
+      }
+    },
+    {
+      "id": "darwinvinken-snavels",
+      "title": "Darwinvinken: hoe kan voedsel de snavelvorm beïnvloeden?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Naturalis Natuurwijzer",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "erfelijke variatie",
+        "natuurlijke selectie",
+        "aanpassing",
+        "voedselkeuze",
+        "populatie",
+        "evolutie"
+      ],
+      "centralQuestion": "Waarom komen op verschillende Galapagoseilanden vinken met verschillende snavelvormen voor?",
+      "context": "Darwinvinken verschillen in snavelvorm en voedselkeuze. Binnen populaties bestaat erfelijke variatie. Wanneer bepaalde voedselbronnen in een omgeving veel voorkomen, kunnen vogels met eigenschappen die daarbij passen gemiddeld meer nakomelingen krijgen. Niet de individuele vogel verandert doelgericht zijn snavel; de samenstelling van populaties kan over generaties veranderen.",
+      "lessonIdea": "Laat leerlingen afbeeldingen van verschillende vinksnavels koppelen aan voedselsoorten. Bouw daarna een eenvoudig populatiemodel met variatie, overleving en voortplanting. Benoem expliciet dat natuurlijke selectie werkt op bestaande erfelijke verschillen en niet omdat een dier een eigenschap nodig heeft.",
+      "assignmentIdea": "Geef een dataset met snaveldiepte en overleving bij twee voedselomstandigheden. Laat leerlingen gegevens vergelijken en een verklaring formuleren voor een verandering in de frequentie van snavelvormen over meerdere generaties.",
+      "assessmentIdea": "Verklaar hoe erfelijke variatie in snavelvorm en verschillen in voedselbeschikbaarheid kunnen leiden tot een verandering in een populatie over generaties.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen redeneren met oorzaak-gevolg en verandering op verschillende organisatieniveaus."
+        },
+        {
+          "code": "29C",
+          "rationale": "Leerlingen interpreteren gegevens over eigenschappen en voortplantingssucces."
+        },
+        {
+          "code": "29D",
+          "rationale": "De context biedt ruimte om modellen en wetenschappelijke verklaringen over evolutie te evalueren."
+        },
+        {
+          "code": "32B",
+          "rationale": "Erfelijkheid, variatie en evolutie staan centraal."
+        },
+        {
+          "code": "33C",
+          "rationale": "Voedselbeschikbaarheid en omgevingsfactoren beïnvloeden organismen in ecosystemen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Naturalis Natuurwijzer · Darwinvinken: aangepaste snavels",
+          "url": "https://natuurwijzer.naturalis.nl/leerobjecten/darwinvinken-aangepaste-snavels"
+        }
+      ],
+      "sourceNote": "De biologische achtergrond is gebaseerd op de uitleg van Naturalis. De gebruikte lesgegevens zijn voorbeelddata en moeten als fictief worden gepresenteerd.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Vergelijk snavels en voedselsoorten. Laat leerlingen beschrijven welke snavel bij welk voedsel lijkt te passen, zonder al een formele verklaring van evolutie te eisen.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen analyseer gegevens over snavelvorm en voedsel en beschrijf hoe natuurlijke selectie over generaties kan werken. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord bevat erfelijke variatie, een verschil in voortplantingssucces en verandering van de populatiesamenstelling over generaties; individuele vinken passen hun snavel niet doelbewust aan."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Introduceer erfelijke verschillen en laat leerlingen met een eenvoudig model zien dat sommige vinken in een bepaalde omgeving vaker voedsel vinden en nakomelingen krijgen.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Introduceer erfelijke verschillen en laat leerlingen met een eenvoudig model zien dat sommige vinken in een bepaalde omgeving vaker voedsel vinden en nakomelingen krijgen.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen analyseer gegevens over snavelvorm en voedsel en beschrijf hoe natuurlijke selectie over generaties kan werken.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord bevat erfelijke variatie, een verschil in voortplantingssucces en verandering van de populatiesamenstelling over generaties; individuele vinken passen hun snavel niet doelbewust aan."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Verbind erfelijke variatie, selectiedruk en voortplantingssucces. Leerlingen verklaren met gegevens hoe de verhouding tussen snavelvormen in een populatie kan veranderen.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Verbind erfelijke variatie, selectiedruk en voortplantingssucces. Leerlingen verklaren met gegevens hoe de verhouding tussen snavelvormen in een populatie kan veranderen.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen analyseer gegevens over snavelvorm en voedsel en beschrijf hoe natuurlijke selectie over generaties kan werken.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord bevat erfelijke variatie, een verschil in voortplantingssucces en verandering van de populatiesamenstelling over generaties; individuele vinken passen hun snavel niet doelbewust aan."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen patronen in snavelvorm en voedselkeuze nauwkeurig beschrijven. Bespreek verwantschap en het verschil tussen individuele verandering en populatieverandering.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen analyseer gegevens over snavelvorm en voedsel en beschrijf hoe natuurlijke selectie over generaties kan werken.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord bevat erfelijke variatie, een verschil in voortplantingssucces en verandering van de populatiesamenstelling over generaties; individuele vinken passen hun snavel niet doelbewust aan."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen een selectiemodel formuleren met variatie, omgevingsfactor en voortplantingssucces. Ze voorspellen hoe de populatie kan veranderen bij een verschuiving in voedselbeschikbaarheid.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen een selectiemodel formuleren met variatie, omgevingsfactor en voortplantingssucces. Ze voorspellen hoe de populatie kan veranderen bij een verschuiving in voedselbeschikbaarheid.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen analyseer gegevens over snavelvorm en voedsel en beschrijf hoe natuurlijke selectie over generaties kan werken.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord bevat erfelijke variatie, een verschil in voortplantingssucces en verandering van de populatiesamenstelling over generaties; individuele vinken passen hun snavel niet doelbewust aan."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer selectie als verandering in allelfrequenties op populatieniveau, met aandacht voor beperkingen van vereenvoudigde datasets en alternatieve verklaringen.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer selectie als verandering in allelfrequenties op populatieniveau, met aandacht voor beperkingen van vereenvoudigde datasets en alternatieve verklaringen.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen analyseer gegevens over snavelvorm en voedsel en beschrijf hoe natuurlijke selectie over generaties kan werken.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord bevat erfelijke variatie, een verschil in voortplantingssucces en verandering van de populatiesamenstelling over generaties; individuele vinken passen hun snavel niet doelbewust aan."
+        }
+      }
+    },
+    {
+      "id": "koraalbleking-symbiose",
+      "title": "Koraalbleking: wat gebeurt er als de samenwerking onder druk staat?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · NOAA over koraalbleking",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "symbiose",
+        "fotosynthese",
+        "temperatuur",
+        "koraalriffen",
+        "ecosysteem",
+        "klimaatverandering"
+      ],
+      "centralQuestion": "Waarom kan een periode met te warm zeewater ervoor zorgen dat koralen hun kleur verliezen?",
+      "context": "Koralen leven samen met fotosynthetische algen in hun weefsel. Bij stress, bijvoorbeeld door langdurig te hoge watertemperatuur, kunnen koralen deze algen uitstoten en verbleken. Bleking betekent niet dat het koraal onmiddellijk dood is; herstel is mogelijk als de stress afneemt, maar langdurige stress vergroot de kans op sterfte.",
+      "lessonIdea": "Gebruik een schema van koraal en de symbiotische algen. Laat leerlingen beschrijven wat beide partners aan de samenwerking hebben. Voeg daarna een temperatuurreeks toe en bespreek waarom het verlies van algen de energievoorziening van het koraal kan beïnvloeden.",
+      "assignmentIdea": "Laat leerlingen een grafiek met zeewatertemperatuur en het percentage verbleekt koraal interpreteren. Ze maken een schema van de symbiose en formuleren een onderbouwde voorspelling voor herstel of verhoogd risico.",
+      "assessmentIdea": "Leg uit waarom koraal bij hittestress kan verbleken en waarom langdurige bleking de overlevingskans kan verkleinen. Vermeld waarom bleking niet hetzelfde is als onmiddellijke sterfte.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29A",
+          "rationale": "Koraalriffen vormen een vraagstuk rond klimaat, biodiversiteit en menselijke invloed."
+        },
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren een verandering met een interactie tussen twee organismen en hun omgeving."
+        },
+        {
+          "code": "29D",
+          "rationale": "De context maakt het mogelijk modellen en gegevens over klimaatstress kritisch te beoordelen."
+        },
+        {
+          "code": "32A",
+          "rationale": "De bouw en levenswijze van koraal en algen worden verbonden."
+        },
+        {
+          "code": "33B",
+          "rationale": "Zeewatertemperatuur is een belangrijke abiotische factor."
+        },
+        {
+          "code": "33C",
+          "rationale": "De gevolgen voor rifgemeenschappen en biodiversiteit staan centraal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NOAA · What is coral bleaching?",
+          "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html"
+        }
+      ],
+      "sourceNote": "De biologische achtergrond is gebaseerd op NOAA. Het lesmodel vereenvoudigt de interactie; koralen en riffen verschillen in gevoeligheid en herstelvermogen.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin bij het zichtbare verschil tussen gekleurd en wit koraal. Leg uit dat koraal een dier is dat samenleeft met zeer kleine algen; vermijd moleculaire details.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen verklaar met een schema en temperatuurgegevens de gevolgen van het verlies van symbiotische algen. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord benoemt de symbiotische algen als belangrijke bron van voedingsstoffen/energie voor het koraal en verbindt verlies daarvan met stress en mogelijke sterfte."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind fotosynthese door de algen aan de samenwerking met het koraal. Leerlingen interpreteren een eenvoudige grafiek van temperatuur en verbleking.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind fotosynthese door de algen aan de samenwerking met het koraal. Leerlingen interpreteren een eenvoudige grafiek van temperatuur en verbleking.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen verklaar met een schema en temperatuurgegevens de gevolgen van het verlies van symbiotische algen.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord benoemt de symbiotische algen als belangrijke bron van voedingsstoffen/energie voor het koraal en verbindt verlies daarvan met stress en mogelijke sterfte."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Leg de relatie tussen temperatuurstress, verlies van algen en verminderde energievoorziening uit. Leerlingen vergelijken herstel en langdurige stress aan de hand van gegevens.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Leg de relatie tussen temperatuurstress, verlies van algen en verminderde energievoorziening uit. Leerlingen vergelijken herstel en langdurige stress aan de hand van gegevens.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen verklaar met een schema en temperatuurgegevens de gevolgen van het verlies van symbiotische algen.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord benoemt de symbiotische algen als belangrijke bron van voedingsstoffen/energie voor het koraal en verbindt verlies daarvan met stress en mogelijke sterfte."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Gebruik afbeeldingen om koraal als dier en de alg als fotosynthetische partner te onderscheiden. Leerlingen formuleren een eenvoudig model van symbiose.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen verklaar met een schema en temperatuurgegevens de gevolgen van het verlies van symbiotische algen.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord benoemt de symbiotische algen als belangrijke bron van voedingsstoffen/energie voor het koraal en verbindt verlies daarvan met stress en mogelijke sterfte."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen voorspellen hoe veranderingen in temperatuur de balans tussen partners beïnvloeden. Ze combineren een schema met meetgegevens.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen voorspellen hoe veranderingen in temperatuur de balans tussen partners beïnvloeden. Ze combineren een schema met meetgegevens.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen verklaar met een schema en temperatuurgegevens de gevolgen van het verlies van symbiotische algen.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord benoemt de symbiotische algen als belangrijke bron van voedingsstoffen/energie voor het koraal en verbindt verlies daarvan met stress en mogelijke sterfte."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer de symbiose als wederzijdse afhankelijkheid en bespreek waarom herstelkansen afhangen van intensiteit en duur van stress, naast lokale omstandigheden.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer de symbiose als wederzijdse afhankelijkheid en bespreek waarom herstelkansen afhangen van intensiteit en duur van stress, naast lokale omstandigheden.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen verklaar met een schema en temperatuurgegevens de gevolgen van het verlies van symbiotische algen.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord benoemt de symbiotische algen als belangrijke bron van voedingsstoffen/energie voor het koraal en verbindt verlies daarvan met stress en mogelijke sterfte."
+        }
+      }
+    },
+    {
+      "id": "gist-laat-brood-rijzen",
+      "title": "Gist laat brood rijzen: welk werk doet een eencellige schimmel?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Voedingscentrum over fermentatie",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "gist",
+        "schimmels",
+        "micro-organismen",
+        "fermentatie",
+        "suiker",
+        "koolstofdioxide",
+        "enzymen"
+      ],
+      "centralQuestion": "Waarom rijst brooddeeg wanneer gist en suiker beschikbaar zijn?",
+      "context": "Bakkersgist is een eencellige schimmel. In deeg gebruikt gist beschikbare suikers en produceert bij fermentatie onder andere koolstofdioxide. Het gas vormt belletjes die in het deeg worden vastgehouden, waardoor het deeg in volume toeneemt. Temperatuur en hoeveelheid suiker beïnvloeden de snelheid van het proces.",
+      "lessonIdea": "Laat leerlingen kleine afgesloten of juist niet-drukopbouwende proefopstellingen vergelijken met gist, lauwwarm water en verschillende hoeveelheden suiker. Gebruik een ballon of maatcilinder op veilige schaal om gasvorming zichtbaar te maken. Bespreek dat gist bij aanwezigheid van zuurstof ook kan respireren.",
+      "assignmentIdea": "Laat leerlingen een proef ontwerpen waarin ze één factor veranderen, bijvoorbeeld temperatuur of suikerhoeveelheid. Ze meten de volumetoename of gasvorming en beschrijven hoe ze de proef eerlijk houden.",
+      "assessmentIdea": "Verklaar hoe gist in deeg gas kan vormen en waarom dat het volume van deeg doet toenemen. Geef aan welke rol suiker en temperatuur spelen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verbinden oorzaak en gevolg in een biologisch proces."
+        },
+        {
+          "code": "29C",
+          "rationale": "De context leent zich voor een gecontroleerd experiment en gegevensinterpretatie."
+        },
+        {
+          "code": "32A",
+          "rationale": "Gist als eencellige schimmel en de stofwisseling van een organisme staan centraal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Voedingscentrum · Fermentatie",
+          "url": "https://www.voedingscentrum.nl/encyclopedie/fermentatie.aspx"
+        }
+      ],
+      "sourceNote": "De achtergrond over gist en fermentatie is gebaseerd op het Voedingscentrum. Het proefontwerp is een BioScope-lesidee; voorkom gesloten opstellingen waarin druk kan oplopen.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Herken gist als levend micro-organisme en beschrijf wat er met deeg gebeurt. Gebruik nog geen uitgebreide reactievergelijkingen.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen onderzoek één factor die de gasvorming door gist beïnvloedt en onderbouw de conclusie met meetgegevens. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord benoemt gist als levend eencellig organisme, suiker als grondstof en koolstofdioxide als gas dat deegbelletjes vormt; een proef verandert bij voorkeur één factor tegelijk."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind suiker, gistactiviteit en gasvorming. Leerlingen lezen een eenvoudige tabel met deegvolume bij verschillende temperaturen.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind suiker, gistactiviteit en gasvorming. Leerlingen lezen een eenvoudige tabel met deegvolume bij verschillende temperaturen.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen onderzoek één factor die de gasvorming door gist beïnvloedt en onderbouw de conclusie met meetgegevens.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord benoemt gist als levend eencellig organisme, suiker als grondstof en koolstofdioxide als gas dat deegbelletjes vormt; een proef verandert bij voorkeur één factor tegelijk."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Verklaar de proefresultaten met fermentatie en bespreek waarom een eerlijke vergelijking nodig is om het effect van één factor te bepalen.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Verklaar de proefresultaten met fermentatie en bespreek waarom een eerlijke vergelijking nodig is om het effect van één factor te bepalen.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen onderzoek één factor die de gasvorming door gist beïnvloedt en onderbouw de conclusie met meetgegevens.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord benoemt gist als levend eencellig organisme, suiker als grondstof en koolstofdioxide als gas dat deegbelletjes vormt; een proef verandert bij voorkeur één factor tegelijk."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen gist als eencellige schimmel classificeren en onderscheid maken tussen een levend organisme en een chemisch rijsmiddel.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen onderzoek één factor die de gasvorming door gist beïnvloedt en onderbouw de conclusie met meetgegevens.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord benoemt gist als levend eencellig organisme, suiker als grondstof en koolstofdioxide als gas dat deegbelletjes vormt; een proef verandert bij voorkeur één factor tegelijk."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Vergelijk omstandigheden voor gistactiviteit en laat leerlingen een hypothese formuleren over substraat, temperatuur en gasvorming.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Vergelijk omstandigheden voor gistactiviteit en laat leerlingen een hypothese formuleren over substraat, temperatuur en gasvorming.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen onderzoek één factor die de gasvorming door gist beïnvloedt en onderbouw de conclusie met meetgegevens.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord benoemt gist als levend eencellig organisme, suiker als grondstof en koolstofdioxide als gas dat deegbelletjes vormt; een proef verandert bij voorkeur één factor tegelijk."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Bespreek fermentatie als stofwisselingsroute en vergelijk de uitkomsten van verschillende proefcondities. Laat leerlingen meetonzekerheid en een passende controle bespreken.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Bespreek fermentatie als stofwisselingsroute en vergelijk de uitkomsten van verschillende proefcondities. Laat leerlingen meetonzekerheid en een passende controle bespreken.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen onderzoek één factor die de gasvorming door gist beïnvloedt en onderbouw de conclusie met meetgegevens.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord benoemt gist als levend eencellig organisme, suiker als grondstof en koolstofdioxide als gas dat deegbelletjes vormt; een proef verandert bij voorkeur één factor tegelijk."
+        }
+      }
+    },
+    {
+      "id": "boterham-verteren",
+      "title": "Een boterham verteren: waar begint de afbraak van zetmeel?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · gebaseerd op Voedingscentrum-informatie",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "spijsvertering",
+        "zetmeel",
+        "amylase",
+        "enzymen",
+        "dunne darm",
+        "opname voedingsstoffen"
+      ],
+      "centralQuestion": "Hoe verandert zetmeel uit een boterham voordat de bouwstoffen in het bloed kunnen worden opgenomen?",
+      "context": "Een boterham bevat onder andere zetmeel. Tijdens de spijsvertering wordt voedsel mechanisch verkleind en chemisch afgebroken. Het enzym amylase in speeksel begint de afbraak van zetmeel; verdere vertering vindt plaats in het spijsverteringskanaal. Kleine voedingsstoffen kunnen vervolgens via de darmwand worden opgenomen.",
+      "lessonIdea": "Start met een boterham en laat leerlingen de route van mond naar dunne darm tekenen. Gebruik eventueel een eenvoudige zetmeeltest in een docentgestuurde demonstratie. Maak onderscheid tussen kleiner maken door kauwen en chemische afbraak door enzymen.",
+      "assignmentIdea": "Laat leerlingen een schema aanvullen met de plaats waar kauwen, enzymwerking en opname plaatsvinden. Bij een practicum vergelijken ze een zetmeeloplossing met en zonder amylase, met passende controle.",
+      "assessmentIdea": "Leg uit wat amylase doet met zetmeel en waarom vertering nodig is voordat voedingsstoffen door de darmwand kunnen worden opgenomen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren hoe verschillende stappen samen één fysiologisch proces vormen."
+        },
+        {
+          "code": "32A",
+          "rationale": "Organen, enzymen en het spijsverteringsstelsel worden behandeld."
+        },
+        {
+          "code": "32C",
+          "rationale": "De opname van voedingsstoffen wordt verbonden met voeding en gezondheid."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Voedingscentrum · Spijsvertering",
+          "url": "https://www.voedingscentrum.nl/encyclopedie/spijsvertering.aspx"
+        }
+      ],
+      "sourceNote": "De context is door BioScope geformuleerd op basis van algemene uitleg van het Voedingscentrum. Een practicum met amylase is een model voor een deelstap van de menselijke spijsvertering.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Volg een boterham door het lichaam en onderscheid kauwen, verteren en opnemen. Gebruik afbeeldingen en weinig vaktermen.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen teken de route van een boterham en koppel de plaats van vertering aan de werking van amylase. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord maakt onderscheid tussen mechanische verkleining, enzymatische afbraak en opname; amylase versnelt de afbraak van zetmeel en is zelf geen voedingsstof."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Introduceer enzymen als stoffen die bepaalde voedingsstoffen helpen afbreken. Leerlingen koppelen amylase aan zetmeel en lezen een eenvoudig schema.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Introduceer enzymen als stoffen die bepaalde voedingsstoffen helpen afbreken. Leerlingen koppelen amylase aan zetmeel en lezen een eenvoudig schema.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen teken de route van een boterham en koppel de plaats van vertering aan de werking van amylase.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord maakt onderscheid tussen mechanische verkleining, enzymatische afbraak en opname; amylase versnelt de afbraak van zetmeel en is zelf geen voedingsstof."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Verbind mond, maag, dunne darm en opname. Leerlingen vergelijken wat er gebeurt met zetmeel vóór en na enzymwerking.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Verbind mond, maag, dunne darm en opname. Leerlingen vergelijken wat er gebeurt met zetmeel vóór en na enzymwerking.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen teken de route van een boterham en koppel de plaats van vertering aan de werking van amylase.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord maakt onderscheid tussen mechanische verkleining, enzymatische afbraak en opname; amylase versnelt de afbraak van zetmeel en is zelf geen voedingsstof."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen de route van voedsel zorgvuldig benoemen en onderscheid maken tussen vertering en opname. Introduceer amylase als enzym.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen teken de route van een boterham en koppel de plaats van vertering aan de werking van amylase.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord maakt onderscheid tussen mechanische verkleining, enzymatische afbraak en opname; amylase versnelt de afbraak van zetmeel en is zelf geen voedingsstof."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Verklaar de werking van enzymen op een geschikt substraat en laat leerlingen een proefopstelling met controleconditie ontwerpen.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Verklaar de werking van enzymen op een geschikt substraat en laat leerlingen een proefopstelling met controleconditie ontwerpen.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen teken de route van een boterham en koppel de plaats van vertering aan de werking van amylase.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord maakt onderscheid tussen mechanische verkleining, enzymatische afbraak en opname; amylase versnelt de afbraak van zetmeel en is zelf geen voedingsstof."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer gegevens over enzymwerking en bespreek waarom temperatuur, pH en substraatspecificiteit invloed kunnen hebben op de snelheid van vertering.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer gegevens over enzymwerking en bespreek waarom temperatuur, pH en substraatspecificiteit invloed kunnen hebben op de snelheid van vertering.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen teken de route van een boterham en koppel de plaats van vertering aan de werking van amylase.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord maakt onderscheid tussen mechanische verkleining, enzymatische afbraak en opname; amylase versnelt de afbraak van zetmeel en is zelf geen voedingsstof."
+        }
+      }
+    },
+    {
+      "id": "hartslag-na-inspanning",
+      "title": "Hartslag na inspanning: hoe reageert het lichaam op bewegen?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Hartstichting over hartslag bij inspanning",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "hart",
+        "hartslag",
+        "bloedsomloop",
+        "zuurstoftransport",
+        "spieren",
+        "celademhaling",
+        "herstel"
+      ],
+      "centralQuestion": "Waarom gaat je hart sneller kloppen tijdens inspanning en zakt de hartslag daarna weer?",
+      "context": "Tijdens inspanning hebben spieren meer zuurstof en voedingsstoffen nodig en ontstaan meer afvalstoffen. De bloedsomloop past zich aan; de hartslag neemt toe en daalt na inspanning weer. De herstelsnelheid verschilt per persoon en hangt onder andere samen met inspanning en conditie.",
+      "lessonIdea": "Laat leerlingen in een korte, veilige en vrijwillige meetactiviteit hun pols tellen in rust en na lichte beweging. Gebruik bij voorkeur anonieme groepsgegevens. Bespreek dat hartslagmetingen variëren en dat één meting geen medische uitspraak of betrouwbare conditiediagnose oplevert.",
+      "assignmentIdea": "Geef een grafiek van hartslag vóór, tijdens en na inspanning. Laat leerlingen fasen beschrijven, verklaren waarom de hartslag stijgt en voorspellen wat er tijdens herstel gebeurt.",
+      "assessmentIdea": "Verklaar waarom de hartslag tijdens bewegen toeneemt en na afloop geleidelijk daalt. Verbind dit aan de behoefte van spieren aan zuurstof en voedingsstoffen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "De context gebruikt oorzaak-gevolgdenken bij een fysiologisch regelsysteem."
+        },
+        {
+          "code": "29C",
+          "rationale": "Leerlingen verzamelen en interpreteren meetgegevens."
+        },
+        {
+          "code": "32A",
+          "rationale": "De werking van hart, bloed en spieren wordt in samenhang behandeld."
+        },
+        {
+          "code": "32C",
+          "rationale": "De relatie tussen bewegen en lichamelijke gezondheid wordt onderzocht."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Hartstichting · Hartslag bij inspanning",
+          "url": "https://www.hartstichting.nl/gezond-leven/hartslag/hartslag-bij-inspanning"
+        }
+      ],
+      "sourceNote": "De fysiologische achtergrond is gebaseerd op Hartstichting-informatie. De klasactiviteit is vrijwillig, laag-intensief en bedoeld om biologische patronen te onderzoeken, niet om individuele gezondheid te beoordelen.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Gebruik alledaagse ervaringen met rennen of traplopen. Laat leerlingen hartslag voelen en benoemen dat het hart sneller gaat kloppen.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen beschrijf een hartslaggrafiek en verklaar de stijging en het herstel met de functie van de bloedsomloop. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord verbindt hogere activiteit van spieren met een grotere behoefte aan aanvoer via het bloed en beschrijft herstel zonder één hartslagwaarde als universele norm te gebruiken."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind hartslag aan bloedtransport en de behoefte van spieren tijdens beweging. Leerlingen interpreteren een eenvoudige tijdgrafiek.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind hartslag aan bloedtransport en de behoefte van spieren tijdens beweging. Leerlingen interpreteren een eenvoudige tijdgrafiek.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen beschrijf een hartslaggrafiek en verklaar de stijging en het herstel met de functie van de bloedsomloop.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord verbindt hogere activiteit van spieren met een grotere behoefte aan aanvoer via het bloed en beschrijft herstel zonder één hartslagwaarde als universele norm te gebruiken."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen verschillen tussen rust, inspanning en herstel verklaren met de rol van hart, longen, bloed en spieren.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen verschillen tussen rust, inspanning en herstel verklaren met de rol van hart, longen, bloed en spieren.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen beschrijf een hartslaggrafiek en verklaar de stijging en het herstel met de functie van de bloedsomloop.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord verbindt hogere activiteit van spieren met een grotere behoefte aan aanvoer via het bloed en beschrijft herstel zonder één hartslagwaarde als universele norm te gebruiken."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Begin met een meetbare vraag en laat leerlingen zorgvuldig het verschil tussen waarneming en verklaring benoemen.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen beschrijf een hartslaggrafiek en verklaar de stijging en het herstel met de functie van de bloedsomloop.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord verbindt hogere activiteit van spieren met een grotere behoefte aan aanvoer via het bloed en beschrijft herstel zonder één hartslagwaarde als universele norm te gebruiken."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen een hartslaggrafiek relateren aan zuurstoftransport en de activiteit van spieren. Bespreek variabelen zoals inspanningsduur en herstel.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen een hartslaggrafiek relateren aan zuurstoftransport en de activiteit van spieren. Bespreek variabelen zoals inspanningsduur en herstel.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen beschrijf een hartslaggrafiek en verklaar de stijging en het herstel met de functie van de bloedsomloop.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord verbindt hogere activiteit van spieren met een grotere behoefte aan aanvoer via het bloed en beschrijft herstel zonder één hartslagwaarde als universele norm te gebruiken."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer individuele variatie, meetfouten en herstelpatronen. Verbind hartminuutvolume op hoofdlijnen met transportbehoefte, zonder van een korte klasmeting een fitheidsdiagnose te maken.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer individuele variatie, meetfouten en herstelpatronen. Verbind hartminuutvolume op hoofdlijnen met transportbehoefte, zonder van een korte klasmeting een fitheidsdiagnose te maken.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen beschrijf een hartslaggrafiek en verklaar de stijging en het herstel met de functie van de bloedsomloop.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord verbindt hogere activiteit van spieren met een grotere behoefte aan aanvoer via het bloed en beschrijft herstel zonder één hartslagwaarde als universele norm te gebruiken."
+        }
+      }
+    },
+    {
+      "id": "hooikoorts-afweerreactie",
+      "title": "Hooikoorts: waarom reageert het lichaam op pollen?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Thuisarts over hooikoorts",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "afweersysteem",
+        "allergie",
+        "stuifmeel",
+        "histamine",
+        "slijmvliezen",
+        "immuunreactie"
+      ],
+      "centralQuestion": "Waarom kan stuifmeel bij sommige mensen niezen, jeukende ogen en een verstopte neus veroorzaken?",
+      "context": "Bij hooikoorts reageert het afweersysteem op bepaalde pollen. Die reactie kan leiden tot het vrijkomen van onder andere histamine, waardoor slijmvliezen reageren en klachten ontstaan. Niet iedereen reageert hetzelfde en leerlingen hoeven geen persoonlijke klachten of medische informatie te delen.",
+      "lessonIdea": "Gebruik een neutrale casus met een fictieve leerling en een schema van pollen, afweercellen en slijmvliezen. Bespreek dat allergie een afweerreactie is op een stof die voor veel andere mensen onschadelijk is. Vraag nooit naar persoonlijke diagnoses of medicijngebruik.",
+      "assignmentIdea": "Laat leerlingen een schema aanvullen van blootstelling aan pollen naar klachten. Ze vergelijken twee fictieve situaties met verschillende pollenconcentraties en onderscheiden oorzaak, reactie en symptoom.",
+      "assessmentIdea": "Leg uit hoe een afweerreactie op pollen tot klachten bij hooikoorts kan leiden. Benoem de rol van histamine op hoofdlijnen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren de relatie tussen blootstelling, afweerreactie en symptomen."
+        },
+        {
+          "code": "32A",
+          "rationale": "Het afweersysteem en slijmvliezen worden als onderdelen van het lichaam behandeld."
+        },
+        {
+          "code": "32C",
+          "rationale": "De context behandelt een veelvoorkomende allergische aandoening en het begrijpen van gezondheid."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Thuisarts · Ik heb hooikoorts",
+          "url": "https://www.thuisarts.nl/hooikoorts/ik-heb-hooikoorts"
+        }
+      ],
+      "sourceNote": "De biologische achtergrond is gebaseerd op Thuisarts. De les gebruikt een fictieve casus; persoonlijke gezondheidsinformatie van leerlingen wordt niet gevraagd of verzameld.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin bij herkenbare verschijnselen zoals niezen en jeuk. Leg uit dat stuifmeel bij sommige mensen een sterke afweerreactie oproept.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen vul een schema in van pollenblootstelling via de afweerreactie naar symptomen. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord beschrijft dat het afweersysteem reageert op pollen en dat stoffen zoals histamine bijdragen aan veranderingen in slijmvliezen en klachten."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind pollen, afweerreactie en histamine met een eenvoudig schema. Leerlingen leggen uit hoe slijmvliezen kunnen reageren.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind pollen, afweerreactie en histamine met een eenvoudig schema. Leerlingen leggen uit hoe slijmvliezen kunnen reageren.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen vul een schema in van pollenblootstelling via de afweerreactie naar symptomen.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord beschrijft dat het afweersysteem reageert op pollen en dat stoffen zoals histamine bijdragen aan veranderingen in slijmvliezen en klachten."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen onderscheid maken tussen allergeen, afweerreactie en klachten. Ze vergelijken fictieve gegevens over pollen en symptomen zonder medische conclusies te trekken.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen onderscheid maken tussen allergeen, afweerreactie en klachten. Ze vergelijken fictieve gegevens over pollen en symptomen zonder medische conclusies te trekken.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen vul een schema in van pollenblootstelling via de afweerreactie naar symptomen.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord beschrijft dat het afweersysteem reageert op pollen en dat stoffen zoals histamine bijdragen aan veranderingen in slijmvliezen en klachten."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen klachten als waarnemingen beschrijven en de rol van pollen als prikkel herkennen. Introduceer allergie als een specifieke afweerreactie.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen vul een schema in van pollenblootstelling via de afweerreactie naar symptomen.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord beschrijft dat het afweersysteem reageert op pollen en dat stoffen zoals histamine bijdragen aan veranderingen in slijmvliezen en klachten."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Gebruik een model met allergeen, immuunreactie en histamine. Leerlingen verklaren hoe een reactie leidt tot veranderingen in slijmvliezen.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Gebruik een model met allergeen, immuunreactie en histamine. Leerlingen verklaren hoe een reactie leidt tot veranderingen in slijmvliezen.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen vul een schema in van pollenblootstelling via de afweerreactie naar symptomen.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord beschrijft dat het afweersysteem reageert op pollen en dat stoffen zoals histamine bijdragen aan veranderingen in slijmvliezen en klachten."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer een meerstapsverklaring van blootstelling tot symptomen en bespreek individuele variatie en de grenzen van een eenvoudig model.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer een meerstapsverklaring van blootstelling tot symptomen en bespreek individuele variatie en de grenzen van een eenvoudig model.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen vul een schema in van pollenblootstelling via de afweerreactie naar symptomen.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord beschrijft dat het afweersysteem reageert op pollen en dat stoffen zoals histamine bijdragen aan veranderingen in slijmvliezen en klachten."
+        }
+      }
+    },
+    {
+      "id": "regenwormen-bodemleven",
+      "title": "Regenwormen onder de grond: hoe beïnvloeden ze de bodem?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · RIVM en Wageningen University & Research",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "bodemleven",
+        "regenwormen",
+        "afbraak",
+        "bodemstructuur",
+        "waterinfiltratie",
+        "nutriëntenkringloop"
+      ],
+      "centralQuestion": "Waarom kan de aanwezigheid van regenwormen invloed hebben op de structuur en vruchtbaarheid van de bodem?",
+      "context": "Regenwormen leven in verschillende bodemlagen en hebben uiteenlopende leefwijzen. Door gangen te maken, organisch materiaal te verplaatsen en plantenresten te verwerken, beïnvloeden ze bodemstructuur, beluchting, waterbeweging en nutriëntenbeschikbaarheid. De precieze bijdrage hangt af van soort, bodem en beheer.",
+      "lessonIdea": "Vergelijk twee bodemmonsters of bodemprofielen: één met zichtbare gangen en organische resten en één sterk verdichte bodem. Gebruik afbeeldingen of een veilige demonstratie met bodemkolommen om waterinfiltratie en bodemstructuur te bespreken. Laat leerlingen geen dieren beschadigen.",
+      "assignmentIdea": "Laat leerlingen een bodemprofiel annoteren en een eenvoudig onderzoek ontwerpen naar waterinfiltratie in verschillende bodems. Ze leggen uit welke rol regenwormgangen zouden kunnen spelen en welke andere factoren meespelen.",
+      "assessmentIdea": "Verklaar hoe regenwormen door hun gangen en verwerking van organisch materiaal de bodem kunnen beïnvloeden. Noem waarom de effecten kunnen verschillen tussen bodemtypen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "De context vraagt om systeemdenken over organismen en hun leefomgeving."
+        },
+        {
+          "code": "29C",
+          "rationale": "Leerlingen kunnen bodemmonsters vergelijken en waterinfiltratie meten."
+        },
+        {
+          "code": "32A",
+          "rationale": "Regenwormen worden behandeld als organismen met een specifieke leefwijze."
+        },
+        {
+          "code": "33A",
+          "rationale": "De opbouw en eigenschappen van de bodem staan centraal."
+        },
+        {
+          "code": "33C",
+          "rationale": "Bodemorganismen dragen bij aan ecosysteemprocessen en kringlopen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "RIVM · Regenwormen in Nederland (abundantie)",
+          "url": "https://doi.org/10.21945/CEC07DE4-20CF-46D2-A14E-AAF283343ADE"
+        },
+        {
+          "label": "WUR · Belang van bodemleven bij de aanleg van",
+          "url": "https://edepot.wur.nl/248032"
+        }
+      ],
+      "sourceNote": "De context is gebaseerd op gegevens en achtergrondinformatie van RIVM en WUR. Een klasdemonstratie is een model; de functies en effecten verschillen per regenwormgroep en bodemtype.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Observeer regenwormgangen, kruimelige aarde en plantenresten. Laat leerlingen de regenworm herkennen als bodemorganisme en beschrijven wat zichtbaar is.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen koppel waarnemingen aan mogelijke functies van regenwormen en ontwerp een eerlijke vergelijking van bodemmonsters. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord noemt minstens twee mechanismen, bijvoorbeeld gangen voor lucht- en waterbeweging en verwerking van plantenresten voor afbraak/nutriënten; het effect is contextafhankelijk."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind gangen aan lucht en water in de bodem en plantenresten aan voedsel voor bodemorganismen. Leerlingen vergelijken twee eenvoudige bodemprofielen.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind gangen aan lucht en water in de bodem en plantenresten aan voedsel voor bodemorganismen. Leerlingen vergelijken twee eenvoudige bodemprofielen.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen koppel waarnemingen aan mogelijke functies van regenwormen en ontwerp een eerlijke vergelijking van bodemmonsters.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord noemt minstens twee mechanismen, bijvoorbeeld gangen voor lucht- en waterbeweging en verwerking van plantenresten voor afbraak/nutriënten; het effect is contextafhankelijk."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Verklaar hoe regenwormen bijdragen aan bodemstructuur en kringlopen. Laat leerlingen gegevens over bodem en waterinfiltratie gebruiken.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Verklaar hoe regenwormen bijdragen aan bodemstructuur en kringlopen. Laat leerlingen gegevens over bodem en waterinfiltratie gebruiken.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen koppel waarnemingen aan mogelijke functies van regenwormen en ontwerp een eerlijke vergelijking van bodemmonsters.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord noemt minstens twee mechanismen, bijvoorbeeld gangen voor lucht- en waterbeweging en verwerking van plantenresten voor afbraak/nutriënten; het effect is contextafhankelijk."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Start met waarnemingen in een bodemprofiel en laat leerlingen onderscheid maken tussen zichtbare kenmerken en verklaringen over bodemprocessen.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen koppel waarnemingen aan mogelijke functies van regenwormen en ontwerp een eerlijke vergelijking van bodemmonsters.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord noemt minstens twee mechanismen, bijvoorbeeld gangen voor lucht- en waterbeweging en verwerking van plantenresten voor afbraak/nutriënten; het effect is contextafhankelijk."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen verschillende ecologische groepen regenwormen vergelijken en voorspellen welke invloed hun leefwijze kan hebben op de bodem.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen verschillende ecologische groepen regenwormen vergelijken en voorspellen welke invloed hun leefwijze kan hebben op de bodem.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen koppel waarnemingen aan mogelijke functies van regenwormen en ontwerp een eerlijke vergelijking van bodemmonsters.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord noemt minstens twee mechanismen, bijvoorbeeld gangen voor lucht- en waterbeweging en verwerking van plantenresten voor afbraak/nutriënten; het effect is contextafhankelijk."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer interacties tussen regenwormen, organisch materiaal, micro-organismen, poriën en waterhuishouding. Bespreek confounders zoals grondbewerking en bodemtype.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer interacties tussen regenwormen, organisch materiaal, micro-organismen, poriën en waterhuishouding. Bespreek confounders zoals grondbewerking en bodemtype.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen koppel waarnemingen aan mogelijke functies van regenwormen en ontwerp een eerlijke vergelijking van bodemmonsters.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord noemt minstens twee mechanismen, bijvoorbeeld gangen voor lucht- en waterbeweging en verwerking van plantenresten voor afbraak/nutriënten; het effect is contextafhankelijk."
+        }
+      }
+    },
+    {
+      "id": "groene-daken-biodiversiteit",
+      "title": "Groene daken: kleine leefgebieden boven de straat",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · WUR en Milieu Centraal",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "stedelijke biodiversiteit",
+        "habitat",
+        "microklimaat",
+        "plantengemeenschappen",
+        "voedselweb",
+        "wateropvang"
+      ],
+      "centralQuestion": "Welke organismen kunnen profiteren van een groen dak en welke eigenschappen bepalen of ze er kunnen leven?",
+      "context": "Groene daken verschillen in substraatdikte, vocht, begroeiing en beheer. Daardoor kunnen ze leefgebied bieden aan planten, insecten en andere kleine organismen. Onderzoek laat zien dat het ontwerp van een dak invloed heeft op welke soorten zich vestigen en welke interacties ontstaan.",
+      "lessonIdea": "Vergelijk een kaal dak, een extensief sedumdak en een natuurrijk dak met verschillende planten. Laat leerlingen voorspellen welke organismen er voedsel, nestgelegenheid of schuilplaatsen kunnen vinden. Bespreek dat niet ieder groen dak automatisch dezelfde biodiversiteit heeft.",
+      "assignmentIdea": "Laat leerlingen een ontwerp voor een groen schooldak of kleine daktuin maken. Ze kiezen planten en microhabitats en onderbouwen hoe die voedsel, schuilplaatsen, wateropvang en verkoeling kunnen beïnvloeden.",
+      "assessmentIdea": "Leg uit waarom de inrichting van een groen dak invloed heeft op de soorten die er kunnen leven. Noem twee factoren die bepalen of een organisme er een geschikt leefgebied vindt.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29A",
+          "rationale": "De context vraagt om een ontwerpkeuze voor een duurzame en biodiverse leefomgeving."
+        },
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren de relaties tussen habitatkenmerken en organismen."
+        },
+        {
+          "code": "29C",
+          "rationale": "Waarnemingen van verschillende daken of ontwerpen kunnen worden vergeleken."
+        },
+        {
+          "code": "33A",
+          "rationale": "De fysieke inrichting van de gebouwde omgeving bepaalt lokale leefomstandigheden."
+        },
+        {
+          "code": "33B",
+          "rationale": "Wateropvang en verkoeling verbinden de context met water en microklimaat."
+        },
+        {
+          "code": "33C",
+          "rationale": "De vestiging en interactie van soorten vormen de ecologische kern."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WUR · Biodiversiteit in de stad: groene daken",
+          "url": "https://www.wur.nl/nl/activiteit/biodiversiteit-de-stad-successie-van-groene-daken"
+        },
+        {
+          "label": "Milieu Centraal · Groen dak",
+          "url": "https://www.milieucentraal.nl/huis-en-tuin/klussen/groen-dak/"
+        }
+      ],
+      "sourceNote": "De onderzoekscontext steunt op WUR-onderzoek naar biodiversiteit op groene daken en algemene informatie van Milieu Centraal. De ontwerpen en verwachte soorten zijn BioScope-lesvoorbeelden.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met het verschil tussen steen en planten op een dak. Laat leerlingen voorbeelden noemen van dieren die voedsel of beschutting bij planten vinden.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen ontwerp een groen dak met meerdere habitatkenmerken en onderbouw welke organismen daarvan kunnen profiteren. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord verbindt soortenrijkdom aan concrete habitatfactoren zoals substraat, vocht, plantensoorten, bloemen en schuilplaatsen; 'groen' alleen is geen voldoende verklaring."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind plantensoorten, bloemen, insecten en schuilplekken in een eenvoudig voedselweb. Vergelijk twee ontwerpen met verschillende begroeiing.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind plantensoorten, bloemen, insecten en schuilplekken in een eenvoudig voedselweb. Vergelijk twee ontwerpen met verschillende begroeiing.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen ontwerp een groen dak met meerdere habitatkenmerken en onderbouw welke organismen daarvan kunnen profiteren.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord verbindt soortenrijkdom aan concrete habitatfactoren zoals substraat, vocht, plantensoorten, bloemen en schuilplaatsen; 'groen' alleen is geen voldoende verklaring."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen meerdere ontwerpkeuzes afwegen, bijvoorbeeld substraat, vocht, bloeiperiode en beheer, en hun effect op biodiversiteit uitleggen.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen meerdere ontwerpkeuzes afwegen, bijvoorbeeld substraat, vocht, bloeiperiode en beheer, en hun effect op biodiversiteit uitleggen.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen ontwerp een groen dak met meerdere habitatkenmerken en onderbouw welke organismen daarvan kunnen profiteren.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord verbindt soortenrijkdom aan concrete habitatfactoren zoals substraat, vocht, plantensoorten, bloemen en schuilplaatsen; 'groen' alleen is geen voldoende verklaring."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen een dak als kunstmatig ecosysteem beschrijven en abioticische factoren benoemen die anders zijn dan op maaiveld.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen ontwerp een groen dak met meerdere habitatkenmerken en onderbouw welke organismen daarvan kunnen profiteren.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord verbindt soortenrijkdom aan concrete habitatfactoren zoals substraat, vocht, plantensoorten, bloemen en schuilplaatsen; 'groen' alleen is geen voldoende verklaring."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen voorspellen hoe substraatdiepte en plantendiversiteit de vestiging van soorten en voedselrelaties beïnvloeden.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen voorspellen hoe substraatdiepte en plantendiversiteit de vestiging van soorten en voedselrelaties beïnvloeden.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen ontwerp een groen dak met meerdere habitatkenmerken en onderbouw welke organismen daarvan kunnen profiteren.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord verbindt soortenrijkdom aan concrete habitatfactoren zoals substraat, vocht, plantensoorten, bloemen en schuilplaatsen; 'groen' alleen is geen voldoende verklaring."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer groene daken als habitatnetwerk en ontwerpvraagstuk. Leerlingen wegen biodiversiteit, waterberging en microklimaat af en benoemen beperkingen van onderzoek aan één locatie.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer groene daken als habitatnetwerk en ontwerpvraagstuk. Leerlingen wegen biodiversiteit, waterberging en microklimaat af en benoemen beperkingen van onderzoek aan één locatie.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen ontwerp een groen dak met meerdere habitatkenmerken en onderbouw welke organismen daarvan kunnen profiteren.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord verbindt soortenrijkdom aan concrete habitatfactoren zoals substraat, vocht, plantensoorten, bloemen en schuilplaatsen; 'groen' alleen is geen voldoende verklaring."
+        }
+      }
+    },
+    {
+      "id": "paddentrek-veilig-oversteken",
+      "title": "Paddentrek: waarom steken amfibieën wegen over?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · gebaseerd op RAVON-informatie",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "voortplanting",
+        "levenscyclus",
+        "amfibieën",
+        "migratie",
+        "habitat",
+        "versnippering",
+        "natuurbeheer"
+      ],
+      "centralQuestion": "Waarom trekken padden in bepaalde perioden naar water en wat maakt die reis kwetsbaar?",
+      "context": "Veel amfibieën gebruiken verschillende leefgebieden gedurende hun levenscyclus. In het voorjaar trekken padden en andere amfibieën naar voortplantingswateren. Wegen, straatkolken en ongeschikte routes kunnen de verplaatsing gevaarlijk maken. De route en timing verschillen per soort en locatie.",
+      "lessonIdea": "Gebruik een kaart met een overwinteringsplek, een weg en een voortplantingspoel. Laat leerlingen de route intekenen en knelpunten aanwijzen. Bespreek waarom veilige verbindingen tussen water en land belangrijk zijn en waarom leerlingen amfibieën niet zonder deskundige begeleiding moeten verplaatsen.",
+      "assignmentIdea": "Laat leerlingen een fictieve wijkkaart onderzoeken en een veilige verbindingsroute ontwerpen. Ze onderbouwen waar schermen, tunnels, poelen of aangepaste straatkolken zouden kunnen helpen en welke soortgegevens eerst nodig zijn.",
+      "assessmentIdea": "Verklaar waarom padden naar voortplantingswater trekken en hoe versnippering van leefgebieden de kans op succesvolle voortplanting kan beïnvloeden.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29A",
+          "rationale": "De context verbindt lokale verkeersveiligheid, natuurbeheer en biodiversiteit."
+        },
+        {
+          "code": "29C",
+          "rationale": "Leerlingen interpreteren kaarten en kunnen een route of knelpunt onderzoeken."
+        },
+        {
+          "code": "29E",
+          "rationale": "De context vraagt om veilig gedrag bij dieren en verkeer."
+        },
+        {
+          "code": "32A",
+          "rationale": "De levenswijze en ontwikkeling van amfibieën worden besproken."
+        },
+        {
+          "code": "32B",
+          "rationale": "Voortplanting en levenscyclus zijn essentieel voor de migratie."
+        },
+        {
+          "code": "33C",
+          "rationale": "Geschikte leefgebieden en verbindingen bepalen het functioneren van populaties."
+        }
+      ],
+      "sources": [
+        {
+          "label": "RAVON · Verbindingszones",
+          "url": "https://www.ravon.nl/thema/onderzoek/herstel-van-leefgebieden/verbindingszones/"
+        },
+        {
+          "label": "RAVON · Handleiding inventariseren amfibieën",
+          "url": "https://www.ravon.nl/portals/2/Bestanden/HelpMee/Handleiding_ANLb_Amfibieen.pdf"
+        }
+      ],
+      "sourceNote": "De context is door BioScope geformuleerd op basis van RAVON-informatie. De wijkkaart is fictief; trekperiodes en routes verschillen per soort en locatie.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met de herkenbare pad en het verschil tussen land en water. Leg uit dat padden voor de voortplanting naar water trekken.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen analyseer een kaart van leefgebieden en ontwerp een beargumenteerde veilige route tussen overwinteringsplek en voortplantingswater. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord verbindt de levenscyclus aan het gebruik van land- en waterhabitat en verklaart hoe barrières de verplaatsing tussen beide kunnen verstoren."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind overwinteren, trekken en eieren afzetten in een eenvoudig levenscyclusschema. Leerlingen markeren één gevaarlijke plek op een kaart.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind overwinteren, trekken en eieren afzetten in een eenvoudig levenscyclusschema. Leerlingen markeren één gevaarlijke plek op een kaart.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen analyseer een kaart van leefgebieden en ontwerp een beargumenteerde veilige route tussen overwinteringsplek en voortplantingswater.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord verbindt de levenscyclus aan het gebruik van land- en waterhabitat en verklaart hoe barrières de verplaatsing tussen beide kunnen verstoren."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen de relatie tussen landhabitat, voortplantingswater en verkeersbarrières verklaren en een passende maatregel onderbouwen.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen de relatie tussen landhabitat, voortplantingswater en verkeersbarrières verklaren en een passende maatregel onderbouwen.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen analyseer een kaart van leefgebieden en ontwerp een beargumenteerde veilige route tussen overwinteringsplek en voortplantingswater.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord verbindt de levenscyclus aan het gebruik van land- en waterhabitat en verklaart hoe barrières de verplaatsing tussen beide kunnen verstoren."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen een routekaart interpreteren en onderscheid maken tussen leefgebied, voortplantingsplek en migratieroute.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen analyseer een kaart van leefgebieden en ontwerp een beargumenteerde veilige route tussen overwinteringsplek en voortplantingswater.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord verbindt de levenscyclus aan het gebruik van land- en waterhabitat en verklaart hoe barrières de verplaatsing tussen beide kunnen verstoren."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen met een kaart en soortinformatie voorspellen waar versnippering en verkeersrisico's kunnen ontstaan.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen met een kaart en soortinformatie voorspellen waar versnippering en verkeersrisico's kunnen ontstaan.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen analyseer een kaart van leefgebieden en ontwerp een beargumenteerde veilige route tussen overwinteringsplek en voortplantingswater.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord verbindt de levenscyclus aan het gebruik van land- en waterhabitat en verklaart hoe barrières de verplaatsing tussen beide kunnen verstoren."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer de levenscyclus in samenhang met metapopulaties, habitatverbindingen en soortspecifieke eisen. Leerlingen vergelijken beheeropties en hun mogelijke neveneffecten.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer de levenscyclus in samenhang met metapopulaties, habitatverbindingen en soortspecifieke eisen. Leerlingen vergelijken beheeropties en hun mogelijke neveneffecten.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen analyseer een kaart van leefgebieden en ontwerp een beargumenteerde veilige route tussen overwinteringsplek en voortplantingswater.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord verbindt de levenscyclus aan het gebruik van land- en waterhabitat en verklaart hoe barrières de verplaatsing tussen beide kunnen verstoren."
+        }
+      }
+    },
+    {
+      "id": "vogeltrek-energie",
+      "title": "Vogeltrek: hoe komt een kleine vogel zo ver?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Vogelbescherming Nederland",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "trekgedrag",
+        "energie",
+        "vetreserves",
+        "daglengte",
+        "voedselbeschikbaarheid",
+        "oriëntatie",
+        "aanpassing"
+      ],
+      "centralQuestion": "Waarom trekken sommige vogels weg en hoe bereiden ze zich voor op een lange reis?",
+      "context": "Trekgedrag verschilt per vogelsoort. Voor veel soorten spelen seizoensveranderingen en voedselbeschikbaarheid een belangrijke rol. Trekvogels slaan vooraf energie op, onder andere als vet, en kunnen verschillen in route, timing en tussenstops. Niet alle vogels trekken; sommige blijven of trekken slechts gedeeltelijk.",
+      "lessonIdea": "Vergelijk een trekvogel en een standvogel met verschillende voedselbronnen. Laat leerlingen voorspellen waarom insecteneters in de winter vaker voedselproblemen kunnen hebben. Bespreek vet als energiereserve en daglengte als signaal voor seizoensgedrag.",
+      "assignmentIdea": "Laat leerlingen gegevens vergelijken over trekafstand, voedseltype, daglengte en vetreserves. Ze verklaren verschillende trekstrategieën en ontwerpen een eenvoudige grafiek of kaart van een migratieroute.",
+      "assessmentIdea": "Verklaar waarom veel trekvogels voor hun reis vetreserves opbouwen en waarom voedselbeschikbaarheid en daglengte het trekgedrag kunnen beïnvloeden.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren gedrag en energiegebruik in samenhang met omgevingsfactoren."
+        },
+        {
+          "code": "29C",
+          "rationale": "De context kan met migratiekaarten, tabellen en tijdreeksen worden onderzocht."
+        },
+        {
+          "code": "32A",
+          "rationale": "De fysiologie en het gedrag van vogels vormen de biologische inhoud."
+        },
+        {
+          "code": "32B",
+          "rationale": "De context verbindt gedrag, overleving en voortplantingsseizoen."
+        },
+        {
+          "code": "33B",
+          "rationale": "Seizoensverandering en klimaat beïnvloeden voedsel en trekcondities."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Vogelbescherming · Vogelweetjes: vogeltrek",
+          "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelweetjes"
+        },
+        {
+          "label": "Vogelbescherming · Op trek met vijf kompassen en een klok",
+          "url": "https://www.vogelbescherming.nl/actueel/bericht/op-trek-met-vijf-kompassen-en-een-klok"
+        }
+      ],
+      "sourceNote": "De context is gebaseerd op Vogelbescherming Nederland. De verschillen tussen soorten zijn belangrijk: niet alle vogels migreren op dezelfde manier of om dezelfde reden.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met vogels die in de herfst verdwijnen of juist verschijnen. Laat leerlingen mogelijke redenen noemen en benoem dat voedsel in de winter schaars kan zijn.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen vergelijk trekstrategieën en verbind voedselbeschikbaarheid, energiereserves en seizoenssignalen. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord verbindt energievraag tijdens de vlucht met opgeslagen vet en benoemt dat trekstrategieën per soort verschillen en mede door voedsel en seizoenssignalen worden beïnvloed."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind voedsel, vetreserves en energie voor vliegen. Leerlingen vergelijken een trek- en standvogel met een eenvoudige tabel.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind voedsel, vetreserves en energie voor vliegen. Leerlingen vergelijken een trek- en standvogel met een eenvoudige tabel.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen vergelijk trekstrategieën en verbind voedselbeschikbaarheid, energiereserves en seizoenssignalen.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord verbindt energievraag tijdens de vlucht met opgeslagen vet en benoemt dat trekstrategieën per soort verschillen en mede door voedsel en seizoenssignalen worden beïnvloed."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen trekstrategieën verklaren met voedsel, daglengte, energiebehoefte en verschillen tussen soorten.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen trekstrategieën verklaren met voedsel, daglengte, energiebehoefte en verschillen tussen soorten.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen vergelijk trekstrategieën en verbind voedselbeschikbaarheid, energiereserves en seizoenssignalen.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord verbindt energievraag tijdens de vlucht met opgeslagen vet en benoemt dat trekstrategieën per soort verschillen en mede door voedsel en seizoenssignalen worden beïnvloed."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen onderscheid maken tussen standvogels, deeltrekkers en langeafstandtrekkers. Introduceer daglengte en voedselbeschikbaarheid als mogelijke signalen.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen vergelijk trekstrategieën en verbind voedselbeschikbaarheid, energiereserves en seizoenssignalen.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord verbindt energievraag tijdens de vlucht met opgeslagen vet en benoemt dat trekstrategieën per soort verschillen en mede door voedsel en seizoenssignalen worden beïnvloed."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen verklaren hoe vetopslag de energiebalans tijdens een lange vlucht ondersteunt en hoe soortspecifieke strategieën verschillen.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen verklaren hoe vetopslag de energiebalans tijdens een lange vlucht ondersteunt en hoe soortspecifieke strategieën verschillen.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen vergelijk trekstrategieën en verbind voedselbeschikbaarheid, energiereserves en seizoenssignalen.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord verbindt energievraag tijdens de vlucht met opgeslagen vet en benoemt dat trekstrategieën per soort verschillen en mede door voedsel en seizoenssignalen worden beïnvloed."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer migratie als seizoensaanpassing en bespreek de timing tussen voedselpieken, broeden en trek. Leerlingen beoordelen welke conclusies uit verspreidingsgegevens volgen.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer migratie als seizoensaanpassing en bespreek de timing tussen voedselpieken, broeden en trek. Leerlingen beoordelen welke conclusies uit verspreidingsgegevens volgen.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen vergelijk trekstrategieën en verbind voedselbeschikbaarheid, energiereserves en seizoenssignalen.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord verbindt energievraag tijdens de vlucht met opgeslagen vet en benoemt dat trekstrategieën per soort verschillen en mede door voedsel en seizoenssignalen worden beïnvloed."
+        }
+      }
+    },
+    {
+      "id": "zaad-ontkiemen",
+      "title": "Een zaad ontkiemt: wat heeft een jonge plant nodig?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · gebaseerd op WUR-achtergrondinformatie",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "kieming",
+        "zaad",
+        "water",
+        "zuurstof",
+        "temperatuur",
+        "kiemwortel",
+        "plantengroei"
+      ],
+      "centralQuestion": "Waarom ontkiemt een zaadje in de ene omgeving wel en in de andere niet?",
+      "context": "Een zaad bevat een kiem en reservevoedsel. Voor kieming zijn geschikte omstandigheden nodig, waaronder water, zuurstof en een passende temperatuur. De precieze lichtbehoefte verschilt per soort. Tijdens de kieming gebruikt de kiem reservevoedsel en groeit een jonge plant uit.",
+      "lessonIdea": "Laat leerlingen zaden op verschillende manieren laten kiemen, bijvoorbeeld op vochtig papier, in water en op droge watten. Houd de proef veilig en controleer dat er voldoende zuurstof beschikbaar blijft. Bespreek waarom één factor tegelijk veranderen helpt om een conclusie te trekken.",
+      "assignmentIdea": "Laat leerlingen een kiemproef ontwerpen waarin ze water, zuurstof of temperatuur als variabele onderzoeken. Ze maken een voorspelling, noteren waarnemingen en vergelijken kiemingspercentage of kiemsnelheid.",
+      "assessmentIdea": "Leg uit waarom water, zuurstof en een geschikte temperatuur nodig zijn voor kieming. Geef aan waarom lichtbehoefte per plantensoort kan verschillen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren hoe omgevingsfactoren kieming beïnvloeden."
+        },
+        {
+          "code": "29C",
+          "rationale": "De context is geschikt voor het ontwerpen en uitvoeren van een eenvoudige proef."
+        },
+        {
+          "code": "32A",
+          "rationale": "De bouw en ontwikkeling van een plant worden onderzocht."
+        },
+        {
+          "code": "32B",
+          "rationale": "Kieming vormt een beginfase van de levenscyclus van planten."
+        },
+        {
+          "code": "33B",
+          "rationale": "Water en temperatuur zijn abiotische factoren die de ontwikkeling beïnvloeden."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WUR · Achtergrondinformatie over kieming van graszaad",
+          "url": "https://edepot.wur.nl/411563"
+        }
+      ],
+      "sourceNote": "De biologische achtergrond is gebaseerd op WUR-informatie. De lichtbehoefte verschilt tussen soorten; de proef moet daarom geen algemene regel formuleren dat alle zaden licht nodig hebben of juist in het donker moeten kiemen.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met een zaadje en de vraag of het al een plant is. Laat leerlingen waarnemen wat er verandert als een zaadje water krijgt.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen ontwerp een gecontroleerde kiemproef en interpreteer waarnemingen over kiemingspercentage of kiemsnelheid. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord benoemt water voor het op gang komen van levensprocessen, zuurstof voor de celademhaling en een geschikte temperatuur voor reacties; licht is niet voor alle zaden een algemene noodzakelijke voorwaarde."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind water, zuurstof en temperatuur aan kieming. Leerlingen vergelijken enkele proefopstellingen en benoemen welke factor verschilt.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind water, zuurstof en temperatuur aan kieming. Leerlingen vergelijken enkele proefopstellingen en benoemen welke factor verschilt.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen ontwerp een gecontroleerde kiemproef en interpreteer waarnemingen over kiemingspercentage of kiemsnelheid.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord benoemt water voor het op gang komen van levensprocessen, zuurstof voor de celademhaling en een geschikte temperatuur voor reacties; licht is niet voor alle zaden een algemene noodzakelijke voorwaarde."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen een kiemproef eerlijk vergelijken en uitleggen hoe omstandigheden de kieming en eerste groei beïnvloeden.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen een kiemproef eerlijk vergelijken en uitleggen hoe omstandigheden de kieming en eerste groei beïnvloeden.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen ontwerp een gecontroleerde kiemproef en interpreteer waarnemingen over kiemingspercentage of kiemsnelheid.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord benoemt water voor het op gang komen van levensprocessen, zuurstof voor de celademhaling en een geschikte temperatuur voor reacties; licht is niet voor alle zaden een algemene noodzakelijke voorwaarde."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen de onderdelen van een zaad herkennen en onderscheid maken tussen kiem en reservevoedsel.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen ontwerp een gecontroleerde kiemproef en interpreteer waarnemingen over kiemingspercentage of kiemsnelheid.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord benoemt water voor het op gang komen van levensprocessen, zuurstof voor de celademhaling en een geschikte temperatuur voor reacties; licht is niet voor alle zaden een algemene noodzakelijke voorwaarde."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen een hypothese formuleren over water, zuurstof en temperatuur en een controleproef ontwerpen.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen een hypothese formuleren over water, zuurstof en temperatuur en een controleproef ontwerpen.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen ontwerp een gecontroleerde kiemproef en interpreteer waarnemingen over kiemingspercentage of kiemsnelheid.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord benoemt water voor het op gang komen van levensprocessen, zuurstof voor de celademhaling en een geschikte temperatuur voor reacties; licht is niet voor alle zaden een algemene noodzakelijke voorwaarde."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer kieming als proces met reservevoedsel, celademhaling en groei. Leerlingen beoordelen meetgegevens, replicaten en de invloed van soortverschillen.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer kieming als proces met reservevoedsel, celademhaling en groei. Leerlingen beoordelen meetgegevens, replicaten en de invloed van soortverschillen.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen ontwerp een gecontroleerde kiemproef en interpreteer waarnemingen over kiemingspercentage of kiemsnelheid.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord benoemt water voor het op gang komen van levensprocessen, zuurstof voor de celademhaling en een geschikte temperatuur voor reacties; licht is niet voor alle zaden een algemene noodzakelijke voorwaarde."
+        }
+      }
+    },
+    {
+      "id": "metamorfose-rups-vlinder",
+      "title": "Van rups naar vlinder: waarom ziet een jong insect er zo anders uit?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Naturalis en De Vlinderstichting",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "levenscyclus",
+        "metamorfose",
+        "larve",
+        "pop",
+        "voortplanting",
+        "waardplant",
+        "ontwikkeling"
+      ],
+      "centralQuestion": "Waarom verschillen de rups en de volwassen vlinder zo sterk in bouw en leefwijze?",
+      "context": "Vlinders doorlopen een volledige metamorfose: ei, rups, pop en volwassen vlinder. De rups eet en groeit; de volwassen vlinder heeft een andere bouw en richt zich onder andere op voortplanting. De stadia gebruiken vaak verschillende hulpbronnen en kunnen daardoor verschillende ecologische rollen hebben.",
+      "lessonIdea": "Gebruik afbeeldingen of een waarnemingsreeks van ei, rups, pop en vlinder. Laat leerlingen per stadium beschrijven wat het dier doet en welke bouw daarbij past. Bespreek dat een pop geen dood stadium is en dat metamorfose een ontwikkelingsproces is.",
+      "assignmentIdea": "Laat leerlingen een levenscyclusdiagram maken waarin per stadium voedsel, beweging en functie staan. Daarna vergelijken ze de rol van rups en vlinder in een voedselweb of bij waardplanten en nectarplanten.",
+      "assessmentIdea": "Beschrijf de stadia van de volledige metamorfose en verklaar waarom rups en volwassen vlinder verschillende functies en voedselbronnen kunnen hebben.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren samenhang tussen bouw, functie en levensfase."
+        },
+        {
+          "code": "29C",
+          "rationale": "De context ondersteunt observatie, vergelijking en het ordenen van ontwikkelingsstadia."
+        },
+        {
+          "code": "32A",
+          "rationale": "De bouw en ontwikkeling van een insect vormen de kern."
+        },
+        {
+          "code": "32B",
+          "rationale": "Voortplanting en levenscyclus staan centraal."
+        },
+        {
+          "code": "33C",
+          "rationale": "De verschillende levensstadia gebruiken organismen en hulpbronnen in het ecosysteem."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Naturalis Natuurwijzer · Magie van de metamorfose",
+          "url": "https://natuurwijzer.naturalis.nl/leerobjecten/magie-van-de-metamorfose"
+        },
+        {
+          "label": "De Vlinderstichting · Levenscyclus vlinders",
+          "url": "https://vlinderstichting.nl/vlinders-en-libellen/alles-over-vlinders/vlinder-kenmerken/levenscyclus-vlinders/"
+        }
+      ],
+      "sourceNote": "De biologische achtergrond is gebaseerd op Naturalis en De Vlinderstichting. De context gebruikt vlinders als voorbeeld; ontwikkelingsstadia en metamorfose verschillen tussen insectengroepen.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Herken de vier stadia en zet ze in de juiste volgorde. Laat leerlingen beschrijven wat ze aan elk stadium kunnen zien.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen maak een levenscyclusdiagram en verklaar de verschillen tussen de voedings- en voortplantingsfase. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord plaatst ei, rups, pop en vlinder in de juiste volgorde en verbindt de verschillen tussen larve en adult aan groei versus voortplanting en verschillende hulpbronnen."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind de rups aan eten en groeien en de vlinder aan verspreiding en voortplanting. Bespreek waarom de stadia andere voedselbronnen kunnen gebruiken.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind de rups aan eten en groeien en de vlinder aan verspreiding en voortplanting. Bespreek waarom de stadia andere voedselbronnen kunnen gebruiken.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen maak een levenscyclusdiagram en verklaar de verschillen tussen de voedings- en voortplantingsfase.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord plaatst ei, rups, pop en vlinder in de juiste volgorde en verbindt de verschillen tussen larve en adult aan groei versus voortplanting en verschillende hulpbronnen."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Leg volledige metamorfose uit en verbind waardplanten, voedselkeuze en voortplanting aan de levenscyclus.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Leg volledige metamorfose uit en verbind waardplanten, voedselkeuze en voortplanting aan de levenscyclus.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen maak een levenscyclusdiagram en verklaar de verschillen tussen de voedings- en voortplantingsfase.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord plaatst ei, rups, pop en vlinder in de juiste volgorde en verbindt de verschillen tussen larve en adult aan groei versus voortplanting en verschillende hulpbronnen."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen de stadia nauwkeurig vergelijken en beschrijven welke kenmerken passen bij larve, pop en adult.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen maak een levenscyclusdiagram en verklaar de verschillen tussen de voedings- en voortplantingsfase.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord plaatst ei, rups, pop en vlinder in de juiste volgorde en verbindt de verschillen tussen larve en adult aan groei versus voortplanting en verschillende hulpbronnen."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen verklaren hoe verschillende levensstadia verschillende ecologische niches kunnen gebruiken en concurrentie kunnen verminderen.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen verklaren hoe verschillende levensstadia verschillende ecologische niches kunnen gebruiken en concurrentie kunnen verminderen.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen maak een levenscyclusdiagram en verklaar de verschillen tussen de voedings- en voortplantingsfase.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord plaatst ei, rups, pop en vlinder in de juiste volgorde en verbindt de verschillen tussen larve en adult aan groei versus voortplanting en verschillende hulpbronnen."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Verdiep de ontwikkeling in de regulatie van vervelling en metamorfose door hormonen als optionele mechanistische verdieping; laat leerlingen de relatie tussen levenscyclus en ecologische specialisatie onderbouwen.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Verdiep de ontwikkeling in de regulatie van vervelling en metamorfose door hormonen als optionele mechanistische verdieping; laat leerlingen de relatie tussen levenscyclus en ecologische specialisatie onderbouwen.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen maak een levenscyclusdiagram en verklaar de verschillen tussen de voedings- en voortplantingsfase.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord plaatst ei, rups, pop en vlinder in de juiste volgorde en verbindt de verschillen tussen larve en adult aan groei versus voortplanting en verschillende hulpbronnen."
+        }
+      }
+    },
+    {
+      "id": "helmgras-duinvorming",
+      "title": "Helmgras bouwt duinen: hoe kan een plant zand vasthouden?",
+      "origin": "source",
+      "originLabel": "Regionale onderzoekscontext · Flora van Nederland en Waddenacademie",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "helmgras",
+        "wortelstokken",
+        "pioniersoorten",
+        "duinvorming",
+        "zout",
+        "successie",
+        "kustbescherming"
+      ],
+      "centralQuestion": "Hoe helpen pionierplanten om jonge duinen te vormen en in stand te houden?",
+      "context": "Langs de kust kunnen biestarwegras en later helmgras zand invangen en met wortels en wortelstokken vasthouden. De planten verschillen in hun tolerantie voor zout en overstuiving. Door de opbouw van duintjes kunnen omstandigheden veranderen en krijgen andere plantensoorten kansen.",
+      "lessonIdea": "Gebruik een doorsnede van strand, embry duin en ouder duin. Laat leerlingen voorspellen welke planten op welke plek kunnen groeien. Verbind wortels en wortelstokken aan het vasthouden van zand en bespreek dat duinvorming een samenspel is van wind, zand, water en vegetatie.",
+      "assignmentIdea": "Laat leerlingen een duinprofiel annoteren met biestarwegras, helmgras en abiotische factoren. Ze verklaren hoe planten zand invangen en welke gevolgen verstuiving, zout water en vegetatiebeheer kunnen hebben.",
+      "assessmentIdea": "Verklaar hoe helmgras met zijn wortelstokken bijdraagt aan duinvorming en waarom de omstandigheden op het strand en in oudere duinen verschillen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29A",
+          "rationale": "Duinen verbinden natuurbeheer, kustveiligheid en gebruik van de leefomgeving."
+        },
+        {
+          "code": "29B",
+          "rationale": "De context vraagt om verbanden tussen planten, zand, wind en water."
+        },
+        {
+          "code": "29C",
+          "rationale": "Leerlingen kunnen duinprofielen en vegetatiegegevens analyseren."
+        },
+        {
+          "code": "32A",
+          "rationale": "De aanpassingen en groei van kustplanten staan centraal."
+        },
+        {
+          "code": "33A",
+          "rationale": "Duinvorming is een landschapsvormend proces."
+        },
+        {
+          "code": "33B",
+          "rationale": "Zout, wind, water en neerslag bepalen de standplaats."
+        },
+        {
+          "code": "33C",
+          "rationale": "De opeenvolging van plantensoorten en het functioneren van duinsystemen worden besproken."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Flora van Nederland · Helm",
+          "url": "https://www.floravannederland.nl/planten/helm/"
+        },
+        {
+          "label": "Waddenacademie · Ontwikkeling van kustduinen",
+          "url": "https://www.waddenacademie.nl/wetenschap/wadweten/wadweten-2018/ontwikkeling-van-kustduinen/page"
+        }
+      ],
+      "sourceNote": "De context is gebaseerd op Flora van Nederland en Waddenacademie. Duinvorming is een samenspel van vegetatie, wind, golven en zandaanvoer; helmgras is niet de eerste plant die zich op elk strand kan vestigen.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met foto's van strand en duinen. Laat leerlingen beschrijven waar planten groeien en wat wortels met los zand kunnen doen.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen verklaar met een duinprofiel hoe vegetatie, zand en abiotische omstandigheden elkaar beïnvloeden. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord verbindt plantkenmerken zoals wortelstokken met zandinvang en houdt rekening met de opeenvolging van soorten en veranderende zout- en wateromstandigheden."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Introduceer biestarwegras en helmgras als planten die zand invangen. Leerlingen koppelen plantengroei aan de vorming van kleine duintjes.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Introduceer biestarwegras en helmgras als planten die zand invangen. Leerlingen koppelen plantengroei aan de vorming van kleine duintjes.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen verklaar met een duinprofiel hoe vegetatie, zand en abiotische omstandigheden elkaar beïnvloeden.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord verbindt plantkenmerken zoals wortelstokken met zandinvang en houdt rekening met de opeenvolging van soorten en veranderende zout- en wateromstandigheden."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Verbind plantkenmerken, zout, waterbeschikbaarheid en successie. Leerlingen verklaren waarom de plantensoorten niet overal op dezelfde plek groeien.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Verbind plantkenmerken, zout, waterbeschikbaarheid en successie. Leerlingen verklaren waarom de plantensoorten niet overal op dezelfde plek groeien.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen verklaar met een duinprofiel hoe vegetatie, zand en abiotische omstandigheden elkaar beïnvloeden.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord verbindt plantkenmerken zoals wortelstokken met zandinvang en houdt rekening met de opeenvolging van soorten en veranderende zout- en wateromstandigheden."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen een gradiënt van strand naar duin beschrijven en abiotische factoren benoemen.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen verklaar met een duinprofiel hoe vegetatie, zand en abiotische omstandigheden elkaar beïnvloeden.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord verbindt plantkenmerken zoals wortelstokken met zandinvang en houdt rekening met de opeenvolging van soorten en veranderende zout- en wateromstandigheden."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen een model maken van zandinvang, wortelgroei en veranderende standplaatscondities.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen een model maken van zandinvang, wortelgroei en veranderende standplaatscondities.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen verklaar met een duinprofiel hoe vegetatie, zand en abiotische omstandigheden elkaar beïnvloeden.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord verbindt plantkenmerken zoals wortelstokken met zandinvang en houdt rekening met de opeenvolging van soorten en veranderende zout- en wateromstandigheden."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer primaire successie en biobouwerschap: leerlingen leggen terugkoppelingen uit tussen vegetatie, sedimentatie en zoetwaterbeschikbaarheid en beoordelen menselijke ingrepen.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer primaire successie en biobouwerschap: leerlingen leggen terugkoppelingen uit tussen vegetatie, sedimentatie en zoetwaterbeschikbaarheid en beoordelen menselijke ingrepen.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen verklaar met een duinprofiel hoe vegetatie, zand en abiotische omstandigheden elkaar beïnvloeden.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord verbindt plantkenmerken zoals wortelstokken met zandinvang en houdt rekening met de opeenvolging van soorten en veranderende zout- en wateromstandigheden."
+        }
+      }
     }
   ]
 }
