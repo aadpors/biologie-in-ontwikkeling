@@ -14,9 +14,9 @@ De contexten bestaan uit zelf ontwikkelde BioScope-casussen en, waar passend, be
 
 ## Omvang en opbouw
 
-De bibliotheek bevat **95 contexten**:
+De bibliotheek bevat **97 contexten**:
 - **50 onderbouwcontexten** voor havo 1–3 en vwo 1–3;
-- **45 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
+- **47 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
 
 De onderbouwcollectie omvat onder meer organismen en bouw-functie, gezondheid, voortplanting, erfelijkheid, evolutie, ecologie, onderzoek, water, klimaat en Zeeuwse leefomgevingen.
 
@@ -65,9 +65,11 @@ De bovenbouwcollectie omvat:
 42. genetische variatie bij influenzavirussen en afweerherkenning.
 43. gehoor, evenwicht en neurale prikkelverwerking;
 44. voortplanting, larvale ontwikkeling en broedval van de Japanse oester in de Oosterschelde;
-45. embryonale ontwikkeling van het kuiken en de invloed van incubatieomstandigheden.
+45. embryonale ontwikkeling van het kuiken en de invloed van incubatieomstandigheden;
+46. differentiatie van stamcellen naar insulineproducerende bètacellen (M3);
+47. kleurwaarneming, partnerkeuze en sympatrische soortvorming bij Victoriameercichliden (P4).
 
-De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, de Oosterschelde, zilte landbouw, estuaria, mosselkweek, melkveehouderij, slootkanten en voedselproductie. De meest recente bovenbouwuitbreiding voegt onder meer mRNA-vaccins, mitochondriale overerving, DNA-herstel, biologische klok, scholeksteronderzoek, O8 seksualiteit, botremodellering, mosselkweek in de Oosterschelde, microalgenproductie en influenzavariatie toe. Daarmee worden O7 en O8 beter zichtbaar en krijgt de regionale voedselproductie meer diepgang. De O8-context is verplicht docentgestuurd en gebruikt uitsluitend fictieve situaties. De nieuwe contexten over gehoor, oesterreproductie en embryonale ontwikkeling vullen O5, O9 en O6 aan. Bij de kuikencasus wordt uitsluitend met bestaande beelden en gegevens gewerkt; er worden geen eieren uitgebroed in de klas. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
+De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, de Oosterschelde, zilte landbouw, estuaria, mosselkweek, melkveehouderij, slootkanten en voedselproductie. De meest recente bovenbouwuitbreiding voegt onder meer mRNA-vaccins, mitochondriale overerving, DNA-herstel, biologische klok, scholeksteronderzoek, O8 seksualiteit, botremodellering, mosselkweek in de Oosterschelde, microalgenproductie en influenzavariatie toe. Daarmee worden O7 en O8 beter zichtbaar en krijgt de regionale voedselproductie meer diepgang. De O8-context is verplicht docentgestuurd en gebruikt uitsluitend fictieve situaties. De nieuwe contexten over gehoor, oesterreproductie en embryonale ontwikkeling vullen O5, O9 en O6 aan. De context over stamcel-afgeleide bètacellen verdiept M3 vanuit een biomedische onderzoekstoepassing; de cichlidencasus voegt een tweede, niet-eilandgebonden voorbeeld van soortvorming toe voor P4. Die casus bevat ook tegenstrijdige onderzoeksresultaten om het verschil tussen een plausibel mechanisme en aangetoonde reproductieve isolatie te leren beoordelen. Bij de kuikencasus wordt uitsluitend met bestaande beelden en gegevens gewerkt; er worden geen eieren uitgebroed in de klas. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
 
 ## Leerjaar- en niveauopbouw
 
@@ -161,4 +163,4 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 Relevante tests:
 - `tests/contextenbibliotheek.test.mjs`: opbouw, profielvolledigheid, syllabus- en CE/SE-koppelingen, kerndoelen en uitsluiting van examendata;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters, bovenbouwprofielen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
-- `scripts/validate-site.mjs`: structurele controle van de 92 contexten en de ondersteunde leerjaarprofielen.
+- `scripts/validate-site.mjs`: structurele controle van de 97 contexten en de ondersteunde leerjaarprofielen.
