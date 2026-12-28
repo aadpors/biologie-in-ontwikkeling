@@ -386,7 +386,7 @@ test("de zevende uitbreiding verdiept M3 en P4 met twee inhoudelijk verschillend
   assert.equal(status("stamcel-naar-betacel-diabetes", "vwo", "M3"), "CE");
   assert.equal(status("cichliden-kleur-partnerkeuze-soortvorming", "havo", "P4"), "CE");
   assert.equal(status("cichliden-kleur-partnerkeuze-soortvorming", "vwo", "P4"), "CE");
-  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /geen algemene genezing/i);
+  assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /geen bewezen algemene genezing/i);
   assert.match(data.contexts.find(item => item.id === "cichliden-kleur-partnerkeuze-soortvorming").sourceNote, /reproductieve isolatie/i);
   const skills = id => entries.find(item => item.id === id).examSkills;
   const hasSkill = (items, code, track, title) => items.some(item =>
