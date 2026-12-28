@@ -482,6 +482,27 @@ test("leerjaarprofielen differentiëren begeleiding, opdracht en toetsing zonder
   }
 });
 
+test("vergelijkbare onderwerpen hebben een duidelijk eigen biologisch leerdoel", () => {
+  const lowerGlucose = data.contexts.find(item => item.id === "bloedsuiker-na-maaltijd");
+  const diabetes = data.contexts.find(item => item.id === "diabetes-glucoseregulatie");
+  assert.match(lowerGlucose.centralQuestion, /na een maaltijd/i);
+  assert.match(lowerGlucose.context, /fictieve meetreeks/i);
+  assert.match(diabetes.centralQuestion, /diabetes type 1 of type 2/i);
+  assert.match(diabetes.context, /verminderde gevoeligheid van doelcellen/i);
+  assert.match(diabetes.assignmentIdea, /insulineproductie/i);
+
+  const allopatric = data.contexts.find(item => item.id === "soortvorming-eilandpopulatie");
+  const sympatric = data.contexts.find(item => item.id === "cichliden-kleur-partnerkeuze-soortvorming");
+  assert.match(allopatric.context, /stichterpopulatie/i);
+  assert.match(allopatric.context, /genetische drift/i);
+  assert.match(allopatric.conceptualPath, /geografische barrière/i);
+  assert.match(sympatric.context, /in hetzelfde meer/i);
+  assert.match(sympatric.conceptualPath, /kleurwaarneming/i);
+  assert.match(sympatric.conceptualPath, /partnerkeuze/i);
+  assert.match(allopatric.transferTask, /Victoriameercichliden/i);
+  assert.match(sympatric.transferTask, /eilandpopulaties/i);
+});
+
 test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
   const entries = buildContextenbibliotheekEntries(data);
   assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
