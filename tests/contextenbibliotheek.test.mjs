@@ -433,8 +433,8 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
 test("alle records gebruiken dezelfde datastructuur en de bovenbouw is aan officiële SLO-contextgebieden gekoppeld", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const officialAreas = [
-    "Communicatie", "Duurzaamheid", "Energie", "Gezondheid en gezondheidszorg",
-    "Sport", "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"
+    "Duurzaamheid", "Energie", "Gezondheid of gezondheidszorg", "Sport",
+    "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"
   ];
   for (const entry of entries) {
     assert.ok(Array.isArray(entry.contextAreas), entry.id + ": contextAreas moet een array zijn.");
@@ -451,8 +451,13 @@ test("alle records gebruiken dezelfde datastructuur en de bovenbouw is aan offic
     "cichliden-kleur-partnerkeuze-soortvorming", "netvlies-lichtprikkel"
   ];
   for (const id of communicationCases) {
-    assert.ok(entries.find(entry => entry.id === id).contextAreas.includes("Communicatie"),
-      id + ": informatieoverdracht moet als contextgebied Communicatie herkenbaar zijn.");
+    assert.ok(!entries.find(entry => entry.id === id).contextAreas.includes("Communicatie"),
+      id + ": Communicatie is een vaardigheids-/biologiebegrip, geen officieel contextgebied.");
+  }
+  for (const id of ["cichliden-kleur-partnerkeuze-soortvorming", "stamcel-naar-betacel-diabetes"]) {
+    assert.ok(entries.find(entry => entry.id === id).examSkills.some(skill =>
+      skill.code === "A2" && skill.title === "Communiceren"),
+      id + ": de vaardigheid A2 Communiceren moet apart van contextgebieden herkenbaar blijven.");
   }
 });
 
@@ -524,6 +529,18 @@ test("havo en vwo gebruiken passende SLO-contextsoorten en deelnemersrollen", ()
         context.id + ": havo mag niet als wetenschappelijke context zijn geclassificeerd.");
     }
   }
+});
+
+test("de 2028 syllabi hebben volledige, niveaugebonden dekking van alle M-, O- en P-subdomeinen", () => {
+  const upper = data.contexts.filter(context => context.syllabusLinks.length > 0);
+  const codesFor = track => new Set(upper.flatMap(context =>
+    context.syllabusLinks.filter(link => link.track === track).map(link => link.newCode)));
+  const havo = [...Array(8)].map((_, i) => "M" + (i + 1))
+    .concat([...Array(9)].map((_, i) => "O" + (i + 1)), [...Array(5)].map((_, i) => "P" + (i + 1)));
+  const vwo = [...Array(8)].map((_, i) => "M" + (i + 1))
+    .concat([...Array(9)].map((_, i) => "O" + (i + 1)), [...Array(6)].map((_, i) => "P" + (i + 1)));
+  assert.deepEqual([...codesFor("havo")].sort(), havo.slice().sort(), "Havo moet alle 22 syllabus-subdomeinen vertegenwoordigen.");
+  assert.deepEqual([...codesFor("vwo")].sort(), vwo.slice().sort(), "Vwo moet alle 23 syllabus-subdomeinen vertegenwoordigen.");
 });
 
 test("iedere bovenbouwcontext heeft minstens twee inhoudelijke of contextuele bronnen naast syllabus en SLO", () => {
