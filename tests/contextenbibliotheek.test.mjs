@@ -28,7 +28,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
   }
 });
 
-test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", () => {
+test("de eerste set bevat vijftien inhoudelijk verschillende onderbouwcontexten", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
   assert.equal(new Set(ids).size, 97, "Context-ID's moeten uniek zijn.");
@@ -54,7 +54,7 @@ test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", ()
   }
 });
 
-test("de tweede uitbreiding vult de menselijke fysiologie, celbiologie en voortplanting aan", () => {
+test("menselijke fysiologie, celbiologie en voortplanting zijn breed vertegenwoordigd", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const addedIds = [
     "cellen-onder-de-microscoop", "longen-en-gaswisseling", "pupilreflex-licht",
@@ -76,7 +76,7 @@ test("de tweede uitbreiding vult de menselijke fysiologie, celbiologie en voortp
     .goalLinks.some(goal => goal.code === "32D"), "Relationele en seksuele gezondheid moet inhoudelijk terugkomen.");
 });
 
-test("de derde uitbreiding verbreedt voortplanting, seksuele gezondheid en seizoensbiologie", () => {
+test("voortplanting, seksuele gezondheid en seizoensbiologie zijn breed vertegenwoordigd", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const addedIds = [
     "menstruatiecyclus-hormonen", "soa-overdracht-en-preventie",
@@ -173,7 +173,7 @@ test("onderbouw start zonder veronderstelde voorkennis; bovenbouw groeit naar ei
     upper.cohortGuidance["vwo-6"].assessmentExpectation);
 });
 
-test("de 19 bovenbouwcontexten koppelen CE en SE correct en bieden de passende leerjaren", () => {
+test("een representatieve selectie van bovenbouwcontexten heeft correcte CE/SE-koppelingen en passende leerjaren", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const addedIds = [
     "dna-sporen-forensisch-onderzoek", "genexpressie-celdifferentiatie",
@@ -214,7 +214,7 @@ test("de 19 bovenbouwcontexten koppelen CE en SE correct en bieden de passende l
 });
 
 
-test("de vierde uitbreiding vult ontbrekende examenonderdelen en SE-contexten aan", () => {
+test("aanvullende contexten vullen ontbrekende examenonderdelen en SE-contexten aan", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const addedIds = [
     "lactase-enzymwerking", "precisiefermentatie-micro-organismen",
@@ -266,7 +266,7 @@ test("de vierde uitbreiding vult ontbrekende examenonderdelen en SE-contexten aa
   assert.equal(status("biodiversiteit-oeverindex", "vwo", "P5"), "SE");
 });
  
-test("de vijfde uitbreiding verbreedt genetica, gedrag, gezondheid, ecologie en voedselproductie", () => {
+test("genetica, gedrag, gezondheid, ecologie en voedselproductie zijn verder verdiept", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const addedIds = ["mrna-vaccin-eiwitsynthese","mitochondriale-overerving-energie","uv-schade-dna-herstel","biologische-klok-licht-melatonine","scholekster-gedrag-ethogram","seksualiteit-gezondheid-grenzen","botweefsel-remodellering-belasting","mosselkweek-oosterschelde-nutriënten","microalgen-omega3-voedselproductie","influenza-antigene-verandering"];
   for (const id of addedIds) {
@@ -319,7 +319,7 @@ test("de vijfde uitbreiding verbreedt genetica, gedrag, gezondheid, ecologie en 
   assert.equal(addedIds.length, 10);
 });
  
-test("de zesde uitbreiding vult O5, O6 en O9 aan met drie onderscheidende contexten", () => {
+test("O5, O6 en O9 zijn met drie onderscheidende contexten aangevuld", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const addedIds = ["gehoor-evenwicht-prikkel-verwerking","oesterlarven-broedval-oosterschelde","kuiken-embryonale-ontwikkeling-incubatie"];
   for (const id of addedIds) {
@@ -357,7 +357,7 @@ test("de zesde uitbreiding vult O5, O6 en O9 aan met drie onderscheidende contex
   assert.equal(addedIds.length, 3);
 });
 
-test("de zevende uitbreiding verdiept M3 en P4 met twee inhoudelijk verschillende contexten", () => {
+test("M3 en P4 zijn met twee inhoudelijk verschillende contexten verdiept", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const addedIds = ["stamcel-naar-betacel-diabetes", "cichliden-kleur-partnerkeuze-soortvorming"];
   for (const id of addedIds) {
