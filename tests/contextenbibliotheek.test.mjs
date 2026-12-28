@@ -686,9 +686,13 @@ test("iedere context heeft minimaal twee herleidbare bronnen met unieke HTTPS-UR
     assert.ok(entry.sources.length >= 2, entry.id + ": minimaal twee inhoudelijke bronnen vereist.");
     assert.equal(new Set(entry.sources.map(source => source.url)).size, entry.sources.length,
       entry.id + ": dubbele bron-URL gevonden.");
+    assert.equal(new Set(entry.sources.map(source => source.label)).size, entry.sources.length,
+      entry.id + ": elke bron moet een eigen, onderscheidend label hebben.");
     for (const source of entry.sources) {
       assert.ok(source.label && /^https:\/\//.test(source.url),
         entry.id + ": bronlabel of HTTPS-link ontbreekt.");
+      assert.doesNotMatch(source.label, /^(bron|achtergrond|informatie|onderzoek|website|artikel)(?:\\s|$)/i,
+        entry.id + ": te algemeen bronlabel " + source.label);
     }
   }
   assert.doesNotMatch(JSON.stringify(data), /Laat hen\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\b/i);
