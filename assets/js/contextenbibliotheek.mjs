@@ -391,7 +391,7 @@ export function mountContextenbibliotheek(options) {
         ? '<p class="cb-card-concepts">' + escapeHtml(cardLabels.join(" · ")) + (entry.concepts.length > 2 ? " +" + (entry.concepts.length - 2) : "") + '</p>'
         : '<p class="cb-card-concepts">Nog geen thema of concept gekoppeld</p>';
       const metadata = displayLevel(entry.level) + (entry.year ? " · " + entry.year : "") + (entry.period ? " · tijdvak " + entry.period : "");
-      return '<button type="button" class="cb-context-card' + (entry.id === selectedId ? ' is-selected' : '') + '" data-cb-select="' + escapeHtml(entry.id) + '" aria-pressed="' + String(entry.id === selectedId) + '">' +
+      return '<button type="button" class="cb-context-card' + (entry.id === selectedId ? ' is-selected' : '') + '" data-cb-select="' + escapeHtml(entry.id) + '" aria-pressed="' + String(entry.id === selectedId) + '" data-tip="Selecteer deze context om de fragmenten en curriculumkoppelingen te bekijken.">' +
         '<span class="cb-card-main"><strong>' + escapeHtml(entry.title) + '</strong><span class="cb-card-meta">' + escapeHtml(metadata) + ' · ' + entry.fragmentCount + ' fragmenten · ' + entry.questionCount + ' vragen</span>' +
         more + '<span class="cb-card-tags">' + tags.join("") + '</span></span><span class="cb-card-arrow" aria-hidden="true">›</span></button>';
     }).join("");
@@ -430,7 +430,7 @@ export function mountContextenbibliotheek(options) {
       if (!safeUrl) return "";
       const title = fragment.title || "Contextfragment " + (index + 1);
       const page = fragment.pageNumber ? " · examenpagina " + fragment.pageNumber : "";
-      return '<a class="cb-fragment" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer" title="Open fragment op volledige grootte">' +
+      return '<a class="cb-fragment" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer" title="Open fragment op volledige grootte" data-tip="Open dit examenfragment op ware grootte in een nieuw tabblad.">' +
         '<span>' + escapeHtml(title + page) + '</span><img src="' + escapeHtml(safeUrl) + '" alt="' + escapeHtml(title) + '" loading="lazy"></a>';
     }).join("");
     const pageMeta = entry.sourcePages.length ? " · examenpagina's " + entry.sourcePages.join(", ") : "";
@@ -444,7 +444,7 @@ export function mountContextenbibliotheek(options) {
       '<section class="cb-detail-section"><h4>Syllabusonderdelen</h4>' + syllabusHtml + '</section>' +
       goalHtml +
       '<section class="cb-detail-section"><h4>Contextfragmenten</h4>' + (fragmentHtml || '<p class="cb-muted">Voor deze context zijn geen bronfragmentafbeeldingen beschikbaar.</p>') + '</section>' +
-      '<div class="cb-detail-actions"><button type="button" class="btn primary" id="cb-use-questions"' + (entry.questionIds.length ? "" : " disabled") + '>Voeg bijbehorende examenvragen toe aan oefenset</button></div>';
+      '<div class="cb-detail-actions"><button type="button" class="btn primary" id="cb-use-questions" data-tip="Open Oefensets examenopgaven met de vragen uit deze context alvast geselecteerd."' + (entry.questionIds.length ? "" : " disabled") + '>Voeg bijbehorende examenvragen toe aan oefenset</button></div>';
     const useButton = detailRoot.querySelector("#cb-use-questions");
     if (useButton && typeof options.onUseContextQuestions === "function") {
       useButton.addEventListener("click", () => options.onUseContextQuestions(entry.id, entry.questionIds.slice()));
