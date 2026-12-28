@@ -12536,7 +12536,7 @@
         "concept_code": "O1.2 Fotosynthese",
         "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen fotosynthese en de invloed van licht of beschikbare grondstoffen op assimilatie. De vraag vraagt om   zonlicht/licht/lichtintensiteit 1 Uit de uitleg moet blijken dat   (door het gebrek aan zonlicht) in de; dat sluit aan bij O1.2 Fotosynthese.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -12566,7 +12566,24 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "0c1d07ebc3a1c010e66f473fe06b943e6620a860c4409900ef8f15104403b691",
+        "bundleSha256": "c39f5cf0fe256cd31ddf298dc2cd89112593993e282f7549ff21fbe2dcea32b3",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om de abiotische factor (zonlicht) te noemen en uit te leggen waarom de overlevingskans van de kwal afneemt door het gebrek aan licht. Het correctievoorschrift vereist expliciet een uitleg over de afname van fotosynthese en de productie van organische stoffen in de algen. Dit sluit aan bij subdomein O1.2 (Fotosynthese), specificatie 1 (het belang van fotosynthese als basis voor assimilatie en dissimilatie). Het beheersingsniveau 'verklaren' met het werkwoord 'Uitleggen' is passend voor het verband leggen tussen de abiotische factor en het biologische proces.",
+        "issues": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     },
     {
       "id": "ha22t3-q12",
@@ -12582,7 +12599,7 @@
         "concept_code": "Onderzoeken",
         "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen het interpreteren, verwerken of kwantitatief analyseren van onderzoeksgegevens. De vraag vraagt om voorbeeld van een juist aangevuld diagram:   voor de doorgetrokken lijnen van nitraatconcentratie die (op; dat sluit aan bij Onderzoeken.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -12613,7 +12630,25 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "8cb3fc8af1b8741ed2952341f06961d392e5a51cff4ac7ddef8eecb3e3ba065a",
+        "bundleSha256": "fa5e702e25a308ceed1940f0d123f975f7fd3baa6c55315c13facdc4c7acf1a2",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": null,
+        "reviewerRationale": "",
+        "issues": [
+          "additional_1_invalid_skill_specification_ref",
+          "additional_1_invalid_skill_mastery_fields"
+        ]
+      }
     },
     {
       "id": "ha22t3-q13",
@@ -12629,7 +12664,7 @@
         "concept_code": "P1.3 Dynamiek en evenwicht",
         "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen veranderingen en het bewaren of verstoren van evenwicht in ecosystemen. De vraag vraagt om eutrofiëring/vermesting Opmerking Aan het antwoord ‘overbemesting’, geen scorepunt toekennen.; dat sluit aan bij P1.3 Dynamiek en evenwicht.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -12660,7 +12695,24 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "2f33cbfd21c748b9188b68e2a2a837c29f26b477883dcd2d9fd63d542ed26c10",
+        "bundleSha256": "34a0dce72d9bd00b993219d685774fd5bc478530f0c1f5e012f8d5cad823dd26",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om de biologische naam van de toename van de concentratie van mineralen (nitraat en fosfaat) in water, wat leidt tot algenbloei. Het correcte antwoord is 'eutrofiëring' of 'vermesting'. Dit proces beschrijft hoe menselijk handelen (in dit geval de aanleg van het bassin en de toevoer van nutriënten) de zelfregulatie van het ecosysteem beïnvloedt, wat direct aansluit bij subdomein P1.3 (Dynamiek en evenwicht), specificatie 4 ('beargumenteren hoe de mens de zelfregulatie van ecosystemen beïnvloedt'). De taak is het benoemen van de vakterm, wat het beheersingsniveau 'benoemen' met het werkwoord 'Benoemen' oplevert.",
+        "issues": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     },
     {
       "id": "ha22t3-q14",
@@ -12676,7 +12728,7 @@
         "concept_code": "P1.2 Kringloop",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt welke bacteriegroepen de nitraatconcentratie in water verlagen; dit betreft de omzetting van stikstofverbindingen in de stikstofkringloop.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -12707,7 +12759,24 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "9e98ab21b9c872cc96976f78d699ee29064e2b08f385e33d4a2f0324403d8658",
+        "bundleSha256": "21501173a50229730fb42371371f3429c57cfab8ba626e027f6f88534a68c8a7",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om te bepalen of vier specifieke bacteriegroepen de nitraatconcentratie in het water verhogen of verlagen. Dit vereist kennis van de stikstofkringloop (denitrificatie, nitrificatie, ammonificatie, stikstoffixatie) en het toelichten van de effecten van deze processen op de concentratie van een specifiek element (nitraat). Dit sluit aan bij subdomein P1.2 Kringloop, specificatie 2 (benoemen welke processen van invloed zijn op kringlopen van elementen). Het beheersingsniveau 'verklaren' met het werkwoord 'Toelichten' is passend omdat de kandidaat de richting van de concentratieverandering moet kunnen onderbouwen op basis van de biochemische processen.",
+        "issues": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     },
     {
       "id": "ha22t3-q15",
@@ -12723,7 +12792,7 @@
         "concept_code": "P4.3 Selectie",
         "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen selectiedruk, verschillen in overleving en veranderingen in populaties. De vraag vraagt om voorbeelden van een juist antwoord:   Grootte: door een net worden alleen de grote vissen gevangen.   Ont; dat sluit aan bij P4.3 Selectie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -12754,7 +12823,24 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "6519f76cc7bc6faea207b7817a396f60b9a938462b8eb00cd12b274b373939a7",
+        "bundleSha256": "f35a4965e0088bb1582afd0cec5c57dc9ef7f43248985b7752826b268e8d2526",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om een eigenschap van zwaarddragers te noemen die verschilt tussen regulatie met een net en met een predator, en een verklaring te geven voor het verschil in populatie. Dit toetst het begrip natuurlijke selectie en de invloed van selectiedruk op populaties, wat direct aansluit bij subdomein P4.3 (Selectie). De officiële specificatie 1 luidt 'uitleggen dat adaptaties van populaties door selectie van organismen tot stand komen'. Het correctievoorschrift bevestigt dit door te vragen om een eigenschap (adaptatie) en een verklaring (selectieproces). Het beheersingsniveau 'verklaren' met het werkwoord 'uitleggen' komt exact overeen met de formulering in de syllabus.",
+        "issues": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     },
     {
       "id": "ha22t3-q16",
@@ -12768,9 +12854,21 @@
         "endterm_code": "P3",
         "endterm_label": "P3 · Interactie in ecosystemen",
         "concept_code": "P3.1 Voedselrelatie",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om voorbeelden van een juist antwoord:   De predator eet ook andere soorten, waardoor deze verdwijnen.   Er ; dat sluit aan bij P3.1 Voedselrelatie.",
+        "rationale": "De vraag vraagt om het beschrijven van een probleem (gevolg) dat ontstaat door het introduceren van een predator in een bestaand ecosysteem, wat direct betrekking heeft op voedselrelaties en de impact daarvan op de populatiedynamiek.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "P3.1, specificatie 1",
+        "mastery_level": "benoemen",
+        "mastery_verb": "Beschrijven",
+        "evidence": "De vraag vraagt: 'Beschrijf zo'n probleem.' waarbij het probleem betrekking heeft op de gevolgen van het introduceren van een predator in het ecosysteem van het bassin.",
+        "additional_matches": [],
+        "uncertainties": [],
+        "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+        "status": "mapped",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "official_codes": [
+          "D4"
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -12801,7 +12899,22 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "complete",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "09a6a2e6002f3ba0a4d2f790707cea25694c2441b2c03c0b9cd3db6f09bfad70",
+        "bundleSha256": "680a0c132c5c5bf122c47a7b8876cc7b2a6afba89d8f80572bd581d23aec521f",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om een probleem te beschrijven dat ontstaat door het introduceren van een predator in het ecosysteem van het bassin. Het correctievoorschrift accepteert antwoorden die betrekking hebben op voedselrelaties (predator-prey interacties, concurrentie, verdwijnen van prooisoorten). Dit sluit aan bij subdomein P3.1 (Voedselrelatie), specificatie 1 (beschrijven welke voedselrelaties tussen organismen er zijn). Het beheersingsniveau is 'benoemen' met het werkwoord 'beschrijven' conform de specificatie.",
+        "issues": []
+      }
     },
     {
       "id": "ha22t3-q17",
@@ -12815,9 +12928,21 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag benoemt accommodatie: de verandering van de ooglens om beelden scherp op het netvlies te projecteren.",
+        "rationale": "De vraag vraagt naar de wetenschappelijke naam voor het aanpassen van de ooglens om beelden scherp op het netvlies te krijgen, wat de kern is van vorm-functie denken (accommodatie).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt om de wetenschappelijke naam van het aanpassen van de ooglens om beelden scherp op het netvlies te krijgen.",
+        "additional_matches": [],
+        "uncertainties": [],
+        "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+        "status": "mapped",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "official_codes": [
+          "A11"
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -12847,7 +12972,22 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "complete",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "95df9a4f678948aa45507b1cf6d0384f1467df33ce85ab28df48894363d2a4e1",
+        "bundleSha256": "0eeb65d6fd265fdb7c08b442c764f86693ea339b33fbf3de332d2b0f1934789a",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om de wetenschappelijke naam (accommodatie) van het aanpassen van de ooglens om beelden scherp op het netvlies te krijgen. Dit toetst het inzicht in de relatie tussen de vorm/bouw (ooglens) en de functie (scherpstellen), wat direct aansluit bij subdomein A11 Vorm-functie denken.",
+        "issues": []
+      }
     },
     {
       "id": "ha22t3-q18",
@@ -12861,9 +13001,21 @@
         "endterm_code": "A11",
         "endterm_label": "A11 · Vorm-functie denken",
         "concept_code": "Vorm-functie denken",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verbindt de vorm en werking van ooglens en oogas met het scherpstellen bij bijziendheid.",
+        "rationale": "De vraag vereist het leggen van een verband tussen de vorm van het oog (oogaslengte) en de functie van de ooglens en bril (accommodatie en correctie bij bijziendheid).",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A11",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt naar de energie die nodig is voor scherpstellen (functie van accommodatie) en het type lens (vorm van correctie) in relatie tot de bijziendheid (verandering in vorm van het oog).",
+        "additional_matches": [],
+        "uncertainties": [],
+        "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+        "status": "mapped",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "official_codes": [
+          "A11"
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -12893,7 +13045,22 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "complete",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "06fcce6f7893e762786281e8455a8ffd4b7c0496d2c83b7d99ef3801c9c03c58",
+        "bundleSha256": "96a407d95f81db68d946e4082b2aaf8d151417b176a660dfb3471159b6745890",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag toetst of de kandidaat kan redeneren over de relatie tussen de vorm (lengte van de oogas) en de functie (scherpstellen) van het oog, en de consequenties daarvan voor de benodigde correctie (bolle/holle lenzen). Dit sluit aan bij domein A11 (Vorm-functie denken).",
+        "issues": []
+      }
     },
     {
       "id": "ha22t3-q19",
@@ -12909,7 +13076,7 @@
         "concept_code": "Vorm-functie denken",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verbindt ontspanning van iris- en straalvormige spieren met de verandering van pupilgrootte en lensvorm.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -12939,7 +13106,24 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "72e0bf2fb140c496eb2d415f46c4cc5a1d83dfc5e8fbd84e5e708b906d2a5d5f",
+        "bundleSha256": "cf436de40baf824a015a9f39613567ab46e1093fbfd181c461c10dda771a06ec",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag toetst of de kandidaat kan redeneren over de relatie tussen de werking van spieren (kringspier van de iris en spier in het straalvormig lichaam) en de vorm van de pupil en de lens. Dit sluit exact aan bij de eindterm van subdomein A11 (Vorm-functie denken). Voor domein A is het beheersingsniveau 'vaardigheid' en het werkwoord 'n.v.t.'.",
+        "issues": [
+          "independent_model_review_failed_or_disagreed"
+        ]
+      }
     },
     {
       "id": "ha22t3-q20",
@@ -12953,9 +13137,21 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeelden van een juist antwoord:   Een niet-behandeld oog uit de atropine-groep (1b) is evenveel diopt; dat sluit aan bij Onderzoeken.",
+        "rationale": "De vraag vraagt de kandidaat om op basis van grafiekgegevens (afbeelding 2) te concluderen dat er geen sprake is van een placebo-effect door de resultaten van de controlegroepen te vergelijken.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De kandidaat moet de afname in brilsterkte van de placebo-behandelde ogen (2a) vergelijken met de niet-behandelde ogen (2b of 1b) om aan te tonen dat de verandering niet door het placebo-effect komt.",
+        "additional_matches": [],
+        "uncertainties": [],
+        "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+        "status": "mapped",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "official_codes": [
+          "A5"
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -12986,7 +13182,22 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "complete",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "925eaa695168be8246d8c148dc9f6e756e3d8797bcced3aef462a35c04dcad91",
+        "bundleSha256": "402647806f8bb5a606b955212f269bc8033f68666f51ade5c5857590de7e19ae",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag vraagt om aan de hand van de grafiek (afbeelding 2) te toelichten dat er geen placebo-effect is. Dit vereist het interpreteren van meetgegevens en het trekken van een conclusie uit de resultaten van een uitgevoerd onderzoek. Dit komt overeen met subdomein A5 (Onderzoeken), specifiek specificatie 8 (conclusies trekken). Voor domein A is het beheersingsniveau 'vaardigheid' en het werkwoord 'n.v.t.'.",
+        "issues": []
+      }
     },
     {
       "id": "ha22t3-q21",
@@ -13000,9 +13211,21 @@
         "endterm_code": "A5",
         "endterm_label": "A5 · Onderzoeken",
         "concept_code": "Onderzoeken",
-        "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert de juiste controlegroep in een onderzoek naar de werking van atropine; dit betreft experimenteel onderzoek.",
+        "rationale": "De vraag vraagt de leerling om de controlegroep te identificeren in een experimenteel onderzoek naar de werking van atropine.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "reviewed_against_ce_2028_specifications",
+        "specification_ref": "A5",
+        "mastery_level": "vaardigheid",
+        "mastery_verb": "n.v.t.",
+        "evidence": "De vraag vraagt: 'Welke groep ogen vormde deze controlegroep?', wat het herkennen van de opzet van een experimenteel onderzoek betreft.",
+        "additional_matches": [],
+        "uncertainties": [],
+        "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
+        "status": "mapped",
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
+        "official_codes": [
+          "A5"
+        ]
       },
       "from2029": {
         "status": "mapped",
@@ -13033,7 +13256,22 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "complete",
+        "method": "two_model_cloudflare_review",
+        "reviewPromptVersion": 3,
+        "sourceFingerprint": "d9a7af0c89ad4b8b582047e54e6bb410a606c98c7f3053fb8f45cdb613fc50b2",
+        "bundleSha256": "6cb94f25dfe56ee620a33ae013f90b8f032f4500d3083c19dc14d1734cfc95b0",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-28T04:00:54.063Z",
+        "verifierVerdict": "pass",
+        "reviewerRationale": "De vraag toetst de herkenning van de controlegroep (groep 2a: placebo, behandeld oog) binnen een experimenteel onderzoek naar de werking van atropine. Dit sluit aan bij domein A5 (Onderzoeken), specifiek het evalueren van de uitvoering van een onderzoek. Het correctievoorschrift bevestigt dit met antwoord C.",
+        "issues": []
+      }
     },
     {
       "id": "ha22t3-q22",
