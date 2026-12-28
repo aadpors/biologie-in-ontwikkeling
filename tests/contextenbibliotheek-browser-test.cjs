@@ -94,7 +94,16 @@ const mockModule = [
     await page.locator("#cb-filter-cohort").selectOption("havo-1");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
     assert.match(await page.locator("#cb-context-detail").innerText(), /HAVO 1/);
-    assert.match(await page.locator("#cb-context-detail").innerText(), /niet uit van formele voorkennis/i);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /formele voorkennis.*niet nodig/i);
+
+    const lowerProfileTexts = [];
+    for (const cohort of ["havo-1", "havo-2", "havo-3", "vwo-1", "vwo-2", "vwo-3"]) {
+      await page.locator("#cb-filter-cohort").selectOption(cohort);
+      lowerProfileTexts.push(await page.locator("#cb-context-detail .cb-cohort-card").innerText());
+    }
+    assert.equal(new Set(lowerProfileTexts).size, 6,
+      "De zes onderbouwprofielen moeten inhoudelijk verschillen.");
+    await page.locator("#cb-filter-cohort").selectOption("havo-1");
 
     await page.locator("#cb-filter-cohort").selectOption("vwo-3");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
