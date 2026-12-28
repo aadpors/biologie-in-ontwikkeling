@@ -31,7 +31,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
 test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 30, "Context-ID's moeten uniek zijn.");
+  assert.equal(new Set(ids).size, 50, "Context-ID's moeten uniek zijn.");
   for (const id of [
     "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
     "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
@@ -74,6 +74,24 @@ test("de tweede uitbreiding vult de menselijke fysiologie, celbiologie en voortp
   }
   assert.ok(entries.find(item => item.id === "puberteit-ontwikkeling-en-grenzen")
     .goalLinks.some(goal => goal.code === "32D"), "Relationele en seksuele gezondheid moet inhoudelijk terugkomen.");
+});
+
+test("de derde uitbreiding verbreedt voortplanting, seksuele gezondheid en seizoensbiologie", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const addedIds = [
+    "menstruatiecyclus-hormonen", "soa-overdracht-en-preventie",
+    "vleermuizen-echolocatie", "egel-winterslaap-vetreserves", "natuurkalender-seizoensritme"
+  ];
+  for (const id of addedIds) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry, "Ontbrekende derde uitbreiding: " + id);
+    assert.ok(entry.sources.length > 0, id + ": bronverwijzing ontbreekt.");
+    assert.ok(entry.lessonIdea && entry.assignmentIdea && entry.assessmentIdea, id + ": lesingang, opdracht of toetsvraag ontbreekt.");
+    assert.equal(Object.keys(entry.cohortGuidance).length, 6, id + ": niet alle leerjaarprofielen zijn aanwezig.");
+  }
+  const healthGoals = entries.flatMap(entry => entry.goalLinks.map(goal => goal.code));
+  assert.ok(healthGoals.filter(code => code === "32D").length >= 4,
+    "Relationele en seksuele gezondheid moet vanuit meerdere contexten benaderd worden.");
 });
 
 test("de examendataset vult de bibliotheek niet meer", () => {
