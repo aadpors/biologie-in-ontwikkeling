@@ -74,28 +74,10 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   }));
   assert.equal(answerPanelPlacement.insideAnswerPanel, true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld: " + JSON.stringify(answerPanelPlacement));
-  // Put the trigger in the center of the viewport, allowing the browser to
-  // scroll its actual nearest scrollable ancestor rather than assuming that
-  // the document window owns every scroll position.
-  await page.evaluate(() => {
-    document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
-    document.body.style.setProperty("scroll-behavior", "auto", "important");
-  });
+  // Let the browser scroll every relevant ancestor, including nested
+  // overflow containers. Do not assume the document window owns this element.
   await link.evaluate(element => {
-    const root = document.scrollingElement;
-    const rect = element.getBoundingClientRect();
-    const targetTop = root.scrollTop + rect.top - (window.innerHeight - rect.height) / 2;
-    // Assigning the actual scrolling element's scrollTop cancels any older
-    // smooth-scroll animation and creates a deterministic test baseline.
-    root.scrollTop = Math.max(0, targetTop);
-    // Explicitly interrupt any smooth window.scrollTo() started while the
-    // practice set was activated. Assigning scrollTop alone does not reliably
-    // cancel an already-running programmatic smooth-scroll animation.
-    window.scrollTo({
-      left: root.scrollLeft,
-      top: root.scrollTop,
-      behavior: "instant"
-    });
+    element.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
   });
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
@@ -104,7 +86,18 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   const positionedTrigger = await link.boundingBox();
   const targetTriggerVisible = await link.evaluate(element => {
     const rect = element.getBoundingClientRect();
-    return rect.top >= 0 && rect.bottom <= window.innerHeight;
+    if (rect.top < 0 || rect.bottom > window.innerHeight) return false;
+    for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      const scrollableY = /^(auto|scroll|overlay)$/.test(style.overflowY) &&
+        node.scrollHeight > node.clientHeight + 1;
+      if (!scrollableY) continue;
+      const bounds = node.getBoundingClientRect();
+      const clipTop = bounds.top + node.clientTop;
+      const clipBottom = clipTop + node.clientHeight;
+      if (rect.top < clipTop - 1 || rect.bottom > clipBottom + 1) return false;
+    }
+    return true;
   });
   assert.equal(targetTriggerVisible, true,
     "De aangeklikte chatknop moet vóór de nulmeting volledig in beeld staan.");
