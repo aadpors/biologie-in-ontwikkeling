@@ -4,7 +4,7 @@ export const CLOUDFLARE_MODELS = Object.freeze({
   binasVerifier: "@cf/qwen/qwen3.8-27b"
 });
 
-export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 6;
+export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 7;
 
 export function isDailyFreeNeuronAllocationExhausted(message) {
   return /used up your daily free allocation of [\d,]+ neurons|daily free allocation (?:of [\d,]+ neurons )?exhausted/i
