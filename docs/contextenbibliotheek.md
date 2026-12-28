@@ -150,7 +150,7 @@ De docent kan filteren op:
 6. biologisch concept;
 7. klas of examenfase (havo 1–5 en vwo 1–6, voor zover een context voor die fase is uitgewerkt);
 8. SLO-contextgebied;
-9. examenonderdeel (centraal examen of schoolexamen).
+9. examenonderdeel (centraal examen of schoolexamen). De CE/SE-filter wordt gecombineerd met het niveaufilter: bij HAVO + CE tellen alleen havo-CE-koppelingen mee; vwo-koppelingen tellen daar niet mee.
 
 De detailweergave toont de centrale vraag, de context, biologische concepten, SLO-kerndoelen waar relevant, examenprogramma- en syllabusonderdelen, vaardigheden, lesideeën, opdracht, toetsidee, leerjaarprofielen en bronnen.
 
