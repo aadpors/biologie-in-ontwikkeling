@@ -552,6 +552,34 @@ for (const context of contextLibraryData.contexts) {
     assert.ok(!(forbidden in context), context.id + ': examendatasetveld ' + forbidden + ' hoort niet in de onderwijsbibliotheek');
   }
 }
+
+// Onderbouwprofielen moeten niet alleen per leerjaar verschillen, maar ook per context.
+// Zo voorkomt de validator dat één generieke lesaanpak of toetsverwachting op 50 onderwerpen staat.
+const lowerContextData = contextLibraryData.contexts.filter(context => !(context.syllabusLinks || []).length);
+for (const cohort of lowerContextCohorts) {
+  for (const field of ['lessonApproach', 'assignmentDemand', 'assessmentExpectation']) {
+    const values = lowerContextData.map(context => context.cohortGuidance?.[cohort]?.[field] || '');
+    assert.equal(new Set(values).size, lowerContextData.length,
+      cohort + ': ' + field + ' moet per onderbouwcontext inhoudelijk eigen zijn');
+  }
+}
+for (const context of lowerContextData) {
+  for (const cohort of lowerContextCohorts) {
+    const profile = context.cohortGuidance[cohort];
+    assert.ok(profile.lessonApproach.includes(context.centralQuestion),
+      context.id + ': lesaanpak ' + cohort + ' sluit niet aan op de centrale vraag');
+    assert.ok(profile.assignmentDemand.includes(context.biologyConcepts[0]),
+      context.id + ': opdrachtdemand ' + cohort + ' benut het eerste kernconcept niet');
+    assert.ok(profile.assessmentExpectation.includes(context.centralQuestion),
+      context.id + ': toetsverwachting ' + cohort + ' sluit niet aan op de centrale vraag');
+  }
+  if (/seksualiteit|soa|hpv|menstruatie|puberteit|grenzen/i.test(context.id)) {
+    for (const cohort of lowerContextCohorts) {
+      assert.match(context.cohortGuidance[cohort].lessonApproach, /vraag nooit naar persoonlijke ervaringen/i,
+        context.id + ': docentregie rond persoonlijke gegevens ontbreekt');
+    }
+  }
+}
 const contextGoalCodes = new Set(contextLibraryData.contexts.flatMap(context =>
   (context.goalLinks || []).map(goal => goal.code)
 ));
