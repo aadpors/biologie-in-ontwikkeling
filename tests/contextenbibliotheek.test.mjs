@@ -161,7 +161,7 @@ test("onderbouw start zonder veronderstelde voorkennis; bovenbouw groeit naar ei
   const entries = buildContextenbibliotheekEntries(data);
   const lower = entries.find(entry => entry.id === "teken-in-het-groen");
   assert.match(lower.cohortGuidance["havo-1"].priorKnowledge, /ga uit van alledaagse ervaringen; formele voorkennis.*is niet nodig/i);
-  assert.match(lower.cohortGuidance["vwo-1"].priorKnowledge, /ga uit van alledaagse ervaringen; formele voorkennis.*is niet nodig/i);
+  assert.match(lower.cohortGuidance["vwo-1"].priorKnowledge, /start bij concrete waarneming en alledaagse ervaring/i);
   assert.notEqual(lower.cohortGuidance["havo-1"].assessmentExpectation,
     lower.cohortGuidance["havo-3"].assessmentExpectation);
   const upper = entries.find(entry => entry.id === "dna-sporen-forensisch-onderzoek");
