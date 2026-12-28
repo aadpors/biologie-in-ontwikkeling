@@ -280,7 +280,7 @@ const mockModule = [
     const cichlidDetail = await page.locator("#cb-context-detail").innerText();
     assert.ok(cichlidDetail.includes("HAVO · CE · P4 (F2)"));
     assert.ok(cichlidDetail.includes("VWO · CE · P4 (F2)"));
-    assert.ok(!cichlidDetail.includes("Communicatie"));
+    assert.ok(cichlidDetail.includes("Communicatie"));
     assert.ok(cichlidDetail.includes("Wereldbeeld"));
     assert.ok(cichlidDetail.includes("A15 · HAVO · Contexten"));
     assert.ok(cichlidDetail.includes("A16 · VWO · Contexten"));
@@ -292,9 +292,9 @@ const mockModule = [
     await waitForCount(1);
     const participantDetail = await page.locator("#cb-context-detail").innerText();
     assert.match(participantDetail, /Van context naar biologische verklaring/);
-    assert.match(participantDetail, /HAVO · leefwereldcontext/i);
+    assert.match(participantDetail, /HAVO · A15 · leefwereldcontext/i);
     assert.match(participantDetail, /lid van een sportvereniging/i);
-    assert.match(participantDetail, /VWO · wetenschappelijke context/i);
+    assert.match(participantDetail, /VWO · A16 · wetenschappelijke context/i);
     assert.match(participantDetail, /Je bent inspanningsfysioloog/);
     assert.match(participantDetail, /Conceptuele lijn/);
     assert.match(participantDetail, /sympathisch zenuwstelsel.*adrenaline/i);
