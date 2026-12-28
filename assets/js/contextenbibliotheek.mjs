@@ -319,7 +319,8 @@ export function mountContextenbibliotheek(options) {
     const participantRolesHtml = ["havo", "vwo"].map(track => {
       const role = entry.contextRoles[track];
       if (!role || !role.role) return "";
-      return '<p><b>' + track.toUpperCase() + ' · ' + escapeHtml(roleLabels[role.type] || role.type) +
+      const skillCode = track === "havo" ? "A15" : "A16";
+      return '<p><b>' + track.toUpperCase() + ' · ' + skillCode + ' · ' + escapeHtml(roleLabels[role.type] || role.type) +
         '</b> ' + escapeHtml(role.role) + '</p>';
     }).join("");
 
