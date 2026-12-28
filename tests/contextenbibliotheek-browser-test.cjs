@@ -200,7 +200,7 @@ const mockModule = [
     const betaCellDetail = await page.locator("#cb-context-detail").innerText();
     assert.ok(betaCellDetail.includes("HAVO · CE · M3 (C1)"));
     assert.ok(betaCellDetail.includes("VWO · CE · M3 (C1)"));
-    assert.ok(betaCellDetail.includes("A15 · HAVO · Contexten"));
+    assert.ok(betaCellDetail.includes("A15 · HAVO · Contexten"));\n    assert.match(betaCellDetail, /Vaardigheden uit domein A/);\n    assert.match(betaCellDetail, /A1 · Informatievaardigheden/);
     assert.ok(betaCellDetail.includes("A16 · VWO · Contexten"));
     assert.ok(betaCellDetail.includes("A16 · HAVO · Kennisontwikkeling en -toepassing"));
     assert.ok(betaCellDetail.includes("A15 · VWO · Kennisontwikkeling en -toepassing"));
