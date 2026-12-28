@@ -43,13 +43,16 @@ const mockModule = [
     await page.locator("#teacher-view").waitFor({ state: "visible" });
     await page.locator("#context-library-root").waitFor({ state: "visible" });
 
-    const mainTabs = page.locator(".cb-main-tab");
-    assert.equal(await mainTabs.count(), 4, "De contextenbibliotheek moet deel uitmaken van de vier hoofdonderdelen.");
+    const mainTabs = page.locator(".bs-section-tabs .bs-section-tab");
+    assert.equal(await mainTabs.count(), 4, "De docentomgeving moet vier gedeelde hoofdonderdelen tonen.");
     assert.equal(await mainTabs.nth(0).innerText(), "Biologie & actualiteit");
-    assert.equal(await mainTabs.nth(1).innerText(), "Pedagogiek & didactiek");
-    assert.equal(await mainTabs.nth(2).innerText(), "Oefensets");
-    assert.equal(await mainTabs.nth(3).innerText(), "Contextenbibliotheek");
-    assert.equal(await mainTabs.nth(3).getAttribute("aria-current"), "page");
+    assert.equal(await mainTabs.nth(1).innerText(), "Contexten");
+    assert.equal(await mainTabs.nth(2).innerText(), "Pedagogiek & didactiek");
+    assert.equal(await mainTabs.nth(3).innerText(), "Oefensets examenopgaven");
+    assert.equal(await mainTabs.nth(1).getAttribute("aria-current"), "page");
+    assert.ok(await mainTabs.nth(0).getAttribute("data-tip"), "De gedeelde docentnavigatie moet uitlegballonnen bevatten.");
+    await page.waitForFunction(() => document.querySelector(".bs-section-tab[data-tip]")?.getAttribute("title"),
+      null, { timeout: 3000 });
 
     const expectedContextCount = await page.evaluate(async () =>
       (await (await fetch("./exam-data/bioscope-examenoefenen.json")).json()).contextGroups.length
