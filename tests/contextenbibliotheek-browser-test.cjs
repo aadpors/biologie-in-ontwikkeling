@@ -212,7 +212,7 @@ const mockModule = [
     assert.ok(cichlidDetail.includes("HAVO · CE · P4 (F2)"));
     assert.ok(cichlidDetail.includes("VWO · CE · P4 (F2)"));
     assert.match(cichlidDetail, /reproductieve isolatie/i);
-    assert.match(cichlidDetail, /tegenstrijdige/i);
+    assert.match(cichlidDetail, /eenvoudige voorspelling/i);
 
     await page.setViewportSize({ width: 390, height: 844 });
     const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
