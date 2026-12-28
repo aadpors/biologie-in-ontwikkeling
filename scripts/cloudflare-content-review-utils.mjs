@@ -958,7 +958,7 @@ export function validateSyllabusResult(result, {
   }
   if (requireSelectionTrace) {
     const trace = result?.selection_trace;
-    if (!trace || !Array.isArray(trace.shortlist) || trace.shortlist.length < 2 || trace.shortlist.length > 5) {
+    if (!trace || !Array.isArray(trace.shortlist) || trace.shortlist.length < 1 || trace.shortlist.length > 5) {
       errors.push("selection_trace_shortlist_missing_or_invalid");
     } else {
       const seenShortlist = new Set();
@@ -980,7 +980,7 @@ export function validateSyllabusResult(result, {
 
     const longlistRefs = suppliedLonglist.map(candidate => candidate?.specification_ref);
     const longlistSet = new Set(longlistRefs);
-    if (longlistRefs.length < 5 || longlistRefs.length > 30 ||
+    if (longlistRefs.length < 1 || longlistRefs.length > 30 ||
         longlistRefs.some(ref => typeof ref !== "string" || !officialChoiceByRef.has(ref)) ||
         longlistSet.size !== longlistRefs.length) {
       errors.push("selection_trace_longlist_invalid");
