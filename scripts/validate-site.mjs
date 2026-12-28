@@ -454,7 +454,26 @@ for (const context of contextLibraryData.contexts) {
   assert.ok(Array.isArray(context.examSkills), context.id + ': examSkills moet altijd een array zijn');
   if (!hasLowerProfiles) {
     assert.ok(context.learnerRole && context.learnerRole.length > 50,
-      context.id + ': bovenbouwcontext mist het deelnemersperspectief');
+      context.id + ': bovenbouwcontext mist het wetenschappelijke deelnemersperspectief');
+    assert.ok(context.contextRoles && typeof context.contextRoles === 'object',
+      context.id + ': deelnemersrollen per niveau ontbreken');
+    assert.ok(context.contextRoles.vwo?.type === 'wetenschappelijke context' &&
+      context.contextRoles.vwo?.role?.length > 40,
+      context.id + ': vwo-deelnemersrol moet een wetenschappelijke context expliciteren');
+    const hasHavoCohort = Boolean(context.cohortGuidance?.['havo-4']);
+    if (hasHavoCohort) {
+      assert.ok(['beroepscontext', 'leefwereldcontext'].includes(context.contextRoles.havo?.type) &&
+        context.contextRoles.havo?.role?.length > 40,
+        context.id + ': havo-deelnemersrol moet een beroeps- of leefwereldcontext zijn');
+    } else {
+      assert.equal(context.contextRoles.havo, null,
+        context.id + ': een vwo-only-context mag geen havo-deelnemersrol krijgen');
+    }
+    for (const [cohort, profile] of Object.entries(context.cohortGuidance || {})) {
+      const track = cohort.startsWith('havo') ? 'havo' : 'vwo';
+      assert.equal(profile.participantRole, context.contextRoles[track]?.role || '',
+        context.id + ': deelnemersrol past niet bij ' + cohort);
+    }
     assert.ok(context.conceptualPath && context.conceptualPath.includes('→'),
       context.id + ': bovenbouwcontext mist de conceptuele lijn');
     assert.ok(context.transferTask && context.transferTask.length > 60,
