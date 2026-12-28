@@ -114,7 +114,7 @@ export function buildContextenbibliotheekEntries(data) {
         ...(Array.isArray(entry.syllabusLinks) ? entry.syllabusLinks.flatMap(link =>
           [link.track, link.assessmentPart, link.newCode, link.oldCode, link.title, link.rationale, link.reference]) : []),
         ...(Array.isArray(entry.examSkills) ? entry.examSkills.flatMap(item =>
-          [item.code, item.title, item.rationale]) : []),
+          [item.code, item.track, item.title, item.rationale]) : []),
         ...Object.values(entry.cohortGuidance).flatMap(profile =>
           [profile.label, profile.expectedLevel, profile.priorKnowledge, profile.contentFocus,
            profile.lessonApproach, profile.assignmentDemand, profile.assessmentExpectation]),
@@ -280,7 +280,7 @@ export function mountContextenbibliotheek(options) {
     const examSkillsHtml = Array.isArray(entry.examSkills) && entry.examSkills.length
       ? '<section class="cb-detail-section"><h4>Biologische vaardigheden</h4>' +
         entry.examSkills.map(item => '<article class="cb-goal-row"><strong>' +
-          escapeHtml(item.code) + ' · ' + escapeHtml(item.title) + '</strong><p>' +
+          escapeHtml(item.code) + (item.track ? ' · ' + escapeHtml(item.track.toUpperCase()) : '') + ' · ' + escapeHtml(item.title) + '</strong><p>' +
           escapeHtml(item.rationale) + '</p></article>').join("") + '</section>'
       : "";
     const applicationSection = (heading, body) => body
