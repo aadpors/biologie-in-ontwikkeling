@@ -224,6 +224,33 @@ const mockModule = [
     assert.match(cichlidDetail, /reproductieve isolatie/i);
     assert.match(cichlidDetail, /eenvoudige voorspelling/i);
 
+    await page.locator("#cb-filter-cohort").selectOption("");
+    await page.locator("#cb-filter-search").fill("sportfysioloog");
+    await waitForCount(1);
+    const participantDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(participantDetail, /Van context naar biologische verklaring/);
+    assert.match(participantDetail, /Perspectief van de deelnemer/);
+    assert.match(participantDetail, /Je bent sportfysioloog/);
+    assert.match(participantDetail, /Conceptuele lijn/);
+    assert.match(participantDetail, /sympathisch zenuwstelsel.*adrenaline/i);
+    assert.match(participantDetail, /Transfer naar een tweede context/);
+    assert.match(participantDetail, /insuline en glucagon/);
+
+    const cohortTexts = [];
+    for (const [cohort, label] of [
+      ["havo-4", "Havo 4"], ["havo-5", "Havo 5"],
+      ["vwo-4", "Vwo 4"], ["vwo-5", "Vwo 5"], ["vwo-6", "Vwo 6"]
+    ]) {
+      await page.locator("#cb-filter-cohort").selectOption(cohort);
+      const card = page.locator("#cb-context-detail .cb-cohort-card");
+      assert.equal(await card.count(), 1);
+      const cardText = await card.innerText();
+      assert.match(cardText, new RegExp(label, "i"));
+      cohortTexts.push(cardText);
+    }
+    assert.equal(new Set(cohortTexts).size, 5, "De vijf bovenbouwprofielen moeten inhoudelijk verschillen.");
+    await page.locator("#cb-filter-cohort").selectOption("");
+
     await page.setViewportSize({ width: 390, height: 844 });
     const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(layout.width <= layout.viewport, "De contextenbibliotheek mag op mobiel geen horizontale overflow veroorzaken.");
