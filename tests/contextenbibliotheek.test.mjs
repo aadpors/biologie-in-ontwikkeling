@@ -430,7 +430,7 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
   assert.deepEqual(Object.keys(life.cohortGuidance).sort(), ["vwo-4", "vwo-5", "vwo-6"]);
 });
 
-test("alle records gebruiken dezelfde datastructuur en de bovenbouw is aan officiële SLO-contextgebieden gekoppeld", () => {
+test("alle records gebruiken dezelfde datastructuur en de bovenbouw is aan acht officiële CvTE-contextgebieden gekoppeld", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const officialAreas = [
     "Duurzaamheid", "Energie", "Gezondheid of gezondheidszorg", "Sport",
