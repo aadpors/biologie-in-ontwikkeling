@@ -355,7 +355,7 @@ test("Gemma reasoning is enabled; Clef is the structured syllabus verifier; Qwen
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 9);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 10);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
@@ -1998,7 +1998,7 @@ test("only pure malformed model-output errors are eligible for automatic requeue
   assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
 });
 
-test("legacy syllabus prompt mismatches are retryable only before prompt version 9", () => {
+test("legacy syllabus prompt mismatches are retryable only before prompt version 10", () => {
   const issues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2006,7 +2006,7 @@ test("legacy syllabus prompt mismatches are retryable only before prompt version
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 9);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 10);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 1), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 2), true);
