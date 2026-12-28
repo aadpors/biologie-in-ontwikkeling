@@ -148,4 +148,4 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 Relevante tests:
 - `tests/contextenbibliotheek.test.mjs`: opbouw, profielvolledigheid, syllabus- en CE/SE-koppelingen, kerndoelen en uitsluiting van examendata;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters, bovenbouwprofielen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
-- `scripts/validate-site.mjs`: structurele controle van de 82 contexten en de ondersteunde leerjaarprofielen.
+- `scripts/validate-site.mjs`: structurele controle van de 92 contexten en de ondersteunde leerjaarprofielen.
