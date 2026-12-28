@@ -109,6 +109,8 @@ In elk bovenbouwrecord wordt per koppeling vastgelegd:
 - de herkenbare oudere subdomeincode (B-, C-, D-, E- of F-code);
 - de naam en inhoudelijke motivering van de koppeling.
 
+Ook de domein-A-vaardigheden zijn waar relevant opgenomen. De nummering van twee vaardigheden verschilt per niveau: **havo A15 = Contexten en A16 = Kennisontwikkeling en -toepassing**; **vwo A16 = Contexten en A15 = Kennisontwikkeling en -toepassing**. BioScope vermeldt daarom bij deze vaardigheidskoppelingen expliciet het niveau.
+
 **CE en SE worden nadrukkelijk niet door elkaar gehaald.** Een CE-koppeling verwijst naar de betreffende CvTE-syllabus. Een SE-koppeling verwijst naar een onderdeel van het examenprogramma dat voor het schoolexamen is aangewezen. De CE-syllabus specificeert niet de volledige SE-inhoud. De nieuwe contexten bevatten daarom ook afzonderlijke SE-aanknopingspunten voor onderdelen als DNA-replicatie, celcyclus, beweging, waarneming en biodiversiteit. De koppelingen in BioScope zijn inhoudelijke aanknopingspunten, geen officiële CvTE-goedkeuring en geen claim dat één context een volledige eindterm afdekt.
 
 De examenprogramma's noemen contextgebieden zoals energie, gezondheid en gezondheidszorg, duurzaamheid, voeding, voedselproductie, sport, wereldbeeld en veiligheid. Bovenbouwcontexten zijn aan één of meer van deze gebieden gekoppeld. Ook worden relevante biologische vaardigheden zichtbaar gemaakt, bijvoorbeeld onderzoeken, ontwerpen, modelvorming, ecologisch denken, evolutionair denken, systeemdenken en waarderen en oordelen.
