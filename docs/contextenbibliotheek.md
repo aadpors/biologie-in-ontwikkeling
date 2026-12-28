@@ -81,7 +81,7 @@ De onderbouwcontexten hebben zes aparte profielen:
 - havo 1, 2 en 3;
 - vwo 1, 2 en 3.
 
-De profielen verschillen in voorkennis, inhoudelijke focus, docentsturing, opdrachtniveau en toetsverwachting. De opbouw loopt van concreet waarnemen en eenvoudige verbanden naar mechanistische verklaringen, datagebruik en zelfstandiger onderzoek.
+De profielen verschillen in voorkennis, inhoudelijke focus, docentsturing, opdrachtniveau en toetsverwachting. De opbouw loopt van concreet waarnemen en eenvoudige verbanden naar mechanistische verklaringen, datagebruik en zelfstandiger onderzoek. Ook lesaanpak, opdrachtdemand en toetsverwachting zijn per context uitgewerkt. Een havo-1-profiel bevat dus niet alleen een algemeen begeleidingsniveau, maar sluit aan op de centrale vraag en de gebruikte afbeelding, kaart, meting of andere bron van die specifieke context. De validator controleert dat deze onderdelen niet als identieke standaardteksten over de 50 onderbouwcontexten zijn gekopieerd.
 
 ### Bovenbouw
 
