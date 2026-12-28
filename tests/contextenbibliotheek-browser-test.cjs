@@ -169,7 +169,7 @@ const mockModule = [
     assert.match(dnaDetail, /HAVO · CE · M7 \(E4\)/);
     assert.match(dnaDetail, /VWO · CE · M7 \(E3\.2\)/);
     assert.match(dnaDetail, /Contextgebieden uit het examenprogramma/);
-    assert.match(dnaDetail, /VWO · beroepscontext waarvoor een wetenschappelijke opleiding is vereist/i);
+    assert.match(dnaDetail, /VWO · A16 · beroepscontext waarvoor een wetenschappelijke opleiding is vereist/i);
     assert.match(dnaDetail, /Je bent forensisch geneticus/i);
 
     await page.locator("#cb-filter-cohort").selectOption("havo-4");
