@@ -4012,7 +4012,6 @@
           "Beschrijven",
           "Herkennen",
           "Identificeren",
-          "Omschrijven",
           "Selecteren"
         ],
         "verklaren": [
@@ -4048,7 +4047,6 @@
           "Beschrijven",
           "Herkennen",
           "Identificeren",
-          "Omschrijven",
           "Selecteren"
         ],
         "verklaren": [
@@ -4081,142 +4079,142 @@
       }
     },
     "examWordDefinitions2028": {
-          "havo": {
-                "source": "CvTE, Syllabus biologie havo 2028, versie 2, bijlage 5",
-                "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
-                "purpose": "Uitsluitend interpretatie van het examenwerkwoord en de verwachte antwoordvorm; geen bron voor het beheersingsniveau van de syllabuskoppeling.",
-                "list_is_exhaustive": false,
-                "entries": [
-                      {
-                            "words": [
-                                  "(aan)geven",
-                                  "aanvullen",
-                                  "(be)noemen",
-                                  "noteren"
-                            ],
-                            "meaning": "Kort antwoord met een woord of zinsdeel; een toelichting is alleen nodig als de vraag dat vraagt."
-                      },
-                      {
-                            "words": [
-                                  "beschrijven"
-                            ],
-                            "meaning": "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen."
-                      },
-                      {
-                            "words": [
-                                  "beargumenteren",
-                                  "beredeneren"
-                            ],
-                            "meaning": "Een keuze of stelling logisch onderbouwen met gegevens en biologische kennis."
-                      },
-                      {
-                            "words": [
-                                  "toelichten"
-                            ],
-                            "meaning": "Een keuze of stelling in één of enkele zinnen onderbouwen."
-                      },
-                      {
-                            "words": [
-                                  "uitleggen",
-                                  "verklaren",
-                                  "aangeven waardoor"
-                            ],
-                            "meaning": "Een oorzaak-gevolgrelatie weergeven. Bij meerdere opeenvolgende oorzaak-gevolgstappen past uitleggen; bij één stap verklaren of aangeven waardoor."
-                      },
-                      {
-                            "words": [
-                                  "aangeven waarom"
-                            ],
-                            "meaning": "De reden of het doel van het gevraagde aangeven."
-                      },
-                      {
-                            "words": [
-                                  "bepalen"
-                            ],
-                            "meaning": "De gevraagde waarde of uitkomst vaststellen of uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat relevante metingen, gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
-                      },
-                      {
-                            "words": [
-                                  "berekenen"
-                            ],
-                            "meaning": "De gevraagde uitkomst uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
-                      },
-                      {
-                            "words": [
-                                  "tekenen"
-                            ],
-                            "meaning": "Een voldoende nauwkeurige grafische voorstelling maken. Bij een grafiek horen een schaalverdeling, de onafhankelijke variabele op de x-as en waar mogelijk grootheden en eenheden; bij een voedselweb worden organismen zo veel mogelijk afzonderlijk getoond en wijzen pijlen de energiestroom aan."
-                      }
-                ]
+      "havo": {
+        "source": "CvTE, Syllabus biologie havo 2028, versie 2, bijlage 5",
+        "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+        "purpose": "Uitsluitend interpretatie van het examenwerkwoord en de verwachte antwoordvorm; geen bron voor het beheersingsniveau van de syllabuskoppeling.",
+        "list_is_exhaustive": false,
+        "entries": [
+          {
+            "words": [
+              "(aan)geven",
+              "aanvullen",
+              "(be)noemen",
+              "noteren"
+            ],
+            "meaning": "Kort antwoord met een woord of zinsdeel; een toelichting is alleen nodig als de vraag dat vraagt."
           },
-          "vwo": {
-                "source": "CvTE, Syllabus biologie vwo 2028, versie 2, bijlage 5",
-                "source_file": "docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf",
-                "purpose": "Uitsluitend interpretatie van het examenwerkwoord en de verwachte antwoordvorm; geen bron voor het beheersingsniveau van de syllabuskoppeling.",
-                "list_is_exhaustive": false,
-                "entries": [
-                      {
-                            "words": [
-                                  "(aan)geven",
-                                  "aanvullen",
-                                  "(be)noemen",
-                                  "noteren"
-                            ],
-                            "meaning": "Kort antwoord met een woord of zinsdeel; een toelichting is alleen nodig als de vraag dat vraagt."
-                      },
-                      {
-                            "words": [
-                                  "beschrijven"
-                            ],
-                            "meaning": "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen."
-                      },
-                      {
-                            "words": [
-                                  "beargumenteren",
-                                  "beredeneren"
-                            ],
-                            "meaning": "Een keuze of stelling logisch onderbouwen met gegevens en biologische kennis."
-                      },
-                      {
-                            "words": [
-                                  "toelichten"
-                            ],
-                            "meaning": "Een keuze of stelling in één of enkele zinnen onderbouwen."
-                      },
-                      {
-                            "words": [
-                                  "uitleggen",
-                                  "verklaren",
-                                  "aangeven waardoor"
-                            ],
-                            "meaning": "Een oorzaak-gevolgrelatie weergeven. Bij meerdere opeenvolgende oorzaak-gevolgstappen past uitleggen; bij één stap verklaren of aangeven waardoor."
-                      },
-                      {
-                            "words": [
-                                  "aangeven waarom"
-                            ],
-                            "meaning": "De reden of het doel van het gevraagde aangeven."
-                      },
-                      {
-                            "words": [
-                                  "bepalen"
-                            ],
-                            "meaning": "De gevraagde waarde of uitkomst vaststellen of uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat relevante metingen, gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
-                      },
-                      {
-                            "words": [
-                                  "berekenen"
-                            ],
-                            "meaning": "De gevraagde uitkomst uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
-                      },
-                      {
-                            "words": [
-                                  "tekenen"
-                            ],
-                            "meaning": "Een voldoende nauwkeurige grafische voorstelling maken. Bij een grafiek horen een schaalverdeling, de onafhankelijke variabele op de x-as en waar mogelijk grootheden en eenheden; bij een voedselweb worden organismen zo veel mogelijk afzonderlijk getoond en wijzen pijlen de energiestroom aan."
-                      }
-                ]
+          {
+            "words": [
+              "beschrijven"
+            ],
+            "meaning": "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen."
+          },
+          {
+            "words": [
+              "beargumenteren",
+              "beredeneren"
+            ],
+            "meaning": "Een keuze of stelling logisch onderbouwen met gegevens en biologische kennis."
+          },
+          {
+            "words": [
+              "toelichten"
+            ],
+            "meaning": "Een keuze of stelling in één of enkele zinnen onderbouwen."
+          },
+          {
+            "words": [
+              "uitleggen",
+              "verklaren",
+              "aangeven waardoor"
+            ],
+            "meaning": "Een oorzaak-gevolgrelatie weergeven. Bij meerdere opeenvolgende oorzaak-gevolgstappen past uitleggen; bij één stap verklaren of aangeven waardoor."
+          },
+          {
+            "words": [
+              "aangeven waarom"
+            ],
+            "meaning": "De reden of het doel van het gevraagde aangeven."
+          },
+          {
+            "words": [
+              "bepalen"
+            ],
+            "meaning": "De gevraagde waarde of uitkomst vaststellen of uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat relevante metingen, gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
+          },
+          {
+            "words": [
+              "berekenen"
+            ],
+            "meaning": "De gevraagde uitkomst uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
+          },
+          {
+            "words": [
+              "tekenen"
+            ],
+            "meaning": "Een voldoende nauwkeurige grafische voorstelling maken. Bij een grafiek horen een schaalverdeling, de onafhankelijke variabele op de x-as en waar mogelijk grootheden en eenheden; bij een voedselweb worden organismen zo veel mogelijk afzonderlijk getoond en wijzen pijlen de energiestroom aan."
           }
+        ]
+      },
+      "vwo": {
+        "source": "CvTE, Syllabus biologie vwo 2028, versie 2, bijlage 5",
+        "source_file": "docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf",
+        "purpose": "Uitsluitend interpretatie van het examenwerkwoord en de verwachte antwoordvorm; geen bron voor het beheersingsniveau van de syllabuskoppeling.",
+        "list_is_exhaustive": false,
+        "entries": [
+          {
+            "words": [
+              "(aan)geven",
+              "aanvullen",
+              "(be)noemen",
+              "noteren"
+            ],
+            "meaning": "Kort antwoord met een woord of zinsdeel; een toelichting is alleen nodig als de vraag dat vraagt."
+          },
+          {
+            "words": [
+              "beschrijven"
+            ],
+            "meaning": "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen."
+          },
+          {
+            "words": [
+              "beargumenteren",
+              "beredeneren"
+            ],
+            "meaning": "Een keuze of stelling logisch onderbouwen met gegevens en biologische kennis."
+          },
+          {
+            "words": [
+              "toelichten"
+            ],
+            "meaning": "Een keuze of stelling in één of enkele zinnen onderbouwen."
+          },
+          {
+            "words": [
+              "uitleggen",
+              "verklaren",
+              "aangeven waardoor"
+            ],
+            "meaning": "Een oorzaak-gevolgrelatie weergeven. Bij meerdere opeenvolgende oorzaak-gevolgstappen past uitleggen; bij één stap verklaren of aangeven waardoor."
+          },
+          {
+            "words": [
+              "aangeven waarom"
+            ],
+            "meaning": "De reden of het doel van het gevraagde aangeven."
+          },
+          {
+            "words": [
+              "bepalen"
+            ],
+            "meaning": "De gevraagde waarde of uitkomst vaststellen of uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat relevante metingen, gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
+          },
+          {
+            "words": [
+              "berekenen"
+            ],
+            "meaning": "De gevraagde uitkomst uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
+          },
+          {
+            "words": [
+              "tekenen"
+            ],
+            "meaning": "Een voldoende nauwkeurige grafische voorstelling maken. Bij een grafiek horen een schaalverdeling, de onafhankelijke variabele op de x-as en waar mogelijk grootheden en eenheden; bij een voedselweb worden organismen zo veel mogelijk afzonderlijk getoond en wijzen pijlen de energiestroom aan."
+          }
+        ]
+      }
     },
     "classificationRules": [
       "Gebruik de CE-eindtermen en specificaties voor het juiste schoolniveau; gebruik SE-only subdomeinen niet als CE-doel.",
@@ -4224,6 +4222,7 @@
       "Kies het specifieke deelconcept dat aantoonbaar door de vraag wordt getoetst; gebruik de lijst deelconcepten als niveau- en detailaanduiding, niet als verplichte of uitputtende woordenlijst.",
       "Baseer de rubricering op de feitelijke leerlinghandeling en gebruik vraag, context, antwoordmodel en beoordelingscriteria samen.",
       "Onderscheid het beheersingsniveau uit de specificatie van het examenwerkwoord in de vraag; deze hoeven niet overeen te komen.",
+      "Interpreteer beschrijven/omschrijven wat en beschrijven/omschrijven hoe contextafhankelijk met de beperkte SLO-handreiking als aanvullende, niet-bindende uitleg. Bij onduidelijke formuleringen geen beheersingsniveau afleiden; menselijke controle vereisen.",
       "Ken een contextgebied alleen toe als de inhoudelijke context dit ondersteunt; een contextvermelding is op zichzelf geen inhoudelijke eindtermkoppeling.",
       "Een vaardigheid uit domein A wordt alleen gekoppeld als die vaardigheid daadwerkelijk wordt getoetst, niet automatisch omdat de vraag een grafiek, tabel of afbeelding bevat.",
       "Koppel één primaire eindterm en alleen aanvullende eindtermen wanneer zelfstandige, rechtstreeks getoetste leerlinghandelingen aantoonbaar zijn; forceer geen match.",
@@ -4258,6 +4257,37 @@
     "sourceInconsistencies": [
       "Havo: de kop bij P4.4 op pagina 27 verwijst naar F2.1, maar P4.1 heeft die verwijzing al. Bijlage 3 op pagina 34 bevestigt de officiële crosswalk P4 → F2. Behoud P4.4 als specificatiecode en F2 als officiële subdomeincode; leid geen officiële code F2.4 af.",
       "Vwo: tabel 1.4 op pagina 8 noemt A15 Contexten en A16 Kennisontwikkeling en -toepassing; hoofdstuk 3 op pagina 16 drukt A15 Kennisontwikkeling en -toepassing en A16 Contexten af. Beide codes staan als CE vermeld. Ken deze vaardigheidscodes niet automatisch toe; markeer een relevante A15/A16-koppeling voor menselijke controle."
-    ]
+    ],
+    "masteryVerbInterpretation2028": {
+      "source": "SLO, Handreiking SE Biologie havo/vwo, 'Toelichting bij de eindtermen' (1 november 2024) en 'Werkwoorden in de eindtermen' (28 februari 2023)",
+      "source_urls": [
+        "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/toelichting-eindtermen/",
+        "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/toetsen-schoolexamen/artikel/werkwoorden-eindtermen/"
+      ],
+      "status": "advisory_non_binding_interpretation",
+      "purpose": "Aanvullende interpretatie van contextafhankelijke handelingswerkwoorden. De CvTE-syllabus CE 2028 versie 2, paragraaf 2.4, blijft de primaire bron. De SLO-handreiking is adviserend en vervangt de syllabus niet.",
+      "application_rules": [
+        "Gebruik de expliciete formuleringen beschrijven/omschrijven wat en beschrijven/omschrijven hoe contextafhankelijk; behandel ze niet als één algemeen werkwoordniveau.",
+        "Gebruik de SLO-indeling voor relaties/verbanden beschrijven als verklaren wanneer de specificatie expliciet een relatie of verband beschrijft.",
+        "Als de formulering niet eenduidig volgens de CvTE-syllabus en deze beperkte interpretatie kan worden ingedeeld, geef geen modelmatig mastery-paar en laat de vraag controleren."
+      ],
+      "phrase_mappings": [
+        {
+          "pattern": "beschrijven/omschrijven wat",
+          "mastery_level": "benoemen",
+          "mastery_verb_source": "exact werkwoord uit de specificatie"
+        },
+        {
+          "pattern": "beschrijven/omschrijven hoe",
+          "mastery_level": "verklaren",
+          "mastery_verb_source": "exact werkwoord uit de specificatie"
+        },
+        {
+          "pattern": "relaties/verbanden beschrijven",
+          "mastery_level": "verklaren",
+          "mastery_verb": "Beschrijven"
+        }
+      ]
+    }
   }
 }
