@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 45);
+  assert.equal(entries.length, 50);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
