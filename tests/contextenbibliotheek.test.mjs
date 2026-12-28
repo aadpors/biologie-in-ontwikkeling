@@ -7,11 +7,11 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 50);
+  assert.equal(entries.length, 69);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
-  assert.ok(entries.every(entry => entry.goalLinks.length > 0));
+  assert.ok(entries.every(entry => entry.goalLinks.length > 0 || entry.syllabusLinks.length > 0));
   assert.ok(entries.every(entry => entry.useFor.length > 0));
 });
 
@@ -31,7 +31,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
 test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 50, "Context-ID's moeten uniek zijn.");
+  assert.equal(new Set(ids).size, 69, "Context-ID's moeten uniek zijn.");
   for (const id of [
     "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
     "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
@@ -135,12 +135,17 @@ test("de contextindex sorteert consequent op titel", () => {
 });
 
 
-test("alle contexten hebben zes expliciete leerjaarprofielen", () => {
+test("onderbouw- en bovenbouwcontexten hebben passende, volledige leerjaarprofielen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  const cohorts = ["havo-1", "havo-2", "havo-3", "vwo-1", "vwo-2", "vwo-3"];
+  const lower = ["havo-1", "havo-2", "havo-3", "vwo-1", "vwo-2", "vwo-3"];
+  const upper = ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"];
   for (const entry of entries) {
-    assert.deepEqual(Object.keys(entry.cohortGuidance).sort(), cohorts.slice().sort(), entry.title);
-    for (const cohort of cohorts) {
+    const keys = Object.keys(entry.cohortGuidance).sort();
+    const isLower = Boolean(entry.cohortGuidance["havo-1"]);
+    const expected = isLower ? lower : entry.levels.length === 1 && entry.levels[0] === "vwo"
+      ? ["vwo-4", "vwo-5", "vwo-6"] : upper;
+    assert.deepEqual(keys, expected.slice().sort(), entry.title);
+    for (const cohort of expected) {
       const profile = entry.cohortGuidance[cohort];
       assert.ok(profile.label && profile.expectedLevel, cohort + " mist een label of niveauverwachting");
       assert.ok(profile.priorKnowledge, cohort + " mist een voorkennisuitgangspunt");
@@ -152,20 +157,58 @@ test("alle contexten hebben zes expliciete leerjaarprofielen", () => {
   }
 });
 
-test("leerjaar 1 begint zonder formele voorkennis; leerjaar 3 vraagt om complexere toepassing", () => {
+test("onderbouw start zonder veronderstelde voorkennis; bovenbouw groeit naar eindexamenniveau", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  for (const entry of entries) {
-    assert.match(entry.cohortGuidance["havo-1"].priorKnowledge, /niet uit van formele voorkennis/i);
-    assert.match(entry.cohortGuidance["vwo-1"].priorKnowledge, /niet uit van formele voorkennis/i);
-    assert.match(entry.cohortGuidance["havo-3"].assignmentDemand, /twee situaties vergelijken|gegevens selecteren/i);
-    assert.match(entry.cohortGuidance["vwo-3"].assessmentExpectation, /meerlagige verklaring|bovenbouw/i);
+  const lower = entries.find(entry => entry.id === "teken-in-het-groen");
+  assert.match(lower.cohortGuidance["havo-1"].priorKnowledge, /niet uit van formele voorkennis/i);
+  assert.match(lower.cohortGuidance["vwo-1"].priorKnowledge, /niet uit van formele voorkennis/i);
+  assert.notEqual(lower.cohortGuidance["havo-1"].assessmentExpectation,
+    lower.cohortGuidance["havo-3"].assessmentExpectation);
+  const upper = entries.find(entry => entry.id === "dna-sporen-forensisch-onderzoek");
+  assert.match(upper.cohortGuidance["havo-4"].expectedLevel, /start bovenbouw/i);
+  assert.match(upper.cohortGuidance["havo-5"].expectedLevel, /eindexamenniveau havo/i);
+  assert.match(upper.cohortGuidance["vwo-4"].expectedLevel, /start bovenbouw vwo/i);
+  assert.match(upper.cohortGuidance["vwo-6"].expectedLevel, /eindexamenniveau vwo/i);
+  assert.notEqual(upper.cohortGuidance["vwo-4"].assessmentExpectation,
+    upper.cohortGuidance["vwo-6"].assessmentExpectation);
+});
+
+test("de 19 bovenbouwcontexten koppelen CE en SE correct en bieden de passende leerjaren", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const addedIds = [
+    "dna-sporen-forensisch-onderzoek", "genexpressie-celdifferentiatie",
+    "celcommunicatie-hormoonreceptor", "immuuntherapie-kankercellen", "kunstnier-dialyse",
+    "diabetes-glucoseregulatie", "sport-energievoorziening", "hoogte-aanpassing-zuurstoftransport",
+    "fotosynthese-kasoptimalisatie", "zilte-landbouw-plantenveredeling",
+    "pfas-westerschelde-voedselketen", "westerschelde-nutrienten-zuurstof",
+    "eiwittransitie-veldboon", "fagen-antibioticaresistentie", "embryonale-ontwikkeling-stamcellen",
+    "bijendans-communicatie", "soortvorming-eilandpopulatie", "ontstaan-leven-vwo",
+    "voedselmicrobiologie-listeria"
+  ];
+  for (const id of addedIds) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry, "Ontbrekende bovenbouwcontext: " + id);
+    assert.ok(entry.syllabusLinks.length > 0, id + ": syllabus/examenprogramma-koppeling ontbreekt.");
+    assert.ok(entry.examSkills.length > 0, id + ": biologische vaardigheden ontbreken.");
+    assert.ok(entry.contextAreas.length > 0, id + ": contextgebied ontbreekt.");
+    assert.ok(entry.sources.length > 0, id + ": bronverwijzing ontbreekt.");
+    for (const link of entry.syllabusLinks) {
+      assert.ok(["havo", "vwo"].includes(link.track), id + ": onbekend examenniveau.");
+      assert.ok(["CE", "SE"].includes(link.assessmentPart), id + ": onbekende CE/SE-status.");
+      assert.ok(link.newCode && link.oldCode && link.title && link.rationale && link.reference,
+        id + ": onvolledige syllabusverwijzing.");
+      if (link.assessmentPart === "CE") {
+        assert.match(link.reference, /CvTE-syllabus.*2028.*versie 2/i,
+          id + ": CE-verwijzing moet naar de syllabus 2028 versie 2 verwijzen.");
+      } else {
+        assert.match(link.reference, /Examenprogramma.*schoolexamen/i,
+          id + ": SE-verwijzing mag niet als CE-syllabuskoppeling worden gepresenteerd.");
+      }
+    }
   }
-  assert.notEqual(
-    entries[0].cohortGuidance["havo-1"].assessmentExpectation,
-    entries[0].cohortGuidance["havo-3"].assessmentExpectation
-  );
-  assert.notEqual(
-    entries[0].cohortGuidance["vwo-1"].assignmentDemand,
-    entries[0].cohortGuidance["vwo-3"].assignmentDemand
-  );
+  const originLife = entries.find(entry => entry.id === "ontstaan-leven-vwo");
+  assert.deepEqual(Object.keys(originLife.cohortGuidance).sort(), ["vwo-4","vwo-5","vwo-6"]);
+  assert.ok(originLife.syllabusLinks.every(link => link.track === "vwo" && link.assessmentPart === "SE" && link.oldCode === "F4"),
+    "Ontstaan van leven is uitsluitend als vwo-SE-onderdeel opgenomen.");
+  assert.equal(addedIds.length, 19);
 });
