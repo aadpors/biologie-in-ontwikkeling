@@ -602,6 +602,14 @@ for (const context of upperContextData) {
       ? /kernvraag/i.test(profile.lessonApproach)
       : profile.lessonApproach.includes(context.centralQuestion),
       context.id + ': bovenbouwlesaanpak ' + cohort + ' sluit niet aan op de centrale vraag');
+    if (cohort === 'havo-5') {
+      assert.ok(profile.participantRole && profile.lessonApproach.includes(profile.participantRole),
+        context.id + ': havo-5-lesaanpak moet de havo-deelnemersrol gebruiken');
+      assert.notEqual(profile.lessonApproach, profile.assignmentDemand,
+        context.id + ': havo-5-lesaanpak mag niet identiek zijn aan de leerlingopdracht');
+    }
+    assert.doesNotMatch(JSON.stringify(profile), /\\bdNA\\b|\\baTP\\b/,
+      context.id + ': profiel bevat een fout gespelde DNA- of ATP-afkorting');
     assert.ok(profile.assignmentDemand.includes(context.biologyConcepts[0]),
       context.id + ': bovenbouwopdrachtdemand ' + cohort + ' benut het eerste kernconcept niet');
     assert.ok(profile.assessmentExpectation.includes(context.centralQuestion),
