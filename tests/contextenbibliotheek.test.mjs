@@ -417,6 +417,13 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
   const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
   assert.equal(upper.length, 47);
   const officialAreas = ["Duurzaamheid", "Energie", "Gezondheid of gezondheidszorg", "Sport", "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"];
+  const officialSkillTitles = {
+    A1: "Informatievaardigheden", A2: "Communiceren", A3: "Reflecteren op leren",
+    A4: "Studie en beroep", A5: "Onderzoeken", A6: "Ontwerpen",
+    A7: "Modelvorming", A8: "Natuurwetenschappelijke vaardigheden",
+    A9: "Waarderen en oordelen", A10: "Beleven", A11: "Vorm-functie denken",
+    A12: "Ecologisch denken", A13: "Evolutionair denken", A14: "Systeemdenken"
+  };
   for (const entry of upper) {
     assert.ok(entry.learnerRole && entry.learnerRole.length > 50, entry.id + ": wetenschappelijk deelnemersperspectief ontbreekt of is te summier.");
     assert.equal(entry.learnerRole, entry.contextRoles.vwo.role, entry.id + ": learnerRole moet het vwo-deelnemersperspectief weerspiegelen.");
@@ -429,6 +436,12 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
     }
     for (const area of entry.contextAreas) {
       assert.ok(officialAreas.includes(area), entry.id + ": niet-officieel SLO-contextgebied " + area);
+    }
+    for (const skill of entry.examSkills) {
+      if (officialSkillTitles[skill.code]) {
+        assert.equal(skill.title, officialSkillTitles[skill.code],
+          entry.id + ": onjuiste officiële naam voor " + skill.code);
+      }
     }
     for (const [cohort, profile] of Object.entries(entry.cohortGuidance)) {
       const track = cohort.startsWith("havo") ? "havo" : "vwo";
