@@ -921,6 +921,12 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
     status: "ready",
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
+    selection_trace: {
+      shortlist: [{
+        specification_ref: "P3.2, specificatie 1",
+        rationale: "Deze specificatie sluit rechtstreeks aan op de gevraagde beoordeling van voedselproductie."
+      }]
+    },
     current: {
       endterm_code: "P3",
       endterm_label: "P3 · Interactie in ecosystemen",
@@ -937,6 +943,17 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   assert.equal(validateSyllabusResult(result, {
     question, taxonomy, level: "havo", specificationText: havoP3SpecificationText
   }).valid, true);
+  const traceLonglist = [{ specification_ref: "P3.2, specificatie 1" }];
+  assert.equal(validateSyllabusResult(result, {
+    question, taxonomy, level: "havo", specificationText: havoP3SpecificationText,
+    candidateLonglist: traceLonglist, requireSelectionTrace: true
+  }).valid, true);
+  const missedFinal = structuredClone(result);
+  missedFinal.selection_trace.shortlist[0].specification_ref = "M2.3, specificatie 1";
+  assert.ok(validateSyllabusResult(missedFinal, {
+    question, taxonomy, level: "havo", specificationText: havoP3SpecificationText,
+    candidateLonglist: traceLonglist, requireSelectionTrace: true
+  }).errors.includes("selection_trace_final_not_in_shortlist"));
   assert.equal(validateSyllabusResult(result, {
     question: { ...question, question: { prompt: "Beschrijf de duurzame ontwikkelingsgevolgen." } },
     taxonomy, level: "havo", specificationText: havoP3SpecificationText
@@ -1142,6 +1159,12 @@ test("apply-time syllabus revalidation binds the fingerprint-checked question id
     status: "ready",
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
+    selection_trace: {
+      shortlist: [{
+        specification_ref: "P3.2, specificatie 1",
+        rationale: "Deze kandidaat is de meest specifieke officiële regel voor de vraag."
+      }]
+    },
     current: {
       endterm_code: "P3",
       endterm_label: "P3 · Interactie in ecosystemen",
