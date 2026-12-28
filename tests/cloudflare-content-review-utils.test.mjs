@@ -1330,7 +1330,7 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
   assert.deepEqual(syllabusPrompts.primary.source.existingHints, []);
   assert.equal(JSON.stringify(syllabusPrompts.primary.source).includes("from2029"), false);
   assert.match(syllabusPrompts.system, /Gebruik examWordDefinitions uitsluitend om het examenwerkwoord/);
-  assert.match(syllabusPrompts.system, /Vermeng bijlage 5 niet met die niveau-indeling/);
+  assert.match(syllabusPrompts.system, /Vermeng bijlage 5 niet met de niveau-indeling/);
   assert.deepEqual(
     syllabusPrompts.primary.source.examWordDefinitions,
     reviewTaxonomy.rubriceringGuidance2028.examWordDefinitions2028.havo
@@ -1643,8 +1643,7 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.deepEqual(
     syllabusPrompts.primary.validMasteryPairs.map(({ mastery_level, mastery_verb }) => ({ mastery_level, mastery_verb })),
     [
-      ...Object.entries(reviewTaxonomy.rubriceringGuidance2028.masteryLevels.havo)
-        .flatMap(([mastery_level, verbs]) => verbs.map(mastery_verb => ({ mastery_level, mastery_verb }))),
+      { mastery_level: "beargumenteren", mastery_verb: "Beoordelen" },
       { mastery_level: "vaardigheid", mastery_verb: "n.v.t." }
     ]
   );
@@ -1657,7 +1656,7 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.equal(syllabusPrompts.reviewer.state.question?.classification, undefined);
   assert.equal(JSON.stringify(syllabusPrompts.reviewer).includes("from2029"), false);
   assert.match(syllabusPrompts.system, /uncertainties is altijd een verplicht top-level JSON-array/);
-  assert.match(syllabusPrompts.system, /officiële hoofdwerkwoord in de gekozen genummerde specificatieregel/);
+  assert.match(syllabusPrompts.system, /het aan die gekozen genummerde specificatie gekoppelde paar/);
 
   const binasPrompts = reviewPrompts({
     lane: "binas",
