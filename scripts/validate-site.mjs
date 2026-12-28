@@ -398,21 +398,50 @@ assert.ok(contextLibraryPage.includes('./assets/data/contextenbibliotheek.json')
 assert.ok(contextLibraryModule.includes('cohortGuidance') && contextLibraryModule.includes('havo-1') &&
   contextLibraryModule.includes('havo-2') && contextLibraryModule.includes('havo-3') &&
   contextLibraryModule.includes('vwo-1') && contextLibraryModule.includes('vwo-2') &&
-  contextLibraryModule.includes('vwo-3'),
-  'De contextindex moet de zes havo/vwo-leerjaarprofielen ondersteunen');
-assert.equal(contextLibraryData.contexts.length, 50,
-  'De zelfstandige contextenbibliotheek moet de 50 geredigeerde contexten bevatten');
-const requiredContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vwo-3'];
+  contextLibraryModule.includes('vwo-3') && contextLibraryModule.includes('havo-4') &&
+  contextLibraryModule.includes('havo-5') && contextLibraryModule.includes('vwo-4') &&
+  contextLibraryModule.includes('vwo-5') && contextLibraryModule.includes('vwo-6') &&
+  contextLibraryModule.includes('syllabusLinks') && contextLibraryModule.includes('examSkills'),
+  'De contextindex moet onderbouw- en bovenbouwprofielen en examenprogramma-koppelingen ondersteunen');
+assert.equal(contextLibraryData.contexts.length, 69,
+  'De zelfstandige contextenbibliotheek moet de 69 geredigeerde contexten bevatten');
+const lowerContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vwo-3'];
+const upperContextCohorts = ['havo-4', 'havo-5', 'vwo-4', 'vwo-5', 'vwo-6'];
+const vwoOnlyCohorts = ['vwo-4', 'vwo-5', 'vwo-6'];
 const requiredBiologyGoals = ['29A', '29B', '29C', '29D', '29E', '32A', '32B', '32C', '32D', '33A', '33B', '33C'];
 for (const context of contextLibraryData.contexts) {
-  for (const cohort of requiredContextCohorts) {
+  const hasLowerProfiles = Boolean(context.cohortGuidance?.['havo-1']);
+  const expectedCohorts = hasLowerProfiles ? lowerContextCohorts
+    : context.levels?.length === 1 && context.levels[0] === 'vwo' ? vwoOnlyCohorts : upperContextCohorts;
+  for (const cohort of expectedCohorts) {
     const profile = context.cohortGuidance?.[cohort];
     assert.ok(profile?.priorKnowledge && profile?.contentFocus && profile?.lessonApproach &&
       profile?.assignmentDemand && profile?.assessmentExpectation,
-      context.id + ': onvolledig leerjaarprofiel ' + cohort);
+      context.id + ': onvolledig profiel ' + cohort);
+  }
+  if (!hasLowerProfiles) {
+    assert.ok(Array.isArray(context.syllabusLinks) && context.syllabusLinks.length > 0,
+      context.id + ': bovenbouwcontext moet een examenprogramma-koppeling hebben');
+    assert.ok(Array.isArray(context.contextAreas) && context.contextAreas.length > 0,
+      context.id + ': bovenbouwcontext moet een syllabus-contextgebied hebben');
+    assert.ok(Array.isArray(context.examSkills) && context.examSkills.length > 0,
+      context.id + ': bovenbouwcontext moet biologische vaardigheden zichtbaar maken');
+    for (const link of context.syllabusLinks) {
+      assert.ok(['havo', 'vwo'].includes(link.track) && ['CE', 'SE'].includes(link.assessmentPart),
+        context.id + ': onbekende niveau- of CE/SE-koppeling');
+      assert.ok(link.newCode && link.oldCode && link.title && link.rationale && link.reference,
+        context.id + ': onvolledige syllabusverwijzing');
+      if (link.assessmentPart === 'CE') {
+        assert.match(link.reference, /CvTE-syllabus.*2028.*versie 2/i,
+          context.id + ': CE moet naar de syllabus 2028 versie 2 verwijzen');
+      } else {
+        assert.match(link.reference, /Examenprogramma.*schoolexamen/i,
+          context.id + ': SE mag niet als CE-syllabuskoppeling worden gepresenteerd');
+      }
+    }
   }
   for (const forbidden of ['contextGroupId', 'questionIds', 'examId']) {
-    assert.ok(!(forbidden in context), context.id + ': examengerelateerd veld ' + forbidden + ' hoort niet in de onderwijsbibliotheek');
+    assert.ok(!(forbidden in context), context.id + ': examendatasetveld ' + forbidden + ' hoort niet in de onderwijsbibliotheek');
   }
 }
 const contextGoalCodes = new Set(contextLibraryData.contexts.flatMap(context =>
