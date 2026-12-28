@@ -688,14 +688,14 @@ async function main() {
         imageIntegrity: images.images.length ? "verified_sha256" : "not_required",
         primary: null,
         reviewer: null,
-        selectionTrace: {
+        selectionTrace: selectedLane === "syllabus" ? {
           longlist: prompts.primary.candidateLonglist,
           primaryShortlist: [],
           primaryFinal: null,
           independentShortlist: [],
           independentFinal: null,
           comparison: null
-        },
+        } : null,
         status: "control_required",
         errors: [],
         warnings: []
@@ -750,11 +750,13 @@ async function main() {
               requireSelectionTrace: true
             })
           : validateBinasResult(resultRecord.primary, { question, binasIndex });
-        resultRecord.selectionTrace.primaryShortlist =
-          Array.isArray(resultRecord.primary.selection_trace?.shortlist)
-            ? resultRecord.primary.selection_trace.shortlist
-            : [];
-        resultRecord.selectionTrace.primaryFinal = resultRecord.primary.current?.specification_ref || null;
+        if (selectedLane === "syllabus") {
+          resultRecord.selectionTrace.primaryShortlist =
+            Array.isArray(resultRecord.primary.selection_trace?.shortlist)
+              ? resultRecord.primary.selection_trace.shortlist
+              : [];
+          resultRecord.selectionTrace.primaryFinal = resultRecord.primary.current?.specification_ref || null;
+        }
         if (validation.warnings?.length) resultRecord.warnings.push(...validation.warnings);
         if (!validation.valid) {
           resultRecord.errors.push(...validation.errors);
