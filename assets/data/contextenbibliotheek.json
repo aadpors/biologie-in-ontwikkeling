@@ -71,9 +71,13 @@
         {
           "label": "RIVM · Levenscyclus van de teek",
           "url": "https://www.rivm.nl/tekenbeten/levenscyclus-teek"
+        },
+        {
+          "label": "RIVM · Teken bij groeninrichting en beheer",
+          "url": "https://www.rivm.nl/weblog/preventie-van-tekenbeten-bij-groeninrichting-en-beheer"
         }
       ],
-      "sourceNote": "De lescasus en opdrachten zijn door BioScope geformuleerd. De RIVM-pagina's onderbouwen de biologische achtergrond; de schoolomgeving is een voorbeeldsituatie."
+      "sourceNote": "De lescasus en opdrachten zijn door BioScope geformuleerd. RIVM-bronnen onderbouwen de levenscyclus, gastheerrelaties, habitatvoorkeur en overdracht van ziekteverwekkers; de schoolomgeving is een voorbeeldsituatie."
     },
     {
       "id": "antibioticaresistentie",
@@ -450,8 +454,8 @@
           "url": "https://www.knmi.nl/over-het-knmi/nieuws/zonder-klimaatverandering-was-het-nu-niet-zo-droog-geweest"
         },
         {
-          "label": "WUR · Zouttolerantie en waterstress bij gewassen",
-          "url": "https://edepot.wur.nl/423049"
+          "label": "WUR · Gewasgroei en verdamping",
+          "url": "https://edepot.wur.nl/271928#page=5"
         }
       ],
       "sourceNote": "De broncontext is actueel, maar de lesbeschrijving is een BioScope-bewerking. Laat leerlingen niet concluderen dat elk droogte-effect uitsluitend door klimaatverandering wordt veroorzaakt."
@@ -515,8 +519,8 @@
           "url": "https://www.deltares.nl/verhalen/verzilting-in-zeeland"
         },
         {
-          "label": "WUR · Zilte landbouw en zoutstress",
-          "url": "https://edepot.wur.nl/423049"
+          "label": "WUR · Inventarisatie en analyse zouttolerantie",
+          "url": "https://edepot.wur.nl/391931"
         }
       ],
       "sourceNote": "De regionale situatie is gebaseerd op Deltares; de plantfysiologische uitleg op Wageningen University. De voorgestelde groeigegevens zijn fictief lesmateriaal."
