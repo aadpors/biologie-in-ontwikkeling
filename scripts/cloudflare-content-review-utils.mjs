@@ -1271,7 +1271,6 @@ export function buildSyllabusCandidateLonglist(level, taxonomy, evidenceText, li
       endterm_code: item.choice.endterm_code,
       endterm_label: item.choice.endterm_label,
       concept_code: item.choice.concept_code,
-      description: item.choice.description,
       retrieval_score: item.score,
       matched_terms: [...item.matchedTerms].sort((a, b) => a.localeCompare(b))
     }));
