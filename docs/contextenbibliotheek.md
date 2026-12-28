@@ -13,6 +13,18 @@ De contexten bestaan uit twee soorten materiaal:
 1. **Zelf ontwikkelde BioScope-casussen.** Dit zijn didactische situaties die door BioScope zijn geformuleerd. Eventuele externe bronnen dienen als inhoudelijke onderbouwing; fictieve gegevens worden altijd als fictief aangeduid.
 2. **Onderzoekscontexten.** Dit zijn bestaande onderwerpen, bevindingen of methoden van betrouwbare kennisinstellingen. De oorspronkelijke bron wordt gelinkt en de les-, opdracht- en toetsideeën worden door BioScope toegevoegd.
 
+## Omvang en thematische spreiding
+
+De bibliotheek bevat 30 contexten. De uitbreiding is bedoeld om docenten meer inhoudelijke invalshoeken te bieden dan de oorspronkelijke ecologie-, gezondheid- en plantencasussen. De aanvullende onderwerpen omvatten onder meer:
+
+- waterkwaliteit, blauwalgen en invasieve soorten in Zeeuwse sloten;
+- evolutie en natuurlijke selectie, symbiose en koraalbleking;
+- micro-organismen, fermentatie, spijsvertering en afweer;
+- inspanning en bloedsomloop, bodemleven en stedelijke biodiversiteit;
+- amfibieëntrek, vogeltrek, zaadkieming, metamorfose en kustduinvorming.
+
+Nieuwe records volgen dezelfde redactionele eisen als de bestaande contexten: een bruikbare centrale vraag, biologische uitleg, lesingang, leerlingopdracht, toetsvraag, onderbouwde kerndoelkoppelingen, bronverwijzingen en zes afzonderlijke leerjaarprofielen. Een bron ondersteunt de biologische achtergrond; ze vervangt niet de didactische uitwerking door BioScope.
+
 ## Curriculumkoppeling
 
 De bibliotheek richt zich op de biologierelevante kerndoelen uit het SLO-leergebied Mens en natuur:
