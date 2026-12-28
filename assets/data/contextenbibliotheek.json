@@ -142,8 +142,7 @@
       ],
       "contextAreas": [
         "Sport",
-        "Gezondheid en gezondheidszorg",
-        "Communicatie"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "sympathisch zenuwstelsel",
@@ -451,7 +450,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Veiligheid",
         "Wereldbeeld"
       ],
@@ -1053,7 +1052,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Voeding"
       ],
       "biologyConcepts": [
@@ -1248,7 +1247,7 @@
       ],
       "contextAreas": [
         "Sport",
-        "Gezondheid en gezondheidszorg"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "botweefsel",
@@ -1659,8 +1658,7 @@
       "contextAreas": [
         "Voedselproductie",
         "Duurzaamheid",
-        "Wereldbeeld",
-        "Communicatie"
+        "Wereldbeeld"
       ],
       "biologyConcepts": [
         "diergedrag",
@@ -1835,8 +1833,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
-        "Communicatie"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "biologische klok",
@@ -2009,7 +2006,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Wereldbeeld"
       ],
       "biologyConcepts": [
@@ -2428,7 +2425,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "nieren",
@@ -3865,7 +3862,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Wereldbeeld"
       ],
       "biologyConcepts": [
@@ -4452,10 +4449,9 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Sport",
-        "Voeding",
-        "Communicatie"
+        "Voeding"
       ],
       "biologyConcepts": [
         "celcommunicatie",
@@ -4630,7 +4626,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Voedselproductie",
         "Wereldbeeld"
       ],
@@ -5623,7 +5619,7 @@
       ],
       "contextAreas": [
         "Voedselproductie",
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Wereldbeeld"
       ],
       "biologyConcepts": [
@@ -5821,7 +5817,7 @@
       "contextAreas": [
         "Energie",
         "Sport",
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Voeding"
       ],
       "biologyConcepts": [
@@ -6713,7 +6709,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Veiligheid",
         "Wereldbeeld"
       ],
@@ -7276,10 +7272,9 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Sport",
-        "Veiligheid",
-        "Communicatie"
+        "Veiligheid"
       ],
       "biologyConcepts": [
         "gehoor",
@@ -7569,8 +7564,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
-        "Communicatie"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "T-lymfocyten",
@@ -7776,7 +7770,6 @@
       },
       "goalLinks": [],
       "contextAreas": [
-        "Communicatie",
         "Wereldbeeld"
       ],
       "examSkills": [
@@ -8103,7 +8096,7 @@
       ],
       "contextAreas": [
         "Voeding",
-        "Gezondheid en gezondheidszorg"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "enzym",
@@ -8281,7 +8274,7 @@
       "contextAreas": [
         "Veiligheid",
         "Voedselproductie",
-        "Gezondheid en gezondheidszorg"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "Listeria",
@@ -8645,7 +8638,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Wereldbeeld",
         "Energie"
       ],
@@ -9015,7 +9008,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Veiligheid",
         "Wereldbeeld"
       ],
@@ -10063,7 +10056,7 @@
       ],
       "contextAreas": [
         "Veiligheid",
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Duurzaamheid",
         "Voedselproductie"
       ],
@@ -11116,7 +11109,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Veiligheid",
         "Wereldbeeld"
       ],
@@ -11412,7 +11405,7 @@
       ],
       "contextAreas": [
         "Sport",
-        "Gezondheid en gezondheidszorg"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "partiële zuurstofdruk",
@@ -12506,7 +12499,7 @@
       ],
       "contextAreas": [
         "Voedselproductie",
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Wereldbeeld"
       ],
       "biologyConcepts": [
@@ -12811,9 +12804,8 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
-        "Sport",
-        "Communicatie"
+        "Gezondheid of gezondheidszorg",
+        "Sport"
       ],
       "biologyConcepts": [
         "netvlies",
@@ -13452,7 +13444,7 @@
       },
       "goalLinks": [],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Wereldbeeld"
       ],
       "examSkills": [
@@ -13648,7 +13640,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Wereldbeeld"
       ],
       "biologyConcepts": [
@@ -14067,7 +14059,7 @@
       "contextAreas": [
         "Sport",
         "Energie",
-        "Gezondheid en gezondheidszorg"
+        "Gezondheid of gezondheidszorg"
       ],
       "biologyConcepts": [
         "skeletspier",
@@ -14827,7 +14819,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
+        "Gezondheid of gezondheidszorg",
         "Veiligheid",
         "Wereldbeeld"
       ],
