@@ -755,7 +755,14 @@ async function main() {
             Array.isArray(resultRecord.primary.selection_trace?.shortlist)
               ? resultRecord.primary.selection_trace.shortlist
               : [];
-          resultRecord.selectionTrace.primaryFinal = resultRecord.primary.current?.specification_ref || null;
+          resultRecord.selectionTrace.primaryFinal = resultRecord.primary.current ? {
+            endterm_code: resultRecord.primary.current.endterm_code || null,
+            endterm_label: resultRecord.primary.current.endterm_label || null,
+            concept_code: resultRecord.primary.current.concept_code || null,
+            specification_ref: resultRecord.primary.current.specification_ref || null,
+            mastery_level: resultRecord.primary.current.mastery_level || null,
+            mastery_verb: resultRecord.primary.current.mastery_verb || null
+          } : null;
         }
         if (validation.warnings?.length) resultRecord.warnings.push(...validation.warnings);
         if (!validation.valid) {
@@ -802,16 +809,26 @@ async function main() {
           resultRecord.reviewer = independent.reviewer;
           resultRecord.selectionTrace.independentShortlist =
             independent.reviewer?.selectionTrace?.shortlist || [];
+          const independentCurrent = independent.reviewer?.assessment?.current || {};
           resultRecord.selectionTrace.independentFinal =
-            independent.reviewer?.selectionTrace?.final_specification_ref || null;
-          const primaryFinal = resultRecord.selectionTrace.primaryFinal;
-          const independentFinal = resultRecord.selectionTrace.independentFinal;
+            independent.reviewer?.selectionTrace?.final_specification_ref ? {
+              endterm_code: independentCurrent.endterm_code || null,
+              endterm_label: independentCurrent.endterm_label || null,
+              concept_code: independentCurrent.concept_code || null,
+              specification_ref: independentCurrent.specification_ref || null,
+              mastery_level: independentCurrent.mastery_level || null,
+              mastery_verb: independentCurrent.mastery_verb || null
+            } : null;
+          const primaryFinal = resultRecord.selectionTrace.primaryFinal?.specification_ref || null;
+          const independentFinal = resultRecord.selectionTrace.independentFinal?.specification_ref || null;
           const primaryShortlistRefs = resultRecord.selectionTrace.primaryShortlist
             .map(candidate => candidate?.specification_ref).filter(Boolean);
           const independentShortlistRefs = resultRecord.selectionTrace.independentShortlist
             .map(candidate => candidate?.specification_ref).filter(Boolean);
           resultRecord.selectionTrace.comparison = {
-            finalAgreement: Boolean(primaryFinal && independentFinal && primaryFinal === independentFinal),
+            finalAgreement: Boolean(primaryFinal && independentFinal &&
+              ["endterm_code", "endterm_label", "concept_code", "specification_ref", "mastery_level", "mastery_verb"]
+                .every(field => resultRecord.selectionTrace.primaryFinal[field] === resultRecord.selectionTrace.independentFinal[field])),
             primaryFinalInLonglist: resultRecord.selectionTrace.longlist
               .some(candidate => candidate.specification_ref === primaryFinal),
             primaryFinalInIndependentShortlist: independentShortlistRefs.includes(primaryFinal),
