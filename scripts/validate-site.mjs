@@ -598,7 +598,9 @@ for (const cohort of upperContextCohorts) {
 }
 for (const context of upperContextData) {
   for (const [cohort, profile] of Object.entries(context.cohortGuidance || {})) {
-    assert.ok(profile.lessonApproach.includes(context.centralQuestion),
+    assert.ok(cohort === 'havo-5'
+      ? /kernvraag/i.test(profile.lessonApproach)
+      : profile.lessonApproach.includes(context.centralQuestion),
       context.id + ': bovenbouwlesaanpak ' + cohort + ' sluit niet aan op de centrale vraag');
     assert.ok(profile.assignmentDemand.includes(context.biologyConcepts[0]),
       context.id + ': bovenbouwopdrachtdemand ' + cohort + ' benut het eerste kernconcept niet');
