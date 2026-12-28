@@ -54,8 +54,8 @@ const mockModule = [
     assert.equal(await mainTabs.nth(3).innerText(), "Oefensets examenopgaven");
     assert.equal(await mainTabs.nth(1).getAttribute("aria-current"), "page");
 
-    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "15 van 15 contexten");
-    assert.equal(await page.locator("#cb-context-results .cb-context-card").count(), 15);
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "30 van 30 contexten");
+    assert.equal(await page.locator("#cb-context-results .cb-context-card").count(), 30);
     assert.equal(examDatasetRequested, false, "De Contextenbibliotheek mag de examendataset niet ophalen.");
     assert.equal(await page.locator("#cb-filter-origin option").count(), 3);
     assert.equal(await page.locator("#cb-filter-purpose option").count(), 4);
@@ -74,14 +74,14 @@ const mockModule = [
     await page.locator("#cb-filter-search").fill("");
     await page.locator("#cb-filter-goal").selectOption("32D");
     await page.waitForFunction(() =>
-      document.querySelector("#cb-library-count")?.textContent === "1 van 15 contexten"
+      document.querySelector("#cb-library-count")?.textContent === "1 van 30 contexten"
     );
     assert.match(await page.locator("#cb-context-results").innerText(), /HPV/);
 
     await page.locator("#cb-filter-goal").selectOption("");
     await page.locator("#cb-filter-purpose").selectOption("opdracht");
     await page.waitForFunction(() =>
-      document.querySelector("#cb-library-count")?.textContent === "15 van 15 contexten"
+      document.querySelector("#cb-library-count")?.textContent === "30 van 30 contexten"
     );
     await page.locator("#cb-filter-origin").selectOption("source");
     assert.ok(await page.locator("#cb-context-results .cb-context-card").count() > 0);
