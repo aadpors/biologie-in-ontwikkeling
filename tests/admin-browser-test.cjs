@@ -71,7 +71,6 @@ const fs = require("node:fs");
         ...existing,
         syllabus: {
           ...(existing.syllabus || {}),
-          status: "machine_verified",
           selectionTrace: {
             longlist: [
               { rank: 1, specification_ref: "P3.2, specificatie 1", endterm_code: "P3", concept_code: "P3.2 Duurzame ontwikkeling", retrieval_score: 9, matched_terms: ["duurzaam"] },
