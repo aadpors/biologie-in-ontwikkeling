@@ -232,6 +232,10 @@
         {
           "label": "NHS · Acute stressrespons en adrenaline",
           "url": "https://www.wwl.nhs.uk/media/.leaflets/61811d2a0155c7.50512904.pdf#page=3"
+        },
+        {
+          "label": "NCBI Bookshelf · Physiology, Stress Reaction (2024)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541120/"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond; voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn afzonderlijk aangegeven en vormen inhoudelijke aanknopingspunten, geen officiële CvTE-goedkeuring of volledige dekking van een eindterm. De docent behoudt de regie over pedagogische en levensbeschouwelijke inkadering.",
@@ -1310,6 +1314,10 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        },
+        {
+          "label": "NCBI Bookshelf · Anatomy, Bones",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK537199/"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
@@ -1913,6 +1921,10 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        },
+        {
+          "label": "NIGMS · Circadian Rhythms",
+          "url": "https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
@@ -2521,6 +2533,10 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
+        },
+        {
+          "label": "NIDDK · Hemodialysis",
+          "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten.",
@@ -3672,7 +3688,7 @@
         "estuarium"
       ],
       "centralQuestion": "Hoe kunnen extra stikstof en fosfor de voedselrelaties en zuurstofhuishouding in een estuarium beïnvloeden?",
-      "context": "Stikstof en fosfor zijn noodzakelijke voedingsstoffen, maar verhoogde aanvoer kan in bepaalde omstandigheden bijdragen aan eutrofiëring. Groei van algen en de afbraak van afgestorven biomassa beïnvloeden de zuurstofhuishouding. In een estuarium spelen getij, stroming, troebelheid, licht en menging eveneens een rol. Leerlingen analyseren een vereenvoudigd model van de Westerschelde en leren dat een enkel meetpunt of één factor niet voldoende is om de toestand van het hele systeem te verklaren.",
+      "context": "Stikstof en fosfor zijn noodzakelijke voedingsstoffen, maar verhoogde aanvoer kan in bepaalde omstandigheden bijdragen aan eutrofiëring. Groei van algen en de afbraak van afgestorven biomassa beïnvloeden de zuurstofhuishouding. In de Westerschelde spelen getij, stroming, troebelheid, licht en menging eveneens een rol. Door de hoge troebelheid kan licht de primaire productie beperken; een hoge nutriëntenconcentratie leidt hier dus niet automatisch tot een sterke algenbloei of zuurstoftekort. Leerlingen analyseren een vereenvoudigd model van de Westerschelde en leren dat een enkel meetpunt of één factor niet voldoende is om de toestand van het hele systeem te verklaren.",
       "lessonIdea": "Gebruik meetreeksen van nutriënten, chlorofyl en opgeloste zuurstof uit een gesimuleerde meetcampagne. Laat leerlingen onderscheid maken tussen correlatie en een aannemelijk mechanisme en bespreek de rol van getij en menging.",
       "assignmentIdea": "Laat leerlingen een gegevensreeks analyseren en een model maken van nutriëntenaanvoer, algengroei, afbraak en zuurstof. Ze stellen een meetplan op om een vermoedelijke relatie te toetsen.",
       "assessmentIdea": "Verklaar hoe nutriënten de algengroei en zuurstofhuishouding kunnen beïnvloeden. Noem twee factoren die de uitkomst in een estuarium mede bepalen.",
@@ -3761,9 +3777,13 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
+        },
+        {
+          "label": "Rijkswaterstaat · Ecologische evaluatie Westerschelde (2023)",
+          "url": "https://rwsnatura2000.nl/gebieden/project%2Bwesterschelde/documenten-westerschelde/documenten%2B-%2Bwesterschelde/handlerdownloadfiles.ashx?idnv=3091337"
         }
       ],
-      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten.",
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten De Westerschelde is geen eenvoudig voorbeeld van nutriëntenbelasting die rechtstreeks tot algenbloei en zuurstoftekort leidt: troebelheid en lichtlimitatie, getij en menging beïnvloeden de primaire productie en zuurstofhuishouding. De leerling moet daarom meerdere meetreeksen combineren en geen oorzakelijke conclusie trekken uit alleen een nutriëntenpiek.",
       "cohortGuidance": {
         "havo-4": {
           "label": "HAVO 4",
@@ -3932,6 +3952,10 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/m5-dna-replicatie-vwo-subdomein-e1/"
+        },
+        {
+          "label": "NCBI Bookshelf · Biochemistry: DNA Replication",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482125/"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond; voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn afzonderlijk aangegeven en vormen inhoudelijke aanknopingspunten, geen officiële CvTE-goedkeuring of volledige dekking van een eindterm. De docent behoudt de regie over pedagogische en levensbeschouwelijke inkadering.",
@@ -4086,6 +4110,14 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
+        },
+        {
+          "label": "NIST · DNA Mixtures: A Forensic Science Explainer",
+          "url": "https://www.nist.gov/feature-stories/dna-mixtures-forensic-science-explainer"
+        },
+        {
+          "label": "NIST · Forensic genetic reference material for challenging DNA mixtures (2026)",
+          "url": "https://www.nist.gov/news-events/news/2026/02/nist-releases-new-forensic-genetic-reference-material-help-crime"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten.",
@@ -4510,6 +4542,10 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
+        },
+        {
+          "label": "OpenStax · Signaling Molecules and Cellular Receptors",
+          "url": "https://openstax.org/books/biology-ap-courses/pages/9-1-signaling-molecules-and-cellular-receptors"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten.",
@@ -8521,6 +8557,10 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        },
+        {
+          "label": "Critical Reviews in Food Science and Nutrition · Recent advances in enhancing long-chain omega-3 production in microalgae (2024)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37357914/"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
@@ -10318,6 +10358,10 @@
         {
           "label": "WUR · Precisiefermentatie en cellulaire landbouw",
           "url": "https://www.wur.nl/en/chair-groups/bioprocess-engineering/research/cellular-agriculture"
+        },
+        {
+          "label": "Current Opinion in Food Science · Precision fermentation for food proteins (2024)",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2214799324000729"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond; voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn afzonderlijk aangegeven en vormen inhoudelijke aanknopingspunten, geen officiële CvTE-goedkeuring of volledige dekking van een eindterm. De docent behoudt de regie over pedagogische en levensbeschouwelijke inkadering.",
@@ -11455,6 +11499,10 @@
         {
           "label": "SLO · Verdeling van subdomeinen over centraal examen en schoolexamen",
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
+        },
+        {
+          "label": "CDC · High-Altitude Travel and Altitude Illness",
+          "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten.",
@@ -14104,6 +14152,10 @@
         {
           "label": "The Physiological Society · ATP-verbruik bij spiercontracties",
           "url": "https://www.physoc.org/magazine-articles/atp-synthesis-during-ischaemic-muscle-contractions/"
+        },
+        {
+          "label": "OpenStax Biology 2e · Muscle Contraction and Locomotion",
+          "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
         }
       ],
       "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond; voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn afzonderlijk aangegeven en vormen inhoudelijke aanknopingspunten, geen officiële CvTE-goedkeuring of volledige dekking van een eindterm. De docent behoudt de regie over pedagogische en levensbeschouwelijke inkadering.",
