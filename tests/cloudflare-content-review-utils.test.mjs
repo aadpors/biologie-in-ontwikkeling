@@ -71,6 +71,17 @@ const taxonomy = {
         beargumenteren: ["Beoordelen", "(Be)argumenteren"]
       }
     },
+    examWordDefinitions2028: {
+      havo: {
+        source: "CvTE, Syllabus biologie havo 2028, versie 2, bijlage 5",
+        purpose: "Uitsluitend antwoordverwachting; geen bron voor beheersingsniveau.",
+        list_is_exhaustive: false,
+        entries: [
+          { words: ["beschrijven"], meaning: "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen." },
+          { words: ["uitleggen", "verklaren"], meaning: "Een oorzaak-gevolgrelatie weergeven." }
+        ]
+      }
+    },
     specificationTextByLevel: {
       havo: { content: havoP3SpecificationText }
     }
@@ -1303,6 +1314,18 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
   assert.deepEqual(syllabusPrompts.primary.source.existingBiNaSResources, []);
   assert.deepEqual(syllabusPrompts.primary.source.existingHints, []);
   assert.equal(JSON.stringify(syllabusPrompts.primary.source).includes("from2029"), false);
+  assert.match(syllabusPrompts.system, /Gebruik examWordDefinitions uitsluitend om het examenwerkwoord/);
+  assert.match(syllabusPrompts.system, /Vermeng bijlage 5 niet met die niveau-indeling/);
+  assert.deepEqual(
+    syllabusPrompts.primary.source.examWordDefinitions,
+    reviewTaxonomy.rubriceringGuidance2028.examWordDefinitions2028.havo
+  );
+  assert.equal(
+    reviewer.state.officialExamWordDefinitions.entries.find(item => item.words.includes("beschrijven")).meaning,
+    "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen."
+  );
+  assert.match(reviewer.state.syllabusPolicy, /examenwerkwoord apart met de meegeleverde definities uit bijlage 5/);
+  assert.match(reviewer.questions.answer_alignment.instructions, /leid het beheersingsniveau niet af uit het examenwerkwoord/);
   assert.match(syllabusPrompts.system, /geen uitsluitend-SE-onderdelen/);
 
   const binasPrompts = reviewPrompts({
