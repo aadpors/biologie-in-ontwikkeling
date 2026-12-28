@@ -1030,7 +1030,7 @@ function firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretatio
       selected.position + selected.matchedText.length,
       selected.position + selected.matchedText.length + 180
     );
-    const isRelationshipOrComparison = /\b(?:relatie|relaties|verband|verbanden|verschil|verschillen)\b/i.test(afterVerb);
+    const isRelationshipOrComparison = /\b(?:relatie|relaties|verband|verbanden)\b/i.test(afterVerb);
     const saysHow = /^\s*hoe\b/i.test(afterVerb) || /\bhoe\b/i.test(afterVerb);
     const saysWhat = /^\s*wat\b/i.test(afterVerb);
     let mastery_level = null;
@@ -1420,7 +1420,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
         "Gebruik voor mastery primair de handelingswerkwoorden van CvTE-syllabus §2.4. Gebruik de beperkte, niet-bindende SLO-uitleg alleen voor de expliciete verschillen tussen beschrijven/omschrijven wat en beschrijven/omschrijven hoe, en voor relaties/verbanden beschrijven. Deze contextuele vormen kunnen verschillende niveaus hebben.",
         "Kies uitsluitend specificatieopties waarvan mastery_pair een concreet paar bevat. Bij null of een onduidelijke formulering: status control_required; vul geen niveau op basis van een gok in.",
         "Vermeng bijlage 5 niet met de niveau-indeling van §2.4.",
-        "Kies mastery_level uitsluitend als exacte sleutel uit de meegeleverde validMasteryLevels. Kies mastery_verb uitsluitend uit de bij die sleutel vermelde werkwoorden.",
+        "Kies mastery_level uitsluitend als exacte sleutel uit de officiële categorieën in validMasteryLevels. Kies mastery_verb als onderdeel van het exact gekoppelde paar uit validMasteryPairs; bij contextuele beschrijven/omschrijven kan hetzelfde werkwoord afhankelijk van wat/hoe bij een ander niveau horen.",
         "Kies mastery_level en mastery_verb uitsluitend als een bestaand exact paar uit validMasteryPairs én als het aan die gekozen genummerde specificatie gekoppelde paar. Gebruik alleen de contextuele wat/hoe/relatie-uitleg die expliciet in officialMasteryInterpretation staat; de SLO-uitleg is adviserend, geen zelfstandige nieuwe CE-eindterm.",
         "Als geen toegestane combinatie de officiële specificatie correct weergeeft, gok dan niet: geef status control_required en vermeld de reden in uncertainties.",
         "Voor domein A is mastery_level altijd \`vaardigheid\` en mastery_verb altijd \`n.v.t.\`.",
@@ -1465,8 +1465,8 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
               concept_code: "exact concept",
               rationale: "minstens 20 tekens",
               specification_ref: "exacte specificatie volgens specificationReferenceRule",
-              mastery_level: "exacte sleutel uit validMasteryLevels",
-              mastery_verb: "exact werkwoord uit de bijbehorende lijst",
+              mastery_level: "exact mastery_level van het gekoppelde paar uit de eigen specificatieoptie",
+              mastery_verb: "exact mastery_verb van datzelfde specificatiegebonden paar",
               evidence: "minstens 20 tekens; concreet bewijs voor de aanvullende match",
               role: "waarom dit een zelfstandige tweede match is"
             }
