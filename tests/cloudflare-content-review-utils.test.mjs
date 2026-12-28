@@ -1389,6 +1389,15 @@ test("Clef specification choice lists are built separately from the official hav
     { mastery_level: "verklaren", mastery_verb: "Beschrijven" }
   );
   assert.deepEqual(
+    havo.find(choice => choice.specification_ref === "O1.3, specificatie 3")?.mastery_pair,
+    { mastery_level: "benoemen", mastery_verb: "Beschrijven" },
+    "De formulering 'beschrijven op welke wijze' volgt hier het niveau van het benoemende CE-subdomein; alleen expliciet 'hoe' wordt via de SLO-uitleg anders ingedeeld."
+  );
+  assert.deepEqual(
+    havo.find(choice => choice.specification_ref === "P4.3, specificatie 2")?.mastery_pair,
+    { mastery_level: "benoemen", mastery_verb: "Beschrijven" }
+  );
+  assert.deepEqual(
     vwo.find(choice => choice.specification_ref === "M4.2, specificatie 1")?.mastery_pair,
     { mastery_level: "verklaren", mastery_verb: "Beschrijven" }
   );
