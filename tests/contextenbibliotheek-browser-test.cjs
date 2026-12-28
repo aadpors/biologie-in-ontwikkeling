@@ -229,7 +229,7 @@ const mockModule = [
     const diabetesDetail = await page.locator("#cb-context-detail").innerText();
     assert.match(diabetesDetail, /VWO · leefwereldcontext/i);
     assert.match(diabetesDetail, /volledig fictieve situatie/i);
-    assert.match(diabetesDetail, /geen persoonlijke medische gegevens/i);
+    assert.match(diabetesDetail, /geen patiëntgegevens, medische normen of diagnostische voorbeelden/i);
 
     await page.locator("#cb-filter-search").fill("Mosselkweek in de Oosterschelde");
     await waitForCount(1);
