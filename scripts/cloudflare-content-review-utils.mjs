@@ -984,15 +984,17 @@ export function validateSyllabusResult(result, {
         longlistRefs.some(ref => typeof ref !== "string" || !officialChoiceByRef.has(ref)) ||
         longlistSet.size !== longlistRefs.length) {
       errors.push("selection_trace_longlist_invalid");
-    } else {
-      for (const candidate of trace?.shortlist || []) {
-        if (!longlistSet.has(candidate?.specification_ref)) {
-          errors.push("selection_trace_shortlist_candidate_not_in_longlist");
-        }
+    }
+    // Report retrieval misses independently of list-integrity errors. This lets
+    // the audit distinguish a malformed candidate list from a valid final
+    // specification that the candidate-ranking stage failed to retrieve.
+    for (const candidate of trace?.shortlist || []) {
+      if (!longlistSet.has(candidate?.specification_ref)) {
+        errors.push("selection_trace_shortlist_candidate_not_in_longlist");
       }
-      if (current?.specification_ref && !longlistSet.has(current.specification_ref)) {
-        errors.push("selection_trace_final_not_in_longlist");
-      }
+    }
+    if (current?.specification_ref && !longlistSet.has(current.specification_ref)) {
+      errors.push("selection_trace_final_not_in_longlist");
     }
   }
   if (result?.status !== "ready") errors.push("model_did_not_return_ready_status");
