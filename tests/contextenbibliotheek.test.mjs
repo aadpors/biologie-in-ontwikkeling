@@ -695,5 +695,14 @@ test("iedere context heeft minimaal twee herleidbare bronnen met unieke HTTPS-UR
         entry.id + ": te algemeen bronlabel " + source.label);
     }
   }
-  assert.doesNotMatch(JSON.stringify(data), /Laat hen\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\b/i);
+  const sourcesFor = id => entries.find(entry => entry.id === id).sources;
+  assert.ok(sourcesFor("koel-schoolplein").some(source => source.url === "https://www.rivm.nl/ggd-richtlijnen-mmk/ggd-richtlijn-mmk-hitte-gezondheid"),
+    "De schoolpleincontext moet een inhoudelijke bron over hitte, schaduw en groen bevatten.");
+  assert.ok(sourcesFor("scholekster-gedrag-ethogram").some(source => source.url === "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/scholekster"),
+    "De scholekstercontext moet een soortspecifieke bron over territorium en broedgedrag bevatten.");
+  assert.ok(sourcesFor("regenwormen-bodemleven").some(source => source.url === "https://research.wur.nl/en/publications/ecological-functions-of-earthworms-in-soil/"),
+    "De regenwormcontext moet op een bron over ecologische functies van regenwormen steunen.");
+  assert.ok(sourcesFor("mycorrhiza-planten-schimmels").some(source => source.url === "https://edepot.wur.nl/633585"),
+    "De mycorrhizacontext moet op onderzoek naar de ecologische werking van mycorrhiza steunen.");
+  assert.doesNotMatch(JSON.stringify(data), /Laat hen\\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\\b/i);
 });
