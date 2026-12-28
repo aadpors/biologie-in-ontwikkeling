@@ -251,7 +251,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van de functies van zenuwstelsel, hormonen, bloedtransport en hartslag. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg de route van prikkel via zenuwstelsel en adrenaline naar doelorganen uit.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je bent lid van een sportvereniging. Je vergelijkt fictieve hartslag- en glucosemetingen vóór en na inspanning en zoekt een biologische verklaring.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je bent lid van een sportvereniging. Je vergelijkt fictieve hartslag- en glucosemetingen vóór en na inspanning en zoekt een biologische verklaring."
@@ -264,7 +264,7 @@
           "lessonApproach": "VWO-4: Bouw de conceptuele lijn expliciet op. Laat leerlingen de relevante schakels en organisatieniveaus benoemen, met een model verbinden en vanuit dat model een biologische voorspelling afleiden.",
           "assignmentDemand": "VWO-4: Laat leerlingen een mechanisme verklaren met een schema of model en een beperkte dataset. Ze benoemen variabelen, leggen verbanden tussen organisatieniveaus en geven aan welke informatie ontbreekt.",
           "assessmentExpectation": "VWO-4 – toetsverwachting: Verwacht een mechanistische verklaring met correcte vaktaal en een expliciet verband tussen gegevens en conclusie. De leerling maakt de relevante biologische schakels zichtbaar.",
-          "participantRole": "Je bent sportfysioloog in een gesimuleerde testomgeving. Je beoordeelt hartslag- en glucosemetingen vóór en na inspanning en verklaart welke lichaamsreacties daarbij passen."
+          "participantRole": "Je bent inspanningsfysioloog in een onderzoekscentrum. Je analyseert de neurale en hormonale reacties op inspanning aan de hand van fysiologische meetgegevens."
         },
         "vwo-5": {
           "label": "VWO 5",
@@ -274,7 +274,7 @@
           "lessonApproach": "VWO-5: Laat leerlingen de conceptuele lijn verbinden met een tweede gegevensbron of organisatieniveau. Vergelijk verklaringen, benoem welke schakel rechtstreeks door gegevens wordt ondersteund en bespreek onzekerheden.",
           "assignmentDemand": "VWO-5: Laat leerlingen meerdere databronnen of representaties combineren en een onderbouwde analyse of onderzoekskeuze formuleren. Ze wegen alternatieve verklaringen en gebruiken de transferopdracht om concepten in een tweede context toe te passen.",
           "assessmentExpectation": "VWO-5 – toetsverwachting: Verwacht een geïntegreerde verklaring met meerdere mechanismen, onderbouwd met gegevens en met aandacht voor onzekerheden. De leerling onderscheidt bewijs, interpretatie en gevolgtrekking.",
-          "participantRole": "Je bent sportfysioloog in een gesimuleerde testomgeving. Je beoordeelt hartslag- en glucosemetingen vóór en na inspanning en verklaart welke lichaamsreacties daarbij passen."
+          "participantRole": "Je bent inspanningsfysioloog in een onderzoekscentrum. Je analyseert de neurale en hormonale reacties op inspanning aan de hand van fysiologische meetgegevens."
         },
         "vwo-6": {
           "label": "VWO 6",
@@ -284,10 +284,10 @@
           "lessonApproach": "VWO-6: Start met een onbekende onderzoeks- of praktijksituatie. Laat leerlingen zelfstandig de conceptuele lijn reconstrueren, alternatieve verklaringen wegen en de begrippen overdragen naar een tweede context.",
           "assignmentDemand": "VWO-6: Laat leerlingen een meerstapsprobleem zelfstandig oplossen met onbekende gegevens, modellen of onderzoeksresultaten. Vraag ook om kritische evaluatie van de methode, onzekerheden en de reikwijdte van de conclusie.",
           "assessmentExpectation": "VWO-6 – toetsverwachting: Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse, alternatieve verklaringen en kritische beoordeling geïntegreerd zijn.",
-          "participantRole": "Je bent sportfysioloog in een gesimuleerde testomgeving. Je beoordeelt hartslag- en glucosemetingen vóór en na inspanning en verklaart welke lichaamsreacties daarbij passen."
+          "participantRole": "Je bent inspanningsfysioloog in een onderzoekscentrum. Je analyseert de neurale en hormonale reacties op inspanning aan de hand van fysiologische meetgegevens."
         }
       },
-      "learnerRole": "Je bent sportfysioloog in een gesimuleerde testomgeving. Je beoordeelt hartslag- en glucosemetingen vóór en na inspanning en verklaart welke lichaamsreacties daarbij passen.",
+      "learnerRole": "Je bent inspanningsfysioloog in een onderzoekscentrum. Je analyseert de neurale en hormonale reacties op inspanning aan de hand van fysiologische meetgegevens.",
       "conceptualPath": "inspanning of schrikprikkel → sympathisch zenuwstelsel → bijniermerg → adrenaline → receptorbinding → verandering in hartslag, ademhaling en energiebeschikbaarheid",
       "transferTask": "Vergelijk de snelle adrenaline-respons met de regeling van de bloedglucose door insuline en glucagon. Welke verschillen zie je in signaal, snelheid en doel van de regeling?",
       "contextRoles": {
@@ -297,7 +297,7 @@
         },
         "vwo": {
           "type": "wetenschappelijke context",
-          "role": "Je bent sportfysioloog in een gesimuleerde testomgeving. Je beoordeelt hartslag- en glucosemetingen vóór en na inspanning en verklaart welke lichaamsreacties daarbij passen."
+          "role": "Je bent inspanningsfysioloog in een onderzoekscentrum. Je analyseert de neurale en hormonale reacties op inspanning aan de hand van fysiologische meetgegevens."
         }
       }
     },
@@ -582,7 +582,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van het verschil tussen bacteriën en virussen, het begrip gastheer en de basis van natuurlijke selectie. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf de hoofdlijnen van faaginfectie en vergelijk de werking met antibiotica. Lees een eenvoudige populatiegrafiek.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als microbiologisch laborant. Je beoordeelt een gesimuleerde test waarin een bacteriestam met een specifieke bacteriofaag in contact wordt gebracht.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als microbiologisch laborant. Je beoordeelt een gesimuleerde test waarin een bacteriestam met een specifieke bacteriofaag in contact wordt gebracht."
@@ -1179,7 +1179,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van vertering en opname van glucose, de functie van de alvleesklier, lever en bloed en het begrip hormoon. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg de tegengestelde effecten van insuline en glucagon uit en verbind die aan lever, bloed en doelcellen.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je neemt deel aan een fictief leefstijlprogramma en vergelijkt glucosemetingen na een maaltijd om te begrijpen hoe het lichaam de bloedsuikerspiegel regelt.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je neemt deel aan een fictief leefstijlprogramma en vergelijkt glucosemetingen na een maaltijd om te begrijpen hoe het lichaam de bloedsuikerspiegel regelt."
@@ -1331,7 +1331,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van de bouw van botten, de rol van het skelet en de basis van weefselvernieuwing. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf de verschillende rollen van osteoblasten en osteoclasten.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je begeleidt als sportinstructeur een trainingsprogramma en gebruikt meetgegevens om uit te leggen waarom botten op belasting reageren.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je begeleidt als sportinstructeur een trainingsprogramma en gebruikt meetgegevens om uit te leggen waarom botten op belasting reageren."
@@ -1764,7 +1764,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van prikkel, respons, waarneming en gedrag. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe richting en afstand in eenvoudige danspatronen worden weergegeven. Vertaal een patroon naar een kaart.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je bent imker. Je bekijkt waarnemingen van werksters en gebruikt de dansinformatie om te begrijpen hoe bijen voedselbronnen terugvinden.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je bent imker. Je bekijkt waarnemingen van werksters en gebruikt de dansinformatie om te begrijpen hoe bijen voedselbronnen terugvinden."
@@ -1936,7 +1936,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van de bouw en functie van het oog, zenuwstelsel en hormonen. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf de rol van het netvlies, de biologische klok en melatonine in een eenvoudige route.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt in ploegendienst en vergelijkt een fictief lichtschema met gegevens over het dag-nachtritme om te begrijpen waarom werktijden invloed kunnen hebben op slaap.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt in ploegendienst en vergelijkt een fictief lichtschema met gegevens over het dag-nachtritme om te begrijpen waarom werktijden invloed kunnen hebben op slaap."
@@ -2096,7 +2096,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van cel, chromosoom, DNA en mitose. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Benoem G1-, S-, G2- en M-fase en beschrijf wat in iedere fase gebeurt.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als laboratoriumassistent en sorteert microscopische beelden van cellen die zich in verschillende fasen bevinden.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als laboratoriumassistent en sorteert microscopische beelden van cellen die zich in verschillende fasen bevinden."
@@ -2545,7 +2545,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van de functies van nieren, bloed en uitscheiding en herhaal diffusie en concentratieverschil. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe concentratieverschillen kleine opgeloste stoffen door een membraan kunnen verplaatsen. Gebruik een eenvoudige tabel met voor- en nawaarden.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als dialyseassistent in een zorginstelling en controleert in een simulatie welke stoffen tussen bloed en dialysevloeistof worden uitgewisseld.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als dialyseassistent in een zorginstelling en controleert in een simulatie welke stoffen tussen bloed en dialysevloeistof worden uitgewisseld."
@@ -2710,7 +2710,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van soort, populatie, leefgebied en biodiversiteit. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe een vaste route en meetafstand een inventarisatie vergelijkbaar maken.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als veldmedewerker bij een waterschap en voert een vaste inventarisatie van planten langs een sloot uit.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als veldmedewerker bij een waterschap en voert een vaste inventarisatie van planten langs een sloot uit."
@@ -3283,7 +3283,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van bladbouw, fotosynthese, licht, water en koolstofdioxide. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Vergelijk fotosynthesegrafieken en beschrijf waar de curve afvlakt. Leg uit dat een andere factor beperkend kan worden.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt in een glastuinbouwbedrijf en vergelijkt meetgegevens om te bepalen wanneer extra licht of CO₂ de plantengroei kan verbeteren.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt in een glastuinbouwbedrijf en vergelijkt meetgegevens om te bepalen wanneer extra licht of CO₂ de plantengroei kan verbeteren."
@@ -3601,7 +3601,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van prikkel, respons, gedrag en voortplanting. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Maak onderscheid tussen een waargenomen gedrag en een mogelijke functie ervan.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als kustwachter of natuurbeheerder en registreert met bestaand beeldmateriaal het gedrag van scholeksters zonder nesten of vogels te verstoren.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als kustwachter of natuurbeheerder en registreert met bestaand beeldmateriaal het gedrag van scholeksters zonder nesten of vogels te verstoren."
@@ -3789,7 +3789,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van voedselweb, producenten, fotosynthese, afbraak en zuurstof. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg een eenvoudige keten uit van nutriënten naar algengroei en afbraak. Vergelijk twee watermonsters.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als veldmedewerker waterkwaliteit en vergelijkt meetgegevens van nutriënten en zuurstof in de Westerschelde.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als veldmedewerker waterkwaliteit en vergelijkt meetgegevens van nutriënten en zuurstof in de Westerschelde."
@@ -3961,7 +3961,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van dNA-bouw, complementaire basenparing en celcyclus. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe beide oorspronkelijke strengen als matrijs dienen en hoe vrije nucleotiden worden gekoppeld.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als laboratoriumassistent in een DNA-laboratorium en controleert een gesimuleerd model van DNA-kopiëring op mogelijke fouten.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als laboratoriumassistent in een DNA-laboratorium en controleert een gesimuleerd model van DNA-kopiëring op mogelijke fouten."
@@ -3974,7 +3974,7 @@
           "lessonApproach": "VWO-4: Bouw de conceptuele lijn expliciet op. Laat leerlingen de relevante schakels en organisatieniveaus benoemen, met een model verbinden en vanuit dat model een biologische voorspelling afleiden.",
           "assignmentDemand": "VWO-4: Laat leerlingen een mechanisme verklaren met een schema of model en een beperkte dataset. Ze benoemen variabelen, leggen verbanden tussen organisatieniveaus en geven aan welke informatie ontbreekt.",
           "assessmentExpectation": "VWO-4 – toetsverwachting: Verwacht een mechanistische verklaring met correcte vaktaal en een expliciet verband tussen gegevens en conclusie. De leerling maakt de relevante biologische schakels zichtbaar.",
-          "participantRole": "Je werkt als laborant die de nauwkeurigheid van een DNA-replicatieproef beoordeelt. Je volgt een replicatievork en verklaart waar fouten kunnen ontstaan en worden hersteld."
+          "participantRole": "Je bent moleculair bioloog in een onderzoeksinstituut. Je onderzoekt hoe DNA-polymerase en proofreading de foutfrequentie tijdens DNA-replicatie beïnvloeden."
         },
         "vwo-5": {
           "label": "VWO 5",
@@ -3984,7 +3984,7 @@
           "lessonApproach": "VWO-5: Laat leerlingen de conceptuele lijn verbinden met een tweede gegevensbron of organisatieniveau. Vergelijk verklaringen, benoem welke schakel rechtstreeks door gegevens wordt ondersteund en bespreek onzekerheden.",
           "assignmentDemand": "VWO-5: Laat leerlingen meerdere databronnen of representaties combineren en een onderbouwde analyse of onderzoekskeuze formuleren. Ze wegen alternatieve verklaringen en gebruiken de transferopdracht om concepten in een tweede context toe te passen.",
           "assessmentExpectation": "VWO-5 – toetsverwachting: Verwacht een geïntegreerde verklaring met meerdere mechanismen, onderbouwd met gegevens en met aandacht voor onzekerheden. De leerling onderscheidt bewijs, interpretatie en gevolgtrekking.",
-          "participantRole": "Je werkt als laborant die de nauwkeurigheid van een DNA-replicatieproef beoordeelt. Je volgt een replicatievork en verklaart waar fouten kunnen ontstaan en worden hersteld."
+          "participantRole": "Je bent moleculair bioloog in een onderzoeksinstituut. Je onderzoekt hoe DNA-polymerase en proofreading de foutfrequentie tijdens DNA-replicatie beïnvloeden."
         },
         "vwo-6": {
           "label": "VWO 6",
@@ -3994,10 +3994,10 @@
           "lessonApproach": "VWO-6: Start met een onbekende onderzoeks- of praktijksituatie. Laat leerlingen zelfstandig de conceptuele lijn reconstrueren, alternatieve verklaringen wegen en de begrippen overdragen naar een tweede context.",
           "assignmentDemand": "VWO-6: Laat leerlingen een meerstapsprobleem zelfstandig oplossen met onbekende gegevens, modellen of onderzoeksresultaten. Vraag ook om kritische evaluatie van de methode, onzekerheden en de reikwijdte van de conclusie.",
           "assessmentExpectation": "VWO-6 – toetsverwachting: Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse, alternatieve verklaringen en kritische beoordeling geïntegreerd zijn.",
-          "participantRole": "Je werkt als laborant die de nauwkeurigheid van een DNA-replicatieproef beoordeelt. Je volgt een replicatievork en verklaart waar fouten kunnen ontstaan en worden hersteld."
+          "participantRole": "Je bent moleculair bioloog in een onderzoeksinstituut. Je onderzoekt hoe DNA-polymerase en proofreading de foutfrequentie tijdens DNA-replicatie beïnvloeden."
         }
       },
-      "learnerRole": "Je werkt als laborant die de nauwkeurigheid van een DNA-replicatieproef beoordeelt. Je volgt een replicatievork en verklaart waar fouten kunnen ontstaan en worden hersteld.",
+      "learnerRole": "Je bent moleculair bioloog in een onderzoeksinstituut. Je onderzoekt hoe DNA-polymerase en proofreading de foutfrequentie tijdens DNA-replicatie beïnvloeden.",
       "conceptualPath": "DNA-strengen scheiden → elke streng dient als matrijs → DNA-polymerase koppelt complementaire nucleotiden → nieuwe strengen ontstaan → proofreading en herstel beperken fouten → niet-herstelde fout kan mutatie worden",
       "transferTask": "Vergelijk een fout tijdens DNA-replicatie met DNA-schade door UV-straling. In welk geval is een nucleotide verkeerd ingebouwd en in welk geval is de bestaande DNA-structuur beschadigd?",
       "contextRoles": {
@@ -4007,7 +4007,7 @@
         },
         "vwo": {
           "type": "wetenschappelijke context",
-          "role": "Je werkt als laborant die de nauwkeurigheid van een DNA-replicatieproef beoordeelt. Je volgt een replicatievork en verklaart waar fouten kunnen ontstaan en worden hersteld."
+          "role": "Je bent moleculair bioloog in een onderzoeksinstituut. Je onderzoekt hoe DNA-polymerase en proofreading de foutfrequentie tijdens DNA-replicatie beïnvloeden."
         }
       }
     },
@@ -4116,7 +4116,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van dNA, allelen, erfelijke variatie en basisprincipes van een laboratoriumonderzoek. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit waarom geselecteerde DNA-gebieden worden gekopieerd en hoe profielpatronen worden vergeleken. Interpreteer een eenvoudige tabel met overeenkomsten en verschillen.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als forensisch laboratoriummedewerker en controleert een fictieve DNA-sporenanalyse voordat de resultaten worden gerapporteerd.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als forensisch laboratoriummedewerker en controleert een fictieve DNA-sporenanalyse voordat de resultaten worden gerapporteerd."
@@ -4129,7 +4129,7 @@
           "lessonApproach": "VWO-4: Bouw de conceptuele lijn expliciet op. Laat leerlingen de relevante schakels en organisatieniveaus benoemen, met een model verbinden en vanuit dat model een biologische voorspelling afleiden.",
           "assignmentDemand": "VWO-4: Laat leerlingen een mechanisme verklaren met een schema of model en een beperkte dataset. Ze benoemen variabelen, leggen verbanden tussen organisatieniveaus en geven aan welke informatie ontbreekt.",
           "assessmentExpectation": "VWO-4 – toetsverwachting: Verwacht een mechanistische verklaring met correcte vaktaal en een expliciet verband tussen gegevens en conclusie. De leerling maakt de relevante biologische schakels zichtbaar.",
-          "participantRole": "Je bent analist in een forensisch laboratorium. Je controleert een fictieve DNA-sporenanalyse en formuleert wat een profielovereenkomst wel en niet over de herkomst van het spoor zegt."
+          "participantRole": "Je bent forensisch geneticus. Je beoordeelt een fictief DNA-profiel en weegt de bewijskracht van een overeenkomst, rekening houdend met mengsporen en contaminatie."
         },
         "vwo-5": {
           "label": "VWO 5",
@@ -4139,7 +4139,7 @@
           "lessonApproach": "VWO-5: Laat leerlingen de conceptuele lijn verbinden met een tweede gegevensbron of organisatieniveau. Vergelijk verklaringen, benoem welke schakel rechtstreeks door gegevens wordt ondersteund en bespreek onzekerheden.",
           "assignmentDemand": "VWO-5: Laat leerlingen meerdere databronnen of representaties combineren en een onderbouwde analyse of onderzoekskeuze formuleren. Ze wegen alternatieve verklaringen en gebruiken de transferopdracht om concepten in een tweede context toe te passen.",
           "assessmentExpectation": "VWO-5 – toetsverwachting: Verwacht een geïntegreerde verklaring met meerdere mechanismen, onderbouwd met gegevens en met aandacht voor onzekerheden. De leerling onderscheidt bewijs, interpretatie en gevolgtrekking.",
-          "participantRole": "Je bent analist in een forensisch laboratorium. Je controleert een fictieve DNA-sporenanalyse en formuleert wat een profielovereenkomst wel en niet over de herkomst van het spoor zegt."
+          "participantRole": "Je bent forensisch geneticus. Je beoordeelt een fictief DNA-profiel en weegt de bewijskracht van een overeenkomst, rekening houdend met mengsporen en contaminatie."
         },
         "vwo-6": {
           "label": "VWO 6",
@@ -4149,10 +4149,10 @@
           "lessonApproach": "VWO-6: Start met een onbekende onderzoeks- of praktijksituatie. Laat leerlingen zelfstandig de conceptuele lijn reconstrueren, alternatieve verklaringen wegen en de begrippen overdragen naar een tweede context.",
           "assignmentDemand": "VWO-6: Laat leerlingen een meerstapsprobleem zelfstandig oplossen met onbekende gegevens, modellen of onderzoeksresultaten. Vraag ook om kritische evaluatie van de methode, onzekerheden en de reikwijdte van de conclusie.",
           "assessmentExpectation": "VWO-6 – toetsverwachting: Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse, alternatieve verklaringen en kritische beoordeling geïntegreerd zijn.",
-          "participantRole": "Je bent analist in een forensisch laboratorium. Je controleert een fictieve DNA-sporenanalyse en formuleert wat een profielovereenkomst wel en niet over de herkomst van het spoor zegt."
+          "participantRole": "Je bent forensisch geneticus. Je beoordeelt een fictief DNA-profiel en weegt de bewijskracht van een overeenkomst, rekening houdend met mengsporen en contaminatie."
         }
       },
-      "learnerRole": "Je bent analist in een forensisch laboratorium. Je controleert een fictieve DNA-sporenanalyse en formuleert wat een profielovereenkomst wel en niet over de herkomst van het spoor zegt.",
+      "learnerRole": "Je bent forensisch geneticus. Je beoordeelt een fictief DNA-profiel en weegt de bewijskracht van een overeenkomst, rekening houdend met mengsporen en contaminatie.",
       "conceptualPath": "biologisch spoor veilig bemonsteren → DNA isoleren → geselecteerde STR-regio's met PCR vermeerderen → fragmentlengten bepalen → profiel vergelijken → bewijskracht en alternatieve verklaringen beoordelen",
       "transferTask": "Vergelijk DNA-profielen met bloedgroepen als erfelijke kenmerken. Welke informatie levert een DNA-profiel extra op en waarom betekent een overeenkomst niet automatisch dat iemand een delict heeft gepleegd?",
       "contextRoles": {
@@ -4162,7 +4162,7 @@
         },
         "vwo": {
           "type": "wetenschappelijke context",
-          "role": "Je bent analist in een forensisch laboratorium. Je controleert een fictieve DNA-sporenanalyse en formuleert wat een profielovereenkomst wel en niet over de herkomst van het spoor zegt."
+          "role": "Je bent forensisch geneticus. Je beoordeelt een fictief DNA-profiel en weegt de bewijskracht van een overeenkomst, rekening houdend met mengsporen en contaminatie."
         }
       }
     },
@@ -4540,7 +4540,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van celmembraan, hormoon, doelcel en homeostase. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit waarom alleen cellen met een passende receptor reageren. Vergelijk een intacte receptor met een receptor die niet bindt.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als laboratoriumassistent en vergelijkt twee celmodellen om te bepalen waarom alleen een doelcel met de passende receptor op een hormoon reageert.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als laboratoriumassistent en vergelijkt twee celmodellen om te bepalen waarom alleen een doelcel met de passende receptor op een hormoon reageert."
@@ -4735,7 +4735,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van celkern, DNA, RNA en eiwitsynthese. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Gebruik een eenvoudig schema DNA → RNA → eiwit. Vergelijk twee celtypen en leg uit hoe verschillen in actieve genen tot verschillende eiwitten kunnen leiden.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als medewerker in een medisch laboratorium en vergelijkt afbeeldingen van verschillende celtypen en hun kenmerken.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als medewerker in een medisch laboratorium en vergelijkt afbeeldingen van verschillende celtypen en hun kenmerken."
@@ -5725,7 +5725,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van geslachtscellen, bevruchting, hormonen en vroege embryonale ontwikkeling. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg de stappen van inseminatie, vroege embryonale ontwikkeling en overplaatsing uit.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt op een melkveebedrijf en volgt in een schema hoe een embryo van een genetische ouder bij een ontvangsterkoe wordt geplaatst.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt op een melkveebedrijf en volgt in een schema hoe een embryo van een genetische ouder bij een ontvangsterkoe wordt geplaatst."
@@ -5921,7 +5921,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van aTP als directe energiedrager, glucose als brandstof en de rol van mitochondriën. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Vergelijk aerobe en anaerobe ATP-aanvulling op hoofdlijnen. Gebruik gegevens over korte en langere inspanning.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je bent trainer bij een sportvereniging en vergelijkt hoe het lichaam energie levert tijdens een korte sprint en een langere inspanning.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je bent trainer bij een sportvereniging en vergelijkt hoe het lichaam energie levert tijdens een korte sprint en een langere inspanning."
@@ -6100,7 +6100,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van genotype, fenotype, allelen en overerving. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe een fokwaarde een schatting is van erfelijke aanleg en vergelijk enkele kenmerken.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt op een melkveebedrijf en vergelijkt gegevens over melkproductie, gezondheid en vruchtbaarheid om een fokkeuze te begrijpen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt op een melkveebedrijf en vergelijkt gegevens over melkproductie, gezondheid en vruchtbaarheid om een fokkeuze te begrijpen."
@@ -6799,7 +6799,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van virusbouw, erfelijke informatie, mutatie en de basis van antigeen-antistofherkenning. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf het verschil tussen kleine veranderingen in een virus en een grotere verandering door combinatie van genoomsegmenten.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als laboratoriummedewerker bij een regionale gezondheidsdienst en vergelijkt gegevens over verschillende griepvirusvarianten.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als laboratoriummedewerker bij een regionale gezondheidsdienst en vergelijkt gegevens over verschillende griepvirusvarianten."
@@ -7349,7 +7349,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van prikkel, receptor, zenuwcel en waarneming. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf de route van geluid via trommelvlies en gehoorbeentjes naar het slakkenhuis en de gehoorzenuw.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als audicien of gehoorzorgassistent en gebruikt een schema om uit te leggen hoe geluid en beweging door het binnenoor worden geregistreerd.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als audicien of gehoorzorgassistent en gebruikt een schema om uit te leggen hoe geluid en beweging door het binnenoor worden geregistreerd."
@@ -7661,7 +7661,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van de basis van afweercellen, antigenen, antistoffen en celherkenning. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg de rol van T-cellen uit en beschrijf hoe tumorcellen de afweerreactie kunnen remmen. Gebruik een model met een remmend signaal.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als verpleegkundige op een oncologieafdeling en gebruikt een eenvoudig model om te begrijpen hoe een behandeling afweercellen kan helpen tumorcellen te herkennen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als verpleegkundige op een oncologieafdeling en gebruikt een eenvoudig model om te begrijpen hoe een behandeling afweercellen kan helpen tumorcellen te herkennen."
@@ -7878,7 +7878,7 @@
           "expectedLevel": "havo-eindexamenniveau; selectie en reproductieve isolatie toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van erfelijke variatie, natuurlijke selectie, voortplanting en het begrip populatie. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Verbind visuele omstandigheden, kleurverschillen, partnerkeuze en verminderde genenstroom. Leerlingen moeten onderscheid maken tussen een aanwijzing voor assortatieve paring en bewijs dat voortplanting tussen populaties daadwerkelijk beperkt is.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als verzorger in een aquarium en vergelijkt hoe licht en kleurpatronen het gedrag van cichliden kunnen beïnvloeden.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als verzorger in een aquarium en vergelijkt hoe licht en kleurpatronen het gedrag van cichliden kunnen beïnvloeden."
@@ -8186,7 +8186,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van voedingsstoffen, koolhydraten, enzymen en het idee van een actief centrum. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe substraat en actief centrum bij elkaar passen. Lees een eenvoudige grafiek van enzymactiviteit bij verschillende temperaturen.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als kwaliteitsmedewerker bij een zuivelbedrijf en beoordeelt een eenvoudige enzymtest voor de afbraak van lactose.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als kwaliteitsmedewerker bij een zuivelbedrijf en beoordeelt een eenvoudige enzymtest voor de afbraak van lactose."
@@ -8199,7 +8199,7 @@
           "lessonApproach": "VWO-4: Bouw de conceptuele lijn expliciet op. Laat leerlingen de relevante schakels en organisatieniveaus benoemen, met een model verbinden en vanuit dat model een biologische voorspelling afleiden.",
           "assignmentDemand": "VWO-4: Laat leerlingen een mechanisme verklaren met een schema of model en een beperkte dataset. Ze benoemen variabelen, leggen verbanden tussen organisatieniveaus en geven aan welke informatie ontbreekt.",
           "assessmentExpectation": "VWO-4 – toetsverwachting: Verwacht een mechanistische verklaring met correcte vaktaal en een expliciet verband tussen gegevens en conclusie. De leerling maakt de relevante biologische schakels zichtbaar.",
-          "participantRole": "Je bent laborant bij een voedsel- en enzymtest. Je vergelijkt lactase-activiteit onder verschillende omstandigheden en verklaart wat temperatuur en pH met de reactiesnelheid doen."
+          "participantRole": "Je bent enzymoloog in een onderzoeks- of kwaliteitslaboratorium. Je analyseert hoe temperatuur en pH de structuur en activiteit van lactase beïnvloeden."
         },
         "vwo-5": {
           "label": "VWO 5",
@@ -8209,7 +8209,7 @@
           "lessonApproach": "VWO-5: Laat leerlingen de conceptuele lijn verbinden met een tweede gegevensbron of organisatieniveau. Vergelijk verklaringen, benoem welke schakel rechtstreeks door gegevens wordt ondersteund en bespreek onzekerheden.",
           "assignmentDemand": "VWO-5: Laat leerlingen meerdere databronnen of representaties combineren en een onderbouwde analyse of onderzoekskeuze formuleren. Ze wegen alternatieve verklaringen en gebruiken de transferopdracht om concepten in een tweede context toe te passen.",
           "assessmentExpectation": "VWO-5 – toetsverwachting: Verwacht een geïntegreerde verklaring met meerdere mechanismen, onderbouwd met gegevens en met aandacht voor onzekerheden. De leerling onderscheidt bewijs, interpretatie en gevolgtrekking.",
-          "participantRole": "Je bent laborant bij een voedsel- en enzymtest. Je vergelijkt lactase-activiteit onder verschillende omstandigheden en verklaart wat temperatuur en pH met de reactiesnelheid doen."
+          "participantRole": "Je bent enzymoloog in een onderzoeks- of kwaliteitslaboratorium. Je analyseert hoe temperatuur en pH de structuur en activiteit van lactase beïnvloeden."
         },
         "vwo-6": {
           "label": "VWO 6",
@@ -8219,10 +8219,10 @@
           "lessonApproach": "VWO-6: Start met een onbekende onderzoeks- of praktijksituatie. Laat leerlingen zelfstandig de conceptuele lijn reconstrueren, alternatieve verklaringen wegen en de begrippen overdragen naar een tweede context.",
           "assignmentDemand": "VWO-6: Laat leerlingen een meerstapsprobleem zelfstandig oplossen met onbekende gegevens, modellen of onderzoeksresultaten. Vraag ook om kritische evaluatie van de methode, onzekerheden en de reikwijdte van de conclusie.",
           "assessmentExpectation": "VWO-6 – toetsverwachting: Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse, alternatieve verklaringen en kritische beoordeling geïntegreerd zijn.",
-          "participantRole": "Je bent laborant bij een voedsel- en enzymtest. Je vergelijkt lactase-activiteit onder verschillende omstandigheden en verklaart wat temperatuur en pH met de reactiesnelheid doen."
+          "participantRole": "Je bent enzymoloog in een onderzoeks- of kwaliteitslaboratorium. Je analyseert hoe temperatuur en pH de structuur en activiteit van lactase beïnvloeden."
         }
       },
-      "learnerRole": "Je bent laborant bij een voedsel- en enzymtest. Je vergelijkt lactase-activiteit onder verschillende omstandigheden en verklaart wat temperatuur en pH met de reactiesnelheid doen.",
+      "learnerRole": "Je bent enzymoloog in een onderzoeks- of kwaliteitslaboratorium. Je analyseert hoe temperatuur en pH de structuur en activiteit van lactase beïnvloeden.",
       "conceptualPath": "lactose bindt aan lactase → enzym-substraatcomplex vormt → lactose wordt gesplitst in glucose en galactose → reactiesnelheid hangt af van temperatuur, pH en enzymstructuur",
       "transferTask": "Vergelijk lactase in de darm met een enzym dat in precisiefermentatie wordt gebruikt. Welke factoren bepalen in beide situaties de activiteit en waarom kan de optimale pH verschillen?",
       "contextRoles": {
@@ -8232,7 +8232,7 @@
         },
         "vwo": {
           "type": "wetenschappelijke context",
-          "role": "Je bent laborant bij een voedsel- en enzymtest. Je vergelijkt lactase-activiteit onder verschillende omstandigheden en verklaart wat temperatuur en pH met de reactiesnelheid doen."
+          "role": "Je bent enzymoloog in een onderzoeks- of kwaliteitslaboratorium. Je analyseert hoe temperatuur en pH de structuur en activiteit van lactase beïnvloeden."
         }
       }
     },
@@ -8372,7 +8372,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van bacterie, celgroei, deling en temperatuur als omgevingsfactor. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Interpreteer groeicurves bij verschillende temperaturen en leg uit dat koelen groei kan vertragen zonder bacteriën noodzakelijk te doden.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als kwaliteitsmedewerker in een voedselverwerkend bedrijf en beoordeelt groeigegevens van bacteriën bij verschillende bewaartemperaturen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als kwaliteitsmedewerker in een voedselverwerkend bedrijf en beoordeelt groeigegevens van bacteriën bij verschillende bewaartemperaturen."
@@ -8549,7 +8549,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van celbouw, fotosynthese, koolstofdioxide en lipiden. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf hoe licht en voedingsstoffen de groei van een fotosynthetische microalg beïnvloeden.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als teeltmedewerker bij een bedrijf dat microalgen kweekt en vergelijkt groei en opbrengst onder verschillende omstandigheden.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als teeltmedewerker bij een bedrijf dat microalgen kweekt en vergelijkt groei en opbrengst onder verschillende omstandigheden."
@@ -8720,7 +8720,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van dNA, gen, genotype, fenotype en stamboom. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Interpreteer een eenvoudige stamboom en verbind mitochondriën aan energieproductie in cellen.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je bekijkt als familielid een fictieve stamboom en probeert te begrijpen hoe een erfelijke eigenschap via de moeder kan worden doorgegeven.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je bekijkt als familielid een fictieve stamboom en probeert te begrijpen hoe een erfelijke eigenschap via de moeder kan worden doorgegeven."
@@ -8915,7 +8915,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van voedselketen, producenten, consumenten en stoffenkringloop. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf de relatie tussen mosselen, voedseldeeltjes en water als leefomgeving.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als mosselkweker in de Oosterschelde en beoordeelt hoe voedselbeschikbaarheid en waterkwaliteit de kweek beïnvloeden.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als mosselkweker in de Oosterschelde en beoordeelt hoe voedselbeschikbaarheid en waterkwaliteit de kweek beïnvloeden."
@@ -9086,7 +9086,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van dNA, RNA, ribosoom, eiwitsynthese en de basis van antigeenherkenning. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Verklaar met de begrippen mRNA, eiwit, antigeen en antistof hoe de tijdelijke instructie een afweerreactie kan voorbereiden.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als medewerker bij een vaccinatievoorziening en legt met een schema uit hoe een tijdelijke instructie in cellen kan leiden tot een afweerreactie.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als medewerker bij een vaccinatievoorziening en legt met een schema uit hoe een tijdelijke instructie in cellen kan leiden tot een afweerreactie."
@@ -9643,7 +9643,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van producent, consument, voedselrelatie en populatie. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf hoe de aanwezigheid van natuurlijke vijanden het aantal bladluizen kan beïnvloeden.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als teler in een kas en beoordeelt of het inzetten van natuurlijke vijanden de bladluispopulatie kan verminderen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als teler in een kas en beoordeelt of het inzetten van natuurlijke vijanden de bladluispopulatie kan verminderen."
@@ -9826,7 +9826,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van geslachtelijke voortplanting, gameten, bevruchting en levenscyclus. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf dat eicellen en zaadcellen in het water terechtkomen en dat bevruchting buiten het ouderdier plaatsvindt.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als oesterkweker in de Oosterschelde en volgt waarom larven zich niet allemaal tot jonge oesters ontwikkelen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als oesterkweker in de Oosterschelde en volgt waarom larven zich niet allemaal tot jonge oesters ontwikkelen."
@@ -10158,7 +10158,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van voedselweb, concentratie, opname en uitscheiding. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Vergelijk concentraties in fictieve voedselproducten en beschrijf welke producten hogere meetwaarden hebben.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je vist recreatief in de Westerschelde en gebruikt fictieve meetgegevens om een algemeen consumptieadvies over zelfgevangen vis of schelpdieren te begrijpen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je vist recreatief in de Westerschelde en gebruikt fictieve meetgegevens om een algemeen consumptieadvies over zelfgevangen vis of schelpdieren te begrijpen."
@@ -10171,7 +10171,7 @@
           "lessonApproach": "VWO-4: Bouw de conceptuele lijn expliciet op. Laat leerlingen de relevante schakels en organisatieniveaus benoemen, met een model verbinden en vanuit dat model een biologische voorspelling afleiden.",
           "assignmentDemand": "VWO-4: Laat leerlingen een mechanisme verklaren met een schema of model en een beperkte dataset. Ze benoemen variabelen, leggen verbanden tussen organisatieniveaus en geven aan welke informatie ontbreekt.",
           "assessmentExpectation": "VWO-4 – toetsverwachting: Verwacht een mechanistische verklaring met correcte vaktaal en een expliciet verband tussen gegevens en conclusie. De leerling maakt de relevante biologische schakels zichtbaar.",
-          "participantRole": "Je bent milieutoxicologisch analist. Je beoordeelt meetgegevens over PFAS in water en organismen en maakt onderscheid tussen aantreffen, blootstelling en gezondheidsrisico."
+          "participantRole": "Je bent milieutoxicoloog. Je beoordeelt gegevens over PFAS-concentraties in milieucompartimenten en organismen en maakt onderscheid tussen detectie, blootstelling en risico."
         },
         "vwo-5": {
           "label": "VWO 5",
@@ -10181,7 +10181,7 @@
           "lessonApproach": "VWO-5: Laat leerlingen de conceptuele lijn verbinden met een tweede gegevensbron of organisatieniveau. Vergelijk verklaringen, benoem welke schakel rechtstreeks door gegevens wordt ondersteund en bespreek onzekerheden.",
           "assignmentDemand": "VWO-5: Laat leerlingen meerdere databronnen of representaties combineren en een onderbouwde analyse of onderzoekskeuze formuleren. Ze wegen alternatieve verklaringen en gebruiken de transferopdracht om concepten in een tweede context toe te passen.",
           "assessmentExpectation": "VWO-5 – toetsverwachting: Verwacht een geïntegreerde verklaring met meerdere mechanismen, onderbouwd met gegevens en met aandacht voor onzekerheden. De leerling onderscheidt bewijs, interpretatie en gevolgtrekking.",
-          "participantRole": "Je bent milieutoxicologisch analist. Je beoordeelt meetgegevens over PFAS in water en organismen en maakt onderscheid tussen aantreffen, blootstelling en gezondheidsrisico."
+          "participantRole": "Je bent milieutoxicoloog. Je beoordeelt gegevens over PFAS-concentraties in milieucompartimenten en organismen en maakt onderscheid tussen detectie, blootstelling en risico."
         },
         "vwo-6": {
           "label": "VWO 6",
@@ -10191,10 +10191,10 @@
           "lessonApproach": "VWO-6: Start met een onbekende onderzoeks- of praktijksituatie. Laat leerlingen zelfstandig de conceptuele lijn reconstrueren, alternatieve verklaringen wegen en de begrippen overdragen naar een tweede context.",
           "assignmentDemand": "VWO-6: Laat leerlingen een meerstapsprobleem zelfstandig oplossen met onbekende gegevens, modellen of onderzoeksresultaten. Vraag ook om kritische evaluatie van de methode, onzekerheden en de reikwijdte van de conclusie.",
           "assessmentExpectation": "VWO-6 – toetsverwachting: Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse, alternatieve verklaringen en kritische beoordeling geïntegreerd zijn.",
-          "participantRole": "Je bent milieutoxicologisch analist. Je beoordeelt meetgegevens over PFAS in water en organismen en maakt onderscheid tussen aantreffen, blootstelling en gezondheidsrisico."
+          "participantRole": "Je bent milieutoxicoloog. Je beoordeelt gegevens over PFAS-concentraties in milieucompartimenten en organismen en maakt onderscheid tussen detectie, blootstelling en risico."
         }
       },
-      "learnerRole": "Je bent milieutoxicologisch analist. Je beoordeelt meetgegevens over PFAS in water en organismen en maakt onderscheid tussen aantreffen, blootstelling en gezondheidsrisico.",
+      "learnerRole": "Je bent milieutoxicoloog. Je beoordeelt gegevens over PFAS-concentraties in milieucompartimenten en organismen en maakt onderscheid tussen detectie, blootstelling en risico.",
       "conceptualPath": "PFAS komt in milieucompartiment → verspreiding en persistentie → opname door organismen → stofspecifieke verdeling en accumulatie → blootstelling via voedsel → risicobeoordeling",
       "transferTask": "Vergelijk PFAS met een afbreekbare verontreiniging in een voedselweb. Welke eigenschappen bepalen of een stof lang aanwezig blijft en waarom betekent een meetbare concentratie niet automatisch hetzelfde risico?",
       "contextRoles": {
@@ -10204,7 +10204,7 @@
         },
         "vwo": {
           "type": "wetenschappelijke context",
-          "role": "Je bent milieutoxicologisch analist. Je beoordeelt meetgegevens over PFAS in water en organismen en maakt onderscheid tussen aantreffen, blootstelling en gezondheidsrisico."
+          "role": "Je bent milieutoxicoloog. Je beoordeelt gegevens over PFAS-concentraties in milieucompartimenten en organismen en maakt onderscheid tussen detectie, blootstelling en risico."
         }
       }
     },
@@ -10338,7 +10338,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van cel, DNA, genexpressie, eiwitsynthese en enzymen. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Gebruik een eenvoudig schema DNA → eiwit en beschrijf hoe gist of bacteriën een product kunnen maken.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als procesmedewerker in een voedingsmiddelenfabriek en volgt hoe micro-organismen in een bioreactor een specifiek eiwit maken.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als procesmedewerker in een voedingsmiddelenfabriek en volgt hoe micro-organismen in een bioreactor een specifiek eiwit maken."
@@ -11162,7 +11162,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van uitsluitend de biologisch noodzakelijke begrippen over voortplanting, hormonen en gezondheid. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf aan de hand van een fictieve casus één biologisch of medisch aspect, zoals hormoonwerking of soa-preventie.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je beoordeelt een volledig fictieve voorlichtingssituatie over voortplanting, bescherming en grenzen. Er wordt niet gevraagd naar persoonlijke ervaringen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je beoordeelt een volledig fictieve voorlichtingssituatie over voortplanting, bescherming en grenzen. Er wordt niet gevraagd naar persoonlijke ervaringen."
@@ -11476,7 +11476,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van gaswisseling, diffusie, hemoglobine, rode bloedcellen en bloedsomloop. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit dat een lagere partiële zuurstofdruk de opname van zuurstof beïnvloedt. Verbind dit met hemoglobine en inspanning.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je bent lid van een sportvereniging en bekijkt hoe een training op hoogte invloed kan hebben op de zuurstofvoorziening tijdens inspanning.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je bent lid van een sportvereniging en bekijkt hoe een training op hoogte invloed kan hebben op de zuurstofvoorziening tijdens inspanning."
@@ -12057,7 +12057,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van nutriënten, plantenopname, reducenten en stoffenkringloop. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf hoe stikstof via bodem, planten en water kan bewegen met behulp van een eenvoudig schema.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt op een akkerbouwbedrijf en volgt hoe stikstof uit bodem en bemesting in drainagewater terecht kan komen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt op een akkerbouwbedrijf en volgt hoe stikstof uit bodem en bemesting in drainagewater terecht kan komen."
@@ -12070,7 +12070,7 @@
           "lessonApproach": "VWO-4: Bouw de conceptuele lijn expliciet op. Laat leerlingen de relevante schakels en organisatieniveaus benoemen, met een model verbinden en vanuit dat model een biologische voorspelling afleiden.",
           "assignmentDemand": "VWO-4: Laat leerlingen een mechanisme verklaren met een schema of model en een beperkte dataset. Ze benoemen variabelen, leggen verbanden tussen organisatieniveaus en geven aan welke informatie ontbreekt.",
           "assessmentExpectation": "VWO-4 – toetsverwachting: Verwacht een mechanistische verklaring met correcte vaktaal en een expliciet verband tussen gegevens en conclusie. De leerling maakt de relevante biologische schakels zichtbaar.",
-          "participantRole": "Je bent agronomisch adviseur die een fictief Zeeuws akkerbouwbedrijf helpt nutriëntenverliezen te begrijpen. Je volgt stikstof van bodem en gewas naar drainagewater."
+          "participantRole": "Je bent bodemecoloog. Je analyseert hoe microbiële omzettingen van stikstof de beschikbaarheid voor gewassen en de uitspoeling naar water bepalen."
         },
         "vwo-5": {
           "label": "VWO 5",
@@ -12080,7 +12080,7 @@
           "lessonApproach": "VWO-5: Laat leerlingen de conceptuele lijn verbinden met een tweede gegevensbron of organisatieniveau. Vergelijk verklaringen, benoem welke schakel rechtstreeks door gegevens wordt ondersteund en bespreek onzekerheden.",
           "assignmentDemand": "VWO-5: Laat leerlingen meerdere databronnen of representaties combineren en een onderbouwde analyse of onderzoekskeuze formuleren. Ze wegen alternatieve verklaringen en gebruiken de transferopdracht om concepten in een tweede context toe te passen.",
           "assessmentExpectation": "VWO-5 – toetsverwachting: Verwacht een geïntegreerde verklaring met meerdere mechanismen, onderbouwd met gegevens en met aandacht voor onzekerheden. De leerling onderscheidt bewijs, interpretatie en gevolgtrekking.",
-          "participantRole": "Je bent agronomisch adviseur die een fictief Zeeuws akkerbouwbedrijf helpt nutriëntenverliezen te begrijpen. Je volgt stikstof van bodem en gewas naar drainagewater."
+          "participantRole": "Je bent bodemecoloog. Je analyseert hoe microbiële omzettingen van stikstof de beschikbaarheid voor gewassen en de uitspoeling naar water bepalen."
         },
         "vwo-6": {
           "label": "VWO 6",
@@ -12090,10 +12090,10 @@
           "lessonApproach": "VWO-6: Start met een onbekende onderzoeks- of praktijksituatie. Laat leerlingen zelfstandig de conceptuele lijn reconstrueren, alternatieve verklaringen wegen en de begrippen overdragen naar een tweede context.",
           "assignmentDemand": "VWO-6: Laat leerlingen een meerstapsprobleem zelfstandig oplossen met onbekende gegevens, modellen of onderzoeksresultaten. Vraag ook om kritische evaluatie van de methode, onzekerheden en de reikwijdte van de conclusie.",
           "assessmentExpectation": "VWO-6 – toetsverwachting: Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse, alternatieve verklaringen en kritische beoordeling geïntegreerd zijn.",
-          "participantRole": "Je bent agronomisch adviseur die een fictief Zeeuws akkerbouwbedrijf helpt nutriëntenverliezen te begrijpen. Je volgt stikstof van bodem en gewas naar drainagewater."
+          "participantRole": "Je bent bodemecoloog. Je analyseert hoe microbiële omzettingen van stikstof de beschikbaarheid voor gewassen en de uitspoeling naar water bepalen."
         }
       },
-      "learnerRole": "Je bent agronomisch adviseur die een fictief Zeeuws akkerbouwbedrijf helpt nutriëntenverliezen te begrijpen. Je volgt stikstof van bodem en gewas naar drainagewater.",
+      "learnerRole": "Je bent bodemecoloog. Je analyseert hoe microbiële omzettingen van stikstof de beschikbaarheid voor gewassen en de uitspoeling naar water bepalen.",
       "conceptualPath": "organische stikstof in bodem → mineralisatie vormt ammonium → nitrificatie vormt nitraat → plant neemt stikstof op of nitraat spoelt uit → denitrificatie kan stikstofgas vormen",
       "transferTask": "Vergelijk stikstofuitspoeling vanaf een akker met eutrofiëring in de Westerschelde. Hoe kan een omzetting in de bodem uiteindelijk de zuurstofhuishouding van een estuarium beïnvloeden?",
       "contextRoles": {
@@ -12103,7 +12103,7 @@
         },
         "vwo": {
           "type": "wetenschappelijke context",
-          "role": "Je bent agronomisch adviseur die een fictief Zeeuws akkerbouwbedrijf helpt nutriëntenverliezen te begrijpen. Je volgt stikstof van bodem en gewas naar drainagewater."
+          "role": "Je bent bodemecoloog. Je analyseert hoe microbiële omzettingen van stikstof de beschikbaarheid voor gewassen en de uitspoeling naar water bepalen."
         }
       }
     },
@@ -12394,7 +12394,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van populatie, erfelijke variatie, mutatie en natuurlijke selectie. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe een fysieke barrière contact tussen populaties kan beperken en hoe selectie verschillen kan vergroten.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je bezoekt een natuurhistorisch museum en gebruikt een kaart en gegevens om te begrijpen hoe geïsoleerde populaties zich kunnen ontwikkelen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je bezoekt een natuurhistorisch museum en gebruikt een kaart en gegevens om te begrijpen hoe geïsoleerde populaties zich kunnen ontwikkelen."
@@ -12576,7 +12576,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van bevruchting, zygote, celgroei en gaswisseling. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf de globale ontwikkelingsfasen en de rol van dooier en beschermende vliezen.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als kwaliteitsmedewerker in een broederij en beoordeelt bestaande ontwikkelingsbeelden en gegevens over incubatieomstandigheden.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als kwaliteitsmedewerker in een broederij en beoordeelt bestaande ontwikkelingsbeelden en gegevens over incubatieomstandigheden."
@@ -12857,7 +12857,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van de bouw van het oog, zenuwcellen en prikkelverwerking. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Vergelijk de functie van staafjes bij weinig licht en kegeltjes bij kleur- en scherp zien.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als optiekassistent en gebruikt een schema om uit te leggen hoe het netvlies licht omzet in signalen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als optiekassistent en gebruikt een schema om uit te leggen hoe het netvlies licht omzet in signalen."
@@ -13316,7 +13316,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van ecosysteem, abiotische factoren, producenten en biodiversiteit. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe overstromingsfrequentie, zout en opslibbing de vestiging van planten beïnvloeden.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als terreinmedewerker bij natuurbeheer en vergelijkt vegetatiegegevens van slik, pionierzone en schor.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als terreinmedewerker bij natuurbeheer en vergelijkt vegetatiegegevens van slik, pionierzone en schor."
@@ -13533,7 +13533,7 @@
           "expectedLevel": "havo-eindexamenniveau; gegevens toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van cel, DNA, genexpressie, eiwitsynthese en glucoseregulatie. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg de relatie tussen genexpressie, differentiatie en insulineafgifte uit. Leerlingen combineren expressiegegevens met een eenvoudige meting van de reactie op glucose en onderscheiden celidentiteit van celwerking.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als laboratoriumassistent in een ziekenhuis en vergelijkt kenmerken van voorlopercellen en insulineproducerende cellen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als laboratoriumassistent in een ziekenhuis en vergelijkt kenmerken van voorlopercellen en insulineproducerende cellen."
@@ -13736,7 +13736,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van bevruchting, mitose, DNA, genexpressie en celtype. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Maak onderscheid tussen proliferatie en differentiatie. Leg uit dat cellen door verschillende genactiviteit andere eigenschappen kunnen krijgen.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je bezoekt een wetenschapsmuseum en gebruikt een ontwikkelingsmodel om te begrijpen hoe uit een embryo verschillende celtypen en weefsels ontstaan.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je bezoekt een wetenschapsmuseum en gebruikt een ontwikkelingsmodel om te begrijpen hoe uit een embryo verschillende celtypen en weefsels ontstaan."
@@ -13951,7 +13951,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van aminozuren, eiwitten, plantenvoeding en stikstofkringloop. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit dat eiwitten uit aminozuren bestaan en vergelijk plantaardige bronnen met een gegeven tabel.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt bij een regionale voedselproducent die veldbonen verwerkt en vergelijkt de voedingswaarde en teeltgegevens.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt bij een regionale voedselproducent die veldbonen verwerkt en vergelijkt de voedingswaarde en teeltgegevens."
@@ -14126,7 +14126,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van spier, pees, antagonist, cel en ATP. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Leg uit hoe een zenuwprikkel een spiervezel activeert en vergelijk agonist en antagonist.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je bent sporttrainer en gebruikt een eenvoudig spiermodel om uit te leggen hoe spieren kracht leveren en ATP gebruiken.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je bent sporttrainer en gebruikt een eenvoudig spiermodel om uit te leggen hoe spieren kracht leveren en ATP gebruiken."
@@ -14710,7 +14710,7 @@
           "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van celmembraan, osmose, wateropname, erfelijke variatie en selectie. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Verklaar met osmose waarom zout wateropname kan bemoeilijken. Gebruik tabellen om verschillen tussen rassen te beschrijven.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als teeltmedewerker op een akkerbouwbedrijf in Zeeland en vergelijkt hoe verschillende gewasrassen reageren op zout in de bodem.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als teeltmedewerker op een akkerbouwbedrijf in Zeeland en vergelijkt hoe verschillende gewasrassen reageren op zout in de bodem."
@@ -14879,7 +14879,7 @@
           "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
           "priorKnowledge": "Havo 5 – voorkennis: veronderstel kennis van dNA-bouw, mutatie, genexpressie en celcyclus. Laat leerlingen die voorkennis zelfstandig inzetten bij het verklaren van meetgegevens.",
           "contentFocus": "Beschrijf de eenvoudige volgorde van herkennen, verwijderen en aanvullen van een beschadigd DNA-deel.",
-          "lessonApproach": "HAVO-5: Laat leerlingen de casus vanuit het deelnemersperspectief zelfstandig analyseren. Vraag welke gegevens bij de centrale vraag passen en laat hen feitelijke informatie onderscheiden van een biologische verklaring.",
+          "lessonApproach": "Havo 5: laat leerlingen zelfstandig de praktijksituatie benaderen vanuit deze rol: “Je werkt als medewerker gezondheidsvoorlichting en legt uit waarom UV-bescherming belangrijk is en hoe cellen DNA-schade herstellen.” Vraag hen eerst de centrale vraag en relevante gegevens, schema's of bronnen te selecteren. Daarna formuleren zij met de conceptuele lijn een biologische verklaring en onderbouwen zij hun conclusie. De concrete opdracht staat bij ‘Opdrachtniveau’.",
           "assignmentDemand": "HAVO-5: Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksbeschrijvingen. Ze selecteren relevante informatie en formuleren een volledige, doelgerichte redenering.",
           "assessmentExpectation": "HAVO-5 – toetsverwachting: Verwacht een complete contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt relevante gegevens en vakbegrippen doelgericht.",
           "participantRole": "Je werkt als medewerker gezondheidsvoorlichting en legt uit waarom UV-bescherming belangrijk is en hoe cellen DNA-schade herstellen."
