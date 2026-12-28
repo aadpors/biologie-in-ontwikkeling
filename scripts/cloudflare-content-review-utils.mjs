@@ -905,17 +905,13 @@ export function validateSyllabusResult(result, {
         if (!match || !allowedConceptPrefixes.has(match?.[1]) || match?.[1] !== conceptPrefix) {
           errors.push(label + "_invalid_syllabus_specification_ref");
         }
-        const levels = taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {};
-        if (!Object.hasOwn(levels, assignment.mastery_level)) errors.push(label + "_invalid_mastery_level");
-        else if (!levels[assignment.mastery_level].some(verb =>
-          String(verb).toLowerCase() === String(assignment.mastery_verb || "").toLowerCase()
-        )) errors.push(label + "_mastery_verb_not_in_syllabus_taxonomy");
       }
       const officialMasteryPair = term.code.startsWith("A")
         ? { mastery_level: "vaardigheid", mastery_verb: "n.v.t." }
         : firstOfficialMasteryPair(
             officialSpecificationStatement(specificationText, specificationRef),
-            taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {}
+            taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {},
+            taxonomy?.rubriceringGuidance2028?.masteryVerbInterpretation2028 || {}
           );
       if (!officialMasteryPair) {
         errors.push(label + "_mastery_pair_not_derivable_from_official_specification");
@@ -996,18 +992,27 @@ function makeDecisionId(prefix, value, index) {
   return prefix + "_" + (safe || "item") + "_" + index;
 }
 
-/** Exact per-level CE 2028 specification options for the independent verifier. */
-function firstOfficialMasteryPair(statement, masteryLevels) {
+/** Maps a numbered CE 2028 syllabus action to a level, keeping contextual verbs distinct. */
+function firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretation = {}) {
   const candidates = Object.entries(masteryLevels || {}).flatMap(([mastery_level, verbs]) =>
     Array.isArray(verbs) ? verbs.map(mastery_verb => ({ mastery_level, mastery_verb })) : []
   );
+  // "Omschrijven" is not in the compact CvTE §2.4 table, but havo P4.1 uses
+  // "omschrijven wat". The SLO crosswalk is advisory and only resolves its
+  // explicit "wat"/"hoe" forms; all other cases fail closed.
+  const crosswalkActions = (masteryInterpretation.phrase_mappings || [])
+    .some(item => /omschrijven/i.test(item.pattern)) ? ["Omschrijven"] : [];
+  for (const mastery_verb of crosswalkActions) {
+    candidates.push({ mastery_level: null, mastery_verb });
+  }
+  const text = String(statement || "");
   const matches = [];
   for (const pair of candidates) {
     const phrase = pair.mastery_verb === "(Be)argumenteren"
       ? "(?:be)?argumenteren"
       : escapeRegExp(pair.mastery_verb);
-    const match = new RegExp("(^|[^\p{L}])(" + phrase + ")(?=[^\p{L}]|$)", "iu")
-      .exec(String(statement || ""));
+    const match = new RegExp("(^|[^\\p{L}])(" + phrase + ")(?=[^\\p{L}]|$)", "iu")
+      .exec(text);
     if (match) matches.push({
       ...pair,
       position: match.index + match[1].length,
@@ -1016,9 +1021,42 @@ function firstOfficialMasteryPair(statement, masteryLevels) {
   }
   matches.sort((a, b) => a.position - b.position ||
     b.matchedText.length - a.matchedText.length);
-  if (!matches.length) return null;
-  const { mastery_level, mastery_verb } = matches[0];
-  return { mastery_level, mastery_verb };
+  const selected = matches[0];
+  if (!selected) return null;
+
+  const canonicalVerb = selected.mastery_verb;
+  if (/^(?:beschrijven|omschrijven)$/i.test(canonicalVerb)) {
+    const afterVerb = text.slice(
+      selected.position + selected.matchedText.length,
+      selected.position + selected.matchedText.length + 180
+    );
+    const isRelationship = /\\b(?:relatie|relaties|verband|verbanden)\\b/i.test(afterVerb);
+    const saysHow = /^\\s*hoe\\b/i.test(afterVerb) || /\\bhoe\\b/i.test(afterVerb);
+    const saysWhat = /^\\s*wat\\b/i.test(afterVerb);
+    let mastery_level = null;
+    if (isRelationship || saysHow) mastery_level = "verklaren";
+    else if (saysWhat) mastery_level = "benoemen";
+    else if (/^beschrijven$/i.test(canonicalVerb)) {
+      // The CvTE §2.4 table places an unqualified "beschrijven" under Benoemen.
+      // The SLO handreiking is used only for the explicit wat/hoe and relation forms.
+      mastery_level = "benoemen";
+    }
+    if (!mastery_level) return null;
+    const mastery_verb = /^omschrijven$/i.test(canonicalVerb) ? "Omschrijven" : "Beschrijven";
+    return { mastery_level, mastery_verb, official_action: mastery_verb };
+  }
+
+  const sameVerbPairs = candidates.filter(pair =>
+    pair.mastery_level &&
+    String(pair.mastery_verb).toLowerCase() === String(canonicalVerb).toLowerCase()
+  );
+  const levels = [...new Set(sameVerbPairs.map(pair => pair.mastery_level))];
+  if (levels.length !== 1) return null;
+  return {
+    mastery_level: levels[0],
+    mastery_verb: sameVerbPairs[0].mastery_verb,
+    official_action: sameVerbPairs[0].mastery_verb
+  };
 }
 
 function officialSpecificationStatement(specificationText, specificationRef) {
@@ -1063,6 +1101,7 @@ export function buildSyllabusSpecificationChoices(level, taxonomy) {
   };
   const choices = [];
   const masteryLevels = taxonomy?.rubriceringGuidance2028?.masteryLevels?.[level] || {};
+  const masteryInterpretation = taxonomy?.rubriceringGuidance2028?.masteryVerbInterpretation2028 || {};
   for (const term of terms) {
     if (!term || typeof term.code !== "string") continue;
     if (level === "vwo" && ["A15", "A16"].includes(term.code)) continue;
@@ -1097,7 +1136,10 @@ export function buildSyllabusSpecificationChoices(level, taxonomy) {
         const statement = compactWhitespace(row[2]);
         if (!statement) continue;
         const ref = conceptCode + ", specificatie " + Number(row[1]);
-        const masteryPair = firstOfficialMasteryPair(statement, masteryLevels);
+        const masteryDecision = firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretation);
+        const masteryPair = masteryDecision
+          ? { mastery_level: masteryDecision.mastery_level, mastery_verb: masteryDecision.mastery_verb }
+          : null;
         choices.push({
           id: makeDecisionId("spec", ref, choices.length),
           specification_ref: ref,
@@ -1106,7 +1148,7 @@ export function buildSyllabusSpecificationChoices(level, taxonomy) {
           concept_code: concept,
           description: compactWhitespace((term.label || term.code) + "; " + concept + "; " + statement).slice(0, 700),
           mastery_pair: masteryPair,
-          official_action: masteryPair?.mastery_verb || null
+          official_action: masteryDecision?.official_action || null
         });
       }
     }
