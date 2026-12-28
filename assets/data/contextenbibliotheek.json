@@ -4742,7 +4742,7 @@
     {
       "id": "paling-trekvis-levenscyclus",
       "title": "De paling op reis: waarom moet een trekvis tussen zoet en zout water bewegen?",
-      "origin": "regionale onderzoekscontext",
+      "origin": "source",
       "originLabel": "Regionale onderzoekscontext · RAVON",
       "levels": [
         "havo",
@@ -4764,7 +4764,7 @@
         "migratiebarrière"
       ],
       "centralQuestion": "Waarom zwemmen jonge palingen Nederland binnen en trekken volwassen palingen later juist naar zee?",
-      "context": "De Europese aal heeft een bijzondere levenscyclus. De voortplanting vindt plaats in de Sargassozee; jonge stadia verspreiden zich richting Europese kusten. Glasaal trekt zoetwatergebieden binnen om op te groeien. Volwassen schieraal trekt later weer richting zee. Sluizen, gemalen en andere barrières kunnen migratie bemoeilijken. De context is relevant voor de Nederlandse en Zeeuwse wateren.",
+      "context": "De Europese aal heeft een bijzondere levenscyclus. De wetenschappelijke reconstructie plaatst de voortplanting in de Sargassozee; jonge stadia verspreiden zich richting Europese kusten. Glasaal trekt zoetwatergebieden binnen om op te groeien. Volwassen schieraal trekt later weer richting zee. Sluizen, gemalen en andere barrières kunnen migratie bemoeilijken. De context is relevant voor de Nederlandse en Zeeuwse wateren.",
       "lessonIdea": "Gebruik een kaart van de Atlantische Oceaan, Europese kust en Nederlandse binnenwateren. Laat leerlingen de levenscyclus op de kaart zetten en bespreek waarom verbindingen tussen zee en zoetwater belangrijk zijn. Maak duidelijk dat niet iedere route of levensfase dezelfde afstand aflegt.",
       "assignmentIdea": "Laat leerlingen een kaart met migratieroutes annoteren en een fictieve polder met een gemaal en vispassage vergelijken. Ze onderbouwen waar een maatregel jonge of volwassen paling kan helpen en welke gegevens nog nodig zijn.",
       "assessmentIdea": "Beschrijf de richting van de migratie van jonge en volwassen paling en leg uit hoe een barrière tussen zee en binnenwater de levenscyclus kan verstoren.",
@@ -4812,7 +4812,7 @@
           "url": "https://www.ravon.nl/thema/onderzoek/soortbescherming/toekomst-voor-de-paling/"
         }
       ],
-      "sourceNote": "De levenscyclus is gebaseerd op RAVON. De routekaart is vereenvoudigd; individuele vissen volgen verschillende migratieroutes en migratiesucces hangt van meerdere factoren af.",
+      "sourceNote": "De levenscyclus is gebaseerd op RAVON. De routekaart is vereenvoudigd; individuele vissen volgen verschillende migratieroutes en migratiesucces hangt van meerdere factoren af. De voortplanting van de Europese aal is in het wild niet rechtstreeks gevolgd; de levenscyclus is gereconstrueerd uit onder meer verspreiding en migratie van verschillende levensstadia.",
       "cohortGuidance": {
         "havo-1": {
           "label": "HAVO 1",
