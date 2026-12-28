@@ -1715,8 +1715,9 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   const group = { exam: { level: "havo" }, context: { text: "Context voor de vraag." } };
   const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy: reviewTaxonomy });
   assert.match(syllabusPrompts.primary.outputSchema.current.evidence, /minstens 20 tekens/);
-  assert.equal(syllabusPrompts.primary.candidateLonglist.length, 20);
-  assert.equal(syllabusPrompts.reviewer.candidateLonglist.length, 20);
+  const expectedLonglistCount = buildSyllabusSpecificationChoices("havo", reviewTaxonomy).length;
+  assert.equal(syllabusPrompts.primary.candidateLonglist.length, expectedLonglistCount);
+  assert.equal(syllabusPrompts.reviewer.candidateLonglist.length, expectedLonglistCount);
   assert.deepEqual(syllabusPrompts.primary.candidateLonglist, syllabusPrompts.reviewer.candidateLonglist);
   assert.ok(syllabusPrompts.primary.outputSchema.selection_trace.shortlist[0].rationale.includes("20 tekens"));
   assert.match(syllabusPrompts.system, /longlist.*shortlist/s);
@@ -2214,6 +2215,11 @@ test("historical control-required output errors are retryable but substantive co
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 9,
+    errors: ["independent_model_review_failed_or_disagreed"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 10,
     errors: ["independent_model_review_failed_or_disagreed"]
   }), true);
   assert.equal(isPriorReviewTerminal({ status: "machine_verified" }), true);
