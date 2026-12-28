@@ -279,14 +279,14 @@ const mockModule = [
     assert.match(cichlidDetail, /eenvoudige voorspelling/i);
 
     await page.locator("#cb-filter-cohort").selectOption("");
-    await page.locator("#cb-filter-search").fill("inspanningsfysioloog");
+    await page.locator("#cb-filter-search").fill("hartslag- en glucosemetingen");
     await waitForCount(1);
     const participantDetail = await page.locator("#cb-context-detail").innerText();
     assert.match(participantDetail, /Van context naar biologische verklaring/);
     assert.match(participantDetail, /HAVO · leefwereldcontext/i);
     assert.match(participantDetail, /lid van een sportvereniging/i);
     assert.match(participantDetail, /VWO · wetenschappelijke context/i);
-    assert.match(participantDetail, /Je bent sportfysioloog/);
+    assert.match(participantDetail, /Je bent inspanningsfysioloog/);
     assert.match(participantDetail, /Conceptuele lijn/);
     assert.match(participantDetail, /sympathisch zenuwstelsel.*adrenaline/i);
     assert.match(participantDetail, /Transfer naar een tweede context/);
