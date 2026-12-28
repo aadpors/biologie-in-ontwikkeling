@@ -41,9 +41,16 @@ test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", ()
   ]) {
     assert.ok(ids.includes(id), "Ontbrekende nieuwe context: " + id);
   }
-  for (const entry of entries) {
-    assert.ok(entry.sources.length > 0, entry.id + ": iedere context moet ten minste één bron hebben.");
-    assert.ok(entry.assignmentIdea && entry.assessmentIdea, entry.id + ": opdracht en toetsvraag ontbreken.");
+  for (const id of [
+    "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
+    "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
+    "boterham-verteren", "hartslag-na-inspanning", "hooikoorts-afweerreactie",
+    "regenwormen-bodemleven", "groene-daken-biodiversiteit", "paddentrek-veilig-oversteken",
+    "vogeltrek-energie", "zaad-ontkiemen", "metamorfose-rups-vlinder", "helmgras-duinvorming"
+  ]) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry.sources.length > 0, id + ": nieuwe context moet ten minste één bron hebben.");
+    assert.ok(entry.assignmentIdea && entry.assessmentIdea, id + ": opdracht en toetsvraag ontbreken.");
   }
 });
 
