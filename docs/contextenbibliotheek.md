@@ -24,7 +24,11 @@ De officiële formuleringen en doelcodes worden ontleend aan *Kerndoelen voortge
 
 Elke context bevat één of meer expliciete koppelingen met een korte inhoudelijke motivering. Dit zijn redactionele aanknopingspunten van BioScope, geen officiële SLO-vertaaltabel. Een context wordt niet aan een kerndoel gekoppeld alleen omdat er een oppervlakkige overeenkomst in onderwerp is. De motivering moet duidelijk maken welk onderdeel van de context bij het betreffende kerndoel past.
 
-De contexten kunnen op havo, vwo of beide niveaus worden gebruikt. Waar zinvol bevat de uitwerking een afzonderlijke differentiatie voor havo en vwo. Dit is geen koppeling aan de CvTE-examensyllabi en vervangt die syllabi niet.
+De contexten zijn uitgewerkt voor zes cohorten: havo-1, havo-2, havo-3, vwo-1, vwo-2 en vwo-3. Elk cohort krijgt een eigen instapniveau, voorkennisuitgangspunt, inhoudelijke focus, lesaanpak, opdrachtniveau en toetsverwachting. De focus verschilt per onderwerp: zo begint eDNA in leerjaar 1 bij sporen in water en komt de moleculaire analysemethode pas later aan bod; bij antibioticaresistentie wordt natuurlijke selectie pas geïntroduceerd wanneer de leerlingpopulatie daar klaar voor is.
+
+De doorgaande opbouw is een didactisch voorstel van BioScope, geen wettelijke leerjaarindeling. SLO formuleert kerndoelen voor de onderbouw breed en schrijft niet voor in welk leerjaar een school elk onderwerp behandelt. Scholen bepalen hun eigen curriculum en bouwen de doelen om tot een passende leerlijn. Voor havo/vwo is leerjaar 3 bovendien een expliciete overgangsfase met aanvullende kerndoelen die op de aansluiting met de bovenbouw zijn gericht. BioScope houdt daar bij de uitwerking voor leerjaar 3 rekening mee, maar forceert geen koppeling aan een aanvullend doel als de context die inhoud niet werkelijk raakt.
+
+De SLO-uitwerking voor biologie ordent de inhoudelijke doelen langs zes kernen: biologische eenheid, instandhouding, interactie, voortplanting, evolutie en dynamisch evenwicht. Deze kernen zijn gebruikt als inhoudelijke controle op de spreiding van contexten, naast de kerndoelcodes zelf. Dit is geen koppeling aan de CvTE-examensyllabi en vervangt die syllabi niet.
 
 ## Gegevensbron en redactioneel beheer
 
@@ -65,3 +69,24 @@ Bij elke nieuwe context controleert de redactie:
 Relevante tests:
 - `tests/contextenbibliotheek.test.mjs`: opbouw, filtering, kerndoelkoppelingen en uitsluiting van examendata;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters, detailweergave, mobiele breedte en het ontbreken van de oude examenvraagactie.
+
+
+## Didactische opbouw per leerjaar
+
+De zes cohortprofielen worden in elk contextrecord opgeslagen onder `cohortGuidance`:
+- `havo-1`, `havo-2`, `havo-3`;
+- `vwo-1`, `vwo-2`, `vwo-3`.
+
+Elk profiel bevat:
+- `priorKnowledge`: wat wel en niet als voorkennis mag worden verondersteld;
+- `contentFocus`: de vakspecifieke inhoud die in dit leerjaar centraal staat;
+- `lessonApproach`: de mate van docentsturing en de passende uitleg/representatie;
+- `assignmentDemand`: de complexiteit en zelfstandigheid van de leerlingactiviteit;
+- `assessmentExpectation`: de verwachte kwaliteit van een leerlingantwoord.
+
+De opbouw volgt in grote lijnen deze ontwikkeling, maar is per context aangepast:
+- leerjaar 1: concreet en herkenbaar, weinig nieuwe vaktermen, observeren en één eerste verband; voorkennis wordt niet verondersteld;
+- leerjaar 2: biologische begrippen verbinden, eenvoudige modellen en gegevens interpreteren, verklaringen in twee stappen;
+- leerjaar 3: meerdere processen samenbrengen, gegevens onderbouwen, zelfstandiger onderzoeken en waar passend de aansluiting met de bovenbouw verkennen.
+
+Havo en vwo verschillen binnen hetzelfde leerjaar in abstractieniveau, zelfstandigheid, mechanistische diepgang en de eisen aan onderbouwing. Het verschil is niet simpelweg meer tekst of moeilijkere woorden. Per onderwerp wordt ook bepaald welke biologische mechanismen pas later worden geïntroduceerd.
