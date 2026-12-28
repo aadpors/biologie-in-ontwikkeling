@@ -416,7 +416,7 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
   const entries = buildContextenbibliotheekEntries(data);
   const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
   assert.equal(upper.length, 47);
-  const officialAreas = ["Communicatie", "Duurzaamheid", "Energie", "Gezondheid en gezondheidszorg", "Sport", "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"];
+  const officialAreas = ["Duurzaamheid", "Energie", "Gezondheid of gezondheidszorg", "Sport", "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"];
   for (const entry of upper) {
     assert.ok(entry.learnerRole && entry.learnerRole.length > 50, entry.id + ": wetenschappelijk deelnemersperspectief ontbreekt of is te summier.");
     assert.equal(entry.learnerRole, entry.contextRoles.vwo.role, entry.id + ": learnerRole moet het vwo-deelnemersperspectief weerspiegelen.");
