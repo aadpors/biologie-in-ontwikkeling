@@ -4080,6 +4080,144 @@
         ]
       }
     },
+    "examWordDefinitions2028": {
+          "havo": {
+                "source": "CvTE, Syllabus biologie havo 2028, versie 2, bijlage 5",
+                "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+                "purpose": "Uitsluitend interpretatie van het examenwerkwoord en de verwachte antwoordvorm; geen bron voor het beheersingsniveau van de syllabuskoppeling.",
+                "list_is_exhaustive": false,
+                "entries": [
+                      {
+                            "words": [
+                                  "(aan)geven",
+                                  "aanvullen",
+                                  "(be)noemen",
+                                  "noteren"
+                            ],
+                            "meaning": "Kort antwoord met een woord of zinsdeel; een toelichting is alleen nodig als de vraag dat vraagt."
+                      },
+                      {
+                            "words": [
+                                  "beschrijven"
+                            ],
+                            "meaning": "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen."
+                      },
+                      {
+                            "words": [
+                                  "beargumenteren",
+                                  "beredeneren"
+                            ],
+                            "meaning": "Een keuze of stelling logisch onderbouwen met gegevens en biologische kennis."
+                      },
+                      {
+                            "words": [
+                                  "toelichten"
+                            ],
+                            "meaning": "Een keuze of stelling in één of enkele zinnen onderbouwen."
+                      },
+                      {
+                            "words": [
+                                  "uitleggen",
+                                  "verklaren",
+                                  "aangeven waardoor"
+                            ],
+                            "meaning": "Een oorzaak-gevolgrelatie weergeven. Bij meerdere opeenvolgende oorzaak-gevolgstappen past uitleggen; bij één stap verklaren of aangeven waardoor."
+                      },
+                      {
+                            "words": [
+                                  "aangeven waarom"
+                            ],
+                            "meaning": "De reden of het doel van het gevraagde aangeven."
+                      },
+                      {
+                            "words": [
+                                  "bepalen"
+                            ],
+                            "meaning": "De gevraagde waarde of uitkomst vaststellen of uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat relevante metingen, gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
+                      },
+                      {
+                            "words": [
+                                  "berekenen"
+                            ],
+                            "meaning": "De gevraagde uitkomst uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
+                      },
+                      {
+                            "words": [
+                                  "tekenen"
+                            ],
+                            "meaning": "Een voldoende nauwkeurige grafische voorstelling maken. Bij een grafiek horen een schaalverdeling, de onafhankelijke variabele op de x-as en waar mogelijk grootheden en eenheden; bij een voedselweb worden organismen zo veel mogelijk afzonderlijk getoond en wijzen pijlen de energiestroom aan."
+                      }
+                ]
+          },
+          "vwo": {
+                "source": "CvTE, Syllabus biologie vwo 2028, versie 2, bijlage 5",
+                "source_file": "docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf",
+                "purpose": "Uitsluitend interpretatie van het examenwerkwoord en de verwachte antwoordvorm; geen bron voor het beheersingsniveau van de syllabuskoppeling.",
+                "list_is_exhaustive": false,
+                "entries": [
+                      {
+                            "words": [
+                                  "(aan)geven",
+                                  "aanvullen",
+                                  "(be)noemen",
+                                  "noteren"
+                            ],
+                            "meaning": "Kort antwoord met een woord of zinsdeel; een toelichting is alleen nodig als de vraag dat vraagt."
+                      },
+                      {
+                            "words": [
+                                  "beschrijven"
+                            ],
+                            "meaning": "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen."
+                      },
+                      {
+                            "words": [
+                                  "beargumenteren",
+                                  "beredeneren"
+                            ],
+                            "meaning": "Een keuze of stelling logisch onderbouwen met gegevens en biologische kennis."
+                      },
+                      {
+                            "words": [
+                                  "toelichten"
+                            ],
+                            "meaning": "Een keuze of stelling in één of enkele zinnen onderbouwen."
+                      },
+                      {
+                            "words": [
+                                  "uitleggen",
+                                  "verklaren",
+                                  "aangeven waardoor"
+                            ],
+                            "meaning": "Een oorzaak-gevolgrelatie weergeven. Bij meerdere opeenvolgende oorzaak-gevolgstappen past uitleggen; bij één stap verklaren of aangeven waardoor."
+                      },
+                      {
+                            "words": [
+                                  "aangeven waarom"
+                            ],
+                            "meaning": "De reden of het doel van het gevraagde aangeven."
+                      },
+                      {
+                            "words": [
+                                  "bepalen"
+                            ],
+                            "meaning": "De gevraagde waarde of uitkomst vaststellen of uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat relevante metingen, gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
+                      },
+                      {
+                            "words": [
+                                  "berekenen"
+                            ],
+                            "meaning": "De gevraagde uitkomst uitrekenen met de verstrekte gegevens of andere informatiebronnen; laat gebruikte waarden en tussenstappen zien en vermeld eenheid en passende afronding."
+                      },
+                      {
+                            "words": [
+                                  "tekenen"
+                            ],
+                            "meaning": "Een voldoende nauwkeurige grafische voorstelling maken. Bij een grafiek horen een schaalverdeling, de onafhankelijke variabele op de x-as en waar mogelijk grootheden en eenheden; bij een voedselweb worden organismen zo veel mogelijk afzonderlijk getoond en wijzen pijlen de energiestroom aan."
+                      }
+                ]
+          }
+    },
     "classificationRules": [
       "Gebruik de CE-eindtermen en specificaties voor het juiste schoolniveau; gebruik SE-only subdomeinen niet als CE-doel.",
       "Bewaar de officiële B-F-code naast de M/O/P-nummering uit de syllabus; de officiële subdomeinnamen en -nummers zijn niet gewijzigd.",
