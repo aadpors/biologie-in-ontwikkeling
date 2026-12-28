@@ -279,7 +279,7 @@ const mockModule = [
     assert.match(cichlidDetail, /eenvoudige voorspelling/i);
 
     await page.locator("#cb-filter-cohort").selectOption("");
-    await page.locator("#cb-filter-search").fill("sportfysioloog");
+    await page.locator("#cb-filter-search").fill("inspanningsfysioloog");
     await waitForCount(1);
     const participantDetail = await page.locator("#cb-context-detail").innerText();
     assert.match(participantDetail, /Van context naar biologische verklaring/);
