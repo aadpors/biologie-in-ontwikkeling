@@ -449,6 +449,12 @@ for (const context of contextLibraryData.contexts) {
   }
   assert.ok(Array.isArray(context.sources) && context.sources.length > 0,
     context.id + ': iedere context moet ten minste één onderbouwende bron bevatten');
+  assert.equal(new Set(context.sources.map(source => source.url)).size, context.sources.length,
+    context.id + ': dubbele bron-URL gevonden');
+  for (const source of context.sources) {
+    assert.ok(source.label && /^https:\/\//i.test(source.url),
+      context.id + ': bronlabel of HTTPS-link ontbreekt');
+  }
   assert.ok(Array.isArray(context.contextAreas), context.id + ': contextAreas moet altijd een array zijn');
   assert.ok(Array.isArray(context.syllabusLinks), context.id + ': syllabusLinks moet altijd een array zijn');
   assert.ok(Array.isArray(context.examSkills), context.id + ': examSkills moet altijd een array zijn');
@@ -486,6 +492,13 @@ for (const context of contextLibraryData.contexts) {
     }
     assert.ok(Array.isArray(context.syllabusLinks) && context.syllabusLinks.length > 0,
       context.id + ': bovenbouwcontext moet een examenprogramma-koppeling hebben');
+    const supportingSources = context.sources.filter(source =>
+      !/(examenblad\.nl|slo\.nl)/i.test(source.url));
+    assert.ok(supportingSources.length >= 2,
+      context.id + ': bovenbouwcontext moet ten minste twee inhoudelijke of contextuele bronnen naast syllabus en SLO hebben');
+    assert.doesNotMatch(JSON.stringify(context.sources),
+      /Onderzoeksinformatie|Biologische en gezondheidskundige informatie|Natuurwetenschappelijke achtergrond/i,
+      context.id + ': bronlabels moeten concreet en herkenbaar zijn');
     assert.ok(Array.isArray(context.contextAreas) && context.contextAreas.length > 0,
       context.id + ': bovenbouwcontext moet een syllabus-contextgebied hebben');
     for (const area of context.contextAreas) {
