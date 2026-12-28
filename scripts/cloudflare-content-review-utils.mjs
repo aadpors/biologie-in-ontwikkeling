@@ -958,7 +958,9 @@ export function validateSyllabusResult(result, {
   }
   if (requireSelectionTrace) {
     const trace = result?.selection_trace;
-    if (!trace || !Array.isArray(trace.shortlist) || trace.shortlist.length < 1 || trace.shortlist.length > 5) {
+    const minimumShortlistCount = officialChoices.length > 1 ? 2 : 1;
+    if (!trace || !Array.isArray(trace.shortlist) ||
+        trace.shortlist.length < minimumShortlistCount || trace.shortlist.length > 5) {
       errors.push("selection_trace_shortlist_missing_or_invalid");
     } else {
       const seenShortlist = new Set();
