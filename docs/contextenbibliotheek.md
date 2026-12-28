@@ -81,7 +81,7 @@ De onderbouwcontexten hebben zes aparte profielen:
 - havo 1, 2 en 3;
 - vwo 1, 2 en 3.
 
-De profielen verschillen in voorkennis, inhoudelijke focus, docentsturing, opdrachtniveau en toetsverwachting. De opbouw loopt van concreet waarnemen en eenvoudige verbanden naar mechanistische verklaringen, datagebruik en zelfstandiger onderzoek. Ook lesaanpak, opdrachtdemand en toetsverwachting zijn per context uitgewerkt. Een havo-1-profiel bevat dus niet alleen een algemeen begeleidingsniveau, maar sluit aan op de centrale vraag en de gebruikte afbeelding, kaart, meting of andere bron van die specifieke context. De validator controleert dat deze onderdelen niet als identieke standaardteksten over de 50 onderbouwcontexten zijn gekopieerd.
+De profielen verschillen in voorkennis, inhoudelijke focus, docentsturing, opdrachtniveau en toetsverwachting. De opbouw loopt van concreet waarnemen en eenvoudige verbanden naar mechanistische verklaringen, datagebruik en zelfstandiger onderzoek. Ook lesaanpak, opdrachtdemand en toetsverwachting zijn per context uitgewerkt. Een havo-1-profiel bevat dus niet alleen een algemeen begeleidingsniveau, maar sluit aan op de centrale vraag en de gebruikte afbeelding, kaart, meting of andere bron van die specifieke context. De validator controleert dat deze onderdelen niet als identieke standaardteksten over de 50 onderbouwcontexten zijn gekopieerd. Het leerjaar staat één keer in de kop van de cohortkaart; de vier profielteksten herhalen die kop niet bij elk afzonderlijk veld. Daardoor begint de tekst direct met de didactische inhoud.
 
 ### Bovenbouw
 
@@ -92,7 +92,7 @@ De bovenbouwcontexten zijn uitgewerkt voor vijf cohorten:
 - **vwo 5:** gevorderd vwo; meerdere processen en gegevensbronnen combineren, modellen analyseren en beperkingen bespreken;
 - **vwo 6:** vwo-eindexamenniveau; geïntegreerde, zelfstandige en kritische redeneringen in complexe contexten.
 
-De moeilijkheidsgraad groeit niet alleen door meer begrippen. Ook de mate van zelfstandigheid, mechanistische diepgang, combinatie van organisatieniveaus, gegevensanalyse en kritische evaluatie neemt toe. De havo-5-lesaanpak begeleidt de zelfstandige analyse van de kernvraag en de selectie van gegevens; de deelnemersrol staat apart in het cohortprofiel en de opdrachtdemand beschrijft het gevraagde leerlingwerk. Daardoor worden rol, werkwijze en opdracht niet telkens integraal herhaald.
+De moeilijkheidsgraad groeit niet alleen door meer begrippen. Ook de mate van zelfstandigheid, mechanistische diepgang, combinatie van organisatieniveaus, gegevensanalyse en kritische evaluatie neemt toe. Ook in de bovenbouw staat het leerjaar alleen in de cohortkaartkop; de profielvelden beginnen direct met de voorkennis, focus, lesaanpak, opdrachtdemand of toetsverwachting. De havo-5-lesaanpak begeleidt de zelfstandige analyse van de kernvraag en de selectie van gegevens; de deelnemersrol staat apart in het cohortprofiel en de opdrachtdemand beschrijft het gevraagde leerlingwerk. Daardoor worden rol, werkwijze en opdracht niet telkens integraal herhaald.
 
 De context over het ontstaan van leven is alleen voor vwo uitgewerkt, omdat het bijbehorende onderdeel in het examenprogramma vwo onder het schoolexamen valt.
 
