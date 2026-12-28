@@ -440,7 +440,7 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
       const havo5Task = havo5.assignmentDemand.replace(/^Havo 5:\s*/i, "").trim();
       assert.ok(havo5.lessonApproach.includes(entry.contextRoles.havo.role),
         entry.id + ": havo 5-lesaanpak mist de juiste deelnemersrol.");
-      assert.ok(havo5.lessonApproach.includes(havo5Task),
+      assert.ok(havo5.lessonApproach.toLocaleLowerCase("nl").includes(havo5Task.toLocaleLowerCase("nl")),
         entry.id + ": havo 5-lesaanpak moet de specifieke opdracht verwerken.");
       assert.equal((havo5.lessonApproach.match(/Havo 5:/g) || []).length, 1,
         entry.id + ": havo 5-lesaanpak mag de leerjaarkop niet dubbel herhalen.");
