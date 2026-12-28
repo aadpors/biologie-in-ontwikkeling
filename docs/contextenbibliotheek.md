@@ -15,15 +15,29 @@ De contexten bestaan uit twee soorten materiaal:
 
 ## Omvang en thematische spreiding
 
-De bibliotheek bevat 30 contexten. De uitbreiding is bedoeld om docenten meer inhoudelijke invalshoeken te bieden dan de oorspronkelijke ecologie-, gezondheid- en plantencasussen. De aanvullende onderwerpen omvatten onder meer:
+De bibliotheek bevat 45 contexten. De groei van 15 naar 30 en vervolgens 45 contexten is bedoeld om docenten een brede, evenwichtige keuze te geven uit ecologische, evolutionaire, plantaardige, dierkundige, menselijke en natuurwetenschappelijke invalshoeken. De aanvullende onderwerpen omvatten onder meer:
 
 - waterkwaliteit, blauwalgen en invasieve soorten in Zeeuwse sloten;
 - evolutie en natuurlijke selectie, symbiose en koraalbleking;
 - micro-organismen, fermentatie, spijsvertering en afweer;
-- inspanning en bloedsomloop, bodemleven en stedelijke biodiversiteit;
-- amfibieëntrek, vogeltrek, zaadkieming, metamorfose en kustduinvorming.
+- inspanning, bloedsomloop, ademhaling, uitscheiding, zintuigen en bewegen;
+- cellen, erfelijkheid, puberteit, voortplanting en mondgezondheid;
+- bodemleven, symbiose, stedelijke biodiversiteit en migratie van dieren;
+- amfibieëntrek, vogeltrek, palingmigratie, zaadkieming, metamorfose, fossielen en kustduinvorming.
 
 Nieuwe records volgen dezelfde redactionele eisen als de bestaande contexten: een bruikbare centrale vraag, biologische uitleg, lesingang, leerlingopdracht, toetsvraag, onderbouwde kerndoelkoppelingen, bronverwijzingen en zes afzonderlijke leerjaarprofielen. Een bron ondersteunt de biologische achtergrond; ze vervangt niet de didactische uitwerking door BioScope.
+
+## Spreiding over de onderbouw
+
+De omvang van 45 contexten is geen doel op zichzelf. De set is samengesteld om meerdere soorten biologische vragen af te wisselen:
+- **Organismen en bouw-functie:** cellen, weefsels, organen, planten, dieren en micro-organismen;
+- **Instandhouding en gezondheid:** ademhaling, bloedsomloop, uitscheiding, afweer, voeding, mondgezondheid en voedselveiligheid;
+- **Voortplanting en erfelijkheid:** bloem- en zaadvorming, bloedgroepen, puberteit, genetische variatie en levenscycli;
+- **Interactie en ecosystemen:** voedselrelaties, bestuiving, symbiose, parasitisme, migratie, invasieve soorten en biodiversiteit;
+- **Aarde, water en klimaat:** kwelders, duinen, verzilting, droogte, oceaanverzuring en waterkwaliteit;
+- **Onderzoeken en natuurwetenschap:** microscopie, meetgegevens, modellen, fossielen en het beoordelen van onzekerheid.
+
+De spreiding is niet bedoeld als vaste jaarplanning. De docent kiest contexten passend bij de eigen leerlijn. De zes cohortuitwerkingen geven een mogelijke opbouw van concreet waarnemen en eenvoudige verbanden naar mechanistische verklaringen, datagebruik en zelfstandiger onderzoek.
 
 ## Curriculumkoppeling
 
