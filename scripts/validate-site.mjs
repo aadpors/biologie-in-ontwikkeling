@@ -436,6 +436,7 @@ const lowerContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vw
 const upperContextCohorts = ['havo-4', 'havo-5', 'vwo-4', 'vwo-5', 'vwo-6'];
 const vwoOnlyCohorts = ['vwo-4', 'vwo-5', 'vwo-6'];
 const requiredBiologyGoals = ['29A', '29B', '29C', '29D', '29E', '32A', '32B', '32C', '32D', '33A', '33B', '33C'];
+const officialContextAreas = ['Communicatie', 'Duurzaamheid', 'Energie', 'Gezondheid en gezondheidszorg', 'Sport', 'Veiligheid', 'Voedselproductie', 'Voeding', 'Wereldbeeld'];
 for (const context of contextLibraryData.contexts) {
   const hasLowerProfiles = Boolean(context.cohortGuidance?.['havo-1']);
   const expectedCohorts = hasLowerProfiles ? lowerContextCohorts
@@ -453,6 +454,10 @@ for (const context of contextLibraryData.contexts) {
       context.id + ': bovenbouwcontext moet een examenprogramma-koppeling hebben');
     assert.ok(Array.isArray(context.contextAreas) && context.contextAreas.length > 0,
       context.id + ': bovenbouwcontext moet een syllabus-contextgebied hebben');
+    for (const area of context.contextAreas) {
+      assert.ok(officialContextAreas.includes(area),
+        context.id + ': onbekend SLO-contextgebied ' + area);
+    }
     assert.ok(Array.isArray(context.examSkills) && context.examSkills.length > 0,
       context.id + ': bovenbouwcontext moet biologische vaardigheden zichtbaar maken');
     for (const skill of context.examSkills) {
