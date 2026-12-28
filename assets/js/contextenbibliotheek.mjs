@@ -30,7 +30,12 @@ const COHORTS = Object.freeze([
   { value: "havo-3", label: "HAVO 3" },
   { value: "vwo-1", label: "VWO 1" },
   { value: "vwo-2", label: "VWO 2" },
-  { value: "vwo-3", label: "VWO 3" }
+  { value: "vwo-3", label: "VWO 3" },
+  { value: "havo-4", label: "HAVO 4" },
+  { value: "havo-5", label: "HAVO 5" },
+  { value: "vwo-4", label: "VWO 4" },
+  { value: "vwo-5", label: "VWO 5" },
+  { value: "vwo-6", label: "VWO 6" }
 ]);
 
 function unique(values) {
@@ -105,6 +110,11 @@ export function buildContextenbibliotheekEntries(data) {
         entry.lessonIdea, entry.assignmentIdea, entry.assessmentIdea, entry.sourceNote,
         ...entry.levels, ...entry.useFor.map(purposeLabel), ...entry.biologyConcepts,
         ...entry.goalLinks.flatMap(goal => [goal.code, goal.title, goal.rationale]),
+        ...(Array.isArray(entry.contextAreas) ? entry.contextAreas : []),
+        ...(Array.isArray(entry.syllabusLinks) ? entry.syllabusLinks.flatMap(link =>
+          [link.track, link.assessmentPart, link.newCode, link.oldCode, link.title, link.rationale, link.reference]) : []),
+        ...(Array.isArray(entry.examSkills) ? entry.examSkills.flatMap(item =>
+          [item.code, item.title, item.rationale]) : []),
         ...Object.values(entry.cohortGuidance).flatMap(profile =>
           [profile.label, profile.expectedLevel, profile.priorKnowledge, profile.contentFocus,
            profile.lessonApproach, profile.assignmentDemand, profile.assessmentExpectation]),
@@ -251,8 +261,28 @@ export function mountContextenbibliotheek(options) {
           '<article class="cb-goal-row"><strong>Kerndoel ' + escapeHtml(goal.code) + ' · ' +
           escapeHtml(goal.title) + '</strong><p>' + escapeHtml(goal.rationale) +
           '</p></article>').join("") + '</section>'
-      : '<section class="cb-detail-section"><h4>Kerndoelkoppeling</h4><p class="cb-muted">Voor deze context is nog geen kerndoelkoppeling uitgewerkt.</p></section>';
+      : "";
 
+    const contextAreasHtml = Array.isArray(entry.contextAreas) && entry.contextAreas.length
+      ? '<section class="cb-detail-section"><h4>Contextgebieden uit het examenprogramma</h4><div class="cb-card-tags">' +
+        entry.contextAreas.map(area => '<span class="cb-tag cb-tag-syllabus">' + escapeHtml(area) + '</span>').join("") +
+        '</div></section>'
+      : "";
+    const syllabusHtml = Array.isArray(entry.syllabusLinks) && entry.syllabusLinks.length
+      ? '<section class="cb-detail-section"><h4>Aansluiting op examenprogramma en syllabus</h4>' +
+        '<p class="cb-muted">CE verwijst naar de CvTE-syllabus biologie 2028 versie 2 (april 2026). SE verwijst naar onderdelen van het examenprogramma die aan het schoolexamen zijn toegewezen. Een koppeling is een inhoudelijke aansluiting, geen volledige afdekking van een eindterm.</p>' +
+        '<div class="cb-syllabus-list">' + entry.syllabusLinks.map(link =>
+          '<article class="cb-syllabus-item"><strong>' + escapeHtml(link.track.toUpperCase()) + ' · ' +
+          escapeHtml(link.assessmentPart) + ' · ' + escapeHtml(link.newCode) + ' (' + escapeHtml(link.oldCode) + ') · ' +
+          escapeHtml(link.title) + '</strong><small>' + escapeHtml(link.rationale) +
+          '<br>' + escapeHtml(link.reference) + '</small></article>').join("") + '</div></section>'
+      : "";
+    const examSkillsHtml = Array.isArray(entry.examSkills) && entry.examSkills.length
+      ? '<section class="cb-detail-section"><h4>Biologische vaardigheden</h4>' +
+        entry.examSkills.map(item => '<article class="cb-goal-row"><strong>' +
+          escapeHtml(item.code) + ' · ' + escapeHtml(item.title) + '</strong><p>' +
+          escapeHtml(item.rationale) + '</p></article>').join("") + '</section>'
+      : "";
     const applicationSection = (heading, body) => body
       ? '<section class="cb-detail-section"><h4>' + escapeHtml(heading) + '</h4><p class="cb-detail-copy">' +
         escapeHtml(body) + '</p></section>'
@@ -298,12 +328,19 @@ export function mountContextenbibliotheek(options) {
       entry.biologyConcepts.map(concept => '<span class="cb-tag">' + escapeHtml(concept) +
       '</span>').join("") + '</div></section>' +
       goalHtml +
+      contextAreasHtml +
+      syllabusHtml +
+      examSkillsHtml +
       applicationSection("Mogelijke lesingang", entry.lessonIdea) +
       applicationSection("Mogelijke leerlingopdracht", entry.assignmentIdea) +
       applicationSection("Aanknopingspunt voor een toetsvraag", entry.assessmentIdea) +
-      '<section class="cb-detail-section"><h4>Opbouw per leerjaar</h4>' +
-      '<p class="cb-cohort-intro">De zes uitwerkingen zijn BioScope-didactische voorstellen. De SLO-kerndoelen schrijven geen vaste verdeling per schooljaar voor; stem de instap af op de voorkennis van je klas.</p>' +
-      '<div class="cb-cohort-grid">' + cohortCards + '</div></section>' +
+      (Object.keys(entry.cohortGuidance).some(key => ["havo-4","havo-5","vwo-4","vwo-5","vwo-6"].includes(key))
+        ? '<section class="cb-detail-section"><h4>Opbouw van begin havo 4 tot eind vwo 6</h4>' +
+          '<p class="cb-cohort-intro">De bovenbouwprofielen zijn uitgewerkt van startniveau havo 4 via havo 5 en vwo 4–5 tot eindexamenniveau vwo 6. De zelfstandigheid, mechanistische diepgang en integratie van gegevens nemen per leerjaar toe. Dit is een didactische opbouw van BioScope, geen voorgeschreven jaarplanning.</p>' +
+          '<div class="cb-cohort-grid">' + cohortCards + '</div></section>'
+        : '<section class="cb-detail-section"><h4>Opbouw per leerjaar</h4>' +
+          '<p class="cb-cohort-intro">De zes uitwerkingen zijn BioScope-didactische voorstellen. De SLO-kerndoelen schrijven geen vaste verdeling per schooljaar voor; stem de instap af op de voorkennis van je klas.</p>' +
+          '<div class="cb-cohort-grid">' + cohortCards + '</div></section>') +
       '<section class="cb-detail-section"><h4>Bronnen en herkomst</h4>' + sourceLinks +
       (entry.sourceNote ? '<p class="cb-source-note">' + escapeHtml(entry.sourceNote) + '</p>' : '') +
       '</section>' +
