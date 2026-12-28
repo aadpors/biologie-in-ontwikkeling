@@ -495,6 +495,27 @@ test("leerjaarprofielen differentiëren begeleiding, opdracht en toetsing zonder
         cohort + ": " + field + " moet per onderbouwcontext inhoudelijk eigen zijn.");
     }
   }
+  const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
+  assert.equal(upper.length, 47);
+  for (const cohort of upperCohorts) {
+    const applicable = upper.filter(entry => entry.cohortGuidance[cohort]);
+    for (const field of ["lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
+      const values = applicable.map(entry => entry.cohortGuidance[cohort][field]);
+      assert.equal(new Set(values).size, applicable.length,
+        cohort + ": " + field + " moet per bovenbouwcontext inhoudelijk eigen zijn.");
+    }
+  }
+  for (const entry of upper) {
+    for (const cohort of Object.keys(entry.cohortGuidance)) {
+      const profile = entry.cohortGuidance[cohort];
+      assert.ok(profile.lessonApproach.includes(entry.centralQuestion),
+        entry.id + ": " + cohort + " lesaanpak moet op de centrale vraag aansluiten.");
+      assert.ok(profile.assignmentDemand.includes(entry.biologyConcepts[0]),
+        entry.id + ": " + cohort + " opdrachtdemand moet een kernconcept benutten.");
+      assert.ok(profile.assessmentExpectation.includes(entry.centralQuestion),
+        entry.id + ": " + cohort + " toetsverwachting moet op de centrale vraag aansluiten.");
+    }
+  }
   for (const entry of lower) {
     for (const cohort of lowerCohorts) {
       const profile = entry.cohortGuidance[cohort];
