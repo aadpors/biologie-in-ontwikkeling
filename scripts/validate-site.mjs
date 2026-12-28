@@ -436,7 +436,18 @@ const lowerContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vw
 const upperContextCohorts = ['havo-4', 'havo-5', 'vwo-4', 'vwo-5', 'vwo-6'];
 const vwoOnlyCohorts = ['vwo-4', 'vwo-5', 'vwo-6'];
 const requiredBiologyGoals = ['29A', '29B', '29C', '29D', '29E', '32A', '32B', '32C', '32D', '33A', '33B', '33C'];
-const officialContextAreas = ['Communicatie', 'Duurzaamheid', 'Energie', 'Gezondheid en gezondheidszorg', 'Sport', 'Veiligheid', 'Voedselproductie', 'Voeding', 'Wereldbeeld'];
+const officialContextAreas = ['Duurzaamheid', 'Energie', 'Gezondheid of gezondheidszorg', 'Sport', 'Veiligheid', 'Voedselproductie', 'Voeding', 'Wereldbeeld'];
+const requiredHavoSyllabusCodes = [...Array(8)].map((_, i) => 'M' + (i + 1))
+  .concat([...Array(9)].map((_, i) => 'O' + (i + 1)), [...Array(5)].map((_, i) => 'P' + (i + 1)));
+const requiredVwoSyllabusCodes = [...Array(8)].map((_, i) => 'M' + (i + 1))
+  .concat([...Array(9)].map((_, i) => 'O' + (i + 1)), [...Array(6)].map((_, i) => 'P' + (i + 1)));
+for (const [track, requiredCodes] of [['havo', requiredHavoSyllabusCodes], ['vwo', requiredVwoSyllabusCodes]]) {
+  const presentCodes = new Set(contextLibraryData.contexts.flatMap(context =>
+    (context.syllabusLinks || []).filter(link => link.track === track).map(link => link.newCode)));
+  for (const code of requiredCodes) {
+    assert.ok(presentCodes.has(code), track.toUpperCase() + ': geen bovenbouwcontext gekoppeld aan syllabuscode ' + code);
+  }
+}
 for (const context of contextLibraryData.contexts) {
   const hasLowerProfiles = Boolean(context.cohortGuidance?.['havo-1']);
   const expectedCohorts = hasLowerProfiles ? lowerContextCohorts
