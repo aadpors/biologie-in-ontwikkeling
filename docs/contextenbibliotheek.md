@@ -14,9 +14,9 @@ De contexten bestaan uit zelf ontwikkelde BioScope-casussen en, waar passend, be
 
 ## Omvang en opbouw
 
-De bibliotheek bevat **69 contexten**:
+De bibliotheek bevat **82 contexten**:
 - **50 onderbouwcontexten** voor havo 1–3 en vwo 1–3;
-- **19 bovenbouwcontexten** die aansluiten op onderdelen van de examenprogramma's biologie havo en vwo.
+- **32 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
 
 De onderbouwcollectie omvat onder meer organismen en bouw-functie, gezondheid, voortplanting, erfelijkheid, evolutie, ecologie, onderzoek, water, klimaat en Zeeuwse leefomgevingen.
 
@@ -39,9 +39,22 @@ De bovenbouwcollectie omvat:
 16. communicatie en gedrag bij honingbijen;
 17. genetische variatie, isolatie en soortvorming;
 18. het ontstaan van leven (uitsluitend vwo);
-19. voedselmicrobiologie en Listeria.
+19. voedselmicrobiologie en Listeria;
+20. enzymwerking en lactase;
+21. precisiefermentatie met micro-organismen;
+22. DNA-replicatie en foutcorrectie;
+23. de celcyclus en controle op celdeling;
+24. adrenaline, acute stressrespons en homeostase;
+25. het netvlies en omzetting van lichtprikkels;
+26. spiercontractie, actine, myosine en ATP;
+27. erfelijke selectie in de melkveefokkerij;
+28. embryotransplantatie bij melkvee;
+29. successie van slik naar schor in de Westerschelde;
+30. de stikstofkringloop van Zeeuwse akker naar water;
+31. biologische plaagbestrijding in de kas;
+32. biodiversiteitsmonitoring met de Oeverindex.
 
-De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, zilte landbouw, estuaria en voedselproductie. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
+De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, zilte landbouw, estuaria, melkveehouderij, slootkanten en voedselproductie. De nieuwste uitbreiding vult vooral SE-onderdelen aan die in de eerste bovenbouwronde nog weinig eigen contexten hadden: M5 DNA-replicatie, M6 celcyclus, O4 beweging, O5 waarneming, O6 zelforganisatie van het organisme, P2 zelforganisatie van ecosystemen en P5 biodiversiteit. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
 
 ## Leerjaar- en niveauopbouw
 
@@ -81,7 +94,7 @@ In elk bovenbouwrecord wordt per koppeling vastgelegd:
 - de herkenbare oudere subdomeincode (B-, C-, D-, E- of F-code);
 - de naam en inhoudelijke motivering van de koppeling.
 
-**CE en SE worden nadrukkelijk niet door elkaar gehaald.** Een CE-koppeling verwijst naar de betreffende CvTE-syllabus. Een SE-koppeling verwijst naar een onderdeel van het examenprogramma dat voor het schoolexamen is aangewezen. De CE-syllabus specificeert niet de volledige SE-inhoud. De koppelingen in BioScope zijn inhoudelijke aanknopingspunten, geen officiële CvTE-goedkeuring en geen claim dat één context een volledige eindterm afdekt.
+**CE en SE worden nadrukkelijk niet door elkaar gehaald.** Een CE-koppeling verwijst naar de betreffende CvTE-syllabus. Een SE-koppeling verwijst naar een onderdeel van het examenprogramma dat voor het schoolexamen is aangewezen. De CE-syllabus specificeert niet de volledige SE-inhoud. De nieuwe contexten bevatten daarom ook afzonderlijke SE-aanknopingspunten voor onderdelen als DNA-replicatie, celcyclus, beweging, waarneming en biodiversiteit. De koppelingen in BioScope zijn inhoudelijke aanknopingspunten, geen officiële CvTE-goedkeuring en geen claim dat één context een volledige eindterm afdekt.
 
 De examenprogramma's noemen contextgebieden zoals energie, gezondheid en gezondheidszorg, duurzaamheid, voeding, voedselproductie, sport, wereldbeeld en veiligheid. Bovenbouwcontexten zijn aan één of meer van deze gebieden gekoppeld. Ook worden relevante biologische vaardigheden zichtbaar gemaakt, bijvoorbeeld onderzoeken, ontwerpen, modelvorming, ecologisch denken, evolutionair denken, systeemdenken en waarderen en oordelen.
 
@@ -135,4 +148,4 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 Relevante tests:
 - `tests/contextenbibliotheek.test.mjs`: opbouw, profielvolledigheid, syllabus- en CE/SE-koppelingen, kerndoelen en uitsluiting van examendata;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters, bovenbouwprofielen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
-- `scripts/validate-site.mjs`: structurele controle van de 69 contexten en de ondersteunde leerjaarprofielen.
+- `scripts/validate-site.mjs`: structurele controle van de 82 contexten en de ondersteunde leerjaarprofielen.
