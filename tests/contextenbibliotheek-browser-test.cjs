@@ -136,7 +136,7 @@ const mockModule = [
     assert.match(havo1LowerDetail, /HAVO 1/);
     assert.match(havo1LowerDetail, /formele voorkennis.*niet nodig/i);
     assert.match(havo1LowerDetail, /De docent modelleert/i);
-    assert.match(havo1LowerDetail, /ademhaling na inspanning/i);
+    assert.match(havo1LowerDetail, /ademhaling na lichte inspanning/i);
     assert.match(havo1LowerDetail, /woordbank|afbeelding|schema/i);
 
     const lowerProfileTexts = [];
