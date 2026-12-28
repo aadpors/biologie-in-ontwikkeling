@@ -691,7 +691,7 @@ test("iedere context heeft minimaal twee herleidbare bronnen met unieke HTTPS-UR
     for (const source of entry.sources) {
       assert.ok(source.label && /^https:\/\//.test(source.url),
         entry.id + ": bronlabel of HTTPS-link ontbreekt.");
-      assert.doesNotMatch(source.label, /^(bron|achtergrond|informatie|onderzoek|website|artikel)(?:\\s|$)/i,
+      assert.doesNotMatch(source.label, /^(bron|achtergrond|informatie|onderzoek|website|artikel)(?:\s|$)/i,
         entry.id + ": te algemeen bronlabel " + source.label);
     }
   }
@@ -704,5 +704,5 @@ test("iedere context heeft minimaal twee herleidbare bronnen met unieke HTTPS-UR
     "De regenwormcontext moet op een bron over ecologische functies van regenwormen steunen.");
   assert.ok(sourcesFor("mycorrhiza-planten-schimmels").some(source => source.url === "https://edepot.wur.nl/633585"),
     "De mycorrhizacontext moet op onderzoek naar de ecologische werking van mycorrhiza steunen.");
-  assert.doesNotMatch(JSON.stringify(data), /Laat hen\\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\\b/i);
+  assert.doesNotMatch(JSON.stringify(data), /Laat hen\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\b/i);
 });
