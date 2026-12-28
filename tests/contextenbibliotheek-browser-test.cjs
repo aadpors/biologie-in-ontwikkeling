@@ -128,10 +128,16 @@ const mockModule = [
     await page.locator("#cb-filter-origin").selectOption("source");
     assert.ok(await page.locator("#cb-context-results .cb-context-card").count() > 0);
 
+    await page.locator("#cb-filter-search").fill("Ademen na het hardlopen");
+    await waitForCount(1);
     await page.locator("#cb-filter-cohort").selectOption("havo-1");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
-    assert.match(await page.locator("#cb-context-detail").innerText(), /HAVO 1/);
-    assert.match(await page.locator("#cb-context-detail").innerText(), /formele voorkennis.*niet nodig/i);
+    const havo1LowerDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(havo1LowerDetail, /HAVO 1/);
+    assert.match(havo1LowerDetail, /formele voorkennis.*niet nodig/i);
+    assert.match(havo1LowerDetail, /De docent modelleert/i);
+    assert.match(havo1LowerDetail, /ademhaling na inspanning/i);
+    assert.match(havo1LowerDetail, /woordbank|afbeelding|schema/i);
 
     const lowerProfileTexts = [];
     for (const cohort of ["havo-1", "havo-2", "havo-3", "vwo-1", "vwo-2", "vwo-3"]) {
@@ -144,8 +150,10 @@ const mockModule = [
 
     await page.locator("#cb-filter-cohort").selectOption("vwo-3");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
-    assert.match(await page.locator("#cb-context-detail").innerText(), /VWO 3/);
-    assert.match(await page.locator("#cb-context-detail").innerText(), /bovenbouw/i);
+    const vwo3LowerDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(vwo3LowerDetail, /VWO 3/);
+    assert.match(vwo3LowerDetail, /meerstapsmodel/i);
+    assert.match(vwo3LowerDetail, /alternatieven formuleren/i);
 
     await page.locator("#cb-filter-cohort").selectOption("");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 6,
