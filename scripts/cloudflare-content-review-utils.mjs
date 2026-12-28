@@ -1541,8 +1541,6 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
     ].join("\n");
     const relevantSyllabusText = selectRelevantSyllabusSections(syllabus, evidenceText);
     const candidateLonglist = buildSyllabusCandidateLonglist(level, taxonomy, evidenceText, 20);
-    source.candidateLonglist = candidateLonglist;
-    independentSource.candidateLonglist = candidateLonglist;
     return {
       system: [
         "Je bent een onafhankelijke inhoudsredacteur voor de BioScope-examenrubricering.",
