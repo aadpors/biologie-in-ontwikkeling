@@ -603,8 +603,11 @@ for (const context of upperContextData) {
       : profile.lessonApproach.includes(context.centralQuestion),
       context.id + ': bovenbouwlesaanpak ' + cohort + ' sluit niet aan op de centrale vraag');
     if (cohort === 'havo-5') {
-      assert.ok(profile.participantRole && profile.lessonApproach.includes(profile.participantRole),
-        context.id + ': havo-5-lesaanpak moet de havo-deelnemersrol gebruiken');
+      assert.ok(profile.participantRole === context.contextRoles.havo?.role,
+        context.id + ': havo-5-cohortprofiel moet de juiste deelnemersrol apart tonen');
+      assert.ok(/kernvraag/i.test(profile.lessonApproach) &&
+        !profile.lessonApproach.includes(profile.participantRole),
+        context.id + ': havo-5-lesaanpak moet de kernvraag begeleiden zonder de deelnemersrol te herhalen');
       assert.notEqual(profile.lessonApproach, profile.assignmentDemand,
         context.id + ': havo-5-lesaanpak mag niet identiek zijn aan de leerlingopdracht');
     }
