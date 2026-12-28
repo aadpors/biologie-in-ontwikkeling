@@ -347,7 +347,7 @@ export function mountContextenbibliotheek(options) {
         return '<article class="cb-cohort-card"><div class="cb-cohort-card-head"><strong>' +
           escapeHtml(cohort.label) + '</strong><span>' +
           escapeHtml(profile.expectedLevel || "") + '</span></div>' +
-          (profile.participantRole ? '<p><b>Deelnemersrol</b> ' + escapeHtml(profile.participantRole) + '</p>' : '') +
+          (selectedCohort && profile.participantRole ? '<p><b>Deelnemersrol</b> ' + escapeHtml(profile.participantRole) + '</p>' : '') +
           '<p><b>Voorkennis</b> ' + escapeHtml(profile.priorKnowledge || "") + '</p>' +
           '<p><b>Inhoudelijke focus</b> ' + escapeHtml(profile.contentFocus || "") + '</p>' +
           '<p><b>Lesaanpak</b> ' + escapeHtml(profile.lessonApproach || "") + '</p>' +
