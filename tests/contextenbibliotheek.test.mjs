@@ -416,8 +416,25 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
   const entries = buildContextenbibliotheekEntries(data);
   const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
   assert.equal(upper.length, 47);
+  const officialAreas = ["Communicatie", "Duurzaamheid", "Energie", "Gezondheid en gezondheidszorg", "Sport", "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"];
   for (const entry of upper) {
-    assert.ok(entry.learnerRole && entry.learnerRole.length > 50, entry.id + ": deelnemersperspectief ontbreekt of is te summier.");
+    assert.ok(entry.learnerRole && entry.learnerRole.length > 50, entry.id + ": wetenschappelijk deelnemersperspectief ontbreekt of is te summier.");
+    assert.equal(entry.learnerRole, entry.contextRoles.vwo.role, entry.id + ": learnerRole moet het vwo-deelnemersperspectief weerspiegelen.");
+    assert.ok(entry.contextRoles.vwo.role && entry.contextRoles.vwo.type, entry.id + ": vwo-contextsoort ontbreekt.");
+    if (entry.cohortGuidance["havo-4"]) {
+      assert.ok(entry.contextRoles.havo?.role && ["beroepscontext", "leefwereldcontext"].includes(entry.contextRoles.havo.type),
+        entry.id + ": havo-contextsoort moet beroeps- of leefwereldcontext zijn.");
+    } else {
+      assert.equal(entry.contextRoles.havo, null, entry.id + ": vwo-only-context mag geen havo-context hebben.");
+    }
+    for (const area of entry.contextAreas) {
+      assert.ok(officialAreas.includes(area), entry.id + ": niet-officieel SLO-contextgebied " + area);
+    }
+    for (const [cohort, profile] of Object.entries(entry.cohortGuidance)) {
+      const track = cohort.startsWith("havo") ? "havo" : "vwo";
+      assert.equal(profile.participantRole, entry.contextRoles[track]?.role || "",
+        entry.id + ": deelnemersrol past niet bij " + cohort);
+    }
     assert.ok(entry.conceptualPath && entry.conceptualPath.includes("→"), entry.id + ": conceptuele lijn ontbreekt.");
     assert.ok(entry.transferTask && entry.transferTask.length > 60, entry.id + ": transfer naar een tweede context ontbreekt.");
     const cohorts = Object.keys(entry.cohortGuidance);
