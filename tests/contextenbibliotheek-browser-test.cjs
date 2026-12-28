@@ -232,7 +232,7 @@ const mockModule = [
     await page.locator("#cb-filter-search").fill("Diabetes type 1 en 2");
     await waitForCount(1);
     const diabetesDetail = await page.locator("#cb-context-detail").innerText();
-    assert.match(diabetesDetail, /VWO · leefwereldcontext/i);
+    assert.match(diabetesDetail, /VWO · A16 · leefwereldcontext/i);
     assert.match(diabetesDetail, /volledig fictieve situatie/i);
     assert.match(diabetesDetail, /geen patiëntgegevens, medische normen of diagnostische voorbeelden/i);
 
