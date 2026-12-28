@@ -4145,7 +4145,10 @@
             ],
             "meaning": "Een voldoende nauwkeurige grafische voorstelling maken. Bij een grafiek horen een schaalverdeling, de onafhankelijke variabele op de x-as en waar mogelijk grootheden en eenheden; bij een voedselweb worden organismen zo veel mogelijk afzonderlijk getoond en wijzen pijlen de energiestroom aan."
           }
-        ]
+        ],
+        "pdf_page_number": 37,
+        "printed_page_number": 37,
+        "source_sha256": "6660e9f1cefe3941e097ec9458b0a01d7a5ff90696c070c4f4bfd991667bb758"
       },
       "vwo": {
         "source": "CvTE, Syllabus biologie vwo 2028, versie 2, bijlage 5",
@@ -4213,7 +4216,10 @@
             ],
             "meaning": "Een voldoende nauwkeurige grafische voorstelling maken. Bij een grafiek horen een schaalverdeling, de onafhankelijke variabele op de x-as en waar mogelijk grootheden en eenheden; bij een voedselweb worden organismen zo veel mogelijk afzonderlijk getoond en wijzen pijlen de energiestroom aan."
           }
-        ]
+        ],
+        "pdf_page_number": 43,
+        "printed_page_number": 43,
+        "source_sha256": "5690e08f6664eecc60f198bd6018eff05d63e00781fd1d4aeeae2540db63e41d"
       }
     },
     "classificationRules": [
@@ -4288,6 +4294,28 @@
           "mastery_verb": "Beschrijven"
         }
       ]
+    },
+    "masteryLevelTable2028": {
+      "source": "CvTE, Syllabus biologie havo/vwo 2028, versie 2, paragraaf 2.4",
+      "purpose": "Bindende CE-2028-niveautabel; masteryLevels hierboven zijn hiervan per schoolniveau overgenomen.",
+      "havo": {
+        "source_file": "docs/bronnen/syllabus-biologie-havo-2028-versie-2.pdf",
+        "pdf_page_number": 10,
+        "printed_page_number": 10,
+        "source_sha256": "6660e9f1cefe3941e097ec9458b0a01d7a5ff90696c070c4f4bfd991667bb758"
+      },
+      "vwo": {
+        "source_file": "docs/bronnen/syllabus-biologie-vwo-2028-versie-2.pdf",
+        "pdf_page_numbers": [
+          10,
+          11
+        ],
+        "printed_page_numbers": [
+          10,
+          11
+        ],
+        "source_sha256": "5690e08f6664eecc60f198bd6018eff05d63e00781fd1d4aeeae2540db63e41d"
+      }
     }
   }
 }
