@@ -871,12 +871,16 @@ function hasOfficialSpecificationReference(specificationText, specificationRef, 
 
 export function validateSyllabusResult(result, {
   question, taxonomy, specificationText, level: suppliedLevel,
-  allowMissingUncertainties = false
+  allowMissingUncertainties = false, candidateLonglist = null,
+  requireSelectionTrace = false
 }) {
   const errors = [];
   const warnings = [];
   const level = suppliedLevel || (question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo");
   const active = taxonomy?.levels?.[level]?.["2028"];
+  const officialChoices = buildSyllabusSpecificationChoices(level, taxonomy);
+  const suppliedLonglist = Array.isArray(candidateLonglist) ? candidateLonglist : officialChoices;
+  const officialChoiceByRef = new Map(officialChoices.map(choice => [choice.specification_ref, choice]));
   if (!active || !Array.isArray(active.endterms)) errors.push("active_2028_taxonomy_missing");
   if (result?.questionId !== question?.questionId) errors.push("question_id_mismatch");
   if (result?.sourceFingerprint !== question?.sourceFingerprint) errors.push("source_fingerprint_mismatch");
@@ -942,6 +946,45 @@ export function validateSyllabusResult(result, {
         if (extra.label !== match.endterm_label) errors.push("additional_endterm_label_mismatch");
         if (level === "vwo" && ["A15", "A16"].includes(extra.code)) errors.push("vwo_a15_a16_source_inconsistency");
         validateSpecificationAndMastery(match, extra, "additional_" + (index + 1));
+      }
+    }
+  }
+  if (requireSelectionTrace) {
+    const trace = result?.selection_trace;
+    if (!trace || !Array.isArray(trace.shortlist) || trace.shortlist.length < 2 || trace.shortlist.length > 5) {
+      errors.push("selection_trace_shortlist_missing_or_invalid");
+    } else {
+      const seenShortlist = new Set();
+      for (const candidate of trace.shortlist) {
+        const ref = String(candidate?.specification_ref || "").trim();
+        if (!ref || seenShortlist.has(ref) || !officialChoiceByRef.has(ref)) {
+          errors.push("selection_trace_shortlist_contains_invalid_or_duplicate_candidate");
+          continue;
+        }
+        seenShortlist.add(ref);
+        if (String(candidate.rationale || "").trim().length < 20) {
+          errors.push("selection_trace_shortlist_rationale_too_short");
+        }
+      }
+      if (current?.specification_ref && !seenShortlist.has(current.specification_ref)) {
+        errors.push("selection_trace_final_not_in_shortlist");
+      }
+    }
+
+    const longlistRefs = suppliedLonglist.map(candidate => candidate?.specification_ref);
+    const longlistSet = new Set(longlistRefs);
+    if (longlistRefs.length < 5 || longlistRefs.length > 30 ||
+        longlistRefs.some(ref => typeof ref !== "string" || !officialChoiceByRef.has(ref)) ||
+        longlistSet.size !== longlistRefs.length) {
+      errors.push("selection_trace_longlist_invalid");
+    } else {
+      for (const candidate of trace?.shortlist || []) {
+        if (!longlistSet.has(candidate?.specification_ref)) {
+          errors.push("selection_trace_shortlist_candidate_not_in_longlist");
+        }
+      }
+      if (current?.specification_ref && !longlistSet.has(current.specification_ref)) {
+        errors.push("selection_trace_final_not_in_longlist");
       }
     }
   }
