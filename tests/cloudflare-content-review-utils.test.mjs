@@ -67,9 +67,19 @@ const taxonomy = {
   rubriceringGuidance2028: {
     masteryLevels: {
       havo: {
+        benoemen: ["Benoemen", "Beschrijven"],
         verklaren: ["Uitleggen", "Verklaren"],
         beargumenteren: ["Beoordelen", "(Be)argumenteren"]
       }
+    },
+    masteryVerbInterpretation2028: {
+      source: "SLO Handreiking SE Biologie havo/vwo",
+      status: "advisory_non_binding_interpretation",
+      phrase_mappings: [
+        { pattern: "beschrijven/omschrijven wat", mastery_level: "benoemen" },
+        { pattern: "beschrijven/omschrijven hoe", mastery_level: "verklaren" },
+        { pattern: "relaties/verbanden beschrijven", mastery_level: "verklaren" }
+      ]
     },
     examWordDefinitions2028: {
       havo: {
@@ -1324,7 +1334,13 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
     reviewer.state.officialExamWordDefinitions.entries.find(item => item.words.includes("beschrijven")).meaning,
     "Een antwoord in hele zinnen waarin de gevraagde onderdelen aan bod komen."
   );
-  assert.match(reviewer.state.syllabusPolicy, /examenwerkwoord apart met de meegeleverde definities uit bijlage 5/);
+  assert.match(reviewer.state.syllabusPolicy, /examenwerkwoord apart met de definities uit bijlage 5/);
+  assert.equal(reviewer.state.officialMasteryInterpretation.status, "advisory_non_binding_interpretation");
+  assert.deepEqual(
+    syllabusPrompts.primary.source.masteryVerbInterpretation,
+    reviewTaxonomy.rubriceringGuidance2028.masteryVerbInterpretation2028
+  );
+  assert.match(syllabusPrompts.system, /contextuele verschillen tussen beschrijven\/omschrijven wat en beschrijven\/omschrijven hoe/);
   assert.match(reviewer.questions.answer_alignment.instructions, /leid het beheersingsniveau niet af uit het examenwerkwoord/);
   assert.match(syllabusPrompts.system, /geen uitsluitend-SE-onderdelen/);
 
@@ -1356,8 +1372,33 @@ test("Clef specification choice lists are built separately from the official hav
     { mastery_level: "benoemen", mastery_verb: "Omschrijven" }
   );
   assert.deepEqual(
-    vwo.find(choice => choice.specification_ref === "M4.2, specificatie 1")?.mastery_pair,
+    havo.find(choice => choice.specification_ref === "M2.3, specificatie 1")?.mastery_pair,
     { mastery_level: "benoemen", mastery_verb: "Beschrijven" }
+  );
+  assert.deepEqual(
+    havo.find(choice => choice.specification_ref === "M2.3, specificatie 4")?.mastery_pair,
+    { mastery_level: "verklaren", mastery_verb: "Beschrijven" }
+  );
+  assert.deepEqual(
+    havo.find(choice => choice.specification_ref === "O2.1, specificatie 2")?.mastery_pair,
+    { mastery_level: "verklaren", mastery_verb: "Beschrijven" }
+  );
+  assert.deepEqual(
+    vwo.find(choice => choice.specification_ref === "M4.2, specificatie 1")?.mastery_pair,
+    { mastery_level: "verklaren", mastery_verb: "Beschrijven" }
+  );
+  assert.equal(
+    officialTaxonomy.rubriceringGuidance2028.masteryLevels.havo.benoemen.includes("Omschrijven"),
+    false,
+    "Omschrijven staat niet in de letterlijke CvTE §2.4-tabel; havo P4.1 wordt via de aparte SLO-uitleg geïnterpreteerd."
+  );
+  assert.equal(
+    officialTaxonomy.rubriceringGuidance2028.masteryLevels.vwo.benoemen.includes("Omschrijven"),
+    false
+  );
+  assert.equal(
+    officialTaxonomy.rubriceringGuidance2028.masteryVerbInterpretation2028.status,
+    "advisory_non_binding_interpretation"
   );
   assert.ok(havo.some(choice => choice.specification_ref.startsWith("M2.2, specificatie ")));
   assert.ok(havo.some(choice => choice.specification_ref.startsWith("M2.3, specificatie ")));
