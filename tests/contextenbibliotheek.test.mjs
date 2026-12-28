@@ -498,6 +498,8 @@ test("alle records gebruiken dezelfde datastructuur en de bovenbouw is aan acht 
     assert.ok(!entries.find(entry => entry.id === id).contextAreas.includes("Communicatie"),
       id + ": Communicatie is een vaardigheids-/biologiebegrip, geen officieel contextgebied.");
   }
+  assert.ok(entries.find(entry => entry.id === "fotosynthese-kasoptimalisatie").contextAreas.includes("Energie"),
+    "De fotosynthese-kascontext moet aansluiten op het CvTE-contextgebied Energie.");
   for (const id of ["cichliden-kleur-partnerkeuze-soortvorming", "stamcel-naar-betacel-diabetes"]) {
     assert.ok(entries.find(entry => entry.id === id).examSkills.some(skill =>
       skill.code === "A2" && skill.title === "Communiceren"),
