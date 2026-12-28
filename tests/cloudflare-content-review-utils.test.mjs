@@ -1346,7 +1346,7 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
     reviewTaxonomy.rubriceringGuidance2028.masteryVerbInterpretation2028
   );
   assert.match(syllabusPrompts.system, /expliciete verschillen tussen beschrijven\/omschrijven wat en beschrijven\/omschrijven hoe/);
-  assert.match(syllabusPrompts.system, /verschillen \(be\)noemen/);
+  assert.match(syllabusPrompts.system, /benoemen wat de verschillen zijn/);
   assert.match(reviewer.questions.answer_alignment.instructions, /leid het beheersingsniveau niet af uit het examenwerkwoord/);
   assert.match(syllabusPrompts.system, /geen uitsluitend-SE-onderdelen/);
 
@@ -1396,12 +1396,26 @@ test("Clef specification choice lists are built separately from the official hav
   );
   assert.deepEqual(
     havo.find(choice => choice.specification_ref === "P4.3, specificatie 2")?.mastery_pair,
-    { mastery_level: "verklaren", mastery_verb: "Beschrijven" },
-    "De specificatie vraagt de overeenkomsten en verschillen te onderscheiden; SLO deelt verschillen (be)noemen in bij verklaren."
+    { mastery_level: "benoemen", mastery_verb: "Beschrijven" },
+    "De specificatie begint met beschrijven wat; het feit dat de inhoud overeenkomsten en verschillen betreft, verandert het werkwoordniveau niet."
   );
   assert.deepEqual(
     vwo.find(choice => choice.specification_ref === "P4.3, specificatie 3")?.mastery_pair,
-    { mastery_level: "verklaren", mastery_verb: "Beschrijven" }
+    { mastery_level: "benoemen", mastery_verb: "Beschrijven" }
+  );
+  assert.deepEqual(
+    vwo.find(choice => choice.specification_ref === "M1.1, specificatie 2")?.mastery_pair,
+    { mastery_level: "verklaren", mastery_verb: "Benoemen" },
+    "De expliciete actie benoemen wat de verschillen zijn valt volgens de SLO-uitleg onder verklaren."
+  );
+  assert.deepEqual(
+    vwo.find(choice => choice.specification_ref === "P1.3, specificatie 2")?.mastery_pair,
+    { mastery_level: "verklaren", mastery_verb: "Benoemen" }
+  );
+  assert.deepEqual(
+    havo.find(choice => choice.specification_ref === "O1.1, specificatie 2")?.mastery_pair,
+    { mastery_level: "benoemen", mastery_verb: "Herkennen" },
+    "Herkennen wat verschillen zijn is niet hetzelfde als expliciet benoemen wat de verschillen zijn."
   );
   assert.deepEqual(
     vwo.find(choice => choice.specification_ref === "M4.2, specificatie 1")?.mastery_pair,
