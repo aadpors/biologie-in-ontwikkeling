@@ -131,7 +131,7 @@ BioScope formuleert daarom geen automatische levensbeschouwelijke conclusie in d
 - De module leest `exam-data/bioscope-examenoefenen.json` niet en heeft geen koppeling naar examenvragen of de oefensetbouwer.
 - Nieuwe contexten worden redactioneel toegevoegd. Examencontexten verschijnen niet automatisch in de bibliotheek.
 
-Een onderbouwrecord bevat een centrale vraag, contextbeschrijving, biologische concepten, lesidee, opdracht, toetsidee, kerndoelkoppelingen, bronnen en zes leerjaarprofielen. Een bovenbouwrecord bevat daarnaast syllabus- en examenprogrammakoppelingen, contextgebieden, relevante vaardigheden en vijf bovenbouwprofielen. Het vwo-specifieke onderwerp ontstaan van leven heeft uitsluitend de profielen vwo 4, 5 en 6.
+Een onderbouwrecord bevat een centrale vraag, contextbeschrijving, biologische concepten, lesidee, opdracht, toetsidee, kerndoelkoppelingen, bronnen en zes leerjaarprofielen. Een bovenbouwrecord bevat daarnaast syllabus- en examenprogrammakoppelingen, contextgebieden, relevante vaardigheden en vijf bovenbouwprofielen. Elk bovenbouwrecord bevat ook een herkenbaar deelnemersperspectief, een conceptuele lijn die de biologische schakels expliciet maakt en een transferopdracht naar een tweede context. De voorkennis en lesaanpak zijn per cohort uitgewerkt; de instap voor havo 4 verschilt daarmee van de zelfstandige gegevensanalyse op havo 5 en de mechanistische verdieping en kritische bewijsbeoordeling op vwo 4–6. Het vwo-specifieke onderwerp ontstaan van leven heeft uitsluitend de profielen vwo 4, 5 en 6.
 
 Fictieve meetreeksen, populatieaantallen, profielen of voorbeeldsituaties worden als fictief lesmateriaal aangeduid. Bronnen worden alleen opgenomen als ze de biologische achtergrond daadwerkelijk ondersteunen. Een bronlink betekent niet dat BioScope de externe publicatie heeft overgenomen.
 
@@ -163,6 +163,6 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 - zijn gevoelige onderwerpen voorzien van passende docentregie.
 
 Relevante tests:
-- `tests/contextenbibliotheek.test.mjs`: opbouw, profielvolledigheid, syllabus- en CE/SE-koppelingen, kerndoelen en uitsluiting van examendata;
+- `tests/contextenbibliotheek.test.mjs`: opbouw, profielvolledigheid, syllabus- en CE/SE-koppelingen, contextrol, conceptuele lijn, transfer, kerndoelen en uitsluiting van examendata;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters, bovenbouwprofielen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
 - `scripts/validate-site.mjs`: structurele controle van de 97 contexten en de ondersteunde leerjaarprofielen.
