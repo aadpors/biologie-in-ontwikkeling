@@ -8918,15 +8918,6 @@
           "title": "Ontstaan van het leven",
           "rationale": "Deze context sluit aan bij het vwo-SE-onderdeel over ontstaan van het leven.",
           "reference": "Examenprogramma biologie vwo · schoolexamen"
-        },
-        {
-          "track": "vwo",
-          "assessmentPart": "SE",
-          "newCode": "P2",
-          "oldCode": "C3",
-          "title": "Zelforganisatie van ecosystemen",
-          "rationale": "De bredere context kan worden verbonden met de voorwaarden voor zelforganisatie van biologische systemen.",
-          "reference": "Examenprogramma biologie vwo · schoolexamen"
         }
       ],
       "examSkills": [
@@ -8964,34 +8955,34 @@
           "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
         }
       ],
-      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De koppelingen onderscheiden CE-onderdelen uit de CvTE-syllabi biologie 2028 versie 2 (april 2026) van SE-onderdelen uit het examenprogramma. Fictieve meetgegevens zijn als lesmateriaal bedoeld en zijn geen echte patiënt-, onderzoeks- of examenresultaten.",
+      "sourceNote": "Deze context is uitsluitend voor vwo uitgewerkt, omdat het ontstaan van leven een vwo-SE-onderdeel is. De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Wetenschappelijke hypothesen en experimentele aanwijzingen worden onderscheiden van levensbeschouwelijke uitspraken; de docent bepaalt de bespreking binnen de schoolafspraken.",
       "cohortGuidance": {
-        "havo-4": {
-          "label": "HAVO 4",
-          "expectedLevel": "start bovenbouw · begeleid toepassen",
-          "priorKnowledge": "Begin havo 4: controleer welke onderbouwkennis daadwerkelijk aanwezig is. Herhaal noodzakelijke begrippen en leer de bovenbouwterminologie expliciet aan; veronderstel geen voorkennis uit een andere methode.",
-          "contentFocus": "VWO 4: bouw voorkennis op over cellen, biomoleculen en de voorwaarden voor leven. Onderscheid een hypothese van een waarneming en benoem mogelijke bronnen van energie en bouwstenen.",
-          "lessonApproach": "Start met een herkenbare praktijksituatie. Modelleer hardop hoe je de context ontleedt, gegevens selecteert en de relevante biologische begrippen koppelt. Bouw eerst samen een overzicht of schema.",
-          "assignmentDemand": "Laat leerlingen met een aangereikte bron, tabel of afbeelding werken. Geef deelvragen en een duidelijke oplossingsroute; laat de leerling de biologische verbanden zelf invullen. Contextspecifieke opdracht: Maak een bewijsmatrix met per hypothese de gebruikte waarnemingen, experimentele aanwijzingen, aannames en open vragen.",
-          "assessmentExpectation": "Verwacht correcte benoeming en een eenvoudige verklaring met aangereikte gegevens. Een antwoord bestaat uit enkele samenhangende stappen met correct gebruik van de belangrijkste begrippen. In deze context is een volledig antwoord herkenbaar aan: een onderscheid tussen gegevens, experiment, model en hypothese en een kritische beoordeling van de grenzen van wetenschappelijke reconstructies."
-        },
-        "havo-5": {
-          "label": "HAVO 5",
-          "expectedLevel": "eindexamenniveau havo · toepassen en verklaren",
-          "priorKnowledge": "Activeer de relevante havo-bovenbouwstof en controleer of leerlingen de noodzakelijke onderliggende begrippen beheersen. Veronderstel geen specialistische kennis die niet in het examenprogramma is gespecificeerd.",
-          "contentFocus": "VWO 5: vergelijk experimentele modellen van prebiotische reacties. Bespreek welke delen van een experiment aansluiten bij mogelijke omstandigheden op de vroege aarde en welke niet.",
-          "lessonApproach": "Laat leerlingen de context zelfstandig in biologische deelproblemen verdelen. Bespreek daarna de oplossingsstrategie en modelleer hoe gegevens en vakkennis samen een verklaring opleveren.",
-          "assignmentDemand": "Laat leerlingen zelfstandig een contextvraag uitwerken met tabellen, grafieken, schema's of onderzoeksgegevens. Vraag om een volledige redenering en laat hen irrelevante informatie onderscheiden. Contextspecifieke opdracht: Maak een bewijsmatrix met per hypothese de gebruikte waarnemingen, experimentele aanwijzingen, aannames en open vragen.",
-          "assessmentExpectation": "Verwacht een complete, contextgebonden verklaring en een beargumenteerde conclusie waar dat bij de vraag past. De leerling gebruikt gegevens doelgericht en formuleert nauwkeurig. In deze context is een volledig antwoord herkenbaar aan: een onderscheid tussen gegevens, experiment, model en hypothese en een kritische beoordeling van de grenzen van wetenschappelijke reconstructies."
-        },
         "vwo-4": {
           "label": "VWO 4",
-          "expectedLevel": "start bovenbouw vwo · mechanistisch redeneren",
-          "priorKnowledge": "Controleer de onderbouwbasis en bouw de benodigde moleculaire, cellulaire of systeembegrippen expliciet op. Begin niet direct op het eindniveau van de vwo-syllabus.",
-          "contentFocus": "VWO 6: beoordeel meerdere hypothesen met geologische, chemische en biologische aanwijzingen. Evalueer de verklaringskracht, aannames en onzekerheden zonder verder te concluderen dan het bewijs toelaat.",
-          "lessonApproach": "Verbind waar passend meerdere organisatieniveaus, bijvoorbeeld molecuul, cel, orgaan en organisme. Laat leerlingen eerst een model of mechanistische keten opbouwen en toets die daarna aan gegevens.",
-          "assignmentDemand": "Laat leerlingen een mechanisme verklaren aan de hand van een schema en een beperkte dataset. Ze benoemen variabelen, leggen verbanden en geven aan welke informatie ontbreekt. Contextspecifieke opdracht: Maak een bewijsmatrix met per hypothese de gebruikte waarnemingen, experimentele aanwijzingen, aannames en open vragen.",
-          "assessmentExpectation": "Verwacht een mechanistische verklaring met correcte vaktaal en een expliciet verband tussen gegevens en conclusie. De leerling maakt onderscheid tussen waarneming, model en verklaring. In deze context is een volledig antwoord herkenbaar aan: een onderscheid tussen gegevens, experiment, model en hypothese en een kritische beoordeling van de grenzen van wetenschappelijke reconstructies."
+          "expectedLevel": "start bovenbouw vwo · wetenschappelijke hypothesen",
+          "priorKnowledge": "Controleer de onderbouwbasis over cellen, biomoleculen en evolutie. Leg begrippen als prebiotische chemie en hypothese expliciet uit.",
+          "contentFocus": "Beschrijf mogelijke omstandigheden op de vroege aarde en de bouwstenen en energiebronnen die nodig kunnen zijn geweest voor prebiotische chemie. Onderscheid waarneming en hypothese.",
+          "lessonApproach": "Start met een tijdlijn van de vroege aarde en laat leerlingen mogelijke omgevingen vergelijken. Modelleer hoe een wetenschappelijke hypothese wordt geformuleerd.",
+          "assignmentDemand": "Laat leerlingen twee hypothesen vergelijken aan de hand van een korte tekst en een eenvoudige gegevenskaart. Ze markeren welke uitspraken waarnemingen, experimenten of aannames zijn.",
+          "assessmentExpectation": "Verwacht een correcte beschrijving van één hypothese en een onderscheid tussen bewijs en veronderstelling."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · modellen en experimenteel bewijs",
+          "priorKnowledge": "Activeer kennis van biomoleculen, celstructuur, stofwisseling en wetenschappelijke onderzoeksvaardigheden.",
+          "contentFocus": "Vergelijk experimentele modellen voor de vorming van organische moleculen of compartimenten. Beoordeel hoe goed de experimentele omstandigheden aansluiten bij mogelijke situaties op de vroege aarde.",
+          "lessonApproach": "Laat leerlingen onderzoeksopzetten ontleden in onderzoeksvraag, hypothese, variabelen, controle en conclusie. Bespreek de beperkingen van extrapolatie van laboratorium naar de vroege aarde.",
+          "assignmentDemand": "Laat leerlingen meerdere onderzoeksbeschrijvingen en resultaten combineren. Ze beoordelen welke hypothese door de gegevens wordt ondersteund en welke aanvullende proef onderscheid kan maken.",
+          "assessmentExpectation": "Verwacht een onderbouwde analyse van een experiment met expliciete aandacht voor de reikwijdte en beperkingen van de conclusie."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · bewijs kritisch evalueren",
+          "priorKnowledge": "Ga uit van beheersing van de relevante kennis over biomoleculen, cellen, stofwisseling en de aard van natuurwetenschappelijk onderzoek; bied alleen gerichte herhaling.",
+          "contentFocus": "Evalueer meerdere hypothesen met geologische, chemische en biologische aanwijzingen. Maak onderscheid tussen een mogelijke route, experimenteel aangetoonde deelprocessen en een complete verklaring van het ontstaan van leven.",
+          "lessonApproach": "Werk vanuit een complexe bronset. Laat leerlingen zelfstandig de onderzoeksvraag afbakenen, bewijssoorten vergelijken en alternatieve verklaringen formuleren.",
+          "assignmentDemand": "Laat leerlingen een bewijsmatrix maken met concurrerende hypothesen, ondersteunende gegevens, aannames, onzekerheden en ontbrekende informatie.",
+          "assessmentExpectation": "Verwacht een kritische, goed onderbouwde evaluatie die duidelijk maakt wat de gegevens ondersteunen en welke conclusies wetenschappelijk nog openstaan."
         }
       }
     },
