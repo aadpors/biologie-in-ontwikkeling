@@ -430,6 +430,32 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
   assert.deepEqual(Object.keys(life.cohortGuidance).sort(), ["vwo-4", "vwo-5", "vwo-6"]);
 });
 
+test("alle records gebruiken dezelfde datastructuur en de bovenbouw is aan officiële SLO-contextgebieden gekoppeld", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const officialAreas = [
+    "Communicatie", "Duurzaamheid", "Energie", "Gezondheid en gezondheidszorg",
+    "Sport", "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"
+  ];
+  for (const entry of entries) {
+    assert.ok(Array.isArray(entry.contextAreas), entry.id + ": contextAreas moet een array zijn.");
+    assert.ok(Array.isArray(entry.syllabusLinks), entry.id + ": syllabusLinks moet een array zijn.");
+    assert.ok(Array.isArray(entry.examSkills), entry.id + ": examSkills moet een array zijn.");
+    for (const area of entry.contextAreas) {
+      assert.ok(officialAreas.includes(area), entry.id + ": onbekend SLO-contextgebied " + area);
+    }
+  }
+  const communicationCases = [
+    "adrenaline-stressreactie", "bijendans-communicatie",
+    "biologische-klok-licht-melatonine", "celcommunicatie-hormoonreceptor",
+    "gehoor-evenwicht-prikkel-verwerking", "immuuntherapie-kankercellen",
+    "cichliden-kleur-partnerkeuze-soortvorming", "netvlies-lichtprikkel"
+  ];
+  for (const id of communicationCases) {
+    assert.ok(entries.find(entry => entry.id === id).contextAreas.includes("Communicatie"),
+      id + ": informatieoverdracht moet als contextgebied Communicatie herkenbaar zijn.");
+  }
+});
+
 test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
   const entries = buildContextenbibliotheekEntries(data);
   assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
