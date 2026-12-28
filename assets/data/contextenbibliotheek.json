@@ -7107,10 +7107,7 @@
       "conceptualPath": "abiotische bouwstenen → mogelijke prebiotische reacties → vorming van complexere moleculen → hypothesen over compartimenten en replicatie → toetsbare voorspellingen → beoordeling van bewijs",
       "transferTask": "Vergelijk hypothesen over het ontstaan van leven met onderzoek naar het ontstaan van een nieuw ecosysteem op aarde. Welke vragen gaan over het ontstaan van biologische organisatie en welke over veranderingen in bestaand leven?",
       "contextRoles": {
-        "havo": {
-          "type": "leefwereldcontext",
-          "role": "Niet van toepassing: deze context is uitsluitend voor vwo uitgewerkt."
-        },
+        "havo": null,
         "vwo": {
           "type": "wetenschappelijke context",
           "role": "Je bent astrobiologisch onderzoeker die verschillende hypothesen over het ontstaan van leven beoordeelt. Je onderscheidt experimentele aanwijzingen, geologische sporen en open vragen."
