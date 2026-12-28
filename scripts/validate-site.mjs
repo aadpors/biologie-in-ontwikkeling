@@ -400,8 +400,8 @@ assert.ok(contextLibraryModule.includes('cohortGuidance') && contextLibraryModul
   contextLibraryModule.includes('vwo-1') && contextLibraryModule.includes('vwo-2') &&
   contextLibraryModule.includes('vwo-3'),
   'De contextindex moet de zes havo/vwo-leerjaarprofielen ondersteunen');
-assert.equal(contextLibraryData.contexts.length, 30,
-  'De zelfstandige contextenbibliotheek moet de 30 geredigeerde contexten bevatten');
+assert.equal(contextLibraryData.contexts.length, 45,
+  'De zelfstandige contextenbibliotheek moet de 45 geredigeerde contexten bevatten');
 const requiredContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vwo-3'];
 const requiredBiologyGoals = ['29A', '29B', '29C', '29D', '29E', '32A', '32B', '32C', '32D', '33A', '33B', '33C'];
 for (const context of contextLibraryData.contexts) {
