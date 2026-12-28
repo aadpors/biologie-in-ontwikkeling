@@ -1491,6 +1491,14 @@ test("Clef decision parser records an independent high-confidence match and fail
     concept_code: "P3.2 Duurzame ontwikkeling",
     description: "Duurzame ontwikkeling beoordelen.",
     mastery_pair: { mastery_level: "beargumenteren", mastery_verb: "Beoordelen" }
+  }, {
+    id: "spec_m2_3_1",
+    specification_ref: "M2.3, specificatie 1",
+    endterm_code: "M2",
+    endterm_label: "M2 · Stofwisseling van de cel",
+    concept_code: "M2.3 Assimilatie en dissimilatie",
+    description: "Celstofwisseling en assimilatie beschrijven.",
+    mastery_pair: { mastery_level: "benoemen", mastery_verb: "Beschrijven" }
   }];
   const masteryPairs = [{ id: "mastery_beargumenteren_beoordelen", mastery_level: "beargumenteren", mastery_verb: "Beoordelen" }];
   const primary = {
@@ -1512,7 +1520,7 @@ test("Clef decision parser records an independent high-confidence match and fail
       answers: {
         primary_specification: {
           type: "choice", choice: "spec_p3_2_1", confidence: 0.96,
-          probabilities: { spec_p3_2_1: 0.96 }
+          probabilities: { spec_p3_2_1: 0.96, spec_m2_3_1: 0.04 }
         },
         mastery_pair: {
           type: "choice", choice: "mastery_beargumenteren_beoordelen", confidence: 0.94,
@@ -1542,6 +1550,13 @@ test("Clef decision parser records an independent high-confidence match and fail
     spec_p3_2_1: 0.96
   });
   assert.equal(result.reviewer.decisionEvidence.additional_match.noul, 0.03);
+  assert.deepEqual(result.reviewer.selectionTrace, {
+    shortlist: [
+      { specification_ref: "P3.2, specificatie 1", endterm_code: "P3", concept_code: "P3.2 Duurzame ontwikkeling", probability: 0.96 },
+      { specification_ref: "M2.3, specificatie 1", endterm_code: "M2", concept_code: "M2.3 Assimilatie en dissimilatie", probability: 0.04 }
+    ],
+    final_specification_ref: "P3.2, specificatie 1"
+  });
 
   const unrelatedPair = {
     id: "mastery_verklaren_uitleggen",
