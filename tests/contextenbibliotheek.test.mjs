@@ -612,8 +612,17 @@ test("iedere bovenbouwcontext heeft minstens twee inhoudelijke of contextuele br
     "Vage standaardlabels mogen niet als bronvermelding worden gebruikt.");
 });
 
-test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
+test("iedere context heeft minimaal twee herleidbare bronnen met unieke HTTPS-URL's", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
+  assert.equal(entries.length, 97);
+  for (const entry of entries) {
+    assert.ok(entry.sources.length >= 2, entry.id + ": minimaal twee inhoudelijke bronnen vereist.");
+    assert.equal(new Set(entry.sources.map(source => source.url)).size, entry.sources.length,
+      entry.id + ": dubbele bron-URL gevonden.");
+    for (const source of entry.sources) {
+      assert.ok(source.label && /^https:\/\//.test(source.url),
+        entry.id + ": bronlabel of HTTPS-link ontbreekt.");
+    }
+  }
   assert.doesNotMatch(JSON.stringify(data), /Laat hen\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\b/i);
 });
