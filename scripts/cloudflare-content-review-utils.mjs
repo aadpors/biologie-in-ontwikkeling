@@ -878,7 +878,14 @@ export function validateSyllabusResult(result, {
   const warnings = [];
   const level = suppliedLevel || (question?.rubric?.current?.framework_id?.startsWith("vwo-") ? "vwo" : "havo");
   const active = taxonomy?.levels?.[level]?.["2028"];
-  const officialChoices = buildSyllabusSpecificationChoices(level, taxonomy);
+  let officialChoices = [];
+  if (requireSelectionTrace) {
+    try {
+      officialChoices = buildSyllabusSpecificationChoices(level, taxonomy);
+    } catch {
+      errors.push("selection_trace_official_choice_list_unavailable");
+    }
+  }
   const suppliedLonglist = Array.isArray(candidateLonglist) ? candidateLonglist : officialChoices;
   const officialChoiceByRef = new Map(officialChoices.map(choice => [choice.specification_ref, choice]));
   if (!active || !Array.isArray(active.endterms)) errors.push("active_2028_taxonomy_missing");
