@@ -330,7 +330,7 @@ jobs:
       - name: Restore the pinned Examenverwerker source snapshot
         if: github.event_name == 'pull_request'
         run: node scripts/reassemble-examenverwerker-source.mjs examenverwerker-source/examenverwerker/0.19/synced-data
-      - name: Exercise checked-in exam practice module before source-data validation
+      - name: Exercise Contextenbibliotheek and checked-in practice modules in Chromium before source-data validation
         if: github.event_name == 'pull_request'
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/exam-site-checked-in.log 2>&1 &
@@ -343,9 +343,9 @@ jobs:
             sleep 1
           done
           curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null
+          node tests/contextenbibliotheek-browser-test.cjs
           node tests/examenoefenen-browser-test.cjs
           node tests/practice-sets-browser-test.cjs
-          node tests/contextenbibliotheek-browser-test.cjs
       - name: Check out the current Examenverwerker synchronization snapshot
         uses: actions/checkout@v4
         with:
