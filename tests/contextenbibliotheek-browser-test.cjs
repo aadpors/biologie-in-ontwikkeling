@@ -64,6 +64,23 @@ const mockModule = [
     assert.equal(examDatasetRequested, false, "De Contextenbibliotheek mag de examendataset niet ophalen.");
     assert.equal(await page.locator("#cb-filter-origin option").count(), 3);
     assert.equal(await page.locator("#cb-filter-purpose option").count(), 4);
+    assert.equal(await page.locator("#cb-filter-context-area option").count(), 10);
+    assert.equal(await page.locator("#cb-filter-syllabus-part option").count(), 3);
+
+    await page.locator("#cb-filter-context-area").selectOption("Communicatie");
+    await waitForCount(8);
+    await page.locator("#cb-filter-syllabus-part").selectOption("CE");
+    const communicationCeCount = JSON.parse(contextData).contexts.filter(context =>
+      (context.contextAreas || []).includes("Communicatie") &&
+      (context.syllabusLinks || []).some(link => link.assessmentPart === "CE")
+    ).length;
+    await waitForCount(communicationCeCount);
+    assert.ok(communicationCeCount > 0);
+    const communicationCeCards = await page.locator("#cb-context-results").innerText();
+    assert.match(communicationCeCards, /cichliden|adrenaline|immunotherapie/i);
+    await page.locator("#cb-filter-context-area").selectOption("");
+    await page.locator("#cb-filter-syllabus-part").selectOption("");
+    await waitForCount(contextTotal);
 
     await page.locator("#cb-filter-search").fill("Teken in het groen");
     const tickCard = page.locator("#cb-context-results .cb-context-card").first();
