@@ -56,6 +56,10 @@
         {
           "label": "Longfonds · Longblaasjes",
           "url": "https://www.longfonds.nl/alles-over-longen/longblaasjes"
+        },
+        {
+          "label": "Frimley Health NHS Foundation Trust · How your lungs work",
+          "url": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/how-your-lungs-work"
         }
       ],
       "sourceNote": "De biologische uitleg is gebaseerd op Longfonds-informatie. Een korte klasmeting van ademfrequentie is geen medische test en wordt niet gebruikt om individuele conditie te beoordelen.",
@@ -835,6 +839,10 @@
         {
           "label": "RIVM · Blauwalgen in zwemwater",
           "url": "https://www.rivm.nl/zwemwater/blauwalgen%20in%20zwemwater"
+        },
+        {
+          "label": "CDC · Harmful algal blooms: causes and conditions",
+          "url": "https://www.cdc.gov/harmful-algal-blooms/about/"
         }
       ],
       "sourceNote": "De context en de leerlingopdracht zijn door BioScope geformuleerd. RIVM-informatie onderbouwt de omstandigheden waaronder blauwalgen kunnen bloeien en de mogelijke gezondheidsrisico's; een waargenomen bloei is niet hetzelfde als een vastgestelde toxische concentratie.",
@@ -1571,6 +1579,10 @@
         {
           "label": "Naturalis Natuurwijzer · Darwinvinken: aangepaste snavels",
           "url": "https://natuurwijzer.naturalis.nl/leerobjecten/darwinvinken-aangepaste-snavels"
+        },
+        {
+          "label": "Natural History Museum · What is natural selection?",
+          "url": "https://www.nhm.ac.uk/discover/what-is-natural-selection.html"
         }
       ],
       "sourceNote": "De biologische achtergrond is gebaseerd op de uitleg van Naturalis. De gebruikte lesgegevens zijn voorbeelddata en moeten als fictief worden gepresenteerd.",
@@ -2340,6 +2352,10 @@
         {
           "label": "Egelbescherming Nederland · De egel",
           "url": "https://www.egelbescherming.nl/de-egel/de-egel-algemene-informatie/"
+        },
+        {
+          "label": "Hedgehog Street · Hedgehog hibernation",
+          "url": "https://www.hedgehogstreet.org/about-hedgehogs/hibernation/"
         }
       ],
       "sourceNote": "De achtergrond is gebaseerd op Egelbescherming Nederland. Meetwaarden zijn afhankelijk van omstandigheden en dier; de klas gebruikt alleen fictieve gegevens. Egels mogen niet worden gevangen, verplaatst of uit hun rustplaats gehaald.",
@@ -2825,6 +2841,10 @@
         {
           "label": "Rijkswaterstaat · Natuurlijke processen in de Waddenzee",
           "url": "https://www.rijkswaterstaat.nl/water/waterbeheer/beheer-en-ontwikkeling-rijkswateren/waddenzee/natuurlijke-processen-waddenzee"
+        },
+        {
+          "label": "Wageningen University & Research · Onderzoek naar kwelders en schorren",
+          "url": "https://www.wur.nl/nl/onderzoek/marien/kwelders-en-schorren"
         }
       ],
       "sourceNote": "De bron beschrijft processen in de Waddenzee. De kweldercasus en onderwijsactiviteiten zijn door BioScope uitgewerkt en kunnen ook met Zeeuwse kustvoorbeelden worden vergeleken.",
@@ -2949,6 +2969,10 @@
         {
           "label": "Sense.info · Menstruatiecyclus",
           "url": "https://sense.info/nl/seks-abc/menstruatiecyclus"
+        },
+        {
+          "label": "NHS · Periods and fertility in the menstrual cycle",
+          "url": "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"
         }
       ],
       "sourceNote": "De uitleg is gebaseerd op Sense.info. De cyclus is schematisch weergegeven en de gemiddelde duur is geen individuele norm. De les vraagt nooit naar persoonlijke menstruatie, gezondheid of ervaringen.",
@@ -4364,6 +4388,10 @@
         {
           "label": "Voedingscentrum · Spijsvertering",
           "url": "https://www.voedingscentrum.nl/encyclopedie/spijsvertering.aspx"
+        },
+        {
+          "label": "NIDDK · Your digestive system and how it works",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
         }
       ],
       "sourceNote": "De context is door BioScope geformuleerd op basis van algemene uitleg van het Voedingscentrum. Een practicum met amylase is een model voor een deelstap van de menselijke spijsvertering.",
@@ -4868,6 +4896,10 @@
         {
           "label": "Naturalis Natuurwijzer · Fossielen vinden: waar en hoe doe je dat?",
           "url": "https://natuurwijzer.naturalis.nl/leerobjecten/fossielen-vinden-waar-en-hoe-doe-je-dat"
+        },
+        {
+          "label": "Natural History Museum · What is a fossil?",
+          "url": "https://www.nhm.ac.uk/discover/what-is-a-fossil.html"
         }
       ],
       "sourceNote": "De context is gebaseerd op Naturalis-informatie. Gebruik bij voorkeur replica's of afbeeldingen in de klas; vondsten worden niet zonder context als bewijs voor één specifieke evolutionaire verklaring gepresenteerd.",
@@ -5266,6 +5298,10 @@
         {
           "label": "RAVON · DNA-onderzoek en eDNA",
           "url": "https://www.ravon.nl/thema/onderzoek/edna-en-dna/"
+        },
+        {
+          "label": "USGS · Environmental DNA and aquatic species monitoring",
+          "url": "https://www.usgs.gov/water-science-school/science/environmental-dna-edna"
         }
       ],
       "sourceNote": "Dit is een bestaande onderzoeksmethode uit het werk van RAVON. De lesactiviteiten zijn door BioScope ontwikkeld; de beperkingen van eDNA zijn bewust onderdeel van de context.",
@@ -5533,6 +5569,10 @@
         {
           "label": "WUR · Achtergrondinformatie over kieming van graszaad",
           "url": "https://edepot.wur.nl/411563"
+        },
+        {
+          "label": "Royal Botanic Gardens, Kew · Germination testing: environmental factors and dormancy-breaking treatments",
+          "url": "https://msbp.kew.org/Content/Projects/msbp/Files/02_Resources/02_TechnicalResources/13b-Germination-testing-dormancy.pdf"
         }
       ],
       "sourceNote": "De biologische achtergrond is gebaseerd op WUR-informatie. De lichtbehoefte verschilt tussen soorten; de proef moet daarom geen algemene regel formuleren dat alle zaden licht nodig hebben of juist in het donker moeten kiemen.",
@@ -6225,6 +6265,10 @@
         {
           "label": "Voedingscentrum · Fermentatie",
           "url": "https://www.voedingscentrum.nl/encyclopedie/fermentatie.aspx"
+        },
+        {
+          "label": "Science Learning Hub · Ancient biotechnology and fermentation",
+          "url": "https://www.sciencelearn.org.nz/resources/1204-ancient-biotechnology"
         }
       ],
       "sourceNote": "De achtergrond over gist en fermentatie is gebaseerd op het Voedingscentrum. Het proefontwerp is een BioScope-lesidee; voorkom gesloten opstellingen waarin druk kan oplopen.",
@@ -6484,6 +6528,10 @@
         {
           "label": "Hartstichting · Hartslag bij inspanning",
           "url": "https://www.hartstichting.nl/gezond-leven/hartslag/hartslag-bij-inspanning"
+        },
+        {
+          "label": "American Heart Association · All about heart rate",
+          "url": "https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse"
         }
       ],
       "sourceNote": "De fysiologische achtergrond is gebaseerd op Hartstichting-informatie. De klasactiviteit is vrijwillig, laag-intensief en bedoeld om biologische patronen te onderzoeken, niet om individuele gezondheid te beoordelen.",
@@ -7187,6 +7235,10 @@
         {
           "label": "Thuisarts · Ik heb hooikoorts",
           "url": "https://www.thuisarts.nl/hooikoorts/ik-heb-hooikoorts"
+        },
+        {
+          "label": "NHS · Allergic rhinitis",
+          "url": "https://www.nhs.uk/conditions/allergic-rhinitis/"
         }
       ],
       "sourceNote": "De biologische achtergrond is gebaseerd op Thuisarts. De les gebruikt een fictieve casus; persoonlijke gezondheidsinformatie van leerlingen wordt niet gevraagd of verzameld.",
@@ -8010,6 +8062,10 @@
         {
           "label": "NOAA · What is coral bleaching?",
           "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html"
+        },
+        {
+          "label": "NOAA · Coral reef ecosystems and coral-algae symbiosis",
+          "url": "https://www.noaa.gov/education/resource-collections/marine-life/coral-reef-ecosystems"
         }
       ],
       "sourceNote": "De biologische achtergrond is gebaseerd op NOAA. Het lesmodel vereenvoudigt de interactie; koralen en riffen verschillen in gevoeligheid en herstelvermogen.",
@@ -9341,6 +9397,10 @@
         {
           "label": "Nierstichting · Wat doen je nieren?",
           "url": "https://nierstichting.nl/alles-over-nieren/nieren-en-nierschade/wat-doen-je-nieren"
+        },
+        {
+          "label": "NIDDK · Your kidneys and how they work",
+          "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
         }
       ],
       "sourceNote": "De biologische achtergrond is gebaseerd op de Nierstichting. De gegevens in de opdracht zijn fictief; urinekleur wordt niet als medische test gepresenteerd.",
@@ -12205,6 +12265,10 @@
         {
           "label": "Naturalis Natuurwijzer · Hoe zit een bloem in elkaar?",
           "url": "https://natuurwijzer.naturalis.nl/leerobjecten/hoe-zit-een-bloem-in-elkaar"
+        },
+        {
+          "label": "Royal Horticultural Society · How plants reproduce",
+          "url": "https://www.rhs.org.uk/advice/understanding-plants/how-plants-reproduce"
         }
       ],
       "sourceNote": "De achtergrond is gebaseerd op Naturalis. De les gebruikt een vereenvoudigd model van bloemplanten; vruchtvorming en bestuivingsmechanismen verschillen tussen plantensoorten.",
@@ -12719,6 +12783,10 @@
         {
           "label": "Oogfonds · Iris en pupil",
           "url": "https://oogfonds.nl/begrijpen/anatomie/iris-en-pupil/"
+        },
+        {
+          "label": "MedlinePlus · Iris and pupil",
+          "url": "https://medlineplus.gov/ency/article/002386.htm"
         }
       ],
       "sourceNote": "De anatomische achtergrond is gebaseerd op het Oogfonds. Gebruik uitsluitend afbeeldingen of een veilige demonstratie; schijn niet met fel licht van dichtbij in iemands ogen.",
@@ -13135,6 +13203,10 @@
         {
           "label": "Thuisarts · Ik wil mijn botten sterker maken",
           "url": "https://www.thuisarts.nl/botontkalking/ik-wil-mijn-botten-sterker-maken"
+        },
+        {
+          "label": "OpenStax · The musculoskeletal system",
+          "url": "https://openstax.org/books/concepts-biology/pages/16-5-musculoskeletal-system"
         }
       ],
       "sourceNote": "De context gebruikt NHG/Thuisarts-informatie over botopbouw en bewegen. De anatomische uitleg is een didactisch model; gebruik geen klasmetingen om individuele spierkracht of gezondheid te beoordelen.",
@@ -14275,6 +14347,10 @@
         {
           "label": "Zoogdiervereniging · Spreekbeurtinformatie over vleermuizen",
           "url": "https://www.zoogdiervereniging.nl/sites/default/files/imce/nieuwesite/Zoogdiersoorten/Vleermuizen%20algemeen/downloads/20120112_SpreekbeurtPakket_Vleermuizen_HvdPols_Zoogdiervereniging.pdf"
+        },
+        {
+          "label": "Bat Conservation International · Echolocation and evolution",
+          "url": "https://www.batcon.org/echolocation-evolution-how-bats-continue-to-redefine-their-diets-and-adapt-to-the-night/"
         }
       ],
       "sourceNote": "De achtergrond is gebaseerd op de Zoogdiervereniging. De geluidsdemonstratie is een vereenvoudigd model; echte vleermuizen gebruiken soortspecifieke signalen en verwerken meer informatie dan in de klasproef zichtbaar is.",
