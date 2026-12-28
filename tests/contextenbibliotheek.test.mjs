@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 92);
+  assert.equal(entries.length, 95);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
@@ -31,7 +31,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
 test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 92, "Context-ID's moeten uniek zijn.");
+  assert.equal(new Set(ids).size, 95, "Context-ID's moeten uniek zijn.");
   for (const id of [
     "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
     "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
@@ -317,4 +317,48 @@ test("de vijfde uitbreiding verbreedt genetica, gedrag, gezondheid, ecologie en 
   assert.match(sexuality.sourceNote, /docentgestuurd/i);
   assert.match(sexuality.sourceNote, /persoonlijke ervaringen/i);
   assert.equal(addedIds.length, 10);
+});
+ 
+test("de zesde uitbreiding vult O5, O6 en O9 aan met drie onderscheidende contexten", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const addedIds = ["gehoor-evenwicht-prikkel-verwerking","oesterlarven-broedval-oosterschelde","kuiken-embryonale-ontwikkeling-incubatie"];
+  for (const id of addedIds) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry, "Ontbrekende zesde uitbreiding: " + id);
+    assert.ok(entry.sources.length >= 4, id + ": minimaal vier onderbouwende en curriculumbronnen vereist.");
+    assert.ok(entry.lessonIdea && entry.assignmentIdea && entry.assessmentIdea, id + ": lesingang, opdracht of toetsvraag ontbreekt.");
+    assert.ok(entry.contextAreas.length > 0 && entry.examSkills.length > 0, id + ": contextgebieden of vaardigheden ontbreken.");
+    assert.deepEqual(Object.keys(entry.cohortGuidance).sort(),
+      ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"].sort(), id + ": alle vijf bovenbouwprofielen zijn vereist.");
+    for (const [cohort, profile] of Object.entries(entry.cohortGuidance)) {
+      for (const key of ["priorKnowledge", "contentFocus", "lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
+        assert.ok(profile[key], id + ": " + cohort + " mist " + key);
+      }
+    }
+    for (const source of entry.sources) assert.match(source.url, /^https:\/\//, id + ": bron moet HTTPS gebruiken.");
+    for (const link of entry.syllabusLinks) {
+      assert.ok(["havo", "vwo"].includes(link.track) && ["CE", "SE"].includes(link.assessmentPart));
+      assert.ok(link.newCode && link.oldCode && link.title && link.rationale && link.reference);
+      if (link.assessmentPart === "CE") assert.match(link.reference, /CvTE-syllabus.*2028.*versie 2/i);
+      else assert.match(link.reference, /Examenprogramma.*schoolexamen/i);
+    }
+  }
+  const status = (id, track, code) => entries.find(item => item.id === id)
+    .syllabusLinks.find(link => link.track === track && link.newCode === code)?.assessmentPart;
+  assert.equal(status("gehoor-evenwicht-prikkel-verwerking", "havo", "O5"), "SE");
+  assert.equal(status("gehoor-evenwicht-prikkel-verwerking", "vwo", "O5"), "SE");
+  assert.equal(status("oesterlarven-broedval-oosterschelde", "havo", "O9"), "SE");
+  assert.equal(status("oesterlarven-broedval-oosterschelde", "vwo", "O9"), "CE");
+  assert.equal(status("kuiken-embryonale-ontwikkeling-incubatie", "havo", "O6"), "SE");
+  assert.equal(status("kuiken-embryonale-ontwikkeling-incubatie", "vwo", "O6"), "SE");
+  assert.equal(status("kuiken-embryonale-ontwikkeling-incubatie", "vwo", "O9"), "CE");
+  assert.match(entries.find(item => item.id === "kuiken-embryonale-ontwikkeling-incubatie").sourceNote, /geen eieren uitbroeden/i);
+  assert.match(entries.find(item => item.id === "oesterlarven-broedval-oosterschelde").sourceNote, /Japanse oester/i);
+  assert.equal(addedIds.length, 3);
+});
+
+test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
+  assert.doesNotMatch(JSON.stringify(data), /Laat hen\\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\\b/i);
 });
