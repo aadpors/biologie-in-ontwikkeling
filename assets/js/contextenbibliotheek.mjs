@@ -101,6 +101,8 @@ export function buildContextenbibliotheekEntries(data) {
         contextAreas: unique(context.contextAreas),
         syllabusLinks: Array.isArray(context.syllabusLinks) ? context.syllabusLinks : [],
         examSkills: Array.isArray(context.examSkills) ? context.examSkills : [],
+        contextRoles: context.contextRoles && typeof context.contextRoles === "object"
+          ? context.contextRoles : { havo: null, vwo: null },
         learnerRole: String(context.learnerRole || ""),
         conceptualPath: String(context.conceptualPath || ""),
         transferTask: String(context.transferTask || ""),
@@ -114,6 +116,10 @@ export function buildContextenbibliotheekEntries(data) {
       entry.searchText = [
         entry.title, entry.originLabel, entry.centralQuestion, entry.context,
         entry.learnerRole, entry.conceptualPath, entry.transferTask,
+        ...["havo", "vwo"].flatMap(track => {
+          const role = entry.contextRoles[track];
+          return role ? [track, role.type, role.role] : [];
+        }),
         entry.lessonIdea, entry.assignmentIdea, entry.assessmentIdea, entry.sourceNote,
         ...entry.levels, ...entry.useFor.map(purposeLabel), ...entry.biologyConcepts,
         ...entry.goalLinks.flatMap(goal => [goal.code, goal.title, goal.rationale]),
@@ -295,9 +301,17 @@ export function mountContextenbibliotheek(options) {
         escapeHtml(body) + '</p></section>'
       : "";
 
-    const contextDesignHtml = entry.learnerRole || entry.conceptualPath || entry.transferTask
+    const roleLabels = { beroepscontext: "beroepscontext", leefwereldcontext: "leefwereldcontext", "wetenschappelijke context": "wetenschappelijke context" };
+    const participantRolesHtml = ["havo", "vwo"].map(track => {
+      const role = entry.contextRoles[track];
+      if (!role || !role.role) return "";
+      return '<p><b>' + track.toUpperCase() + ' · ' + escapeHtml(roleLabels[role.type] || role.type) +
+        '</b> ' + escapeHtml(role.role) + '</p>';
+    }).join("");
+
+    const contextDesignHtml = participantRolesHtml || entry.conceptualPath || entry.transferTask
       ? '<section class="cb-detail-section cb-context-design"><h4>Van context naar biologische verklaring</h4>' +
-        (entry.learnerRole ? '<p><b>Perspectief van de deelnemer</b> ' + escapeHtml(entry.learnerRole) + '</p>' : '') +
+        participantRolesHtml +
         (entry.conceptualPath ? '<p><b>Conceptuele lijn</b> <span class="cb-concept-path">' + escapeHtml(entry.conceptualPath) + '</span></p>' : '') +
         (entry.transferTask ? '<p><b>Transfer naar een tweede context</b> ' + escapeHtml(entry.transferTask) + '</p>' : '') +
         '</section>'
@@ -318,6 +332,7 @@ export function mountContextenbibliotheek(options) {
         return '<article class="cb-cohort-card"><div class="cb-cohort-card-head"><strong>' +
           escapeHtml(cohort.label) + '</strong><span>' +
           escapeHtml(profile.expectedLevel || "") + '</span></div>' +
+          (profile.participantRole ? '<p><b>Deelnemersrol</b> ' + escapeHtml(profile.participantRole) + '</p>' : '') +
           '<p><b>Voorkennis</b> ' + escapeHtml(profile.priorKnowledge || "") + '</p>' +
           '<p><b>Inhoudelijke focus</b> ' + escapeHtml(profile.contentFocus || "") + '</p>' +
           '<p><b>Lesaanpak</b> ' + escapeHtml(profile.lessonApproach || "") + '</p>' +
