@@ -5822,7 +5822,7 @@
     {
       "id": "natuurkalender-seizoensritme",
       "title": "De natuur loopt eerder uit: wat gebeurt er met bloei, vlinders en vogeltrek?",
-      "origin": "onderzoekscontext",
+      "origin": "source",
       "originLabel": "Onderzoekscontext · De Natuurkalender en Wageningen University",
       "levels": [
         "havo",
