@@ -238,7 +238,9 @@ const mockModule = [
     await waitForCount(1);
     const participantDetail = await page.locator("#cb-context-detail").innerText();
     assert.match(participantDetail, /Van context naar biologische verklaring/);
-    assert.match(participantDetail, /Perspectief van de deelnemer/);
+    assert.match(participantDetail, /HAVO · leefwereldcontext/i);
+    assert.match(participantDetail, /lid van een sportvereniging/i);
+    assert.match(participantDetail, /VWO · wetenschappelijke context/i);
     assert.match(participantDetail, /Je bent sportfysioloog/);
     assert.match(participantDetail, /Conceptuele lijn/);
     assert.match(participantDetail, /sympathisch zenuwstelsel.*adrenaline/i);
@@ -255,6 +257,8 @@ const mockModule = [
       assert.equal(await card.count(), 1);
       const cardText = await card.innerText();
       assert.match(cardText, new RegExp(label, "i"));
+      assert.match(cardText, /Deelnemersrol/);
+      assert.match(cardText, cohort.startsWith("havo") ? /sportvereniging/i : /sportfysioloog/i);
       cohortTexts.push(cardText);
     }
     assert.equal(new Set(cohortTexts).size, 5, "De vijf bovenbouwprofielen moeten inhoudelijk verschillen.");
