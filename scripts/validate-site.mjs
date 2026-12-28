@@ -455,6 +455,22 @@ for (const context of contextLibraryData.contexts) {
       context.id + ': bovenbouwcontext moet een syllabus-contextgebied hebben');
     assert.ok(Array.isArray(context.examSkills) && context.examSkills.length > 0,
       context.id + ': bovenbouwcontext moet biologische vaardigheden zichtbaar maken');
+    for (const skill of context.examSkills) {
+      assert.ok(skill.code && skill.title && skill.rationale,
+        context.id + ': onvolledige vaardigheidskoppeling');
+      if (skill.track) {
+        assert.ok(['havo', 'vwo'].includes(skill.track),
+          context.id + ': onbekend niveau bij een domein-A-vaardigheid');
+      }
+      if (['A15', 'A16'].includes(skill.code)) {
+        assert.ok(skill.track,
+          context.id + ': A15/A16 moet niveaugebonden worden vastgelegd');
+        const isContextsSkill = (skill.code === 'A15' && skill.track === 'havo') ||
+          (skill.code === 'A16' && skill.track === 'vwo');
+        assert.equal(skill.title, isContextsSkill ? 'Contexten' : 'Kennisontwikkeling en -toepassing',
+          context.id + ': A15/A16 heeft voor dit niveau een onjuiste betekenis');
+      }
+    }
     for (const link of context.syllabusLinks) {
       assert.ok(['havo', 'vwo'].includes(link.track) && ['CE', 'SE'].includes(link.assessmentPart),
         context.id + ': onbekende niveau- of CE/SE-koppeling');
