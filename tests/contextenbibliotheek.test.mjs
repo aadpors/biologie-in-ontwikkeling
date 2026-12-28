@@ -300,6 +300,19 @@ test("de vijfde uitbreiding verbreedt genetica, gedrag, gezondheid, ecologie en 
   assert.equal(linkStatus("mosselkweek-oosterschelde-nutriënten", "vwo", "P2"), "CE");
   assert.equal(linkStatus("scholekster-gedrag-ethogram", "havo", "O7"), "SE");
   assert.equal(linkStatus("scholekster-gedrag-ethogram", "vwo", "O7"), "SE");
+  assert.equal(linkStatus("mitochondriale-overerving-energie", "havo", "M7"), "CE");
+  assert.equal(linkStatus("mitochondriale-overerving-energie", "vwo", "M7"), "CE");
+  assert.equal(linkStatus("uv-schade-dna-herstel", "havo", "M5"), "SE");
+  assert.equal(linkStatus("uv-schade-dna-herstel", "vwo", "M6"), "SE");
+  assert.equal(linkStatus("biologische-klok-licht-melatonine", "havo", "O2"), "CE");
+  assert.equal(linkStatus("biologische-klok-licht-melatonine", "vwo", "O7"), "SE");
+  assert.equal(linkStatus("botweefsel-remodellering-belasting", "havo", "O4"), "SE");
+  assert.equal(linkStatus("botweefsel-remodellering-belasting", "vwo", "O4"), "SE");
+  assert.equal(linkStatus("microalgen-omega3-voedselproductie", "havo", "O1"), "CE");
+  assert.equal(linkStatus("microalgen-omega3-voedselproductie", "vwo", "M2"), "CE");
+  assert.equal(linkStatus("influenza-antigene-verandering", "havo", "M8"), "CE");
+  assert.equal(linkStatus("influenza-antigene-verandering", "vwo", "O3"), "CE");
+
   const sexuality = entries.find(item => item.id === "seksualiteit-gezondheid-grenzen");
   assert.match(sexuality.sourceNote, /docentgestuurd/i);
   assert.match(sexuality.sourceNote, /persoonlijke ervaringen/i);
