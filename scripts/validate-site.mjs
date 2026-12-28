@@ -437,6 +437,22 @@ const upperContextCohorts = ['havo-4', 'havo-5', 'vwo-4', 'vwo-5', 'vwo-6'];
 const vwoOnlyCohorts = ['vwo-4', 'vwo-5', 'vwo-6'];
 const requiredBiologyGoals = ['29A', '29B', '29C', '29D', '29E', '32A', '32B', '32C', '32D', '33A', '33B', '33C'];
 const officialContextAreas = ['Duurzaamheid', 'Energie', 'Gezondheid of gezondheidszorg', 'Sport', 'Veiligheid', 'Voedselproductie', 'Voeding', 'Wereldbeeld'];
+const officialExamSkillTitles = {
+  A1: 'Informatievaardigheden',
+  A2: 'Communiceren',
+  A3: 'Reflecteren op leren',
+  A4: 'Studie en beroep',
+  A5: 'Onderzoeken',
+  A6: 'Ontwerpen',
+  A7: 'Modelvorming',
+  A8: 'Natuurwetenschappelijke vaardigheden',
+  A9: 'Waarderen en oordelen',
+  A10: 'Beleven',
+  A11: 'Vorm-functie denken',
+  A12: 'Ecologisch denken',
+  A13: 'Evolutionair denken',
+  A14: 'Systeemdenken'
+};
 const officialVwoContextTypes = [
   'wetenschappelijke context',
   'beroepscontext waarvoor een wetenschappelijke opleiding is vereist',
@@ -526,6 +542,10 @@ for (const context of contextLibraryData.contexts) {
     for (const skill of context.examSkills) {
       assert.ok(skill.code && skill.title && skill.rationale,
         context.id + ': onvolledige vaardigheidskoppeling');
+      if (officialExamSkillTitles[skill.code]) {
+        assert.equal(skill.title, officialExamSkillTitles[skill.code],
+          context.id + ': onjuiste officiële naam voor ' + skill.code);
+      }
       if (skill.track) {
         assert.ok(['havo', 'vwo'].includes(skill.track),
           context.id + ': onbekend niveau bij een domein-A-vaardigheid');
