@@ -119,9 +119,7 @@ De SLO onderscheidt negen officiële contextgebieden: **Communicatie, Duurzaamhe
 
 SLO beschrijft daarnaast dat havo vaker aansluit bij leefwereld en beroepspraktijk, terwijl vwo ook wetenschappelijke en onderzoekscontexten gebruikt. Dat verschil is verwerkt in de bovenbouwprofielen.
 
-SLO adviseert om contexten vanuit het perspectief van deelnemers te benaderen, concepten expliciet te maken en die concepten in meer dan één context opnieuw te gebruiken. Zie [SLO: A15 havo / A16 vwo – Contexten](https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/a15-havo-a16-vwo-contexten/).
-
-De rolkeuze volgt de SLO-handreiking voor A15 havo/A16 vwo: [contexten](https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/a15-havo-a16-vwo-contexten/) en [contexttoetsen](https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/toetsen-schoolexamen/toetsvorm-kiezen/contexttoetsen/). De contextgebieden zijn afzonderlijke inhoudelijke labels; ze zijn niet hetzelfde als de beroeps-, leefwereld- of wetenschappelijke context waarin een leerling deelneemt.
+De SLO-handreiking voor A15 havo/A16 vwo vraagt om contexten vanuit het perspectief van deelnemers te benaderen, biologische concepten expliciet met elkaar te verbinden en die concepten in meer dan één context opnieuw te gebruiken. Een contexttoets draait om één herkenbare situatie of probleem waarin de leerling deelnemer kan zijn en waarvoor die biologische begrippen moet inzetten. Zie [SLO: A15 havo / A16 vwo – Contexten](https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/a15-havo-a16-vwo-contexten/) en [Contexttoetsen](https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/toetsen-schoolexamen/toetsvorm-kiezen/contexttoetsen/). Contextgebieden zijn afzonderlijke inhoudelijke labels; ze zijn niet hetzelfde als de beroeps-, leefwereld- of wetenschappelijke context waarin een leerling deelneemt.
 
 ## Identiteit en docentregie
 
@@ -144,13 +142,15 @@ Fictieve meetreeksen, populatieaantallen, profielen of voorbeeldsituaties worden
 ## Filters en gebruik
 
 De docent kan filteren op:
-1. zoekterm, waaronder biologische concepten en examen-/subdomeincodes;
+1. zoekterm, waaronder biologische concepten, deelnemersrollen en examen-/subdomeincodes;
 2. herkomst;
 3. havo of vwo;
 4. beoogde toepassing (les, opdracht of toetsvraag);
 5. SLO-kerndoel;
 6. biologisch concept;
-7. klas of examenfase (havo 1–5 en vwo 1–6, voor zover een context voor die fase is uitgewerkt).
+7. klas of examenfase (havo 1–5 en vwo 1–6, voor zover een context voor die fase is uitgewerkt);
+8. SLO-contextgebied;
+9. examenonderdeel (centraal examen of schoolexamen).
 
 De detailweergave toont de centrale vraag, de context, biologische concepten, SLO-kerndoelen waar relevant, examenprogramma- en syllabusonderdelen, vaardigheden, lesideeën, opdracht, toetsidee, leerjaarprofielen en bronnen.
 
@@ -170,5 +170,5 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 
 Relevante tests:
 - `tests/contextenbibliotheek.test.mjs`: opbouw, profielvolledigheid, syllabus- en CE/SE-koppelingen, contextrol, conceptuele lijn, transfer, kerndoelen en uitsluiting van examendata;
-- `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters, bovenbouwprofielen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
+- `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters op contextgebied en CE/SE, bovenbouwprofielen, deelnemersrollen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
 - `scripts/validate-site.mjs`: structurele controle van de 97 contexten en de ondersteunde leerjaarprofielen.
