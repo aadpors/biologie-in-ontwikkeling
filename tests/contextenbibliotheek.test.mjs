@@ -412,6 +412,24 @@ test("de zevende uitbreiding verdiept M3 en P4 met twee inhoudelijk verschillend
   assert.equal(addedIds.length, 2);
 });
 
+test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfer expliciet", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
+  assert.equal(upper.length, 47);
+  for (const entry of upper) {
+    assert.ok(entry.learnerRole && entry.learnerRole.length > 50, entry.id + ": deelnemersperspectief ontbreekt of is te summier.");
+    assert.ok(entry.conceptualPath && entry.conceptualPath.includes("→"), entry.id + ": conceptuele lijn ontbreekt.");
+    assert.ok(entry.transferTask && entry.transferTask.length > 60, entry.id + ": transfer naar een tweede context ontbreekt.");
+    const cohorts = Object.keys(entry.cohortGuidance);
+    for (const field of ["priorKnowledge", "lessonApproach"]) {
+      const values = cohorts.map(cohort => entry.cohortGuidance[cohort][field]);
+      assert.equal(new Set(values).size, cohorts.length, entry.id + ": " + field + " is niet per cohort onderscheiden.");
+    }
+  }
+  const life = upper.find(entry => entry.id === "ontstaan-leven-vwo");
+  assert.deepEqual(Object.keys(life.cohortGuidance).sort(), ["vwo-4", "vwo-5", "vwo-6"]);
+});
+
 test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
   const entries = buildContextenbibliotheekEntries(data);
   assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
