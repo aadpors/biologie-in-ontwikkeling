@@ -49,13 +49,13 @@ function fixture() {
         title: index < 2 ? "Gedeelde context" : "Andere context",
         standalone: false,
         questionNumbers: index < 2 ? [1, 2] : [3],
-        fragments: [{ id: "fragment-1", order: 1, pageNumber: 1 }]
+        fragments: [{ id: "auto-context-before-p1-q1", order: 1, pageNumber: 1 }]
       },
       question: { id, number: index + 1, interactionType: "open", classification: { programmes: { current: { endterm_code: "O1" }, from2029: { endterm_id: "ET25" } } } },
       officialAssessment: { answerText: "CV " + (index + 1), maxPoints: 1 },
       sources: [{ type: "correctievoorschrift", label: "CV", url: "https://example.test/cv.pdf" }],
       images: [
-        { kind: "context", url: "https://example.test/context.png", sha256: hash("ctx"), contentType: "image/png" },
+        { kind: "context", alt: "Contextfragment 1", url: "https://example.test/context.png", sha256: hash("ctx"), contentType: "image/png" },
         { kind: "question", url: "https://example.test/q" + (index + 1) + ".png", sha256: hash("q" + index) },
         { kind: "official_answer_model", url: "https://example.test/cv" + (index + 1) + ".jpg", sha256: hash("cv" + index) }
       ],
@@ -100,6 +100,37 @@ function build(data, lane, limit = 8, priorityExamKeys = []) {
     }
   });
 }
+
+test("shared context group merges every context fragment and image before question-specific filtering", () => {
+  const data = fixture();
+  const secondId = "havo-2022-t1-q02";
+  const secondEntry = data.manifest.questions[secondId];
+  const secondBundle = data.bundles[secondEntry.bundlePath];
+  secondBundle.context.fragments.push({
+    id: "auto-context-before-p3-q2",
+    title: "Tweede contextfragment",
+    order: 2,
+    pageNumber: 3
+  });
+  secondBundle.images.push({
+    kind: "context",
+    alt: "Contextfragment 2",
+    url: "https://example.test/context-2.png",
+    sha256: hash("ctx-2"),
+    contentType: "image/png"
+  });
+  const serialized = JSON.stringify(secondBundle, null, 2) + "\n";
+  secondEntry.bundleSha256 = digest(serialized);
+
+  const result = build(data, "syllabus");
+  const sharedGroup = result.groups.find(group => group.context.id === "shared-context");
+  assert.ok(sharedGroup);
+  assert.deepEqual(sharedGroup.context.fragments.map(fragment => fragment.order), [1, 2]);
+  assert.equal(sharedGroup.context.questionNumbers.includes(1), true);
+  assert.equal(sharedGroup.context.questionNumbers.includes(2), true);
+  assert.equal(sharedGroup.contextImages.length, 2);
+  assert.ok(sharedGroup.contextImages.some(image => image.alt === "Contextfragment 2"));
+});
 
 test("syllabus queue keeps a shared context group together even when that exceeds the requested question limit", () => {
   const data = fixture();
@@ -376,7 +407,27 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
   assert.equal(legacy.selectedQuestionCount, 1);
   assert.deepEqual(legacy.groups.flatMap(group => group.questions.map(item => item.questionId)), [id]);
 
-  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 3;
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 5;
+  const stillLegacy = build(data, "syllabus");
+  assert.equal(stillLegacy.selectedQuestionCount, 1,
+    "Promptversie 5 is nog een oudere beoordeling en mag één keer opnieuw.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 6;
+  const stillLegacyV6 = build(data, "syllabus");
+  assert.equal(stillLegacyV6.selectedQuestionCount, 1,
+    "Promptversie 6 bevat nog niet de bijlage-5-scheiding en mag opnieuw worden beoordeeld.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 7;
+  const stillLegacyV7 = build(data, "syllabus");
+  assert.equal(stillLegacyV7.selectedQuestionCount, 1,
+    "Promptversie 7 bevat nog niet de specificatiegebonden wat/hoe-indeling en mag opnieuw worden beoordeeld.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 8;
+  const stillLegacyV8 = build(data, "syllabus");
+  assert.equal(stillLegacyV8.selectedQuestionCount, 1,
+    "Promptversie 8 bevat nog niet de expliciete verschillen-toets en mag opnieuw worden beoordeeld.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 9;
+  const stillLegacyV9 = build(data, "syllabus");
+  assert.equal(stillLegacyV9.selectedQuestionCount, 1,
+    "Promptversie 9 bevat nog geen controleerbaar longlist-shortlist-spoor en mag opnieuw worden beoordeeld.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 10;
   const alreadyRetried = build(data, "syllabus");
   assert.equal(alreadyRetried.selectedQuestionCount, 0,
     "The same validation issues must become terminal after the new prompt version has been used.");
@@ -388,7 +439,7 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
     "Any substantive uncertainty must keep the item in manual control.");
 });
 
-test("syllabus planner reopens only the exact format issues from prompt version 2", () => {
+test("syllabus planner reopens the exact format issues through prompt version 9, then closes at version 10", () => {
   const data = fixture();
   const id = "havo-2022-t1-q01";
   const fingerprint = data.manifest.questions[id].sourceFingerprint;
@@ -408,9 +459,36 @@ test("syllabus planner reopens only the exact format issues from prompt version 
   };
   const retry = build(data, "syllabus");
   assert.equal(retry.selectedQuestionCount, 1);
-  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 3;
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 10;
   const terminal = build(data, "syllabus");
   assert.equal(terminal.selectedQuestionCount, 0);
+});
+
+test("syllabus planner reopens legacy AI-complete mappings once to add the longlist-shortlist trace", () => {
+  const data = fixture();
+  const id = "havo-2022-t1-q01";
+  const fingerprint = data.manifest.questions[id].sourceFingerprint;
+  data.rubric.questions[0].detailed_2028_review = {
+    status: "complete",
+    method: "gemma_clef_independent_review",
+    reviewPromptVersion: 9,
+    sourceFingerprint: fingerprint
+  };
+  const secondId = "havo-2022-t1-q02";
+  data.rubric.questions[1].detailed_2028_review = {
+    status: "complete",
+    method: "gemma_clef_independent_review",
+    reviewPromptVersion: 10,
+    sourceFingerprint: data.manifest.questions[secondId].sourceFingerprint
+  };
+  const retry = build(data, "syllabus");
+  assert.equal(retry.selectedQuestionCount, 1,
+    "Een eerder machine-bevestigde koppeling zonder selectie-spoor moet één keer opnieuw worden beoordeeld.");
+
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 10;
+  const terminal = build(data, "syllabus");
+  assert.equal(terminal.selectedQuestionCount, 0,
+    "Een beoordeling met het nieuwe selectie-spoor is daarna weer terminal.");
 });
 
 test("syllabus planner keeps real or mixed control_required issues terminal", () => {

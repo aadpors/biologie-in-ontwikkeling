@@ -321,7 +321,8 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
  </nav>
 
 
- <aside class="practice-set-chat-widget" id="practiceSetChatWidget" role="complementary" aria-label="Vraaggebonden gesprek" hidden>
+</main>
+<aside class="practice-set-chat-widget" id="practiceSetChatWidget" role="complementary" aria-label="Vraaggebonden gesprek" hidden>
   <div class="practice-set-chat-widget-header">
    <div class="practice-set-chat-widget-heading">
     <span class="bs-kicker">Vraaggebonden gesprek</span>
@@ -351,7 +352,6 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
  <aside id="practiceSetChatToasts" class="practice-set-chat-toasts" aria-label="Nieuwe berichten van je docent" hidden>
   <div id="practiceSetChatToastList" class="practice-set-chat-toast-list" role="status" aria-live="polite" aria-relevant="additions text"></div>
  </aside>
-</main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
 <script src="./assets/bioscope-ai-coach-config.js"></script>
 <script src="./scripts/exam-content-sequence-utils.js"></script>
@@ -812,7 +812,25 @@ function practiceSetConversationUrl(questionId,conversationId=null){
 }
 function teacherConversationSlotMarkup(q){
  if(!activePracticeSet||!learnerSession)return "";
- return '<div class="teacher-question-conversation" data-teacher-chat-slot="'+esc(q.id)+'"></div>';
+ const existing=practiceSetConversations.get(q.id);
+ const allowed=activePracticeSet.settings?.allow_teacher_questions===true;
+ const slot='<div class="teacher-question-conversation" data-teacher-chat-slot="'+esc(q.id)+'">';
+ if(!allowed&&!existing)return slot+'</div>';
+
+ // Render every permitted chat control synchronously with its answer panel.
+ // The later conversation RPC updates only its label/dot; it must not insert
+ // buttons into a long page after the learner has already scrolled.
+ const unread=Number(existing?.unread_for_learner_count||0);
+ const title=existing?"Open gesprek met docent bij deze vraag":"Stel een vraag aan je docent";
+ const accessibleTitle=unread>0
+  ?title+". "+unread+" ongelezen "+(unread===1?"bericht":"berichten")+"."
+  :title;
+ const label=existing?"Gesprek met docent":"Vraag stellen aan docent";
+ const dot=unread>0?'<span class="conversation-unread-dot" aria-hidden="true"></span>':"";
+ return slot
+  +'<button type="button" class="teacher-chat-icon-button" title="'+esc(title)+'" aria-label="'+esc(accessibleTitle)+'">'
+  +'<span class="teacher-chat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg></span>'
+  +dot+'</button><span class="teacher-chat-icon-label">'+esc(label)+'</span></div>';
 }
 function renderTeacherConversationSlot(slot,questionId){
  const existing=practiceSetConversations.get(questionId);

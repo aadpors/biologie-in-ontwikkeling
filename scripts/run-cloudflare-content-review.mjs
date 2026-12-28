@@ -14,9 +14,11 @@ import {
   classifyCloudflareError,
   isDailyFreeNeuronAllocationExhausted,
   collectQuestionImages,
+  scopeQuestionContext,
   estimateNeuronReserve,
   settleNeuronReservation,
   parseJsonResponse,
+  parseClefSyllabusDecision,
   reviewPrompts,
   sha256,
   validateBinasResult,
@@ -92,7 +94,7 @@ export function clearQuotaBlockAfterSuccessfulInference(usage) {
 }
 
 export function recordMeasuredUsage(usage, role, measurement) {
-  if (!usage || !["primary", "verifier"].includes(role) ||
+  if (!usage || !["primary", "verifier", "binasVerifier"].includes(role) ||
       !measurement || !Number.isFinite(measurement.inputTokens) ||
       !Number.isFinite(measurement.outputTokens) ||
       !Number.isFinite(measurement.estimatedNeurons)) {
@@ -173,7 +175,9 @@ export function responseNeurons(model, payload) {
     ? CLOUDFLARE_NEURON_RATES.primary
     : model === CLOUDFLARE_MODELS.verifier
       ? CLOUDFLARE_NEURON_RATES.verifier
-      : null;
+      : model === CLOUDFLARE_MODELS.binasVerifier
+        ? CLOUDFLARE_NEURON_RATES.binasVerifier
+        : null;
   if (!rates) throw new Error("Onbekend Cloudflare-model voor usage-berekening: " + model);
   const inputRate = rates.input;
   const outputRate = rates.output;
@@ -182,14 +186,45 @@ export function responseNeurons(model, payload) {
 }
 
 async function callModel(model, system, prompt, images, token, accountId) {
-  const content = [];
+  const validatedImages = [];
   for (const image of images) {
     if (typeof image.dataUrl !== "string" || !image.dataUrl.startsWith("data:image/")) {
       throw new Error("Modelafbeelding is niet als gecontroleerde inline data-URL voorbereid.");
     }
-    content.push({ type: "image_url", image_url: { url: image.dataUrl } });
+    validatedImages.push(image.dataUrl);
   }
-  content.push({ type: "text", text: JSON.stringify(prompt) });
+
+  let requestBody;
+  if (model === CLOUDFLARE_MODELS.verifier) {
+    if (validatedImages.length > REVIEW_LIMITS.maxVerifierImages) {
+      throw new Error("Clef 2-verifier ondersteunt volgens de actuele API-schemaresponse maximaal vier bronafbeeldingen; bronselectie vereist controle.");
+    }
+    requestBody = {
+      model: "clef-2",
+      state: prompt.state,
+      questions: prompt.questions,
+      images: validatedImages
+    };
+  } else {
+    const content = images.map(image => ({
+      type: "image_url",
+      image_url: { url: image.dataUrl }
+    }));
+    content.push({ type: "text", text: JSON.stringify(prompt) });
+    requestBody = {
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content }
+      ],
+      max_completion_tokens: model === CLOUDFLARE_MODELS.primary
+        ? REVIEW_LIMITS.maxOutputTokens
+        : REVIEW_LIMITS.maxBinasVerifierOutputTokens,
+      temperature: 0.1,
+      ...cloudflareModelRequestOptions(model),
+      response_format: { type: "json_object" }
+    };
+  }
+
   const url = "https://api.cloudflare.com/client/v4/accounts/" + accountId + "/ai/run/" + model;
   let response;
   try {
@@ -200,16 +235,7 @@ async function callModel(model, system, prompt, images, token, accountId) {
         "Authorization": "Bearer " + token,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content }
-      ],
-      max_completion_tokens: REVIEW_LIMITS.maxOutputTokens,
-      temperature: 0.1,
-      ...cloudflareModelRequestOptions(model),
-        response_format: { type: "json_object" }
-      })
+      body: JSON.stringify(requestBody)
     });
   } catch (error) {
     error.transient = true;
@@ -461,7 +487,11 @@ async function main() {
     reviewPromptVersion: CLOUDFLARE_REVIEW_PROMPT_VERSION,
     lane: selectedLane,
     createdAt: new Date().toISOString(),
-    models: { primary: CLOUDFLARE_MODELS.primary, verifier: CLOUDFLARE_MODELS.verifier },
+    models: {
+      primary: CLOUDFLARE_MODELS.primary,
+      verifier: selectedLane === "syllabus" ? CLOUDFLARE_MODELS.verifier : CLOUDFLARE_MODELS.binasVerifier,
+      binasVerifier: CLOUDFLARE_MODELS.binasVerifier
+    },
     repositoryCommit,
     sourceSnapshot: batch.sourceSnapshot,
     examPriority,
@@ -484,6 +514,22 @@ async function main() {
   const verifiedImageCache = new Map();
   for (const group of output.stoppedReason ? [] : batch.groups) {
     for (const question of group.questions) {
+      const scopedContext = scopeQuestionContext(group, question);
+      if (!scopedContext.valid) {
+        output.results.push({
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          bundlePath: question.bundlePath,
+          bundleSha256: question.bundleSha256,
+          status: "control_required",
+          imageCount: 0,
+          imageIntegrity: "not_verified",
+          errors: [scopedContext.reason],
+          reviewer: null
+        });
+        continue;
+      }
+      const questionGroup = scopedContext.group;
       const images = collectQuestionImages(group, question, REVIEW_LIMITS.maxImagesPerQuestion, { sourceCommit: repositoryCommit });
       if (!images.valid) {
         output.results.push({
@@ -543,6 +589,21 @@ async function main() {
         continue;
       }
 
+      if (selectedLane === "syllabus" && modelImages.length > REVIEW_LIMITS.maxVerifierImages) {
+        output.results.push({
+          questionId: question.questionId,
+          sourceFingerprint: question.sourceFingerprint,
+          bundlePath: question.bundlePath,
+          bundleSha256: question.bundleSha256,
+          status: "control_required",
+          imageCount: modelImages.length,
+          imageIntegrity: "verified_sha256",
+          errors: ["clef_verifier_image_limit_exceeded"],
+          reviewer: null
+        });
+        continue;
+      }
+
       let examPdfPages = [];
       if (examD1ReadToken) {
         try {
@@ -551,11 +612,11 @@ async function main() {
             options: question.question?.options || [],
             classification: question.question?.classification || null,
             editorialNotes: question.editorialNotes || [],
-            preparedHints: question.preparedHints || []
+            preparedHints: selectedLane === "binas" ? question.preparedHints || [] : []
           }, {
-            title: group.context.title,
-            description: group.context.description,
-            fragments: (group.context.fragments || []).map(fragment => ({ title: fragment.title }))
+            title: questionGroup.context.title,
+            description: questionGroup.context.description,
+            fragments: (questionGroup.context.fragments || []).map(fragment => ({ title: fragment.title }))
           });
           examPdfPages = await searchExamPdfPages({
             token: examD1ReadToken,
@@ -565,7 +626,7 @@ async function main() {
             period: group.exam.period,
             sourceCommit: batch.sourceSnapshot.sourceCommit,
             queries: [searchText],
-            contextPageNumbers: (group.context.fragments || [])
+            contextPageNumbers: (questionGroup.context.fragments || [])
               .map(fragment => Number(fragment.pageNumber))
               .filter(pageNumber => Number.isInteger(pageNumber) && pageNumber > 0)
           });
@@ -601,7 +662,10 @@ async function main() {
         output.stoppedReason = "exam_pdf_page_evidence_missing";
         break;
       }
-      const prompts = reviewPrompts({ lane: selectedLane, question, group, taxonomy, binasIndex, examPdfPages });
+      const prompts = reviewPrompts({
+        lane: selectedLane, question, group: questionGroup, taxonomy, binasIndex,
+        examPdfPages, images: images.images
+      });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
 
@@ -624,6 +688,14 @@ async function main() {
         imageIntegrity: images.images.length ? "verified_sha256" : "not_required",
         primary: null,
         reviewer: null,
+        selectionTrace: selectedLane === "syllabus" ? {
+          longlist: prompts.primary.candidateLonglist,
+          primaryShortlist: [],
+          primaryFinal: null,
+          independentShortlist: [],
+          independentFinal: null,
+          comparison: null
+        } : null,
         status: "control_required",
         errors: [],
         warnings: []
@@ -673,9 +745,25 @@ async function main() {
               taxonomy,
               specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content,
               level: group.exam.level,
-              allowMissingUncertainties: true
+              allowMissingUncertainties: true,
+              candidateLonglist: prompts.primary.candidateLonglist,
+              requireSelectionTrace: true
             })
           : validateBinasResult(resultRecord.primary, { question, binasIndex });
+        if (selectedLane === "syllabus") {
+          resultRecord.selectionTrace.primaryShortlist =
+            Array.isArray(resultRecord.primary.selection_trace?.shortlist)
+              ? resultRecord.primary.selection_trace.shortlist
+              : [];
+          resultRecord.selectionTrace.primaryFinal = resultRecord.primary.current ? {
+            endterm_code: resultRecord.primary.current.endterm_code || null,
+            endterm_label: resultRecord.primary.current.endterm_label || null,
+            concept_code: resultRecord.primary.current.concept_code || null,
+            specification_ref: resultRecord.primary.current.specification_ref || null,
+            mastery_level: resultRecord.primary.current.mastery_level || null,
+            mastery_verb: resultRecord.primary.current.mastery_verb || null
+          } : null;
+        }
         if (validation.warnings?.length) resultRecord.warnings.push(...validation.warnings);
         if (!validation.valid) {
           resultRecord.errors.push(...validation.errors);
@@ -690,14 +778,17 @@ async function main() {
           continue;
         }
 
-        const secondPrompt = prompts.reviewer();
+        const secondPrompt = selectedLane === "syllabus" ? prompts.reviewer : prompts.reviewer();
+        const verifierModel = selectedLane === "syllabus"
+          ? CLOUDFLARE_MODELS.verifier
+          : CLOUDFLARE_MODELS.binasVerifier;
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
         verifierRequestStarted = true;
-        const second = await callModel(CLOUDFLARE_MODELS.verifier, prompts.system, secondPrompt, modelImages, apiToken, accountId);
+        const second = await callModel(verifierModel, prompts.system, secondPrompt, modelImages, apiToken, accountId);
         usage.calls += 1;
-        recordMeasuredUsage(usage, "verifier", second.usage);
+        recordMeasuredUsage(usage, selectedLane === "syllabus" ? "verifier" : "binasVerifier", second.usage);
         usage.lastUpdatedAt = new Date().toISOString();
         const measuredPair = first.usage.estimatedNeurons + second.usage.estimatedNeurons;
         const settlement = settleNeuronReservation(usage, reserve, measuredPair);
@@ -705,25 +796,83 @@ async function main() {
         resultRecord.unusedReservationReleasedNeurons = settlement.releasedNeurons;
         persistUsage(usagePath, usage);
         resultRecord.reviewerUsage = second.usage;
-        resultRecord.reviewer = parseModelOutput(second.payload, CLOUDFLARE_MODELS.verifier, "verifier");
+        resultRecord.reviewerModel = verifierModel;
 
-        if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
-          resultRecord.errors.push("independent_model_review_failed_or_disagreed");
-          resultRecord.status = "control_required";
-        } else if (selectedLane === "syllabus") {
-          // Gemma occasionally omits the required uncertainties array. Never
-          // infer an empty array from omission alone: only normalize it after
-          // the independent verifier has passed and explicitly returned [].
-          if (!Array.isArray(resultRecord.primary.uncertainties)) {
-            resultRecord.primary.uncertainties = [];
-            resultRecord.primaryUncertaintiesConfirmedByIndependentReviewer = true;
+        if (selectedLane === "syllabus") {
+          const independent = parseClefSyllabusDecision(second.payload, {
+            questionId: question.questionId,
+            sourceFingerprint: question.sourceFingerprint,
+            primary: resultRecord.primary,
+            specificationChoices: prompts.reviewer.specificationChoices,
+            masteryPairs: prompts.reviewer.masteryPairs
+          });
+          resultRecord.reviewer = independent.reviewer;
+          resultRecord.selectionTrace.independentShortlist =
+            independent.reviewer?.selectionTrace?.shortlist || [];
+          const independentCurrent = independent.reviewer?.assessment?.current || {};
+          resultRecord.selectionTrace.independentFinal =
+            independent.reviewer?.selectionTrace?.final_specification_ref ? {
+              endterm_code: independentCurrent.endterm_code || null,
+              endterm_label: independentCurrent.endterm_label || null,
+              concept_code: independentCurrent.concept_code || null,
+              specification_ref: independentCurrent.specification_ref || null,
+              mastery_level: independentCurrent.mastery_level || null,
+              mastery_verb: independentCurrent.mastery_verb || null
+            } : null;
+          const primaryFinal = resultRecord.selectionTrace.primaryFinal?.specification_ref || null;
+          const independentFinal = resultRecord.selectionTrace.independentFinal?.specification_ref || null;
+          const primaryShortlistRefs = resultRecord.selectionTrace.primaryShortlist
+            .map(candidate => candidate?.specification_ref).filter(Boolean);
+          const independentShortlistRefs = resultRecord.selectionTrace.independentShortlist
+            .map(candidate => candidate?.specification_ref).filter(Boolean);
+          const primaryLonglistEntry = resultRecord.selectionTrace.longlist
+            .find(candidate => candidate.specification_ref === primaryFinal);
+          const independentLonglistEntry = resultRecord.selectionTrace.longlist
+            .find(candidate => candidate.specification_ref === independentFinal);
+          resultRecord.selectionTrace.comparison = {
+            finalAgreement: Boolean(primaryFinal && independentFinal &&
+              ["endterm_code", "endterm_label", "concept_code", "specification_ref", "mastery_level", "mastery_verb"]
+                .every(field => resultRecord.selectionTrace.primaryFinal[field] === resultRecord.selectionTrace.independentFinal[field])),
+            primaryFinalInLonglist: Boolean(primaryLonglistEntry),
+            primaryFinalLonglistRank: primaryLonglistEntry?.rank || null,
+            primaryFinalLonglistScore: primaryLonglistEntry?.retrieval_score ?? null,
+            independentFinalInLonglist: Boolean(independentLonglistEntry),
+            independentFinalLonglistRank: independentLonglistEntry?.rank || null,
+            primaryFinalInIndependentShortlist: independentShortlistRefs.includes(primaryFinal),
+            independentFinalInPrimaryShortlist: primaryShortlistRefs.includes(independentFinal),
+            shortlistOverlap: primaryShortlistRefs.filter(ref => independentShortlistRefs.includes(ref))
+          };
+          resultRecord.reviewerDiagnostics = {
+            primaryCandidate: resultRecord.primary || null,
+            confidence: independent.reviewer?.confidence || null,
+            decisionEvidence: independent.reviewer?.decisionEvidence || null,
+            selectionTrace: independent.reviewer?.selectionTrace || null,
+            issues: independent.errors
+          };
+          if (!independent.valid) {
+            resultRecord.errors.push("independent_model_review_failed_or_disagreed", ...independent.errors);
+            resultRecord.status = "control_required";
+          } else {
+            // A missing empty-array field is a format omission, not an
+            // automatic approval. Only after Clef independently confirms
+            // the source and answer alignment may it be normalized.
+            if (!Array.isArray(resultRecord.primary.uncertainties)) {
+              resultRecord.primary.uncertainties = [];
+              resultRecord.primaryUncertaintiesConfirmedByIndependentReviewer = true;
+            }
+            resultRecord.status = "machine_verified";
           }
-          resultRecord.status = "machine_verified";
-        } else if (resultRecord.primary.status === "no_binas_needed") {
-          resultRecord.status = "machine_verified_no_binas_needed";
         } else {
-          // No exact BiNaS page was supplied to this worker; never call this fully validated.
-          resultRecord.status = "candidate_requires_private_binas_page";
+          resultRecord.reviewer = parseModelOutput(second.payload, verifierModel, "verifier");
+          if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
+            resultRecord.errors.push("independent_model_review_failed_or_disagreed");
+            resultRecord.status = "control_required";
+          } else if (resultRecord.primary.status === "no_binas_needed") {
+            resultRecord.status = "machine_verified_no_binas_needed";
+          } else {
+            // No exact BiNaS page was supplied to this worker; never call this fully validated.
+            resultRecord.status = "candidate_requires_private_binas_page";
+          }
         }
       } catch (error) {
         settlePrimaryOnlyReservation();

@@ -195,7 +195,15 @@ export function createClient() {
         return { data: true, error: null };
       }
       if (name === "get_my_teacher_practice_set_conversations") {
-        return { data: asConversations(args.p_practice_set_id).map(item => ({ ...item })), error: null };
+        window.__bioscopeConversationSyncStarted = Number(window.__bioscopeConversationSyncStarted || 0) + 1;
+        try {
+          if (window.__bioscopeDelayConversationSync === true) {
+            await new Promise(resolve => setTimeout(resolve, 2000));
+          }
+          return { data: asConversations(args.p_practice_set_id).map(item => ({ ...item })), error: null };
+        } finally {
+          window.__bioscopeConversationSyncCompleted = Number(window.__bioscopeConversationSyncCompleted || 0) + 1;
+        }
       }
       if (name === "get_teacher_practice_set_thread") {
         const item = findSet(args.p_practice_set_id);

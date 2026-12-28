@@ -14,6 +14,7 @@ main{padding:38px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var(--muted);font-size:11px}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.content-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-columns{grid-template-columns:1fr}}
 @media(max-width:520px){.shell{padding:0 17px}main{padding-top:27px}.panel{padding:18px}.head{align-items:flex-start}.back{padding-top:8px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:25px}.content-stats{grid-template-columns:1fr 1fr}.page-row{grid-template-columns:82px 1fr 30px}.bars{gap:2px}}
+.trace-list{display:grid;gap:12px;margin-top:14px}.trace-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.trace-card.mismatch{border-left:4px solid #b98c3f}.trace-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.trace-head strong{color:var(--forest)}.trace-tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2eb;color:var(--forest);font-size:10px;font-weight:800}.trace-tag.warn{background:#f8f2e4;color:#70541b}.trace-finals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.trace-final{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfcfa;min-width:0}.trace-final b{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.trace-final span{font-size:12px;overflow-wrap:anywhere}.trace-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.trace-details details{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0}.trace-details summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--forest)}.trace-details ol{margin:8px 0 0;padding-left:22px}.trace-details li{font-size:11px;margin:6px 0;overflow-wrap:anywhere}.trace-note{font-size:11px;color:var(--muted);margin:8px 0 0}.trace-count-note{font-size:11px;color:var(--muted);margin:8px 0 0}@media(max-width:700px){.trace-finals,.trace-details{grid-template-columns:1fr}} 
 </style>
 </head>
 <body>
@@ -102,6 +103,22 @@ footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var
 </section>
 </div>
 <div id="ai-source-message" class="dash-message" role="status" aria-live="polite">AI-bronstatus wordt geladen…</div>
+<div class="section-label">CE-2028-syllabuskoppelingen vergelijken</div>
+<div class="dash-grid">
+<div class="dash-metric"><span>Vergelijkingen beschikbaar</span><strong id="syllabus-trace-count">—</strong><small>Met longlist, beide shortlists en eindkeuzes</small></div>
+<div class="dash-metric"><span>Volledige overeenstemming</span><strong id="syllabus-trace-agreement">—</strong><small>Eindterm, specificatie, concept en beheersingspaar</small></div>
+<div class="dash-metric"><span>Verschillen / onvolledig</span><strong id="syllabus-trace-differences">—</strong><small>Worden bovenaan getoond</small></div>
+<div class="dash-metric"><span>Longlist-missers</span><strong id="syllabus-trace-misses">—</strong><small>Definitieve keuze ontbreekt in de longlist</small></div>
+</div>
+<section class="chart-panel" style="margin-top:13px">
+<div class="dashboard-head">
+<div><h3>Longlist → shortlist → definitieve koppeling</h3><p>De automatische kandidaatselectie, Gemma-shortlist en onafhankelijke Clef-shortlist per examenvraag.</p></div>
+<button class="btn secondary" id="export-syllabus-traces" type="button" disabled>Exporteer vergelijkingen</button>
+</div>
+<div id="syllabus-trace-message" class="dash-details">Selectiesporen worden geladen…</div>
+<div id="syllabus-trace-list" class="trace-list"></div>
+<div id="syllabus-trace-count-note" class="trace-count-note"></div>
+</section>
 
 <div class="section-label">Oefensets en docentgesprekken</div>
 <div class="dash-grid">
@@ -245,6 +262,126 @@ async function loadDashboard(){
   }
   $("dashboard-updated").textContent="Bijgewerkt "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
 }
+function syllabusMappingLabel(mapping){
+  if(!mapping||typeof mapping!=="object")return "Geen eindkeuze geregistreerd.";
+  const parts=[
+    mapping.endterm_code,
+    mapping.concept_code,
+    mapping.specification_ref,
+    mapping.mastery_level&&mapping.mastery_verb?mapping.mastery_level+" / "+mapping.mastery_verb:null
+  ].filter(Boolean);
+  return parts.length?parts.join(" · "):"Geen eindkeuze geregistreerd.";
+}
+function traceMismatch(row){
+  const c=row.trace.comparison||{};
+  return c.finalAgreement!==true||c.primaryFinalInLonglist!==true||c.independentFinalInLonglist!==true;
+}
+function renderSyllabusSelectionTraces(ledger){
+  const rows=[];
+  for(const [questionId,entry] of Object.entries(ledger.questions||{})){
+    const lane=entry?.syllabus;
+    const trace=lane?.selectionTrace;
+    if(!trace||!Array.isArray(trace.longlist))continue;
+    rows.push({questionId,status:lane.status||"unknown",reviewedAt:lane.reviewedAt||"",trace});
+  }
+  rows.sort((a,b)=>
+    Number(traceMismatch(b))-Number(traceMismatch(a))||
+    String(b.reviewedAt).localeCompare(String(a.reviewedAt))||
+    a.questionId.localeCompare(b.questionId)
+  );
+  const agreement=rows.filter(row=>row.trace.comparison?.finalAgreement===true).length;
+  const differences=rows.length-agreement;
+  const misses=rows.filter(row=>
+    row.trace.comparison?.primaryFinalInLonglist===false||
+    row.trace.comparison?.independentFinalInLonglist===false
+  ).length;
+  $("syllabus-trace-count").textContent=number(rows.length);
+  $("syllabus-trace-agreement").textContent=number(agreement);
+  $("syllabus-trace-differences").textContent=number(differences);
+  $("syllabus-trace-misses").textContent=number(misses);
+  $("export-syllabus-traces").disabled=rows.length===0;
+  $("export-syllabus-traces").onclick=()=>{
+    if(!rows.length)return;
+    const payload={
+      exportedAt:new Date().toISOString(),
+      method:"CE 2028 longlist-shortlist-final comparison",
+      comparisonCount:rows.length,
+      questions:rows.map(row=>({questionId:row.questionId,status:row.status,reviewedAt:row.reviewedAt,...row.trace}))
+    };
+    const blob=new Blob([JSON.stringify(payload,null,2)+"\n"],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;link.download="bioscope-syllabus-2028-selectievergelijkingen.json";
+    document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  };
+  const root=$("syllabus-trace-list");root.replaceChildren();
+  if(!rows.length){
+    const empty=document.createElement("p");empty.className="chart-empty";
+    empty.textContent="Er zijn nog geen vergelijkingen met promptversie 10 opgeslagen. Zodra Cloudflare nieuwe beoordelingen heeft uitgevoerd, verschijnen de longlist, beide shortlists en de definitieve koppelingen hier.";
+    root.append(empty);
+    $("syllabus-trace-message").textContent="Nog geen selectiesporen beschikbaar.";
+    $("syllabus-trace-count-note").textContent="";
+    return;
+  }
+  $("syllabus-trace-message").textContent=
+    number(rows.length)+" examenvraag/-vragen met selectiespoor. Verschillen en mogelijke retrieval-missers staan bovenaan.";
+  const visibleRows=rows.slice(0,30);
+  for(const row of visibleRows){
+    const trace=row.trace,c=trace.comparison||{};
+    const card=document.createElement("article");
+    card.className="trace-card"+(traceMismatch(row)?" mismatch":"");
+    const head=document.createElement("div");head.className="trace-head";
+    const title=document.createElement("strong");title.textContent=row.questionId;head.append(title);
+    const tag=document.createElement("span");tag.className="trace-tag"+(traceMismatch(row)?" warn":"");
+    tag.textContent=traceMismatch(row)?"Verschil / controle":"Volledige overeenstemming";head.append(tag);
+    const status=document.createElement("span");status.className="trace-tag";status.textContent=row.status;head.append(status);
+    card.append(head);
+    const comparison=document.createElement("p");comparison.className="trace-note";
+    comparison.textContent=[
+      "Shortlist-overlap: "+number((c.shortlistOverlap||[]).length),
+      "Eindkeuze in longlist: "+(c.primaryFinalInLonglist===true?"ja":"nee/onbekend"),
+      "Onafhankelijke eindkeuze in longlist: "+(c.independentFinalInLonglist===true?"ja":"nee/onbekend"),
+      c.primaryFinalLonglistRank?"Gemma-longlistrang: "+c.primaryFinalLonglistRank:""
+    ].filter(Boolean).join(" · ");
+    card.append(comparison);
+    const finals=document.createElement("div");finals.className="trace-finals";
+    for(const [label,mapping] of [
+      ["Definitieve koppeling · Gemma",trace.primaryFinal],
+      ["Definitieve koppeling · Clef",trace.independentFinal]
+    ]){
+      const box=document.createElement("div");box.className="trace-final";
+      const caption=document.createElement("b");caption.textContent=label;box.append(caption);
+      const value=document.createElement("span");value.textContent=syllabusMappingLabel(mapping);box.append(value);
+      finals.append(box);
+    }
+    card.append(finals);
+    const details=document.createElement("div");details.className="trace-details";
+    const makeDetails=(label,items,formatter)=>{
+      const element=document.createElement("details");
+      const summary=document.createElement("summary");summary.textContent=label+" ("+number(items.length)+")";element.append(summary);
+      const list=document.createElement("ol");
+      for(const item of items){
+        const li=document.createElement("li");li.textContent=formatter(item);list.append(li);
+      }
+      element.append(list);return element;
+    };
+    details.append(makeDetails("Longlist",Array.isArray(trace.longlist)?trace.longlist:[],item=>
+      "#"+(item.rank||"—")+" · "+(item.endterm_code||"")+" · "+(item.concept_code||"")+" · "+(item.specification_ref||"")+" · score "+(item.retrieval_score??"—")+
+      (item.matched_terms?.length?" · "+item.matched_terms.join(", "):"")
+    ));
+    details.append(makeDetails("Shortlist · Gemma",Array.isArray(trace.primaryShortlist)?trace.primaryShortlist:[],item=>
+      (item.specification_ref||"")+" — "+(item.rationale||"")
+    ));
+    details.append(makeDetails("Shortlist · Clef",Array.isArray(trace.independentShortlist)?trace.independentShortlist:[],item=>
+      (item.specification_ref||"")+" — kans "+(Number.isFinite(Number(item.probability))?Number(item.probability).toLocaleString("nl-NL",{style:"percent",maximumFractionDigits:1}):"onbekend")
+    ));
+    card.append(details);root.append(card);
+  }
+  $("syllabus-trace-count-note").textContent=rows.length>visibleRows.length
+    ?"Eerste "+number(visibleRows.length)+" van "+number(rows.length)+" vergelijkingen getoond. Exporteer het volledige bestand voor alle vragen."
+    :number(rows.length)+" vergelijkingen getoond. Exporteer het JSON-bestand voor verdere analyse.";
+}
+
 async function loadAiSourceDashboard(){
   const root="../ai-exam-bundles/";
   const urls=["manifest.json","binas-review-progress.json","cloudflare-ai-review-ledger.json","cloudflare-ai-usage.json","model-evaluation-cases.json"];
@@ -264,6 +401,7 @@ async function loadAiSourceDashboard(){
       }
     }
     const controlRequired=statusCounts.control_required||0;
+    renderSyllabusSelectionTraces(ledger);
     $("ai-bundle-complete").textContent=number(totals.complete);
     $("ai-bundle-approved").textContent=number(totals.approved);
     $("binas-hints-drafted").textContent=number(hintDrafted);

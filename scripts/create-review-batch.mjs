@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import {
+  CLOUDFLARE_REVIEW_PROMPT_VERSION,
   isRetryableModelOutputFailure,
   isRetryableLegacySyllabusPromptMismatch
 } from "./cloudflare-content-review-utils.mjs";
@@ -141,7 +142,12 @@ function isSyllabusReviewComplete(question, manifestEntry) {
   const detail = question?.detailed_2028_review;
   if (detail && typeof detail === "object" && detail.sourceFingerprint) {
     if (detail.sourceFingerprint !== manifestEntry?.sourceFingerprint) return false;
-    if (detail.status === "complete") return true;
+    if (detail.status === "complete") {
+      const wasMachineReviewed = detail.method === "gemma_clef_independent_review";
+      const reviewVersion = Number(detail.reviewPromptVersion || 0);
+      if (wasMachineReviewed && reviewVersion < CLOUDFLARE_REVIEW_PROMPT_VERSION) return false;
+      return true;
+    }
     if (detail.status === "control_required") {
       return !(
         isRetryableModelOutputFailure(detail.issues) ||
@@ -233,6 +239,34 @@ function addContextImages(group, bundle) {
       group.contextImages.push(image);
     }
   }
+
+  const fragments = Array.isArray(group.context.fragments) ? group.context.fragments : [];
+  const fragmentKeys = new Set(fragments.map(fragment => fragment.id || [
+    fragment.title || "", fragment.order ?? "", fragment.pageNumber ?? ""
+  ].join("|")));
+  for (const fragment of Array.isArray(bundle.context?.fragments) ? bundle.context.fragments : []) {
+    const normalized = {
+      id: fragment.id || null,
+      title: fragment.title || null,
+      order: fragment.order ?? null,
+      pageNumber: fragment.pageNumber ?? null
+    };
+    const key = normalized.id || [
+      normalized.title || "", normalized.order ?? "", normalized.pageNumber ?? ""
+    ].join("|");
+    if (!fragmentKeys.has(key)) {
+      fragmentKeys.add(key);
+      fragments.push(normalized);
+    }
+  }
+  fragments.sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0));
+  group.context.fragments = fragments;
+
+  const questionNumbers = new Set(Array.isArray(group.context.questionNumbers) ? group.context.questionNumbers : []);
+  for (const number of Array.isArray(bundle.context?.questionNumbers) ? bundle.context.questionNumbers : []) {
+    if (Number.isInteger(Number(number))) questionNumbers.add(Number(number));
+  }
+  group.context.questionNumbers = [...questionNumbers].sort((a, b) => a - b);
 }
 
 function sortGroups(groups) {

@@ -21,11 +21,26 @@ async function openHome(page, role) {
   await page.locator(`a[data-role="${role}"][href*="${role === "learner" ? "examenoefenen.html" : "toetsen.html"}"]`).click();
 }
 async function openLearnerSet(page) {
+  // Keep the first conversation-list RPC pending long enough to inspect the
+  // very first question render, before any asynchronous status refresh runs.
+  await page.addInitScript(() => { window.__bioscopeDelayConversationSync = true; });
   await openHome(page, "learner");
   try {
     await page.waitForFunction(() => document.body.classList.contains("practice-set-mode"), null, { timeout: 30000 });
     await page.locator("#practiceSetIntro").waitFor({ state: "visible", timeout: 30000 });
     await page.locator('#contextStage [data-question-id="havo-2021-t1-q01"]').waitFor({ state: "visible", timeout: 30000 });
+    const firstRender = await page.locator("#contextStage [data-teacher-chat-slot]").evaluateAll(slots => ({
+      slots: slots.length,
+      buttons: slots.filter(slot => slot.querySelector("button.teacher-chat-icon-button")).length,
+      empty: slots.filter(slot => !slot.querySelector("button.teacher-chat-icon-button")).length
+    }));
+    assert.ok(firstRender.slots > 0, "De preview moet vraaggebonden chatplaatsen renderen.");
+    assert.equal(firstRender.empty, 0,
+      "Alle toegestane vraaggebonden chatknoppen moeten in de eerste vraagrender bestaan, vóór de conversation-RPC terugkomt: " + JSON.stringify(firstRender));
+    await page.waitForFunction(() =>
+      Number(window.__bioscopeConversationSyncStarted || 0) > 0 &&
+      Number(window.__bioscopeConversationSyncCompleted || 0) >= Number(window.__bioscopeConversationSyncStarted || 0),
+    null, { timeout: 10000 });
   } catch (error) {
     const diagnostic = await page.evaluate(() => ({
       url: location.href,
@@ -59,38 +74,132 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
   }));
   assert.equal(answerPanelPlacement.insideAnswerPanel, true,
     "Het chatpictogram moet binnen het antwoordkader staan, naast de kop van het antwoordveld: " + JSON.stringify(answerPanelPlacement));
-  // Center the trigger before measuring the baseline. scrollIntoViewIfNeeded()
-  // can leave it near a viewport edge; Playwright's subsequent click may then
-  // perform its own scroll and create a false positive unrelated to the chat.
-  await page.evaluate(() => {
-    document.documentElement.style.scrollBehavior = "auto";
-    document.body.style.scrollBehavior = "auto";
-  });
+  // Let the browser scroll every relevant ancestor, including nested
+  // overflow containers. Do not assume the document window owns this element.
   await link.evaluate(element => {
-    const rect = element.getBoundingClientRect();
-    const targetY = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
-    window.scrollTo(0, targetY);
+    element.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
   });
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   ));
+  await page.waitForTimeout(120);
   const positionedTrigger = await link.boundingBox();
+  const targetTriggerVisible = await link.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) return false;
+    for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      const scrollableY = /^(auto|scroll|overlay)$/.test(style.overflowY) &&
+        node.scrollHeight > node.clientHeight + 1;
+      if (!scrollableY) continue;
+      const bounds = node.getBoundingClientRect();
+      const clipTop = bounds.top + node.clientTop;
+      const clipBottom = clipTop + node.clientHeight;
+      if (rect.top < clipTop - 1 || rect.bottom > clipBottom + 1) return false;
+    }
+    return true;
+  });
+  assert.equal(targetTriggerVisible, true,
+    "De aangeklikte chatknop moet vóór de nulmeting volledig in beeld staan.");
+  const scrollDiagnostics = await link.evaluate(element => {
+    const ancestors = [];
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      ancestors.push({
+        tag: node.tagName,
+        id: node.id || "",
+        className: typeof node.className === "string" ? node.className : "",
+        overflowY: style.overflowY,
+        position: style.position,
+        height: node.clientHeight,
+        scrollHeight: node.scrollHeight,
+        scrollTop: node.scrollTop
+      });
+    }
+    const root = document.scrollingElement;
+    return {
+      windowY: window.scrollY,
+      rootTag: root?.tagName,
+      rootHeight: root?.clientHeight,
+      rootScrollHeight: root?.scrollHeight,
+      rootScrollTop: root?.scrollTop,
+      htmlOverflowY: getComputedStyle(document.documentElement).overflowY,
+      bodyOverflowY: getComputedStyle(document.body).overflowY,
+      ancestors
+    };
+  });
   assert.ok(positionedTrigger && positionedTrigger.y >= 0 &&
     positionedTrigger.y + positionedTrigger.height <= page.viewportSize().height,
-  "De chatknop moet vóór de nulmeting volledig in beeld staan.");
-  const scrollBefore = await page.evaluate(() => window.scrollY);
+  "De chatknop moet vóór de nulmeting volledig in beeld staan: " + JSON.stringify({
+    positionedTrigger,
+    viewport: page.viewportSize(),
+    scrollDiagnostics
+  }));
+  const readScrollSnapshot = () => link.evaluate(element => {
+    const ancestors = [];
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      const isDocumentScroller = node === document.scrollingElement;
+      const isElementScroller = node.scrollHeight > node.clientHeight + 1 &&
+        /(auto|scroll)/.test(style.overflowY);
+      if (isDocumentScroller || isElementScroller) {
+        ancestors.push({
+          id: node.id || "",
+          className: typeof node.className === "string" ? node.className : "",
+          top: node.scrollTop,
+          left: node.scrollLeft
+        });
+      }
+    }
+    return {
+      windowX: window.scrollX,
+      windowY: window.scrollY,
+      documentHeight: document.scrollingElement?.scrollHeight || null,
+      viewportHeight: window.innerHeight,
+      ancestors
+    };
+  });
+  const scrollBefore = await readScrollSnapshot();
+  const scrollMilestones = [];
+  const captureScroll = async name => {
+    scrollMilestones.push({ name, snapshot: await readScrollSnapshot() });
+  };
+  const conversationSyncCountBefore = await page.evaluate(() =>
+    Number(window.__bioscopeConversationSyncStarted || 0)
+  );
   await link.click();
+  await captureScroll("immediately-after-click");
   await page.locator("#practiceSetChatWidget").waitFor({ state: "visible", timeout: 30000 });
+  const overlayPlacement = await page.locator("#practiceSetChatWidget").evaluate(element => ({
+    parent: element.parentElement?.tagName || null,
+    insideMain: Boolean(element.closest("main"))
+  }));
+  assert.deepEqual(overlayPlacement, { parent: "BODY", insideMain: false },
+    "De vaste chatoverlay moet buiten het layout-grid van de examenpagina staan.");
+  await captureScroll("widget-visible");
   await page.waitForFunction(() => {
     const input = document.querySelector("#practiceSetChatInput");
     const root = document.querySelector("#practiceSetChatMessages");
     return Boolean(input && !input.disabled && root && root.querySelector(".practice-set-chat-empty, .practice-set-chat-message"));
   }, null, { timeout: 30000 });
-  const scrollAfterLoad = await page.evaluate(() => window.scrollY);
+  await captureScroll("chat-thread-loaded");
+  await page.waitForFunction(previousCount =>
+    Number(window.__bioscopeConversationSyncStarted || 0) > previousCount &&
+    Number(window.__bioscopeConversationSyncCompleted || 0) >= Number(window.__bioscopeConversationSyncStarted || 0),
+  conversationSyncCountBefore, { timeout: 10000 });
+  const scrollAfterLoad = await readScrollSnapshot();
+  scrollMilestones.push({ name: "conversation-sync-completed", snapshot: scrollAfterLoad });
   assert.match(await page.locator("#practiceSetChatWidgetTitle").innerText(), new RegExp(expectedQuestionLabel));
   assert.equal(page.url().includes("examenoefenen.html"), true, "Het openen van de chat mag de leerling niet naar een aparte pagina navigeren.");
-  assert.equal(scrollAfterLoad, scrollBefore,
-    "Het openen van de chat mag de scrollpositie van de examenvraag niet veranderen.");
+  const scrollPosition = snapshot => ({
+    windowX: snapshot.windowX,
+    windowY: snapshot.windowY,
+    viewportHeight: snapshot.viewportHeight,
+    ancestors: snapshot.ancestors
+  });
+  assert.deepEqual(scrollPosition(scrollAfterLoad), scrollPosition(scrollBefore),
+    "Het openen en laden van de chat mag de scrollpositie van de examenvraag niet veranderen: " +
+    JSON.stringify({ scrollBefore, scrollMilestones }));
   assert.equal(await page.locator("#practiceSetChatBody iframe").count(), 0,
     "De chat moet rechtstreeks in de oefenpagina staan, niet in een iframe.");
   return page;

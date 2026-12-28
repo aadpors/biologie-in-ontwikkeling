@@ -62,6 +62,50 @@ const fs = require("node:fs");
       }
       return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
     });
+    await page.route("**/ai-exam-bundles/cloudflare-ai-review-ledger.json", async route => {
+      const ledger = JSON.parse(fs.readFileSync("ai-exam-bundles/cloudflare-ai-review-ledger.json", "utf8"));
+      const questionId = Object.keys(ledger.questions || {})[0] || "havo-2022-t1-q01";
+      const existing = ledger.questions?.[questionId] || {};
+      ledger.questions = ledger.questions || {};
+      ledger.questions[questionId] = {
+        ...existing,
+        syllabus: {
+          ...(existing.syllabus || {}),
+          selectionTrace: {
+            longlist: [
+              { rank: 1, specification_ref: "P3.2, specificatie 1", endterm_code: "P3", concept_code: "P3.2 Duurzame ontwikkeling", retrieval_score: 9, matched_terms: ["duurzaam"] },
+              { rank: 2, specification_ref: "M2.3, specificatie 1", endterm_code: "M2", concept_code: "M2.3 Assimilatie", retrieval_score: 5, matched_terms: ["assimilatie"] }
+            ],
+            primaryShortlist: [
+              { specification_ref: "P3.2, specificatie 1", rationale: "De vraag vraagt om beoordeling van de invloed van duurzame voedselproductie." },
+              { specification_ref: "M2.3, specificatie 1", rationale: "Dit alternatief past bij de genoemde celstofwisseling maar verklaart de punten minder goed." }
+            ],
+            primaryFinal: {
+              endterm_code: "P3", endterm_label: "P3 · Interactie in ecosystemen",
+              concept_code: "P3.2 Duurzame ontwikkeling", specification_ref: "P3.2, specificatie 1",
+              mastery_level: "beargumenteren", mastery_verb: "Beoordelen"
+            },
+            independentShortlist: [
+              { specification_ref: "P3.2, specificatie 1", probability: 0.94 },
+              { specification_ref: "M2.3, specificatie 1", probability: 0.06 }
+            ],
+            independentFinal: {
+              endterm_code: "P3", endterm_label: "P3 · Interactie in ecosystemen",
+              concept_code: "P3.2 Duurzame ontwikkeling", specification_ref: "P3.2, specificatie 1",
+              mastery_level: "beargumenteren", mastery_verb: "Beoordelen"
+            },
+            comparison: {
+              finalAgreement: true, primaryFinalInLonglist: true, primaryFinalLonglistRank: 1,
+              primaryFinalLonglistScore: 9, independentFinalInLonglist: true,
+              independentFinalLonglistRank: 1, primaryFinalInIndependentShortlist: true,
+              independentFinalInPrimaryShortlist: true,
+              shortlistOverlap: ["P3.2, specificatie 1", "M2.3, specificatie 1"]
+            }
+          }
+        }
+      };
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ledger) });
+    });
     const target = recovery ? "http://127.0.0.1:8000/beheer/#access_token=mock&type=recovery" : "http://127.0.0.1:8000/beheer/";
     await page.goto(target, { waitUntil: "networkidle" });
     return { context, page, githubUrls };
@@ -95,6 +139,18 @@ const fs = require("node:fs");
     assert.equal(await admin.page.locator("#ai-attempts-today").innerText(), aiUsage.requestAttempts.toLocaleString("nl-NL"));
     assert.equal(await admin.page.locator("#ai-neurons-reserved").innerText(), aiUsage.estimatedNeuronsReserved.toLocaleString("nl-NL"));
     assert.match(await admin.page.locator("#ai-evaluation-status").innerText(), /Nog niet uitgevoerd/);
+    await admin.page.waitForFunction(() => document.querySelector("#syllabus-trace-count").textContent === "1");
+    assert.equal(await admin.page.locator("#syllabus-trace-agreement").innerText(), "1");
+    assert.equal(await admin.page.locator("#syllabus-trace-differences").innerText(), "0");
+    assert.equal(await admin.page.locator("#syllabus-trace-misses").innerText(), "0");
+    assert.match(await admin.page.locator("#syllabus-trace-list").textContent(), /P3\.2, specificatie 1/);
+    assert.match(await admin.page.locator("#syllabus-trace-list").textContent(), /M2\.3, specificatie 1/);
+    assert.equal(await admin.page.locator("#export-syllabus-traces").isEnabled(), true);
+    const [traceDownload] = await Promise.all([
+      admin.page.waitForEvent("download"),
+      admin.page.locator("#export-syllabus-traces").click()
+    ]);
+    assert.equal(traceDownload.suggestedFilename(), "bioscope-syllabus-2028-selectievergelijkingen.json");
     await admin.page.waitForFunction(() => document.querySelector("#practice-set-count").textContent === "1");
     assert.equal(await admin.page.locator("#practice-learner-count").innerText(), "1");
     assert.equal(await admin.page.locator("#practice-first-attempt-count").innerText(), "3");
