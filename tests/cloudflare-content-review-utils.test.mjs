@@ -963,6 +963,7 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   });
   const syllabusWithSecondOption = havoP3SpecificationText +
     "\nSubdomein A5. Onderzoeken\nSpecificatie\nDe kandidaat kan in contexten een onderzoek uitvoeren.";
+  taxonomyWithSecondOption.rubriceringGuidance2028.specificationTextByLevel.havo.content = syllabusWithSecondOption;
   const insufficientShortlist = validateSyllabusResult(result, {
     question, taxonomy: taxonomyWithSecondOption, level: "havo",
     specificationText: syllabusWithSecondOption,
