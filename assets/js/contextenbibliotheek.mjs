@@ -315,7 +315,7 @@ export function mountContextenbibliotheek(options) {
         escapeHtml(body) + '</p></section>'
       : "";
 
-    const roleLabels = { beroepscontext: "beroepscontext", leefwereldcontext: "leefwereldcontext", "wetenschappelijke context": "wetenschappelijke context" };
+    const roleLabels = { beroepscontext: "beroepscontext", leefwereldcontext: "leefwereldcontext", "wetenschappelijke context": "wetenschappelijke context", "beroepscontext waarvoor een wetenschappelijke opleiding is vereist": "beroepscontext waarvoor een wetenschappelijke opleiding is vereist" };
     const participantRolesHtml = ["havo", "vwo"].map(track => {
       const role = entry.contextRoles[track];
       if (!role || !role.role) return "";
