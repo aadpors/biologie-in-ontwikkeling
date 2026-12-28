@@ -478,6 +478,13 @@ for (const context of contextLibraryData.contexts) {
     assert.ok(profile?.priorKnowledge && profile?.contentFocus && profile?.lessonApproach &&
       profile?.assignmentDemand && profile?.assessmentExpectation,
       context.id + ': onvolledig profiel ' + cohort);
+    const [track, year] = cohort.split('-');
+    const levelLabel = track === 'havo' ? 'Havo' : 'Vwo';
+    const repeatedCohortHeading = new RegExp('^' + levelLabel + '\\s+' + year + '\\s*(?:–|:)', 'i');
+    for (const field of ['priorKnowledge', 'lessonApproach', 'assignmentDemand', 'assessmentExpectation']) {
+      assert.doesNotMatch(profile[field], repeatedCohortHeading,
+        context.id + ': leerjaarkop wordt dubbel herhaald in ' + cohort + ' / ' + field);
+    }
   }
   assert.ok(Array.isArray(context.sources) && context.sources.length >= 2,
     context.id + ': iedere context moet ten minste twee onderbouwende bronnen bevatten');
