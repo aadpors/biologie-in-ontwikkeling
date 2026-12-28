@@ -412,6 +412,10 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
   assert.equal(stillLegacy.selectedQuestionCount, 1,
     "Promptversie 5 is nog een oudere beoordeling en mag één keer opnieuw.");
   data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 6;
+  const stillLegacyV6 = build(data, "syllabus");
+  assert.equal(stillLegacyV6.selectedQuestionCount, 1,
+    "Promptversie 6 bevat nog niet de bijlage-5-scheiding en mag opnieuw worden beoordeeld.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 7;
   const alreadyRetried = build(data, "syllabus");
   assert.equal(alreadyRetried.selectedQuestionCount, 0,
     "The same validation issues must become terminal after the new prompt version has been used.");
@@ -423,7 +427,7 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
     "Any substantive uncertainty must keep the item in manual control.");
 });
 
-test("syllabus planner reopens the exact format issues through prompt version 5, then closes at version 6", () => {
+test("syllabus planner reopens the exact format issues through prompt version 6, then closes at version 7", () => {
   const data = fixture();
   const id = "havo-2022-t1-q01";
   const fingerprint = data.manifest.questions[id].sourceFingerprint;
@@ -443,7 +447,7 @@ test("syllabus planner reopens the exact format issues through prompt version 5,
   };
   const retry = build(data, "syllabus");
   assert.equal(retry.selectedQuestionCount, 1);
-  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 6;
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 7;
   const terminal = build(data, "syllabus");
   assert.equal(terminal.selectedQuestionCount, 0);
 });
