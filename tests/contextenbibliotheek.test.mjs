@@ -387,7 +387,7 @@ test("M3 en P4 zijn met twee inhoudelijk verschillende contexten verdiept", () =
   assert.equal(status("cichliden-kleur-partnerkeuze-soortvorming", "havo", "P4"), "CE");
   assert.equal(status("cichliden-kleur-partnerkeuze-soortvorming", "vwo", "P4"), "CE");
   const cichlidContextAreas = data.contexts.find(item => item.id === "cichliden-kleur-partnerkeuze-soortvorming").contextAreas;
-  assert.ok(cichlidContextAreas.includes("Communicatie"));
+  assert.ok(!cichlidContextAreas.includes("Communicatie"));
   assert.ok(cichlidContextAreas.includes("Wereldbeeld"));
   assert.ok(!cichlidContextAreas.includes("Duurzaamheid"));
   assert.match(data.contexts.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /experimentele onderzoeksbehandeling, geen bewezen algemene genezing/i);
