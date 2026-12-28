@@ -29,6 +29,7 @@ import {
   validateBinasResult,
   validateSyllabusResult,
   buildSyllabusSpecificationChoices,
+  buildSyllabusCandidateLonglist,
   parseClefSyllabusDecision,
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
@@ -1458,6 +1459,27 @@ test("Clef specification choice lists are built separately from the official hav
   assert.ok(prompts.reviewer.masteryPairs.some(pair =>
     pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
   ), "De onafhankelijke controleur moet hetzelfde contextuele paar beschikbaar hebben.");
+});
+
+test("syllabus candidate longlist is deterministic, broad and restricted to official CE 2028 options", () => {
+  const officialTaxonomy = JSON.parse(fs.readFileSync(
+    new URL("../examenverwerker/0.19/rubricering-taxonomy.json", import.meta.url),
+    "utf8"
+  ));
+  for (const level of ["havo", "vwo"]) {
+    const choices = buildSyllabusSpecificationChoices(level, officialTaxonomy);
+    const evidence = "voedselproductie ecosystemen fotosynthese duurzame ontwikkeling populatie genetische variatie";
+    const first = buildSyllabusCandidateLonglist(level, officialTaxonomy, evidence, 20);
+    const second = buildSyllabusCandidateLonglist(level, officialTaxonomy, evidence, 20);
+    assert.equal(first.length, 20);
+    assert.deepEqual(first, second, "De automatische longlist moet reproduceerbaar zijn.");
+    assert.equal(new Set(first.map(item => item.specification_ref)).size, first.length);
+    assert.equal(first.every(item =>
+      choices.some(choice => choice.specification_ref === item.specification_ref)
+    ), true, "De longlist mag uitsluitend officiële opties uit de juiste syllabus bevatten.");
+    assert.equal(first.every(item => Number.isFinite(item.retrieval_score) && Array.isArray(item.matched_terms)), true);
+    assert.equal(first.every((item, index) => index === 0 || first[index - 1].retrieval_score >= item.retrieval_score), true);
+  }
 });
 
 test("Clef decision parser records an independent high-confidence match and fails closed on any mismatch", () => {
