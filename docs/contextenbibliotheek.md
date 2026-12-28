@@ -26,7 +26,7 @@ De bovenbouwcollectie omvat:
 3. celcommunicatie en hormoonreceptoren;
 4. immuuntherapie en kankercellen;
 5. de kunstnier en dialyse;
-6. glucoseregulatie en diabetes;
+6. diabetes type 1 en 2: ontregeling van de glucoseregulatie;
 7. energievoorziening tijdens sport;
 8. zuurstoftransport en sporten op hoogte;
 9. fotosynthese en kasoptimalisatie;
@@ -37,7 +37,7 @@ De bovenbouwcollectie omvat:
 14. bacteriofagen en antibioticaresistentie;
 15. embryonale ontwikkeling en stamcellen;
 16. communicatie en gedrag bij honingbijen;
-17. genetische variatie, isolatie en soortvorming;
+17. soortvorming na geografische isolatie, met het stichtereffect en genetische drift;
 18. het ontstaan van leven (uitsluitend vwo);
 19. voedselmicrobiologie en Listeria;
 20. enzymwerking en lactase;
@@ -68,6 +68,8 @@ De bovenbouwcollectie omvat:
 45. embryonale ontwikkeling van het kuiken en de invloed van incubatieomstandigheden;
 46. differentiatie van stamcellen naar insulineproducerende bètacellen (M3);
 47. kleurwaarneming, partnerkeuze en sympatrische soortvorming bij Victoriameercichliden (P4).
+
+Een aantal onderwerpen is bewust als oplopende leerlijn uitgewerkt. De onderbouwcontext *Na de maaltijd* behandelt de normale terugkoppeling van de glucoseconcentratie; de bovenbouwcontext over diabetes type 1 en 2 onderzoekt welke schakel in die regulatie ontregeld raakt. De twee contexten over soortvorming zijn eveneens complementair: de eilandcontext behandelt allopatrische soortvorming, stichtereffect en genetische drift; de cichlidencasus onderzoekt sympatrische divergentie, kleurwaarneming en partnerkeuze. Ze zijn dus geen dubbele lesonderwerpen, maar twee manieren om dezelfde evolutionaire kernconcepten in verschillende contexten te vergelijken.
 
 De Zeeuwse casussen maken gebruik van herkenbare contexten zoals de Westerschelde, de Oosterschelde, zilte landbouw, estuaria, mosselkweek, melkveehouderij, slootkanten en voedselproductie. De meest recente bovenbouwuitbreiding voegt onder meer mRNA-vaccins, mitochondriale overerving, DNA-herstel, biologische klok, scholeksteronderzoek, O8 seksualiteit, botremodellering, mosselkweek in de Oosterschelde, microalgenproductie en influenzavariatie toe. Daarmee worden O7 en O8 beter zichtbaar en krijgt de regionale voedselproductie meer diepgang. De O8-context is verplicht docentgestuurd en gebruikt uitsluitend fictieve situaties. De nieuwe contexten over gehoor, oesterreproductie en embryonale ontwikkeling vullen O5, O9 en O6 aan. De context over stamcel-afgeleide bètacellen verdiept M3 vanuit een biomedische onderzoekstoepassing; de cichlidencasus voegt voor P4 een tweede voorbeeld van sympatrische soortvorming zonder geografische barrière toe. Die casus combineert ondersteunende en niet-eenduidige onderzoeksresultaten, zodat leerlingen het verschil tussen een plausibel mechanisme en aangetoonde reproductieve isolatie leren beoordelen. Bij de kuikencasus wordt uitsluitend met bestaande beelden en gegevens gewerkt; er worden geen eieren uitgebroed in de klas. De bibliotheek is geen vaste jaarplanning: de docent kiest contexten op basis van de eigen leerlijn en voorkennis van de klas.
 
