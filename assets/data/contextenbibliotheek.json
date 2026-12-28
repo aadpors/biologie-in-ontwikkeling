@@ -1050,8 +1050,7 @@
       ],
       "contextAreas": [
         "Gezondheid en gezondheidszorg",
-        "Voeding",
-        "Sport"
+        "Voeding"
       ],
       "biologyConcepts": [
         "glucose",
@@ -1245,8 +1244,7 @@
       ],
       "contextAreas": [
         "Sport",
-        "Gezondheid en gezondheidszorg",
-        "Energie"
+        "Gezondheid en gezondheidszorg"
       ],
       "biologyConcepts": [
         "botweefsel",
@@ -1830,8 +1828,6 @@
       ],
       "contextAreas": [
         "Gezondheid en gezondheidszorg",
-        "Sport",
-        "Wereldbeeld",
         "Communicatie"
       ],
       "biologyConcepts": [
@@ -2420,8 +2416,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Gezondheid en gezondheidszorg",
-        "Veiligheid"
+        "Gezondheid en gezondheidszorg"
       ],
       "biologyConcepts": [
         "nieren",
@@ -3166,7 +3161,6 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Energie",
         "Duurzaamheid",
         "Voedselproductie"
       ],
@@ -3490,8 +3484,7 @@
       ],
       "contextAreas": [
         "Duurzaamheid",
-        "Wereldbeeld",
-        "Veiligheid"
+        "Wereldbeeld"
       ],
       "biologyConcepts": [
         "gedrag",
@@ -3666,9 +3659,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Duurzaamheid",
-        "Voedselproductie",
-        "Veiligheid"
+        "Duurzaamheid"
       ],
       "biologyConcepts": [
         "stikstof",
@@ -3854,7 +3845,6 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Veiligheid",
         "Gezondheid en gezondheidszorg",
         "Wereldbeeld"
       ],
@@ -4027,7 +4017,6 @@
       ],
       "contextAreas": [
         "Veiligheid",
-        "Gezondheid en gezondheidszorg",
         "Wereldbeeld"
       ],
       "biologyConcepts": [
@@ -7002,8 +6991,7 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Wereldbeeld",
-        "Energie"
+        "Wereldbeeld"
       ],
       "biologyConcepts": [
         "ontstaan van leven",
@@ -8437,7 +8425,6 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Energie",
         "Voedselproductie",
         "Voeding",
         "Duurzaamheid"
@@ -11368,7 +11355,6 @@
         "toetsvraag"
       ],
       "contextAreas": [
-        "Energie",
         "Sport",
         "Gezondheid en gezondheidszorg"
       ],
@@ -13803,8 +13789,7 @@
       "contextAreas": [
         "Voeding",
         "Voedselproductie",
-        "Duurzaamheid",
-        "Energie"
+        "Duurzaamheid"
       ],
       "biologyConcepts": [
         "eiwitten",
@@ -14576,8 +14561,7 @@
       ],
       "contextAreas": [
         "Duurzaamheid",
-        "Voedselproductie",
-        "Energie"
+        "Voedselproductie"
       ],
       "biologyConcepts": [
         "osmose",
