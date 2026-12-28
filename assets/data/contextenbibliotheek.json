@@ -3599,8 +3599,8 @@
       ],
       "sources": [
         {
-          "label": "Vogelbescherming · Mijn ode aan de scholekster",
-          "url": "https://www.vogelbescherming.nl/beleefdelente/blog/lezen/mijn-ode-aan-de-scholekster"
+          "label": "Vogelbescherming · Scholekster: territorium, balts en broedzorg",
+          "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/scholekster"
         },
         {
           "label": "SLO · O7 Gedrag en interactie (havo)",
@@ -3613,6 +3613,10 @@
         {
           "label": "NIOZ · Estuariene en deltasystemen",
           "url": "https://www.nioz.nl/nl/afdelingen/estuarine-and-delta-systems"
+        },
+        {
+          "label": "Poldernatuur Zeeland · Scholekster: gedrag en leefgebied",
+          "url": "https://www.poldernatuurzeeland.nl/doelsoorten/scholekster/"
         }
       ],
       "sourceNote": "Gebruik uitsluitend bestaand beeldmateriaal, openbare waarnemingen of gegevens die zonder verstoring zijn verzameld. Leerlingen benaderen geen nesten, eieren of vogels. Fictieve waarnemingen worden als zodanig gemarkeerd.",
@@ -6992,9 +6996,13 @@
         {
           "label": "IVN Zeeland · Een gezonde Zeeuwse bodem",
           "url": "https://www.ivn.nl/provincies/zeeland/aanbod/groene-revolutie-zeeland/nieuws/een-gezonde-zeeuwse-bodem/"
+        },
+        {
+          "label": "RIVM · Hitte en gezondheid: groene, koele buitenruimte",
+          "url": "https://www.rivm.nl/ggd-richtlijnen-mmk/ggd-richtlijn-mmk-hitte-gezondheid"
         }
       ],
-      "sourceNote": "De schoolpleinmetingen zijn een lokale lesopdracht; voorbeeldresultaten zijn niet aangeleverd als onderzoeksgegevens. De kennisdocumenten onderbouwen de rol van schaduw, verdamping en vegetatie bij hittestress. Het verkoelende effect is afhankelijk van schaal, waterbeschikbaarheid, boomkroon, wind en meetlocatie.",
+      "sourceNote": "De schoolpleinmetingen zijn een lokale lesopdracht; voorbeeldresultaten zijn niet aangeleverd als onderzoeksgegevens. Het RIVM en het Kennisportaal Klimaatadaptatie onderbouwen de rol van schaduw, verdamping en vegetatie bij hittestress; IVN Zeeland geeft een regionale ingang voor vergroening van schoolpleinen. Het verkoelende effect is afhankelijk van schaal, waterbeschikbaarheid, boomkroon, wind en meetlocatie.",
       "cohortGuidance": {
         "havo-1": {
           "label": "HAVO 1",
@@ -10680,11 +10688,11 @@
           "url": "https://doi.org/10.21945/CEC07DE4-20CF-46D2-A14E-AAF283343ADE"
         },
         {
-          "label": "WUR · Belang van bodemleven bij de aanleg van",
-          "url": "https://edepot.wur.nl/248032"
+          "label": "WUR · Ecologische functies van regenwormen in de bodem",
+          "url": "https://research.wur.nl/en/publications/ecological-functions-of-earthworms-in-soil/"
         }
       ],
-      "sourceNote": "De context is gebaseerd op gegevens en achtergrondinformatie van RIVM en WUR. Een klasdemonstratie is een model; de functies en effecten verschillen per regenwormgroep en bodemtype.",
+      "sourceNote": "De context is gebaseerd op RIVM-gegevens over regenwormen en Wageningen-onderzoek naar hun effecten op bodemstructuur, organische-stofverwerking en andere bodemorganismen. De klasdemonstratie is een model; functies en effecten verschillen per regenwormgroep en bodemtype.",
       "cohortGuidance": {
         "havo-1": {
           "label": "HAVO 1",
@@ -14606,15 +14614,15 @@
       ],
       "sources": [
         {
-          "label": "WUR · Belang van bodemleven bij de aanleg van natuurgras sportvelden",
-          "url": "https://edepot.wur.nl/248032"
+          "label": "WUR · Arbusculaire mycorrhiza: water- en nutriëntenopname",
+          "url": "https://edepot.wur.nl/632395"
         },
         {
-          "label": "WUR · Ecologie van bosbodems",
-          "url": "https://edepot.wur.nl/349610"
+          "label": "WUR · Recente inzichten in de ecologische werking van mycorrhiza",
+          "url": "https://edepot.wur.nl/633585"
         }
       ],
-      "sourceNote": "De biologische achtergrond is ontleend aan Wageningen-onderzoek. De opdracht gebruikt fictieve groeigegevens. De uitkomst van mycorrhiza is afhankelijk van plantensoort, bodem en bemesting; het is geen universeel groeimiddel.",
+      "sourceNote": "De biologische achtergrond is ontleend aan Wageningen-onderzoek naar arbusculaire mycorrhiza, de uitwisseling van koolstofverbindingen en de opname van onder meer fosfaat en water. De opdracht gebruikt fictieve groeigegevens. Het effect hangt af van plantensoort, schimmel, bodem, fosfaatbeschikbaarheid en beheer; mycorrhiza is geen universeel groeimiddel.",
       "cohortGuidance": {
         "havo-1": {
           "label": "HAVO 1",
