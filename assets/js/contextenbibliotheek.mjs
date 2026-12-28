@@ -98,6 +98,12 @@ export function buildContextenbibliotheekEntries(data) {
         useFor,
         goalLinks,
         biologyConcepts: unique(context.biologyConcepts),
+        contextAreas: unique(context.contextAreas),
+        syllabusLinks: Array.isArray(context.syllabusLinks) ? context.syllabusLinks : [],
+        examSkills: Array.isArray(context.examSkills) ? context.examSkills : [],
+        learnerRole: String(context.learnerRole || ""),
+        conceptualPath: String(context.conceptualPath || ""),
+        transferTask: String(context.transferTask || ""),
         sources: (Array.isArray(context.sources) ? context.sources : [])
           .filter(source => source && source.label && safeExternalUrl(source.url))
           .map(source => ({ label: String(source.label), url: safeExternalUrl(source.url) })),
