@@ -281,6 +281,10 @@ const mockModule = [
     assert.equal(new Set(cohortTexts).size, 5, "De vijf bovenbouwprofielen moeten inhoudelijk verschillen.");
     await page.locator("#cb-filter-cohort").selectOption("");
 
+    await page.setViewportSize({ width: 1180, height: 900 });
+    const laptopLayout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
+    assert.ok(laptopLayout.width <= laptopLayout.viewport, "De contextenbibliotheek mag op laptopbreedte geen horizontale overflow veroorzaken.");
+
     await page.setViewportSize({ width: 390, height: 844 });
     const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(layout.width <= layout.viewport, "De contextenbibliotheek mag op mobiel geen horizontale overflow veroorzaken.");
