@@ -959,7 +959,24 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   taxonomyWithSecondOption.levels.havo["2028"].endterms[0].concepts.push("P3.3 Biodiversiteit");
   const syllabusWithSecondOption = havoP3SpecificationText +
     "\nP3.3 Biodiversiteit\nSpecificatie\n1 benoemen welke organismen in het ecosysteem voorkomen.";
-  const retrievalMiss = validateSyllabusResult(result, {
+  const insufficientShortlist = validateSyllabusResult(result, {
+    question, taxonomy: taxonomyWithSecondOption, level: "havo",
+    specificationText: syllabusWithSecondOption,
+    candidateLonglist: [
+      { specification_ref: "P3.2, specificatie 1" },
+      { specification_ref: "P3.3, specificatie 1" }
+    ],
+    requireSelectionTrace: true
+  });
+  assert.ok(insufficientShortlist.errors.includes("selection_trace_shortlist_missing_or_invalid"),
+    "Bij meerdere officiële opties mag het model niet alleen de eindkeuze teruggeven.");
+
+  const retrievalTrace = structuredClone(result);
+  retrievalTrace.selection_trace.shortlist.push({
+    specification_ref: "P3.3, specificatie 1",
+    rationale: "Dit is een serieus alternatief omdat de vraag ook biodiversiteit van het ecosysteem behandelt."
+  });
+  const retrievalMiss = validateSyllabusResult(retrievalTrace, {
     question, taxonomy: taxonomyWithSecondOption, level: "havo",
     specificationText: syllabusWithSecondOption,
     candidateLonglist: [{ specification_ref: "P3.3, specificatie 1" }],
