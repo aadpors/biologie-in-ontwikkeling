@@ -170,12 +170,15 @@ export function mountContextenbibliotheek(options) {
   const goalFilter = root.querySelector("#cb-filter-goal");
   const conceptFilter = root.querySelector("#cb-filter-concept");
   const cohortFilter = root.querySelector("#cb-filter-cohort");
+  const contextAreaFilter = root.querySelector("#cb-filter-context-area");
+  const syllabusPartFilter = root.querySelector("#cb-filter-syllabus-part");
   const resultsRoot = root.querySelector("#cb-context-results");
   const detailRoot = root.querySelector("#cb-context-detail");
   const resultCount = root.querySelector("#cb-library-count");
 
   if (!search || !originFilter || !levelFilter || !purposeFilter || !goalFilter ||
-      !conceptFilter || !cohortFilter || !resultsRoot || !detailRoot || !resultCount) {
+      !conceptFilter || !cohortFilter || !contextAreaFilter || !syllabusPartFilter ||
+      !resultsRoot || !detailRoot || !resultCount) {
     return { entries };
   }
 
@@ -204,6 +207,12 @@ export function mountContextenbibliotheek(options) {
   fillSelect(cohortFilter, "Alle leerjaren", COHORTS.map(cohort => ({
     value: cohort.value, label: cohort.label
   })));
+  fillSelect(contextAreaFilter, "Alle contextgebieden",
+    uniqueOptions(entries, "contextAreas", (entry, area) => area));
+  fillSelect(syllabusPartFilter, "CE en SE", [
+    { value: "CE", label: "Centraal examen (CE)" },
+    { value: "SE", label: "Schoolexamen (SE)" }
+  ]);
 
   let selectedId = null;
 
@@ -215,6 +224,8 @@ export function mountContextenbibliotheek(options) {
     const goal = goalFilter.value;
     const concept = conceptFilter.value;
     const cohort = cohortFilter.value;
+    const contextArea = contextAreaFilter.value;
+    const syllabusPart = syllabusPartFilter.value;
 
     return entries.filter(entry => {
       if (origin && entry.origin !== origin) return false;
@@ -229,6 +240,8 @@ export function mountContextenbibliotheek(options) {
       }
       if (concept && !entry.biologyConcepts.includes(concept)) return false;
       if (cohort && !entry.cohortGuidance[cohort]) return false;
+      if (contextArea && !entry.contextAreas.includes(contextArea)) return false;
+      if (syllabusPart && !entry.syllabusLinks.some(link => link.assessmentPart === syllabusPart)) return false;
       if (term && !entry.searchText.includes(term)) return false;
       return true;
     });
@@ -392,7 +405,7 @@ export function mountContextenbibliotheek(options) {
     render();
   });
 
-  for (const control of [search, originFilter, levelFilter, purposeFilter, goalFilter, conceptFilter, cohortFilter]) {
+  for (const control of [search, originFilter, levelFilter, purposeFilter, goalFilter, conceptFilter, cohortFilter, contextAreaFilter, syllabusPartFilter]) {
     control.addEventListener(control === search ? "input" : "change", render);
   }
 
