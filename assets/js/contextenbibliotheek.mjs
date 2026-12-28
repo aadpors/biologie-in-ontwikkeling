@@ -241,7 +241,8 @@ export function mountContextenbibliotheek(options) {
       if (concept && !entry.biologyConcepts.includes(concept)) return false;
       if (cohort && !entry.cohortGuidance[cohort]) return false;
       if (contextArea && !entry.contextAreas.includes(contextArea)) return false;
-      if (syllabusPart && !entry.syllabusLinks.some(link => link.assessmentPart === syllabusPart)) return false;
+      if (syllabusPart && !entry.syllabusLinks.some(link =>
+        link.assessmentPart === syllabusPart && (!level || link.track === level))) return false;
       if (term && !entry.searchText.includes(term)) return false;
       return true;
     });
