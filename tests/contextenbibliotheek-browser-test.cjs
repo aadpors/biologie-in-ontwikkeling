@@ -198,8 +198,8 @@ const mockModule = [
     await page.locator("#cb-filter-search").fill("Van stamcel naar bètacel");
     await waitForCount(1);
     const betaCellDetail = await page.locator("#cb-context-detail").innerText();
-    assert.match(betaCellDetail, /HAVO · CE · M3 \\(C1\\)/);
-    assert.match(betaCellDetail, /VWO · CE · M3 \\(C1\\)/);
+    assert.ok(betaCellDetail.includes("HAVO · CE · M3 (C1)"));
+    assert.ok(betaCellDetail.includes("VWO · CE · M3 (C1)"));
     assert.match(betaCellDetail, /geen algemene genezing/i);
     await page.locator("#cb-filter-cohort").selectOption("vwo-6");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
@@ -209,8 +209,8 @@ const mockModule = [
     await page.locator("#cb-filter-search").fill("Kleur en partnerkeuze bij cichliden");
     await waitForCount(1);
     const cichlidDetail = await page.locator("#cb-context-detail").innerText();
-    assert.match(cichlidDetail, /HAVO · CE · P4 \\(F2\\)/);
-    assert.match(cichlidDetail, /VWO · CE · P4 \\(F2\\)/);
+    assert.ok(cichlidDetail.includes("HAVO · CE · P4 (F2)"));
+    assert.ok(cichlidDetail.includes("VWO · CE · P4 (F2)"));
     assert.match(cichlidDetail, /reproductieve isolatie/i);
     assert.match(cichlidDetail, /tegenstrijdige/i);
 
