@@ -200,11 +200,13 @@ const mockModule = [
     const betaCellDetail = await page.locator("#cb-context-detail").innerText();
     assert.ok(betaCellDetail.includes("HAVO · CE · M3 (C1)"));
     assert.ok(betaCellDetail.includes("VWO · CE · M3 (C1)"));
-    assert.ok(betaCellDetail.includes("A15 · HAVO · Contexten"));\n    assert.match(betaCellDetail, /Vaardigheden uit domein A/);\n    assert.match(betaCellDetail, /A1 · Informatievaardigheden/);
+    assert.ok(betaCellDetail.includes("A15 · HAVO · Contexten"));
+    assert.match(betaCellDetail, /Vaardigheden uit domein A/);
+    assert.match(betaCellDetail, /A1 · Informatievaardigheden/);
     assert.ok(betaCellDetail.includes("A16 · VWO · Contexten"));
     assert.ok(betaCellDetail.includes("A16 · HAVO · Kennisontwikkeling en -toepassing"));
     assert.ok(betaCellDetail.includes("A15 · VWO · Kennisontwikkeling en -toepassing"));
-    assert.match(betaCellDetail, /geen algemene genezing/i);
+    assert.match(betaCellDetail, /geen bewezen algemene genezing/i);
     await page.locator("#cb-filter-cohort").selectOption("vwo-6");
     assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
     assert.match(await page.locator("#cb-context-detail").innerText(), /VWO 6/);
