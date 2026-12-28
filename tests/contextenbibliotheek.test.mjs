@@ -445,8 +445,14 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
     }
     for (const [cohort, profile] of Object.entries(entry.cohortGuidance)) {
       const track = cohort.startsWith("havo") ? "havo" : "vwo";
+      const year = cohort.split("-")[1];
+      const levelLabel = track === "havo" ? "Havo" : "Vwo";
       assert.equal(profile.participantRole, entry.contextRoles[track]?.role || "",
         entry.id + ": deelnemersrol past niet bij " + cohort);
+      for (const field of ["priorKnowledge", "lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
+        assert.doesNotMatch(profile[field], new RegExp("^" + levelLabel + "\\s+" + year + "\\s*(?:–|:)", "i"),
+          entry.id + ": " + cohort + " mag de leerjaarkop niet in " + field + " herhalen.");
+      }
     }
     if (entry.cohortGuidance["havo-5"]) {
       const havo5 = entry.cohortGuidance["havo-5"];
@@ -461,8 +467,8 @@ test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfe
         entry.id + ": havo 5-lesaanpak mag niet identiek zijn aan de leerlingopdracht.");
       assert.ok(havo5.lessonApproach.includes("gegevens") && havo5.lessonApproach.includes("biologische begrippen"),
         entry.id + ": havo 5-lesaanpak moet gegevens en biologische begrippen verbinden.");
-      assert.equal((havo5.lessonApproach.match(/Havo 5:/g) || []).length, 1,
-        entry.id + ": havo 5-lesaanpak mag de leerjaarkop niet dubbel herhalen.");
+      assert.doesNotMatch(havo5.lessonApproach, /^Havo 5:/,
+        entry.id + ": havo 5-lesaanpak mag de leerjaarkop niet herhalen.");
     }
     assert.ok(entry.conceptualPath && entry.conceptualPath.includes("→"), entry.id + ": conceptuele lijn ontbreekt.");
     assert.ok(entry.transferTask && entry.transferTask.length > 60, entry.id + ": transfer naar een tweede context ontbreekt.");
