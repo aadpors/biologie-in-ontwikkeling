@@ -1676,6 +1676,11 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   const group = { exam: { level: "havo" }, context: { text: "Context voor de vraag." } };
   const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy: reviewTaxonomy });
   assert.match(syllabusPrompts.primary.outputSchema.current.evidence, /minstens 20 tekens/);
+  assert.equal(syllabusPrompts.primary.candidateLonglist.length, 20);
+  assert.equal(syllabusPrompts.reviewer.candidateLonglist.length, 20);
+  assert.deepEqual(syllabusPrompts.primary.candidateLonglist, syllabusPrompts.reviewer.candidateLonglist);
+  assert.ok(syllabusPrompts.primary.outputSchema.selection_trace.shortlist[0].rationale.includes("20 tekens"));
+  assert.match(syllabusPrompts.system, /longlist.*shortlist/s);
   assert.deepEqual(syllabusPrompts.primary.outputSchema.current.additional_matches, []);
   assert.match(syllabusPrompts.primary.outputSchema.current.additional_match_item_schema.evidence, /minstens 20 tekens/);
   assert.deepEqual(
