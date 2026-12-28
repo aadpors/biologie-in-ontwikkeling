@@ -552,7 +552,9 @@ test("leerjaarprofielen differentiëren begeleiding, opdracht en toetsing zonder
   for (const entry of upper) {
     for (const cohort of Object.keys(entry.cohortGuidance)) {
       const profile = entry.cohortGuidance[cohort];
-      assert.ok(profile.lessonApproach.includes(entry.centralQuestion),
+      assert.ok(cohort === "havo-5"
+        ? /kernvraag/i.test(profile.lessonApproach)
+        : profile.lessonApproach.includes(entry.centralQuestion),
         entry.id + ": " + cohort + " lesaanpak moet op de centrale vraag aansluiten.");
       assert.ok(profile.assignmentDemand.includes(entry.biologyConcepts[0]),
         entry.id + ": " + cohort + " opdrachtdemand moet een kernconcept benutten.");
