@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 82);
+  assert.equal(entries.length, 92);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
@@ -31,7 +31,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
 test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 82, "Context-ID's moeten uniek zijn.");
+  assert.equal(new Set(ids).size, 92, "Context-ID's moeten uniek zijn.");
   for (const id of [
     "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
     "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
@@ -264,4 +264,44 @@ test("de vierde uitbreiding vult ontbrekende examenonderdelen en SE-contexten aa
   assert.equal(status("kwelder-successie-westerschelde", "havo", "P2"), "SE");
   assert.equal(status("kwelder-successie-westerschelde", "vwo", "P2"), "CE");
   assert.equal(status("biodiversiteit-oeverindex", "vwo", "P5"), "SE");
+});
+ 
+test("de vijfde uitbreiding verbreedt genetica, gedrag, gezondheid, ecologie en voedselproductie", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const addedIds = ["mrna-vaccin-eiwitsynthese","mitochondriale-overerving-energie","uv-schade-dna-herstel","biologische-klok-licht-melatonine","scholekster-gedrag-ethogram","seksualiteit-gezondheid-grenzen","botweefsel-remodellering-belasting","mosselkweek-oosterschelde-nutriënten","microalgen-omega3-voedselproductie","influenza-antigene-verandering"];
+  for (const id of addedIds) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry, "Ontbrekende vijfde uitbreiding: " + id);
+    assert.ok(entry.sources.length >= 4, id + ": minimaal vier inhoudelijke of officiële bronnen vereist.");
+    assert.ok(entry.lessonIdea && entry.assignmentIdea && entry.assessmentIdea, id + ": lesingang, opdracht of toetsvraag ontbreekt.");
+    assert.ok(entry.contextAreas.length > 0 && entry.examSkills.length > 0, id + ": contextgebieden of vaardigheden ontbreken.");
+    assert.deepEqual(Object.keys(entry.cohortGuidance).sort(),
+      ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"].sort(), id + ": alle vijf bovenbouwprofielen zijn vereist.");
+    for (const [cohort, profile] of Object.entries(entry.cohortGuidance)) {
+      for (const key of ["priorKnowledge", "contentFocus", "lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
+        assert.ok(profile[key], id + ": " + cohort + " mist " + key);
+      }
+    }
+    for (const source of entry.sources) assert.match(source.url, /^https:\/\//, id + ": bron moet HTTPS gebruiken.");
+    for (const link of entry.syllabusLinks) {
+      assert.ok(["havo", "vwo"].includes(link.track) && ["CE", "SE"].includes(link.assessmentPart));
+      assert.ok(link.newCode && link.oldCode && link.title && link.rationale && link.reference);
+      if (link.assessmentPart === "CE") assert.match(link.reference, /CvTE-syllabus.*2028.*versie 2/i);
+      else assert.match(link.reference, /Examenprogramma.*schoolexamen/i);
+    }
+  }
+  const linkStatus = (id, track, code) => entries.find(item => item.id === id)
+    .syllabusLinks.find(link => link.track === track && link.newCode === code)?.assessmentPart;
+  assert.equal(linkStatus("mrna-vaccin-eiwitsynthese", "havo", "M1"), "SE");
+  assert.equal(linkStatus("mrna-vaccin-eiwitsynthese", "vwo", "M1"), "CE");
+  assert.equal(linkStatus("seksualiteit-gezondheid-grenzen", "havo", "O8"), "SE");
+  assert.equal(linkStatus("seksualiteit-gezondheid-grenzen", "vwo", "O8"), "SE");
+  assert.equal(linkStatus("mosselkweek-oosterschelde-nutriënten", "havo", "P2"), "SE");
+  assert.equal(linkStatus("mosselkweek-oosterschelde-nutriënten", "vwo", "P2"), "CE");
+  assert.equal(linkStatus("scholekster-gedrag-ethogram", "havo", "O7"), "SE");
+  assert.equal(linkStatus("scholekster-gedrag-ethogram", "vwo", "O7"), "SE");
+  const sexuality = entries.find(item => item.id === "seksualiteit-gezondheid-grenzen");
+  assert.match(sexuality.sourceNote, /docentgestuurd/i);
+  assert.match(sexuality.sourceNote, /persoonlijke ervaringen/i);
+  assert.equal(addedIds.length, 10);
 });
