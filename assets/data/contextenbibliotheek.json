@@ -5341,6 +5341,613 @@
           "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord koppelt het patroon aan de achtergrond en aan de interactie tussen predator en prooi, en beschrijft dat natuurlijke selectie op erfelijke variatie kan werken. Het dier kiest of verandert zijn kleur niet doelgericht."
         }
       }
+    },
+    {
+      "id": "menstruatiecyclus-hormonen",
+      "title": "De menstruatiecyclus: hoe veranderen baarmoeder en eierstokken?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Sense.info",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "menstruatie",
+        "menstruatiecyclus",
+        "eierstokken",
+        "baarmoeder",
+        "hormonen",
+        "eisprong",
+        "baarmoederslijmvlies"
+      ],
+      "centralQuestion": "Welke veranderingen vinden tijdens een menstruatiecyclus plaats in de eierstokken en de baarmoeder?",
+      "context": "De menstruatiecyclus loopt vanaf de eerste dag van een menstruatie tot de eerste dag van de volgende. Tijdens de cyclus veranderen onder invloed van hormonen onder meer de eierstokken en het baarmoederslijmvlies. Er kan een eisprong plaatsvinden. De lengte en regelmaat van cycli verschilt tussen personen en kan in de eerste jaren na de eerste menstruatie wisselen. Leerlingen hoeven nooit persoonlijke informatie over hun cyclus te delen.",
+      "lessonIdea": "Gebruik een neutrale, schematische tijdlijn van één fictieve cyclus. Leg uit dat een cyclus niet bij iedereen precies even lang duurt en dat een schema een vereenvoudiging is. Bespreek de rol van hormonen, eierstokken en baarmoeder zonder persoonlijke ervaringen te bespreken of van leerlingen te vragen.",
+      "assignmentIdea": "Laat leerlingen een schema koppelen aan veranderingen in het baarmoederslijmvlies en de eisprong. Laat ze twee fictieve cyclustijdlijnen vergelijken en verklaren waarom een vast schema niet voor iedereen hetzelfde uitpakt.",
+      "assessmentIdea": "Beschrijf op hoofdlijnen wat er tijdens een menstruatiecyclus verandert in de eierstokken en de baarmoeder. Leg uit waarom de lengte van de cyclus per persoon en per keer kan verschillen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren de samenhang tussen hormonen en veranderingen in verschillende organen."
+        },
+        {
+          "code": "32A",
+          "rationale": "De werking van eierstokken en baarmoeder wordt biologisch behandeld."
+        },
+        {
+          "code": "32B",
+          "rationale": "De menstruatiecyclus is verbonden met menselijke voortplanting."
+        },
+        {
+          "code": "32D",
+          "rationale": "De context biedt betrouwbare, feitelijke informatie over seksuele en reproductieve gezondheid, met respect voor privacy en variatie."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Sense.info · Menstruatiecyclus",
+          "url": "https://sense.info/nl/seks-abc/menstruatiecyclus"
+        }
+      ],
+      "sourceNote": "De uitleg is gebaseerd op Sense.info. De cyclus is schematisch weergegeven en de gemiddelde duur is geen individuele norm. De les vraagt nooit naar persoonlijke menstruatie, gezondheid of ervaringen.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met de menstruatie als een lichamelijk proces dat bij een deel van de mensen voorkomt. Bespreek op hoofdlijnen dat de baarmoederwand verandert en soms wordt afgestoten.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen interpreteer twee fictieve cyclustijdlijnen en koppel veranderingen in eierstokken en baarmoeder aan de juiste fase. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord benoemt menstruatie, veranderingen in het baarmoederslijmvlies en de mogelijke eisprong. Het antwoord maakt duidelijk dat de gemiddelde cyclusduur geen vaste norm voor ieder individu is."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Introduceer eierstokken, baarmoeder, hormonen en eisprong met een eenvoudig schema. Laat leerlingen de grote stappen ordenen.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Introduceer eierstokken, baarmoeder, hormonen en eisprong met een eenvoudig schema. Laat leerlingen de grote stappen ordenen.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen interpreteer twee fictieve cyclustijdlijnen en koppel veranderingen in eierstokken en baarmoeder aan de juiste fase.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord benoemt menstruatie, veranderingen in het baarmoederslijmvlies en de mogelijke eisprong. Het antwoord maakt duidelijk dat de gemiddelde cyclusduur geen vaste norm voor ieder individu is."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Verbind de veranderingen in de eierstokken aan het baarmoederslijmvlies en bespreek waarom cycli in lengte en regelmaat verschillen.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Verbind de veranderingen in de eierstokken aan het baarmoederslijmvlies en bespreek waarom cycli in lengte en regelmaat verschillen.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen interpreteer twee fictieve cyclustijdlijnen en koppel veranderingen in eierstokken en baarmoeder aan de juiste fase.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord benoemt menstruatie, veranderingen in het baarmoederslijmvlies en de mogelijke eisprong. Het antwoord maakt duidelijk dat de gemiddelde cyclusduur geen vaste norm voor ieder individu is."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen de menstruatiecyclus beschrijven als een terugkerend proces met veranderingen in twee organen.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen interpreteer twee fictieve cyclustijdlijnen en koppel veranderingen in eierstokken en baarmoeder aan de juiste fase.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord benoemt menstruatie, veranderingen in het baarmoederslijmvlies en de mogelijke eisprong. Het antwoord maakt duidelijk dat de gemiddelde cyclusduur geen vaste norm voor ieder individu is."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Verbind hormonale signalen op hoofdlijnen aan veranderingen in eierstokken en baarmoederslijmvlies. Leerlingen interpreteren een eenvoudige tijdlijn.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Verbind hormonale signalen op hoofdlijnen aan veranderingen in eierstokken en baarmoederslijmvlies. Leerlingen interpreteren een eenvoudige tijdlijn.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen interpreteer twee fictieve cyclustijdlijnen en koppel veranderingen in eierstokken en baarmoeder aan de juiste fase.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord benoemt menstruatie, veranderingen in het baarmoederslijmvlies en de mogelijke eisprong. Het antwoord maakt duidelijk dat de gemiddelde cyclusduur geen vaste norm voor ieder individu is."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer de samenhang tussen hormonale regeling, eisprong en veranderingen in het baarmoederslijmvlies. Bespreek de beperkingen van een gemiddelde cyclus als model.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer de samenhang tussen hormonale regeling, eisprong en veranderingen in het baarmoederslijmvlies. Bespreek de beperkingen van een gemiddelde cyclus als model.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen interpreteer twee fictieve cyclustijdlijnen en koppel veranderingen in eierstokken en baarmoeder aan de juiste fase.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord benoemt menstruatie, veranderingen in het baarmoederslijmvlies en de mogelijke eisprong. Het antwoord maakt duidelijk dat de gemiddelde cyclusduur geen vaste norm voor ieder individu is."
+        }
+      }
+    },
+    {
+      "id": "soa-overdracht-en-preventie",
+      "title": "Soa's: hoe voorkom je overdracht en waarom is testen soms nodig?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Soa Aids Nederland en Rutgers",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "soa",
+        "bacteriën",
+        "virussen",
+        "overdracht",
+        "infectie",
+        "preventie",
+        "testen",
+        "consent"
+      ],
+      "centralQuestion": "Hoe kunnen sommige infecties bij seksueel contact worden overgedragen en welke maatregelen kunnen het risico verkleinen?",
+      "context": "Sommige bacteriën en virussen kunnen tijdens seksueel contact worden overgedragen. Niet iedere infectie geeft direct klachten. Een test kan nodig zijn om een infectie vast te stellen; de test verschilt per infectie. Condooms verkleinen de kans op veel soa's, maar bieden niet tegen iedere infectie volledige bescherming. Wederzijdse instemming, communicatie en respect voor grenzen horen bij gezonde seksuele relaties. De les gebruikt uitsluitend fictieve situaties.",
+      "lessonIdea": "Werk met een fictieve situatie waarin iemand betrouwbare informatie zoekt over een mogelijke infectie. Maak onderscheid tussen ziekteverwekker, overdracht, klachten en testen. Bespreek preventie feitelijk en zonder leerlingen naar persoonlijke ervaringen, relaties of testgeschiedenis te vragen.",
+      "assignmentIdea": "Laat leerlingen een infographic of beslisboom beoordelen op biologische juistheid: welke informatie gaat over overdracht, welke over preventie en welke over testen? Laat hen een veilig, respectvol advies formuleren voor een fictieve persoon die vragen heeft.",
+      "assessmentIdea": "Noem twee manieren om het risico op overdracht van soa's te verkleinen en leg uit waarom testen soms nodig is, ook wanneer iemand geen klachten merkt. Benoem het belang van wederzijdse instemming en respect voor grenzen.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29A",
+          "rationale": "De context behandelt een gezondheidsvraagstuk waarin betrouwbare informatie en preventie belangrijk zijn."
+        },
+        {
+          "code": "29D",
+          "rationale": "Leerlingen leren betrouwbare publieksinformatie onderscheiden van aannames of onjuiste claims."
+        },
+        {
+          "code": "29E",
+          "rationale": "De context gaat over het voorkomen van biologische infecties en het nemen van passende voorzorgsmaatregelen."
+        },
+        {
+          "code": "32A",
+          "rationale": "Bacteriën en virussen als ziekteverwekkers worden besproken."
+        },
+        {
+          "code": "32C",
+          "rationale": "Preventie, testen en behandeling zijn onderdeel van gezond leven."
+        },
+        {
+          "code": "32D",
+          "rationale": "Relationele en seksuele gezondheid, consent, communicatie en grenzen staan expliciet centraal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Soa Aids Nederland · Soa-test",
+          "url": "https://www.soaaids.nl/nl/soa-test"
+        },
+        {
+          "label": "Soa Aids Nederland · Hoe gaat een soa-test?",
+          "url": "https://www.soaaids.nl/nl/soa-test/hoe-gaat-soa-test"
+        },
+        {
+          "label": "Rutgers · Kennisdossier relationele en seksuele voorlichting",
+          "url": "https://rutgers.nl/kennis/kennisdossiers/relationele-en-seksuele-voorlichting/"
+        }
+      ],
+      "sourceNote": "De biologische en preventieve achtergrond is gebaseerd op Soa Aids Nederland; Rutgers onderbouwt de relationele component. De les is feitelijk, niet-grafisch en werkt alleen met fictieve casussen. Er worden geen persoonlijke gegevens of ervaringen gevraagd.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met het algemene begrip infectie en leg uit dat sommige ziekteverwekkers bij seksueel contact kunnen worden overgedragen. Gebruik neutrale, niet-grafische voorbeelden.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen beoordeel een fictieve informatiebron over soa's op biologische juistheid en formuleer een feitelijk, respectvol preventieadvies. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord maakt onderscheid tussen infectie en klachten, noemt dat testen per soa verschilt en beschrijft condooms als risicoreducerend maar niet als absolute bescherming tegen elke soa. Het betrekt respect en consent zonder persoonlijke aannames."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Verbind bacteriën en virussen aan overdracht en preventie. Bespreek waarom betrouwbare informatie belangrijk is en dat niet iedere infectie meteen klachten geeft.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Verbind bacteriën en virussen aan overdracht en preventie. Bespreek waarom betrouwbare informatie belangrijk is en dat niet iedere infectie meteen klachten geeft.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen beoordeel een fictieve informatiebron over soa's op biologische juistheid en formuleer een feitelijk, respectvol preventieadvies.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord maakt onderscheid tussen infectie en klachten, noemt dat testen per soa verschilt en beschrijft condooms als risicoreducerend maar niet als absolute bescherming tegen elke soa. Het betrekt respect en consent zonder persoonlijke aannames."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen informatie over preventie en testen vergelijken en oefenen met respectvolle communicatie, privacy en grenzen in fictieve situaties.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen informatie over preventie en testen vergelijken en oefenen met respectvolle communicatie, privacy en grenzen in fictieve situaties.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen beoordeel een fictieve informatiebron over soa's op biologische juistheid en formuleer een feitelijk, respectvol preventieadvies.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord maakt onderscheid tussen infectie en klachten, noemt dat testen per soa verschilt en beschrijft condooms als risicoreducerend maar niet als absolute bescherming tegen elke soa. Het betrekt respect en consent zonder persoonlijke aannames."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen onderscheid maken tussen ziekteverwekker, transmissieroute, infectie en symptomen.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen beoordeel een fictieve informatiebron over soa's op biologische juistheid en formuleer een feitelijk, respectvol preventieadvies.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord maakt onderscheid tussen infectie en klachten, noemt dat testen per soa verschilt en beschrijft condooms als risicoreducerend maar niet als absolute bescherming tegen elke soa. Het betrekt respect en consent zonder persoonlijke aannames."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Laat leerlingen uitleggen hoe preventiemaatregelen de kans op blootstelling kunnen verlagen en waarom testen afhankelijk is van de mogelijke infectie.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Laat leerlingen uitleggen hoe preventiemaatregelen de kans op blootstelling kunnen verlagen en waarom testen afhankelijk is van de mogelijke infectie.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen beoordeel een fictieve informatiebron over soa's op biologische juistheid en formuleer een feitelijk, respectvol preventieadvies.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord maakt onderscheid tussen infectie en klachten, noemt dat testen per soa verschilt en beschrijft condooms als risicoreducerend maar niet als absolute bescherming tegen elke soa. Het betrekt respect en consent zonder persoonlijke aannames."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer de beperkingen van preventiemiddelen en diagnostiek en verbind biologische kennis aan consent, verantwoordelijkheid en respectvolle relaties.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer de beperkingen van preventiemiddelen en diagnostiek en verbind biologische kennis aan consent, verantwoordelijkheid en respectvolle relaties.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen beoordeel een fictieve informatiebron over soa's op biologische juistheid en formuleer een feitelijk, respectvol preventieadvies.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord maakt onderscheid tussen infectie en klachten, noemt dat testen per soa verschilt en beschrijft condooms als risicoreducerend maar niet als absolute bescherming tegen elke soa. Het betrekt respect en consent zonder persoonlijke aannames."
+        }
+      }
+    },
+    {
+      "id": "vleermuizen-echolocatie",
+      "title": "Vleermuizen zien met geluid: hoe werkt echolocatie?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Zoogdiervereniging",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "vleermuizen",
+        "echolocatie",
+        "ultrasoon geluid",
+        "echo",
+        "gehoor",
+        "insecten",
+        "aanpassing"
+      ],
+      "centralQuestion": "Hoe kan een vleermuis in het donker obstakels en vliegende insecten waarnemen met behulp van geluid?",
+      "context": "Veel vleermuissoorten gebruiken echolocatie. Ze maken korte, hoge geluiden die voor mensen meestal niet hoorbaar zijn. Het geluid weerkaatst tegen objecten en prooien; de vleermuis vangt de echo op en gebruikt die informatie om de omgeving te verkennen en insecten te vinden. Vleermuizen gebruiken ook hun ogen en andere zintuigen; echolocatie vervangt niet alle andere waarneming.",
+      "lessonIdea": "Laat leerlingen eerst een eenvoudige echo-demonstratie of geluidssimulatie ervaren. Gebruik daarna een schema van geluid uitzenden, weerkaatsen en opvangen. Bespreek dat vleermuizen ultrasone geluiden gebruiken en dat een batdetector deze geluiden hoorbaar kan maken.",
+      "assignmentIdea": "Laat leerlingen een schema maken waarin een vleermuis een insect lokaliseert. Geef een eenvoudige tijdsreeks van uitgezonden geluid en ontvangen echo en laat leerlingen verklaren hoe afstand en richting kunnen worden afgeleid.",
+      "assessmentIdea": "Beschrijf de drie stappen van echolocatie en leg uit hoe echo-informatie een vleermuis helpt om insecten of obstakels te vinden.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren de relatie tussen geluid, echo, gehoor en gedrag."
+        },
+        {
+          "code": "29C",
+          "rationale": "Geluidssignalen en een eenvoudig echolocatiemodel kunnen worden onderzocht."
+        },
+        {
+          "code": "32A",
+          "rationale": "De bouw en werking van zintuigen en het gedrag van vleermuizen staan centraal."
+        },
+        {
+          "code": "33C",
+          "rationale": "Echolocatie is een aanpassing die vleermuizen helpt insecten te vangen in hun ecosysteem."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Zoogdiervereniging · Spreekbeurtinformatie over vleermuizen",
+          "url": "https://www.zoogdiervereniging.nl/sites/default/files/imce/nieuwesite/Zoogdiersoorten/Vleermuizen%20algemeen/downloads/20120112_SpreekbeurtPakket_Vleermuizen_HvdPols_Zoogdiervereniging.pdf"
+        }
+      ],
+      "sourceNote": "De achtergrond is gebaseerd op de Zoogdiervereniging. De geluidsdemonstratie is een vereenvoudigd model; echte vleermuizen gebruiken soortspecifieke signalen en verwerken meer informatie dan in de klasproef zichtbaar is.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met de vraag hoe een dier in het donker kan jagen. Laat leerlingen bedenken welke informatie geluid kan opleveren.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen teken de route van een geluidspuls en de terugkerende echo en verklaar hoe een vleermuis daarmee een insect kan lokaliseren. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord beschrijft het uitzenden van geluid, weerkaatsing en het opvangen van de echo. De leerling legt uit dat de informatie via het gehoor wordt verwerkt en dat echolocatie niet betekent dat vleermuizen blind zijn."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Introduceer echolocatie met de stappen geluid uitzenden, echo ontvangen en reageren. Laat zien dat het gehoor hierbij belangrijk is.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Introduceer echolocatie met de stappen geluid uitzenden, echo ontvangen en reageren. Laat zien dat het gehoor hierbij belangrijk is.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen teken de route van een geluidspuls en de terugkerende echo en verklaar hoe een vleermuis daarmee een insect kan lokaliseren.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord beschrijft het uitzenden van geluid, weerkaatsing en het opvangen van de echo. De leerling legt uit dat de informatie via het gehoor wordt verwerkt en dat echolocatie niet betekent dat vleermuizen blind zijn."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Verbind de echo aan het vinden van insecten en obstakels en bespreek waarom een batdetector nodig is om veel vleermuisgeluiden te horen.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Verbind de echo aan het vinden van insecten en obstakels en bespreek waarom een batdetector nodig is om veel vleermuisgeluiden te horen.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen teken de route van een geluidspuls en de terugkerende echo en verklaar hoe een vleermuis daarmee een insect kan lokaliseren.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord beschrijft het uitzenden van geluid, weerkaatsing en het opvangen van de echo. De leerling legt uit dat de informatie via het gehoor wordt verwerkt en dat echolocatie niet betekent dat vleermuizen blind zijn."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen onderscheid maken tussen geluid dat wordt uitgezonden en geluid dat als echo wordt ontvangen.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen teken de route van een geluidspuls en de terugkerende echo en verklaar hoe een vleermuis daarmee een insect kan lokaliseren.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord beschrijft het uitzenden van geluid, weerkaatsing en het opvangen van de echo. De leerling legt uit dat de informatie via het gehoor wordt verwerkt en dat echolocatie niet betekent dat vleermuizen blind zijn."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Verbind frequentie, echo en gehoor aan de waarneming van prooien en obstakels. Gebruik een eenvoudig afstandsmodel.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Verbind frequentie, echo en gehoor aan de waarneming van prooien en obstakels. Gebruik een eenvoudig afstandsmodel.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen teken de route van een geluidspuls en de terugkerende echo en verklaar hoe een vleermuis daarmee een insect kan lokaliseren.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord beschrijft het uitzenden van geluid, weerkaatsing en het opvangen van de echo. De leerling legt uit dat de informatie via het gehoor wordt verwerkt en dat echolocatie niet betekent dat vleermuizen blind zijn."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer hoe echolocatie informatie geeft over de omgeving en bespreek de beperkingen van een eenvoudige geluidsdemonstratie ten opzichte van het biologische systeem.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer hoe echolocatie informatie geeft over de omgeving en bespreek de beperkingen van een eenvoudige geluidsdemonstratie ten opzichte van het biologische systeem.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen teken de route van een geluidspuls en de terugkerende echo en verklaar hoe een vleermuis daarmee een insect kan lokaliseren.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord beschrijft het uitzenden van geluid, weerkaatsing en het opvangen van de echo. De leerling legt uit dat de informatie via het gehoor wordt verwerkt en dat echolocatie niet betekent dat vleermuizen blind zijn."
+        }
+      }
+    },
+    {
+      "id": "egel-winterslaap-vetreserves",
+      "title": "De egel in de winter: hoe overleeft een zoogdier maanden met weinig voedsel?",
+      "origin": "source",
+      "originLabel": "Onderzoekscontext · Egelbescherming Nederland",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "winterslaap",
+        "lichaamstemperatuur",
+        "hartslag",
+        "ademhaling",
+        "stofwisseling",
+        "vetreserves",
+        "seizoenen"
+      ],
+      "centralQuestion": "Hoe kan een egel een periode met weinig voedsel overleven door in winterslaap te gaan?",
+      "context": "Egels bouwen in het najaar vetreserves op. Tijdens de winterslaap daalt hun lichaamstemperatuur en vertragen onder meer hartslag, ademhaling en stofwisseling. Daardoor gebruiken ze veel minder energie. Winterslaap is geen gewone lange slaap: egels kunnen tussentijds wakker worden. Het moment waarop ze in winterslaap gaan, hangt onder andere samen met seizoen, temperatuur en de toestand van het dier.",
+      "lessonIdea": "Gebruik een tijdlijn van najaar tot voorjaar en een eenvoudige tabel met hartslag en lichaamstemperatuur vóór en tijdens winterslaap. Laat leerlingen voorspellen waarom vetreserves nodig zijn. Bespreek dat egels beschermde wilde dieren zijn en niet uit hun verblijf mogen worden gehaald of verstoord.",
+      "assignmentIdea": "Laat leerlingen fictieve meetgegevens van lichaamstemperatuur, hartslag en vetreserve vóór en tijdens winterslaap vergelijken. Ze verklaren hoe een lagere stofwisseling energie bespaart.",
+      "assessmentIdea": "Leg uit hoe veranderingen in lichaamstemperatuur, hartslag en stofwisseling een egel helpen om de winter met weinig voedsel te overleven.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29B",
+          "rationale": "Leerlingen verklaren hoe fysiologische veranderingen het energieverbruik beïnvloeden."
+        },
+        {
+          "code": "29C",
+          "rationale": "Meetgegevens van lichaamstemperatuur, hartslag en ademhaling kunnen worden vergeleken."
+        },
+        {
+          "code": "32A",
+          "rationale": "De fysiologie en het seizoensgedrag van een zoogdier worden behandeld."
+        },
+        {
+          "code": "33B",
+          "rationale": "Seizoensveranderingen beïnvloeden voedselbeschikbaarheid en activiteit."
+        },
+        {
+          "code": "33C",
+          "rationale": "Winterslaap is een aanpassing aan veranderende omstandigheden in het ecosysteem."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Egelbescherming Nederland · De egel",
+          "url": "https://www.egelbescherming.nl/de-egel/de-egel-algemene-informatie/"
+        }
+      ],
+      "sourceNote": "De achtergrond is gebaseerd op Egelbescherming Nederland. Meetwaarden zijn afhankelijk van omstandigheden en dier; de klas gebruikt alleen fictieve gegevens. Egels mogen niet worden gevangen, verplaatst of uit hun rustplaats gehaald.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met het probleem dat er in de winter minder voedsel beschikbaar is. Laat leerlingen beschrijven hoe een egel zich daarop kan voorbereiden.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen interpreteer gegevens vóór en tijdens winterslaap en verklaar hoe een lagere stofwisseling energie bespaart. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord verbindt de daling van lichaamstemperatuur en activiteit van organen aan een lager energieverbruik en benoemt vetreserves als energiebron. Het verwart winterslaap niet met gewone slaap."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Introduceer vetreserves en leg uit dat hartslag, ademhaling en lichaamstemperatuur tijdens winterslaap sterk kunnen dalen.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Introduceer vetreserves en leg uit dat hartslag, ademhaling en lichaamstemperatuur tijdens winterslaap sterk kunnen dalen.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen interpreteer gegevens vóór en tijdens winterslaap en verklaar hoe een lagere stofwisseling energie bespaart.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord verbindt de daling van lichaamstemperatuur en activiteit van organen aan een lager energieverbruik en benoemt vetreserves als energiebron. Het verwart winterslaap niet met gewone slaap."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen meetgegevens vergelijken en verklaren waarom winterslaap energie bespaart en waarom verstoring nadelig kan zijn.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen meetgegevens vergelijken en verklaren waarom winterslaap energie bespaart en waarom verstoring nadelig kan zijn.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen interpreteer gegevens vóór en tijdens winterslaap en verklaar hoe een lagere stofwisseling energie bespaart.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord verbindt de daling van lichaamstemperatuur en activiteit van organen aan een lager energieverbruik en benoemt vetreserves als energiebron. Het verwart winterslaap niet met gewone slaap."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen winterslaap onderscheiden van gewone slaap en beschrijven welke veranderingen in het lichaam optreden.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen interpreteer gegevens vóór en tijdens winterslaap en verklaar hoe een lagere stofwisseling energie bespaart.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord verbindt de daling van lichaamstemperatuur en activiteit van organen aan een lager energieverbruik en benoemt vetreserves als energiebron. Het verwart winterslaap niet met gewone slaap."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Verbind lagere lichaamstemperatuur en stofwisseling aan een kleiner energieverbruik en bespreek de rol van vetreserves.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Verbind lagere lichaamstemperatuur en stofwisseling aan een kleiner energieverbruik en bespreek de rol van vetreserves.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen interpreteer gegevens vóór en tijdens winterslaap en verklaar hoe een lagere stofwisseling energie bespaart.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord verbindt de daling van lichaamstemperatuur en activiteit van organen aan een lager energieverbruik en benoemt vetreserves als energiebron. Het verwart winterslaap niet met gewone slaap."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer de relatie tussen seizoen, energiehuishouding en fysiologische regulatie. Laat leerlingen meetgegevens beoordelen en benoem dat timing en duur per dier kunnen verschillen.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer de relatie tussen seizoen, energiehuishouding en fysiologische regulatie. Laat leerlingen meetgegevens beoordelen en benoem dat timing en duur per dier kunnen verschillen.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen interpreteer gegevens vóór en tijdens winterslaap en verklaar hoe een lagere stofwisseling energie bespaart.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord verbindt de daling van lichaamstemperatuur en activiteit van organen aan een lager energieverbruik en benoemt vetreserves als energiebron. Het verwart winterslaap niet met gewone slaap."
+        }
+      }
+    },
+    {
+      "id": "natuurkalender-seizoensritme",
+      "title": "De natuur loopt eerder uit: wat gebeurt er met bloei, vlinders en vogeltrek?",
+      "origin": "onderzoekscontext",
+      "originLabel": "Onderzoekscontext · De Natuurkalender en Wageningen University",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "biologyConcepts": [
+        "fenologie",
+        "seizoenen",
+        "bloeitijd",
+        "bladontplooiing",
+        "trekgedrag",
+        "klimaat",
+        "soortinteracties"
+      ],
+      "centralQuestion": "Hoe kunnen warmere voorjaren het moment veranderen waarop planten bloeien en dieren actief worden?",
+      "context": "De Natuurkalender verzamelt waarnemingen van terugkerende gebeurtenissen in de natuur, zoals eerste bloei, bladontplooiing, aankomst van trekvogels en het verschijnen van vlinders. Het precieze moment varieert van jaar tot jaar en van plek tot plek. Temperatuur, neerslag, zonlicht en soortspecifieke eigenschappen spelen een rol. Als soorten niet op hetzelfde moment op seizoensveranderingen reageren, kunnen onderlinge relaties veranderen.",
+      "lessonIdea": "Laat leerlingen een waarnemingsreeks van eerste bloei of eerste vlinder bekijken. Maak onderscheid tussen één vroeg waarnemingsjaar en een langetermijntrend. Bespreek dat niet alle soorten in dezelfde mate of op hetzelfde moment reageren.",
+      "assignmentIdea": "Geef een dataset met eerste bloei van een plant en eerste waarneming van een insect over meerdere jaren. Laat leerlingen trends beschrijven, mogelijke verklaringen formuleren en aangeven waarom langere meetreeksen en meerdere locaties nodig zijn.",
+      "assessmentIdea": "Leg uit wat fenologie onderzoekt en beschrijf hoe een warmer voorjaar de timing van bloei of dieractiviteit kan beïnvloeden. Noem waarom één waarneming geen bewijs is voor een langetermijntrend.",
+      "differentiation": {
+        "havo": "Werk met concrete waarnemingen en overzichtelijke gegevens. Bouw verklaringen stapsgewijs op en geef waar nodig een schema of woordbank.",
+        "vwo": "Laat leerlingen eerder zelfstandig modellen en gegevens combineren, mechanismen verklaren en beperkingen of alternatieve verklaringen bespreken."
+      },
+      "goalLinks": [
+        {
+          "code": "29A",
+          "rationale": "De context verbindt klimaatverandering met veranderingen in natuur en biodiversiteit."
+        },
+        {
+          "code": "29B",
+          "rationale": "Leerlingen analyseren relaties tussen seizoensfactoren, organismen en interacties."
+        },
+        {
+          "code": "29C",
+          "rationale": "De kern van de context is het verzamelen en analyseren van herhaalde waarnemingen."
+        },
+        {
+          "code": "29D",
+          "rationale": "Leerlingen beoordelen langetermijngegevens, onzekerheid en het verschil tussen variatie en trend."
+        },
+        {
+          "code": "32B",
+          "rationale": "Seizoensgebonden voortplanting, bloei en levenscycli kunnen worden gekoppeld aan fenologie."
+        },
+        {
+          "code": "33B",
+          "rationale": "Temperatuur en klimaat beïnvloeden de jaarlijkse timing van natuurverschijnselen."
+        },
+        {
+          "code": "33C",
+          "rationale": "Verschillen in timing kunnen gevolgen hebben voor bestuiving, voedselrelaties en andere ecosysteeminteracties."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Nature Today · Over De Natuurkalender",
+          "url": "https://www.naturetoday.com/intl/nl/observations/natuurkalender/about-de-natuurkalender"
+        },
+        {
+          "label": "WUR · De Natuurkalender",
+          "url": "https://research.wur.nl/en/publications/de-natuurkalender/"
+        }
+      ],
+      "sourceNote": "De achtergrond is gebaseerd op De Natuurkalender en Wageningen University. Gebruik meerjarige waarnemingen: een vroege bloei in één jaar is niet genoeg om een klimaattrend of ecologische mismatch vast te stellen.",
+      "cohortGuidance": {
+        "havo-1": {
+          "label": "HAVO 1",
+          "expectedLevel": "basis met veel begeleiding",
+          "priorKnowledge": "Ga niet uit van formele voorkennis van de genoemde biologische begrippen. Activeer alledaagse ervaringen en controleer eerst wat leerlingen al weten.",
+          "contentFocus": "Begin met herkenbare verschijnselen zoals sneeuwklokjes die bloeien of vlinders die in het voorjaar verschijnen. Laat leerlingen beschrijven wat ze per seizoen zien.",
+          "lessonApproach": "Begin met een concreet beeld, voorwerp, korte demonstratie of herkenbare situatie. Denk hardop voor hoe je van waarneming naar een eenvoudige biologische verklaring komt. Gebruik een schema met afbeeldingen en woordbank.",
+          "assignmentDemand": "Geef een korte opdracht in kleine, genummerde stappen. Laat leerlingen één kenmerk vergelijken of één eenvoudige oorzaak-gevolgrelatie aanwijzen. Laat hen analyseer een meerjarige reeks van bloei- en insectwaarnemingen en beoordeel welke conclusie over seizoensverandering gerechtvaardigd is. Bied waar nodig een gedeeltelijk ingevuld schema en gegevens aan.",
+          "assessmentExpectation": "Vraag om een beschrijving en één eenvoudige verklaring in één of twee zinnen. Beoordeel vooral of de leerling het verschijnsel herkent en één passend biologisch begrip correct gebruikt. Kern: Een goed antwoord definieert fenologie als timing van terugkerende natuurverschijnselen, koppelt temperatuur aan mogelijke verschuivingen en onderscheidt jaarlijkse variatie van langetermijnverandering."
+        },
+        "havo-2": {
+          "label": "HAVO 2",
+          "expectedLevel": "toepassen met gerichte ondersteuning",
+          "priorKnowledge": "Activeer relevante begrippen uit eerdere lessen, maar controleer deze voorkennis kort. Veronderstel niet dat de hele klas dezelfde methodevolgorde heeft gevolgd.",
+          "contentFocus": "Introduceer fenologie als het onderzoeken van het moment waarop natuurverschijnselen plaatsvinden. Laat leerlingen eenvoudige jaartabellen vergelijken.",
+          "lessonApproach": "Start met een korte herhaling en bouw de uitleg stap voor stap op. Modelleer hoe een tabel, grafiek of schema informatie geeft over het biologische proces in deze context. Inhoudelijke focus: Introduceer fenologie als het onderzoeken van het moment waarop natuurverschijnselen plaatsvinden. Laat leerlingen eenvoudige jaartabellen vergelijken.",
+          "assignmentDemand": "Laat leerlingen een eenvoudige tabel, grafiek of vergelijking interpreteren. Vraag ze twee vakbegrippen te gebruiken en een korte oorzaak-gevolgketen te formuleren; geef structuur maar laat de verklaring zelf invullen. Laat hen analyseer een meerjarige reeks van bloei- en insectwaarnemingen en beoordeel welke conclusie over seizoensverandering gerechtvaardigd is.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met twee stappen en correct gebruik van twee relevante biologische begrippen. Geef gegevens waarop de leerling het antwoord kan baseren. Kern: Een goed antwoord definieert fenologie als timing van terugkerende natuurverschijnselen, koppelt temperatuur aan mogelijke verschuivingen en onderscheidt jaarlijkse variatie van langetermijnverandering."
+        },
+        "havo-3": {
+          "label": "HAVO 3",
+          "expectedLevel": "toepassen en verklaren als voorbereiding op de bovenbouw",
+          "priorKnowledge": "Controleer de voorkennis die nodig is voor deze context en vul hiaten gericht aan. Gebruik de context ook om verbanden met eerdere biologische onderwerpen zichtbaar te maken.",
+          "contentFocus": "Laat leerlingen meerjarige gegevens interpreteren en uitleggen waarom een warm voorjaar de timing kan verschuiven zonder dat iedere soort hetzelfde reageert.",
+          "lessonApproach": "Bespreek eerst het systeem als geheel en zoom daarna in op de biologische processen die de centrale vraag verklaren. Laat zien hoe je waarneming, gegevens en verklaring van elkaar onderscheidt. Inhoudelijke focus: Laat leerlingen meerjarige gegevens interpreteren en uitleggen waarom een warm voorjaar de timing kan verschuiven zonder dat iedere soort hetzelfde reageert.",
+          "assignmentDemand": "Laat leerlingen twee situaties vergelijken, gegevens selecteren en een beargumenteerde conclusie formuleren. Ze kunnen een eenvoudige onderzoekskeuze of maatregel zelfstandig onderbouwen. Laat hen analyseer een meerjarige reeks van bloei- en insectwaarnemingen en beoordeel welke conclusie over seizoensverandering gerechtvaardigd is.",
+          "assessmentExpectation": "Verwacht een uitgewerkte oorzaak-gevolgketen van meerdere stappen, met relevante vakbegrippen en minimaal één verwijzing naar gegevens of een waarneming. Dit vormt een brug naar de bovenbouw. Kern: Een goed antwoord definieert fenologie als timing van terugkerende natuurverschijnselen, koppelt temperatuur aan mogelijke verschuivingen en onderscheidt jaarlijkse variatie van langetermijnverandering."
+        },
+        "vwo-1": {
+          "label": "VWO 1",
+          "expectedLevel": "basis met begripsvorming en eenvoudige modellen",
+          "priorKnowledge": "Begin vanuit concrete ervaringen; ga niet uit van formele voorkennis van vaktermen. Leerlingen kunnen wel vroeg leren om precies te observeren, vergelijken en eenvoudige modellen te gebruiken.",
+          "contentFocus": "Laat leerlingen onderscheid maken tussen een fenologische waarneming, een jaarlijks patroon en een langetermijntrend.",
+          "lessonApproach": "Gebruik een concreet startprobleem, maar vraag leerlingen al vroeg om patronen te zoeken en hun voorspelling te onderbouwen. Bouw samen een eenvoudig model of schema met pijlen.",
+          "assignmentDemand": "Laat leerlingen een begeleide vergelijking of klein onderzoek uitvoeren. Ze benoemen variabelen op hoofdlijnen en leggen met vaktaal een eenvoudige relatie tussen twee onderdelen uit. Laat hen analyseer een meerjarige reeks van bloei- en insectwaarnemingen en beoordeel welke conclusie over seizoensverandering gerechtvaardigd is.",
+          "assessmentExpectation": "Verwacht een precieze beschrijving plus een eenvoudige verklaring met vakbegrippen. Leerlingen mogen een schema of model gebruiken om hun redenering te ondersteunen. Kern: Een goed antwoord definieert fenologie als timing van terugkerende natuurverschijnselen, koppelt temperatuur aan mogelijke verschuivingen en onderscheidt jaarlijkse variatie van langetermijnverandering."
+        },
+        "vwo-2": {
+          "label": "VWO 2",
+          "expectedLevel": "verbanden verklaren en onderzoekend werken",
+          "priorKnowledge": "Activeer en toets relevante voorkennis. Leerlingen kunnen verbanden leggen tussen eerder behandelde biologische concepten, maar nieuwe mechanismen moeten expliciet worden opgebouwd.",
+          "contentFocus": "Verbind temperatuur en andere omgevingsfactoren aan timing van plant- en dieractiviteit. Laat leerlingen gegevens uit meerdere jaren vergelijken.",
+          "lessonApproach": "Laat leerlingen eerst een hypothese of voorspelling formuleren. Bespreek vervolgens welke biologische mechanismen en gegevens nodig zijn om die te toetsen. Inhoudelijke focus: Verbind temperatuur en andere omgevingsfactoren aan timing van plant- en dieractiviteit. Laat leerlingen gegevens uit meerdere jaren vergelijken.",
+          "assignmentDemand": "Laat leerlingen gegevens uit een tabel of grafiek combineren met een model. Ze formuleren een verklaring in meerdere stappen en beschrijven hoe een eenvoudige proef of observatie de verklaring kan toetsen. Laat hen analyseer een meerjarige reeks van bloei- en insectwaarnemingen en beoordeel welke conclusie over seizoensverandering gerechtvaardigd is.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met meerdere samenhangende stappen. Leerlingen gebruiken gegevens gericht en maken duidelijk welke conclusie wel en niet uit die gegevens volgt. Kern: Een goed antwoord definieert fenologie als timing van terugkerende natuurverschijnselen, koppelt temperatuur aan mogelijke verschuivingen en onderscheidt jaarlijkse variatie van langetermijnverandering."
+        },
+        "vwo-3": {
+          "label": "VWO 3",
+          "expectedLevel": "verdiepen, onderbouwen en de bovenbouw voorbereiden",
+          "priorKnowledge": "Controleer gericht welke voorkennis beschikbaar is en maak ontbrekende conceptuele schakels expliciet. Bouw toe naar meer zelfstandige toepassing en de aansluiting met de bovenbouw havo/vwo.",
+          "contentFocus": "Analyseer mogelijke verschuivingen in timing tussen soorten en bespreek wanneer een mismatch in ecologische interacties kan ontstaan. Beoordeel meetdekking, variatie en onzekerheid.",
+          "lessonApproach": "Laat leerlingen een complexere centrale vraag ontleden in deelvragen. Bespreek hoe mechanismen en gegevens samen een verklaring vormen en waar onzekerheid of alternatieve verklaringen blijven bestaan. Inhoudelijke focus: Analyseer mogelijke verschuivingen in timing tussen soorten en bespreek wanneer een mismatch in ecologische interacties kan ontstaan. Beoordeel meetdekking, variatie en onzekerheid.",
+          "assignmentDemand": "Laat leerlingen zelfstandig relevante gegevens selecteren, meerdere variabelen meenemen en een onderzoeks- of ontwerpkeuze beargumenteren. Vraag ook om een reflectie op de kwaliteit van het model of de gebruikte gegevens. Laat hen analyseer een meerjarige reeks van bloei- en insectwaarnemingen en beoordeel welke conclusie over seizoensverandering gerechtvaardigd is.",
+          "assessmentExpectation": "Verwacht een goed opgebouwde, meerlagige verklaring met nauwkeurige vaktaal, onderbouwing met gegevens en een kritische opmerking over een aanname, beperking of alternatieve verklaring. Sluit waar passend aan bij de extra havo/vwo-leerdoelen voor leerjaar 3. Kern: Een goed antwoord definieert fenologie als timing van terugkerende natuurverschijnselen, koppelt temperatuur aan mogelijke verschuivingen en onderscheidt jaarlijkse variatie van langetermijnverandering."
+        }
+      }
     }
   ]
 }
