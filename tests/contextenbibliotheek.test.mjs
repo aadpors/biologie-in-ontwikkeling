@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 15);
+  assert.equal(entries.length, 30);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
@@ -25,6 +25,25 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
     "33A", "33B", "33C"
   ]) {
     assert.ok(codes.has(code), "Ontbrekende inhoudelijke context voor " + code);
+  }
+});
+
+test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const ids = entries.map(entry => entry.id);
+  assert.equal(new Set(ids).size, 30, "Context-ID's moeten uniek zijn.");
+  for (const id of [
+    "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
+    "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
+    "boterham-verteren", "hartslag-na-inspanning", "hooikoorts-afweerreactie",
+    "regenwormen-bodemleven", "groene-daken-biodiversiteit", "paddentrek-veilig-oversteken",
+    "vogeltrek-energie", "zaad-ontkiemen", "metamorfose-rups-vlinder", "helmgras-duinvorming"
+  ]) {
+    assert.ok(ids.includes(id), "Ontbrekende nieuwe context: " + id);
+  }
+  for (const entry of entries) {
+    assert.ok(entry.sources.length > 0, entry.id + ": iedere context moet ten minste één bron hebben.");
+    assert.ok(entry.assignmentIdea && entry.assessmentIdea, entry.id + ": opdracht en toetsvraag ontbreken.");
   }
 });
 
