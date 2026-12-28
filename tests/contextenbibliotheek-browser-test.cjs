@@ -303,7 +303,7 @@ const mockModule = [
       const cardText = await card.innerText();
       assert.match(cardText, new RegExp(label, "i"));
       assert.match(cardText, /Deelnemersrol/);
-      assert.match(cardText, cohort.startsWith("havo") ? /sportvereniging/i : /sportfysioloog/i);
+      assert.match(cardText, cohort.startsWith("havo") ? /sportvereniging/i : /inspanningsfysioloog/i);
       cohortTexts.push(cardText);
     }
     assert.equal(new Set(cohortTexts).size, 5, "De vijf bovenbouwprofielen moeten inhoudelijk verschillen.");
