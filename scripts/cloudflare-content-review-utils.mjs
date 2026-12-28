@@ -1030,9 +1030,9 @@ function firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretatio
       selected.position + selected.matchedText.length,
       selected.position + selected.matchedText.length + 180
     );
-    const isRelationship = /\\b(?:relatie|relaties|verband|verbanden)\\b/i.test(afterVerb);
-    const saysHow = /^\\s*hoe\\b/i.test(afterVerb) || /\\bhoe\\b/i.test(afterVerb);
-    const saysWhat = /^\\s*wat\\b/i.test(afterVerb);
+    const isRelationship = /\b(?:relatie|relaties|verband|verbanden)\b/i.test(afterVerb);
+    const saysHow = /^\s*hoe\b/i.test(afterVerb) || /\bhoe\b/i.test(afterVerb);
+    const saysWhat = /^\s*wat\b/i.test(afterVerb);
     let mastery_level = null;
     if (isRelationship || saysHow) mastery_level = "verklaren";
     else if (saysWhat) mastery_level = "benoemen";
