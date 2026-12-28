@@ -485,6 +485,33 @@ test("leerjaarprofielen differentiëren begeleiding, opdracht en toetsing zonder
         entry.id + ": toetsidee wordt dubbel weergegeven in " + cohort);
     }
   }
+
+  const lower = entries.filter(entry => entry.syllabusLinks.length === 0);
+  assert.equal(lower.length, 50);
+  for (const cohort of lowerCohorts) {
+    for (const field of ["lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
+      const values = lower.map(entry => entry.cohortGuidance[cohort][field]);
+      assert.equal(new Set(values).size, lower.length,
+        cohort + ": " + field + " moet per onderbouwcontext inhoudelijk eigen zijn.");
+    }
+  }
+  for (const entry of lower) {
+    for (const cohort of lowerCohorts) {
+      const profile = entry.cohortGuidance[cohort];
+      assert.ok(profile.lessonApproach.includes(entry.centralQuestion),
+        entry.id + ": " + cohort + " lesaanpak moet op de centrale vraag aansluiten.");
+      assert.ok(profile.assignmentDemand.includes(entry.biologyConcepts[0]),
+        entry.id + ": " + cohort + " opdrachtdemand moet een kernconcept benutten.");
+      assert.ok(profile.assessmentExpectation.includes(entry.centralQuestion),
+        entry.id + ": " + cohort + " toetsverwachting moet contextgericht zijn.");
+    }
+  }
+  for (const entry of lower.filter(item => /seksualiteit|soa|hpv|menstruatie|puberteit|grenzen/i.test(item.id))) {
+    for (const cohort of lowerCohorts) {
+      assert.match(entry.cohortGuidance[cohort].lessonApproach, /vraag nooit naar persoonlijke ervaringen/i,
+        entry.id + ": docent moet persoonlijke gegevens buiten de les houden.");
+    }
+  }
 });
 
 test("vergelijkbare onderwerpen hebben een duidelijk eigen biologisch leerdoel", () => {
