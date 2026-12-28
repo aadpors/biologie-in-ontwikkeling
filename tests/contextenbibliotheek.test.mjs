@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 95);
+  assert.equal(entries.length, 97);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
@@ -31,7 +31,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
 test("de uitbreiding voegt vijftien inhoudelijk verschillende contexten toe", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 95, "Context-ID's moeten uniek zijn.");
+  assert.equal(new Set(ids).size, 97, "Context-ID's moeten uniek zijn.");
   for (const id of [
     "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
     "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
@@ -357,8 +357,42 @@ test("de zesde uitbreiding vult O5, O6 en O9 aan met drie onderscheidende contex
   assert.equal(addedIds.length, 3);
 });
 
+test("de zevende uitbreiding verdiept M3 en P4 met twee inhoudelijk verschillende contexten", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const addedIds = ["stamcel-naar-betacel-diabetes", "cichliden-kleur-partnerkeuze-soortvorming"];
+  for (const id of addedIds) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry, "Ontbrekende zevende uitbreiding: " + id);
+    assert.ok(entry.sources.length >= 4, id + ": minimaal vier inhoudelijke of officiële bronnen vereist.");
+    assert.ok(entry.lessonIdea && entry.assignmentIdea && entry.assessmentIdea, id + ": lesingang, opdracht of toetsvraag ontbreekt.");
+    assert.ok(entry.contextAreas.length > 0 && entry.examSkills.length > 0, id + ": contextgebieden of vaardigheden ontbreken.");
+    assert.deepEqual(Object.keys(entry.cohortGuidance).sort(),
+      ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"].sort(), id + ": alle vijf bovenbouwprofielen zijn vereist.");
+    for (const [cohort, profile] of Object.entries(entry.cohortGuidance)) {
+      for (const key of ["priorKnowledge", "contentFocus", "lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
+        assert.ok(profile[key], id + ": " + cohort + " mist " + key);
+      }
+    }
+    for (const source of entry.sources) assert.match(source.url, /^https:\/\//, id + ": bron moet HTTPS gebruiken.");
+    for (const link of entry.syllabusLinks) {
+      assert.ok(["havo", "vwo"].includes(link.track) && link.assessmentPart === "CE");
+      assert.ok(link.newCode && link.oldCode && link.title && link.rationale && link.reference);
+      assert.match(link.reference, /CvTE-syllabus.*2028.*versie 2/i);
+    }
+  }
+  const status = (id, track, code) => entries.find(item => item.id === id)
+    .syllabusLinks.find(link => link.track === track && link.newCode === code)?.assessmentPart;
+  assert.equal(status("stamcel-naar-betacel-diabetes", "havo", "M3"), "CE");
+  assert.equal(status("stamcel-naar-betacel-diabetes", "vwo", "M3"), "CE");
+  assert.equal(status("cichliden-kleur-partnerkeuze-soortvorming", "havo", "P4"), "CE");
+  assert.equal(status("cichliden-kleur-partnerkeuze-soortvorming", "vwo", "P4"), "CE");
+  assert.match(entries.find(item => item.id === "stamcel-naar-betacel-diabetes").sourceNote, /geen algemene genezing/i);
+  assert.match(entries.find(item => item.id === "cichliden-kleur-partnerkeuze-soortvorming").sourceNote, /reproductieve isolatie/i);
+  assert.equal(addedIds.length, 2);
+});
+
 test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
   const entries = buildContextenbibliotheekEntries(data);
   assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
-  assert.doesNotMatch(JSON.stringify(data), /Laat hen\\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\\b/i);
+  assert.doesNotMatch(JSON.stringify(data), /Laat hen\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\\b/i);
 });
