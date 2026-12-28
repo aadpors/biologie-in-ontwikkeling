@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "4f22f684b69067b5a4d9a1cbe79265c27f73fae93cfe046335d5392141e7bd6a",
+    "publishedFingerprint": "29432f91392213e5d937257350f38061f7724d4d3887d6f83ffff2d6027ee91f",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "48a740bf3043f03a7984249641ee0316f5adbc2c",
+    "programmeRubricSha": "51326fd8bdc1c8adec94191cebf2f0a9adb6a322",
     "contextTitlesPath": "scripts/exam-context-titles.json",
     "contextTitlesSha": "6e5182f1771db7485cc986d420fa0341b29adcc9",
     "contextGroupOverridesPath": "scripts/exam-context-group-overrides.json",
@@ -33015,7 +33015,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -33082,7 +33082,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -33149,7 +33149,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -33234,7 +33234,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -33300,7 +33300,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -33358,18 +33358,19 @@
             ],
             "endterm": "P3 · Interactie in ecosystemen",
             "concept_code": "P3.1 Voedselrelatie",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen ecologische interacties en voedselrelaties tussen organismen. De vraag vraagt om voorbeelden van een juist antwoord:   De predator eet ook andere soorten, waardoor deze verdwijnen.   Er ; dat sluit aan bij P3.1 Voedselrelatie.",
+            "specification_ref": "P3.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "Beschrijven",
+            "rationale": "De vraag vraagt om het beschrijven van een probleem (gevolg) dat ontstaat door het introduceren van een predator in een bestaand ecosysteem, wat direct betrekking heeft op voedselrelaties en de impact daarvan op de populatiedynamiek.",
+            "evidence": "De vraag vraagt: 'Beschrijf zo'n probleem.' waarbij het probleem betrekking heeft op de gevolgen van het introduceren van een predator in het ecosysteem van het bassin.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -33425,18 +33426,19 @@
             ],
             "endterm": "A11 · Vorm-functie denken",
             "concept_code": "Vorm-functie denken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag benoemt accommodatie: de verandering van de ooglens om beelden scherp op het netvlies te projecteren.",
+            "specification_ref": "A11",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag vraagt naar de wetenschappelijke naam voor het aanpassen van de ooglens om beelden scherp op het netvlies te krijgen, wat de kern is van vorm-functie denken (accommodatie).",
+            "evidence": "De vraag vraagt om de wetenschappelijke naam van het aanpassen van de ooglens om beelden scherp op het netvlies te krijgen.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -33507,18 +33509,19 @@
             ],
             "endterm": "A11 · Vorm-functie denken",
             "concept_code": "Vorm-functie denken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag verbindt de vorm en werking van ooglens en oogas met het scherpstellen bij bijziendheid.",
+            "specification_ref": "A11",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag vereist het leggen van een verband tussen de vorm van het oog (oogaslengte) en de functie van de ooglens en bril (accommodatie en correctie bij bijziendheid).",
+            "evidence": "De vraag vraagt naar de energie die nodig is voor scherpstellen (functie van accommodatie) en het type lens (vorm van correctie) in relatie tot de bijziendheid (verandering in vorm van het oog).",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -33597,7 +33600,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -33656,18 +33659,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen opzet, beoordeling of onderbouwing van een natuurwetenschappelijk onderzoek. De vraag vraagt om voorbeelden van een juist antwoord:   Een niet-behandeld oog uit de atropine-groep (1b) is evenveel diopt; dat sluit aan bij Onderzoeken.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag vraagt de kandidaat om op basis van grafiekgegevens (afbeelding 2) te concluderen dat er geen sprake is van een placebo-effect door de resultaten van de controlegroepen te vergelijken.",
+            "evidence": "De kandidaat moet de afname in brilsterkte van de placebo-behandelde ogen (2a) vergelijken met de niet-behandelde ogen (2b of 1b) om aan te tonen dat de verandering niet door het placebo-effect komt.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -33738,18 +33742,19 @@
             ],
             "endterm": "A5 · Onderzoeken",
             "concept_code": "Onderzoeken",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag identificeert de juiste controlegroep in een onderzoek naar de werking van atropine; dit betreft experimenteel onderzoek.",
+            "specification_ref": "A5",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t.",
+            "rationale": "De vraag vraagt de leerling om de controlegroep te identificeren in een experimenteel onderzoek naar de werking van atropine.",
+            "evidence": "De vraag vraagt: 'Welke groep ogen vormde deze controlegroep?', wat het herkennen van de opzet van een experimenteel onderzoek betreft.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
