@@ -456,6 +456,32 @@ test("alle records gebruiken dezelfde datastructuur en de bovenbouw is aan offic
   }
 });
 
+test("leerjaarprofielen differentiëren begeleiding, opdracht en toetsing zonder basisideeën te herhalen", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const lowerCohorts = ["havo-1", "havo-2", "havo-3", "vwo-1", "vwo-2", "vwo-3"];
+  const upperCohorts = ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"];
+  for (const entry of entries) {
+    const expected = entry.syllabusLinks.length
+      ? (entry.id === "ontstaan-leven-vwo" ? ["vwo-4", "vwo-5", "vwo-6"] : upperCohorts)
+      : lowerCohorts;
+    assert.deepEqual(Object.keys(entry.cohortGuidance).sort(), expected.slice().sort(), entry.id);
+    for (const field of ["priorKnowledge", "contentFocus", "lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
+      const values = expected.map(cohort => entry.cohortGuidance[cohort][field]);
+      assert.ok(values.every(value => typeof value === "string" && value.trim().length > 40),
+        entry.id + ": " + field + " moet per leerjaar bruikbare tekst bevatten.");
+      assert.equal(new Set(values).size, expected.length,
+        entry.id + ": " + field + " moet per leerjaar inhoudelijk onderscheiden zijn.");
+    }
+    for (const cohort of expected) {
+      const profile = entry.cohortGuidance[cohort];
+      assert.ok(!profile.assignmentDemand.includes(entry.assignmentIdea),
+        entry.id + ": opdracht wordt dubbel weergegeven in " + cohort);
+      assert.ok(!profile.assessmentExpectation.includes(entry.assessmentIdea),
+        entry.id + ": toetsidee wordt dubbel weergegeven in " + cohort);
+    }
+  }
+});
+
 test("iedere context heeft minimaal één herleidbare bron en opdrachtteksten bevatten geen foutieve infinitiefvormen", () => {
   const entries = buildContextenbibliotheekEntries(data);
   assert.ok(entries.every(entry => entry.sources.length > 0), "Elke context moet ten minste één inhoudelijke bron hebben.");
