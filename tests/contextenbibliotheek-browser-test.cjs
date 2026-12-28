@@ -84,13 +84,19 @@ const mockModule = [
 
     // CE/SE status must be matched to the selected track, not merely to
     // any upper-secondary mapping on the same context.
-    await page.locator("#cb-filter-search").fill("Oesterlarven in de Oosterschelde");
+    await page.locator("#cb-filter-search").fill("Van ei tot kuiken");
     await page.locator("#cb-filter-level").selectOption("havo");
     await page.locator("#cb-filter-syllabus-part").selectOption("CE");
     await waitForCount(0);
     await page.locator("#cb-filter-level").selectOption("vwo");
     await waitForCount(1);
-    assert.match(await page.locator("#cb-context-results").innerText(), /Oesterlarven in de Oosterschelde/);
+    assert.match(await page.locator("#cb-context-results").innerText(), /Van ei tot kuiken/);
+    await page.locator("#cb-filter-syllabus-part").selectOption("SE");
+    const vwoSeCount = JSON.parse(contextData).contexts.filter(context =>
+      context.title.includes("Van ei tot kuiken") &&
+      context.syllabusLinks.some(link => link.track === "vwo" && link.assessmentPart === "SE")
+    ).length;
+    await waitForCount(vwoSeCount);
     await page.locator("#cb-filter-search").fill("");
     await page.locator("#cb-filter-level").selectOption("");
     await page.locator("#cb-filter-syllabus-part").selectOption("");
