@@ -458,8 +458,8 @@ for (const context of contextLibraryData.contexts) {
       profile?.assignmentDemand && profile?.assessmentExpectation,
       context.id + ': onvolledig profiel ' + cohort);
   }
-  assert.ok(Array.isArray(context.sources) && context.sources.length > 0,
-    context.id + ': iedere context moet ten minste één onderbouwende bron bevatten');
+  assert.ok(Array.isArray(context.sources) && context.sources.length >= 2,
+    context.id + ': iedere context moet ten minste twee onderbouwende bronnen bevatten');
   assert.equal(new Set(context.sources.map(source => source.url)).size, context.sources.length,
     context.id + ': dubbele bron-URL gevonden');
   for (const source of context.sources) {
