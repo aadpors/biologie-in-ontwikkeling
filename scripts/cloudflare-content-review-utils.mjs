@@ -1332,7 +1332,8 @@ export function parseClefSyllabusDecision(payload, {
   const sourceSufficient = Number(answers.source_sufficient?.noul);
   const answerAligned = Number(answers.answer_alignment?.noul);
   const additionalMatch = Number(answers.additional_match?.noul);
-  const verifierShortlist = Object.entries(answers.primary_specification?.probabilities || {})
+  const specificationProbabilities = answers.primary_specification?.probabilities;
+  const verifierShortlist = Object.entries(specificationProbabilities || {})
     .map(([id, probability]) => ({
       option: specificationChoices.find(candidate => candidate.id === id),
       probability: Number(probability)
@@ -1347,6 +1348,10 @@ export function parseClefSyllabusDecision(payload, {
       probability: item.probability
     }));
   if (!spec) errors.push("clef_specification_choice_invalid");
+  if (!specificationProbabilities || typeof specificationProbabilities !== "object" ||
+      specificationChoices.some(option => !Number.isFinite(Number(specificationProbabilities[option.id])))) {
+    errors.push("clef_specification_probabilities_incomplete");
+  }
   if (!mastery) errors.push("clef_mastery_pair_choice_invalid");
   if (!Number.isFinite(specConfidence) || specConfidence < confidenceThreshold) errors.push("clef_specification_confidence_low");
   if (!Number.isFinite(masteryConfidence) || masteryConfidence < confidenceThreshold) errors.push("clef_mastery_confidence_low");
