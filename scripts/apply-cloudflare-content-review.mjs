@@ -100,7 +100,7 @@ export function validateReviewRepositoryCommit(reviewCommit, currentRepositoryCo
     reviewCommit.toLowerCase() === currentRepositoryCommit.toLowerCase();
 }
 
-export function validateSyllabusForApply(primary, { question, questionId, sourceFingerprint, taxonomy }) {
+export function validateSyllabusForApply(primary, { question, questionId, sourceFingerprint, taxonomy, candidateLonglist }) {
   if (!question || !["havo", "vwo"].includes(question.level) || !taxonomy) {
     return { valid: false, errors: ["apply_time_syllabus_context_missing"] };
   }
@@ -113,7 +113,9 @@ export function validateSyllabusForApply(primary, { question, questionId, source
     question: validationQuestion,
     taxonomy,
     specificationText,
-    level: question.level
+    level: question.level,
+    candidateLonglist,
+    requireSelectionTrace: true
   });
 }
 
@@ -221,7 +223,8 @@ function main() {
       }
       const validation = review.lane === "syllabus"
         ? validateSyllabusForApply(item.primary, {
-            question, questionId, sourceFingerprint: item.sourceFingerprint, taxonomy
+            question, questionId, sourceFingerprint: item.sourceFingerprint, taxonomy,
+            candidateLonglist: item.selectionTrace?.longlist
           })
         : validateBinasResult(item.primary, { question: { questionId, sourceFingerprint: item.sourceFingerprint }, binasIndex });
       if (!validation.valid) {
@@ -262,7 +265,8 @@ function main() {
       primaryUsage: item.primaryUsage || null,
       reviewerUsage: item.reviewerUsage || null,
       reviewerModel: item.reviewerModel || review.models.verifier,
-      reviewerDiagnostics: item.reviewerDiagnostics || null
+      reviewerDiagnostics: item.reviewerDiagnostics || null,
+      selectionTrace: item.selectionTrace || null
     };
 
     if (review.lane === "syllabus") {
@@ -285,6 +289,7 @@ function main() {
         reviewerConfidence: item.reviewer?.confidence || null,
         reviewerChecks: item.reviewer?.checks || null,
         reviewerDiagnostics: item.reviewerDiagnostics || null,
+        selectionTrace: item.selectionTrace || null,
         issues: record.errors
       };
       if (item.status === "machine_verified" && item.primary?.current) {
