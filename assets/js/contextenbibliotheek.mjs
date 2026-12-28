@@ -24,6 +24,15 @@ const ORIGIN_LABELS = Object.freeze({
   source: "Bestaande onderzoeksbron"
 });
 
+const COHORTS = Object.freeze([
+  { value: "havo-1", label: "HAVO 1" },
+  { value: "havo-2", label: "HAVO 2" },
+  { value: "havo-3", label: "HAVO 3" },
+  { value: "vwo-1", label: "VWO 1" },
+  { value: "vwo-2", label: "VWO 2" },
+  { value: "vwo-3", label: "VWO 3" }
+]);
+
 function unique(values) {
   return Array.from(new Set((Array.isArray(values) ? values : [])
     .filter(value => value !== null && value !== undefined && String(value).trim() !== "")));
@@ -86,13 +95,19 @@ export function buildContextenbibliotheekEntries(data) {
         biologyConcepts: unique(context.biologyConcepts),
         sources: (Array.isArray(context.sources) ? context.sources : [])
           .filter(source => source && source.label && safeExternalUrl(source.url))
-          .map(source => ({ label: String(source.label), url: safeExternalUrl(source.url) }))
+          .map(source => ({ label: String(source.label), url: safeExternalUrl(source.url) })),
+        cohortGuidance: Object.fromEntries(COHORTS
+          .filter(cohort => context.cohortGuidance && context.cohortGuidance[cohort.value])
+          .map(cohort => [cohort.value, context.cohortGuidance[cohort.value]]))
       };
       entry.searchText = [
         entry.title, entry.originLabel, entry.centralQuestion, entry.context,
         entry.lessonIdea, entry.assignmentIdea, entry.assessmentIdea, entry.sourceNote,
         ...entry.levels, ...entry.useFor.map(purposeLabel), ...entry.biologyConcepts,
         ...entry.goalLinks.flatMap(goal => [goal.code, goal.title, goal.rationale]),
+        ...Object.values(entry.cohortGuidance).flatMap(profile =>
+          [profile.label, profile.expectedLevel, profile.priorKnowledge, profile.contentFocus,
+           profile.lessonApproach, profile.assignmentDemand, profile.assessmentExpectation]),
         ...entry.sources.map(source => source.label)
       ].filter(Boolean).join(" ").toLocaleLowerCase("nl");
       return entry;
@@ -131,12 +146,13 @@ export function mountContextenbibliotheek(options) {
   const purposeFilter = root.querySelector("#cb-filter-purpose");
   const goalFilter = root.querySelector("#cb-filter-goal");
   const conceptFilter = root.querySelector("#cb-filter-concept");
+  const cohortFilter = root.querySelector("#cb-filter-cohort");
   const resultsRoot = root.querySelector("#cb-context-results");
   const detailRoot = root.querySelector("#cb-context-detail");
   const resultCount = root.querySelector("#cb-library-count");
 
   if (!search || !originFilter || !levelFilter || !purposeFilter || !goalFilter ||
-      !conceptFilter || !resultsRoot || !detailRoot || !resultCount) {
+      !conceptFilter || !cohortFilter || !resultsRoot || !detailRoot || !resultCount) {
     return { entries };
   }
 
@@ -162,6 +178,9 @@ export function mountContextenbibliotheek(options) {
     .sort((a, b) => a.label.localeCompare(b.label, "nl")));
   fillSelect(conceptFilter, "Alle biologische concepten",
     uniqueOptions(entries, "biologyConcepts", (entry, concept) => concept));
+  fillSelect(cohortFilter, "Alle leerjaren", COHORTS.map(cohort => ({
+    value: cohort.value, label: cohort.label
+  })));
 
   let selectedId = null;
 
@@ -172,6 +191,7 @@ export function mountContextenbibliotheek(options) {
     const purpose = purposeFilter.value;
     const goal = goalFilter.value;
     const concept = conceptFilter.value;
+    const cohort = cohortFilter.value;
 
     return entries.filter(entry => {
       if (origin && entry.origin !== origin) return false;
@@ -185,6 +205,7 @@ export function mountContextenbibliotheek(options) {
         }
       }
       if (concept && !entry.biologyConcepts.includes(concept)) return false;
+      if (cohort && !entry.cohortGuidance[cohort]) return false;
       if (term && !entry.searchText.includes(term)) return false;
       return true;
     });
@@ -243,13 +264,21 @@ export function mountContextenbibliotheek(options) {
           escapeHtml(source.label) + ' ↗</a></li>').join("") + '</ul>'
       : '<p class="cb-muted">Dit is een zelfstandig ontwikkelde BioScope-casus; er zijn geen externe onderzoeksresultaten aan toegeschreven.</p>';
 
-    const levelHtml = entry.levels.map(level => {
-      const description = entry.differentiation && entry.differentiation[level];
-      return description
-        ? '<div class="cb-level-row"><strong>' + escapeHtml(displayLevel(level)) +
-          '</strong><p>' + escapeHtml(description) + '</p></div>'
-        : "";
-    }).join("");
+    const selectedCohort = cohortFilter.value;
+    const cohortCards = COHORTS
+      .filter(cohort => !selectedCohort || cohort.value === selectedCohort)
+      .map(cohort => {
+        const profile = entry.cohortGuidance[cohort.value];
+        if (!profile) return "";
+        return '<article class="cb-cohort-card"><div class="cb-cohort-card-head"><strong>' +
+          escapeHtml(cohort.label) + '</strong><span>' +
+          escapeHtml(profile.expectedLevel || "") + '</span></div>' +
+          '<p><b>Voorkennis</b> ' + escapeHtml(profile.priorKnowledge || "") + '</p>' +
+          '<p><b>Inhoudelijke focus</b> ' + escapeHtml(profile.contentFocus || "") + '</p>' +
+          '<p><b>Lesaanpak</b> ' + escapeHtml(profile.lessonApproach || "") + '</p>' +
+          '<p><b>Opdrachtniveau</b> ' + escapeHtml(profile.assignmentDemand || "") + '</p>' +
+          '<p><b>Wat verwacht je bij toetsing?</b> ' + escapeHtml(profile.assessmentExpectation || "") + '</p></article>';
+      }).join("");
 
     const useHtml = entry.useFor.map(purpose =>
       '<span class="cb-tag">' + escapeHtml(purposeLabel(purpose)) + '</span>').join("");
@@ -272,7 +301,9 @@ export function mountContextenbibliotheek(options) {
       applicationSection("Mogelijke lesingang", entry.lessonIdea) +
       applicationSection("Mogelijke leerlingopdracht", entry.assignmentIdea) +
       applicationSection("Aanknopingspunt voor een toetsvraag", entry.assessmentIdea) +
-      (levelHtml ? '<section class="cb-detail-section"><h4>Differentiatie</h4>' + levelHtml + '</section>' : '') +
+      '<section class="cb-detail-section"><h4>Opbouw per leerjaar</h4>' +
+      '<p class="cb-cohort-intro">De zes uitwerkingen zijn BioScope-didactische voorstellen. De SLO-kerndoelen schrijven geen vaste verdeling per schooljaar voor; stem de instap af op de voorkennis van je klas.</p>' +
+      '<div class="cb-cohort-grid">' + cohortCards + '</div></section>' +
       '<section class="cb-detail-section"><h4>Bronnen en herkomst</h4>' + sourceLinks +
       (entry.sourceNote ? '<p class="cb-source-note">' + escapeHtml(entry.sourceNote) + '</p>' : '') +
       '</section>' +
@@ -293,7 +324,7 @@ export function mountContextenbibliotheek(options) {
     render();
   });
 
-  for (const control of [search, originFilter, levelFilter, purposeFilter, goalFilter, conceptFilter]) {
+  for (const control of [search, originFilter, levelFilter, purposeFilter, goalFilter, conceptFilter, cohortFilter]) {
     control.addEventListener(control === search ? "input" : "change", render);
   }
 
