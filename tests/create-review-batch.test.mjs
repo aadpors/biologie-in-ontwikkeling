@@ -474,6 +474,13 @@ test("syllabus planner reopens legacy AI-complete mappings once to add the longl
     reviewPromptVersion: 9,
     sourceFingerprint: fingerprint
   };
+  const secondId = "havo-2022-t1-q02";
+  data.rubric.questions[1].detailed_2028_review = {
+    status: "complete",
+    method: "gemma_clef_independent_review",
+    reviewPromptVersion: 10,
+    sourceFingerprint: data.manifest.questions[secondId].sourceFingerprint
+  };
   const retry = build(data, "syllabus");
   assert.equal(retry.selectedQuestionCount, 1,
     "Een eerder machine-bevestigde koppeling zonder selectie-spoor moet één keer opnieuw worden beoordeeld.");
