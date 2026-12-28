@@ -437,6 +437,11 @@ const upperContextCohorts = ['havo-4', 'havo-5', 'vwo-4', 'vwo-5', 'vwo-6'];
 const vwoOnlyCohorts = ['vwo-4', 'vwo-5', 'vwo-6'];
 const requiredBiologyGoals = ['29A', '29B', '29C', '29D', '29E', '32A', '32B', '32C', '32D', '33A', '33B', '33C'];
 const officialContextAreas = ['Duurzaamheid', 'Energie', 'Gezondheid of gezondheidszorg', 'Sport', 'Veiligheid', 'Voedselproductie', 'Voeding', 'Wereldbeeld'];
+const officialVwoContextTypes = [
+  'wetenschappelijke context',
+  'beroepscontext waarvoor een wetenschappelijke opleiding is vereist',
+  'leefwereldcontext'
+];
 const requiredHavoSyllabusCodes = [...Array(8)].map((_, i) => 'M' + (i + 1))
   .concat([...Array(9)].map((_, i) => 'O' + (i + 1)), [...Array(5)].map((_, i) => 'P' + (i + 1)));
 const requiredVwoSyllabusCodes = [...Array(8)].map((_, i) => 'M' + (i + 1))
@@ -474,9 +479,9 @@ for (const context of contextLibraryData.contexts) {
       context.id + ': bovenbouwcontext mist het wetenschappelijke deelnemersperspectief');
     assert.ok(context.contextRoles && typeof context.contextRoles === 'object',
       context.id + ': deelnemersrollen per niveau ontbreken');
-    assert.ok(context.contextRoles.vwo?.type === 'wetenschappelijke context' &&
+    assert.ok(officialVwoContextTypes.includes(context.contextRoles.vwo?.type) &&
       context.contextRoles.vwo?.role?.length > 40,
-      context.id + ': vwo-deelnemersrol moet een wetenschappelijke context expliciteren');
+      context.id + ': vwo-deelnemersrol moet passen bij een officiële A16-contextsoort');
     const hasHavoCohort = Boolean(context.cohortGuidance?.['havo-4']);
     if (hasHavoCohort) {
       assert.ok(['beroepscontext', 'leefwereldcontext'].includes(context.contextRoles.havo?.type) &&
@@ -556,6 +561,13 @@ for (const context of contextLibraryData.contexts) {
 // Bovenbouwprofielen moeten per cohort inhoudelijk per context verschillen.
 // Dit voorkomt dat de docent slechts generieke vaardigheidsteksten ziet bij 47 verschillende onderwerpen.
 const upperContextData = contextLibraryData.contexts.filter(context => (context.syllabusLinks || []).length > 0);
+const vwoContextTypeCounts = Object.fromEntries(officialVwoContextTypes.map(type => [
+  type, upperContextData.filter(context => context.contextRoles?.vwo?.type === type).length
+]));
+for (const type of officialVwoContextTypes) {
+  assert.ok(vwoContextTypeCounts[type] > 0,
+    'VWO-contextbibliotheek mist contextsoort ' + type);
+}
 for (const cohort of upperContextCohorts) {
   const applicable = upperContextData.filter(context => context.cohortGuidance?.[cohort]);
   for (const field of ['lessonApproach', 'assignmentDemand', 'assessmentExpectation']) {
