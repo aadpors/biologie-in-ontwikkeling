@@ -464,6 +464,26 @@ test("syllabus planner reopens the exact format issues through prompt version 9,
   assert.equal(terminal.selectedQuestionCount, 0);
 });
 
+test("syllabus planner reopens legacy AI-complete mappings once to add the longlist-shortlist trace", () => {
+  const data = fixture();
+  const id = "havo-2022-t1-q01";
+  const fingerprint = data.manifest.questions[id].sourceFingerprint;
+  data.rubric.questions[0].detailed_2028_review = {
+    status: "complete",
+    method: "gemma_clef_independent_review",
+    reviewPromptVersion: 9,
+    sourceFingerprint: fingerprint
+  };
+  const retry = build(data, "syllabus");
+  assert.equal(retry.selectedQuestionCount, 1,
+    "Een eerder machine-bevestigde koppeling zonder selectie-spoor moet één keer opnieuw worden beoordeeld.");
+
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 10;
+  const terminal = build(data, "syllabus");
+  assert.equal(terminal.selectedQuestionCount, 0,
+    "Een beoordeling met het nieuwe selectie-spoor is daarna weer terminal.");
+});
+
 test("syllabus planner keeps real or mixed control_required issues terminal", () => {
   for (const issues of [
     ["official_answer_alignment_uncertain"],
