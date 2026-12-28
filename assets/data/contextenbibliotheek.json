@@ -7089,13 +7089,27 @@
         },
         {
           "code": "A15",
+          "track": "havo",
           "title": "Contexten",
-          "rationale": "Gebruik evolutionaire concepten in een wetenschappelijke context waarin populaties in hetzelfde meer naast elkaar voorkomen."
+          "rationale": "Gebruik biologische concepten in een toepasselijke havo-context; deze casus verbindt de concepten met een concrete onderzoeks- en leefwereldcontext."
         },
         {
           "code": "A16",
+          "track": "vwo",
+          "title": "Contexten",
+          "rationale": "Gebruik biologische concepten in een wetenschappelijke context en verbind ze met de concrete casus."
+        },
+        {
+          "code": "A16",
+          "track": "havo",
           "title": "Kennisontwikkeling en -toepassing",
-          "rationale": "Analyseer hoe biologen met veldwaarnemingen en experimenten een hypothese over soortvorming onderzoeken."
+          "rationale": "Analyseer hoe biologisch onderzoek wordt uitgevoerd en hoe de resultaten kunnen worden toegepast."
+        },
+        {
+          "code": "A15",
+          "track": "vwo",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Analyseer hoe biologische kennis met onderzoek wordt ontwikkeld en hoe die kennis kan worden toegepast."
         }
       ],
       "syllabusLinks": [
@@ -12229,13 +12243,27 @@
         },
         {
           "code": "A15",
+          "track": "havo",
           "title": "Contexten",
-          "rationale": "Gebruik concepten over genexpressie en celdifferentiatie in een biomedische onderzoeks- en gezondheidscontext."
+          "rationale": "Gebruik biologische concepten in een toepasselijke havo-context; deze casus verbindt de concepten met een concrete onderzoeks- en leefwereldcontext."
         },
         {
           "code": "A16",
+          "track": "vwo",
+          "title": "Contexten",
+          "rationale": "Gebruik biologische concepten in een wetenschappelijke context en verbind ze met de concrete casus."
+        },
+        {
+          "code": "A16",
+          "track": "havo",
           "title": "Kennisontwikkeling en -toepassing",
-          "rationale": "Analyseer hoe differentiatieonderzoek wordt uitgevoerd en hoe de resultaten worden onderzocht op mogelijke toepassing bij diabetes."
+          "rationale": "Analyseer hoe biologisch onderzoek wordt uitgevoerd en hoe de resultaten kunnen worden toegepast."
+        },
+        {
+          "code": "A15",
+          "track": "vwo",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Analyseer hoe biologische kennis met onderzoek wordt ontwikkeld en hoe die kennis kan worden toegepast."
         }
       ],
       "syllabusLinks": [
