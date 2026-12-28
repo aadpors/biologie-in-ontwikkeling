@@ -67,3 +67,39 @@ test("de contextindex sorteert consequent op titel", () => {
   const entries = buildContextenbibliotheekEntries(data);
   assert.deepEqual(entries.map(entry => entry.title), entries.map(entry => entry.title).slice().sort((a, b) => a.localeCompare(b, "nl")));
 });
+
+
+test("alle contexten hebben zes expliciete leerjaarprofielen", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  const cohorts = ["havo-1", "havo-2", "havo-3", "vwo-1", "vwo-2", "vwo-3"];
+  for (const entry of entries) {
+    assert.deepEqual(Object.keys(entry.cohortGuidance).sort(), cohorts.slice().sort(), entry.title);
+    for (const cohort of cohorts) {
+      const profile = entry.cohortGuidance[cohort];
+      assert.ok(profile.label && profile.expectedLevel, cohort + " mist een label of niveauverwachting");
+      assert.ok(profile.priorKnowledge, cohort + " mist een voorkennisuitgangspunt");
+      assert.ok(profile.contentFocus, cohort + " mist een inhoudelijke focus");
+      assert.ok(profile.lessonApproach, cohort + " mist een lesaanpak");
+      assert.ok(profile.assignmentDemand, cohort + " mist een opdrachtniveau");
+      assert.ok(profile.assessmentExpectation, cohort + " mist een toetsverwachting");
+    }
+  }
+});
+
+test("leerjaar 1 begint zonder formele voorkennis; leerjaar 3 vraagt om complexere toepassing", () => {
+  const entries = buildContextenbibliotheekEntries(data);
+  for (const entry of entries) {
+    assert.match(entry.cohortGuidance["havo-1"].priorKnowledge, /niet uit van formele voorkennis/i);
+    assert.match(entry.cohortGuidance["vwo-1"].priorKnowledge, /niet uit van formele voorkennis/i);
+    assert.match(entry.cohortGuidance["havo-3"].assignmentDemand, /twee situaties vergelijken|gegevens selecteren/i);
+    assert.match(entry.cohortGuidance["vwo-3"].assessmentExpectation, /meerlagige verklaring|bovenbouw/i);
+  }
+  assert.notEqual(
+    entries[0].cohortGuidance["havo-1"].assessmentExpectation,
+    entries[0].cohortGuidance["havo-3"].assessmentExpectation
+  );
+  assert.notEqual(
+    entries[0].cohortGuidance["vwo-1"].assignmentDemand,
+    entries[0].cohortGuidance["vwo-3"].assignmentDemand
+  );
+});
