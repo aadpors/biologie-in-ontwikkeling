@@ -825,12 +825,19 @@ async function main() {
             .map(candidate => candidate?.specification_ref).filter(Boolean);
           const independentShortlistRefs = resultRecord.selectionTrace.independentShortlist
             .map(candidate => candidate?.specification_ref).filter(Boolean);
+          const primaryLonglistEntry = resultRecord.selectionTrace.longlist
+            .find(candidate => candidate.specification_ref === primaryFinal);
+          const independentLonglistEntry = resultRecord.selectionTrace.longlist
+            .find(candidate => candidate.specification_ref === independentFinal);
           resultRecord.selectionTrace.comparison = {
             finalAgreement: Boolean(primaryFinal && independentFinal &&
               ["endterm_code", "endterm_label", "concept_code", "specification_ref", "mastery_level", "mastery_verb"]
                 .every(field => resultRecord.selectionTrace.primaryFinal[field] === resultRecord.selectionTrace.independentFinal[field])),
-            primaryFinalInLonglist: resultRecord.selectionTrace.longlist
-              .some(candidate => candidate.specification_ref === primaryFinal),
+            primaryFinalInLonglist: Boolean(primaryLonglistEntry),
+            primaryFinalLonglistRank: primaryLonglistEntry?.rank || null,
+            primaryFinalLonglistScore: primaryLonglistEntry?.retrieval_score ?? null,
+            independentFinalInLonglist: Boolean(independentLonglistEntry),
+            independentFinalLonglistRank: independentLonglistEntry?.rank || null,
             primaryFinalInIndependentShortlist: independentShortlistRefs.includes(primaryFinal),
             independentFinalInPrimaryShortlist: primaryShortlistRefs.includes(independentFinal),
             shortlistOverlap: primaryShortlistRefs.filter(ref => independentShortlistRefs.includes(ref))
