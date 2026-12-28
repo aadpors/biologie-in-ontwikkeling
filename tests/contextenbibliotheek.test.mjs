@@ -489,7 +489,7 @@ test("vergelijkbare onderwerpen hebben een duidelijk eigen biologisch leerdoel",
   assert.match(lowerGlucose.context, /fictieve meetreeks/i);
   assert.match(diabetes.centralQuestion, /diabetes type 1 of type 2/i);
   assert.match(diabetes.context, /doelcellen minder goed op insuline/i);
-  assert.match(diabetes.assignmentIdea, /insulineproductie/i);
+  assert.match(diabetes.assignmentIdea, /welke schakel in de terugkoppeling verstoord/i);
 
   const allopatric = data.contexts.find(item => item.id === "soortvorming-eilandpopulatie");
   const sympatric = data.contexts.find(item => item.id === "cichliden-kleur-partnerkeuze-soortvorming");
