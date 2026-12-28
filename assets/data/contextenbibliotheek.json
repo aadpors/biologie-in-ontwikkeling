@@ -11227,6 +11227,1543 @@
           "assessmentExpectation": "Verwacht een nauwkeurige, meerlagige redenering waarin domeinkennis, gegevensanalyse en kritische beoordeling geïntegreerd zijn. In deze context moet de leerling aantonen: de vaste meetstappen van de Oeverindex, het belang van vergelijkbare waarnemingen en de beperkingen van één indicator voor totale biodiversiteit."
         }
       }
+    },
+    {
+      "id": "mrna-vaccin-eiwitsynthese",
+      "title": "mRNA-vaccins: hoe zet een cel een tijdelijke instructie om in een afweerreactie?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Gezondheid en gezondheidszorg",
+        "Veiligheid",
+        "Wereldbeeld"
+      ],
+      "biologyConcepts": [
+        "mRNA",
+        "translatie",
+        "ribosoom",
+        "eiwitsynthese",
+        "antigeen",
+        "antistof",
+        "T-cel",
+        "immuunrespons",
+        "immunologisch geheugen"
+      ],
+      "centralQuestion": "Hoe kan een tijdelijke mRNA-instructie het afweersysteem voorbereiden zonder het DNA van de cel te veranderen?",
+      "context": "Een mRNA-vaccin brengt een tijdelijke genetische instructie in cellen. Ribosomen vertalen die instructie naar een herkenbaar viraal eiwit. Het immuunsysteem kan dat eiwit als lichaamsvreemd herkennen en een afweerreactie opbouwen. Het mRNA wordt vervolgens afgebroken. Leerlingen volgen de route van mRNA naar eiwit en verbinden die aan antigeenherkenning, antistoffen en T-cellen. De casus beschrijft het algemene werkingsprincipe; vaccinaties verschillen per type en product.",
+      "lessonIdea": "Bouw de route op met een celmodel: opname van mRNA, vertaling door ribosomen, vorming van een eiwit en herkenning door afweercellen. Gebruik daarna een schema van de humorale en cellulaire afweer. Maak expliciet onderscheid tussen mRNA en DNA en tussen het maken van een antigeen en het volledige virus.",
+      "assignmentIdea": "Laat leerlingen een gegevensblad met een schematische cel, mRNA-sequentie, eiwitproduct en afweerreactie annoteren. HAVO richt zich op de keten mRNA–eiwit–afweer; VWO vergelijkt ook de rol van antigeenpresentatie, B-cellen en T-cellen. Voeg fictieve meetgegevens over antistofconcentraties op verschillende tijdstippen toe.",
+      "assessmentIdea": "Leg uit hoe mRNA in een cel tot de productie van een antigeen kan leiden en hoe dit een afweerreactie op gang brengt. Gebruik de gegevens om te verklaren waarom het mRNA niet blijvend aanwezig hoeft te zijn.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "M1",
+          "oldCode": "B1",
+          "title": "Eiwitsynthese",
+          "rationale": "De context gebruikt translatie en eiwitvorming als inhoudelijk aanknopingspunt voor biosynthese; M1 is havo-SE.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M1",
+          "oldCode": "B1",
+          "title": "Eiwitsynthese",
+          "rationale": "De leerling verbindt de translatie van mRNA aan eiwitvorming en de verdere werking van het organisme.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "O3",
+          "oldCode": "B5",
+          "title": "Afweer van het organisme",
+          "rationale": "De vorming van een specifieke afweerreactie en immunologisch geheugen staan centraal.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "O3",
+          "oldCode": "B5",
+          "title": "Afweer van het organisme",
+          "rationale": "De context verbindt antigeenherkenning, antistofvorming en cellulaire afweer.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A7",
+          "title": "Modelvorming",
+          "rationale": "De route van mRNA via eiwit naar immuunrespons wordt in een model weergegeven."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "De leerling verbindt moleculaire, cellulaire en orgaanniveau-processen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "EMA · Hoe COVID-19-vaccins werken",
+          "url": "https://www.ema.europa.eu/en/human-regulatory-overview/public-health-threats/coronavirus-disease-covid-19/covid-19-medicines/covid-19-vaccines-key-facts"
+        },
+        {
+          "label": "EMA · Comirnaty, werking en productinformatie",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/comirnaty"
+        },
+        {
+          "label": "MedlinePlus · Wat zijn mRNA-vaccins?",
+          "url": "https://medlineplus.gov/genetics/understanding/therapy/mrnavaccines/"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Volg in een eenvoudig schema hoe mRNA een cel tijdelijk een eiwit laat maken en dat eiwit door afweercellen kan worden herkend.",
+          "lessonApproach": "Gebruik een ingevuld stappenmodel met afbeeldingen en bespreek elke pijl afzonderlijk.",
+          "assignmentDemand": "Vul de begrippen bij vier stappen in een schema aan en beschrijf één gevolg voor de afweer.",
+          "assessmentExpectation": "Verwacht een juiste volgorde van mRNA, eiwit en herkenning door het afweersysteem."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Verklaar met de begrippen mRNA, eiwit, antigeen en antistof hoe de tijdelijke instructie een afweerreactie kan voorbereiden.",
+          "lessonApproach": "Laat leerlingen eerst de route zelf ordenen en modelleer daarna de koppeling aan afweer.",
+          "assignmentDemand": "Gebruik een eenvoudige grafiek van antistoffen om de reactie na vaccinatie te beschrijven en verklaren.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met ten minste twee begrippen en een verwijzing naar de gegevens."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Bouw de route van opname tot translatie op en onderscheid de productie van een antigeen van de daaropvolgende immuunreactie.",
+          "lessonApproach": "Bouw het model gezamenlijk op en zoom daarna in op de overgang van translatie naar antigeenherkenning.",
+          "assignmentDemand": "Leg met een stappenmodel uit waarom mRNA niet in de celkern hoeft te komen om een eiwit te laten maken.",
+          "assessmentExpectation": "Verwacht een correcte verklaring van translatie en een onderscheid tussen DNA, mRNA en eiwit."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Verbind translatie, antigeenpresentatie en activatie van B- en T-cellen; interpreteer daarbij een eenvoudige tijdreeks.",
+          "lessonApproach": "Laat leerlingen twee representaties combineren: een celmodel en een afweerschema.",
+          "assignmentDemand": "Vergelijk een eerste en latere afweerreactie en verbind verschillen aan antistoffen en geheugencellen.",
+          "assessmentExpectation": "Verwacht een geïntegreerde verklaring van moleculaire en immunologische stappen."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Analyseer zelfstandig hoe de moleculaire instructie, antigeenherkenning en geheugencellen bijdragen aan de specifieke afweer.",
+          "lessonApproach": "Start met een onbekende casus en laat leerlingen zelf bepalen welke schakels in het model nodig zijn.",
+          "assignmentDemand": "Beoordeel een bewering over mRNA-vaccins aan de hand van een nieuw schema en meetgegevens; benoem ook wat de gegevens niet aantonen.",
+          "assessmentExpectation": "Verwacht een zelfstandige, nauwkeurige redenering met gegevensgebruik en een kritische afbakening."
+        }
+      }
+    },
+    {
+      "id": "mitochondriale-overerving-energie",
+      "title": "Mitochondriale overerving: wat vertelt een stamboom over DNA buiten de celkern?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Gezondheid en gezondheidszorg",
+        "Wereldbeeld",
+        "Energie"
+      ],
+      "biologyConcepts": [
+        "mitochondrium",
+        "mitochondriaal DNA",
+        "kern-DNA",
+        "oxidatieve fosforylering",
+        "ATP",
+        "maternale overerving",
+        "heteroplasmie",
+        "stamboom",
+        "genetische variatie"
+      ],
+      "centralQuestion": "Waarom kan een verandering in mitochondriaal DNA via de moeder worden doorgegeven en vooral energievragende weefsels treffen?",
+      "context": "Mitochondriën bevatten naast kern-DNA een eigen klein DNA-molecuul met genen die onder meer betrokken zijn bij de energievoorziening. Mitochondriaal DNA wordt bij mensen in de regel via de eicel doorgegeven. Een fictieve familiecasus laat zien dat zowel jongens als meisjes een mtDNA-variant kunnen erven, terwijl alleen vrouwen deze variant doorgaans doorgeven aan hun kinderen. Verschillen in het aandeel mitochondriën met een variant (heteroplasmie) kunnen bijdragen aan verschillen in ernst. De casus vraagt nadrukkelijk niet naar familiegegevens van leerlingen.",
+      "lessonIdea": "Vergelijk een stamboom met autosomale overerving en een stamboom met mitochondriale overerving. Verbind daarna mitochondriale genen aan eiwitten in de oxidatieve fosforylering en de ATP-productie. Gebruik een fictieve familie en benadruk dat niet elke mitochondriale aandoening door een mtDNA-variant wordt veroorzaakt.",
+      "assignmentIdea": "Laat leerlingen twee fictieve stambomen analyseren en per generatie aangeven welke overdrachtspatronen wel en niet passen bij maternale overerving. Laat vwo-leerlingen daarnaast uitleggen waarom een hoog aandeel afwijkende mitochondriën een ander effect kan hebben in spier- en zenuwweefsel.",
+      "assessmentIdea": "Leid uit een fictieve stamboom af of een overervingspatroon bij mitochondriaal DNA past. Verklaar vervolgens waarom veranderingen in mitochondriale genen gevolgen kunnen hebben voor de ATP-productie.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "M7",
+          "oldCode": "E4",
+          "title": "Genetische informatie",
+          "rationale": "De context behandelt erfelijke informatie buiten de celkern en de overdracht daarvan.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M7",
+          "oldCode": "E3.2",
+          "title": "Genetische informatie",
+          "rationale": "De context verbindt mitochondriaal DNA, overervingspatronen en variatie.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "M2",
+          "oldCode": "B2",
+          "title": "Stofwisseling op moleculair niveau",
+          "rationale": "Mitochondriale genen coderen mede voor eiwitten die betrokken zijn bij oxidatieve fosforylering.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M2",
+          "oldCode": "B2",
+          "title": "Stofwisseling op moleculair niveau",
+          "rationale": "De relatie tussen mitochondriale genen, eiwitten en ATP-productie wordt mechanistisch uitgewerkt.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A7",
+          "title": "Modelvorming",
+          "rationale": "Een stamboom en een mitochondrionmodel worden gebruikt om overerving en functie te verklaren."
+        },
+        {
+          "code": "A9",
+          "title": "Waarderen en oordelen",
+          "rationale": "De leerling onderscheidt wat uit een fictieve stamboom kan worden afgeleid en wat niet."
+        }
+      ],
+      "sources": [
+        {
+          "label": "MedlinePlus · Mitochondriaal DNA",
+          "url": "https://medlineplus.gov/genetics/chromosome/mitochondrial-dna/"
+        },
+        {
+          "label": "NHS Genomics Education Programme · Mitochondriale overerving",
+          "url": "https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/visual-communication-aid-mitochondrial-inheritance/"
+        },
+        {
+          "label": "MedlinePlus · Mitochondriale complex-I-deficiëntie en maternale overerving",
+          "url": "https://medlineplus.gov/genetics/condition/mitochondrial-complex-i-deficiency/"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken dat mitochondriën eigen DNA bevatten en dat dit bij mensen doorgaans via de moeder wordt doorgegeven.",
+          "lessonApproach": "Gebruik twee eenvoudige stambomen en een afbeelding van een mitochondrion.",
+          "assignmentDemand": "Kleur in een fictieve stamboom de personen die een mtDNA-variant kunnen hebben geërfd.",
+          "assessmentExpectation": "Verwacht herkenning van mitochondriaal DNA en overdracht via de eicel."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Interpreteer een eenvoudige stamboom en verbind mitochondriën aan energieproductie in cellen.",
+          "lessonApproach": "Laat leerlingen overdrachtspatronen vergelijken en pas daarna de energievoorziening koppelen.",
+          "assignmentDemand": "Vergelijk een maternale stamboom met een gewone autosomale stamboom en noteer twee verschillen.",
+          "assessmentExpectation": "Verwacht een juiste interpretatie van een maternale stamboom."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Verklaar waarom een mtDNA-variant zowel jongens als meisjes kan bereiken, maar meestal niet via een vader wordt doorgegeven.",
+          "lessonApproach": "Modelleer eerst de route van eicel naar embryo en voeg vervolgens mitochondriale functie toe.",
+          "assignmentDemand": "Verklaar waarom een vader een mtDNA-variant doorgaans niet aan zijn kinderen doorgeeft.",
+          "assessmentExpectation": "Verwacht een correcte redenering over mitochondriale overerving en ATP-vorming."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Combineer maternale overerving, heteroplasmie en de functie van mitochondriën in verschillende weefsels.",
+          "lessonApproach": "Laat leerlingen gegevens over meerdere familieleden combineren met informatie over weefsel-energiebehoefte.",
+          "assignmentDemand": "Gebruik een tabel met fictieve percentages afwijkend mtDNA om verschillen tussen weefsels te verklaren.",
+          "assessmentExpectation": "Verwacht integratie van overerving, heteroplasmie en weefselfunctie."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Analyseer een stamboom met mogelijke heteroplasmie en leg de relatie tussen mtDNA-varianten, oxidatieve fosforylering en fenotypische variatie uit.",
+          "lessonApproach": "Laat leerlingen zelfstandig een verklaringsmodel kiezen en mogelijke alternatieve verklaringen onderscheiden.",
+          "assignmentDemand": "Evalueer welke conclusies uit stamboom en heteroplasmiegegevens volgen en welke medische voorspellingen daarmee niet gerechtvaardigd zijn.",
+          "assessmentExpectation": "Verwacht een kritische, geïntegreerde analyse van familiegegevens en cellulaire energievoorziening."
+        }
+      }
+    },
+    {
+      "id": "uv-schade-dna-herstel",
+      "title": "Zonlicht en DNA-herstel: hoe herstellen cellen beschadigd DNA?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Gezondheid en gezondheidszorg",
+        "Veiligheid",
+        "Wereldbeeld"
+      ],
+      "biologyConcepts": [
+        "ultraviolette straling",
+        "DNA-schade",
+        "nucleotide-excisieherstel",
+        "DNA-repair",
+        "genexpressie",
+        "mutatie",
+        "celcyclus"
+      ],
+      "centralQuestion": "Hoe voorkomt een cel dat beschadigingen in DNA door zonlicht blijvende veranderingen veroorzaken?",
+      "context": "Ultraviolette straling kan DNA-bouwstenen zo veranderen dat de dubbele helix lokaal vervormt. Cellen beschikken over reparatiesystemen. Bij nucleotide-excisieherstel wordt schade herkend, een stukje DNA rond de beschadiging verwijderd en het ontbrekende deel opnieuw aangevuld. Bij erfelijke varianten in reparatiegenen, zoals XPC, kan dit herstel minder goed verlopen. De context gebruikt dit mechanisme als verdieping bij DNA-onderhoud; de volledige moleculaire details van NER zijn geen zelfstandige eis die BioScope aan de CE-syllabus toeschrijft.",
+      "lessonIdea": "Laat leerlingen een eenvoudig DNA-model met een beschadigd segment bekijken. Bouw het herstel in stappen op: herkenning, lokaal openen, verwijderen van het beschadigde deel en aanvullen. Bespreek vervolgens hoe onvoldoende herstel de kans op mutaties kan verhogen. Koppel verantwoord zon gedrag aan de biologische achtergrond, zonder persoonlijke huid- of gezondheidsgegevens uit te vragen.",
+      "assignmentIdea": "Geef een schema van een DNA-streng vóór en na UV-schade en een vereenvoudigd reparatiemodel. Laat leerlingen de stappen ordenen en vervolgens gegevens uit een fictieve vergelijking van cellijnen met en zonder goed functionerend XPC-gen interpreteren.",
+      "assessmentIdea": "Beschrijf hoe nucleotide-excisieherstel een UV-beschadigd DNA-segment kan vervangen. Verklaar waarom een verminderde werking van een reparatie-eiwit de kans op blijvende DNA-veranderingen kan vergroten.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "M5",
+          "oldCode": "E1",
+          "title": "DNA-replicatie",
+          "rationale": "De context is een verdiepende toepassing op nauwkeurige DNA-onderhoudsprocessen rond replicatie; NER zelf wordt als verrijking behandeld.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "SE",
+          "newCode": "M5",
+          "oldCode": "E1",
+          "title": "DNA-replicatie",
+          "rationale": "De casus verdiept DNA-integriteit en het belang van foutbeperking; NER is verrijking en geen claim op een afzonderlijk syllabusvoorschrift.",
+          "reference": "Examenprogramma biologie vwo · schoolexamen"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "M6",
+          "oldCode": "E2",
+          "title": "Celcyclus",
+          "rationale": "De context verbindt DNA-schade en herstel met de voorwaarden waaronder een cel verder kan delen.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "SE",
+          "newCode": "M6",
+          "oldCode": "E2",
+          "title": "Celcyclus",
+          "rationale": "DNA-onderhoud wordt geplaatst in de regulatie van de celcyclus en celdeling.",
+          "reference": "Examenprogramma biologie vwo · schoolexamen"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A7",
+          "title": "Modelvorming",
+          "rationale": "De opeenvolgende herstelstappen worden als procesmodel weergegeven."
+        },
+        {
+          "code": "A9",
+          "title": "Waarderen en oordelen",
+          "rationale": "De leerling beoordeelt wat een vereenvoudigd reparatiemodel wel en niet laat zien."
+        }
+      ],
+      "sources": [
+        {
+          "label": "MedlinePlus · XPC en DNA-herstel",
+          "url": "https://medlineplus.gov/genetics/gene/xpc/"
+        },
+        {
+          "label": "MedlinePlus · Xeroderma pigmentosum en DNA-reparatie",
+          "url": "https://medlineplus.gov/genetics/condition/xeroderma-pigmentosum/"
+        },
+        {
+          "label": "MedlinePlus · XPA en nucleotide-excisieherstel",
+          "url": "https://medlineplus.gov/genetics/gene/xpa/"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "Nucleotide-excisieherstel is opgenomen als inhoudelijke verdieping rond DNA-onderhoud en genetische integriteit. De koppeling aan M5/M6 is een redactioneel aanknopingspunt bij DNA-replicatie en celcyclus, geen bewering dat alle moleculaire stappen van NER expliciet in de CE-syllabus zijn voorgeschreven. Vermijd persoonlijke gezondheids- of huiddiagnoses.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken dat zonlicht DNA kan beschadigen en dat cellen beschadigingen kunnen herstellen.",
+          "lessonApproach": "Gebruik een tastbaar DNA-model en drie of vier afbeeldingen van herstelstappen.",
+          "assignmentDemand": "Zet vier afbeeldingen van het herstelproces in de juiste volgorde.",
+          "assessmentExpectation": "Verwacht een beschrijving van DNA-schade en het bestaan van herstelmechanismen."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Beschrijf de eenvoudige volgorde van herkennen, verwijderen en aanvullen van een beschadigd DNA-deel.",
+          "lessonApproach": "Laat leerlingen de stappen ordenen en de gevolgen van een ontbrekende stap voorspellen.",
+          "assignmentDemand": "Vul een eenvoudig stappenmodel in en beschrijf wat gebeurt wanneer schade niet wordt hersteld.",
+          "assessmentExpectation": "Verwacht de juiste volgorde van herkenning, verwijdering en aanvulling."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Verklaar hoe een reparatiefout kan leiden tot een blijvende verandering in DNA.",
+          "lessonApproach": "Bouw de koppeling van UV-schade naar mutatie op met een begeleid schema.",
+          "assignmentDemand": "Vergelijk een cellijn met en zonder XPC-eiwit aan de hand van fictieve meetwaarden.",
+          "assessmentExpectation": "Verwacht een oorzaak-gevolgverklaring van reparatiefout naar mutatie."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Combineer DNA-herstel met celcyclus en interpreteer eenvoudige gegevens over reparatie-eiwitten.",
+          "lessonApproach": "Vergelijk twee celmodellen met verschillende herstelcapaciteit en bespreek de gegevens.",
+          "assignmentDemand": "Leg uit hoe DNA-schade en het controlepunt vóór celdeling met elkaar samenhangen.",
+          "assessmentExpectation": "Verwacht een samenhangende verklaring met DNA-herstel en celcyclus."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Beoordeel een onderzoeksmodel van DNA-schade en -herstel en onderscheid directe waarnemingen van conclusies over mutatiekans.",
+          "lessonApproach": "Start met onbekende onderzoeksgegevens en laat leerlingen zelf het relevante procesmodel afleiden.",
+          "assignmentDemand": "Evalueer de beperkingen van een vereenvoudigd DNA-reparatiemodel en formuleer welke aanvullende metingen nodig zijn.",
+          "assessmentExpectation": "Verwacht een kritische analyse van onderzoeksgegevens en modelbeperkingen."
+        }
+      }
+    },
+    {
+      "id": "biologische-klok-licht-melatonine",
+      "title": "De biologische klok: hoe stemmen licht en hormonen het dag-nachtritme af?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Gezondheid en gezondheidszorg",
+        "Sport",
+        "Wereldbeeld"
+      ],
+      "biologyConcepts": [
+        "biologische klok",
+        "circadiaan ritme",
+        "hypothalamus",
+        "suprachiasmatische kern",
+        "netvlies",
+        "melatonine",
+        "zenuwstelsel",
+        "gedrag",
+        "homeostase"
+      ],
+      "centralQuestion": "Hoe kan licht via het zenuwstelsel de timing van slaap en andere lichaamsprocessen beïnvloeden?",
+      "context": "Veel lichaamsprocessen volgen een ongeveer 24-uursritme. Lichtinformatie uit het netvlies bereikt via zenuwbanen de suprachiasmatische kern in de hypothalamus, die als centrale biologische klok fungeert. Via verdere zenuwbanen wordt onder meer de melatonineproductie in de pijnappelklier beïnvloed. De casus gebruikt een fictieve meetreeks van lichtblootstelling en melatonineconcentratie om interne ritmes en externe synchronisatie te onderscheiden.",
+      "lessonIdea": "Begin met een dag-nachtgrafiek van melatonine en leg daarna de route van lichtprikkel naar biologische klok uit. Vergelijk een normaal dagritme met een verschoven ritme, bijvoorbeeld na een tijdzonewissel. Maak onderscheid tussen een biologisch ritme en een bewuste keuze om later te gaan slapen.",
+      "assignmentIdea": "Laat leerlingen fictieve melatoninegegevens vergelijken bij verschillende lichtschema's. HAVO beschrijft patronen en verklaart de rol van licht; VWO analyseert faseverschuivingen en verbindt retina, hypothalamus, autonome zenuwbanen en hormoonafgifte.",
+      "assessmentIdea": "Verklaar hoe lichtinformatie vanuit het oog de biologische klok kan beïnvloeden en gebruik een grafiek om het tijdstip van melatonineafgifte te vergelijken.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "O7",
+          "oldCode": "D2",
+          "title": "Gedrag en interactie",
+          "rationale": "De biologische klok is een expliciet deelconcept binnen gedrag en interactie.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "SE",
+          "newCode": "O7",
+          "oldCode": "D3",
+          "title": "Gedrag en interactie",
+          "rationale": "Vwo betrekt ook de ontwikkeling en regulatie van gedrag bij interne en externe factoren.",
+          "reference": "Examenprogramma biologie vwo · schoolexamen"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "O2",
+          "oldCode": "B4",
+          "title": "Zelfregulatie van het organisme",
+          "rationale": "De context verbindt zenuwstelsel, hormoonafgifte en regulatie van lichaamsprocessen.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "O2",
+          "oldCode": "B4",
+          "title": "Zelfregulatie van het organisme",
+          "rationale": "De regulatie van circadiane processen wordt mechanistisch uitgewerkt.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A7",
+          "title": "Modelvorming",
+          "rationale": "De route van lichtprikkel naar biologische klok en hormoonafgifte wordt gemodelleerd."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "Leerlingen verbinden zintuig, zenuwstelsel, hormoonstelsel en gedrag."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCBI Bookshelf · Suprachiasmatische kern en circadiane regulatie",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546664/"
+        },
+        {
+          "label": "SLO · O7 Gedrag en interactie havo",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/o7-gedrag-interactie-havo-subdomein-d2/"
+        },
+        {
+          "label": "SLO · O7 Gedrag en interactie vwo",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/o7-gedrag-interactie-vwo-subdomein-d3/"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken een dag-nachtpatroon en benoem licht als externe factor die het ritme beïnvloedt.",
+          "lessonApproach": "Werk met een dag-nachtlijn en enkele herkenbare pictogrammen.",
+          "assignmentDemand": "Markeer in een grafiek wanneer melatonine hoog en laag is.",
+          "assessmentExpectation": "Verwacht een beschrijving van een dag-nachtpatroon."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Beschrijf de rol van het netvlies, de biologische klok en melatonine in een eenvoudige route.",
+          "lessonApproach": "Laat leerlingen eerst de grafiek lezen en daarna de biologische route aanvullen.",
+          "assignmentDemand": "Vul de stappen tussen lichtwaarneming en hormoonafgifte in een schema aan.",
+          "assessmentExpectation": "Verwacht een juiste route van licht via biologische klok naar melatonine."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Verklaar hoe een lichtprikkel via de hypothalamus de timing van een fysiologisch proces kan verschuiven.",
+          "lessonApproach": "Bouw de route van retina naar hypothalamus en melatonine met een schema op.",
+          "assignmentDemand": "Vergelijk een normaal lichtschema met een schema waarin lichtblootstelling later plaatsvindt.",
+          "assessmentExpectation": "Verwacht een oorzaak-gevolgverklaring van lichtprikkel naar ritmeverschuiving."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Combineer zenuwbanen, biologische klok en hormoonafgifte en interpreteer faseverschuivingen in een tijdreeks.",
+          "lessonApproach": "Laat leerlingen twee tijdreeksen op elkaar leggen en een faseverschuiving beredeneren.",
+          "assignmentDemand": "Bereken of schat de faseverschuiving en verklaar die met de betrokken zenuw- en hormoonroute.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring met correcte gegevensinterpretatie."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Analyseer hoe centrale en perifere ritmes samenhangen en beoordeel welke conclusies een meetreeks over slaap-waakregulatie toelaat.",
+          "lessonApproach": "Laat leerlingen zelf een verklaringsmodel toetsen aan meerdere gegevensreeksen en beperkingen formuleren.",
+          "assignmentDemand": "Beoordeel een fictief onderzoek naar lichtblootstelling en slaapritme, inclusief mogelijke verstorende variabelen.",
+          "assessmentExpectation": "Verwacht zelfstandige integratie van fysiologie, tijdreeksanalyse en onderzoeksbeperkingen."
+        }
+      }
+    },
+    {
+      "id": "scholekster-gedrag-ethogram",
+      "title": "De scholekster aan de kust: hoe onderzoeken biologen territoriumgedrag en broedzorg?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Duurzaamheid",
+        "Wereldbeeld",
+        "Veiligheid"
+      ],
+      "biologyConcepts": [
+        "gedrag",
+        "prikkel",
+        "respons",
+        "territoriumgedrag",
+        "balts",
+        "broedzorg",
+        "predatie",
+        "ethogram",
+        "protocol",
+        "selectiedruk"
+      ],
+      "centralQuestion": "Hoe kun je met een ethogram onderzoeken welke functie territoriumgedrag en broedzorg bij scholeksters hebben?",
+      "context": "De scholekster is een herkenbare kust- en weidevogel. Tijdens de broedperiode kunnen volwassen vogels territoriaal gedrag vertonen en hun nest verdedigen; de jongen verlaten het nest al vroeg en blijven afhankelijk van ouderlijke zorg. Leerlingen onderzoeken gedrag met videofragmenten of bestaande waarnemingen. Nesten en vogels worden niet benaderd of verstoord. Een voorbeeldbestand met gedragsfrequenties is fictief en wordt gebruikt om een ethogram en protocol te oefenen.",
+      "lessonIdea": "Bekijk een kort, bestaand videofragment en laat leerlingen gedragingen eerst beschrijven zonder direct een functie toe te kennen. Stel daarna samen een ethogram en observatieprotocol op. Bespreek hoe herhaalde waarnemingen en duidelijke categorieën de betrouwbaarheid verhogen.",
+      "assignmentIdea": "Laat leerlingen een ethogram gebruiken om een videofragment in vaste tijdsintervallen te scoren. HAVO vergelijkt frequenties van alarm- en foerageergedrag; VWO bespreekt tevens waarnemersbetrouwbaarheid, levensfase, omgevingsprikkels en alternatieve verklaringen.",
+      "assessmentIdea": "Leg uit welke functie territorium- of alarmgedrag kan hebben tijdens de broedperiode en beschrijf hoe een ethogram helpt om dit gedrag systematisch te onderzoeken.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "O7",
+          "oldCode": "D2",
+          "title": "Gedrag en interactie",
+          "rationale": "De context behandelt interne en externe factoren, territoriumgedrag, broedzorg en het gebruik van een ethogram.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "SE",
+          "newCode": "O7",
+          "oldCode": "D3",
+          "title": "Gedrag en interactie",
+          "rationale": "De context vraagt om een verklaring van functie, levensfase, selectiedruk en systematisch gedragsonderzoek.",
+          "reference": "Examenprogramma biologie vwo · schoolexamen"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "P3",
+          "oldCode": "D4",
+          "title": "Interactie in ecosystemen",
+          "rationale": "De interactie tussen vogel, prooidieren en predatoren kan met voedselrelaties worden verbonden.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "P3",
+          "oldCode": "D5",
+          "title": "Interactie in ecosystemen",
+          "rationale": "De context kan worden uitgebreid naar effecten van soorteninteracties in het kustecosysteem.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A5",
+          "title": "Onderzoeken",
+          "rationale": "Leerlingen ontwerpen een observatieprotocol en gebruiken een ethogram."
+        },
+        {
+          "code": "A9",
+          "title": "Waarderen en oordelen",
+          "rationale": "Leerlingen beoordelen waarnemersbetrouwbaarheid en alternatieve verklaringen."
+        },
+        {
+          "code": "A12",
+          "title": "Ecologisch denken",
+          "rationale": "Gedrag wordt in relatie tot predatoren, voedsel en leefgebied geplaatst."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Vogelbescherming · Mijn ode aan de scholekster",
+          "url": "https://www.vogelbescherming.nl/beleefdelente/blog/lezen/mijn-ode-aan-de-scholekster"
+        },
+        {
+          "label": "SLO · O7 Gedrag en interactie havo",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/o7-gedrag-interactie-havo-subdomein-d2/"
+        },
+        {
+          "label": "SLO · O7 Gedrag en interactie vwo",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/o7-gedrag-interactie-vwo-subdomein-d3/"
+        },
+        {
+          "label": "NIOZ · Estuariene en deltasystemen",
+          "url": "https://www.nioz.nl/nl/afdelingen/estuarine-and-delta-systems"
+        }
+      ],
+      "sourceNote": "Gebruik uitsluitend bestaand beeldmateriaal, openbare waarnemingen of gegevens die zonder verstoring zijn verzameld. Leerlingen benaderen geen nesten, eieren of vogels. Fictieve waarnemingen worden als zodanig gemarkeerd.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken enkele duidelijke gedragingen, zoals roepen, wegjagen en voedsel zoeken.",
+          "lessonApproach": "Gebruik foto's of korte videostills en een beperkte woordenlijst.",
+          "assignmentDemand": "Koppel drie zichtbare gedragingen aan de juiste beschrijving.",
+          "assessmentExpectation": "Verwacht een correcte gedragsbeschrijving zonder ongefundeerde functietoekenning."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Maak onderscheid tussen een waargenomen gedrag en een mogelijke functie ervan.",
+          "lessonApproach": "Laat leerlingen eerst beschrijven, daarna pas een functie voorstellen.",
+          "assignmentDemand": "Vul een observatietabel in met gedragscategorieën en aantallen.",
+          "assessmentExpectation": "Verwacht onderscheid tussen gedrag, prikkel en mogelijke functie."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Verklaar hoe territoriumgedrag en broedzorg de kans op overleving van jongen kunnen beïnvloeden.",
+          "lessonApproach": "Stel samen een eenvoudig ethogram op en oefen met een videofragment.",
+          "assignmentDemand": "Vergelijk alarmgedrag en foerageergedrag in twee fictieve situaties.",
+          "assessmentExpectation": "Verwacht een verklaring van gedrag in relatie tot broedzorg of predatierisico."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Verbind gedrag met levensfase, omgevingsprikkels en selectiedruk; beoordeel de kwaliteit van een ethogram.",
+          "lessonApproach": "Vergelijk meerdere waarnemers en bespreek categorieën, tijdsintervallen en steekproef.",
+          "assignmentDemand": "Bereken frequenties per tijdsinterval en bespreek verschillen tussen levensfasen.",
+          "assessmentExpectation": "Verwacht een onderbouwde analyse van een ethogram en waarnemingsgegevens."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Analyseer waarnemingsgegevens en beoordeel hoe betrouwbaar de conclusie over de functie van gedrag is.",
+          "lessonApproach": "Laat leerlingen zelfstandig protocol, databewerking en conclusie beoordelen.",
+          "assignmentDemand": "Evalueer de betrouwbaarheid van een dataset en formuleer een verbeterd observatieprotocol.",
+          "assessmentExpectation": "Verwacht een zelfstandige beoordeling van protocol, betrouwbaarheid en ecologische betekenis."
+        }
+      }
+    },
+    {
+      "id": "seksualiteit-gezondheid-grenzen",
+      "title": "Seksualiteit en gezondheid: hoe benader je biologische vragen over voortplanting, bescherming en grenzen?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Gezondheid en gezondheidszorg",
+        "Veiligheid",
+        "Wereldbeeld"
+      ],
+      "biologyConcepts": [
+        "seksualiteit",
+        "voortplanting",
+        "hormonen",
+        "zenuwstelsel",
+        "relaties",
+        "grenzen",
+        "anticonceptie",
+        "soa",
+        "preventie",
+        "gezondheid"
+      ],
+      "centralQuestion": "Hoe kunnen biologische kennis en betrouwbare gezondheidsinformatie bijdragen aan verantwoord omgaan met voortplanting, bescherming en persoonlijke grenzen?",
+      "context": "Een fictieve voorlichtingscasus brengt verschillende biologische en gezondheidskundige vragen samen: de rol van hormonen en het zenuwstelsel, het verschil tussen voortplanting en seksualiteit, bescherming tegen soa's, anticonceptie en het aangeven en respecteren van grenzen. Leerlingen beoordelen uitsluitend algemene informatie en fictieve situaties. Er wordt niet gevraagd naar persoonlijke ervaringen, relaties, voorkeuren, anticonceptie, soa-testen of gezondheid.",
+      "lessonIdea": "Deze context is nadrukkelijk docentgestuurd. De docent selecteert onderdelen en woordkeuze in overeenstemming met de Bijbelse uitgangspunten en onderwijsafspraken van het Calvijn College. Behandel biologische feiten zorgvuldig en zonder leerlingen tot persoonlijke uitspraken te brengen. Maak onderscheid tussen biologische kennis, medische informatie, relationele en morele vragen. Bespreek grenzen alleen aan de hand van fictieve situaties.",
+      "assignmentIdea": "Geef leerlingen een set fictieve informatiekaarten over voortplanting, hormonale regulatie, soa-overdracht, preventie en grenzen. Laat hen beweringen indelen als biologisch, medisch of normatief en aangeven welke informatiebron betrouwbaar is. De docent kan onderdelen selecteren of weglaten op basis van de schoolafspraken.",
+      "assessmentIdea": "Leg aan de hand van een fictieve situatie uit welke biologische of medische informatie relevant is en onderscheid een feitelijke uitspraak van een relationele of morele afweging.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "O8",
+          "oldCode": "D3",
+          "title": "Seksualiteit",
+          "rationale": "O8 behandelt onder meer seksualiteit, voortplanting, relaties, grenzen, voorbehoedsmiddelen en soa's; docentgestuurde selectie is noodzakelijk.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "SE",
+          "newCode": "O8",
+          "oldCode": "D4",
+          "title": "Seksualiteit",
+          "rationale": "De eindterm omvat biologische en gezondheidskundige vraagstukken rond seksualiteit; de docent bepaalt de passende verwerking.",
+          "reference": "Examenprogramma biologie vwo · schoolexamen"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A9",
+          "title": "Waarderen en oordelen",
+          "rationale": "Leerlingen leren een feitelijke uitspraak, betrouwbare bron en normatieve afweging onderscheiden."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "Waar passend wordt de relatie tussen hormonen, zenuwstelsel, voortplanting en gezondheid uitgelegd."
+        }
+      ],
+      "sources": [
+        {
+          "label": "SLO · O8 Seksualiteit havo en vwo",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/o8-seksualiteit-havo-subd3-vwo-subd4/"
+        },
+        {
+          "label": "Thuisarts · Hoe zorg ik dat ik geen soa krijg?",
+          "url": "https://www.thuisarts.nl/soa/hoe-zorg-ik-dat-ik-geen-soa-krijg"
+        },
+        {
+          "label": "Thuisarts · Ik wil een soa-test doen",
+          "url": "https://www.thuisarts.nl/soa/ik-wil-soa-test-doen"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "Verplicht docentgestuurd. De docent bepaalt de selectie, terminologie en werkvorm binnen de Bijbelse uitgangspunten en vastgestelde onderwijsafspraken van het Calvijn College. Vraag nooit naar persoonlijke ervaringen, relaties, seksuele voorkeuren, anticonceptiegebruik, soa-blootstelling, testen of gezondheidsgegevens. Gebruik uitsluitend fictieve situaties; bied geen individuele medische beoordeling.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken dat seksualiteit, voortplanting en gezondheid biologisch samenhangen, zonder persoonlijke situaties te bespreken.",
+          "lessonApproach": "De docent kiest vooraf een beperkt, passend onderdeel en gebruikt uitsluitend fictieve voorbeelden.",
+          "assignmentDemand": "Koppel algemene begrippen aan een korte fictieve beschrijving.",
+          "assessmentExpectation": "Verwacht correct gebruik van een gekozen biologisch begrip."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Beschrijf aan de hand van een fictieve casus één biologisch of medisch aspect, zoals hormoonwerking of soa-preventie.",
+          "lessonApproach": "Werk met algemene informatiekaarten; geen klassengesprek waarin persoonlijke antwoorden worden gevraagd.",
+          "assignmentDemand": "Selecteer welke algemene informatie in een fictieve casus relevant is.",
+          "assessmentExpectation": "Verwacht een feitelijke beschrijving zonder persoonlijke interpretatie."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Onderscheid biologische feiten, medische informatie en relationele of morele vragen.",
+          "lessonApproach": "Laat leerlingen beweringen indelen en bespreek waarom biologische en normatieve vragen verschillende soorten onderbouwing vragen.",
+          "assignmentDemand": "Orden uitspraken als biologisch feit, medische informatie of normatieve afweging.",
+          "assessmentExpectation": "Verwacht een helder onderscheid tussen biologisch, medisch en normatief."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Vergelijk betrouwbare gezondheidsinformatie en verklaar relevante biologische mechanismen op basis van de gekozen docentselectie.",
+          "lessonApproach": "Laat leerlingen bronnen vergelijken en de biologische informatie binnen de vooraf gekozen scope toepassen.",
+          "assignmentDemand": "Vergelijk twee betrouwbare bronnen op juistheid, volledigheid en doelpubliek.",
+          "assessmentExpectation": "Verwacht bronkritiek en een juiste toepassing van de gekozen biologische inhoud."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Beoordeel zelfstandig de kwaliteit en reikwijdte van informatie en geef een zorgvuldig onderscheid tussen wetenschap en normatieve afweging.",
+          "lessonApproach": "Laat leerlingen een complexe fictieve casus analyseren; reflectie blijft bij bronkwaliteit en begripsgebruik, niet bij persoonlijke opvattingen.",
+          "assignmentDemand": "Evalueer de onderbouwing van een fictieve voorlichtingscasus en benoem welke biologische informatie ontbreekt.",
+          "assessmentExpectation": "Verwacht een zelfstandige en respectvolle analyse binnen de vooraf afgebakende opdracht."
+        }
+      }
+    },
+    {
+      "id": "botweefsel-remodellering-belasting",
+      "title": "Botten passen zich aan: hoe beïnvloedt belasting de opbouw van botweefsel?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Sport",
+        "Gezondheid en gezondheidszorg",
+        "Energie"
+      ],
+      "biologyConcepts": [
+        "botweefsel",
+        "osteoblast",
+        "osteoclast",
+        "botremodellering",
+        "calcium",
+        "mechanische belasting",
+        "homeostase",
+        "beweging"
+      ],
+      "centralQuestion": "Hoe kan de voortdurende afbraak en opbouw van botweefsel de stevigheid van het skelet aanpassen aan belasting?",
+      "context": "Botweefsel is levend weefsel dat voortdurend wordt vernieuwd. Osteoclasten breken botweefsel af en osteoblasten bouwen nieuw botweefsel op. Mechanische belasting beïnvloedt de balans en de ruimtelijke opbouw van bot. Leerlingen vergelijken fictieve meetgegevens van botaanpassing bij verschillende belastingspatronen. De casus gaat over fysiologie en training, niet over het beoordelen van individuele lichamen of het stellen van medische diagnoses.",
+      "lessonIdea": "Gebruik een doorsnede van compact en sponsachtig bot. Introduceer osteoblasten en osteoclasten als cellen met verschillende functies. Laat vervolgens zien hoe langdurige verschillen in mechanische belasting invloed kunnen hebben op de botstructuur en calciumhuishouding.",
+      "assignmentIdea": "Laat leerlingen twee fictieve datasets vergelijken: een groep met regelmatige gewichtdragende activiteit en een groep met langdurig weinig mechanische belasting. HAVO beschrijft en verklaart hoofdlijnen; VWO verbindt botremodellering aan celactiviteit, calciumhuishouding en mechanische krachten.",
+      "assessmentIdea": "Leg uit hoe osteoblasten en osteoclasten samenwerken bij botremodellering en verklaar hoe mechanische belasting de structuur van botweefsel kan beïnvloeden.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "O4",
+          "oldCode": "B6",
+          "title": "Beweging van het organisme",
+          "rationale": "De context verbindt skeletfunctie en mechanische belasting aan beweging en sport.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "SE",
+          "newCode": "O4",
+          "oldCode": "B6",
+          "title": "Beweging van het organisme",
+          "rationale": "De context vraagt om een mechanistische verklaring van de relatie tussen botstructuur, belasting en beweging.",
+          "reference": "Examenprogramma biologie vwo · schoolexamen"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A11",
+          "title": "Vorm-functie",
+          "rationale": "De relatie tussen botstructuur, belasting en functie wordt verklaard."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "Celactiviteiten worden verbonden aan weefselstructuur, calciumhuishouding en beweging."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCBI Bookshelf · Physiology, Bone Remodeling",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499863/"
+        },
+        {
+          "label": "SLO · O4 Beweging van het organisme havo",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/o4-beweging-organisme-havo-subdomein-b6/"
+        },
+        {
+          "label": "SLO · O4 Beweging van het organisme vwo",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/o4-beweging-organisme-vwo-subdomein-b6/"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken dat botweefsel wordt afgebroken en opnieuw opgebouwd.",
+          "lessonApproach": "Gebruik een eenvoudige botdoorsnede en twee pictogrammen voor opbouw en afbraak.",
+          "assignmentDemand": "Koppel osteoblasten en osteoclasten aan opbouw of afbraak.",
+          "assessmentExpectation": "Verwacht herkenning van bot als levend en voortdurend vernieuwd weefsel."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Beschrijf de verschillende rollen van osteoblasten en osteoclasten.",
+          "lessonApproach": "Laat leerlingen eerst de celtypen koppelen aan hun functie.",
+          "assignmentDemand": "Beschrijf wat in een eenvoudige grafiek verandert bij verschillende belastingsniveaus.",
+          "assessmentExpectation": "Verwacht correcte functies van osteoblasten en osteoclasten."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Verklaar waarom mechanische belasting samenhangt met veranderingen in botstructuur.",
+          "lessonApproach": "Bouw samen een oorzaak-gevolgketen van belasting naar botaanpassing.",
+          "assignmentDemand": "Vergelijk fictieve gegevens van twee bewegingspatronen en verklaar het verschil.",
+          "assessmentExpectation": "Verwacht een logische verklaring van belasting en botstructuur."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Combineer botremodellering, calciumhuishouding en belastinggegevens in één verklaring.",
+          "lessonApproach": "Laat leerlingen een gegevensreeks koppelen aan een schema van cellulaire processen.",
+          "assignmentDemand": "Leg de relatie uit tussen mechanische belasting, remodellering en calciumhuishouding.",
+          "assessmentExpectation": "Verwacht integratie van celtypen, weefselstructuur en homeostase."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Analyseer hoe celactiviteit, mechanische belasting en homeostase gezamenlijk de botkwaliteit beïnvloeden en benoem beperkingen van de dataset.",
+          "lessonApproach": "Start met een onbekende dataset en laat leerlingen zelfstandig een mechanistisch model opstellen.",
+          "assignmentDemand": "Beoordeel of de meetgegevens voldoende zijn om een conclusie over botaanpassing te trekken en stel aanvullend onderzoek voor.",
+          "assessmentExpectation": "Verwacht een kritische, gegevensgestuurde mechanistische verklaring."
+        }
+      }
+    },
+    {
+      "id": "mosselkweek-oosterschelde-nutriënten",
+      "title": "Mosselkweek in de Oosterschelde: wat doet aquacultuur met het ecosysteem?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Voedselproductie",
+        "Duurzaamheid",
+        "Voeding",
+        "Wereldbeeld"
+      ],
+      "biologyConcepts": [
+        "aquacultuur",
+        "mosselzaad",
+        "schelpdieren",
+        "filtervoeding",
+        "plankton",
+        "nutriëntenkringloop",
+        "voedselweb",
+        "ecosysteem",
+        "draagkracht"
+      ],
+      "centralQuestion": "Hoe kan mosselkweek voedsel produceren en tegelijk de stroming van voedingsstoffen en organismen in de Oosterschelde beïnvloeden?",
+      "context": "De Oosterschelde is een belangrijk gebied voor schelpdierkweek en marien onderzoek. Mosselkwekers gebruiken onder meer systemen om mosselzaad op te vangen en verder te laten groeien. Mosselen filteren voedseldeeltjes uit het water; de kweek vindt plaats in een ecosysteem waarin stroming, plankton, nutriënten, bodem en andere organismen samenhangen. Leerlingen onderzoeken een vereenvoudigd systeemmodel en fictieve meetgegevens over kweeklocaties, plankton en nutriënten. De casus laat zien dat voedselproductie en ecologische effecten tegelijk onderzocht moeten worden.",
+      "lessonIdea": "Start met een kaart van de Oosterschelde en een schema van mosselkweek. Bespreek de route van mosselzaad naar consumptiemossel en bouw een voedselweb waarin plankton, mosselen en andere organismen voorkomen. Gebruik NIOZ-onderzoek naar mosselkweek en nutriëntenstromen om de systeemvraag te introduceren.",
+      "assignmentIdea": "Laat leerlingen twee fictieve kweeklocaties vergelijken op stroming, voedselbeschikbaarheid en nutriëntenconcentratie. HAVO benoemt een plausibele ecologische relatie; VWO analyseert meerdere factoren, voedselwebrelaties en onzekerheid in de meetgegevens. Laat ze een beheerkeuze onderbouwen zonder één indicator als volledige maat voor ecosysteemkwaliteit te gebruiken.",
+      "assessmentIdea": "Verklaar hoe mosselkweek afhankelijk is van voedseldeeltjes in het water en analyseer met de gegevens één mogelijke invloed op de nutriënten- of voedselwebdynamiek van de Oosterschelde.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "P2",
+          "oldCode": "C3",
+          "title": "Zelforganisatie van ecosystemen",
+          "rationale": "De context behandelt draagkracht, samenhang en effecten van menselijke activiteiten op een ecosysteem.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "P2",
+          "oldCode": "C3",
+          "title": "Zelforganisatie van ecosystemen",
+          "rationale": "De context verbindt ecosysteemprocessen, draagkracht en menselijke beïnvloeding.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "P3",
+          "oldCode": "D4",
+          "title": "Interactie in ecosystemen",
+          "rationale": "De voedselrelaties tussen plankton, mosselen en andere soorten staan centraal.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "P3",
+          "oldCode": "D5",
+          "title": "Interactie in ecosystemen",
+          "rationale": "De leerling analyseert meerdere interacties in het voedselweb.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "P5",
+          "oldCode": "F3",
+          "title": "Biodiversiteit",
+          "rationale": "De invloed van kweek en beheer op soorten en leefgebied kan met biodiversiteitsgegevens worden onderzocht.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "SE",
+          "newCode": "P5",
+          "oldCode": "F3",
+          "title": "Biodiversiteit",
+          "rationale": "De leerling evalueert de betekenis en beperkingen van biodiversiteitsmetingen.",
+          "reference": "Examenprogramma biologie vwo · schoolexamen"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A5",
+          "title": "Onderzoeken",
+          "rationale": "Leerlingen vergelijken locaties aan de hand van meetgegevens."
+        },
+        {
+          "code": "A12",
+          "title": "Ecologisch denken",
+          "rationale": "De casus maakt voedselwebrelaties en omgevingsfactoren expliciet."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "Voedselproductie, stroming en nutriënten worden in één ecosysteemmodel verbonden."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NIOZ · Mosselen kweken op een biologisch afbreekbare sok",
+          "url": "https://www.nioz.nl/nl/nieuws-en-blogs/nieuws/mosselen-kweken-op-een-biologisch-afbreekbare-sok"
+        },
+        {
+          "label": "NIOZ · Estuariene en deltasystemen",
+          "url": "https://www.nioz.nl/nl/afdelingen/estuarine-and-delta-systems"
+        },
+        {
+          "label": "NIOZ · Onderzoek naar mossel- en zeewierkweek en nutriënten",
+          "url": "https://www.nioz.nl/nl/over-nioz/medewerkers/karline-soetaert"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken mosselkweek als voedselproductie in een natuurlijk ecosysteem.",
+          "lessonApproach": "Gebruik een kaart en een eenvoudig schema met mossel, plankton en water.",
+          "assignmentDemand": "Zet de stappen van mosselzaad tot kweekmossel in de goede volgorde.",
+          "assessmentExpectation": "Verwacht een juiste beschrijving van mosselkweek en voedselopname."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Beschrijf de relatie tussen mosselen, voedseldeeltjes en water als leefomgeving.",
+          "lessonApproach": "Laat leerlingen de voedselrelatie en het kweekproces beschrijven.",
+          "assignmentDemand": "Beschrijf waardoor mosselen in het water voedsel kunnen opnemen.",
+          "assessmentExpectation": "Verwacht herkenning van een voedselrelatie en omgevingsfactor."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Verklaar hoe kweeklocatie en voedselbeschikbaarheid invloed kunnen hebben op mosselgroei.",
+          "lessonApproach": "Bouw een systeemmodel met twee of drie ecologische factoren.",
+          "assignmentDemand": "Vergelijk twee kweeklocaties op voedselbeschikbaarheid en stroming.",
+          "assessmentExpectation": "Verwacht een oorzaak-gevolgverklaring van locatie naar groei of ecologische invloed."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Combineer voedselweb, nutriënten en stromingsgegevens om ecologische effecten te verklaren.",
+          "lessonApproach": "Laat leerlingen meerdere meetreeksen combineren en mogelijke verstorende factoren bespreken.",
+          "assignmentDemand": "Analyseer een fictieve reeks plankton- en nutriëntenmetingen voor en na uitbreiding van een kweekgebied.",
+          "assessmentExpectation": "Verwacht integratie van gegevens over voedselweb en nutriënten."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Beoordeel een kweekscenario met draagkracht, interacties, biodiversiteit en beperkingen van de metingen.",
+          "lessonApproach": "Laat leerlingen een beheerkeuze beargumenteren met gegevens, model en expliciete onzekerheden.",
+          "assignmentDemand": "Evalueer welke aanvullende metingen nodig zijn om een uitspraak over draagkracht en biodiversiteit te onderbouwen.",
+          "assessmentExpectation": "Verwacht een kritische ecosysteemanalyse waarin voedselproductie en ecologische effecten beide worden meegewogen."
+        }
+      }
+    },
+    {
+      "id": "microalgen-omega3-voedselproductie",
+      "title": "Microalgen als voedselbron: hoe kunnen algen omega-3-vetzuren produceren?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Energie",
+        "Voedselproductie",
+        "Voeding",
+        "Duurzaamheid"
+      ],
+      "biologyConcepts": [
+        "microalg",
+        "fotosynthese",
+        "vetzuur",
+        "EPA",
+        "DHA",
+        "lichtintensiteit",
+        "nutriënten",
+        "celstofwisseling",
+        "biomassa"
+      ],
+      "centralQuestion": "Hoe kunnen gekweekte microalgen bijdragen aan de productie van omega-3-vetzuren voor voedsel en diervoeding?",
+      "context": "Sommige microalgen en andere microscopische algensoorten kunnen meervoudig onverzadigde vetzuren produceren, waaronder EPA of DHA. Deze vetzuren kunnen worden gewonnen uit algenbiomassa en als grondstof worden gebruikt in voedsel- of diervoeding. De opbrengst hangt onder meer af van soort, kweekcondities en stofwisseling. Leerlingen vergelijken een vereenvoudigd productiesysteem met fictieve meetgegevens over licht, nutriënten, groei en vetzuurgehalte. Niet alle omega-3-algen groeien op dezelfde manier: de context maakt onderscheid tussen fotosynthetische en heterotrofe productie.",
+      "lessonIdea": "Introduceer microalgen als organismen met verschillende stofwisselingsstrategieën. Bespreek hoe fotosynthetische microalgen lichtenergie vastleggen en hoe cellen koolstof kunnen verwerken tot biomassa en lipiden. Gebruik een voorbeeld van Nannochloropsis als EPA-bron en vergelijk dit met een heterotrofe algenproductie waarbij organische stoffen als grondstof dienen.",
+      "assignmentIdea": "Laat leerlingen fictieve kweekgegevens voor een fotosynthetische microalg analyseren. Ze bepalen welke combinatie van licht en nutriënten de biomassa of EPA-opbrengst beïnvloedt. VWO vergelijkt bovendien opbrengst per volume met energie- en grondstofgebruik en bespreekt waarom biomassa-opbrengst niet hetzelfde is als vetzuuropbrengst.",
+      "assessmentIdea": "Leg uit hoe een fotosynthetische microalg licht kan gebruiken om biomassa op te bouwen en analyseer met de gegevens welke kweekconditie de hoogste EPA-opbrengst geeft.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "M2",
+          "oldCode": "B2",
+          "title": "Stofwisseling op moleculair niveau",
+          "rationale": "De context behandelt de verwerking van stoffen en de vorming van biomassa en vetzuren.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M2",
+          "oldCode": "B2",
+          "title": "Stofwisseling op moleculair niveau",
+          "rationale": "De leerling analyseert de relatie tussen fotosynthese, stofwisseling en vorming van lipiden.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "O1",
+          "oldCode": "B3",
+          "title": "Stofwisseling van het organisme",
+          "rationale": "Fotosynthese en opbouw van organische stoffen vormen de biologische basis van de productie.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "O1",
+          "oldCode": "B3",
+          "title": "Stofwisseling van het organisme",
+          "rationale": "De context verbindt fotosynthese en stofwisseling aan groei en productvorming.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A5",
+          "title": "Onderzoeken",
+          "rationale": "Leerlingen analyseren een gecontroleerde kweekproef met meerdere variabelen."
+        },
+        {
+          "code": "A6",
+          "title": "Ontwerpen",
+          "rationale": "Leerlingen stellen een passend kweekexperiment voor."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "Energie-invoer, groei en vetzuurproductie worden als één productiesysteem geanalyseerd."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WUR · Productie van zoutwateralgen",
+          "url": "https://edepot.wur.nl/440356"
+        },
+        {
+          "label": "SLO · Syllabus biologie havo 2028, versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf"
+        },
+        {
+          "label": "SLO · Syllabus biologie vwo 2028, versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken microalgen als organismen die onder geschikte omstandigheden kunnen groeien en biomassa vormen.",
+          "lessonApproach": "Gebruik een afbeelding van microalgen en een eenvoudig kweekvat-schema.",
+          "assignmentDemand": "Noem twee omstandigheden die de groei van een alg kunnen beïnvloeden.",
+          "assessmentExpectation": "Verwacht herkenning van microalgen als biologische producenten."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Beschrijf hoe licht en voedingsstoffen de groei van een fotosynthetische microalg beïnvloeden.",
+          "lessonApproach": "Laat leerlingen een kleine tabel met lichtintensiteit en groei interpreteren.",
+          "assignmentDemand": "Lees uit een tabel af onder welke lichtconditie de alg het meest groeit.",
+          "assessmentExpectation": "Verwacht een beschrijving van de invloed van licht of voedingsstoffen."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Verklaar hoe fotosynthese en celstofwisseling bijdragen aan de vorming van biomassa en vetzuren.",
+          "lessonApproach": "Bouw de relatie tussen fotosynthese, koolstofverwerking en vetzuurvorming op.",
+          "assignmentDemand": "Verbind lichtopname, fotosynthese en opbouw van organische stoffen in een schema.",
+          "assessmentExpectation": "Verwacht een correcte verbinding van fotosynthese met de vorming van organische stoffen."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Analyseer afzonderlijk biomassa-opbrengst en EPA-gehalte en vergelijk verschillende kweekcondities.",
+          "lessonApproach": "Vergelijk twee datasets: groei en vetzuurpercentage; bespreek waarom die niet hetzelfde zijn.",
+          "assignmentDemand": "Bereken uit fictieve gegevens de EPA-opbrengst per kweekvolume en vergelijk twee condities.",
+          "assessmentExpectation": "Verwacht gegevensanalyse waarbij biomassa en vetzuurgehalte uit elkaar worden gehouden."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Evalueer een productiesysteem door biologische opbrengst, energie-input en grondstofgebruik te combineren.",
+          "lessonApproach": "Laat leerlingen een kweekstrategie ontwerpen en de biologische en praktische beperkingen onderbouwen.",
+          "assignmentDemand": "Ontwerp een vervolgexperiment om biomassa- en EPA-opbrengst te optimaliseren en benoem controlevariabelen.",
+          "assessmentExpectation": "Verwacht een onderbouwde analyse of experimenteel ontwerp met aandacht voor opbrengst en randvoorwaarden."
+        }
+      }
+    },
+    {
+      "id": "influenza-antigene-verandering",
+      "title": "Het griepvirus verandert: waarom moet het vaccin regelmatig worden aangepast?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Gezondheid en gezondheidszorg",
+        "Veiligheid",
+        "Wereldbeeld"
+      ],
+      "biologyConcepts": [
+        "influenza",
+        "RNA-virus",
+        "mutatie",
+        "antigenic drift",
+        "antigenic shift",
+        "reassortment",
+        "antigeen",
+        "afweer",
+        "selectiedruk"
+      ],
+      "centralQuestion": "Hoe kunnen veranderingen in het erfelijk materiaal van influenzavirussen ervoor zorgen dat afweerherkenning en vaccinmatch veranderen?",
+      "context": "Influenzavirussen hebben een gesegmenteerd RNA-genoom. Kleine genetische veranderingen kunnen leiden tot veranderingen in oppervlakte-eiwitten zoals hemagglutinine en neuraminidase. Dit proces heet antigenic drift. Bij reassortment kunnen segmenten van verschillende influenzavirussen worden gecombineerd; dit kan grotere veranderingen veroorzaken. Leerlingen gebruiken een fictieve tijdreeks waarin virusvarianten en hun antigeenprofielen veranderen. De casus laat zien waarom internationale surveillance nodig is bij het samenstellen van seizoensvaccins.",
+      "lessonIdea": "Gebruik een schema van het gesegmenteerde RNA-genoom en een afbeelding van virusoppervlakte-eiwitten. Vergelijk geleidelijke mutatie met reassortment. Verbind vervolgens antigeenverandering aan herkenning door antistoffen en bespreek hoe gegevens uit surveillance worden gebruikt bij vaccinselectie.",
+      "assignmentIdea": "Laat leerlingen een fictieve tijdreeks van virusvarianten interpreteren. HAVO beschrijft hoe veranderingen in oppervlakte-eiwitten herkenning kunnen beïnvloeden; VWO verbindt mutatie, reassortment, variatie, selectie en immuunherkenning. Vraag om een beargumenteerde keuze welke variant in een volgende vaccinformulering meer aandacht verdient, met de kanttekening dat dit een onderwijsmodel is.",
+      "assessmentIdea": "Leg uit hoe antigenic drift en reassortment de eigenschappen van influenzavirussen kunnen veranderen en verklaar waarom dit gevolgen kan hebben voor de overeenkomst tussen vaccin en circulerende virusvarianten.",
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "M8",
+          "oldCode": "F1",
+          "title": "Evolutie",
+          "rationale": "De context behandelt genetische variatie in viruspopulaties en veranderingen in de frequentie van varianten.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M8",
+          "oldCode": "F1",
+          "title": "Evolutie",
+          "rationale": "De context verbindt mutatie, recombinatie van genoomsegmenten en verandering van viruspopulaties.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "O3",
+          "oldCode": "B5",
+          "title": "Afweer van het organisme",
+          "rationale": "Veranderende virusantigenen beïnvloeden herkenning door het specifieke afweersysteem.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "O3",
+          "oldCode": "B5",
+          "title": "Afweer van het organisme",
+          "rationale": "De leerling analyseert de relatie tussen virale antigenen en immunologische herkenning.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A7",
+          "title": "Modelvorming",
+          "rationale": "Leerlingen vergelijken drift en reassortment met een model van een gesegmenteerd genoom."
+        },
+        {
+          "code": "A9",
+          "title": "Waarderen en oordelen",
+          "rationale": "Leerlingen trekken voorzichtige conclusies uit surveillancegegevens."
+        },
+        {
+          "code": "A13",
+          "title": "Evolutionair denken",
+          "rationale": "Variatie, selectie en verandering van viruspopulaties worden in samenhang behandeld."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WHO · Influenza, virusvariatie en antigenic drift/shift",
+          "url": "https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/vaccine-standardization/influenza"
+        },
+        {
+          "label": "WHO · Influenza (seasonal)",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)"
+        },
+        {
+          "label": "SLO · Syllabus biologie havo 2028, versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf"
+        },
+        {
+          "label": "SLO · Syllabus biologie vwo 2028, versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf"
+        },
+        {
+          "label": "SLO · Officiële verdeling CE en SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/inhoud-examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. Externe bronnen onderbouwen de biologische achtergrond. Voorbeeldgegevens zijn fictief lesmateriaal, tenzij expliciet anders vermeld. CE- en SE-koppelingen zijn inhoudelijke aanknopingspunten en geen claim dat één context een volledige eindterm afdekt. De docent bepaalt de uiteindelijke didactische en pedagogische inkadering.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Controleer de onderbouwkennis die voor deze context nodig is. Herhaal ontbrekende begrippen en introduceer nieuwe bovenbouwtermen expliciet.",
+          "contentFocus": "Herken dat griepvirussen kunnen veranderen en dat niet elke variant dezelfde oppervlakte-eiwitten heeft.",
+          "lessonApproach": "Gebruik twee schematische virusplaatjes met verschillende oppervlakte-eiwitten.",
+          "assignmentDemand": "Omcirkel in een schema het oppervlakte-eiwit dat tussen twee varianten verschilt.",
+          "assessmentExpectation": "Verwacht herkenning van virusvariatie."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "havo-eindexamenniveau · zelfstandig toepassen",
+          "priorKnowledge": "Activeer relevante havo-bovenbouwkennis en laat de leerling de begrippen en gegevens zelfstandig selecteren.",
+          "contentFocus": "Beschrijf het verschil tussen kleine veranderingen in een virus en een grotere verandering door combinatie van genoomsegmenten.",
+          "lessonApproach": "Laat leerlingen de onderdelen van een eenvoudig virusmodel vergelijken.",
+          "assignmentDemand": "Beschrijf aan de hand van een plaatje welk viruskenmerk is veranderd.",
+          "assessmentExpectation": "Verwacht een juiste beschrijving van geleidelijke en grotere veranderingen."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw · mechanistisch redeneren",
+          "priorKnowledge": "Controleer de onderbouwbasis en bouw nieuwe mechanismen stapsgewijs op; veronderstel niet dat de volledige vwo-stof al bekend is.",
+          "contentFocus": "Verklaar hoe veranderingen in virusantigenen de herkenning door het afweersysteem kunnen beïnvloeden.",
+          "lessonApproach": "Bouw het onderscheid tussen drift en reassortment met kaarten van RNA-segmenten op.",
+          "assignmentDemand": "Leg uit hoe een verandering in een antigeen de afweerherkenning kan beïnvloeden.",
+          "assessmentExpectation": "Verwacht een oorzaak-gevolgverklaring van antigeenverandering naar herkenning."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Activeer kennis uit eerdere bovenbouwonderwerpen en verbind meerdere organisatieniveaus en verklaringsstappen.",
+          "contentFocus": "Combineer mutatie, reassortment, immunologische herkenning en surveillancegegevens.",
+          "lessonApproach": "Laat leerlingen een tijdreeks combineren met antigeenprofielen en afweerherkenning.",
+          "assignmentDemand": "Vergelijk in een tabel een geleidelijke verandering met reassortment en koppel dit aan de gegevens.",
+          "assessmentExpectation": "Verwacht een geïntegreerde analyse van genetische verandering en afweer."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Ga na of noodzakelijke voorkennis paraat is. De leerling selecteert zelfstandig relevante concepten, gegevens en verklaringsmodellen.",
+          "contentFocus": "Analyseer een complexe tijdreeks en beoordeel welke conclusies over virusverandering en vaccinmatch gerechtvaardigd zijn.",
+          "lessonApproach": "Start met onbekende surveillancedata en laat leerlingen zelfstandig een evolutionair en immunologisch model ontwikkelen.",
+          "assignmentDemand": "Beoordeel een voorgestelde vaccinmatch met gegevens over varianten, onzekerheid en de beperkingen van het onderwijsmodel.",
+          "assessmentExpectation": "Verwacht een zelfstandige, kritisch onderbouwde redenering met gegevens."
+        }
+      }
     }
   ],
   "curriculumBasis": {
