@@ -954,6 +954,20 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
     question, taxonomy, level: "havo", specificationText: havoP3SpecificationText,
     candidateLonglist: traceLonglist, requireSelectionTrace: true
   }).errors.includes("selection_trace_final_not_in_shortlist"));
+
+  const taxonomyWithSecondOption = structuredClone(taxonomy);
+  taxonomyWithSecondOption.levels.havo["2028"].endterms[0].concepts.push("P3.3 Biodiversiteit");
+  const syllabusWithSecondOption = havoP3SpecificationText +
+    "\nP3.3 Biodiversiteit\nSpecificatie\n1 benoemen welke organismen in het ecosysteem voorkomen.";
+  const retrievalMiss = validateSyllabusResult(result, {
+    question, taxonomy: taxonomyWithSecondOption, level: "havo",
+    specificationText: syllabusWithSecondOption,
+    candidateLonglist: [{ specification_ref: "P3.3, specificatie 1" }],
+    requireSelectionTrace: true
+  });
+  assert.ok(retrievalMiss.errors.includes("selection_trace_shortlist_candidate_not_in_longlist"));
+  assert.ok(retrievalMiss.errors.includes("selection_trace_final_not_in_longlist"),
+    "Een definitieve koppeling buiten de longlist moet als retrieval-misser zichtbaar worden.");
   assert.equal(validateSyllabusResult(result, {
     question: { ...question, question: { prompt: "Beschrijf de duurzame ontwikkelingsgevolgen." } },
     taxonomy, level: "havo", specificationText: havoP3SpecificationText
