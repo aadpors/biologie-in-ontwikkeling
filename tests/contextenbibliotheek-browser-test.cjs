@@ -54,8 +54,8 @@ const mockModule = [
     assert.equal(await mainTabs.nth(3).innerText(), "Oefensets examenopgaven");
     assert.equal(await mainTabs.nth(1).getAttribute("aria-current"), "page");
 
-    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "82 van 82 contexten");
-    assert.equal(await page.locator("#cb-context-results .cb-context-card").count(), 82);
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "92 van 92 contexten");
+    assert.equal(await page.locator("#cb-context-results .cb-context-card").count(), 92);
     assert.equal(examDatasetRequested, false, "De Contextenbibliotheek mag de examendataset niet ophalen.");
     assert.equal(await page.locator("#cb-filter-origin option").count(), 3);
     assert.equal(await page.locator("#cb-filter-purpose option").count(), 4);
@@ -74,7 +74,7 @@ const mockModule = [
     await page.locator("#cb-filter-search").fill("");
     await page.locator("#cb-filter-goal").selectOption("32D");
     await page.waitForFunction(() =>
-      document.querySelector("#cb-library-count")?.textContent === "4 van 82 contexten"
+      document.querySelector("#cb-library-count")?.textContent === "4 van 92 contexten"
     );
     const sexualHealthResults = await page.locator("#cb-context-results").innerText();
     assert.match(sexualHealthResults, /HPV/);
@@ -85,7 +85,7 @@ const mockModule = [
     await page.locator("#cb-filter-goal").selectOption("");
     await page.locator("#cb-filter-purpose").selectOption("opdracht");
     await page.waitForFunction(() =>
-      document.querySelector("#cb-library-count")?.textContent === "82 van 82 contexten"
+      document.querySelector("#cb-library-count")?.textContent === "92 van 92 contexten"
     );
     await page.locator("#cb-filter-origin").selectOption("source");
     assert.ok(await page.locator("#cb-context-results .cb-context-card").count() > 0);
@@ -107,7 +107,7 @@ const mockModule = [
     await page.locator("#cb-filter-origin").selectOption("");
     await page.locator("#cb-filter-purpose").selectOption("");
     await page.locator("#cb-filter-search").fill("DNA-sporen");
-    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 82 contexten");
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 92 contexten");
     assert.match(await page.locator("#cb-context-detail h3").innerText(), /DNA-sporen/);
     const dnaDetail = await page.locator("#cb-context-detail").innerText();
     assert.match(dnaDetail, /Aansluiting op examenprogramma en syllabus/);
@@ -130,7 +130,7 @@ const mockModule = [
       "Een bovenbouwcontext toont de vijf passende havo- en vwo-profielen.");
 
     await page.locator("#cb-filter-search").fill("DNA-replicatie");
-    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 82 contexten");
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 92 contexten");
     assert.match(await page.locator("#cb-context-detail h3").innerText(), /DNA kopiëren/i);
     const replicationDetail = await page.locator("#cb-context-detail").innerText();
     assert.match(replicationDetail, /HAVO · SE · M5 \(E1\)/);
@@ -141,16 +141,37 @@ const mockModule = [
 
     await page.locator("#cb-filter-cohort").selectOption("");
     await page.locator("#cb-filter-search").fill("Van slik naar schor");
-    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 82 contexten");
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 92 contexten");
     const marshDetail = await page.locator("#cb-context-detail").innerText();
     assert.match(marshDetail, /HAVO · SE · P2 \(C3\)/);
     assert.match(marshDetail, /VWO · CE · P2 \(C3\)/);
     assert.match(marshDetail, /Westerschelde/i);
 
     await page.locator("#cb-filter-search").fill("Oeverindex");
-    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 82 contexten");
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 92 contexten");
     assert.match(await page.locator("#cb-context-detail").innerText(), /HAVO · SE · P5 \(F3\)/);
     assert.match(await page.locator("#cb-context-detail").innerText(), /VWO · SE · P5 \(F3\)/);
+
+
+    await page.locator("#cb-filter-search").fill("mRNA-vaccins");
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 92 contexten");
+    const mrnaDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(mrnaDetail, /HAVO · SE · M1 \(B1\)/);
+    assert.match(mrnaDetail, /VWO · CE · M1 \(B1\)/);
+
+    await page.locator("#cb-filter-search").fill("Seksualiteit en gezondheid");
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 92 contexten");
+    const sexualityDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(sexualityDetail, /HAVO · SE · O8 \(D3\)/);
+    assert.match(sexualityDetail, /VWO · SE · O8 \(D4\)/);
+    assert.match(sexualityDetail, /Verplicht docentgestuurd/i);
+    assert.match(sexualityDetail, /geen persoonlijke ervaringen/i);
+
+    await page.locator("#cb-filter-search").fill("Mosselkweek in de Oosterschelde");
+    await page.waitForFunction(() => document.querySelector("#cb-library-count")?.textContent === "1 van 92 contexten");
+    const musselDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(musselDetail, /HAVO · SE · P2 \(C3\)/);
+    assert.match(musselDetail, /VWO · CE · P2 \(C3\)/);
 
     await page.setViewportSize({ width: 390, height: 844 });
     const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
