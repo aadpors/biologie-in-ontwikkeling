@@ -490,9 +490,13 @@ for (const context of contextLibraryData.contexts) {
     context.id + ': iedere context moet ten minste twee onderbouwende bronnen bevatten');
   assert.equal(new Set(context.sources.map(source => source.url)).size, context.sources.length,
     context.id + ': dubbele bron-URL gevonden');
+  assert.equal(new Set(context.sources.map(source => source.label)).size, context.sources.length,
+    context.id + ': bronlabels moeten per context onderscheidend zijn');
   for (const source of context.sources) {
     assert.ok(source.label && /^https:\/\//i.test(source.url),
       context.id + ': bronlabel of HTTPS-link ontbreekt');
+    assert.doesNotMatch(source.label, /^(bron|achtergrond|informatie|onderzoek|website|artikel)(?:\\s|$)/i,
+      context.id + ': te algemeen bronlabel ' + source.label);
   }
   assert.ok(Array.isArray(context.contextAreas), context.id + ': contextAreas moet altijd een array zijn');
   assert.ok(Array.isArray(context.syllabusLinks), context.id + ': syllabusLinks moet altijd een array zijn');
