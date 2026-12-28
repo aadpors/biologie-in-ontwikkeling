@@ -556,13 +556,24 @@ test("vergelijkbare onderwerpen hebben een duidelijk eigen biologisch leerdoel",
   assert.match(sympatric.transferTask, /eilandpopulaties/i);
 });
 
-test("havo en vwo gebruiken passende SLO-contextsoorten en deelnemersrollen", () => {
+test("havo en vwo gebruiken alle passende SLO-contextsoorten en deelnemersrollen", () => {
   const upper = data.contexts.filter(item => item.syllabusLinks.length > 0);
   assert.equal(upper.length, 47);
+  const allowedVwoTypes = [
+    "wetenschappelijke context",
+    "beroepscontext waarvoor een wetenschappelijke opleiding is vereist",
+    "leefwereldcontext"
+  ];
+  const vwoTypeCounts = Object.fromEntries(allowedVwoTypes.map(type => [
+    type, upper.filter(context => context.contextRoles?.vwo?.type === type).length
+  ]));
+  for (const type of allowedVwoTypes) {
+    assert.ok(vwoTypeCounts[type] > 0, "VWO-contextbibliotheek mist contextsoort " + type);
+  }
   for (const context of upper) {
     assert.ok(context.contextRoles?.vwo?.role, context.id + ": vwo-deelnemersrol ontbreekt.");
-    assert.equal(context.contextRoles.vwo.type, "wetenschappelijke context",
-      context.id + ": vwo-contextsoort is niet als wetenschappelijke context uitgewerkt.");
+    assert.ok(allowedVwoTypes.includes(context.contextRoles.vwo.type),
+      context.id + ": vwo-contextsoort is niet volgens de SLO-indeling.");
     for (const [cohort, profile] of Object.entries(context.cohortGuidance)) {
       const track = cohort.startsWith("havo") ? "havo" : "vwo";
       assert.equal(profile.participantRole, context.contextRoles[track]?.role || "",
