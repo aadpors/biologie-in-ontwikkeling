@@ -15709,6 +15709,242 @@
           "participantRole": "Je bent onderzoeker in de fysiologie en analyseert hoe sympathische signalen en UCP1 de energieomzetting in menselijke bruine vetcellen beïnvloeden."
         }
       }
+    },
+    {
+      "id": "reukzintuig-gasodorant",
+      "title": "Van gasgeur naar zenuwsignaal: hoe werkt het reukzintuig?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Veiligheid",
+        "Gezondheid of gezondheidszorg"
+      ],
+      "biologyConcepts": [
+        "reukzin",
+        "reukepitheel",
+        "reukzintuigcel",
+        "reukreceptor",
+        "geurstof",
+        "odorant",
+        "tetrahydrothiofeen (THT)",
+        "cilia",
+        "G-eiwitgekoppelde receptor (GPCR)",
+        "Golf",
+        "adenylylcyclase",
+        "cyclisch AMP (cAMP)",
+        "CNG-kanaal",
+        "natriumion",
+        "calciumion",
+        "depolarisatie",
+        "actiepotentiaal",
+        "reukbol",
+        "neurale signaalverwerking",
+        "geuradaptatie"
+      ],
+      "centralQuestion": "Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?",
+      "context": "Aardgas is van nature reukloos. Daarom wordt aan gas dat via het Nederlandse distributienet naar huishoudens gaat een sterke geurstof toegevoegd. In Nederland is dat tetrahydrothiofeen (THT). De geur werkt als een alarmsignaal waardoor mensen een mogelijke gaslekkage sneller kunnen opmerken. Geurstoffen komen met het slijmvlies van het reukepitheel in contact. Ze binden aan reukreceptoren op de cilia van reukzintuigcellen. Deze receptoren zijn G-eiwitgekoppelde receptoren. De receptoractivatie zet een intracellulaire signaalroute in gang die de elektrische toestand van de cel verandert. Bij voldoende depolarisatie ontstaan actiepotentialen die via de reukzenuw naar de reukbol worden geleid. Verschillende geurstoffen activeren verschillende combinaties van reukreceptoren. Bij langdurige blootstelling kan geuradaptatie optreden. De casus maakt nadrukkelijk onderscheid tussen een geur als waarschuwingssignaal en een meetinstrument: niet alle gevaarlijke gassen zijn te ruiken en een afwezige geur bewijst niet dat de omgeving veilig is.",
+      "lessonIdea": "Gebruik een schema van het reukepitheel en een vereenvoudigd model van een reukzintuigcel. Laat leerlingen de route reconstrueren van THT in de lucht naar binding aan een receptor, verandering in membraanpotentiaal en een zenuwsignaal. Bespreek waarom THT aan aardgas wordt toegevoegd en waarom een geurwaarneming geen vervanging is voor meetapparatuur of veiligheidsprocedures.",
+      "assignmentIdea": "Laat leerlingen fictieve concentratie-responsgegevens van een geurstof vergelijken en een schema van een reukzintuigcel aanvullen. Zij leggen uit hoe receptorbinding leidt tot een zenuwsignaal, onderscheiden havo de prikkel en impuls van vwo de intracellulaire Golf-cAMP-route en beoordelen waarom geur niet als universele detector voor gevaarlijke gassen kan dienen.",
+      "assessmentIdea": "Verklaar hoe binding van THT aan een reukreceptor een elektrisch signaal in een reukzintuigcel kan veroorzaken. Verbind dit mechanisme met de waarschuwingsfunctie van geur bij aardgas en leg uit waarom het ontbreken van een waarneembare geur niet bewijst dat alle gas- of luchtgevaren afwezig zijn.",
+      "differentiation": {
+        "havo": "Werk met een overzichtelijk schema van reukepitheel, receptorcel, zenuwimpuls en hersenen. De nadruk ligt op het herkennen van de prikkel en het verklaren van de omzetting naar een elektrisch signaal.",
+        "vwo": "Verdiep de moleculaire signaaltransductie via GPCR, Golf, adenylylcyclase, cAMP en CNG-kanalen. Leerlingen analyseren ook concentratie-responsgegevens, geuradaptatie en de beperkingen van geur als veiligheidswaarschuwing."
+      },
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "O5",
+          "oldCode": "B7",
+          "title": "Waarneming door het organisme",
+          "rationale": "De context behandelt de waarneming van een chemische prikkel door reukzintuigcellen en de omzetting naar neurale signalen.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "M4",
+          "oldCode": "D1",
+          "title": "Moleculaire interactie",
+          "rationale": "THT bindt aan een reukreceptor; receptoractivatie veroorzaakt een intracellulaire signaalroute in de reukzintuigcel.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "SE",
+          "newCode": "O5",
+          "oldCode": "B7",
+          "title": "Waarneming door het organisme",
+          "rationale": "Leerlingen verklaren de omzetting van een chemische prikkel in een actiepotentiaal en de verdere neurale verwerking.",
+          "reference": "Examenprogramma biologie vwo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M4",
+          "oldCode": "D1/D2",
+          "title": "Moleculaire en cellulaire interactie",
+          "rationale": "De casus werkt receptorbinding, G-eiwitactivatie en intracellulaire signaaloverdracht in een zintuigcel mechanistisch uit.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A1",
+          "title": "Informatievaardigheden",
+          "rationale": "Vergelijk fictieve concentratie-responsgegevens en selecteer informatie die de verklaring van de reukrespons ondersteunt."
+        },
+        {
+          "code": "A5",
+          "title": "Onderzoeken",
+          "rationale": "Beoordeel welke variabelen nodig zijn om de relatie tussen geurstofconcentratie, receptoractivatie en waarneming te onderzoeken."
+        },
+        {
+          "code": "A7",
+          "title": "Modelvorming",
+          "rationale": "Gebruik een model van reukreceptor, signaaltransductie en actiepotentiaal en benoem waar het model biologische processen vereenvoudigt."
+        },
+        {
+          "code": "A9",
+          "title": "Waarderen en oordelen",
+          "rationale": "Beoordeel de beperkingen van geur als veiligheidswaarschuwing en onderscheid een zintuiglijke waarneming van een objectieve meting."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "Verbind moleculaire receptorwerking, elektrische activiteit van een zenuwcel, neurale verwerking en een veiligheidsfunctie op organisatieniveau."
+        },
+        {
+          "code": "A15",
+          "track": "havo",
+          "title": "Contexten",
+          "rationale": "Gebruik biologische concepten in een toepasselijke havo-beroepscontext rond gasveiligheid en het menselijke reukzintuig."
+        },
+        {
+          "code": "A16",
+          "track": "vwo",
+          "title": "Contexten",
+          "rationale": "Gebruik biologische concepten in een wetenschappelijke context waarin receptorwerking en neurale signaaltransductie worden onderzocht."
+        },
+        {
+          "code": "A16",
+          "track": "havo",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Analyseer hoe meetgegevens en biologische modellen kennis over geurwaarneming en veiligheid ondersteunen."
+        },
+        {
+          "code": "A15",
+          "track": "vwo",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Beoordeel hoe moleculaire en fysiologische gegevens bijdragen aan kennis over reukwaarneming en de beperkingen daarvan als veiligheidsfunctie."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Kiwa · Analyse odorant in aardgas en andere gassen",
+          "url": "https://www.kiwa.com/nl/nl/diensten/consultancy/odorantanalyse/"
+        },
+        {
+          "label": "Enexis · Gaslucht herkennen en veilig handelen",
+          "url": "https://www.enexis.nl/storingen-en-onderhoud/meld-een-storing/gaslucht"
+        },
+        {
+          "label": "NCBI Bookshelf · Odorant Receptors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK55985/"
+        },
+        {
+          "label": "NCBI Bookshelf · Physiology, Olfactory",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542239/"
+        },
+        {
+          "label": "CvTE · Syllabus biologie havo 2028 versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf"
+        },
+        {
+          "label": "CvTE · Syllabus biologie vwo 2028 versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf"
+        },
+        {
+          "label": "SLO · Examenprogramma biologie havo/vwo en CE/SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De concentratie-responsgegevens zijn fictief lesmateriaal. THT wordt in Nederland als odorant aan gas in het distributienet toegevoegd, maar een geur is geen algemene of gegarandeerde detector voor alle gevaarlijke gassen; onder meer koolmonoxide is reukloos. Gebruik geen werkelijk gas of odorant bij een lesproef en laat veiligheidsinstructies van netbeheerder of hulpdiensten altijd voorgaan op een zintuiglijke beoordeling.",
+      "learnerRole": "Je bent neurowetenschapper en analyseert hoe THT aan reukreceptoren bindt en hoe de signaaltransductie in reukzintuigcellen tot zenuwactiviteit leidt.",
+      "conceptualPath": "THT-molecuul bereikt reukepitheel → bindt aan reukreceptor op cilia van reukzintuigcel → G-eiwit Golf wordt geactiveerd → adenylylcyclase vormt cAMP → CNG-kanalen openen → Na⁺ en Ca²⁺ stromen naar binnen → membraan depolariseert → actiepotentialen gaan via reukzenuw naar reukbol → hersenen verwerken het receptorpatroon als geur",
+      "transferTask": "Vergelijk de omzetting van een geurprikkel met die van licht in fotoreceptoren en geluid in haarcellen. Welke rol hebben receptoren bij alle drie de zintuigen en waarin verschillen de prikkel en de eerste signaalroute?",
+      "contextRoles": {
+        "havo": {
+          "type": "beroepscontext",
+          "role": "Je werkt als assistent bij een gasnetbeheerder en vergelijkt fictieve meetgegevens over de waarneembaarheid van de toegevoegde geurstof THT bij verschillende concentraties."
+        },
+        "vwo": {
+          "type": "wetenschappelijke context",
+          "role": "Je bent neurowetenschapper en analyseert hoe THT aan reukreceptoren bindt en hoe de signaaltransductie in reukzintuigcellen tot zenuwactiviteit leidt."
+        }
+      },
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Activeer de functies van zintuigcellen, receptoren, zenuwcellen en actiepotentialen. Herhaal de route van een prikkel naar het centrale zenuwstelsel als dat nodig is.",
+          "contentFocus": "Herken THT als chemische prikkel en leg uit dat reukzintuigcellen een prikkel omzetten in elektrische signalen.",
+          "lessonApproach": "Start met de vraag ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’. Laat leerlingen eerst de functie van de toegevoegde geurstof herkennen. Modelleer met een deels ingevuld schema de route van THT via een reukreceptor naar een zenuwsignaal.",
+          "assignmentDemand": "Laat leerlingen een afbeelding van het reukepitheel aanvullen. Zij gebruiken de begrippen geurstof, reukreceptor, reukzintuigcel en zenuwsignaal om de eerste stappen van de waarneming te beschrijven.",
+          "assessmentExpectation": "Verwacht een eenvoudige verklaring van ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’ waarin de leerling de chemische prikkel, receptorcel en het zenuwsignaal in de juiste volgorde verbindt. Een volledige beschrijving van Golf en cAMP is nog geen vereiste.",
+          "participantRole": "Je werkt als assistent bij een gasnetbeheerder en vergelijkt fictieve meetgegevens over de waarneembaarheid van de toegevoegde geurstof THT bij verschillende concentraties."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "eindexamenniveau havo · zelfstandig toepassen",
+          "priorKnowledge": "Veronderstel kennis van zintuigcellen, receptoren, zenuwimpulsen en de rol van het zenuwstelsel. Laat leerlingen deze begrippen zelfstandig inzetten.",
+          "contentFocus": "Verklaar hoe THT via receptorbinding een zenuwsignaal kan veroorzaken en verbind de waarneming met de waarschuwingsfunctie van odorant in het gasnet.",
+          "lessonApproach": "Laat leerlingen de kernvraag zelfstandig ontleden: ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’. Zij kiezen een oplossingsroute, selecteren gegevens uit de fictieve casus en benoemen expliciet welke biologische begrippen (reukreceptor, reukzintuigcel, depolarisatie en actiepotentiaal) elk gegeven helpen verklaren.",
+          "assignmentDemand": "Laat leerlingen fictieve gegevens over THT-concentratie en waarnemingsdrempel vergelijken. Zij leggen uit hoe binding aan een reukreceptor leidt tot een zenuwimpuls en onderscheiden de waarschuwingsfunctie van geur van een objectieve gasmeting.",
+          "assessmentExpectation": "Verwacht een volledige contextgebonden verklaring van ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’. De leerling verbindt receptorbinding, prikkelverwerking en actiepotentiaal en maakt duidelijk waarom geur geen algemene detector voor gevaarlijke gassen is.",
+          "participantRole": "Je werkt als assistent bij een gasnetbeheerder en vergelijkt fictieve meetgegevens over de waarneembaarheid van de toegevoegde geurstof THT bij verschillende concentraties."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw vwo · mechanistisch redeneren",
+          "priorKnowledge": "Activeer membraanreceptoren, G-eiwitten, second messengers, ionkanalen, membraanpotentiaal en actiepotentialen. Leg de rol van een GPCR opnieuw uit als die niet paraat is.",
+          "contentFocus": "Volg de route van THT-binding via Golf en cAMP naar het openen van CNG-kanalen en depolarisatie van de reukzintuigcel.",
+          "lessonApproach": "Laat leerlingen de vraag ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’ ontleden in receptorbinding, intracellulaire signaaltransductie en neurale verwerking. Zij bouwen een schema waarin Golf, adenylylcyclase, cAMP en CNG-kanalen in de juiste volgorde staan.",
+          "assignmentDemand": "Laat leerlingen een moleculair schema van de reukzintuigcel aanvullen. Zij verbinden het begrip reukreceptor met G-eiwitactivatie, cAMP, ioninstroom en het ontstaan van een actiepotentiaal.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring van ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’ waarin de leerling GPCR, Golf, cAMP en CNG-kanalen correct verbindt met depolarisatie en neurale signaaloverdracht.",
+          "participantRole": "Je bent neurowetenschapper en analyseert hoe THT aan reukreceptoren bindt en hoe de signaaltransductie in reukzintuigcellen tot zenuwactiviteit leidt."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Ga ervan uit dat leerlingen GPCR-signaaltransductie, membraanpotentiaal en actiepotentialen kennen. Controleer of zij deze begrippen kunnen combineren met zintuiglijke waarneming.",
+          "contentFocus": "Analyseer hoe verschillende geurstoffen receptorpatronen activeren en hoe concentratie en adaptatie de waarneming beïnvloeden.",
+          "lessonApproach": "Vergelijk de conceptuele lijn met fictieve concentratie-responsgegevens bij de vraag ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’. Laat leerlingen de biologische begrippen THT, reukreceptor, Golf, cAMP en actiepotentiaal koppelen aan de gemeten respons.",
+          "assignmentDemand": "Laat leerlingen gegevens van verschillende THT-concentraties vergelijken en verklaren waarom activatie van reukreceptoren en waarneming niet onbeperkt lineair toenemen. Betrek de combinatie van receptoractiviteit en geuradaptatie in de analyse.",
+          "assessmentExpectation": "Verwacht een geïntegreerde verklaring van ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’ waarin de leerling de moleculaire signaalroute via de reukreceptor verbindt met receptorpatronen en neurale verwerking en onderscheid maakt tussen gegevens en interpretatie.",
+          "participantRole": "Je bent neurowetenschapper en analyseert hoe THT aan reukreceptoren bindt en hoe de signaaltransductie in reukzintuigcellen tot zenuwactiviteit leidt."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Laat leerlingen GPCR-signaaltransductie, second messengers, ionkanalen, membraanpotentiaal en neurale verwerking zelfstandig inzetten.",
+          "contentFocus": "Integreer de moleculaire reuktransductie met de interpretatie van receptorpatronen en de beperkingen van geur als veiligheidswaarschuwing.",
+          "lessonApproach": "Start met onbekende concentratie-responsgegevens rond ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’. Laat leerlingen zelfstandig de signaalroute reconstrueren en aangeven welke schakels direct door de gegevens worden ondersteund.",
+          "assignmentDemand": "Laat leerlingen zelfstandig een meerstapsanalyse uitvoeren. Zij verklaren de relatie tussen THT-concentratie, reukreceptoractivatie en neurale respons, beoordelen het effect van adaptatie en leggen uit waarom een ruikbare waarschuwing geen vervanging is voor meetapparatuur.",
+          "assessmentExpectation": "Verwacht een kritische, geïntegreerde verklaring van ‘Hoe zet een reukzintuigcel een geurstof als THT om in een elektrisch signaal, en waarom is dat voor de gasveiligheid relevant?’. De leerling verbindt receptorwerking, neurale signaaltransductie en waarneming en benoemt de beperkingen van geur als veiligheidsfunctie.",
+          "participantRole": "Je bent neurowetenschapper en analyseert hoe THT aan reukreceptoren bindt en hoe de signaaltransductie in reukzintuigcellen tot zenuwactiviteit leidt."
+        }
+      }
     }
   ],
   "curriculumBasis": {
