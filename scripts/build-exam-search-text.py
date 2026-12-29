@@ -284,6 +284,16 @@ def index_exam_text(
                 ordered.append(text)
         question_text_by_number[number] = clean_text("\n".join(ordered))
 
+    # Include the complete teacher-approved original CV fragment and any
+    # separately reviewed addendum fragment. Keep answerText as well because an
+    # addendum may replace only one comment block rather than the whole answer.
+    cv_text_by_number = extract_question_texts_from_document(
+        source_root, exam, "correctievoorschrift", "cv_fragments"
+    )
+    supplement_text_by_number = extract_question_texts_from_document(
+        source_root, exam, "aanvulling_correctievoorschrift", "supplement_fragments"
+    )
+
     groups_by_id = {str(group.get("id")): group for group in context_groups}
     context_text_by_group_id: dict[str, str] = {}
     for group_id, group in groups_by_id.items():
@@ -307,12 +317,18 @@ def index_exam_text(
 
     question_count = 0
     question_text_count = 0
+    cv_text_count = 0
+    supplement_text_count = 0
     for question in questions:
         if str(question.get("examKey") or "") != exam_key:
             continue
         number = int(question.get("number") or 0)
         extracted = question_text_by_number.get(number, "")
+        cv_text = cv_text_by_number.get(number, "")
+        supplement_text = supplement_text_by_number.get(number, "")
         question["questionText"] = extracted
+        question["cvText"] = cv_text
+        question["cvSupplementText"] = supplement_text
         classification = question.get("classification") or {}
         option_text = [
             option.get("text", "") if isinstance(option, dict) else str(option)
@@ -325,7 +341,9 @@ def index_exam_text(
             question.get("period"),
             question.get("level"),
             extracted,
-            question.get("answerText"),  # The per-question official CV text.
+            question.get("answerText"),  # The per-question official CV answer text.
+            cv_text,  # Full text from the approved original CV fragment.
+            supplement_text,  # Text from an approved CV addendum fragment.
             question.get("closedAnswerForm"),
             option_text,
             classification.get("theme"),
@@ -334,6 +352,8 @@ def index_exam_text(
         )
         question_count += 1
         question_text_count += int(bool(extracted))
+        cv_text_count += int(bool(cv_text))
+        supplement_text_count += int(bool(supplement_text))
 
     context_count = 0
     context_text_count = 0
@@ -356,6 +376,8 @@ def index_exam_text(
     return {
         "questions": question_count,
         "questionsWithExtractedText": question_text_count,
+        "questionsWithExtractedCvText": cv_text_count,
+        "questionsWithSupplementCvText": supplement_text_count,
         "contextGroups": context_count,
         "contextGroupsWithExtractedText": context_text_count,
     }
@@ -371,6 +393,8 @@ def build_search_index(source_root: Path, dataset_path: Path) -> dict[str, Any]:
     totals = {
         "questions": 0,
         "questionsWithExtractedText": 0,
+        "questionsWithExtractedCvText": 0,
+        "questionsWithSupplementCvText": 0,
         "contextGroups": 0,
         "contextGroupsWithExtractedText": 0,
     }
@@ -410,7 +434,7 @@ def build_search_index(source_root: Path, dataset_path: Path) -> dict[str, Any]:
         bundle["dataVersion"] = base_version + "-search-v1"
     bundle.setdefault("audit", {})["fullTextSearch"] = {
         "version": "1",
-        "source": "teacher-approved Examenverwerker PDF selections and official CV answer text",
+        "source": "teacher-approved context, question, original CV and CV-addendum PDF selections plus official CV answer text",
         **totals,
         "questionsWithoutExtractedQuestionText": totals["questions"] - totals["questionsWithExtractedText"],
         "contextGroupsWithoutExtractedContextText": totals["contextGroups"] - totals["contextGroupsWithExtractedText"],
