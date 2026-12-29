@@ -266,7 +266,11 @@ function main() {
       reviewerUsage: item.reviewerUsage || null,
       reviewerModel: item.reviewerModel || review.models.verifier,
       reviewerDiagnostics: item.reviewerDiagnostics || null,
-      selectionTrace: item.selectionTrace || null
+      selectionTrace: item.selectionTrace || null,
+      ...(item.primaryModelClaims && typeof item.primaryModelClaims === "object"
+        ? { primaryModelClaims: item.primaryModelClaims } : {}),
+      ...(item.primarySpecificationBinding && typeof item.primarySpecificationBinding === "object"
+        ? { primarySpecificationBinding: item.primarySpecificationBinding } : {})
     };
 
     if (review.lane === "syllabus") {
