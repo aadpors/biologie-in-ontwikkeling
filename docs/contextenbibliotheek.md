@@ -169,6 +169,6 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 - zijn gevoelige onderwerpen voorzien van passende docentregie.
 
 Relevante tests:
-- `tests/contextenbibliotheek.test.mjs`: opbouw, profielvolledigheid, syllabus- en CE/SE-koppelingen, contextrol, conceptuele lijn, transfer, kerndoelen en uitsluiting van examendata;
+- `tests/contextenbibliotheek.test.mjs`: 24 unit- en regressietests voor opbouw, profielvolledigheid, contextrol, conceptuele lijn, transfer, kerndoelen, bronkwaliteit en uitsluiting van examendata. Een aparte matrixcontrole verifieert alle **196 individuele CE/SE-koppelingen** tegen de SLO-verdeling en controleert volledige dekking van de 22 havo- en 23 vwo-subdomeinen;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters op contextgebied en CE/SE, bovenbouwprofielen, deelnemersrollen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
 - `scripts/validate-site.mjs`: structurele controle van de 97 contexten en de ondersteunde leerjaarprofielen.
