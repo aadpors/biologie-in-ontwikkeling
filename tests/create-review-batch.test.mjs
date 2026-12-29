@@ -432,9 +432,21 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
   assert.equal(prompt10.selectedQuestionCount, 1,
     "Promptversie 10 heeft de nieuwe retrieval- en Clef-masterypass-fixes nog niet.");
   data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 11;
+  const priorV11OnlyLegacyIssues = build(data, "syllabus");
+  assert.equal(priorV11OnlyLegacyIssues.selectedQuestionCount, 0,
+    "v11 issues outside the three fixes in v12 are already terminal.");
+
+  data.rubric.questions[0].detailed_2028_review.issues = [
+    "selection_trace_shortlist_candidate_not_in_longlist",
+    "primary_mastery_pair_not_bound_to_specification"
+  ];
+  const retryV11Contract = build(data, "syllabus");
+  assert.equal(retryV11Contract.selectedQuestionCount, 1,
+    "Only exact v11 longlist and primary-pair contract failures may be retried under v12.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 12;
   const alreadyRetried = build(data, "syllabus");
   assert.equal(alreadyRetried.selectedQuestionCount, 0,
-    "The same validation issues must become terminal after the new prompt version has been used.");
+    "The same validation issues become terminal after prompt version 12 has been tried.");
 
   delete data.rubric.questions[0].detailed_2028_review.reviewPromptVersion;
   data.rubric.questions[0].detailed_2028_review.issues = [...legacyIssues, "official_answer_alignment_uncertain"];
@@ -443,7 +455,7 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
     "Any substantive uncertainty must keep the item in manual control.");
 });
 
-test("syllabus planner reopens the exact format issues through prompt version 10, then closes at version 11", () => {
+test("syllabus planner retries old uncertainty-format issues only before prompt version 11", () => {
   const data = fixture();
   const id = "havo-2022-t1-q01";
   const fingerprint = data.manifest.questions[id].sourceFingerprint;

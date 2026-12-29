@@ -18,6 +18,8 @@ import {
   selectQuestionContextFragments,
   scopeQuestionContext,
   estimateNeuronReserve,
+  canReserveDailyNeuronBudget,
+  bindPrimarySyllabusSpecification,
   settleNeuronReservation,
   sha256,
   verifyQuestionImages,
@@ -108,6 +110,22 @@ const reviewTaxonomy = {
     }
   }
 };
+
+test("version 12 retries only v11 longlist-contract and primary mastery-binding failures", () => {
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "selection_trace_shortlist_candidate_not_in_longlist",
+    "selection_trace_final_not_in_longlist"
+  ], 11), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "primary_mastery_pair_not_bound_to_specification"
+  ], 11), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "selection_trace_final_not_in_longlist",
+    "clef_specification_confidence_low"
+  ], 11), false,
+  "Substantive low-confidence findings remain terminal.");
+});
 
 test("quota exhaustion uses a bounded quiet period rather than assuming UTC midnight", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-quota-retry-"));
@@ -208,9 +226,20 @@ test("daily Workers AI Free allocation exhaustion is detected as temporary quota
   assert.equal(isDailyFreeNeuronAllocationExhausted(""), false);
 });
 
-test("daily neuron budget is the full Free allowance and supports larger bounded batches", () => {
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
+test("daily review budget stops at 80% of the Workers AI Free allocation", () => {
+  assert.equal(REVIEW_LIMITS.providerDailyFreeAllocationNeurons, 10000);
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 8000);
   assert.equal(REVIEW_LIMITS.maxQuestionsPerRun, 16);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7500 }, 500), true);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7501 }, 500), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7000,
+    measuredUsage: { estimatedNeurons: 7600 } }, 400), true);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7000,
+    measuredUsage: { estimatedNeurons: 7601 } }, 400), false,
+    "The guard must use the higher of reserved and measured usage.");
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7900 }, 101), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 0 }, 8001), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: -1 }, 1), false);
 });
 
 test("model configuration separates the syllabus verifier from the private BiNaS verifier", () => {
@@ -356,7 +385,7 @@ test("Gemma returns bounded JSON for independent Clef verification; Qwen remains
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 11);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
@@ -532,9 +561,10 @@ test("Gemma reasoning-token usage is reported separately from the JSON output bu
   assert.equal(diagnostics.likelyTruncated, true);
 });
 
-test("daily review budget matches the full Cloudflare Workers AI Free allowance", () => {
+test("daily review budget preserves a margin below the Cloudflare Workers AI Free allowance", () => {
   assert.equal(REVIEW_LIMITS.maxOutputTokens, 8192);
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
+  assert.equal(REVIEW_LIMITS.providerDailyFreeAllocationNeurons, 10000);
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 8000);
 });
 
 test("measured model usage releases the unused part of a conservative reservation", () => {
@@ -937,6 +967,46 @@ test("neuron reservation budgets Gemma reasoning and Clef bounded decisions sepa
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
   assert.ok(large > small);
   assert.ok(large < 10000, "Een vraag met vier afbeeldingen moet ruim binnen de dagelijkse Free-toewijzing kunnen worden gereserveerd.");
+});
+
+test("primary official syllabus fields are rebound from the exact selected CE 2028 specification", () => {
+  const choices = buildSyllabusSpecificationChoices("havo", reviewTaxonomy);
+  const choice = choices.find(item => item.specification_ref === "P3.2, specificatie 1");
+  assert.ok(choice);
+  const input = {
+    status: "ready",
+    current: {
+      specification_ref: choice.specification_ref,
+      endterm_code: "M2",
+      endterm_label: "verkeerde eindterm",
+      concept_code: "verkeerd concept",
+      mastery_level: "verklaren",
+      mastery_verb: "Uitleggen"
+    }
+  };
+  const binding = bindPrimarySyllabusSpecification(input, choices);
+  assert.equal(binding.matched, true);
+  assert.deepEqual(binding.correctedFields, [
+    "endterm_code", "endterm_label", "concept_code", "mastery_level", "mastery_verb"
+  ]);
+  assert.equal(binding.result.current.endterm_code, choice.endterm_code);
+  assert.equal(binding.result.current.endterm_label, choice.endterm_label);
+  assert.equal(binding.result.current.concept_code, choice.concept_code);
+  assert.deepEqual(
+    { mastery_level: binding.result.current.mastery_level, mastery_verb: binding.result.current.mastery_verb },
+    choice.mastery_pair
+  );
+  assert.equal(input.current.endterm_code, "M2", "Binding must not mutate the raw model output.");
+  const noMasteryPair = bindPrimarySyllabusSpecification({
+    status: "ready",
+    current: { ...input.current, mastery_level: "verklaren", mastery_verb: "Uitleggen" }
+  }, [{ ...choice, mastery_pair: null }]);
+  assert.equal(noMasteryPair.result.current.mastery_level, null,
+    "A model guess must be cleared when the official specification has no validated mastery pair.");
+  assert.equal(noMasteryPair.result.current.mastery_verb, null);
+  assert.ok(noMasteryPair.correctedFields.includes("mastery_level"));
+  assert.ok(noMasteryPair.correctedFields.includes("mastery_verb"));
+  assert.equal(bindPrimarySyllabusSpecification(input, []).matched, false);
 });
 
 test("syllabus result is accepted only with exact 2028 code, concept and specific reference", () => {
@@ -1538,9 +1608,17 @@ test("Clef specification choice lists are built separately from the official hav
     group: { exam: { level: "havo" }, context: { text: "Context bij de specificatie." } },
     taxonomy: officialTaxonomy
   });
+  assert.deepEqual(
+    prompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
+    prompts.primary.candidateLonglist.map(choice => choice.specification_ref),
+    "De primaire keuzeopties moeten exact de longlist volgen."
+  );
+  assert.equal(prompts.primary.validSpecificationChoices.length <= 30, true);
+  assert.equal(prompts.reviewer.specificationChoices.length, havo.length,
+    "Clef moet de volledige officiële opties behouden om retrieval-missers onafhankelijk te signaleren.");
   assert.ok(prompts.primary.validMasteryPairs.some(pair =>
     pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
-  ), "De primaire stap moet het contextuele paar beschrijven/verklaren kunnen kiezen.");
+  ), "De primaire prompt behoudt het officiële paar als auditbron; BioScope bindt het na de specificatiekeuze.");
   assert.ok(prompts.reviewer.specificationChoices.some(choice =>
     choice.mastery_pair?.mastery_level === "verklaren" &&
     choice.mastery_pair?.mastery_verb === "Beschrijven"
@@ -1857,7 +1935,14 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.equal(syllabusPrompts.reviewer.candidateLonglist.length, expectedLonglistCount);
   assert.deepEqual(syllabusPrompts.primary.candidateLonglist, syllabusPrompts.reviewer.candidateLonglist);
   assert.ok(syllabusPrompts.primary.outputSchema.selection_trace.shortlist[0].rationale.includes("20 tekens"));
-  assert.match(syllabusPrompts.system, /longlist.*shortlist/s);
+  assert.match(syllabusPrompts.system, /candidateLonglist.*shortlist/s);
+  assert.match(syllabusPrompts.system, /laat ze in de modeluitvoer null/);
+  assert.deepEqual(
+    syllabusPrompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
+    syllabusPrompts.primary.candidateLonglist.map(choice => choice.specification_ref)
+  );
+  assert.equal(syllabusPrompts.primary.outputSchema.current.mastery_level, null);
+  assert.equal(syllabusPrompts.primary.outputSchema.current.mastery_verb, null);
   assert.deepEqual(syllabusPrompts.primary.outputSchema.current.additional_matches, []);
   assert.match(syllabusPrompts.primary.outputSchema.current.additional_match_item_schema.evidence, /minstens 20 tekens/);
   assert.deepEqual(
@@ -1883,7 +1968,7 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.equal(syllabusPrompts.reviewer.state.question?.classification, undefined);
   assert.equal(JSON.stringify(syllabusPrompts.reviewer).includes("from2029"), false);
   assert.match(syllabusPrompts.system, /uncertainties is altijd een verplicht top-level JSON-array/);
-  assert.match(syllabusPrompts.system, /het aan die gekozen genummerde specificatie gekoppelde paar/);
+  assert.match(syllabusPrompts.system, /software bindt dit paar achteraf/);
   assert.match(syllabusPrompts.reviewer.state.syllabusPolicy, /beheersingspaar is al deterministisch/);
 
   const binasPrompts = reviewPrompts({
@@ -2206,7 +2291,7 @@ test("only pure malformed model-output errors are eligible for automatic requeue
   assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
 });
 
-test("legacy syllabus contract failures are retryable only before prompt version 11", () => {
+test("legacy retries stop at v11 except for the exact v12 contract fixes", () => {
   const issues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2214,22 +2299,28 @@ test("legacy syllabus contract failures are retryable only before prompt version
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 11);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
   for (let version = 1; version <= 10; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
   }
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 11), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 12), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 11), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "selection_trace_shortlist_candidate_not_in_longlist",
     "selection_trace_final_not_in_longlist",
     "primary_mastery_pair_not_bound_to_specification"
-  ], 10), true);
+  ], 11), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "clef_mastery_pair_not_bound_to_selected_specification",
-    "clef_mastery_pair_disagrees",
-    "independent_model_review_failed_or_disagreed"
-  ], 10), true);
+    "clef_mastery_pair_disagrees"
+  ], 11), false,
+  "Clef-contractproblemen zijn niet door v12 gewijzigd en blijven daarom terminal.");
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "additional_matches_not_array"
+  ], 11), false,
+  "Een fout in additional_matches is geen van de drie expliciete v12-herstelpunten.");
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "clef_specification_confidence_low"
   ], 10), false,
@@ -2238,7 +2329,7 @@ test("legacy syllabus contract failures are retryable only before prompt version
     "syllabus_uncertainties_missing", "official_answer_alignment_uncertain"
   ], 10), false);
 });
-test("prior review terminality permits one retry for prompt 10 contract fixes but preserves substantive uncertainty", () => {
+test("prior review terminality permits one retry for prompt 11 contract fixes but preserves substantive uncertainty", () => {
   const legacyIssues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2247,11 +2338,22 @@ test("prior review terminality permits one retry for prompt 10 contract fixes bu
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: legacyIssues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 10, errors: legacyIssues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 11, errors: legacyIssues }), true);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 12, errors: legacyIssues }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
-    reviewPromptVersion: 10,
+    reviewPromptVersion: 11,
     errors: ["selection_trace_final_not_in_longlist", "primary_mastery_pair_not_bound_to_specification"]
   }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 11,
+    errors: ["clef_mastery_pair_disagrees"]
+  }), true);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 12,
+    errors: ["selection_trace_final_not_in_longlist", "primary_mastery_pair_not_bound_to_specification"]
+  }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 10,
@@ -2263,7 +2365,7 @@ test("prior review terminality permits one retry for prompt 10 contract fixes bu
     errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
   }), true);
 });
-test("historical control-required output errors and prompt-10 verifier contract failures get one safe retry", () => {
+test("historical output errors retry only when the current prompt fixes their contract", () => {
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
@@ -2312,6 +2414,16 @@ test("historical control-required output errors and prompt-10 verifier contract 
     reviewPromptVersion: 10,
     errors: ["independent_model_review_failed_or_disagreed"]
   }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 11,
+    errors: ["clef_mastery_pair_disagrees"]
+  }), true, "v12 does not change Clef decision disagreement.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 11,
+    errors: ["selection_trace_final_not_in_longlist"]
+  }), false, "v12 specifically fixes primary selection outside the deterministic longlist.");
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 11,
