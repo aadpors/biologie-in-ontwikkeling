@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 99);
+  assert.equal(entries.length, 100);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
@@ -31,7 +31,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
 test("de eerste set bevat vijftien inhoudelijk verschillende onderbouwcontexten", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 99, "Context-ID's moeten uniek zijn.");
+  assert.equal(new Set(ids).size, 100, "Context-ID's moeten uniek zijn.");
   for (const id of [
     "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
     "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
@@ -415,7 +415,7 @@ test("M3 en P4 zijn met twee inhoudelijk verschillende contexten verdiept", () =
 test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfer expliciet", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
-  assert.equal(upper.length, 49);
+  assert.equal(upper.length, 50);
   const officialAreas = ["Duurzaamheid", "Energie", "Gezondheid of gezondheidszorg", "Sport", "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"];
   const officialSkillTitles = {
     A1: "Informatievaardigheden", A2: "Communiceren", A3: "Reflecteren op leren",
@@ -550,7 +550,7 @@ test("leerjaarprofielen differentiëren begeleiding, opdracht en toetsing zonder
     }
   }
   const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
-  assert.equal(upper.length, 49);
+  assert.equal(upper.length, 50);
   for (const cohort of upperCohorts) {
     const applicable = upper.filter(entry => entry.cohortGuidance[cohort]);
     for (const field of ["lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
@@ -614,7 +614,7 @@ test("vergelijkbare onderwerpen hebben een duidelijk eigen biologisch leerdoel",
 
 test("havo en vwo gebruiken alle passende SLO-contextsoorten en deelnemersrollen", () => {
   const upper = data.contexts.filter(item => item.syllabusLinks.length > 0);
-  assert.equal(upper.length, 49);
+  assert.equal(upper.length, 50);
   const allowedVwoTypes = [
     "wetenschappelijke context",
     "beroepscontext waarvoor een wetenschappelijke opleiding is vereist",
@@ -658,7 +658,7 @@ test("de 2028 syllabi hebben volledige, niveaugebonden dekking van alle M-, O- e
   assert.deepEqual([...codesFor("vwo")].sort(), vwo.slice().sort(), "Vwo moet alle 23 syllabus-subdomeinen vertegenwoordigen.");
 });
 
-test("alle 210 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling", () => {
+test("alle 214 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling", () => {
   const expected = {
     havo: {
       M1: "SE", M2: "CE", M3: "CE", M4: "SE", M5: "SE", M6: "SE", M7: "CE", M8: "CE",
@@ -735,7 +735,7 @@ test("alle 210 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling"
       checked += 1;
     }
   }
-  assert.equal(checked, 210);
+  assert.equal(checked, 214);
   for (const track of ["havo", "vwo"]) {
     const actual = new Set(upper.flatMap(context =>
       context.syllabusLinks.filter(link => link.track === track).map(link => link.newCode)
@@ -747,7 +747,7 @@ test("alle 210 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling"
 
 test("iedere bovenbouwcontext heeft minstens twee inhoudelijke of contextuele bronnen naast syllabus en SLO", () => {
   const upper = data.contexts.filter(context => context.syllabusLinks.length > 0);
-  assert.equal(upper.length, 49);
+  assert.equal(upper.length, 50);
   for (const context of upper) {
     const supportingSources = context.sources.filter(source =>
       !/(examenblad\.nl|slo\.nl)/i.test(source.url)
@@ -768,7 +768,7 @@ test("iedere bovenbouwcontext heeft minstens twee inhoudelijke of contextuele br
 
 test("iedere context heeft minimaal twee herleidbare bronnen met unieke HTTPS-URL's", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 99);
+  assert.equal(entries.length, 100);
   for (const entry of entries) {
     assert.ok(entry.sources.length >= 2, entry.id + ": minimaal twee inhoudelijke bronnen vereist.");
     assert.equal(new Set(entry.sources.map(source => source.url)).size, entry.sources.length,
@@ -829,4 +829,22 @@ test("bruin vet verbindt energieomzetting, receptorwerking en temperatuurregulat
     ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"].sort());
   assert.ok(context.sources.some(source => source.url === "https://www.ncbi.nlm.nih.gov/books/NBK543783/"));
   assert.ok(context.sources.some(source => source.url === "https://pmc.ncbi.nlm.nih.gov/articles/PMC6090055/"));
+});
+
+test("reukzintuig verbindt waarneming, moleculaire interactie en gasveiligheid", () => {
+  const context = data.contexts.find(item => item.id === "reukzintuig-gasodorant");
+  assert.ok(context, "De context over het reukzintuig ontbreekt.");
+  assert.ok(context.contextAreas.includes("Veiligheid"));
+  assert.match(context.context, /THT/);
+  assert.match(context.context, /niet alle gevaarlijke gassen zijn te ruiken/i);
+  assert.match(context.sourceNote, /koolmonoxide is reukloos/i);
+  assert.deepEqual(context.syllabusLinks.map(link =>
+    `${link.track}:${link.newCode}:${link.assessmentPart}`
+  ).sort(), [
+    "havo:O5:SE", "havo:M4:SE", "vwo:O5:SE", "vwo:M4:CE"
+  ].sort());
+  assert.deepEqual(Object.keys(context.cohortGuidance).sort(),
+    ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"].sort());
+  assert.ok(context.sources.some(source => source.url === "https://www.kiwa.com/nl/nl/diensten/consultancy/odorantanalyse/"));
+  assert.ok(context.sources.some(source => source.url === "https://www.ncbi.nlm.nih.gov/books/NBK55985/"));
 });
