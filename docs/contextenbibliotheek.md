@@ -18,6 +18,8 @@ De bibliotheek bevat **100 contexten**:
 - **50 onderbouwcontexten** voor havo 1–3 en vwo 1–3;
 - **50 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
 
+Alle 50 onderbouwcontexten hebben zes leerjaarprofielen (300 profielen). De 50 bovenbouwcontexten hebben samen 248 profielen: 49 contexten zijn uitgewerkt voor havo 4–5 en vwo 4–6; de context over het ontstaan van leven is uitsluitend uitgewerkt voor vwo 4–6.
+
 De onderbouwcollectie omvat onder meer organismen en bouw-functie, gezondheid, voortplanting, erfelijkheid, evolutie, ecologie, onderzoek, water, klimaat en Zeeuwse leefomgevingen.
 
 De bovenbouwcollectie omvat:
