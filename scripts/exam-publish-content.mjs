@@ -10,6 +10,8 @@ const PUBLISHED_EVIDENCE_STEPS = [
   "rubricering",
   "opgaven_fragments",
   "snippets",
+  "cv_fragments",
+  "supplement_fragments",
   "cv_aanvulling",
   "erratum"
 ];
