@@ -697,15 +697,15 @@
       ],
       "sources": [
         {
-          "label": "Naturalis · Biodiversiteit en jij",
-          "url": "https://natuurwijzer.naturalis.nl/leerobjecten/biodiversiteit-en-jij"
+          "label": "Naturalis Natuurwijzer · Betere plantenseks met bestuivers",
+          "url": "https://natuurwijzer.naturalis.nl/leerobjecten/betere-plantenseks-met-bestuivers"
         },
         {
-          "label": "Naturalis · Biodiversiteit",
-          "url": "https://www.naturalis.nl/over-ons/biodiversiteit"
+          "label": "Europese Commissie · Pollinators",
+          "url": "https://environment.ec.europa.eu/topics/nature-and-biodiversity/pollinators_en"
         }
       ],
-      "sourceNote": "De schooltuin is een BioScope-voorbeeldsituatie. De bronnen geven achtergrond over biodiversiteit en de samenhang tussen soorten.",
+      "sourceNote": "De schooltuin is een BioScope-voorbeeldsituatie. Naturalis beschrijft hoe insecten stuifmeel overbrengen en zo de voortplanting van planten, vruchtvorming en genetische variatie ondersteunen. De Europese Commissie geeft de bredere context van de achteruitgang van wilde bestuivers en hun betekenis voor natuur en voedselproductie.",
       "cohortGuidance": {
         "havo-1": {
           "label": "HAVO 1",
@@ -2222,11 +2222,11 @@
           "url": "https://www.ivn.nl/leren-over-de-natuur/wat-doen-bodemdieren/"
         },
         {
-          "label": "WWF · Living Planet Report Nederland 2020, natuur en landbouw verbonden",
-          "url": "https://www.ivn.nl/app/uploads/sites/22/2022/11/wwf-living-planet-report-nederland-2020-natuur-en-landbouw-verbonden.pdf"
+          "label": "BVOR · Compost: waardevol voor bodem en klimaat (november 2023)",
+          "url": "https://edepot.wur.nl/644275"
         }
       ],
-      "sourceNote": "De casus en de proefopzet zijn door BioScope opgesteld. IVN- en WWF-bronnen onderbouwen de rol van bodemdieren, bacteriën en schimmels bij de afbraak van organisch materiaal en het beschikbaar komen van voedingsstoffen. Eventuele meetresultaten zijn fictief.",
+      "sourceNote": "De casus en de proefopzet zijn door BioScope opgesteld. De IVN-bronnen onderbouwen de rol van bodemdieren, bacteriën en schimmels bij de afbraak van organisch materiaal. De BVOR-publicatie beschrijft hoe micro-organismen plantenresten tijdens compostering omzetten en welke rol zuurstof, vocht en temperatuur daarbij spelen. Eventuele meetresultaten zijn fictief.",
       "cohortGuidance": {
         "havo-1": {
           "label": "HAVO 1",
