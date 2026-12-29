@@ -1706,7 +1706,7 @@
           "assessmentPart": "SE",
           "newCode": "O5",
           "oldCode": "B7",
-          "title": "Waarneming",
+          "title": "Waarneming door het organisme",
           "rationale": "Bijen gebruiken signalen en zintuiglijke informatie bij oriëntatie.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -1715,7 +1715,7 @@
           "assessmentPart": "SE",
           "newCode": "O7",
           "oldCode": "D3",
-          "title": "Gedrag",
+          "title": "Gedrag en interactie",
           "rationale": "De kwispeldans is een voorbeeld van communicatie en gedrag.",
           "reference": "Examenprogramma biologie vwo · schoolexamen"
         },
@@ -1724,7 +1724,7 @@
           "assessmentPart": "SE",
           "newCode": "O5",
           "oldCode": "B7",
-          "title": "Waarneming",
+          "title": "Waarneming door het organisme",
           "rationale": "De interpretatie van signalen hangt samen met waarneming.",
           "reference": "Examenprogramma biologie vwo · schoolexamen"
         }
@@ -4103,7 +4103,7 @@
           "assessmentPart": "CE",
           "newCode": "M7",
           "oldCode": "E3.2",
-          "title": "Erfelijke eigenschap",
+          "title": "Reproductie van het organisme",
           "rationale": "De interpretatie van DNA-profielen vraagt inzicht in variatie in erfelijk materiaal en de informatiewaarde van DNA-verschillen.",
           "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
         }
@@ -5694,7 +5694,7 @@
           "assessmentPart": "SE",
           "newCode": "O9",
           "oldCode": "E3",
-          "title": "Reproductie van het organisme",
+          "title": "Voortplanting van het organisme",
           "rationale": "De context behandelt voortplanting en technieken die bij reproductie worden toegepast.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -5908,7 +5908,7 @@
           "assessmentPart": "SE",
           "newCode": "O4",
           "oldCode": "B6",
-          "title": "Beweging",
+          "title": "Beweging van het organisme",
           "rationale": "De spier gebruikt ATP voor contractie; de context is een toepassingsmogelijkheid bij beweging.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -5935,7 +5935,7 @@
           "assessmentPart": "SE",
           "newCode": "O4",
           "oldCode": "B6",
-          "title": "Beweging",
+          "title": "Beweging van het organisme",
           "rationale": "Spiercontractie verbindt energievoorziening met beweging.",
           "reference": "Examenprogramma biologie vwo · schoolexamen"
         }
@@ -6096,7 +6096,7 @@
           "assessmentPart": "CE",
           "newCode": "M7",
           "oldCode": "E3.2",
-          "title": "Erfelijke eigenschap",
+          "title": "Reproductie van het organisme",
           "rationale": "Vwo verbindt erfelijke variatie en de overerving van kenmerken aan fokkeuzes.",
           "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
         },
@@ -6789,7 +6789,7 @@
           "assessmentPart": "CE",
           "newCode": "M8",
           "oldCode": "F1",
-          "title": "Evolutie",
+          "title": "Selectie",
           "rationale": "De context behandelt genetische variatie in viruspopulaties en veranderingen in de frequentie van varianten.",
           "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
         },
@@ -6798,7 +6798,7 @@
           "assessmentPart": "CE",
           "newCode": "M8",
           "oldCode": "F1",
-          "title": "Evolutie",
+          "title": "Selectie",
           "rationale": "De context verbindt mutatie, recombinatie van genoomsegmenten en verandering van viruspopulaties.",
           "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
         },
@@ -7661,7 +7661,7 @@
           "assessmentPart": "SE",
           "newCode": "M6",
           "oldCode": "E2",
-          "title": "Celcyclus",
+          "title": "Levenscyclus van de cel",
           "rationale": "Tumorontwikkeling kan worden verbonden met ontregeling van de celcyclus; dit onderdeel is hier verdieping en SE-stof.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -7688,7 +7688,7 @@
           "assessmentPart": "SE",
           "newCode": "M6",
           "oldCode": "E2",
-          "title": "Celcyclus",
+          "title": "Levenscyclus van de cel",
           "rationale": "Ontregeling van celdeling vormt een aanvullende SE-koppeling.",
           "reference": "Examenprogramma biologie vwo · schoolexamen"
         }
@@ -8550,7 +8550,7 @@
           "assessmentPart": "CE",
           "newCode": "M2",
           "oldCode": "B2",
-          "title": "Stofwisseling op moleculair niveau",
+          "title": "Stofwisseling van de cel",
           "rationale": "De context behandelt de verwerking van stoffen en de vorming van biomassa en vetzuren.",
           "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
         },
@@ -8559,7 +8559,7 @@
           "assessmentPart": "CE",
           "newCode": "M2",
           "oldCode": "B2",
-          "title": "Stofwisseling op moleculair niveau",
+          "title": "Stofwisseling van de cel",
           "rationale": "De leerling analyseert de relatie tussen fotosynthese, stofwisseling en vorming van lipiden.",
           "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
         },
@@ -8730,7 +8730,7 @@
           "assessmentPart": "CE",
           "newCode": "M7",
           "oldCode": "E4",
-          "title": "Genetische informatie",
+          "title": "Erfelijke eigenschap",
           "rationale": "De context behandelt erfelijke informatie buiten de celkern en de overdracht daarvan.",
           "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
         },
@@ -8739,7 +8739,7 @@
           "assessmentPart": "CE",
           "newCode": "M7",
           "oldCode": "E3.2",
-          "title": "Genetische informatie",
+          "title": "Reproductie van het organisme",
           "rationale": "De context verbindt mitochondriaal DNA, overervingspatronen en variatie.",
           "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
         },
@@ -8748,7 +8748,7 @@
           "assessmentPart": "CE",
           "newCode": "M2",
           "oldCode": "B2",
-          "title": "Stofwisseling op moleculair niveau",
+          "title": "Stofwisseling van de cel",
           "rationale": "Mitochondriale genen coderen mede voor eiwitten die betrokken zijn bij oxidatieve fosforylering.",
           "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
         },
@@ -8757,7 +8757,7 @@
           "assessmentPart": "CE",
           "newCode": "M2",
           "oldCode": "B2",
-          "title": "Stofwisseling op moleculair niveau",
+          "title": "Stofwisseling van de cel",
           "rationale": "De relatie tussen mitochondriale genen, eiwitten en ATP-productie wordt mechanistisch uitgewerkt.",
           "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
         }
@@ -9834,7 +9834,7 @@
           "assessmentPart": "SE",
           "newCode": "O9",
           "oldCode": "E3",
-          "title": "Reproductie van het organisme",
+          "title": "Voortplanting van het organisme",
           "rationale": "De context behandelt gameten, externe bevruchting, zygotevorming en de levenscyclus van een eukaryoot.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -12617,7 +12617,7 @@
           "assessmentPart": "SE",
           "newCode": "O9",
           "oldCode": "E3",
-          "title": "Reproductie van het organisme",
+          "title": "Voortplanting van het organisme",
           "rationale": "De context verbindt bevruchting en zygotevorming aan de ontwikkeling van een embryo.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -13749,7 +13749,7 @@
           "assessmentPart": "SE",
           "newCode": "O9",
           "oldCode": "E3",
-          "title": "Voortplanting",
+          "title": "Voortplanting van het organisme",
           "rationale": "Embryonale ontwikkeling vormt een onderdeel van voortplanting en ontwikkeling.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -13758,7 +13758,7 @@
           "assessmentPart": "SE",
           "newCode": "M6",
           "oldCode": "E2",
-          "title": "Celcyclus",
+          "title": "Levenscyclus van de cel",
           "rationale": "Proliferatie hangt samen met de regulatie van de celcyclus.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -13767,7 +13767,7 @@
           "assessmentPart": "SE",
           "newCode": "O6",
           "oldCode": "C2",
-          "title": "Zelforganisatie van organismen",
+          "title": "Zelforganisatie van het organisme",
           "rationale": "Ontwikkeling van cellen en weefsels kan worden verbonden aan zelforganisatie.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -13776,7 +13776,7 @@
           "assessmentPart": "CE",
           "newCode": "O9",
           "oldCode": "E3.1",
-          "title": "Voortplanting",
+          "title": "Reproductie van het organisme",
           "rationale": "Embryonale ontwikkeling is onderdeel van voortplanting.",
           "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
         },
@@ -13794,7 +13794,7 @@
           "assessmentPart": "SE",
           "newCode": "M6",
           "oldCode": "E2",
-          "title": "Celcyclus",
+          "title": "Levenscyclus van de cel",
           "rationale": "De regulatie van celdeling is een verdiepende SE-koppeling.",
           "reference": "Examenprogramma biologie vwo · schoolexamen"
         },
@@ -13803,7 +13803,7 @@
           "assessmentPart": "SE",
           "newCode": "O6",
           "oldCode": "C2",
-          "title": "Zelforganisatie van organismen",
+          "title": "Zelforganisatie van het organisme",
           "rationale": "De ontwikkeling van weefsels en organen wordt verbonden aan zelforganisatie.",
           "reference": "Examenprogramma biologie vwo · schoolexamen"
         }
@@ -14760,7 +14760,7 @@
           "assessmentPart": "CE",
           "newCode": "M7",
           "oldCode": "E3.2",
-          "title": "Erfelijke eigenschap",
+          "title": "Reproductie van het organisme",
           "rationale": "Zouttolerantie kan samenhangen met erfelijke variatie.",
           "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
         },
@@ -14947,7 +14947,7 @@
           "assessmentPart": "SE",
           "newCode": "M6",
           "oldCode": "E2",
-          "title": "Celcyclus",
+          "title": "Levenscyclus van de cel",
           "rationale": "De context verbindt DNA-schade en herstel met de voorwaarden waaronder een cel verder kan delen.",
           "reference": "Examenprogramma biologie havo · schoolexamen"
         },
@@ -14956,7 +14956,7 @@
           "assessmentPart": "SE",
           "newCode": "M6",
           "oldCode": "E2",
-          "title": "Celcyclus",
+          "title": "Levenscyclus van de cel",
           "rationale": "DNA-onderhoud wordt geplaatst in de regulatie van de celcyclus en celdeling.",
           "reference": "Examenprogramma biologie vwo · schoolexamen"
         }
