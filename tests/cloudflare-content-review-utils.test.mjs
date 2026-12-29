@@ -484,7 +484,11 @@ test("incomplete model JSON is retryable and logs safe output diagnostics withou
   const payload = {
     result: {
       response: '{"questionId":"havo-2024-t1-q01","status":',
-      usage: { prompt_tokens: 12000, completion_tokens: 2048 },
+      usage: {
+        prompt_tokens: 12000,
+        completion_tokens: 2048,
+        completion_tokens_details: { reasoning_tokens: 1700, text_tokens: 348 }
+      },
       choices: [{ finish_reason: "length" }]
     }
   };
@@ -502,6 +506,7 @@ test("incomplete model JSON is retryable and logs safe output diagnostics withou
     outputChars: payload.result.response.length,
     finishReason: "length",
     completionTokens: 2048,
+    reasoningTokens: 1700,
     endsWithObjectClose: false,
     likelyTruncated: true
   });
@@ -509,8 +514,25 @@ test("incomplete model JSON is retryable and logs safe output diagnostics withou
   assert.deepEqual(modelOutputDiagnostics(payload), error.modelOutputDiagnostics);
 });
 
+test("Gemma reasoning-token usage is reported separately from the JSON output budget", () => {
+  const diagnostics = modelOutputDiagnostics({
+    result: {
+      response: '{"status":"ready"',
+      usage: {
+        prompt_tokens: 30000,
+        completion_tokens: 8192,
+        completion_tokens_details: { reasoning_tokens: 7900, text_tokens: 292 }
+      },
+      choices: [{ finish_reason: "length" }]
+    }
+  });
+  assert.equal(diagnostics.completionTokens, 8192);
+  assert.equal(diagnostics.reasoningTokens, 7900);
+  assert.equal(diagnostics.likelyTruncated, true);
+});
+
 test("daily review budget matches the full Cloudflare Workers AI Free allowance", () => {
-  assert.equal(REVIEW_LIMITS.maxOutputTokens, 4096);
+  assert.equal(REVIEW_LIMITS.maxOutputTokens, 8192);
   assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
 });
 
@@ -894,7 +916,7 @@ test("measured token and Neuron usage persists per model even after a parsing fa
 });
 
 test("neuron reservation budgets Gemma reasoning and Clef bounded decisions separately", () => {
-  assert.equal(REVIEW_LIMITS.maxOutputTokens, 4096);
+  assert.equal(REVIEW_LIMITS.maxOutputTokens, 8192);
   assert.equal(REVIEW_LIMITS.maxVerifierOutputTokens, 512);
   assert.equal(REVIEW_LIMITS.imageTokenReserve, 2048);
 
