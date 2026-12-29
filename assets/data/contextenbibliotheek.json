@@ -15461,6 +15461,254 @@
           "role": "Je bent onderzoeker die een HBB-variant volgt van DNA-sequentie via eiwitstructuur en celvorm naar genotypeverschillen en malaria-uitkomsten in een populatie."
         }
       }
+    },
+    {
+      "id": "bruine-vetcellen-warmteproductie",
+      "title": "Bruin vet: hoe maken mitochondriën warmte zonder te rillen?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Energie",
+        "Gezondheid of gezondheidszorg",
+        "Sport"
+      ],
+      "biologyConcepts": [
+        "bruin vetweefsel",
+        "bruine vetcel",
+        "mitochondrium",
+        "UCP1",
+        "protonengradiënt",
+        "oxidatieve fosforylering",
+        "ATP",
+        "dissimilatie",
+        "vetzuur",
+        "triglyceride",
+        "lipolyse",
+        "sympathisch zenuwstelsel",
+        "noradrenaline",
+        "receptor",
+        "thermogenese",
+        "temperatuurregulatie",
+        "homeostase"
+      ],
+      "centralQuestion": "Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?",
+      "context": "Bruine vetcellen bevatten veel mitochondriën. Bij blootstelling aan kou kan het sympathische zenuwstelsel noradrenaline afgeven. Dit signaal stimuleert in bruine vetcellen onder meer de afbraak van opgeslagen triglyceriden. Vrije vetzuren ondersteunen vervolgens de activiteit van UCP1 in de binnenmembraan van mitochondriën. UCP1 laat protonen terugstromen zonder dat ATP-synthase de volledige gradiënt gebruikt voor ATP-productie. Daardoor wordt een groter deel van de energie uit de oxidatie van voedingsstoffen als warmte afgegeven: niet-rillende thermogenese. Bij mensen is functioneel bruin vetweefsel aangetoond, ook bij volwassenen, maar hoeveelheid en activiteit verschillen tussen personen en omstandigheden. Bruin vet is één onderdeel van de temperatuurregulatie; onder meer rillen, vernauwing van huidbloedvaten en gedragsreacties dragen eveneens bij. De casus gebruikt fictieve meetgegevens en doet geen uitspraak over een individuele gezondheidstoestand.",
+      "lessonIdea": "Vergelijk twee schema's van mitochondriale energieomzetting: een situatie waarin de protonengradiënt vooral ATP-synthese aandrijft en een situatie waarin UCP1 een deel van de gradiënt laat weglekken als warmte. Laat leerlingen de rol van kou, sympathische signalering, vetzuren en temperatuurregulatie in één model verbinden.",
+      "assignmentIdea": "Laat leerlingen fictieve gegevens over zuurstofverbruik en temperatuurverandering bij thermoneutrale omstandigheden en koude blootstelling vergelijken. Zij leggen met een schema uit hoe noradrenaline, lipolyse en UCP1 de energieomzetting in bruine vetcellen beïnvloeden en onderscheiden niet-rillende thermogenese van warmteproductie door spiercontracties.",
+      "assessmentIdea": "Verklaar hoe UCP1 de koppeling tussen mitochondriale dissimilatie en ATP-productie verandert en waarom daardoor warmte vrijkomt. Verbind dit mechanisme met de rol van het zenuwstelsel bij temperatuurregulatie en benoem één beperking van de fictieve gegevens.",
+      "differentiation": {
+        "havo": "Werk met een vereenvoudigd mitochondrionmodel. Leerlingen herkennen dat cellen energie uit voedingsstoffen vrijmaken en dat deze energie niet altijd in ATP wordt vastgelegd. De rol van UCP1 wordt met een schema van de protonengradiënt toegelicht.",
+        "vwo": "Analyseer de koppeling tussen elektronentransport, protonengradiënt, ATP-synthase en UCP1. Verbind noradrenaline en receptorwerking met lipolyse en thermogenese en beoordeel welke conclusies uit gegevens over zuurstofverbruik en temperatuur wel en niet volgen."
+      },
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "M2",
+          "oldCode": "B2",
+          "title": "Stofwisseling van de cel",
+          "rationale": "De casus behandelt dissimilatie en de omzetting van chemische energie in warmte. De rol van UCP1 maakt zichtbaar dat mitochondriale energieomzetting niet uitsluitend tot ATP-productie leidt.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "O2",
+          "oldCode": "B4",
+          "title": "Zelfregulatie van het organisme",
+          "rationale": "Koudeprikkels activeren zenuwgestuurde reacties die bijdragen aan de temperatuurregulatie en homeostase.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "M4",
+          "oldCode": "D1",
+          "title": "Moleculaire interactie",
+          "rationale": "Noradrenaline bindt aan receptoren op bruine vetcellen en activeert een signaalroute. Dit is een verdiepende havo-SE-koppeling.",
+          "reference": "Examenprogramma biologie havo · schoolexamen"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M2",
+          "oldCode": "B2",
+          "title": "Stofwisseling van de cel",
+          "rationale": "Leerlingen verklaren de invloed van UCP1 op de protonengradiënt, oxidatieve fosforylering en de verhouding tussen ATP-vorming en warmteafgifte.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "O2",
+          "oldCode": "B4",
+          "title": "Zelfregulatie van het organisme",
+          "rationale": "De respons op kou verbindt neurale regulatie met temperatuurhomeostase en het functioneren van het organisme.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M4",
+          "oldCode": "D1/D2",
+          "title": "Moleculaire en cellulaire interactie",
+          "rationale": "Noradrenaline, receptorbinding, intracellulaire signaaloverdracht en de cellulaire respons vormen een concrete uitwerking van moleculaire en cellulaire interactie.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A1",
+          "title": "Informatievaardigheden",
+          "rationale": "Selecteer en vergelijk fictieve meetgegevens over temperatuur, zuurstofverbruik en koudeblootstelling."
+        },
+        {
+          "code": "A5",
+          "title": "Onderzoeken",
+          "rationale": "Beoordeel welke variabelen nodig zijn om activiteit van bruin vet en verandering in warmteproductie te onderzoeken."
+        },
+        {
+          "code": "A7",
+          "title": "Modelvorming",
+          "rationale": "Gebruik een mitochondrionmodel om het verschil tussen ATP-synthese en UCP1-gemedieerde warmteafgifte te verklaren."
+        },
+        {
+          "code": "A9",
+          "title": "Waarderen en oordelen",
+          "rationale": "Beoordeel de beperkingen van fictieve meetgegevens en voorkom dat een groepsgemiddelde als individuele diagnose wordt geïnterpreteerd."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "Verbind prikkel, zenuwstelsel, receptor, celstofwisseling, warmteproductie en homeostase."
+        },
+        {
+          "code": "A15",
+          "track": "havo",
+          "title": "Contexten",
+          "rationale": "Gebruik biologische concepten in een toepasselijke havo-context over sport, koude en menselijke temperatuurregulatie."
+        },
+        {
+          "code": "A16",
+          "track": "vwo",
+          "title": "Contexten",
+          "rationale": "Gebruik biologische concepten in een wetenschappelijke context waarin mitochondriale energieomzetting en temperatuurregulatie samen worden onderzocht."
+        },
+        {
+          "code": "A16",
+          "track": "havo",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Analyseer hoe fysiologisch onderzoek meetgegevens gebruikt om energieomzetting en temperatuurregulatie te verklaren."
+        },
+        {
+          "code": "A15",
+          "track": "vwo",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Beoordeel hoe meetgegevens en een mechanistisch model kennis over thermogenese ondersteunen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCBI Bookshelf · Human Brown Adipose Tissue Plasticity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK543783/"
+        },
+        {
+          "label": "Review · Brown Adipose Tissue Energy Metabolism in Humans",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6090055/"
+        },
+        {
+          "label": "Review · A New Era of Understanding in vivo Metabolic Flux in Thermogenic Adipocytes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10500540/"
+        },
+        {
+          "label": "CvTE · Syllabus biologie havo 2028 versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf"
+        },
+        {
+          "label": "CvTE · Syllabus biologie vwo 2028 versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf"
+        },
+        {
+          "label": "SLO · Examenprogramma biologie havo/vwo en CE/SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De meetgegevens zijn fictief lesmateriaal en geen patiënt- of leerlinggegevens. Bij volwassen mensen verschillen de hoeveelheid en activiteit van bruin vetweefsel; de casus presenteert bruin vet niet als enige of universele route voor temperatuurregulatie en doet geen uitspraak over een behandeling of gewichtsverlies. De docent bepaalt de didactische en pedagogische inkadering.",
+      "learnerRole": "Je bent onderzoeker in de fysiologie en analyseert hoe sympathische signalen en UCP1 de energieomzetting in menselijke bruine vetcellen beïnvloeden.",
+      "conceptualPath": "koudeprikkel → hypothalamus en sympathisch zenuwstelsel → noradrenaline bindt aan receptor → lipolyse en vrije vetzuren → activatie van UCP1 in mitochondriale binnenmembraan → protonengradiënt wordt deels ontkoppeld van ATP-synthese → energie komt vrij als warmte → bijdrage aan temperatuurhomeostase",
+      "transferTask": "Vergelijk niet-rillende warmteproductie in bruine vetcellen met rillen door skeletspieren. Welke processen gebruiken energie, op welk organisatieniveau vinden ze plaats en hoe dragen beide bij aan temperatuurregulatie?",
+      "contextRoles": {
+        "havo": {
+          "type": "beroepscontext",
+          "role": "Je werkt als assistent bij een sportmedisch onderzoekscentrum en vergelijkt fictieve temperatuur- en stofwisselingsgegevens van proefpersonen tijdens blootstelling aan kou."
+        },
+        "vwo": {
+          "type": "wetenschappelijke context",
+          "role": "Je bent onderzoeker in de fysiologie en analyseert hoe sympathische signalen en UCP1 de energieomzetting in menselijke bruine vetcellen beïnvloeden."
+        }
+      },
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Activeer de functies van mitochondriën, voedingsstoffen, zuurstof, ATP en de rol van de huid bij temperatuurregulatie. Herhaal alleen wat ontbreekt.",
+          "contentFocus": "Herken dat bruine vetcellen energie uit voedingsstoffen gebruiken om warmte te produceren. Maak onderscheid tussen ATP-vorming en warmteafgifte.",
+          "lessonApproach": "Start met de vraag ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’. Laat leerlingen eerst kou, temperatuurverandering en de rol van mitochondriën herkennen. Modelleer met een vereenvoudigd schema hoe een cel voedingsstoffen omzet en waar warmte kan vrijkomen.",
+          "assignmentDemand": "Laat leerlingen een eenvoudig schema van een mitochondrion aanvullen. Zij gebruiken het begrip bruin vetweefsel om aan te geven waarom bij koude blootstelling meer warmte kan ontstaan zonder dat de spieren zichtbaar samentrekken.",
+          "assessmentExpectation": "Verwacht een eenvoudige verklaring van ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’ waarin de leerling bruin vetweefsel, mitochondriën en warmteproductie met elkaar verbindt. Een volledig moleculair model van UCP1 is nog geen vereiste.",
+          "participantRole": "Je werkt als assistent bij een sportmedisch onderzoekscentrum en vergelijkt fictieve temperatuur- en stofwisselingsgegevens van proefpersonen tijdens blootstelling aan kou."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "eindexamenniveau havo · zelfstandig toepassen",
+          "priorKnowledge": "Veronderstel kennis van mitochondriën, dissimilatie, ATP, zenuwstelsel en temperatuurregulatie. Laat leerlingen deze begrippen zelfstandig inzetten.",
+          "contentFocus": "Verklaar hoe koudeprikkels via het sympathische zenuwstelsel de warmteproductie in bruine vetcellen kunnen verhogen. Betrek de omzetting van chemische energie in warmte.",
+          "lessonApproach": "Laat leerlingen de kernvraag zelfstandig ontleden: ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’. Zij kiezen een oplossingsroute, selecteren gegevens over temperatuur en zuurstofverbruik en benoemen expliciet welke biologische begrippen (bruin vetweefsel, mitochondrium, UCP1 en dissimilatie) elk gegeven helpen verklaren.",
+          "assignmentDemand": "Laat leerlingen een fictieve meetreeks van koude en thermoneutrale omstandigheden vergelijken. Zij verbinden het begrip bruin vetweefsel met zuurstofverbruik, warmteproductie en het onderscheid tussen ATP-vorming en niet-rillende thermogenese.",
+          "assessmentExpectation": "Verwacht een volledige contextgebonden verklaring van ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’. De leerling verbindt het sympathische zenuwstelsel, bruin vetweefsel, mitochondriën en warmteproductie en gebruikt meetgegevens als ondersteuning.",
+          "participantRole": "Je werkt als assistent bij een sportmedisch onderzoekscentrum en vergelijkt fictieve temperatuur- en stofwisselingsgegevens van proefpersonen tijdens blootstelling aan kou."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw vwo · mechanistisch redeneren",
+          "priorKnowledge": "Activeer de functie van mitochondriën, elektronentransport, ATP-synthase, zenuwstelsel en temperatuurhomeostase. Leg waar nodig de protonengradiënt opnieuw uit.",
+          "contentFocus": "Verklaar hoe noradrenaline via een receptor een respons in een bruine vetcel activeert en hoe UCP1 warmteproductie mogelijk maakt.",
+          "lessonApproach": "Laat leerlingen de vraag ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’ ontleden in een signaalroute en een mitochondriaal proces. Zij bouwen een schema waarin receptorbinding, lipolyse, UCP1 en warmteafgifte in de juiste volgorde staan.",
+          "assignmentDemand": "Laat leerlingen een model tekenen van de mitochondriale binnenmembraan en de route van protonen. Zij gebruiken het begrip bruin vetweefsel om het verschil tussen ATP-synthese en warmteafgifte te verklaren.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring van ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’ waarin de leerling noradrenaline, receptor, UCP1 en de protonengradiënt correct verbindt met warmteproductie.",
+          "participantRole": "Je bent onderzoeker in de fysiologie en analyseert hoe sympathische signalen en UCP1 de energieomzetting in menselijke bruine vetcellen beïnvloeden."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Ga ervan uit dat leerlingen receptorwerking, dissimilatie, ATP-synthase en temperatuurhomeostase kennen. Controleer of zij signaaltransductie en mitochondriale processen kunnen verbinden.",
+          "contentFocus": "Analyseer hoe UCP1 de koppeling tussen substraatoxidatie en ATP-vorming verandert en hoe neurale signalering de activiteit van bruine vetcellen beïnvloedt.",
+          "lessonApproach": "Vergelijk de conceptuele lijn met fictieve meetgegevens bij de vraag ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’. Laat leerlingen de biologische begrippen noradrenaline, receptor, lipolyse, UCP1 en protonengradiënt koppelen aan de gemeten veranderingen in zuurstofverbruik en temperatuur.",
+          "assignmentDemand": "Laat leerlingen twee modellen van mitochondriale energieomzetting vergelijken. Zij gebruiken het begrip bruin vetweefsel om uit te leggen waarom een hogere oxidatie niet noodzakelijk tot een evenredige stijging van ATP-productie leidt.",
+          "assessmentExpectation": "Verwacht een geïntegreerde verklaring van ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’ waarin de leerling signaaltransductie, substraatoxidatie en UCP1 verbindt. De leerling beoordeelt ook welke meetgegevens het mechanisme ondersteunen.",
+          "participantRole": "Je bent onderzoeker in de fysiologie en analyseert hoe sympathische signalen en UCP1 de energieomzetting in menselijke bruine vetcellen beïnvloeden."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Laat leerlingen de relatie tussen elektronentransport, protonengradiënt, ATP-synthase, dissimilatie en zenuwgestuurde homeostase zelfstandig inzetten.",
+          "contentFocus": "Integreer sympathische signalering, lipolyse, UCP1-gemedieerde ontkoppeling en de bijdrage van bruin vet aan menselijke temperatuurregulatie. Beoordeel de beperkingen van meetmethoden en modellen.",
+          "lessonApproach": "Start met onbekende gegevens over koudeblootstelling, zuurstofverbruik en warmteproductie rond ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’. Laat leerlingen zelfstandig de signaalroute en mitochondriale conceptuele lijn reconstrueren en aangeven welke schakels direct door gegevens worden ondersteund.",
+          "assignmentDemand": "Laat leerlingen zelfstandig een meerstapsanalyse uitvoeren. Zij verklaren hoe het begrip bruin vetweefsel samenhangt met noradrenaline, lipolyse, UCP1 en warmteproductie, vergelijken alternatieve verklaringen en benoemen beperkingen van de dataset.",
+          "assessmentExpectation": "Verwacht een kritische, geïntegreerde verklaring van ‘Hoe kan bruin vet bij blootstelling aan kou chemische energie omzetten in warmte zonder eerst spiercontracties te gebruiken?’. De leerling verbindt receptorwerking, mitochondriale energieomzetting en temperatuurhomeostase en onderscheidt gemeten gegevens van interpretatie.",
+          "participantRole": "Je bent onderzoeker in de fysiologie en analyseert hoe sympathische signalen en UCP1 de energieomzetting in menselijke bruine vetcellen beïnvloeden."
+        }
+      }
     }
   ],
   "curriculumBasis": {
