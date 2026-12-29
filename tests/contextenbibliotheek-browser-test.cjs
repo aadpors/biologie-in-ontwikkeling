@@ -61,6 +61,11 @@ const mockModule = [
 
     await waitForCount(contextTotal);
     assert.equal(await page.locator("#cb-context-results .cb-context-card").count(), contextTotal);
+    const goalLabel = page.locator('label[for="cb-filter-goal"]');
+    assert.equal((await goalLabel.innerText()).trim(), "SLO-kerndoel (concept 2026)");
+    assert.match(await goalLabel.getAttribute("data-tip"), /nog formeel moeten worden vastgelegd/i);
+    assert.match(await page.locator(".cb-note").innerText(), /definitieve conceptkerndoelen.*formele vastlegging/i);
+    assert.match(await page.locator("#cb-filter-goal").innerText(), /Deelkerndoel 29D .*concept 2026/i);
     assert.equal(examDatasetRequested, false, "De Contextenbibliotheek mag de examendataset niet ophalen.");
     assert.equal(await page.locator("#cb-filter-origin option").count(), 3);
     assert.equal(await page.locator("#cb-filter-purpose option").count(), 4);
