@@ -1512,10 +1512,8 @@ export function bindPrimarySyllabusSpecification(result, specificationChoices = 
     endterm_label: choice.endterm_label || null,
     concept_code: choice.concept_code || null
   };
-  if (choice.mastery_pair) {
-    official.mastery_level = choice.mastery_pair.mastery_level || null;
-    official.mastery_verb = choice.mastery_pair.mastery_verb || null;
-  }
+  official.mastery_level = choice.mastery_pair?.mastery_level || null;
+  official.mastery_verb = choice.mastery_pair?.mastery_verb || null;
   const correctedFields = Object.entries(official)
     .filter(([key, value]) => current[key] != null && current[key] !== value)
     .map(([key]) => key);
@@ -1674,7 +1672,7 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
         "Vermeng bijlage 5 niet met de niveau-indeling van §2.4.",
         "De officiële mastery_pair komt rechtstreeks uit de gekozen CvTE-specificatie en de vooraf gecontroleerde, beperkte interpretatieregels. De software bindt dit paar achteraf; het model mag geen eigen mastery-keuze maken.",
         "Als geen toegestane combinatie de officiële specificatie correct weergeeft, gok dan niet: geef status control_required en vermeld de reden in uncertainties.",
-        "Voor domein A is mastery_level altijd \`vaardigheid\` en mastery_verb altijd \`n.v.t.\`.",
+        "Ook voor domein A vult BioScope de officiële mastery-velden uitsluitend vanuit de gekozen specificatie in; het model laat deze velden null.",
         "Gebruik voor een vakinhoudelijk subdomein exact de genormaliseerde vorm \`M2.1, specificatie 1\` (code, komma, specificatie, nummer). De code en het nummer moeten samen voorkomen in de genummerde lijst onder het kopje Specificatie van dat subdomein in de officiële syllabus. Kopieer geen losse nummering uit een ander subdomein.",
         "additional_matches is altijd een array. Gebruik [] als geen tweede eindterm zelfstandig en rechtstreeks wordt getoetst; gebruik nooit null en laat het veld nooit weg.",
         "selection_trace is verplicht. De shortlist bevat 2 tot 5 verschillende geldige specification_ref-waarden en een reden per kandidaat van minstens 20 tekens. De uiteindelijke current.specification_ref moet in de shortlist voorkomen.",
