@@ -2291,7 +2291,7 @@ test("only pure malformed model-output errors are eligible for automatic requeue
   assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
 });
 
-test("legacy syllabus contract failures are retryable only before prompt version 12", () => {
+test("legacy retries stop at v11 except for the exact v12 contract fixes", () => {
   const issues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2300,26 +2300,27 @@ test("legacy syllabus contract failures are retryable only before prompt version
     "primary_invalid_skill_mastery_fields"
   ];
   assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
-  for (let version = 1; version <= 11; version += 1) {
+  for (let version = 1; version <= 10; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
   }
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 11), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 12), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 11), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "selection_trace_shortlist_candidate_not_in_longlist",
     "selection_trace_final_not_in_longlist",
     "primary_mastery_pair_not_bound_to_specification"
-  ], 10), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch([
-    "clef_mastery_pair_not_bound_to_selected_specification",
-    "clef_mastery_pair_disagrees"
   ], 11), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "clef_mastery_pair_not_bound_to_selected_specification",
-    "clef_mastery_pair_disagrees",
-    "independent_model_review_failed_or_disagreed"
+    "clef_mastery_pair_disagrees"
   ], 11), false,
-  "Een algemene modelafwijzing op v11 is geen zuivere contractfout en mag niet opnieuw worden aangeboden.");
+  "Clef-contractproblemen zijn niet door v12 gewijzigd en blijven daarom terminal.");
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "additional_matches_not_array"
+  ], 11), false,
+  "Een fout in additional_matches is geen van de drie expliciete v12-herstelpunten.");
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "clef_specification_confidence_low"
   ], 10), false,
@@ -2336,13 +2337,18 @@ test("prior review terminality permits one retry for prompt 11 contract fixes bu
   ];
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: legacyIssues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 10, errors: legacyIssues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 11, errors: legacyIssues }), false);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 11, errors: legacyIssues }), true);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 12, errors: legacyIssues }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 11,
     errors: ["selection_trace_final_not_in_longlist", "primary_mastery_pair_not_bound_to_specification"]
   }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 11,
+    errors: ["clef_mastery_pair_disagrees"]
+  }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 12,
