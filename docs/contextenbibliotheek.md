@@ -14,9 +14,9 @@ De contexten bestaan uit zelf ontwikkelde BioScope-casussen en, waar passend, be
 
 ## Omvang en opbouw
 
-De bibliotheek bevat **97 contexten**:
+De bibliotheek bevat **98 contexten**:
 - **50 onderbouwcontexten** voor havo 1–3 en vwo 1–3;
-- **47 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
+- **48 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
 
 De onderbouwcollectie omvat onder meer organismen en bouw-functie, gezondheid, voortplanting, erfelijkheid, evolutie, ecologie, onderzoek, water, klimaat en Zeeuwse leefomgevingen.
 
@@ -68,6 +68,7 @@ De bovenbouwcollectie omvat:
 45. embryonale ontwikkeling van het kuiken en de invloed van incubatieomstandigheden;
 46. differentiatie van stamcellen naar insulineproducerende bètacellen (M3);
 47. kleurwaarneming, partnerkeuze en sympatrische soortvorming bij Victoriameercichliden (P4).
+48. sikkelcelziekte: van HBB-genvariant en hemoglobine S naar zuurstoftransport en omgevingsafhankelijke selectie (M1, M7, M8, O1).
 
 Een aantal onderwerpen is bewust als oplopende leerlijn uitgewerkt. De onderbouwcontext *Na de maaltijd* behandelt de normale terugkoppeling van de glucoseconcentratie; de bovenbouwcontext over diabetes type 1 en 2 onderzoekt welke schakel in die regulatie ontregeld raakt. De twee contexten over soortvorming zijn eveneens complementair: de eilandcontext behandelt allopatrische soortvorming, stichtereffect en genetische drift; de cichlidencasus onderzoekt sympatrische divergentie, kleurwaarneming en partnerkeuze. Ze zijn dus geen dubbele lesonderwerpen, maar twee manieren om dezelfde evolutionaire kernconcepten in verschillende contexten te vergelijken.
 
@@ -169,6 +170,6 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 - zijn gevoelige onderwerpen voorzien van passende docentregie.
 
 Relevante tests:
-- `tests/contextenbibliotheek.test.mjs`: 24 unit- en regressietests voor opbouw, profielvolledigheid, contextrol, conceptuele lijn, transfer, kerndoelen, bronkwaliteit en uitsluiting van examendata. Een aparte matrixcontrole verifieert alle **196 individuele CE/SE-koppelingen** tegen de SLO-verdeling, controleert de officiële syllabusnamen per niveau en code en bewaakt volledige dekking van de 22 havo- en 23 vwo-subdomeinen;
+- `tests/contextenbibliotheek.test.mjs`: 25 unit- en regressietests voor opbouw, profielvolledigheid, contextrol, conceptuele lijn, transfer, kerndoelen, bronkwaliteit en uitsluiting van examendata. Een aparte matrixcontrole verifieert alle **204 individuele CE/SE-koppelingen** tegen de SLO-verdeling, controleert de officiële syllabusnamen per niveau en code en bewaakt volledige dekking van de 22 havo- en 23 vwo-subdomeinen;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters op contextgebied en CE/SE, bovenbouwprofielen, deelnemersrollen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
-- `scripts/validate-site.mjs`: structurele controle van de 97 contexten en de ondersteunde leerjaarprofielen.
+- `scripts/validate-site.mjs`: structurele controle van de 98 contexten en de ondersteunde leerjaarprofielen.
