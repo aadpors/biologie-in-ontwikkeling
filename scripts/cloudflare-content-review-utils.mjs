@@ -41,6 +41,8 @@ export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVers
     issues.length === 1 && issues[0] === "syllabus_uncertainties_missing";
   if (Number.isSafeInteger(version) && version >= 1 &&
       version < CLOUDFLARE_REVIEW_PROMPT_VERSION && onlyMissingUncertainties) return true;
+  if (version >= 11 && Array.isArray(issues) &&
+      issues.includes("independent_model_review_failed_or_disagreed")) return false;
   return Number.isSafeInteger(version) &&
     version >= 1 &&
     version < CLOUDFLARE_REVIEW_PROMPT_VERSION &&
