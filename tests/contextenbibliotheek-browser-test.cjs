@@ -68,23 +68,41 @@ const mockModule = [
     assert.equal(await page.locator("#cb-filter-syllabus-part option").count(), 3);
 
     await page.locator("#cb-filter-context-area").selectOption("Sport");
-    await waitForCount(8);
+    await waitForCount(9);
     await page.locator("#cb-filter-syllabus-part").selectOption("CE");
     const sportCeCount = JSON.parse(contextData).contexts.filter(context =>
       (context.contextAreas || []).includes("Sport") &&
       (context.syllabusLinks || []).some(link => link.assessmentPart === "CE")
     ).length;
     await waitForCount(sportCeCount);
-    assert.equal(sportCeCount, 5);
+    assert.equal(sportCeCount, 6);
     const sportCeCards = await page.locator("#cb-context-results").innerText();
-    assert.match(sportCeCards, /Adrenaline|cel krijgt een bericht|Energie tijdens inspanning|Sporten op hoogte|zenuwprikkel/i);
+    assert.match(sportCeCards, /Adrenaline|cel krijgt een bericht|Energie tijdens inspanning|Sporten op hoogte|zenuwprikkel/i);\n    assert.match(sportCeCards, /Bruin vet/i, "Bruin vet moet ook bij Sport + CE zichtbaar zijn.");
     await page.locator("#cb-filter-context-area").selectOption("Energie");
     await page.locator("#cb-filter-search").fill("");
-    await waitForCount(4);
+    await waitForCount(5);
     const energyCards = await page.locator("#cb-context-results").innerText();
-    assert.match(energyCards, /De optimale kas|Energie tijdens inspanning|mitochondriale overerving|spierkracht/i);
+    assert.match(energyCards, /De optimale kas|Energie tijdens inspanning|mitochondriale overerving|spierkracht/i);\n    assert.match(energyCards, /Bruin vet/i, "De thermogenesecasus moet in het contextgebied Energie worden gevonden.");
     await page.locator("#cb-filter-context-area").selectOption("");
     await page.locator("#cb-filter-syllabus-part").selectOption("");
+    await page.locator("#cb-filter-search").fill("Bruin vet");
+    await waitForCount(1);
+    await page.locator("#cb-context-results .cb-context-card").first().click();
+    const brownFatDetail = await page.locator("#cb-context-detail").innerText();
+    assert.match(brownFatDetail, /Bruin vet/);
+    for (const expected of [
+      "HAVO · CE · M2 (B2)", "HAVO · CE · O2 (B4)", "HAVO · SE · M4 (D1)",
+      "VWO · CE · M2 (B2)", "VWO · CE · O2 (B4)", "VWO · CE · M4 (D1/D2)"
+    ]) {
+      assert.ok(brownFatDetail.includes(expected), "Ontbrekende niveaugebonden koppeling: " + expected);
+    }
+    assert.match(brownFatDetail, /Contextgebieden uit het examenprogramma/);
+    assert.match(brownFatDetail, /Energie/);
+    await page.locator("#cb-filter-cohort").selectOption("vwo-6");
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /UCP1/);
+    await page.locator("#cb-filter-cohort").selectOption("");
+    await page.locator("#cb-filter-search").fill("");
     await waitForCount(contextTotal);
 
     // CE/SE status must be matched to the selected track, not merely to
