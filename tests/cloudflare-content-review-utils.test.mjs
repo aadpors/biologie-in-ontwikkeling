@@ -2365,7 +2365,7 @@ test("prior review terminality permits one retry for prompt 11 contract fixes bu
     errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
   }), true);
 });
-test("historical control-required output errors and prompt-11 verifier contract failures get one safe retry", () => {
+test("historical output errors retry only when the current prompt fixes their contract", () => {
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
@@ -2418,7 +2418,12 @@ test("historical control-required output errors and prompt-11 verifier contract 
     status: "control_required",
     reviewPromptVersion: 11,
     errors: ["clef_mastery_pair_disagrees"]
-  }), false);
+  }), true, "v12 does not change Clef decision disagreement.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 11,
+    errors: ["selection_trace_final_not_in_longlist"]
+  }), false, "v12 specifically fixes primary selection outside the deterministic longlist.");
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 11,
