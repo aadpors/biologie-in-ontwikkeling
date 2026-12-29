@@ -65,7 +65,7 @@ const mockModule = [
     assert.equal((await goalLabel.innerText()).trim(), "SLO-kerndoel (concept 2026)");
     assert.match(await goalLabel.getAttribute("data-tip"), /nog formeel moeten worden vastgelegd/i);
     assert.match(await page.locator(".cb-note").innerText(), /definitieve conceptkerndoelen.*formele vastlegging/i);
-    assert.match(await page.locator("#cb-filter-goal").innerText(), /Deelkerndoel 29D .*concept 2026/i);
+    assert.match(await page.locator('#cb-filter-goal option[value="29D"]').innerText(), /Deelkerndoel 29D .*concept 2026/i);
     assert.equal(examDatasetRequested, false, "De Contextenbibliotheek mag de examendataset niet ophalen.");
     assert.equal(await page.locator("#cb-filter-origin option").count(), 3);
     assert.equal(await page.locator("#cb-filter-purpose option").count(), 4);
@@ -138,7 +138,7 @@ const mockModule = [
     assert.equal(await page.locator("#cb-context-results .cb-context-card").count(), 1);
     await tickCard.click();
     assert.match(await page.locator("#cb-context-detail h3").innerText(), /Teken in het groen/);
-    assert.match(await page.locator("#cb-context-detail").innerText(), /Kerndoel 29E/);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /SLO-conceptkerndoel 29E/);
     assert.match(await page.locator("#cb-context-detail").innerText(), /Mogelijke leerlingopdracht/);
     assert.match(await page.locator("#cb-context-detail").innerText(), /Aanknopingspunt voor een toetsvraag/);
     assert.equal(await page.locator("#cb-use-questions").count(), 0, "Een context mag geen examenvragen naar Oefensets overzetten.");
