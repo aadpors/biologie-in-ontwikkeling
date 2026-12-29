@@ -827,8 +827,7 @@ async function main() {
             questionId: question.questionId,
             sourceFingerprint: question.sourceFingerprint,
             primary: resultRecord.primary,
-            specificationChoices: prompts.reviewer.specificationChoices,
-            masteryPairs: prompts.reviewer.masteryPairs
+            specificationChoices: prompts.reviewer.specificationChoices
           });
           resultRecord.reviewer = independent.reviewer;
           resultRecord.selectionTrace.independentShortlist =
