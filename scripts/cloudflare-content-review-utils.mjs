@@ -267,13 +267,21 @@ export const REVIEW_LIMITS = Object.freeze({
   dailyEstimatedNeurons: 10000,
   maxQuestionsPerRun: 16,
   maxImagesPerQuestion: 8,
-  maxOutputTokens: 4096,
+  // Gemma's reasoning tokens share this output ceiling with the final JSON.
+  // 8,192 leaves room for both without disabling the model's thinking mode.
+  maxOutputTokens: 8192,
   maxVerifierOutputTokens: 512,
   maxBinasVerifierOutputTokens: 2048,
   maxVerifierImages: 4,
   // Calibrated against the last measured Gemma/Qwen requests: the previous
   // 8,192-token-per-image placeholder materially overstated observed inputs.
   imageTokenReserve: 2048
+});
+
+export const CLOUDFLARE_MODEL_TIMEOUT_MS = Object.freeze({
+  primary: 300_000,
+  verifier: 240_000,
+  binasVerifier: 180_000
 });
 
 export const REVIEWER_CHECKS = Object.freeze(["source_content", "taxonomy_or_table_index", "official_answer_alignment", "policy_and_uncertainty"]);
@@ -388,6 +396,11 @@ export function modelOutputDiagnostics(payload) {
   const completionTokens = completionRaw !== undefined && Number.isFinite(completionNumber)
     ? completionNumber
     : null;
+  const reasoningRaw = usage.completion_tokens_details?.reasoning_tokens ?? usage.reasoning_tokens;
+  const reasoningNumber = Number(reasoningRaw);
+  const reasoningTokens = reasoningRaw !== undefined && Number.isFinite(reasoningNumber)
+    ? reasoningNumber
+    : null;
   const finishReasonRaw = choice?.finish_reason ?? choice?.finishReason ??
     result?.finish_reason ?? result?.finishReason ?? result?.stop_reason ??
     payload?.finish_reason ?? payload?.finishReason ?? "unknown";
@@ -400,6 +413,7 @@ export function modelOutputDiagnostics(payload) {
     outputChars: raw.length,
     finishReason,
     completionTokens,
+    reasoningTokens,
     endsWithObjectClose,
     likelyTruncated
   };
@@ -414,7 +428,8 @@ export function parseJsonResponse(payload) {
     const failure = new Error("Modeluitvoer ontbreekt; uitvoerveld=" +
       String(diagnostics.outputField || "geen") +
       "; finish_reason=" + diagnostics.finishReason +
-      "; completion_tokens=" + String(diagnostics.completionTokens ?? "onbekend"));
+      "; completion_tokens=" + String(diagnostics.completionTokens ?? "onbekend") +
+      "; reasoning_tokens=" + String(diagnostics.reasoningTokens ?? "onbekend"));
     Object.assign(failure, {
       code: "MODEL_OUTPUT_INVALID_JSON",
       transient: true,
