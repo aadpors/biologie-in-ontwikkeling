@@ -1598,9 +1598,17 @@ test("Clef specification choice lists are built separately from the official hav
     group: { exam: { level: "havo" }, context: { text: "Context bij de specificatie." } },
     taxonomy: officialTaxonomy
   });
+  assert.deepEqual(
+    prompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
+    prompts.primary.candidateLonglist.map(choice => choice.specification_ref),
+    "De primaire keuzeopties moeten exact de longlist volgen."
+  );
+  assert.equal(prompts.primary.validSpecificationChoices.length <= 30, true);
+  assert.equal(prompts.reviewer.specificationChoices.length, havo.length,
+    "Clef moet de volledige officiële opties behouden om retrieval-missers onafhankelijk te signaleren.");
   assert.ok(prompts.primary.validMasteryPairs.some(pair =>
     pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
-  ), "De primaire stap moet het contextuele paar beschrijven/verklaren kunnen kiezen.");
+  ), "De primaire prompt behoudt het officiële paar als auditbron; BioScope bindt het na de specificatiekeuze.");
   assert.ok(prompts.reviewer.specificationChoices.some(choice =>
     choice.mastery_pair?.mastery_level === "verklaren" &&
     choice.mastery_pair?.mastery_verb === "Beschrijven"
