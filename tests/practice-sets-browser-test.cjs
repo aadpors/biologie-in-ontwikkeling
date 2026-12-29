@@ -302,10 +302,12 @@ async function installMock(page) {
       const group = searchableGroups.get(question.contextGroupId);
       return String(group?.searchText || "").includes(term) || String(question.searchText || "").includes(term);
     }).length;
+    const amendmentText = currentDataset.questions.find(question => question.cvSupplementText)?.cvSupplementText || "";
     const teacherSearchCases = [
       ["context", findUniqueTerm(currentDataset.contextGroups.find(group => group.contextText)?.contextText)],
       ["vraag", findUniqueTerm(currentDataset.questions.find(question => question.questionText)?.questionText)],
-      ["correctievoorschrift", findUniqueTerm(currentDataset.questions.find(question => question.answerText)?.answerText)]
+      ["correctievoorschrift", findUniqueTerm(currentDataset.questions.find(question => question.cvText)?.cvText || currentDataset.questions.find(question => question.answerText)?.answerText)],
+      ...(amendmentText ? [["CV-aanvulling", findUniqueTerm(amendmentText)]] : [])
     ];
     for (const [kind, term] of teacherSearchCases) {
       assert.ok(term, "De docentdataset moet een zoekterm uit " + kind + " bevatten");
