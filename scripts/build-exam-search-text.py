@@ -422,8 +422,8 @@ def build_search_index(source_root: Path, dataset_path: Path) -> dict[str, Any]:
             totals[key] += value
 
     for question in questions:
-        if not isinstance(question.get("questionText"), str):
-            raise ValueError(f"{question.get('id')}: questionText was not indexed")
+        if not isinstance(question.get("questionText"), str) or not question["questionText"].strip():
+            raise ValueError(f"{question.get('id')}: no searchable text was extracted from the approved question fragment")
         if not str(question.get("answerText") or "").strip():
             raise ValueError(f"{question.get('id')}: official CV answer text is missing from the search index")
         if not isinstance(question.get("searchText"), str):
@@ -431,6 +431,8 @@ def build_search_index(source_root: Path, dataset_path: Path) -> dict[str, Any]:
     for group in context_groups:
         if not isinstance(group.get("contextText"), str):
             raise ValueError(f"{group.get('id')}: contextText was not indexed")
+        if not group.get("standalone") and not str(group.get("contextText") or "").strip():
+            raise ValueError(f"{group.get('id')}: context fragments exist but no searchable context text was extracted")
         if not isinstance(group.get("searchText"), str):
             raise ValueError(f"{group.get('id')}: searchText was not indexed")
 
