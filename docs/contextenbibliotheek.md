@@ -14,9 +14,9 @@ De contexten bestaan uit zelf ontwikkelde BioScope-casussen en, waar passend, be
 
 ## Omvang en opbouw
 
-De bibliotheek bevat **99 contexten**:
+De bibliotheek bevat **100 contexten**:
 - **50 onderbouwcontexten** voor havo 1–3 en vwo 1–3;
-- **49 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
+- **50 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
 
 De onderbouwcollectie omvat onder meer organismen en bouw-functie, gezondheid, voortplanting, erfelijkheid, evolutie, ecologie, onderzoek, water, klimaat en Zeeuwse leefomgevingen.
 
@@ -70,6 +70,7 @@ De bovenbouwcollectie omvat:
 47. kleurwaarneming, partnerkeuze en sympatrische soortvorming bij Victoriameercichliden (P4).
 48. sikkelcelziekte: van HBB-genvariant en hemoglobine S naar zuurstoftransport en omgevingsafhankelijke selectie (M1, M7, M8, O1).
 49. bruin vet: UCP1, mitochondriale energieomzetting en niet-rillende warmteproductie bij koude (M2, M4, O2).
+50. reukzintuig: THT, reukreceptoren en omzetting van een chemische prikkel naar een zenuwsignaal (O5, M4).
 
 Een aantal onderwerpen is bewust als oplopende leerlijn uitgewerkt. De onderbouwcontext *Na de maaltijd* behandelt de normale terugkoppeling van de glucoseconcentratie; de bovenbouwcontext over diabetes type 1 en 2 onderzoekt welke schakel in die regulatie ontregeld raakt. De twee contexten over soortvorming zijn eveneens complementair: de eilandcontext behandelt allopatrische soortvorming, stichtereffect en genetische drift; de cichlidencasus onderzoekt sympatrische divergentie, kleurwaarneming en partnerkeuze. Ze zijn dus geen dubbele lesonderwerpen, maar twee manieren om dezelfde evolutionaire kernconcepten in verschillende contexten te vergelijken.
 
@@ -100,7 +101,7 @@ De context over het ontstaan van leven is alleen voor vwo uitgewerkt, omdat het 
 
 ## Verdieping van het contextgebied Energie
 
-De nieuwe bovenbouwcasus over bruin vet maakt het officiële contextgebied Energie breder vertegenwoordigd: UCP1 ontkoppelt een deel van de mitochondriale energieomzetting van ATP-vorming, waardoor warmte ontstaat.
+De nieuwe bovenbouwcasus over bruin vet maakt het officiële contextgebied Energie breder vertegenwoordigd: UCP1 ontkoppelt een deel van de mitochondriale energieomzetting van ATP-vorming, waardoor warmte ontstaat. De reukcontext verbindt O5 en M4 aan de veiligheidsfunctie van THT in het Nederlandse gasdistributienet; zij benadrukt dat geur geen universele detector voor gevaarlijke gassen is.
 
 ## Aansluiting op examenprogramma en syllabus
 
@@ -175,6 +176,6 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 - zijn gevoelige onderwerpen voorzien van passende docentregie.
 
 Relevante tests:
-- `tests/contextenbibliotheek.test.mjs`: 26 unit- en regressietests voor opbouw, profielvolledigheid, contextrol, conceptuele lijn, transfer, kerndoelen, bronkwaliteit en uitsluiting van examendata. Een aparte matrixcontrole verifieert alle **210 individuele CE/SE-koppelingen** tegen de SLO-verdeling, controleert de officiële syllabusnamen per niveau en code en bewaakt volledige dekking van de 22 havo- en 23 vwo-subdomeinen;
+- `tests/contextenbibliotheek.test.mjs`: 27 unit- en regressietests voor opbouw, profielvolledigheid, contextrol, conceptuele lijn, transfer, kerndoelen, bronkwaliteit en uitsluiting van examendata. Een aparte matrixcontrole verifieert alle **214 individuele CE/SE-koppelingen** tegen de SLO-verdeling, controleert de officiële syllabusnamen per niveau en code en bewaakt volledige dekking van de 22 havo- en 23 vwo-subdomeinen;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters op contextgebied en CE/SE, bovenbouwprofielen, deelnemersrollen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
-- `scripts/validate-site.mjs`: structurele controle van de 99 contexten en de ondersteunde leerjaarprofielen.
+- `scripts/validate-site.mjs`: structurele controle van de 100 contexten en de ondersteunde leerjaarprofielen.
