@@ -1705,7 +1705,6 @@ export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, exa
         },
         specificationChoices,
         candidateLonglist,
-        masteryPairs: validMasteryPairs,
         questions: {
           primary_specification: {
             type: "choice",
