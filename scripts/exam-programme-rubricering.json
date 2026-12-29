@@ -21893,7 +21893,7 @@
         "concept_code": "O3.1 Afweer",
         "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de werking van het afweersysteem tegen ziekteverwekkers of lichaamseigen cellen. De vraag vraagt om Uit het antwoord moet blijken dat het beenmerg de plaats is waar witte bloedcellen / cellen van het afwee; dat sluit aan bij O3.1 Afweer.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -21923,7 +21923,30 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 11,
+        "sourceFingerprint": "a8367cb88739663590c3735cbddaef842fcbbbc6df99711f68aed9cb3a4a2c7c",
+        "bundleSha256": "3a65f1b6d9cbb705b3c84fcaf46509664f252e795f545222d51bb5ab22816104",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-29T12:29:05.965Z",
+        "verifierVerdict": null,
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "",
+        "reviewerConfidence": null,
+        "reviewerChecks": null,
+        "reviewerDiagnostics": null,
+        "selectionTrace": null,
+        "issues": [
+          "context_fragment_metadata_ambiguous"
+        ]
+      }
     },
     {
       "id": "ha22t3-q23",
@@ -21939,7 +21962,7 @@
         "concept_code": "M3.2 Celdifferentiatie",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt welke kenmerken een stamcel heeft, waaronder het vermogen tot differentiatie.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -21969,7 +21992,30 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 11,
+        "sourceFingerprint": "818f62255323844bcb05e4056aad007f512268718604d35fc4fd13560db37831",
+        "bundleSha256": "20c61040a76c1ef44e2c2c44ddf00c07cb43cdc8f3ec37a1450005dfabdd6636",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-29T12:29:05.965Z",
+        "verifierVerdict": null,
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "",
+        "reviewerConfidence": null,
+        "reviewerChecks": null,
+        "reviewerDiagnostics": null,
+        "selectionTrace": null,
+        "issues": [
+          "context_fragment_metadata_ambiguous"
+        ]
+      }
     },
     {
       "id": "ha22t3-q24",
@@ -21985,7 +22031,7 @@
         "concept_code": "M8.1 DNA",
         "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen DNA als drager van erfelijke informatie en de interpretatie van DNA-gegevens. De vraag vraagt om Uit het antwoord moet blijken dat wangslijmvliescellen / alle lichaamscellen hetzelfde DNA bevatten / dez; dat sluit aan bij M8.1 DNA.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -22016,7 +22062,30 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 11,
+        "sourceFingerprint": "860e8e4e8970ce5168718894ee1f22aea5347a803f6369e8071e70cd8d4fc5f0",
+        "bundleSha256": "d7045e5050dba12725384d7e41e974537a567bcdf39c1b67176531590bc1b6e5",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-29T12:29:05.965Z",
+        "verifierVerdict": null,
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "",
+        "reviewerConfidence": null,
+        "reviewerChecks": null,
+        "reviewerDiagnostics": null,
+        "selectionTrace": null,
+        "issues": [
+          "context_fragment_metadata_ambiguous"
+        ]
+      }
     },
     {
       "id": "ha22t3-q25",
@@ -22032,7 +22101,7 @@
         "concept_code": "M7.1 Erfelijke eigenschap",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag onderzoekt allelen van HLA-genen, dominantie en gekoppelde overerving; dit betreft de overdracht van erfelijke eigenschappen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -22064,7 +22133,30 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 11,
+        "sourceFingerprint": "dbd5da5b121c0201baed84a3906e74f4df1ea4d77683fe145f85f6b2b82ef305",
+        "bundleSha256": "0b96e2042cbfd310473350798045f38a58d40700687f4c1a1c41a8f82c520ed2",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-29T12:29:05.965Z",
+        "verifierVerdict": null,
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "",
+        "reviewerConfidence": null,
+        "reviewerChecks": null,
+        "reviewerDiagnostics": null,
+        "selectionTrace": null,
+        "issues": [
+          "context_fragment_metadata_ambiguous"
+        ]
+      }
     },
     {
       "id": "ha22t3-q26",
@@ -22080,7 +22172,7 @@
         "concept_code": "M7.1 Erfelijke eigenschap",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag bepaalt hoeveel allelen overeen moeten komen bij een HLA-match; dit betreft genetische variatie en overerving.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -22112,7 +22204,30 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 11,
+        "sourceFingerprint": "41edc44a4d95af6dd4d550f4d5b4699b3f7d0fbf19ec6bd90284860dddda6681",
+        "bundleSha256": "9e02535f2b647cf2edb89c3527a2456ce5094d63da9a0f0fb5abdc81ede11d01",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-29T12:29:05.965Z",
+        "verifierVerdict": null,
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "",
+        "reviewerConfidence": null,
+        "reviewerChecks": null,
+        "reviewerDiagnostics": null,
+        "selectionTrace": null,
+        "issues": [
+          "context_fragment_metadata_ambiguous"
+        ]
+      }
     },
     {
       "id": "ha22t3-q27",
@@ -22128,7 +22243,7 @@
         "concept_code": "Systeemdenken",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag ordent de gevolgen van verminderde rodebloedcelproductie over verschillende organisatieniveaus en verbindt die tot een causale keten.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -22160,7 +22275,30 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 11,
+        "sourceFingerprint": "c841a792cc82566e39870d52e100b628f82715dabfea295f3a012637178a1863",
+        "bundleSha256": "8ad9f569f2c917653c79ada8961d1d72cd2abd6664e07c3718348aa2afed3cd8",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-29T12:29:05.965Z",
+        "verifierVerdict": null,
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "",
+        "reviewerConfidence": null,
+        "reviewerChecks": null,
+        "reviewerDiagnostics": null,
+        "selectionTrace": null,
+        "issues": [
+          "context_fragment_metadata_ambiguous"
+        ]
+      }
     },
     {
       "id": "ha22t3-q28",
@@ -22176,7 +22314,7 @@
         "concept_code": "O2.2 Hormonale regulatie",
         "rationale": "De officiële opgave en het bijbehorende correctievoorschrift toetsen dit aspect: De vraag herkent G-CSF als groeifactor met een werking die overeenkomt met die van hormonen.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -22208,7 +22346,30 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 11,
+        "sourceFingerprint": "3c558c98b58f80945da4a64080459226f82852e09d5ebacd05abc472da357d8e",
+        "bundleSha256": "ba78e69de421ecb7ccef8e767ef4f8aa93b4d3e7c894b31a2f35609ffb993368",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-29T12:29:05.965Z",
+        "verifierVerdict": null,
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "",
+        "reviewerConfidence": null,
+        "reviewerChecks": null,
+        "reviewerDiagnostics": null,
+        "selectionTrace": null,
+        "issues": [
+          "context_fragment_metadata_ambiguous"
+        ]
+      }
     },
     {
       "id": "ha22t3-q29",
