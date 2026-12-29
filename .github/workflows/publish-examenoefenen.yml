@@ -13,6 +13,12 @@ on:
       - 'scripts/exam-context-titles.json'
       - 'scripts/exam-context-group-overrides.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/build-exam-search-text.py'
+      - 'tests/test_exam_search_text_index.py'
+      - 'toetsen.html'
+      - 'tests/practice-sets-browser-test.cjs'
+      - 'scripts/exam-publication-revision.mjs'
+      - 'scripts/exam-publish-content.mjs'
       - 'scripts/exam-context-group-utils.mjs'
       - 'tests/exam-context-group-utils.test.mjs'
       - 'scripts/exam-context-titles.json'
@@ -72,6 +78,13 @@ on:
       - 'scripts/closed-answer-score-overrides.json'
       - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
+      - 'examenoefenen.html'
+      - 'toetsen.html'
+      - 'scripts/build-exam-search-text.py'
+      - 'tests/test_exam_search_text_index.py'
+      - 'tests/practice-sets-browser-test.cjs'
+      - 'scripts/exam-publication-revision.mjs'
+      - 'scripts/exam-publish-content.mjs'
       - 'scripts/build-ai-exam-bundles.mjs'
       - 'scripts/build-binas-reference-index.mjs'
       - 'scripts/cloudflare-content-review-utils.mjs'
@@ -176,14 +189,19 @@ jobs:
           fi
           # Separate generated CV snippets and UI/browser checks from AI-only review edits.
           SNIPPETS_CHANGED="$DATASET_CHANGED"
+          SEARCH_TEXT_CHANGED="$DATASET_CHANGED"
           BROWSER_CHANGED="$DATASET_CHANGED"
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             SNIPPETS_CHANGED=true
+            SEARCH_TEXT_CHANGED=true
             BROWSER_CHANGED=true
           else
             CHANGED_PATHS="$(git diff --name-only HEAD^ HEAD || true)"
             if printf '%s\n' "$CHANGED_PATHS" | grep -Fxq 'scripts/render-published-cv-snippets.py'; then
               SNIPPETS_CHANGED=true
+            fi
+            if printf '%s\n' "$CHANGED_PATHS" | grep -Eq "^(scripts/build-exam-search-text.py|scripts/build-examenoefenen-data.mjs|scripts/exam-publication-revision.mjs|scripts/exam-publish-content.mjs|tests/test_exam_search_text_index.py|tests/examenoefenen-browser-test.cjs|tests/practice-sets-browser-test.cjs|examenoefenen.html|toetsen.html)$"; then
+              SEARCH_TEXT_CHANGED=true
             fi
             if printf '%s\n' "$CHANGED_PATHS" | grep -Eq "^(examenoefenen.html|scripts/build-examenoefenen-data.mjs|scripts/exam-context-group-utils.mjs|scripts/exam-context-group-utils.test.mjs|scripts/exam-context-titles.json|scripts/exam-context-group-overrides.json|scripts/exam-source-document-utils.mjs|scripts/exam-source-document-overrides.json|scripts/exam-interaction-type-utils.mjs|scripts/exam-publish-content.mjs|scripts/exam-erratum-utils.mjs|scripts/exam-score-override-utils.mjs|scripts/exam-correct-answer-utils.mjs|scripts/exam-closed-answer-utils.mjs|scripts/legacy-binary-answer-keys.json|scripts/closed-answer-score-overrides.json|tests/examenoefenen-browser-test.cjs)$"; then
               BROWSER_CHANGED=true
@@ -192,6 +210,7 @@ jobs:
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
           echo "dataset_changed=$DATASET_CHANGED" >> "$GITHUB_OUTPUT"
           echo "snippets_changed=$SNIPPETS_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "search_text_changed=$SEARCH_TEXT_CHANGED" >> "$GITHUB_OUTPUT"
           echo "browser_changed=$BROWSER_CHANGED" >> "$GITHUB_OUTPUT"
           if [ "$DATASET_CHANGED" = "true" ] || [ "$CODE_CHANGED" = "true" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -217,14 +236,14 @@ jobs:
             "${{ steps.detect.outputs.source_sha }}" \
             exam-data/bioscope-examenoefenen.json
 
-      - name: Set up Python for official answer-model snippets
-        if: steps.detect.outputs.snippets_changed == 'true'
+      - name: Set up Python for PDF text indexing and answer-model snippets
+        if: steps.detect.outputs.search_text_changed == 'true' || steps.detect.outputs.snippets_changed == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install the official PDF snippet renderer
-        if: steps.detect.outputs.snippets_changed == 'true'
+      - name: Install PyMuPDF for text indexing and snippet rendering
+        if: steps.detect.outputs.search_text_changed == 'true' || steps.detect.outputs.snippets_changed == 'true'
         run: pip install PyMuPDF
 
       - name: Render official answer-model snippets for all published questions
@@ -235,6 +254,14 @@ jobs:
           python scripts/render-published-cv-snippets.py \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
             exam-data/bioscope-examenoefenen.json
+      - name: Build full-text search index for contexts and questions
+        if: steps.detect.outputs.search_text_changed == 'true'
+        working-directory: website
+        run: |
+          python scripts/build-exam-search-text.py \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data \
+            exam-data/bioscope-examenoefenen.json
+
       - name: Build independently reviewed AI exam-source bundles
         if: steps.detect.outputs.changed == 'true'
         working-directory: website
@@ -259,6 +286,8 @@ jobs:
         working-directory: website
         run: |
           node --check scripts/build-examenoefenen-data.mjs
+          python -m py_compile scripts/build-exam-search-text.py tests/test_exam_search_text_index.py
+          python tests/test_exam_search_text_index.py
           node --check scripts/exam-context-group-utils.mjs
           node --check tests/exam-context-group-utils.test.mjs
           node --test tests/exam-context-group-utils.test.mjs
