@@ -403,7 +403,7 @@ assert.ok(contextLibraryModule.includes('cohortGuidance') && contextLibraryModul
   contextLibraryModule.includes('vwo-5') && contextLibraryModule.includes('vwo-6') &&
   contextLibraryModule.includes('syllabusLinks') && contextLibraryModule.includes('examSkills'),
   'De contextindex moet onderbouw- en bovenbouwprofielen en examenprogramma-koppelingen ondersteunen');
-assert.equal(contextLibraryData.contexts.length, 97,
+assert.equal(contextLibraryData.contexts.length, 98,
   'De zelfstandige contextenbibliotheek moet de 97 geredigeerde contexten bevatten');
 const requiredAdditionalUpperContexts = [
   'lactase-enzymwerking', 'precisiefermentatie-micro-organismen',
@@ -428,7 +428,7 @@ const requiredAdditionalUpperContexts = [
   'kuiken-embryonale-ontwikkeling-incubatie'
 ];
 const actualContextIds = new Set(contextLibraryData.contexts.map(context => context.id));
-assert.equal(actualContextIds.size, 97, 'Alle 97 contexten moeten een uniek ID hebben');
+assert.equal(actualContextIds.size, 97, 'Alle 98 contexten moeten een uniek ID hebben');
 for (const id of requiredAdditionalUpperContexts) {
   assert.ok(actualContextIds.has(id), 'Nieuwe bovenbouwcontext ontbreekt: ' + id);
 }
@@ -590,7 +590,7 @@ for (const context of contextLibraryData.contexts) {
 }
 
 // Bovenbouwprofielen moeten per cohort inhoudelijk per context verschillen.
-// Dit voorkomt dat de docent slechts generieke vaardigheidsteksten ziet bij 47 verschillende onderwerpen.
+// Dit voorkomt dat de docent slechts generieke vaardigheidsteksten ziet bij 48 verschillende onderwerpen.
 const upperContextData = contextLibraryData.contexts.filter(context => (context.syllabusLinks || []).length > 0);
 const vwoContextTypeCounts = Object.fromEntries(officialVwoContextTypes.map(type => [
   type, upperContextData.filter(context => context.contextRoles?.vwo?.type === type).length
