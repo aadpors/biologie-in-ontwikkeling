@@ -2157,6 +2157,35 @@ test("apply persists lane audit metadata for an all-deferred batch without chang
     "A deferred item must stay eligible; only audit scheduling metadata may be persisted.");
 });
 
+test("apply persists primary model claims and official specification binding in the review ledger", (t) => {
+  const { root, questionId } = createBinasApplyFixture(t);
+  const reviewPath = path.join(root, "review-result.json");
+  const review = JSON.parse(fs.readFileSync(reviewPath, "utf8"));
+  const modelClaims = {
+    endterm_code: "M2",
+    endterm_label: "M2 · Stofwisseling van de cel",
+    concept_code: "M2.1 Homeostase",
+    mastery_level: "verklaren",
+    mastery_verb: "Uitleggen"
+  };
+  const binding = {
+    source: "official_ce_2028_specification_choice",
+    specification_ref: "O1.4, specificatie 1",
+    matched: true,
+    correctedFields: ["endterm_code", "concept_code", "mastery_level", "mastery_verb"]
+  };
+  review.results[0].primaryModelClaims = modelClaims;
+  review.results[0].primarySpecificationBinding = binding;
+  fs.writeFileSync(reviewPath, JSON.stringify(review, null, 2) + "\n");
+
+  runBinasApply(root);
+  const ledger = JSON.parse(fs.readFileSync(
+    path.join(root, "ai-exam-bundles/cloudflare-ai-review-ledger.json"), "utf8"
+  ));
+  assert.deepEqual(ledger.questions[questionId].binas.primaryModelClaims, modelClaims);
+  assert.deepEqual(ledger.questions[questionId].binas.primarySpecificationBinding, binding);
+});
+
 test("apply integration keeps new BiNaS table mappings as unverified private-page candidates", (t) => {
   const { root, questionId } = createBinasApplyFixture(t);
   const output = JSON.parse(runBinasApply(root));
