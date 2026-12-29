@@ -997,6 +997,15 @@ test("primary official syllabus fields are rebound from the exact selected CE 20
     choice.mastery_pair
   );
   assert.equal(input.current.endterm_code, "M2", "Binding must not mutate the raw model output.");
+  const noMasteryPair = bindPrimarySyllabusSpecification({
+    status: "ready",
+    current: { ...input.current, mastery_level: "verklaren", mastery_verb: "Uitleggen" }
+  }, [{ ...choice, mastery_pair: null }]);
+  assert.equal(noMasteryPair.result.current.mastery_level, null,
+    "A model guess must be cleared when the official specification has no validated mastery pair.");
+  assert.equal(noMasteryPair.result.current.mastery_verb, null);
+  assert.ok(noMasteryPair.correctedFields.includes("mastery_level"));
+  assert.ok(noMasteryPair.correctedFields.includes("mastery_verb"));
   assert.equal(bindPrimarySyllabusSpecification(input, []).matched, false);
 });
 
