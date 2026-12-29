@@ -7,7 +7,7 @@ const data = JSON.parse(readFileSync(new URL("../assets/data/contextenbibliothee
 
 test("de bibliotheek gebruikt eigen onderwijscontexten en geen examencontextgroepen", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 97);
+  assert.equal(entries.length, 98);
   assert.ok(entries.some(entry => entry.origin === "bioscope"));
   assert.ok(entries.some(entry => entry.origin === "source"));
   assert.ok(entries.every(entry => entry.centralQuestion && entry.context));
@@ -31,7 +31,7 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
 test("de eerste set bevat vijftien inhoudelijk verschillende onderbouwcontexten", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const ids = entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 97, "Context-ID's moeten uniek zijn.");
+  assert.equal(new Set(ids).size, 98, "Context-ID's moeten uniek zijn.");
   for (const id of [
     "blauwalgen-in-zwemwater", "amerikaanse-rivierkreeften-zeeland",
     "darwinvinken-snavels", "koraalbleking-symbiose", "gist-laat-brood-rijzen",
@@ -415,7 +415,7 @@ test("M3 en P4 zijn met twee inhoudelijk verschillende contexten verdiept", () =
 test("alle bovenbouwcontexten maken contextrol, conceptuele samenhang en transfer expliciet", () => {
   const entries = buildContextenbibliotheekEntries(data);
   const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
-  assert.equal(upper.length, 47);
+  assert.equal(upper.length, 48);
   const officialAreas = ["Duurzaamheid", "Energie", "Gezondheid of gezondheidszorg", "Sport", "Veiligheid", "Voedselproductie", "Voeding", "Wereldbeeld"];
   const officialSkillTitles = {
     A1: "Informatievaardigheden", A2: "Communiceren", A3: "Reflecteren op leren",
@@ -550,7 +550,7 @@ test("leerjaarprofielen differentiëren begeleiding, opdracht en toetsing zonder
     }
   }
   const upper = entries.filter(entry => entry.syllabusLinks.length > 0);
-  assert.equal(upper.length, 47);
+  assert.equal(upper.length, 48);
   for (const cohort of upperCohorts) {
     const applicable = upper.filter(entry => entry.cohortGuidance[cohort]);
     for (const field of ["lessonApproach", "assignmentDemand", "assessmentExpectation"]) {
@@ -614,7 +614,7 @@ test("vergelijkbare onderwerpen hebben een duidelijk eigen biologisch leerdoel",
 
 test("havo en vwo gebruiken alle passende SLO-contextsoorten en deelnemersrollen", () => {
   const upper = data.contexts.filter(item => item.syllabusLinks.length > 0);
-  assert.equal(upper.length, 47);
+  assert.equal(upper.length, 48);
   const allowedVwoTypes = [
     "wetenschappelijke context",
     "beroepscontext waarvoor een wetenschappelijke opleiding is vereist",
@@ -658,7 +658,7 @@ test("de 2028 syllabi hebben volledige, niveaugebonden dekking van alle M-, O- e
   assert.deepEqual([...codesFor("vwo")].sort(), vwo.slice().sort(), "Vwo moet alle 23 syllabus-subdomeinen vertegenwoordigen.");
 });
 
-test("alle 196 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling", () => {
+test("alle 204 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling", () => {
   const expected = {
     havo: {
       M1: "SE", M2: "CE", M3: "CE", M4: "SE", M5: "SE", M6: "SE", M7: "CE", M8: "CE",
@@ -735,7 +735,7 @@ test("alle 196 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling"
       checked += 1;
     }
   }
-  assert.equal(checked, 196);
+  assert.equal(checked, 204);
   for (const track of ["havo", "vwo"]) {
     const actual = new Set(upper.flatMap(context =>
       context.syllabusLinks.filter(link => link.track === track).map(link => link.newCode)
@@ -747,7 +747,7 @@ test("alle 196 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling"
 
 test("iedere bovenbouwcontext heeft minstens twee inhoudelijke of contextuele bronnen naast syllabus en SLO", () => {
   const upper = data.contexts.filter(context => context.syllabusLinks.length > 0);
-  assert.equal(upper.length, 47);
+  assert.equal(upper.length, 48);
   for (const context of upper) {
     const supportingSources = context.sources.filter(source =>
       !/(examenblad\.nl|slo\.nl)/i.test(source.url)
@@ -768,7 +768,7 @@ test("iedere bovenbouwcontext heeft minstens twee inhoudelijke of contextuele br
 
 test("iedere context heeft minimaal twee herleidbare bronnen met unieke HTTPS-URL's", () => {
   const entries = buildContextenbibliotheekEntries(data);
-  assert.equal(entries.length, 97);
+  assert.equal(entries.length, 98);
   for (const entry of entries) {
     assert.ok(entry.sources.length >= 2, entry.id + ": minimaal twee inhoudelijke bronnen vereist.");
     assert.equal(new Set(entry.sources.map(source => source.url)).size, entry.sources.length,
@@ -792,4 +792,22 @@ test("iedere context heeft minimaal twee herleidbare bronnen met unieke HTTPS-UR
   assert.ok(sourcesFor("mycorrhiza-planten-schimmels").some(source => source.url === "https://edepot.wur.nl/633585"),
     "De mycorrhizacontext moet op onderzoek naar de ecologische werking van mycorrhiza steunen.");
   assert.doesNotMatch(JSON.stringify(data), /Laat hen\s+(analyseer|interpreteer|vergelijk|verklaar|onderzoek|beschrijf|formuleer)\b/i);
+});
+
+test("sikkelcelziekte verbindt eiwitsynthese, erfelijkheid, selectie en zuurstoftransport", () => {
+  const context = data.contexts.find(item => item.id === "sikkelcelziekte-hemoglobine-selectie");
+  assert.ok(context, "De sikkelcelcasus ontbreekt.");
+  assert.match(context.centralQuestion, /HBB-gen/);
+  assert.match(context.context, /HbAS is meestal dragerschap zonder de ziekte/i);
+  assert.match(context.context, /geen volledige bescherming tegen malaria/i);
+  assert.deepEqual(context.syllabusLinks.map(link =>
+    `${link.track}:${link.newCode}:${link.assessmentPart}`
+  ).sort(), [
+    "havo:M1:SE", "havo:M7:CE", "havo:M8:CE", "havo:O1:CE",
+    "vwo:M1:CE", "vwo:M7:CE", "vwo:M8:CE", "vwo:O1:CE"
+  ].sort());
+  assert.deepEqual(Object.keys(context.cohortGuidance).sort(),
+    ["havo-4", "havo-5", "vwo-4", "vwo-5", "vwo-6"].sort());
+  assert.ok(context.sources.some(source => source.url === "https://www.nhlbi.nih.gov/health/sickle-cell-disease/causes"));
+  assert.ok(context.sources.some(source => source.url === "https://medlineplus.gov/genetics/gene/hbb/"));
 });
