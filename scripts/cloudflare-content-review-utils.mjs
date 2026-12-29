@@ -46,9 +46,10 @@ export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVers
 
 export function cloudflareModelRequestOptions(modelName) {
   if (modelName === CLOUDFLARE_MODELS.primary) {
-    // The primary model must reason about the actual marking criteria and the
-    // syllabus specification. Do not disable its reasoning mode.
-    return { chat_template_kwargs: { enable_thinking: true, clear_thinking: true } };
+    // The independent Clef decision verifier checks the primary mapping. Keep
+    // Gemma's response budget for the auditable JSON rather than hidden thought
+    // tokens, which previously consumed the entire completion limit.
+    return { chat_template_kwargs: { enable_thinking: false, clear_thinking: true } };
   }
   if (modelName === CLOUDFLARE_MODELS.verifier) return {};
   if (modelName === CLOUDFLARE_MODELS.binasVerifier) {
