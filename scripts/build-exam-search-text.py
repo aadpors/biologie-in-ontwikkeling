@@ -164,6 +164,62 @@ def question_numbers(selection: dict[str, Any]) -> list[int]:
     return values
 
 
+def extract_question_texts_from_document(
+    source_root: Path,
+    exam: dict[str, Any],
+    document_type: str,
+    step_key: str,
+) -> dict[int, str]:
+    """Extract approved per-question text from an original CV or its addendum."""
+    exam_key = str(exam["exam_key"])
+    evidence = ((exam.get("steps") or {}).get(step_key) or {}).get("evidence") or {}
+    selections = evidence.get("stitched_selections") or []
+    if not selections:
+        return {}
+
+    try:
+        filename = document_filename(exam, document_type)
+    except ValueError:
+        # Many exams do not have a separate correction-scheme addendum.
+        return {}
+
+    exam_root = source_root / "exams" / exam_key
+    pdf_path = source_pdf_path(source_root, exam, filename)
+    metadata_path = (
+        exam_root / "derived" / (document_type + "_stitched") / "exam-long.metadata.json"
+    )
+    if not metadata_path.is_file():
+        raise FileNotFoundError(
+            f"{exam_key}: stitched metadata missing for {document_type}"
+        )
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    pages = (metadata.get("metadata") or {}).get("pages") or []
+    if not pages:
+        raise ValueError(f"{exam_key}: stitched {document_type} metadata has no page map")
+
+    text_by_number: dict[int, list[str]] = {}
+    with fitz.open(pdf_path) as pdf:
+        for selection in selections:
+            if not isinstance(selection, dict):
+                continue
+            if str(selection.get("type") or "").lower() != "vraag":
+                continue
+            if selection.get("top") is None or selection.get("bottom") is None:
+                continue
+            extracted = extract_selection_text(
+                pdf, pages, float(selection["top"]), float(selection["bottom"])
+            )
+            if not extracted:
+                continue
+            for number in question_numbers(selection):
+                text_by_number.setdefault(number, []).append(extracted)
+
+    return {
+        number: clean_text("\\n".join(parts))
+        for number, parts in text_by_number.items()
+    }
+
+
 def index_exam_text(
     source_root: Path,
     exam: dict[str, Any],
