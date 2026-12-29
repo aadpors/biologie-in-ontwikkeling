@@ -347,9 +347,9 @@ function makeClefSchema() {
   };
 }
 
-test("Gemma reasoning is enabled; Clef is the structured syllabus verifier; Qwen remains separate for BiNaS", () => {
+test("Gemma returns bounded JSON for independent Clef verification; Qwen remains separate for BiNaS", () => {
   assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.primary), {
-    chat_template_kwargs: { enable_thinking: true, clear_thinking: true }
+    chat_template_kwargs: { enable_thinking: false, clear_thinking: true }
   });
   assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.verifier), {});
   assert.deepEqual(cloudflareModelRequestOptions(CLOUDFLARE_MODELS.binasVerifier), {
@@ -363,7 +363,8 @@ test("Gemma reasoning is enabled; Clef is the structured syllabus verifier; Qwen
 test("Workers AI schema preflight accepts Gemma chat reasoning, Qwen chat and Clef choice/noul decisions", () => {
   const primary = validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary));
   assert.equal(primary.messagesInput, true);
-  assert.equal(primary.reasoningEnabled, true);
+  assert.equal(primary.reasoningEnabled, true,
+    "The model schema must continue to expose the control so the runner can explicitly disable hidden reasoning.");
   const binas = validateCloudflareModelSchema(CLOUDFLARE_MODELS.binasVerifier, makeCloudflareChatSchema(CLOUDFLARE_MODELS.binasVerifier));
   assert.equal(binas.messagesInput, true);
   const clef = validateCloudflareModelSchema(CLOUDFLARE_MODELS.verifier, makeClefSchema());
