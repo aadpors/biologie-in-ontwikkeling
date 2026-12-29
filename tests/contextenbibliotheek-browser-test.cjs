@@ -276,6 +276,23 @@ const mockModule = [
     assert.match(oysterDetail, /HAVO · SE · O9 \(E3\)/);
     assert.match(oysterDetail, /VWO · CE · O9 \(E3\.1\)/);
 
+    await page.locator("#cb-filter-search").fill("Van gasgeur naar zenuwsignaal");
+    await waitForCount(1);
+    await page.locator("#cb-context-results .cb-context-card").first().click();
+    const olfactionDetail = await page.locator("#cb-context-detail").innerText();
+    for (const expected of [
+      "HAVO · SE · O5 (B7)", "HAVO · SE · M4 (D1)",
+      "VWO · SE · O5 (B7)", "VWO · CE · M4 (D1/D2)"
+    ]) {
+      assert.ok(olfactionDetail.includes(expected), "Ontbrekende reukcontextkoppeling: " + expected);
+    }
+    assert.match(olfactionDetail, /THT/);
+    assert.match(olfactionDetail, /koolmonoxide is reukloos/i);
+    await page.locator("#cb-filter-cohort").selectOption("vwo-6");
+    assert.equal(await page.locator("#cb-context-detail .cb-cohort-card").count(), 1);
+    assert.match(await page.locator("#cb-context-detail").innerText(), /Golf.*cAMP|cAMP.*Golf/);
+    await page.locator("#cb-filter-cohort").selectOption("");
+    
     await page.locator("#cb-filter-search").fill("Van ei tot kuiken");
     await waitForCount(1);
     const chickDetail = await page.locator("#cb-context-detail").innerText();
