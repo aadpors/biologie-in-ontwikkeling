@@ -197,10 +197,10 @@ export function mountContextenbibliotheek(options) {
   ]);
 
   const goalOptions = uniqueOptions(entries, "goalLinks", (entry, goal) =>
-    "Deelkerndoel " + goal.code + " · " + GOAL_META[goal.code].title);
+    "Deelkerndoel " + goal.code + " · " + GOAL_META[goal.code].title + " (concept 2026)");
   const parentGoalOptions = unique(entries.flatMap(entry => entry.goalLinks.map(goal => goal.parent)))
-    .map(parent => ({ value: "parent:" + parent, label: "Kerndoel " + parent }));
-  fillSelect(goalFilter, "Alle kerndoelen", goalOptions.concat(parentGoalOptions)
+    .map(parent => ({ value: "parent:" + parent, label: "SLO 2026 · kerndoel " + parent + " (concept)" }));
+  fillSelect(goalFilter, "Alle doelkoppelingen", goalOptions.concat(parentGoalOptions)
     .sort((a, b) => a.label.localeCompare(b.label, "nl")));
   fillSelect(conceptFilter, "Alle biologische concepten",
     uniqueOptions(entries, "biologyConcepts", (entry, concept) => concept));
@@ -257,7 +257,7 @@ export function mountContextenbibliotheek(options) {
 
     resultsRoot.innerHTML = visible.map(entry => {
       const tags = entry.goalLinks.slice(0, 3).map(goal =>
-        '<span class="cb-tag cb-tag-goal">Kerndoel ' + escapeHtml(goal.code) + '</span>');
+        '<span class="cb-tag cb-tag-goal">SLO 2026 · ' + escapeHtml(goal.code) + '</span>');
       const concepts = entry.biologyConcepts.slice(0, 3).map(escapeHtml).join(" · ");
       const applications = entry.useFor.map(purposeLabel).join(" · ");
       const metadata = escapeHtml(entry.originLabel || ORIGIN_LABELS[entry.origin] || "Herkomst niet vermeld") +
@@ -283,9 +283,9 @@ export function mountContextenbibliotheek(options) {
     }
 
     const goalHtml = entry.goalLinks.length
-      ? '<section class="cb-detail-section"><h4>Waarom deze context bij de kerndoelen past</h4>' +
+      ? '<section class="cb-detail-section"><h4>Waarom deze context bij de SLO-conceptkerndoelen 2026 past</h4>' +
         entry.goalLinks.map(goal =>
-          '<article class="cb-goal-row"><strong>Kerndoel ' + escapeHtml(goal.code) + ' · ' +
+          '<article class="cb-goal-row"><strong>SLO-conceptkerndoel ' + escapeHtml(goal.code) + ' · ' +
           escapeHtml(goal.title) + '</strong><p>' + escapeHtml(goal.rationale) +
           '</p></article>').join("") + '</section>'
       : "";
