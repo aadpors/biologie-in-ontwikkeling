@@ -432,9 +432,13 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
   assert.equal(prompt10.selectedQuestionCount, 1,
     "Promptversie 10 heeft de nieuwe retrieval- en Clef-masterypass-fixes nog niet.");
   data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 11;
+  const prompt11 = build(data, "syllabus");
+  assert.equal(prompt11.selectedQuestionCount, 1,
+    "Version 11 longlist and primary-pair contract issues may be retried under prompt version 12.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 12;
   const alreadyRetried = build(data, "syllabus");
   assert.equal(alreadyRetried.selectedQuestionCount, 0,
-    "The same validation issues must become terminal after the new prompt version has been used.");
+    "The same validation issues become terminal after prompt version 12 has been tried.");
 
   delete data.rubric.questions[0].detailed_2028_review.reviewPromptVersion;
   data.rubric.questions[0].detailed_2028_review.issues = [...legacyIssues, "official_answer_alignment_uncertain"];
@@ -443,7 +447,7 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
     "Any substantive uncertainty must keep the item in manual control.");
 });
 
-test("syllabus planner reopens the exact format issues through prompt version 10, then closes at version 11", () => {
+test("syllabus planner reopens the exact format issues through prompt version 11, then closes at version 12", () => {
   const data = fixture();
   const id = "havo-2022-t1-q01";
   const fingerprint = data.manifest.questions[id].sourceFingerprint;
@@ -463,7 +467,7 @@ test("syllabus planner reopens the exact format issues through prompt version 10
   };
   const retry = build(data, "syllabus");
   assert.equal(retry.selectedQuestionCount, 1);
-  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 11;
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 12;
   const terminal = build(data, "syllabus");
   assert.equal(terminal.selectedQuestionCount, 0);
 });
