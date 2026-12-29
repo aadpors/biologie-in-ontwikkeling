@@ -332,9 +332,9 @@
       ],
       "centralQuestion": "Waarom kan een antibioticum een bacteriepopulatie veranderen zonder dat bacteriën bewust resistent worden?",
       "context": "In een ziekenhuisinfectie blijkt een deel van de bacteriën ongevoelig voor een bepaald antibioticum. Een gesimuleerde meetreeks laat zien dat het aantal gevoelige bacteriën na behandeling sterk afneemt, terwijl resistente bacteriën relatief vaker overblijven. De casus maakt zichtbaar hoe bestaande variatie en selectiedruk samen de samenstelling van een populatie veranderen.",
-      "lessonIdea": "Laat leerlingen eerst voorspellen wat er met een bacteriepopulatie gebeurt na toediening van een antibioticum. Gebruik daarna een eenvoudig populatiemodel om natuurlijke selectie te verklaren. Benadruk dat antibiotica vooral selecteren op bestaande verschillen; ze geven individuele bacteriën geen doelgerichte behoefte om resistent te worden.",
-      "assignmentIdea": "Geef leerlingen een grafiek met een fictieve bacteriepopulatie vóór, tijdens en na een antibioticabehandeling. Laat ze de verandering beschrijven, een verklaring geven en drie maatregelen formuleren die onnodige selectiedruk beperken.",
-      "assessmentIdea": "Verklaar met de begrippen variatie en natuurlijke selectie waarom het aandeel resistente bacteriën na antibioticagebruik kan toenemen. Leg uit waarom de formulering 'de bacterie past zich aan omdat hij het antibioticum nodig heeft' onjuist is.",
+      "lessonIdea": "Laat leerlingen eerst voorspellen wat er met een bacteriepopulatie gebeurt na toediening van een antibioticum. Gebruik daarna een eenvoudig populatiemodel om natuurlijke selectie te verklaren. Vergelijk de fictieve modelreeks met de informatie over resistentie van RIVM of WHO. Bespreek welke gegevens uit onderzoek en surveillance komen, welke aannames in het model zitten en waarom nieuwe waarnemingen wetenschappelijke inzichten verder kunnen aanscherpen. Benadruk dat antibiotica vooral selecteren op bestaande verschillen; ze geven individuele bacteriën geen doelgerichte behoefte om resistent te worden.",
+      "assignmentIdea": "Geef leerlingen een grafiek met een fictieve bacteriepopulatie vóór, tijdens en na een antibioticabehandeling en een korte RIVM- of WHO-bron over resistentie. Laat ze de verandering verklaren met variatie en natuurlijke selectie, onderscheid maken tussen fictieve modelgegevens en onderzoeksinformatie, één modelaanname benoemen en drie maatregelen formuleren die onnodige selectiedruk beperken.",
+      "assessmentIdea": "Verklaar met variatie en natuurlijke selectie waarom het aandeel resistente bacteriën na antibioticagebruik kan toenemen. Leg uit wat een fictief populatiemodel wel en niet kan aantonen en hoe onderzoeks- en surveillancegegevens bijdragen aan veranderende wetenschappelijke kennis over resistentie.",
       "differentiation": {
         "havo": "Gebruik twee bacterietypen en een eenvoudige staafgrafiek. Laat leerlingen uitleggen welk type relatief vaker voorkomt en waarom.",
         "vwo": "Laat leerlingen frequenties en selectiedruk kwantitatief interpreteren en onderscheid maken tussen mutatie, selectie en overdracht van resistentiegenen."
@@ -346,7 +346,7 @@
         },
         {
           "code": "29D",
-          "rationale": "Wetenschappelijke inzichten over resistentie beoordelen en de grenzen van een gesimuleerde dataset herkennen."
+          "rationale": "Vergelijk een fictief populatiemodel met surveillance-informatie. Leerlingen onderzoeken hoe nieuwe gegevens wetenschappelijke kennis over resistentie aanscherpen en waar de aannames van een model de conclusie begrenzen."
         },
         {
           "code": "32A",
@@ -951,10 +951,6 @@
           "rationale": "Leerlingen redeneren met oorzaak-gevolg tussen allelen, kenmerken en transfusiereacties."
         },
         {
-          "code": "29D",
-          "rationale": "De context laat zien hoe een vereenvoudigd erfelijkheidsmodel biologische uitkomsten voorspelt."
-        },
-        {
           "code": "32A",
           "rationale": "Rode bloedcellen en bloedgroepen worden als onderdelen van het lichaam behandeld."
         },
@@ -1436,10 +1432,6 @@
           "rationale": "De context vraagt om zorgvuldig waarnemen, tekenen, vergelijken en microscopisch werken."
         },
         {
-          "code": "29D",
-          "rationale": "Leerlingen onderscheiden een waarneming door een instrument van een modelmatige weergave."
-        },
-        {
           "code": "32A",
           "rationale": "De cel als bouwsteen van organismen en de verschillen tussen celtypen staan centraal."
         }
@@ -1561,10 +1553,6 @@
         {
           "code": "29C",
           "rationale": "Leerlingen interpreteren gegevens over eigenschappen en voortplantingssucces."
-        },
-        {
-          "code": "29D",
-          "rationale": "De context biedt ruimte om modellen en wetenschappelijke verklaringen over evolutie te evalueren."
         },
         {
           "code": "32B",
@@ -2962,7 +2950,7 @@
         },
         {
           "code": "32D",
-          "rationale": "De context biedt betrouwbare, feitelijke informatie over seksuele en reproductieve gezondheid, met respect voor privacy en variatie."
+          "rationale": "De menstruatiecyclus is onderdeel van seksuele ontwikkeling en reproductieve gezondheid. De context bespreekt biologische variatie en privacy zonder leerlingen naar persoonlijke ervaringen te vragen."
         }
       ],
       "sources": [
@@ -3087,10 +3075,6 @@
         {
           "code": "29C",
           "rationale": "De kern van de context is het verzamelen en analyseren van herhaalde waarnemingen."
-        },
-        {
-          "code": "29D",
-          "rationale": "Leerlingen beoordelen langetermijngegevens, onzekerheid en het verschil tussen variatie en trend."
         },
         {
           "code": "32B",
@@ -3418,10 +3402,6 @@
         {
           "code": "32B",
           "rationale": "Voortplanting en levenscyclus staan centraal."
-        },
-        {
-          "code": "33A",
-          "rationale": "De verbinding tussen zee, rivier en polderwateren wordt gekoppeld aan landschaps- en waterstructuren."
         },
         {
           "code": "33C",
@@ -4886,7 +4866,7 @@
         },
         {
           "code": "29D",
-          "rationale": "De context laat zien hoe wetenschappelijke kennis wordt afgeleid uit onvolledig bewijs."
+          "rationale": "De context laat zien hoe wetenschappelijke kennis wordt opgebouwd uit onvolledig bewijs, hoe reconstructies voorlopig blijven en hoe nieuwe vondsten bestaande verklaringen kunnen aanscherpen."
         },
         {
           "code": "32B",
@@ -5010,10 +4990,6 @@
         {
           "code": "29B",
           "rationale": "Een populatie als systeem modelleren en redeneren met variatie en oorzaak-gevolg."
-        },
-        {
-          "code": "29D",
-          "rationale": "Reflecteren op aannames en beperkingen van een eenvoudig populatiemodel."
         },
         {
           "code": "32B",
@@ -5281,10 +5257,6 @@
         {
           "code": "29C",
           "rationale": "Een systematische onderzoekswerkwijze ontwerpen en meetresultaten zorgvuldig interpreteren."
-        },
-        {
-          "code": "29D",
-          "rationale": "De betrouwbaarheid en beperkingen van een moderne onderzoekstechniek beoordelen."
         },
         {
           "code": "32A",
@@ -6387,10 +6359,6 @@
         {
           "code": "29C",
           "rationale": "Waarnemingen van verschillende daken of ontwerpen kunnen worden vergeleken."
-        },
-        {
-          "code": "33A",
-          "rationale": "De fysieke inrichting van de gebouwde omgeving bepaalt lokale leefomstandigheden."
         },
         {
           "code": "33B",
@@ -7516,10 +7484,6 @@
       },
       "goalLinks": [
         {
-          "code": "29D",
-          "rationale": "Wetenschappelijke informatie over vaccinatie en kankerpreventie kritisch en zorgvuldig interpreteren."
-        },
-        {
           "code": "32A",
           "rationale": "De rol van een virus en de reactie van het afweersysteem behandelen."
         },
@@ -8049,10 +8013,6 @@
         {
           "code": "29B",
           "rationale": "Leerlingen verklaren een verandering met een interactie tussen twee organismen en hun omgeving."
-        },
-        {
-          "code": "29D",
-          "rationale": "De context maakt het mogelijk modellen en gegevens over klimaatstress kritisch te beoordelen."
         },
         {
           "code": "32A",
@@ -10015,10 +9975,6 @@
           "rationale": "Leerlingen interpreteren kaarten en kunnen een route of knelpunt onderzoeken."
         },
         {
-          "code": "29E",
-          "rationale": "De context vraagt om veilig gedrag bij dieren en verkeer."
-        },
-        {
           "code": "32A",
           "rationale": "De levenswijze en ontwikkeling van amfibieën worden besproken."
         },
@@ -10531,10 +10487,6 @@
           "rationale": "De context vraagt om een veilig en respectvol antwoord op een maatschappelijk en persoonlijk relevant ontwikkelingsvraagstuk."
         },
         {
-          "code": "29D",
-          "rationale": "Leerlingen leren betrouwbare voorlichting te onderscheiden van aannames en stereotypes."
-        },
-        {
           "code": "32A",
           "rationale": "Hormonale regulatie en lichamelijke ontwikkeling worden biologisch uitgelegd."
         },
@@ -10809,10 +10761,6 @@
           "rationale": "Rivierkreeften zijn organismen waarvan gedrag en voedselkeuze worden onderzocht."
         },
         {
-          "code": "33A",
-          "rationale": "De context behandelt bodem en oever als onderdelen van het landschap."
-        },
-        {
           "code": "33C",
           "rationale": "De gevolgen voor waterplanten, voedselweb en biodiversiteit staan centraal."
         }
@@ -10935,10 +10883,6 @@
         {
           "code": "29B",
           "rationale": "Leerlingen redeneren met oorzaak-gevolg tussen CO₂, zeewaterchemie en organismen."
-        },
-        {
-          "code": "29D",
-          "rationale": "De context leent zich voor kritisch gebruik van meetgegevens en modelvoorspellingen."
         },
         {
           "code": "32A",
@@ -11354,10 +11298,6 @@
         {
           "code": "29A",
           "rationale": "De context behandelt een gezondheidsvraagstuk waarin betrouwbare informatie en preventie belangrijk zijn."
-        },
-        {
-          "code": "29D",
-          "rationale": "Leerlingen leren betrouwbare publieksinformatie onderscheiden van aannames of onjuiste claims."
         },
         {
           "code": "29E",
@@ -11929,9 +11869,9 @@
       ],
       "centralQuestion": "Waarom reageert het afweersysteem bij een tweede ontmoeting met een ziekteverwekker vaak sneller?",
       "context": "Twee leerlingen vergelijken een eerste en een herhaalde blootstelling aan hetzelfde antigeen. In een modelgrafiek staat de hoeveelheid antistoffen in de tijd. De casus gebruikt vaccinatie om te laten zien hoe het afweersysteem een ziekteverwekker kan herkennen zonder dat iemand eerst de volledige ziekte hoeft door te maken.",
-      "lessonIdea": "Lees een eenvoudige grafiek van de primaire en secundaire afweerreactie. Koppel de grafiek aan herkenning van antigenen, vorming van antistoffen en immunologisch geheugen. Laat leerlingen verwoorden wat een vaccin wel en niet doet.",
-      "assignmentIdea": "Laat leerlingen een tijdlijn of model maken van de eerste en tweede afweerreactie. Voeg kaartjes toe voor antigeen, B-lymfocyt, antistof en geheugencel en laat ze de volgorde en onderlinge relaties verklaren.",
-      "assessmentIdea": "Vergelijk de eerste en tweede afweerreactie in een grafiek. Verklaar het verschil in snelheid en sterkte met behulp van geheugencellen en leg uit hoe vaccinatie daarop aansluit.",
+      "lessonIdea": "Lees een eenvoudige grafiek van de primaire en secundaire afweerreactie. Koppel de grafiek aan herkenning van antigenen, vorming van antistoffen en immunologisch geheugen. Laat leerlingen bespreken hoe kennis over geheugencellen is gebruikt bij de ontwikkeling van vaccins en welke maatschappelijke waarde preventieve technologie heeft. Benoem dat een modelgrafiek een biologisch patroon vereenvoudigt en geen individuele bescherming of vaccinwerking bij één persoon meet.",
+      "assignmentIdea": "Laat leerlingen een tijdlijn of model maken van de eerste en tweede afweerreactie met kaartjes voor antigeen, B-lymfocyt, antistof en geheugencel. Laat ze daarna met een betrouwbare bron uitleggen hoe kennis over immunologisch geheugen de ontwikkeling van vaccins ondersteunt, welke gezondheidswinst dit kan opleveren en wat de modelgrafiek niet over individuele bescherming kan zeggen.",
+      "assessmentIdea": "Vergelijk de eerste en tweede afweerreactie in een grafiek. Verklaar het verschil met geheugencellen en leg uit hoe wetenschappelijke kennis over immunologisch geheugen is toegepast in vaccintechnologie. Benoem één beperking van de vereenvoudigde modelgrafiek.",
       "differentiation": {
         "havo": "Werk met een beperkt schema van antigeenherkenning, antistofvorming en geheugencellen.",
         "vwo": "Laat leerlingen grafiekkenmerken verklaren en de modelmatige weergave vergelijken met de complexiteit van de werkelijke immuunrespons."
@@ -11943,7 +11883,7 @@
         },
         {
           "code": "29D",
-          "rationale": "Uitleggen hoe wetenschappelijke kennis over afweer wordt gebruikt bij preventieve technologie."
+          "rationale": "De context maakt de maatschappelijke meerwaarde van immunologische kennis en vaccintechnologie zichtbaar en bespreekt tegelijk de grenzen van een vereenvoudigd afweer-model."
         },
         {
           "code": "32A",
@@ -14598,10 +14538,6 @@
         {
           "code": "29B",
           "rationale": "Leerlingen analyseren een wederzijdse interactie en de uitwisseling van stoffen."
-        },
-        {
-          "code": "29D",
-          "rationale": "De context laat zien hoe onderzoekers ondergrondse interacties meten en interpreteren."
         },
         {
           "code": "32A",
