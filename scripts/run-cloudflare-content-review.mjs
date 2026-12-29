@@ -17,6 +17,8 @@ import {
   collectQuestionImages,
   scopeQuestionContext,
   estimateNeuronReserve,
+  canReserveDailyNeuronBudget,
+  bindPrimarySyllabusSpecification,
   settleNeuronReservation,
   parseJsonResponse,
   parseClefSyllabusDecision,
@@ -685,12 +687,14 @@ async function main() {
       });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
-
-      // Track a conservative estimate for audit only. Do not pre-emptively stop
-      // at an estimated 10,000-Neuron ceiling: estimates can overstate actual
-      // usage, and Cloudflare itself enforces the real Free daily allocation.
-      // If Cloudflare returns the exhausted-allocation response, persist a
-      // bounded quiet period and let the next scheduled run check again.
+      if (!canReserveDailyNeuronBudget(usage, reserve)) {
+        output.stoppedReason = "internal_daily_neuron_budget_reached";
+        console.log("Interne dagelijkse Neuron-stopgrens bereikt; geen nieuwe modelaanroep voor " +
+          question.questionId + ". Gereserveerd=" + usage.estimatedNeuronsReserved +
+          ", volgende reservering=" + reserve +
+          ", interne grens=" + REVIEW_LIMITS.dailyEstimatedNeurons + ".");
+        break;
+      }
       usage.estimatedNeuronsReserved += reserve;
       usage.lastUpdatedAt = new Date().toISOString();
       persistUsage(usagePath, usage);
@@ -758,6 +762,30 @@ async function main() {
         persistUsage(usagePath, usage);
         resultRecord.primaryUsage = first.usage;
         resultRecord.primary = parseModelOutput(first.payload, CLOUDFLARE_MODELS.primary, "primary");
+        if (selectedLane === "syllabus") {
+          const claims = resultRecord.primary?.current || {};
+          resultRecord.primaryModelClaims = {
+            endterm_code: claims.endterm_code ?? null,
+            endterm_label: claims.endterm_label ?? null,
+            concept_code: claims.concept_code ?? null,
+            mastery_level: claims.mastery_level ?? null,
+            mastery_verb: claims.mastery_verb ?? null
+          };
+          const binding = bindPrimarySyllabusSpecification(
+            resultRecord.primary,
+            prompts.primary.validSpecificationChoices
+          );
+          resultRecord.primarySpecificationBinding = {
+            source: "official_ce_2028_specification_choice",
+            specification_ref: claims.specification_ref || null,
+            matched: binding.matched,
+            correctedFields: binding.correctedFields
+          };
+          resultRecord.primary = binding.result;
+          if (binding.correctedFields.length) {
+            resultRecord.warnings.push("primary_official_fields_bound_from_selected_specification");
+          }
+        }
 
         const validation = selectedLane === "syllabus"
           ? validateSyllabusResult(resultRecord.primary, {
