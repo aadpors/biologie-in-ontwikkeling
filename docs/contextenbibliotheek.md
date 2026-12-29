@@ -113,6 +113,8 @@ De bovenbouwkoppelingen gebruiken als CE-basis:
 
 De SE-koppelingen zijn gebaseerd op het examenprogramma biologie havo/vwo en de officiële verdeling van subdomeinen over centraal examen en schoolexamen zoals toegelicht door SLO.
 
+De onderbouwkoppelingen verwijzen naar de SLO-publicatie [*Kerndoelen voortgezet onderwijs*, derde druk (2026)](https://www.slo.nl/publish/pages/23620/kerndoelen-voortgezet-onderwijs-slo-2026-printversie-derde-druk.pdf). De biologierelevante doelen zijn 29A–E, 32A–D en 33A–C. De koppelingen zijn selectief: 29B betreft denkwijzen zoals oorzaak-gevolg, systemen en modellen; 29C betreft onderzoeks- en ontwerpwerkwijzen, metingen en waarnemingen; 29D wordt alleen gebruikt wanneer de context expliciet ingaat op de aard van wetenschap en technologie, de grenzen van bewijs of modellen, de ontwikkeling van kennis of de maatschappelijke waarde van wetenschappelijke kennis. Een gewone gegevens- of modelopdracht is op zichzelf geen 29D-koppeling. 29E betreft gevaren van fysische, geologische, chemische en biologische verschijnselen en passende voorzorg. 33A is gereserveerd voor fysieke veranderingen in systeem aarde, zoals geosfeer, erosie, sedimentatie, kusten en vegetatie; 33B voor weer, klimaat en watersystemen; 33C voor ecosystemen en de relatie tussen mens en ecosysteem. Een kerndoelkoppeling is een inhoudelijk aanknopingspunt en geen claim dat één BioScope-context het volledige kerndoel afdekt.
+
 In elk bovenbouwrecord wordt per koppeling vastgelegd:
 - havo of vwo;
 - CE of SE;
