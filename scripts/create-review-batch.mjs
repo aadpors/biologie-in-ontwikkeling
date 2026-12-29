@@ -145,7 +145,11 @@ function isSyllabusReviewComplete(question, manifestEntry) {
     if (detail.status === "complete") {
       const wasMachineReviewed = detail.method === "gemma_clef_independent_review";
       const reviewVersion = Number(detail.reviewPromptVersion || 0);
-      if (wasMachineReviewed && reviewVersion < CLOUDFLARE_REVIEW_PROMPT_VERSION) return false;
+      // Version 11 already has the longlist/shortlist trace and independent
+      // specification-bound Clef mastery check. Version 12 tightens the
+      // candidate contract and deterministic primary field binding; do not
+      // spend quota re-running completed v11 approvals.
+      if (wasMachineReviewed && reviewVersion < 11) return false;
       return true;
     }
     if (detail.status === "control_required") {
