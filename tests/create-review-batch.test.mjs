@@ -428,6 +428,10 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
   assert.equal(stillLegacyV9.selectedQuestionCount, 1,
     "Promptversie 9 bevat nog geen controleerbaar longlist-shortlist-spoor en mag opnieuw worden beoordeeld.");
   data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 10;
+  const prompt10 = build(data, "syllabus");
+  assert.equal(prompt10.selectedQuestionCount, 1,
+    "Promptversie 10 heeft de nieuwe retrieval- en Clef-masterypass-fixes nog niet.");
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 11;
   const alreadyRetried = build(data, "syllabus");
   assert.equal(alreadyRetried.selectedQuestionCount, 0,
     "The same validation issues must become terminal after the new prompt version has been used.");
@@ -439,7 +443,7 @@ test("syllabus planner requeues the exact legacy prompt failures once and record
     "Any substantive uncertainty must keep the item in manual control.");
 });
 
-test("syllabus planner reopens the exact format issues through prompt version 9, then closes at version 10", () => {
+test("syllabus planner reopens the exact format issues through prompt version 10, then closes at version 11", () => {
   const data = fixture();
   const id = "havo-2022-t1-q01";
   const fingerprint = data.manifest.questions[id].sourceFingerprint;
@@ -459,7 +463,7 @@ test("syllabus planner reopens the exact format issues through prompt version 9,
   };
   const retry = build(data, "syllabus");
   assert.equal(retry.selectedQuestionCount, 1);
-  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 10;
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 11;
   const terminal = build(data, "syllabus");
   assert.equal(terminal.selectedQuestionCount, 0);
 });
@@ -478,14 +482,14 @@ test("syllabus planner reopens legacy AI-complete mappings once to add the longl
   data.rubric.questions[1].detailed_2028_review = {
     status: "complete",
     method: "gemma_clef_independent_review",
-    reviewPromptVersion: 10,
+    reviewPromptVersion: 11,
     sourceFingerprint: data.manifest.questions[secondId].sourceFingerprint
   };
   const retry = build(data, "syllabus");
   assert.equal(retry.selectedQuestionCount, 1,
     "Een eerder machine-bevestigde koppeling zonder selectie-spoor moet één keer opnieuw worden beoordeeld.");
 
-  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 10;
+  data.rubric.questions[0].detailed_2028_review.reviewPromptVersion = 11;
   const terminal = build(data, "syllabus");
   assert.equal(terminal.selectedQuestionCount, 0,
     "Een beoordeling met het nieuwe selectie-spoor is daarna weer terminal.");

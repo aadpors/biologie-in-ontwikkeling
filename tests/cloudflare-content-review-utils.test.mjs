@@ -356,7 +356,7 @@ test("Gemma returns bounded JSON for independent Clef verification; Qwen remains
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 10);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 11);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
@@ -1400,7 +1400,10 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
   assert.equal(reviewer.state.currentRubric, undefined);
   assert.equal(JSON.stringify(reviewer).includes("from2029"), false);
   assert.equal(reviewer.questions.primary_specification.type, "choice");
-  assert.equal(reviewer.questions.mastery_pair.type, "choice");
+  assert.equal(reviewer.questions.mastery_pair, undefined,
+    "Clef selects the specification only; the parser derives its official mastery pair.");
+  assert.equal(reviewer.specificationChoices.every(choice => choice.mastery_pair), true,
+    "Every official specification supplied to Clef already carries its deterministic mastery pair.");
   assert.equal(reviewer.questions.source_sufficient.type, "noul");
   assert.equal(reviewer.questions.answer_alignment.type, "noul");
   assert.equal(reviewer.questions.additional_match.type, "noul");
@@ -1538,12 +1541,13 @@ test("Clef specification choice lists are built separately from the official hav
   assert.ok(prompts.primary.validMasteryPairs.some(pair =>
     pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
   ), "De primaire stap moet het contextuele paar beschrijven/verklaren kunnen kiezen.");
-  assert.ok(prompts.reviewer.masteryPairs.some(pair =>
-    pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
-  ), "De onafhankelijke controleur moet hetzelfde contextuele paar beschikbaar hebben.");
+  assert.ok(prompts.reviewer.specificationChoices.some(choice =>
+    choice.mastery_pair?.mastery_level === "verklaren" &&
+    choice.mastery_pair?.mastery_verb === "Beschrijven"
+  ), "De onafhankelijke controleur krijgt het contextuele paar via de officiële specificatieoptie.");
 });
 
-test("syllabus candidate longlist is deterministic, broad and restricted to official CE 2028 options", () => {
+test("syllabus candidate longlist is deterministic, biology-aware and restricted to official CE 2028 options", () => {
   const officialTaxonomy = JSON.parse(fs.readFileSync(
     new URL("../examenverwerker/0.19/rubricering-taxonomy.json", import.meta.url),
     "utf8"
@@ -1561,10 +1565,28 @@ test("syllabus candidate longlist is deterministic, broad and restricted to offi
     ), true, "De longlist mag uitsluitend officiële opties uit de juiste syllabus bevatten.");
     assert.equal(first.every(item => Number.isFinite(item.retrieval_score) && Array.isArray(item.matched_terms)), true);
     assert.equal(first.every((item, index) => index === 0 || first[index - 1].retrieval_score >= item.retrieval_score), true);
+    assert.equal(first.every(item => item.matched_terms.every(term => !/^\\d+$/.test(term))), true,
+      "Vraag- en specificatienummers mogen geen inhoudelijke matchscore opleveren.");
   }
+
+  // This real CE 2028 havo case was missed by the old numeric-token overlap:
+  // the official CV uses 'abiotisch/biotisch', while the syllabus says
+  // 'abiotische/biotische factoren'. The correct specification must be found.
+  const havoEvidence = [
+    "Op zoek naar de grootste bloedzuiger van Nederland",
+    "waterdiepte zuurgraad bodemtype waterslakjes",
+    "1 abiotisch 2 abiotisch 3 biotisch 4 abiotisch"
+  ].join(" ");
+  const havoLonglist = buildSyllabusCandidateLonglist("havo", officialTaxonomy, havoEvidence, 30);
+  const target = havoLonglist.find(item => item.specification_ref === "P1.3, specificatie 2");
+  assert.ok(target, "P1.3, specificatie 2 moet in de longlist staan.");
+  assert.ok(target.rank <= 5, "De rechtstreeks passende biotische/abiotische specificatie moet hoog eindigen.");
+  assert.ok(target.matched_terms.includes("abiotisch"));
+  assert.ok(target.matched_terms.includes("biotisch"));
+  assert.equal(havoLonglist.every(item => item.matched_terms.every(term => !/^\\d+$/.test(term))), true);
 });
 
-test("Clef decision parser records an independent high-confidence match and fails closed on any mismatch", () => {
+test("Clef independently selects the syllabus specification and derives its official mastery pair", () => {
   const specificationChoices = [{
     id: "spec_p3_2_1",
     specification_ref: "P3.2, specificatie 1",
@@ -1581,8 +1603,15 @@ test("Clef decision parser records an independent high-confidence match and fail
     concept_code: "M2.3 Assimilatie en dissimilatie",
     description: "Celstofwisseling en assimilatie beschrijven.",
     mastery_pair: { mastery_level: "benoemen", mastery_verb: "Beschrijven" }
+  }, {
+    id: "spec_a8",
+    specification_ref: "A8",
+    endterm_code: "A8",
+    endterm_label: "A8 · Natuurwetenschappelijk instrumentarium",
+    concept_code: "Natuurwetenschappelijk instrumentarium",
+    description: "Grootheden en eenheden gebruiken.",
+    mastery_pair: { mastery_level: "vaardigheid", mastery_verb: "n.v.t." }
   }];
-  const masteryPairs = [{ id: "mastery_beargumenteren_beoordelen", mastery_level: "beargumenteren", mastery_verb: "Beoordelen" }];
   const primary = {
     status: "ready",
     uncertainties: [],
@@ -1602,11 +1631,7 @@ test("Clef decision parser records an independent high-confidence match and fail
       answers: {
         primary_specification: {
           type: "choice", choice: "spec_p3_2_1", confidence: 0.96,
-          probabilities: { spec_p3_2_1: 0.96, spec_m2_3_1: 0.04 }
-        },
-        mastery_pair: {
-          type: "choice", choice: "mastery_beargumenteren_beoordelen", confidence: 0.94,
-          probabilities: { mastery_beargumenteren_beoordelen: 0.94 }
+          probabilities: { spec_p3_2_1: 0.96, spec_m2_3_1: 0.03, spec_a8: 0.01 }
         },
         source_sufficient: { type: "noul", noul: 0.98 },
         answer_alignment: { type: "noul", noul: 0.96 },
@@ -1619,64 +1644,81 @@ test("Clef decision parser records an independent high-confidence match and fail
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
     primary,
-    specificationChoices,
-    masteryPairs
+    specificationChoices
   });
   assert.equal(result.valid, true);
   assert.equal(result.reviewer.verdict, "pass");
   assert.equal(result.reviewer.model, "clef-2");
   assert.equal(result.reviewer.assessment.current.specification_ref, "P3.2, specificatie 1");
+  assert.equal(result.reviewer.assessment.current.mastery_level, "beargumenteren");
+  assert.equal(result.reviewer.assessment.current.mastery_verb, "Beoordelen");
   assert.equal(result.reviewer.checks.source_content, true);
   assert.equal(result.reviewer.confidence.primary_specification, 0.96);
+  assert.equal(result.reviewer.confidence.mastery_pair, 0.96,
+    "Het beheersingspaar erft de zekerheid van de gekozen officiële specificatie.");
   assert.deepEqual(result.reviewer.decisionEvidence.primary_specification.probabilities, {
     spec_p3_2_1: 0.96,
-    spec_m2_3_1: 0.04
+    spec_m2_3_1: 0.03,
+    spec_a8: 0.01
+  });
+  assert.deepEqual(result.reviewer.decisionEvidence.mastery_pair, {
+    source: "official_specification_choice",
+    specification_ref: "P3.2, specificatie 1",
+    mastery_pair: { mastery_level: "beargumenteren", mastery_verb: "Beoordelen" }
   });
   assert.equal(result.reviewer.decisionEvidence.additional_match.noul, 0.03);
   assert.deepEqual(result.reviewer.selectionTrace, {
     shortlist: [
       { specification_ref: "P3.2, specificatie 1", endterm_code: "P3", concept_code: "P3.2 Duurzame ontwikkeling", probability: 0.96 },
-      { specification_ref: "M2.3, specificatie 1", endterm_code: "M2", concept_code: "M2.3 Assimilatie en dissimilatie", probability: 0.04 }
+      { specification_ref: "M2.3, specificatie 1", endterm_code: "M2", concept_code: "M2.3 Assimilatie en dissimilatie", probability: 0.03 },
+      { specification_ref: "A8", endterm_code: "A8", concept_code: "Natuurwetenschappelijk instrumentarium", probability: 0.01 }
     ],
     final_specification_ref: "P3.2, specificatie 1"
   });
 
-  const unrelatedPair = {
-    id: "mastery_verklaren_uitleggen",
-    mastery_level: "verklaren",
-    mastery_verb: "Uitleggen"
+  const primaryWithWrongMastery = {
+    ...primary,
+    current: { ...primary.current, mastery_level: "benoemen", mastery_verb: "Beschrijven" }
   };
-  const wrongPair = parseClefSyllabusDecision(makePayload({
-    mastery_pair: {
-      type: "choice", choice: unrelatedPair.id, confidence: 0.94,
-      probabilities: { [unrelatedPair.id]: 0.94 }
-    }
-  }), {
+  const wrongPair = parseClefSyllabusDecision(makePayload(), {
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    primary: primaryWithWrongMastery,
+    specificationChoices
+  });
+  assert.equal(wrongPair.valid, false);
+  assert.ok(wrongPair.errors.includes("clef_mastery_pair_disagrees"));
+
+  const missingOfficialPairChoices = specificationChoices.map(option =>
+    option.specification_ref === "P3.2, specificatie 1" ? { ...option, mastery_pair: null } : option
+  );
+  const missingOfficialPair = parseClefSyllabusDecision(makePayload(), {
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
     primary,
-    specificationChoices,
-    masteryPairs: [...masteryPairs, unrelatedPair]
+    specificationChoices: missingOfficialPairChoices
   });
-  assert.equal(wrongPair.valid, false);
-  assert.ok(wrongPair.errors.includes("clef_mastery_pair_not_bound_to_selected_specification"));
+  assert.equal(missingOfficialPair.valid, false);
+  assert.ok(missingOfficialPair.errors.includes("clef_mastery_pair_not_derivable_from_official_specification"));
 
   const primaryWithoutUncertainties = { ...primary };
   delete primaryWithoutUncertainties.uncertainties;
   const missingUncertaintyArray = parseClefSyllabusDecision(makePayload(), {
-    questionId: question.questionId, sourceFingerprint: question.sourceFingerprint,
-    primary: primaryWithoutUncertainties, specificationChoices, masteryPairs
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    primary: primaryWithoutUncertainties,
+    specificationChoices
   });
   assert.equal(missingUncertaintyArray.valid, true);
 
   const lowConfidence = parseClefSyllabusDecision(makePayload({
     primary_specification: {
       type: "choice", choice: "spec_p3_2_1", confidence: 0.61,
-      probabilities: { spec_p3_2_1: 0.61, spec_m2_3_1: 0.39 }
+      probabilities: { spec_p3_2_1: 0.61, spec_m2_3_1: 0.38, spec_a8: 0.01 }
     }
   }), {
     questionId: question.questionId, sourceFingerprint: question.sourceFingerprint,
-    primary, specificationChoices, masteryPairs
+    primary, specificationChoices
   });
   assert.equal(lowConfidence.valid, false);
   assert.ok(lowConfidence.errors.includes("clef_specification_confidence_low"));
@@ -1685,7 +1727,7 @@ test("Clef decision parser records an independent high-confidence match and fail
     additional_match: { type: "noul", noul: 0.87 }
   }), {
     questionId: question.questionId, sourceFingerprint: question.sourceFingerprint,
-    primary, specificationChoices, masteryPairs
+    primary, specificationChoices
   });
   assert.equal(additional.valid, false);
   assert.ok(additional.errors.includes("clef_additional_match_uncertain_or_present"));
@@ -1693,14 +1735,50 @@ test("Clef decision parser records an independent high-confidence match and fail
   const wrongSpecification = parseClefSyllabusDecision(makePayload({
     primary_specification: {
       type: "choice", choice: "other_spec", confidence: 0.96,
-      probabilities: { spec_p3_2_1: 0.04, spec_m2_3_1: 0.96 }
+      probabilities: { spec_p3_2_1: 0.03, spec_m2_3_1: 0.96, spec_a8: 0.01 }
     }
   }), {
     questionId: question.questionId, sourceFingerprint: question.sourceFingerprint,
-    primary, specificationChoices, masteryPairs
+    primary, specificationChoices
   });
   assert.equal(wrongSpecification.valid, false);
   assert.ok(wrongSpecification.errors.includes("clef_specification_choice_invalid"));
+
+  // Skill endterms have a syllabus-defined pair too; Clef must not invent a
+  // content-level mastery verb for them.
+  const skillPrimary = {
+    status: "ready",
+    uncertainties: [],
+    current: {
+      endterm_code: "A8",
+      endterm_label: "A8 · Natuurwetenschappelijk instrumentarium",
+      concept_code: "Natuurwetenschappelijk instrumentarium",
+      specification_ref: "A8",
+      mastery_level: "vaardigheid",
+      mastery_verb: "n.v.t.",
+      additional_matches: []
+    }
+  };
+  const skillResult = parseClefSyllabusDecision({
+    result: {
+      model: "clef-2",
+      answers: {
+        primary_specification: {
+          type: "choice", choice: "spec_a8", confidence: 0.96,
+          probabilities: { spec_p3_2_1: 0.02, spec_m2_3_1: 0.02, spec_a8: 0.96 }
+        },
+        source_sufficient: { type: "noul", noul: 0.98 },
+        answer_alignment: { type: "noul", noul: 0.97 },
+        additional_match: { type: "noul", noul: 0.02 }
+      }
+    }
+  }, {
+    questionId: question.questionId, sourceFingerprint: question.sourceFingerprint,
+    primary: skillPrimary, specificationChoices
+  });
+  assert.equal(skillResult.valid, true);
+  assert.equal(skillResult.reviewer.assessment.current.mastery_level, "vaardigheid");
+  assert.equal(skillResult.reviewer.assessment.current.mastery_verb, "n.v.t.");
 });
 
 test("model image evidence preserves the exact order and role of supplied exam images", () => {
@@ -1795,6 +1873,9 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   );
   assert.equal(syllabusPrompts.reviewer.model, "clef-2");
   assert.equal(syllabusPrompts.reviewer.questions.primary_specification.type, "choice");
+  assert.equal(syllabusPrompts.reviewer.questions.mastery_pair, undefined,
+    "Clef moet het beheersingspaar afleiden uit de gekozen officiële specificatie, niet een tweede keuze maken.");
+  assert.equal(syllabusPrompts.reviewer.masteryPairs, undefined);
   assert.equal(syllabusPrompts.reviewer.questions.additional_match.type, "noul");
   assert.ok(syllabusPrompts.reviewer.specificationChoices.some(choice =>
     choice.specification_ref === "P3.2, specificatie 1"
@@ -1803,6 +1884,7 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.equal(JSON.stringify(syllabusPrompts.reviewer).includes("from2029"), false);
   assert.match(syllabusPrompts.system, /uncertainties is altijd een verplicht top-level JSON-array/);
   assert.match(syllabusPrompts.system, /het aan die gekozen genummerde specificatie gekoppelde paar/);
+  assert.match(syllabusPrompts.reviewer.state.syllabusPolicy, /beheersingspaar is al deterministisch/);
 
   const binasPrompts = reviewPrompts({
     lane: "binas",
@@ -2124,7 +2206,7 @@ test("only pure malformed model-output errors are eligible for automatic requeue
   assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
 });
 
-test("legacy syllabus prompt mismatches are retryable only before prompt version 10", () => {
+test("legacy syllabus contract failures are retryable only before prompt version 11", () => {
   const issues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2132,107 +2214,56 @@ test("legacy syllabus prompt mismatches are retryable only before prompt version
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 10);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 1), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 2), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 3), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 4), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 5), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 6), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 7), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 8), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 9), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 10), false);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 2), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 3), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 4), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 5), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 6), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 7), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 8), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 9), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 10), false);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 3), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 4), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 5), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 6), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 7), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 8), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 9), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], 10), false);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"], 3), false);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_mastery_verb_not_in_syllabus_taxonomy"], 2), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch([...issues, "official_answer_alignment_uncertain"], 1), false);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 4), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 5), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 6), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 7), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 8), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 9), true);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(["primary_invalid_mastery_level"], 10), false);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 11);
+  for (let version = 1; version <= 10; version += 1) {
+    assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
+    assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
+  }
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 11), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "selection_trace_shortlist_candidate_not_in_longlist",
+    "selection_trace_final_not_in_longlist",
+    "primary_mastery_pair_not_bound_to_specification"
+  ], 10), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "clef_mastery_pair_not_bound_to_selected_specification",
+    "clef_mastery_pair_disagrees",
+    "independent_model_review_failed_or_disagreed"
+  ], 10), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "clef_specification_confidence_low"
+  ], 10), false,
+  "Een inhoudelijke onzekerheid over de specificatiekeuze blijft staan; alleen fouten die de nieuwe contractwijziging oplost worden herhaald.");
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "syllabus_uncertainties_missing", "official_answer_alignment_uncertain"
+  ], 10), false);
 });
-
-test("prior review terminality allows one re-review for the legacy prompt mismatch only", () => {
-  const issues = [
+test("prior review terminality permits one retry for prompt 10 contract fixes but preserves substantive uncertainty", () => {
+  const legacyIssues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
     "additional_matches_not_array"
   ];
-  assert.equal(isPriorReviewTerminal({ status: "control_required", errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 2, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 3, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 4, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 5, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 6, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 7, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 8, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 9, errors: issues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 10, errors: issues }), true);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", errors: legacyIssues }), false);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 10, errors: legacyIssues }), false);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 11, errors: legacyIssues }), true);
   assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 3,
-    errors: ["syllabus_uncertainties_missing"]
+    status: "control_required",
+    reviewPromptVersion: 10,
+    errors: ["selection_trace_final_not_in_longlist", "primary_mastery_pair_not_bound_to_specification"]
   }), false);
   assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 4,
-    errors: ["syllabus_uncertainties_missing"]
-  }), false);
-  assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 5,
-    errors: ["syllabus_uncertainties_missing"]
-  }), false);
-  assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 6,
-    errors: ["syllabus_uncertainties_missing"]
-  }), false);
-  assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 7,
-    errors: ["syllabus_uncertainties_missing"]
-  }), false);
-  assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 8,
-    errors: ["syllabus_uncertainties_missing"]
-  }), false);
-  assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 9,
-    errors: ["syllabus_uncertainties_missing"]
-  }), false);
-  assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 10,
-    errors: ["syllabus_uncertainties_missing"]
+    status: "control_required",
+    reviewPromptVersion: 10,
+    errors: ["clef_specification_confidence_low"]
   }), true);
   assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 3,
+    status: "control_required",
+    reviewPromptVersion: 10,
     errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
   }), true);
-  assert.equal(isPriorReviewTerminal({
-    status: "control_required", reviewPromptVersion: 3,
-    errors: ["independent_model_review_failed_or_disagreed"]
-  }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", errors: [...issues, "official_answer_alignment_uncertain"] }), true);
 });
-
-test("historical control-required output errors are retryable but substantive control decisions remain terminal", () => {
+test("historical control-required output errors and prompt-10 verifier contract failures get one safe retry", () => {
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
@@ -2279,6 +2310,11 @@ test("historical control-required output errors are retryable but substantive co
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 10,
+    errors: ["independent_model_review_failed_or_disagreed"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 11,
     errors: ["independent_model_review_failed_or_disagreed"]
   }), true);
   assert.equal(isPriorReviewTerminal({ status: "machine_verified" }), true);
