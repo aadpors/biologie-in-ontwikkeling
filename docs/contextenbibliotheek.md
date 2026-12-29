@@ -14,9 +14,9 @@ De contexten bestaan uit zelf ontwikkelde BioScope-casussen en, waar passend, be
 
 ## Omvang en opbouw
 
-De bibliotheek bevat **98 contexten**:
+De bibliotheek bevat **99 contexten**:
 - **50 onderbouwcontexten** voor havo 1–3 en vwo 1–3;
-- **48 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
+- **49 bovenbouwcontexten** die aansluiten op CE- en SE-onderdelen van de examenprogramma's biologie havo en vwo.
 
 De onderbouwcollectie omvat onder meer organismen en bouw-functie, gezondheid, voortplanting, erfelijkheid, evolutie, ecologie, onderzoek, water, klimaat en Zeeuwse leefomgevingen.
 
@@ -69,6 +69,7 @@ De bovenbouwcollectie omvat:
 46. differentiatie van stamcellen naar insulineproducerende bètacellen (M3);
 47. kleurwaarneming, partnerkeuze en sympatrische soortvorming bij Victoriameercichliden (P4).
 48. sikkelcelziekte: van HBB-genvariant en hemoglobine S naar zuurstoftransport en omgevingsafhankelijke selectie (M1, M7, M8, O1).
+49. bruin vet: UCP1, mitochondriale energieomzetting en niet-rillende warmteproductie bij koude (M2, M4, O2).
 
 Een aantal onderwerpen is bewust als oplopende leerlijn uitgewerkt. De onderbouwcontext *Na de maaltijd* behandelt de normale terugkoppeling van de glucoseconcentratie; de bovenbouwcontext over diabetes type 1 en 2 onderzoekt welke schakel in die regulatie ontregeld raakt. De twee contexten over soortvorming zijn eveneens complementair: de eilandcontext behandelt allopatrische soortvorming, stichtereffect en genetische drift; de cichlidencasus onderzoekt sympatrische divergentie, kleurwaarneming en partnerkeuze. Ze zijn dus geen dubbele lesonderwerpen, maar twee manieren om dezelfde evolutionaire kernconcepten in verschillende contexten te vergelijken.
 
@@ -96,6 +97,10 @@ De bovenbouwcontexten zijn uitgewerkt voor vijf cohorten:
 De moeilijkheidsgraad groeit niet alleen door meer begrippen. Ook de mate van zelfstandigheid, mechanistische diepgang, combinatie van organisatieniveaus, gegevensanalyse en kritische evaluatie neemt toe. Ook in de bovenbouw staat het leerjaar alleen in de cohortkaartkop; de profielvelden beginnen direct met de voorkennis, focus, lesaanpak, opdrachtdemand of toetsverwachting. De havo-5-lesaanpak begeleidt de zelfstandige analyse van de kernvraag en de selectie van gegevens; de deelnemersrol staat apart in het cohortprofiel en de opdrachtdemand beschrijft het gevraagde leerlingwerk. Daardoor worden rol, werkwijze en opdracht niet telkens integraal herhaald.
 
 De context over het ontstaan van leven is alleen voor vwo uitgewerkt, omdat het bijbehorende onderdeel in het examenprogramma vwo onder het schoolexamen valt.
+
+## Verdieping van het contextgebied Energie
+
+De nieuwe bovenbouwcasus over bruin vet maakt het officiële contextgebied Energie breder vertegenwoordigd: UCP1 ontkoppelt een deel van de mitochondriale energieomzetting van ATP-vorming, waardoor warmte ontstaat.
 
 ## Aansluiting op examenprogramma en syllabus
 
@@ -170,6 +175,6 @@ Bij elke nieuwe of aangepaste context controleert de redactie:
 - zijn gevoelige onderwerpen voorzien van passende docentregie.
 
 Relevante tests:
-- `tests/contextenbibliotheek.test.mjs`: 25 unit- en regressietests voor opbouw, profielvolledigheid, contextrol, conceptuele lijn, transfer, kerndoelen, bronkwaliteit en uitsluiting van examendata. Een aparte matrixcontrole verifieert alle **204 individuele CE/SE-koppelingen** tegen de SLO-verdeling, controleert de officiële syllabusnamen per niveau en code en bewaakt volledige dekking van de 22 havo- en 23 vwo-subdomeinen;
+- `tests/contextenbibliotheek.test.mjs`: 26 unit- en regressietests voor opbouw, profielvolledigheid, contextrol, conceptuele lijn, transfer, kerndoelen, bronkwaliteit en uitsluiting van examendata. Een aparte matrixcontrole verifieert alle **210 individuele CE/SE-koppelingen** tegen de SLO-verdeling, controleert de officiële syllabusnamen per niveau en code en bewaakt volledige dekking van de 22 havo- en 23 vwo-subdomeinen;
 - `tests/contextenbibliotheek-browser-test.cjs`: browsercontrole van laden, zoeken, filters op contextgebied en CE/SE, bovenbouwprofielen, deelnemersrollen, syllabusweergave, mobiele breedte en het ontbreken van de oude examenvraagactie;
-- `scripts/validate-site.mjs`: structurele controle van de 98 contexten en de ondersteunde leerjaarprofielen.
+- `scripts/validate-site.mjs`: structurele controle van de 99 contexten en de ondersteunde leerjaarprofielen.
