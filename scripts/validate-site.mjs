@@ -403,8 +403,8 @@ assert.ok(contextLibraryModule.includes('cohortGuidance') && contextLibraryModul
   contextLibraryModule.includes('vwo-5') && contextLibraryModule.includes('vwo-6') &&
   contextLibraryModule.includes('syllabusLinks') && contextLibraryModule.includes('examSkills'),
   'De contextindex moet onderbouw- en bovenbouwprofielen en examenprogramma-koppelingen ondersteunen');
-assert.equal(contextLibraryData.contexts.length, 98,
-  'De zelfstandige contextenbibliotheek moet de 98 geredigeerde contexten bevatten');
+assert.equal(contextLibraryData.contexts.length, 99,
+  'De zelfstandige contextenbibliotheek moet de 99 geredigeerde contexten bevatten');
 const requiredAdditionalUpperContexts = [
   'lactase-enzymwerking', 'precisiefermentatie-micro-organismen',
   'dna-replicatie-foutcorrectie', 'celcyclus-controle-celdeling',
@@ -425,11 +425,12 @@ const requiredAdditionalUpperContexts = [
   'influenza-antigene-verandering',
   'gehoor-evenwicht-prikkel-verwerking',
   'sikkelcelziekte-hemoglobine-selectie',
+  'bruine-vetcellen-warmteproductie',
   'oesterlarven-broedval-oosterschelde',
   'kuiken-embryonale-ontwikkeling-incubatie'
 ];
 const actualContextIds = new Set(contextLibraryData.contexts.map(context => context.id));
-assert.equal(actualContextIds.size, 98, 'Alle 98 contexten moeten een uniek ID hebben');
+assert.equal(actualContextIds.size, 99, 'Alle 99 contexten moeten een uniek ID hebben');
 for (const id of requiredAdditionalUpperContexts) {
   assert.ok(actualContextIds.has(id), 'Nieuwe bovenbouwcontext ontbreekt: ' + id);
 }
@@ -591,7 +592,7 @@ for (const context of contextLibraryData.contexts) {
 }
 
 // Bovenbouwprofielen moeten per cohort inhoudelijk per context verschillen.
-// Dit voorkomt dat de docent slechts generieke vaardigheidsteksten ziet bij 48 verschillende onderwerpen.
+// Dit voorkomt dat de docent slechts generieke vaardigheidsteksten ziet bij 49 verschillende onderwerpen.
 const upperContextData = contextLibraryData.contexts.filter(context => (context.syllabusLinks || []).length > 0);
 const vwoContextTypeCounts = Object.fromEntries(officialVwoContextTypes.map(type => [
   type, upperContextData.filter(context => context.contextRoles?.vwo?.type === type).length
