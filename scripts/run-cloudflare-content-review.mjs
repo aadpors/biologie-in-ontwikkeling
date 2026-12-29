@@ -8,6 +8,7 @@ import {
   CLOUDFLARE_MODELS,
   CLOUDFLARE_QUOTA_RETRY_DELAY_MS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
+  CLOUDFLARE_MODEL_TIMEOUT_MS,
   cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
   REVIEW_LIMITS,
@@ -230,7 +231,13 @@ async function callModel(model, system, prompt, images, token, accountId) {
   try {
     response = await fetch(url, {
       method: "POST",
-      signal: AbortSignal.timeout(90_000),
+      signal: AbortSignal.timeout(
+        model === CLOUDFLARE_MODELS.primary
+          ? CLOUDFLARE_MODEL_TIMEOUT_MS.primary
+          : model === CLOUDFLARE_MODELS.verifier
+            ? CLOUDFLARE_MODEL_TIMEOUT_MS.verifier
+            : CLOUDFLARE_MODEL_TIMEOUT_MS.binasVerifier
+      ),
       headers: {
         "Authorization": "Bearer " + token,
         "Content-Type": "application/json"
@@ -269,6 +276,16 @@ async function callModel(model, system, prompt, images, token, accountId) {
     throw error;
   }
   return { payload, usage: responseNeurons(model, payload) };
+}
+
+async function callModelWithStage(model, stage, system, prompt, images, token, accountId) {
+  try {
+    return await callModel(model, system, prompt, images, token, accountId);
+  } catch (error) {
+    error.modelName ||= model;
+    error.modelStage ||= stage;
+    throw error;
+  }
 }
 
 async function verifyCloudflareModelCatalog(accountId, apiToken) {
@@ -719,7 +736,10 @@ async function main() {
         usage.requestAttempts = (usage.requestAttempts || 0) + 1;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
-        const first = await callModel(CLOUDFLARE_MODELS.primary, prompts.system, prompts.primary, modelImages, apiToken, accountId);
+        const first = await callModelWithStage(
+          CLOUDFLARE_MODELS.primary, "primary",
+          prompts.system, prompts.primary, modelImages, apiToken, accountId
+        );
         clearQuotaBlockAfterSuccessfulInference(usage);
         usage.calls += 1;
         recordMeasuredUsage(usage, "primary", first.usage);
@@ -786,7 +806,11 @@ async function main() {
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
         verifierRequestStarted = true;
-        const second = await callModel(verifierModel, prompts.system, secondPrompt, modelImages, apiToken, accountId);
+        const second = await callModelWithStage(
+          verifierModel,
+          selectedLane === "syllabus" ? "independent_verifier" : "binas_verifier",
+          prompts.system, secondPrompt, modelImages, apiToken, accountId
+        );
         usage.calls += 1;
         recordMeasuredUsage(usage, selectedLane === "syllabus" ? "verifier" : "binasVerifier", second.usage);
         usage.lastUpdatedAt = new Date().toISOString();
@@ -876,7 +900,16 @@ async function main() {
         }
       } catch (error) {
         settlePrimaryOnlyReservation();
-        resultRecord.errors.push(String(error.message || error));
+        if (error.modelName || error.modelStage) {
+          resultRecord.modelFailure = {
+            model: error.modelName || null,
+            stage: error.modelStage || null
+          };
+        }
+        resultRecord.errors.push(
+          (error.modelStage ? "[" + error.modelStage + "] " : "") +
+          String(error.message || error)
+        );
         if (error.modelOutputDiagnostics) {
           resultRecord.modelOutputDiagnostics = {
             ...error.modelOutputDiagnostics,
