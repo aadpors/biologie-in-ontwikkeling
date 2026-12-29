@@ -385,7 +385,7 @@ test("Gemma returns bounded JSON for independent Clef verification; Qwen remains
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 11);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
@@ -561,9 +561,10 @@ test("Gemma reasoning-token usage is reported separately from the JSON output bu
   assert.equal(diagnostics.likelyTruncated, true);
 });
 
-test("daily review budget matches the full Cloudflare Workers AI Free allowance", () => {
+test("daily review budget preserves a margin below the Cloudflare Workers AI Free allowance", () => {
   assert.equal(REVIEW_LIMITS.maxOutputTokens, 8192);
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
+  assert.equal(REVIEW_LIMITS.providerDailyFreeAllocationNeurons, 10000);
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 8000);
 });
 
 test("measured model usage releases the unused part of a conservative reservation", () => {
@@ -1925,7 +1926,7 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.equal(syllabusPrompts.reviewer.candidateLonglist.length, expectedLonglistCount);
   assert.deepEqual(syllabusPrompts.primary.candidateLonglist, syllabusPrompts.reviewer.candidateLonglist);
   assert.ok(syllabusPrompts.primary.outputSchema.selection_trace.shortlist[0].rationale.includes("20 tekens"));
-  assert.match(syllabusPrompts.system, /longlist.*shortlist/s);
+  assert.match(syllabusPrompts.system, /candidateLonglist.*shortlist/s);
   assert.match(syllabusPrompts.system, /laat ze in de modeluitvoer null/);
   assert.deepEqual(
     syllabusPrompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
@@ -2281,7 +2282,7 @@ test("only pure malformed model-output errors are eligible for automatic requeue
   assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
 });
 
-test("legacy syllabus contract failures are retryable only before prompt version 11", () => {
+test("legacy syllabus contract failures are retryable only before prompt version 12", () => {
   const issues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2289,12 +2290,12 @@ test("legacy syllabus contract failures are retryable only before prompt version
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 11);
-  for (let version = 1; version <= 10; version += 1) {
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
+  for (let version = 1; version <= 11; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
   }
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 11), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 12), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "selection_trace_shortlist_candidate_not_in_longlist",
     "selection_trace_final_not_in_longlist",
@@ -2302,9 +2303,14 @@ test("legacy syllabus contract failures are retryable only before prompt version
   ], 10), true);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "clef_mastery_pair_not_bound_to_selected_specification",
+    "clef_mastery_pair_disagrees"
+  ], 11), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "clef_mastery_pair_not_bound_to_selected_specification",
     "clef_mastery_pair_disagrees",
     "independent_model_review_failed_or_disagreed"
-  ], 10), true);
+  ], 11), false,
+  "Een algemene modelafwijzing op v11 is geen zuivere contractfout en mag niet opnieuw worden aangeboden.");
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "clef_specification_confidence_low"
   ], 10), false,
@@ -2313,7 +2319,7 @@ test("legacy syllabus contract failures are retryable only before prompt version
     "syllabus_uncertainties_missing", "official_answer_alignment_uncertain"
   ], 10), false);
 });
-test("prior review terminality permits one retry for prompt 10 contract fixes but preserves substantive uncertainty", () => {
+test("prior review terminality permits one retry for prompt 11 contract fixes but preserves substantive uncertainty", () => {
   const legacyIssues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2321,12 +2327,18 @@ test("prior review terminality permits one retry for prompt 10 contract fixes bu
   ];
   assert.equal(isPriorReviewTerminal({ status: "control_required", errors: legacyIssues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 10, errors: legacyIssues }), false);
-  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 11, errors: legacyIssues }), true);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 11, errors: legacyIssues }), false);
+  assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 12, errors: legacyIssues }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
-    reviewPromptVersion: 10,
+    reviewPromptVersion: 11,
     errors: ["selection_trace_final_not_in_longlist", "primary_mastery_pair_not_bound_to_specification"]
   }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 12,
+    errors: ["selection_trace_final_not_in_longlist", "primary_mastery_pair_not_bound_to_specification"]
+  }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 10,
@@ -2338,7 +2350,7 @@ test("prior review terminality permits one retry for prompt 10 contract fixes bu
     errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
   }), true);
 });
-test("historical control-required output errors and prompt-10 verifier contract failures get one safe retry", () => {
+test("historical control-required output errors and prompt-11 verifier contract failures get one safe retry", () => {
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
@@ -2386,6 +2398,11 @@ test("historical control-required output errors and prompt-10 verifier contract 
     status: "control_required",
     reviewPromptVersion: 10,
     errors: ["independent_model_review_failed_or_disagreed"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 11,
+    errors: ["clef_mastery_pair_disagrees"]
   }), false);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
