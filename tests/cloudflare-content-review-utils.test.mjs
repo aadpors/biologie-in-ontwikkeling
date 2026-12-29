@@ -1959,7 +1959,7 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.equal(syllabusPrompts.reviewer.state.question?.classification, undefined);
   assert.equal(JSON.stringify(syllabusPrompts.reviewer).includes("from2029"), false);
   assert.match(syllabusPrompts.system, /uncertainties is altijd een verplicht top-level JSON-array/);
-  assert.match(syllabusPrompts.system, /het aan die gekozen genummerde specificatie gekoppelde paar/);
+  assert.match(syllabusPrompts.system, /software bindt dit paar achteraf/);
   assert.match(syllabusPrompts.reviewer.state.syllabusPolicy, /beheersingspaar is al deterministisch/);
 
   const binasPrompts = reviewPrompts({
