@@ -1400,7 +1400,10 @@ test("syllabus verifier receives only sanitized CE-2028 source and typed choices
   assert.equal(reviewer.state.currentRubric, undefined);
   assert.equal(JSON.stringify(reviewer).includes("from2029"), false);
   assert.equal(reviewer.questions.primary_specification.type, "choice");
-  assert.equal(reviewer.questions.mastery_pair.type, "choice");
+  assert.equal(reviewer.questions.mastery_pair, undefined,
+    "Clef selects the specification only; the parser derives its official mastery pair.");
+  assert.equal(reviewer.specificationChoices.every(choice => choice.mastery_pair), true,
+    "Every official specification supplied to Clef already carries its deterministic mastery pair.");
   assert.equal(reviewer.questions.source_sufficient.type, "noul");
   assert.equal(reviewer.questions.answer_alignment.type, "noul");
   assert.equal(reviewer.questions.additional_match.type, "noul");
@@ -1538,9 +1541,10 @@ test("Clef specification choice lists are built separately from the official hav
   assert.ok(prompts.primary.validMasteryPairs.some(pair =>
     pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
   ), "De primaire stap moet het contextuele paar beschrijven/verklaren kunnen kiezen.");
-  assert.ok(prompts.reviewer.masteryPairs.some(pair =>
-    pair.mastery_level === "verklaren" && pair.mastery_verb === "Beschrijven"
-  ), "De onafhankelijke controleur moet hetzelfde contextuele paar beschikbaar hebben.");
+  assert.ok(prompts.reviewer.specificationChoices.some(choice =>
+    choice.mastery_pair?.mastery_level === "verklaren" &&
+    choice.mastery_pair?.mastery_verb === "Beschrijven"
+  ), "De onafhankelijke controleur krijgt het contextuele paar via de officiële specificatieoptie.");
 });
 
 test("syllabus candidate longlist is deterministic, biology-aware and restricted to official CE 2028 options", () => {
