@@ -31,24 +31,32 @@ const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
   "independent_model_review_failed_or_disagreed"
 ]);
 
+const RETRYABLE_V11_TO_V12_SYLLABUS_ISSUES = new Set([
+  "selection_trace_shortlist_candidate_not_in_longlist",
+  "selection_trace_final_not_in_longlist",
+  "primary_mastery_pair_not_bound_to_specification"
+]);
+
 export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVersion = 1) {
   const version = Number(reviewPromptVersion == null ? 1 : reviewPromptVersion);
-  // Re-evaluate only known contract failures from an older review prompt.
-  // Version 12 constrains primary choices to the retrieved official longlist
-  // and binds official code/mastery fields deterministically. Genuine
-  // uncertainty, low confidence and substantive disagreement remain terminal.
-  const onlyMissingUncertainties = Array.isArray(issues) &&
+  if (!Number.isSafeInteger(version) || version < 1 ||
+      version >= CLOUDFLARE_REVIEW_PROMPT_VERSION ||
+      !Array.isArray(issues) || issues.length === 0 ||
+      !issues.every(issue => typeof issue === "string")) return false;
+
+  // Prompt v12 fixes exactly three v11 contract failures: primary choices
+  // outside the retrieved list and mastery fields that must be code-bound.
+  // Do not reopen v11 Clef disagreements, malformed additional matches,
+  // missing uncertainties, low confidence or other substantive findings.
+  if (version === 11) {
+    return issues.every(issue => RETRYABLE_V11_TO_V12_SYLLABUS_ISSUES.has(issue));
+  }
+
+  // Older prompts predate earlier schema, taxonomy and verifier-contract fixes.
+  const onlyMissingUncertainties =
     issues.length === 1 && issues[0] === "syllabus_uncertainties_missing";
-  if (Number.isSafeInteger(version) && version >= 1 &&
-      version < CLOUDFLARE_REVIEW_PROMPT_VERSION && onlyMissingUncertainties) return true;
-  if (version >= 11 && Array.isArray(issues) &&
-      issues.includes("independent_model_review_failed_or_disagreed")) return false;
-  return Number.isSafeInteger(version) &&
-    version >= 1 &&
-    version < CLOUDFLARE_REVIEW_PROMPT_VERSION &&
-    Array.isArray(issues) &&
-    issues.length > 0 &&
-    issues.every(issue => typeof issue === "string" && RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES.has(issue));
+  if (onlyMissingUncertainties) return true;
+  return issues.every(issue => RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES.has(issue));
 }
 
 export function cloudflareModelRequestOptions(modelName) {
