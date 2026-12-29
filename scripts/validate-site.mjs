@@ -398,21 +398,266 @@ assert.ok(contextLibraryPage.includes('./assets/data/contextenbibliotheek.json')
 assert.ok(contextLibraryModule.includes('cohortGuidance') && contextLibraryModule.includes('havo-1') &&
   contextLibraryModule.includes('havo-2') && contextLibraryModule.includes('havo-3') &&
   contextLibraryModule.includes('vwo-1') && contextLibraryModule.includes('vwo-2') &&
-  contextLibraryModule.includes('vwo-3'),
-  'De contextindex moet de zes havo/vwo-leerjaarprofielen ondersteunen');
-assert.equal(contextLibraryData.contexts.length, 15,
-  'De zelfstandige contextenbibliotheek moet de verwachte geredigeerde contexten bevatten');
-const requiredContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vwo-3'];
+  contextLibraryModule.includes('vwo-3') && contextLibraryModule.includes('havo-4') &&
+  contextLibraryModule.includes('havo-5') && contextLibraryModule.includes('vwo-4') &&
+  contextLibraryModule.includes('vwo-5') && contextLibraryModule.includes('vwo-6') &&
+  contextLibraryModule.includes('syllabusLinks') && contextLibraryModule.includes('examSkills'),
+  'De contextindex moet onderbouw- en bovenbouwprofielen en examenprogramma-koppelingen ondersteunen');
+assert.equal(contextLibraryData.contexts.length, 100,
+  'De zelfstandige contextenbibliotheek moet de 100 geredigeerde contexten bevatten');
+const requiredAdditionalUpperContexts = [
+  'lactase-enzymwerking', 'precisiefermentatie-micro-organismen',
+  'dna-replicatie-foutcorrectie', 'celcyclus-controle-celdeling',
+  'adrenaline-stressreactie', 'netvlies-lichtprikkel',
+  'spiercontractie-actine-myosine', 'melkvee-fokkerij-selectie',
+  'embryotransplantatie-melkvee', 'kwelder-successie-westerschelde',
+  'stikstofkringloop-zeeuwse-akker', 'biologische-plaagbestrijding-kas',
+  'biodiversiteit-oeverindex',
+  'mrna-vaccin-eiwitsynthese',
+  'mitochondriale-overerving-energie',
+  'uv-schade-dna-herstel',
+  'biologische-klok-licht-melatonine',
+  'scholekster-gedrag-ethogram',
+  'seksualiteit-gezondheid-grenzen',
+  'botweefsel-remodellering-belasting',
+  'mosselkweek-oosterschelde-nutriënten',
+  'microalgen-omega3-voedselproductie',
+  'influenza-antigene-verandering',
+  'gehoor-evenwicht-prikkel-verwerking',
+  'sikkelcelziekte-hemoglobine-selectie',
+  'bruine-vetcellen-warmteproductie',
+  'reukzintuig-gasodorant',
+  'oesterlarven-broedval-oosterschelde',
+  'kuiken-embryonale-ontwikkeling-incubatie'
+];
+const actualContextIds = new Set(contextLibraryData.contexts.map(context => context.id));
+assert.equal(actualContextIds.size, 100, 'Alle 100 contexten moeten een uniek ID hebben');
+for (const id of requiredAdditionalUpperContexts) {
+  assert.ok(actualContextIds.has(id), 'Nieuwe bovenbouwcontext ontbreekt: ' + id);
+}
+const lowerContextCohorts = ['havo-1', 'havo-2', 'havo-3', 'vwo-1', 'vwo-2', 'vwo-3'];
+const upperContextCohorts = ['havo-4', 'havo-5', 'vwo-4', 'vwo-5', 'vwo-6'];
+const vwoOnlyCohorts = ['vwo-4', 'vwo-5', 'vwo-6'];
 const requiredBiologyGoals = ['29A', '29B', '29C', '29D', '29E', '32A', '32B', '32C', '32D', '33A', '33B', '33C'];
+const officialContextAreas = ['Duurzaamheid', 'Energie', 'Gezondheid of gezondheidszorg', 'Sport', 'Veiligheid', 'Voedselproductie', 'Voeding', 'Wereldbeeld'];
+const officialExamSkillTitles = {
+  A1: 'Informatievaardigheden',
+  A2: 'Communiceren',
+  A3: 'Reflecteren op leren',
+  A4: 'Studie en beroep',
+  A5: 'Onderzoeken',
+  A6: 'Ontwerpen',
+  A7: 'Modelvorming',
+  A8: 'Natuurwetenschappelijke vaardigheden',
+  A9: 'Waarderen en oordelen',
+  A10: 'Beleven',
+  A11: 'Vorm-functie denken',
+  A12: 'Ecologisch denken',
+  A13: 'Evolutionair denken',
+  A14: 'Systeemdenken'
+};
+const officialVwoContextTypes = [
+  'wetenschappelijke context',
+  'beroepscontext waarvoor een wetenschappelijke opleiding is vereist',
+  'leefwereldcontext'
+];
+const requiredHavoSyllabusCodes = [...Array(8)].map((_, i) => 'M' + (i + 1))
+  .concat([...Array(9)].map((_, i) => 'O' + (i + 1)), [...Array(5)].map((_, i) => 'P' + (i + 1)));
+const requiredVwoSyllabusCodes = [...Array(8)].map((_, i) => 'M' + (i + 1))
+  .concat([...Array(9)].map((_, i) => 'O' + (i + 1)), [...Array(6)].map((_, i) => 'P' + (i + 1)));
+for (const [track, requiredCodes] of [['havo', requiredHavoSyllabusCodes], ['vwo', requiredVwoSyllabusCodes]]) {
+  const presentCodes = new Set(contextLibraryData.contexts.flatMap(context =>
+    (context.syllabusLinks || []).filter(link => link.track === track).map(link => link.newCode)));
+  for (const code of requiredCodes) {
+    assert.ok(presentCodes.has(code), track.toUpperCase() + ': geen bovenbouwcontext gekoppeld aan syllabuscode ' + code);
+  }
+}
 for (const context of contextLibraryData.contexts) {
-  for (const cohort of requiredContextCohorts) {
+  const hasLowerProfiles = Boolean(context.cohortGuidance?.['havo-1']);
+  const expectedCohorts = hasLowerProfiles ? lowerContextCohorts
+    : context.levels?.length === 1 && context.levels[0] === 'vwo' ? vwoOnlyCohorts : upperContextCohorts;
+  for (const cohort of expectedCohorts) {
     const profile = context.cohortGuidance?.[cohort];
     assert.ok(profile?.priorKnowledge && profile?.contentFocus && profile?.lessonApproach &&
       profile?.assignmentDemand && profile?.assessmentExpectation,
-      context.id + ': onvolledig leerjaarprofiel ' + cohort);
+      context.id + ': onvolledig profiel ' + cohort);
+    const [track, year] = cohort.split('-');
+    const levelLabel = track === 'havo' ? 'Havo' : 'Vwo';
+    const repeatedCohortHeading = new RegExp('^' + levelLabel + '\\s+' + year + '\\s*(?:–|:)', 'i');
+    for (const field of ['priorKnowledge', 'lessonApproach', 'assignmentDemand', 'assessmentExpectation']) {
+      assert.doesNotMatch(profile[field], repeatedCohortHeading,
+        context.id + ': leerjaarkop wordt dubbel herhaald in ' + cohort + ' / ' + field);
+    }
+  }
+  assert.ok(Array.isArray(context.sources) && context.sources.length >= 2,
+    context.id + ': iedere context moet ten minste twee onderbouwende bronnen bevatten');
+  assert.equal(new Set(context.sources.map(source => source.url)).size, context.sources.length,
+    context.id + ': dubbele bron-URL gevonden');
+  assert.equal(new Set(context.sources.map(source => source.label)).size, context.sources.length,
+    context.id + ': bronlabels moeten per context onderscheidend zijn');
+  for (const source of context.sources) {
+    assert.ok(source.label && /^https:\/\//i.test(source.url),
+      context.id + ': bronlabel of HTTPS-link ontbreekt');
+    assert.doesNotMatch(source.label, /^(bron|achtergrond|informatie|onderzoek|website|artikel)(?:\s|$)/i,
+      context.id + ': te algemeen bronlabel ' + source.label);
+  }
+  assert.ok(Array.isArray(context.contextAreas), context.id + ': contextAreas moet altijd een array zijn');
+  assert.ok(Array.isArray(context.syllabusLinks), context.id + ': syllabusLinks moet altijd een array zijn');
+  assert.ok(Array.isArray(context.examSkills), context.id + ': examSkills moet altijd een array zijn');
+  if (!hasLowerProfiles) {
+    assert.ok(context.learnerRole && context.learnerRole.length > 50,
+      context.id + ': bovenbouwcontext mist het wetenschappelijke deelnemersperspectief');
+    assert.ok(context.contextRoles && typeof context.contextRoles === 'object',
+      context.id + ': deelnemersrollen per niveau ontbreken');
+    assert.ok(officialVwoContextTypes.includes(context.contextRoles.vwo?.type) &&
+      context.contextRoles.vwo?.role?.length > 40,
+      context.id + ': vwo-deelnemersrol moet passen bij een officiële A16-contextsoort');
+    const hasHavoCohort = Boolean(context.cohortGuidance?.['havo-4']);
+    if (hasHavoCohort) {
+      assert.ok(['beroepscontext', 'leefwereldcontext'].includes(context.contextRoles.havo?.type) &&
+        context.contextRoles.havo?.role?.length > 40,
+        context.id + ': havo-deelnemersrol moet een beroeps- of leefwereldcontext zijn');
+    } else {
+      assert.equal(context.contextRoles.havo, null,
+        context.id + ': een vwo-only-context mag geen havo-deelnemersrol krijgen');
+    }
+    for (const [cohort, profile] of Object.entries(context.cohortGuidance || {})) {
+      const track = cohort.startsWith('havo') ? 'havo' : 'vwo';
+      assert.equal(profile.participantRole, context.contextRoles[track]?.role || '',
+        context.id + ': deelnemersrol past niet bij ' + cohort);
+    }
+    assert.ok(context.conceptualPath && context.conceptualPath.includes('→'),
+      context.id + ': bovenbouwcontext mist de conceptuele lijn');
+    assert.ok(context.transferTask && context.transferTask.length > 60,
+      context.id + ': bovenbouwcontext mist de transfer naar een tweede context');
+    const cohortKeys = Object.keys(context.cohortGuidance || {});
+    for (const field of ['priorKnowledge', 'lessonApproach']) {
+      const fieldTexts = cohortKeys.map(key => context.cohortGuidance[key][field]);
+      assert.equal(new Set(fieldTexts).size, cohortKeys.length,
+        context.id + ': ' + field + ' moet per cohort inhoudelijk onderscheiden zijn');
+    }
+    assert.ok(Array.isArray(context.syllabusLinks) && context.syllabusLinks.length > 0,
+      context.id + ': bovenbouwcontext moet een examenprogramma-koppeling hebben');
+    const supportingSources = context.sources.filter(source =>
+      !/(examenblad\.nl|slo\.nl)/i.test(source.url));
+    assert.ok(supportingSources.length >= 2,
+      context.id + ': bovenbouwcontext moet ten minste twee inhoudelijke of contextuele bronnen naast syllabus en SLO hebben');
+    assert.doesNotMatch(JSON.stringify(context.sources),
+      /Onderzoeksinformatie|Biologische en gezondheidskundige informatie|Natuurwetenschappelijke achtergrond/i,
+      context.id + ': bronlabels moeten concreet en herkenbaar zijn');
+    assert.ok(Array.isArray(context.contextAreas) && context.contextAreas.length > 0,
+      context.id + ': bovenbouwcontext moet een syllabus-contextgebied hebben');
+    for (const area of context.contextAreas) {
+      assert.ok(officialContextAreas.includes(area),
+        context.id + ': onbekend SLO-contextgebied ' + area);
+    }
+    assert.ok(Array.isArray(context.examSkills) && context.examSkills.length > 0,
+      context.id + ': bovenbouwcontext moet biologische vaardigheden zichtbaar maken');
+    for (const skill of context.examSkills) {
+      assert.ok(skill.code && skill.title && skill.rationale,
+        context.id + ': onvolledige vaardigheidskoppeling');
+      if (officialExamSkillTitles[skill.code]) {
+        assert.equal(skill.title, officialExamSkillTitles[skill.code],
+          context.id + ': onjuiste officiële naam voor ' + skill.code);
+      }
+      if (skill.track) {
+        assert.ok(['havo', 'vwo'].includes(skill.track),
+          context.id + ': onbekend niveau bij een domein-A-vaardigheid');
+      }
+      if (['A15', 'A16'].includes(skill.code)) {
+        assert.ok(skill.track,
+          context.id + ': A15/A16 moet niveaugebonden worden vastgelegd');
+        const isContextsSkill = (skill.code === 'A15' && skill.track === 'havo') ||
+          (skill.code === 'A16' && skill.track === 'vwo');
+        assert.equal(skill.title, isContextsSkill ? 'Contexten' : 'Kennisontwikkeling en -toepassing',
+          context.id + ': A15/A16 heeft voor dit niveau een onjuiste betekenis');
+      }
+    }
+    for (const link of context.syllabusLinks) {
+      assert.ok(['havo', 'vwo'].includes(link.track) && ['CE', 'SE'].includes(link.assessmentPart),
+        context.id + ': onbekende niveau- of CE/SE-koppeling');
+      assert.ok(link.newCode && link.oldCode && link.title && link.rationale && link.reference,
+        context.id + ': onvolledige syllabusverwijzing');
+      if (link.assessmentPart === 'CE') {
+        assert.match(link.reference, /CvTE-syllabus.*2028.*versie 2/i,
+          context.id + ': CE moet naar de syllabus 2028 versie 2 verwijzen');
+      } else {
+        assert.match(link.reference, /Examenprogramma.*schoolexamen/i,
+          context.id + ': SE mag niet als CE-syllabuskoppeling worden gepresenteerd');
+      }
+    }
   }
   for (const forbidden of ['contextGroupId', 'questionIds', 'examId']) {
-    assert.ok(!(forbidden in context), context.id + ': examengerelateerd veld ' + forbidden + ' hoort niet in de onderwijsbibliotheek');
+    assert.ok(!(forbidden in context), context.id + ': examendatasetveld ' + forbidden + ' hoort niet in de onderwijsbibliotheek');
+  }
+}
+
+// Bovenbouwprofielen moeten per cohort inhoudelijk per context verschillen.
+// Dit voorkomt dat de docent slechts generieke vaardigheidsteksten ziet bij 50 verschillende onderwerpen.
+const upperContextData = contextLibraryData.contexts.filter(context => (context.syllabusLinks || []).length > 0);
+const vwoContextTypeCounts = Object.fromEntries(officialVwoContextTypes.map(type => [
+  type, upperContextData.filter(context => context.contextRoles?.vwo?.type === type).length
+]));
+for (const type of officialVwoContextTypes) {
+  assert.ok(vwoContextTypeCounts[type] > 0,
+    'VWO-contextbibliotheek mist contextsoort ' + type);
+}
+for (const cohort of upperContextCohorts) {
+  const applicable = upperContextData.filter(context => context.cohortGuidance?.[cohort]);
+  for (const field of ['lessonApproach', 'assignmentDemand', 'assessmentExpectation']) {
+    const values = applicable.map(context => context.cohortGuidance[cohort][field] || '');
+    assert.equal(new Set(values).size, applicable.length,
+      cohort + ': ' + field + ' moet per bovenbouwcontext inhoudelijk eigen zijn');
+  }
+}
+for (const context of upperContextData) {
+  for (const [cohort, profile] of Object.entries(context.cohortGuidance || {})) {
+    assert.ok(cohort === 'havo-5'
+      ? /kernvraag/i.test(profile.lessonApproach)
+      : profile.lessonApproach.includes(context.centralQuestion),
+      context.id + ': bovenbouwlesaanpak ' + cohort + ' sluit niet aan op de centrale vraag');
+    if (cohort === 'havo-5') {
+      assert.ok(profile.participantRole === context.contextRoles.havo?.role,
+        context.id + ': havo-5-cohortprofiel moet de juiste deelnemersrol apart tonen');
+      assert.ok(/kernvraag/i.test(profile.lessonApproach) &&
+        !profile.lessonApproach.includes(profile.participantRole),
+        context.id + ': havo-5-lesaanpak moet de kernvraag begeleiden zonder de deelnemersrol te herhalen');
+      assert.notEqual(profile.lessonApproach, profile.assignmentDemand,
+        context.id + ': havo-5-lesaanpak mag niet identiek zijn aan de leerlingopdracht');
+    }
+    assert.doesNotMatch(JSON.stringify(profile), /\\bdNA\\b|\\baTP\\b/,
+      context.id + ': profiel bevat een fout gespelde DNA- of ATP-afkorting');
+    assert.ok(profile.assignmentDemand.includes(context.biologyConcepts[0]),
+      context.id + ': bovenbouwopdrachtdemand ' + cohort + ' benut het eerste kernconcept niet');
+    assert.ok(profile.assessmentExpectation.includes(context.centralQuestion),
+      context.id + ': bovenbouwtoetsverwachting ' + cohort + ' sluit niet aan op de centrale vraag');
+  }
+}
+// Onderbouwprofielen moeten niet alleen per leerjaar verschillen, maar ook per context.
+// Zo voorkomt de validator dat één generieke lesaanpak of toetsverwachting op 50 onderwerpen staat.
+const lowerContextData = contextLibraryData.contexts.filter(context => !(context.syllabusLinks || []).length);
+for (const cohort of lowerContextCohorts) {
+  for (const field of ['lessonApproach', 'assignmentDemand', 'assessmentExpectation']) {
+    const values = lowerContextData.map(context => context.cohortGuidance?.[cohort]?.[field] || '');
+    assert.equal(new Set(values).size, lowerContextData.length,
+      cohort + ': ' + field + ' moet per onderbouwcontext inhoudelijk eigen zijn');
+  }
+}
+for (const context of lowerContextData) {
+  for (const cohort of lowerContextCohorts) {
+    const profile = context.cohortGuidance[cohort];
+    assert.ok(profile.lessonApproach.includes(context.centralQuestion),
+      context.id + ': lesaanpak ' + cohort + ' sluit niet aan op de centrale vraag');
+    assert.ok(profile.assignmentDemand.includes(context.biologyConcepts[0]),
+      context.id + ': opdrachtdemand ' + cohort + ' benut het eerste kernconcept niet');
+    assert.ok(profile.assessmentExpectation.includes(context.centralQuestion),
+      context.id + ': toetsverwachting ' + cohort + ' sluit niet aan op de centrale vraag');
+  }
+  if (/seksualiteit|soa|hpv|menstruatie|puberteit|grenzen/i.test(context.id)) {
+    for (const cohort of lowerContextCohorts) {
+      assert.match(context.cohortGuidance[cohort].lessonApproach, /vraag nooit naar persoonlijke ervaringen/i,
+        context.id + ': docentregie rond persoonlijke gegevens ontbreekt');
+    }
   }
 }
 const contextGoalCodes = new Set(contextLibraryData.contexts.flatMap(context =>

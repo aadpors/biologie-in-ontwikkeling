@@ -356,6 +356,13 @@ async function openTeacherReport(page) {
     await openLearnerSet(liveTeacherPage);
     await liveTeacherPage.locator("#nextContext").click();
     await liveTeacherPage.waitForFunction(() => window.BioScopeExam?.snapshot().currentIndex === 1, null, { timeout: 30000 });
+    // The next-context handler starts a smooth scroll of #contextStage.
+    // Wait until that scroll reaches its target before scrolling to the
+    // question chat control, otherwise the two scroll operations race.
+    await liveTeacherPage.waitForFunction(() => {
+      const stage = document.querySelector("#contextStage");
+      return stage && Math.abs(stage.getBoundingClientRect().top - 18) < 2;
+    }, null, { timeout: 10000 });
     const liveQ10 = await openChatFromQuestion(liveTeacherPage, "havo-2021-t1-q10", "Vraag 10");
     await sendChatMessage(liveQ10, "Nog een aanvullende vraag voor de docent.");
     await page.waitForFunction(() => {
