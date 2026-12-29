@@ -2259,7 +2259,7 @@ test("prior review terminality permits one retry for prompt 10 contract fixes bu
     errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
   }), true);
 });
-test("historical control-required output errors are retryable but substantive control decisions remain terminal", () => {
+test("historical control-required output errors and prompt-10 verifier contract failures get one safe retry", () => {
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     errors: ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"]
@@ -2306,6 +2306,11 @@ test("historical control-required output errors are retryable but substantive co
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 10,
+    errors: ["independent_model_review_failed_or_disagreed"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 11,
     errors: ["independent_model_review_failed_or_disagreed"]
   }), true);
   assert.equal(isPriorReviewTerminal({ status: "machine_verified" }), true);
