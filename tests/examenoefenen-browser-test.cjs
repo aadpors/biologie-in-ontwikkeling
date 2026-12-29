@@ -296,10 +296,12 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       const group = groupsById.get(question.contextGroupId);
       return String(group?.searchText || "").includes(term) || String(question.searchText || "").includes(term);
     }).length;
+    const amendmentText = sourceDataset.questions.find(question => question.cvSupplementText)?.cvSupplementText || "";
     const searchCases = [
       ["context", uniqueSearchTerm(sourceDataset.contextGroups.find(group => group.contextText)?.contextText)],
       ["vraag", uniqueSearchTerm(sourceDataset.questions.find(question => question.questionText)?.questionText)],
-      ["correctievoorschrift", uniqueSearchTerm(sourceDataset.questions.find(question => question.answerText)?.answerText)]
+      ["correctievoorschrift", uniqueSearchTerm(sourceDataset.questions.find(question => question.cvText)?.cvText || sourceDataset.questions.find(question => question.answerText)?.answerText)],
+      ...(amendmentText ? [["CV-aanvulling", uniqueSearchTerm(amendmentText)]] : [])
     ];
     for (const [kind, term] of searchCases) {
       assert.ok(term, "De gepubliceerde dataset moet een zoekterm uit de tekst van " + kind + " bevatten");
