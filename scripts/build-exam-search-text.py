@@ -317,6 +317,7 @@ def index_exam_text(
 
     question_count = 0
     question_text_count = 0
+    answer_text_count = 0
     cv_text_count = 0
     supplement_text_count = 0
     for question in questions:
@@ -352,6 +353,7 @@ def index_exam_text(
         )
         question_count += 1
         question_text_count += int(bool(extracted))
+        answer_text_count += int(bool(str(question.get("answerText") or "").strip()))
         cv_text_count += int(bool(cv_text))
         supplement_text_count += int(bool(supplement_text))
 
@@ -376,6 +378,7 @@ def index_exam_text(
     return {
         "questions": question_count,
         "questionsWithExtractedText": question_text_count,
+        "questionsWithAnswerText": answer_text_count,
         "questionsWithExtractedCvText": cv_text_count,
         "questionsWithSupplementCvText": supplement_text_count,
         "contextGroups": context_count,
@@ -393,6 +396,7 @@ def build_search_index(source_root: Path, dataset_path: Path) -> dict[str, Any]:
     totals = {
         "questions": 0,
         "questionsWithExtractedText": 0,
+        "questionsWithAnswerText": 0,
         "questionsWithExtractedCvText": 0,
         "questionsWithSupplementCvText": 0,
         "contextGroups": 0,
@@ -420,6 +424,8 @@ def build_search_index(source_root: Path, dataset_path: Path) -> dict[str, Any]:
     for question in questions:
         if not isinstance(question.get("questionText"), str):
             raise ValueError(f"{question.get('id')}: questionText was not indexed")
+        if not str(question.get("answerText") or "").strip():
+            raise ValueError(f"{question.get('id')}: official CV answer text is missing from the search index")
         if not isinstance(question.get("searchText"), str):
             raise ValueError(f"{question.get('id')}: searchText was not indexed")
     for group in context_groups:
