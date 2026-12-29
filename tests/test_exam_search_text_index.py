@@ -63,14 +63,76 @@ class FullTextSearchExtractionTests(unittest.TestCase):
             self.assertIn("NEXT_PAGE", text)
             self.assertNotIn("CONTEXTTEST", text)
 
+    def test_extracts_approved_original_cv_and_amendment_fragments_by_question(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            exam_key = "exam-search-test"
+            exam_root = root / "exams" / exam_key
+            source_dir = exam_root / "sources"
+            metadata_dir = exam_root / "derived" / "correctievoorschrift_stitched"
+            source_dir.mkdir(parents=True)
+            metadata_dir.mkdir(parents=True)
+
+            pdf_path = source_dir / "cv-test.pdf"
+            document = fitz.open()
+            page = document.new_page(width=200, height=200)
+            page.insert_text((20, 45), "Preamble not part of question")
+            page.insert_text((20, 125), "APPROVED-CV-TEXT mutation protein")
+            document.save(pdf_path)
+            document.close()
+
+            (metadata_dir / "exam-long.metadata.json").write_text(
+                __import__("json").dumps({
+                    "metadata": {"pages": [self.page_map(1, 0)]}
+                }),
+                encoding="utf-8",
+            )
+            exam = {
+                "exam_key": exam_key,
+                "metadata": {"document_types": {"cv-test.pdf": "correctievoorschrift"}},
+                "steps": {
+                    "cv_fragments": {
+                        "evidence": {
+                            "stitched_selections": [{
+                                "id": "cv-q1",
+                                "type": "vraag",
+                                "top": 80,
+                                "bottom": 160,
+                                "question_numbers": [1],
+                            }]
+                        }
+                    }
+                },
+            }
+            extracted = MODULE.extract_question_texts_from_document(
+                root, exam, "correctievoorschrift", "cv_fragments"
+            )
+            self.assertIn(1, extracted)
+            self.assertIn("APPROVED-CV-TEXT", extracted[1])
+            self.assertNotIn("Preamble", extracted[1])
+
+    def test_missing_addendum_evidence_returns_empty_index(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            result = MODULE.extract_question_texts_from_document(
+                Path(temporary),
+                {"exam_key": "exam-search-test", "steps": {}},
+                "aanvulling_correctievoorschrift",
+                "supplement_fragments",
+            )
+            self.assertEqual(result, {})
+
     def test_search_text_includes_question_cv_and_options(self):
         value = MODULE.search_text(
             "De vraag over glucose",
             "volledige CV-uitleg",
+            "complete approved CV fragment",
+            "CV amendment comment",
             ["optie insuline", "optie glucagon"],
         )
         self.assertIn("glucose", value)
         self.assertIn("cv-uitleg", value)
+        self.assertIn("approved cv fragment", value)
+        self.assertIn("amendment comment", value)
         self.assertIn("insuline", value)
 
     def test_cleaned_row_map_is_translated_back_to_source(self):
