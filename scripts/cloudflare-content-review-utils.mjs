@@ -34,8 +34,8 @@ const RETRYABLE_LEGACY_SYLLABUS_PROMPT_ISSUES = new Set([
 export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVersion = 1) {
   const version = Number(reviewPromptVersion == null ? 1 : reviewPromptVersion);
   // Re-evaluate only known contract failures from an older review prompt.
-  // Version 11 fixes deterministic retrieval coverage and derives mastery
-  // directly from the independently chosen official specification. Genuine
+  // Version 12 constrains primary choices to the retrieved official longlist
+  // and binds official code/mastery fields deterministically. Genuine
   // uncertainty, low confidence and substantive disagreement remain terminal.
   const onlyMissingUncertainties = Array.isArray(issues) &&
     issues.length === 1 && issues[0] === "syllabus_uncertainties_missing";
@@ -1515,7 +1515,7 @@ export function bindPrimarySyllabusSpecification(result, specificationChoices = 
     official.mastery_verb = choice.mastery_pair.mastery_verb || null;
   }
   const correctedFields = Object.entries(official)
-    .filter(([key, value]) => current[key] !== value)
+    .filter(([key, value]) => current[key] != null && current[key] !== value)
     .map(([key]) => key);
   return {
     matched: true,
@@ -1525,7 +1525,7 @@ export function bindPrimarySyllabusSpecification(result, specificationChoices = 
   };
 }
 
-export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, examPdfPages = [], images = [] })
+export function reviewPrompts({ lane, question, group, taxonomy, binasIndex, examPdfPages = [], images = [] }) {
   const questionContent = question?.question && typeof question.question === "object"
     ? { ...question.question }
     : question?.question;
